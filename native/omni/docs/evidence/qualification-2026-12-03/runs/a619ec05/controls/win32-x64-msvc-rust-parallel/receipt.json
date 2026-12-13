@@ -1,0 +1,428 @@
+{
+  "schema": "hugr-omni-k4-control-v2",
+  "phase": "control",
+  "pass": true,
+  "source": "a619ec05542679344ebf33928e16f3857acd8778",
+  "target": "win32-x64-msvc",
+  "platform": "win32",
+  "arch": "x64",
+  "kernel": "10.0.20348",
+  "cpu": [
+    "AMD EPYC 7763 64-Core Processor                "
+  ],
+  "node": "v22.23.5",
+  "run": "49120030388",
+  "attempt": "1",
+  "language": "rust",
+  "mode": "parallel",
+  "hashes": {
+    "qa/src/main.rs": "34875adb9e8c46e2f472e0793ee2fb9394e43cf3663445893e4d6e0f1d65f6c1",
+    "qa/src/k4_agent.rs": "12b7712e66d3e218c1cb9aa800efca6a9cb3d5d2e95e0d788c29a034023138e5",
+    "qa/node/k4-agent.mjs": "ff65d02a95b2376a2ecd0c9e2af663a67964c3859a423835a8ee81dc200af996",
+    "qa/src/fetch.rs": "f70672a0f67504084e00c973dce4e846557209f21bbf07f9945bf61e0411454f",
+    "qa/workloads/agent.json": "a7b3e0230f5e8c85249541b62d373aa7297a4da06ff26ba66849944ea84f105c",
+    "scripts/k4-agent.mjs": "f031a9dd6e4ff59c38d865bf6ff5634c99b00661edd84b01773d7ebb1ba57c61",
+    "scripts/k4-agent-inputs.mjs": "842d9d4f68bc98a8f0c060cda38b2bf442d33d62a3dd9d52dfd7ad76ab0e3b42",
+    "scripts/k4-agent-judge.mjs": "eee9580ac62f62f1e131038cbb9917e378fa25656c79bd7dab4876486f4d1cff",
+    "docs/k4-agent.md": "62bed827b0f92aec9467ad02cce5ac945167d90c18c2b3a1ca7aaf0cd8af8f3e"
+  },
+  "runs": [
+    {
+      "name": "control-rust-parallel",
+      "language": "rust",
+      "mode": "parallel",
+      "phase": "control",
+      "command": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\target\\release\\omni-qa.exe",
+      "args": [
+        "k4-agent",
+        "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\out\\k4-control\\control-rust-parallel.json"
+      ],
+      "binaryHash": "b521c3165cfa799d91e771d9e456300f1e2cda80288fc4e5485f56155c0c72a7",
+      "configHash": "abe57696b1a422fb72ca1475efb20e48b103b57fa46b27bf45fdbd7ca6f1b098",
+      "git": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+      "gitHash": "e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0",
+      "commits": {
+        "semver": "3e64fdbfce78bfbd2eb97bdbdc50ce4d62c9831b",
+        "commander": "bd4ae263f6966183f3c9e8b105fb5ae3c568c047"
+      },
+      "started": "2026-12-13T14:22:29.581Z",
+      "finished": "2026-12-13T14:26:14.664Z",
+      "status": 0,
+      "rawHash": "30eb7c777b441c7eeb49c277e5184c5f76a69d4f42e4b5d675c10f07e7a94362",
+      "result": {
+        "pass": true,
+        "metrics": [
+          {
+            "name": "total.p50",
+            "standardNs": 109025700,
+            "probeNs": 108528200,
+            "limitNs": 112025700,
+            "marginNs": 3497500,
+            "pass": true
+          },
+          {
+            "name": "total.p95",
+            "standardNs": 115600000,
+            "probeNs": 115397900,
+            "limitNs": 118600000,
+            "marginNs": 3202100,
+            "pass": true
+          },
+          {
+            "name": "pid[0].p50",
+            "standardNs": 979300,
+            "probeNs": 979500,
+            "limitNs": 1279300,
+            "marginNs": 299800,
+            "pass": true
+          },
+          {
+            "name": "pid[0].p95",
+            "standardNs": 1130300,
+            "probeNs": 1143000,
+            "limitNs": 1430300,
+            "marginNs": 287300,
+            "pass": true
+          },
+          {
+            "name": "pid[1].p50",
+            "standardNs": 846600,
+            "probeNs": 847700,
+            "limitNs": 1146600,
+            "marginNs": 298900,
+            "pass": true
+          },
+          {
+            "name": "pid[1].p95",
+            "standardNs": 1073700,
+            "probeNs": 1072700,
+            "limitNs": 1373700,
+            "marginNs": 301000,
+            "pass": true
+          },
+          {
+            "name": "pid[2].p50",
+            "standardNs": 972100,
+            "probeNs": 980000,
+            "limitNs": 1272100,
+            "marginNs": 292100,
+            "pass": true
+          },
+          {
+            "name": "pid[2].p95",
+            "standardNs": 1084500,
+            "probeNs": 1076200,
+            "limitNs": 1384500,
+            "marginNs": 308300,
+            "pass": true
+          },
+          {
+            "name": "pid[3].p50",
+            "standardNs": 1010600,
+            "probeNs": 1009300,
+            "limitNs": 1310600,
+            "marginNs": 301300,
+            "pass": true
+          },
+          {
+            "name": "pid[3].p95",
+            "standardNs": 1084700,
+            "probeNs": 1091700,
+            "limitNs": 1384700,
+            "marginNs": 293000,
+            "pass": true
+          },
+          {
+            "name": "pid[4].p50",
+            "standardNs": 1030100,
+            "probeNs": 1027600,
+            "limitNs": 1330100,
+            "marginNs": 302500,
+            "pass": true
+          },
+          {
+            "name": "pid[4].p95",
+            "standardNs": 2706800,
+            "probeNs": 2575400,
+            "limitNs": 3383500,
+            "marginNs": 808100,
+            "pass": true
+          },
+          {
+            "name": "pid[5].p50",
+            "standardNs": 1005100,
+            "probeNs": 1004600,
+            "limitNs": 1305100,
+            "marginNs": 300500,
+            "pass": true
+          },
+          {
+            "name": "pid[5].p95",
+            "standardNs": 3161900,
+            "probeNs": 2853200,
+            "limitNs": 3952375,
+            "marginNs": 1099175,
+            "pass": true
+          },
+          {
+            "name": "pid[6].p50",
+            "standardNs": 989500,
+            "probeNs": 988800,
+            "limitNs": 1289500,
+            "marginNs": 300700,
+            "pass": true
+          },
+          {
+            "name": "pid[6].p95",
+            "standardNs": 1175400,
+            "probeNs": 1127500,
+            "limitNs": 1475400,
+            "marginNs": 347900,
+            "pass": true
+          },
+          {
+            "name": "pid[7].p50",
+            "standardNs": 986900,
+            "probeNs": 984400,
+            "limitNs": 1286900,
+            "marginNs": 302500,
+            "pass": true
+          },
+          {
+            "name": "pid[7].p95",
+            "standardNs": 1143800,
+            "probeNs": 1117300,
+            "limitNs": 1443800,
+            "marginNs": 326500,
+            "pass": true
+          },
+          {
+            "name": "pid[8].p50",
+            "standardNs": 978000,
+            "probeNs": 976100,
+            "limitNs": 1278000,
+            "marginNs": 301900,
+            "pass": true
+          },
+          {
+            "name": "pid[8].p95",
+            "standardNs": 1121100,
+            "probeNs": 1107800,
+            "limitNs": 1421100,
+            "marginNs": 313300,
+            "pass": true
+          },
+          {
+            "name": "pid[9].p50",
+            "standardNs": 972700,
+            "probeNs": 972200,
+            "limitNs": 1272700,
+            "marginNs": 300500,
+            "pass": true
+          },
+          {
+            "name": "pid[9].p95",
+            "standardNs": 1106000,
+            "probeNs": 1090900,
+            "limitNs": 1406000,
+            "marginNs": 315100,
+            "pass": true
+          }
+        ],
+        "baselinePass": true,
+        "negative": {
+          "pass": true,
+          "injectedNs": 20000000,
+          "position": 4,
+          "replayedSamples": 1000,
+          "isolated": true,
+          "failures": [
+            "total.p50",
+            "total.p95",
+            "pid[4].p50",
+            "pid[4].p95"
+          ],
+          "metrics": [
+            {
+              "name": "total.p50",
+              "standardNs": 109025700,
+              "probeNs": 128528200,
+              "limitNs": 112025700,
+              "marginNs": -16502500,
+              "pass": false
+            },
+            {
+              "name": "total.p95",
+              "standardNs": 115600000,
+              "probeNs": 135397900,
+              "limitNs": 118600000,
+              "marginNs": -16797900,
+              "pass": false
+            },
+            {
+              "name": "pid[0].p50",
+              "standardNs": 979300,
+              "probeNs": 979500,
+              "limitNs": 1279300,
+              "marginNs": 299800,
+              "pass": true
+            },
+            {
+              "name": "pid[0].p95",
+              "standardNs": 1130300,
+              "probeNs": 1143000,
+              "limitNs": 1430300,
+              "marginNs": 287300,
+              "pass": true
+            },
+            {
+              "name": "pid[1].p50",
+              "standardNs": 846600,
+              "probeNs": 847700,
+              "limitNs": 1146600,
+              "marginNs": 298900,
+              "pass": true
+            },
+            {
+              "name": "pid[1].p95",
+              "standardNs": 1073700,
+              "probeNs": 1072700,
+              "limitNs": 1373700,
+              "marginNs": 301000,
+              "pass": true
+            },
+            {
+              "name": "pid[2].p50",
+              "standardNs": 972100,
+              "probeNs": 980000,
+              "limitNs": 1272100,
+              "marginNs": 292100,
+              "pass": true
+            },
+            {
+              "name": "pid[2].p95",
+              "standardNs": 1084500,
+              "probeNs": 1076200,
+              "limitNs": 1384500,
+              "marginNs": 308300,
+              "pass": true
+            },
+            {
+              "name": "pid[3].p50",
+              "standardNs": 1010600,
+              "probeNs": 1009300,
+              "limitNs": 1310600,
+              "marginNs": 301300,
+              "pass": true
+            },
+            {
+              "name": "pid[3].p95",
+              "standardNs": 1084700,
+              "probeNs": 1091700,
+              "limitNs": 1384700,
+              "marginNs": 293000,
+              "pass": true
+            },
+            {
+              "name": "pid[4].p50",
+              "standardNs": 1030100,
+              "probeNs": 21027600,
+              "limitNs": 1330100,
+              "marginNs": -19697500,
+              "pass": false
+            },
+            {
+              "name": "pid[4].p95",
+              "standardNs": 2706800,
+              "probeNs": 22575400,
+              "limitNs": 3383500,
+              "marginNs": -19191900,
+              "pass": false
+            },
+            {
+              "name": "pid[5].p50",
+              "standardNs": 1005100,
+              "probeNs": 1004600,
+              "limitNs": 1305100,
+              "marginNs": 300500,
+              "pass": true
+            },
+            {
+              "name": "pid[5].p95",
+              "standardNs": 3161900,
+              "probeNs": 2853200,
+              "limitNs": 3952375,
+              "marginNs": 1099175,
+              "pass": true
+            },
+            {
+              "name": "pid[6].p50",
+              "standardNs": 989500,
+              "probeNs": 988800,
+              "limitNs": 1289500,
+              "marginNs": 300700,
+              "pass": true
+            },
+            {
+              "name": "pid[6].p95",
+              "standardNs": 1175400,
+              "probeNs": 1127500,
+              "limitNs": 1475400,
+              "marginNs": 347900,
+              "pass": true
+            },
+            {
+              "name": "pid[7].p50",
+              "standardNs": 986900,
+              "probeNs": 984400,
+              "limitNs": 1286900,
+              "marginNs": 302500,
+              "pass": true
+            },
+            {
+              "name": "pid[7].p95",
+              "standardNs": 1143800,
+              "probeNs": 1117300,
+              "limitNs": 1443800,
+              "marginNs": 326500,
+              "pass": true
+            },
+            {
+              "name": "pid[8].p50",
+              "standardNs": 978000,
+              "probeNs": 976100,
+              "limitNs": 1278000,
+              "marginNs": 301900,
+              "pass": true
+            },
+            {
+              "name": "pid[8].p95",
+              "standardNs": 1121100,
+              "probeNs": 1107800,
+              "limitNs": 1421100,
+              "marginNs": 313300,
+              "pass": true
+            },
+            {
+              "name": "pid[9].p50",
+              "standardNs": 972700,
+              "probeNs": 972200,
+              "limitNs": 1272700,
+              "marginNs": 300500,
+              "pass": true
+            },
+            {
+              "name": "pid[9].p95",
+              "standardNs": 1106000,
+              "probeNs": 1090900,
+              "limitNs": 1406000,
+              "marginNs": 315100,
+              "pass": true
+            }
+          ]
+        }
+      },
+      "pass": true
+    }
+  ]
+}

@@ -1,5 +1,13 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## 13/12/2026 · Bloqueio da calibração do K4 v2
+
+A [matriz com a biblioteca padrão em ambos os braços](docs/evidence/qualification-2026-12-03/runs/a619ec05/README.md)
+passou em 17/20 combinações. O resultado não mede desempenho do Omni. Preservar a
+falha, sem ajustar o limite ou repetir a coleta para buscar aprovação. Antes de qualquer
+medição do produto, resolver a instabilidade do controle. A prova em modelos distintos
+e o oficial seguem pendentes. Nenhum merge, tag ou publicação autorizado por este recibo.
+
 ## 13/12/2026 · K4 v2
 
 [Protocolo aprovado e congelado](docs/k4-agent.md). A validação dos controles e a prova de

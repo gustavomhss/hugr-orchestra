@@ -1,0 +1,182 @@
+[
+  {
+    "name": "k4-control-darwin-arm64-node-parallel",
+    "artifactId": 16678976935,
+    "digest": "sha256:0cb295640304ff9fb94c23fee4426af6b8e78d4b4828b457055caf72fbc1c585",
+    "cpu": [
+      "Apple M1 (Virtual)"
+    ],
+    "receiptSHA256": "e9f1c94a5e408ab2f475f90c59c3c0acd0b4f5e94e18f9d5508f3132dc070a11"
+  },
+  {
+    "name": "k4-control-darwin-arm64-node-series",
+    "artifactId": 16677834787,
+    "digest": "sha256:3ed65f01b22209899063378cbaa46dc002c27e4e35699eec4def1cccaf0592d6",
+    "cpu": [
+      "Apple M1 (Virtual)"
+    ],
+    "receiptSHA256": "34a3eaa53be95b5631a9b506efe480570f5d4d2a477e5d5287cce25f752e3d7d"
+  },
+  {
+    "name": "k4-control-darwin-arm64-rust-parallel",
+    "artifactId": 16678338660,
+    "digest": "sha256:9c84cc49d9aae4321c3fb4819a34debaaaf701be0416694d4764e8481f840783",
+    "cpu": [
+      "Apple M1 (Virtual)"
+    ],
+    "receiptSHA256": "6fcef14e44aeab3a01bc7aa64db6d00e6eb42941b4fb39835339a81fe9caa24d"
+  },
+  {
+    "name": "k4-control-darwin-arm64-rust-series",
+    "artifactId": 16678599677,
+    "digest": "sha256:06ea8f3988d8cf4c6c692f8decaac4b7ee4c4127760f1acfc2315272d90390e1",
+    "cpu": [
+      "Apple M1 (Virtual)"
+    ],
+    "receiptSHA256": "c78050610c1f2f8377ce28b87af0449bed6a9bbe75dfd84380254d5c37c24c71"
+  },
+  {
+    "name": "k4-control-darwin-x64-node-parallel",
+    "artifactId": 16678622720,
+    "digest": "sha256:e64b819a72f6529ae90bf8e86d9304c6758a0b812dc5647025f961ce16780d1d",
+    "cpu": [
+      "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz"
+    ],
+    "receiptSHA256": "7ca9c682db5142bd4069fac2d80376d925883f043bba6f1b33e8172378d5570c"
+  },
+  {
+    "name": "k4-control-darwin-x64-node-series",
+    "artifactId": 16678359228,
+    "digest": "sha256:91e538d6447f791ef9c11cd1f1692551b56141e637a3ee5b163bb44ca994d721",
+    "cpu": [
+      "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz"
+    ],
+    "receiptSHA256": "189ebfb354e6c1fe137785e14403137bd30b73ef8319d9594525012efcc00dc7"
+  },
+  {
+    "name": "k4-control-darwin-x64-rust-parallel",
+    "artifactId": 16679280291,
+    "digest": "sha256:110ba66bd7a25d74b25d839d096f9876bba0c15ac75507bf771ff3ff9fe865ea",
+    "cpu": [
+      "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz"
+    ],
+    "receiptSHA256": "eaacc7c70fb8ca5790440ecd9e0aba5db873b91c957be012b681650503710c15"
+  },
+  {
+    "name": "k4-control-darwin-x64-rust-series",
+    "artifactId": 16679421749,
+    "digest": "sha256:9d3e7227593b169b5cd0389b39daa16954556dd55fafe1f636f2dd6abf64be7d",
+    "cpu": [
+      "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz"
+    ],
+    "receiptSHA256": "41586bd3c207ef5a46bd88ed7e3710ab8967473bf8b7063da0c3b0be62c05446"
+  },
+  {
+    "name": "k4-control-linux-x64-gnu-node-parallel",
+    "artifactId": 16678693272,
+    "digest": "sha256:b2c92409a22e2187c9c8a276f625f2a81e6e8f07153f6316f44d52ae468388ea",
+    "cpu": [
+      "Intel(R) Xeon(R) 6975P-C"
+    ],
+    "receiptSHA256": "22795d44da685443433c6dd2d74686c9c07cd37c38907f216c6d0fc2babbe1cc"
+  },
+  {
+    "name": "k4-control-linux-x64-gnu-node-series",
+    "artifactId": 16678593133,
+    "digest": "sha256:0bf66f8eb04c9a4fed7267a70b49616caf796624faf9e5132604f47ebadf6c56",
+    "cpu": [
+      "INTEL(R) XEON(R) PLATINUM 8573C"
+    ],
+    "receiptSHA256": "620d199cab10f59b2509afc20108c9ab9f1198931d1485fe18d3d76cc70d963c"
+  },
+  {
+    "name": "k4-control-linux-x64-gnu-rust-parallel",
+    "artifactId": 16678537165,
+    "digest": "sha256:d7c5d2a221d2cb9cab5400ce68ddebc43d5b6123edc5c30f015a1c4022a3fb35",
+    "cpu": [
+      "AMD EPYC 7763 64-Core Processor"
+    ],
+    "receiptSHA256": "f1bd8f83d1b8b0608b853fe37b56f5f561ab2f5b52e1a9a735e69085cb556ac8"
+  },
+  {
+    "name": "k4-control-linux-x64-gnu-rust-series",
+    "artifactId": 16678956300,
+    "digest": "sha256:124011774642eb38fec2abf2c1112059d436307697a51e1d76c750a1081d6c4e",
+    "cpu": [
+      "AMD EPYC 9V45 96-Core Processor"
+    ],
+    "receiptSHA256": "d0fb97022d78c0c14ad6b9fef621e02de77d01667abaa8109e955d7230ba9006"
+  },
+  {
+    "name": "k4-control-win32-arm64-msvc-node-parallel",
+    "artifactId": 16679122522,
+    "digest": "sha256:05bc37bdc4770b983a609fc692876dad35ba16ca311995c337fe21b115436854",
+    "cpu": [
+      "Cobalt 100"
+    ],
+    "receiptSHA256": "71069bf06f3bf60597e5618b0fc3102d2a0a7b269a6bced7275eae7ba8a052fb"
+  },
+  {
+    "name": "k4-control-win32-arm64-msvc-node-series",
+    "artifactId": 16679875091,
+    "digest": "sha256:61dea0e4792cc3ad706f40bf900ba77fef212fbc9c39757540480fe3f37caba2",
+    "cpu": [
+      "Cobalt 100"
+    ],
+    "receiptSHA256": "4929ca0a74284f6b4bb92e34656420a0cdefff5eb7ffdf5e849717f11ec01f9e"
+  },
+  {
+    "name": "k4-control-win32-arm64-msvc-rust-parallel",
+    "artifactId": 16679455020,
+    "digest": "sha256:cb896f72ef49607500944dae44f4402aa4e72ccb5c14c266d1dd5c878d3288b8",
+    "cpu": [
+      "Cobalt 100"
+    ],
+    "receiptSHA256": "51dbc8c2f03232ecf5b8a17ab9a032f4ec713bbc79bfdf9d6e51e904c06a2da3"
+  },
+  {
+    "name": "k4-control-win32-arm64-msvc-rust-series",
+    "artifactId": 16678983382,
+    "digest": "sha256:8b438cd139d894297c1e335660ade63d7963a5711dd08fd369532af10bd532a1",
+    "cpu": [
+      "Cobalt 100"
+    ],
+    "receiptSHA256": "011e8a68faf42994a96658d3cc41721f1bdcd006dd9271ee851fdcf980a2c693"
+  },
+  {
+    "name": "k4-control-win32-x64-msvc-node-parallel",
+    "artifactId": 16679445645,
+    "digest": "sha256:473300b530543c1e17ecfbe989a173d75084c00b9e4781c11ef8f06d7dfeefdb",
+    "cpu": [
+      "INTEL(R) XEON(R) PLATINUM 8573C"
+    ],
+    "receiptSHA256": "88e56ea98c7f0e8c36b3ea60b8f0c6cc0f8ae89028f3f97949afcf0d8ee86023"
+  },
+  {
+    "name": "k4-control-win32-x64-msvc-node-series",
+    "artifactId": 16678993185,
+    "digest": "sha256:04fd3f18fa0255bba128cf4eb4b1ddb57d322becc1565336124c9baf99739b3b",
+    "cpu": [
+      "AMD EPYC 9V74 80-Core Processor                "
+    ],
+    "receiptSHA256": "b47f9c3a480af7d798d963fbfd233a461c68a7ae94931c4059d7dbeb984720a7"
+  },
+  {
+    "name": "k4-control-win32-x64-msvc-rust-parallel",
+    "artifactId": 16679301596,
+    "digest": "sha256:d06c09bb0bee45d43b5300aadadbd29ed750ea6e0ad7df122d939935accc639d",
+    "cpu": [
+      "AMD EPYC 7763 64-Core Processor                "
+    ],
+    "receiptSHA256": "3a78ea554455ac999a51ec3732da6165767f2ad5f347a7682357734ede4c2e06"
+  },
+  {
+    "name": "k4-control-win32-x64-msvc-rust-series",
+    "artifactId": 16678923237,
+    "digest": "sha256:287541f1208760792e367c741af9b1040617edae4fb2442b6cc9f4a986c1611c",
+    "cpu": [
+      "AMD EPYC 9V74 80-Core Processor                "
+    ],
+    "receiptSHA256": "29ef95bdddd9dbe636fd147114127248f99972152188a1c10ac922679e69fa57"
+  }
+]

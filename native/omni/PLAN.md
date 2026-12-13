@@ -1,5 +1,13 @@
 # hugr-omni — Plano de execução
 
+## 13/12/2026 · Bloqueio da calibração do K4 v2
+
+A [matriz com a biblioteca padrão em ambos os braços](docs/evidence/qualification-2026-12-03/runs/a619ec05/README.md)
+passou em 17/20 combinações. O resultado não mede desempenho do Omni. Preservar a
+falha, sem ajustar o limite ou repetir a coleta para buscar aprovação. Antes de qualquer
+medição do produto, resolver a instabilidade do controle. A prova em modelos distintos
+e o oficial seguem pendentes. Nenhum merge, tag ou publicação autorizado por este recibo.
+
 > Status: **G0 assinado (B)** · contrato congelado (D5) · primeira onda (W00, W01, W03–W06) na `main` (PR #4) · segunda onda (W02, W07, W09, W10, W12, W12w) na `main` (GitLab, `c2e745b`): contrato 36/36 · 2026-10-02
 > Repo: `github.com/gustavomhss/hugr-omni` (público) · CI: GitHub Actions (`scripts/ci.mjs`) · Licença: MIT OR Apache-2.0
 > Lead/orquestrador: Claude (sessão principal). Execução: sub-agentes Claude. Revisão: Codex CLI.
