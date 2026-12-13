@@ -1,0 +1,244 @@
+{
+  "schema": "genesis.merge-maintenance-delta/v1",
+  "accepted_root": "4e56212ab38f875baa59a628cceccc870bdf85c4",
+  "comparison_reference": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+  "bridge": {
+    "run": 49148719550,
+    "artifact": 16691150707,
+    "zip_sha256": "38574e63452eea0bdb474853f3336a42b3561b5af6db5a36d63981294ba91d8b",
+    "verified_archive": true,
+    "documents": 190,
+    "first_parent_integrations": 156
+  },
+  "latest_range": {
+    "integrations": 31,
+    "net_paths": 853,
+    "directly_mapped_paths": 147,
+    "unmapped_paths": 706,
+    "direct_documents": 98,
+    "agents_only_documents": 25,
+    "other_direct_documents": 73,
+    "last_touch_groups": {
+      "UI craft": 446,
+      "Plugin Mode": 205,
+      "Desktop/releases/Atlas": 126,
+      "Launch hardening/docs": 76
+    },
+    "unmapped_by_last_touch": {
+      "UI craft": 419,
+      "Plugin Mode": 158,
+      "Desktop/releases/Atlas": 91,
+      "Launch hardening/docs": 38
+    }
+  },
+  "prior_range": {
+    "pre_only_unmapped_paths": 5740,
+    "prior_delta_coverage_reuse": "Existing C-scoped routing, prepared bodies, source note ledgers and exact receipts remain the inputs. No reauthoring or automatic requalification of that period."
+  },
+  "agents_change": {
+    "before_blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+    "after_blob": "38bb929417e702f4c43afa9fe3e447a8c65375c2",
+    "removed_lines": 1,
+    "added_lines": 1,
+    "scope": "Only the provider-turn exception changes: registered host IDs expand, Claude-specific projection and preset explicitly scoped. The 25 AGENTS-only documents are not 25 new review tasks; locate claims that depend materially on this line.",
+    "limits": "A shared path reference is neither proof of affected claim nor proof of absence of other impact."
+  },
+  "patches": [
+    {
+      "key": "s3-l1-integrations",
+      "base": {
+        "commit": "b40985abc171185d33a30404b521748eac79986e",
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-integrations.md",
+        "git_blob": "8e2ed7c6d871a8f48d5ce4ca86369201537ca623",
+        "state": "PREPARED_NOT_ADMITTED_AT_C"
+      },
+      "target_revision": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## 7. Capability assets: proveniência não é runtime",
+      "patch": "**Delta integrado — Plugin Mode, dev @ `d373b3b5c59b17fafa49c4cc55e25a967c633052` (PRs #1976, #2003, #2004, #2005).** As afirmações H/P acima continuam históricas e específicas de Claude. O registro CLI agora compõe `ClaudeCodeHost`, `ZCodeHost` e `GeminiHost` em um único `ExecutionHost.Service` (IDs registrados `claude-code`, `glm`, `gemini`). Cada provider turn hospedado preserva uma única chamada `ExecutionHost.stream(turn)`; tools Orchestra assentam via `turn.execute` no runner. Projeção de eventos nativos provider-executed e preset `claude_code` continuam específicos de Claude, não regras universais de adapters.\n\n- GLM: composição standalone source-pinned de ZCode 0.18.4, upstream `82a618d43999f50b22115cfba5d602ec2c6b9e8b`. O runtime nativo mantém credenciais/model requests; exige instalação suportada, conta Coding Plan autenticada observada, escolha única do modelo exato e opções suportadas. Não há fallback de billing API. As provas Linux controladas de lifecycle e transporte não atestam quota, assinatura ou inference real.\n- Gemini: standalone Antigravity CLI `agy` 1.5.29 via ACP, sem IDE. Runtime/conta nativos; workspace e perfil nativos vinculados à Session, configuração e identidade do executável rechecadas antes de handoff. Seleção exata de modelo Google/nativo sem alias/variant não traduzida. Setup pode começar com observação desconhecida/signed-out, sem afirmar autenticação; autorização, execução e settlement permanecem Core. A prova A/B usa respostas localhost controladas, não serviço autenticado.\n- Escopo de entrega: integração source/server Linux com configuração nativa por usuário. A auditoria histórica A–E de serviço real continua incompleta. Nenhuma publicação de binário ou sucesso de conta real inferido. Preservar todos os limites históricos das outras integrações.\n\nFontes D: [registro CLI](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/apps/cli/src/host.ts), [GLM host](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/modules/engine-adapters/glm/src/host.ts), [Gemini host](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/modules/engine-adapters/gemini/src/host.ts), [contrato de autoridade](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/AGENTS.md), [recibos delimitados de entrega](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/specs/plugin-mode/production-delivery.md).\n\n",
+      "output": "bodies/s3-l1-integrations.md",
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "apps/cli/src/host.ts",
+          "git_blob": "60b87fefbccc7b13e400cab39c55f57e82f0e444"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "modules/engine-adapters/glm/src/host.ts",
+          "git_blob": "bb7c71a93af46087c7324216e6508ff849edacfe"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "modules/engine-adapters/gemini/src/host.ts",
+          "git_blob": "694aeca95a91ad54170daa3fcdba0bad4fa2b2ce"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "AGENTS.md",
+          "git_blob": "38bb929417e702f4c43afa9fe3e447a8c65375c2"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "docs/specs/plugin-mode/production-delivery.md",
+          "git_blob": "b6a4def1552d6653b928d1d76f1ad7a010a64048"
+        }
+      ],
+      "prs": [
+        1976,
+        2003,
+        2004,
+        2005
+      ],
+      "unchanged_body_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s3-l2-integrations",
+      "base": {
+        "commit": "b40985abc171185d33a30404b521748eac79986e",
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-26/l2-integrations.md",
+        "git_blob": "2ed482f24cf23d264a3ddeb563d9cc52e5b481d4",
+        "state": "PREPARED_NOT_ADMITTED_AT_C"
+      },
+      "target_revision": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## 3. Dock incerto e Janitor indisponível — caso L2-C2",
+      "patch": "**Manutenção por merge (dev @ `d373b3b5c59b17fafa49c4cc55e25a967c633052`):** o caso histórico L2-C1 não foi reexecutado nem reinterpretado. Para nova seleção Plugin Mode, consultar o registry efetivo: Claude Code, GLM e Gemini estão registrados. Verificar a identidade do host, modelo e instalação efetivamente escolhidos; credencial observada e seleção disponível não provam entitlement/aceitação do serviço. GLM exige conta e modelo elegíveis observados no ZCode; Gemini pode iniciar setup nativo com estado desconhecido ou signed-out, sem converter isso em sign-in bem-sucedido. Não generalizar preset `claude_code` ou seus eventos nativos aos outros hosts. Para todos, Session e ferramentas Orchestra continuam com autoridade do Core; catálogo ou configuração não cria grant. Ver o delta D de `s3-l1-integrations`, o [registry CLI](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/apps/cli/src/host.ts) e os [limites de entrega](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/specs/plugin-mode/production-delivery.md). O histórico L2 e as provas de Dock/Janitor não são substituídos.\n\n",
+      "output": "bodies/s3-l2-integrations.md",
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "apps/cli/src/host.ts",
+          "git_blob": "60b87fefbccc7b13e400cab39c55f57e82f0e444"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "AGENTS.md",
+          "git_blob": "38bb929417e702f4c43afa9fe3e447a8c65375c2"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "docs/specs/plugin-mode/production-delivery.md",
+          "git_blob": "b6a4def1552d6653b928d1d76f1ad7a010a64048"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "modules/engine-adapters/glm/src/host.ts",
+          "git_blob": "bb7c71a93af46087c7324216e6508ff849edacfe"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "modules/engine-adapters/gemini/src/host.ts",
+          "git_blob": "694aeca95a91ad54170daa3fcdba0bad4fa2b2ce"
+        }
+      ],
+      "prs": [
+        1976,
+        2003,
+        2004,
+        2005
+      ],
+      "unchanged_body_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "S4:L1:host-boundaries",
+      "base": {
+        "commit": "b40985abc171185d33a30404b521748eac79986e",
+        "path": "docs/atlas-genesis-requalification/review-intake-s4-14/host-boundaries.md",
+        "git_blob": "552ebfae72ec18dd0a9b93fc8552343724e4f7df",
+        "state": "PREPARED_NOT_ADMITTED_AT_C"
+      },
+      "target_revision": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "**Manutenção:** AH para rotas/modelos;",
+      "patch": "**Delta de primeira abertura Atlas (dev @ `d373b3b5c59b17fafa49c4cc55e25a967c633052`; #2006, #2007).** A superfície pode enumerar arquivos do índice Git local sem store de knowledge, fatos ou índice SCIP. `readCatalogCode(repoPath, \"local\")` enumera `ls-files --stage -z`, liga revisão/digest e verifica correspondência ao HEAD; o witness recaptura Git no fim, reutilizando digest somente se a entrada observada é idêntica. A superfície mantém estado de enumeração indisponível e ausência/cobertura incompleta do code index explícitos; lista de arquivos não é prova de conhecimento, dependency graph completo ou promoção. No primeiro read local usa Git sem optional locks/fsmonitor, sem protocolos e sem lazy fetch, com diretórios Git isolados da configuração ambiental listada. Em Bun/Windows, apenas ETIMEDOUT nessa operação read-only pode ser repetido uma vez com tempo restante do orçamento original de 2.000 ms; não ampliar timeout, não generalizar retry a writes ou operações de modelo. Setup, extração e writes governados continuam separados. O diff #2007 também regenerou o boundary e preservou o controle Windows idle; a entrega de instaladores completos tem gates próprios, não é atestada por este delta estático.\n\nFontes D: [surface/index.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/modules/atlas/packages/adapter-io/src/surface/index.ts), [surface/read-catalog.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/modules/atlas/packages/adapter-io/src/surface/read-catalog.ts), [teste bootstrap](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/test/atlas-bootstrap.test.ts). Evidência existente: [#2006](https://github.com/gustavomhss/hugr-orchestra/pull/2006), [#2007](https://github.com/gustavomhss/hugr-orchestra/pull/2007), [regressão Windows](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49077038599). Sem novo teste nem aceite operacional global.\n\n",
+      "output": "bodies/S4-L1-host-boundaries.md",
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+          "git_blob": "5e0edfefb4d3ead90d9b7f857637160679c1cc83"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog.ts",
+          "git_blob": "a07d996aec43a1951ba85ce54426a4d450725285"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/test/atlas-bootstrap.test.ts",
+          "git_blob": "abaf306b5a5b640ee29249846bf852495a8ecb6a"
+        }
+      ],
+      "prs": [
+        2006,
+        2007
+      ],
+      "unchanged_body_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.runtime.guides_intent.l1",
+      "base": {
+        "commit": "b40985abc171185d33a30404b521748eac79986e",
+        "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/s1-intent-l1-preparation/bodies/s1.runtime.guides_intent.l1.md",
+        "git_blob": "ad7db0a3a17ef288581eb922fae13f294fadaf03",
+        "state": "PREPARED_NOT_ADMITTED_AT_C"
+      },
+      "target_revision": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "**Historical boundary and gaps.**",
+      "patch": "**Documentary merge delta (dev `d373b3b5c59b17fafa49c4cc55e25a967c633052`; #2003–#2005).** The model guide and guide index now name all three registered Plugin Mode hosts: Claude Code, Gemini and GLM. The GLM guide describes source-pinned standalone ZCode 0.18.4 and native Coding Plan credentials; the Gemini guide describes standalone `agy` 1.5.29 via ACP, not the IDE, with native authentication and managed Session profile. Both guides explicitly bound Linux installation scope, supported model/options and no API-billing fallback. Native sign-in observations are not entitlement or a successful real-service request. These are current authored instructions, corroborated as to registration by the CLI registry; not a new account, installation, binary-publication or inference proof. Keep the original guide claims and unresolved decoder/recovery/custody limits in their historical scope. Sources: [models](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/guides/models.md), [guide index](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/guides/README.md), [GLM guide](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/guides/plugin-mode.md), [Gemini guide](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/guides/gemini-plugin-mode.md).\n\n",
+      "output": "bodies/s1.runtime.guides_intent.l1.md",
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "docs/guides/models.md",
+          "git_blob": "b99d15234355a359352ccf013e41f2a17166eaa1"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "docs/guides/README.md",
+          "git_blob": "5b59dabc4a72836082e8c3473d6115f787be90dd"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "docs/guides/plugin-mode.md",
+          "git_blob": "df0fa317361de43bb33a95f17377bdefbd677656"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "docs/guides/gemini-plugin-mode.md",
+          "git_blob": "8d3c708ebf59a957a0e02055695dff1fc0f1920e"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "apps/cli/src/host.ts",
+          "git_blob": "60b87fefbccc7b13e400cab39c55f57e82f0e444"
+        }
+      ],
+      "prs": [
+        2003,
+        2004,
+        2005
+      ],
+      "unchanged_body_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "remaining": [
+    "Route actual Plugin Mode changes not captured by these patches to the exact affected claims, including any additional S1, S3 and S5 owners; reuse #1976–#2005 receipts with their scopes.",
+    "Review UI craft (#1977) and launch hardening (#1959) at the contract/claim level; new unmapped source paths must be attributed to an owner.",
+    "Reconcile Desktop and distribution merges #1990/#1999/#2006/#2007 against actual installed qualification and existing evidence; do not imply release completion.",
+    "Reconcile pre-C notes and prior accepted scope; never rerun approved case merely due to codebase drift."
+  ],
+  "cursor_advanced": false,
+  "production_activation": false
+}
