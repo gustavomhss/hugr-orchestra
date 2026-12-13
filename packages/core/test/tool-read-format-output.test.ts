@@ -3,14 +3,17 @@ import { deflateSync } from "node:zlib"
 import fs from "node:fs/promises"
 import path from "node:path"
 import { describe, expect } from "bun:test"
-import { Effect, Layer, Schema } from "effect"
+import { Effect, Layer, Option, Schema } from "effect"
+import { adjust, layer, setTime } from "effect/testing/TestClock"
 import { Workbook } from "exceljs"
 import { PDFDocument, StandardFonts } from "pdf-lib"
 import type { GitCli } from "@orchestra/core/git-cli"
 import { SessionV2 } from "@orchestra/core/session"
+import { SessionStore } from "@orchestra/core/session/store"
 import type { ToolRegistry } from "@orchestra/core/tool/registry"
 import { ReadFormats } from "../src/tool/read-formats"
 import { ReadReferences } from "../src/tool/read-references"
+import { ReadSharing } from "../src/tool/read-sharing"
 import { expectSpawn } from "./fixture/omni-expect"
 import { call, format, nativeText, nextRef, receipt, RetainedPage, sessionID, withTools } from "./fixture/read-tool"
 import { tmpdir } from "./fixture/tmpdir"
@@ -332,6 +335,52 @@ describe("format reading through the canonical leaf and settlement", () => {
         expect(gitCalls.length).toBe(beforeReplay)
       }), (external) => Effect.promise(() => external[Symbol.asyncDispose]()),
     ), { shrinkAtBound: { callID: "linked-retain", limits: { maxLines: 2, maxBytes: 768 } } }), 60000,
+  )
+
+  it.live("expires a shared Git choice during linked storage consent and releases both placements", () =>
+    withTools(({ root, registry, git, gitCalls, controls, requests, references, sessions, location }) =>
+      Effect.acquireUseRelease(Effect.promise(() => tmpdir()), (external) => Effect.gen(function* () {
+        expectSpawn(import.meta.path)
+        const child = SessionV2.ID.make("ses_read_format_recipient")
+        const content = "linked handoff fixture\n"
+        yield* setupGit(git, external.path, "shared.txt", content)
+        yield* runGit(git, external.path, ["worktree", "add", "-q", "--detach", path.join(root, "linked"), "HEAD"])
+        const tree = yield* settleTool(registry, call({ path: "linked", select: { git: { revision: "HEAD" } } }, "tree"))
+        const choice = format(tree).choices?.find((item) => item.name === "shared.txt")
+        if (!choice) throw new Error("Expected linked Git navigation")
+        const handoff = ReadReferences.invocation({ sessionID, callID: "git-handoff" })
+        const result = yield* ReadSharing.transfer({
+          references, sessions, location, from: sessionID, to: child, text: choice.ref,
+        }).pipe(Effect.provideService(ReadReferences.CurrentInvocation, handoff))
+        yield* references.finish(handoff, true)
+        expect(result.shared).toEqual([choice.ref])
+        const follow = (id: string) => settleTool(registry, { ...call({ ref: choice.ref }, id), sessionID: child })
+        expect(format(yield* follow("shared-active")).content).toBe(content)
+        const shared = yield* references.resolve(choice.ref, child)
+        const before = gitCalls.length
+        const start = requests.length
+        controls.duringPermission = (request) => Effect.gen(function* () {
+          if (request.action !== "read" || !request.resources.some((resource) => resource.endsWith("/.git"))) return
+          expect(request.sessionID).toBe(child)
+          for (const id of [sessionID, child])
+            expect(Option.isNone(yield* SessionStore.withPlacement(sessions, id, "move", Effect.void))).toBe(true)
+          yield* adjust(1)
+        })
+        // Only this settlement needs virtual time. The real Git setup and positive control use the live clock.
+        const expired = yield* Effect.gen(function* () {
+          yield* setTime(shared.expiresAt - 1)
+          return yield* follow("shared-expired")
+        }).pipe(Effect.provide(layer()))
+        expect(requests.slice(start).map((request) => request.action)).toEqual(["read", "read", "external_directory", "read"])
+        expect(expired.result.type).toBe("error")
+        expect(String(expired.result.value)).toContain("Read reference expired")
+        expect(expired.output).toBeUndefined()
+        expect(expired.outputPaths ?? []).toEqual([])
+        expect(JSON.stringify(expired)).not.toContain(content.trim())
+        expect(gitCalls.length).toBe(before)
+        for (const id of [sessionID, child])
+          expect(Option.isSome(yield* SessionStore.withPlacement(sessions, id, "move", Effect.void))).toBe(true)
+      }), (external) => Effect.promise(() => external[Symbol.asyncDispose]()))), 60_000,
   )
 
   it.live("pins Git child refs across HEAD movement, rejects corrupt objects and leaves overwrite guards intact", () =>
