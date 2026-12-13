@@ -1,0 +1,14 @@
+{
+  "schema": "genesis.d10-mailbox/v1",
+  "seq": 2,
+  "run": "49082257085",
+  "candidate": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "generation": "a82d3b438e0123abe446ac99e164028c3be1fd1ef0f13b3ed93f796d9f8d2db1",
+  "previousResponseSha256": "7a64b8cbbad2076b7e3e3c230684ee1ad5d28dff7c7616a0a3b5706865fd9a15",
+  "operation": "read",
+  "query": {
+    "scope": "orchestra.s1",
+    "key": "s1.subslice04.domains",
+    "maxBytes": 43669
+  }
+}
