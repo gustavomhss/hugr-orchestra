@@ -1,0 +1,389 @@
+{
+  "state": "PREPARED_FOR_ROOT_FREEZE_NOT_DISPATCHED",
+  "key": "s1.subslice05.extension-contracts.l2",
+  "source_pins": {
+    "H": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+    "C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "protocol": "ee2521a5b966bd505cc95bd1c733e09e12f33531"
+  },
+  "body": {
+    "file": "bodies/extension-contracts.md",
+    "byte_length": 11738,
+    "sha256": "ed3bce3b2bbb9240134abea0aa3ce2cc13f2ef70f6e08c0dce0466d1af1b4898"
+  },
+  "packet": {
+    "file": "review-packet.md",
+    "byte_length": 69419,
+    "sha256": "965d27943dd162fd1b5f6d66f8ac2e792637420bc8c7bcbb2ef85ab5efed5355"
+  },
+  "read_authorization_sha256": "3a837a517bc808c3f936e7b4ab6db81e3a43b04b48bdf27bc24d2a3fac3ba6fb",
+  "predecessor_release_sha256": "9ca8a35074a8c129a54b9e947ecebade81a7da4e7b8d1af0396a65eb87984b69",
+  "reviewer_pair": [
+    "/root/resume_j1",
+    "/root/resume_j2"
+  ],
+  "file_count": 51,
+  "files": [
+    {
+      "file": "README.md",
+      "byte_length": 633,
+      "sha256": "e7e1131f1f85bb7992b046d02fe657009a7c4bee18fe100f53947b545f4b0800",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "assemble_review.py",
+      "byte_length": 35480,
+      "sha256": "dd903c4718c7574b8a814e1318d06cc8e0373e0fc63487a476d11d7fdfccc314",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "bodies/extension-contracts.md",
+      "byte_length": 11738,
+      "sha256": "ed3bce3b2bbb9240134abea0aa3ce2cc13f2ef70f6e08c0dce0466d1af1b4898",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "coordination/predecessor-release.json",
+      "byte_length": 1143,
+      "sha256": "9ca8a35074a8c129a54b9e947ecebade81a7da4e7b8d1af0396a65eb87984b69",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "coordination/public-read-authorization.json",
+      "byte_length": 2734,
+      "sha256": "3a837a517bc808c3f936e7b4ab6db81e3a43b04b48bdf27bc24d2a3fac3ba6fb",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "criteria-21.md",
+      "byte_length": 4909,
+      "sha256": "02e8912ebc6cb6249217359e65a4c5f95363c67713f42ae03d3c485e978dada5",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "criteria.json",
+      "byte_length": 6628,
+      "sha256": "1b5da499e71aefd2cd389df1831a9cbda4635fc98b6454e77ebef475a73640d0",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "evidence/applicability.md",
+      "byte_length": 3383,
+      "sha256": "b6a1294e0db8b040604ab65483e18420566d0239b342eb7ec1966784085fa2c6",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "evidence/coverage-selected.json",
+      "byte_length": 1767,
+      "sha256": "6cb84224a8b3b6012ad6c70ff97fe40aac25cf0d96236b5f7d2734e2b003bcff",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "evidence/historical-fragment-selected.json",
+      "byte_length": 6520,
+      "sha256": "41d0b1c035a05a1e7daa2beaecc472f0f5d671447f9d8165c1c65d8af6e94ca8",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "evidence/hold-closure-projection.json",
+      "byte_length": 6267,
+      "sha256": "8fd17cd00243d4fe94975239bf32761b4838ae0597cbdf1b13058e2415e620be",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "evidence/holds-and-gaps.md",
+      "byte_length": 3721,
+      "sha256": "9465fb809c148c5154353f4a86dd27932bd70ce4b648c71730c39fc68ef71bd1",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "evidence/limits-and-coverage.md",
+      "byte_length": 1971,
+      "sha256": "c7c4f6793516bd525193d8cf34e31a7d72f54e733729288d387b58aed28742e1",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "evidence/literal-index.json",
+      "byte_length": 15145,
+      "sha256": "ef3d3522ce1e7fe1551f7ae28e6d01193df4a3db4181fb78b58d24b817686171",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "evidence/literal.md",
+      "byte_length": 26604,
+      "sha256": "eca2439dbab3b0ce6e4982aa91899fb1ce0951714f1bbfcd7861f5b28d07369b",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "evidence/public-contract-selected.json",
+      "byte_length": 2142,
+      "sha256": "b7e45ef3b786f40f1f58a0e0f21fbe2ccd54df0d3c22aabee605d91c42397019",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "evidence/selected-hold-values.json",
+      "byte_length": 10412,
+      "sha256": "429f08eb3eb7d67527d4e33dc8e1b9b0f92e337705cd6fdc2aeca53abeb68044",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "instructions/judging-original.md",
+      "byte_length": 5787,
+      "sha256": "c820270ed2d777777be8794980658f3fcfe6e59cfa05ccac197280c56035f0bb",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "instructions/principles.md",
+      "byte_length": 6010,
+      "sha256": "f724520d864fff48e11951fa97d54a362517a863ef518bb7b3cb3606b01f3230",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "instructions/transport.md",
+      "byte_length": 8478,
+      "sha256": "02dbf78b9eb76c894d07c9e498704d2260157b7b10d5e1d159a0fd1037e73e3c",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "originals/extension-contracts.md",
+      "byte_length": 9532,
+      "sha256": "59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "packet-sections.json",
+      "byte_length": 2097,
+      "sha256": "dcf964b8ed8f53c0357273ad2c136ed93c7bde4d5dbd4604e06de63ff3f78250",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "patches/authority-reconciliation.md",
+      "byte_length": 1407,
+      "sha256": "8feaf1b462d1b87a67670390199c2e2fc212a8717e4b8ca970946c9d80a52ce2",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "patches/historical.json",
+      "byte_length": 2540,
+      "sha256": "5c5212fa4cecc09e9006e8d31cfcc563291dd68b4be0fa86edf89560cd574048",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "patches/original-to-prepared.diff",
+      "byte_length": 5329,
+      "sha256": "a75220c2afa46e006d28dce414915cbd689291cabd3eda90fdf726652735b19e",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "patches/prepared-to-r1.diff",
+      "byte_length": 1619,
+      "sha256": "aa5efb5544bd3f76aceba00009a551814a58463596463e46fdf6671b8283ec2a",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "patches/r1.json",
+      "byte_length": 1571,
+      "sha256": "c304542f379bffb41693a422b89ceee81b5ed0458fe724cfc21dc0ae1bef5b77",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "predecessors/historical/s1.runtime.codemode.l1.md",
+      "byte_length": 3480,
+      "sha256": "be8899d897dec584e7e74c597483dff9417dd1511e00e757e86a05378248487f",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "predecessors/historical/s1.runtime.codemode_openapi.l1.md",
+      "byte_length": 2698,
+      "sha256": "0f906322c8952eb43396870be8fea15b2d47146df43a9d604cfd39c9cb293977",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "predecessors/historical/s1.runtime.plugin.l1.md",
+      "byte_length": 3392,
+      "sha256": "9c3110e3b15b35e85285cab7f9440b6711110aaac8a1ca936c7ca86263c1e382",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "predecessors/identities.json",
+      "byte_length": 2160,
+      "sha256": "99c294f13b61804cb444016613ee3377119c5c5335b654437ebe277b48fdaec6",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "predecessors/s1.runtime.codemode.l1.md",
+      "byte_length": 4465,
+      "sha256": "b1751d5a0c1c801b7bccfdbbb486d2f63f47a7cd47f2132811608139bf82f462",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "predecessors/s1.runtime.codemode_openapi.l1.md",
+      "byte_length": 3345,
+      "sha256": "d9b52e10ea8d0a078dac8c6c7b89be703c976865eef91fb1bbed4bc85c5ccdd8",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "predecessors/s1.runtime.plugin.l1.md",
+      "byte_length": 4240,
+      "sha256": "2fdfda4c210dc7de2da99a64a6709f3dfa1a9590e46c3288dbcd559efc134abd",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "prepared/extension-contracts.md",
+      "byte_length": 11389,
+      "sha256": "a3b7b20b10ed17ba91d6c5b2d2bbc1e2a0790b7cbf16aabdf037df6f687cd079",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "recipe.json",
+      "byte_length": 4638,
+      "sha256": "86686d4fd8805fc217360399bc12224653d055a7d7abdef6edcfecce8ebe2521",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "request.txt",
+      "byte_length": 2406,
+      "sha256": "c54038d817e21fbe23c348fdb9b6f9046daa6335ddae335b6342413785277245",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "response.md",
+      "byte_length": 1501,
+      "sha256": "011e0459c95bd1909995f41cf2d5ce496e74e65196a6ac333e7d8374d10b710d",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "review-packet.md",
+      "byte_length": 69419,
+      "sha256": "965d27943dd162fd1b5f6d66f8ac2e792637420bc8c7bcbb2ef85ab5efed5355",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "review-request.md",
+      "byte_length": 2652,
+      "sha256": "b2fe5a25e1da2b85fb3f704c5091c480a5af5562ff618269b9c4715919bbc08c",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "sources/github-retrievals.json",
+      "byte_length": 5091,
+      "sha256": "fe3847db09d70b65dda1a116dbecf7965e202e481eaad46939b738e34d6c7a39",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "sources/historical/coverage-preservation.json",
+      "byte_length": 56139,
+      "sha256": "56023eea5c1a43becad296f022dbd99c6d978062267d8a74d4a607f4d589e8f5",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "sources/historical/fragment-metadata.json",
+      "byte_length": 32768,
+      "sha256": "cc02b21cc8c3615506f1d5f0e874b7c60736ba01f031ea269c42d81f016c26e6",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "sources/historical/public-contract-read.json",
+      "byte_length": 8781,
+      "sha256": "71c1b8bd15c28f6fda9cb51a823d380cfe1963a6ceccc1cb9b8e06ccd66c9c91",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "sources/historical/reads-and-limits.json",
+      "byte_length": 13315,
+      "sha256": "b279c8384c79713e75ee0701970f934c6ae1b1b5bdd3896fafa9a4b03f2921fb",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "sources/historical/recipe.json",
+      "byte_length": 7965,
+      "sha256": "9ee41ce54de6ff090374f208cd1245bfd4557b2e814f30c96f95fa94cc697090",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "sources/historical/request.txt",
+      "byte_length": 2524,
+      "sha256": "47a1000624192d94c5509546c7b613a36cfd48ca2fade6154a1a2e167665bdec",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "sources/historical/response.md",
+      "byte_length": 2899,
+      "sha256": "66e44e265d4692080bdb9ca57fe347d293773664898b6de94e0fc083cd1d162d",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "sources/ledger104-selected.json",
+      "byte_length": 24587,
+      "sha256": "d9aa1754511d921a0a65eb0145c80b47f9d45cdb214c47210f918bbec4d7757e",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "sources/prepared-selection.json",
+      "byte_length": 2593,
+      "sha256": "d538f8c89898964b8906717aa7f38f51b091672427a1959ba4b57acef2926c94",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    },
+    {
+      "file": "verification.json",
+      "byte_length": 1763,
+      "sha256": "cc738da3702a8cfbb546f787344a84f595a630ff265ff1d06a7cf699cb71546c",
+      "public": true,
+      "operation": "read/hash/parse as data only"
+    }
+  ],
+  "self_excluded": true,
+  "allowlist_policy": "Exactly the listed local public files plus this manifest, only after ROOT freeze and activation. External references are provenance, not access grants. No peer-opinion/oracle payload is included.",
+  "no_dispatch": true,
+  "complete_CC2": "HOLD"
+}

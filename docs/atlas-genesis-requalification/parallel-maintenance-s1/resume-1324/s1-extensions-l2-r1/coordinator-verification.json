@@ -1,0 +1,18 @@
+{
+  "state": "ROOT_FROZEN_PUBLIC_MANIFEST",
+  "manifest_sha256": "d053f11b49a79f9783e54f710b6d0af20336650be519120e1815490743558c84",
+  "manifest_files": 51,
+  "total_files_including_manifest": 52,
+  "total_bytes": 473433,
+  "all_hashes_verified": true,
+  "patch_forward_reverse_exact": true,
+  "scope": "Documentary integrity only, awaiting two independent reviews",
+  "read_authorization_sha256": "3a837a517bc808c3f936e7b4ab6db81e3a43b04b48bdf27bc24d2a3fac3ba6fb",
+  "reviewer_pair": [
+    "/root/resume_j1",
+    "/root/resume_j2"
+  ],
+  "allowlist": "manifest.json plus exact manifest files only; no external path or reference grants",
+  "no_tools_except_read_hash_parse_public_data": true,
+  "no_current_peer_opinion_or_reserved_payload": true
+}
