@@ -1,0 +1,41 @@
+{
+  "schema": "genesis.native16-coordinator-data-verification/v1",
+  "recorded_utc": "2026-12-13T14:32:03.179149+00:00",
+  "scope": "Public bytes, archive, JSON transformation and dependency checks only; no native/product execution",
+  "input_archive": {
+    "bytes": 682010,
+    "sha256": "038b7c86c0203c296b5423025aa99836c363f3d9ed3127f62212e27205b7dc33",
+    "files": 83
+  },
+  "package": {
+    "bytes": 1633497,
+    "sha256": "d0d9ddc7b47857b624d9783dc0ce33145eb277bfa4ea931a96557a41d952f760",
+    "entries": 16
+  },
+  "original_package_sha256": "a675681135ea2a4e399fa1486a4da013927215af84509f77a9fcc36b31605ef9",
+  "ten_native_artifacts_deep_equal": true,
+  "contract_and_protocol_unchanged": true,
+  "six_body_identities_exact": true,
+  "new_build_and_navigation_matches_frozen_plan": true,
+  "topological_order_and_roots_checked": true,
+  "old_membership_prefix_count": 22,
+  "payload_paths_matching_old_memberships": [],
+  "seed_overlap_files": [],
+  "seed_overlap_bytes_unchanged": true,
+  "consumer_ids": [
+    "S1-04-D11",
+    "S1-04-D12",
+    "S1-04-D13"
+  ],
+  "mode": "routine",
+  "case_limits": {
+    "index_calls": 2,
+    "read_calls": 3,
+    "body_bytes": 30000
+  },
+  "oracle_body_files_in_payload": false,
+  "native_operations": 0,
+  "runtime_or_admission_acceptance": false,
+  "reviewer_peer_originals_present_for_runtime_provenance": "Completed earlier documentary responses are in the preparation input archive. This archive is not automatically a blind reviewer file allowlist; native binding review must exclude peer opinions.",
+  "original_public_case_projection_exact": true
+}

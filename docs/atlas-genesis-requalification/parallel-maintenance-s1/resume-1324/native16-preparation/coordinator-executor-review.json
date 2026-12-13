@@ -1,0 +1,29 @@
+{
+  "schema": "genesis.native16-coordinator-executor-review/v1",
+  "recorded_utc": "2026-12-13T14:52:28.890040+00:00",
+  "reviewer": "/root",
+  "source_commit_at_review": "380cd6149e1b8c609000e27c91fbe7fbacb37850",
+  "executor": {
+    "bytes": 34217,
+    "sha256": "44ef5ec1108951223510f58439544205afba1c418194b7927f075ecc33597895",
+    "lines": 367
+  },
+  "configuration_sha256": "5dce342b2c94e34d48e9c18ba4cac0aa60d729806b0768e92f8b2c2da4e1629e",
+  "workflow_sha256": "ec185e771b75e9f0db4352e271ac3a01fca1d347e9f2226d19a1c71698dc75de",
+  "delivery_files_verified": 10,
+  "scope": [
+    "Complete static read of executor/config/workflow",
+    "AST syntax and generic helper API compatibility, without importing or executing either",
+    "Contained exact public overlay, original source-only CAS seed, qualified runtime identity and disjoint new roots",
+    "Exactly two native preparation commands, real outputs compared to old ten entries and preserved 51 obligations",
+    "Only original D11/D12/D13 and routine limits; no maintenance, admission, read, index or generation",
+    "Explicit public export allowlist; reserved bytes and failure traces remain private",
+    "Process wait/timeout/cleanup and final state preservation including actual failures"
+  ],
+  "mandatory_findings": [],
+  "approval": "READY_FOR_REAL_LINUX_CI_PREPARATION",
+  "native_or_product_execution_at_review": false,
+  "integrated_guard": "PENDING_ACTUAL_CI_BEFORE_CLOSEOUT",
+  "source_data_verification": "coordinator-data-verification.json",
+  "qualified_artifact_availability": "prerequisites-current.json"
+}

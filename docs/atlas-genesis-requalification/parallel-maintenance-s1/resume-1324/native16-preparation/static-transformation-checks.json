@@ -1,0 +1,992 @@
+{
+  "schema": "genesis.native16-static-transformation/v1",
+  "status": "PUBLIC_DATA_CHECKS_ONLY_NOT_NATIVE_PREPARED",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "public_head_audited": "6516843f0e53c18f2eef169c2317c95e597aedb4",
+  "base_package_sha256": "a675681135ea2a4e399fa1486a4da013927215af84509f77a9fcc36b31605ef9",
+  "new_package": {
+    "path": "genesis-stage2/native-package-s1-upper16.json",
+    "bytes": 1633497,
+    "sha256": "d0d9ddc7b47857b624d9783dc0ce33145eb277bfa4ea931a96557a41d952f760"
+  },
+  "ten_artifacts_deep_equal": true,
+  "ten_body_paths_unchanged": true,
+  "original_contract_and_protocol_deep_equal": true,
+  "original_required_prefix_preserved": true,
+  "added_artifacts": [
+    {
+      "key": "s1.core.session-admission",
+      "body_unchanged_from_documentary_release": true,
+      "body": {
+        "path": "bodies/upper16/s1.core.session-admission.md",
+        "encoding": "utf-8",
+        "byte_length": 6010,
+        "sha256": "6105aa67108e80f7091ee71839ef6cb2f5dff024097f6deb8a2c0f04cb69cc6d"
+      },
+      "historical_and_current_provenance_separate": true,
+      "source_refs": [
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/session.ts",
+          "git_blob_sha": "db49906e278d66d48c4384994898f8bb36b1769f",
+          "sha256": "70e33d35faa4ccff8946affc78df2e14b06896bf02331a31e3c5fee9b38302a3"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/session/input.ts",
+          "git_blob_sha": "b388aed6e9e88d07e820616f8ed50818534c83db",
+          "sha256": "54020894518820e973f935215691bf2619f078c86e640cbef9afbc905b02c942"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/session/sql.ts",
+          "git_blob_sha": "21869bee5cb20bade164c2ead9cec921f7beab28",
+          "sha256": "96602c0835863cdf6fedb0003bd8e3deeb53968f4467874fb372be2333aa4662"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/session/projector.ts",
+          "git_blob_sha": "83c0e5428cffd016de33fac8e7d684aace5b7a46",
+          "sha256": "6b11d5e5f0cac3f8db5b102da334e01029b23461774d9e58593baf893304147a"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "docs/specs/v2/session.md",
+          "git_blob_sha": "056858fcf1275fc7f65b0d98849588f5e457a4d4",
+          "sha256": "6397adc10452505993f7a2ed982837975b81a7d1514cc187198eb0228aeffce4"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/session/message-updater.ts",
+          "git_blob_sha": "e398d5e98fc5247ddd04dbf0474fe7ac6efe7540",
+          "sha256": "3dbef4dbe3c19dd9d0b0c1ff0b9648fb1a24f2dc9d7fddc901c52eb8a1c5984e"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/event.ts",
+          "git_blob_sha": "f2a4537b8066f36fd2ed6fa6c5e7994af4e2b34f",
+          "sha256": "5d8931139e889c7410052fa163896abd6300d4cd1970f1832d4a103dcb250ecd"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/database/database.ts",
+          "git_blob_sha": "8206433cc2402add027407ebaaf3995e181948cd",
+          "sha256": "04029c24085e14affccd67e5a92485bdf12a35a8e30bd4a4e1c81f2defded5e1"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/effect-drizzle-sqlite/src/effect-sqlite/session.ts",
+          "git_blob_sha": "e7b9d6b32cd835bdf54d70ba39e92a5839f26968",
+          "sha256": "4fa29583a6cbd148a5a8699dfd96d87944b2b04a559335c461a6e3635d7d9cf1"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/effect-drizzle-sqlite/src/effect-sqlite/driver.ts",
+          "git_blob_sha": "f2ffc207d355b4227c39dbc831d7701786330256",
+          "sha256": "3f58650cd257c28b80ce752684f0bd0b53c07a8b6990fd293f39c953d1dbded3"
+        }
+      ],
+      "input_count_declared": 22,
+      "declared_memberships": [],
+      "gaps_count": 11,
+      "all_original_gaps_preserved": true,
+      "all_current_hold_values_preserved": true,
+      "source_recipe_reconciliation": "genesis-native16/evidence/s1/core-next/producer-request.md",
+      "producer_request": "genesis-native16/evidence/s1/core-next/producer-request.md",
+      "producer_response": "genesis-native16/evidence/s1/core-next/producer-response.md",
+      "producer_response_is_output_not_chat": false,
+      "semantic_evidence_count": 2,
+      "build_dependencies": [],
+      "navigation": []
+    },
+    {
+      "key": "s1.core.session-execution",
+      "body_unchanged_from_documentary_release": true,
+      "body": {
+        "path": "bodies/upper16/s1.core.session-execution.md",
+        "encoding": "utf-8",
+        "byte_length": 5963,
+        "sha256": "7aa097d4de37d20d1361b9566ebddd0b3e1b124b5c539653c944e7b7dbf478c2"
+      },
+      "historical_and_current_provenance_separate": true,
+      "source_refs": [
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/session/execution.ts",
+          "git_blob_sha": "3ed950f9413ae75e7d4cacb0323a983097d37575",
+          "sha256": "44c6ccbe8d33171a1690cf33517aad39897d9cae19ff18f3ab6120dfb64e4408"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/session/execution/local.ts",
+          "git_blob_sha": "6a4b4a2ac9e5a319ed7606347356af136c26fc7a",
+          "sha256": "941fc48c29d0934c4f4350d45fe5e7c3657603bff559c3d61a8010b3747dd659"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/session/run-coordinator.ts",
+          "git_blob_sha": "3cfc203b1aec833c94d115482aef48269da0782a",
+          "sha256": "6b5bd85d12adf910d84df0fea9acd13ff2e513199c78bc47735d6dbbace633f1"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/session/runner/llm.ts",
+          "git_blob_sha": "d5977776acda5e85f370bdcbe98e036e3abde280",
+          "sha256": "b923606bf37ae500871103bd96cbb16accf546c1a2b2187a1b774c2d7eb25ba5"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "docs/specs/v2/session.md",
+          "git_blob_sha": "056858fcf1275fc7f65b0d98849588f5e457a4d4",
+          "sha256": "6397adc10452505993f7a2ed982837975b81a7d1514cc187198eb0228aeffce4"
+        }
+      ],
+      "input_count_declared": 17,
+      "declared_memberships": [],
+      "gaps_count": 11,
+      "all_original_gaps_preserved": true,
+      "all_current_hold_values_preserved": true,
+      "source_recipe_reconciliation": "genesis-native16/evidence/s1/core-next/producer-request.md",
+      "producer_request": "genesis-native16/evidence/s1/core-next/producer-request.md",
+      "producer_response": "genesis-native16/evidence/s1/core-next/producer-response.md",
+      "producer_response_is_output_not_chat": false,
+      "semantic_evidence_count": 2,
+      "build_dependencies": [],
+      "navigation": []
+    },
+    {
+      "key": "s1.core.persistence",
+      "body_unchanged_from_documentary_release": true,
+      "body": {
+        "path": "bodies/upper16/s1.core.persistence.md",
+        "encoding": "utf-8",
+        "byte_length": 7530,
+        "sha256": "d16d4ac4136a9b64a1d42a340954cdf772c97c39a533800ee73527a7b9ae9e8d"
+      },
+      "historical_and_current_provenance_separate": true,
+      "source_refs": [
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/database/database.ts",
+          "git_blob_sha": "8206433cc2402add027407ebaaf3995e181948cd",
+          "sha256": "04029c24085e14affccd67e5a92485bdf12a35a8e30bd4a4e1c81f2defded5e1"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/database/migration.ts",
+          "git_blob_sha": "efbf8fef54b5b3c84b8f8686379870d57a72bf52",
+          "sha256": "397fc00d0f9e7af0151c11b05bda173db547f88be32fbb49d8ac5596f4045bd2"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/event.ts",
+          "git_blob_sha": "f2a4537b8066f36fd2ed6fa6c5e7994af4e2b34f",
+          "sha256": "5d8931139e889c7410052fa163896abd6300d4cd1970f1832d4a103dcb250ecd"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/session/store.ts",
+          "git_blob_sha": "69793447f694d7ba2fdd3993e238670571985002",
+          "sha256": "3aae03c5aeb1dbf2cc5dd41e110ce11071d5613b981254030fb7365f7cc7d8ff"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/event/seal.ts",
+          "git_blob_sha": "92fb956062247720c457eb443e0f271a04261a44",
+          "sha256": "64fa8568bb118d3b838961e46a5b679381f4966db203629c517075e781e9a9f2"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/database/README.md",
+          "git_blob_sha": "4f6a37762becacf000bc3730c9c91a4990adf9b5",
+          "sha256": "250335e41950c5c1e68c91b3c25a3a4335d386350a4998a7406694c87a7a1a25"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/schema/src/durable-event-manifest.ts",
+          "git_blob_sha": "5cae2642fa7997a9f845464c4073533bfe79390b",
+          "sha256": "2e7387c7039c94f398e504fd2e53449d40e7ef614e73eb2c774b8619848410a6"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/schema/src/event.ts",
+          "git_blob_sha": "21d0aceeaeb06247f4b2f2ceaeee53f81e1b9cf6",
+          "sha256": "0542c9dedbd6f769cd95bb8624ff9449067b56b66c52d818bb7f11b78bcb75de"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/core/src/session/history.ts",
+          "git_blob_sha": "77eb78c156abe47110c93bbc5ac8720b672872fb",
+          "sha256": "9c8a076723074d98eeb11e1e9b86f9ffbe7e6e067070d6bc9055c7b791c74f8a"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/effect-drizzle-sqlite/src/effect-sqlite/session.ts",
+          "git_blob_sha": "e7b9d6b32cd835bdf54d70ba39e92a5839f26968",
+          "sha256": "4fa29583a6cbd148a5a8699dfd96d87944b2b04a559335c461a6e3635d7d9cf1"
+        },
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "packages/effect-drizzle-sqlite/src/effect-sqlite/driver.ts",
+          "git_blob_sha": "f2ffc207d355b4227c39dbc831d7701786330256",
+          "sha256": "3f58650cd257c28b80ce752684f0bd0b53c07a8b6990fd293f39c953d1dbded3"
+        }
+      ],
+      "input_count_declared": 23,
+      "declared_memberships": [],
+      "gaps_count": 10,
+      "all_original_gaps_preserved": true,
+      "all_current_hold_values_preserved": true,
+      "source_recipe_reconciliation": "genesis-native16/evidence/s1/core-next/producer-request.md",
+      "producer_request": "genesis-native16/evidence/s1/core-next/producer-request.md",
+      "producer_response": "genesis-native16/evidence/s1/core-next/producer-response.md",
+      "producer_response_is_output_not_chat": false,
+      "semantic_evidence_count": 2,
+      "build_dependencies": [],
+      "navigation": []
+    },
+    {
+      "key": "s1.subslice04.local-contracts",
+      "body_unchanged_from_documentary_release": true,
+      "body": {
+        "path": "bodies/upper16/s1.subslice04.local-contracts.md",
+        "encoding": "utf-8",
+        "byte_length": 10476,
+        "sha256": "2a22bc098b7c35d32e65ac4201af06877be273c2a092e71635e1526fe489a618"
+      },
+      "historical_and_current_provenance_separate": true,
+      "source_refs": [
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "AGENTS.md",
+          "git_blob_sha": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9"
+        }
+      ],
+      "input_count_declared": 14,
+      "declared_memberships": [],
+      "gaps_count": 114,
+      "all_original_gaps_preserved": true,
+      "all_current_hold_values_preserved": true,
+      "source_recipe_reconciliation": "genesis-native16/evidence/s1/l2-local-contracts/recipe.json",
+      "producer_request": "genesis-native16/evidence/s1/l2-local-contracts/producer-request.md",
+      "producer_response": "genesis-native16/evidence/s1/l2-local-contracts/producer-response.md",
+      "producer_response_is_output_not_chat": false,
+      "semantic_evidence_count": 2,
+      "build_dependencies": [
+        {
+          "key": "s1.api.codegen",
+          "same_package": true
+        },
+        {
+          "key": "s1.api.boundaries",
+          "same_package": true
+        },
+        {
+          "key": "s1.api.client-projection",
+          "same_package": true
+        },
+        {
+          "key": "s1.api.server-edge",
+          "same_package": true
+        },
+        {
+          "key": "s1.api.stream-contract",
+          "same_package": true
+        },
+        {
+          "key": "s1.api.schema-contracts",
+          "same_package": true
+        },
+        {
+          "key": "s1.api.session-contract",
+          "same_package": true
+        },
+        {
+          "key": "s1.api.sdk-composition",
+          "same_package": true
+        },
+        {
+          "key": "s1.api.surface-disposition",
+          "same_package": true
+        },
+        {
+          "key": "s1.subslice04.domains",
+          "same_package": true
+        }
+      ],
+      "navigation": [
+        "s1.api.codegen",
+        "s1.api.boundaries",
+        "s1.api.client-projection",
+        "s1.api.server-edge",
+        "s1.api.stream-contract",
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.sdk-composition",
+        "s1.api.surface-disposition",
+        "s1.subslice04.domains"
+      ]
+    },
+    {
+      "key": "s1.subslice04.integrated-impact",
+      "body_unchanged_from_documentary_release": true,
+      "body": {
+        "path": "bodies/upper16/s1.subslice04.integrated-impact.md",
+        "encoding": "utf-8",
+        "byte_length": 20908,
+        "sha256": "a2b26dedb72045d63640535da24ad71438b44fd475079e902c6ddb1a7ca7756d"
+      },
+      "historical_and_current_provenance_separate": true,
+      "source_refs": [
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "AGENTS.md",
+          "git_blob_sha": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9"
+        }
+      ],
+      "input_count_declared": 17,
+      "declared_memberships": [],
+      "gaps_count": 142,
+      "all_original_gaps_preserved": true,
+      "all_current_hold_values_preserved": true,
+      "source_recipe_reconciliation": "genesis-native16/evidence/s1-next/l3/recipe.json",
+      "producer_request": "genesis-native16/evidence/s1-next/producer-request-finite.md",
+      "producer_response": "genesis-native16/evidence/s1-next/producer-response.md",
+      "producer_response_is_output_not_chat": false,
+      "semantic_evidence_count": 4,
+      "build_dependencies": [
+        {
+          "key": "s1.subslice04.local-contracts",
+          "same_package": true
+        },
+        {
+          "key": "s1.api.boundaries",
+          "same_package": true
+        },
+        {
+          "key": "s1.api.schema-contracts",
+          "same_package": true
+        },
+        {
+          "key": "s1.api.session-contract",
+          "same_package": true
+        },
+        {
+          "key": "s1.api.client-projection",
+          "same_package": true
+        },
+        {
+          "key": "s1.api.codegen",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.session-admission",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.session-execution",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.persistence",
+          "same_package": true
+        }
+      ],
+      "navigation": [
+        "s1.subslice04.local-contracts",
+        "s1.api.boundaries",
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.client-projection",
+        "s1.api.codegen",
+        "s1.api.stream-contract",
+        "s1.api.sdk-composition",
+        "s1.subslice04.domains",
+        "s1.core.session-admission",
+        "s1.core.session-execution",
+        "s1.core.persistence"
+      ]
+    },
+    {
+      "key": "s1.subslice04.maintenance",
+      "body_unchanged_from_documentary_release": true,
+      "body": {
+        "path": "bodies/upper16/s1.subslice04.maintenance.md",
+        "encoding": "utf-8",
+        "byte_length": 15964,
+        "sha256": "05ea1ceb9843d7892c76255cb268728d5e042a18f5209b75a3796a9e01226537"
+      },
+      "historical_and_current_provenance_separate": true,
+      "source_refs": [
+        {
+          "commit": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+          "path": "AGENTS.md",
+          "git_blob_sha": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+          "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9"
+        }
+      ],
+      "input_count_declared": 19,
+      "declared_memberships": [],
+      "gaps_count": 147,
+      "all_original_gaps_preserved": true,
+      "all_current_hold_values_preserved": true,
+      "source_recipe_reconciliation": "genesis-native16/evidence/s1-next/l4/r1/recipe.json",
+      "producer_request": "genesis-native16/evidence/s1-next/l4/r1/producer-request-original.md",
+      "producer_response": "genesis-stage2/bodies/upper16/s1.subslice04.maintenance.md",
+      "producer_response_is_output_not_chat": true,
+      "semantic_evidence_count": 4,
+      "build_dependencies": [
+        {
+          "key": "s1.subslice04.integrated-impact",
+          "same_package": true
+        },
+        {
+          "key": "s1.subslice04.local-contracts",
+          "same_package": true
+        },
+        {
+          "key": "s1.api.boundaries",
+          "same_package": true
+        },
+        {
+          "key": "s1.api.codegen",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.session-admission",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.session-execution",
+          "same_package": true
+        },
+        {
+          "key": "s1.core.persistence",
+          "same_package": true
+        }
+      ],
+      "navigation": [
+        "s1.subslice04.local-contracts",
+        "s1.subslice04.integrated-impact",
+        "s1.api.boundaries",
+        "s1.api.codegen",
+        "s1.api.schema-contracts",
+        "s1.api.session-contract",
+        "s1.api.server-edge",
+        "s1.api.client-projection",
+        "s1.api.stream-contract",
+        "s1.subslice04.domains",
+        "s1.core.session-admission",
+        "s1.core.session-execution",
+        "s1.core.persistence"
+      ]
+    }
+  ],
+  "new_source_files": 17,
+  "new_source_bytes": 236255,
+  "existing_memberships_expanded": 0,
+  "all_declared_references_materialized_or_present_in_original_seed": true,
+  "reference_checks": [
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/assembly-recipe.json",
+      "sha256": "835a9348d9101a4a75fcf8293a31281f2083ea09d037ec9b7a212dcf0f5043ae",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/assembly-request.md",
+      "sha256": "85e14f14b433e39bdef1d26971419ae859afe509b84b8b692c7ec5858a58ffd7",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/assembly-response.json",
+      "sha256": "7e98291c613d3853aa3e4dc611dd68e74e5de33b810114f037f432e3c6197a1f",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-118-r2/j1-review.md",
+      "sha256": "cdbc9db80893a1f97a6a3a74ca0c7119d252547567092e72e6326168d1318d6d",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-118-r2/j2-review.md",
+      "sha256": "84a8f5f58d6bf776ba8128d58be1f13e59ed5f7781c38ed6fe68a4d267282ccf",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/runtime-recovery.json",
+      "sha256": "450e74ffc52b1efa89512420731b949726862085cb3ba11836950c004c205b42",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/assembly-recipe.json",
+      "sha256": "835a9348d9101a4a75fcf8293a31281f2083ea09d037ec9b7a212dcf0f5043ae",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/assembly-request.md",
+      "sha256": "85e14f14b433e39bdef1d26971419ae859afe509b84b8b692c7ec5858a58ffd7",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/assembly-response.json",
+      "sha256": "7e98291c613d3853aa3e4dc611dd68e74e5de33b810114f037f432e3c6197a1f",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-118-r2/j1-review.md",
+      "sha256": "cdbc9db80893a1f97a6a3a74ca0c7119d252547567092e72e6326168d1318d6d",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-118-r2/j2-review.md",
+      "sha256": "84a8f5f58d6bf776ba8128d58be1f13e59ed5f7781c38ed6fe68a4d267282ccf",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/runtime-recovery.json",
+      "sha256": "450e74ffc52b1efa89512420731b949726862085cb3ba11836950c004c205b42",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-api/production-02/recipe.json",
+      "sha256": "9ebc712a682f262b1a3c15607826670f39df110c61778798f3f0533a409575cf",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-api/production-02/authoring-request-and-steering.json",
+      "sha256": "b0e223415690d23ca8e00280d3071906956e7bc77efafeedf4e3e65fe1c6fecb",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-api/production-02/author-response-original.md",
+      "sha256": "23e8d237659d19036e871cfb5852270e986b3f3643ac23663e602a13a979ae76",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-api/correction-02/semantic/J1-response-original.md",
+      "sha256": "d0d67d953f8784c1ba32133326a127d989f020694d38ba07723f7bf71899fbf9",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-api/correction-02/semantic/J2-response-original.md",
+      "sha256": "894e0d2d8d71e4b19ec7b5ff1835c7356d84394ce7c18c405ba5dfe1ea997506",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/runtime-recovery.json",
+      "sha256": "450e74ffc52b1efa89512420731b949726862085cb3ba11836950c004c205b42",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-api/production-02/recipe.json",
+      "sha256": "9ebc712a682f262b1a3c15607826670f39df110c61778798f3f0533a409575cf",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-api/production-02/authoring-request-and-steering.json",
+      "sha256": "b0e223415690d23ca8e00280d3071906956e7bc77efafeedf4e3e65fe1c6fecb",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-api/production-02/author-response-original.md",
+      "sha256": "23e8d237659d19036e871cfb5852270e986b3f3643ac23663e602a13a979ae76",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-api/correction-02/semantic/J1-response-original.md",
+      "sha256": "d0d67d953f8784c1ba32133326a127d989f020694d38ba07723f7bf71899fbf9",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-api/correction-02/semantic/J2-response-original.md",
+      "sha256": "894e0d2d8d71e4b19ec7b5ff1835c7356d84394ce7c18c405ba5dfe1ea997506",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/runtime-recovery.json",
+      "sha256": "450e74ffc52b1efa89512420731b949726862085cb3ba11836950c004c205b42",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/assembly-recipe.json",
+      "sha256": "835a9348d9101a4a75fcf8293a31281f2083ea09d037ec9b7a212dcf0f5043ae",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/assembly-request.md",
+      "sha256": "85e14f14b433e39bdef1d26971419ae859afe509b84b8b692c7ec5858a58ffd7",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/assembly-response.json",
+      "sha256": "7e98291c613d3853aa3e4dc611dd68e74e5de33b810114f037f432e3c6197a1f",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-119-r1/j1-review.md",
+      "sha256": "43091f8187c98c107e3a0297a8bea7ed0b57933512cfa6d40c39d279f56530f3",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-119-r1/j2-review.md",
+      "sha256": "507426b6b6af53001a898c1456de512927c3c8a4642fa7d28a4ad5c26245c0e3",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/runtime-recovery.json",
+      "sha256": "450e74ffc52b1efa89512420731b949726862085cb3ba11836950c004c205b42",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/assembly-recipe.json",
+      "sha256": "835a9348d9101a4a75fcf8293a31281f2083ea09d037ec9b7a212dcf0f5043ae",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/assembly-request.md",
+      "sha256": "85e14f14b433e39bdef1d26971419ae859afe509b84b8b692c7ec5858a58ffd7",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/assembly-response.json",
+      "sha256": "7e98291c613d3853aa3e4dc611dd68e74e5de33b810114f037f432e3c6197a1f",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-119-r1/j1-review.md",
+      "sha256": "43091f8187c98c107e3a0297a8bea7ed0b57933512cfa6d40c39d279f56530f3",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-119-r1/j2-review.md",
+      "sha256": "507426b6b6af53001a898c1456de512927c3c8a4642fa7d28a4ad5c26245c0e3",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/runtime-recovery.json",
+      "sha256": "450e74ffc52b1efa89512420731b949726862085cb3ba11836950c004c205b42",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-api/production-02/recipe.json",
+      "sha256": "9ebc712a682f262b1a3c15607826670f39df110c61778798f3f0533a409575cf",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-api/production-02/authoring-request-and-steering.json",
+      "sha256": "b0e223415690d23ca8e00280d3071906956e7bc77efafeedf4e3e65fe1c6fecb",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-api/production-02/author-response-original.md",
+      "sha256": "23e8d237659d19036e871cfb5852270e986b3f3643ac23663e602a13a979ae76",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-api/correction-02/semantic/J1-response-original.md",
+      "sha256": "d0d67d953f8784c1ba32133326a127d989f020694d38ba07723f7bf71899fbf9",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-api/correction-02/semantic/J2-response-original.md",
+      "sha256": "894e0d2d8d71e4b19ec7b5ff1835c7356d84394ce7c18c405ba5dfe1ea997506",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/runtime-recovery.json",
+      "sha256": "450e74ffc52b1efa89512420731b949726862085cb3ba11836950c004c205b42",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/assembly-recipe.json",
+      "sha256": "835a9348d9101a4a75fcf8293a31281f2083ea09d037ec9b7a212dcf0f5043ae",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/assembly-request.md",
+      "sha256": "85e14f14b433e39bdef1d26971419ae859afe509b84b8b692c7ec5858a58ffd7",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/assembly-response.json",
+      "sha256": "7e98291c613d3853aa3e4dc611dd68e74e5de33b810114f037f432e3c6197a1f",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-119-r1/j1-review.md",
+      "sha256": "43091f8187c98c107e3a0297a8bea7ed0b57933512cfa6d40c39d279f56530f3",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-119-r1/j2-review.md",
+      "sha256": "507426b6b6af53001a898c1456de512927c3c8a4642fa7d28a4ad5c26245c0e3",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/runtime-recovery.json",
+      "sha256": "450e74ffc52b1efa89512420731b949726862085cb3ba11836950c004c205b42",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-121-r3/native/build-native-successor.py",
+      "sha256": "baf201aa9f2aa69eba623cbba9a835a8b5c86915121bfad5a5e2031e3e3bc7db",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/assembly-request.md",
+      "sha256": "85e14f14b433e39bdef1d26971419ae859afe509b84b8b692c7ec5858a58ffd7",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/assembly-response.json",
+      "sha256": "7e98291c613d3853aa3e4dc611dd68e74e5de33b810114f037f432e3c6197a1f",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-121-r2/results/j1/review.md",
+      "sha256": "cc7d9b6edc2665dbbb8f8472c7561cf4798ddaa745b3ad13a4f0c9c406df4350",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-121-r2/results/j2/review.md",
+      "sha256": "09b6eb539c3699810a111d21f73dc919699cc7614607092371bcc2494d6adca3",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-121-r3/j1/opinion-original.md",
+      "sha256": "90508373a92347ddbd07f6d9f0745e4de062adebd32bad53af9eca1cbc687bd7",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-121-r3/j2/opinion-original.md",
+      "sha256": "d407c27e535dbca0f9f21a9154201d59b9de757c4e5ac8ece66c33fb0e3a7075",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/review-121-r3/j2/supplement-addendum-original.md",
+      "sha256": "b149f81ed0d58cb88ed2887a6c08ad99c42bd76d56418faced9919df3089c09d",
+      "present_in_overlay": false
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/native-api-preparation/runtime-recovery.json",
+      "sha256": "450e74ffc52b1efa89512420731b949726862085cb3ba11836950c004c205b42",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-stage2/domains/assembly-recipe.json",
+      "sha256": "2c295e50e97435efb373f98eae079565395cab879f2ca4bab0851dd6756f52db",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-stage2/domains/request-original.md",
+      "sha256": "c30f8a2b477259e47c21e997a09191846fef937a70ad9e7892409b3ce05590bd",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-stage2/domains/producer-response.md",
+      "sha256": "c517e76a1f8e7e97e62eb9575ce282685e5d4382cb63722cc7f4ad2de44aabdf",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-stage2/domains/r2/J1-response.md",
+      "sha256": "8dd3f8b921a57330ed6f43f329a598d654bd6916655beb7aa97dd06839d1d045",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-stage2/domains/r2/J2-response.md",
+      "sha256": "54002c5adde60597ae4fd393cc91dce37f99370118d4be2dc88d328b36263eeb",
+      "present_in_overlay": false
+    },
+    {
+      "path": "genesis-native16/evidence/s1/core-next/producer-request.md",
+      "sha256": "cbb27ebe862322e559a6dae61b0439b2b4bb3a647c580b5c59ee9af6b697474f",
+      "present_in_overlay": true
+    },
+    {
+      "path": "genesis-native16/evidence/s1/core-next/producer-request.md",
+      "sha256": "cbb27ebe862322e559a6dae61b0439b2b4bb3a647c580b5c59ee9af6b697474f",
+      "present_in_overlay": true
+    },
+    {
+      "path": "genesis-native16/evidence/s1/core-next/producer-response.md",
+      "sha256": "a9aa98eb357b83d7ef6e8db5adc87cd89e38711b5ac51a57300dff07de201544",
+      "present_in_overlay": true
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/core-j1-original.md",
+      "sha256": "86396296813c48cc687dffd9b44b0f0fb49e4fd3d6075f1a23e4a7dcb36afafb",
+      "present_in_overlay": true
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/core-j2-original.md",
+      "sha256": "e9a5488f0d62ae8c1f756d57b0d984c0dd224a6c70fc25eea4f9ec5c7b38edc3",
+      "present_in_overlay": true
+    },
+    {
+      "path": "genesis-native16/evidence/s1/core-next/producer-request.md",
+      "sha256": "cbb27ebe862322e559a6dae61b0439b2b4bb3a647c580b5c59ee9af6b697474f",
+      "present_in_overlay": true
+    },
+    {
+      "path": "genesis-native16/evidence/s1/core-next/producer-request.md",
+      "sha256": "cbb27ebe862322e559a6dae61b0439b2b4bb3a647c580b5c59ee9af6b697474f",
+      "present_in_overlay": true
+    },
+    {
+      "path": "genesis-native16/evidence/s1/core-next/producer-response.md",
+      "sha256": "a9aa98eb357b83d7ef6e8db5adc87cd89e38711b5ac51a57300dff07de201544",
+      "present_in_overlay": true
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/core-j1-original.md",
+      "sha256": "86396296813c48cc687dffd9b44b0f0fb49e4fd3d6075f1a23e4a7dcb36afafb",
+      "present_in_overlay": true
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/core-j2-original.md",
+      "sha256": "e9a5488f0d62ae8c1f756d57b0d984c0dd224a6c70fc25eea4f9ec5c7b38edc3",
+      "present_in_overlay": true
+    },
+    {
+      "path": "genesis-native16/evidence/s1/core-next/producer-request.md",
+      "sha256": "cbb27ebe862322e559a6dae61b0439b2b4bb3a647c580b5c59ee9af6b697474f",
+      "present_in_overlay": true
+    },
+    {
+      "path": "genesis-native16/evidence/s1/core-next/producer-request.md",
+      "sha256": "cbb27ebe862322e559a6dae61b0439b2b4bb3a647c580b5c59ee9af6b697474f",
+      "present_in_overlay": true
+    },
+    {
+      "path": "genesis-native16/evidence/s1/core-next/producer-response.md",
+      "sha256": "a9aa98eb357b83d7ef6e8db5adc87cd89e38711b5ac51a57300dff07de201544",
+      "present_in_overlay": true
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/core-j1-original.md",
+      "sha256": "86396296813c48cc687dffd9b44b0f0fb49e4fd3d6075f1a23e4a7dcb36afafb",
+      "present_in_overlay": true
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/core-j2-original.md",
+      "sha256": "e9a5488f0d62ae8c1f756d57b0d984c0dd224a6c70fc25eea4f9ec5c7b38edc3",
+      "present_in_overlay": true
+    },
+    {
+      "path": "genesis-native16/evidence/s1/l2-local-contracts/recipe.json",
+      "sha256": "76b6d9b1a9de16f069f357b9000ccd528ae43f8c00488b123050addf7094a7c8",
+      "present_in_overlay": true
+    },
+    {
+      "path": "genesis-native16/evidence/s1/l2-local-contracts/producer-request.md",
+      "sha256": "facac5aaeefb205d1203aacbd3081c337e75d74b035100951b72c8e32f8b6fe8",
+      "present_in_overlay": true
+    },
+    {
+      "path": "genesis-native16/evidence/s1/l2-local-contracts/producer-response.md",
+      "sha256": "46dfa004f8e4f336cbe4c7430c70688daa3636d08b1e0052c5d00eb3cd757e59",
+      "present_in_overlay": true
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l2-j1-original.md",
+      "sha256": "840f23440688a1df486c3a2944ae9068fa0cb37f452e993deb755942926594ad",
+      "present_in_overlay": true
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l2-j2-original.md",
+      "sha256": "0c40bcd982b3e7885f62f116911c9a5483b71398116b90ef31213558ba25c498",
+      "present_in_overlay": true
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l3/recipe.json",
+      "sha256": "ce6e6e0750574c17a636c4af7b99c324cbcbaba403fa2c5da4ad33dac3f85b58",
+      "present_in_overlay": true
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/producer-request-finite.md",
+      "sha256": "d4f6b7e56c98d693b76456491bd94494bfd5fd62e26a3ecbbde634236e83d07b",
+      "present_in_overlay": true
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/producer-response.md",
+      "sha256": "a62e6f2c7fa0c23f7b6a4d3ca0e0fb40a1cdd8082ddb0b495f87d0d524b8a682",
+      "present_in_overlay": true
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l3-j1-original.md",
+      "sha256": "0b500f35dab993dfa8378949071a09cd9545d3614dd6ebbcb5f3709f99c5568a",
+      "present_in_overlay": true
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l3-j2-original.md",
+      "sha256": "88577c249b412ac85eedc94fd5e5cd073ae25dbd01fd19634e681503a5e00b57",
+      "present_in_overlay": true
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l3-j1-supplement-01.md",
+      "sha256": "069ff912ab5a25f4dcdb1de5ea8440b7472ac9c626c334692d51a61644408323",
+      "present_in_overlay": true
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l3-j2-supplement-01.md",
+      "sha256": "8a5b563f996f67cbb22be24e59e3e83fbf1dec06c0f3d0210c54f6a3759f3b08",
+      "present_in_overlay": true
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l4/r1/recipe.json",
+      "sha256": "9b35c8846231e67d86470453a555024f0c23e8e798a8870afc3ff77163461e92",
+      "present_in_overlay": true
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l4/r1/producer-request-original.md",
+      "sha256": "dfafac66f955013a37928a74d5fc5d142032ef22cc6350712a2ca8663bd44e5e",
+      "present_in_overlay": true
+    },
+    {
+      "path": "genesis-stage2/bodies/upper16/s1.subslice04.maintenance.md",
+      "sha256": "05ea1ceb9843d7892c76255cb268728d5e042a18f5209b75a3796a9e01226537",
+      "present_in_overlay": true
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l4-j1-original.md",
+      "sha256": "8193450bd619cfe4ffabb5ae226b39e4bc5ff178e2928c970e38222c8d826e91",
+      "present_in_overlay": true
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l4-j2-original.md",
+      "sha256": "5bd6565f7c18a85119f6a089a0871025ff613d32e04885f067b89e371d12fd40",
+      "present_in_overlay": true
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l4-j1-supplement-01.md",
+      "sha256": "131ab6f431d76702b590e9772cec271ddfd3e9836a973508a3f928c0cd09d854",
+      "present_in_overlay": true
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l4-j2-supplement-01.md",
+      "sha256": "4c20675175fe2a6a4e5825569060b3e1f7ea2eadbea9df6f2de5c1dc76a15b7f",
+      "present_in_overlay": true
+    }
+  ],
+  "all_six_body_hashes_verified": true,
+  "all_16_keys_unique_and_reachable": true,
+  "all_build_edges_ordered_same_package": true,
+  "original_D11_D12_D13_questions_and_limits_preserved": true,
+  "consumer_ids": [
+    "S1-04-D11",
+    "S1-04-D12",
+    "S1-04-D13"
+  ],
+  "modes": [
+    "routine"
+  ],
+  "native_prepared_ids": "NOT_GENERATED",
+  "bindings": "NOT_GENERATED",
+  "generation": "NOT_ASSIGNED",
+  "private_state_or_oracle_payload_read": false,
+  "closed_documentary_response_prose_rejudged": false,
+  "current_D10_or_L1_judge_opinions_read": false
+}

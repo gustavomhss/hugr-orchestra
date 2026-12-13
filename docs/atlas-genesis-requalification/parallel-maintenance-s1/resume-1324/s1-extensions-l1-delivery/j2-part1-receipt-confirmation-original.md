@@ -1,0 +1,6 @@
+- **Início canônico:** presente — `# Pacote documental — Extensions L1`.
+- **Seção `review-request.md`:** presente.
+- **Seção `historical-provenance.md`:** presente.
+- **Seção `applicability.md`:** presente, incluindo as tabelas e os blocos “Antes” e “Depois” do guia raiz.
+- **Final canônico:** presente — a frase completa indicada sobre clientes WebSocket lentos, seguida da cerca `~~~~`.
+- **Lacuna ou truncamento interno:** não percebo no texto visível da parte 1/13.

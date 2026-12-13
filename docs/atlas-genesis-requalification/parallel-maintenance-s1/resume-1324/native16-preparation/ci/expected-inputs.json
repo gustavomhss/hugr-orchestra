@@ -1,0 +1,304 @@
+{
+  "schema": "genesis.native16-preparation-expected/v1",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "public_head_audited": "6516843f0e53c18f2eef169c2317c95e597aedb4",
+  "original_package": {
+    "path": "genesis-stage2/native-package-domains-membership-v2.json",
+    "bytes": 1490891,
+    "sha256": "a675681135ea2a4e399fa1486a4da013927215af84509f77a9fcc36b31605ef9"
+  },
+  "new_package": {
+    "path": "genesis-stage2/native-package-s1-upper16.json",
+    "bytes": 1633497,
+    "sha256": "d0d9ddc7b47857b624d9783dc0ce33145eb277bfa4ea931a96557a41d952f760"
+  },
+  "original_v1": "9a2c302fb87b6c36ee19de242be74dd1ba4174ce80a345e6487590599e1e5cb3",
+  "original_v2": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "all_keys": [
+    "s1.api.boundaries",
+    "s1.api.client-projection",
+    "s1.api.codegen",
+    "s1.api.schema-contracts",
+    "s1.api.sdk-composition",
+    "s1.api.server-edge",
+    "s1.api.session-contract",
+    "s1.api.stream-contract",
+    "s1.api.surface-disposition",
+    "s1.subslice04.domains",
+    "s1.core.session-admission",
+    "s1.core.session-execution",
+    "s1.core.persistence",
+    "s1.subslice04.local-contracts",
+    "s1.subslice04.integrated-impact",
+    "s1.subslice04.maintenance"
+  ],
+  "roots": {
+    "ownership": "s1.api.boundaries",
+    "component": "s1.subslice04.local-contracts",
+    "flow": "s1.subslice04.integrated-impact",
+    "operational": "s1.api.server-edge",
+    "entry": "s1.api.surface-disposition",
+    "maintenance": "s1.subslice04.maintenance"
+  },
+  "final_criteria": [
+    "GO-A1",
+    "GO-A2",
+    "GO-A3",
+    "GO-A4",
+    "GO-A5",
+    "GO-A6",
+    "GO-A7",
+    "GO-I1",
+    "GO-I2",
+    "GO-I3",
+    "GO-I4",
+    "GO-I5",
+    "GO-I6",
+    "GO-I7",
+    "GO-I8",
+    "AC-01",
+    "AC-02",
+    "AC-03",
+    "AC-04",
+    "AC-05",
+    "AC-06",
+    "AC-07",
+    "AC-08",
+    "AC-09",
+    "AC-10",
+    "CC-1",
+    "CC-2",
+    "CC-3",
+    "CC-4",
+    "CC-5",
+    "CC-6",
+    "CC-7",
+    "SC-1",
+    "SC-2",
+    "SC-3",
+    "SC-4",
+    "SC-5",
+    "QS-1",
+    "QS-2",
+    "QS-3",
+    "QS-4",
+    "QS-5",
+    "QS-6",
+    "DOD-1",
+    "DOD-2",
+    "DOD-3",
+    "DOD-4",
+    "DOD-5",
+    "DOD-6",
+    "DOD-7",
+    "runtime-import-binding"
+  ],
+  "consumer_ids": [
+    "S1-04-D11",
+    "S1-04-D12",
+    "S1-04-D13"
+  ],
+  "consumer_modes": {
+    "S1-04-D11": "routine",
+    "S1-04-D12": "routine",
+    "S1-04-D13": "routine"
+  },
+  "routine_limits": {
+    "index_calls": 2,
+    "read_calls": 3,
+    "body_bytes_total": 30000
+  },
+  "entry_additions": {
+    "path": "evaluation-plan-native16/entry-additions.json",
+    "bytes": 8892,
+    "sha256": "2b7a2d1059a989d9a1fa1a4f8723dac7a91bed02b82117d405f65f0e414ee74e"
+  },
+  "selected_cases": {
+    "path": "evaluation-plan-native16/selected-original-d11-d13.json",
+    "bytes": 2245,
+    "sha256": "8557debc133b08fe04532ad8ce0278da4f4990f5df0caf131d08382fa1ad478f"
+  },
+  "transformation_checks": {
+    "path": "evaluation-plan-native16/transformation-checks.json",
+    "bytes": 41153,
+    "sha256": "23a6b62c3283703b1a6c448edcf740821bd677d7f729cfd7cdc5bc09fb30677c"
+  },
+  "public_provenance": {
+    "path": "evaluation-plan-native16/public-provenance.json",
+    "bytes": 41596,
+    "sha256": "fb838af22487a77a4090b5ca553a400f298b018be1ac36a79afee11126b8a7ec"
+  },
+  "current_source_files": [
+    {
+      "path": "packages/core/src/session.ts",
+      "bytes": 39866,
+      "sha256": "70e33d35faa4ccff8946affc78df2e14b06896bf02331a31e3c5fee9b38302a3"
+    },
+    {
+      "path": "packages/core/src/session/input.ts",
+      "bytes": 14744,
+      "sha256": "54020894518820e973f935215691bf2619f078c86e640cbef9afbc905b02c942"
+    },
+    {
+      "path": "packages/core/src/session/sql.ts",
+      "bytes": 7609,
+      "sha256": "96602c0835863cdf6fedb0003bd8e3deeb53968f4467874fb372be2333aa4662"
+    },
+    {
+      "path": "packages/core/src/session/projector.ts",
+      "bytes": 19891,
+      "sha256": "6b11d5e5f0cac3f8db5b102da334e01029b23461774d9e58593baf893304147a"
+    },
+    {
+      "path": "docs/specs/v2/session.md",
+      "bytes": 29619,
+      "sha256": "6397adc10452505993f7a2ed982837975b81a7d1514cc187198eb0228aeffce4"
+    },
+    {
+      "path": "packages/core/src/session/message-updater.ts",
+      "bytes": 30017,
+      "sha256": "3dbef4dbe3c19dd9d0b0c1ff0b9648fb1a24f2dc9d7fddc901c52eb8a1c5984e"
+    },
+    {
+      "path": "packages/core/src/event.ts",
+      "bytes": 34335,
+      "sha256": "5d8931139e889c7410052fa163896abd6300d4cd1970f1832d4a103dcb250ecd"
+    },
+    {
+      "path": "packages/core/src/database/database.ts",
+      "bytes": 3070,
+      "sha256": "04029c24085e14affccd67e5a92485bdf12a35a8e30bd4a4e1c81f2defded5e1"
+    },
+    {
+      "path": "packages/effect-drizzle-sqlite/src/effect-sqlite/session.ts",
+      "bytes": 10799,
+      "sha256": "4fa29583a6cbd148a5a8699dfd96d87944b2b04a559335c461a6e3635d7d9cf1"
+    },
+    {
+      "path": "packages/effect-drizzle-sqlite/src/effect-sqlite/driver.ts",
+      "bytes": 3088,
+      "sha256": "3f58650cd257c28b80ce752684f0bd0b53c07a8b6990fd293f39c953d1dbded3"
+    },
+    {
+      "path": "packages/core/src/session/execution.ts",
+      "bytes": 2930,
+      "sha256": "44c6ccbe8d33171a1690cf33517aad39897d9cae19ff18f3ab6120dfb64e4408"
+    },
+    {
+      "path": "packages/core/src/session/execution/local.ts",
+      "bytes": 75,
+      "sha256": "941fc48c29d0934c4f4350d45fe5e7c3657603bff559c3d61a8010b3747dd659"
+    },
+    {
+      "path": "packages/core/src/session/run-coordinator.ts",
+      "bytes": 7056,
+      "sha256": "6b5bd85d12adf910d84df0fea9acd13ff2e513199c78bc47735d6dbbace633f1"
+    },
+    {
+      "path": "packages/core/src/session/runner/llm.ts",
+      "bytes": 40507,
+      "sha256": "b923606bf37ae500871103bd96cbb16accf546c1a2b2187a1b774c2d7eb25ba5"
+    },
+    {
+      "path": "packages/core/src/database/migration.ts",
+      "bytes": 7143,
+      "sha256": "397fc00d0f9e7af0151c11b05bda173db547f88be32fbb49d8ac5596f4045bd2"
+    },
+    {
+      "path": "packages/core/src/session/store.ts",
+      "bytes": 11518,
+      "sha256": "3aae03c5aeb1dbf2cc5dd41e110ce11071d5613b981254030fb7365f7cc7d8ff"
+    },
+    {
+      "path": "packages/core/src/event/seal.ts",
+      "bytes": 14927,
+      "sha256": "64fa8568bb118d3b838961e46a5b679381f4966db203629c517075e781e9a9f2"
+    },
+    {
+      "path": "packages/core/src/database/README.md",
+      "bytes": 2734,
+      "sha256": "250335e41950c5c1e68c91b3c25a3a4335d386350a4998a7406694c87a7a1a25"
+    },
+    {
+      "path": "packages/schema/src/durable-event-manifest.ts",
+      "bytes": 738,
+      "sha256": "2e7387c7039c94f398e504fd2e53449d40e7ef614e73eb2c774b8619848410a6"
+    },
+    {
+      "path": "packages/schema/src/event.ts",
+      "bytes": 4331,
+      "sha256": "0542c9dedbd6f769cd95bb8624ff9449067b56b66c52d818bb7f11b78bcb75de"
+    },
+    {
+      "path": "packages/core/src/session/history.ts",
+      "bytes": 7711,
+      "sha256": "9c8a076723074d98eeb11e1e9b86f9ffbe7e6e067070d6bc9055c7b791c74f8a"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 16583,
+      "sha256": "f87f3c732f8aafec8d02501a5f11f050c07d33d350890fb12f69d8b288b830f9"
+    }
+  ],
+  "new_bodies": [
+    {
+      "path": "genesis-stage2/bodies/upper16/s1.core.session-admission.md",
+      "bytes": 6010,
+      "sha256": "6105aa67108e80f7091ee71839ef6cb2f5dff024097f6deb8a2c0f04cb69cc6d"
+    },
+    {
+      "path": "genesis-stage2/bodies/upper16/s1.core.session-execution.md",
+      "bytes": 5963,
+      "sha256": "7aa097d4de37d20d1361b9566ebddd0b3e1b124b5c539653c944e7b7dbf478c2"
+    },
+    {
+      "path": "genesis-stage2/bodies/upper16/s1.core.persistence.md",
+      "bytes": 7530,
+      "sha256": "d16d4ac4136a9b64a1d42a340954cdf772c97c39a533800ee73527a7b9ae9e8d"
+    },
+    {
+      "path": "genesis-stage2/bodies/upper16/s1.subslice04.local-contracts.md",
+      "bytes": 10476,
+      "sha256": "2a22bc098b7c35d32e65ac4201af06877be273c2a092e71635e1526fe489a618"
+    },
+    {
+      "path": "genesis-stage2/bodies/upper16/s1.subslice04.integrated-impact.md",
+      "bytes": 20908,
+      "sha256": "a2b26dedb72045d63640535da24ad71438b44fd475079e902c6ddb1a7ca7756d"
+    },
+    {
+      "path": "genesis-stage2/bodies/upper16/s1.subslice04.maintenance.md",
+      "bytes": 15964,
+      "sha256": "05ea1ceb9843d7892c76255cb268728d5e042a18f5209b75a3796a9e01226537"
+    }
+  ],
+  "runtime_implementation_paths": [
+    "modules/atlas/packages/adapter-io/src/evaluation-manifest-binding.ts",
+    "modules/atlas/packages/adapter-io/src/evaluation-read-budget.ts",
+    "modules/atlas/packages/adapter-io/src/evaluation-rebuild.ts",
+    "modules/atlas/packages/adapter-io/src/evaluation-runtime-identity.ts",
+    "modules/atlas/packages/adapter-io/src/evaluation-state-io.ts",
+    "modules/atlas/packages/adapter-io/src/genesis-evaluation-binding.ts",
+    "modules/atlas/packages/adapter-io/src/genesis-evaluation.ts",
+    "modules/atlas/packages/adapter-io/src/genesis-native-binding.ts",
+    "modules/atlas/packages/adapter-io/src/genesis-native-format.ts",
+    "modules/atlas/packages/adapter-io/src/genesis-native-io.ts",
+    "modules/atlas/packages/adapter-io/src/genesis-native.ts",
+    "modules/atlas/packages/adapter-io/src/ownership-access.ts",
+    "modules/atlas/packages/adapter-io/src/ownership-evaluation-policy.ts",
+    "modules/atlas/packages/adapter-io/src/ownership-input.ts",
+    "modules/atlas/packages/adapter-io/src/ownership-rebuild.ts",
+    "modules/atlas/packages/adapter-io/src/store-evaluation-identity.ts",
+    "modules/atlas/packages/knowledge/src/ownership/evaluation.ts",
+    "modules/atlas/packages/knowledge/src/ownership/read.ts",
+    "modules/atlas/packages/knowledge/src/ownership/shape.ts",
+    "modules/atlas/packages/knowledge/src/ownership/types.ts",
+    "modules/atlas/scripts/genesis-evaluation.ts"
+  ],
+  "native_ids_to_be_generated_only_in_CI": true,
+  "admission_or_consumption_requested": false,
+  "producer_response_L4_representation": "Exact produced output artifact named by recipe; not chat transcript or provider attestation; historical response remains separately identified.",
+  "oracle_content_access_by_assembler": false,
+  "oracle_policy": "Original package.contract.oracle_ref and original obligations.oracle_refs unchanged. Custodied seed bytes are read by the native CI preparation only; no oracle body is decoded by this authoring or included in public inputs/export."
+}

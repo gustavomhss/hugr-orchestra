@@ -1,10 +1,7 @@
 {
   "schema": "genesis.final-obligation-documentary-status-map/v1",
   "purpose": "Map exactly the 51 native final obligation IDs to already-recorded scoped maintenance, documentary support, original consumers and pending integration. No new criteria or native final verdicts.",
-  "as_of": {
-    "basis": "D10 exact frozen response and observed native consumption received both independent final PASS judgments; seven original cases remain. S1 documentary partition remains 10 admitted +13 documentary accepted pending binding/consumption +46 documentary pending.",
-    "recorded_utc": "2026-12-13T13:56:53.773804+00:00"
-  },
+  "as_of": "Actual paired D10 final PASS and Extensions L1 documentary PASS; native16 preparation authored but not executed at this checkpoint.",
   "native_set": {
     "source": "native-obligations",
     "id": "67a61fcb3816b1d8e75ba5c07def05b4db58ce2d90924ce66ddbb6f9520b0c4c",
@@ -129,21 +126,36 @@
       "s1.runtime.effect_sqlite.l1",
       "s1.runtime.http_recorder.l1",
       "s1.runtime.llm_recording.l1",
-      "s1.subslice05.storage-evidence.l2"
+      "s1.subslice05.storage-evidence.l2",
+      "s1.runtime.codemode_openapi.l1",
+      "s1.runtime.codemode.l1",
+      "s1.runtime.plugin.l1"
     ],
-    "pending_documentary_bodies": 46,
+    "pending_documentary_bodies": 43,
     "current_upper_CC2": "HOLD for complete cumulative L1-L4 and actual reader/consumer evidence; local documentary support is reusable.",
     "storage_L1": "Actual paired documentary PASS, 126 local cells, 11 holds and 9 gaps retained; native binding/consumption pending.",
     "target_admission_boundary": "The current ten-entry target has native evaluation admission. The original runtime-import-binding and all 50 original normative IDs remain final obligations at their proper scopes; no blanket final release inferred.",
     "storage_L2": "Actual paired documentary PASS for Storage Evidence L2 R1; 21 local criteria, final CC-2 HOLD, 20 holds and 17 gaps preserved; native binding/consumption pending.",
     "next_documentary_selection": {
       "keys": [
-        "s1.runtime.codemode_openapi.l1",
-        "s1.runtime.codemode.l1",
-        "s1.runtime.plugin.l1"
+        "s1.subslice05.extension-contracts.l2"
       ],
       "source": "next-documentary-selection",
-      "status": "PREPARED_PRECEDENCE_ELIGIBLE_NOT_REVIEWED"
+      "status": "EXACT_PREDECESSOR_DOCUMENTARY_PASSES_OBTAINED_OWN_RECONCILIATION_AND_REVIEW_PENDING"
+    },
+    "extensions_L1": "Actual paired documentary PASS for three exact bodies; 126 local cells, 11 holds and 7 historical gaps preserved. Complete CC-2 remains HOLD; native binding/consumers pending.",
+    "next_native_16": {
+      "status": "PUBLIC_INPUTS_AND_CI_EXECUTOR_PREPARED_NOT_EXECUTED",
+      "input_package_sha256": "d0d9ddc7b47857b624d9783dc0ce33145eb277bfa4ea931a96557a41d952f760",
+      "entries": 16,
+      "old_entries_preserved": 10,
+      "added_previously_documentary_accepted": 6,
+      "consumer_ids": [
+        "S1-04-D11",
+        "S1-04-D12",
+        "S1-04-D13"
+      ],
+      "scope": "Two real CAS-only preparations must precede new exact paired binding, admission and consumers. No new native IDs are claimed yet."
     }
   },
   "workstreams": {
@@ -1334,6 +1346,11 @@
       "path": "reviews/d10-final-release.json",
       "bytes": 10495,
       "sha256": "935807abbff16504917eedf93110cb7009d842fb0262ca0bfce3cc2448925826"
+    },
+    {
+      "id": "extensions-L1-release",
+      "path": "reviews/extensions-l1-release.json",
+      "sha256": "31b95baf5b5cf7b0dba99032fab89fd7746c4a7d0d065007079e6c224f0d7b71"
     }
   ],
   "reading_boundary": "Initial inventory audit used public metadata only. Subsequent ROOT update adds actual independently received D10 decisions, scoped release metadata and the authorized case-only oracle comparison; no other case expected answer is incorporated.",

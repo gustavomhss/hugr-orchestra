@@ -1,0 +1,56 @@
+name: Genesis native16 prepare only
+
+on:
+  push:
+    branches: [genesis-native16-1324]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: genesis-native16-1324cbe454b9
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Prepare new V1 and V2 for D11 D12 D13
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact control inputs
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Setup qualified Node version
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.22.3
+      - name: Restore CAS-only seed and prepare exact sixteen-entry candidate
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-prepare-1324
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/ci/prepare-native16.py \
+            --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/ci/config.json \
+            --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/ci/config.sha256
+      - name: Preserve public preparation metadata
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-native16-public-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/genesis-native16-prepare-1324/results/public
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve principal-custodied CAS state separately
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-native16-private-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/genesis-native16-prepare-1324/results/private
+          if-no-files-found: warn
+          retention-days: 14

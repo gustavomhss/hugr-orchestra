@@ -18,7 +18,7 @@
     "s1.subslice04.domains"
   ],
   "L4_state": "PAIRED_DOCUMENTARY_PASS_20_LOCAL_PASS_CC2_FINAL_HOLD",
-  "current_documentary_pending": 46,
+  "current_documentary_pending": 43,
   "after_exact_L4_paired_acceptance": {
     "count": 53,
     "keys": [
@@ -79,7 +79,7 @@
     "independent": 30,
     "dependent": 23
   },
-  "classification": "All46 currently pending bodies already prepared; bounded review/applicability queue, not new authoring tasks. Historical checkpoints remain separately preserved.",
+  "classification": "All 43 currently pending bodies are already prepared; bounded review/applicability queue, not new authoring tasks. Historical checkpoints remain separately preserved.",
   "current_binding_pending": [
     "s1.core.session-admission",
     "s1.core.session-execution",
@@ -93,7 +93,10 @@
     "s1.runtime.effect_sqlite.l1",
     "s1.runtime.http_recorder.l1",
     "s1.runtime.llm_recording.l1",
-    "s1.subslice05.storage-evidence.l2"
+    "s1.subslice05.storage-evidence.l2",
+    "s1.runtime.codemode_openapi.l1",
+    "s1.runtime.codemode.l1",
+    "s1.runtime.plugin.l1"
   ],
   "remaining_original_consumer_cases": [
     "S1-O1",
@@ -226,7 +229,7 @@
     "reviews/storage-l2-release.json"
   ],
   "current_documentary_reconciliation": {
-    "after": "Paired Storage Evidence L2 R1 documentary release",
+    "after": "Paired Extensions L1 documentary release",
     "remaining_keys": [
       "s1.core.automation",
       "s1.core.boundaries",
@@ -241,11 +244,8 @@
       "s1.core.runtime",
       "s1.core.security",
       "s1.core.tools",
-      "s1.runtime.codemode.l1",
-      "s1.runtime.codemode_openapi.l1",
       "s1.runtime.guides_intent.l1",
       "s1.runtime.maintenance_intent.l1",
-      "s1.runtime.plugin.l1",
       "s1.subslice01.config-project-supplement",
       "s1.subslice01.runtime-models-economy-completion",
       "s1.subslice01.session-state-completion",
@@ -275,8 +275,8 @@
       "s1.l4.safe-change",
       "s1.l4.ownership-entry"
     ],
-    "count": 46,
-    "independent": 25,
+    "count": 43,
+    "independent": 22,
     "dependent": 21
   },
   "additional_documentary_accepted_eight": [
@@ -315,7 +315,7 @@
     "s1.runtime.llm_providers.l1",
     "s1.subslice05.llm-contracts.l2"
   ],
-  "next_documentary_selection": "Prepared independent Codemode OpenAPI, Codemode and Plugin L1; exact trio precedes Extension Contracts L2. Candidate bodies and all holds remain pending own review; no automatic dependent acceptance.",
+  "next_documentary_selection": "Extension Contracts L2: all three exact documentary prerequisites now have paired PASS. Bounded reconciliation of authority and its own exact review remain; no automatic acceptance.",
   "maintenance_stage": {
     "status": "PAIRED_MECHANICAL_RECONCILIATION_PASS",
     "scope": "M0-M7 and AC07/AC09 for current API+Domains unit in R2",
@@ -401,5 +401,71 @@
   ],
   "completed_original_consumer_cases_this_recovery": [
     "S1-04-D10"
-  ]
+  ],
+  "additional_documentary_accepted_sixteen": [
+    "s1.core.session-admission",
+    "s1.core.session-execution",
+    "s1.core.persistence",
+    "s1.subslice04.local-contracts",
+    "s1.subslice04.integrated-impact",
+    "s1.subslice04.maintenance",
+    "s1.runtime.llm_turns.l1",
+    "s1.runtime.llm_providers.l1",
+    "s1.subslice05.llm-contracts.l2",
+    "s1.runtime.effect_sqlite.l1",
+    "s1.runtime.http_recorder.l1",
+    "s1.runtime.llm_recording.l1",
+    "s1.subslice05.storage-evidence.l2",
+    "s1.runtime.codemode_openapi.l1",
+    "s1.runtime.codemode.l1",
+    "s1.runtime.plugin.l1"
+  ],
+  "extensions_l1_stage": {
+    "status": "PAIRED_DOCUMENTARY_PASS_WITH_COMPLETE_CC2_HOLD",
+    "keys": [
+      "s1.runtime.codemode_openapi.l1",
+      "s1.runtime.codemode.l1",
+      "s1.runtime.plugin.l1"
+    ],
+    "release_ref": "reviews/extensions-l1-release.json",
+    "release_sha256": "31b95baf5b5cf7b0dba99032fab89fd7746c4a7d0d065007079e6c224f0d7b71",
+    "body_bytes": 12050,
+    "local_cells_per_judge": 63,
+    "paired_local_cells": 126,
+    "holds": 11,
+    "historical_gaps": 7,
+    "native_binding": "PENDING",
+    "consumer_qualification": "PENDING",
+    "CC2_complete": "HOLD",
+    "global_acceptance": false
+  },
+  "native16_stage": {
+    "status": "PUBLIC_INPUTS_AND_CI_EXECUTOR_PREPARED_NOT_EXECUTED",
+    "input_package_sha256": "d0d9ddc7b47857b624d9783dc0ce33145eb277bfa4ea931a96557a41d952f760",
+    "entries": 16,
+    "old_entries_preserved": 10,
+    "added_previously_documentary_accepted": 6,
+    "consumer_ids": [
+      "S1-04-D11",
+      "S1-04-D12",
+      "S1-04-D13"
+    ],
+    "scope": "Two real CAS-only preparations must precede new exact paired binding, admission and consumers. No new native IDs are claimed yet."
+  },
+  "current_snapshot": {
+    "recorded_utc": "2026-12-13T14:50:38.159479+00:00",
+    "prepared_S1_bodies": 69,
+    "native_admitted_bodies": 10,
+    "documentarily_accepted_awaiting_native_binding_or_consumption": 16,
+    "documentary_pending_bodies": 43,
+    "pending_independent": 22,
+    "pending_dependent": 21,
+    "remaining_original_consumer_cases": 7,
+    "completed_original_consumer_cases_this_recovery": [
+      "S1-04-D10"
+    ],
+    "complete_CC2": "HOLD",
+    "final_native_obligations": 51,
+    "obligations_are_a_distinct_axis": true
+  }
 }

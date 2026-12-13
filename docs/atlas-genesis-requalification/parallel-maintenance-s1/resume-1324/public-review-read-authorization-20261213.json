@@ -1,0 +1,42 @@
+{
+  "schema": "genesis.prospective-public-review-read-authorization/v1",
+  "recorded_utc": "2026-12-13T14:47:32.402850+00:00",
+  "status": "USER_AUTHORIZED",
+  "user_question_item_id": "[\"request_user_input_async\",\"call_5f9d6527f15246d784a8498fde14bfa2\",0]",
+  "question": "O pacote Codemode/Plugin já está congelado e conferido no commit 380cd61. A skill execute-genesis, em references/judging.md, ainda exige envio por mensagens para novos lotes; sua autorização anterior abrangia os pacotes então identificados. Você autoriza uma alteração prospectiva dessa regra: a mesma dupla poderá ler diretamente os arquivos públicos de cada pacote previamente congelado e enumerado em manifesto? Permanecem proibidos editar, executar produto/testes, abrir oracles reservados e consultar o parecer do outro juiz. Isso elimina novas autorizações por lote; enquanto isso, o envio atual e o preparo do CI continuam.",
+  "literal_user_answer": "Autorizar leitura direta dos pacotes públicos congelados, por manifesto",
+  "reviewers": [
+    "/root/resume_j1",
+    "/root/resume_j2"
+  ],
+  "frozen_original_protocol": {
+    "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+    "path": ".orchestra/skills/execute-genesis/references/judging.md",
+    "local_preserved_copy": {
+      "path": "d10-final-review/judging-protocol.md",
+      "bytes": 5787,
+      "sha256": "c820270ed2d777777be8794980658f3fcfe6e59cfa05ccac197280c56035f0bb"
+    }
+  },
+  "prospective_rule": "The same persistent pair may directly read the public files of each fixed packet after ROOT freezes its content and enumerates the allowed files in a manifest. This authorization persists across subsequent packets of this execution; no renewed user approval per packet is required.",
+  "allowed_operations": [
+    "Read only the explicitly enumerated public packet files and manifest",
+    "Compute byte lengths/hashes and parse public metadata as data"
+  ],
+  "unchanged_prohibitions": [
+    "No file edits or candidate authorship",
+    "No product execution, imports or tests",
+    "No reserved oracle filesystem access",
+    "No reading the peer opinion",
+    "No delegation or replacement vote"
+  ],
+  "new_packet_requirements": [
+    "Exact frozen manifest and ROOT-provided allowlist",
+    "Exclude peer opinions and reserved payloads even if present elsewhere in a broader preparation archive",
+    "Report actual material read, hash verification and truncation recovery truthfully"
+  ],
+  "retroactive_effect": false,
+  "criteria_or_body_changes_authorized": false,
+  "provider_or_OS_isolation_attested": false,
+  "existing_L1_review_mode": "Both actual L1 responses report message-only review; earlier transport/confirmation records are unchanged."
+}

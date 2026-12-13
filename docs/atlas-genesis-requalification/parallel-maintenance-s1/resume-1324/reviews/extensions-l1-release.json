@@ -1,0 +1,280 @@
+{
+  "schema": "genesis.s1-documentary-release/v1",
+  "execution": "1324cbe454b9",
+  "coordinator": "/root",
+  "recorded_utc": "2026-12-13T14:47:32.402850+00:00",
+  "reviewers": [
+    "/root/resume_j1",
+    "/root/resume_j2"
+  ],
+  "source_H": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "protocol": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+  "packet_commit": "380cd6149e1b8c609000e27c91fbe7fbacb37850",
+  "decision": "PAIRED_DOCUMENTARY_PASS",
+  "bodies": [
+    {
+      "key": "s1.runtime.codemode_openapi.l1",
+      "byte_length": 3345,
+      "sha256": "d9b52e10ea8d0a078dac8c6c7b89be703c976865eef91fb1bbed4bc85c5ccdd8"
+    },
+    {
+      "key": "s1.runtime.codemode.l1",
+      "byte_length": 4465,
+      "sha256": "b1751d5a0c1c801b7bccfdbbb486d2f63f47a7cd47f2132811608139bf82f462"
+    },
+    {
+      "key": "s1.runtime.plugin.l1",
+      "byte_length": 4240,
+      "sha256": "2fdfda4c210dc7de2da99a64a6709f3dfa1a9590e46c3288dbcd559efc134abd"
+    }
+  ],
+  "body_count": 3,
+  "body_bytes_total": 12050,
+  "local_criteria_per_body": 21,
+  "local_criterion_cells_per_reviewer": 63,
+  "paired_local_cells": 126,
+  "required_findings_open": [],
+  "reviews": [
+    {
+      "reviewer": "/root/resume_j1",
+      "response": {
+        "path": "reviews/extensions-l1-j1-original.md",
+        "bytes": 14292,
+        "sha256": "50301205cf37c3548c3262b89f4cff75b4fdfc71d905721e038ab18c9229dad3"
+      },
+      "declared_decision": "PASS_DOCUMENTARY",
+      "complete_reception_confirmed": true,
+      "read_mode": "MESSAGE_ONLY",
+      "local_cells": 63,
+      "criteria": {
+        "s1.runtime.codemode_openapi.l1": {
+          "GO-A1": "PASS",
+          "GO-A2": "PASS",
+          "GO-A3": "PASS",
+          "GO-A4": "PASS",
+          "GO-A5": "PASS",
+          "GO-A6": "PASS",
+          "GO-A7": "PASS",
+          "QS-1": "PASS",
+          "QS-2": "PASS",
+          "QS-3": "PASS",
+          "QS-4": "PASS",
+          "QS-5": "PASS",
+          "QS-6": "PASS",
+          "CC-1": "PASS",
+          "CC-2": "PASS",
+          "CC-3": "PASS",
+          "CC-7": "PASS",
+          "GO-I1": "PASS",
+          "GO-I2": "PASS",
+          "GO-I7": "PASS",
+          "GO-I8": "PASS"
+        },
+        "s1.runtime.codemode.l1": {
+          "GO-A1": "PASS",
+          "GO-A2": "PASS",
+          "GO-A3": "PASS",
+          "GO-A4": "PASS",
+          "GO-A5": "PASS",
+          "GO-A6": "PASS",
+          "GO-A7": "PASS",
+          "QS-1": "PASS",
+          "QS-2": "PASS",
+          "QS-3": "PASS",
+          "QS-4": "PASS",
+          "QS-5": "PASS",
+          "QS-6": "PASS",
+          "CC-1": "PASS",
+          "CC-2": "PASS",
+          "CC-3": "PASS",
+          "CC-7": "PASS",
+          "GO-I1": "PASS",
+          "GO-I2": "PASS",
+          "GO-I7": "PASS",
+          "GO-I8": "PASS"
+        },
+        "s1.runtime.plugin.l1": {
+          "GO-A1": "PASS",
+          "GO-A2": "PASS",
+          "GO-A3": "PASS",
+          "GO-A4": "PASS",
+          "GO-A5": "PASS",
+          "GO-A6": "PASS",
+          "GO-A7": "PASS",
+          "QS-1": "PASS",
+          "QS-2": "PASS",
+          "QS-3": "PASS",
+          "QS-4": "PASS",
+          "QS-5": "PASS",
+          "QS-6": "PASS",
+          "CC-1": "PASS",
+          "CC-2": "PASS",
+          "CC-3": "PASS",
+          "CC-7": "PASS",
+          "GO-I1": "PASS",
+          "GO-I2": "PASS",
+          "GO-I7": "PASS",
+          "GO-I8": "PASS"
+        }
+      },
+      "CC2_complete": "HOLD",
+      "mandatory_findings": [],
+      "remaining_requests_for_evidence": []
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "response": {
+        "path": "reviews/extensions-l1-j2-original.md",
+        "bytes": 18196,
+        "sha256": "4f5002c9f6994e5e5cc8281e92ec2f8ccb4ccbc2a0dcee49b7220f5edbf2dbcd"
+      },
+      "declared_decision": "PASS_DOCUMENTARY",
+      "complete_reception_confirmed": true,
+      "read_mode": "MESSAGE_ONLY",
+      "local_cells": 63,
+      "criteria": {
+        "s1.runtime.codemode_openapi.l1": {
+          "GO-A1": "PASS",
+          "GO-A2": "PASS",
+          "GO-A3": "PASS",
+          "GO-A4": "PASS",
+          "GO-A5": "PASS",
+          "GO-A6": "PASS",
+          "GO-A7": "PASS",
+          "QS-1": "PASS",
+          "QS-2": "PASS",
+          "QS-3": "PASS",
+          "QS-4": "PASS",
+          "QS-5": "PASS",
+          "QS-6": "PASS",
+          "CC-1": "PASS",
+          "CC-2": "PASS",
+          "CC-3": "PASS",
+          "CC-7": "PASS",
+          "GO-I1": "PASS",
+          "GO-I2": "PASS",
+          "GO-I7": "PASS",
+          "GO-I8": "PASS"
+        },
+        "s1.runtime.codemode.l1": {
+          "GO-A1": "PASS",
+          "GO-A2": "PASS",
+          "GO-A3": "PASS",
+          "GO-A4": "PASS",
+          "GO-A5": "PASS",
+          "GO-A6": "PASS",
+          "GO-A7": "PASS",
+          "QS-1": "PASS",
+          "QS-2": "PASS",
+          "QS-3": "PASS",
+          "QS-4": "PASS",
+          "QS-5": "PASS",
+          "QS-6": "PASS",
+          "CC-1": "PASS",
+          "CC-2": "PASS",
+          "CC-3": "PASS",
+          "CC-7": "PASS",
+          "GO-I1": "PASS",
+          "GO-I2": "PASS",
+          "GO-I7": "PASS",
+          "GO-I8": "PASS"
+        },
+        "s1.runtime.plugin.l1": {
+          "GO-A1": "PASS",
+          "GO-A2": "PASS",
+          "GO-A3": "PASS",
+          "GO-A4": "PASS",
+          "GO-A5": "PASS",
+          "GO-A6": "PASS",
+          "GO-A7": "PASS",
+          "QS-1": "PASS",
+          "QS-2": "PASS",
+          "QS-3": "PASS",
+          "QS-4": "PASS",
+          "QS-5": "PASS",
+          "QS-6": "PASS",
+          "CC-1": "PASS",
+          "CC-2": "PASS",
+          "CC-3": "PASS",
+          "CC-7": "PASS",
+          "GO-I1": "PASS",
+          "GO-I2": "PASS",
+          "GO-I7": "PASS",
+          "GO-I8": "PASS"
+        }
+      },
+      "CC2_complete": "HOLD",
+      "mandatory_findings": [],
+      "remaining_requests_for_evidence": []
+    }
+  ],
+  "packet": {
+    "path": "s1-extensions-l1-next/review-packet.md",
+    "bytes": 95217,
+    "sha256": "6ceb0118d42842154fed2d93f1bf7a1a24fc2b0b1659eea17da210461049d6ca"
+  },
+  "manifest": {
+    "path": "s1-extensions-l1-next/manifest.json",
+    "bytes": 21218,
+    "sha256": "db0fcbb6fc24da8e0c6b7a80f9ea448b484f0e859f1f209023c42a3b54435ebf"
+  },
+  "archive": {
+    "path": "s1-extensions-l1-public.zip",
+    "bytes": 646358,
+    "sha256": "7218596f58a3acd47b692e81a48048891d79d49a86a8ed8afacb713114cfe97b"
+  },
+  "root_verification": {
+    "path": "s1-extensions-l1-coordinator-verification.json",
+    "bytes": 4039,
+    "sha256": "1532adb2cc034ef8980a4768a49dcc05466a76c84563494b7f63e6e727fbf4f6"
+  },
+  "transmission": {
+    "path": "s1-extensions-l1-delivery/transmission.json",
+    "bytes": 36287,
+    "sha256": "a96af4068823783fdaa2d7505bcd59a736f999dc00e5fbd2a5a9c18180787378"
+  },
+  "initial_transmission_preserved": {
+    "path": "s1-extensions-l1-delivery/transmission-paused-after-part1.json",
+    "bytes": 7979,
+    "sha256": "41a7ef063cf4307ec9a7df2d0a3c043fce8392fae9239f2aef8e7ccb231b5f1b"
+  },
+  "early_J2_part1_confirmation": {
+    "path": "s1-extensions-l1-delivery/part1-disposition.json",
+    "bytes": 1176,
+    "sha256": "19abf0bfb7f1a0020826b45a90eaae9bdf06f5f61de392383192a0f16b214512"
+  },
+  "activation": {
+    "path": "s1-extensions-l1-delivery/activation.json",
+    "bytes": 1103,
+    "sha256": "43ec746fbb2fa6eaee2689504426a09086c0dd4ed9c7e665c110ac9e094b1183"
+  },
+  "transport_disposition": {
+    "actual_calls": 26,
+    "normal_empty_returns": 25,
+    "uncertain_output_returns": 1,
+    "retransmissions": 0,
+    "uncertainty": "J2 part 1 tool-output truncation; J2 confirmed canonical sections/end before continuation and both final opinions confirmed all 13 parts with no perceived truncation. No provider byte attestation."
+  },
+  "response_preservation": "Actual full collaboration responses transcribed by ROOT in UTF-8 with terminal LF. Digests identify preserved text bytes, not provider payload attestation.",
+  "new_patches": 0,
+  "historical_patches_preserved": 6,
+  "preserved_holds": 11,
+  "preserved_historical_gaps": 7,
+  "complete_CC2": "HOLD",
+  "runtime_or_consumer_acceptance": false,
+  "native_binding": "PENDING",
+  "global_acceptance": false,
+  "eligible_dependent": {
+    "key": "s1.subslice05.extension-contracts.l2",
+    "predecessor_documentary_gate": "EXACT_THREE_PREDECESSORS_PAIRED_PASS",
+    "own_review": "STILL_REQUIRED",
+    "automatic_acceptance": false
+  },
+  "new_prospective_read_authorization": {
+    "path": "public-review-read-authorization-20261213.json",
+    "bytes": 2734,
+    "sha256": "3a837a517bc808c3f936e7b4ab6db81e3a43b04b48bdf27bc24d2a3fac3ba6fb"
+  },
+  "current_packet_read_mode": "Both actual opinions report message-only review; later permission does not relabel historical actions."
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "genesis.extensions-l1-review-activation/v1",
+  "recorded_utc": "2026-12-13T14:37:36.262749+00:00",
+  "packet_commit": "380cd6149e1b8c609000e27c91fbe7fbacb37850",
+  "packet_sha256": "6ceb0118d42842154fed2d93f1bf7a1a24fc2b0b1659eea17da210461049d6ca",
+  "transport_receipt_sha256": "a96af4068823783fdaa2d7505bcd59a736f999dc00e5fbd2a5a9c18180787378",
+  "calls": 26,
+  "normal_returns": 25,
+  "uncertain_returns": 1,
+  "J2_part1_confirmation_ref": "part1-disposition.json",
+  "root_part_sequence_and_canonical_identity_check": true,
+  "reviewers_activated_by_actual_followup_calls": [
+    "/root/resume_j1",
+    "/root/resume_j2"
+  ],
+  "read_mode": "Message-only unless a later explicit user authorization is relayed prospectively",
+  "criteria_per_body": 21,
+  "bodies": 3,
+  "criterion_cells_per_reviewer": 63,
+  "first_required_action": "Confirm complete reception of all 13 parts; request only missing material if incomplete",
+  "review_status": "AWAITING_ACTUAL_INDEPENDENT_RESPONSES",
+  "host_byte_attestation": false,
+  "semantic_decision_prescribed": false,
+  "D10_reopened": false
+}

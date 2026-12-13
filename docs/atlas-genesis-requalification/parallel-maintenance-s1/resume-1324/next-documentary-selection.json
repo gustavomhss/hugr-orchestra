@@ -1,84 +1,85 @@
 {
   "schema": "genesis.prepared-next-documentary-selection/v1",
   "coordinator": "/root",
-  "recorded_utc": "2026-12-13T08:32:43.014467+00:00",
-  "source": {
-    "path": "s1-next/recovered/prepared-set-117.json",
-    "bytes": 187289,
-    "sha256": "dbc2dca0e54a70803c6ad1d96860cd2cb99a40dabcf48bc7f27733495a9e5d39",
-    "repository_path": "docs/atlas-genesis-requalification/s1-prepared-candidate-set-117.json",
-    "commit": "96c10d6745279a33d8e9f4c8669c09fa43c1d76e",
-    "git_blob": "a50037cebeb3a3a5e9f242d90b901b92134ef220"
+  "recorded_utc": "2026-12-13T14:51:16.929151+00:00",
+  "previous_selection_preserved": {
+    "path": "next-documentary-selection-extensions-l1-original.json",
+    "sha256": "e528319f7df5cebbf47bac6b469c01018f41b93aba2f1d624d815aa8664f5ebc"
   },
-  "selection_basis": "All three are already prepared and have zero build predecessors. Together they are exactly the three predecessors of prepared Extension Contracts L2. OpenAPI is the smallest independent prepared body; size breaks a scheduling tie only, not a normative priority.",
+  "selection_basis": "The three exact L1 prerequisites received actual paired documentary PASS. Reconcile the already prepared L2 authority and review it on its own scope.",
   "bodies": [
     {
-      "key": "s1.runtime.codemode_openapi.l1",
-      "source_pointer": "/documents/26",
-      "candidate": {
-        "ledger": {
-          "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-91.json",
-          "git_blob_sha": "0f08ba6d0f7ce95f50371b4cdde1e12768672f27",
-          "sha256": "a3675652a8672a45f140d6d88edabaa3f16186746d7e8336fe1eeec1699e628a",
-          "byte_length": 128640,
-          "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743"
-        },
-        "json_pointer": "/documents/1/candidate/body",
-        "encoding": "utf-8",
-        "sha256": "d9b52e10ea8d0a078dac8c6c7b89be703c976865eef91fb1bbed4bc85c5ccdd8",
-        "byte_length": 3345
+      "key": "s1.subslice05.extension-contracts.l2",
+      "layer": 2,
+      "need": "component",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/05-libraries/producers/l2-resume/bodies/extension-contracts.md",
+        "git_blob_sha": "01646fda10fc7bdaa7b4fc5fd163fb2ff6fa0681",
+        "sha256": "59a9f41829855df521efcaf45ff42026f4bf0ff5c227a99a42624808e399d00e",
+        "byte_length": 9532
       },
-      "build_dependencies": [],
-      "predecessor_gate": "NO_BUILD_PREDECESSORS",
-      "documentary_status": "PENDING_REVIEW"
-    },
-    {
-      "key": "s1.runtime.codemode.l1",
-      "source_pointer": "/documents/25",
       "candidate": {
         "ledger": {
-          "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-91.json",
-          "git_blob_sha": "0f08ba6d0f7ce95f50371b4cdde1e12768672f27",
-          "sha256": "a3675652a8672a45f140d6d88edabaa3f16186746d7e8336fe1eeec1699e628a",
-          "byte_length": 128640,
+          "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-104.json",
+          "git_blob_sha": "b7799daece33016cafa90ab0d1ab0ef430c51fc8",
+          "sha256": "8af007a88d23ee535cf11c161743a08689f91a5f61db9034e11575a2e7b2e649",
+          "byte_length": 107581,
           "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743"
         },
         "json_pointer": "/documents/0/candidate/body",
         "encoding": "utf-8",
-        "sha256": "b1751d5a0c1c801b7bccfdbbb486d2f63f47a7cd47f2132811608139bf82f462",
-        "byte_length": 4465
+        "sha256": "a3b7b20b10ed17ba91d6c5b2d2bbc1e2a0790b7cbf16aabdf037df6f687cd079",
+        "byte_length": 11389
       },
-      "build_dependencies": [],
-      "predecessor_gate": "NO_BUILD_PREDECESSORS",
-      "documentary_status": "PENDING_REVIEW"
-    },
-    {
-      "key": "s1.runtime.plugin.l1",
-      "source_pointer": "/documents/34",
-      "candidate": {
-        "ledger": {
-          "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-92.json",
-          "git_blob_sha": "0d394c51ca68592efc5d459d3fa65698dfa56cd1",
-          "sha256": "2037274f99f8b2ebef60a0711a119f947d42280ea4f06d13256f6854a2ea0e48",
-          "byte_length": 187651,
-          "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743"
+      "reference_occurrences": 3,
+      "exact_patches": 4,
+      "claim_families": 3,
+      "build_dependencies": [
+        {
+          "key": "s1.runtime.plugin.l1",
+          "same_package": true
         },
-        "json_pointer": "/documents/4/candidate/body",
-        "encoding": "utf-8",
-        "sha256": "2fdfda4c210dc7de2da99a64a6709f3dfa1a9590e46c3288dbcd559efc134abd",
-        "byte_length": 4240
+        {
+          "key": "s1.runtime.codemode.l1",
+          "same_package": true
+        },
+        {
+          "key": "s1.runtime.codemode_openapi.l1",
+          "same_package": true
+        }
+      ],
+      "predecessor_gate": "BLOCKED_UNTIL_CURRENT_PREDECESSOR_ADMISSION",
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+      "semantic_admission": "PENDING",
+      "new_independent_decisions": [],
+      "effective_hold_count": 14,
+      "hold_evidence": {
+        "path": "docs/atlas-genesis-requalification/s1-transitive-hold-closure-117.json",
+        "document_key": "s1.subslice05.extension-contracts.l2",
+        "scope": "All local and transitive current limitations; historical gaps are a separate category."
       },
-      "build_dependencies": [],
-      "predecessor_gate": "NO_BUILD_PREDECESSORS",
-      "documentary_status": "PENDING_REVIEW"
+      "historical_review_refs": [
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-corrected-deltas/source-review-library-bindings-delta/J1-response.json",
+          "sha256": "597960fd0f01b1ffcba00a3f23352c86ba21ae9a04abbcb3303cb9f07a881fbe"
+        },
+        {
+          "payload_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/final/reviews/wave-source-evidence/source-review-library-predecessor-bindings/J2-response.json",
+          "sha256": "395b424a999903d6b1807b13688fa1d8effbcfdf370bfe781748c4ae917689f4"
+        }
+      ],
+      "reader_budget_status": null,
+      "current_claim_status": null
     }
   ],
-  "body_bytes_total": 12050,
-  "eligible_dependents_after_own_reviews": {
-    "key": "s1.subslice05.extension-contracts.l2",
-    "source_pointer": "/documents/46",
-    "current_status": "PREDECESSOR_REVIEWS_PENDING",
-    "automatic_acceptance": false
+  "prepared_body_bytes_total": 11389,
+  "predecessor_release": {
+    "path": "extensions-l1-predecessor-release.json",
+    "sha256": "9ca8a35074a8c129a54b9e947ecebade81a7da4e7b8d1af0396a65eb87984b69"
   },
-  "scope": "Precedence and scheduling metadata only; no new packet, body edit, semantic approval, native binding or consumer result."
+  "current_stage": "BOUNDED_RECONCILIATION_AUTHORIZED_OWN_REVIEW_PENDING",
+  "native_admission": false,
+  "automatic_acceptance": false,
+  "scope": "Scheduling and prerequisite disposition only; the historical prepared record remains unchanged."
 }

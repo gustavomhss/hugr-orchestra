@@ -1,0 +1,89 @@
+{
+  "schema": "genesis.native16-preparation-delivery/v1",
+  "status": "READY_FOR_ROOT_CI_REVIEW_NOT_RUN",
+  "execution_branch": "genesis-native16-1324",
+  "publication_authority": "ROOT only, using ROOT current lease; audited public material head is not publication authority",
+  "public_material_head": "6516843f0e53c18f2eef169c2317c95e597aedb4",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "files": [
+    {
+      "local_path": "native16-public-inputs.zip",
+      "repository_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/native16-public-inputs.zip",
+      "bytes": 682010,
+      "sha256": "038b7c86c0203c296b5423025aa99836c363f3d9ed3127f62212e27205b7dc33"
+    },
+    {
+      "local_path": "input-manifest.json",
+      "repository_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/input-manifest.json",
+      "bytes": 16624,
+      "sha256": "7c94675014acf09f09b6fbe86ac73696e3a3c44db748c8f98f3a464db32de17a"
+    },
+    {
+      "local_path": "static-transformation-checks.json",
+      "repository_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/static-transformation-checks.json",
+      "bytes": 41153,
+      "sha256": "23a6b62c3283703b1a6c448edcf740821bd677d7f729cfd7cdc5bc09fb30677c"
+    },
+    {
+      "local_path": "local-static-checks.json",
+      "repository_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/local-static-checks.json",
+      "bytes": 2109,
+      "sha256": "ac2c0f703f0c3ba13b8d6f976d59c7b265945c839564db9352e8fd76fd4323cd"
+    },
+    {
+      "local_path": "README.md",
+      "repository_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/README.md",
+      "bytes": 11233,
+      "sha256": "86adfc4005a476995c5cd6be5e882ba7a5764975ca47721468c0fafe8f8dedef"
+    },
+    {
+      "local_path": "ci/prepare-native16.py",
+      "repository_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/ci/prepare-native16.py",
+      "bytes": 34217,
+      "sha256": "44ef5ec1108951223510f58439544205afba1c418194b7927f075ecc33597895"
+    },
+    {
+      "local_path": "ci/expected-inputs.json",
+      "repository_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/ci/expected-inputs.json",
+      "bytes": 10406,
+      "sha256": "23fe2df13860c2c8940367fb0ad64c840598ab228bac455987b851be7f06ef0c"
+    },
+    {
+      "local_path": "ci/config.json",
+      "repository_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/ci/config.json",
+      "bytes": 8157,
+      "sha256": "5dce342b2c94e34d48e9c18ba4cac0aa60d729806b0768e92f8b2c2da4e1629e"
+    },
+    {
+      "local_path": "ci/config.sha256",
+      "repository_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/ci/config.sha256",
+      "bytes": 65,
+      "sha256": "4e126fd65ca3ccd5847e0175237c5e8ed49a2044cff917c3b6f0df52a4370cda"
+    },
+    {
+      "local_path": "workflow.template.yml",
+      "repository_path": ".github/workflows/genesis-native16-prepare.yml",
+      "bytes": 2213,
+      "sha256": "ec185e771b75e9f0db4352e271ac3a01fca1d347e9f2226d19a1c71698dc75de"
+    }
+  ],
+  "manifest_repository_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/delivery-manifest.json",
+  "reused_helper": {
+    "repository_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-next/ci/prepare-only.py",
+    "bytes": 40800,
+    "sha256": "1117b83edabe3ecd4dab4c02c56eef5ff35df0a064cd4ebf92b81fe26054fc1a",
+    "write_requested": false
+  },
+  "guard_CI": "PENDING_ROOT_GATE",
+  "new_native_operations": 0,
+  "new_admissions": 0,
+  "new_consumer_calls": 0,
+  "new_decisions": 0,
+  "new_generation": "NOT_ASSIGNED",
+  "private_seed_opened_during_authoring": false,
+  "reserved_oracle_payloads_opened": false,
+  "D10_or_current_L1_judge_opinions_read": false,
+  "remote_mutations": 0,
+  "scope_of_local_checks": "Public file bytes, JSON structure, SHA/Git blob metadata, AST and YAML parsed as data; no executor/helper/runtime/product import or execution."
+}

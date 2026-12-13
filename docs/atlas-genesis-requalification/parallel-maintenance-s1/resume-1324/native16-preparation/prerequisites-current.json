@@ -1,0 +1,39 @@
+{
+  "schema": "genesis.native16-prerequisite-availability/v1",
+  "date": "2026-12-13",
+  "method": "GitHub MCP fetch_workflow_run_artifacts",
+  "metadata_only": true,
+  "private_state_downloaded_or_opened": false,
+  "artifacts": [
+    {
+      "id": 16657025966,
+      "name": "genesis-membership-private-49067655665-1",
+      "size_in_bytes": 17097649,
+      "digest": "sha256:11a9d629a7494eb231ae98e0a09aa13c9c15269df4ade8c9b79fb44457e34271",
+      "expired": false,
+      "expires_at": "2026-12-27T04:39:56Z",
+      "workflow_run": {
+        "id": 49067655665,
+        "repository_id": 1405035578,
+        "head_repository_id": 1405035578,
+        "head_branch": "genesis-membership-1324",
+        "head_sha": "75e7876de4a200244b5fdacf51a207aadac7fb32"
+      }
+    },
+    {
+      "id": 16655876232,
+      "name": "genesis-runtime-successor-49065186221-1",
+      "size_in_bytes": 81002128,
+      "digest": "sha256:20956b49b0f0f7d149509347c3232634a61ad61c9dc0d37c5fa82d95e9170d8e",
+      "expired": false,
+      "expires_at": "2026-12-27T04:10:56Z",
+      "workflow_run": {
+        "id": 49065186221,
+        "repository_id": 1405035578,
+        "head_repository_id": 1405035578,
+        "head_branch": "genesis-runtime-1324",
+        "head_sha": "6bbb5dfb61d003b88ae5414a37605b442e95ece9"
+      }
+    }
+  ]
+}

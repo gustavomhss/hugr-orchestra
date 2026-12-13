@@ -1,0 +1,33 @@
+{
+  "schema": "genesis.documentary-predecessor-release/v1",
+  "coordinator": "/root",
+  "release": {
+    "path": "reviews/extensions-l1-release.json",
+    "bytes": 8779,
+    "sha256": "31b95baf5b5cf7b0dba99032fab89fd7746c4a7d0d065007079e6c224f0d7b71"
+  },
+  "decision": "PAIRED_DOCUMENTARY_PASS",
+  "bodies": [
+    {
+      "key": "s1.runtime.codemode_openapi.l1",
+      "byte_length": 3345,
+      "sha256": "d9b52e10ea8d0a078dac8c6c7b89be703c976865eef91fb1bbed4bc85c5ccdd8"
+    },
+    {
+      "key": "s1.runtime.codemode.l1",
+      "byte_length": 4465,
+      "sha256": "b1751d5a0c1c801b7bccfdbbb486d2f63f47a7cd47f2132811608139bf82f462"
+    },
+    {
+      "key": "s1.runtime.plugin.l1",
+      "byte_length": 4240,
+      "sha256": "2fdfda4c210dc7de2da99a64a6709f3dfa1a9590e46c3288dbcd559efc134abd"
+    }
+  ],
+  "local_criteria_per_body": 21,
+  "preserved_holds": 11,
+  "preserved_historical_gaps": 7,
+  "complete_CC2": "HOLD",
+  "native_binding_or_consumer_acceptance": false,
+  "scope": "Three L1 documentary prerequisites only. Extension Contracts L2 requires bounded reconciliation and its own exact review. No peer opinion text included."
+}

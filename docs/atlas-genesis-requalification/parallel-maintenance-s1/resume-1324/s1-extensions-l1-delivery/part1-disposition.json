@@ -1,0 +1,21 @@
+{
+  "schema": "genesis.transport-receiver-confirmation/v1",
+  "recorded_utc": "2026-12-13T14:25:53.381411+00:00",
+  "reviewer": "/root/resume_j2",
+  "scope": "Extensions L1 part 1 of 13 reception only; no semantic vote",
+  "prior_transport_receipt": {
+    "path": "transmission-paused-after-part1.json",
+    "bytes": 7979,
+    "sha256": "41a7ef063cf4307ec9a7df2d0a3c043fce8392fae9239f2aef8e7ccb231b5f1b"
+  },
+  "confirmation": {
+    "path": "j2-part1-receipt-confirmation-original.md",
+    "bytes": 497,
+    "sha256": "3ce4bf8754d1211f010d1733f4f5088f460e949a07a6e46e2f1a0a461d7ff1e6",
+    "preservation": "Actual collaboration response transcribed by ROOT with final LF; not provider byte attestation"
+  },
+  "receiver_report": "Canonical start, all three sections and canonical ending visible; no perceived internal truncation",
+  "coordinator_disposition": "Continue distinct parts 2 through 13 to both reviewers. No part 1 retransmission. Tool-output context truncations remain uncertain acknowledgments until final recipient completeness checks; actual transport errors still stop delivery.",
+  "files_or_product_tools_by_receiver": false,
+  "semantic_judgment": false
+}

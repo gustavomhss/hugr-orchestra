@@ -1,0 +1,84 @@
+{
+  "schema": "genesis.prepared-next-documentary-selection/v1",
+  "coordinator": "/root",
+  "recorded_utc": "2026-12-13T08:32:43.014467+00:00",
+  "source": {
+    "path": "s1-next/recovered/prepared-set-117.json",
+    "bytes": 187289,
+    "sha256": "dbc2dca0e54a70803c6ad1d96860cd2cb99a40dabcf48bc7f27733495a9e5d39",
+    "repository_path": "docs/atlas-genesis-requalification/s1-prepared-candidate-set-117.json",
+    "commit": "96c10d6745279a33d8e9f4c8669c09fa43c1d76e",
+    "git_blob": "a50037cebeb3a3a5e9f242d90b901b92134ef220"
+  },
+  "selection_basis": "All three are already prepared and have zero build predecessors. Together they are exactly the three predecessors of prepared Extension Contracts L2. OpenAPI is the smallest independent prepared body; size breaks a scheduling tie only, not a normative priority.",
+  "bodies": [
+    {
+      "key": "s1.runtime.codemode_openapi.l1",
+      "source_pointer": "/documents/26",
+      "candidate": {
+        "ledger": {
+          "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-91.json",
+          "git_blob_sha": "0f08ba6d0f7ce95f50371b4cdde1e12768672f27",
+          "sha256": "a3675652a8672a45f140d6d88edabaa3f16186746d7e8336fe1eeec1699e628a",
+          "byte_length": 128640,
+          "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743"
+        },
+        "json_pointer": "/documents/1/candidate/body",
+        "encoding": "utf-8",
+        "sha256": "d9b52e10ea8d0a078dac8c6c7b89be703c976865eef91fb1bbed4bc85c5ccdd8",
+        "byte_length": 3345
+      },
+      "build_dependencies": [],
+      "predecessor_gate": "NO_BUILD_PREDECESSORS",
+      "documentary_status": "PENDING_REVIEW"
+    },
+    {
+      "key": "s1.runtime.codemode.l1",
+      "source_pointer": "/documents/25",
+      "candidate": {
+        "ledger": {
+          "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-91.json",
+          "git_blob_sha": "0f08ba6d0f7ce95f50371b4cdde1e12768672f27",
+          "sha256": "a3675652a8672a45f140d6d88edabaa3f16186746d7e8336fe1eeec1699e628a",
+          "byte_length": 128640,
+          "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743"
+        },
+        "json_pointer": "/documents/0/candidate/body",
+        "encoding": "utf-8",
+        "sha256": "b1751d5a0c1c801b7bccfdbbb486d2f63f47a7cd47f2132811608139bf82f462",
+        "byte_length": 4465
+      },
+      "build_dependencies": [],
+      "predecessor_gate": "NO_BUILD_PREDECESSORS",
+      "documentary_status": "PENDING_REVIEW"
+    },
+    {
+      "key": "s1.runtime.plugin.l1",
+      "source_pointer": "/documents/34",
+      "candidate": {
+        "ledger": {
+          "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-92.json",
+          "git_blob_sha": "0d394c51ca68592efc5d459d3fa65698dfa56cd1",
+          "sha256": "2037274f99f8b2ebef60a0711a119f947d42280ea4f06d13256f6854a2ea0e48",
+          "byte_length": 187651,
+          "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743"
+        },
+        "json_pointer": "/documents/4/candidate/body",
+        "encoding": "utf-8",
+        "sha256": "2fdfda4c210dc7de2da99a64a6709f3dfa1a9590e46c3288dbcd559efc134abd",
+        "byte_length": 4240
+      },
+      "build_dependencies": [],
+      "predecessor_gate": "NO_BUILD_PREDECESSORS",
+      "documentary_status": "PENDING_REVIEW"
+    }
+  ],
+  "body_bytes_total": 12050,
+  "eligible_dependents_after_own_reviews": {
+    "key": "s1.subslice05.extension-contracts.l2",
+    "source_pointer": "/documents/46",
+    "current_status": "PREDECESSOR_REVIEWS_PENDING",
+    "automatic_acceptance": false
+  },
+  "scope": "Precedence and scheduling metadata only; no new packet, body edit, semantic approval, native binding or consumer result."
+}

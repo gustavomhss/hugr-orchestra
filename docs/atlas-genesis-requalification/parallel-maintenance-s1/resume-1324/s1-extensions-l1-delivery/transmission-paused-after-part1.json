@@ -1,0 +1,220 @@
+{
+  "schema": "genesis.literal-transport-receipt/v1",
+  "authorization": {
+    "coordinator": "/root",
+    "frozen_commit": "380cd6149e1b8c609000e27c91fbe7fbacb37850",
+    "scope": "Literal transport only; 13 parts to each existing reviewer; send_message only."
+  },
+  "packet": {
+    "file": "review-packet.md",
+    "byte_length": 95217,
+    "sha256": "6ceb0118d42842154fed2d93f1bf7a1a24fc2b0b1659eea17da210461049d6ca"
+  },
+  "manifest_sha256": "db0fcbb6fc24da8e0c6b7a80f9ea448b484f0e859f1f209023c42a3b54435ebf",
+  "dispatch_index_sha256": "f41799ecfb1c8e3640e2eef038643074b3ac7041ec1ad832c45c023f0bb15055",
+  "parts": [
+    {
+      "part": 1,
+      "file": "dispatch/messages/part-01.txt",
+      "offset_utf8_byte": 0,
+      "byte_length": 7943,
+      "sha256": "b80e071382ad867a08b1d316a0ac42a8be2f32a4c8f0f8e1e565de5ec587d60c",
+      "leading_lf": 0,
+      "trailing_lf": 2
+    },
+    {
+      "part": 2,
+      "file": "dispatch/messages/part-02.txt",
+      "offset_utf8_byte": 7943,
+      "byte_length": 7805,
+      "sha256": "100de31a261f099c6e1b14eeddcac81b07d8ef6951f0115471a33a3c1ee48657",
+      "leading_lf": 0,
+      "trailing_lf": 1
+    },
+    {
+      "part": 3,
+      "file": "dispatch/messages/part-03.txt",
+      "offset_utf8_byte": 15748,
+      "byte_length": 7869,
+      "sha256": "a521ee0667eaea5b368adffd9c238911473b2b2b2a0d9acafdf3f79b68fafa25",
+      "leading_lf": 0,
+      "trailing_lf": 2
+    },
+    {
+      "part": 4,
+      "file": "dispatch/messages/part-04.txt",
+      "offset_utf8_byte": 23617,
+      "byte_length": 7852,
+      "sha256": "031c0026f45fa4068a243b10b416dec63dceecf488155bd7b2fbbeb3c99d8c4f",
+      "leading_lf": 0,
+      "trailing_lf": 2
+    },
+    {
+      "part": 5,
+      "file": "dispatch/messages/part-05.txt",
+      "offset_utf8_byte": 31469,
+      "byte_length": 7913,
+      "sha256": "41924d82289eeb56373276194466e9ce9865e9e35560b2a0b873e06947a73f5b",
+      "leading_lf": 0,
+      "trailing_lf": 1
+    },
+    {
+      "part": 6,
+      "file": "dispatch/messages/part-06.txt",
+      "offset_utf8_byte": 39382,
+      "byte_length": 7844,
+      "sha256": "0d3d4a0b21e176276c54403de000b43cd41685ed36bae4b99c909d2f34f400d4",
+      "leading_lf": 0,
+      "trailing_lf": 2
+    },
+    {
+      "part": 7,
+      "file": "dispatch/messages/part-07.txt",
+      "offset_utf8_byte": 47226,
+      "byte_length": 7691,
+      "sha256": "ff94fcd86492dcc42256a3e9b46f7c1ee910fbe531a1056b20b33fd9d63250ae",
+      "leading_lf": 0,
+      "trailing_lf": 2
+    },
+    {
+      "part": 8,
+      "file": "dispatch/messages/part-08.txt",
+      "offset_utf8_byte": 54917,
+      "byte_length": 7123,
+      "sha256": "ff789d186476007ebfcffcf72b2bda6cf153c6d07752ea6b05f60bb2c3f3d5a0",
+      "leading_lf": 0,
+      "trailing_lf": 2
+    },
+    {
+      "part": 9,
+      "file": "dispatch/messages/part-09.txt",
+      "offset_utf8_byte": 62040,
+      "byte_length": 6948,
+      "sha256": "7809dc8c21e1720bd9a065fe8f2ad31db72af4e63be6fda6b609a7ad8a5180d3",
+      "leading_lf": 0,
+      "trailing_lf": 2
+    },
+    {
+      "part": 10,
+      "file": "dispatch/messages/part-10.txt",
+      "offset_utf8_byte": 68988,
+      "byte_length": 7425,
+      "sha256": "289b175982b997e8b01342334bdf3827fae404303a1fcdeed88eee044ce4ad35",
+      "leading_lf": 0,
+      "trailing_lf": 2
+    },
+    {
+      "part": 11,
+      "file": "dispatch/messages/part-11.txt",
+      "offset_utf8_byte": 76413,
+      "byte_length": 6861,
+      "sha256": "ca934d50a7261bb4c384e23b9b57d7935f5a1c1abaf5a7cb95a61b308e26ba7a",
+      "leading_lf": 0,
+      "trailing_lf": 2
+    },
+    {
+      "part": 12,
+      "file": "dispatch/messages/part-12.txt",
+      "offset_utf8_byte": 83274,
+      "byte_length": 7968,
+      "sha256": "30ef07776ce495c09967a8a13afd7131b8c749fefbf68ff554acfb2915096a35",
+      "leading_lf": 0,
+      "trailing_lf": 2
+    },
+    {
+      "part": 13,
+      "file": "dispatch/messages/part-13.txt",
+      "offset_utf8_byte": 91242,
+      "byte_length": 3975,
+      "sha256": "d0fec27e2dee1c4ee5c2e592c54ccae54f94559454e07173eaf7a3268ba74674",
+      "leading_lf": 0,
+      "trailing_lf": 2
+    }
+  ],
+  "recipients": [
+    "/root/resume_j1",
+    "/root/resume_j2"
+  ],
+  "state": "STOPPED_PENDING_ROOT_DIRECTION_AFTER_TOOL_OUTPUT_TRUNCATION",
+  "planned_calls": 26,
+  "attempts": [
+    {
+      "local_call_ordinal": 1,
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j1",
+      "part": 1,
+      "canonical_payload_bytes": 7943,
+      "canonical_payload_sha256": "b80e071382ad867a08b1d316a0ac42a8be2f32a4c8f0f8e1e565de5ec587d60c",
+      "canonical_leading_lf": 0,
+      "canonical_trailing_lf": 2,
+      "source_read_at_utc": "2026-12-13T14:21:34.492373+00:00",
+      "expected_framed_argument_bytes": 8361,
+      "expected_framed_argument_sha256": "0bc2685f638d153d02e34dfd6db2a098020ae172206829fe3d96dea0e0e211e8",
+      "framed_hash_basis": "Canonical source plus expected external framing; not independent measurement of the actual sent or host-received argument.",
+      "recorded_at_utc": "2026-12-13T14:24:18.251304+00:00",
+      "tool_message_id": null,
+      "host_byte_attestation": false,
+      "recipient_comprehension_claim": false,
+      "timestamp_scope": "Source-read time and later local recording time bound the call; no exact host call/delivery timestamp is available.",
+      "observed_result": "",
+      "tool_call_returned_normally": true,
+      "error_or_truncation_reported": false,
+      "delivery_status": "NORMAL_EMPTY_TOOL_RETURN; no independent byte or comprehension attestation"
+    },
+    {
+      "local_call_ordinal": 2,
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j2",
+      "part": 1,
+      "canonical_payload_bytes": 7943,
+      "canonical_payload_sha256": "b80e071382ad867a08b1d316a0ac42a8be2f32a4c8f0f8e1e565de5ec587d60c",
+      "canonical_leading_lf": 0,
+      "canonical_trailing_lf": 2,
+      "source_read_at_utc": "2026-12-13T14:21:34.492373+00:00",
+      "expected_framed_argument_bytes": 8361,
+      "expected_framed_argument_sha256": "0bc2685f638d153d02e34dfd6db2a098020ae172206829fe3d96dea0e0e211e8",
+      "framed_hash_basis": "Canonical source plus expected external framing; not independent measurement of the actual sent or host-received argument.",
+      "recorded_at_utc": "2026-12-13T14:24:18.251304+00:00",
+      "tool_message_id": null,
+      "host_byte_attestation": false,
+      "recipient_comprehension_claim": false,
+      "timestamp_scope": "Source-read time and later local recording time bound the call; no exact host call/delivery timestamp is available.",
+      "observed_result": "Output exceeded the available model context and was truncated",
+      "tool_call_returned_normally": null,
+      "error_or_truncation_reported": true,
+      "delivery_status": "UNCERTAIN; tool output truncation warning observed; content delivery and integrity not established"
+    }
+  ],
+  "host_byte_attestation": false,
+  "recipient_comprehension_claim": false,
+  "tool_timestamp_available": false,
+  "timestamp_basis": "Local UTC source-read and post-tool-return observation bounds; not host delivery event times.",
+  "corrections": [],
+  "notes": [
+    "Frozen files were verified locally; their bytes are unchanged.",
+    "Recipients must await ROOT activation after the complete packet.",
+    "Paths identify provenance only; D10 direct-file authorization does not extend to this packet.",
+    "No followup_task or judge response/status inspection by transporter.",
+    "Stopped after J2 part 1 warning, before any part 2 send, per current ROOT instruction. No retransmission attempted. Source and frozen packet were not edited."
+  ],
+  "actual_calls": 2,
+  "normal_empty_returns": 1,
+  "uncertain_returns": 1,
+  "unsent_parts_for_each_recipient": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "remaining_planned_calls": 24,
+  "automatic_retransmissions": 0,
+  "last_recorded_at_utc": "2026-12-13T14:24:18.251304+00:00"
+}

@@ -1,0 +1,424 @@
+{
+  "schema": "genesis.native16-public-inputs/v1",
+  "status": "AUTHORED_FOR_CI_PREPARATION_NOT_EXECUTED",
+  "files": [
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/core-j1-original.md",
+      "bytes": 11770,
+      "sha256": "86396296813c48cc687dffd9b44b0f0fb49e4fd3d6075f1a23e4a7dcb36afafb"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/core-j2-original.md",
+      "bytes": 11846,
+      "sha256": "e9a5488f0d62ae8c1f756d57b0d984c0dd224a6c70fc25eea4f9ec5c7b38edc3"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l2-j1-original.md",
+      "bytes": 9993,
+      "sha256": "840f23440688a1df486c3a2944ae9068fa0cb37f452e993deb755942926594ad"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l2-j2-original.md",
+      "bytes": 10310,
+      "sha256": "0c40bcd982b3e7885f62f116911c9a5483b71398116b90ef31213558ba25c498"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l3-j1-original.md",
+      "bytes": 9804,
+      "sha256": "0b500f35dab993dfa8378949071a09cd9545d3614dd6ebbcb5f3709f99c5568a"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l3-j1-supplement-01.md",
+      "bytes": 2217,
+      "sha256": "069ff912ab5a25f4dcdb1de5ea8440b7472ac9c626c334692d51a61644408323"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l3-j2-original.md",
+      "bytes": 9276,
+      "sha256": "88577c249b412ac85eedc94fd5e5cd073ae25dbd01fd19634e681503a5e00b57"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l3-j2-supplement-01.md",
+      "bytes": 6411,
+      "sha256": "8a5b563f996f67cbb22be24e59e3e83fbf1dec06c0f3d0210c54f6a3759f3b08"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l3-release.json",
+      "bytes": 4124,
+      "sha256": "f91956485b2ca5fab780b11df4a62277f1cb21718178f50e6a5f99e323533855"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l4-j1-original.md",
+      "bytes": 9637,
+      "sha256": "8193450bd619cfe4ffabb5ae226b39e4bc5ff178e2928c970e38222c8d826e91"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l4-j1-supplement-01.md",
+      "bytes": 2985,
+      "sha256": "131ab6f431d76702b590e9772cec271ddfd3e9836a973508a3f928c0cd09d854"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l4-j2-original.md",
+      "bytes": 9291,
+      "sha256": "5bd6565f7c18a85119f6a089a0871025ff613d32e04885f067b89e371d12fd40"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l4-j2-supplement-01.md",
+      "bytes": 7364,
+      "sha256": "4c20675175fe2a6a4e5825569060b3e1f7ea2eadbea9df6f2de5c1dc76a15b7f"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l4-release.json",
+      "bytes": 4817,
+      "sha256": "f954bf88489fb258fcef2583423a6a0cb210ee89ce00e9bd9f763b9013d12858"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/release.json",
+      "bytes": 4417,
+      "sha256": "4e50f100d0fd642fd08f87442a0c83253393b7f740c9ee9dc4ec7a323888de47"
+    },
+    {
+      "path": "docs/specs/v2/session.md",
+      "bytes": 29619,
+      "sha256": "6397adc10452505993f7a2ed982837975b81a7d1514cc187198eb0228aeffce4"
+    },
+    {
+      "path": "evaluation-plan-membership-v2/compatibility-decision.md",
+      "bytes": 8658,
+      "sha256": "484207de43bd2d0cfc23a52a8c0ae5a6e5896c691fb351a2315b5f7b9e66e805"
+    },
+    {
+      "path": "evaluation-plan-membership-v2/controls-prospective.json",
+      "bytes": 10876,
+      "sha256": "d2b47fd235a54a8287aae33ca1f5afc64b3057fd4ed1ae134666d95ea0077251"
+    },
+    {
+      "path": "evaluation-plan-membership-v2/maintenance-case-instantiated.json",
+      "bytes": 6436,
+      "sha256": "18aa16c38da1ed0e8bf86a4e0e046cacaa1d3efff1af9e0c047bfe4e605dc418"
+    },
+    {
+      "path": "evaluation-plan-membership-v2/runtime-qualification.json",
+      "bytes": 865,
+      "sha256": "7d1f02a42aec55e49dec0dd4283fe6f7da557877b53f685d17b43c7a83e85f40"
+    },
+    {
+      "path": "evaluation-plan-native16/entry-additions.json",
+      "bytes": 8892,
+      "sha256": "2b7a2d1059a989d9a1fa1a4f8723dac7a91bed02b82117d405f65f0e414ee74e"
+    },
+    {
+      "path": "evaluation-plan-native16/public-provenance.json",
+      "bytes": 41596,
+      "sha256": "fb838af22487a77a4090b5ca553a400f298b018be1ac36a79afee11126b8a7ec"
+    },
+    {
+      "path": "evaluation-plan-native16/selected-original-d11-d13.json",
+      "bytes": 2245,
+      "sha256": "8557debc133b08fe04532ad8ce0278da4f4990f5df0caf131d08382fa1ad478f"
+    },
+    {
+      "path": "evaluation-plan-native16/transformation-checks.json",
+      "bytes": 41153,
+      "sha256": "23a6b62c3283703b1a6c448edcf740821bd677d7f729cfd7cdc5bc09fb30677c"
+    },
+    {
+      "path": "genesis-native16/evidence/historical-native-six-artifact-records.json",
+      "bytes": 53859,
+      "sha256": "2e813c44a877e3f8dd16f347ceebd59afcd014509cac52e22a7e2644c3f6b367"
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l3/holds-preserved.json",
+      "bytes": 75300,
+      "sha256": "a88a0dcf25445a41356c585af79c15462b4909d206f87c9ce065dd12c8a93820"
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l3/literal-patches.json",
+      "bytes": 9135,
+      "sha256": "b4a5a45350cb319ce25f4b9ef4b776ba25e8c50716f849bf2afac819e6dbaf90"
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l3/mechanical-receipt.json",
+      "bytes": 1634,
+      "sha256": "7573e911020018f885526b64fd904e8427ee2054a38c22e475dab2a804fff247"
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l3/metadata.json",
+      "bytes": 26806,
+      "sha256": "1b802e18fb61ba929256b3a93606e18363f09f328a770f36fd57a06764e40169"
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l3/predecessor-reconciliation.json",
+      "bytes": 20962,
+      "sha256": "2bdf1da94452b30e53d42e3a551bfdd178b8d95b17e9d19aa0ac46fe344b4069"
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l3/recipe.json",
+      "bytes": 3260,
+      "sha256": "ce6e6e0750574c17a636c4af7b99c324cbcbaba403fa2c5da4ad33dac3f85b58"
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l3/supplement-01/evidence.md",
+      "bytes": 2586,
+      "sha256": "1b598556e7786ab89257709af25436ad7eec408e262fbd05ceb5bf8ec27b89a0"
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l4/r1/holds-preserved.json",
+      "bytes": 84992,
+      "sha256": "bf0cbe7a31e6ccb9624dde14197690ad5f3215c29418ea267e1f9811d0816d39"
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l4/r1/l4-specific-limitations.json",
+      "bytes": 3459,
+      "sha256": "0342ff9740e72a4fa856eba8cac4a2a6db7aaddcf57dd29b082783c9896af7e0"
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l4/r1/literal-patches.json",
+      "bytes": 10128,
+      "sha256": "ad65b01fb2120caa3feb156c27ff3f640ddbd49eaba4f1f8f5e9798223434aba"
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l4/r1/mechanical-receipt.json",
+      "bytes": 2597,
+      "sha256": "b444d08d592d8c5e792c1871fb717ccf3d0aad6071e231d4da50a35b666a2b54"
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l4/r1/metadata.json",
+      "bytes": 24161,
+      "sha256": "45aca18122f45d6c52e7f8f335a98b7dc476ab988efed55e47b117618ec7323f"
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l4/r1/predecessor-reconciliation.json",
+      "bytes": 19549,
+      "sha256": "74fc42190136e84191b29b58f6910d2152074f726c0381cdbdbde73f1bfa4abf"
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l4/r1/producer-request-original.md",
+      "bytes": 1522,
+      "sha256": "dfafac66f955013a37928a74d5fc5d142032ef22cc6350712a2ca8663bd44e5e"
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l4/r1/recipe.json",
+      "bytes": 5565,
+      "sha256": "9b35c8846231e67d86470453a555024f0c23e8e798a8870afc3ff77163461e92"
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l4/r1/runtime-protocol.md",
+      "bytes": 10217,
+      "sha256": "c0f9c2422eea54343b006a683e788844bfc8d165c905afea8226aef7e98f0237"
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/l4/supplement-01/evidence.md",
+      "bytes": 10682,
+      "sha256": "93d435bb6828fafe11ca12f5f1ab8194332852c9971565e7d85877f5372fa4a2"
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/producer-request-finite.md",
+      "bytes": 2528,
+      "sha256": "d4f6b7e56c98d693b76456491bd94494bfd5fd62e26a3ecbbde634236e83d07b"
+    },
+    {
+      "path": "genesis-native16/evidence/s1-next/producer-response.md",
+      "bytes": 3569,
+      "sha256": "a62e6f2c7fa0c23f7b6a4d3ca0e0fb40a1cdd8082ddb0b495f87d0d524b8a682"
+    },
+    {
+      "path": "genesis-native16/evidence/s1/core-next/exact-patches.json",
+      "bytes": 10531,
+      "sha256": "23fcdf1429de7d9fe6b1bbd0103a48043b8f888a08fec7c8f4fa91efb3492e5c"
+    },
+    {
+      "path": "genesis-native16/evidence/s1/core-next/holds-preserved.json",
+      "bytes": 2157,
+      "sha256": "80a4fc937df78e76e7c37c2655f5dff8995574b134217497902415c31b109648"
+    },
+    {
+      "path": "genesis-native16/evidence/s1/core-next/mechanical-receipt.json",
+      "bytes": 3056,
+      "sha256": "48af0113261377b9b998b921e909fdbdca4e9fc00c300dc60e9bcd60327a404f"
+    },
+    {
+      "path": "genesis-native16/evidence/s1/core-next/producer-request.md",
+      "bytes": 797,
+      "sha256": "cbb27ebe862322e559a6dae61b0439b2b4bb3a647c580b5c59ee9af6b697474f"
+    },
+    {
+      "path": "genesis-native16/evidence/s1/core-next/producer-response.md",
+      "bytes": 2071,
+      "sha256": "a9aa98eb357b83d7ef6e8db5adc87cd89e38711b5ac51a57300dff07de201544"
+    },
+    {
+      "path": "genesis-native16/evidence/s1/core-next/public-contract-v1.json",
+      "bytes": 2295,
+      "sha256": "f84ef5ef4bf8104988275e73837c13fd6128e2cbe4e901440e62baadc6288029"
+    },
+    {
+      "path": "genesis-native16/evidence/s1/core-next/source-capture-index.json",
+      "bytes": 20092,
+      "sha256": "f2494a095eb614514ddacd5bd6a62dba62aee251fb113e751b1c095fcd7272f8"
+    },
+    {
+      "path": "genesis-native16/evidence/s1/core-next/source-deltas-all.md",
+      "bytes": 165427,
+      "sha256": "d69f12da5bc65cd70e00fba50c734ba5ff080ef689b95d64bb362ddf47cc1519"
+    },
+    {
+      "path": "genesis-native16/evidence/s1/l2-local-contracts/holds-preserved.json",
+      "bytes": 51722,
+      "sha256": "b9f1fccd65958259a5491815756e83add038959e4900d2a5d5a66b3d1e465195"
+    },
+    {
+      "path": "genesis-native16/evidence/s1/l2-local-contracts/literal-patches.json",
+      "bytes": 2765,
+      "sha256": "c2b36d05dcb7fe23ab99acfb8de5a6abbacafcdd70da921444c66400aa663d48"
+    },
+    {
+      "path": "genesis-native16/evidence/s1/l2-local-contracts/mechanical-receipt.json",
+      "bytes": 10900,
+      "sha256": "ead417e9a2dace613c9fbcefd3b8a30d51120185b5b30bdf12c1656c933550f4"
+    },
+    {
+      "path": "genesis-native16/evidence/s1/l2-local-contracts/metadata.json",
+      "bytes": 25945,
+      "sha256": "510b7dced7f3e8aa7bd84b8d417fc3324f4ea16ea379cea187a94d0adb85c541"
+    },
+    {
+      "path": "genesis-native16/evidence/s1/l2-local-contracts/predecessor-reconciliation.json",
+      "bytes": 59186,
+      "sha256": "f080da037c9d37f896808440006322f71b3f96e96c6c468b961483afe574b1b2"
+    },
+    {
+      "path": "genesis-native16/evidence/s1/l2-local-contracts/producer-request.md",
+      "bytes": 1808,
+      "sha256": "facac5aaeefb205d1203aacbd3081c337e75d74b035100951b72c8e32f8b6fe8"
+    },
+    {
+      "path": "genesis-native16/evidence/s1/l2-local-contracts/producer-response.md",
+      "bytes": 2112,
+      "sha256": "46dfa004f8e4f336cbe4c7430c70688daa3636d08b1e0052c5d00eb3cd757e59"
+    },
+    {
+      "path": "genesis-native16/evidence/s1/l2-local-contracts/recipe.json",
+      "bytes": 4478,
+      "sha256": "76b6d9b1a9de16f069f357b9000ccd528ae43f8c00488b123050addf7094a7c8"
+    },
+    {
+      "path": "genesis-stage2/bodies/upper16/s1.core.persistence.md",
+      "bytes": 7530,
+      "sha256": "d16d4ac4136a9b64a1d42a340954cdf772c97c39a533800ee73527a7b9ae9e8d"
+    },
+    {
+      "path": "genesis-stage2/bodies/upper16/s1.core.session-admission.md",
+      "bytes": 6010,
+      "sha256": "6105aa67108e80f7091ee71839ef6cb2f5dff024097f6deb8a2c0f04cb69cc6d"
+    },
+    {
+      "path": "genesis-stage2/bodies/upper16/s1.core.session-execution.md",
+      "bytes": 5963,
+      "sha256": "7aa097d4de37d20d1361b9566ebddd0b3e1b124b5c539653c944e7b7dbf478c2"
+    },
+    {
+      "path": "genesis-stage2/bodies/upper16/s1.subslice04.integrated-impact.md",
+      "bytes": 20908,
+      "sha256": "a2b26dedb72045d63640535da24ad71438b44fd475079e902c6ddb1a7ca7756d"
+    },
+    {
+      "path": "genesis-stage2/bodies/upper16/s1.subslice04.local-contracts.md",
+      "bytes": 10476,
+      "sha256": "2a22bc098b7c35d32e65ac4201af06877be273c2a092e71635e1526fe489a618"
+    },
+    {
+      "path": "genesis-stage2/bodies/upper16/s1.subslice04.maintenance.md",
+      "bytes": 15964,
+      "sha256": "05ea1ceb9843d7892c76255cb268728d5e042a18f5209b75a3796a9e01226537"
+    },
+    {
+      "path": "genesis-stage2/native-package-s1-upper16.json",
+      "bytes": 1633497,
+      "sha256": "d0d9ddc7b47857b624d9783dc0ce33145eb277bfa4ea931a96557a41d952f760"
+    },
+    {
+      "path": "packages/core/src/database/README.md",
+      "bytes": 2734,
+      "sha256": "250335e41950c5c1e68c91b3c25a3a4335d386350a4998a7406694c87a7a1a25"
+    },
+    {
+      "path": "packages/core/src/database/database.ts",
+      "bytes": 3070,
+      "sha256": "04029c24085e14affccd67e5a92485bdf12a35a8e30bd4a4e1c81f2defded5e1"
+    },
+    {
+      "path": "packages/core/src/database/migration.ts",
+      "bytes": 7143,
+      "sha256": "397fc00d0f9e7af0151c11b05bda173db547f88be32fbb49d8ac5596f4045bd2"
+    },
+    {
+      "path": "packages/core/src/event.ts",
+      "bytes": 34335,
+      "sha256": "5d8931139e889c7410052fa163896abd6300d4cd1970f1832d4a103dcb250ecd"
+    },
+    {
+      "path": "packages/core/src/event/seal.ts",
+      "bytes": 14927,
+      "sha256": "64fa8568bb118d3b838961e46a5b679381f4966db203629c517075e781e9a9f2"
+    },
+    {
+      "path": "packages/core/src/session/execution.ts",
+      "bytes": 2930,
+      "sha256": "44c6ccbe8d33171a1690cf33517aad39897d9cae19ff18f3ab6120dfb64e4408"
+    },
+    {
+      "path": "packages/core/src/session/execution/local.ts",
+      "bytes": 75,
+      "sha256": "941fc48c29d0934c4f4350d45fe5e7c3657603bff559c3d61a8010b3747dd659"
+    },
+    {
+      "path": "packages/core/src/session/history.ts",
+      "bytes": 7711,
+      "sha256": "9c8a076723074d98eeb11e1e9b86f9ffbe7e6e067070d6bc9055c7b791c74f8a"
+    },
+    {
+      "path": "packages/core/src/session/input.ts",
+      "bytes": 14744,
+      "sha256": "54020894518820e973f935215691bf2619f078c86e640cbef9afbc905b02c942"
+    },
+    {
+      "path": "packages/core/src/session/message-updater.ts",
+      "bytes": 30017,
+      "sha256": "3dbef4dbe3c19dd9d0b0c1ff0b9648fb1a24f2dc9d7fddc901c52eb8a1c5984e"
+    },
+    {
+      "path": "packages/core/src/session/projector.ts",
+      "bytes": 19891,
+      "sha256": "6b11d5e5f0cac3f8db5b102da334e01029b23461774d9e58593baf893304147a"
+    },
+    {
+      "path": "packages/core/src/session/run-coordinator.ts",
+      "bytes": 7056,
+      "sha256": "6b5bd85d12adf910d84df0fea9acd13ff2e513199c78bc47735d6dbbace633f1"
+    },
+    {
+      "path": "packages/core/src/session/runner/llm.ts",
+      "bytes": 40507,
+      "sha256": "b923606bf37ae500871103bd96cbb16accf546c1a2b2187a1b774c2d7eb25ba5"
+    },
+    {
+      "path": "packages/core/src/session/sql.ts",
+      "bytes": 7609,
+      "sha256": "96602c0835863cdf6fedb0003bd8e3deeb53968f4467874fb372be2333aa4662"
+    },
+    {
+      "path": "packages/effect-drizzle-sqlite/src/effect-sqlite/driver.ts",
+      "bytes": 3088,
+      "sha256": "3f58650cd257c28b80ce752684f0bd0b53c07a8b6990fd293f39c953d1dbded3"
+    },
+    {
+      "path": "packages/effect-drizzle-sqlite/src/effect-sqlite/session.ts",
+      "bytes": 10799,
+      "sha256": "4fa29583a6cbd148a5a8699dfd96d87944b2b04a559335c461a6e3635d7d9cf1"
+    }
+  ],
+  "regular_bytes": 2909439,
+  "forbidden_payloads_included": false,
+  "native_ids_created": false
+}
