@@ -193,9 +193,9 @@ jobs:
         working-directory: apps/desktop
         run: |
           set -euo pipefail
-          driver="$PWD/test/atlas-delivery/installed-linux-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.node.mjs"
+          driver="$PWD/test/atlas-delivery/installed-release-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.node.mjs"
           trap 'rm -f -- "$driver"' EXIT
-          bun --no-env-file build test/installed-release/linux.ts --target=node --format=esm --packages=external --outfile="$driver"
+          bun test/atlas-delivery/build-installed-driver.ts "$driver"
           cp "$driver" "$ORCHESTRA_DELIVERY_EVIDENCE/driver.node.mjs"
           xvfb-run -a -s '-screen 0 1600x1200x24 -nolisten tcp' dbus-run-session -- node "$driver"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

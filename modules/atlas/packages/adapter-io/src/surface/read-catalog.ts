@@ -163,7 +163,7 @@ function gitRead(repoPath: string, args: readonly string[], mode?: "local"): str
     if (mode !== "local") return runGit(repoPath, args)
     // First read is safe before the project is trusted for execution. Use this project's own index,
     // disable fsmonitor and keep missing promisor objects from causing network traffic.
-    return runGit(repoPath, ["--no-optional-locks", "--git-dir=.git", "--work-tree=.", "-c", "core.fsmonitor=false", ...args], {
+    const invoke = (timeout: number) => runGit(repoPath, ["--no-optional-locks", "--git-dir=.git", "--work-tree=.", "-c", "core.fsmonitor=false", ...args], {
       env: {
         ...process.env,
         GIT_ALLOW_PROTOCOL: "",
@@ -174,9 +174,21 @@ function gitRead(repoPath: string, args: readonly string[], mode?: "local"): str
         GIT_OBJECT_DIRECTORY: undefined,
         GIT_ALTERNATE_OBJECT_DIRECTORIES: undefined,
       },
-      timeout: 2_000,
+      timeout,
       maxBuffer: 8 * 1024 * 1024,
     })
+    const budget = 2_000
+    const started = performance.now()
+    try {
+      return invoke(budget)
+    } catch (error) {
+      // Bun 1.3 on Windows can time out a synchronous spawn immediately after idle (oven-sh/bun#33932).
+      // Only these read-only commands may use the remainder of the original deadline, once.
+      const remaining = budget - Math.ceil(performance.now() - started)
+      if (process.platform !== "win32" || !process.versions.bun || remaining <= 0 ||
+        !(error instanceof Error) || !("code" in error) || error.code !== "ETIMEDOUT") return undefined
+      return invoke(remaining)
+    }
   } catch {
     return undefined
   }

@@ -38,6 +38,8 @@ test("a fresh project's first Atlas read maps the Git index without installing a
     const indexPath = path.join(checkout.path, ".git", "index")
     const stagedIndex = yield* Effect.promise(() => readFile(indexPath))
 
+    // Age Bun's Windows synchronous spawn clock beyond the read deadline, as on the first open after onboarding.
+    if (process.platform === "win32") yield* Effect.sleep("2250 millis")
     const first = yield* atlas.snapshot()
     if (first.state !== "ok") throw new Error("Fresh Atlas project has no structural catalog")
     expect(first.catalog.nodes.map((node) => node.id)).toEqual([".", "src", "src/value.ts"])
@@ -70,4 +72,4 @@ test("a fresh project's first Atlas read maps the Git index without installing a
     expect(yield* Effect.promise(() => readFile(indexPath))).toEqual(stagedIndex)
     expect((yield* Effect.promise(() => readdir(checkout.path))).sort()).toEqual([".git", "local-only.ts", "src"])
   }).pipe(Effect.provide(LayerNode.compile(LayerNode.group([Npm.node, AppProcess.node]))), Effect.scoped))
-})
+}, 30_000)
