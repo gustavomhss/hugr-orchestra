@@ -78,7 +78,7 @@
       "@solid-primitives/storage": "4.3.3",
       "@tailwindcss/vite": "4.1.11",
       "diff": "8.0.2",
-      "dompurify": "3.4.17",
+      "dompurify": "3.5.1",
       "drizzle-kit": "1.0.0-rc.2",
       "drizzle-orm": "1.0.0-rc.2",
       "effect": "4.0.0-beta.83",
@@ -114,7 +114,7 @@
     "@tsconfig/bun": "catalog:",
     "@types/mime-types": "3.0.1",
     "@typescript/native-preview": "catalog:",
-    "glob": "13.0.5",
+    "glob": "14.0.9",
     "husky": "9.1.7",
     "oxlint": "1.60.0",
     "oxlint-tsgolint": "0.21.0",
@@ -157,6 +157,7 @@
     "@types/bun": "catalog:",
     "@types/node": "catalog:",
     "cross-spawn": "catalog:",
+    "fast-xml-parser": "5.12.1",
     "toml": "5.0.1"
   },
   "patchedDependencies": {
