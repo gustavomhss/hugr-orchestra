@@ -292,7 +292,7 @@ jobs:
       - name: Build the exact unsigned Desktop
         working-directory: apps/desktop
         run: bun test/omni-smoke/build.ts
-      - name: Observe one launch and one first Monitor visit
+      - name: Measure cold and warm startup and both first Monitor visits
         working-directory: apps/desktop
         env:
           STARTUP_HOST: ${{ runner.environment }}
@@ -309,7 +309,10 @@ jobs:
           path: |
             apps/desktop/.omni-desktop-evidence/build.json
             apps/desktop/.omni-desktop-evidence/mac-startup.json
+            apps/desktop/.omni-desktop-evidence/mac-startup-warm.json
+            apps/desktop/.omni-desktop-evidence/mac-startup-pair.json
             apps/desktop/.omni-desktop-evidence/monitor.png
+            apps/desktop/.omni-desktop-evidence/monitor-warm.png
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 7
