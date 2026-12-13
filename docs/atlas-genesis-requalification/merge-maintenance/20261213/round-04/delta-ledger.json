@@ -1,0 +1,340 @@
+{
+  "schema": "genesis.merge-maintenance-delta/v1",
+  "previous_target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+  "target": "660a1003649585d6c3130fc50d417b66b62de807",
+  "consolidation_receipt": {
+    "run": 49163073809,
+    "artifact": 16696743332,
+    "sha256": "2621aaf885bdc67e8b9d5258360b703c836d88a696cb77fb00a1b7eea96d86f6",
+    "prior_verified_patches": 25,
+    "prior_text_successors": 23,
+    "prior_receipts_verified": 562,
+    "prior_candidate_records": 124
+  },
+  "patches": [
+    {
+      "key": "s5.cli.source-l1.adopted",
+      "base": {
+        "commit": "8fecb6f8c7b55bf2da3a85c4c10f8a8de77d9534",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/cli-l1/body.md",
+        "git_blob": "d2fed92991bc9204f40282978bcfafd1c4758d41"
+      },
+      "target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "prs": [
+        1976,
+        2003,
+        2004,
+        2005
+      ],
+      "anchor": "## Distribution, tests and release evidence boundaries",
+      "patch": "**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1976, #2003, #2004, #2005).** The current CLI product supplies one execution registry with ClaudeCodeHost, ZCodeHost (GLM) and GeminiHost. All share the existing Core Session and turn settlement. The registry rejects multiple owners and supports only documented, qualified and, when negotiated, actually advertised capabilities. Account discovery/sign-in belongs to the native adapters, not to a duplicate CLI credential store; installation and account observation do not imply model entitlement. GLM uses the supported source-pinned ZCode composition; Gemini uses managed standalone agy via ACP. Neither introduces an API billing fallback. The historical source-only adopted body's scope is preserved; controlled Linux integration is not a paid-service inference or installed release receipt.\n\nPinned sources: [apps/cli/src/host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/apps/cli/src/host.ts); [packages/core/src/host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/host.ts); [packages/core/src/session/runner/execution-host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session/runner/execution-host.ts); [docs/specs/plugin-mode/production-delivery.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/specs/plugin-mode/production-delivery.md). Original historical evidence and scope are preserved; no new approval or native publication.\n\n",
+      "output": "bodies/s5.cli.source-l1.adopted.md",
+      "source_refs": [
+        {
+          "path": "apps/cli/src/host.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "60b87fefbccc7b13e400cab39c55f57e82f0e444"
+        },
+        {
+          "path": "packages/core/src/host.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "1a21fa00863b3dbb4374d68d02cb2bc380cceefd"
+        },
+        {
+          "path": "packages/core/src/session/runner/execution-host.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "571704ca9a7bac8ed476c49e033ffaecb9bc0147"
+        },
+        {
+          "path": "docs/specs/plugin-mode/production-delivery.md",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "b6a4def1552d6653b928d1d76f1ad7a010a64048"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "platform200:a-03",
+      "base": {
+        "commit": "0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261113-external-platform-200/bodies/a-03.md",
+        "git_blob": "ff8c1b00d226104d1f9064320ec0ff3c99b6f259"
+      },
+      "target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "prs": [
+        1990,
+        1999,
+        2006,
+        2007
+      ],
+      "anchor": "## P039 — .github/workflows/test.yml",
+      "patch": "**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1990, #1999, #2006, #2007).** **P025/P036/P037 — atualização do contrato de distribuição.** Os produtores CLI/Desktop agora constroem artefatos originais e recusam publish=true, que pertence a release-promote. O snapshot de modelos é vinculado aos dois produtores; os pares Omni GNU portáveis são verificados no archive CLI e nas duas localizações Desktop DEB, com floor GLIBC_2.17 e supervisor estático. A lane de installed release verifica identidades dos produtores, digests, instalação e assinaturas/update quando aplicáveis; Windows funcional unsigned não implica assinatura. O run 49123118792 permaneceu red nos dois produtores Windows, com consumidores Windows skipped; sete células instaladas Linux/macOS passaram. O relato é do run original, não autorização de release. Os novos locadores release-installed e guia de release são evidência adicional, não membros históricos do Platform200.\n\nPinned sources: [.github/workflows/distribution-bundle.yml](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/.github/workflows/distribution-bundle.yml); [.github/workflows/release-cli.yml](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/.github/workflows/release-cli.yml); [.github/workflows/release-desktop.yml](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/.github/workflows/release-desktop.yml); [.github/workflows/release-installed.yml](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/.github/workflows/release-installed.yml); [docs/guides/releases.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/guides/releases.md). Original historical evidence and scope are preserved; no new approval or native publication.\n\n",
+      "output": "bodies/platform200-a-03.md",
+      "source_refs": [
+        {
+          "path": ".github/workflows/distribution-bundle.yml",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "db62647c849590c9902288dbdedba11583b0eb89"
+        },
+        {
+          "path": ".github/workflows/release-cli.yml",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "c7a8f53dd2af7208336dcfcf3d451b8d74b97485"
+        },
+        {
+          "path": ".github/workflows/release-desktop.yml",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "abaceb18b61a26639461230ab7e449aa7cfb1f07"
+        },
+        {
+          "path": ".github/workflows/release-installed.yml",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "4cdf679a874504e554b4d69ec25d04bfc13715b0"
+        },
+        {
+          "path": "docs/guides/releases.md",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "f1e04e7c970ba06f416692b4bff91324ed0d5871"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "platform200:a-04",
+      "base": {
+        "commit": "0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261113-external-platform-200/bodies/a-04.md",
+        "git_blob": "1c94b998ce92c9b48434b487242ad5ddfd2a46c7"
+      },
+      "target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "prs": [
+        1990,
+        1999,
+        2006,
+        2007
+      ],
+      "anchor": "## P108 — nix/W5-readiness.md",
+      "patch": "**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1990, #1999, #2006, #2007).** **P104/P105/P106 — leitura atual delimitada.** O contrato de distribuição deve distinguir build/qualificação dos produtores, prova de instalação e promoção dos artefatos originais. A lane GNU CLI produz addon portável e supervisor estático, compara os bytes arquivados e verifica o floor GLIBC_2.17; a prova de CLI instalada usa Ubuntu 22.04. A promoção não recompila nem edita artefatos aprovados, exige os recibos e digests da versão. Isto resolve apenas a descrição antiga de publicação direta e de compatibilidade GNU, não requalifica derivações Nix ou os demais caminhos históricos.\n\nPinned sources: [.github/workflows/distribution-bundle.yml](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/.github/workflows/distribution-bundle.yml); [.github/workflows/release-cli.yml](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/.github/workflows/release-cli.yml); [docs/guides/releases.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/guides/releases.md). Original historical evidence and scope are preserved; no new approval or native publication.\n\n",
+      "output": "bodies/platform200-a-04.md",
+      "source_refs": [
+        {
+          "path": ".github/workflows/distribution-bundle.yml",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "db62647c849590c9902288dbdedba11583b0eb89"
+        },
+        {
+          "path": ".github/workflows/release-cli.yml",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "c7a8f53dd2af7208336dcfcf3d451b8d74b97485"
+        },
+        {
+          "path": "docs/guides/releases.md",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "f1e04e7c970ba06f416692b4bff91324ed0d5871"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "S4:L1:atlas-engine",
+      "base": {
+        "commit": "abd2682f80a98e385606d5a97f8c39c0660870da",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/bodies/S4-L1-atlas-engine.md",
+        "git_blob": "d44a43be0672f700b89b908b410407cecce62327"
+      },
+      "target": "660a1003649585d6c3130fc50d417b66b62de807",
+      "prs": [
+        2009
+      ],
+      "anchor": "## Maintenance starting points and bounded gaps",
+      "patch": "**Incremental merge delta — dev `660a1003649585d6c3130fc50d417b66b62de807` (#2009).** The opt-in orchestra-file-index reads tracked working-tree files and explicit additional paths, fingerprints bytes, emits file-level SCIP plus a private digest-addressed byte-range report, and represents literal module links, supported local project references, CSS imports, tracked symlink destinations and missing targets. Resolution can use tracked relative sources, declared workspace exports/imports and pinned dependency evidence; external package identity is not proof of a runtime subpath export. Operator context must match source SHA-256, and external context must match retained evidence bytes. Foreign SCIP indexes are protected unless the explicit replacement digest matches. This is static file coverage, not language-level semantic coverage or freshness. Genesis reader now bounds open CAS file reads across a request (32), processes entries in batches of four and review references in batches of eight, preserves manifest order, verifies result/review/body binding and requires the native scope entry/result match. The exact-byte fingerprint check remains. The read path is not a new approval or publication.\n\nPinned sources: [packages/core/src/atlas-file-index.ts](https://github.com/gustavomhss/hugr-orchestra/blob/660a1003649585d6c3130fc50d417b66b62de807/packages/core/src/atlas-file-index.ts); [packages/core/src/atlas-module-resolver.ts](https://github.com/gustavomhss/hugr-orchestra/blob/660a1003649585d6c3130fc50d417b66b62de807/packages/core/src/atlas-module-resolver.ts); [packages/core/src/atlas-resource-links.ts](https://github.com/gustavomhss/hugr-orchestra/blob/660a1003649585d6c3130fc50d417b66b62de807/packages/core/src/atlas-resource-links.ts); [modules/atlas/packages/adapter-io/src/genesis-knowledge.ts](https://github.com/gustavomhss/hugr-orchestra/blob/660a1003649585d6c3130fc50d417b66b62de807/modules/atlas/packages/adapter-io/src/genesis-knowledge.ts); [docs/guides/atlas-screen.md](https://github.com/gustavomhss/hugr-orchestra/blob/660a1003649585d6c3130fc50d417b66b62de807/docs/guides/atlas-screen.md). Original historical evidence and scope are preserved; no new approval or native publication.\n\n",
+      "output": "bodies/S4-L1-atlas-engine.md",
+      "source_refs": [
+        {
+          "path": "packages/core/src/atlas-file-index.ts",
+          "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+          "git_blob": "a46ed6c124ca17f9df55b3897d1f8084c662f431"
+        },
+        {
+          "path": "packages/core/src/atlas-module-resolver.ts",
+          "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+          "git_blob": "982be7869d27a634b2de9f7cbc5da7498359fe37"
+        },
+        {
+          "path": "packages/core/src/atlas-resource-links.ts",
+          "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+          "git_blob": "07ac2be30089c66bc0f1a03d9308902522113b4c"
+        },
+        {
+          "path": "modules/atlas/packages/adapter-io/src/genesis-knowledge.ts",
+          "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+          "git_blob": "e8539d91ba4286e97ed6b8d01196d7be7b26453a"
+        },
+        {
+          "path": "docs/guides/atlas-screen.md",
+          "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+          "git_blob": "3ea932f3db9f34186e16bb21a66dfba5148c13c9"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "S4:L1:host-boundaries",
+      "base": {
+        "commit": "abd2682f80a98e385606d5a97f8c39c0660870da",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/bodies/S4-L1-host-boundaries.md",
+        "git_blob": "964296fd6eadb833c3ae2e90b36bf2759c30772f"
+      },
+      "target": "660a1003649585d6c3130fc50d417b66b62de807",
+      "prs": [
+        2009
+      ],
+      "anchor": "**Manutenção:** AH para rotas/modelos;",
+      "patch": "**Incremental merge delta — dev `660a1003649585d6c3130fc50d417b66b62de807` (#2009).** O indexador de arquivos é opt-in via `.atlas/file-index.json`; usa inventário local Git e fontes adicionais explícitas, sem instalar dependências do projeto. `index.scip` e o report privado são produzidos separadamente dos imports do produto; não sobrescreve índice de outro produtor sem digest de substituição explícito. Os resultados distinguem arquivos, destinos externos e ausências; a resolução de contexto informada pelo operador deve permanecer vinculada aos bytes. O PR #2009 relata 13.757 tracked files, cinco fontes adicionais e 27.139 edges no catálogo observado. É prova daquela cobertura estática, não garantia de cobertura semântica ou de todos os projetos.\n\nPinned sources: [packages/core/src/atlas-file-index.ts](https://github.com/gustavomhss/hugr-orchestra/blob/660a1003649585d6c3130fc50d417b66b62de807/packages/core/src/atlas-file-index.ts); [packages/core/src/atlas-module-resolver.ts](https://github.com/gustavomhss/hugr-orchestra/blob/660a1003649585d6c3130fc50d417b66b62de807/packages/core/src/atlas-module-resolver.ts); [packages/core/src/atlas-resource-links.ts](https://github.com/gustavomhss/hugr-orchestra/blob/660a1003649585d6c3130fc50d417b66b62de807/packages/core/src/atlas-resource-links.ts); [docs/guides/atlas-screen.md](https://github.com/gustavomhss/hugr-orchestra/blob/660a1003649585d6c3130fc50d417b66b62de807/docs/guides/atlas-screen.md). Original historical evidence and scope are preserved; no new approval or native publication.\n\n",
+      "output": "bodies/S4-L1-host-boundaries.md",
+      "source_refs": [
+        {
+          "path": "packages/core/src/atlas-file-index.ts",
+          "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+          "git_blob": "a46ed6c124ca17f9df55b3897d1f8084c662f431"
+        },
+        {
+          "path": "packages/core/src/atlas-module-resolver.ts",
+          "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+          "git_blob": "982be7869d27a634b2de9f7cbc5da7498359fe37"
+        },
+        {
+          "path": "packages/core/src/atlas-resource-links.ts",
+          "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+          "git_blob": "07ac2be30089c66bc0f1a03d9308902522113b4c"
+        },
+        {
+          "path": "docs/guides/atlas-screen.md",
+          "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+          "git_blob": "3ea932f3db9f34186e16bb21a66dfba5148c13c9"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l1.app-session",
+      "base": {
+        "commit": "abd2682f80a98e385606d5a97f8c39c0660870da",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/bodies/s2.l1.app-session.md",
+        "git_blob": "d60a053923826790cd3c9b479e1ac729c20a0255"
+      },
+      "target": "660a1003649585d6c3130fc50d417b66b62de807",
+      "prs": [
+        2009
+      ],
+      "anchor": "## Navigation, settings and feature-family disposition",
+      "patch": "**Incremental merge delta — dev `660a1003649585d6c3130fc50d417b66b62de807` (#2009).** The Library can read approved Genesis independently of the code map, Facts and review queue. Home can speculatively prefetch for the selected trusted built-in Desktop project. One in-memory read is keyed by server object and directory, retained after successful reading for up to 60 seconds; changing selected context invalidates the retained read, and explicit Refresh bypasses reuse. Search index work can be deferred. A cached or speculative result is not authority to publish, approve or read another project. The native reader still verifies the generation identity and receipt/body bindings.\n\nPinned sources: [packages/app-shell/src/orchestra/chapters/atlas/genesis-read.ts](https://github.com/gustavomhss/hugr-orchestra/blob/660a1003649585d6c3130fc50d417b66b62de807/packages/app-shell/src/orchestra/chapters/atlas/genesis-read.ts); [docs/guides/atlas-screen.md](https://github.com/gustavomhss/hugr-orchestra/blob/660a1003649585d6c3130fc50d417b66b62de807/docs/guides/atlas-screen.md); [modules/atlas/packages/adapter-io/src/genesis-knowledge.ts](https://github.com/gustavomhss/hugr-orchestra/blob/660a1003649585d6c3130fc50d417b66b62de807/modules/atlas/packages/adapter-io/src/genesis-knowledge.ts). Original historical evidence and scope are preserved; no new approval or native publication.\n\n",
+      "output": "bodies/s2.l1.app-session.md",
+      "source_refs": [
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/genesis-read.ts",
+          "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+          "git_blob": "ef6856ffa6eb8e7d62d313e1174925e8a4089882"
+        },
+        {
+          "path": "docs/guides/atlas-screen.md",
+          "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+          "git_blob": "3ea932f3db9f34186e16bb21a66dfba5148c13c9"
+        },
+        {
+          "path": "modules/atlas/packages/adapter-io/src/genesis-knowledge.ts",
+          "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+          "git_blob": "e8539d91ba4286e97ed6b8d01196d7be7b26453a"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.runtime.guides_intent.l1",
+      "base": {
+        "commit": "abd2682f80a98e385606d5a97f8c39c0660870da",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/bodies/s1.runtime.guides_intent.l1.md",
+        "git_blob": "3f23c2563a3a068344709ae90b06b13c80dbf0ba"
+      },
+      "target": "660a1003649585d6c3130fc50d417b66b62de807",
+      "prs": [
+        2009
+      ],
+      "anchor": "**Historical boundary and gaps.**",
+      "patch": "**Incremental merge delta — dev `660a1003649585d6c3130fc50d417b66b62de807` (#2009).** The Atlas guide now documents independent approved-Library reading, trusted local Desktop prefetch and explicit Refresh, and the optional file-level index with private evidence report, explicit additional sources and digest-bound contexts. It distinguishes tracked working-tree file coverage from semantic coverage and freshness. This updates authored guide intent only; the corresponding implementation pins and PR #2009 qualification scope are separate evidence. Do not infer an installed distribution release or a universal index completeness guarantee.\n\nPinned sources: [docs/guides/atlas-screen.md](https://github.com/gustavomhss/hugr-orchestra/blob/660a1003649585d6c3130fc50d417b66b62de807/docs/guides/atlas-screen.md); [packages/core/src/atlas-file-index.ts](https://github.com/gustavomhss/hugr-orchestra/blob/660a1003649585d6c3130fc50d417b66b62de807/packages/core/src/atlas-file-index.ts); [packages/app-shell/src/orchestra/chapters/atlas/genesis-read.ts](https://github.com/gustavomhss/hugr-orchestra/blob/660a1003649585d6c3130fc50d417b66b62de807/packages/app-shell/src/orchestra/chapters/atlas/genesis-read.ts). Original historical evidence and scope are preserved; no new approval or native publication.\n\n",
+      "output": "bodies/s1.runtime.guides_intent.l1.md",
+      "source_refs": [
+        {
+          "path": "docs/guides/atlas-screen.md",
+          "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+          "git_blob": "3ea932f3db9f34186e16bb21a66dfba5148c13c9"
+        },
+        {
+          "path": "packages/core/src/atlas-file-index.ts",
+          "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+          "git_blob": "a46ed6c124ca17f9df55b3897d1f8084c662f431"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/genesis-read.ts",
+          "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+          "git_blob": "ef6856ffa6eb8e7d62d313e1174925e8a4089882"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "manifest_overlay": "platform200-source-overlay.json",
+  "new_merge": {
+    "pr": 2009,
+    "merge": "660a1003649585d6c3130fc50d417b66b62de807",
+    "compare_commits": 4,
+    "net_changed_paths": 22,
+    "existing_ci": {
+      "runtime": {
+        "run": 49163015003,
+        "conclusion": "success"
+      },
+      "own_worklist": {
+        "run": 49163015005,
+        "conclusion": "success"
+      },
+      "platform_delivery": {
+        "run": 49163014988,
+        "conclusion": "failure"
+      },
+      "full_suite": {
+        "run": 49155717019,
+        "scope": "PR reported 119 passing jobs after selective reruns; not independently re-executed here"
+      },
+      "distribution": {
+        "run": 49159139873,
+        "scope": "PR reported 11 successful jobs"
+      },
+      "cli_archives": {
+        "run": 49160471532,
+        "scope": "PR reported 11 successful jobs"
+      }
+    }
+  },
+  "cursor_advanced": false,
+  "publication": false,
+  "limits": [
+    "No new semantic decisions, product tests or activation.",
+    "The four #2009 successors extend previous documents. S5 three text successors and one pointer-addressed overlay resolve the previous four preparation rows, not all S5 deltas.",
+    "No claim of global merge-impact closure; the existing per-merge worklist retains unresolved ownership and applicability."
+  ]
+}

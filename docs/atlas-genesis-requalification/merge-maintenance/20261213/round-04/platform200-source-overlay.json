@@ -1,0 +1,107 @@
+{
+  "schema": "genesis-platform200-current-source-overlay/v1",
+  "historical_manifest": {
+    "commit": "0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261113-external-platform-200/manifest.json",
+    "git_blob": "4ce010b12cd77659d37a9d473de747b3d37a5656",
+    "sha256": "293392e28b20da40124af6ed710f3fb29fc6f208446ff966448617562c4e8c1d",
+    "historical_count": 200
+  },
+  "target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+  "entries": [
+    {
+      "path": ".github/workflows/distribution-bundle.yml",
+      "operation": "OVERLAY_CURRENT_SOURCE_LOCATOR",
+      "historical_pointer": "/entries/24",
+      "historical_record": {
+        "id": "P025",
+        "path": ".github/workflows/distribution-bundle.yml",
+        "git_blob_sha": "9ff7ba447f6da199891615d43756498bd9e99eb6",
+        "mode": "100644",
+        "object_type": "blob",
+        "byte_length": 15079,
+        "batch": "A",
+        "sha256": "054ff6a76f76a8400000d03900838a0a5bc4fee993b939f5e0554d0b91a882af",
+        "line_count": 267
+      },
+      "current": {
+        "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+        "path": ".github/workflows/distribution-bundle.yml",
+        "git_blob": "db62647c849590c9902288dbdedba11583b0eb89"
+      },
+      "material_claim_scope": "Distribution and original artifact qualification only"
+    },
+    {
+      "path": ".github/workflows/release-cli.yml",
+      "operation": "OVERLAY_CURRENT_SOURCE_LOCATOR",
+      "historical_pointer": "/entries/35",
+      "historical_record": {
+        "id": "P036",
+        "path": ".github/workflows/release-cli.yml",
+        "git_blob_sha": "84d12627da5287bea983a759ef4c9553213f2265",
+        "mode": "100644",
+        "object_type": "blob",
+        "byte_length": 19743,
+        "batch": "A",
+        "sha256": "f3f190c160b884c57e38451792de676f53e9d01f970f4ae8ad59cfe0d8428a4f",
+        "line_count": 387
+      },
+      "current": {
+        "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+        "path": ".github/workflows/release-cli.yml",
+        "git_blob": "c7a8f53dd2af7208336dcfcf3d451b8d74b97485"
+      },
+      "material_claim_scope": "Distribution and original artifact qualification only"
+    },
+    {
+      "path": ".github/workflows/release-desktop.yml",
+      "operation": "OVERLAY_CURRENT_SOURCE_LOCATOR",
+      "historical_pointer": "/entries/36",
+      "historical_record": {
+        "id": "P037",
+        "path": ".github/workflows/release-desktop.yml",
+        "git_blob_sha": "538cefa7dc28af5f16cb5e82f813863988c65d77",
+        "mode": "100644",
+        "object_type": "blob",
+        "byte_length": 25337,
+        "batch": "A",
+        "sha256": "115804c310894777d39bd8c13bbb13a019f51e3b5baa46d3bb5814b78f3cfb22",
+        "line_count": 493
+      },
+      "current": {
+        "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+        "path": ".github/workflows/release-desktop.yml",
+        "git_blob": "abaceb18b61a26639461230ab7e449aa7cfb1f07"
+      },
+      "material_claim_scope": "Distribution and original artifact qualification only"
+    },
+    {
+      "path": ".github/workflows/release-installed.yml",
+      "operation": "ADDITIONAL_EVIDENCE_NOT_HISTORICAL_MEMBER",
+      "historical_pointer": null,
+      "historical_record": null,
+      "current": {
+        "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+        "path": ".github/workflows/release-installed.yml",
+        "git_blob": "4cdf679a874504e554b4d69ec25d04bfc13715b0"
+      },
+      "material_claim_scope": "Distribution and original artifact qualification only"
+    },
+    {
+      "path": "docs/guides/releases.md",
+      "operation": "ADDITIONAL_EVIDENCE_NOT_HISTORICAL_MEMBER",
+      "historical_pointer": null,
+      "historical_record": null,
+      "current": {
+        "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+        "path": "docs/guides/releases.md",
+        "git_blob": "f1e04e7c970ba06f416692b4bff91324ed0d5871"
+      },
+      "material_claim_scope": "Distribution and original artifact qualification only"
+    }
+  ],
+  "limits": [
+    "Original historical manifest stays byte-identical. Do not mix source revisions in its 200-entry inventory.",
+    "This is a current source overlay for three original record pointers and two additional evidence paths; not a rewritten approved manifest or new binding."
+  ]
+}
