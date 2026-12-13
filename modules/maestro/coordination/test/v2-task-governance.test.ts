@@ -13,6 +13,7 @@ import { TaskGovernance } from "@orchestra/core/tool/task-governance"
 import { roster } from "@orchestra/maestro/roster"
 import { Seats } from "@orchestra/maestro/seats"
 import { MaestroGovernanceV2 } from "../src/v2/governance"
+import { CallerGateV2 } from "../src/v2/governance/caller"
 import { GovernanceInputV2 } from "../src/v2/governance/input"
 import { WorkflowGateV2 } from "../src/v2/governance/workflow"
 import { ResumeAdmissionV2 } from "../src/v2/governance/resume-admission"
@@ -207,7 +208,7 @@ test("a resumed child records its resume marker and leaves the prompt alone", ()
 
 const areas = Schema.decodeUnknownSync(Config.Document)({
   type: "document",
-  info: { agents: { backend: { areas: ["packages/core"] }, custom: { areas: ["apps/*/src"] }, billy: { areas: ["docs"] } } },
+  info: { agents: { backend: { areas: ["packages/core"] }, custom: { areas: ["apps/*/src"] }, rosie: { areas: ["docs"] } } },
 })
 
 test("Maestro's fresh dispatch names a card for a building seat, and never one that shipped or was cut", () =>
@@ -229,22 +230,52 @@ test("Maestro's fresh dispatch names a card for a building seat, and never one t
     }),
   ))
 
-test("an unstaffed seat is refused to every caller", () =>
+test("an unstaffed seat refuses fresh calls from every caller and preserves continuations", () => {
+  const seat = { ...Seats.all.billy, staffed: false }
+  for (const caller of ["maestro", "custom"]) {
+    expect(CallerGateV2.seatFailure(seat, { caller, continuing: false })?.message)
+      .toBe("Task denied: seat-unstaffed: `billy` is not staffed yet.")
+    expect(CallerGateV2.seatFailure(seat, { caller, continuing: true })).toBeUndefined()
+  }
+})
+
+test("advisory seats admit read-only work, resume the right child and cannot delegate", () =>
   run((directory) =>
     Effect.gen(function* () {
-      for (const caller of ["maestro", "custom"])
-        expect(yield* refusal(admit({ directory, caller, target: "billy" }))).toBe("Task denied: seat-unstaffed: `billy` is not staffed yet.")
+      for (const target of ["billy", "frankie"]) {
+        expect(yield* refusal(admit({ directory, caller: target, target: "general" })))
+          .toBe(`Task denied: ${target} may not start general`)
+        for (const caller of ["maestro", "custom"]) {
+          const parentID = yield* session({ directory, agent: caller })
+          const child = yield* session({ directory, agent: target, parentID })
+          expect(yield* admit({ directory, caller, target, parentID, extra: { writePaths: ["src"] } })).toEqual({})
+          expect(yield* admit({ directory, caller, target, parentID, extra: { task_id: child } })).toEqual({})
+          expect(yield* refusal(admit({ directory, caller, target, parentID, extra: { task_id: "tsk_missing" } })))
+            .toBe("Task resume denied: unknown-task")
+        }
+      }
     }),
   ))
 
-test("a resumed dispatch to an unstaffed seat does not return seat-unstaffed", () =>
+test("frontend and documentation dispatches require a card and bind only the requested writes", () =>
   run((directory) =>
     Effect.gen(function* () {
-      for (const caller of ["maestro", "custom"]) {
-        const parentID = yield* session({ directory, agent: caller })
-        const child = yield* session({ directory, agent: "billy", parentID })
-        expect(yield* admit({ directory, caller, target: "billy", parentID, extra: { task_id: child } })).toEqual({})
+      const board = yield* Board.Service
+      yield* board.project({ key: "CRD", name: "Cards", reason: "Start." })
+      for (const [target, file, card] of [["patty", "view.tsx", "CRD-1"], ["rosie", "manual.md", "CRD-2"]]) {
+        yield* board.issue({ project: "CRD", title: file, reason: "Plan." })
+        const input = { directory, caller: "maestro", target }
+        expect(yield* refusal(admit(input))).toStartWith(`Task denied: card-required: \`${target}\``)
+        expect((yield* admit({ ...input, extra: { card } })).permissions)
+          .toEqual([{ action: WriteRootsV2.PERMISSION, resource: "*", effect: "deny" }])
+        expect((yield* admit({ ...input, extra: { card, writePaths: [file] } })).permissions).toEqual([
+          { action: WriteRootsV2.PERMISSION, resource: "*", effect: "deny" },
+          { action: WriteRootsV2.PERMISSION, resource: path.join(directory, file), effect: "allow" },
+        ])
+        expect(yield* refusal(admit({ ...input, extra: { card, writePaths: ["../outside"] } })))
+          .toStartWith("Task denied: write-path")
       }
+      expect((yield* board.snapshot("CRD")).issues.map((issue) => issue.seat)).toEqual(["patty", "rosie"])
     }),
   ))
 
@@ -319,8 +350,9 @@ test("Maestro's write paths stay out of another staffed teammate's areas", () =>
         expect(yield* denied("general", ["packages"])).toStartWith("Task denied: area-owned: `packages` is in `backend`'s areas")
         expect(yield* denied("general", ["apps/cli/src/main.ts"])).toStartWith("Task denied: area-owned: `apps/cli/src/main.ts` is in `custom`'s areas (`apps/*/src`)")
         expect(yield* denied("general", ["apps/"])).toStartWith("Task denied: area-owned: `apps` is in `custom`'s areas")
-        // An unstaffed seat's areas, paths beside an area and the target's own areas are free.
-        for (const writePaths of [["docs/guide.md"], ["apps/cli/test"], ["packages/corex"]])
+        expect(yield* denied("general", ["docs/guide.md"])).toStartWith("Task denied: area-owned: `docs/guide.md` is in `rosie`'s areas")
+        // Paths beside an area and the target's own areas are free.
+        for (const writePaths of [["apps/cli/test"], ["packages/corex"]])
           expect((yield* admit({ directory, caller: "maestro", target: "general", extra: { writePaths } })).permissions).toBeDefined()
         expect((yield* admit({ directory, caller: "maestro", target: "custom", extra: { writePaths: ["apps/cli/src"] } })).permissions)
           .toBeDefined()

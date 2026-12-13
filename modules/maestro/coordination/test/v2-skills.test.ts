@@ -112,7 +112,7 @@ test("every seat lists and loads its own skill tree, and no other agent sees it"
     })))
   expect(new Set(nodes.map((node) => node.name)).size).toBe(nodes.length)
   expect(Object.values(Seats.all).filter((seat) => seat.skills.length > 0).map((seat) => seat.id))
-    .toEqual(expect.arrayContaining(["backend", "archie", "jimmy", "lucy"]))
+    .toEqual(expect.arrayContaining(["backend", "archie", "jimmy", "lucy", "billy", "frankie", "patty", "rosie"]))
   for (const node of nodes) {
     const actual = byName.get(node.name)
     expect(actual?.location).toBe(AbsolutePath.make(node.location))

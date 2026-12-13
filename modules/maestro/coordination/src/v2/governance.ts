@@ -118,11 +118,9 @@ export const make = Effect.gen(function* () {
           projectID: parent.projectID,
           memberID,
         })
-        // A continuation is reserved, workflow or resumed, not `fresh` (which also requires Maestro). It skips the
-        // unstaffed gate even when the caller is not Maestro. A fresh dispatch of an unstaffed seat is still refused.
         const continuing = !!(reserved || workflow || resumed)
-        if (!continuing && seat && !Seats.staffed(seat))
-          return yield* new ToolFailure({ message: `Task denied: seat-unstaffed: \`${target}\` is not staffed yet.` })
+        const failure = seat && CallerGateV2.seatFailure(seat, { caller, continuing, card: input.card })
+        if (failure) return yield* failure
         // Every child starts from the rules core's TaskTool inherits from the parent (the earlier runtime's childPermissions); a resumed
         // child keeps its own recorded rules. A reserved child is created by its reservation, so its rules are the
         // snapshot, which therefore must already hold the inherited rules.
@@ -132,11 +130,7 @@ export const make = Effect.gen(function* () {
         // Maestro's own fresh dispatches follow the team rules mechanically: a building seat names its card, an agent
         // outside the seats that can write states its write paths (and is bound to them), and no path lands in another
         // teammate's areas. Reserved, workflow and resumed calls already carry their approved scope.
-        const fresh = caller === AgentV2.defaultID && !reserved && !workflow && !resumed
-        if (fresh && seat && Seats.requiresCard(seat) && !input.card)
-          return yield* new ToolFailure({
-            message: `Task denied: card-required: \`${target}\` builds tracked work; pass \`card\` with its board card (create one first).`,
-          })
+        const fresh = caller === AgentV2.defaultID && !continuing
         const bound = fresh && !seat && writes(admission.target)
         if (bound && input.writePaths === undefined)
           return yield* new ToolFailure({

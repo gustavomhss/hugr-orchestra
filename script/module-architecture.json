@@ -482,6 +482,7 @@
             "src/model-execution.ts",
             "src/model-execution-options.ts",
             "src/models-dev.ts",
+            "src/models-dev-embedded.ts",
             "src/aisdk.ts",
             "src/catalog.ts",
             "src/github-copilot/",
@@ -681,7 +682,11 @@
     { "id": "specialist-archie", "path": "modules/specialists/archie", "target": "modules/specialists/archie" },
     { "id": "specialist-team", "path": "modules/specialists/team", "target": "modules/specialists/team" },
     { "id": "specialist-jimmy", "path": "modules/specialists/jimmy", "target": "modules/specialists/jimmy" },
-    { "id": "specialist-lucy", "path": "modules/specialists/lucy", "target": "modules/specialists/lucy" }
+    { "id": "specialist-lucy", "path": "modules/specialists/lucy", "target": "modules/specialists/lucy" },
+    { "id": "specialist-patty", "path": "modules/specialists/patty", "target": "modules/specialists/patty" },
+    { "id": "specialist-rosie", "path": "modules/specialists/rosie", "target": "modules/specialists/rosie" },
+    { "id": "specialist-billy", "path": "modules/specialists/billy", "target": "modules/specialists/billy" },
+    { "id": "specialist-frankie", "path": "modules/specialists/frankie", "target": "modules/specialists/frankie" }
   ],
   "scaffoldReadmes": [
     "modules/atlas/boundary/README.md",

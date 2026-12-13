@@ -14,7 +14,7 @@ const agent = (id: string, fields: Partial<AgentV2.Info> = {}) => ({
   ...fields,
 })
 
-test("the team list routes by id, shows the owner's names and areas, and keeps unstaffed and undispatchable agents out", () => {
+test("the team list routes by id, shows the owner's names and areas, and keeps primary and hidden agents out", () => {
   const text = MaestroTeamV2.render(
     [
       agent("maestro", { mode: "primary" }),
@@ -26,6 +26,9 @@ test("the team list routes by id, shows the owner's names and areas, and keeps u
       agent("archie"),
       agent("lucy"),
       agent("billy"),
+      agent("frankie"),
+      agent("patty"),
+      agent("rosie"),
       agent("custom", { description: "A project agent." }),
     ],
     new Map([["backend", ["packages/core", "apps/cli"]]]),
@@ -36,7 +39,9 @@ test("the team list routes by id, shows the owner's names and areas, and keeps u
   expect(text).toContain(`- \`jimmy\` (shown as jimmy): ${Seats.all.jimmy.routing}`)
   expect(text).toContain("- `general` (shown as general): Multi-step work with write paths.")
   expect(text).toContain("- `custom` (shown as custom): A project agent.")
-  expect(text).toContain("Not staffed yet, do not dispatch: `billy`.")
+  for (const id of ["billy", "frankie", "patty", "rosie"])
+    expect(text).toContain("- `" + id + "` (shown as " + id + "): " + Seats.all[id].routing)
+  expect(text).not.toContain("Not staffed yet")
   expect(text).toContain("go to `jimmy`")
   expect(text).toContain("go to `archie`")
   expect(text).toContain("goes to `lucy`")

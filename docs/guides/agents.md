@@ -10,7 +10,10 @@ Agents are called seats. Each seat has a role, a prompt and a tool set; some als
 | Research (`jimmy`) | Read-only discovery across the code and the web; writes research documents | Built |
 | Meeting copilot (`live`) | Listens to a live meeting on macOS, answers in an overlay, talks to Maestro, writes up decisions | Built; not dispatchable |
 | Code review (`lucy`) | Cold review of finished work; governed mode uses it to approve plans | Built |
-| Frontend, security review, documentation, process audit | A prompt and a tool profile each | Not built: Maestro cannot send them work |
+| Frontend (`patty`) | Implements interface changes within assigned paths and reports observed behavior | Built |
+| Documentation (`rosie`) | Updates documentation against the supplied behavior and cites its sources | Built |
+| Security review (`billy`) | Compares documented safeguards with project evidence | Read-only, advisory |
+| Process audit (`frankie`) | Traces a decision to its revision, approvals and results | Read-only, advisory |
 
 How the code review seat (`lucy`) reviews, and how to read its card: [Code review](review.md).
 
@@ -19,6 +22,14 @@ The app and other sessions address each agent by a stable ID. Display labels do 
 Each staffed seat works by a method written in its prompt and, where declared, in packaged skills it loads on demand. Most of the method is guidance the model follows. A smaller set of rules is **enforced by the host**, so it holds even when a model ignores its prompt. Each seat below lists both.
 
 The running example: customers are sometimes charged twice when they double-click "Pay".
+
+## Assigning a focused change or assessment
+
+For the payment example, give the frontend seat the button and its test file. Ask for the behavior while a payment is pending and after a failure. Give the documentation seat only the guide that explains retries. Maestro needs a board card for each new writing assignment. Orchestra confines writes to the supplied paths. Omitting the paths makes a delegated writer read-only.
+
+The security reviewer can compare the stated safeguard with the code and tests. The process auditor can check whether the approval and test report refer to the same revision. Include the relevant project files in the brief. Both seats can read and search but cannot edit, run commands or record an approval. Missing evidence should be reported as a gap.
+
+Each of these four seats returns a summary and a work card for a foreground task. Its reported checks and changes are worker claims. Verification and acceptance are separate decisions.
 
 ## Maestro: the lead
 

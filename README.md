@@ -72,7 +72,7 @@ When something fails: [desktop startup](docs/guides/desktop-startup.md), [app er
 
 ## Limits today
 
-- Four specialist seats (frontend, security review, documentation and process audit) have definitions and prompts but are not staffed. The code review seat (`lucy`) is staffed and has a packaged skill tree.
+- Maestro can assign frontend and documentation changes to scoped writers. Security and process audits are read-only. Only the code review seat records governed reviews.
 - Windows installers are unsigned. Desktop macOS 0.3.9 is signed and notarized on both architectures; upgrading from an older unsigned macOS build requires a manual installation of the first signed release.
 - Workflows are linear, and steps that wait for a human cannot run yet.
 

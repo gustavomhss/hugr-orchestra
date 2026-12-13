@@ -12,8 +12,7 @@ import { WriteRootsV2 } from "./write-roots"
 // foreground reply core Task already found completed. Not ported: worker evidence and owned-tool outcomes, whose V2
 // host records (BackendEvidence binding, HuGR outcome metadata) do not exist yet.
 
-// The worker-claim card the backend specialist ends its final message with; the earlier runtime's `BackendResult.Card`, closed at every
-// level so excess properties fail the decode.
+// Worker claims are closed at every level. Only a host receipt can verify them.
 const Card = Schema.Struct({
   outcome: Schema.Literals(["done", "blocked"]),
   changes: Schema.Array(
@@ -67,7 +66,10 @@ export function assemble(input: {
   readonly resumeRef?: string
 }) {
   const text = input.reply.content.findLast((part) => part.type === "text")
-  const card = text?.type === "text" ? parse(text.text, input.seat.returnCard) : undefined
+  const parsed = text?.type === "text" ? parse(text.text, input.seat.returnCard) : undefined
+  // Advisory readers have no command or edit grants. Never project invented execution evidence.
+  const advisory = input.seat.profile === "review" && !input.seat.review
+  const card = advisory && parsed && (parsed.changes.length || parsed.checks.length) ? undefined : parsed
   const failed = input.reply.content.some((part) => part.type === "tool" && part.state.status === "error")
   const host = failed ? "failed" : "ended"
   return {
