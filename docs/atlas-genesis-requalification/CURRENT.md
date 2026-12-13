@@ -1,5 +1,11 @@
 # Genesis — estado atual da campanha
 
+## Checkpoint único dos deltas — 13/12/2026
+
+Alvo observado em dev: `660a1003649585d6c3130fc50d417b66b62de807` (#2009). O [intake consolidado](merge-maintenance/20261213/delta-intake.json) é a referência atual para as quatro rodadas: **32 patches, 26 sucessores textuais distintos e um overlay de três locadores históricos do Platform200**, com duas fontes adicionais explicitamente fora do inventário original. As 25 primeiras reversões foram verificadas no [CI 49163073809](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49163073809); as sete seguintes foram conferidas contra bytes e pins originais. Aprovado aqui significa apenas a integridade mecânica, não a admissão de conhecimento.
+
+A propagação pelos build edges identifica 45 documentos adicionais candidatos a impacto, não 45 requalificações. Use as afirmações efetivamente alteradas e as identidades nativas de predecessores. A classificação residual por merge está no artefato original de consolidação; ainda não está encerrada. Preserve o aceite histórico, os 562 recibos recuperados, os 124 registros candidatos anteriores e as reservas. Nenhuma chamada de modelo, novo julgamento, publicação, ativação ou avanço do cursor foi efetuada. O runtime nativo exige package/candidate/approval vinculados; não converta esta lista de sucessores em um recibo de aprovação.
+
 ## Diretriz do proprietário — manutenção incremental por merge (13/12/2026)
 
 **Esta diretriz substitui a fila de requalificação documental integral descrita nos checkpoints históricos abaixo.** O proprietário determinou que o Genesis seja mantido incrementalmente pelo Git: acompanhar os merges e atualizar o conhecimento afetado, não refazer sua qualificação a cada alteração do codebase. Os checkpoints, resultados, pareceres, artefatos e limitações anteriores permanecem preservados; não são uma lista automática de novas tarefas.
