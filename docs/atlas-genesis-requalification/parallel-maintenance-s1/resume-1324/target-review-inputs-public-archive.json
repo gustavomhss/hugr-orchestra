@@ -1,0 +1,8 @@
+{
+  "schema": "genesis.public-evidence-archive/v1",
+  "file": "target-review-inputs-public.zip",
+  "bytes": 1349753,
+  "sha256": "b780255fed95a7b26b1353649f951f7191d6d0a0bf8c4ab6e63e6129d4205560",
+  "git_blob": "3a3025c97d49504ffe573b35c38d798c2acc2217",
+  "reserved_oracle_payloads": false
+}

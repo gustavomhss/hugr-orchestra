@@ -1,0 +1,28 @@
+{
+  "schema": "genesis.target-stage-planning-handoff/v1",
+  "mode": "STATIC_AUTHORSHIP_ONLY",
+  "files": [
+    {
+      "path": "MAPA.md",
+      "bytes": 16803,
+      "sha256": "cede78930068eea9238938013869706ae04494d3d098b28cd60ba1bc5e959baf"
+    },
+    {
+      "path": "requirements-map.json",
+      "bytes": 18741,
+      "sha256": "658803fc78172403f3f513fb795e934c029289e0b4e25889ccf8e01353843f6c"
+    },
+    {
+      "path": "decisive-excerpts.md",
+      "bytes": 28240,
+      "sha256": "9167525f15c99731bbe4baf594b6d37eb3eb44955b48a7eb76e2d5a7923e2771"
+    },
+    {
+      "path": "sources-manifest.json",
+      "bytes": 5477,
+      "sha256": "6f17727a929d499deebb014ef5bf4f0d44ab95f3fdf8cd729ec05773053c43c4"
+    }
+  ],
+  "no_product_test_ci_execution": true,
+  "no_executor_created": true
+}

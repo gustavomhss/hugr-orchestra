@@ -2,7 +2,7 @@
 
 ## Retomada de g1 — 13 de dezembro de 2026
 
-**Core, LocalContracts, IntegratedImpact (L3) e Maintenance (L4) receberam as duas aprovações documentais da dupla desta retomada. O runtime sucessor passou nas 96 regressões afetadas e no guard do checkout exato. O novo candidato com cobertura completa dos inputs foi preparado nativamente em CI e recebeu os dois pareceres finais de admissão: 40/40 células por revisor. O binding, a ratificação e os inputs do CI estão congelados para a primeira execução dos controles reais. A admissão e as falhas do candidato anterior continuam preservadas.**
+**Core, LocalContracts, IntegratedImpact (L3), Maintenance (L4), LLM Turns e LLM Providers receberam as duas aprovações documentais desta retomada. O novo candidato com cobertura completa dos inputs foi admitido nativamente no runtime qualificado R2: o CI 49072942680 terminou com sucesso e as 20 observações dos controles prospectivos atenderam às expectativas. O target de manutenção foi preparado e preservado, mas sua revisão, admissão e reabertura ainda estão pendentes. A admissão e as falhas do candidato anterior continuam preservadas.**
 
 O candidato da execução anterior é `34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1`, generation `8dfb79557367ed1483742c1978156b989e8f463bf79f550212ef195173a885a5`, manifest `57417a6e2365cad187659c5eb5bb3611288db871d832b7a2db771ae7fe0ca4a0`. Fonte C `96f273df8a5896e6aef0343b60d5a424ba5e2f66` e runtime R `34da8aa2aa2685324894aa3f8c52cfcf6d525b12` continuam identificados separadamente do commit do transporte e dos controles.
 
@@ -24,6 +24,10 @@ O [release dos quatro corpos](parallel-maintenance-s1/resume-1324/reviews/releas
 - **Novo transporte prospectivo:** `a675681135ea2a4e399fa1486a4da013927215af84509f77a9fcc36b31605ef9`, 1.490.891 bytes. Acrescenta 1.595 bindings por entry, com os dez corpos e resultados preservados. A seleção Git exata de C confirmou 631 arquivos em 22 diretórios. Novo caso README prevê três receitas e nenhuma receita adicional de Domains se o resultado completo for igual. O caso anterior continua falho.
 - **Tentativas do runtime preservadas:** primeiro workflow não iniciou jobs; segunda tentativa teve 94 PASS e dois timeouts de cinco segundos. A terceira usou timeout explícito de harness, sem alterar asserts, produto, deadlines de consumidores ou budgets, e completou os 96 testes.
 
+### LLM L1 documental liberado
+
+Turns (4.071 bytes, SHA-256 `6efa37405e10f8d232b60a34e8272fb70d7046e95609c2bddf0a028bd908a8cf`) e Providers (5.100 bytes, SHA-256 `91863411fe45db63875ee1986f2250898017a92af9a025afb8c521f1b3a88010`) receberam PASS dos dois revisores. Cada corpo tem 20 critérios locais atendidos; CC-2 completo permanece HOLD. Os oito holds e cinco gaps continuam literais. Os pareceres foram recebidos por mensagem; os juízes não reivindicaram cálculo próprio dos hashes do transporte. [Release e originais](parallel-maintenance-s1/resume-1324/reviews/llm-l1-release.json). A curadoria dos contratos L2 pode usar os três predecessores documentais exatos, incluindo Core execution, conforme o [recibo de pré-requisitos de ROOT](parallel-maintenance-s1/resume-1324/reviews/llm-l1-prerequisites.json).
+
 ### Preparação nativa do candidato sucessor
 
 O [run 49067655665](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49067655665), no commit `75e7876de4a200244b5fdacf51a207aadac7fb32`, completou V1 e V2 no runtime R2 `6bbb5dfb61d003b88ae5414a37605b442e95ece9`:
@@ -38,7 +42,25 @@ O [run 49067655665](https://github.com/gustavomhss/hugr-orchestra/actions/runs/4
 
 As 51 obrigações, os dez corpos e resultados e os limites anteriores foram preservados. O plano vincula os casos prospectivos M0–M7, incluindo validação de escopo independente e recusa de autoridade compartilhada inválida. `MAINT-SHARED` e `MAINT-MANIFEST` são dois consumidores prospectivos explícitos; não redefinem os limites dos anteriores. Os dois comandos nativos de preparação não emitiram manifesto, política, descriptor, geração ou ledger. As raízes source e baseline contêm apenas CAS e o target ainda não existe. A identidade do runtime permaneceu igual antes/depois. [Recibo e identidades dos arquivos](parallel-maintenance-s1/resume-1324/membership-preparation/qualification.json).
 
-Este resultado nativo permanece **PREPARED_CAS_ONLY_NOT_ADMITTED** até a admissão efetiva. A dupla `/root/resume_j1` e `/root/resume_j2` concluiu 40/40 células PASS por revisor após o suplemento público de isolamento, sem achado obrigatório aberto. O pedido de evidência original J2-MV2-E1 está preservado, seguido de sua resolução explícita. [Pareceres completos e recibo](parallel-maintenance-s1/membership-admission/final-review-receipt.json). O binding SHA-256 `5a686cf857120a47d65873295b868c15ee3418f90a58e0767871d2e8e8958701` foi montado das decisões efetivas; a [ratificação nominal](parallel-maintenance-s1/membership-admission/principal-ratification.json) limita-se à primeira admissão e aos controles congelados. O [config final](parallel-maintenance-s1/membership-admission/config.json) não contém campos pendentes. Nenhum resultado operacional do candidato anterior foi reclassificado por esses atos documentais.
+O preparado arquivado de 49067655665 manteve seu estado original; a execução posterior 49072942680 realizou a admissão nativa efetiva. A dupla `/root/resume_j1` e `/root/resume_j2` concluiu 40/40 células PASS por revisor após o suplemento público de isolamento, sem achado obrigatório aberto. O pedido de evidência original J2-MV2-E1 está preservado, seguido de sua resolução explícita. [Pareceres completos e recibo](parallel-maintenance-s1/membership-admission/final-review-receipt.json). O binding SHA-256 `5a686cf857120a47d65873295b868c15ee3418f90a58e0767871d2e8e8958701` foi montado das decisões efetivas; a [ratificação nominal](parallel-maintenance-s1/membership-admission/principal-ratification.json) limita-se à primeira admissão e aos controles congelados. O [config final](parallel-maintenance-s1/membership-admission/config.json) não contém campos pendentes. Nenhum resultado operacional do candidato anterior foi reclassificado por esses atos documentais.
+
+### Admissão e controles sucessores observados
+
+[Run 49072942680](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49072942680), job `150950444556`, commit `d6cabe8dec784dc81e4c56faee0cd2e81585840c`: **success**. Shape, truth, authz e ratify passaram, e houve emissão real do manifesto `fb5005f36f9bebb99d033a2d2a42260ae999e963cc03ee3d8c6cdec0e312542e`, geração `2549b45313c89cb916a7dd64eb4888fe040e58ede4de877f6741ae253b529f3b`. O config, o executor e a ratificação usados conferem com os arquivos congelados. Os dois registros anteriores de workflow inválido tiveram zero jobs e zero artifacts; a correção só moveu a variável de ambiente para os steps permitidos.
+
+| Controle prospectivo | Resultado real delimitado |
+| --- | --- |
+| M0 | Leitura de Domains e reúso sem alteração passaram; zero receitas |
+| M1 | Alteração exata de um LF no README do SDK; três receitas de Boundaries, SDK e Surface; Domains afetado sem receita adicional; dez resultados completos preservados |
+| M2–M4 | Dependência omitida, input omitido e fonte indisponível por symlink recusados antes das receitas |
+| M5 | No mesmo candidato, SDK e Domains desatualizados ficaram HOLD; Session independente continuou READY e indexável; histórico incompatível ficou HOLD |
+| M6 | Target preparado com CAS somente, sem serving state ou admissão |
+| M7 | Falhas seletivas e compartilhadas recusadas com o alcance esperado; checkpoint restaurado ficou legível |
+| Preservação | Conteúdo baseline e identidade de runtime preservados, com políticas e contadores acumulados registrados separadamente |
+
+São **20 observações atendidas, 17 tentativas de leitura, 16 débitos, um índice, cinco preparações e 121.968 bytes debitados**. Não houve chamada de modelo nem novo julgamento semântico durante o invocador. Todos os limites declarados foram respeitados, sem reset ou replay dos 61 acessos históricos/corretivos. Estes são resultados observados; aceite global, concorrência e prova de retomada do target não foram inferidos. [Reconciliação e identidades](parallel-maintenance-s1/resume-1324/admission-ci-49072942680/qualification.json).
+
+O target real é `e840992d0f6262721a20c49c26fed91414670422feb9c292f019fd837ea92912`, plano `ec3b9ed6c2452f653a5fed37ab028d8745ff4360645eab1e9e7a52bd31cfbe68`, geração alocada `0e26bac9173d59ae55c4ff7a1ad922bffe1ba91640853210f7f514e0d0783427`. A próxima etapa exige duas decisões exatas, policies e ratificação próprias, seguida de `init-store`, `admit-target` e duas leituras reais em processos sucessivos no mesmo host. A API de finalização privada não é pré-condição de `admit-target`; não criar uma etapa extra nem confundir seus manifests. [Mapa estático do próximo passo](parallel-maintenance-s1/resume-1324/target-stage-planning/MAPA.md).
 
 ### Resultado real da manutenção anterior
 
@@ -59,9 +81,9 @@ Os recibos importados vinculam arquivos seletivos enquanto o rebuild exige a cob
 
 ### Próximo trabalho
 
-1. Executar a primeira admissão do V2 com o binding e a ratificação já registrados, na geração explicitamente alocada, e coletar os controles prospectivos uma vez. Preservar os resultados, budgets e chamadas anteriores.
-2. Completar os gates de target, retomada durável e consumidores ainda abertos. Os seis corpos documentais novos (Core ×3, L2, L3 e L4) ainda exigem seus próprios bindings e consumo aplicável.
-3. Avançar a fila documental finita de S1: dos 69 corpos preparados, dez têm admissão histórica e seis adicionais têm aceite documental atual; restam 53 revisões/aplicabilidades, não 53 novos textos. O próximo conjunto mínimo é LLM Turns, LLM Providers e depois seus contratos L2.
+1. Revisar e admitir o target real de manutenção, com bindings/policies/ratificação próprios, e comprovar duas leituras em processos sucessivos no mesmo host, preservando descriptor, policy e ledger.
+2. Completar os gates de target, retomada durável e consumidores ainda abertos. Os oito corpos documentais adicionais (Core ×3, LocalContracts L2, IntegratedImpact L3, Maintenance L4 e LLM L1 ×2) ainda exigem seus próprios bindings e consumo aplicável.
+3. Avançar a fila documental finita de S1: dos 69 corpos preparados, dez têm admissão e oito adicionais têm aceite documental atual; restam 51 revisões/aplicabilidades de corpos existentes. O próximo objeto é LLM Contracts L2, cujos três predecessores documentais estão liberados.
 4. Reutilizar provas válidas de S2–S5 e resolver apenas as lacunas atuais. S2 já tem 131 testes (11 de browser), S4 tem 78 testes, e o escopo histórico S5 isolado de 29/11 terminou com 82/82 bindings/readbacks, quatro consumidores e manutenção aprovados. Não repetir essa qualificação S5 concluída; conferir deltas e custódia atuais separadamente. [Mapa finito com fontes e limites](parallel-maintenance-s1/resume-1324/remaining-work-map.json).
 
 O bloco 1 e a correção 02 do bloco 2 preservam seus alcances anteriores: dez PASS originais, três novos PASS corretivos e V1 com complemento aceito, sem alegar catorze PASS sob um único candidato novo. Os 190 corpos recuperados e 51 obrigações não são percentuais nem uma lista nova de trabalho.

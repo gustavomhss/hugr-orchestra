@@ -18,7 +18,7 @@
     "s1.subslice04.domains"
   ],
   "L4_state": "PAIRED_DOCUMENTARY_PASS_20_LOCAL_PASS_CC2_FINAL_HOLD",
-  "current_documentary_pending": 53,
+  "current_documentary_pending": 51,
   "after_exact_L4_paired_acceptance": {
     "count": 53,
     "keys": [
@@ -86,7 +86,9 @@
     "s1.core.persistence",
     "s1.subslice04.local-contracts",
     "s1.subslice04.integrated-impact",
-    "s1.subslice04.maintenance"
+    "s1.subslice04.maintenance",
+    "s1.runtime.llm_turns.l1",
+    "s1.runtime.llm_providers.l1"
   ],
   "remaining_original_consumer_cases": [
     "S1-O1",
@@ -104,8 +106,6 @@
     "repeat": false
   },
   "next_minimal_documentary_batch": [
-    "s1.runtime.llm_turns.l1",
-    "s1.runtime.llm_providers.l1",
     "s1.subslice05.llm-contracts.l2"
   ],
   "S5_historical": {
@@ -213,6 +213,76 @@
   "documentary_release_refs": [
     "reviews/release.json",
     "reviews/l3-release.json",
-    "reviews/l4-release.json"
+    "reviews/l4-release.json",
+    "reviews/llm-l1-release.json"
+  ],
+  "current_documentary_reconciliation": {
+    "after": "Paired LLM Turns and Providers documentary release",
+    "remaining_keys": [
+      "s1.core.automation",
+      "s1.core.boundaries",
+      "s1.core.capability",
+      "s1.core.configuration",
+      "s1.core.context",
+      "s1.core.economy",
+      "s1.core.extensions",
+      "s1.core.models",
+      "s1.core.project",
+      "s1.core.research",
+      "s1.core.runtime",
+      "s1.core.security",
+      "s1.core.tools",
+      "s1.runtime.codemode.l1",
+      "s1.runtime.codemode_openapi.l1",
+      "s1.runtime.effect_sqlite.l1",
+      "s1.runtime.guides_intent.l1",
+      "s1.runtime.http_recorder.l1",
+      "s1.runtime.llm_recording.l1",
+      "s1.runtime.maintenance_intent.l1",
+      "s1.runtime.plugin.l1",
+      "s1.subslice01.config-project-supplement",
+      "s1.subslice01.runtime-models-economy-completion",
+      "s1.subslice01.session-state-completion",
+      "s1.subslice03.support",
+      "s1.subslice02.tools-security-completion",
+      "s1.subslice02.extensions-completion",
+      "s1.subslice02.capability-completion",
+      "s1.subslice03.automation-flow",
+      "s1.subslice03.boundary-flow",
+      "s1.subslice03.research-flow",
+      "s1.subslice05.extension-contracts.l2",
+      "s1.subslice05.intent-authority.l2",
+      "s1.subslice05.llm-contracts.l2",
+      "s1.subslice05.storage-evidence.l2",
+      "s1.l2.runtime-ownership",
+      "s1.subslice01.session-lifecycle.l2",
+      "s1.subslice02.authority.l2",
+      "s1.subslice03.automation-impact",
+      "s1.subslice03.research-impact",
+      "s1.l3.session-provider-flow",
+      "s1.subslice02.integration.l3",
+      "s1.subslice03.automation-maintenance",
+      "s1.subslice03.research-maintenance",
+      "s1.subslice02.ownership.l4",
+      "s1.subslice05.integration.l3",
+      "s1.subslice03.entry",
+      "s1.subslice05.ownership.l4",
+      "s1.l3.ownership-impact-map",
+      "s1.l4.safe-change",
+      "s1.l4.ownership-entry"
+    ],
+    "count": 51,
+    "independent": 28,
+    "dependent": 23
+  },
+  "additional_documentary_accepted_eight": [
+    "s1.core.session-admission",
+    "s1.core.session-execution",
+    "s1.core.persistence",
+    "s1.subslice04.local-contracts",
+    "s1.subslice04.integrated-impact",
+    "s1.subslice04.maintenance",
+    "s1.runtime.llm_turns.l1",
+    "s1.runtime.llm_providers.l1"
   ]
 }

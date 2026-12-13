@@ -1,0 +1,325 @@
+{
+  "schema": "genesis.llm-l1-transmission-receipt/v1",
+  "sender": "/root/s1_next",
+  "authorization": "ROOT explicitly authorized finite literal transmission of frozen LLM L1 packet after gate priority; no judge startup authorized to sender.",
+  "packet": {
+    "path": "review-packet.md",
+    "bytes": 68835,
+    "sha256": "c932a5ca96441b30c552b5d706796e237a70e1cbc688faf23a48c31b750d4840"
+  },
+  "dispatch_index": {
+    "path": "/workspace/scratch/1324cbe454b9/genesis-resume/s1-llm-next/dispatch/index.json",
+    "sha256": "dedb3618b8acf95be0934ce985705a5409220422eaeeab63cdc3ff9620e5033b"
+  },
+  "recipients": [
+    "/root/resume_j1",
+    "/root/resume_j2"
+  ],
+  "call_count": 16,
+  "canonical_part_deliveries_intended": 14,
+  "initial_part1_sends_superseded": 2,
+  "calls": [
+    {
+      "local_call_identifier": "llm-l1-send-01",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j1",
+      "part": 1,
+      "part_count": 7,
+      "index_payload_bytes": 9927,
+      "index_payload_sha256": "3399c9249d8ef973de5e6189b52b39dbbe69d4584d603714f10d6cd73e8e7ea9",
+      "transmission_role": "initial_superseded",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Tool call completed with an empty displayed result; not a host acknowledgement or byte attestation.",
+      "detected_local_framing_defect": "One terminal LF omitted from payload; both initial part-1 sends were replaced before part 2.",
+      "reconstructed_defective_payload_bytes": 9926,
+      "reconstructed_defective_payload_sha256": "935739b3369675b039e618b9a8f67f0f2d0620a9e978b02e92cb00b6e26cb2b0",
+      "superseded_by_local_call_identifier": "llm-l1-send-03"
+    },
+    {
+      "local_call_identifier": "llm-l1-send-02",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j2",
+      "part": 1,
+      "part_count": 7,
+      "index_payload_bytes": 9927,
+      "index_payload_sha256": "3399c9249d8ef973de5e6189b52b39dbbe69d4584d603714f10d6cd73e8e7ea9",
+      "transmission_role": "initial_superseded",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Tool call completed with an empty displayed result; not a host acknowledgement or byte attestation.",
+      "detected_local_framing_defect": "One terminal LF omitted from payload; both initial part-1 sends were replaced before part 2.",
+      "reconstructed_defective_payload_bytes": 9926,
+      "reconstructed_defective_payload_sha256": "935739b3369675b039e618b9a8f67f0f2d0620a9e978b02e92cb00b6e26cb2b0",
+      "superseded_by_local_call_identifier": "llm-l1-send-04"
+    },
+    {
+      "local_call_identifier": "llm-l1-send-03",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j1",
+      "part": 1,
+      "part_count": 7,
+      "index_payload_bytes": 9927,
+      "index_payload_sha256": "3399c9249d8ef973de5e6189b52b39dbbe69d4584d603714f10d6cd73e8e7ea9",
+      "transmission_role": "replacement_terminal_LF_restored",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Tool call completed with an empty displayed result; not a host acknowledgement or byte attestation.",
+      "payload_identity_claim": "Canonical source identity from frozen index; literal tool argument transcribed, without independent host byte attestation."
+    },
+    {
+      "local_call_identifier": "llm-l1-send-04",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j2",
+      "part": 1,
+      "part_count": 7,
+      "index_payload_bytes": 9927,
+      "index_payload_sha256": "3399c9249d8ef973de5e6189b52b39dbbe69d4584d603714f10d6cd73e8e7ea9",
+      "transmission_role": "replacement_terminal_LF_restored",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Tool call completed with an empty displayed result; not a host acknowledgement or byte attestation.",
+      "payload_identity_claim": "Canonical source identity from frozen index; literal tool argument transcribed, without independent host byte attestation."
+    },
+    {
+      "local_call_identifier": "llm-l1-send-05",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j1",
+      "part": 2,
+      "part_count": 7,
+      "index_payload_bytes": 9828,
+      "index_payload_sha256": "188ae1f83025f5a42f6985e2f525bb8b02348d193986bf9929a5d47419c27d85",
+      "transmission_role": "canonical_part",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Tool call completed with an empty displayed result; not a host acknowledgement or byte attestation.",
+      "payload_identity_claim": "Canonical source identity from frozen index; literal tool argument transcribed, without independent host byte attestation."
+    },
+    {
+      "local_call_identifier": "llm-l1-send-06",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j2",
+      "part": 2,
+      "part_count": 7,
+      "index_payload_bytes": 9828,
+      "index_payload_sha256": "188ae1f83025f5a42f6985e2f525bb8b02348d193986bf9929a5d47419c27d85",
+      "transmission_role": "canonical_part",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Tool call completed with an empty displayed result; not a host acknowledgement or byte attestation.",
+      "payload_identity_claim": "Canonical source identity from frozen index; literal tool argument transcribed, without independent host byte attestation."
+    },
+    {
+      "local_call_identifier": "llm-l1-send-07",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j1",
+      "part": 3,
+      "part_count": 7,
+      "index_payload_bytes": 9967,
+      "index_payload_sha256": "9e5aa726db97c87170740ecb026f7a03a32cfdd104320d0653dcc2489ffaa9ef",
+      "transmission_role": "canonical_part",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Tool call completed with an empty displayed result; not a host acknowledgement or byte attestation.",
+      "payload_identity_claim": "Canonical source identity from frozen index; literal tool argument transcribed, without independent host byte attestation."
+    },
+    {
+      "local_call_identifier": "llm-l1-send-08",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j2",
+      "part": 3,
+      "part_count": 7,
+      "index_payload_bytes": 9967,
+      "index_payload_sha256": "9e5aa726db97c87170740ecb026f7a03a32cfdd104320d0653dcc2489ffaa9ef",
+      "transmission_role": "canonical_part",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Tool call completed with an empty displayed result; not a host acknowledgement or byte attestation.",
+      "payload_identity_claim": "Canonical source identity from frozen index; literal tool argument transcribed, without independent host byte attestation."
+    },
+    {
+      "local_call_identifier": "llm-l1-send-09",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j1",
+      "part": 4,
+      "part_count": 7,
+      "index_payload_bytes": 9973,
+      "index_payload_sha256": "53be8c8781ad908a444846eb6e6416901911d29aa99895953e116dc39291ff5a",
+      "transmission_role": "canonical_part",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Tool call completed with an empty displayed result; not a host acknowledgement or byte attestation.",
+      "payload_identity_claim": "Canonical source identity from frozen index; literal tool argument transcribed, without independent host byte attestation."
+    },
+    {
+      "local_call_identifier": "llm-l1-send-10",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j2",
+      "part": 4,
+      "part_count": 7,
+      "index_payload_bytes": 9973,
+      "index_payload_sha256": "53be8c8781ad908a444846eb6e6416901911d29aa99895953e116dc39291ff5a",
+      "transmission_role": "canonical_part",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Tool call completed with an empty displayed result; not a host acknowledgement or byte attestation.",
+      "payload_identity_claim": "Canonical source identity from frozen index; literal tool argument transcribed, without independent host byte attestation."
+    },
+    {
+      "local_call_identifier": "llm-l1-send-11",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j1",
+      "part": 5,
+      "part_count": 7,
+      "index_payload_bytes": 9941,
+      "index_payload_sha256": "5352c68e612813b5d0ebb40de3e637ff830fb7871591d05e532aa776df8960fe",
+      "transmission_role": "canonical_part",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Tool call completed with an empty displayed result; not a host acknowledgement or byte attestation.",
+      "payload_identity_claim": "Canonical source identity from frozen index; literal tool argument transcribed, without independent host byte attestation."
+    },
+    {
+      "local_call_identifier": "llm-l1-send-12",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j2",
+      "part": 5,
+      "part_count": 7,
+      "index_payload_bytes": 9941,
+      "index_payload_sha256": "5352c68e612813b5d0ebb40de3e637ff830fb7871591d05e532aa776df8960fe",
+      "transmission_role": "canonical_part",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Tool call completed with an empty displayed result; not a host acknowledgement or byte attestation.",
+      "payload_identity_claim": "Canonical source identity from frozen index; literal tool argument transcribed, without independent host byte attestation."
+    },
+    {
+      "local_call_identifier": "llm-l1-send-13",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j1",
+      "part": 6,
+      "part_count": 7,
+      "index_payload_bytes": 9988,
+      "index_payload_sha256": "17632d2511b212e62d2053bf99e786617790721b43571d0cbda3cd0880c50b60",
+      "transmission_role": "canonical_part",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Tool call completed with an empty displayed result; not a host acknowledgement or byte attestation.",
+      "payload_identity_claim": "Canonical source identity from frozen index; literal tool argument transcribed, without independent host byte attestation."
+    },
+    {
+      "local_call_identifier": "llm-l1-send-14",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j2",
+      "part": 6,
+      "part_count": 7,
+      "index_payload_bytes": 9988,
+      "index_payload_sha256": "17632d2511b212e62d2053bf99e786617790721b43571d0cbda3cd0880c50b60",
+      "transmission_role": "canonical_part",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Tool call completed with an empty displayed result; not a host acknowledgement or byte attestation.",
+      "payload_identity_claim": "Canonical source identity from frozen index; literal tool argument transcribed, without independent host byte attestation."
+    },
+    {
+      "local_call_identifier": "llm-l1-send-15",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j1",
+      "part": 7,
+      "part_count": 7,
+      "index_payload_bytes": 9211,
+      "index_payload_sha256": "9c4d6ab33db108e9237e25a24d47a6937c4316c164ebf871a5503c9731fe8e99",
+      "transmission_role": "canonical_part",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Tool call completed with an empty displayed result; not a host acknowledgement or byte attestation.",
+      "payload_identity_claim": "Canonical source identity from frozen index; literal tool argument transcribed, without independent host byte attestation."
+    },
+    {
+      "local_call_identifier": "llm-l1-send-16",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j2",
+      "part": 7,
+      "part_count": 7,
+      "index_payload_bytes": 9211,
+      "index_payload_sha256": "9c4d6ab33db108e9237e25a24d47a6937c4316c164ebf871a5503c9731fe8e99",
+      "transmission_role": "canonical_part",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Tool call completed with an empty displayed result; not a host acknowledgement or byte attestation.",
+      "payload_identity_claim": "Canonical source identity from frozen index; literal tool argument transcribed, without independent host byte attestation."
+    }
+  ],
+  "framing": "External headers identify packet/part/SHA; literal payload between begins newline and literal payload ends. Replacement part 1 explicitly restores missing terminal LF.",
+  "host_byte_attestation": false,
+  "judge_responses_read": false,
+  "judge_statuses_queried": false,
+  "followup_task_used": false,
+  "semantic_verdict": null,
+  "source_packet_modified": false,
+  "scope": "Internal message transport only; no previous gate evidence or judge opinion transmitted."
+}

@@ -1,0 +1,320 @@
+﻿2026-12-13T05:42:20.6867127Z Current runner version: '2.338.2'
+2026-12-13T05:42:20.6902592Z ##[group]Runner Image Provisioner
+2026-12-13T05:42:20.6904110Z Hosted Compute Agent
+2026-12-13T05:42:20.6905079Z Version: 20261111.635
+2026-12-13T05:42:20.6906076Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T05:42:20.6907415Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T05:42:20.6908645Z Worker ID: {256e6c66-c9c5-4fba-b4e6-22167609b00a}
+2026-12-13T05:42:20.6910302Z Region: eastus2
+2026-12-13T05:42:20.6911382Z Cloud: Azure
+2026-12-13T05:42:20.6912437Z ##[endgroup]
+2026-12-13T05:42:20.6914913Z ##[group]Operating System
+2026-12-13T05:42:20.6915955Z Ubuntu
+2026-12-13T05:42:20.6916912Z 24.04.5
+2026-12-13T05:42:20.6917794Z LTS
+2026-12-13T05:42:20.6918762Z ##[endgroup]
+2026-12-13T05:42:20.6919700Z ##[group]Runner Image
+2026-12-13T05:42:20.6920778Z Image: ubuntu-24.04
+2026-12-13T05:42:20.6921764Z Version: 20261129.29.1
+2026-12-13T05:42:20.6924168Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-13T05:42:20.6926939Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-13T05:42:20.6928669Z ##[endgroup]
+2026-12-13T05:42:20.6930783Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T05:42:20.6933935Z Actions: read
+2026-12-13T05:42:20.6935047Z Contents: read
+2026-12-13T05:42:20.6935956Z Metadata: read
+2026-12-13T05:42:20.6936848Z ##[endgroup]
+2026-12-13T05:42:20.6940045Z Secret source: Actions
+2026-12-13T05:42:20.6941631Z Cache mode: write
+2026-12-13T05:42:20.6943331Z Prepare workflow directory
+2026-12-13T05:42:20.7433252Z Prepare all required actions
+2026-12-13T05:42:20.7538881Z Getting action download info
+2026-12-13T05:42:21.0931238Z Download action repository 'actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5' (SHA:34e114876b0b11c390a56381ad16ebd13914f8d5)
+2026-12-13T05:42:21.2273516Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-13T05:42:21.3153073Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-13T05:42:21.5537120Z Complete job name: Admit exact reviewed candidate and collect controls once
+2026-12-13T05:42:21.6586992Z ##[group]Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+2026-12-13T05:42:21.6588274Z with:
+2026-12-13T05:42:21.6588730Z   fetch-depth: 1
+2026-12-13T05:42:21.6589232Z   persist-credentials: false
+2026-12-13T05:42:21.6589830Z   repository: gustavomhss/hugr-orchestra
+2026-12-13T05:42:21.6595138Z   token: ***
+2026-12-13T05:42:21.6595595Z   ssh-strict: true
+2026-12-13T05:42:21.6596056Z   ssh-user: git
+2026-12-13T05:42:21.6596503Z   clean: true
+2026-12-13T05:42:21.6596997Z   sparse-checkout-cone-mode: true
+2026-12-13T05:42:21.6597593Z   fetch-tags: false
+2026-12-13T05:42:21.6598072Z   show-progress: true
+2026-12-13T05:42:21.6598551Z   lfs: false
+2026-12-13T05:42:21.6598996Z   submodules: false
+2026-12-13T05:42:21.6599522Z   set-safe-directory: true
+2026-12-13T05:42:21.6600440Z ##[endgroup]
+2026-12-13T05:42:21.9397503Z Syncing repository: gustavomhss/hugr-orchestra
+2026-12-13T05:42:21.9400011Z ##[group]Getting Git version info
+2026-12-13T05:42:21.9401089Z Working directory is '/home/runner/work/hugr-orchestra/hugr-orchestra'
+2026-12-13T05:42:21.9402821Z [command]/usr/bin/git version
+2026-12-13T05:42:21.9477457Z git version 2.56.1
+2026-12-13T05:42:21.9504974Z ##[endgroup]
+2026-12-13T05:42:21.9527369Z Temporarily overriding HOME='/home/runner/work/_temp/a08a9f27-7eff-4495-b042-6215768e8f69' before making global git config changes
+2026-12-13T05:42:21.9530614Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T05:42:21.9534087Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-13T05:42:21.9605657Z Deleting the contents of '/home/runner/work/hugr-orchestra/hugr-orchestra'
+2026-12-13T05:42:21.9609710Z ##[group]Initializing the repository
+2026-12-13T05:42:21.9616235Z [command]/usr/bin/git init /home/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-13T05:42:21.9812082Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T05:42:21.9814292Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T05:42:21.9824175Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T05:42:21.9825741Z hint: call:
+2026-12-13T05:42:21.9826437Z hint:
+2026-12-13T05:42:21.9827364Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T05:42:21.9828610Z hint:
+2026-12-13T05:42:21.9829507Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T05:42:21.9831506Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T05:42:21.9833014Z hint:
+2026-12-13T05:42:21.9833506Z hint: 	git branch -m <name>
+2026-12-13T05:42:21.9834041Z hint:
+2026-12-13T05:42:21.9834781Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T05:42:21.9836134Z Initialized empty Git repository in /home/runner/work/hugr-orchestra/hugr-orchestra/.git/
+2026-12-13T05:42:21.9854744Z [command]/usr/bin/git remote add origin https://github.com/gustavomhss/hugr-orchestra
+2026-12-13T05:42:21.9897069Z ##[endgroup]
+2026-12-13T05:42:21.9898831Z ##[group]Disabling automatic garbage collection
+2026-12-13T05:42:21.9902399Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T05:42:21.9950298Z ##[endgroup]
+2026-12-13T05:42:21.9952540Z ##[group]Setting up auth
+2026-12-13T05:42:21.9960302Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T05:42:22.0019827Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T05:42:22.0487768Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T05:42:22.0535851Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T05:42:22.0826063Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T05:42:22.0876900Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T05:42:22.1131455Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T05:42:22.1185478Z ##[endgroup]
+2026-12-13T05:42:22.1186374Z ##[group]Fetching the repository
+2026-12-13T05:42:22.1200391Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d6cabe8dec784dc81e4c56faee0cd2e81585840c:refs/remotes/origin/genesis-admission-1324
+2026-12-13T05:42:31.8342528Z From https://github.com/gustavomhss/hugr-orchestra
+2026-12-13T05:42:31.8344277Z  * [new ref]           d6cabe8dec784dc81e4c56faee0cd2e81585840c -> origin/genesis-admission-1324
+2026-12-13T05:42:31.8348196Z ##[endgroup]
+2026-12-13T05:42:31.8349006Z ##[group]Determining the checkout info
+2026-12-13T05:42:31.8350673Z ##[endgroup]
+2026-12-13T05:42:31.8359315Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T05:42:31.8435285Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T05:42:31.8484262Z ##[group]Checking out the ref
+2026-12-13T05:42:31.8488570Z [command]/usr/bin/git checkout --progress --force -B genesis-admission-1324 refs/remotes/origin/genesis-admission-1324
+2026-12-13T05:42:32.8919791Z Updating files:  21% (5044/23768)
+2026-12-13T05:42:32.9143579Z Updating files:  22% (5229/23768)
+2026-12-13T05:42:32.9310813Z Updating files:  23% (5467/23768)
+2026-12-13T05:42:32.9482422Z Updating files:  24% (5705/23768)
+2026-12-13T05:42:32.9685522Z Updating files:  25% (5942/23768)
+2026-12-13T05:42:32.9942462Z Updating files:  26% (6180/23768)
+2026-12-13T05:42:33.0140608Z Updating files:  27% (6418/23768)
+2026-12-13T05:42:33.0315552Z Updating files:  28% (6656/23768)
+2026-12-13T05:42:33.0485246Z Updating files:  29% (6893/23768)
+2026-12-13T05:42:33.0652879Z Updating files:  30% (7131/23768)
+2026-12-13T05:42:33.0821285Z Updating files:  31% (7369/23768)
+2026-12-13T05:42:33.0973191Z Updating files:  32% (7606/23768)
+2026-12-13T05:42:33.1155160Z Updating files:  33% (7844/23768)
+2026-12-13T05:42:33.1331631Z Updating files:  34% (8082/23768)
+2026-12-13T05:42:33.1504266Z Updating files:  35% (8319/23768)
+2026-12-13T05:42:33.1610384Z Updating files:  36% (8557/23768)
+2026-12-13T05:42:33.1718767Z Updating files:  37% (8795/23768)
+2026-12-13T05:42:33.1812922Z Updating files:  38% (9032/23768)
+2026-12-13T05:42:33.1909897Z Updating files:  39% (9270/23768)
+2026-12-13T05:42:33.2012619Z Updating files:  40% (9508/23768)
+2026-12-13T05:42:33.2124525Z Updating files:  41% (9745/23768)
+2026-12-13T05:42:33.2231494Z Updating files:  42% (9983/23768)
+2026-12-13T05:42:33.2343748Z Updating files:  43% (10221/23768)
+2026-12-13T05:42:33.2482887Z Updating files:  44% (10458/23768)
+2026-12-13T05:42:33.2622259Z Updating files:  45% (10696/23768)
+2026-12-13T05:42:33.2750646Z Updating files:  46% (10934/23768)
+2026-12-13T05:42:33.2844440Z Updating files:  47% (11171/23768)
+2026-12-13T05:42:33.2929468Z Updating files:  48% (11409/23768)
+2026-12-13T05:42:33.3071686Z Updating files:  49% (11647/23768)
+2026-12-13T05:42:33.3265468Z Updating files:  50% (11884/23768)
+2026-12-13T05:42:33.3414171Z Updating files:  51% (12122/23768)
+2026-12-13T05:42:33.3625744Z Updating files:  52% (12360/23768)
+2026-12-13T05:42:33.3748251Z Updating files:  53% (12598/23768)
+2026-12-13T05:42:33.3918448Z Updating files:  54% (12835/23768)
+2026-12-13T05:42:33.4060820Z Updating files:  55% (13073/23768)
+2026-12-13T05:42:33.4189814Z Updating files:  56% (13311/23768)
+2026-12-13T05:42:33.4304469Z Updating files:  57% (13548/23768)
+2026-12-13T05:42:33.4405517Z Updating files:  58% (13786/23768)
+2026-12-13T05:42:33.4530542Z Updating files:  59% (14024/23768)
+2026-12-13T05:42:33.4665580Z Updating files:  60% (14261/23768)
+2026-12-13T05:42:33.4774268Z Updating files:  61% (14499/23768)
+2026-12-13T05:42:33.4902196Z Updating files:  62% (14737/23768)
+2026-12-13T05:42:33.5022429Z Updating files:  63% (14974/23768)
+2026-12-13T05:42:33.5132517Z Updating files:  64% (15212/23768)
+2026-12-13T05:42:33.5300374Z Updating files:  65% (15450/23768)
+2026-12-13T05:42:33.5505251Z Updating files:  66% (15687/23768)
+2026-12-13T05:42:33.5841453Z Updating files:  67% (15925/23768)
+2026-12-13T05:42:33.6612728Z Updating files:  68% (16163/23768)
+2026-12-13T05:42:33.6830071Z Updating files:  69% (16400/23768)
+2026-12-13T05:42:33.7065031Z Updating files:  70% (16638/23768)
+2026-12-13T05:42:33.7225020Z Updating files:  71% (16876/23768)
+2026-12-13T05:42:33.7382487Z Updating files:  72% (17113/23768)
+2026-12-13T05:42:33.7564521Z Updating files:  73% (17351/23768)
+2026-12-13T05:42:33.7695351Z Updating files:  74% (17589/23768)
+2026-12-13T05:42:33.7850108Z Updating files:  75% (17826/23768)
+2026-12-13T05:42:33.8024759Z Updating files:  76% (18064/23768)
+2026-12-13T05:42:33.8181487Z Updating files:  77% (18302/23768)
+2026-12-13T05:42:33.8310621Z Updating files:  78% (18540/23768)
+2026-12-13T05:42:33.8455726Z Updating files:  79% (18777/23768)
+2026-12-13T05:42:33.8613151Z Updating files:  80% (19015/23768)
+2026-12-13T05:42:33.8764963Z Updating files:  81% (19253/23768)
+2026-12-13T05:42:33.8782858Z Updating files:  81% (19463/23768)
+2026-12-13T05:42:33.8969453Z Updating files:  82% (19490/23768)
+2026-12-13T05:42:33.9123117Z Updating files:  83% (19728/23768)
+2026-12-13T05:42:33.9283939Z Updating files:  84% (19966/23768)
+2026-12-13T05:42:33.9568513Z Updating files:  85% (20203/23768)
+2026-12-13T05:42:33.9676158Z Updating files:  86% (20441/23768)
+2026-12-13T05:42:33.9792449Z Updating files:  87% (20679/23768)
+2026-12-13T05:42:33.9933408Z Updating files:  88% (20916/23768)
+2026-12-13T05:42:34.0076828Z Updating files:  89% (21154/23768)
+2026-12-13T05:42:34.0214834Z Updating files:  90% (21392/23768)
+2026-12-13T05:42:34.0390697Z Updating files:  91% (21629/23768)
+2026-12-13T05:42:34.0502482Z Updating files:  92% (21867/23768)
+2026-12-13T05:42:34.0608149Z Updating files:  93% (22105/23768)
+2026-12-13T05:42:34.0713256Z Updating files:  94% (22342/23768)
+2026-12-13T05:42:34.0822397Z Updating files:  95% (22580/23768)
+2026-12-13T05:42:34.0969045Z Updating files:  96% (22818/23768)
+2026-12-13T05:42:34.1125286Z Updating files:  97% (23055/23768)
+2026-12-13T05:42:34.1258763Z Updating files:  98% (23293/23768)
+2026-12-13T05:42:34.1557499Z Updating files:  99% (23531/23768)
+2026-12-13T05:42:34.1558393Z Updating files: 100% (23768/23768)
+2026-12-13T05:42:34.1559024Z Updating files: 100% (23768/23768), done.
+2026-12-13T05:42:34.1822303Z Switched to a new branch 'genesis-admission-1324'
+2026-12-13T05:42:34.1826978Z branch 'genesis-admission-1324' set up to track 'origin/genesis-admission-1324'.
+2026-12-13T05:42:34.1942535Z ##[endgroup]
+2026-12-13T05:42:34.2002580Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T05:42:34.2048166Z d6cabe8dec784dc81e4c56faee0cd2e81585840c
+2026-12-13T05:42:34.2058797Z ##[group]Removing auth
+2026-12-13T05:42:34.2063349Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T05:42:34.2105739Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T05:42:34.2402111Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T05:42:34.2441131Z http.https://github.com/.extraheader
+2026-12-13T05:42:34.2449425Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T05:42:34.2494636Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T05:42:34.2787157Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T05:42:34.2831403Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T05:42:34.3115409Z ##[endgroup]
+2026-12-13T05:42:34.3386629Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-13T05:42:34.3387037Z with:
+2026-12-13T05:42:34.3387250Z   node-version: 24.22.3
+2026-12-13T05:42:34.3387485Z   always-auth: false
+2026-12-13T05:42:34.3387702Z   check-latest: false
+2026-12-13T05:42:34.3390322Z   token: ***
+2026-12-13T05:42:34.3390542Z ##[endgroup]
+2026-12-13T05:42:34.4864433Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-13T05:42:34.4869405Z (node:2586) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T05:42:34.4870646Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T05:42:34.4872666Z ##[group]Environment details
+2026-12-13T05:42:34.9294754Z node: v24.22.3
+2026-12-13T05:42:34.9295364Z npm: 11.19.1
+2026-12-13T05:42:34.9295767Z yarn: 1.22.22
+2026-12-13T05:42:34.9296591Z ##[endgroup]
+2026-12-13T05:42:34.9488990Z ##[group]Run set -euo pipefail
+2026-12-13T05:42:34.9489384Z [36;1mset -euo pipefail[0m
+2026-12-13T05:42:34.9489672Z [36;1munset ATLAS_RATIFY_TOKEN[0m
+2026-12-13T05:42:34.9490326Z [36;1mpython3 docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/ci-admit-controls.py run \[0m
+2026-12-13T05:42:34.9491225Z [36;1m  --config docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/config.json \[0m
+2026-12-13T05:42:34.9492424Z [36;1m  --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/config.sha256[0m
+2026-12-13T05:42:34.9550149Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-13T05:42:34.9550776Z env:
+2026-12-13T05:42:34.9551124Z   GENESIS_WORK: /home/runner/work/_temp/genesis-membership-admission-1324
+2026-12-13T05:42:34.9554291Z   GITHUB_TOKEN: ***
+2026-12-13T05:42:34.9554538Z ##[endgroup]
+2026-12-13T05:42:35.0405341Z {"phase": "VALIDATING"}
+2026-12-13T05:42:35.0447068Z {"phase": "RESTORING_QUALIFIED_RUNTIME"}
+2026-12-13T05:42:41.4889383Z {"phase": "RESTORING_QUALIFIED_RUNTIME"}
+2026-12-13T05:42:41.4982372Z {"phase": "RESTORING_QUALIFIED_RUNTIME"}
+2026-12-13T05:42:41.5038507Z {"phase": "RESTORING_QUALIFIED_RUNTIME"}
+2026-12-13T05:42:41.6724581Z {"phase": "RESTORING_NEW_PREPARATION_ONLY"}
+2026-12-13T05:42:45.5894520Z {"phase": "RESTORING_NEW_PREPARATION_ONLY"}
+2026-12-13T05:42:45.5943823Z {"phase": "RESTORING_NEW_PREPARATION_ONLY"}
+2026-12-13T05:42:45.6142789Z {"phase": "RESTORING_NEW_PREPARATION_ONLY"}
+2026-12-13T05:42:45.7809155Z {"phase": "INITIALIZING_NEW_NATIVE_BASELINE"}
+2026-12-13T05:42:45.7815121Z {"phase": "INITIALIZING_NEW_NATIVE_BASELINE"}
+2026-12-13T05:42:45.9992066Z {"phase": "INSTALLING_EXACT_ADMISSION_POLICIES"}
+2026-12-13T05:42:46.0029100Z {"phase": "ADMITTING_ONCE_WITH_ACTUAL_PAIRED_BINDING"}
+2026-12-13T05:42:46.0035588Z {"phase": "ADMITTING_ONCE_WITH_ACTUAL_PAIRED_BINDING"}
+2026-12-13T05:45:45.3647342Z {"phase": "INVOKING_PROSPECTIVE_CONTROLS_ONCE"}
+2026-12-13T05:45:45.3656787Z {"phase": "INVOKING_PROSPECTIVE_CONTROLS_ONCE"}
+2026-12-13T05:46:48.4398747Z {"phase": "CONTROL_COLLECTION_COMPLETED_TARGET_NOT_ADMITTED"}
+2026-12-13T05:46:48.4405409Z {"phase": "CONTROL_COLLECTION_COMPLETED_TARGET_NOT_ADMITTED"}
+2026-12-13T05:46:59.6552892Z ##[group]Run set -euo pipefail
+2026-12-13T05:46:59.6553226Z [36;1mset -euo pipefail[0m
+2026-12-13T05:46:59.6553486Z [36;1munset ATLAS_RATIFY_TOKEN[0m
+2026-12-13T05:46:59.6554074Z [36;1mpython3 docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/ci-admit-controls.py export[0m
+2026-12-13T05:46:59.6596243Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-13T05:46:59.6596595Z env:
+2026-12-13T05:46:59.6596908Z   GENESIS_WORK: /home/runner/work/_temp/genesis-membership-admission-1324
+2026-12-13T05:46:59.6597296Z ##[endgroup]
+2026-12-13T05:47:00.5970385Z {"exported": true, "archive_sha256": "c77d29aaec91f61f4f6720a8e2c31d7f1ea0213048e9cf794954c378ad3e1ca0", "native_operations": 0}
+2026-12-13T05:47:00.6153793Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-13T05:47:00.6154232Z with:
+2026-12-13T05:47:00.6154519Z   name: genesis-membership-admission-public-49072942680-1
+2026-12-13T05:47:00.6155002Z   path: /home/runner/work/_temp/genesis-membership-admission-1324/results/public
+2026-12-13T05:47:00.6155422Z   if-no-files-found: warn
+2026-12-13T05:47:00.6155653Z   retention-days: 14
+2026-12-13T05:47:00.6155876Z   compression-level: 6
+2026-12-13T05:47:00.6156094Z   overwrite: false
+2026-12-13T05:47:00.6156310Z   include-hidden-files: false
+2026-12-13T05:47:00.6156551Z ##[endgroup]
+2026-12-13T05:47:00.7928352Z (node:4812) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T05:47:00.7929256Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T05:47:00.8094297Z With the provided path, there will be 36 files uploaded
+2026-12-13T05:47:00.8132483Z Artifact name is valid!
+2026-12-13T05:47:00.8133039Z Root directory input is valid!
+2026-12-13T05:47:01.0217346Z Beginning upload of artifact content to blob storage
+2026-12-13T05:47:01.0802713Z (node:4812) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T05:47:01.1346887Z Uploaded bytes 45906
+2026-12-13T05:47:01.1565258Z Finished uploading artifact content to blob storage!
+2026-12-13T05:47:01.1566879Z SHA256 digest of uploaded artifact zip is 6904bc9d6b74b44fc2c90fc8403f0d141105d2cb2bdd627e30541066b273ea72
+2026-12-13T05:47:01.1568689Z Finalizing artifact upload
+2026-12-13T05:47:01.4548449Z Artifact genesis-membership-admission-public-49072942680-1.zip successfully finalized. Artifact ID 16659410978
+2026-12-13T05:47:01.4550377Z Artifact genesis-membership-admission-public-49072942680-1 has been successfully uploaded! Final size is 45906 bytes. Artifact ID is 16659410978
+2026-12-13T05:47:01.4558667Z Artifact download URL: https://github.com/gustavomhss/hugr-orchestra/actions/runs/49072942680/artifacts/16659410978
+2026-12-13T05:47:01.4769816Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-13T05:47:01.4770236Z with:
+2026-12-13T05:47:01.4770526Z   name: genesis-membership-admission-private-49072942680-1
+2026-12-13T05:47:01.4771022Z   path: /home/runner/work/_temp/genesis-membership-admission-1324/results/private
+2026-12-13T05:47:01.4771452Z   if-no-files-found: warn
+2026-12-13T05:47:01.4771694Z   retention-days: 14
+2026-12-13T05:47:01.4772189Z   compression-level: 6
+2026-12-13T05:47:01.4772445Z   overwrite: false
+2026-12-13T05:47:01.4772668Z   include-hidden-files: false
+2026-12-13T05:47:01.4772915Z ##[endgroup]
+2026-12-13T05:47:01.6555334Z (node:4825) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T05:47:01.6556213Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T05:47:01.6729363Z With the provided path, there will be 54 files uploaded
+2026-12-13T05:47:01.6763191Z Artifact name is valid!
+2026-12-13T05:47:01.6812167Z Root directory input is valid!
+2026-12-13T05:47:01.8904414Z Beginning upload of artifact content to blob storage
+2026-12-13T05:47:02.2433274Z (node:4825) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T05:47:02.4715499Z Uploaded bytes 8388608
+2026-12-13T05:47:02.6335496Z Uploaded bytes 16777216
+2026-12-13T05:47:02.9331713Z Uploaded bytes 25165824
+2026-12-13T05:47:03.0171346Z Uploaded bytes 28850562
+2026-12-13T05:47:03.0391087Z Finished uploading artifact content to blob storage!
+2026-12-13T05:47:03.0392688Z SHA256 digest of uploaded artifact zip is b2d0339a131bcec433a33c362c9b59e5b1460dae6479af3a75ed3c1eaa346fe2
+2026-12-13T05:47:03.0394710Z Finalizing artifact upload
+2026-12-13T05:47:03.3557992Z Artifact genesis-membership-admission-private-49072942680-1.zip successfully finalized. Artifact ID 16658728150
+2026-12-13T05:47:03.3559621Z Artifact genesis-membership-admission-private-49072942680-1 has been successfully uploaded! Final size is 28850562 bytes. Artifact ID is 16658728150
+2026-12-13T05:47:03.3564937Z Artifact download URL: https://github.com/gustavomhss/hugr-orchestra/actions/runs/49072942680/artifacts/16658728150
+2026-12-13T05:47:03.3801224Z Post job cleanup.
+2026-12-13T05:47:03.5092787Z (node:4838) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T05:47:03.5093654Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T05:47:03.5271239Z Post job cleanup.
+2026-12-13T05:47:03.6371030Z [command]/usr/bin/git version
+2026-12-13T05:47:03.6409860Z git version 2.56.1
+2026-12-13T05:47:03.6454937Z Temporarily overriding HOME='/home/runner/work/_temp/955f6e54-cdf7-46e0-93f7-168ddfe7f232' before making global git config changes
+2026-12-13T05:47:03.6459035Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T05:47:03.6462554Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hugr-orchestra/hugr-orchestra
+2026-12-13T05:47:03.6525331Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T05:47:03.6572232Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T05:47:03.6962428Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T05:47:03.6998567Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T05:47:03.7419046Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T05:47:03.7483139Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T05:47:03.7993456Z Cleaning up orphan processes
+2026-12-13T05:47:03.8386620Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

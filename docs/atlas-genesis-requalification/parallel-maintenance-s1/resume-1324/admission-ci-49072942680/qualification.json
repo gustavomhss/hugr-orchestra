@@ -1,0 +1,139 @@
+{
+  "schema": "genesis.membership-controls-observed-reconciliation/v1",
+  "coordinator": "/root",
+  "run_id": 49072942680,
+  "job_id": 150950444556,
+  "commit": "d6cabe8dec784dc81e4c56faee0cd2e81585840c",
+  "ci_conclusion": "success",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "baseline_admission": {
+    "kind": "evaluation-admission-attempt",
+    "phase": "evaluation",
+    "candidate_id": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+    "ownership": "fb5005f36f9bebb99d033a2d2a42260ae999e963cc03ee3d8c6cdec0e312542e",
+    "generation": "2549b45313c89cb916a7dd64eb4888fe040e58ede4de877f6741ae253b529f3b",
+    "check": {
+      "wouldEmit": true,
+      "gates": [
+        {
+          "gate": "shape",
+          "pass": true
+        },
+        {
+          "gate": "truth",
+          "pass": true
+        },
+        {
+          "gate": "authz",
+          "pass": true
+        },
+        {
+          "gate": "ratify",
+          "pass": true
+        }
+      ]
+    },
+    "emission_ok": true,
+    "emitted": true,
+    "private_stdout": {
+      "path": "operations/09-native-admit/stdout.txt",
+      "bytes": 880,
+      "sha256": "83085c58149f43cdcaf3500ca69d6083b849a9077d486b4a83441f23fbee6fab"
+    }
+  },
+  "observations_met": {
+    "MEMBERSHIP2-M0:baseline-read": true,
+    "MEMBERSHIP2-M0:preparation": true,
+    "MEMBERSHIP2-M2:preparation": true,
+    "MEMBERSHIP2-M3:preparation": true,
+    "MEMBERSHIP2-M4:preparation": true,
+    "MEMBERSHIP2-M1:preparation": true,
+    "MEMBERSHIP2-M1:identity-preservation": true,
+    "MEMBERSHIP2-M6:private-target-only": true,
+    "MEMBERSHIP2-M5-ADDITIONAL:separate-intact-baseline": true,
+    "MEMBERSHIP2-M5:independent-index": true,
+    "MEMBERSHIP2-M5:scope-locality-and-historical-compatibility": true,
+    "MEMBERSHIP2-M5-ADDITIONAL:compatible-checkpoint-historical": true,
+    "MEMBERSHIP2-M7:wrong-scope": true,
+    "MEMBERSHIP2-M7:required-artifact-missing": true,
+    "MEMBERSHIP2-M7:invalid-generation-policy": true,
+    "MEMBERSHIP2-M7:shared-projection-corrupt": true,
+    "MEMBERSHIP2-M7:shared-manifest-missing": true,
+    "MEMBERSHIP2-M7:checkpoint-restored": true,
+    "PRESERVATION:baseline-byte-identity": true,
+    "PRESERVATION:runtime-identity": true
+  },
+  "counts": {
+    "observations": 20,
+    "met": 20,
+    "native_read_attempts": 17,
+    "native_index_attempts": 1,
+    "native_preparation_attempts": 5,
+    "debited_reads": 16,
+    "debited_indexes": 1,
+    "body_bytes": 121968,
+    "recipe_adapter_calls": [
+      "s1.api.boundaries",
+      "s1.api.sdk-composition",
+      "s1.api.surface-disposition"
+    ],
+    "model_recipe_calls": 0,
+    "new_semantic_reviews_during_controls": 0
+  },
+  "budget_before": {},
+  "budget_reset": false,
+  "all_declared_limits_respected": true,
+  "runtime_identity": {
+    "equal": true,
+    "before_sha256": "b2366ad143c38d6dddd87f4d8ef16ecc71f7674a006116c65bced9923ff914b9",
+    "after_sha256": "b2366ad143c38d6dddd87f4d8ef16ecc71f7674a006116c65bced9923ff914b9"
+  },
+  "actual_target": {
+    "candidate_id": "e840992d0f6262721a20c49c26fed91414670422feb9c292f019fd837ea92912",
+    "evaluation": {
+      "phase": "evaluation",
+      "evaluationPlan": "ec3b9ed6c2452f653a5fed37ab028d8745ff4360645eab1e9e7a52bd31cfbe68",
+      "obligationSet": "67a61fcb3816b1d8e75ba5c07def05b4db58ce2d90924ce66ddbb6f9520b0c4c"
+    },
+    "generation": "0e26bac9173d59ae55c4ff7a1ad922bffe1ba91640853210f7f514e0d0783427",
+    "prepared_bytes": 1068570,
+    "prepared_sha256": "e5bbaf04104302bd5b759660465e2525585e1ef12c7dd67748b0cd61dc09cff8",
+    "all_ten_complete_artifacts_equal": true,
+    "semantic_evidence_equal": true,
+    "dependencies_equal": true,
+    "state_children": [
+      "cas"
+    ],
+    "admission": "NOT_RUN",
+    "durable_reopening": "NOT_RUN"
+  },
+  "artifact_public": {
+    "id": 16659410978,
+    "bytes": 45906,
+    "sha256": "6904bc9d6b74b44fc2c90fc8403f0d141105d2cb2bdd627e30541066b273ea72"
+  },
+  "artifact_private": {
+    "id": 16658728150,
+    "bytes": 28850562,
+    "sha256": "b2d0339a131bcec433a33c362c9b59e5b1460dae6479af3a75ed3c1eaa346fe2",
+    "state_archive": {
+      "path": "membership-unit-state.tar.gz",
+      "bytes": 26889228,
+      "sha256": "c77d29aaec91f61f4f6720a8e2c31d7f1ea0213048e9cf794954c378ad3e1ca0"
+    },
+    "inventory_sha256": "3e0cd9f71517b0635d66d164d026e60535d40668c9e17b93b7166222ec163f8f"
+  },
+  "interpretation": "Factual reconciliation of actual native outputs against the frozen prospective controls; not an additional independent review or global maintenance acceptance.",
+  "old_results_preserved": {
+    "old_M0_M1": "FAILED_AS_RECORDED",
+    "old_M5": "NOT_MET_RECONCILIATION_REQUIRED",
+    "prior_consumer_calls_repeated": false
+  },
+  "remaining": [
+    "Exact paired target admission decisions and target-specific policies/ratification",
+    "Native target admission and two successive-process reads with persistent ledger",
+    "Original consumer and higher documentary gates remain separately tracked"
+  ],
+  "global_acceptance": false
+}

@@ -1,0 +1,550 @@
+{
+  "schema": "genesis.target-stage-static-requirements-map/v1",
+  "status": "STATIC_PLANNING_ONLY_NOT_AN_EXECUTION_RESULT",
+  "scope": {
+    "product_executed": false,
+    "executor_created": false,
+    "remote_write": false,
+    "current_judge_opinions_read": false,
+    "oracle_content_read": false
+  },
+  "coordinator_status_only": {
+    "run_id": 49072942680,
+    "job_id": 150950444556,
+    "commit_prefix": "d6cabe8",
+    "result": "NOT_INSPECTED_OR_ASSUMED",
+    "note": "ROOT reported the real admission/controls run in progress; prior invalid YAML runs had no jobs. This document does not reinterpret those runs."
+  },
+  "pins": {
+    "runtime_source_revision": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+    "runtime_identity_sha256": "b2366ad143c38d6dddd87f4d8ef16ecc71f7674a006116c65bced9923ff914b9",
+    "runtime_artifact_id": 16655876232,
+    "runtime_zip_sha256": "20956b49b0f0f7d149509347c3232634a61ad61c9dc0d37c5fa82d95e9170d8e",
+    "controls_invoker_sha256": "4ce70fc1875d3680c46fbde4af15b7645d7719f5233c9ba833825703fa03b445",
+    "controls_plan_sha256": "d2b47fd235a54a8287aae33ca1f5afc64b3057fd4ed1ae134666d95ea0077251",
+    "baseline_candidate": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+    "baseline_plan": "3d4067f58d7f995937d7f2f351012c054f79acbfd4360544ac3319de36448a7a",
+    "obligation_set": "67a61fcb3816b1d8e75ba5c07def05b4db58ce2d90924ce66ddbb6f9520b0c4c",
+    "target_root": "/tmp/genesis-membership-v2-1324cbe454b9/target",
+    "target_generation": "0e26bac9173d59ae55c4ff7a1ad922bffe1ba91640853210f7f514e0d0783427",
+    "target_generation_provenance": "Explicit coordinator allocation; not a candidate ID or native output."
+  },
+  "native_shapes": {
+    "prepared_update": {
+      "kind": "prepared-evaluation-update",
+      "exact_type_fields": [
+        "kind",
+        "prepared",
+        "targetGeneration",
+        "affected",
+        "calls"
+      ],
+      "schema_field": false
+    },
+    "prepared_envelope": {
+      "schema": "genesis-native-prepared/v2",
+      "exact_keys": [
+        "schema",
+        "candidate_id",
+        "candidate"
+      ]
+    },
+    "rebuild_plan": {
+      "schema": "genesis-evaluation-rebuild-plan/v1",
+      "producer_fields": [
+        "consumer_ids",
+        "consumer_modes",
+        "read_limits",
+        "maintenance",
+        "isolation",
+        "schema",
+        "original_plan",
+        "baseline_candidate",
+        "baseline_manifest",
+        "target_generation",
+        "recipes",
+        "affected",
+        "calls",
+        "observations"
+      ],
+      "note": "Fields produced by R2, not a newly imposed parser schema."
+    },
+    "binding": {
+      "schema": "genesis-evaluation-binding/v1",
+      "purpose": "isolated-evaluation-admission",
+      "exact_keys": [
+        "schema",
+        "purpose",
+        "candidate_id",
+        "reviewers",
+        "decisions"
+      ],
+      "reviewer_count": 2,
+      "distinct_reviewers": true,
+      "distinct_response_hashes": true,
+      "decision_keys": [
+        "reviewer",
+        "decision_id",
+        "purpose",
+        "candidate_id",
+        "verdict",
+        "entries",
+        "request_ref",
+        "response_ref"
+      ],
+      "decision_verdict": "PASS",
+      "decision_id_rule": "sha256:<response_ref.sha256>",
+      "entry_keys": [
+        "key",
+        "contract",
+        "result",
+        "inputs",
+        "criteria"
+      ],
+      "criterion_keys": [
+        "id",
+        "verdict"
+      ],
+      "criteria": [
+        "ADMIT-EXACT-TRANSFORM",
+        "ADMIT-SOURCE-BINDINGS",
+        "ADMIT-SEMANTIC-SCOPE",
+        "ADMIT-ISOLATED-PLAN"
+      ],
+      "criteria_verdict": "PASS",
+      "coverage": "Every actual target entry exactly once per decision; expected 10 entries x 4 criteria x 2 reviewers."
+    },
+    "native_reference_alternatives": [
+      [
+        "payload_path",
+        "sha256"
+      ],
+      [
+        "commit",
+        "path",
+        "sha256"
+      ]
+    ],
+    "evaluation_policy": {
+      "schema": "ownership-evaluation-policy/v1",
+      "exact_keys": [
+        "schema",
+        "root",
+        "evaluationPlan",
+        "obligationSet",
+        "evaluationCandidate",
+        "generation",
+        "scope",
+        "actor",
+        "operations",
+        "consumer"
+      ]
+    },
+    "store_descriptor": {
+      "schema": "ownership-evaluation-store/v1",
+      "exact_keys": [
+        "schema",
+        "root",
+        "device",
+        "inode",
+        "evaluationPlan",
+        "obligationSet",
+        "evaluationCandidate",
+        "generation",
+        "scope",
+        "original_root",
+        "initialized_cas_only"
+      ],
+      "author": "initializeEvaluationStore only; actual device/inode; exclusive creation"
+    },
+    "admission_output": {
+      "kind": "evaluation-admission-attempt",
+      "fields": [
+        "kind",
+        "phase",
+        "candidate_id",
+        "ownership",
+        "generation",
+        "check",
+        "emission"
+      ],
+      "success": "Actual check gates pass, wouldEmit true, emission.ok true and emission.data.emitted true; preserve exact native response."
+    },
+    "budget": {
+      "schema": "evaluation-read-budget/v1",
+      "exact_keys": [
+        "schema",
+        "candidate",
+        "generation",
+        "consumer",
+        "mode",
+        "index_calls",
+        "read_calls",
+        "body_bytes_total"
+      ],
+      "identity_rule": "native id({candidate,generation,consumer:consumer.id,mode:consumer.mode})"
+    }
+  },
+  "minimum_route": [
+    {
+      "id": "T1",
+      "step": "Receive actual immutable controls result and full target materialization + CAS",
+      "required": [
+        "target-update.json kind prepared-evaluation-update",
+        "target-prepared.json identical to update.prepared",
+        "actual native target candidate/plan/observations",
+        "actual baseline admitted ownership referenced by target plan",
+        "raw controls receipts and archive/inventory hashes"
+      ],
+      "reason": "CAS-only M6 alone does not establish preparation or M1 success.",
+      "refs": [
+        "update"
+      ]
+    },
+    {
+      "id": "T2",
+      "step": "Review the exact new target and prepare real target binding",
+      "required": [
+        "two actual decisions covering all target contracts/results/inputs",
+        "exact request/response files and hashes",
+        "preserved M1 expectations and all actual control outcomes",
+        "same normative/oracle references as metadata only"
+      ],
+      "reason": "All target contracts bind the new evaluation plan; baseline binding is not the target binding.",
+      "refs": [
+        "update",
+        "binding",
+        "criteria"
+      ]
+    },
+    {
+      "id": "T3",
+      "step": "Coordinator supplies exact target policies and narrow admission authorization",
+      "required": [
+        "actual target identity in evaluation policy",
+        "allocated target generation matches plan.target_generation",
+        "ordinary policy bytes",
+        "legitimate target-specific principal provenance"
+      ],
+      "note": "Native runtime consumes policy and ratify authority; a campaign ratification receipt is control provenance, not an additional native schema. No new user approval is inferred by this static map. Existing allocation did not itself authorize target admission.",
+      "refs": [
+        "policy",
+        "admit"
+      ]
+    },
+    {
+      "id": "T4",
+      "step": "Restore only the full prepared target in one fresh host at its fixed root; init once",
+      "required": [
+        "same target source bytes, metadata and complete CAS",
+        "no target descriptor/policy/projection/budget before initialization",
+        "exact qualified R2",
+        "native init-store creates descriptor once"
+      ],
+      "forbidden": [
+        "restore active baseline state",
+        "edit device/inode descriptor",
+        "relocate an admitted store",
+        "copy/reset an old ledger"
+      ],
+      "reason": "Target own CAS supplies baseline lineage. Old baseline operational host need not be reactivated.",
+      "refs": [
+        "init",
+        "admit",
+        "policy"
+      ]
+    },
+    {
+      "id": "T5",
+      "step": "Install exact policies and five target binding files; native admit-target once",
+      "required": [
+        "ATLAS_ACTOR matches policy.actor",
+        "ATLAS_RATIFY_TOKEN restricted to admit-target subprocess",
+        "actual native successful admission response with ownership and generation"
+      ],
+      "forbidden": [
+        "ordinary admit for this target",
+        "using optional private-finalization manifest as admitted ownership",
+        "claiming admission from pair PASS alone"
+      ],
+      "refs": [
+        "admit",
+        "cli"
+      ]
+    },
+    {
+      "id": "T6",
+      "step": "After admission, one explicit reader policy then two fresh CLI read processes in the same host/root",
+      "required": [
+        "existing MAINT-TARGET/deep identity",
+        "same descriptor bytes and filesystem identity",
+        "same reader policy for both reads",
+        "existing ledger carried forward byte-for-byte between processes except native charges",
+        "actual READY output and labels from both reads"
+      ],
+      "failure_rule": "Preserve HOLD/error, debits and state; stop without silent retry/reset.",
+      "refs": [
+        "policy",
+        "read",
+        "budget",
+        "label",
+        "read_output"
+      ]
+    },
+    {
+      "id": "T7",
+      "step": "Preserve exact complete target state after last process and allowlisted public receipts",
+      "required": [
+        "native admission/read stdout stderr exit receipts",
+        "actual descriptor/projection/ledger identities and state hashes",
+        "full private target archive with runtime before/after identity metadata"
+      ],
+      "scope_limit": "This evidence demonstrates process reopen persistence on one host, not a second-host activation or OS/crash/concurrency claim.",
+      "refs": [
+        "policy",
+        "budget",
+        "process_test"
+      ]
+    }
+  ],
+  "optional_finalization": {
+    "required_by_admit_target": false,
+    "cli_mode_exists": false,
+    "api": "finalizeEvaluationUpdate",
+    "input_fields": [
+      "store",
+      "target",
+      "binding",
+      "current",
+      "readReference"
+    ],
+    "success_kind": "private-evaluation-candidate",
+    "success_fields": [
+      "kind",
+      "prepared",
+      "manifest",
+      "context"
+    ],
+    "does_not_create": [
+      "policy",
+      "descriptor",
+      "projection",
+      "admission",
+      "publication"
+    ],
+    "manifest_equality_with_admission_expected": false,
+    "reason": "Private and governed admission reviews contain distinct provenance strings. Use ownership from actual admit-target response for governed reads.",
+    "refs": [
+      "finalize",
+      "admit",
+      "target_test"
+    ]
+  },
+  "read_restart_proposal": {
+    "status": "PROPOSED_NOT_EXECUTED",
+    "host_count": 1,
+    "post_admission_reader_process_count": 2,
+    "consumer": {
+      "id": "MAINT-TARGET",
+      "mode": "deep"
+    },
+    "limits": {
+      "index_calls": 2,
+      "read_calls": 3,
+      "body_bytes_total": 100000
+    },
+    "query": {
+      "scope": "orchestra.s1",
+      "key": "s1.subslice04.domains",
+      "maxBytes": 100000
+    },
+    "query_historical_field": "omit; require result.historical == false",
+    "expected_body_if_actual_M1_whole_result_reuse_holds": {
+      "byte_length": 43669,
+      "sha256": "a44e914acf45e985405a8dbde74eddc62b39cd7f123d5445a4e3ff679fea10f4"
+    },
+    "conditional_expected_charges": [
+      {
+        "after": "first READY",
+        "index_calls": 0,
+        "read_calls": 1,
+        "body_bytes_total": 43669
+      },
+      {
+        "after": "second READY",
+        "index_calls": 0,
+        "read_calls": 2,
+        "body_bytes_total": 87338
+      }
+    ],
+    "expectation_condition": "Native target result confirms preserved body; both reads READY; MAINT-TARGET has not been used in this newly admitted target. Compare real receipts, never write these numbers to a ledger.",
+    "receipt_fields": [
+      "CI run/job/host identity",
+      "process PID and start/end",
+      "argv/cwd/exit/stdout/stderr hashes",
+      "target root device/inode",
+      "unchanged descriptor SHA",
+      "reader policy SHA",
+      "native manifest/candidate/plan/obligation/generation labels",
+      "body SHA and UTF-8 byte count",
+      "actual native ledger filename/content before and after each call"
+    ],
+    "not_proven": [
+      "new-host migration",
+      "power-loss or interrupted-write recovery",
+      "concurrent reader/writer behavior",
+      "all AC07 conditions",
+      "D10 task performance",
+      "global campaign PASS"
+    ]
+  },
+  "pending_inputs_not_supplied_to_this_analysis": [
+    {
+      "id": "G1",
+      "input": "actual controls outcome and immutable artifact hashes",
+      "use": "distinguish prepared target from CAS-only directory and retain any failures"
+    },
+    {
+      "id": "G2",
+      "input": "actual target candidate, target plan CAS ID/body, baseline ownership and target update bytes",
+      "use": "pin lineage and effective target review matrix"
+    },
+    {
+      "id": "G3",
+      "input": "two real target requests/responses and native binding",
+      "use": "new exact target admission"
+    },
+    {
+      "id": "G4",
+      "input": "coordinator target-specific policy/ratification and selected reader policy bytes",
+      "use": "precise grant for this stage; no blanket reuse of baseline grant"
+    },
+    {
+      "id": "G5",
+      "input": "actual target admit and two subsequent fresh-process read receipts",
+      "use": "measure success, labels, durable state and consumed budget"
+    }
+  ],
+  "sources": {
+    "admit": {
+      "path": "modules/atlas/packages/adapter-io/src/genesis-evaluation.ts",
+      "lines": [
+        112,
+        186
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/6bbb5dfb61d003b88ae5414a37605b442e95ece9/modules/atlas/packages/adapter-io/src/genesis-evaluation.ts#L112-L186"
+    },
+    "update": {
+      "path": "modules/atlas/packages/adapter-io/src/evaluation-rebuild.ts",
+      "lines": [
+        182,
+        228
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/6bbb5dfb61d003b88ae5414a37605b442e95ece9/modules/atlas/packages/adapter-io/src/evaluation-rebuild.ts#L182-L228"
+    },
+    "finalize": {
+      "path": "modules/atlas/packages/adapter-io/src/evaluation-rebuild.ts",
+      "lines": [
+        231,
+        279
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/6bbb5dfb61d003b88ae5414a37605b442e95ece9/modules/atlas/packages/adapter-io/src/evaluation-rebuild.ts#L231-L279"
+    },
+    "binding": {
+      "path": "modules/atlas/packages/adapter-io/src/genesis-evaluation-binding.ts",
+      "lines": [
+        16,
+        52
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/6bbb5dfb61d003b88ae5414a37605b442e95ece9/modules/atlas/packages/adapter-io/src/genesis-evaluation-binding.ts#L16-L52"
+    },
+    "criteria": {
+      "path": "modules/atlas/packages/knowledge/src/ownership/evaluation.ts",
+      "lines": [
+        4,
+        6
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/6bbb5dfb61d003b88ae5414a37605b442e95ece9/modules/atlas/packages/knowledge/src/ownership/evaluation.ts#L4-L6"
+    },
+    "init": {
+      "path": "modules/atlas/packages/adapter-io/src/ownership-evaluation-policy.ts",
+      "lines": [
+        130,
+        145
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/6bbb5dfb61d003b88ae5414a37605b442e95ece9/modules/atlas/packages/adapter-io/src/ownership-evaluation-policy.ts#L130-L145"
+    },
+    "policy": {
+      "path": "modules/atlas/packages/adapter-io/src/ownership-evaluation-policy.ts",
+      "lines": [
+        28,
+        88
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/6bbb5dfb61d003b88ae5414a37605b442e95ece9/modules/atlas/packages/adapter-io/src/ownership-evaluation-policy.ts#L28-L88"
+    },
+    "cli": {
+      "path": "modules/atlas/scripts/genesis-evaluation.ts",
+      "lines": [
+        10,
+        47
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/6bbb5dfb61d003b88ae5414a37605b442e95ece9/modules/atlas/scripts/genesis-evaluation.ts#L10-L47"
+    },
+    "budget": {
+      "path": "modules/atlas/packages/adapter-io/src/evaluation-read-budget.ts",
+      "lines": [
+        13,
+        31
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/6bbb5dfb61d003b88ae5414a37605b442e95ece9/modules/atlas/packages/adapter-io/src/evaluation-read-budget.ts#L13-L31"
+    },
+    "read": {
+      "path": "modules/atlas/packages/adapter-io/src/ownership-access.ts",
+      "lines": [
+        61,
+        72
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/6bbb5dfb61d003b88ae5414a37605b442e95ece9/modules/atlas/packages/adapter-io/src/ownership-access.ts#L61-L72"
+    },
+    "query": {
+      "path": "modules/atlas/packages/adapter-io/src/genesis-native-format.ts",
+      "lines": [
+        59,
+        91
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/6bbb5dfb61d003b88ae5414a37605b442e95ece9/modules/atlas/packages/adapter-io/src/genesis-native-format.ts#L59-L91"
+    },
+    "label": {
+      "path": "modules/atlas/packages/knowledge/src/ownership/types.ts",
+      "lines": [
+        80,
+        98
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/6bbb5dfb61d003b88ae5414a37605b442e95ece9/modules/atlas/packages/knowledge/src/ownership/types.ts#L80-L98"
+    },
+    "read_output": {
+      "path": "modules/atlas/packages/knowledge/src/ownership/types.ts",
+      "lines": [
+        137,
+        165
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/6bbb5dfb61d003b88ae5414a37605b442e95ece9/modules/atlas/packages/knowledge/src/ownership/types.ts#L137-L165"
+    },
+    "target_test": {
+      "path": "modules/atlas/packages/adapter-io/test/genesis-evaluation.test.ts",
+      "lines": [
+        277,
+        311
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/6bbb5dfb61d003b88ae5414a37605b442e95ece9/modules/atlas/packages/adapter-io/test/genesis-evaluation.test.ts#L277-L311"
+    },
+    "process_test": {
+      "path": "modules/atlas/packages/adapter-io/test/genesis-evaluation.test.ts",
+      "lines": [
+        229,
+        256
+      ],
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/6bbb5dfb61d003b88ae5414a37605b442e95ece9/modules/atlas/packages/adapter-io/test/genesis-evaluation.test.ts#L229-L256"
+    }
+  }
+}

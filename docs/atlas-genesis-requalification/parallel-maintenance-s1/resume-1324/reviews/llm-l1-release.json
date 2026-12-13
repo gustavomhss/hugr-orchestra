@@ -1,0 +1,285 @@
+{
+  "schema": "genesis.llm-l1-documentary-release/v1",
+  "coordinator": "/root",
+  "recorded_utc": "2026-12-13T05:57:38.586570+00:00",
+  "status": "PAIRED_DOCUMENTARY_PASS_WITH_FINAL_CC2_HOLD",
+  "bodies": [
+    {
+      "key": "s1.runtime.llm_turns.l1",
+      "path": "s1-llm-next/bodies/s1.runtime.llm_turns.l1.md",
+      "bytes": 4071,
+      "sha256": "6efa37405e10f8d232b60a34e8272fb70d7046e95609c2bddf0a028bd908a8cf",
+      "documentary_verdict": "PAIRED_PASS",
+      "native_binding": "PENDING",
+      "consumer_qualification": "PENDING"
+    },
+    {
+      "key": "s1.runtime.llm_providers.l1",
+      "path": "s1-llm-next/bodies/s1.runtime.llm_providers.l1.md",
+      "bytes": 5100,
+      "sha256": "91863411fe45db63875ee1986f2250898017a92af9a025afb8c521f1b3a88010",
+      "documentary_verdict": "PAIRED_PASS",
+      "native_binding": "PENDING",
+      "consumer_qualification": "PENDING"
+    }
+  ],
+  "review_packet": {
+    "path": "s1-llm-next/review-packet.md",
+    "bytes": 68835,
+    "sha256": "c932a5ca96441b30c552b5d706796e237a70e1cbc688faf23a48c31b750d4840"
+  },
+  "dispatch": {
+    "path": "s1-llm-l1-transmission-receipt.json",
+    "bytes": 15062,
+    "sha256": "49c14e47a439f4401587d29caef38292cfe7fe6ff7c529634c279c423fb76c09"
+  },
+  "reviews": [
+    {
+      "reviewer": "/root/resume_j1",
+      "response": {
+        "path": "reviews/llm-l1-j1-original.md",
+        "bytes": 11282,
+        "sha256": "e1e03b5022f21970b7774cb5634f102941414ce284c9464e470a898f20513ab2"
+      },
+      "literal_matrix": [
+        {
+          "criterion": "GO-A1",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-A2",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-A3",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-A4",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-A5",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-A6",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-A7",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "QS-1",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "QS-2",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "QS-3",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "QS-4",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "QS-5",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "QS-6",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "CC-1",
+          "turns_literal": "PASS local",
+          "providers_literal": "PASS local"
+        },
+        {
+          "criterion": "CC-2",
+          "turns_literal": "**HOLD final; contribuição L1 atendida**",
+          "providers_literal": "**HOLD final; contribuição L1 atendida**"
+        },
+        {
+          "criterion": "CC-3",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "CC-7",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-I1",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-I2",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-I7",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-I8",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        }
+      ],
+      "documentary_verdict": "PASS",
+      "mandatory_findings": [],
+      "CC2_final": "HOLD",
+      "own_hash_computation_claimed": false,
+      "message_only": true
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "response": {
+        "path": "reviews/llm-l1-j2-original.md",
+        "bytes": 10457,
+        "sha256": "9dfd37de29d361e0010010899fc668063e810284a783f86b3915caee00dfc103"
+      },
+      "literal_matrix": [
+        {
+          "criterion": "GO-A1",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-A2",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-A3",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-A4",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-A5",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-A6",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-A7",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "QS-1",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "QS-2",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "QS-3",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "QS-4",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "QS-5",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "QS-6",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "CC-1",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "CC-2",
+          "turns_literal": "PASS local; **HOLD completo**",
+          "providers_literal": "PASS local; **HOLD completo**"
+        },
+        {
+          "criterion": "CC-3",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "CC-7",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-I1",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-I2",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-I7",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        },
+        {
+          "criterion": "GO-I8",
+          "turns_literal": "PASS",
+          "providers_literal": "PASS"
+        }
+      ],
+      "documentary_verdict": "PASS",
+      "mandatory_findings": [],
+      "CC2_final": "HOLD",
+      "own_hash_computation_claimed": false,
+      "message_only": true
+    }
+  ],
+  "preserved_holds": 8,
+  "preserved_gaps": 5,
+  "new_body_patches": 0,
+  "native_admission": false,
+  "global_acceptance": false,
+  "transcription": "Full actual independently received collaboration responses transcribed by ROOT with terminal LF; source messages authoritative, no provider byte attestation",
+  "next_allowed_documentary_step": "Reconcile L2 llm-contracts against these two exact released bodies and the exact already-released Core session-execution body."
+}

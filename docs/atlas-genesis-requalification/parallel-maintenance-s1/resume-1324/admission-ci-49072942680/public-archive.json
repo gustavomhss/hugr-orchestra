@@ -1,0 +1,8 @@
+{
+  "schema": "genesis.public-evidence-archive/v1",
+  "file": "public.zip",
+  "bytes": 45906,
+  "sha256": "6904bc9d6b74b44fc2c90fc8403f0d141105d2cb2bdd627e30541066b273ea72",
+  "git_blob": "d9c54e676d1120124b6158ec6981d2d2c282d6d7",
+  "reserved_oracle_payloads": false
+}

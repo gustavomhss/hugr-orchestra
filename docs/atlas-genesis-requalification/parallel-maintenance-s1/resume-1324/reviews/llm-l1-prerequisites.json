@@ -1,0 +1,36 @@
+{
+  "schema": "genesis.documentary-prerequisites/v1",
+  "coordinator": "/root",
+  "scope": "L2 llm-contracts documentary prerequisites only",
+  "release_ref": {
+    "path": "reviews/llm-l1-release.json",
+    "bytes": 8031,
+    "sha256": "6e69daaa515dfb27dca0e994c26dd70668c0ae92ef8676d0902127758ae85b27"
+  },
+  "bodies": [
+    {
+      "key": "s1.runtime.llm_turns.l1",
+      "bytes": 4071,
+      "sha256": "6efa37405e10f8d232b60a34e8272fb70d7046e95609c2bddf0a028bd908a8cf",
+      "disposition": "DOCUMENTARY_PREREQUISITE_RELEASED"
+    },
+    {
+      "key": "s1.runtime.llm_providers.l1",
+      "bytes": 5100,
+      "sha256": "91863411fe45db63875ee1986f2250898017a92af9a025afb8c521f1b3a88010",
+      "disposition": "DOCUMENTARY_PREREQUISITE_RELEASED"
+    }
+  ],
+  "additional_prerequisite": {
+    "key": "s1.core.session-execution",
+    "bytes": 5963,
+    "sha256": "7aa097d4de37d20d1361b9566ebddd0b3e1b124b5c539653c944e7b7dbf478c2",
+    "disposition": "PREVIOUSLY_RELEASED_DOCUMENTARY_PREREQUISITE"
+  },
+  "final_CC2": "HOLD",
+  "native_bindings": "PENDING",
+  "consumer_qualification": "PENDING",
+  "preserved_holds": 8,
+  "preserved_gaps": 5,
+  "current_reviewer_opinions_included": false
+}
