@@ -1,5 +1,11 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## K4 · rodada de otimização encerrada em 13/12/2026
+
+O experimento `eb7a6883` foi rejeitado após falhar em 4/4 blocos de PID no Mac Intel.
+A [proposta para o próximo K4 e os resultados da rodada](docs/evidence/qualification-2026-12-03/proposta-k4.md) aguardam decisão.
+Segue obrigatório o K4 vigente, sem exceção. Nenhum candidato foi aprovado por esta rodada.
+
 ## Qualificação do candidato standalone
 
 Esta seção é o ponto de retomada atual; os relatos abaixo são históricos. A fonte canônica é

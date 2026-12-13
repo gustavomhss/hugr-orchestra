@@ -1,5 +1,11 @@
 # hugr-omni — Plano de execução
 
+## K4 · rodada de otimização encerrada em 13/12/2026
+
+O experimento `eb7a6883` foi rejeitado após falhar em 4/4 blocos de PID no Mac Intel.
+A [proposta para o próximo K4 e os resultados da rodada](docs/evidence/qualification-2026-12-03/proposta-k4.md) aguardam decisão.
+Segue obrigatório o K4 vigente, sem exceção. Nenhum candidato foi aprovado por esta rodada.
+
 > Status: **G0 assinado (B)** · contrato congelado (D5) · primeira onda (W00, W01, W03–W06) na `main` (PR #4) · segunda onda (W02, W07, W09, W10, W12, W12w) na `main` (GitLab, `c2e745b`): contrato 36/36 · 2026-10-02
 > Repo: `github.com/gustavomhss/hugr-omni` (público) · CI: GitHub Actions (`scripts/ci.mjs`) · Licença: MIT OR Apache-2.0
 > Lead/orquestrador: Claude (sessão principal). Execução: sub-agentes Claude. Revisão: Codex CLI.
