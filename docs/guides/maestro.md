@@ -50,7 +50,8 @@ Orchestra holds Maestro to the team when it sends work out, in Claude mode too:
   card first when there is none. A card that shipped or was cut takes no new work.
 - An agent outside the teammates that can change files gets an explicit list of the files or folders it may change, or
   none for read-only work. It cannot write anywhere else.
-- Files in a teammate's areas cannot be handed to anyone else: Maestro is told to send that teammate.
+- Files in a teammate's areas can only go to that teammate. When Maestro resumes a writing specialist, Orchestra
+  checks the new paths against current team ownership. Omitting the paths makes the resumed task read-only.
 
 Orchestra also keeps Maestro conducting rather than doing the work itself, in Claude mode too:
 

@@ -127,16 +127,17 @@ export const make = Effect.gen(function* () {
         const base = !reserved && resumed
           ? yield* store.permissions(resumed.id)
           : TaskTool.inheritedPermissions(yield* store.permissions(parent.id), TaskTool.primaryTools(yield* config.entries()))
-        // Maestro's own fresh dispatches follow the team rules mechanically: a building seat names its card, an agent
-        // outside the seats that can write states its write paths (and is bound to them), and no path lands in another
-        // teammate's areas. Reserved, workflow and resumed calls already carry their approved scope.
-        const fresh = caller === AgentV2.defaultID && !continuing
-        const bound = fresh && !seat && writes(admission.target)
+        // An ordinary resumed writer adopts the new dispatch's roots, so check current area ownership again.
+        // Reserved and workflow calls have their own approval checks.
+        const manual = caller === AgentV2.defaultID && !reserved && !workflow
+        const bound = manual && !resumed && !seat && writes(admission.target)
         if (bound && input.writePaths === undefined)
           return yield* new ToolFailure({
             message: `Task denied: write-paths-required: \`${target}\` can write; pass \`writePaths\` with the files or directories it may change, or \`[]\` for read-only work.`,
           })
-        const owned = fresh ? ownedArea(target, input.writePaths ?? [], MaestroTeamV2.areas(yield* config.entries())) : undefined
+        const owned = manual && (!resumed || seat?.writeRoots)
+          ? ownedArea(target, input.writePaths ?? [], MaestroTeamV2.areas(yield* config.entries()))
+          : undefined
         if (owned)
           return yield* new ToolFailure({
             message: `Task denied: area-owned: \`${owned.file}\` is in \`${owned.owner}\`'s areas (\`${owned.area}\`); dispatch \`${owned.owner}\` for it.`,
@@ -257,11 +258,12 @@ export const make = Effect.gen(function* () {
           return Effect.gen(function* () {
             const issue = (yield* board.snapshot(project)).issues.find((item) => item.number === number)
             if (!issue) return yield* new ToolFailure({ message: `${card} is not on the board.` })
-            // A continuation may name the card it already holds, including one that shipped or was cut. The seat and
-            // session still follow the dispatch, and a backlog or ready card still moves to building.
-            if (!continuation && (issue.stage === "shipped" || issue.stage === "cut"))
+            // A continuation can link a legacy unassigned card, but never reassign a closed card.
+            const changed = issue.seat !== seat || issue.sessionID !== session
+            const assigned = issue.seat !== null || issue.sessionID !== null
+            if ((issue.stage === "shipped" || issue.stage === "cut") && (!continuation || (assigned && changed)))
               return yield* new ToolFailure({ message: `${card} is ${issue.stage}; open a new card for new work.` })
-            if (issue.seat !== seat || issue.sessionID !== session)
+            if (changed)
               yield* board.issue({ project, number, seat, session, reason: `Dispatched to ${seat}.` })
             if (issue.stage === "backlog" || issue.stage === "ready")
               yield* board.move({ project, number, stage: "building", reason: `Dispatched to ${seat}.` })

@@ -293,6 +293,34 @@ test("a resumed dispatch that names a cut card does not return is cut", () =>
     }),
   ))
 
+test("a resumed writer cannot reassign a shipped or cut card to another session or seat", () =>
+  run((directory) =>
+    Effect.gen(function* () {
+      const board = yield* Board.Service
+      yield* board.project({ key: "CRD", name: "Cards", reason: "Start." })
+      const parentID = yield* session({ directory, agent: "maestro" })
+      for (const [target, stage, number] of [["patty", "cut", 1], ["rosie", "shipped", 3]] as const) {
+        const child = yield* session({ directory, agent: target, parentID })
+        const other = yield* session({ directory, agent: target, parentID })
+        const card = `CRD-${number}`
+        const resume = (task_id: typeof child, ref = card) =>
+          admit({ directory, caller: "maestro", target, parentID, extra: { task_id, card: ref } })
+        yield* board.issue({ project: "CRD", title: card, seat: target, session: child, reason: "Assigned." })
+        yield* board.move({ project: "CRD", number, stage, reason: "Closed." })
+        const mismatch = `CRD-${number + 1}`
+        yield* board.issue({ project: "CRD", title: mismatch, seat: "backend", session: child, reason: "Stale seat." })
+        yield* board.move({ project: "CRD", number: number + 1, stage, reason: "Closed." })
+        const activity = yield* board.activity("CRD")
+        yield* resume(child)
+        expect(yield* refusal(resume(other))).toStartWith(`Task denied: card ${card}: ${card} is ${stage}`)
+        expect(yield* refusal(resume(child, mismatch))).toStartWith(`Task denied: card ${mismatch}: ${mismatch} is ${stage}`)
+        expect(yield* board.activity("CRD")).toEqual(activity)
+        expect((yield* board.snapshot("CRD")).issues.find((issue) => issue.number === number))
+          .toMatchObject({ stage, seat: target, sessionID: child })
+      }
+    }),
+  ))
+
 test("the task roster lists every non-direct seat by id and routing, and no default display name", () => {
   const listed = MaestroGovernanceV2.roster
   const seats = Object.values(Seats.all).filter((seat) => !seat.direct)
@@ -356,6 +384,32 @@ test("Maestro's write paths stay out of another staffed teammate's areas", () =>
           expect((yield* admit({ directory, caller: "maestro", target: "general", extra: { writePaths } })).permissions).toBeDefined()
         expect((yield* admit({ directory, caller: "maestro", target: "custom", extra: { writePaths: ["apps/cli/src"] } })).permissions)
           .toBeDefined()
+      }),
+    [areas],
+  ))
+
+test("Maestro rechecks ownership when rebinding a resumed specialist's write paths without requiring a new card", () =>
+  run(
+    (directory) =>
+      Effect.gen(function* () {
+        const parentID = yield* session({ directory, agent: "maestro" })
+        for (const [target, file] of [["patty", "views/page.tsx"], ["rosie", "docs/guide.md"]]) {
+          const child = yield* session({
+            directory, agent: target, parentID,
+            permission: [
+              { permission: WriteRootsV2.PERMISSION, pattern: "*", action: "deny" },
+              { permission: WriteRootsV2.PERMISSION, pattern: path.join(directory, "old"), action: "allow" },
+            ],
+          })
+          const resume = (writePaths?: string[]) =>
+            admit({ directory, caller: "maestro", target, parentID, extra: { task_id: child, ...(writePaths ? { writePaths } : {}) } })
+          expect(yield* refusal(resume([file, "./packages/core/a.ts"])))
+            .toStartWith("Task denied: area-owned: `packages/core/a.ts` is in `backend`'s areas")
+          expect(yield* refusal(resume(["apps/site/src/view.tsx"])))
+            .toStartWith("Task denied: area-owned: `apps/site/src/view.tsx` is in `custom`'s areas")
+          expect(WriteRootsV2.read((yield* resume([file])).permissions)).toEqual([path.join(directory, file)])
+          expect(WriteRootsV2.read((yield* resume()).permissions)).toEqual([])
+        }
       }),
     [areas],
   ))
