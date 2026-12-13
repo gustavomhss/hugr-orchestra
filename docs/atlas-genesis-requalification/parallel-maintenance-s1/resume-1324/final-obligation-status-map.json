@@ -3,7 +3,7 @@
   "purpose": "Map exactly the 51 native final obligation IDs to already-recorded scoped maintenance, documentary support, original consumers and pending integration. No new criteria or native final verdicts.",
   "as_of": {
     "basis": "ROOT observed and froze D10 execution/answer; judgment remains pending. Storage L1 and Storage Evidence L2 R1 have actual paired documentary releases. Current S1 partition: 10 admitted + 13 documentary accepted pending binding/consumption + 46 documentary pending.",
-    "recorded_utc": "2026-12-13T08:23:16.437268+00:00"
+    "recorded_utc": "2026-12-13T08:35:53.932359+00:00"
   },
   "native_set": {
     "source": "native-obligations",
@@ -1290,6 +1290,12 @@
       "path": "next-documentary-selection.json",
       "bytes": 3708,
       "sha256": "e528319f7df5cebbf47bac6b469c01018f41b93aba2f1d624d815aa8664f5ebc"
+    },
+    {
+      "id": "integrated-guard",
+      "path": "guard-ci-49087735480/qualification.json",
+      "bytes": 1882,
+      "sha256": "ed75e755c97971f966cf1caea2d2e86efb29fca5247136572f32611ebcd1326f"
     }
   ],
   "reading_boundary": "Only frozen obligation/normative objects, public candidate metadata, coordinator release metadata and remaining-work inventory. No original current judge opinion, oracle payload or reserved answer was opened for this task.",
@@ -1301,12 +1307,18 @@
     "native_final_status_written": false
   },
   "final_integrated_guard": {
-    "status": "FIRST_RUN_FAILED_FIX_PREPARED_RERUN_PENDING",
-    "run_id": 49087082428,
-    "tested_commit": "09d76ed9b593ef4ebea6e4cc0e2f09b711ea4c45",
-    "qualification_ref": "guard-ci-49087082428/qualification.json",
-    "gate_findings": 4,
-    "correction_ref": "guard-helper-diagnostics-revision.json",
-    "scope": "Prospective cleanup diagnostics only; historical native execution and frozen bindings unchanged."
+    "status": "SUCCESS",
+    "run_id": 49087735480,
+    "job_id": 150997039623,
+    "tested_commit": "ff078ef28d0a52ac2b3c6a53564aeba2a7352ac4",
+    "qualification_ref": "guard-ci-49087735480/qualification.json",
+    "rules": 78,
+    "changed_paths": 1516,
+    "gates": 0,
+    "warnings": 50,
+    "errors": 0,
+    "waivers": [],
+    "prior_failure_preserved": 49087082428,
+    "scope": "Guard result only; obligations remain PENDING_FINAL_EVIDENCE and no global or consumer judgment is implied."
   }
 }

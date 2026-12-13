@@ -1,0 +1,45 @@
+{
+  "schema": "genesis.repository-guard-receipt/v1",
+  "commit": "ff078ef28d0a52ac2b3c6a53564aeba2a7352ac4",
+  "branch": "genesis-guard-1324",
+  "run_id": 49087735480,
+  "job_id": 150997039623,
+  "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/49087735480",
+  "conclusion": "success",
+  "engine_source": "origin/dev",
+  "base_commit": "511abf36706f923e5488e6235edab549e1c805ea",
+  "rules": 78,
+  "changed_paths": 1516,
+  "gate_findings": 0,
+  "warning_findings": 50,
+  "errors": 0,
+  "waivers": [],
+  "warning_rule_counts": {
+    "binary-added": 32,
+    "large-file": 17,
+    "ts-double-cast": 1
+  },
+  "warning_disposition": "Advisory findings retained: 32 public evidence archives, 17 large evidence/source captures, one historical double cast in an attributed implementation copy. No warnings were suppressed.",
+  "prior_failure": {
+    "run_id": 49087082428,
+    "commit": "09d76ed9b593ef4ebea6e4cc0e2f09b711ea4c45",
+    "qualification_ref": "guard-ci-49087082428/qualification.json",
+    "gates": 4,
+    "warnings": 50
+  },
+  "fixes_ref": "guard-helper-diagnostics-revision.json",
+  "decoded_log": {
+    "path": "guard-ci-49087735480/job-log.txt",
+    "bytes": 222621,
+    "sha256": "a26820fb72def532a3ea3233444c1519af3d70061bb6a4fb79abb999953fff42",
+    "git_blob": "ec0ce37aef5e6a4445318b21dc30782609272f90",
+    "provenance": "Exact UTF-8 bytes from GitHub MCP decoded job log; Git blob independently verified"
+  },
+  "frozen_D10_packet_after_helper_revision": {
+    "file_count": 37,
+    "bytes_total": 231228,
+    "manifest_sha256": "df2a749b8d4e03f0874557f89998ea1c70ccead657d7ba6200441adb24738068",
+    "all_file_hashes_still_match": true
+  },
+  "scope": "Repository guards for the exact integrated commit above. Later receipt/status-only commit is explicitly not the tested SHA; no native execution or consumer replay performed by this guard."
+}
