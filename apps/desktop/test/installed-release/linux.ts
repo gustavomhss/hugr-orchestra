@@ -51,10 +51,6 @@ try {
     producerRun: receipt.producerRun, producerAttempt: receipt.producerAttempt, installerSha256: receipt.installer.sha256,
     executable: receipt.executable, archive: receipt.archive }
 
-  const native = await prepareProfile({ profile: join(temp, "linux-release-profile"), appId: receipt.appId,
-    cellId: "release-linux-x64-deb", packageSha256: receipt.installer.sha256, generation: 1 })
-  for (const name of ["ORCHESTRA_TEST_HOME", "SHELL", "ENV", "BASH_ENV"]) delete native.environment[name]
-
   const project = join(temp, "atlas-release-project")
   const sample = "sample.ts"
   await mkdir(project)
@@ -68,70 +64,94 @@ try {
   const revision = (await git(["rev-parse", "HEAD"])).stdout.trim()
   const projectPath = await realpath(project)
 
-  result.step = "launch-installed-desktop"
-  const child = app = spawn(receipt.executable.path, ["--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0", "--lang=en-US"], {
-    cwd: receipt.installedRoot, env: native.environment, stdio: ["ignore", "ignore", "pipe"],
-  })
-  const lifecycle: { error?: Error; exit?: { code: number | null; signal: string | null }; port?: string } = {}
-  child.once("error", (error) => { lifecycle.error = error })
-  child.once("exit", (code, signal) => { lifecycle.exit = { code, signal } })
-  let tail = ""
-  child.stderr?.on("data", (chunk: Buffer) => {
-    tail = (tail + chunk.toString()).slice(-4096)
-    const port = /DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)\//.exec(tail)?.[1]
-    if (port) lifecycle.port = port
-  })
-  const pid = child.pid
-  assert.ok(pid)
-  const observedMain = await waitFor("installed image", () => identity(pid), 10_000)
-  main = observedMain
-  known.set(`${main.pid}:${main.startTicks}`, main)
-  assert.equal(main.executable, receipt.executable.path)
-  assert.equal(main.flags.noSandbox, false)
-  const cdp = await waitFor("private renderer debugger", async () => {
-    if (lifecycle.error) throw lifecycle.error
-    if (lifecycle.exit) throw new Error(`Installed Desktop exited before renderer attachment (${JSON.stringify(lifecycle.exit)})`)
-    if (!lifecycle.port) return
-    const active = await readFile(join(native.userData, "DevToolsActivePort"), "utf8").catch(() => "")
-    if (active.split(/\r?\n/)[0] === lifecycle.port) return `http://127.0.0.1:${lifecycle.port}`
-  }, 90_000)
+  const launch = async (generation: 1 | 2) => {
+    const native = await prepareProfile({ profile: join(temp, "linux-release-profile"), appId: receipt.appId,
+      cellId: "release-linux-x64-deb", packageSha256: receipt.installer.sha256, generation })
+    for (const name of ["ORCHESTRA_TEST_HOME", "SHELL", "ENV", "BASH_ENV"]) delete native.environment[name]
 
-  result.step = "production-renderer"
-  browser = await chromium.connectOverCDP(cdp, { timeout: 8000 })
-  const contexts = browser.contexts()
-  assert.equal(contexts.length, 1)
-  const renderers = () => contexts[0]!.pages().filter((candidate) => /^oc:\/\/renderer\/index\.html(?:\?splash)?$/.test(candidate.url()))
-  await expect.poll(() => renderers().length).toBe(1)
-  const renderer = page = renderers()[0]!
-  await expect(renderer.locator('.comet-splash')).toHaveCount(0)
-  await expect(renderer.locator('[data-component="home-start"][data-step="folder"]')).toBeVisible()
-  const health = await renderer.evaluate(async () => {
-    const main = (window as unknown as { api: { awaitInitialization(): Promise<{
-      url: string; username: string; password: string; healthChecked: boolean
-    }> } }).api
-    const connection = await main.awaitInitialization()
-    const url = new URL(connection.url)
-    if (url.protocol !== "http:" || !["127.0.0.1", "[::1]", "localhost"].includes(url.hostname) || url.username || url.password)
-      throw new Error("Desktop did not expose a loopback backend")
-    const response = await fetch(new URL("/api/health", url), {
-      headers: { authorization: `Basic ${btoa(`${connection.username}:${connection.password}`)}` },
-      redirect: "error", signal: AbortSignal.timeout(15_000),
+    result.step = generation === 1 ? "launch-installed-desktop" : "reopen-installed-desktop"
+    const child = app = spawn(receipt.executable.path, ["--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0", "--lang=en-US"], {
+      cwd: receipt.installedRoot, env: native.environment, stdio: ["ignore", "ignore", "pipe"],
     })
-    return { visible: document.visibilityState === "visible", origin: url.origin, healthChecked: connection.healthChecked,
-      status: response.status, body: await response.json() as { healthy: boolean; pid: number; version: string } }
-  })
-  assert.equal(health.visible, true)
-  assert.equal(health.healthChecked, true)
-  assert.equal(health.status, 200)
-  assert.equal(health.body.healthy, true)
-  assert.equal(health.body.version, receipt.version)
-  await observe(known, main)
-  assert.ok([...known.values()].some((process) => process.pid === health.body.pid), "The healthy backend must belong to the installed app")
-  const policy = await renderer.evaluate(async () => {
-    const response = await fetch("oc://renderer/index.html", { cache: "no-store" })
-    return { status: response.status, url: response.url, enforced: response.headers.get("content-security-policy") }
-  })
-  assert.deepEqual(policy, { status: 200, url: "oc://renderer/index.html", enforced: rendererCsp })
+    const lifecycle: { error?: Error; exit?: { code: number | null; signal: string | null }; port?: string } = {}
+    child.once("error", (error) => { lifecycle.error = error })
+    child.once("exit", (code, signal) => { lifecycle.exit = { code, signal } })
+    let tail = ""
+    child.stderr?.on("data", (chunk: Buffer) => {
+      tail = (tail + chunk.toString()).slice(-4096)
+      const port = /DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)\//.exec(tail)?.[1]
+      if (port) lifecycle.port = port
+    })
+    const pid = child.pid
+    assert.ok(pid)
+    const observedMain = await waitFor("installed image", () => identity(pid), 10_000)
+    main = observedMain
+    known.set(`${main.pid}:${main.startTicks}`, main)
+    assert.equal(main.executable, receipt.executable.path)
+    assert.equal(main.flags.noSandbox, false)
+    const cdp = await waitFor("private renderer debugger", async () => {
+      if (lifecycle.error) throw lifecycle.error
+      if (lifecycle.exit) throw new Error(`Installed Desktop exited before renderer attachment (${JSON.stringify(lifecycle.exit)})`)
+      if (!lifecycle.port) return
+      const active = await readFile(join(native.userData, "DevToolsActivePort"), "utf8").catch(() => "")
+      if (active.split(/\r?\n/)[0] === lifecycle.port) return `http://127.0.0.1:${lifecycle.port}`
+    }, 90_000)
+
+    result.step = "production-renderer"
+    browser = await chromium.connectOverCDP(cdp, { timeout: 8000 })
+    const contexts = browser.contexts()
+    assert.equal(contexts.length, 1)
+    const renderers = () => contexts[0]!.pages().filter((candidate) => /^oc:\/\/renderer\/index\.html(?:\?splash)?$/.test(candidate.url()))
+    await expect.poll(() => renderers().length).toBe(1)
+    const renderer = page = renderers()[0]!
+    await expect(renderer.locator('.comet-splash')).toHaveCount(0)
+    if (generation === 1) await expect(renderer.locator('[data-component="home-start"][data-step="folder"]')).toBeVisible()
+    const health = await renderer.evaluate(async () => {
+      const main = (window as unknown as { api: { awaitInitialization(): Promise<{
+        url: string; username: string; password: string; healthChecked: boolean
+      }> } }).api
+      const connection = await main.awaitInitialization()
+      const url = new URL(connection.url)
+      if (url.protocol !== "http:" || !["127.0.0.1", "[::1]", "localhost"].includes(url.hostname) || url.username || url.password)
+        throw new Error("Desktop did not expose a loopback backend")
+      const response = await fetch(new URL("/api/health", url), {
+        headers: { authorization: `Basic ${btoa(`${connection.username}:${connection.password}`)}` },
+        redirect: "error", signal: AbortSignal.timeout(15_000),
+      })
+      return { visible: document.visibilityState === "visible", origin: url.origin, healthChecked: connection.healthChecked,
+        status: response.status, body: await response.json() as { healthy: boolean; pid: number; version: string } }
+    })
+    assert.equal(health.visible, true)
+    assert.equal(health.healthChecked, true)
+    assert.equal(health.status, 200)
+    assert.equal(health.body.healthy, true)
+    assert.equal(health.body.version, receipt.version)
+    await observe(known, observedMain)
+    assert.ok([...known.values()].some((process) => process.pid === health.body.pid), "The healthy backend must belong to the installed app")
+    const policy = await renderer.evaluate(async () => {
+      const response = await fetch("oc://renderer/index.html", { cache: "no-store" })
+      return { status: response.status, url: response.url, enforced: response.headers.get("content-security-policy") }
+    })
+    assert.deepEqual(policy, { status: 200, url: "oc://renderer/index.html", enforced: rendererCsp })
+    const quit = async () => {
+      await observe(known, observedMain)
+      assert.equal(lifecycle.exit, undefined)
+      // The window may disappear before Electron can return its own close acknowledgement.
+      const closeRequest = renderer.evaluate(() => (window as unknown as { api: { runDesktopMenuAction(action: "window.close"): Promise<void> } })
+        .api.runDesktopMenuAction("window.close")).then(() => "acknowledged", () => "renderer-disconnected")
+      const exit = await waitFor("normal Desktop quit", async () => lifecycle.exit, 30_000)
+      assert.deepEqual(exit, { code: 0, signal: null })
+      await waitFor("observed processes to stop", async () => {
+        const processes = await remaining(known)
+        if (processes.every((entry) => entry.terminated)) return processes
+      }, 15_000)
+      await verifyFile(receipt.executable)
+      return { ...exit, closeRequest: await closeRequest }
+    }
+    return { renderer, health, pid, native, policy, quit }
+  }
+  const first = await launch(1)
+  const { renderer, health, pid, native, policy } = first
   result.observations.renderer = { initialUrl: renderer.url(), mainPID: pid, backendPID: health.body.pid,
     backendVersion: health.body.version, visible: health.visible, launcher: receipt.launcher, policy }
   await renderer.screenshot({ path: join(evidence, "first-run.png"), animations: "disabled" })
@@ -180,7 +200,7 @@ try {
     inspected: true, projectEntry: "native open-project deep link", coverage: "fresh Git structural read" }
 
   result.step = "maestro-mcp-delivery"
-  result.observations.delivery = await dailyTask({
+  const task = await dailyTask({
     page: renderer, temp, evidence, origin: health.origin, backendPID: health.body.pid,
     open: async (directory) => {
       await command(receipt.launcher, [`orchestra://open-project?directory=${encodeURIComponent(directory)}`], {
@@ -189,25 +209,28 @@ try {
     },
   })
 
+  result.observations.delivery = task.receipt
   if (process.env.GITHUB_WORKFLOW === "installed-linux-rehearsal") {
     result.step = "renderer-theme-preload"
     result.observations.appearance = await appearance(renderer, evidence)
   }
 
   result.step = "normal-quit"
-  await observe(known, main)
-  assert.equal(lifecycle.exit, undefined)
-  // The window may disappear before Electron can return its own close acknowledgement.
-  const closeRequest = renderer.evaluate(() => (window as unknown as { api: { runDesktopMenuAction(action: "window.close"): Promise<void> } })
-    .api.runDesktopMenuAction("window.close")).then(() => "acknowledged", () => "renderer-disconnected")
-  const exit = await waitFor("normal Desktop quit", async () => lifecycle.exit, 30_000)
-  assert.deepEqual(exit, { code: 0, signal: null })
-  await waitFor("observed processes to stop", async () => {
-    const processes = await remaining(known)
-    if (processes.every((entry) => entry.terminated)) return processes
-  }, 15_000)
-  await verifyFile(receipt.executable)
-  result.observations.exit = { ...exit, closeRequest: await closeRequest }
+  result.observations.exit = await first.quit()
+  if (process.env.GITHUB_WORKFLOW === "installed-linux-rehearsal" && !process.env.ORCHESTRA_INSTALLED_RELAY) {
+    result.step = "reopen-installed-profile"
+    // Only descendants of the second launch can witness its backend.
+    known.clear()
+    const reopened = await launch(2)
+    assert.notEqual(reopened.pid, pid)
+    assert.notEqual(reopened.health.body.pid, health.body.pid)
+    result.step = "recover-installed-task"
+    const recovery = await task.recover(reopened.renderer, reopened.health.origin)
+    await reopened.renderer.screenshot({ path: join(evidence, "reopened.png"), animations: "disabled" })
+    result.step = "reopened-normal-quit"
+    result.observations.recovery = { ...recovery, mainPID: reopened.pid, backendPID: reopened.health.body.pid,
+      exit: await reopened.quit() }
+  }
   result.status = "passed"
   result.step = "completed"
 } catch (error) {

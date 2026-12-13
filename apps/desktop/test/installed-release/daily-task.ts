@@ -34,7 +34,7 @@ export async function dailyTask(input: {
     "-c", "user.email=task@example.invalid", "-c", "commit.gpgsign=false", ...args,
   ], { cwd: project, env: { ...systemEnvironment(), GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" } })
 
-  const request = <T>(path: string, post = false) => input.page.evaluate(async (args) => {
+  const connect = (page: Page, origin: string) => <T>(path: string, post = false) => page.evaluate(async (args) => {
     const main = (window as unknown as { api: { awaitInitialization(): Promise<{
       username: string; password: string; url: string
     }> } }).api
@@ -49,7 +49,8 @@ export async function dailyTask(input: {
     })
     if (!response.ok) throw new Error(`Installed task ${args.path} returned HTTP ${response.status}`)
     return response.status === 204 ? null : response.json()
-  }, { path, post, project, origin: input.origin }) as Promise<T>
+  }, { path, post, project, origin }) as Promise<T>
+  const request = connect(input.page, input.origin)
 
   const relay = process.env.ORCHESTRA_INSTALLED_RELAY
   if (relay) {
@@ -168,7 +169,8 @@ export async function dailyTask(input: {
       assert.equal(await realpath(path), path)
       const content = await readFile(path, "utf8")
       assert.equal(content, peer.state.result)
-      return {
+      const settled = await history()
+      const receipt = {
         project, revision, sessionID: admission.sessionID, messageID: admission.id, agent: "maestro",
         model: "fixture/delivery", providerTurns: peer.state.turns, provider: relay ? "openrouter-free-relay" : "scripted-loopback",
         upstream: relay ? { ...peer.live, context: "synthetic-only" } : undefined,
@@ -176,6 +178,22 @@ export async function dailyTask(input: {
         output: { file: filename, sha256: createHash("sha256").update(content).digest("hex") },
         denial: peer.state.denialTurns ? { file: blockedFile, providerTurns: peer.state.denialTurns, outcome: "policy-denied-file-absent" } : undefined,
         rendererReload: "same-backend-same-history", backendPID: input.backendPID,
+      }
+      return {
+        receipt,
+        async recover(page: Page, origin: string) {
+          const reopened = connect(page, origin)
+          assert.deepEqual(await reopened<string[]>("/api/trust"), trusted)
+          const recovered = (await reopened<{ data: Message[] }>(route + "/context")).data
+          assert.deepEqual(recovered, settled)
+          assert.equal(await realpath(path), path)
+          assert.equal(await readFile(path, "utf8"), content)
+          assert.ok(!(await readdir(project)).includes(blockedFile))
+          assert.equal((await git(["rev-parse", "HEAD"])).stdout.trim(), revision)
+          assert.equal((await git(["diff", "--name-only", "HEAD"])).stdout, "")
+          return { sessionID: admission.sessionID, messages: recovered.length, trust: "still-revoked",
+            outputSha256: receipt.output.sha256, denial: "file-still-absent" }
+        },
       }
     } finally {
       await request("/api/trust/revoke", true)
