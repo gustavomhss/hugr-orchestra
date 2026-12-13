@@ -1,5 +1,12 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## 13/12/2026 · Infraestrutura de CPU do K4 v2
+
+[A auditoria de capacidade](docs/evidence/qualification-2026-12-03/runs/903961ca/README.md)
+validou os cinco binários de QA e dois testes sintéticos em 49143874389. O Windows com
+16 vCPUs e os dois modelos alternativos de Mac continuam sem host disponível. Não houve
+nova coleta. A falha de 49141137679 continua válida. Não iniciar margem, oficial ou release.
+
 ## 13/12/2026 · K4 v2 com preparação isolada por invocação
 
 [Diagnóstico, controles e amostras](docs/evidence/qualification-2026-12-03/runs/55573c69/README.md).
