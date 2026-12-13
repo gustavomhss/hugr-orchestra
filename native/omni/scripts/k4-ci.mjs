@@ -206,7 +206,7 @@ export function verdict(phase, runs, agents) {
   return pass ? "pass" : "fail";
 }
 
-function main() {
+async function main() {
   assert.equal(process.env.GITHUB_ACTIONS, "true", "K4 qualification runs only on GitHub Actions");
   const native = artifactTarget();
   // The existing full QA cap applies the Windows factor of three.
@@ -228,7 +228,7 @@ function main() {
     hosts: { rust: "QA executable with the core statically linked; staged npm supervisor",
       node: "staged npm addon/supervisor via the checkout JS binding; clean installation qualified separately" },
     samplesPerArm: SAMPLES, warmupPerArm: WARM, runnerBoundMs: boundMs,
-    scheduling: { sequential: true, retries: 0, quietness: "CPU/load recorded; no numerical quiet-load threshold is defined by the existing K4 contract" },
+    scheduling: { sequential: true, retries: 0, quietness: "Before each agent invocation, record CPU availability until setup settles. No sampling or exclusions during measurement." },
     github: { repository: process.env.GITHUB_REPOSITORY, runId: process.env.GITHUB_RUN_ID,
       runAttempt: process.env.GITHUB_RUN_ATTEMPT, job: process.env.GITHUB_JOB, sha: process.env.GITHUB_SHA }, runs: [] };
   try {
@@ -255,7 +255,7 @@ function main() {
     receipt.runnerEnvironment = runnerEnvironment;
     receipt.runs.push(measure("rust", binaries.qa, ["runner", "K4", "omni"], root, env, out, boundMs));
     receipt.runs.push(measure("node", binaries.node, [join(root, "qa/node/qa.mjs"), "K4", "omni"], root, env, out, boundMs));
-    receipt.agentRuns = agentRuns(phase, { rust: binaries.qa, node: binaries.node }, env, out, ["rust", "node"], ["series", "parallel"]);
+    receipt.agentRuns = await agentRuns(phase, { rust: binaries.qa, node: binaries.node }, env, out, ["rust", "node"], ["series", "parallel"]);
     receipt.identityAfter = identity(paths);
     assert.deepEqual(receipt.identityAfter, receipt.identityBefore, "a measured binary or source changed during K4");
     assert.deepEqual(source(root), receipt.source, "the source identity changed during K4");
@@ -270,4 +270,4 @@ function main() {
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

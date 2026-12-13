@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { settled } from "./k4-isolation.mjs";
 import { sources } from "./k4-agent.mjs";
 import { judgeAgent } from "./k4-agent-judge.mjs";
 
@@ -62,6 +63,7 @@ function replay(directory, run, phase, seen) {
   assert.equal(run.status, 0);
   assert.equal(run.error, undefined);
   assert.equal(run.pass, true);
+  assert(Array.isArray(run.setup) && run.setup.length && settled(run.setup), "K4 missing host isolation");
   assert.match(run.binaryHash, /^[a-f0-9]{64}$/);
   const bytes = readFileSync(join(directory, run.name + ".jsonl"));
   assert.equal(digest(bytes), run.rawHash, "K4 raw hash mismatch");

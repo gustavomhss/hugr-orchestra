@@ -48,6 +48,7 @@ function sample(folder, phase, { language, mode }, extraNs = 0) {
   const raw = rows.map((row) => JSON.stringify(row)).join("\n") + "\n";
   writeFileSync(join(folder, name + ".jsonl"), raw);
   return { name, language, mode, phase, binaryHash: hash(language), rawHash: hash(raw),
+    setup: [0, 5000, 10000, 15000].map((ms) => ({ ms, idle: [ms, ms] })),
     status: 0, pass: true, result: judgeAgent(rows, phase, mode) };
 }
 
@@ -135,4 +136,12 @@ test("a copied sample set cannot count for both languages", (t) => {
   write(first);
   write(second);
   assert.throws(() => checkReadiness(directory, { controlsOnly: true }), /reused a raw sample set/);
+});
+
+test("a control cannot drop its host setup record", (t) => {
+  const directory = fixture(t);
+  const lane = control(directory, "win32-x64-msvc", cells[1]);
+  delete lane.data.runs[0].setup;
+  write(lane);
+  assert.throws(() => checkReadiness(directory, { controlsOnly: true }), /missing host isolation/);
 });

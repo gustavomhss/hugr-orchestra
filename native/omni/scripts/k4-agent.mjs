@@ -7,7 +7,7 @@ import { cpus, release } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { prepareInputs } from "./k4-agent-inputs.mjs";
-import { snapshot } from "./k4-isolation.mjs";
+import { snapshot, settle } from "./k4-isolation.mjs";
 import { judgeAgent } from "./k4-agent-judge.mjs";
 
 const hash = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
@@ -17,7 +17,7 @@ export const sources = ["qa/src/main.rs", "qa/src/k4_agent.rs", "qa/node/k4-agen
   "qa/workloads/agent.json", "scripts/k4-agent.mjs", "scripts/k4-agent-inputs.mjs", "scripts/k4-agent-judge.mjs",
   "scripts/k4-isolation.mjs", "docs/k4-agent.md"];
 
-export function agentRuns(phase, binaries, env, out, languages, modes) {
+export async function agentRuns(phase, binaries, env, out, languages, modes) {
   assert.equal(process.env.GITHUB_ACTIONS, "true");
   assert.equal(process.env.GITHUB_RUN_ATTEMPT, "1", "K4 cannot run on a retry");
   assert(["control", "margin", "official"].includes(phase));
@@ -38,6 +38,8 @@ export function agentRuns(phase, binaries, env, out, languages, modes) {
       runs.push(run);
       console.log("Starting K4 " + name);
       try {
+        run.setup = [];
+        await settle(run.setup);
         run.before = snapshot();
         const result = spawnSync(command, args, { cwd: root, env: childEnv, encoding: "utf8",
           timeout: 60 * 60 * 1000, killSignal: "SIGKILL", maxBuffer: 8 * 1024 * 1024,
@@ -89,7 +91,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     assert.equal(head.stdout.trim(), receipt.source);
     const rust = join(root, "target/release/omni-qa" + (process.platform === "win32" ? ".exe" : ""));
     receipt.hashes = Object.fromEntries(sources.map((path) => [path, hash(join(root, path))]));
-    receipt.runs = agentRuns("control", { rust, node: process.execPath }, process.env, out, [language], [mode]);
+    receipt.runs = await agentRuns("control", { rust, node: process.execPath }, process.env, out, [language], [mode]);
     receipt.pass = receipt.runs.length === 1 && receipt.runs[0].pass;
   } catch (error) {
     receipt.error = error.message;

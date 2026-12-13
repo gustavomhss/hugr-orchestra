@@ -1,0 +1,76 @@
+name: One K4 measurement per clean machine
+on:
+  workflow_call:
+    inputs:
+      target: { required: true, type: string }
+      runner: { required: true, type: string }
+      arch: { required: true, type: string }
+      cells: { required: true, type: string }
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: native/omni
+jobs:
+  measure:
+    if: github.repository == 'gustavomhss/hugr-orchestra' && github.run_attempt == 1
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include: ${{ fromJSON(inputs.cells) }}
+    runs-on: ${{ inputs.runner }}
+    env:
+      HUGR_PROOF_ID: ${{ inputs.target }}
+      LANGUAGE_ID: ${{ matrix.language }}
+      MODE_ID: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /native/omni/docs/k4-agent.md
+            /native/omni/qa/src/main.rs
+            /native/omni/qa/src/k4_agent.rs
+            /native/omni/qa/src/fetch.rs
+            /native/omni/qa/node/k4-agent.mjs
+            /native/omni/qa/workloads/agent.json
+            /native/omni/scripts/k4-agent.mjs
+            /native/omni/scripts/k4-agent-inputs.mjs
+            /native/omni/scripts/k4-agent-judge.mjs
+            /native/omni/scripts/k4-isolation.mjs
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+          architecture: ${{ inputs.arch }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: qa-${{ inputs.target }}-${{ github.sha }}
+          path: native/omni/target/release
+      - name: Verify isolated host and locked inputs
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { execFileSync } from "node:child_process";
+          import { sources } from "./scripts/k4-agent.mjs";
+          const tracked = execFileSync("git", ["ls-files", "-t", "--full-name", ":/"], { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
+          const worktree = tracked.split("\n").filter((line) => line.startsWith("H ")).sort();
+          assert.deepEqual(worktree, sources.map((path) => "H native/omni/" + path).sort());
+          JS
+          cd target/release
+          test "$(cat head)" = "$GITHUB_SHA"
+          if [[ "$RUNNER_OS" = macOS ]]; then shasum -a 256 -c SHA256SUMS; else sha256sum -c SHA256SUMS; fi
+          if [[ "$RUNNER_OS" != Windows ]]; then chmod +x omni-qa; fi
+      - name: Measure one language and mode without any previous workload
+        run: node scripts/k4-agent.mjs "$LANGUAGE_ID" "$MODE_ID"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: k4-isolated-${{ inputs.target }}-${{ matrix.language }}-${{ matrix.mode }}
+          path: native/omni/qa/out/k4-control/
+          retention-days: 30
+          if-no-files-found: error
