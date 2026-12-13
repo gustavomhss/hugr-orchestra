@@ -2200,6 +2200,9 @@ html[data-orchestra-palette="nord"][data-color-scheme] body[data-new-layout] [da
 [data-orchestra-palette="nord"] .home-range button:active:where(:not(:disabled, [aria-disabled="true"])) {
   background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
 }
+[data-orchestra-palette="nord"] .home-start-session [role="status"] {
+  color: var(--mx-dim);
+}
 [data-orchestra-palette="nord"] .home-kpi {
   border: 1px solid var(--orchestra-border-muted);
   background: var(--orchestra-surface);

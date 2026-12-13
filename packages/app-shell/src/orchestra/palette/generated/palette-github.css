@@ -2213,6 +2213,9 @@ html[data-orchestra-palette="github"][data-color-scheme] body[data-new-layout] [
 [data-orchestra-palette="github"] .home-range button:active:where(:not(:disabled, [aria-disabled="true"])) {
   background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
 }
+[data-orchestra-palette="github"] .home-start-session [role="status"] {
+  color: var(--mx-dim);
+}
 [data-orchestra-palette="github"] .home-kpi {
   border: 1px solid var(--orchestra-border-muted);
   background: var(--orchestra-surface);
