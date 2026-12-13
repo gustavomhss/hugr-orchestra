@@ -1,0 +1,19 @@
+{
+  "schema": "genesis.coordinator-generation-name-provenance/v1",
+  "meaning": "Coordinator-allocated identifiers, not native-produced candidate/manifest evidence",
+  "algorithm": "sha256 UTF-8 namespace strings",
+  "namespace_strings": {
+    "baseline_generation": "genesis-membership-v2-1324cbe454b9/root-allocation-01/baseline/ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+    "target_generation": "genesis-membership-v2-1324cbe454b9/root-allocation-01/target/README-single-LF"
+  },
+  "allocation": {
+    "schema": "genesis.membership-generation-allocation/v1",
+    "allocated_by": "/root",
+    "baseline_generation": "2549b45313c89cb916a7dd64eb4888fe040e58ede4de877f6741ae253b529f3b",
+    "target_generation": "0e26bac9173d59ae55c4ff7a1ad922bffe1ba91640853210f7f514e0d0783427",
+    "first_admission_of_this_candidate_generation": true,
+    "reuse_prior_native_state": false,
+    "read_budget_reset_authorized": false,
+    "target_admission_authorized": false
+  }
+}

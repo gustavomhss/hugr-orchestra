@@ -1,0 +1,14 @@
+{
+  "schema": "ownership-evaluation-policy/v1",
+  "root": "/tmp/genesis-membership-v2-1324cbe454b9/baseline",
+  "evaluationPlan": "3d4067f58d7f995937d7f2f351012c054f79acbfd4360544ac3319de36448a7a",
+  "obligationSet": "67a61fcb3816b1d8e75ba5c07def05b4db58ce2d90924ce66ddbb6f9520b0c4c",
+  "evaluationCandidate": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "generation": "2549b45313c89cb916a7dd64eb4888fe040e58ede4de877f6741ae253b529f3b",
+  "scope": "orchestra.s1",
+  "actor": "/root",
+  "operations": [
+    "admit"
+  ],
+  "consumer": null
+}

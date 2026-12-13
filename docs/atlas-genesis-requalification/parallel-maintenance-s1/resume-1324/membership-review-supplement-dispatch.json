@@ -1,0 +1,36 @@
+{
+  "schema": "genesis.public-review-supplement-dispatch/v1",
+  "coordinator": "/root",
+  "recorded_utc": "2026-12-13T05:32:52.069275+00:00",
+  "candidate_id": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "original_pair": [
+    "/root/resume_j1",
+    "/root/resume_j2"
+  ],
+  "replacement_pair_created": false,
+  "authorization": "User explicitly authorized direct reading of public packets and public maintenance evidence tied to evaluated candidates; same pair and restrictions retained.",
+  "request_manifest_sha256": "65d3429d4bfb3440ecb883956eed6b11686d30c6636ce6a3e3f7db21141d2184",
+  "base_manifest_sha256": "3690559cc08b57404de12c8e76d813e77c8f91092c52221e78d42dc958ee7c22",
+  "supplement_manifest_sha256": "33182bedaa28e4d660d600a8d2b172d08800cd1d430be9904af4daba96a5a115",
+  "requests": [
+    {
+      "reviewer": "/root/resume_j1",
+      "path": "J1-request.md",
+      "bytes": 9120,
+      "sha256": "a6d01756e1b6070c3696d9d3a35067d99e4390d5f97f3bd072cad133df653d21",
+      "original_request_sha256": "046bae38126e8433874484e2c38f30d3c13fe9ee23dd3cec40ab5d77293937bc"
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "path": "J2-request.md",
+      "bytes": 9120,
+      "sha256": "48bd5bce670ab6d97170c918446b5451c7d45705600d36b66e0449885690a416",
+      "original_request_sha256": "24885e5d8797dfd9e124ac9acbdfe9b2f8a8cf3c03b5392ea565800182450088"
+    }
+  ],
+  "transmission": "followup_task with relative names resumed original handles; list_agents confirmed both running",
+  "decision_status_at_dispatch": "FINAL_SUPPLEMENT_RESPONSES_NOT_YET_RECEIVED",
+  "original_responses_preserved": true,
+  "peer_opinion_disclosed": false,
+  "new_product_or_test_execution": false
+}

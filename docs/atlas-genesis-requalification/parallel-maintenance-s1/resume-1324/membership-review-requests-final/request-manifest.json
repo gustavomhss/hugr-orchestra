@@ -1,0 +1,23 @@
+{
+  "schema": "genesis.effective-admission-review-requests/v1",
+  "candidate_id": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "base_manifest_sha256": "3690559cc08b57404de12c8e76d813e77c8f91092c52221e78d42dc958ee7c22",
+  "supplement_manifest_sha256": "33182bedaa28e4d660d600a8d2b172d08800cd1d430be9904af4daba96a5a115",
+  "requests": [
+    {
+      "reviewer": "/root/resume_j1",
+      "path": "J1-request.md",
+      "bytes": 9120,
+      "sha256": "a6d01756e1b6070c3696d9d3a35067d99e4390d5f97f3bd072cad133df653d21",
+      "original_request_sha256": "046bae38126e8433874484e2c38f30d3c13fe9ee23dd3cec40ab5d77293937bc"
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "path": "J2-request.md",
+      "bytes": 9120,
+      "sha256": "48bd5bce670ab6d97170c918446b5451c7d45705600d36b66e0449885690a416",
+      "original_request_sha256": "24885e5d8797dfd9e124ac9acbdfe9b2f8a8cf3c03b5392ea565800182450088"
+    }
+  ],
+  "purpose": "Original exact request plus public isolation-source supplement; no current decisions included"
+}

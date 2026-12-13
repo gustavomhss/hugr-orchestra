@@ -31,5 +31,18 @@
   "current_responses_received": 0,
   "new_binding": "NOT_CREATED",
   "principal_ratification": "NOT_RECORDED",
-  "native_admission": "NOT_RUN"
+  "native_admission": "NOT_RUN",
+  "activation_reconciliation": {
+    "observed_issue": "Earlier continuation calls returned without a completed review; a live-agent inventory temporarily omitted both reviewer handles. No vote or binding was inferred.",
+    "recovery": "Relative-name followup recovered both original handles. Each confirmed preserved context and earlier reads/comparisons, without issuing a vote.",
+    "confirmed_reviewers": [
+      "/root/resume_j1",
+      "/root/resume_j2"
+    ],
+    "contexts_preserved": true,
+    "replacement_reviewers_created": false,
+    "resumed_same_requests": true,
+    "live_inventory_after_resume": "Both original handles observed running",
+    "recorded_utc": "2026-12-13T05:14:30.523349+00:00"
+  }
 }

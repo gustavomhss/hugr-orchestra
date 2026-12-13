@@ -1,0 +1,32 @@
+{
+  "schema": "genesis.membership-executor-root-static-review/v1",
+  "reviewer": "/root",
+  "executor_sha256": "34ac19c0dc4afdfca03d8610ff9304f55fe9096b7522ac962a55491bcbd37681",
+  "config_template_sha256": "6b9b8a71b8dd9608fcd4401621b311a03852e7fbade144f0326fec84a5cccbca",
+  "public_preparation_refs_verified": [
+    "state",
+    "result",
+    "export",
+    "runtime_before",
+    "runtime_after",
+    "prepared",
+    "original_prepared",
+    "plan",
+    "obligations"
+  ],
+  "unit_input_refs_verified": [
+    "prepared",
+    "original_prepared",
+    "plan",
+    "obligations",
+    "case_plan",
+    "expected_inputs"
+  ],
+  "actual_native_gate_shape_compared_to_prior_run": 49061440384,
+  "budget_shape_compared_to_runtime_R2": true,
+  "ratifier_limited_to_native_admit": true,
+  "cas_only_new_preparation_required": true,
+  "target_admission_prohibited": true,
+  "product_or_tests_run": false,
+  "remaining": "Actual paired decisions, final concrete configuration/ratification and single CI execution"
+}

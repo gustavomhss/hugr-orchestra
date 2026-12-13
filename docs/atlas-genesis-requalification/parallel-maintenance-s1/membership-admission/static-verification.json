@@ -1,0 +1,30 @@
+{
+  "schema": "genesis.membership-admission-static-verification/v1",
+  "status": "AUTHORING_AND_AST_ONLY_NOT_EXECUTED",
+  "executor_sha256": "34ac19c0dc4afdfca03d8610ff9304f55fe9096b7522ac962a55491bcbd37681",
+  "config_template_sha256": "6b9b8a71b8dd9608fcd4401621b311a03852e7fbade144f0326fec84a5cccbca",
+  "known_repo_refs_checked": 7,
+  "unresolved_fields": [
+    "config.admission_inputs.binding.source.bytes",
+    "config.admission_inputs.binding.source.sha256",
+    "config.admission_inputs.reviews[0].response.source.bytes",
+    "config.admission_inputs.reviews[0].response.source.sha256",
+    "config.admission_inputs.reviews[1].response.source.bytes",
+    "config.admission_inputs.reviews[1].response.source.sha256",
+    "config.principal_ratification.bytes",
+    "config.principal_ratification.sha256"
+  ],
+  "native_command_sites": {
+    "init_store": 1,
+    "admit": 1,
+    "controls": 1,
+    "admit_target": 0
+  },
+  "product_executed": false,
+  "tests_executed": false,
+  "ci_executed": false,
+  "remote_writes": false,
+  "actual_judge_responses_read": false,
+  "oracle_or_cas_payloads_examined": false,
+  "root_assembler_modified_or_executed": false
+}

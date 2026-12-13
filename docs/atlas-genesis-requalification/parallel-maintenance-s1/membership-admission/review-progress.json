@@ -1,0 +1,36 @@
+{
+  "schema": "genesis.exact-admission-review-progress/v1",
+  "candidate_id": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "original_public_manifest_sha256": "3690559cc08b57404de12c8e76d813e77c8f91092c52221e78d42dc958ee7c22",
+  "initial_actual_reviews": [
+    {
+      "reviewer": "/root/resume_j1",
+      "path": "membership-admission/evaluation-admission-membership-v2/J1-response-initial.md",
+      "bytes": 15575,
+      "sha256": "033b36b2140b07d11f809ca715700bf30793be4f8a2c078a4ebef01f888df4bf",
+      "decision": "PASS",
+      "cell_counts": {
+        "PASS": 40
+      }
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "path": "membership-admission/evaluation-admission-membership-v2/J2-response-initial.md",
+      "bytes": 15269,
+      "sha256": "2f1164d7ccd8126caa961499352c9522d101d34fe96ce4f8b2b55e702da7e5d3",
+      "decision": "REQUEST_EVIDENCE",
+      "cell_counts": {
+        "PASS": 30,
+        "REQUEST_EVIDENCE": 10
+      }
+    }
+  ],
+  "state": "REQUEST_EVIDENCE_NOT_ADMISSIBLE_YET",
+  "open_finding": "J2-MV2-E1",
+  "evidence_needed": "Exact R2 composition/handler and alternate assembler guards; replay/export refusal before staging or operational output. Static evidence or already-executed identifiable controls suffices.",
+  "candidate_changed": false,
+  "new_binding_created": false,
+  "ratification": "NOT_RECORDED",
+  "admission": "NOT_RUN",
+  "response_preservation": "Actual full collaboration responses transcribed with a terminal LF. Hashes identify preserved text bytes, not provider payload attestation."
+}

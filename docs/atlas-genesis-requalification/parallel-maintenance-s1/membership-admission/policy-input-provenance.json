@@ -1,0 +1,20 @@
+{
+  "schema": "genesis.membership-policy-input-provenance/v1",
+  "ordinary_policy": {
+    "source_artifact": 16653908874,
+    "run_id": 49061440384,
+    "archive_member": "current-unit-state.tar.gz",
+    "path": "baseline/.atlas/policy.json",
+    "bytes": 134,
+    "sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96",
+    "transformation": "NONE_BYTE_EXACT_COPY"
+  },
+  "evaluation_policy": {
+    "meaning": "Authored data for future admission only; not installed and no native operation performed",
+    "source": "actual prepared candidate IDs and coordinator allocation",
+    "bytes": 565,
+    "sha256": "613d2c5e8c0cb230a382b3a9f310ec470ea8f07fcbfbc42cc332b1174eaf2bca"
+  },
+  "product_executed": false,
+  "votes_created": 0
+}

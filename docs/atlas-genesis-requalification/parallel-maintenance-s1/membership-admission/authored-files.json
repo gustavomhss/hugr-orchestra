@@ -1,0 +1,102 @@
+{
+  "schema": "genesis.membership-admission-authored-files/v1",
+  "status": "FOR_ROOT_REVIEW_FUTURE_INPUTS_UNRESOLVED",
+  "files": [
+    {
+      "local_path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-admission/ci-admit-controls.py",
+      "proposed_repo_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/ci-admit-controls.py",
+      "bytes": 48217,
+      "sha256": "34ac19c0dc4afdfca03d8610ff9304f55fe9096b7522ac962a55491bcbd37681"
+    },
+    {
+      "local_path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-admission/config.template.json",
+      "proposed_repo_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/config.template.json",
+      "bytes": 10774,
+      "sha256": "6b9b8a71b8dd9608fcd4401621b311a03852e7fbade144f0326fec84a5cccbca"
+    },
+    {
+      "local_path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-admission/config.template.sha256",
+      "proposed_repo_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/config.template.sha256",
+      "bytes": 65,
+      "sha256": "a0c1e2c3fe1ec340553ef1840a3e1004ce5bf46fc8db6426e7ee2aa1e6aaf149"
+    },
+    {
+      "local_path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-admission/principal-ratification.template.json",
+      "proposed_repo_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/principal-ratification.template.json",
+      "bytes": 4450,
+      "sha256": "8a1528ee38c2f4d4abff5bdd4cfa744b8fded5011dd18c71a0238448e1ee8927"
+    },
+    {
+      "local_path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-admission/ci-workflow.template.yml",
+      "proposed_repo_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/ci-workflow.template.yml",
+      "bytes": 2584,
+      "sha256": "953de5420075cef83e4d312ac782f4d049f6bbf5280a507ead704f91911a9c4b"
+    },
+    {
+      "local_path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-admission/README.md",
+      "proposed_repo_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/README.md",
+      "bytes": 9802,
+      "sha256": "e8f626f77325d90cc66cba6d988ec0edabb16667cf49243cfc6485db4092215a"
+    },
+    {
+      "local_path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-admission/static-verification.json",
+      "proposed_repo_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/static-verification.json",
+      "bytes": 1166,
+      "sha256": "9b5415cd952b27e6b234c88c02f0b13eb1c9f9a627de79032537c98be1bfc7d7"
+    },
+    {
+      "local_path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-admission/current-unit-controls-v2.ts",
+      "proposed_repo_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/current-unit-controls-v2.ts",
+      "bytes": 30936,
+      "sha256": "4ce70fc1875d3680c46fbde4af15b7645d7719f5233c9ba833825703fa03b445"
+    },
+    {
+      "local_path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-admission/ordinary-policy.json",
+      "proposed_repo_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/ordinary-policy.json",
+      "bytes": 134,
+      "sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96"
+    },
+    {
+      "local_path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-admission/evaluation-policy.json",
+      "proposed_repo_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/evaluation-policy.json",
+      "bytes": 565,
+      "sha256": "613d2c5e8c0cb230a382b3a9f310ec470ea8f07fcbfbc42cc332b1174eaf2bca"
+    },
+    {
+      "local_path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-admission/policy-input-provenance.json",
+      "proposed_repo_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/policy-input-provenance.json",
+      "bytes": 755,
+      "sha256": "4628a9f0938b919abf9ab9e8d3e0e9dfea8bb075a996569a6be9068e17c3637d"
+    },
+    {
+      "local_path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-admission/generation-allocation.json",
+      "proposed_repo_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/generation-allocation.json",
+      "bytes": 447,
+      "sha256": "6cd7179de755aa143d64b6373b6868f16241e96ce0dc0d7841224858785557f6"
+    },
+    {
+      "local_path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-admission/generation-allocation-provenance.json",
+      "proposed_repo_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/generation-allocation-provenance.json",
+      "bytes": 991,
+      "sha256": "24fb2d7c854ebf1939faf585013ee31d1fa4d39387d556ebd8350978ac0eff78"
+    },
+    {
+      "local_path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-admission/evaluation-admission-membership-v2/J1-request.md",
+      "proposed_repo_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/evaluation-admission-membership-v2/J1-request.md",
+      "bytes": 6782,
+      "sha256": "046bae38126e8433874484e2c38f30d3c13fe9ee23dd3cec40ab5d77293937bc"
+    },
+    {
+      "local_path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-admission/evaluation-admission-membership-v2/J2-request.md",
+      "proposed_repo_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/evaluation-admission-membership-v2/J2-request.md",
+      "bytes": 6782,
+      "sha256": "24885e5d8797dfd9e124ac9acbdfe9b2f8a8cf3c03b5392ea565800182450088"
+    }
+  ],
+  "excluded": [
+    "metadata/ (private preparation archive/inventory)",
+    "assemble-binding.py (ROOT-owned)",
+    "future responses/binding/actual ratification/config: not authored here"
+  ],
+  "remote_writer": "/root"
+}

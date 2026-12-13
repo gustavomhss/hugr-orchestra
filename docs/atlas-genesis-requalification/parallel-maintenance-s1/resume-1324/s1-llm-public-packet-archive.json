@@ -1,0 +1,18 @@
+{
+  "schema": "genesis.s1-llm-public-packet-preservation/v1",
+  "state": "ROOT_VERIFIED_NOT_DISPATCHED",
+  "path": "s1-llm-public-packet.zip",
+  "bytes": 451033,
+  "sha256": "5633ada6a603c98bb2a679f69684d73505e035e55a0a2b1aaae7718b15e46276",
+  "git_blob": "94f1df99ea138f9f084a285651bad7f44b998a09",
+  "base64_chars": 601380,
+  "members": 66,
+  "manifest_sha256": "a53a783ba8badc4a058f527934da8ea0b1e562cada8272795191e3a1b062663b",
+  "packet_sha256": "c932a5ca96441b30c552b5d706796e237a70e1cbc688faf23a48c31b750d4840",
+  "verifications": [
+    "All file bytes and hashes match",
+    "No extra files",
+    "Seven literal parts concatenate to exact packet"
+  ],
+  "product_or_tests_run": false
+}
