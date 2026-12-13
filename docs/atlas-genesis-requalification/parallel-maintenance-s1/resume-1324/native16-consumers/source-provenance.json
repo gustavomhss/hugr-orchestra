@@ -1,0 +1,119 @@
+{
+  "schema": "genesis.native16-consumer-executor-provenance/v1",
+  "status": "AUTHORED_NOT_RUN",
+  "derived_from_public_sources": [
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "commit": "6516843f0e53c18f2eef169c2317c95e597aedb4",
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/ci-d10-bridge.py",
+      "git_blob": "5bff6f4afb8d9ccc62ebe2c108662b6766404ff1",
+      "bytes": 55775,
+      "sha256": "c910d95403ef1be6dba67945555852d38732ad235e18b7229f4d782fbb31a902"
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "commit": "6516843f0e53c18f2eef169c2317c95e597aedb4",
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/ci-admit-controls.py",
+      "git_blob": "715e626233ceeea6bbddf530768c19290f86c40d",
+      "bytes": 48529,
+      "sha256": "ba2235d9e7b978db709fa7a97e2ebeb1e63cea301d4d8df64870e5050c21d8d5"
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "commit": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+      "path": "modules/atlas/packages/adapter-io/src/ownership-evaluation-policy.ts",
+      "git_blob": "7b89172973c13013704240be70ce66dbc691094e",
+      "bytes": 12532,
+      "sha256": "cb59a6c0befa1563d1aa90f858028d2d1bb7f2c7506951c3b4263ec2ca36ffdb"
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "commit": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+      "path": "modules/atlas/scripts/genesis-evaluation.ts",
+      "git_blob": "960d6d651242ea1ce7dde77d095e0604337c718b",
+      "bytes": 3558,
+      "sha256": "3f7477b37400c1ffeea550ca0d48b328b16dedcea4deb015ad190128ff63b94c"
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "commit": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+      "path": "modules/atlas/packages/adapter-io/src/evaluation-read-budget.ts",
+      "git_blob": "5add31b2c957ed0ff28820ee01cf2e465d914f5c",
+      "bytes": 2548,
+      "sha256": "83183525ba94a45128e777dbe6542151beb70a9db27c03b871dd787eeafb2d83"
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "commit": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+      "path": "modules/atlas/packages/adapter-io/src/evaluation-state-io.ts",
+      "git_blob": "0d3f0a4c2ff0dee1f2b69ef11428b4342c856c78",
+      "bytes": 1467,
+      "sha256": "0765038123585bc707c5369add97727cac8a603362ffa8ffe1cf970d6d549388"
+    },
+    {
+      "repository": "gustavomhss/hugr-orchestra",
+      "commit": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+      "path": "modules/atlas/packages/adapter-io/src/store-evaluation-identity.ts",
+      "git_blob": "cf7458a5007070bed2dc38be50f8d92df12f8cd2",
+      "bytes": 4096,
+      "sha256": "f8ba09da56a1e117ddd0447a9334bceea20d41458a7da640f49cfa47d16f5552"
+    }
+  ],
+  "preparation": {
+    "run_id": 49124961305,
+    "control_commit": "0dd01ae25da759e78821c066042197ea3dd8ec1d",
+    "result": {
+      "bytes": 7926,
+      "sha256": "6ab0c84d4347cf814d03a69ebb221e431228683d71faa1148006e43e65667127"
+    },
+    "private_archive_metadata_source": "ROOT supplied summary only; private custody was not opened by author",
+    "private_archive_metadata": {
+      "bytes": 774,
+      "sha256": "3bdd9ae05228b68bbd9abdcb916e26130fee794adcfb9e0b8f862b950f88d58f"
+    }
+  },
+  "policy_semantics": {
+    "fixed_native_slot": ".atlas/evaluation-policy.json",
+    "native_policy_selector_argument": false,
+    "descriptor_bound_fields": [
+      "root",
+      "evaluationPlan",
+      "obligationSet",
+      "evaluationCandidate",
+      "generation",
+      "scope"
+    ],
+    "consumer_plan_checked": true,
+    "capability_identity_captured_per_process": true,
+    "native_ledger_key_fields": [
+      "candidate",
+      "generation",
+      "consumer",
+      "mode"
+    ],
+    "prospective_transition_authorized_for_authorship_by": "/root",
+    "actual_execution_requires_real_binding_and_ratification": true
+  },
+  "local_work": {
+    "runtime_or_product_imported": false,
+    "native_operations": 0,
+    "product_tests": 0,
+    "private_custody_opened": false,
+    "oracle_payload_opened": false,
+    "current_judge_opinions_opened": false,
+    "D10_responses_or_judgments_opened": false,
+    "remote_writes": 0,
+    "CI_dispatches": 0
+  },
+  "instructions": {
+    "root_AGENTS_at_commit": "6516843f0e53c18f2eef169c2317c95e597aedb4",
+    "guardrail_usage_read_in_task_history": true,
+    "CI_only_validation_preserved": true,
+    "waiver_requested": false,
+    "additional_AGENTS_404_at_commit": "0dd01ae25da759e78821c066042197ea3dd8ec1d",
+    "additional_AGENTS_paths": [
+      "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/AGENTS.md",
+      "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/AGENTS.md"
+    ]
+  }
+}

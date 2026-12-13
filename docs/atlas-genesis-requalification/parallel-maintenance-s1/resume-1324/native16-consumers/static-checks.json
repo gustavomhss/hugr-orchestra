@@ -1,0 +1,62 @@
+{
+  "schema": "genesis.native16-consumer-static-review/v1",
+  "status": "STATIC_DATA_CHECKS_COMPLETE_NOT_RUN",
+  "checks": {
+    "python_AST_parsed": true,
+    "JSON_templates_parsed": true,
+    "workflow_YAML_parsed_as_data": true,
+    "helper_symbols_resolve": true,
+    "historical_execute_export_validators_not_called": true,
+    "bare_or_pass_only_handlers_absent": true,
+    "source_and_config_hashes_match": true,
+    "public_preparation_metadata_matches": true,
+    "private_member_metadata_matches_ROOT_summary": true,
+    "baseline_only_file_refs": true,
+    "public_case_projection_equal": true,
+    "binding_template_16_entries_each_4_null_criteria": true,
+    "one_bootstrap_18_adaptive_envelopes_one_always_export": true,
+    "workflow_step_env_only": true,
+    "read_only_GitHub_permissions": true,
+    "every_next_slot_requires_previous_active_success": true,
+    "config_template_missing_inputs_rejected_before_subprocess_by_source": true,
+    "no_executable_config_or_digest_created": true
+  },
+  "counts": {
+    "envelope_slots": 18,
+    "maximum_native_queries": 15,
+    "maximum_queries_per_case": 5,
+    "finish_envelopes_maximum": 3,
+    "consumers": 3,
+    "binding_null_cells": 128
+  },
+  "helper_symbols_used": [
+    "IDENTITY_CODE",
+    "NoRedirect",
+    "ORDINARY_SHA",
+    "acquire_artifact",
+    "cas_only",
+    "checked",
+    "custody_inventory",
+    "digest",
+    "extract_tar",
+    "now",
+    "raw_json",
+    "regular",
+    "relative",
+    "require",
+    "save",
+    "sha",
+    "tree_inventory",
+    "unresolved",
+    "zip_member"
+  ],
+  "executor": {
+    "bytes": 75003,
+    "sha256": "d530e5a0951ecd54deaa938d5797582b4253b5dc3187b8db0c0e13773bd513a1"
+  },
+  "limitations": [
+    "This is static metadata/AST review, not a product test or CI execution.",
+    "Runtime policy transitions and all future query results remain unexecuted.",
+    "Real generation, handles, mailbox lease, policy bytes, votes and ratification are intentionally absent."
+  ]
+}

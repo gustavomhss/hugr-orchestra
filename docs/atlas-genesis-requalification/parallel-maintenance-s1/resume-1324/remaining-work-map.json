@@ -18,7 +18,7 @@
     "s1.subslice04.domains"
   ],
   "L4_state": "PAIRED_DOCUMENTARY_PASS_20_LOCAL_PASS_CC2_FINAL_HOLD",
-  "current_documentary_pending": 43,
+  "current_documentary_pending": 42,
   "after_exact_L4_paired_acceptance": {
     "count": 53,
     "keys": [
@@ -96,7 +96,8 @@
     "s1.subslice05.storage-evidence.l2",
     "s1.runtime.codemode_openapi.l1",
     "s1.runtime.codemode.l1",
-    "s1.runtime.plugin.l1"
+    "s1.runtime.plugin.l1",
+    "s1.subslice05.extension-contracts.l2"
   ],
   "remaining_original_consumer_cases": [
     "S1-O1",
@@ -229,7 +230,7 @@
     "reviews/storage-l2-release.json"
   ],
   "current_documentary_reconciliation": {
-    "after": "Paired Extensions L1 documentary release",
+    "after": "Paired Extension Contracts L2 R1 documentary release",
     "remaining_keys": [
       "s1.core.automation",
       "s1.core.boundaries",
@@ -256,7 +257,6 @@
       "s1.subslice03.automation-flow",
       "s1.subslice03.boundary-flow",
       "s1.subslice03.research-flow",
-      "s1.subslice05.extension-contracts.l2",
       "s1.subslice05.intent-authority.l2",
       "s1.l2.runtime-ownership",
       "s1.subslice01.session-lifecycle.l2",
@@ -275,9 +275,9 @@
       "s1.l4.safe-change",
       "s1.l4.ownership-entry"
     ],
-    "count": 43,
+    "count": 42,
     "independent": 22,
-    "dependent": 21
+    "dependent": 20
   },
   "additional_documentary_accepted_eight": [
     "s1.core.session-admission",
@@ -315,7 +315,7 @@
     "s1.runtime.llm_providers.l1",
     "s1.subslice05.llm-contracts.l2"
   ],
-  "next_documentary_selection": "Extension Contracts L2: all three exact documentary prerequisites now have paired PASS. Bounded reconciliation of authority and its own exact review remain; no automatic acceptance.",
+  "next_documentary_selection": "Guides Intent and Maintenance Intent L1: reuse two exact independent prepared bodies, preserve their four original patches, source pins, holds and limitations, then obtain own documentary decisions.",
   "maintenance_stage": {
     "status": "PAIRED_MECHANICAL_RECONCILIATION_PASS",
     "scope": "M0-M7 and AC07/AC09 for current API+Domains unit in R2",
@@ -388,7 +388,10 @@
     "next_selection": "PREPARED_INDEPENDENT_EXTENSION_TRIO_SELECTED",
     "global_acceptance": false
   },
-  "next_documentary_selection_ref": "next-documentary-selection.json",
+  "next_documentary_selection_ref": {
+    "path": "next-documentary-selection.json",
+    "sha256": "ab32be06a8ad248efb61400aa7e6b14ebec2da22592dcbfa451277c01afd1792"
+  },
   "original_consumer_cases_at_recovery": [
     "S1-O1",
     "S1-O2",
@@ -440,7 +443,7 @@
     "global_acceptance": false
   },
   "native16_stage": {
-    "status": "PUBLIC_INPUTS_AND_CI_EXECUTOR_PREPARED_NOT_EXECUTED",
+    "status": "CI_PREPARATION_SUCCESS_CAS_ONLY_BINDING_PENDING",
     "input_package_sha256": "d0d9ddc7b47857b624d9783dc0ce33145eb277bfa4ea931a96557a41d952f760",
     "entries": 16,
     "old_entries_preserved": 10,
@@ -450,16 +453,26 @@
       "S1-04-D12",
       "S1-04-D13"
     ],
-    "scope": "Two real CAS-only preparations must precede new exact paired binding, admission and consumers. No new native IDs are claimed yet."
+    "scope": "Two actual prepares completed with exact original ten entries and six approved bodies. New admission/generation/consumer queries have not occurred; exact paired binding still required.",
+    "run_id": 49124961305,
+    "job_id": 151114524548,
+    "control_commit": "0dd01ae25da759e78821c066042197ea3dd8ec1d",
+    "receipt_commit": "9a82e038920c948a331ae62b305e3b4553091511",
+    "qualification_ref": "native16-ci-49124961305/qualification.json",
+    "first_failure_preserved": 49124222793,
+    "v1_candidate": "3fc0dda8a72c47c062437f4d88d19562f40ef8f4d24eabf97d3dfbec9599c031",
+    "v2_candidate": "18ab46b7da9f805ad56bed36996b82e51436e40cb67530318b263034cd78e300",
+    "evaluation_plan": "785faf7c71f6a7e46e5fc270097517cec40c22e73bbf8c1fed8f7ed17ca8335c",
+    "obligation_set": "3ee3cc53a207a6e471179a33b27bd14b154b6090092d717f2a315ae33bc8bc4a"
   },
   "current_snapshot": {
-    "recorded_utc": "2026-12-13T14:50:38.159479+00:00",
+    "recorded_utc": "2026-12-13T15:22:35.945362+00:00",
     "prepared_S1_bodies": 69,
     "native_admitted_bodies": 10,
-    "documentarily_accepted_awaiting_native_binding_or_consumption": 16,
-    "documentary_pending_bodies": 43,
+    "documentarily_accepted_awaiting_native_binding_or_consumption": 17,
+    "documentary_pending_bodies": 42,
     "pending_independent": 22,
-    "pending_dependent": 21,
+    "pending_dependent": 20,
     "remaining_original_consumer_cases": 7,
     "completed_original_consumer_cases_this_recovery": [
       "S1-04-D10"
@@ -467,5 +480,40 @@
     "complete_CC2": "HOLD",
     "final_native_obligations": 51,
     "obligations_are_a_distinct_axis": true
+  },
+  "additional_documentary_accepted_seventeen": [
+    "s1.core.session-admission",
+    "s1.core.session-execution",
+    "s1.core.persistence",
+    "s1.subslice04.local-contracts",
+    "s1.subslice04.integrated-impact",
+    "s1.subslice04.maintenance",
+    "s1.runtime.llm_turns.l1",
+    "s1.runtime.llm_providers.l1",
+    "s1.subslice05.llm-contracts.l2",
+    "s1.runtime.effect_sqlite.l1",
+    "s1.runtime.http_recorder.l1",
+    "s1.runtime.llm_recording.l1",
+    "s1.subslice05.storage-evidence.l2",
+    "s1.runtime.codemode_openapi.l1",
+    "s1.runtime.codemode.l1",
+    "s1.runtime.plugin.l1",
+    "s1.subslice05.extension-contracts.l2"
+  ],
+  "extensions_l2_stage": {
+    "status": "PAIRED_DOCUMENTARY_PASS_WITH_COMPLETE_CC2_HOLD",
+    "key": "s1.subslice05.extension-contracts.l2",
+    "body_sha256": "ed3bce3b2bbb9240134abea0aa3ce2cc13f2ef70f6e08c0dce0466d1af1b4898",
+    "body_bytes": 11738,
+    "release_ref": "reviews/extensions-l2-r1-release.json",
+    "release_sha256": "2e6b1599495d389f03a8ffd62c0825ffb2e387a142d3604cb7065045fa5b6ac3",
+    "local_cells_per_judge": 21,
+    "paired_local_cells": 42,
+    "holds": 14,
+    "historical_gaps": 12,
+    "native_binding": "PENDING",
+    "consumer_qualification": "PENDING",
+    "CC2_complete": "HOLD",
+    "global_acceptance": false
   }
 }

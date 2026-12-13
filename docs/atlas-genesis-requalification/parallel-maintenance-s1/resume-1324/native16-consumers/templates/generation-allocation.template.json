@@ -1,0 +1,20 @@
+{
+  "schema": "genesis.native16-consumer-generation-allocation/v1",
+  "allocated_by": null,
+  "execution_id": "genesis-native16-consumers-1324cbe454b9-first-use-01",
+  "candidate_id": "18ab46b7da9f805ad56bed36996b82e51436e40cb67530318b263034cd78e300",
+  "case_ids": [
+    "S1-04-D11",
+    "S1-04-D12",
+    "S1-04-D13"
+  ],
+  "generation": null,
+  "first_admission_of_this_candidate_generation": null,
+  "first_execution_of_these_cases": null,
+  "reuse_prior_native_state": false,
+  "read_budget_reset_authorized": false,
+  "automatic_retry_authorized": false,
+  "target_admission_authorized": false,
+  "D10_replay_authorized": false,
+  "maintenance_replay_authorized": false
+}

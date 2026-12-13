@@ -1,0 +1,63 @@
+{
+  "schema": "genesis.native16-consumer-public-cases/v1",
+  "status": "PUBLIC_QUESTION_AND_LIMITS_ONLY_NO_EXECUTION_AUTHORITY",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "git_blob": "caf67600b43a82881f9b7eb7c6db6d78a0a115b4",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/oracles/reserved.json",
+    "bytes": 17333,
+    "sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023"
+  },
+  "projection_fields": [
+    "id",
+    "kind",
+    "limits",
+    "question",
+    "target"
+  ],
+  "reserved_fields_exported": false,
+  "cases": [
+    {
+      "source_pointer": "/cases/19",
+      "public_case": {
+        "id": "S1-04-D11",
+        "kind": "intermediate-direct-use",
+        "target": "s1.subslice04.local-contracts",
+        "question": "Onde buscar valores, transporte, implementação e projeção de um contrato?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 3,
+          "body_bytes": 30000
+        }
+      }
+    },
+    {
+      "source_pointer": "/cases/20",
+      "public_case": {
+        "id": "S1-04-D12",
+        "kind": "intermediate-direct-use",
+        "target": "s1.subslice04.integrated-impact",
+        "question": "Como distinguir dependência de build e navegação ao mudar contrato ou receita?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 3,
+          "body_bytes": 30000
+        }
+      }
+    },
+    {
+      "source_pointer": "/cases/21",
+      "public_case": {
+        "id": "S1-04-D13",
+        "kind": "intermediate-direct-use",
+        "target": "s1.subslice04.maintenance",
+        "question": "Qual sequência segura mantém conhecimento, geração e evidências coerentes?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 3,
+          "body_bytes": 30000
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "schema": "genesis.native16-consumer-principal-ratification/v1",
+  "decision": null,
+  "ratifier": null,
+  "operation": "admit",
+  "execution_id": "genesis-native16-consumers-1324cbe454b9-first-use-01",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "original_candidate": "3fc0dda8a72c47c062437f4d88d19562f40ef8f4d24eabf97d3dfbec9599c031",
+  "candidate_id": "18ab46b7da9f805ad56bed36996b82e51436e40cb67530318b263034cd78e300",
+  "evaluation_plan": "785faf7c71f6a7e46e5fc270097517cec40c22e73bbf8c1fed8f7ed17ca8335c",
+  "obligation_set": "3ee3cc53a207a6e471179a33b27bd14b154b6090092d717f2a315ae33bc8bc4a",
+  "generation": null,
+  "scope": "orchestra.s1",
+  "case_ids": [
+    "S1-04-D11",
+    "S1-04-D12",
+    "S1-04-D13"
+  ],
+  "governance_class": {
+    "kind": "advisory",
+    "tier": "T2",
+    "origin": "composed",
+    "predicate": false,
+    "contested": false,
+    "full_ratification_required": true,
+    "fast_path_requested": false
+  },
+  "exact_files": {
+    "prepared": {
+      "path": "baseline/evaluation-plan-native16/evaluation-prepared-v2.json",
+      "bytes": 1219457,
+      "sha256": "08f454e3ecbde0fa21d7be2a8615d91681915419a3a25eaa5e2f51b9af78dec3"
+    },
+    "binding": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/evaluation-admission-native16-01/binding.json",
+      "bytes": null,
+      "sha256": null
+    },
+    "ordinary_policy": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ordinary-policy.json",
+      "bytes": 134,
+      "sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96"
+    },
+    "evaluation_policy": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/evaluation-policy.json",
+      "bytes": null,
+      "sha256": null
+    },
+    "read_policies": {
+      "S1-04-D11": {
+        "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/read-policy-S1-04-D11.json",
+        "bytes": null,
+        "sha256": null
+      },
+      "S1-04-D12": {
+        "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/read-policy-S1-04-D12.json",
+        "bytes": null,
+        "sha256": null
+      },
+      "S1-04-D13": {
+        "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/read-policy-S1-04-D13.json",
+        "bytes": null,
+        "sha256": null
+      }
+    },
+    "consumer_transport": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/consumer-file-transport.md",
+      "bytes": 2195,
+      "sha256": "37f32478fd7fb570a5672c1eb7ec8a48bc88554d9537907a720acd9f13712c4a"
+    },
+    "public_cases": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/public-cases.json",
+      "bytes": 1900,
+      "sha256": "2b224bb975dcbd1f3d421f5de3bf73e3650cba4d2baace83f993f2b9438317f5"
+    },
+    "protocol": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/protocol.json",
+      "bytes": 2024,
+      "sha256": "c6012f194749546d44628f1ef5fdab6a27692ee43b4042e9225b74f7d8bf137d"
+    },
+    "generation_allocation": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/generation-allocation.json",
+      "bytes": null,
+      "sha256": null
+    },
+    "generation_allocation_provenance": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/generation-allocation-provenance.json",
+      "bytes": null,
+      "sha256": null
+    },
+    "helper": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/ci-admit-controls.py",
+      "bytes": 48529,
+      "sha256": "ba2235d9e7b978db709fa7a97e2ebeb1e63cea301d4d8df64870e5050c21d8d5"
+    },
+    "executor": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py",
+      "sha256": "d530e5a0951ecd54deaa938d5797582b4253b5dc3187b8db0c0e13773bd513a1"
+    },
+    "workflow": {
+      "path": ".github/workflows/genesis-native16-consumers.yml",
+      "bytes": 25201,
+      "sha256": "4e3ec196b327a534b78ad21e327d1098bc76d7a4ed906d7fd7c31ef117a412da"
+    }
+  },
+  "generation_allocation": {
+    "schema": "genesis.native16-consumer-generation-allocation/v1",
+    "allocated_by": null,
+    "execution_id": "genesis-native16-consumers-1324cbe454b9-first-use-01",
+    "candidate_id": "18ab46b7da9f805ad56bed36996b82e51436e40cb67530318b263034cd78e300",
+    "case_ids": [
+      "S1-04-D11",
+      "S1-04-D12",
+      "S1-04-D13"
+    ],
+    "generation": null,
+    "first_admission_of_this_candidate_generation": null,
+    "first_execution_of_these_cases": null,
+    "reuse_prior_native_state": false,
+    "read_budget_reset_authorized": false,
+    "automatic_retry_authorized": false,
+    "target_admission_authorized": false,
+    "D10_replay_authorized": false,
+    "maintenance_replay_authorized": false
+  },
+  "restore": {
+    "private_artifact": {
+      "artifact_id": 16680677717,
+      "run_id": 49124961305,
+      "bytes": 20656590,
+      "sha256": "1e291f32866a15d653c214ea2e618c1a4da64b05ac613f48196acc290479be4c"
+    },
+    "state_member": {
+      "path": "native16-prepared-unit-state.tar.gz",
+      "bytes": 20434994,
+      "sha256": "7ca9f0dd0afc2dfc77948b087a9876c654dd7e905707634f21d7e66dd342fe2f"
+    },
+    "inventory_member": {
+      "path": "unit-state-inventory.json",
+      "bytes": 870492,
+      "sha256": "5a933e1b62b811a11c26e74bc949455366fc2a5e295508441c7bbc17dcb13545"
+    },
+    "restore_prefix": "baseline"
+  },
+  "consumers": [
+    {
+      "id": "S1-04-D11",
+      "mode": "routine",
+      "handle": null
+    },
+    {
+      "id": "S1-04-D12",
+      "mode": "routine",
+      "handle": null
+    },
+    {
+      "id": "S1-04-D13",
+      "mode": "routine",
+      "handle": null
+    }
+  ],
+  "limits_per_case": {
+    "index_calls": 2,
+    "read_calls": 3,
+    "body_bytes_total": 30000
+  },
+  "mailbox": {
+    "branch": "genesis-upper-mailbox1324",
+    "path_pattern": "requests/{run}/{case}/{seq:04d}.json",
+    "poll_seconds": 10,
+    "deadline_seconds": 3300,
+    "maximum_queries_per_case": 5,
+    "maximum_envelopes_per_case": 6,
+    "maximum_total_native_queries": 15,
+    "maximum_total_envelopes": 18,
+    "maximum_request_bytes": 16384
+  },
+  "mailbox_initial_commit": null,
+  "policy_transition": {
+    "mechanism": "atomic-replacement-of-fixed-native-policy-slot",
+    "native_path": ".atlas/evaluation-policy.json",
+    "immutable_source_files": true,
+    "order": [
+      "S1-04-D11",
+      "S1-04-D12",
+      "S1-04-D13"
+    ],
+    "prior_case_finish_required": true,
+    "native_process_groups_absent_required": true,
+    "descriptor_ordinary_manifest_generation_unchanged": true,
+    "all_prior_ledgers_unchanged": true,
+    "new_generation_between_cases": false,
+    "budget_reset": false,
+    "runtime_patch": false
+  },
+  "binding_destination_path": "evaluation-admission-native16-01/binding.json",
+  "selected_review_cell_count": 128,
+  "bounded_adaptive_consumers_authorized": null,
+  "read_budget_reset_authorized": false,
+  "automatic_retry_authorized": false,
+  "descriptor_rehost_authorized": false,
+  "target_admission_authorized": false,
+  "D10_replay_authorized": false,
+  "maintenance_replay_authorized": false,
+  "production_activation": false,
+  "review_evidence": [
+    {
+      "reviewer": "/root/resume_j1",
+      "decision_id": null,
+      "request_ref": {
+        "payload_path": "evaluation-admission-native16-01/J1-request.md",
+        "sha256": null
+      },
+      "response_ref": {
+        "payload_path": "evaluation-admission-native16-01/J1-response.md",
+        "sha256": null
+      }
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "decision_id": null,
+      "request_ref": {
+        "payload_path": "evaluation-admission-native16-01/J2-request.md",
+        "sha256": null
+      },
+      "response_ref": {
+        "payload_path": "evaluation-admission-native16-01/J2-response.md",
+        "sha256": null
+      }
+    }
+  ]
+}

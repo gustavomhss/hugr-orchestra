@@ -1,0 +1,422 @@
+name: Genesis Native16 three adaptive consumers
+
+on:
+  push:
+    branches: [genesis-upper-1324]
+    paths:
+      - '.github/workflows/genesis-native16-consumers.yml'
+      - 'docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/**'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: genesis-native16-consumers-1324cbe454b9-first-use-01
+  cancel-in-progress: false
+
+jobs:
+  native16-consumers:
+    name: First D11 D12 D13 use on one physical host
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout frozen control inputs
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Setup qualified Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.22.3
+      - name: Restore only prepared baseline and admit once
+        id: bootstrap
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py bootstrap --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.sha256
+      - name: Make admission metadata available before any consumer query
+        if: always() && steps.bootstrap.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-bootstrap-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/genesis-native16-consumers-1324/results/public/state.json
+            ${{ runner.temp }}/genesis-native16-consumers-1324/results/public/admission-native-metadata.json
+            ${{ runner.temp }}/genesis-native16-consumers-1324/results/public/native-descriptor-original.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for the current consumer envelope 1
+        id: s01
+        if: success() && steps.bootstrap.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py slot --slot 1 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.sha256
+      - name: Preserve the exact selected response or finish
+        if: always() && steps.s01.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-envelope-${{ github.run_id }}-${{ github.run_attempt }}-01
+          path: ${{ runner.temp }}/genesis-native16-consumers-1324/results/responses/slot-001
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for the current consumer envelope 2
+        id: s02
+        if: success() && steps.s01.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py slot --slot 2 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.sha256
+      - name: Preserve the exact selected response or finish
+        if: always() && steps.s02.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-envelope-${{ github.run_id }}-${{ github.run_attempt }}-02
+          path: ${{ runner.temp }}/genesis-native16-consumers-1324/results/responses/slot-002
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for the current consumer envelope 3
+        id: s03
+        if: success() && steps.s02.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py slot --slot 3 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.sha256
+      - name: Preserve the exact selected response or finish
+        if: always() && steps.s03.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-envelope-${{ github.run_id }}-${{ github.run_attempt }}-03
+          path: ${{ runner.temp }}/genesis-native16-consumers-1324/results/responses/slot-003
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for the current consumer envelope 4
+        id: s04
+        if: success() && steps.s03.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py slot --slot 4 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.sha256
+      - name: Preserve the exact selected response or finish
+        if: always() && steps.s04.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-envelope-${{ github.run_id }}-${{ github.run_attempt }}-04
+          path: ${{ runner.temp }}/genesis-native16-consumers-1324/results/responses/slot-004
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for the current consumer envelope 5
+        id: s05
+        if: success() && steps.s04.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py slot --slot 5 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.sha256
+      - name: Preserve the exact selected response or finish
+        if: always() && steps.s05.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-envelope-${{ github.run_id }}-${{ github.run_attempt }}-05
+          path: ${{ runner.temp }}/genesis-native16-consumers-1324/results/responses/slot-005
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for the current consumer envelope 6
+        id: s06
+        if: success() && steps.s05.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py slot --slot 6 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.sha256
+      - name: Preserve the exact selected response or finish
+        if: always() && steps.s06.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-envelope-${{ github.run_id }}-${{ github.run_attempt }}-06
+          path: ${{ runner.temp }}/genesis-native16-consumers-1324/results/responses/slot-006
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for the current consumer envelope 7
+        id: s07
+        if: success() && steps.s06.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py slot --slot 7 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.sha256
+      - name: Preserve the exact selected response or finish
+        if: always() && steps.s07.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-envelope-${{ github.run_id }}-${{ github.run_attempt }}-07
+          path: ${{ runner.temp }}/genesis-native16-consumers-1324/results/responses/slot-007
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for the current consumer envelope 8
+        id: s08
+        if: success() && steps.s07.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py slot --slot 8 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.sha256
+      - name: Preserve the exact selected response or finish
+        if: always() && steps.s08.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-envelope-${{ github.run_id }}-${{ github.run_attempt }}-08
+          path: ${{ runner.temp }}/genesis-native16-consumers-1324/results/responses/slot-008
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for the current consumer envelope 9
+        id: s09
+        if: success() && steps.s08.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py slot --slot 9 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.sha256
+      - name: Preserve the exact selected response or finish
+        if: always() && steps.s09.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-envelope-${{ github.run_id }}-${{ github.run_attempt }}-09
+          path: ${{ runner.temp }}/genesis-native16-consumers-1324/results/responses/slot-009
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for the current consumer envelope 10
+        id: s10
+        if: success() && steps.s09.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py slot --slot 10 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.sha256
+      - name: Preserve the exact selected response or finish
+        if: always() && steps.s10.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-envelope-${{ github.run_id }}-${{ github.run_attempt }}-10
+          path: ${{ runner.temp }}/genesis-native16-consumers-1324/results/responses/slot-010
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for the current consumer envelope 11
+        id: s11
+        if: success() && steps.s10.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py slot --slot 11 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.sha256
+      - name: Preserve the exact selected response or finish
+        if: always() && steps.s11.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-envelope-${{ github.run_id }}-${{ github.run_attempt }}-11
+          path: ${{ runner.temp }}/genesis-native16-consumers-1324/results/responses/slot-011
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for the current consumer envelope 12
+        id: s12
+        if: success() && steps.s11.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py slot --slot 12 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.sha256
+      - name: Preserve the exact selected response or finish
+        if: always() && steps.s12.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-envelope-${{ github.run_id }}-${{ github.run_attempt }}-12
+          path: ${{ runner.temp }}/genesis-native16-consumers-1324/results/responses/slot-012
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for the current consumer envelope 13
+        id: s13
+        if: success() && steps.s12.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py slot --slot 13 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.sha256
+      - name: Preserve the exact selected response or finish
+        if: always() && steps.s13.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-envelope-${{ github.run_id }}-${{ github.run_attempt }}-13
+          path: ${{ runner.temp }}/genesis-native16-consumers-1324/results/responses/slot-013
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for the current consumer envelope 14
+        id: s14
+        if: success() && steps.s13.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py slot --slot 14 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.sha256
+      - name: Preserve the exact selected response or finish
+        if: always() && steps.s14.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-envelope-${{ github.run_id }}-${{ github.run_attempt }}-14
+          path: ${{ runner.temp }}/genesis-native16-consumers-1324/results/responses/slot-014
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for the current consumer envelope 15
+        id: s15
+        if: success() && steps.s14.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py slot --slot 15 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.sha256
+      - name: Preserve the exact selected response or finish
+        if: always() && steps.s15.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-envelope-${{ github.run_id }}-${{ github.run_attempt }}-15
+          path: ${{ runner.temp }}/genesis-native16-consumers-1324/results/responses/slot-015
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for the current consumer envelope 16
+        id: s16
+        if: success() && steps.s15.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py slot --slot 16 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.sha256
+      - name: Preserve the exact selected response or finish
+        if: always() && steps.s16.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-envelope-${{ github.run_id }}-${{ github.run_attempt }}-16
+          path: ${{ runner.temp }}/genesis-native16-consumers-1324/results/responses/slot-016
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for the current consumer envelope 17
+        id: s17
+        if: success() && steps.s16.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py slot --slot 17 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.sha256
+      - name: Preserve the exact selected response or finish
+        if: always() && steps.s17.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-envelope-${{ github.run_id }}-${{ github.run_attempt }}-17
+          path: ${{ runner.temp }}/genesis-native16-consumers-1324/results/responses/slot-017
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for the current consumer envelope 18
+        id: s18
+        if: success() && steps.s17.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py slot --slot 18 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.sha256
+      - name: Preserve the exact selected response or finish
+        if: always() && steps.s18.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-envelope-${{ github.run_id }}-${{ github.run_attempt }}-18
+          path: ${{ runner.temp }}/genesis-native16-consumers-1324/results/responses/slot-018
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Preserve this host and every actual debit after any outcome
+        if: always()
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-native16-consumers-1324
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py export
+      - name: Preserve public metadata and selected native responses
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-public-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/genesis-native16-consumers-1324/results/public
+            ${{ runner.temp }}/genesis-native16-consumers-1324/results/responses
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Preserve private native custody including incomplete state
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-upper-private-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/genesis-native16-consumers-1324/results/private
+          if-no-files-found: warn
+          retention-days: 14

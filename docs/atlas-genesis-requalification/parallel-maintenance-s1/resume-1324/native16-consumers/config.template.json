@@ -1,0 +1,375 @@
+{
+  "schema": "genesis.native16-adaptive-ci/v1",
+  "operation": "fresh-native16-admission-and-first-d11-d12-d13-use",
+  "execution_id": "genesis-native16-consumers-1324cbe454b9-first-use-01",
+  "repository": "gustavomhss/hugr-orchestra",
+  "actor": "/root",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "identities": {
+    "original_candidate": "3fc0dda8a72c47c062437f4d88d19562f40ef8f4d24eabf97d3dfbec9599c031",
+    "candidate_id": "18ab46b7da9f805ad56bed36996b82e51436e40cb67530318b263034cd78e300",
+    "evaluation_plan": "785faf7c71f6a7e46e5fc270097517cec40c22e73bbf8c1fed8f7ed17ca8335c",
+    "obligation_set": "3ee3cc53a207a6e471179a33b27bd14b154b6090092d717f2a315ae33bc8bc4a"
+  },
+  "generation": null,
+  "entry_keys": [
+    "s1.api.boundaries",
+    "s1.api.client-projection",
+    "s1.api.codegen",
+    "s1.api.schema-contracts",
+    "s1.api.sdk-composition",
+    "s1.api.server-edge",
+    "s1.api.session-contract",
+    "s1.api.stream-contract",
+    "s1.api.surface-disposition",
+    "s1.subslice04.domains",
+    "s1.core.session-admission",
+    "s1.core.session-execution",
+    "s1.core.persistence",
+    "s1.subslice04.local-contracts",
+    "s1.subslice04.integrated-impact",
+    "s1.subslice04.maintenance"
+  ],
+  "baseline_root": "/tmp/genesis-native16-1324cbe454b9/baseline",
+  "original_root": "/tmp/genesis-native16-1324cbe454b9/source",
+  "consumers": [
+    {
+      "id": "S1-04-D11",
+      "mode": "routine",
+      "handle": null
+    },
+    {
+      "id": "S1-04-D12",
+      "mode": "routine",
+      "handle": null
+    },
+    {
+      "id": "S1-04-D13",
+      "mode": "routine",
+      "handle": null
+    }
+  ],
+  "limits": {
+    "index_calls": 2,
+    "read_calls": 3,
+    "body_bytes_total": 30000
+  },
+  "mailbox": {
+    "branch": "genesis-upper-mailbox1324",
+    "path_pattern": "requests/{run}/{case}/{seq:04d}.json",
+    "poll_seconds": 10,
+    "deadline_seconds": 3300,
+    "maximum_queries_per_case": 5,
+    "maximum_envelopes_per_case": 6,
+    "maximum_total_native_queries": 15,
+    "maximum_total_envelopes": 18,
+    "maximum_request_bytes": 16384
+  },
+  "mailbox_initial_commit": null,
+  "policy_transition": {
+    "mechanism": "atomic-replacement-of-fixed-native-policy-slot",
+    "native_path": ".atlas/evaluation-policy.json",
+    "immutable_source_files": true,
+    "order": [
+      "S1-04-D11",
+      "S1-04-D12",
+      "S1-04-D13"
+    ],
+    "prior_case_finish_required": true,
+    "native_process_groups_absent_required": true,
+    "descriptor_ordinary_manifest_generation_unchanged": true,
+    "all_prior_ledgers_unchanged": true,
+    "new_generation_between_cases": false,
+    "budget_reset": false,
+    "runtime_patch": false
+  },
+  "required_ci_run_attempt": "1",
+  "execution_branch": "genesis-upper-1324",
+  "executor_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py",
+  "executor_sha256": "d530e5a0951ecd54deaa938d5797582b4253b5dc3187b8db0c0e13773bd513a1",
+  "helper": {
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/ci-admit-controls.py",
+    "bytes": 48529,
+    "sha256": "ba2235d9e7b978db709fa7a97e2ebeb1e63cea301d4d8df64870e5050c21d8d5"
+  },
+  "runtime_artifact": {
+    "artifact_id": 16655876232,
+    "run_id": 49065186221,
+    "bytes": 81002128,
+    "sha256": "20956b49b0f0f7d149509347c3232634a61ad61c9dc0d37c5fa82d95e9170d8e",
+    "files": [
+      {
+        "path": "genesis-evaluation-runtime.tar.gz",
+        "bytes": 81364748,
+        "sha256": "58a56b3bbe4a89f52d5918882a591129f0568fe2220d7fe0fa26220c07b713b8"
+      },
+      {
+        "path": "runtime-metadata.json",
+        "bytes": 865,
+        "sha256": "7d1f02a42aec55e49dec0dd4283fe6f7da557877b53f685d17b43c7a83e85f40"
+      },
+      {
+        "path": "runtime-identity.json",
+        "bytes": 128329,
+        "sha256": "b2366ad143c38d6dddd87f4d8ef16ecc71f7674a006116c65bced9923ff914b9"
+      },
+      {
+        "path": "checksums.sha256",
+        "bytes": 276,
+        "sha256": "73d9f7791d9a09ce04fe306b014f4c3b62ad4897485b38e6c8f980f9d6b4a89f"
+      }
+    ]
+  },
+  "runtime_metadata_expected": {
+    "schema": "genesis.runtime-followup-ci/v1",
+    "source_revision": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+    "base_source_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "base_runtime_run": 48890248054,
+    "base_artifact_id": 16577141058,
+    "run_id": "49065186221",
+    "run_attempt": "1",
+    "bun_version": "1.3.14",
+    "bun_sha256": "a8f9ebd1770ddc8e55dab7a68d4ec1ec1eebf374bb97cc65cf2c3cb373fc6791",
+    "node_version": "v24.22.3",
+    "patch_manifest_sha256": "46481ead644dd34e3e1128b17c289318f38ad0651004ea0de88aa72c9264d9c4",
+    "tests_passed": 96,
+    "tests_failed": 0,
+    "tests_pending": 0,
+    "runtime_identity_unchanged_during_tests": true,
+    "qualification": "CHANGE_SCOPED_BUILD_AND_SYNTHETIC_REGRESSIONS_ONLY",
+    "campaign_candidate_admission": false,
+    "campaign_consumer_calls": 0,
+    "production_activation": false,
+    "global_acceptance": false
+  },
+  "generation_allocation": {
+    "schema": "genesis.native16-consumer-generation-allocation/v1",
+    "allocated_by": null,
+    "execution_id": "genesis-native16-consumers-1324cbe454b9-first-use-01",
+    "candidate_id": "18ab46b7da9f805ad56bed36996b82e51436e40cb67530318b263034cd78e300",
+    "case_ids": [
+      "S1-04-D11",
+      "S1-04-D12",
+      "S1-04-D13"
+    ],
+    "generation": null,
+    "first_admission_of_this_candidate_generation": null,
+    "first_execution_of_these_cases": null,
+    "reuse_prior_native_state": false,
+    "read_budget_reset_authorized": false,
+    "automatic_retry_authorized": false,
+    "target_admission_authorized": false,
+    "D10_replay_authorized": false,
+    "maintenance_replay_authorized": false
+  },
+  "generation_allocation_source": {
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/generation-allocation.json",
+    "bytes": null,
+    "sha256": null
+  },
+  "generation_allocation_provenance": {
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/generation-allocation-provenance.json",
+    "bytes": null,
+    "sha256": null
+  },
+  "preparation": {
+    "run_id": 49124961305,
+    "control_commit": "0dd01ae25da759e78821c066042197ea3dd8ec1d",
+    "public_artifact": {
+      "artifact_id": 16680402766,
+      "run_id": 49124961305,
+      "bytes": 1826452,
+      "sha256": "98bfb6554bf759c4e97e5b5912663b96af9cdf21e2df2c87fd8bcf5824a72f50"
+    },
+    "public_files": {
+      "state": {
+        "path": "state.json",
+        "bytes": 1705,
+        "sha256": "319045e20557a174d8ae492e48515340b9d765f0a6480545b4b441af1eeae732"
+      },
+      "result": {
+        "path": "preparation-result.json",
+        "bytes": 7926,
+        "sha256": "6ab0c84d4347cf814d03a69ebb221e431228683d71faa1148006e43e65667127"
+      },
+      "export": {
+        "path": "private-state-export-reference.json",
+        "bytes": 467,
+        "sha256": "734e32ed3a0a6ff034c9ac854fb50b30d50533d1645ead836ae3c489fb33f3b0"
+      },
+      "runtime_before": {
+        "path": "runtime-identity-before.json",
+        "bytes": 128329,
+        "sha256": "b2366ad143c38d6dddd87f4d8ef16ecc71f7674a006116c65bced9923ff914b9"
+      },
+      "runtime_after": {
+        "path": "runtime-identity-after.json",
+        "bytes": 128329,
+        "sha256": "b2366ad143c38d6dddd87f4d8ef16ecc71f7674a006116c65bced9923ff914b9"
+      },
+      "prepared": {
+        "path": "evaluation-prepared-v2.json",
+        "bytes": 1219457,
+        "sha256": "08f454e3ecbde0fa21d7be2a8615d91681915419a3a25eaa5e2f51b9af78dec3"
+      },
+      "original_prepared": {
+        "path": "native-prepared-v1.json",
+        "bytes": 1073661,
+        "sha256": "5612b71cdad0baf5cbb3821ebdc2e113f49f121fbf3746361fd30b593be3d71b"
+      },
+      "plan": {
+        "path": "evaluation-plan.json",
+        "bytes": 86751,
+        "sha256": "6fb71d7cadd7c0121f082ff1716f01b7654aaa14c2d59f1c72b97deebc1ba505"
+      },
+      "obligations": {
+        "path": "obligations.json",
+        "bytes": 6078,
+        "sha256": "a0baadf8a0234440caff52a48a4207d9312762f925484615e7f4bfb6727215bf"
+      }
+    },
+    "private_artifact": {
+      "artifact_id": 16680677717,
+      "run_id": 49124961305,
+      "bytes": 20656590,
+      "sha256": "1e291f32866a15d653c214ea2e618c1a4da64b05ac613f48196acc290479be4c"
+    },
+    "state_member": {
+      "path": "native16-prepared-unit-state.tar.gz",
+      "bytes": 20434994,
+      "sha256": "7ca9f0dd0afc2dfc77948b087a9876c654dd7e905707634f21d7e66dd342fe2f"
+    },
+    "inventory_member": {
+      "path": "unit-state-inventory.json",
+      "bytes": 870492,
+      "sha256": "5a933e1b62b811a11c26e74bc949455366fc2a5e295508441c7bbc17dcb13545"
+    },
+    "state_regular_bytes": 112520756,
+    "restore_prefix": "baseline"
+  },
+  "files": {
+    "prepared": {
+      "path": "baseline/evaluation-plan-native16/evaluation-prepared-v2.json",
+      "bytes": 1219457,
+      "sha256": "08f454e3ecbde0fa21d7be2a8615d91681915419a3a25eaa5e2f51b9af78dec3"
+    },
+    "original_prepared": {
+      "path": "baseline/evaluation-plan-native16/native-prepared-v1.json",
+      "bytes": 1073661,
+      "sha256": "5612b71cdad0baf5cbb3821ebdc2e113f49f121fbf3746361fd30b593be3d71b"
+    },
+    "plan": {
+      "path": "baseline/evaluation-plan-native16/plan.json",
+      "bytes": 86751,
+      "sha256": "6fb71d7cadd7c0121f082ff1716f01b7654aaa14c2d59f1c72b97deebc1ba505"
+    },
+    "obligations": {
+      "path": "baseline/evaluation-plan-native16/obligations.json",
+      "bytes": 6078,
+      "sha256": "a0baadf8a0234440caff52a48a4207d9312762f925484615e7f4bfb6727215bf"
+    }
+  },
+  "admission_inputs": {
+    "binding": {
+      "source": {
+        "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/evaluation-admission-native16-01/binding.json",
+        "bytes": null,
+        "sha256": null
+      },
+      "destination_path": "evaluation-admission-native16-01/binding.json"
+    },
+    "reviews": [
+      {
+        "reviewer": "/root/resume_j1",
+        "request": {
+          "source": {
+            "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/evaluation-admission-native16-01/J1-request.md",
+            "bytes": null,
+            "sha256": null
+          },
+          "destination_path": "evaluation-admission-native16-01/J1-request.md"
+        },
+        "response": {
+          "source": {
+            "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/evaluation-admission-native16-01/J1-response.md",
+            "bytes": null,
+            "sha256": null
+          },
+          "destination_path": "evaluation-admission-native16-01/J1-response.md"
+        }
+      },
+      {
+        "reviewer": "/root/resume_j2",
+        "request": {
+          "source": {
+            "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/evaluation-admission-native16-01/J2-request.md",
+            "bytes": null,
+            "sha256": null
+          },
+          "destination_path": "evaluation-admission-native16-01/J2-request.md"
+        },
+        "response": {
+          "source": {
+            "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/evaluation-admission-native16-01/J2-response.md",
+            "bytes": null,
+            "sha256": null
+          },
+          "destination_path": "evaluation-admission-native16-01/J2-response.md"
+        }
+      }
+    ],
+    "ordinary_policy": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ordinary-policy.json",
+      "bytes": 134,
+      "sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96"
+    },
+    "evaluation_policy": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/evaluation-policy.json",
+      "bytes": null,
+      "sha256": null
+    }
+  },
+  "read_policies": {
+    "S1-04-D11": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/read-policy-S1-04-D11.json",
+      "bytes": null,
+      "sha256": null
+    },
+    "S1-04-D12": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/read-policy-S1-04-D12.json",
+      "bytes": null,
+      "sha256": null
+    },
+    "S1-04-D13": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/read-policy-S1-04-D13.json",
+      "bytes": null,
+      "sha256": null
+    }
+  },
+  "consumer_transport": {
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/consumer-file-transport.md",
+    "bytes": 2195,
+    "sha256": "37f32478fd7fb570a5672c1eb7ec8a48bc88554d9537907a720acd9f13712c4a"
+  },
+  "public_cases": {
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/public-cases.json",
+    "bytes": 1900,
+    "sha256": "2b224bb975dcbd1f3d421f5de3bf73e3650cba4d2baace83f993f2b9438317f5"
+  },
+  "protocol": {
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/protocol.json",
+    "bytes": 2024,
+    "sha256": "c6012f194749546d44628f1ef5fdab6a27692ee43b4042e9225b74f7d8bf137d"
+  },
+  "workflow": {
+    "path": ".github/workflows/genesis-native16-consumers.yml",
+    "bytes": 25201,
+    "sha256": "4e3ec196b327a534b78ad21e327d1098bc76d7a4ed906d7fd7c31ef117a412da"
+  },
+  "principal_ratification": {
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/principal-ratification.json",
+    "bytes": null,
+    "sha256": null
+  }
+}

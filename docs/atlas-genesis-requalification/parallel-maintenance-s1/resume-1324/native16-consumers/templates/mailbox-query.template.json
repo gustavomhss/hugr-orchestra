@@ -1,0 +1,11 @@
+{
+  "schema": "genesis.native16-mailbox/v1",
+  "seq": null,
+  "run": null,
+  "case": null,
+  "candidate": "18ab46b7da9f805ad56bed36996b82e51436e40cb67530318b263034cd78e300",
+  "generation": null,
+  "previousResponseSha256": null,
+  "operation": null,
+  "query": null
+}

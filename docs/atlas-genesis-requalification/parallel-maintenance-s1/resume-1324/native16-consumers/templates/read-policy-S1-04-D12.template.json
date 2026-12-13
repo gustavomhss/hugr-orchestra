@@ -1,0 +1,18 @@
+{
+  "schema": "ownership-evaluation-policy/v1",
+  "root": "/tmp/genesis-native16-1324cbe454b9/baseline",
+  "evaluationPlan": "785faf7c71f6a7e46e5fc270097517cec40c22e73bbf8c1fed8f7ed17ca8335c",
+  "obligationSet": "3ee3cc53a207a6e471179a33b27bd14b154b6090092d717f2a315ae33bc8bc4a",
+  "evaluationCandidate": "18ab46b7da9f805ad56bed36996b82e51436e40cb67530318b263034cd78e300",
+  "generation": null,
+  "scope": "orchestra.s1",
+  "actor": "/root",
+  "operations": [
+    "index",
+    "read"
+  ],
+  "consumer": {
+    "id": "S1-04-D12",
+    "mode": "routine"
+  }
+}

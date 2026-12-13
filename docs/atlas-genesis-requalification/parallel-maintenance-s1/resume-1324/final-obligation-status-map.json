@@ -1,7 +1,7 @@
 {
   "schema": "genesis.final-obligation-documentary-status-map/v1",
   "purpose": "Map exactly the 51 native final obligation IDs to already-recorded scoped maintenance, documentary support, original consumers and pending integration. No new criteria or native final verdicts.",
-  "as_of": "Actual paired D10 final PASS and Extensions L1 documentary PASS; native16 preparation authored but not executed at this checkpoint.",
+  "as_of": "Actual paired Extension Contracts L2 R1 documentary PASS and successful CAS-only Native16 preparation. New Native16 binding/admission/consumers remain pending.",
   "native_set": {
     "source": "native-obligations",
     "id": "67a61fcb3816b1d8e75ba5c07def05b4db58ce2d90924ce66ddbb6f9520b0c4c",
@@ -129,23 +129,25 @@
       "s1.subslice05.storage-evidence.l2",
       "s1.runtime.codemode_openapi.l1",
       "s1.runtime.codemode.l1",
-      "s1.runtime.plugin.l1"
+      "s1.runtime.plugin.l1",
+      "s1.subslice05.extension-contracts.l2"
     ],
-    "pending_documentary_bodies": 43,
+    "pending_documentary_bodies": 42,
     "current_upper_CC2": "HOLD for complete cumulative L1-L4 and actual reader/consumer evidence; local documentary support is reusable.",
     "storage_L1": "Actual paired documentary PASS, 126 local cells, 11 holds and 9 gaps retained; native binding/consumption pending.",
     "target_admission_boundary": "The current ten-entry target has native evaluation admission. The original runtime-import-binding and all 50 original normative IDs remain final obligations at their proper scopes; no blanket final release inferred.",
     "storage_L2": "Actual paired documentary PASS for Storage Evidence L2 R1; 21 local criteria, final CC-2 HOLD, 20 holds and 17 gaps preserved; native binding/consumption pending.",
     "next_documentary_selection": {
       "keys": [
-        "s1.subslice05.extension-contracts.l2"
+        "s1.runtime.guides_intent.l1",
+        "s1.runtime.maintenance_intent.l1"
       ],
       "source": "next-documentary-selection",
-      "status": "EXACT_PREDECESSOR_DOCUMENTARY_PASSES_OBTAINED_OWN_RECONCILIATION_AND_REVIEW_PENDING"
+      "status": "INDEPENDENT_PREPARED_BODIES_SELECTED_FOR_FINITE_PUBLIC_REVIEW"
     },
     "extensions_L1": "Actual paired documentary PASS for three exact bodies; 126 local cells, 11 holds and 7 historical gaps preserved. Complete CC-2 remains HOLD; native binding/consumers pending.",
     "next_native_16": {
-      "status": "PUBLIC_INPUTS_AND_CI_EXECUTOR_PREPARED_NOT_EXECUTED",
+      "status": "CI_PREPARATION_SUCCESS_CAS_ONLY_BINDING_PENDING",
       "input_package_sha256": "d0d9ddc7b47857b624d9783dc0ce33145eb277bfa4ea931a96557a41d952f760",
       "entries": 16,
       "old_entries_preserved": 10,
@@ -155,8 +157,19 @@
         "S1-04-D12",
         "S1-04-D13"
       ],
-      "scope": "Two real CAS-only preparations must precede new exact paired binding, admission and consumers. No new native IDs are claimed yet."
-    }
+      "scope": "Two actual prepares completed with exact original ten entries and six approved bodies. New admission/generation/consumer queries have not occurred; exact paired binding still required.",
+      "run_id": 49124961305,
+      "job_id": 151114524548,
+      "control_commit": "0dd01ae25da759e78821c066042197ea3dd8ec1d",
+      "receipt_commit": "9a82e038920c948a331ae62b305e3b4553091511",
+      "qualification_ref": "native16-ci-49124961305/qualification.json",
+      "first_failure_preserved": 49124222793,
+      "v1_candidate": "3fc0dda8a72c47c062437f4d88d19562f40ef8f4d24eabf97d3dfbec9599c031",
+      "v2_candidate": "18ab46b7da9f805ad56bed36996b82e51436e40cb67530318b263034cd78e300",
+      "evaluation_plan": "785faf7c71f6a7e46e5fc270097517cec40c22e73bbf8c1fed8f7ed17ca8335c",
+      "obligation_set": "3ee3cc53a207a6e471179a33b27bd14b154b6090092d717f2a315ae33bc8bc4a"
+    },
+    "extensions_L2": "Actual paired documentary PASS for exact R1 body; 42 local cells, 14 holds and 12 gaps retained; complete CC-2 HOLD. Native binding and consumer qualification pending."
   },
   "workstreams": {
     "maintenance_current_unit": {
@@ -291,7 +304,9 @@
         "original-cases",
         "storage-L1-release",
         "storage-L2-release",
-        "D10-final-release"
+        "D10-final-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -312,7 +327,9 @@
         "original-cases",
         "storage-L1-release",
         "storage-L2-release",
-        "D10-final-release"
+        "D10-final-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -333,7 +350,9 @@
         "original-cases",
         "storage-L1-release",
         "storage-L2-release",
-        "D10-final-release"
+        "D10-final-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -354,7 +373,9 @@
         "baseline-controls",
         "target-qualified",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -376,7 +397,9 @@
         "baseline-controls",
         "target-qualified",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -398,7 +421,9 @@
         "baseline-controls",
         "target-qualified",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -419,7 +444,9 @@
         "baseline-controls",
         "target-qualified",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -440,7 +467,9 @@
         "baseline-controls",
         "target-qualified",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -457,7 +486,9 @@
         "LLM-L1-release",
         "LLM-L2-release",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -529,7 +560,9 @@
         "baseline-controls",
         "target-qualified",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -550,7 +583,9 @@
         "original-cases",
         "storage-L1-release",
         "storage-L2-release",
-        "D10-final-release"
+        "D10-final-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -705,7 +740,9 @@
         "LLM-L1-release",
         "LLM-L2-release",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -726,7 +763,9 @@
         "original-cases",
         "storage-L1-release",
         "storage-L2-release",
-        "D10-final-release"
+        "D10-final-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -747,7 +786,9 @@
         "original-cases",
         "storage-L1-release",
         "storage-L2-release",
-        "D10-final-release"
+        "D10-final-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -807,7 +848,9 @@
         "baseline-controls",
         "target-qualified",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -888,7 +931,9 @@
         "LLM-L1-release",
         "LLM-L2-release",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -909,7 +954,9 @@
         "original-cases",
         "storage-L1-release",
         "storage-L2-release",
-        "D10-final-release"
+        "D10-final-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -926,7 +973,9 @@
         "LLM-L1-release",
         "LLM-L2-release",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -947,7 +996,9 @@
         "baseline-controls",
         "target-qualified",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -972,7 +1023,9 @@
         "original-cases",
         "storage-L1-release",
         "storage-L2-release",
-        "D10-final-release"
+        "D10-final-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -994,7 +1047,9 @@
         "baseline-controls",
         "target-qualified",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "extensions-L1-release",
+        "extensions-L2-release"
       ]
     },
     {
@@ -1234,9 +1289,9 @@
     },
     {
       "id": "remaining-work",
-      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/remaining-work-map.json",
-      "bytes": 15105,
-      "sha256": "81221b5cda23f3efb9a6cc112db5442e6f5d371d029ac27128db514b0339705a",
+      "path": "remaining-work-map.json",
+      "bytes": 19513,
+      "sha256": "1f7cdae23c78b29116c11228a1d27da0b6bc036b163760de0534c42abac6b589",
       "json_pointers": [
         "/current_documentary_pending",
         "/current_binding_pending",
@@ -1332,8 +1387,8 @@
     {
       "id": "next-documentary-selection",
       "path": "next-documentary-selection.json",
-      "bytes": 3708,
-      "sha256": "e528319f7df5cebbf47bac6b469c01018f41b93aba2f1d624d815aa8664f5ebc"
+      "bytes": 6007,
+      "sha256": "ab32be06a8ad248efb61400aa7e6b14ebec2da22592dcbfa451277c01afd1792"
     },
     {
       "id": "integrated-guard",
@@ -1351,6 +1406,24 @@
       "id": "extensions-L1-release",
       "path": "reviews/extensions-l1-release.json",
       "sha256": "31b95baf5b5cf7b0dba99032fab89fd7746c4a7d0d065007079e6c224f0d7b71"
+    },
+    {
+      "id": "extensions-L2-release",
+      "path": "reviews/extensions-l2-r1-release.json",
+      "bytes": 8073,
+      "sha256": "2e6b1599495d389f03a8ffd62c0825ffb2e387a142d3604cb7065045fa5b6ac3"
+    },
+    {
+      "id": "native16-qualification",
+      "path": "native16-ci-49124961305/qualification.json",
+      "bytes": 2874,
+      "sha256": "e2fcf50dee84e3b7640b32c93bf2c7487543426a7f5e1cf9ef565c6b28954473"
+    },
+    {
+      "id": "native16-obligations",
+      "path": "native16-ci-49124961305/public/obligations.json",
+      "bytes": 6078,
+      "sha256": "a0baadf8a0234440caff52a48a4207d9312762f925484615e7f4bfb6727215bf"
     }
   ],
   "reading_boundary": "Initial inventory audit used public metadata only. Subsequent ROOT update adds actual independently received D10 decisions, scoped release metadata and the authorized case-only oracle comparison; no other case expected answer is incorporated.",
@@ -1374,7 +1447,18 @@
     "errors": 0,
     "waivers": [],
     "prior_failure_preserved": 49087082428,
-    "scope": "Guard result only; obligations remain PENDING_FINAL_EVIDENCE and no global or consumer judgment is implied."
+    "scope": "Guard result only; obligations remain PENDING_FINAL_EVIDENCE and no global or consumer judgment is implied.",
+    "current_checkpoint_covered": false,
+    "requires_current_integrated_commit_check": true
   },
-  "initial_auditor_reading_boundary": "Only frozen obligation/normative objects, public candidate metadata, coordinator release metadata and remaining-work inventory. No original current judge opinion, oracle payload or reserved answer was opened for this task."
+  "initial_auditor_reading_boundary": "Only frozen obligation/normative objects, public candidate metadata, coordinator release metadata and remaining-work inventory. No original current judge opinion, oracle payload or reserved answer was opened for this task.",
+  "native16_prepared_obligation_set": {
+    "source": "native16-obligations",
+    "id": "3ee3cc53a207a6e471179a33b27bd14b154b6090092d717f2a315ae33bc8bc4a",
+    "criterion_count": 51,
+    "status": "PENDING_FINAL_EVIDENCE",
+    "original_candidate": "3fc0dda8a72c47c062437f4d88d19562f40ef8f4d24eabf97d3dfbec9599c031",
+    "phase": "CAS_ONLY_NOT_ADMITTED",
+    "prior_criteria_and_oracle_references_preserved": true
+  }
 }

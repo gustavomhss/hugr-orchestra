@@ -1,0 +1,289 @@
+{
+  "schema": "genesis.extensions-l2-documentary-release/v1",
+  "coordinator": "/root",
+  "reviewer_pair": [
+    "/root/resume_j1",
+    "/root/resume_j2"
+  ],
+  "status": "PAIRED_DOCUMENTARY_PASS",
+  "unit": "s1.subslice05.extension-contracts.l2",
+  "body": {
+    "path": "s1-extensions-l2-r1/bodies/extension-contracts.md",
+    "bytes": 11738,
+    "sha256": "ed3bce3b2bbb9240134abea0aa3ce2cc13f2ef70f6e08c0dce0466d1af1b4898"
+  },
+  "freeze_commit": "f3e35502f78575e6747c71ca81bd5492d760feba",
+  "manifest_sha256": "d053f11b49a79f9783e54f710b6d0af20336650be519120e1815490743558c84",
+  "packet_sha256": "965d27943dd162fd1b5f6d66f8ac2e792637420bc8c7bcbb2ef85ab5efed5355",
+  "public_read_authorization_sha256": "3a837a517bc808c3f936e7b4ab6db81e3a43b04b48bdf27bc24d2a3fac3ba6fb",
+  "reviews": [
+    {
+      "reviewer": "/root/resume_j1",
+      "path": "reviews/extensions-l2-r1-j1-original.md",
+      "bytes": 15970,
+      "sha256": "d1cde6c1b78d164154cde91d34dcfce636c133fc00b2e77d679fa97d75ab44aa",
+      "decision": "PASS_DOCUMENTARY",
+      "local_criteria": [
+        {
+          "id": "GO-A1",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-A2",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-A3",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-A4",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-A5",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-A6",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-A7",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "QS-1",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "QS-2",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "QS-3",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "QS-4",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "QS-5",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "QS-6",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "CC-1",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "CC-2",
+          "verdict": "PASS",
+          "complete_scope": "HOLD"
+        },
+        {
+          "id": "CC-3",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "CC-7",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-I1",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-I2",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-I7",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-I8",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        }
+      ],
+      "mandatory_findings": [],
+      "request_evidence": [],
+      "reported_allowlisted_file_hashes_verified": 51,
+      "reported_hash_mismatches": 0,
+      "reported_full_packet_read": true,
+      "reported_truncation": false,
+      "read_mode": "Authorized manifest public reads, hashes and data comparisons only"
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "path": "reviews/extensions-l2-r1-j2-original.md",
+      "bytes": 15189,
+      "sha256": "101b8048415f846a0e877085bd31cacbc488846af4e7b8196be54b7e3f5f2ee4",
+      "decision": "PASS_DOCUMENTARY",
+      "local_criteria": [
+        {
+          "id": "GO-A1",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-A2",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-A3",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-A4",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-A5",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-A6",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-A7",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "QS-1",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "QS-2",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "QS-3",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "QS-4",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "QS-5",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "QS-6",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "CC-1",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "CC-2",
+          "verdict": "PASS",
+          "complete_scope": "HOLD"
+        },
+        {
+          "id": "CC-3",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "CC-7",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-I1",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-I2",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-I7",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        },
+        {
+          "id": "GO-I8",
+          "verdict": "PASS",
+          "complete_scope": "NOT_EXPANDED"
+        }
+      ],
+      "mandatory_findings": [],
+      "request_evidence": [],
+      "reported_allowlisted_file_hashes_verified": 51,
+      "reported_hash_mismatches": 0,
+      "reported_full_packet_read": true,
+      "reported_truncation": false,
+      "read_mode": "Authorized manifest public reads, hashes and data comparisons only"
+    }
+  ],
+  "local_cells_per_judge": 21,
+  "paired_local_cells": 42,
+  "complete_CC2": "HOLD",
+  "preserved_holds": 14,
+  "preserved_historical_gaps": 12,
+  "historical_coverage": {
+    "paths": 323,
+    "metadata_only": 39,
+    "scope": "Historical list preserved, not current runtime observation"
+  },
+  "new_patch_count": 1,
+  "historical_patch_count": 4,
+  "patch_scope": "One documentary precedence clause, all other prepared bytes unchanged",
+  "optional_suggestions": {
+    "J1": [],
+    "J2": [
+      "Clarify NativeRegex surface versus the new driver subpath; optional navigation precision, no candidate change requested or required."
+    ]
+  },
+  "mandatory_findings_open": [],
+  "request_evidence_open": [],
+  "native_admission": false,
+  "consumer_qualification": "NOT_RUN_BY_THIS_REVIEW",
+  "global_acceptance": false,
+  "response_preservation": "Actual final collaboration messages transcribed by ROOT as UTF-8 with terminal LF. Hashes identify preserved text, not provider byte attestation.",
+  "next_scope": "Exact documentary body may serve as a declared predecessor for its own dependents; no automatic higher-layer or runtime acceptance."
+}

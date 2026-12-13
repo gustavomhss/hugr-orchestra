@@ -1,0 +1,44 @@
+{
+  "schema": "genesis.native16-consumer-coordinator-static-review/v1",
+  "coordinator": "/root",
+  "state": "STATIC_REVIEW_COMPLETE_NOT_EXECUTED",
+  "executor": {
+    "bytes": 75003,
+    "sha256": "d530e5a0951ecd54deaa938d5797582b4253b5dc3187b8db0c0e13773bd513a1"
+  },
+  "delivery_manifest_sha256": "fa80e956b10fda293c59268548ece040aa2054709e7342b52d055681f9a49742",
+  "read_scope": [
+    "All 1031 executor lines",
+    "Complete config and protocol",
+    "Workflow pins/permissions/slots/preservation",
+    "Generic helper inventory/archive/path/unresolved functions",
+    "R2 policy stable-within-process and distinct consumer ledger semantics"
+  ],
+  "required_findings": [],
+  "confirmed_design": [
+    "CAS-only exact baseline restoration",
+    "No old ten-entry binding validator called",
+    "128 actual exact decisions required",
+    "Null template refuses before subprocess",
+    "One native init and admission",
+    "Three fixed policy documents selected only between finished native process groups",
+    "Distinct bounded case ledgers preserved without reset",
+    "Original stdout plus receipt transport",
+    "Failure/uncertainty stops and preserves state",
+    "All18 slots retain published outputs and explicit finish before next case"
+  ],
+  "not_executed": [
+    "product",
+    "tests",
+    "native admission",
+    "consumer queries"
+  ],
+  "remaining_gates": [
+    "Actual paired Native16 binding",
+    "Independent generation allocation and three fresh consumer handles",
+    "Exact policies and ratification",
+    "Integrated CI guards",
+    "Actual governed admission and bounded consumer execution"
+  ],
+  "full_runtime_or_OS_isolation_claim": false
+}

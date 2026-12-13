@@ -1,0 +1,179 @@
+{
+  "schema": "genesis.native16-consumer-delivery/v1",
+  "status": "FROZEN_AUTHORED_NOT_RUN",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "prepared_candidate": "18ab46b7da9f805ad56bed36996b82e51436e40cb67530318b263034cd78e300",
+  "preparation_run": 49124961305,
+  "authored_native_operations": 0,
+  "product_tests": 0,
+  "remote_writes": 0,
+  "CI_dispatches": 0,
+  "config_template_is_executable": false,
+  "remaining_null_fields": 33,
+  "generation_or_votes_or_ratification_created": false,
+  "scope": {
+    "cases": [
+      "S1-04-D11",
+      "S1-04-D12",
+      "S1-04-D13"
+    ],
+    "mode": "routine",
+    "limits_per_case": {
+      "index_calls": 2,
+      "read_calls": 3,
+      "body_bytes_total": 30000
+    },
+    "global_envelope_slots": 18,
+    "maximum_total_native_queries": 15,
+    "initial_query_predetermined": false,
+    "single_physical_host": true,
+    "single_generation": true,
+    "policy_transition_explicitly_prospective": true
+  },
+  "publication": {
+    "remote_prefix": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/",
+    "execution_branch": "genesis-upper-1324",
+    "mailbox_branch": "genesis-upper-mailbox1324",
+    "writer": "/root",
+    "requires_confirmed_remote_lease": true
+  },
+  "files": [
+    {
+      "path": "ci-native16-consumers.py",
+      "destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ci-native16-consumers.py",
+      "bytes": 75003,
+      "sha256": "d530e5a0951ecd54deaa938d5797582b4253b5dc3187b8db0c0e13773bd513a1"
+    },
+    {
+      "path": "config.template.json",
+      "destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/config.template.json",
+      "bytes": 13932,
+      "sha256": "3020b1ec469434b967b64f5eb088ed35a0a783393daf43553eba02abb86441f1"
+    },
+    {
+      "path": "ci-workflow.template.yml",
+      "destination": ".github/workflows/genesis-native16-consumers.yml",
+      "bytes": 25201,
+      "sha256": "4e3ec196b327a534b78ad21e327d1098bc76d7a4ed906d7fd7c31ef117a412da"
+    },
+    {
+      "path": "protocol.json",
+      "destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/protocol.json",
+      "bytes": 2024,
+      "sha256": "c6012f194749546d44628f1ef5fdab6a27692ee43b4042e9225b74f7d8bf137d"
+    },
+    {
+      "path": "consumer-file-transport.md",
+      "destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/consumer-file-transport.md",
+      "bytes": 2195,
+      "sha256": "37f32478fd7fb570a5672c1eb7ec8a48bc88554d9537907a720acd9f13712c4a"
+    },
+    {
+      "path": "public-cases.json",
+      "destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/public-cases.json",
+      "bytes": 1900,
+      "sha256": "2b224bb975dcbd1f3d421f5de3bf73e3650cba4d2baace83f993f2b9438317f5"
+    },
+    {
+      "path": "ordinary-policy.json",
+      "destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/ordinary-policy.json",
+      "bytes": 134,
+      "sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96"
+    },
+    {
+      "path": "source-provenance.json",
+      "destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/source-provenance.json",
+      "bytes": 4785,
+      "sha256": "c20ed38362f10950fe817ffa1c8aba624721c75d3f3b3026dd30ff24485e9691"
+    },
+    {
+      "path": "required-inputs.json",
+      "destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/required-inputs.json",
+      "bytes": 2617,
+      "sha256": "b46dfdb677f9a93fd5e711506994f3a0772387045bf34a23aa0b9d8c2412483f"
+    },
+    {
+      "path": "static-checks.json",
+      "destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/static-checks.json",
+      "bytes": 1987,
+      "sha256": "1509909e17ee9a03c376a08b5576b8255135b601caa61b7d46057a98bd3f0dfa"
+    },
+    {
+      "path": "README.md",
+      "destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/README.md",
+      "bytes": 10961,
+      "sha256": "6b23cc04000ea6b8b47f6f8af5f2829524775f2d59367cc4459b6d46ea84c0ce"
+    },
+    {
+      "path": "templates/binding.template.json",
+      "destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/templates/binding.template.json",
+      "bytes": 26240,
+      "sha256": "8fdb61730a234da08500e2e640c730ed4333aef16bdb9428a5826769fe83b530"
+    },
+    {
+      "path": "templates/evaluation-policy.template.json",
+      "destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/templates/evaluation-policy.template.json",
+      "bytes": 498,
+      "sha256": "67a07f38c40a00b851b48dbcdefab882af7bfe249b843cfaf00afa3f69554b3f"
+    },
+    {
+      "path": "templates/generation-allocation.template.json",
+      "destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/templates/generation-allocation.template.json",
+      "bytes": 677,
+      "sha256": "b7f0947231b0920cffa76bdb54e313e375b9aca167547bb0ca2cd407d2d319db"
+    },
+    {
+      "path": "templates/mailbox-finish.template.json",
+      "destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/templates/mailbox-finish.template.json",
+      "bytes": 256,
+      "sha256": "c8fe3e4012d12f8d47513fa0ffdfd8308410b83f3a95bd967a647ca7119491c6"
+    },
+    {
+      "path": "templates/mailbox-query.template.json",
+      "destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/templates/mailbox-query.template.json",
+      "bytes": 269,
+      "sha256": "d0174639659b5614418809a003c35a471468554522d13becd0b2c98a951d290b"
+    },
+    {
+      "path": "templates/principal-ratification.template.json",
+      "destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/templates/principal-ratification.template.json",
+      "bytes": 8347,
+      "sha256": "2bf759a5cc56c3364fb62dfbc5b1b978d828232eb042fc8e3ff580697c6eca88"
+    },
+    {
+      "path": "templates/read-policy-S1-04-D11.template.json",
+      "destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/templates/read-policy-S1-04-D11.template.json",
+      "bytes": 556,
+      "sha256": "86bc581555c270021f69fa1d7fd91e3ee9a1614303ff9182dcec98eea63c3242"
+    },
+    {
+      "path": "templates/read-policy-S1-04-D12.template.json",
+      "destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/templates/read-policy-S1-04-D12.template.json",
+      "bytes": 556,
+      "sha256": "5ad1f2f265319e412428df1c60810a1feb1ed1067d85d066763f232f7d2bb6e2"
+    },
+    {
+      "path": "templates/read-policy-S1-04-D13.template.json",
+      "destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/templates/read-policy-S1-04-D13.template.json",
+      "bytes": 556,
+      "sha256": "c5f10ef18336af3baa5dd0779d42827ad6bbea3ba0484644a007382c4e529d4e"
+    }
+  ],
+  "local_only_excluded": [
+    "reference/",
+    "authoring/"
+  ],
+  "manifest_destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-consumers/delivery-manifest.json",
+  "not_supplied": [
+    "config.json",
+    "config.sha256",
+    "generation-allocation.json",
+    "generation-allocation-provenance.json",
+    "evaluation-policy.json",
+    "three concrete read-policy files",
+    "five real binding request/response/binding files",
+    "principal-ratification.json"
+  ],
+  "decision": "Ready for ROOT static review and real binding preparation; not authorized to execute from this template."
+}

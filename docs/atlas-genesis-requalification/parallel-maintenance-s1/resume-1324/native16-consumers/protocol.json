@@ -1,0 +1,59 @@
+{
+  "schema": "genesis.native16-consumer-protocol/v1",
+  "status": "PROSPECTIVE_PENDING_NATIVE_BINDING_AND_RATIFICATION",
+  "case_order": [
+    "S1-04-D11",
+    "S1-04-D12",
+    "S1-04-D13"
+  ],
+  "mode": "routine",
+  "limits_per_case": {
+    "index_calls": 2,
+    "read_calls": 3,
+    "body_bytes_total": 30000
+  },
+  "mailbox": {
+    "branch": "genesis-upper-mailbox1324",
+    "path_pattern": "requests/{run}/{case}/{seq:04d}.json",
+    "poll_seconds": 10,
+    "deadline_seconds": 3300,
+    "maximum_queries_per_case": 5,
+    "maximum_envelopes_per_case": 6,
+    "maximum_total_native_queries": 15,
+    "maximum_total_envelopes": 18,
+    "maximum_request_bytes": 16384
+  },
+  "policy_transition": {
+    "mechanism": "atomic-replacement-of-fixed-native-policy-slot",
+    "native_path": ".atlas/evaluation-policy.json",
+    "immutable_source_files": true,
+    "order": [
+      "S1-04-D11",
+      "S1-04-D12",
+      "S1-04-D13"
+    ],
+    "prior_case_finish_required": true,
+    "native_process_groups_absent_required": true,
+    "descriptor_ordinary_manifest_generation_unchanged": true,
+    "all_prior_ledgers_unchanged": true,
+    "new_generation_between_cases": false,
+    "budget_reset": false,
+    "runtime_patch": false
+  },
+  "initial_query_predetermined": false,
+  "case_opens_after_previous_finish": true,
+  "finish_is_native_query": false,
+  "finish_debit": 0,
+  "consumer_delivery": [
+    "original-native-stdout",
+    "original-operation-receipt"
+  ],
+  "consumer_file_access": "Only the two exact paths ROOT explicitly delivers for the current query; sequential complete reads are transport only.",
+  "semantic_answer_transport": "Consumer sends its final answer to ROOT outside this mailbox. ROOT preserves the original and then publishes the explicit finish envelope.",
+  "fresh_contexts_required": true,
+  "provider_or_operating_system_sandbox_claimed": false,
+  "case_acceptance": "NOT_CLAIMED",
+  "D10_replay_authorized": false,
+  "maintenance_replay_authorized": false,
+  "production_activation": false
+}
