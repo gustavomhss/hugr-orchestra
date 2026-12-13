@@ -25,7 +25,7 @@ export function withSession<A, E, R>(
     executable: options.executable, args: options.args, cwd: options.cwd, env: options.env, diagnosticName: label,
   }, (transport) => Effect.gen(function* () {
     const session = yield* Effect.tryPromise({
-      try: () => AcpSession.open({
+      try: (signal) => AcpSession.open({
         cwd: options.cwd,
         diagnosticName: options.diagnosticName,
         resumeID: options.resumeID,
@@ -37,7 +37,7 @@ export function withSession<A, E, R>(
         onUpdate: options.onUpdate,
         input: transport.input,
         output: transport.output,
-      }),
+      }, signal),
       catch: (cause) => new Error(`${label} setup failed`, { cause }),
     }).pipe(Effect.timeout("15 seconds"))
     return yield* use({ ...session, pid: transport.pid })

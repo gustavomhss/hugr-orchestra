@@ -2,7 +2,6 @@ export * as GeminiAccount from "./account"
 
 import path from "node:path"
 import fs from "node:fs/promises"
-import { RequestError } from "@agentclientprotocol/sdk"
 import { AppProcess } from "@orchestra/core/process"
 import { CliObservation } from "@orchestra/engine-common/cli-observation"
 import { InstalledRuntime } from "@orchestra/engine-common/installed-runtime"
@@ -62,6 +61,11 @@ export function make(options: Options) {
     const observerFor = (owned: typeof invocation, coreSessionID?: string): SessionObserver => ({
       begin: (binding) => Effect.gen(function* () {
         if (closed || !owned) return yield* Effect.fail(new Error("Gemini native installation is unavailable"))
+        // Keep SDK initialization out of account polls and before the final executable identity check.
+        const { RequestError } = yield* Effect.tryPromise({
+          try: () => import("@agentclientprotocol/sdk"),
+          catch: (cause) => new Error("Gemini ACP SDK unavailable", { cause }),
+        })
         if ((yield* executableIdentity(owned.executable)) !== initial.fileIdentity)
           return yield* Effect.fail(new Error("Gemini executable changed after version observation; restart Orchestra to verify the installed CLI"))
         return yield* Effect.sync(() => {

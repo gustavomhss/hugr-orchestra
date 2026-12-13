@@ -8,6 +8,7 @@ import { AppProcess } from "@orchestra/core/process"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
 import { Cause, Effect, Exit, Fiber } from "effect"
 import { AcpProcess } from "../src/acp-process"
+import { AcpSession } from "../src/acp-session"
 import { CliObservation } from "../src/cli-observation"
 import { NdjsonProcess } from "../src/ndjson-process"
 
@@ -46,6 +47,18 @@ function gone(pid: number) {
 const run = <A, E>(effect: Effect.Effect<A, E, AppProcess.Service>) =>
   Effect.runPromise(effect.pipe(Effect.provide(processes)))
 const attempt = <A>(use: () => Promise<A>) => Effect.tryPromise({ try: use, catch: (error) => error })
+
+test("cancellation during ACP loading leaves both caller-owned streams untouched", async () => {
+  const controller = new AbortController()
+  const input = new ReadableStream<Uint8Array>()
+  const output = new WritableStream<Uint8Array>()
+  const opening = AcpSession.open({ input, output, cwd: import.meta.dir, onUpdate: () => {} }, controller.signal)
+  const reason = new Error("ACP scope closed")
+  controller.abort(reason)
+  await expect(opening).rejects.toBe(reason)
+  expect(input.locked).toBe(false)
+  expect(output.locked).toBe(false)
+})
 
 test("native CLI observations require successful, bounded output", async () => {
   expectSpawn(import.meta.path)
