@@ -1,0 +1,28 @@
+{
+  "schema": "genesis.actual-target-paired-review-receipt/v1",
+  "coordinator": "/root",
+  "recorded_utc": "2026-12-13T06:15:17.016648+00:00",
+  "candidate_id": "e840992d0f6262721a20c49c26fed91414670422feb9c292f019fd837ea92912",
+  "public_manifest_sha256": "46804c5a67e19535b0c6e71c1a90fccdd9ebfb102b5067789fab8f8fc2a5827f",
+  "status": "PAIRED_TARGET_ADMISSION_PASS",
+  "reviews": [
+    {
+      "reviewer": "/root/resume_j1",
+      "path": "target-admission/evaluation-admission-target-01/J1-response.md",
+      "bytes": 17201,
+      "sha256": "93455fdc2e6bb08473a8b3904f5b73f82c2cbf8cc293ee57b7397c7ce7047680",
+      "actual_cells": 40,
+      "findings": []
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "path": "target-admission/evaluation-admission-target-01/J2-response.md",
+      "bytes": 18657,
+      "sha256": "a00ef9717d98fa0a68a213d2cd7494a44629e8f2a38609d4da37d5e3eb3d303a",
+      "actual_cells": 40,
+      "findings": []
+    }
+  ],
+  "response_preservation": "Original agent final messages transcribed literally by ROOT with final LF; not provider byte attestation",
+  "native_admission": "NOT_RUN"
+}

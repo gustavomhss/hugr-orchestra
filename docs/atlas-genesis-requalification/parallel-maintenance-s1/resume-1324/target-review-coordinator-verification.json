@@ -1,0 +1,17 @@
+{
+  "schema": "genesis.coordinator-target-review-packet-check/v1",
+  "verified_at_utc": "2026-12-13T06:04:21.594331+00:00",
+  "manifest_sha256": "46804c5a67e19535b0c6e71c1a90fccdd9ebfb102b5067789fab8f8fc2a5827f",
+  "local_hashes_verified": 20,
+  "external_public_manifest_files_verified": 947,
+  "direct_catalog_sources_verified": 84,
+  "additional_exact_sources_verified": 10,
+  "target_delta_operations": 20,
+  "full_target_reconstructed": true,
+  "control_records_reconstructed": 20,
+  "target_update_reconstructed": true,
+  "plan_reconstructed": true,
+  "public_strings_reconstructed": 25,
+  "kind": "METADATA_INTEGRITY_ONLY_NO_SEMANTIC_JUDGMENT",
+  "prospective_read_results": null
+}

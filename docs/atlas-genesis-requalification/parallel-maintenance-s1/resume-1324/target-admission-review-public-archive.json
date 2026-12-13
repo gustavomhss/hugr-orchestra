@@ -1,0 +1,9 @@
+{
+  "file": "target-admission-review-public.zip",
+  "bytes": 51304,
+  "sha256": "2d112958d6f1e18840ec23c486fd232a3671bf064996012b151e23e361f4df3b",
+  "git_blob": "ead6c4739421edd14ad20b2c09c7d852fe0eaa8f",
+  "members": 21,
+  "source_manifest_sha256": "46804c5a67e19535b0c6e71c1a90fccdd9ebfb102b5067789fab8f8fc2a5827f",
+  "contains": "Only frozen public allowlisted files; no current judgments or private state"
+}

@@ -2,9 +2,17 @@
 
 ## Retomada de g1 — 13 de dezembro de 2026
 
-**Core, LocalContracts, IntegratedImpact (L3), Maintenance (L4), LLM Turns e LLM Providers receberam as duas aprovações documentais desta retomada. O novo candidato com cobertura completa dos inputs foi admitido nativamente no runtime qualificado R2: o CI 49072942680 terminou com sucesso e as 20 observações dos controles prospectivos atenderam às expectativas. O target de manutenção foi preparado e preservado, mas sua revisão, admissão e reabertura ainda estão pendentes. A admissão e as falhas do candidato anterior continuam preservadas.**
+**Core, LocalContracts, IntegratedImpact (L3), Maintenance (L4), LLM Turns e LLM Providers receberam as duas aprovações documentais desta retomada. O novo candidato com cobertura completa dos inputs foi admitido nativamente no runtime qualificado R2: o CI 49072942680 terminou com sucesso e as 20 observações dos controles prospectivos atenderam às expectativas. O target de manutenção foi preparado e preservado e recebeu duas novas decisões independentes de admissão (80 células PASS). Binding e ratificação exatos estão prontos; admissão e duas leituras em processos separados aguardam a execução única em CI. A admissão e as falhas do candidato anterior continuam preservadas.**
 
 O candidato da execução anterior é `34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1`, generation `8dfb79557367ed1483742c1978156b989e8f463bf79f550212ef195173a885a5`, manifest `57417a6e2365cad187659c5eb5bb3611288db871d832b7a2db771ae7fe0ca4a0`. Fonte C `96f273df8a5896e6aef0343b60d5a424ba5e2f66` e runtime R `34da8aa2aa2685324894aa3f8c52cfcf6d525b12` continuam identificados separadamente do commit do transporte e dos controles.
+
+### Target real: gate de admissão concluído, execução pendente
+
+A mesma dupla avaliou o target `e840992d0f6262721a20c49c26fed91414670422feb9c292f019fd837ea92912`, plano `ec3b9ed6c2452f653a5fed37ab028d8745ff4360645eab1e9e7a52bd31cfbe68`, geração `0e26bac9173d59ae55c4ff7a1ad922bffe1ba91640853210f7f514e0d0783427`: 40 células por juiz, sem achados obrigatórios. [Respostas e binding exatos](parallel-maintenance-s1/target-admission/evaluation-admission-target-01/); [recibo da dupla](parallel-maintenance-s1/target-admission/actual-paired-review-receipt.json).
+
+O executor conferido restaura somente o target CAS-only do artifact real, inicializa e admite uma vez, depois faz duas leituras Domains por `MAINT-TARGET/deep` em processos distintos. Não restaura baseline/source operacionais, não repete os 61 acessos fechados e não reseta orçamento. Os resultados esperados de 43.669 e 87.338 bytes cumulativos ainda são condicionais. [Inputs finais e limites](parallel-maintenance-s1/target-admission/final-input-verification.json); [executor](parallel-maintenance-s1/target-admission/README.md).
+
+O pacote LLM Contracts L2 R1 está conferido e pronto para a mesma dupla, por mensagens. Um único patch atualiza a autoridade documental dos três predecessores já liberados; os 16 holds, 12 gaps e limites targeted permanecem. Não há aceite do L2 neste checkpoint. [Pacote público congelado](parallel-maintenance-s1/resume-1324/s1-llm-l2-r1-public.zip).
 
 ### O que foi concluído nesta retomada
 

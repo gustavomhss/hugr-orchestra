@@ -1,0 +1,81 @@
+{
+  "schema": "genesis.target-admission-authored-files/v1",
+  "status": "FROZEN_FOR_ROOT_STATIC_REVIEW_NOT_EXECUTED",
+  "required_unchanged_remote_dependency": {
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/ci-admit-controls.py",
+    "bytes": 48217,
+    "sha256": "34ac19c0dc4afdfca03d8610ff9304f55fe9096b7522ac962a55491bcbd37681"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 8530,
+      "sha256": "ed60fd8f6d72f9da121bbce0cc496956bcd89b16f1e9bd21f67b70c92faed0e0"
+    },
+    {
+      "path": "ci-admit-target.py",
+      "bytes": 43788,
+      "sha256": "a9ade273eb7cf1c869cc5f2281f65ae67e214b00ac527c7280530331586a7e8a"
+    },
+    {
+      "path": "ci-workflow.template.yml",
+      "bytes": 2609,
+      "sha256": "aa6541621908974e7d47226578c25c5d927959cbd1799773f3bda2dbfdec654a"
+    },
+    {
+      "path": "config.template.json",
+      "bytes": 10185,
+      "sha256": "add6e8d4e021dbb2063bfd006d0cff94cda16cd2a4eb42295a6beeb2358d984d"
+    },
+    {
+      "path": "config.template.sha256",
+      "bytes": 65,
+      "sha256": "1c6b6f1874f652a28ee935dc55866eeaac45eb44dcc8760db201c631fd739635"
+    },
+    {
+      "path": "domains-query.json",
+      "bytes": 86,
+      "sha256": "1dcb712209c420a27245055581c353e4a9c1ce673048db5c1a01468f4dea45e3"
+    },
+    {
+      "path": "evaluation-admission-target-01/J1-request.md",
+      "bytes": 4272,
+      "sha256": "fc80db80d2c12f1569c8a2ef95f4e68a84653c261fd60a80573d926603525d12"
+    },
+    {
+      "path": "evaluation-admission-target-01/J2-request.md",
+      "bytes": 4272,
+      "sha256": "4ccaddaae3b2e5907fbfcd655f6c13f7bfc3319229b829399cb02eefbb624c21"
+    },
+    {
+      "path": "evaluation-policy.json",
+      "bytes": 563,
+      "sha256": "8648ba5b32bc1953be891a25fff6a1392255ea40bc2a088bcb7ee8d301358672"
+    },
+    {
+      "path": "ordinary-policy.json",
+      "bytes": 134,
+      "sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96"
+    },
+    {
+      "path": "policy-query-provenance.json",
+      "bytes": 1975,
+      "sha256": "f7e52a5bdececdb8a72ab62bfd1c729e6be70a63e71bf6bf68ce5298bda94c41"
+    },
+    {
+      "path": "principal-ratification.template.json",
+      "bytes": 6349,
+      "sha256": "f757a564135bfd2586a1145adf97c60f9311cfe28dd256014d7140ecd61bcb19"
+    },
+    {
+      "path": "read-policy.json",
+      "bytes": 608,
+      "sha256": "60404f11fc843bfea5f23392994298bee5691401bce5e776731167d382d2cd83"
+    },
+    {
+      "path": "static-verification.json",
+      "bytes": 1933,
+      "sha256": "5e673680b4b593d492e1bffde010933cacd6a2b767730ca8f3ee7dee72ea9c8b"
+    }
+  ]
+}

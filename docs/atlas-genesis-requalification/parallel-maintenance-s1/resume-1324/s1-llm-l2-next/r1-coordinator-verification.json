@@ -1,0 +1,14 @@
+{
+  "schema": "genesis.coordinator-llm-l2-packet-check/v1",
+  "manifest_sha256": "7ab4b4fbf3d20642133a77c8a7ddea2e01c99f01cf5924e2bb160bb59a744d5c",
+  "packet_sha256": "754df79b2e2396461a0d8e4b987278a723fc386a06b12f99c3e989041b1f2778",
+  "file_hashes_verified": 34,
+  "one_patch_only": true,
+  "reverse_patch_exact": true,
+  "literal_sections_verified": 9,
+  "message_parts": 4,
+  "parts_reassemble_exact_packet": true,
+  "independent_verdict": null,
+  "message_only_review": true,
+  "verified_at_utc": "2026-12-13T06:05:41.688424+00:00"
+}

@@ -1,0 +1,163 @@
+{
+  "schema": "genesis.target-admission-principal-ratification/v1",
+  "decision": null,
+  "ratifier": null,
+  "operation": "admit-target",
+  "execution_id": "genesis-target-1324cbe454b9-admission-01",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "candidate_id": "e840992d0f6262721a20c49c26fed91414670422feb9c292f019fd837ea92912",
+  "generation": "0e26bac9173d59ae55c4ff7a1ad922bffe1ba91640853210f7f514e0d0783427",
+  "evaluation_plan": "ec3b9ed6c2452f653a5fed37ab028d8745ff4360645eab1e9e7a52bd31cfbe68",
+  "obligation_set": "67a61fcb3816b1d8e75ba5c07def05b4db58ce2d90924ce66ddbb6f9520b0c4c",
+  "scope": "orchestra.s1",
+  "baseline_candidate": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "baseline_manifest": "fb5005f36f9bebb99d033a2d2a42260ae999e963cc03ee3d8c6cdec0e312542e",
+  "governance_class": {
+    "kind": "advisory",
+    "tier": "T2",
+    "origin": "composed",
+    "predicate": false,
+    "contested": false,
+    "full_ratification_required": true,
+    "fast_path_requested": false
+  },
+  "exact_files": {
+    "prepared": {
+      "artifact_id": 16658728150,
+      "path": "control-results/target-prepared.json",
+      "bytes": 1068570,
+      "sha256": "e5bbaf04104302bd5b759660465e2525585e1ef12c7dd67748b0cd61dc09cff8"
+    },
+    "update": {
+      "artifact_id": 16658728150,
+      "path": "control-results/target-update.json",
+      "bytes": 1108576,
+      "sha256": "e1dcc5727b3f38c6274b153b9be1d289b319f0e3ee2f153b0a746cb7279e620f"
+    },
+    "binding": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/target-admission/evaluation-admission-target-01/binding.json",
+      "bytes": null,
+      "sha256": null
+    },
+    "ordinary_policy": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/target-admission/ordinary-policy.json",
+      "bytes": 134,
+      "sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96"
+    },
+    "evaluation_policy": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/target-admission/evaluation-policy.json",
+      "bytes": 563,
+      "sha256": "8648ba5b32bc1953be891a25fff6a1392255ea40bc2a088bcb7ee8d301358672"
+    },
+    "read_policy": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/target-admission/read-policy.json",
+      "bytes": 608,
+      "sha256": "60404f11fc843bfea5f23392994298bee5691401bce5e776731167d382d2cd83"
+    },
+    "query": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/target-admission/domains-query.json",
+      "bytes": 86,
+      "sha256": "1dcb712209c420a27245055581c353e4a9c1ce673048db5c1a01468f4dea45e3"
+    },
+    "generation_allocation": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/generation-allocation.json",
+      "bytes": 447,
+      "sha256": "6cd7179de755aa143d64b6373b6868f16241e96ce0dc0d7841224858785557f6"
+    },
+    "helper": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/ci-admit-controls.py",
+      "bytes": 48217,
+      "sha256": "34ac19c0dc4afdfca03d8610ff9304f55fe9096b7522ac962a55491bcbd37681"
+    },
+    "executor": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/target-admission/ci-admit-target.py",
+      "sha256": "a9ade273eb7cf1c869cc5f2281f65ae67e214b00ac527c7280530331586a7e8a"
+    }
+  },
+  "restore": {
+    "private_artifact": {
+      "artifact_id": 16658728150,
+      "run_id": 49072942680,
+      "bytes": 28850562,
+      "sha256": "b2d0339a131bcec433a33c362c9b59e5b1460dae6479af3a75ed3c1eaa346fe2"
+    },
+    "state_member": {
+      "path": "membership-unit-state.tar.gz",
+      "bytes": 26889228,
+      "sha256": "c77d29aaec91f61f4f6720a8e2c31d7f1ea0213048e9cf794954c378ad3e1ca0"
+    },
+    "inventory_member": {
+      "path": "unit-state-inventory.json",
+      "bytes": 1389576,
+      "sha256": "3e0cd9f71517b0635d66d164d026e60535d40668c9e17b93b7166222ec163f8f"
+    },
+    "target_prefix": "target"
+  },
+  "read_plan": {
+    "consumer": {
+      "id": "MAINT-TARGET",
+      "mode": "deep"
+    },
+    "limits": {
+      "index_calls": 2,
+      "read_calls": 3,
+      "body_bytes_total": 100000
+    },
+    "query": {
+      "scope": "orchestra.s1",
+      "key": "s1.subslice04.domains",
+      "maxBytes": 100000
+    },
+    "process_count": 2,
+    "expected_body_bytes": 43669,
+    "expected_body_sha256": "a44e914acf45e985405a8dbde74eddc62b39cd7f123d5445a4e3ff679fea10f4",
+    "expected_result_id": "3075381ee49660f8d306aed3f651aac1df5220d7f172103ca2301ab4f6a487b9",
+    "historical": false,
+    "automatic_retry": false,
+    "budget_reset": false
+  },
+  "generation_allocation": {
+    "schema": "genesis.membership-generation-allocation/v1",
+    "allocated_by": "/root",
+    "baseline_generation": "2549b45313c89cb916a7dd64eb4888fe040e58ede4de877f6741ae253b529f3b",
+    "target_generation": "0e26bac9173d59ae55c4ff7a1ad922bffe1ba91640853210f7f514e0d0783427",
+    "first_admission_of_this_candidate_generation": true,
+    "reuse_prior_native_state": false,
+    "read_budget_reset_authorized": false,
+    "target_admission_authorized": false
+  },
+  "binding_destination_path": "evaluation-admission-target-01/binding.json",
+  "review_evidence": [
+    {
+      "reviewer": "/root/resume_j1",
+      "decision_id": null,
+      "request_ref": {
+        "payload_path": "evaluation-admission-target-01/J1-request.md",
+        "sha256": "fc80db80d2c12f1569c8a2ef95f4e68a84653c261fd60a80573d926603525d12"
+      },
+      "response_ref": {
+        "payload_path": "evaluation-admission-target-01/J1-response.md",
+        "sha256": null
+      }
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "decision_id": null,
+      "request_ref": {
+        "payload_path": "evaluation-admission-target-01/J2-request.md",
+        "sha256": "4ccaddaae3b2e5907fbfcd655f6c13f7bfc3319229b829399cb02eefbb624c21"
+      },
+      "response_ref": {
+        "payload_path": "evaluation-admission-target-01/J2-response.md",
+        "sha256": null
+      }
+    }
+  ],
+  "selected_review_cell_count": 80,
+  "target_admission_authorized": null,
+  "bounded_read_processes_authorized": null,
+  "read_budget_reset_authorized": false,
+  "automatic_retry_authorized": false,
+  "production_activation": false
+}

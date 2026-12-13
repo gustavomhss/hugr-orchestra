@@ -284,5 +284,15 @@
     "s1.subslice04.maintenance",
     "s1.runtime.llm_turns.l1",
     "s1.runtime.llm_providers.l1"
-  ]
+  ],
+  "target_stage": {
+    "candidate": "e840992d0f6262721a20c49c26fed91414670422feb9c292f019fd837ea92912",
+    "review": "PAIRED_TARGET_ADMISSION_PASS",
+    "actual_review_cells": 80,
+    "native_admission": "NOT_RUN",
+    "separate_process_reads": "NOT_RUN",
+    "planned_reads": 2,
+    "budget_reset": false,
+    "scope": "Target first admission and same-host process reopen only; maintenance applicability and original consumer cases remain separate"
+  }
 }

@@ -1,0 +1,65 @@
+name: Genesis target admission and two durable reads
+
+on:
+  push:
+    branches: [genesis-target-1324]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: genesis-target-admission-1324cbe454b9
+  cancel-in-progress: false
+
+jobs:
+  target-admission-and-reads:
+    name: Admit exact target and reopen twice on one host
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Checkout frozen control inputs
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Setup qualified Node version
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.22.3
+      - name: Restore only target, admit once and read in two processes
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-target-admission-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/target-admission/ci-admit-target.py run \
+            --config docs/atlas-genesis-requalification/parallel-maintenance-s1/target-admission/config.json \
+            --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/target-admission/config.sha256
+      - name: Preserve owned target after any result
+        if: always()
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-target-admission-1324
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/target-admission/ci-admit-target.py export
+      - name: Preserve public metadata and delimited receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-target-admission-public-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/genesis-target-admission-1324/results/public
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Preserve private target state and native outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-target-admission-private-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/genesis-target-admission-1324/results/private
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,9 @@
+{
+  "file": "s1-llm-l2-r1-public.zip",
+  "bytes": 104192,
+  "sha256": "896fa6dbaceb50059018056bbdfdfbd5a306b8354f9fbe6ac11d7211aaf01d30",
+  "git_blob": "808c07d2039beda31ccb509f1419fce45681aebc",
+  "members": 35,
+  "source_manifest_sha256": "7ab4b4fbf3d20642133a77c8a7ddea2e01c99f01cf5924e2bb160bb59a744d5c",
+  "contains": "Only frozen public allowlisted files; no current judgments or private state"
+}

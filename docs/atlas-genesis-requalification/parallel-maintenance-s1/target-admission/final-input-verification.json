@@ -1,0 +1,47 @@
+{
+  "schema": "genesis.final-target-admission-inputs/v1",
+  "coordinator": "/root",
+  "candidate_id": "e840992d0f6262721a20c49c26fed91414670422feb9c292f019fd837ea92912",
+  "generation": "0e26bac9173d59ae55c4ff7a1ad922bffe1ba91640853210f7f514e0d0783427",
+  "public_manifest_sha256": "46804c5a67e19535b0c6e71c1a90fccdd9ebfb102b5067789fab8f8fc2a5827f",
+  "config_sha256": "7f8ccf542887859f626601aa1df84792e39a3b46bf194e933ef351a1968c3f36",
+  "executor_sha256": "a9ade273eb7cf1c869cc5f2281f65ae67e214b00ac527c7280530331586a7e8a",
+  "binding_sha256": "822786452630ad84409e6e32f2b20099a8b0b0d4e17757dbd575c05a3b726589",
+  "ratification_sha256": "5be789a628c4a38324f5780e0f33fdabe9db191d7d098253e0c23c5df03f5716",
+  "actual_review_cells": 80,
+  "reviews": [
+    {
+      "reviewer": "/root/resume_j1",
+      "request": {
+        "payload_path": "evaluation-admission-target-01/J1-request.md",
+        "sha256": "fc80db80d2c12f1569c8a2ef95f4e68a84653c261fd60a80573d926603525d12"
+      },
+      "response": {
+        "payload_path": "evaluation-admission-target-01/J1-response.md",
+        "sha256": "93455fdc2e6bb08473a8b3904f5b73f82c2cbf8cc293ee57b7397c7ce7047680"
+      },
+      "actual_cells": 40,
+      "findings": [],
+      "scope_statement": "Nova decisão independente de J1 para isolated-evaluation-admission do target e840992d0f6262721a20c49c26fed91414670422feb9c292f019fd837ea92912, plano ec3b9ed6c2452f653a5fed37ab028d8745ff4360645eab1e9e7a52bd31cfbe68 e geração 0e26bac9173d59ae55c4ff7a1ad922bffe1ba91640853210f7f514e0d0783427, sob o pedido SHA-256 fc80db80d2c12f1569c8a2ef95f4e68a84653c261fd60a80573d926603525d12 e manifesto público SHA-256 46804c5a67e19535b0c6e71c1a90fccdd9ebfb102b5067789fab8f8fc2a5827f. As 40 células passam no alcance desse gate. Preservação de resultados, evidência histórica e controles do baseline não foram tratados como aprovação automática do target. Esta resposta não cria binding, ratificação, admissão, manifesto de serving ou autorização de consumidor. As duas leituras futuras continuam expectativas sem resultados, PIDs, recibos ou budgets executados. As 51 obrigações originais, os gaps e holds aplicáveis permanecem nos gates próprios; M5 antigo conserva NOT_MET_RECONCILIATION_REQUIRED. Não há aceite de concorrência, recuperação de escrita interrompida, D10, manutenção completa, CC-2 completo ou missão global."
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "request": {
+        "payload_path": "evaluation-admission-target-01/J2-request.md",
+        "sha256": "4ccaddaae3b2e5907fbfcd655f6c13f7bfc3319229b829399cb02eefbb624c21"
+      },
+      "response": {
+        "payload_path": "evaluation-admission-target-01/J2-response.md",
+        "sha256": "a00ef9717d98fa0a68a213d2cd7494a44629e8f2a38609d4da37d5e3eb3d303a"
+      },
+      "actual_cells": 40,
+      "findings": [],
+      "scope_statement": "PASS exclusivamente deste julgamento independente de admissão isolada do target e840992d0f6262721a20c49c26fed91414670422feb9c292f019fd837ea92912, plano ec3b9ed6c2452f653a5fed37ab028d8745ff4360645eab1e9e7a52bd31cfbe68, geração 0e26bac9173d59ae55c4ff7a1ad922bffe1ba91640853210f7f514e0d0783427 e obligation set 67a61fcb3816b1d8e75ba5c07def05b4db58ce2d90924ce66ddbb6f9520b0c4c. Não constitui segundo voto presumido, binding, ratificação, admissão executada, leitura do target, reinício durável, concorrência, manutenção completa, cumprimento das 51 obrigações finais ou aceite global. As duas leituras MAINT-TARGET permanecem expectativas condicionais. O M5 original permanece NOT_MET_RECONCILIATION_REQUIRED."
+    }
+  ],
+  "unresolved_fields": 0,
+  "native_initialization": "NOT_RUN",
+  "native_admission": "NOT_RUN",
+  "bounded_reads": "NOT_RUN",
+  "review_response_provenance": "Literal coordinator preservation of original independent agent messages, with final LF; not provider byte attestation"
+}

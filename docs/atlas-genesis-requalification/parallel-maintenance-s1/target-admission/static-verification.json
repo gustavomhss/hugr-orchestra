@@ -1,0 +1,41 @@
+{
+  "schema": "genesis.target-admission-static-verification/v1",
+  "scope": "AST_AND_METADATA_ONLY",
+  "python_ast_parsed": true,
+  "executor_imported_locally": false,
+  "helper_imported_locally": false,
+  "product_test_or_ci_executed": false,
+  "workflow_yaml_parsed": true,
+  "workflow_semantics_validated_by_GitHub": false,
+  "runner_temp_only_in_step_env": true,
+  "frozen_helper_sha256": "34ac19c0dc4afdfca03d8610ff9304f55fe9096b7522ac962a55491bcbd37681",
+  "executor_sha256": "a9ade273eb7cf1c869cc5f2281f65ae67e214b00ac527c7280530331586a7e8a",
+  "config_template_sha256": "add6e8d4e021dbb2063bfd006d0cff94cda16cd2a4eb42295a6beeb2358d984d",
+  "known_policy_query_request_refs_match": true,
+  "known_target_runtime_and_read_constants_match_config": true,
+  "public_source_files_sha_checked": 57,
+  "public_source_manifest_sha256": "5be33ab2714e898ccfb9816593464faac6fc91b086225ef9ee22824109deaed0",
+  "only_authorized_inventory_metadata_read": true,
+  "unresolved_final_config_fields": [
+    "config.admission_inputs.binding.source.bytes",
+    "config.admission_inputs.binding.source.sha256",
+    "config.admission_inputs.reviews[0].response.source.bytes",
+    "config.admission_inputs.reviews[0].response.source.sha256",
+    "config.admission_inputs.reviews[1].response.source.bytes",
+    "config.admission_inputs.reviews[1].response.source.sha256",
+    "config.principal_ratification.bytes",
+    "config.principal_ratification.sha256"
+  ],
+  "pending_native_outcomes": [
+    "target admission",
+    "Domains read process 1",
+    "Domains read process 2",
+    "same-host ledger continuity"
+  ],
+  "notes": [
+    "No current judge opinions or reserved oracle content read.",
+    "Two target requests copied byte-exact from curator, with no new competing requests.",
+    "Original wrapper and four frozen policies/query remain unchanged.",
+    "ROOT alone fills final config and principal ratification after literal votes."
+  ]
+}

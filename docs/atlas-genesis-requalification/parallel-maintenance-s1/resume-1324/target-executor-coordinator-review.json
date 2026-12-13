@@ -1,0 +1,27 @@
+{
+  "schema": "genesis.coordinator-target-executor-static-review/v1",
+  "coordinator": "/root",
+  "recorded_utc": "2026-12-13T06:08:28.770903+00:00",
+  "executor_sha256": "a9ade273eb7cf1c869cc5f2281f65ae67e214b00ac527c7280530331586a7e8a",
+  "authored_manifest_sha256": "2e364d5c32df3ec438a800f955318699fc30eb96ebb5d0ec0ad71294363ba46a",
+  "authored_file_hashes_verified": 14,
+  "review": "COMPLETE_SOURCE_AND_USED_HELPERS_READ_NO_BLOCKING_STATIC_ISSUE_IDENTIFIED",
+  "scope": [
+    "fixed R2 runtime and actual target-only custody",
+    "actual pair binding and exact principal receipt before init-store",
+    "one init-store and one admit-target",
+    "ratification supplied only to admission subprocess",
+    "two bounded separate-process Domains reads after actual admission",
+    "native ledger observation without rewriting or resetting",
+    "failure stops reads and preserves debits and target state",
+    "no source or baseline operational restore",
+    "no calls to old execute/export helpers"
+  ],
+  "validation": "AST_AND_METADATA_ONLY_NO_PRODUCT_EXECUTION",
+  "remaining": [
+    "actual independent target judgments",
+    "ROOT final binding/config/ratification",
+    "single CI invocation and actual evidence verification"
+  ],
+  "broader_claims": false
+}

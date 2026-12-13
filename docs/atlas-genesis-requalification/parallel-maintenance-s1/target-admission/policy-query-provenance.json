@@ -1,0 +1,52 @@
+{
+  "schema": "genesis.target-admission-policy-query-provenance/v1",
+  "status": "AUTHORED_FOR_REVIEW_NOT_INSTALLED",
+  "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "candidate_id": "e840992d0f6262721a20c49c26fed91414670422feb9c292f019fd837ea92912",
+  "evaluation_plan": "ec3b9ed6c2452f653a5fed37ab028d8745ff4360645eab1e9e7a52bd31cfbe68",
+  "generation": "0e26bac9173d59ae55c4ff7a1ad922bffe1ba91640853210f7f514e0d0783427",
+  "source_inputs": "target-review-inputs controls/target-prepared.json and native/target-plan-cas.json",
+  "ordinary_policy_provenance": "Byte-exact public ordinary-policy copy from membership-admission, verified SHA77401c5f...",
+  "binding_destination_prefix": "evaluation-admission-target-01/",
+  "reader_plan": {
+    "native_cli_read_processes": 2,
+    "same_host_root_descriptor_policy_ledger": true,
+    "automatic_retry": false,
+    "budget_reset": false,
+    "consumer": {
+      "id": "MAINT-TARGET",
+      "mode": "deep"
+    },
+    "limits": {
+      "index_calls": 2,
+      "read_calls": 3,
+      "body_bytes_total": 100000
+    },
+    "expected_body_bytes": 43669,
+    "expected_body_sha256": "a44e914acf45e985405a8dbde74eddc62b39cd7f123d5445a4e3ff679fea10f4",
+    "expected_result_id": "3075381ee49660f8d306aed3f651aac1df5220d7f172103ca2301ab4f6a487b9",
+    "future_read_results": "NOT_EXECUTED"
+  },
+  "files": [
+    {
+      "path": "ordinary-policy.json",
+      "bytes": 134,
+      "sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96"
+    },
+    {
+      "path": "evaluation-policy.json",
+      "bytes": 563,
+      "sha256": "8648ba5b32bc1953be891a25fff6a1392255ea40bc2a088bcb7ee8d301358672"
+    },
+    {
+      "path": "read-policy.json",
+      "bytes": 608,
+      "sha256": "60404f11fc843bfea5f23392994298bee5691401bce5e776731167d382d2cd83"
+    },
+    {
+      "path": "domains-query.json",
+      "bytes": 86,
+      "sha256": "1dcb712209c420a27245055581c353e4a9c1ce673048db5c1a01468f4dea45e3"
+    }
+  ]
+}
