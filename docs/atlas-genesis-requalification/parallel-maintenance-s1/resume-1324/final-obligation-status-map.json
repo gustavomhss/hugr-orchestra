@@ -2,8 +2,8 @@
   "schema": "genesis.final-obligation-documentary-status-map/v1",
   "purpose": "Map exactly the 51 native final obligation IDs to already-recorded scoped maintenance, documentary support, original consumers and pending integration. No new criteria or native final verdicts.",
   "as_of": {
-    "basis": "ROOT observed D10 CI success and froze its actual answer; final D10 judgment awaits case-only oracle permission. Three storage L1 have actual paired documentary release.",
-    "recorded_utc": "2026-12-13T07:51:33.873435+00:00"
+    "basis": "ROOT observed and froze D10 execution/answer; judgment remains pending. Storage L1 and Storage Evidence L2 R1 have actual paired documentary releases. Current S1 partition: 10 admitted + 13 documentary accepted pending binding/consumption + 46 documentary pending.",
+    "recorded_utc": "2026-12-13T08:23:16.437268+00:00"
   },
   "native_set": {
     "source": "native-obligations",
@@ -30,11 +30,12 @@
       "DOD": 7,
       "runtime-import-binding": 1
     },
-    "S1_documentary_bodies_pending": 47,
+    "S1_documentary_bodies_pending": 46,
     "body_count_source": "remaining-work:/current_documentary_pending",
     "body_count_is_not_obligation_count": true,
     "workstream_memberships_overlap_and_must_not_be_summed": true,
-    "three_storage_L1_subtracted_after_actual_paired_release": true
+    "three_storage_L1_subtracted_after_actual_paired_release": true,
+    "storage_L2_subtracted_after_actual_paired_release": true
   },
   "maintenance": {
     "source": "maintenance-release",
@@ -111,12 +112,15 @@
       "s1.subslice05.llm-contracts.l2",
       "s1.runtime.effect_sqlite.l1",
       "s1.runtime.http_recorder.l1",
-      "s1.runtime.llm_recording.l1"
+      "s1.runtime.llm_recording.l1",
+      "s1.subslice05.storage-evidence.l2"
     ],
-    "pending_documentary_bodies": 47,
+    "pending_documentary_bodies": 46,
     "current_upper_CC2": "HOLD for complete cumulative L1-L4 and actual reader/consumer evidence; local documentary support is reusable.",
     "storage_L1": "Actual paired documentary PASS, 126 local cells, 11 holds and 9 gaps retained; native binding/consumption pending.",
-    "target_admission_boundary": "The current ten-entry target has native evaluation admission. The original runtime-import-binding and all 50 original normative IDs remain final obligations at their proper scopes; no blanket final release inferred."
+    "target_admission_boundary": "The current ten-entry target has native evaluation admission. The original runtime-import-binding and all 50 original normative IDs remain final obligations at their proper scopes; no blanket final release inferred.",
+    "storage_L2": "Actual paired documentary PASS for Storage Evidence L2 R1; 21 local criteria, final CC-2 HOLD, 20 holds and 17 gaps preserved; native binding/consumption pending.",
+    "next_documentary_selection": "PENDING_PREPARED_DAG_CHECK"
   },
   "workstreams": {
     "maintenance_current_unit": {
@@ -248,7 +252,9 @@
         "LLM-L1-release",
         "LLM-L2-release",
         "remaining-work",
-        "original-cases"
+        "original-cases",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -266,7 +272,9 @@
         "LLM-L1-release",
         "LLM-L2-release",
         "remaining-work",
-        "original-cases"
+        "original-cases",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -284,7 +292,9 @@
         "LLM-L1-release",
         "LLM-L2-release",
         "remaining-work",
-        "original-cases"
+        "original-cases",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -303,7 +313,9 @@
         "LLM-L2-release",
         "maintenance-release",
         "baseline-controls",
-        "target-qualified"
+        "target-qualified",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -323,7 +335,9 @@
         "LLM-L2-release",
         "maintenance-release",
         "baseline-controls",
-        "target-qualified"
+        "target-qualified",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -343,7 +357,9 @@
         "LLM-L2-release",
         "maintenance-release",
         "baseline-controls",
-        "target-qualified"
+        "target-qualified",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -362,7 +378,9 @@
         "LLM-L2-release",
         "maintenance-release",
         "baseline-controls",
-        "target-qualified"
+        "target-qualified",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -381,7 +399,9 @@
         "LLM-L2-release",
         "maintenance-release",
         "baseline-controls",
-        "target-qualified"
+        "target-qualified",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -396,7 +416,9 @@
         "L3-release",
         "L4-release",
         "LLM-L1-release",
-        "LLM-L2-release"
+        "LLM-L2-release",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -466,7 +488,9 @@
         "LLM-L2-release",
         "maintenance-release",
         "baseline-controls",
-        "target-qualified"
+        "target-qualified",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -484,7 +508,9 @@
         "LLM-L1-release",
         "LLM-L2-release",
         "remaining-work",
-        "original-cases"
+        "original-cases",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -634,7 +660,9 @@
         "L3-release",
         "L4-release",
         "LLM-L1-release",
-        "LLM-L2-release"
+        "LLM-L2-release",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -652,7 +680,9 @@
         "LLM-L1-release",
         "LLM-L2-release",
         "remaining-work",
-        "original-cases"
+        "original-cases",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -670,7 +700,9 @@
         "LLM-L1-release",
         "LLM-L2-release",
         "remaining-work",
-        "original-cases"
+        "original-cases",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -728,7 +760,9 @@
         "LLM-L2-release",
         "maintenance-release",
         "baseline-controls",
-        "target-qualified"
+        "target-qualified",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -805,7 +839,9 @@
         "L3-release",
         "L4-release",
         "LLM-L1-release",
-        "LLM-L2-release"
+        "LLM-L2-release",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -823,7 +859,9 @@
         "LLM-L1-release",
         "LLM-L2-release",
         "remaining-work",
-        "original-cases"
+        "original-cases",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -838,7 +876,9 @@
         "L3-release",
         "L4-release",
         "LLM-L1-release",
-        "LLM-L2-release"
+        "LLM-L2-release",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -857,7 +897,9 @@
         "LLM-L2-release",
         "maintenance-release",
         "baseline-controls",
-        "target-qualified"
+        "target-qualified",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -879,7 +921,9 @@
         "baseline-controls",
         "target-qualified",
         "remaining-work",
-        "original-cases"
+        "original-cases",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -899,7 +943,9 @@
         "LLM-L2-release",
         "maintenance-release",
         "baseline-controls",
-        "target-qualified"
+        "target-qualified",
+        "storage-L1-release",
+        "storage-L2-release"
       ]
     },
     {
@@ -1137,14 +1183,16 @@
     {
       "id": "remaining-work",
       "path": "/workspace/scratch/1324cbe454b9/genesis-resume/remaining-work-map.json",
-      "bytes": 13309,
-      "sha256": "e64d8c500ad32b6471ed74d24ad41b1f2c540a4ce43bb489d35ae7d2b238b2b1",
+      "bytes": 14488,
+      "sha256": "13d31b7158ca72f669958792dd0d319b0a9e0e5dac3176ec4ae5335662fb2ceb",
       "json_pointers": [
         "/current_documentary_pending",
         "/current_binding_pending",
         "/remaining_original_consumer_cases",
         "/preserve_closed_consumer_calls",
-        "/current_documentary_reconciliation"
+        "/current_documentary_reconciliation",
+        "/additional_documentary_accepted_thirteen",
+        "/storage_l2_stage"
       ]
     },
     {
@@ -1207,6 +1255,27 @@
       "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-ci-49082257085/qualification.json",
       "bytes": 4197,
       "sha256": "d94900b90db9d91163cc750dea34c32152fbd51679f92a61b33edcbf181daf4e"
+    },
+    {
+      "id": "storage-L2-release",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/reviews/storage-l2-release.json",
+      "bytes": 17202,
+      "sha256": "6689ab10fff97c2efc6b0c86cbc38a932ab4d83e98bea431f5bf2bfe0d52606d",
+      "json_pointers": [
+        "/status",
+        "/bodies",
+        "/recipient_confirmation",
+        "/preserved_holds",
+        "/preserved_gaps",
+        "/native_admission",
+        "/global_acceptance"
+      ]
+    },
+    {
+      "id": "storage-L2-prerequisites",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/reviews/storage-l2-prerequisites.json",
+      "bytes": 808,
+      "sha256": "5a9ff008231d3b5566e3a206898578d78b1c528449919859be39b251133e6ad4"
     }
   ],
   "reading_boundary": "Only frozen obligation/normative objects, public candidate metadata, coordinator release metadata and remaining-work inventory. No original current judge opinion, oracle payload or reserved answer was opened for this task.",
@@ -1216,5 +1285,9 @@
     "new_requirements": false,
     "new_budget_or_counter_reset": false,
     "native_final_status_written": false
+  },
+  "final_integrated_guard": {
+    "status": "PENDING",
+    "scope": "Final guard must observe the integrated checkpoint; historical runtime and campaign guards retain their original scopes."
   }
 }

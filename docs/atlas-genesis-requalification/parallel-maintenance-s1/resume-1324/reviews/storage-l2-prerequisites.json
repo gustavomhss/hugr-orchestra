@@ -1,0 +1,25 @@
+{
+  "schema": "genesis.documentary-prerequisite-release/v1",
+  "coordinator": "/root",
+  "release": {
+    "path": "reviews/storage-l2-release.json",
+    "bytes": 17202,
+    "sha256": "6689ab10fff97c2efc6b0c86cbc38a932ab4d83e98bea431f5bf2bfe0d52606d"
+  },
+  "bodies": [
+    {
+      "key": "s1.subslice05.storage-evidence.l2",
+      "path": "s1-storage-l2-r1/bodies/s1.subslice05.storage-evidence.l2.md",
+      "bytes": 12764,
+      "sha256": "1441deb99f8b2d891e03a8c00736adbfa504916b3becf31696378cc11cb467c9"
+    }
+  ],
+  "status": "PAIRED_DOCUMENTARY_PASS",
+  "scope": "Documentary predecessor authority only; no native binding, consumer, operational or upper/global CC2 acceptance",
+  "paired_reviewers": [
+    "/root/resume_j1",
+    "/root/resume_j2"
+  ],
+  "preserved_holds": 20,
+  "preserved_gaps": 17
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "genesis.storage-l2-recipient-confirmation/v1",
+  "coordinator": "/root",
+  "recorded_utc": "2026-12-13T08:23:16.437268+00:00",
+  "frozen_transport_receipt": {
+    "path": "s1-storage-l2-r1/dispatch/transmission.json",
+    "bytes": 17810,
+    "sha256": "8a473802d4cf78cdcb91cb7c2a005e419e8f36dc99beb0b150150d977581abc2"
+  },
+  "source": "Actual independent final collaboration responses; ROOT UTF-8 transcription with final LF, not provider byte attestation",
+  "J1": {
+    "response": {
+      "path": "reviews/storage-l2-j1-original.md",
+      "bytes": 10441,
+      "sha256": "2ae0eb955a5a93d934ab211887349a38d2a03f00360239e01194465e1a361c29"
+    },
+    "part1_contextual_completeness": "Explicitly confirmed whole sequential part, exact start/end markers and all 21 criteria",
+    "part2": "Only canonical retransmission used; initial extra LF and supersession preserved in original transport receipt",
+    "parts3_to_6": "Confirmed present",
+    "host_byte_attestation": false
+  },
+  "J2": {
+    "response": {
+      "path": "reviews/storage-l2-j2-original.md",
+      "bytes": 10581,
+      "sha256": "c77a3f8a4193219b854f6eecb930bf77709a710867819a582dd99808b63f5b5c"
+    },
+    "parts1_to_6": "Explicitly confirmed whole sequential context; last section closed; no contextual truncation",
+    "host_byte_attestation": false
+  },
+  "original_tool_warning_preserved": true,
+  "original_transcription_correction_preserved": true,
+  "transport_receipt_rewritten": false,
+  "no_further_resend": true
+}
