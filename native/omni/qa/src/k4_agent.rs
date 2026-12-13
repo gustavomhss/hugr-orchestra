@@ -11,7 +11,7 @@ use serde::Deserialize;
 use serde_json::json;
 use tokio::task::JoinHandle;
 
-use crate::setup::{K4_WARM, Mode};
+
 
 const WIDTH: usize = 10;
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
@@ -92,9 +92,10 @@ fn run(args: &[String]) -> Result<()> {
         .enable_all()
         .build()?;
     let control = config.phase == "control";
-    let pairs = K4_WARM + Mode::Full.samples();
+    assert!(control);
+    let pairs = 64u32;
     let mut out = stdout().lock();
-    for pair in 0..pairs + u32::from(control) {
+    for pair in 0..pairs {
         let first_probe = pair % 2 == 0;
         for probe in [first_probe, !first_probe] {
             let arm = if probe { "probe" } else { "std" };
@@ -105,7 +106,7 @@ fn run(args: &[String]) -> Result<()> {
                 .map_err(|err| format!("pair {pair} {arm}: {err}"))?;
             let mut record = json!({
                 "phase": config.phase, "mode": config.mode, "pair": pair, "arm": arm,
-                "totalNs": data.total_ns, "pidNs": data.pid_ns, "matched": true,
+                "waitNs": data.wait_ns, "cpuNs": data.cpu_ns, "totalNs": data.total_ns, "pidNs": data.pid_ns, "matched": true,
             });
             if injected {
                 record["injectedNs"] = json!(data.injected_ns);
@@ -122,6 +123,8 @@ fn run(args: &[String]) -> Result<()> {
 struct Batch {
     total_ns: u128,
     pid_ns: [u128; WIDTH],
+    wait_ns: [u64; WIDTH],
+    cpu_ns: [u64; WIDTH],
     injected_ns: u128,
 }
 
@@ -131,11 +134,12 @@ async fn batch(config: &Config, omni: bool, injected: bool) -> Result<Batch> {
     let mut results = Vec::with_capacity(WIDTH);
     let start = Instant::now();
     for (index, command) in config.commands.iter().enumerate() {
+        let before = sched()?;
         let child = if omni {
             start_omni(command, &mut data.pid_ns[index])
         } else {
             let fault = injected && index == 4;
-            start_std(command, &mut data.pid_ns[index], fault, &mut data.injected_ns)
+            start_std(command, &mut data.pid_ns[index], fault, &mut data.injected_ns, before, &mut data.wait_ns[index], &mut data.cpu_ns[index])
         };
         let child = match child {
             Ok(child) => child,
@@ -170,6 +174,7 @@ fn start_std(
     pid_ns: &mut u128,
     inject: bool,
     injected_ns: &mut u128,
+    before: (u64,u64), wait_ns: &mut u64, cpu_ns: &mut u64,
 ) -> Result<JoinHandle<Result<Captured>>> {
     let mut command = Command::new(&invocation.program);
     command
@@ -190,6 +195,9 @@ fn start_std(
     }
     let pid = child.id();
     *pid_ns = start.elapsed().as_nanos();
+    let after = sched()?;
+    *wait_ns = after.1 - before.1;
+    *cpu_ns = after.0 - before.0;
     Ok(tokio::task::spawn_blocking(move || {
         let output = child.wait_with_output()?;
         if pid == 0 || !output.status.success() {
@@ -240,4 +248,10 @@ async fn capture(child: PipeChild, pid: u32) -> Result<Captured> {
         stdout,
         stderr,
     })
+}
+
+fn sched() -> Result<(u64,u64)> {
+    let stats = std::fs::read_to_string("/proc/thread-self/schedstat")?;
+    let mut fields = stats.split_whitespace();
+    Ok((fields.next().ok_or("no runtime")?.parse()?, fields.next().ok_or("no wait")?.parse()?))
 }
