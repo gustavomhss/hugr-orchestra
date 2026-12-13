@@ -224,7 +224,7 @@ try {
     .then((response) => ({ response }), (error: unknown) => ({ error }))
   await page.getByRole("button", { name: "Choose folder and trust it", exact: true }).click({ noWaitAfter: true })
   const picker = process.platform === "darwin"
-    ? await command("osascript", [join(import.meta.dirname, "installed-release-picker.applescript"), String(pid), expectedProject, receipt.proofRun], { timeout: 45_000 })
+    ? await command("osascript", [join(import.meta.dirname, "installed-release-picker.applescript"), String(pid), expectedProject], { timeout: 45_000 })
     : await command("pwsh.exe", ["-NoLogo", "-NoProfile", "-NonInteractive", "-File", join(import.meta.dirname, "installed-release-picker.ps1"), "-DesktopPID", String(pid), "-Directory", expectedProject], { timeout: 45_000 })
   const trustResult = await trust
   if ("error" in trustResult) throw trustResult.error
