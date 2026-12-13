@@ -1,5 +1,15 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## Retomada de 13/12/2026 · K4 Rust nativo bloqueado
+
+O [diagnóstico de `95e189a4`](docs/evidence/qualification-2026-12-03/runs/95e189a4/README.md) preserva os 12 blocos e a falha oficial do Windows x64.
+Só 3 blocos ficaram dentro do limite até o PID. A ida e volta ficou dentro nos 12. A margem falhou com
+dois modelos no Windows. Cada arquitetura Mac recebeu apenas um modelo, em dois sistemas.
+Próximo passo técnico: reduzir o tempo de entrega entre host e supervisor e a espera pelo inventário
+no macOS, preservando as duas varreduras, os prazos e a proteção contra reúso de PID. Medir uma correção
+nova em CPUs distintas antes do oficial. Não repetir o candidato reprovado. Nenhuma exceção de PID vale
+para esta decisão. Sem integração, tag ou publicação.
+
 ## Qualificação do candidato standalone
 
 Esta seção é o ponto de retomada atual; os relatos abaixo são históricos. A fonte canônica é

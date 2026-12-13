@@ -1,5 +1,15 @@
 # hugr-omni — Plano de execução
 
+## Retomada de 13/12/2026 · K4 Rust nativo bloqueado
+
+O [diagnóstico de `95e189a4`](docs/evidence/qualification-2026-12-03/runs/95e189a4/README.md) preserva os 12 blocos e a falha oficial do Windows x64.
+Só 3 blocos ficaram dentro do limite até o PID. A ida e volta ficou dentro nos 12. A margem falhou com
+dois modelos no Windows. Cada arquitetura Mac recebeu apenas um modelo, em dois sistemas.
+Próximo passo técnico: reduzir o tempo de entrega entre host e supervisor e a espera pelo inventário
+no macOS, preservando as duas varreduras, os prazos e a proteção contra reúso de PID. Medir uma correção
+nova em CPUs distintas antes do oficial. Não repetir o candidato reprovado. Nenhuma exceção de PID vale
+para esta decisão. Sem integração, tag ou publicação.
+
 > Status: **G0 assinado (B)** · contrato congelado (D5) · primeira onda (W00, W01, W03–W06) na `main` (PR #4) · segunda onda (W02, W07, W09, W10, W12, W12w) na `main` (GitLab, `c2e745b`): contrato 36/36 · 2026-10-02
 > Repo: `github.com/gustavomhss/hugr-omni` (público) · CI: GitHub Actions (`scripts/ci.mjs`) · Licença: MIT OR Apache-2.0
 > Lead/orquestrador: Claude (sessão principal). Execução: sub-agentes Claude. Revisão: Codex CLI.

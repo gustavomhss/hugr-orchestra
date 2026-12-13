@@ -1,0 +1,969 @@
+{
+  "runId": 49057278280,
+  "attempt": 1,
+  "qualifying": false,
+  "product": "95e189a4e9cb1a59b536cc4070b7ef7de22450c8",
+  "trace": "e3cb7506e67b4061d3b16f74461dc84559780199",
+  "workflow": "0fce51682462b98a8a2046460b69de3b3d1dc590",
+  "jobs": [
+    {
+      "conclusion": "success",
+      "id": 150900312282,
+      "name": "Build darwin-arm64"
+    },
+    {
+      "conclusion": "success",
+      "id": 150900312468,
+      "name": "Build win32-x64-msvc"
+    },
+    {
+      "conclusion": "success",
+      "id": 150900312610,
+      "name": "Build darwin-x64"
+    },
+    {
+      "conclusion": "success",
+      "id": 150901900468,
+      "name": "Measure darwin-arm64 on macos-15 (a)"
+    },
+    {
+      "conclusion": "success",
+      "id": 150901900486,
+      "name": "Measure darwin-x64 on macos-15-intel (a)"
+    },
+    {
+      "conclusion": "success",
+      "id": 150901900488,
+      "name": "Measure darwin-x64 on macos-26-intel (b)"
+    },
+    {
+      "conclusion": "success",
+      "id": 150901900504,
+      "name": "Measure win32-x64-msvc on windows-2025 (b)"
+    },
+    {
+      "conclusion": "success",
+      "id": 150901900511,
+      "name": "Measure win32-x64-msvc on windows-2022 (a)"
+    },
+    {
+      "conclusion": "success",
+      "id": 150901900527,
+      "name": "Measure darwin-arm64 on macos-26 (b)"
+    }
+  ],
+  "githubArtifacts": [
+    {
+      "digest": "sha256:d4e29f9994639cf73474ae508c452d98dc2d95409491a9f6c843f6b1af9a14c3",
+      "id": 16652766091,
+      "name": "omni-rust-evidence-win32-x64-msvc-b"
+    },
+    {
+      "digest": "sha256:695ca57b31c47fd8b61db25023d0fc016522063811247088c2947225156faebb",
+      "id": 16652755337,
+      "name": "omni-rust-binaries-win32-x64-msvc"
+    },
+    {
+      "digest": "sha256:2129383781999e0f91725c0e038dae427d6da5d83cacc2bda3734413f97a13d1",
+      "id": 16652372914,
+      "name": "omni-rust-evidence-darwin-arm64-a"
+    },
+    {
+      "digest": "sha256:77088507ec6ab53bd71c8eca46a54d8df92b4ebd2abfc5e93ecfe001e8c1f952",
+      "id": 16652317443,
+      "name": "omni-rust-evidence-win32-x64-msvc-a"
+    },
+    {
+      "digest": "sha256:e9b1f2438ce5943f4542573f3ea9ead067640853f3cdae5f920cd89a22fc73a6",
+      "id": 16652147273,
+      "name": "omni-rust-binaries-darwin-x64"
+    },
+    {
+      "digest": "sha256:502ef7a3d0c654d5872ec6d28176bc82a34b8112d82735532d18617fb9115266",
+      "id": 16652008094,
+      "name": "omni-rust-evidence-darwin-arm64-b"
+    },
+    {
+      "digest": "sha256:bdb4c49dcc2295a0f141df01f78f1a25cf153eab0d8c3ef7c3aa57c30faa2c4a",
+      "id": 16651724065,
+      "name": "omni-rust-binaries-darwin-arm64"
+    },
+    {
+      "digest": "sha256:b2f035dfbb0645d672c7aa7fa9554765eb4b14993942787adac17d7bc8aa5906",
+      "id": 16651703634,
+      "name": "omni-rust-evidence-darwin-x64-a"
+    },
+    {
+      "digest": "sha256:36e4e11c41f5f0370059bf0a964ba2542a596c0866910fea9505405f5f89f95e",
+      "id": 16651593916,
+      "name": "omni-rust-evidence-darwin-x64-b"
+    }
+  ],
+  "bundles": {
+    "darwin-arm64": {
+      "tarSha256": "c3606bd56c5b28f3608116f6151329a558eeecfaf727c2bc6eda3cac33b2167a",
+      "manifestSha256": "e293ada9d6f4b484429f7c0339bcc917048557dc6cdadedf65a4adf8f53f4946",
+      "sha256": {
+        "fixture/omni-fixture": "8f72423088988a68b954cb2030eaca322d822862ac6fe9eb7829074c61055873",
+        "plain/hugr-omni-supervisor": "d247cebfddcc2f2679e7dfa2eeed12ca48e7cc4dee29355b2c8b7690d962820f",
+        "plain/proof.json": "b3c0db240e89e16ba1b3e3e6b46bb8b06c884d89104a4d49391ad3178b597acc",
+        "plain/rust_spawn_diagnostic": "5f20ec0946b52acbe6683c4260329861a9e44431a941b9c911a10939a37a2681",
+        "harness.rs": "2412960f50f6387dad4a5d3be0a8dbfbbb18e9a78b23ce4fdbf6da31e876c13d",
+        "source.txt": "28e79a4c5fb386b85a8787dffb92769bee36adbe2f43bf60dca90a16afec648e",
+        "trace/hugr-omni-supervisor": "052c42f5c3c0fd5829c181a1663b8c1f5eedbff2782ef659dbea3adc8d41aa7a",
+        "trace/proof.json": "2641cb3982bf1a4b0b1c65103ea918b3d2decc9b0f350b46d1f62f0f01a1a97f",
+        "trace/rust_spawn_diagnostic": "5abf8ffd3fa07751d29b843f36f6af596798223e50d9d5d234a6c7e1df6c9b52"
+      }
+    },
+    "darwin-x64": {
+      "tarSha256": "eca07c70397a38b51528a3fdc88ae51d08d04899577f2b8cfb5d3fe9d1e057d5",
+      "manifestSha256": "0491be13e6d95834077835b445155da0b2e8237ff4563b2799f0ff9c88791ae9",
+      "sha256": {
+        "fixture/omni-fixture": "55c101820051ed0f255b89b200655b6052cf5a94e6d90f2ebe4d4383e34f04e4",
+        "plain/hugr-omni-supervisor": "8b24d3ded56593e3391918b42128d55661aff54554c8f5df419cf09a1cabc981",
+        "plain/proof.json": "e718d66c37218d64e2e054d393d25a3f23188bcf3e3db6dc765e105257970294",
+        "plain/rust_spawn_diagnostic": "a0e228492dbeadd67c369e0bab6c156f4ca2fe0a652265423a9c3ceac8551ebe",
+        "harness.rs": "2412960f50f6387dad4a5d3be0a8dbfbbb18e9a78b23ce4fdbf6da31e876c13d",
+        "source.txt": "ffb3e77ad04f3e5398a37b1acea158453e2a99f3010a98b4de1aae784ac3ebcd",
+        "trace/hugr-omni-supervisor": "2b3bef212c73714b4065a83d9f38aa8315aa3229f3ea082a6a2eb6a18df2c182",
+        "trace/proof.json": "cb18efd0b8a335beaa3604033a628c0b4a17e9c04058797489a8b2e1cdf03290",
+        "trace/rust_spawn_diagnostic": "efda815915d84df24f2a1a888046b5a26a721b6fba9c17fa2aa54e1794cd9d03"
+      }
+    },
+    "win32-x64-msvc": {
+      "tarSha256": "45b716a8ed2ceffbceb9cccbfdcd630d04660bcf07f5aba7d95b8601dd0ad24a",
+      "manifestSha256": "68c82dfcb8492cd162813de11220e11ddb783e400f5e25b4a4c0deac4cfbd621",
+      "sha256": {
+        "fixture/omni-fixture.exe": "19bbe5367501c06c6d34990dd2762b5e672e0515ea39feb0f5a870b7b8df0951",
+        "plain/OpenConsole.exe": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775",
+        "plain/conpty.dll": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492",
+        "plain/hugr-omni-supervisor.exe": "0cbffd2bc4cc9e21d42cde922b61982ac8bfb25899d61c59ff384ef94826096a",
+        "plain/proof.json": "7ac03046c247bda58e65ffed7114b1d25b778c0974fbe7c6d6788c4e10c6e8a0",
+        "plain/rust_spawn_diagnostic.exe": "cce3e02a9405dd80b7bf74db0aaa2a96c1489d6a61606a983254a31ea833f641",
+        "harness.rs": "2412960f50f6387dad4a5d3be0a8dbfbbb18e9a78b23ce4fdbf6da31e876c13d",
+        "source.txt": "27f6acf0697e5fe6b8c979212fcc02770e2797c7746c3ecaa6af715a0f33d234",
+        "trace/OpenConsole.exe": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775",
+        "trace/conpty.dll": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492",
+        "trace/hugr-omni-supervisor.exe": "f48b0459a012a8530b48f38226376de85b352ac34c4b61246df46935141baed8",
+        "trace/proof.json": "482e3811fb3750f22ad3b79b1d70872df4df7c216da8bb740ded0ca796dfa74c",
+        "trace/rust_spawn_diagnostic.exe": "941da06eea8a60ee3505a8c5c9c69baa29c8984595f61700a0f2ff53e1194200"
+      }
+    }
+  },
+  "hosts": {
+    "darwin-arm64-a": {
+      "cpu": "Apple M1 (Virtual)",
+      "runner": "macos-15",
+      "sha256": {
+        "SHA256SUMS": "e293ada9d6f4b484429f7c0339bcc917048557dc6cdadedf65a4adf8f53f4946",
+        "after.sha256": "e293ada9d6f4b484429f7c0339bcc917048557dc6cdadedf65a4adf8f53f4946",
+        "before.sha256": "e293ada9d6f4b484429f7c0339bcc917048557dc6cdadedf65a4adf8f53f4946",
+        "host.txt": "f8a45168fdf78a3bc67b85ffeebb5400e57c0d825097f7f889d7c5852ae85557",
+        "plain-1.json": "b32f0225558749787b37d774c876f06da8e9944c9064315f8a7aac591a7c3b94",
+        "plain-2.json": "ad76fbec92183b55be9e22deceef9830f288632545da8da8aeda9b13ca8adcbf",
+        "source.txt": "28e79a4c5fb386b85a8787dffb92769bee36adbe2f43bf60dca90a16afec648e",
+        "trace-phases/host-5667.tsv": "47ea31617c5a8050317042ee405fcaa5704736afca5e6e711231436498013107",
+        "trace-phases/supervisor-5668.tsv": "bd750f486451e84fe782c4fd6c960ab11a2c56f795ffb2792838d7960d927479",
+        "trace.json": "6ffaf79243079cd54484d07b1dbe942bd400daf89abcdbf47eb8e2fd92a9875e"
+      },
+      "blocks": [
+        {
+          "plain": 1,
+          "pid": {
+            "omniP50Us": 589.71,
+            "stdP50Us": 351.58,
+            "limitUs": 651.58,
+            "marginUs": 61.88,
+            "pairedDeltaP50Us": 226.71
+          },
+          "roundTrip": {
+            "omniP50Us": 2734.5,
+            "stdP50Us": 2389.75,
+            "limitUs": 2987.19,
+            "marginUs": 252.69,
+            "pairedDeltaP50Us": 332.62
+          },
+          "pidByOrder": [
+            {
+              "omniP50Us": 723.58,
+              "stdP50Us": 502.25,
+              "limitUs": 802.25,
+              "marginUs": 78.67,
+              "pairedDeltaP50Us": 289.75
+            },
+            {
+              "omniP50Us": 440.38,
+              "stdP50Us": 200.42,
+              "limitUs": 500.42,
+              "marginUs": 60.04,
+              "pairedDeltaP50Us": 203.58
+            }
+          ]
+        },
+        {
+          "plain": 2,
+          "pid": {
+            "omniP50Us": 592.33,
+            "stdP50Us": 338.96,
+            "limitUs": 638.96,
+            "marginUs": 46.63,
+            "pairedDeltaP50Us": 224.75
+          },
+          "roundTrip": {
+            "omniP50Us": 2735.04,
+            "stdP50Us": 2427.79,
+            "limitUs": 3034.74,
+            "marginUs": 299.7,
+            "pairedDeltaP50Us": 318.62
+          },
+          "pidByOrder": [
+            {
+              "omniP50Us": 718.54,
+              "stdP50Us": 527.96,
+              "limitUs": 827.96,
+              "marginUs": 109.42,
+              "pairedDeltaP50Us": 207.42
+            },
+            {
+              "omniP50Us": 446.21,
+              "stdP50Us": 210.04,
+              "limitUs": 510.04,
+              "marginUs": 63.83,
+              "pairedDeltaP50Us": 240.75
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "prep": 73.3,
+        "env": 16.8,
+        "cwd": 41.5,
+        "lookup": 14.5,
+        "pipe": 4.0,
+        "transfer": 1.1,
+        "codec": 6.0,
+        "ingress": 109.3,
+        "scan": 0.0,
+        "remaining_in": 64.1,
+        "sup_prep": 15.3,
+        "native": 201.9,
+        "sup_post": 3.3,
+        "return": 39.1,
+        "wake": 29.8,
+        "host_post": 12.9,
+        "pid": 648.8,
+        "std": 321.7,
+        "outer": 653.0,
+        "native_vs_std": -93.2,
+        "scan_count": 47,
+        "scan_p90": 332.2,
+        "scan_by_order": [
+          314.0,
+          0.0
+        ],
+        "clock_checks": [
+          49.7,
+          17.8
+        ],
+        "hypothetical_margin_without_scan_cwd_lookup_env": 226.0,
+        "hypothetical_margin_without_scan": 131.7,
+        "hypothetical_margin_without_scan_return_wake": 224.7,
+        "inventoryOverlap": {
+          "overlappingPairs": 47,
+          "beforeFirstReadOnly": 0,
+          "afterFirstReadOnly": 14,
+          "both": 33,
+          "beforeUsTotal": 6079.4,
+          "afterUsTotal": 5820.6
+        },
+        "sendToLastReadByOrderUs": [
+          349.9,
+          62.8
+        ],
+        "lastReadToHandlerByOrderUs": [
+          9.3,
+          11.8
+        ]
+      }
+    },
+    "darwin-arm64-b": {
+      "cpu": "Apple M1 (Virtual)",
+      "runner": "macos-26",
+      "sha256": {
+        "SHA256SUMS": "e293ada9d6f4b484429f7c0339bcc917048557dc6cdadedf65a4adf8f53f4946",
+        "after.sha256": "e293ada9d6f4b484429f7c0339bcc917048557dc6cdadedf65a4adf8f53f4946",
+        "before.sha256": "e293ada9d6f4b484429f7c0339bcc917048557dc6cdadedf65a4adf8f53f4946",
+        "host.txt": "7d5440152a2620897200d62edc17bf020b00354af17fa3e6e9e7e3b010bf3621",
+        "plain-1.json": "30d0d1b5e851e932119885003370abef4125fcd4fc8f20b1edea07745022ab80",
+        "plain-2.json": "546b3d6b59dcbe2168d6820e036257da5f98e687f69101c38626a3f2be9d069f",
+        "source.txt": "28e79a4c5fb386b85a8787dffb92769bee36adbe2f43bf60dca90a16afec648e",
+        "trace-phases/host-6065.tsv": "91799bac8c6282921ce7f7c9e247b27f03ce560d2d28c03e039360ac0237e893",
+        "trace-phases/supervisor-6066.tsv": "739a407e3d4bc71566476e947913c8667ed93ce47bef709fc2dfd2a3a0180510",
+        "trace.json": "b55d1f2b6b8b757d0060dae964865674a2c668a5e577bf9756e3fdcd6cbc486b"
+      },
+      "blocks": [
+        {
+          "plain": 1,
+          "pid": {
+            "omniP50Us": 607.25,
+            "stdP50Us": 288.88,
+            "limitUs": 588.88,
+            "marginUs": -18.38,
+            "pairedDeltaP50Us": 266.75
+          },
+          "roundTrip": {
+            "omniP50Us": 2938.33,
+            "stdP50Us": 2546.0,
+            "limitUs": 3182.5,
+            "marginUs": 244.17,
+            "pairedDeltaP50Us": 412.67
+          },
+          "pidByOrder": [
+            {
+              "omniP50Us": 750.46,
+              "stdP50Us": 500.0,
+              "limitUs": 800.0,
+              "marginUs": 49.54,
+              "pairedDeltaP50Us": 367.92
+            },
+            {
+              "omniP50Us": 468.25,
+              "stdP50Us": 246.0,
+              "limitUs": 546.0,
+              "marginUs": 77.75,
+              "pairedDeltaP50Us": 208.75
+            }
+          ]
+        },
+        {
+          "plain": 2,
+          "pid": {
+            "omniP50Us": 712.5,
+            "stdP50Us": 343.46,
+            "limitUs": 643.46,
+            "marginUs": -69.04,
+            "pairedDeltaP50Us": 269.54
+          },
+          "roundTrip": {
+            "omniP50Us": 3107.96,
+            "stdP50Us": 2773.58,
+            "limitUs": 3466.98,
+            "marginUs": 359.02,
+            "pairedDeltaP50Us": 365.04
+          },
+          "pidByOrder": [
+            {
+              "omniP50Us": 838.71,
+              "stdP50Us": 536.21,
+              "limitUs": 836.21,
+              "marginUs": -2.5,
+              "pairedDeltaP50Us": 363.0
+            },
+            {
+              "omniP50Us": 533.08,
+              "stdP50Us": 264.83,
+              "limitUs": 564.83,
+              "marginUs": 31.75,
+              "pairedDeltaP50Us": 257.83
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "prep": 83.1,
+        "env": 19.6,
+        "cwd": 46.9,
+        "lookup": 14.0,
+        "pipe": 4.0,
+        "transfer": 1.2,
+        "codec": 6.2,
+        "ingress": 147.5,
+        "scan": 23.2,
+        "remaining_in": 67.0,
+        "sup_prep": 19.3,
+        "native": 247.1,
+        "sup_post": 4.2,
+        "return": 27.7,
+        "wake": 19.4,
+        "host_post": 11.2,
+        "pid": 623.2,
+        "std": 307.5,
+        "outer": 628.1,
+        "native_vs_std": -47.8,
+        "scan_count": 48,
+        "scan_p90": 350.0,
+        "scan_by_order": [
+          230.9,
+          0.0
+        ],
+        "clock_checks": [
+          55.8,
+          15.5
+        ],
+        "hypothetical_margin_without_scan_cwd_lookup_env": 174.5,
+        "hypothetical_margin_without_scan": 84.9,
+        "hypothetical_margin_without_scan_return_wake": 138.3,
+        "inventoryOverlap": {
+          "overlappingPairs": 48,
+          "beforeFirstReadOnly": 0,
+          "afterFirstReadOnly": 8,
+          "both": 40,
+          "beforeUsTotal": 5543.1,
+          "afterUsTotal": 6310.8
+        },
+        "sendToLastReadByOrderUs": [
+          270.0,
+          67.9
+        ],
+        "lastReadToHandlerByOrderUs": [
+          12.2,
+          13.8
+        ]
+      }
+    },
+    "darwin-x64-a": {
+      "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+      "runner": "macos-15-intel",
+      "sha256": {
+        "SHA256SUMS": "0491be13e6d95834077835b445155da0b2e8237ff4563b2799f0ff9c88791ae9",
+        "after.sha256": "0491be13e6d95834077835b445155da0b2e8237ff4563b2799f0ff9c88791ae9",
+        "before.sha256": "0491be13e6d95834077835b445155da0b2e8237ff4563b2799f0ff9c88791ae9",
+        "host.txt": "23c96622d9558e7e735aa0d9c854e9e741461584892fcaddc38b30d0e9b8f09e",
+        "plain-1.json": "7f6e5c48635e96abdac28b2ba44964a9e68eacb0f5bced7c79db87a5e4d1f1c7",
+        "plain-2.json": "b7667ac806f5a8b08ff92ccd8b831edca9ea4d88ac03843e21ef11ef99648a58",
+        "source.txt": "ffb3e77ad04f3e5398a37b1acea158453e2a99f3010a98b4de1aae784ac3ebcd",
+        "trace-phases/host-23042.tsv": "c5be8d0022aaadd005f3d1b038d0c27d6066eeec8236a7d3a03250546a0ab5fd",
+        "trace-phases/supervisor-23045.tsv": "3adc571a81bf77c670b8ea73e1f8eea23eb46e59dab660bf77b8539f4517c9d6",
+        "trace.json": "007ad3792309d3556f4d27e73452162efb7cd52e4e0a0bd9298d8a6630546a99"
+      },
+      "blocks": [
+        {
+          "plain": 1,
+          "pid": {
+            "omniP50Us": 2006.09,
+            "stdP50Us": 1096.79,
+            "limitUs": 1396.79,
+            "marginUs": -609.3,
+            "pairedDeltaP50Us": 652.04
+          },
+          "roundTrip": {
+            "omniP50Us": 5881.51,
+            "stdP50Us": 4934.06,
+            "limitUs": 6167.58,
+            "marginUs": 286.07,
+            "pairedDeltaP50Us": 870.33
+          },
+          "pidByOrder": [
+            {
+              "omniP50Us": 2148.11,
+              "stdP50Us": 1175.3,
+              "limitUs": 1475.3,
+              "marginUs": -672.81,
+              "pairedDeltaP50Us": 995.04
+            },
+            {
+              "omniP50Us": 1543.68,
+              "stdP50Us": 1068.52,
+              "limitUs": 1368.52,
+              "marginUs": -175.16,
+              "pairedDeltaP50Us": 453.19
+            }
+          ]
+        },
+        {
+          "plain": 2,
+          "pid": {
+            "omniP50Us": 2131.59,
+            "stdP50Us": 1292.52,
+            "limitUs": 1615.65,
+            "marginUs": -515.94,
+            "pairedDeltaP50Us": 829.94
+          },
+          "roundTrip": {
+            "omniP50Us": 6135.42,
+            "stdP50Us": 5315.59,
+            "limitUs": 6644.49,
+            "marginUs": 509.07,
+            "pairedDeltaP50Us": 723.71
+          },
+          "pidByOrder": [
+            {
+              "omniP50Us": 2300.01,
+              "stdP50Us": 1360.51,
+              "limitUs": 1700.64,
+              "marginUs": -599.38,
+              "pairedDeltaP50Us": 956.12
+            },
+            {
+              "omniP50Us": 1795.06,
+              "stdP50Us": 1176.88,
+              "limitUs": 1476.88,
+              "marginUs": -318.19,
+              "pairedDeltaP50Us": 624.52
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "prep": 111.2,
+        "env": 31.1,
+        "cwd": 46.6,
+        "lookup": 30.1,
+        "pipe": 7.5,
+        "transfer": 1.7,
+        "codec": 11.0,
+        "ingress": 550.1,
+        "scan": 451.5,
+        "remaining_in": 111.7,
+        "sup_prep": 31.6,
+        "native": 970.1,
+        "sup_post": 8.3,
+        "return": 72.7,
+        "wake": 60.3,
+        "host_post": 34.4,
+        "pid": 1880.0,
+        "std": 1016.4,
+        "outer": 1882.6,
+        "native_vs_std": -44.2,
+        "scan_count": 48,
+        "scan_p90": 597.3,
+        "scan_by_order": [
+          559.1,
+          0.0
+        ],
+        "clock_checks": [
+          111.7,
+          58.7
+        ],
+        "hypothetical_margin_without_scan_cwd_lookup_env": -19.7,
+        "hypothetical_margin_without_scan": -125.2,
+        "hypothetical_margin_without_scan_return_wake": 12.5,
+        "inventoryOverlap": {
+          "overlappingPairs": 48,
+          "beforeFirstReadOnly": 0,
+          "afterFirstReadOnly": 0,
+          "both": 48,
+          "beforeUsTotal": 11831.5,
+          "afterUsTotal": 15068.7
+        },
+        "sendToLastReadByOrderUs": [
+          644.7,
+          119.1
+        ],
+        "lastReadToHandlerByOrderUs": [
+          19.1,
+          21.6
+        ]
+      }
+    },
+    "darwin-x64-b": {
+      "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+      "runner": "macos-26-intel",
+      "sha256": {
+        "SHA256SUMS": "0491be13e6d95834077835b445155da0b2e8237ff4563b2799f0ff9c88791ae9",
+        "after.sha256": "0491be13e6d95834077835b445155da0b2e8237ff4563b2799f0ff9c88791ae9",
+        "before.sha256": "0491be13e6d95834077835b445155da0b2e8237ff4563b2799f0ff9c88791ae9",
+        "host.txt": "b64fdca613d7ce657f12951920d37a39abc7ecc3b6975a94ee8fb86a0fae138f",
+        "plain-1.json": "9debcc8bad7208dd357a89378165d1fb7d3e366ed0a4fac63c8a779778f2d295",
+        "plain-2.json": "4512deea3c94ea38dfb7c410cfb54795e5ada461f1e5dca10a871e91443d9945",
+        "source.txt": "ffb3e77ad04f3e5398a37b1acea158453e2a99f3010a98b4de1aae784ac3ebcd",
+        "trace-phases/host-28650.tsv": "0d1dfe1b27e826150bef2caacdb9366384ba03c3f4ae61fe26c08fa70931d02e",
+        "trace-phases/supervisor-28651.tsv": "8f059593ff713a53fdf9b454a886e06e42ea8c8e74c7f2b52e8788d99ec427cf",
+        "trace.json": "de2ec85afa31c7a87abe439b98a232b74e81097b6ab04fbd1863dc3ed693241a"
+      },
+      "blocks": [
+        {
+          "plain": 1,
+          "pid": {
+            "omniP50Us": 2416.95,
+            "stdP50Us": 1562.3,
+            "limitUs": 1952.88,
+            "marginUs": -464.07,
+            "pairedDeltaP50Us": 811.25
+          },
+          "roundTrip": {
+            "omniP50Us": 8938.73,
+            "stdP50Us": 8028.99,
+            "limitUs": 10036.23,
+            "marginUs": 1097.5,
+            "pairedDeltaP50Us": 1143.86
+          },
+          "pidByOrder": [
+            {
+              "omniP50Us": 2891.22,
+              "stdP50Us": 1731.99,
+              "limitUs": 2164.99,
+              "marginUs": -726.23,
+              "pairedDeltaP50Us": 1183.08
+            },
+            {
+              "omniP50Us": 2127.28,
+              "stdP50Us": 1455.84,
+              "limitUs": 1819.79,
+              "marginUs": -307.49,
+              "pairedDeltaP50Us": 627.14
+            }
+          ]
+        },
+        {
+          "plain": 2,
+          "pid": {
+            "omniP50Us": 2181.46,
+            "stdP50Us": 1392.18,
+            "limitUs": 1740.22,
+            "marginUs": -441.24,
+            "pairedDeltaP50Us": 733.53
+          },
+          "roundTrip": {
+            "omniP50Us": 8344.86,
+            "stdP50Us": 7293.47,
+            "limitUs": 9116.83,
+            "marginUs": 771.97,
+            "pairedDeltaP50Us": 764.57
+          },
+          "pidByOrder": [
+            {
+              "omniP50Us": 2485.18,
+              "stdP50Us": 1459.02,
+              "limitUs": 1823.77,
+              "marginUs": -661.4,
+              "pairedDeltaP50Us": 1040.19
+            },
+            {
+              "omniP50Us": 1832.97,
+              "stdP50Us": 1333.43,
+              "limitUs": 1666.79,
+              "marginUs": -166.18,
+              "pairedDeltaP50Us": 502.36
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "prep": 151.4,
+        "env": 32.3,
+        "cwd": 77.9,
+        "lookup": 34.0,
+        "pipe": 8.5,
+        "transfer": 2.2,
+        "codec": 11.2,
+        "ingress": 517.9,
+        "scan": 435.8,
+        "remaining_in": 129.3,
+        "sup_prep": 32.6,
+        "native": 1268.0,
+        "sup_post": 13.3,
+        "return": 87.8,
+        "wake": 67.6,
+        "host_post": 35.6,
+        "pid": 2089.8,
+        "std": 1382.8,
+        "outer": 2093.5,
+        "native_vs_std": -92.3,
+        "scan_count": 48,
+        "scan_p90": 757.7,
+        "scan_by_order": [
+          681.9,
+          0.0
+        ],
+        "clock_checks": [
+          120.3,
+          61.1
+        ],
+        "hypothetical_margin_without_scan_cwd_lookup_env": 36.6,
+        "hypothetical_margin_without_scan": -107.5,
+        "hypothetical_margin_without_scan_return_wake": 49.3,
+        "inventoryOverlap": {
+          "overlappingPairs": 48,
+          "beforeFirstReadOnly": 0,
+          "afterFirstReadOnly": 0,
+          "both": 48,
+          "beforeUsTotal": 14089.9,
+          "afterUsTotal": 17509.2
+        },
+        "sendToLastReadByOrderUs": [
+          782.4,
+          121.9
+        ],
+        "lastReadToHandlerByOrderUs": [
+          19.7,
+          22.1
+        ]
+      }
+    },
+    "win32-x64-msvc-a": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "runner": "windows-2022",
+      "sha256": {
+        "SHA256SUMS": "68c82dfcb8492cd162813de11220e11ddb783e400f5e25b4a4c0deac4cfbd621",
+        "after.sha256": "68c82dfcb8492cd162813de11220e11ddb783e400f5e25b4a4c0deac4cfbd621",
+        "before.sha256": "68c82dfcb8492cd162813de11220e11ddb783e400f5e25b4a4c0deac4cfbd621",
+        "host.txt": "760baf9fd35744415a637d8cf8bff5c5b20940dc4a77f59682eeb0bf89ece46d",
+        "plain-1.json": "d05eadac40f1b28381766e9ed7899c67a3e09602e8007645312672f469bbce69",
+        "plain-2.json": "9c24173b16e36094f867c112dc2aab41ba7f42d0bd7e6b505718236a136b0a34",
+        "source.txt": "27f6acf0697e5fe6b8c979212fcc02770e2797c7746c3ecaa6af715a0f33d234",
+        "trace-phases/host-8084.tsv": "598bfa2519d14835fc41c8d0ff50adbc0511cea730cf62f40212858cf3c7126b",
+        "trace-phases/supervisor-2208.tsv": "e20d70195e66a95854402442334a2a65c9083ef26ff50f3587bcf4d8da8a2afe",
+        "trace.json": "4159b730609bd0f04bbd8cd2e81d92d2d2faafdb40ae580ebfc6edeeea1fc703"
+      },
+      "blocks": [
+        {
+          "plain": 1,
+          "pid": {
+            "omniP50Us": 911.8,
+            "stdP50Us": 608.7,
+            "limitUs": 908.7,
+            "marginUs": -3.1,
+            "pairedDeltaP50Us": 291.9
+          },
+          "roundTrip": {
+            "omniP50Us": 2756.3,
+            "stdP50Us": 2417.4,
+            "limitUs": 3021.75,
+            "marginUs": 265.45,
+            "pairedDeltaP50Us": 320.9
+          },
+          "pidByOrder": [
+            {
+              "omniP50Us": 919.9,
+              "stdP50Us": 625.4,
+              "limitUs": 925.4,
+              "marginUs": 5.5,
+              "pairedDeltaP50Us": 284.2
+            },
+            {
+              "omniP50Us": 896.6,
+              "stdP50Us": 589.0,
+              "limitUs": 889.0,
+              "marginUs": -7.6,
+              "pairedDeltaP50Us": 294.9
+            }
+          ]
+        },
+        {
+          "plain": 2,
+          "pid": {
+            "omniP50Us": 883.7,
+            "stdP50Us": 604.2,
+            "limitUs": 904.2,
+            "marginUs": 20.5,
+            "pairedDeltaP50Us": 286.7
+          },
+          "roundTrip": {
+            "omniP50Us": 2669.1,
+            "stdP50Us": 2311.6,
+            "limitUs": 2889.5,
+            "marginUs": 220.4,
+            "pairedDeltaP50Us": 341.3
+          },
+          "pidByOrder": [
+            {
+              "omniP50Us": 894.2,
+              "stdP50Us": 619.5,
+              "limitUs": 919.5,
+              "marginUs": 25.3,
+              "pairedDeltaP50Us": 270.9
+            },
+            {
+              "omniP50Us": 871.8,
+              "stdP50Us": 570.5,
+              "limitUs": 870.5,
+              "marginUs": -1.3,
+              "pairedDeltaP50Us": 304.4
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "prep": 71.1,
+        "env": 15.4,
+        "cwd": 32.0,
+        "lookup": 20.2,
+        "pipe": 16.3,
+        "transfer": 2.8,
+        "codec": 6.9,
+        "ingress": 54.5,
+        "scan": 0.0,
+        "remaining_in": 54.5,
+        "sup_prep": 39.6,
+        "native": 553.9,
+        "sup_post": 20.2,
+        "return": 43.1,
+        "wake": 21.4,
+        "host_post": 20.5,
+        "pid": 859.1,
+        "std": 578.2,
+        "outer": 860.8,
+        "sup_env": 5.2,
+        "sup_cwd": 23.5,
+        "job": 1.9,
+        "queue_in": 13.4,
+        "queue_out": 17.3,
+        "handoffs": 31.1,
+        "native_vs_std": -23.8,
+        "scan_count": 0,
+        "scan_p90": 0.0,
+        "scan_by_order": [
+          0.0,
+          0.0
+        ],
+        "clock_checks": [
+          46.2,
+          23.7
+        ],
+        "hypothetical_margin_without_scan_cwd_lookup_env": 92.8,
+        "hypothetical_margin_without_handoffs": 45.9,
+        "hypothetical_margin_without_handoffs_sup_cwd": 70.7,
+        "hypothetical_margin_without_scan": 17.4,
+        "hypothetical_margin_without_scan_return_wake": 82.4,
+        "hypothetical_margin_without_cwd_lookup_sup_cwd": 98.2,
+        "hypothetical_margin_without_env_codec_sup_env": 50.2,
+        "sendToLastReadByOrderUs": [
+          19.6,
+          23.8
+        ],
+        "lastReadToHandlerByOrderUs": [
+          30.1,
+          34.1
+        ]
+      }
+    },
+    "win32-x64-msvc-b": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "runner": "windows-2025",
+      "sha256": {
+        "SHA256SUMS": "68c82dfcb8492cd162813de11220e11ddb783e400f5e25b4a4c0deac4cfbd621",
+        "after.sha256": "68c82dfcb8492cd162813de11220e11ddb783e400f5e25b4a4c0deac4cfbd621",
+        "before.sha256": "68c82dfcb8492cd162813de11220e11ddb783e400f5e25b4a4c0deac4cfbd621",
+        "host.txt": "66db933c657ac7d6bd9a031d7311b61f6c404938d84813a5fd15d6e4e6e5d570",
+        "plain-1.json": "e9ba17e81c0dfe4ef4e404d2a56b669d90ce428bff3454d25530bc3d87988ecf",
+        "plain-2.json": "a62ed5a9d8a33232d292ff0977a1235ffa153a10984de98d0c0513dec08d535e",
+        "source.txt": "27f6acf0697e5fe6b8c979212fcc02770e2797c7746c3ecaa6af715a0f33d234",
+        "trace-phases/host-6352.tsv": "e01e8e235cb3abb030d84534b3aa52a50f1c3d5c394a8d32f99befc72979bbfa",
+        "trace-phases/supervisor-8536.tsv": "5aa7b84805ed1aa984d9db7fe9ba58033a68d2518b5c20278cc2903fbed77a6a",
+        "trace.json": "e5aafbc09946bd3d4b02a01a3028c2b1f0fd6a251260f12853bfc0b361b2c875"
+      },
+      "blocks": [
+        {
+          "plain": 1,
+          "pid": {
+            "omniP50Us": 1717.4,
+            "stdP50Us": 1325.2,
+            "limitUs": 1656.5,
+            "marginUs": -60.9,
+            "pairedDeltaP50Us": 404.3
+          },
+          "roundTrip": {
+            "omniP50Us": 4998.9,
+            "stdP50Us": 4462.1,
+            "limitUs": 5577.62,
+            "marginUs": 578.73,
+            "pairedDeltaP50Us": 531.5
+          },
+          "pidByOrder": [
+            {
+              "omniP50Us": 1733.7,
+              "stdP50Us": 1353.6,
+              "limitUs": 1692.0,
+              "marginUs": -41.7,
+              "pairedDeltaP50Us": 402.9
+            },
+            {
+              "omniP50Us": 1710.7,
+              "stdP50Us": 1299.0,
+              "limitUs": 1623.75,
+              "marginUs": -86.95,
+              "pairedDeltaP50Us": 413.3
+            }
+          ]
+        },
+        {
+          "plain": 2,
+          "pid": {
+            "omniP50Us": 1780.2,
+            "stdP50Us": 1362.5,
+            "limitUs": 1703.12,
+            "marginUs": -77.08,
+            "pairedDeltaP50Us": 422.8
+          },
+          "roundTrip": {
+            "omniP50Us": 5095.6,
+            "stdP50Us": 4580.5,
+            "limitUs": 5725.62,
+            "marginUs": 630.02,
+            "pairedDeltaP50Us": 511.6
+          },
+          "pidByOrder": [
+            {
+              "omniP50Us": 1799.0,
+              "stdP50Us": 1384.9,
+              "limitUs": 1731.12,
+              "marginUs": -67.88,
+              "pairedDeltaP50Us": 414.1
+            },
+            {
+              "omniP50Us": 1772.5,
+              "stdP50Us": 1328.3,
+              "limitUs": 1660.38,
+              "marginUs": -112.12,
+              "pairedDeltaP50Us": 434.3
+            }
+          ]
+        }
+      ],
+      "trace": {
+        "prep": 111.3,
+        "env": 22.0,
+        "cwd": 53.7,
+        "lookup": 23.2,
+        "pipe": 24.7,
+        "transfer": 4.4,
+        "codec": 10.8,
+        "ingress": 85.1,
+        "scan": 0.0,
+        "remaining_in": 85.1,
+        "sup_prep": 51.3,
+        "native": 1256.3,
+        "sup_post": 34.0,
+        "return": 64.6,
+        "wake": 30.1,
+        "host_post": 28.6,
+        "pid": 1713.9,
+        "std": 1312.4,
+        "outer": 1716.8,
+        "sup_env": 7.7,
+        "sup_cwd": 24.3,
+        "job": 3.0,
+        "queue_in": 20.9,
+        "queue_out": 22.4,
+        "handoffs": 43.6,
+        "native_vs_std": -57.1,
+        "scan_count": 0,
+        "scan_p90": 0.0,
+        "scan_by_order": [
+          0.0,
+          0.0
+        ],
+        "clock_checks": [
+          65.4,
+          47.3
+        ],
+        "hypothetical_margin_without_scan_cwd_lookup_env": 32.0,
+        "hypothetical_margin_without_handoffs": -33.2,
+        "hypothetical_margin_without_handoffs_sup_cwd": -2.9,
+        "hypothetical_margin_without_scan": -76.3,
+        "hypothetical_margin_without_scan_return_wake": 21.3,
+        "hypothetical_margin_without_cwd_lookup_sup_cwd": 29.5,
+        "hypothetical_margin_without_env_codec_sup_env": -28.0,
+        "sendToLastReadByOrderUs": [
+          27.1,
+          35.5
+        ],
+        "lastReadToHandlerByOrderUs": [
+          48.3,
+          57.6
+        ]
+      }
+    }
+  }
+}
