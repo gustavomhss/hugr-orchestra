@@ -166,7 +166,11 @@ Reopening an uncertain operation reads its complete host record again, including
 
 **Operations** contains health and maintenance work, including index and merge checks, context-size inspection and discovery. Discovery exposes interview questions, candidate mining and producer configuration through the existing native mechanisms. Model-dependent actions require an available provider.
 
-A project without an Atlas store shows the setup action. Setup uses the native installer and indexer; its result distinguishes successful installation from unavailable indexing. An unavailable server, unreadable store, refused action and empty result remain different states.
+On the first visit to a Git project, **Code map** reads the local Git index, including staged paths. It shows tracked files and folders even before anyone sets up an Atlas store. Untracked files stay out of this map. Opening it does not install packages, change the checkout or send code to a provider. When no approved Genesis collection is configured, **Library** offers a link to the map with the tracked file count.
+
+To create the project store and run the dependency indexer, choose **Operations → Set up Atlas**. If there are no tracked files or Atlas cannot open a local Git index, the setup action remains available directly. Setup reports installation and indexing separately. A project can have a working file map while dependency coverage is still partial. Facts, approved documents, memory and declared responsibilities come from each project's own sources and approvals.
+
+The Desktop window can reuse a recent local reading for up to one minute when you return to Atlas. Use **Refresh** after an external change to request a new reading immediately. Changes made in Atlas trigger a new project reading.
 
 A missing source, incomplete index or unreadable projection does not prove that no facts or dependencies exist. Expand **Reading and evidence** to understand the available sources before relying on an answer.
 

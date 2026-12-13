@@ -7,6 +7,6 @@
     }
   },
   "references": [],
-  "include": ["*.ts", "../atlas-platform-delivery/*.ts"],
+  "include": ["*.ts", "../atlas-platform-delivery/*.ts", "../installed-release/linux.ts", "../installed-release/prepare-linux.ts"],
   "exclude": []
 }

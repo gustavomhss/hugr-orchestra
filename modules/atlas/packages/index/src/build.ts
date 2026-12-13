@@ -234,7 +234,7 @@ function distDescriptor(rest: string) {
  * `local N` symbols across every document that happens to reuse the same small integer id, first-definition
  * -wins — fabricating a cross-document edge the SCIP data never asserted.
  */
-function deriveEdges(scip: ScipOutput): DepEdge[] {
+export function deriveEdges(scip: ScipOutput): DepEdge[] {
   const defs = new Map<string, Hash>()
   for (const doc of scip.documents) {
     const h = docHash(doc.relativePath)

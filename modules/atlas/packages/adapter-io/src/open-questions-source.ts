@@ -3,7 +3,7 @@
 // Reads what the pure question rules (`@atlas/genesis` open-questions.ts) need from one repository: the live current
 // facts (retired ones excluded, R6), each unit's policy owner (`terrainOwner`, the owner `atlas own` prints), and each
 // file's blast — how many files depend on it in the code index's reverse closure. Only a requested blast builds the
-// index from the working tree and `.atlas/index.scip` (no dump ⇒ no edges ⇒ every blast is 0), at most once per call;
+// edge ledger from `.atlas/index.scip` (no dump ⇒ no edges ⇒ every blast is 0), at most once per call;
 // it is not a leg of the composed runtime because `compose.ts` has no room under the godfile ceiling.
 //
 // `interviewOf` (D29) serves one batch over those questions for the CLI and the Atlas screen alike. A question is
@@ -14,10 +14,9 @@ import { join } from "node:path"
 import type { Hash } from "@atlas/contracts"
 import { assembleInterview, deriveOpenQuestions } from "@atlas/genesis"
 import type { QuestionFact, RankedQuestion } from "@atlas/genesis"
-import { build, createDepgraph, nodeHashOfPath } from "@atlas/index"
+import { createDepgraph, deriveEdges, nodeHashOfPath } from "@atlas/index"
 import { currentNodes, isRetired } from "@atlas/knowledge"
 import type { GroundedFact } from "@atlas/knowledge"
-import { walkFileTree } from "./fs.js"
 import { CAS_REL } from "./okf-store.js"
 import { terrainOwner } from "./own-source.js"
 import { loadPolicy } from "./policy.js"
@@ -61,7 +60,8 @@ export function openQuestionsOf(repoPath: string, answered: ReadonlySet<string>)
     facts,
     ownerOf: (unit) => terrainOwner(policy, unit),
     blast: (file) => {
-      depgraph ??= createDepgraph(build(walkFileTree(repoPath), readScipOrEmpty(join(repoPath, SCIP_INDEX_REL))).edges)
+      // Question ranking consumes only SCIP edges. Building the spatial tree here reads every tracked file.
+      depgraph ??= createDepgraph(deriveEdges(readScipOrEmpty(join(repoPath, SCIP_INDEX_REL))))
       const self = nodeHashOfPath(file)
       return depgraph.reverseClosure(self).closure.filter((h) => h !== self).length
     },

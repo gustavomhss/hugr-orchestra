@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs"
 import { join, posix, resolve } from "node:path"
 import { deserializeSCIP, SymbolRole } from "@c4312/scip"
-import { build, nodeHashOfPath } from "@atlas/index"
+import { deriveEdges, nodeHashOfPath } from "@atlas/index"
 import type { ScipDocument } from "@atlas/index"
 import { rootedPath, rootedScipDocumentPath, SCIP_INDEX_DIR_REL, SCIP_INDEX_REL, SCIP_ROOTS_FILE } from "../scip.js"
 import { freezeRead, readDigest } from "./read-source.js"
@@ -35,7 +35,7 @@ let catalog: { readonly key: string; readonly value: CatalogIndexRead } | undefi
 /**
  * Decode the exact bytes whose digest is returned. The general SCIP reader's mtime/size memo cannot identify a
  * repeated UI read: an equal-length replacement on the same mtime would otherwise attach new identity to old edges.
- * Dependency derivation remains the native `build` operation, including its symbol canonicalization and local guard.
+ * Dependency derivation remains the native `deriveEdges` operation, including its symbol canonicalization and local guard.
  */
 export function readCatalogIndex(repoPath: string, sources: AtlasReadSources, mode: "summary"): CatalogIndexRead
 export function readCatalogIndex(repoPath: string, sources: AtlasReadSources, mode?: "verification"): CatalogIndexVerificationRead
@@ -112,7 +112,7 @@ export function readCatalogIndex(
   // Kernel path hashing intentionally normalizes NFC. Two distinct native Git paths can share that hash;
   // their dependency endpoint is ambiguous, so never pick the last path and fabricate a correspondence.
   const pathOf = new Map([...pathsByHash].flatMap(([hash, paths]) => paths.length === 1 ? [[hash, paths[0]!] as const] : []))
-  const ledger = build({ path: ".", children: [] }, { documents }).edges
+  const ledger = deriveEdges({ documents })
   const unmapped = ledger.filter((edge) => !pathOf.has(String(edge.from)) || (edge.to !== null && !pathOf.has(String(edge.to))))
   const edges = ledger.flatMap((edge): AtlasCatalogEdge[] => {
     const from = pathOf.get(String(edge.from))

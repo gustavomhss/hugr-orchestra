@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url"
 import timers from "node:timers/promises"
 import { rendererCsp } from "../../src/main/renderer-origin"
 import { prepareWindowsFallbackAcl } from "../installed-release/windows-acl"
-import { command } from "./launch.command"
+import { command, systemEnvironment } from "./launch.command"
 import { emergency, identity, normalMacQuit, observe, remaining } from "./launch.process"
 import type { Identity } from "./launch.process"
 import { prepareProfile } from "./launch.profile"
@@ -109,7 +109,20 @@ try {
   const project = join(dirname(profile), `installed-project-${process.env.GITHUB_RUN_ID}`)
   await mkdir(project, { recursive: false })
   await writeFile(join(project, "README.md"), "Disposable installed Desktop qualification project.\n", { flag: "wx" })
+  await writeFile(join(project, "sample.ts"), "export const installedAtlasSample = 'Atlas qualification'\n", { flag: "wx" })
   const expectedProject = await realpath(project)
+  const gitControls = join(evidence, "git-controls")
+  await mkdir(gitControls)
+  await mkdir(join(gitControls, "hooks"))
+  await writeFile(join(gitControls, "config"), "", { flag: "wx" })
+  const gitEnv = { ...systemEnvironment(), GIT_CONFIG_GLOBAL: join(gitControls, "config"), GIT_CONFIG_NOSYSTEM: "1" }
+  const git = (args: string[]) => command("git", ["-c", `core.hooksPath=${join(gitControls, "hooks")}`, ...args],
+    { cwd: expectedProject, env: gitEnv })
+  await git(["init"])
+  await git(["add", "README.md", "sample.ts"])
+  await git(["-c", "user.name=Atlas qualification", "-c", "user.email=atlas@example.invalid", "-c", "commit.gpgsign=false",
+    "commit", "-m", "Create disposable qualification project"])
+  const revision = (await git(["rev-parse", "HEAD"])).stdout.trim()
   result.step = "launch-installed-app"
   app = spawn(executable, ["--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0", "--lang=en-US"], {
     cwd: receipt.installedRoot, env: native.environment, stdio: ["ignore", "pipe", "pipe"], windowsHide: false,
@@ -249,6 +262,43 @@ try {
   await page.screenshot({ path: join(evidence, "project-selected.png"), animations: "disabled" })
   result.observations.folder = { path: expectedProject, dialog: picker.stdout.trim(), approvalStatus: approved.status(),
     trusted: true, projectID: current.project.id, listingStatus: listing.response.status(), visible: true }
+  result.step = "atlas-code-map"
+  const extensions = page.getByRole("button", { name: "Extensions", exact: true })
+  if (await extensions.getAttribute("aria-expanded") === "false") await extensions.click()
+  await expect(extensions).toHaveAttribute("aria-expanded", "true")
+  const atlas = page.locator("#orchestra-advanced-navigation").getByRole("button", { name: "Atlas", exact: true })
+  const openedAt = performance.now()
+  const snapshotReading = page.waitForResponse(async (response) => {
+    const url = new URL(response.url())
+    if (url.origin !== backend.origin || url.pathname !== "/api/atlas/snapshot" || response.request().method() !== "GET") return false
+    const directory = url.searchParams.get("location[directory]")
+    return !!directory && await realpath(directory).catch(() => undefined) === expectedProject
+  }, { timeout: 8000 })
+  const [snapshotResponse] = await Promise.all([snapshotReading, atlas.click()])
+  assert.ok(snapshotResponse.ok(), `Atlas snapshot returned HTTP ${snapshotResponse.status()}`)
+  const snapshot = await snapshotResponse.json() as { data: { state: string; catalog?: { nodes: { id: string; tracked: boolean }[] };
+    readManifest?: { code?: { revision?: string } } } }
+  const snapshotMs = Math.round(performance.now() - openedAt)
+  await writeFile(join(evidence, "atlas-snapshot.json"), JSON.stringify(snapshot, null, 2) + "\n", { flag: "wx" })
+  assert.equal(snapshot.data.state, "ok")
+  assert.equal(snapshot.data.readManifest?.code?.revision, revision)
+  assert.ok(snapshot.data.catalog?.nodes.some((node) => node.id === "sample.ts" && node.tracked), "Atlas must discover the tracked sample file")
+  const navigation = page.locator('[data-atlas-v2="navigation"]')
+  const mapLink = navigation.locator('a[data-atlas-destination="code-map"]')
+  if (!(await mapLink.isVisible())) await navigation.locator('[data-atlas-nav-toggle]').click()
+  await mapLink.click()
+  const explorer = page.locator('[data-atlas-v2="explorer"]')
+  await expect(explorer).toHaveAttribute("data-presentation", "map")
+  await expect(explorer.locator(".atv-canvas-scroll")).toHaveAttribute("data-ready", "true")
+  const file = explorer.locator('article[data-node-id="sample.ts"] button.atv-node-select')
+  await expect(file).toBeVisible()
+  await file.click()
+  const inspector = page.locator('[data-atlas-v2="inspector"]')
+  await expect(inspector).toHaveAttribute("data-selected-id", "sample.ts")
+  await expect(inspector.getByRole("heading", { level: 2, name: "sample.ts", exact: true })).toBeVisible()
+  await page.screenshot({ path: join(evidence, "atlas-code-map.png"), animations: "disabled" })
+  result.observations.atlas = { snapshotMs, inspectorMs: Math.round(performance.now() - openedAt), revision, snapshotStatus: snapshotResponse.status(), file: "sample.ts", selected: true,
+    scope: "Structural code map from a fresh project; no SCIP index or knowledge store is prepopulated" }
   result.step = "normal-quit"
   await sample()
   if (process.platform === "darwin") await normalMacQuit(main, receipt.installedRoot)

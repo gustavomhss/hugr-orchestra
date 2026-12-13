@@ -21,8 +21,8 @@
 // composes (compose.ts:175), and closes over it. A write that carries `token` sets the variable for exactly that one
 // synchronous `composeRuntime` call and restores the previous value before anything else can run.
 //
-// A repository with no `.atlas/` directory answers `{ state: "empty" }` from every method but `install` (D37), which
-// creates it; the check runs on each call.
+// Without a store, the host may request a read-only Git catalog from `snapshot`. Governed operations still
+// require an existing store, and `install` remains the explicit action that creates it.
 import { existsSync } from "node:fs"
 import { basename, join } from "node:path"
 import { asHash } from "@atlas/kernel"
@@ -163,7 +163,13 @@ const EMPTY: AtlasEmpty = { state: "empty" }
 export function openSurface(repoPath: string, options: AtlasSurfaceOptions = {}): AtlasSurface {
   const absent = () => !existsSync(join(repoPath, ".atlas"))
   return {
-    snapshot: () => (absent() ? EMPTY : capturedSnapshot(repoPath, options).snapshot),
+    snapshot() {
+      if (!absent()) return capturedSnapshot(repoPath, options).snapshot
+      if (!options.structuralWhenAbsent || !existsSync(join(repoPath, ".git"))) return EMPTY
+      const code = readCatalogCode(repoPath, "local")
+      if (code.source.enumeration !== "complete" || code.files.length === 0) return EMPTY
+      return capturedSnapshot(repoPath, options, false, code).snapshot
+    },
     install: () => install(repoPath),
     reasoning: (id) => (absent() ? EMPTY : readReasoning(readStoreFiles(repoPath), id)),
     own: (scope) => (absent() ? EMPTY : own(repoPath, scope)),
@@ -186,17 +192,17 @@ export function openSurface(repoPath: string, options: AtlasSurfaceOptions = {})
 }
 
 function capturedSnapshot(repoPath: string, options: AtlasSurfaceOptions, verification: true): { snapshot: AtlasSnapshot; index: CatalogIndexVerificationRead }
-function capturedSnapshot(repoPath: string, options: AtlasSurfaceOptions, verification?: false): { snapshot: AtlasSnapshot; index: CatalogIndexRead }
-function capturedSnapshot(repoPath: string, options: AtlasSurfaceOptions, verification = false) {
+function capturedSnapshot(repoPath: string, options: AtlasSurfaceOptions, verification?: false, bootstrap?: ReturnType<typeof readCatalogCode>): { snapshot: AtlasSnapshot; index: CatalogIndexRead }
+function capturedSnapshot(repoPath: string, options: AtlasSurfaceOptions, verification = false, bootstrap?: ReturnType<typeof readCatalogCode>) {
   const sources = createReadSources(repoPath)
-  const code = readCatalogCode(repoPath)
+  const code = bootstrap ?? readCatalogCode(repoPath)
   const files = readStoreFiles(repoPath, sources)
   const rows = pendingFacts(files)
   sources.read(".atlas/policy.json")
   const index = verification ? readCatalogIndex(repoPath, sources) : readCatalogIndex(repoPath, sources, "summary")
   const memory = readMemoryState(repoPath)
   const orientation = readOrientationState(repoPath)
-  const territory = readTerritoryState(repoPath, sources)
+  const territory = bootstrap ? { territories: [], catalog: null } : readTerritoryState(repoPath, sources)
   const values: Omit<AtlasSnapshot, "readManifest" | "readOperation" | "catalog"> = {
     state: "ok",
     project: basename(repoPath),
@@ -205,17 +211,17 @@ function capturedSnapshot(repoPath: string, options: AtlasSurfaceOptions, verifi
     scip: index.scip,
     dependents: index.dependents,
     dependentCount: index.dependentCount,
-    tracked: trackedStore(repoPath),
+    tracked: trackedStore(repoPath, bootstrap?.files),
     langs: langCounts(code.files),
-    facts: withDrift(repoPath, rows.facts),
-    candidates: withDrift(repoPath, rows.candidates),
+    facts: bootstrap ? [] : withDrift(repoPath, rows.facts),
+    candidates: bootstrap ? [] : withDrift(repoPath, rows.candidates),
     children: childrenOf(code.files),
-    own: readOwn(repoPath, sources),
+    own: bootstrap ? null : readOwn(repoPath, sources),
     memory: memory.memory,
     orientation: orientation.orientation,
     territories: territory.territories,
   }
-  const readManifest = snapshotReadManifest({ repoPath, options, code, finalCode: code.recaptureWitness(), index, store: files, sources, memory, orientation, territory, values })
+  const readManifest = snapshotReadManifest({ repoPath, options, code, finalCode: code.recaptureWitness(), index, store: files, sources, memory, orientation, territory, values, bootstrap: bootstrap !== undefined })
   const readOperation = identifyReadOperation(readManifest, {
     kind: "snapshot",
     scope: ".",

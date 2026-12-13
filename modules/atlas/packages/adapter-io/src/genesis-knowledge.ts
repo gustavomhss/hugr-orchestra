@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto"
 import { constants } from "node:fs"
 import { lstat, open } from "node:fs/promises"
 import { join } from "node:path"
@@ -73,17 +74,35 @@ export async function readGenesisKnowledge(scopes: readonly Scope[], mounts: rea
   return rows.flat()
 }
 
+// Cache the successful identity check only. Always reopen the file, fingerprint its exact
+// bytes and decode a fresh value. Equal sizes, timestamps or paths never establish a hit.
+const verified = new Map<string, string>()
+const maxIdentities = 2048
+
 async function readObject<T>(cas: string, hash: string): Promise<T> {
   if (!digest.test(hash)) throw new Error("Invalid Genesis CAS identity")
   const path = join(cas, hash.slice(0, 2), hash)
   if (!isContainedIn(cas, path)) throw new Error("Invalid Genesis CAS path")
-  const value = await readGenesisJSON(path, maxCasBytes) as Parameters<typeof id>[0]
-  if (id(value) !== hash) throw new Error("Genesis CAS identity mismatch")
+  const bytes = await readGenesisBytes(path, maxCasBytes)
+  const fingerprint = createHash("sha256").update(bytes).digest("hex")
+  const value = JSON.parse(decoder.decode(bytes)) as Parameters<typeof id>[0]
+  if (verified.get(hash) !== fingerprint) {
+    if (id(value) !== hash) throw new Error("Genesis CAS identity mismatch")
+    verified.set(hash, fingerprint)
+    if (verified.size > maxIdentities) {
+      const oldest = verified.keys().next().value
+      if (oldest !== undefined) verified.delete(oldest)
+    }
+  }
   return value as T
 }
 
 /** Read a regular local Genesis file without following the final symlink or reading past its byte limit. */
 export async function readGenesisJSON(path: string, maxBytes: number): Promise<unknown> {
+  return JSON.parse(decoder.decode(await readGenesisBytes(path, maxBytes))) as unknown
+}
+
+async function readGenesisBytes(path: string, maxBytes: number) {
   const before = await lstat(path)
   if (!before.isFile() || before.size > maxBytes) throw new Error("Invalid Genesis file")
   const flags = constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0)
@@ -101,7 +120,7 @@ export async function readGenesisJSON(path: string, maxBytes: number): Promise<u
       length += bytesRead
     }
     if (length !== metadata.size) throw new Error("Genesis file changed")
-    return JSON.parse(decoder.decode(bytes.subarray(0, length))) as unknown
+    return bytes.subarray(0, length)
   } finally {
     await file.close()
   }
