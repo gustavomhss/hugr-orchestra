@@ -1,0 +1,436 @@
+{
+  "schema": "genesis.merge-maintenance-delta/v1",
+  "previous_round": "../delta-ledger.json",
+  "source_baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+  "patches": [
+    {
+      "key": "s1.core.extensions",
+      "base": {
+        "commit": "7926827ab0395cb963287b562f4244406d1c8494",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-88.json",
+        "git_blob": "6c16d7ab8cdbc2c6a2382f22dc52df547611ccdb",
+        "json_pointer": "/documents/2/candidate/body",
+        "body_sha256": "044f6c5792951d9990d64d6171a526ee5d332103758a8c1c40dc7ba2241ce538"
+      },
+      "target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "prs": [
+        1959
+      ],
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## Normative intent and gaps",
+      "patch": "\n\n**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1959).** The merged ordinary MCP tool request passes an AbortSignal, timeout and `resetTimeoutOnProgress: false`; progress does not extend the configured client wait. A timed-out remote mutation may have occurred and needs outcome verification before retry. Fatal stdio output errors initiate connection close and stop the owned local process tree; close gives stdin/exit a bounded opportunity and calls the process stop port. The capability MCP path separately bounds pending session acquisition (default 32) and operations (default 16), as well as bytes, generations, pages and request IDs; pending mutations can settle as outcome_unknown on timeout. These are distinct scoped controls, not universal cancellation or sandbox guarantees.\n\nSources: [packages/core/src/mcp.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/mcp.ts); [packages/core/src/mcp/stdio.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/mcp/stdio.ts); [packages/core/src/capability/mcp/index.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/capability/mcp/index.ts); [docs/guides/mcp-and-cli-failures.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/guides/mcp-and-cli-failures.md); [docs/audits/launch-readiness-final-2026-12-08.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/audits/launch-readiness-final-2026-12-08.md). Existing exact-tree qualification: [#1959 / 48206777035](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48206777035), 103 applicable jobs successful and one applicability skip on the merged tree, non-sandbox scope only. Evidence is reused only for the stated scope; this draft has no new semantic vote or native admission.\n\n",
+      "output": "bodies/s1.core.extensions.md",
+      "source_refs": [
+        {
+          "path": "packages/core/src/mcp.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "e0d4e2f4bf5b10e4f2f97bf9737cc6ccafe95854"
+        },
+        {
+          "path": "packages/core/src/mcp/stdio.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "4031b8129c84b11a2642029b0c01ff6242d38987"
+        },
+        {
+          "path": "packages/core/src/capability/mcp/index.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "bd233e39689daeeff9b67939f8ad38da2c7346a5"
+        },
+        {
+          "path": "docs/guides/mcp-and-cli-failures.md",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "5cd0a3f8e095370c5c4b2f34c862df93f17d5284"
+        },
+        {
+          "path": "docs/audits/launch-readiness-final-2026-12-08.md",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "a1e1d8c464ab0cea80bfbec6e04fe2d970569216"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.security",
+      "base": {
+        "commit": "7926827ab0395cb963287b562f4244406d1c8494",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-90.json",
+        "git_blob": "5d6dff1546e50191a0c47cd145d65431e8ad079d",
+        "json_pointer": "/documents/0/candidate/body",
+        "body_sha256": "5c6e2e4b20d1abe30918aa3cf29565296ef1318f30374905e41ec832b3ec70d0"
+      },
+      "target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "prs": [
+        1959
+      ],
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## Historical source anchors",
+      "patch": "\n\n**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1959).** Credential fallback initialization now uses a per-key exclusive lock, staged bytes and private-path validation; a missing key with already sealed stored credentials is refused rather than regenerated. POSIX and Windows protections are separate: on Windows the protected DACL and owner check restrict allowed principals to the current user, LocalSystem and local Administrators; the source validates directory/file paths, not an installed-machine guarantee. Foreground Bash defaults to 120,000 ms; explicit execution deadlines are capped at 600,000 ms. Background omission still means no deadline. On execution timeout the process result reports timeout/error, freezes capture and distinguishes unconfirmed stop; do not treat output truncation, a caller wait timeout or termination request as successful completion. Sandbox #1933 is outside the qualified non-sandbox scope.\n\nSources: [packages/core/src/credential/cipher.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/credential/cipher.ts); [packages/core/src/credential/windows-acl.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/credential/windows-acl.ts); [packages/core/src/tool/bash.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/tool/bash.ts); [packages/core/src/session-process.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session-process.ts); [docs/audits/launch-readiness-final-2026-12-08.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/audits/launch-readiness-final-2026-12-08.md). Existing exact-tree qualification: [#1959 / 48206777035](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48206777035), 103 applicable jobs successful and one applicability skip on the merged tree, non-sandbox scope only. Evidence is reused only for the stated scope; this draft has no new semantic vote or native admission.\n\n",
+      "output": "bodies/s1.core.security.md",
+      "source_refs": [
+        {
+          "path": "packages/core/src/credential/cipher.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "55259625c6df2f7c6b15d40e0943e61f4b6f9c49"
+        },
+        {
+          "path": "packages/core/src/credential/windows-acl.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "ea512547795e30ce8ee30e4446da9089b79786da"
+        },
+        {
+          "path": "packages/core/src/tool/bash.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "82bfbb899ac6cdcaf360c3e5f6142f1cb3ef9d26"
+        },
+        {
+          "path": "packages/core/src/session-process.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "89e9f26a8b125fafc83b8443271f3288da29675c"
+        },
+        {
+          "path": "docs/audits/launch-readiness-final-2026-12-08.md",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "a1e1d8c464ab0cea80bfbec6e04fe2d970569216"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.subslice01.config-project-supplement",
+      "base": {
+        "commit": "7926827ab0395cb963287b562f4244406d1c8494",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-93.json",
+        "git_blob": "1f8cb9c86ee865e63a10117fec4ec249152d4e4b",
+        "json_pointer": "/documents/0/candidate/body",
+        "body_sha256": "3838142d608f2084d1cf686082ee20a5fe94acfa6aaffa1ca2ecb9c7b3e0d7a7"
+      },
+      "target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "prs": [
+        1959
+      ],
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## C. Historical coverage, supporting leaves and remaining evidence limits",
+      "patch": "\n\n**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1959).** The historical decoder behavior above is not the current policy. The current decoder explicitly detects duplicate JSONC properties (including nested ones) and reports offsets. It validates current-format input strictly, apart from documented extensible records/compatibility keys, and validates legacy input against its strict legacy schema before migration; unknown legacy properties are refused without echoing values. Retired autoshare is accepted for migration, then dropped; retired sharing/enterprise compatibility keys do not grant access. Supported permissions and trusted_projects survive migration; project-local input cannot approve itself. Effective global configuration cache uses content digest, not file metadata. This delta replaces the historical ignore-unknown-key description only for the current decoder path; it does not assert every config consumer or platform was requalified.\n\nSources: [packages/core/src/config.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/config.ts); [packages/core/src/config/upgrade/source.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/config/upgrade/source.ts); [packages/core/src/config/upgrade/upgrade.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/config/upgrade/upgrade.ts); [docs/guides/config-errors.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/guides/config-errors.md); [docs/audits/launch-readiness-final-2026-12-08.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/audits/launch-readiness-final-2026-12-08.md). Existing exact-tree qualification: [#1959 / 48206777035](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48206777035), 103 applicable jobs successful and one applicability skip on the merged tree, non-sandbox scope only. Evidence is reused only for the stated scope; this draft has no new semantic vote or native admission.\n\n",
+      "output": "bodies/s1.subslice01.config-project-supplement.md",
+      "source_refs": [
+        {
+          "path": "packages/core/src/config.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "9021c3351eb3230a09a92da041cfa7ce019e8a38"
+        },
+        {
+          "path": "packages/core/src/config/upgrade/source.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "ad46e17a577b3adc28f9e6406270ec2d20b02185"
+        },
+        {
+          "path": "packages/core/src/config/upgrade/upgrade.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "3a20f83cead4f69233f4b62a943485827c99cec5"
+        },
+        {
+          "path": "docs/guides/config-errors.md",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "0e8c4efeb2322dc4eb6b0b358a0f485ffb6d5fb5"
+        },
+        {
+          "path": "docs/audits/launch-readiness-final-2026-12-08.md",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "a1e1d8c464ab0cea80bfbec6e04fe2d970569216"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.boundaries",
+      "base": {
+        "commit": "7926827ab0395cb963287b562f4244406d1c8494",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-87.json",
+        "git_blob": "b858950a82819eb86d6d85a10db2ae07043acbb2",
+        "json_pointer": "/documents/1/candidate/body",
+        "body_sha256": "e870ded360109b94c331e7c324a4c602827e6eee4f911bb5fdfb0ea82cf326c1"
+      },
+      "target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "prs": [
+        1959
+      ],
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "### 5.2 Ler o passo não o executa",
+      "patch": "\n\n**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1959).** A aceitação obrigatória do host é materializada no último work package antes de aprovar a revisão do plano. `attach` preserva controles do autor; um ID igual não equivale à aceitação do host. Deduplica pela identidade host_check (ou igualdade estrutural para controle sem host_check), e, se o ID colidir, aloca sufixo determinístico `-host-N` livre. Plano que já contém os checks permanece sem alteração. Preservar materialização, autoridade e settlement; não inferir suporte de execução a passos de aprovação humana nem garantia universal de workflows.\n\nSources: [packages/core/src/relay-workflow-binding.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/relay-workflow-binding.ts); [docs/audits/launch-readiness-final-2026-12-08.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/audits/launch-readiness-final-2026-12-08.md). Existing exact-tree qualification: [#1959 / 48206777035](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48206777035), 103 applicable jobs successful and one applicability skip on the merged tree, non-sandbox scope only. Evidence is reused only for the stated scope; this draft has no new semantic vote or native admission.\n\n",
+      "output": "bodies/s1.core.boundaries.md",
+      "source_refs": [
+        {
+          "path": "packages/core/src/relay-workflow-binding.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "09c78306c4635c429916dd9a4cb4386dc37f9074"
+        },
+        {
+          "path": "docs/audits/launch-readiness-final-2026-12-08.md",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "a1e1d8c464ab0cea80bfbec6e04fe2d970569216"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.runtime.llm_providers.l1",
+      "base": {
+        "commit": "7926827ab0395cb963287b562f4244406d1c8494",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-92.json",
+        "git_blob": "0d394c51ca68592efc5d459d3fa65698dfa56cd1",
+        "json_pointer": "/documents/0/candidate/body",
+        "body_sha256": "91863411fe45db63875ee1986f2250898017a92af9a025afb8c521f1b3a88010"
+      },
+      "target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "prs": [
+        1959
+      ],
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "**Historical Boundary and gaps.**",
+      "patch": "\n\n**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1959).** The native Core route inventory has changed: the model runner now recognizes @ai-sdk/google and lowers it through Gemini.route for direct Google AI Studio. The Gemini protocol emits terminal lifecycle only when it has a finish reason; explicit STOP, length, content-filter and malformed function call are mapped distinctly. Mere EOF or transport success is not a successful terminal result. Native Vertex, Bedrock Converse and OpenAI Chat remain outside the documented native Session route inventory. This is the source-qualified native provider path, distinct from the Gemini external Plugin Mode host in #2004. Live account/provider acceptance is not established.\n\nSources: [packages/core/src/session/runner/model.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session/runner/model.ts); [packages/llm/src/protocols/gemini.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/llm/src/protocols/gemini.ts); [docs/guides/limits.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/guides/limits.md); [docs/audits/launch-readiness-final-2026-12-08.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/audits/launch-readiness-final-2026-12-08.md). Existing exact-tree qualification: [#1959 / 48206777035](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48206777035), 103 applicable jobs successful and one applicability skip on the merged tree, non-sandbox scope only. Evidence is reused only for the stated scope; this draft has no new semantic vote or native admission.\n\n",
+      "output": "bodies/s1.runtime.llm_providers.l1.md",
+      "source_refs": [
+        {
+          "path": "packages/core/src/session/runner/model.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "28d8ef952c223c9c5625ec9c1ab3adcc4b692e2f"
+        },
+        {
+          "path": "packages/llm/src/protocols/gemini.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "2ec17d11b3c5c6795d0ac2c8a1d6af263481ca4a"
+        },
+        {
+          "path": "docs/guides/limits.md",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "ecd42db7eb7a29db29e319e5c7c014de452d506b"
+        },
+        {
+          "path": "docs/audits/launch-readiness-final-2026-12-08.md",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "a1e1d8c464ab0cea80bfbec6e04fe2d970569216"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.subslice02.tools-security-completion",
+      "base": {
+        "commit": "7926827ab0395cb963287b562f4244406d1c8494",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-97.json",
+        "git_blob": "6f7d3ede62925cb211fde261c84933379474e19e",
+        "json_pointer": "/documents/0/candidate/body",
+        "body_sha256": "4f6079fb5d79d386c5debc1a2c3e5cdf1b9217819b91cc3f3dc1a06f6c8a35b1"
+      },
+      "target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "prs": [
+        1959
+      ],
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## Delta, pendências e uso permitido deste L1 — registro histórico",
+      "patch": "\n\n**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1959).** WebSearch agora usa destino aprovado fixo, sem encaminhar credencial/query por redirects; limita resposta a 256 KiB e remove a credencial selecionada do texto de saída. O recibo do PR também delimita a entrada e pseudonimiza agrupamento do provider; não afirmar que toda informação sensível será detectada ou que provider vivo foi validado. Bash distingue timeout, truncation e exit; a execução de background tem deadline apenas quando explicitamente fornecido (limite 10 minutos), e o estado final distingue parada não confirmada. Não confundir prazo de wait com prazo da execução, nem transformar captura parcial em saída completa.\n\nSources: [packages/core/src/tool/websearch.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/tool/websearch.ts); [packages/core/src/tool/bash.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/tool/bash.ts); [packages/core/src/session-process.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session-process.ts); [docs/audits/launch-readiness-final-2026-12-08.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/audits/launch-readiness-final-2026-12-08.md). Existing exact-tree qualification: [#1959 / 48206777035](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48206777035), 103 applicable jobs successful and one applicability skip on the merged tree, non-sandbox scope only. Evidence is reused only for the stated scope; this draft has no new semantic vote or native admission.\n\n",
+      "output": "bodies/s1.subslice02.tools-security-completion.md",
+      "source_refs": [
+        {
+          "path": "packages/core/src/tool/websearch.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "4563abbe7534dc5839814d4659de423a1a211e82"
+        },
+        {
+          "path": "packages/core/src/tool/bash.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "82bfbb899ac6cdcaf360c3e5f6142f1cb3ef9d26"
+        },
+        {
+          "path": "packages/core/src/session-process.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "89e9f26a8b125fafc83b8443271f3288da29675c"
+        },
+        {
+          "path": "docs/audits/launch-readiness-final-2026-12-08.md",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "a1e1d8c464ab0cea80bfbec6e04fe2d970569216"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l1.desktop-web",
+      "base": {
+        "commit": "7926827ab0395cb963287b562f4244406d1c8494",
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-46/l1-desktop-web.md",
+        "git_blob": "90f1b7c4c95405d6950318cd19854658e9425417"
+      },
+      "target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "prs": [
+        1959
+      ],
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## 3. Host adapters, recovery and native integration",
+      "patch": "\n\n**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1959).** Desktop deep-link delivery now has bounded pending input, one in-flight delivery ID and renderer ownership. Acknowledgement must match both owner and current ID; send failure/pause releases the owner without discarding the in-flight delivery; a later ready receiver may reclaim it. The renderer maintains bounded pending URLs/receipts and acknowledges admitted deliveries, rather than giving an arbitrary input channel authority. This is at-least-once across renderer failure within the retained host state, not cross-process exactly-once mutations. Packaged renderer CSP is enforced for its own origin; the development policy/report-only path is explicitly separate. Neither source contract proves a signed installed Desktop or closes sandbox #1933.\n\nSources: [apps/desktop/src/main/deep-links.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/apps/desktop/src/main/deep-links.ts); [apps/desktop/src/main/renderer-origin.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/apps/desktop/src/main/renderer-origin.ts); [packages/app-shell/src/utils/deep-link-ingress.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/app-shell/src/utils/deep-link-ingress.ts); [docs/audits/launch-readiness-final-2026-12-08.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/audits/launch-readiness-final-2026-12-08.md). Existing exact-tree qualification: [#1959 / 48206777035](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48206777035), 103 applicable jobs successful and one applicability skip on the merged tree, non-sandbox scope only. Evidence is reused only for the stated scope; this draft has no new semantic vote or native admission.\n\n",
+      "output": "bodies/s2.l1.desktop-web.md",
+      "source_refs": [
+        {
+          "path": "apps/desktop/src/main/deep-links.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "46a7ccca56336b98ceb2c23a5f5c06105cf44eb5"
+        },
+        {
+          "path": "apps/desktop/src/main/renderer-origin.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "fcf2dca21784315c038b66595d58148125e1e378"
+        },
+        {
+          "path": "packages/app-shell/src/utils/deep-link-ingress.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "b64e3ec47efd5102146f1cdb8c134cd87ad1621f"
+        },
+        {
+          "path": "docs/audits/launch-readiness-final-2026-12-08.md",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "a1e1d8c464ab0cea80bfbec6e04fe2d970569216"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l1.app-session",
+      "base": {
+        "commit": "7926827ab0395cb963287b562f4244406d1c8494",
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-47/l1-app-session.md",
+        "git_blob": "ea0d8f277b9f2eccb840db053ac8ba647e7ece7a"
+      },
+      "target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "prs": [
+        1959,
+        1977
+      ],
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## Rendering, evidence and reusable utility contracts",
+      "patch": "\n\n**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1959, #1977).** Session keyboard handling follows focus through open shadow roots. Deferred focus restoration is conditional on focus still being at the captured origin or document body, so it must not steal a later explicit focus intent. Deep-link ingress validates/adopts delivery data with bounded pending URLs and receipt identity before acknowledgement; its retries do not establish cross-process exactly-once effects. PR #1977 includes the integrated concurrent focus regression, UI/browser and production Atlas lanes. Keep Session/request ownership separate from presentation changes; this observation updates the focus and ingress boundary, not every app-shell behavior.\n\nSources: [packages/app-shell/src/pages/session/session-focus.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/app-shell/src/pages/session/session-focus.ts); [packages/app-shell/src/utils/deep-link-ingress.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/app-shell/src/utils/deep-link-ingress.ts); [docs/specs/orchestra-visual/CRAFT-PASS.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/specs/orchestra-visual/CRAFT-PASS.md); [docs/audits/launch-readiness-final-2026-12-08.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/audits/launch-readiness-final-2026-12-08.md). Existing exact-tree qualification: [#1959 / 48206777035](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48206777035), 103 applicable jobs successful and one applicability skip on the merged tree, non-sandbox scope only. Existing UI scope qualification: [#1977 / 48239404389](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48239404389), ten jobs, 377 pass, one skip, zero failures. Evidence is reused only for the stated scope; this draft has no new semantic vote or native admission.\n\n",
+      "output": "bodies/s2.l1.app-session.md",
+      "source_refs": [
+        {
+          "path": "packages/app-shell/src/pages/session/session-focus.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "ad1a2a05935dc3e5212df75b21976252eff4017a"
+        },
+        {
+          "path": "packages/app-shell/src/utils/deep-link-ingress.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "b64e3ec47efd5102146f1cdb8c134cd87ad1621f"
+        },
+        {
+          "path": "docs/specs/orchestra-visual/CRAFT-PASS.md",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "1082f898d89de4ef98d31a4e8820bec601f84556"
+        },
+        {
+          "path": "docs/audits/launch-readiness-final-2026-12-08.md",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "a1e1d8c464ab0cea80bfbec6e04fe2d970569216"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l1.design-tui",
+      "base": {
+        "commit": "7926827ab0395cb963287b562f4244406d1c8494",
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-47/l1-design-tui.md",
+        "git_blob": "c5047eec0b9f094dbd29464f1f66c2c475d23543"
+      },
+      "target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "prs": [
+        1977
+      ],
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "### Localization and desktop themes",
+      "patch": "\n\n**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1977).** The current ScrollView maintains an explicit keyboard owner for nested data-scrollable elements, avoids intercepting input/contenteditable and actionable page-key targets, and uses the actual external track geometry for thumb placement. The new scrollThumbMetrics helper bounds its usable track and suppresses an unusable/non-scrollable thumb; pointer mapping uses track padding and the actual scroll viewport. Preserve focus, nested scrolling and interaction semantics when changing styles. The visual campaign's integrated Linux receipt records 377 passing test executions, one skip and zero failures across ten jobs, with sampled visual review, not exhaustive pixel acceptance. Existing TUI claims are untouched by this browser primitive delta.\n\nSources: [packages/ui/src/components/scroll-view.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/ui/src/components/scroll-view.tsx); [docs/specs/orchestra-visual/CRAFT-PASS.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/specs/orchestra-visual/CRAFT-PASS.md). Existing UI scope qualification: [#1977 / 48239404389](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48239404389), ten jobs, 377 pass, one skip, zero failures. Evidence is reused only for the stated scope; this draft has no new semantic vote or native admission.\n\n",
+      "output": "bodies/s2.l1.design-tui.md",
+      "source_refs": [
+        {
+          "path": "packages/ui/src/components/scroll-view.tsx",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "976b126ba7a488e6febbf0a05e9c572f26d6cb69"
+        },
+        {
+          "path": "docs/specs/orchestra-visual/CRAFT-PASS.md",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "1082f898d89de4ef98d31a4e8820bec601f84556"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s3-l1-maestro",
+      "base": {
+        "commit": "7926827ab0395cb963287b562f4244406d1c8494",
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-25/l1-maestro.md",
+        "git_blob": "fbb53a23249db00eb9386c436b200bba515a82f0"
+      },
+      "target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "prs": [
+        1959
+      ],
+      "operation": "APPEND",
+      "anchor": null,
+      "patch": "\n\n**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1959).** Delta de empacotamento: o verificador de conteúdo de skills compara as roots reais com as skills declaradas do seat/team; rejeita diretórios órfãos, colisões do nome achatado, metadados frontmatter inválidos, nome incompatível, profundidade acima de quatro e mais de dez filhos diretos. Nós internos exigem when/not-when não vazios. A qualificação de catálogo/seat do PR #1959 é delimitada; declarar, empacotar ou materializar uma skill não concede autorização de ferramentas. Preservar o ownership dos seats e o restante do contrato Maestro.\n\nSources: [modules/maestro/coordination/src/seat-skill-content.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/modules/maestro/coordination/src/seat-skill-content.ts); [docs/audits/launch-readiness-final-2026-12-08.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/audits/launch-readiness-final-2026-12-08.md). Existing exact-tree qualification: [#1959 / 48206777035](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48206777035), 103 applicable jobs successful and one applicability skip on the merged tree, non-sandbox scope only. Evidence is reused only for the stated scope; this draft has no new semantic vote or native admission.\n\n",
+      "output": "bodies/s3-l1-maestro.md",
+      "source_refs": [
+        {
+          "path": "modules/maestro/coordination/src/seat-skill-content.ts",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "42e584bd0e4baf5a05598f5c9ca13f8310d0b724"
+        },
+        {
+          "path": "docs/audits/launch-readiness-final-2026-12-08.md",
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "git_blob": "a1e1d8c464ab0cea80bfbec6e04fe2d970569216"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "existing_evidence": {
+    "launch": {
+      "pr": 1959,
+      "merge": "fef609dd3a2316a08449abe0bba16903c1c8b5f4",
+      "run": 48206777035,
+      "scope": "exact merged tree, 103 applicable successful jobs, one skip; sandbox excluded"
+    },
+    "ui": {
+      "pr": 1977,
+      "merge": "77b50433a51979e81ea3d437a4aac31baf500e4d",
+      "run": 48239404389,
+      "scope": "integrated scoped Linux qualification; 10 jobs, 377 passing executions, one skip"
+    }
+  },
+  "limits": [
+    "No new runtime, test, approval or publication.",
+    "Historical and prepared C bodies remain exact; only targeted sections change.",
+    "This batch records the checked claims, not blanket closure of #1959 or #1977, other affected claims, or unmapped sources."
+  ],
+  "cursor_advanced": false
+}
