@@ -26,6 +26,8 @@ Using it:
 - [Context savings](context-savings.md)
 - [Search](search.md)
 - [Plugin Mode: Claude Code](claude-mode.md)
+- [Plugin Mode: Gemini](gemini-plugin-mode.md)
+- [Plugin Mode: GLM](plugin-mode.md)
 - [Database backups and restore](database-backups.md)
 - [Settings: global sections, trusted projects and MCP fields](settings.md)
 - [General settings](settings-advanced.md)

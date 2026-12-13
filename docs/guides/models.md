@@ -1,6 +1,6 @@
 # Models and engines
 
-Which model providers Orchestra can use and how they are routed, plus Plugin Mode, which runs Orchestra through a supported external harness. Claude Code is the currently supported harness. Read this when choosing or connecting a model.
+Which model providers Orchestra can use and how they are routed, plus Plugin Mode, which runs Orchestra through a supported external harness. The registered hosts are Claude Code, Gemini and GLM. Read this when choosing or connecting a model.
 
 ## Concurrent requests
 
@@ -118,7 +118,13 @@ This limit begins when the response body is consumed after headers; it is not a 
 
 ## Plugin Mode
 
-Native Mode uses Orchestra's own model loop. Plugin Mode runs an agent's turns inside a supported external harness without using the provider's IDE. Currently, this means Claude Code on your Claude subscription. Gemini and GLM are not available as Plugin Mode engines in the current product. Choose Claude Code in Settings › Providers › Plugin Mode. Claude Code signs in with your own account (`claude auth login --claudeai`); Orchestra stores no Claude credential.
+Native Mode uses Orchestra's own model loop. Plugin Mode runs an agent's turns inside a supported external harness without using the provider's IDE. The registered hosts are [Claude Code](claude-mode.md), [Gemini through the standalone Antigravity CLI](gemini-plugin-mode.md) and [GLM through the standalone ZCode CLI](plugin-mode.md).
+
+The Gemini and GLM guides cover Linux source/server builds containing the integrated hosts, native account setup and supported model selection. See the [delivery record](../specs/plugin-mode/production-delivery.md) for their validation evidence and real-service limits.
+
+### Claude Code
+
+Choose Claude Code in Settings › Providers › Plugin Mode. Claude Code signs in with your own account (`claude auth login --claudeai`); Orchestra stores no Claude credential.
 
 <img src="../images/readme/settings-providers-claude-mode.png" alt="Settings, Providers, Plugin Mode with Claude Code: the switch that runs agents through Claude Code and the sign-in status of the local Claude Code.">
 
