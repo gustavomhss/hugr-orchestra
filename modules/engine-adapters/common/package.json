@@ -13,6 +13,7 @@
     "./hosted-text": "./src/hosted-text.ts",
     "./hosted-mcp": "./src/hosted-mcp.ts",
     "./cli-observation": "./src/cli-observation.ts",
+    "./installed-runtime": "./src/installed-runtime.ts",
     "./browser-authorization": "./src/browser-authorization.ts"
   },
   "scripts": {

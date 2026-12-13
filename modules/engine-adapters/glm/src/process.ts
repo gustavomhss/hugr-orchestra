@@ -6,6 +6,7 @@ import { Effect } from "effect"
 import { ZCodeCommand } from "./command"
 import { ZCodeCommandEvidence } from "./command-evidence"
 import { ZCodeTextProjection } from "./text-projection"
+import { ZCodeRequestAttribution } from "./request-attribution"
 
 export type { McpServer } from "./command"
 export type Options = Omit<NdjsonProcess.Options, "args" | "diagnosticName">
@@ -20,6 +21,7 @@ export type Callbacks = {
   /** Seal and join the external MCP owner while its native HTTP client is still alive. */
   readonly beforeClose: () => Promise<void>
   readonly emit: (event: LLMEvent) => void
+  readonly requireRequestAttribution?: boolean
 }
 export type Receipt = { readonly inputId: string; readonly turnId: string; readonly terminal: LLMEvent }
 
@@ -106,6 +108,9 @@ function admitted(value: ZCodeCommandEvidence.Observation) {
 }
 
 function protocol(transport: NdjsonProcess.Transport, plan: Plan, callbacks: Callbacks & { readonly toolNames: readonly string[] }) {
+  const attribution = callbacks.requireRequestAttribution ? ZCodeRequestAttribution.make({
+    sessionId: plan.text.sessionId, commandId: plan.text.commandId, model: plan.text.payload.modelSelection,
+  }) : undefined
   const reader = transport.input.getReader()
   const writer = transport.output.getWriter()
   const decoder = new TextDecoder("utf-8", { fatal: true })
@@ -209,6 +214,7 @@ function protocol(transport: NdjsonProcess.Transport, plan: Plan, callbacks: Cal
           // These bounded, passive vendor observations are never tool execution or receipt authority.
           if (!record(message.params) || ("sessionId" in message.params && message.params.sessionId !== plan.text.sessionId))
             throw new ProtocolError("Unmatched ZCode observation")
+          if (attribution && message.method === "v4/telemetry/event") attribution.observe(message.params)
           return
         }
         throw new ProtocolError("Unsupported ZCode notification")
@@ -281,6 +287,7 @@ function protocol(transport: NdjsonProcess.Transport, plan: Plan, callbacks: Cal
             (direct.input.messageId !== undefined && reconciled.input.messageId !== direct.input.messageId))
           throw new ProtocolError("ZCode input receipt changed during reconciliation")
         const terminal = projection.settle(evidence)
+        attribution?.complete(direct.input.inputId)
         await callbacks.beforeClose()
         signal.throwIfAborted()
         return { inputId: direct.input.inputId, turnId: status.turnId, terminal }
@@ -293,3 +300,4 @@ function protocol(transport: NdjsonProcess.Transport, plan: Plan, callbacks: Cal
     },
   }
 }
+

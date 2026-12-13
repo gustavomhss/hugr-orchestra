@@ -1,8 +1,8 @@
 # Plugin Mode: Claude Code
 
-Plugin Mode runs Orchestra through an external execution harness instead of Orchestra's native model loop. Claude Code is the currently supported harness and runs on your Claude subscription. To you it is Orchestra as in any other mode: the same app,
-the same screens and widgets, the same Maestro, seats, board, workflows, permissions and skills. Only the way Orchestra
-reaches the model changes. Gemini and GLM are not available as Plugin Mode engines in the current product.
+Plugin Mode runs Orchestra through an external execution harness instead of Orchestra's native model loop. This guide covers Claude Code and your Claude subscription. The app retains the same Maestro, seats, board, workflows, permissions and skills; the external harness owns model execution.
+
+The CLI product also registers the source-pinned GLM/ZCode host. Follow [GLM installation and setup](plugin-mode.md) for its separate native runtime and account requirements. Gemini remains a private adapter candidate and is not offered for product execution.
 
 ## Set up Plugin Mode with Claude Code
 
@@ -158,4 +158,3 @@ The runner retains decoded histories within a 32 MiB estimated payload budget an
 After an application crash, a Session resumes automatically only when its stored evidence shows it had not dispatched work, or had already settled a turn and was waiting to continue. An interrupted provider request or tool with no conclusive result places the Session on hold. New prompts remain admitted while the hold is reviewed.
 
 The recovery view shows the attempt and known tool outcomes. Reviewing it can stop the old execution or request one summary with all tools disabled. The review keeps an outcome marked unknown when it cannot be verified, and neither choice repeats the interrupted tools or consumes queued prompts. A later explicit prompt can start new work with the review in the conversation.
-

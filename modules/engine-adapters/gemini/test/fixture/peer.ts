@@ -8,6 +8,11 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js"
 
 const args = process.argv.slice(2)
+if (process.env.FIXTURE_COMMANDS) appendFileSync(process.env.FIXTURE_COMMANDS, JSON.stringify(args) + "\n")
+if (args.length === 1 && args[0] === "--version") {
+  console.log("1.5.29")
+  process.exit(0)
+}
 const instructionDirectory = args.length === 3 && args[0] === "acp" && args[1] === "--add-dir" && path.isAbsolute(args[2]!)
   ? args[2] : undefined
 if (args.join(" ") !== "acp" && instructionDirectory === undefined) throw new Error("Expected the fixed ACP command")
@@ -57,6 +62,13 @@ for await (const line of lines) {
       })
       break
     case "session/new":
+      if (mode === "auth-required" || mode === "setup-failure") {
+        process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: request.id, error: {
+          code: mode === "auth-required" ? -32000 : -32603,
+          message: mode === "auth-required" ? "Authentication required" : "Fixture setup unavailable",
+        } }) + "\n")
+        break
+      }
       if (usesMcp) mcp = await connectMcp(request.params.mcpServers)
       reply(request.id, { sessionId: "fixture-process-conversation", configOptions: configOptions() })
       break
@@ -164,3 +176,4 @@ async function connectMcp(servers: Array<{ type?: string; name: string; url?: st
     throw new Error("The fixture expected exactly the Core echo tool")
   return client
 }
+

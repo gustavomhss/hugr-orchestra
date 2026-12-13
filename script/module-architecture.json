@@ -200,7 +200,7 @@
       "layer": "product",
       "status": "canonical",
       "owner": "GLM engine maintainer",
-      "summary": "GLM ZCode standalone harness adapter: read-only protocol qualification; not registered for production.",
+      "summary": "GLM Plugin Mode host: source-pinned ZCode standalone runtime, native account/model admission and Core-owned tools.",
       "exportsPolicy": "demanded",
       "sourceWildcards": { "./*": "./src/*.ts" }
     },
