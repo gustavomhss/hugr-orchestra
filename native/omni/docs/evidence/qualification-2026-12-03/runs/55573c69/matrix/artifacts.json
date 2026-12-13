@@ -1,0 +1,42 @@
+[
+  {
+    "id": 16687842566,
+    "node_id": "MDg6QXJ0aWZhY3QxNjY4Nzg0MjU2Ng==",
+    "name": "k4-isolated-darwin-arm64-node-series",
+    "size_in_bytes": 107384,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16687842566",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16687842566/zip",
+    "expired": false,
+    "digest": "sha256:2f4b2f8fb1f459dc0889eaaeb4b4bf1d28631e99bddcd7b8d644420986924f15",
+    "created_at": "2026-12-13T17:42:23Z",
+    "updated_at": "2026-12-13T17:42:23Z",
+    "expires_at": "2027-01-12T17:42:22Z",
+    "workflow_run": {
+      "id": 49141137679,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-k4-separated",
+      "head_sha": "55573c69ae3328ee4d40e4aade865b8ff6aa1c20"
+    }
+  },
+  {
+    "id": 16687482391,
+    "node_id": "MDg6QXJ0aWZhY3QxNjY4NzQ4MjM5MQ==",
+    "name": "k4-isolated-win32-x64-msvc-rust-parallel",
+    "size_in_bytes": 89275,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16687482391",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16687482391/zip",
+    "expired": false,
+    "digest": "sha256:79aff5bc5752a379534c9185da8ab97d0e7ef0f7a9d48b715004ce384ba9ba7c",
+    "created_at": "2026-12-13T17:40:12Z",
+    "updated_at": "2026-12-13T17:40:12Z",
+    "expires_at": "2027-01-12T17:40:11Z",
+    "workflow_run": {
+      "id": 49141137679,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-k4-separated",
+      "head_sha": "55573c69ae3328ee4d40e4aade865b8ff6aa1c20"
+    }
+  }
+]

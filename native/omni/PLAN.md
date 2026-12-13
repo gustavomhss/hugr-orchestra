@@ -1,5 +1,14 @@
 # hugr-omni — Plano de execução
 
+## 13/12/2026 · K4 v2 com preparação isolada por invocação
+
+[Diagnóstico, controles e amostras](docs/evidence/qualification-2026-12-03/runs/55573c69/README.md).
+O CI 49141137679 validou os 25 testes e cinco builds. O controle do Mac ARM64 passou com
+variação residual. No Windows x64 em quatro vCPUs, o quinto e o sexto PID falharam no p95
+mesmo após iniciar em ociosidade. Os outros 18 controles não executaram. Não repetir a
+matriz nas mesmas condições. Investigar a disputa durante o lote em Windows com CPU
+reservada. Sem margem, K4 oficial, integração, tag, staging ou publicação.
+
 ## 13/12/2026 · Isolamento dos controles do K4 v2
 
 Os [três controles focais e a matriz de 20 controles](docs/evidence/qualification-2026-12-03/runs/12d20195/README.md)

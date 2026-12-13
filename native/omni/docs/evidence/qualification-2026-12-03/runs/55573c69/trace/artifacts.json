@@ -1,0 +1,42 @@
+[
+  {
+    "id": 16687566490,
+    "node_id": "MDg6QXJ0aWZhY3QxNjY4NzU2NjQ5MA==",
+    "name": "k4-trace-macos-15",
+    "size_in_bytes": 127441,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16687566490",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16687566490/zip",
+    "expired": false,
+    "digest": "sha256:a36ac5c9b2eb734318b632f5e53d46c7c4f5055527aad498f065aaea59b79737",
+    "created_at": "2026-12-13T17:29:02Z",
+    "updated_at": "2026-12-13T17:29:02Z",
+    "expires_at": "2027-01-12T17:29:00Z",
+    "workflow_run": {
+      "id": 49140485615,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-k4-counters",
+      "head_sha": "affc52eabf6d3777d263206fdad28649750a4ef4"
+    }
+  },
+  {
+    "id": 16686659532,
+    "node_id": "MDg6QXJ0aWZhY3QxNjY4NjY1OTUzMg==",
+    "name": "k4-trace-windows-2022",
+    "size_in_bytes": 96613,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16686659532",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16686659532/zip",
+    "expired": false,
+    "digest": "sha256:2a6d9a2f18f9a9320c288450950a3540080d1b7f03b3218428dc786d5fb1b993",
+    "created_at": "2026-12-13T17:30:43Z",
+    "updated_at": "2026-12-13T17:30:43Z",
+    "expires_at": "2027-01-12T17:30:42Z",
+    "workflow_run": {
+      "id": 49140485615,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-k4-counters",
+      "head_sha": "affc52eabf6d3777d263206fdad28649750a4ef4"
+    }
+  }
+]
