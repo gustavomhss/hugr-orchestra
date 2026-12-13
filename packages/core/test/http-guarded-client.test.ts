@@ -408,6 +408,14 @@ describe("beyond loopback", () => {
   }, 30_000)
 
   test("a second request dials the new lookup instead of reusing the first socket", async () => {
+    // macOS need not route 127.0.0.2. Observe both destinations on the same port
+    // and force a transport failure at the second one instead of racing a timeout.
+    const initial = await reachableBeyond()
+    const received: string[] = []
+    const refused = net.createServer((socket) => {
+      received.push(socket.localAddress ?? "")
+      socket.destroy()
+    })
     let primary = 0
     let lookups = 0
     const server = createServer((_request, response) => {
@@ -415,14 +423,15 @@ describe("beyond loopback", () => {
       response.writeHead(200, { "content-type": "text/plain" })
       response.end("primary")
     })
-    await listen(server, "127.0.0.1")
+    await listen(server, initial)
     const bound = server.address()
     if (!bound || typeof bound === "string") throw new Error("missing address")
     try {
+      await listen(refused, "127.0.0.1", bound.port)
       let phase = "first"
       const client = makePinnedClient(() => "direct", async () => {
         lookups++
-        return [address(phase === "first" ? "127.0.0.1" : "127.0.0.2")]
+        return [address(phase === "first" ? initial : "127.0.0.1")]
       })
       const first = await Effect.runPromise(client.execute(HttpClientRequest.get(`http://pinned.example:${bound.port}/`)))
       expect(await Effect.runPromise(first.text)).toBe("primary")
@@ -433,8 +442,10 @@ describe("beyond loopback", () => {
       )
       expect(second._tag).toBe("Failure")
       expect(primary).toBe(1)
+      expect(received).toEqual(["127.0.0.1"])
       expect(lookups).toBeGreaterThan(afterFirst)
     } finally {
+      if (refused.listening) await new Promise<void>((resolve) => refused.close(() => resolve()))
       server.closeAllConnections()
       await new Promise<void>((resolve) => server.close(() => resolve()))
     }
