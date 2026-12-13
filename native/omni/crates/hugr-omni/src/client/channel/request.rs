@@ -78,6 +78,7 @@ impl Gen {
             _ => self.bound,
         };
         let mut bytes = Vec::new();
+        crate::phase::mark("encode", req, 0);
         encode(msg.borrow(), &mut bytes).map_err(|e| Error::request_too_big(&e))?;
         let failed = {
             let mut st = lock(&self.st);
@@ -137,6 +138,7 @@ impl Gen {
                     }
                 }
                 st.pending.insert(req, Pending { want, id, to, due });
+                crate::phase::mark("send", req, 0);
                 self.send(&mut st, Out { bytes, sent: 0, fds }).err()
             }
         };

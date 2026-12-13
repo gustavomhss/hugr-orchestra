@@ -324,6 +324,7 @@ impl Supervisor {
 
     fn spawn(&mut self, mut s: Spawn) -> Msg {
         let req = s.req;
+        crate::phase::mark("request", req, 0);
         let failed = |code, errno, msg| Msg::SpawnFailed { req, code, errno, msg };
         if self.trees.len() >= self.max_trees {
             spawn::discard(&s, self.channel as RawHandle);
@@ -346,6 +347,7 @@ impl Supervisor {
             }
         };
         let (pty, ends) = root.pty.map_or((None, None), |(p, e)| (Some(p), Some(e)));
+        crate::phase::mark("watch", req, 0);
         let process = Arc::new(root.process);
         let tree = Tree::new(id, root.pid, process.clone(), root.job, pty, s.grace_ms);
         // Rollback on failure: dropping `tree` closes its Job, which ends the root.

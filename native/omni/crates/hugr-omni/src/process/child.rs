@@ -303,13 +303,17 @@ pub(crate) fn spawn_pipe(req: &Request, opts: &Options, collection_limit: Option
     if let Mode::Pty(_) = req.mode {
         return Err(Error::pty_needs_spawn_pty());
     }
+    crate::phase::mark("begin", 0, 0);
     let (rt, grace, spawned) = launch(req, opts)?;
+    crate::phase::mark("host_reply", 0, spawned.pid);
     let child = Child::start(rt.handle(), spawned, opts.text, grace, collection_limit)?;
     if opts.backpressure {
         child.inner.pumps.hold(); // before anyone can claim the output
     }
     deadline::arm(rt.handle(), &child.inner, req.timeout, opts.cancel.clone());
     memory::arm(rt.handle(), &child.inner, child.pid, req.max_rss_bytes);
+    crate::phase::mark("ready", 0, child.pid);
+    crate::phase::finish("host");
     Ok(PipeChild { child })
 }
 

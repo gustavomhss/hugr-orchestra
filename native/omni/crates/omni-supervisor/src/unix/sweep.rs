@@ -44,7 +44,9 @@ impl Trees {
             return;
         }
         let sids: HashSet<i32> = ids.iter().filter_map(|id| Some(self.map.get(id)?.pid)).collect();
+        crate::phase::mark("scan_start", 0, 0);
         let inventory = self.inventory(&sids, false);
+        crate::phase::mark("scan_end", 0, 0);
         self.complete = inventory.is_some();
         let mut tx = Signals {
             pidfd: self.pidfd,

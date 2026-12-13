@@ -73,6 +73,7 @@ pub(super) fn create(
     // CTRL_BREAK targets the root's group; a terminal root stays in the console's group (ADR-0003).
     let group = if pc.is_none() { CREATE_NEW_PROCESS_GROUP } else { 0 };
     let mut pi = PROCESS_INFORMATION::default();
+    crate::phase::mark("native_begin", 0, 0);
     // SAFETY: NUL-terminated strings, a double-NUL environment block, a writable command line, and an
     // initialized STARTUPINFOEXW whose attribute list is alive. Handles are inherited only for a pipe root,
     // and then only the HANDLE_LIST.
@@ -93,6 +94,7 @@ pub(super) fn create(
     if ok == 0 {
         return Err(io::Error::last_os_error());
     }
+    crate::phase::mark("native_end", 0, pi.dwProcessId);
     // SAFETY: both handles are fresh from CreateProcessW and owned by nobody else.
     let (process, _thread) = unsafe {
         (

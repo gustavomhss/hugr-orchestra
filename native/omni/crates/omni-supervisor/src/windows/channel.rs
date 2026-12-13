@@ -76,6 +76,7 @@ fn read_requests(io: &Overlapped, inbox: &Inbox) {
     loop {
         match omni_proto::decode(buf.get(start..).unwrap_or_default()) {
             Ok(Some((msg, used))) => {
+                crate::phase::mark("decoded", 0, 0);
                 start += used;
                 let request = matches!(
                     msg,
@@ -100,7 +101,10 @@ fn read_requests(io: &Overlapped, inbox: &Inbox) {
                 buf.drain(..start);
                 start = 0;
                 match io.read(&mut chunk) {
-                    Ok(n) => buf.extend_from_slice(chunk.get(..n).unwrap_or_default()),
+                    Ok(n) => {
+                        crate::phase::mark("read", 0, 0);
+                        buf.extend_from_slice(chunk.get(..n).unwrap_or_default());
+                    }
                     Err(_) => break,
                 }
             }
@@ -112,6 +116,7 @@ fn read_requests(io: &Overlapped, inbox: &Inbox) {
 
 fn write_replies(io: &Overlapped, out: &Outbox, inbox: &Inbox) {
     while let Some(frames) = out.take() {
+        crate::phase::mark("write", 0, 0);
         let mut rest = frames.as_slice();
         while !rest.is_empty() {
             match io.write(rest) {

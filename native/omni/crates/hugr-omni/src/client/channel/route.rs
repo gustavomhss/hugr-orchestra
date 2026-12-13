@@ -162,6 +162,7 @@ impl Gen {
                 return Ok((None, event));
             }
             Msg::Spawned { req, id, pid, pty_ends } => {
+                crate::phase::mark("accept", req, pid);
                 let want = check(st, req, |w| matches!(w, Want::Spawn { .. }), None)?;
                 let ends = self.chan.ends(pty_ends, fds)?;
                 if want != (Want::Spawn { pty: ends.is_some() }) {

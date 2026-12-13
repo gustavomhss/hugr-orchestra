@@ -30,6 +30,7 @@ impl Sup {
         let pipes = usize::from(s.stdin == Slot::Pipe) + 1 + usize::from(s.stderr == Slot::Pipe);
         let fds = self.chan.take_fds(if s.pty.is_some() { 0 } else { pipes })?;
         let req = s.req;
+        crate::phase::mark("request", req, 0);
         let pty = s.pty;
         let stdin = s.stdin;
         let grace_ms = s.grace_ms;
@@ -42,6 +43,7 @@ impl Sup {
             Err(Fail::new(FailCode::Io, 0, msg))
         } else {
             Prepared::new(s).and_then(|p| {
+                crate::phase::mark("prepared", req, 0);
                 #[cfg(target_os = "linux")]
                 let mut p = p;
                 #[cfg(target_os = "linux")]
@@ -125,6 +127,9 @@ impl Sup {
             pid: pid.cast_unsigned(),
             pty_ends,
         };
-        self.chan.send(&msg, host_end).map_err(|e| Closed::Proto(e.0))
+        crate::phase::mark("reply", req, pid.cast_unsigned());
+        let result = self.chan.send(&msg, host_end).map_err(|e| Closed::Proto(e.0));
+        crate::phase::finish("supervisor");
+        result
     }
 }

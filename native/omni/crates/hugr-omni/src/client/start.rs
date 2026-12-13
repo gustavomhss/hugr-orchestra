@@ -159,8 +159,10 @@ fn spawn_with<M: std::borrow::Borrow<Msg>>(
     let (host, handles, fds) = match pty {
         Some(_) => ([None, None, None], [0; 3], Vec::new()),
         None => {
+            crate::phase::mark("pipes", 0, 0);
             let created = pipes(piped, merged);
             let (host, child) = created.map_err(|e| Error::host_ends("cannot create the child's pipes", &e))?;
+            crate::phase::mark("transfer", 0, 0);
             let given = sup.chan().hand_over(child);
             let (handles, fds) = given.map_err(|e| Error::host_ends("cannot pass the pipes to the supervisor", &e))?;
             (host, handles, fds)
@@ -168,6 +170,7 @@ fn spawn_with<M: std::borrow::Borrow<Msg>>(
     };
     let program = spec.program;
     let frame = |req| {
+        crate::phase::mark("frame", req, 0);
         // Transfer the prepared OS strings as raw Unix bytes or Windows WTF-8.
         wrap(Msg::Spawn(omni_proto::Spawn {
             req,
@@ -206,6 +209,7 @@ fn spawn_with<M: std::borrow::Borrow<Msg>>(
             ));
         }
     };
+    crate::phase::mark("caller", 0, pid);
     let tree = Tree::new(sup.clone(), id, life, cfg!(unix) && pty.is_some());
     let stdio = match (ends, host) {
         (Some(ends), _) => sup.chan().pty(ends),

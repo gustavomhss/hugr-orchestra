@@ -192,6 +192,10 @@ impl Outbox {
         if q.frames.len() + q.in_flight >= CAPACITY {
             return Err(Refused::Full);
         }
+        if let Msg::Spawned { req, pid, .. } = msg {
+            crate::phase::mark("reply", *req, *pid);
+            crate::phase::finish("supervisor");
+        }
         q.frames.push_back(frame);
         self.cv.notify_one();
         Ok(())

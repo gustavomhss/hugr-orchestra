@@ -113,6 +113,7 @@ pub(super) fn spawn(
     let stdio = take_pipes(s, channel)?
         .map(|pipes| pipes.with_input(launch))
         .transpose()?;
+    crate::phase::mark("stdio_done", s.req, 0);
     let program = text(&s.program, "program")?;
     let argv = s
         .argv
@@ -129,6 +130,7 @@ pub(super) fn spawn(
             program_path.display()
         )));
     }
+    crate::phase::mark("sup_cwd", s.req, 0);
     let cwd = text(&s.cwd, "cwd")?;
     let cwd_path = PathBuf::from(OsString::from_wide(&cwd));
     match std::fs::metadata(&cwd_path) {
@@ -146,6 +148,7 @@ pub(super) fn spawn(
             });
         }
     }
+    crate::phase::mark("sup_resolve", s.req, 0);
     let verbatim = match &s.verbatim {
         Some(tail) => Some(text(tail, "the verbatim command line")?),
         None => None,
@@ -182,7 +185,9 @@ pub(super) fn spawn(
     };
     let mut line = line.map_err(invalid)?;
     line.push(0);
+    crate::phase::mark("sup_env", s.req, 0);
     let env = launch.env.get(&mut s.env)?;
+    crate::phase::mark("job", s.req, 0);
     let job = launch
         .spare_job
         .take()
@@ -198,6 +203,7 @@ pub(super) fn spawn(
         None => None,
     };
     let pc = pty.as_ref().map(|(p, _)| p.handle());
+    crate::phase::mark("attributes", s.req, 0);
     match create(&app, &mut line, env, &cwd, &job, stdio.as_ref(), pc) {
         Ok((pid, process)) => Ok(Root { pid, process, job, pty }),
         Err(e) => {

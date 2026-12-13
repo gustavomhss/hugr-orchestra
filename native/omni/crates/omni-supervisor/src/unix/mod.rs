@@ -274,6 +274,7 @@ impl Sup {
     fn requests(&mut self, readable: bool) -> Result<(), Closed> {
         if readable && !self.chan.has_frame() {
             self.chan.read()?;
+            crate::phase::mark("read", 0, 0);
         }
         for _ in 0..BATCH {
             let Some(msg) = self.chan.next()? else { break };
@@ -339,6 +340,7 @@ impl Sup {
     /// Queues pending messages and sends what fits.
     fn emit(&mut self) {
         self.queue_out();
+        crate::phase::mark("write", 0, 0);
         if self.exit_by.is_none()
             && let Err(closed) = self.chan.flush()
         {

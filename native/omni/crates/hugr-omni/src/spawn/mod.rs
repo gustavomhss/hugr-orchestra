@@ -125,9 +125,13 @@ pub(crate) fn prepare_windows(
 
 fn prepare_with(req: &Request, environment: impl FnOnce() -> Vec<(OsString, OsString)>) -> Result<Spec, Error> {
     validate::check(req, HOST)?;
+    crate::phase::mark("env", 0, 0);
     let env = environment();
+    crate::phase::mark("cwd", 0, 0);
     let cwd = validate::cwd(req)?;
+    crate::phase::mark("resolve", 0, 0);
     let program = resolve::program(&req.program, &env, &cwd)?;
+    crate::phase::mark("resolved", 0, 0);
     if req.verbatim.is_some() {
         validate::verbatim_program(&req.program, &program, HOST)?;
     }
