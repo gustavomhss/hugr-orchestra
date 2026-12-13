@@ -1,0 +1,13 @@
+{
+  "schema": "genesis.coordinator-generation-name-provenance/v1",
+  "meaning": "Coordinator-allocated identifier, not a runtime-produced candidate, manifest, signature or ratification",
+  "algorithm": "SHA-256 of exact UTF-8 namespace string, without terminal newline",
+  "namespace_string": "genesis-d10-1324cbe454b9/root-allocation-01/baseline/ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44/S1-04-D10",
+  "generation": "a82d3b438e0123abe446ac99e164028c3be1fd1ef0f13b3ed93f796d9f8d2db1",
+  "delegated_authoring_instruction": "ROOT instructed /root/inspect_ci_stop to allocate a new deterministic D10 generation and document it publicly. Final binding and principal ratification remain pending.",
+  "preserved_generations": [
+    "2549b45313c89cb916a7dd64eb4888fe040e58ede4de877f6741ae253b529f3b",
+    "0e26bac9173d59ae55c4ff7a1ad922bffe1ba91640853210f7f514e0d0783427"
+  ],
+  "historical_ledgers": "Preserved in earlier artifacts; not restored, reset or represented as absent historical cost."
+}

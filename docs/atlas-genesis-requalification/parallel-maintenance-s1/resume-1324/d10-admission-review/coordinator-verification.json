@@ -1,0 +1,44 @@
+{
+  "schema": "genesis.d10-root-static-verification/v1",
+  "coordinator": "/root",
+  "authored_manifest_sha256": "66bcfb2986e30ded1dc22c7b3b0152aea09c14cb9dd73d63e4b4695ce11a77a3",
+  "executor_sha256": "c910d95403ef1be6dba67945555852d38732ad235e18b7229f4d782fbb31a902",
+  "workflow_sha256": "1f69b55f493fe81dafd8fdc94128fe22d85fadf159444cdfb4df743aed6b71f0",
+  "authored_files_verified": 16,
+  "python_ast_parsed_without_import": true,
+  "yaml_metadata_parsed": true,
+  "helper_dependency_exact": {
+    "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-admission/ci-admit-controls.py",
+    "bytes": 48217,
+    "sha256": "34ac19c0dc4afdfca03d8610ff9304f55fe9096b7522ac962a55491bcbd37681"
+  },
+  "same_runtime_and_preparation_artifacts": true,
+  "same_prepared_baseline_files": true,
+  "initial_model_request": {
+    "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-consumer/initial-request.json",
+    "bytes": 235,
+    "sha256": "63b410a836003cd45b34dd010dccffa79ff54fd9b1167753ae27e008af3ea542"
+  },
+  "normalized_native_request": {
+    "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-executor-draft/initial-request.json",
+    "bytes": 98,
+    "sha256": "38dad2ee3dbd2234d30095aebf46a9f8b4b0785870b045dd56d7f366e3325e1b"
+  },
+  "initial_query_semantically_exact": true,
+  "checked_boundaries": [
+    "CAS-only baseline restoration and exact initial inventory before native init",
+    "same candidate/plan/limits, new explicit first-D10 generation",
+    "actual original paired responses and ROOT ratification must exist before native admission",
+    "one policy transition before reads, no later swap",
+    "original stdout plus receipt delivery, no source/oracle enrichment",
+    "one process per chosen query, same physical host/store/ledger",
+    "strict immutable mailbox sequence/run/generation/previous-response binding",
+    "five native calls maximum and explicit finish, no sixth query",
+    "HOLD is delivered; timeout/partial output/pending debit is preserved and stops",
+    "separate attempt and native debit counters, no decrease/reset/replay",
+    "allowlisted subprocess env excludes GitHub/provider credentials",
+    "final export before identity verification; always uploads, subject to runner survival"
+  ],
+  "scope": "Static authoring review and provenance only; not actual judge decision, admission, query result or D10 acceptance",
+  "native_or_product_executions": 0
+}

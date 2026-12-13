@@ -1,0 +1,32 @@
+{
+  "schema": "genesis.s1-storage-l1-coordinator-verification/v1",
+  "coordinator": "/root",
+  "verified_at_utc": "2026-12-13T07:01:50.026137+00:00",
+  "manifest": {
+    "bytes": 12161,
+    "sha256": "a47b1275f61820e8ae1784531185b53bd78c5a1a64f304d6635361c1cd808c97"
+  },
+  "public_files_verified": 69,
+  "body_sha256": [
+    "71b9fbf5521fd024b90b83c1bfc51cdc044e4f247042f6fefba253804928cde6",
+    "0bd59a50c329cae7858a5b035213b65ac853bd04b7ccf5cdd7f6b72982f9f3b9",
+    "af2f69adb8bfc89a1a63caf0997995f4c2630632c72bb2343f32cde8e24438b7"
+  ],
+  "body_bytes_total": 12139,
+  "new_body_patches": 0,
+  "criteria_per_body": 21,
+  "total_cells_per_reviewer": 63,
+  "preserved_holds": 11,
+  "preserved_gaps": 9,
+  "packet": {
+    "bytes": 93148,
+    "sha256": "2a46deddde57632e684ebc80e541eac6b6f7cb1c93cf105658ee273daa86db11"
+  },
+  "complete_literal_source_spans": 11,
+  "literal_message_parts": 10,
+  "concatenation_exact": true,
+  "direct_judge_file_access_for_this_packet": false,
+  "judge_transmission": "NOT_SENT",
+  "semantic_verdict": "NOT_CLAIMED",
+  "downstream": "s1.subslice05.storage-evidence.l2 remains pending actual three predecessor decisions"
+}

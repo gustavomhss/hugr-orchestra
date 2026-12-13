@@ -1,0 +1,133 @@
+{
+  "schema": "genesis.d10-authored-files/v1",
+  "status": "FROZEN_FOR_ROOT_STATIC_REVIEW_AND_PAIRED_SUPPLEMENT",
+  "directory": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-executor-draft",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "candidate_id": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "generation": "a82d3b438e0123abe446ac99e164028c3be1fd1ef0f13b3ed93f796d9f8d2db1",
+  "execution_branch": "genesis-d10-1324",
+  "mailbox_branch": "genesis-d10-mailbox",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 13536,
+      "sha256": "8190de13373cde5ffc85bcee3916bc714d1052294524b7f657b27bd9eb51b6ab",
+      "checkpoint_destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/README.md"
+    },
+    {
+      "path": "ci-d10-bridge.py",
+      "bytes": 55775,
+      "sha256": "c910d95403ef1be6dba67945555852d38732ad235e18b7229f4d782fbb31a902",
+      "checkpoint_destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/ci-d10-bridge.py"
+    },
+    {
+      "path": "ci-workflow.template.yml",
+      "bytes": 9145,
+      "sha256": "1f69b55f493fe81dafd8fdc94128fe22d85fadf159444cdfb4df743aed6b71f0",
+      "checkpoint_destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/ci-workflow.template.yml",
+      "workflow_install_destination": ".github/workflows/genesis-d10-adaptive.yml"
+    },
+    {
+      "path": "config.template.json",
+      "bytes": 12051,
+      "sha256": "3307c2d0bef92d53c57ae9a5444b2f019ca6bb7235c707ef30b8e599314ffedc",
+      "checkpoint_destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/config.template.json"
+    },
+    {
+      "path": "consumer-file-transport.md",
+      "bytes": 2416,
+      "sha256": "578f48fd6cca2bc524e22a44dcbd24f2a298219647b2c86b442ac887cbc8062d",
+      "checkpoint_destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/consumer-file-transport.md"
+    },
+    {
+      "path": "evaluation-policy.json",
+      "bytes": 565,
+      "sha256": "4a42ec86fc329c3e30e9b46c1b2c541f898cac8868c84671305f8a0ec02fc5bc",
+      "checkpoint_destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/evaluation-policy.json"
+    },
+    {
+      "path": "generation-allocation-provenance.json",
+      "bytes": 1015,
+      "sha256": "f550352ea8c68244a19fefaba74806c0028d4208c4084f5adb73b423ba9c9728",
+      "checkpoint_destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/generation-allocation-provenance.json"
+    },
+    {
+      "path": "generation-allocation.json",
+      "bytes": 590,
+      "sha256": "8e03fd20934ad27114d94a96dcfd7067e59ea95e4a54ed8338048efcc4a6411a",
+      "checkpoint_destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/generation-allocation.json"
+    },
+    {
+      "path": "initial-request.json",
+      "bytes": 98,
+      "sha256": "38dad2ee3dbd2234d30095aebf46a9f8b4b0785870b045dd56d7f366e3325e1b",
+      "checkpoint_destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/initial-request.json"
+    },
+    {
+      "path": "mailbox-finish.template.json",
+      "bytes": 297,
+      "sha256": "e69bdb47ac0771e7176cb059bea20c93cf0d2eff8768463c6bdc0fc040368ac1",
+      "checkpoint_destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/mailbox-finish.template.json"
+    },
+    {
+      "path": "mailbox-query.template.json",
+      "bytes": 310,
+      "sha256": "1a20ec537f1a4a4a2c1580f4b994b232de581efa8b1b0e33362657097666cae3",
+      "checkpoint_destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/mailbox-query.template.json"
+    },
+    {
+      "path": "ordinary-policy.json",
+      "bytes": 134,
+      "sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96",
+      "checkpoint_destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/ordinary-policy.json"
+    },
+    {
+      "path": "principal-ratification.template.json",
+      "bytes": 6731,
+      "sha256": "fc39aba29f7826b6e016c165b9a6dc0a3087f82e1581ac4f501e62b42d3fdeb3",
+      "checkpoint_destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/principal-ratification.template.json"
+    },
+    {
+      "path": "read-policy.json",
+      "bytes": 620,
+      "sha256": "8046b5014e4568a965acf8522c4bba6c78a34b4148cada451244d677feeec9e9",
+      "checkpoint_destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/read-policy.json"
+    },
+    {
+      "path": "review-transition.json",
+      "bytes": 1256,
+      "sha256": "ba7595274ddc084c4cd5c4b8b11d83e77bbf757d367bd9f4ce226bce9294f7fb",
+      "checkpoint_destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/review-transition.json"
+    },
+    {
+      "path": "static-verification.json",
+      "bytes": 1917,
+      "sha256": "2e748bd43ed962bc97f8e8313eca3dbcc205a81a03bd17ba992fbdd5f3ee27f2",
+      "checkpoint_destination": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/static-verification.json"
+    }
+  ],
+  "existing_dependency": {
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/ci-admit-controls.py",
+    "bytes": 48217,
+    "sha256": "34ac19c0dc4afdfca03d8610ff9304f55fe9096b7522ac962a55491bcbd37681"
+  },
+  "actual_review_decisions_included": false,
+  "actual_binding_included": false,
+  "principal_ratification_issued": false,
+  "final_config_included": false,
+  "product_executions": 0,
+  "tests_executed": 0,
+  "ci_runs": 0,
+  "remote_writes": 0,
+  "pending_actual_files": [
+    "evaluation-admission-d10-01/J1-request.md",
+    "evaluation-admission-d10-01/J1-response.md",
+    "evaluation-admission-d10-01/J2-request.md",
+    "evaluation-admission-d10-01/J2-response.md",
+    "evaluation-admission-d10-01/binding.json",
+    "principal-ratification.json",
+    "config.json",
+    "config.sha256"
+  ]
+}

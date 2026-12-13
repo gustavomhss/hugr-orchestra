@@ -1,0 +1,160 @@
+{
+  "schema": "genesis.d10-admission-supplement-public-inputs/v1",
+  "frozen_at_utc": "2026-12-13T07:05:04.539621+00:00",
+  "files": [
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-executor-draft/README.md",
+      "bytes": 13536,
+      "sha256": "8190de13373cde5ffc85bcee3916bc714d1052294524b7f657b27bd9eb51b6ab"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-executor-draft/ci-d10-bridge.py",
+      "bytes": 55775,
+      "sha256": "c910d95403ef1be6dba67945555852d38732ad235e18b7229f4d782fbb31a902"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-executor-draft/ci-workflow.template.yml",
+      "bytes": 9145,
+      "sha256": "1f69b55f493fe81dafd8fdc94128fe22d85fadf159444cdfb4df743aed6b71f0"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-executor-draft/config.template.json",
+      "bytes": 12051,
+      "sha256": "3307c2d0bef92d53c57ae9a5444b2f019ca6bb7235c707ef30b8e599314ffedc"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-executor-draft/consumer-file-transport.md",
+      "bytes": 2416,
+      "sha256": "578f48fd6cca2bc524e22a44dcbd24f2a298219647b2c86b442ac887cbc8062d"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-executor-draft/evaluation-policy.json",
+      "bytes": 565,
+      "sha256": "4a42ec86fc329c3e30e9b46c1b2c541f898cac8868c84671305f8a0ec02fc5bc"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-executor-draft/generation-allocation-provenance.json",
+      "bytes": 1015,
+      "sha256": "f550352ea8c68244a19fefaba74806c0028d4208c4084f5adb73b423ba9c9728"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-executor-draft/generation-allocation.json",
+      "bytes": 590,
+      "sha256": "8e03fd20934ad27114d94a96dcfd7067e59ea95e4a54ed8338048efcc4a6411a"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-executor-draft/initial-request.json",
+      "bytes": 98,
+      "sha256": "38dad2ee3dbd2234d30095aebf46a9f8b4b0785870b045dd56d7f366e3325e1b"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-executor-draft/mailbox-finish.template.json",
+      "bytes": 297,
+      "sha256": "e69bdb47ac0771e7176cb059bea20c93cf0d2eff8768463c6bdc0fc040368ac1"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-executor-draft/mailbox-query.template.json",
+      "bytes": 310,
+      "sha256": "1a20ec537f1a4a4a2c1580f4b994b232de581efa8b1b0e33362657097666cae3"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-executor-draft/ordinary-policy.json",
+      "bytes": 134,
+      "sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-executor-draft/principal-ratification.template.json",
+      "bytes": 6731,
+      "sha256": "fc39aba29f7826b6e016c165b9a6dc0a3087f82e1581ac4f501e62b42d3fdeb3"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-executor-draft/read-policy.json",
+      "bytes": 620,
+      "sha256": "8046b5014e4568a965acf8522c4bba6c78a34b4148cada451244d677feeec9e9"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-executor-draft/review-transition.json",
+      "bytes": 1256,
+      "sha256": "ba7595274ddc084c4cd5c4b8b11d83e77bbf757d367bd9f4ce226bce9294f7fb"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-executor-draft/static-verification.json",
+      "bytes": 1917,
+      "sha256": "2e748bd43ed962bc97f8e8313eca3dbcc205a81a03bd17ba992fbdd5f3ee27f2"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-executor-draft/authored-files.json",
+      "bytes": 6244,
+      "sha256": "66bcfb2986e30ded1dc22c7b3b0152aea09c14cb9dd73d63e4b4695ce11a77a3"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-admission/ci-admit-controls.py",
+      "bytes": 48217,
+      "sha256": "34ac19c0dc4afdfca03d8610ff9304f55fe9096b7522ac962a55491bcbd37681"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review/manifest.json",
+      "bytes": 242568,
+      "sha256": "3690559cc08b57404de12c8e76d813e77c8f91092c52221e78d42dc958ee7c22"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review/entry-map.json",
+      "bytes": 276986,
+      "sha256": "890806cd1f47165833c1748b2ec6eafbca5a9c7fe6169c939c2faf1708b045da"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review-supplement-01/manifest.json",
+      "bytes": 11515,
+      "sha256": "33182bedaa28e4d660d600a8d2b172d08800cd1d430be9904af4daba96a5a115"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-continuation-planning/DECISAO.md",
+      "bytes": 13970,
+      "sha256": "5d566b259826b229fa422b66f2f33c88bd8537e7cc83d05e99b4dbe37f2be4c7"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-continuation-planning/decision.json",
+      "bytes": 4741,
+      "sha256": "3c04972545260f16f147fa2a70579a9bdc4c86b3734b7a29f3ca98e1d4663776"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-continuation-planning/adaptive-bridge.md",
+      "bytes": 9498,
+      "sha256": "7f1fdef00ef35c6d2a0d78cc58c03e221c83219ac3ff8b4fe6364a8483a943c0"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-consumer/case.json",
+      "bytes": 275,
+      "sha256": "f1cc398f8f333c05fcbc459c5a7838c6f3659cc141d8a7976702da6972078c6e"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-consumer/initial-request.json",
+      "bytes": 235,
+      "sha256": "63b410a836003cd45b34dd010dccffa79ff54fd9b1167753ae27e008af3ea542"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-consumer/state.json",
+      "bytes": 1004,
+      "sha256": "dd9b3ba5fa264b091086d62fb6ff643457837fc02050e2cee0dcc9abe2c33649"
+    },
+    {
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-admission-review/upload-artifact-source.json",
+      "bytes": 724,
+      "sha256": "c62444c011746279580210bc78df627f9caf57c7356c922a6a950bac20da5a84"
+    }
+  ],
+  "prior_public_packages": [
+    {
+      "root": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review",
+      "manifest_sha256": "3690559cc08b57404de12c8e76d813e77c8f91092c52221e78d42dc958ee7c22",
+      "scope": "Same previously authorized public package; only exact paths in its manifest, no private oracles or peer responses"
+    },
+    {
+      "root": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review-supplement-01",
+      "manifest_sha256": "33182bedaa28e4d660d600a8d2b172d08800cd1d430be9904af4daba96a5a115",
+      "scope": "Same previously authorized public supplement, exact manifest files"
+    }
+  ],
+  "runtime_or_product_execution": false,
+  "peer_opinions_included": false
+}

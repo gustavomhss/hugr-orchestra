@@ -1,0 +1,174 @@
+name: Genesis D10 adaptive same-host consumer
+
+on:
+  push:
+    branches: [genesis-d10-1324]
+    paths:
+      - '.github/workflows/genesis-d10-adaptive.yml'
+      - 'docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/**'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: genesis-d10-1324cbe454b9-first-use-01
+  cancel-in-progress: false
+
+jobs:
+  d10-adaptive:
+    name: First D10 execution on one physical host
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout frozen control inputs
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Setup qualified Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.22.3
+      - name: Restore baseline CAS only and admit D10 generation once
+        id: bootstrap
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-d10-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/ci-d10-bridge.py bootstrap --config docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/config.sha256
+      - name: Run only the initial consumer index
+        id: q1
+        if: success() && steps.bootstrap.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-d10-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/ci-d10-bridge.py slot --slot 1 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/config.sha256
+      - name: Make original response 1 available while the host remains alive
+        if: always() && steps.q1.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-d10-response-${{ github.run_id }}-${{ github.run_attempt }}-01
+          path: ${{ runner.temp }}/genesis-d10-1324/results/responses/call-001
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for consumer choice and execute slot 2
+        id: q2
+        if: success() && steps.q1.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-d10-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/ci-d10-bridge.py slot --slot 2 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/config.sha256
+      - name: Make original response 2 available while the host remains alive
+        if: always() && steps.q2.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-d10-response-${{ github.run_id }}-${{ github.run_attempt }}-02
+          path: ${{ runner.temp }}/genesis-d10-1324/results/responses/call-002
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for consumer choice and execute slot 3
+        id: q3
+        if: success() && steps.q2.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-d10-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/ci-d10-bridge.py slot --slot 3 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/config.sha256
+      - name: Make original response 3 available while the host remains alive
+        if: always() && steps.q3.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-d10-response-${{ github.run_id }}-${{ github.run_attempt }}-03
+          path: ${{ runner.temp }}/genesis-d10-1324/results/responses/call-003
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for consumer choice and execute slot 4
+        id: q4
+        if: success() && steps.q3.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-d10-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/ci-d10-bridge.py slot --slot 4 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/config.sha256
+      - name: Make original response 4 available while the host remains alive
+        if: always() && steps.q4.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-d10-response-${{ github.run_id }}-${{ github.run_attempt }}-04
+          path: ${{ runner.temp }}/genesis-d10-1324/results/responses/call-004
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Wait for consumer choice and execute slot 5
+        id: q5
+        if: success() && steps.q4.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-d10-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/ci-d10-bridge.py slot --slot 5 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/config.sha256
+      - name: Make original response 5 available while the host remains alive
+        if: always() && steps.q5.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-d10-response-${{ github.run_id }}-${{ github.run_attempt }}-05
+          path: ${{ runner.temp }}/genesis-d10-1324/results/responses/call-005
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Await explicit finish after the fifth query without a sixth native call
+        if: success() && steps.q5.outputs.active == 'true'
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-d10-1324
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/ci-d10-bridge.py close --slot 6 --config docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/config.json --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/config.sha256
+      - name: Preserve this host's state and all debits after any outcome
+        if: always()
+        shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-d10-1324
+        run: |
+          set -euo pipefail
+          unset ATLAS_RATIFY_TOKEN
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/ci-d10-bridge.py export
+      - name: Preserve public control metadata and all selected responses
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-d10-public-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/genesis-d10-1324/results/public
+            ${{ runner.temp }}/genesis-d10-1324/results/responses
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Preserve private custody and raw native operations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-d10-private-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/genesis-d10-1324/results/private
+          if-no-files-found: warn
+          retention-days: 14

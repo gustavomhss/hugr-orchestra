@@ -1,0 +1,20 @@
+{
+  "schema": "genesis.d10-reader-clarification/v1",
+  "coordinator": "/root",
+  "recorded_utc": "2026-12-13T07:07:33.580645+00:00",
+  "existing_user_authorization": "Direct reading of public packages and candidate-linked public maintenance evidence by the same judge pair",
+  "permitted_metadata_reader": "exec_command solely for reading/comparing/parsing metadata/hashing the exact allowlisted files; do not import or execute product/tests/executor",
+  "forbidden": [
+    "Desktop Commander",
+    "network",
+    "environment inspection",
+    "outside-allowlist search",
+    "edits",
+    "reserved oracle",
+    "peer opinion"
+  ],
+  "j1_initial_tool_attempt": "read_file returned monthly Desktop Commander quota error without contents; no retry",
+  "new_user_permission_requested": false,
+  "scope_expanded": false,
+  "request_bytes_unchanged": true
+}

@@ -1,0 +1,7 @@
+{
+  "operation": "index",
+  "query": {
+    "scope": "orchestra.s1",
+    "need": "component"
+  }
+}

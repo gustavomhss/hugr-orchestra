@@ -1,0 +1,60 @@
+{
+  "schema": "genesis.d10-static-authoring-verification/v1",
+  "status": "STATIC_ONLY_NO_EXECUTION",
+  "executor": {
+    "path": "ci-d10-bridge.py",
+    "bytes": 55775,
+    "sha256": "c910d95403ef1be6dba67945555852d38732ad235e18b7229f4d782fbb31a902"
+  },
+  "checks": [
+    "Python AST parsed without import/execution",
+    "Existing helper exact SHA/size and exported names verified statically",
+    "No old execute/main/export or ratification helper invoked",
+    "Config literal keys and known local refs match authored files",
+    "Generation is SHA-256 of documented namespace",
+    "Initial request exactly index orchestra.s1 component",
+    "All authored JSON parsed as metadata",
+    "Workflow YAML parsed as metadata",
+    "Five conditional query slots; post-finish slots disabled",
+    "Runner temp appears only in step contexts; sixty-minute single job",
+    "Seven immutable upload steps; final custody export always"
+  ],
+  "helper_attributes_used": [
+    "IDENTITY_CODE",
+    "NoRedirect",
+    "ORDINARY_SHA",
+    "acquire_artifact",
+    "cas_only",
+    "checked",
+    "custody_inventory",
+    "digest",
+    "extract_tar",
+    "now",
+    "raw_json",
+    "regular",
+    "relative",
+    "require",
+    "save",
+    "sha",
+    "tree_inventory",
+    "unresolved",
+    "validate_binding",
+    "zip_member"
+  ],
+  "current_prepared_plan_field": "read_limits.deep",
+  "product_executions": 0,
+  "product_tests": 0,
+  "native_imports": 0,
+  "native_calls": 0,
+  "ci_runs": 0,
+  "remote_writes": 0,
+  "oracle_contents_read": false,
+  "current_judge_opinions_read": false,
+  "pending": [
+    "ROOT final static review",
+    "Actual paired supplement and effective 40-cell decisions per reviewer",
+    "Actual native binding and exact ROOT principal ratification",
+    "Final config.json/config.sha256 and one remote publication",
+    "Prospective consumer two-file transport instruction before first result"
+  ]
+}

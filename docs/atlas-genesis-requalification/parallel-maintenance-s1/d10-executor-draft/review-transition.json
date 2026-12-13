@@ -1,0 +1,20 @@
+{
+  "schema": "genesis.d10-review-transition/v1",
+  "purpose": "Describe the prospective scope of the existing pair's supplement; this file is not a decision or binding",
+  "candidate_id": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "evaluation_plan": "3d4067f58d7f995937d7f2f351012c054f79acbfd4360544ac3319de36448a7a",
+  "generation": "a82d3b438e0123abe446ac99e164028c3be1fd1ef0f13b3ed93f796d9f8d2db1",
+  "reviewers": ["/root/resume_j1", "/root/resume_j2"],
+  "reconsidered_criterion": "ADMIT-ISOLATED-PLAN",
+  "reconsidered_cells_per_reviewer": 10,
+  "preserved_criteria": ["ADMIT-EXACT-TRANSFORM", "ADMIT-SOURCE-BINDINGS", "ADMIT-SEMANTIC-SCOPE"],
+  "preserved_cells_per_reviewer": 30,
+  "effective_native_cells_per_reviewer": 40,
+  "baseline_control_commit": "d6cabe8dec784dc81e4c56faee0cd2e81585840c",
+  "scope_delta": ["new explicitly allocated generation for the first D10 execution", "exact D10 reader policy", "one same-host adaptive CI bridge", "prospective two-file response transport"],
+  "source_or_oracle_access_granted": false,
+  "consumer_queries_preselected_after_initial_index": false,
+  "semantic_rejudgment_of_unchanged_content": false,
+  "runtime_changed": false,
+  "decisions_supplied_by_this_file": false
+}

@@ -1,0 +1,173 @@
+{
+  "schema": "genesis.d10-principal-ratification/v1",
+  "template_notice": "TEMPLATE ONLY. ROOT fills the decision and effective review identities after the actual pair supplement. Not authorization.",
+  "decision": null,
+  "ratifier": null,
+  "operation": "admit",
+  "execution_id": "genesis-d10-1324cbe454b9-first-use-01",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "candidate_id": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "generation": "a82d3b438e0123abe446ac99e164028c3be1fd1ef0f13b3ed93f796d9f8d2db1",
+  "evaluation_plan": "3d4067f58d7f995937d7f2f351012c054f79acbfd4360544ac3319de36448a7a",
+  "obligation_set": "67a61fcb3816b1d8e75ba5c07def05b4db58ce2d90924ce66ddbb6f9520b0c4c",
+  "scope": "orchestra.s1",
+  "case_id": "S1-04-D10",
+  "governance_class": {
+    "kind": "advisory",
+    "tier": "T2",
+    "origin": "composed",
+    "predicate": false,
+    "contested": false,
+    "full_ratification_required": true,
+    "fast_path_requested": false
+  },
+  "exact_files": {
+    "prepared": {
+      "path": "baseline/evaluation-plan-membership-v2/evaluation-prepared.json",
+      "bytes": 1156894,
+      "sha256": "21ca8be521d68f63339ab94cfa86e620285913fb0e23b75abc29b1a7a06b5909"
+    },
+    "binding": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/evaluation-admission-d10-01/binding.json",
+      "bytes": null,
+      "sha256": null
+    },
+    "ordinary_policy": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/ordinary-policy.json",
+      "bytes": 134,
+      "sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96"
+    },
+    "evaluation_policy": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/evaluation-policy.json",
+      "bytes": 565,
+      "sha256": "4a42ec86fc329c3e30e9b46c1b2c541f898cac8868c84671305f8a0ec02fc5bc"
+    },
+    "read_policy": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/read-policy.json",
+      "bytes": 620,
+      "sha256": "8046b5014e4568a965acf8522c4bba6c78a34b4148cada451244d677feeec9e9"
+    },
+    "initial_request": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/initial-request.json",
+      "bytes": 98,
+      "sha256": "38dad2ee3dbd2234d30095aebf46a9f8b4b0785870b045dd56d7f366e3325e1b"
+    },
+    "consumer_transport": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/consumer-file-transport.md",
+      "bytes": 2416,
+      "sha256": "578f48fd6cca2bc524e22a44dcbd24f2a298219647b2c86b442ac887cbc8062d"
+    },
+    "review_transition": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/review-transition.json",
+      "bytes": 1256,
+      "sha256": "ba7595274ddc084c4cd5c4b8b11d83e77bbf757d367bd9f4ce226bce9294f7fb"
+    },
+    "generation_allocation": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/generation-allocation.json",
+      "bytes": 590,
+      "sha256": "8e03fd20934ad27114d94a96dcfd7067e59ea95e4a54ed8338048efcc4a6411a"
+    },
+    "helper": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-admission/ci-admit-controls.py",
+      "bytes": 48217,
+      "sha256": "34ac19c0dc4afdfca03d8610ff9304f55fe9096b7522ac962a55491bcbd37681"
+    },
+    "executor": {
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/ci-d10-bridge.py",
+      "sha256": "c910d95403ef1be6dba67945555852d38732ad235e18b7229f4d782fbb31a902"
+    },
+    "workflow": {
+      "path": ".github/workflows/genesis-d10-adaptive.yml",
+      "bytes": 9145,
+      "sha256": "1f69b55f493fe81dafd8fdc94128fe22d85fadf159444cdfb4df743aed6b71f0"
+    }
+  },
+  "generation_allocation": {
+    "schema": "genesis.d10-generation-allocation/v1",
+    "allocated_by": "/root",
+    "execution_id": "genesis-d10-1324cbe454b9-first-use-01",
+    "candidate_id": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+    "case_id": "S1-04-D10",
+    "generation": "a82d3b438e0123abe446ac99e164028c3be1fd1ef0f13b3ed93f796d9f8d2db1",
+    "first_admission_of_this_candidate_generation": true,
+    "first_execution_of_this_case": true,
+    "reuse_prior_native_state": false,
+    "read_budget_reset_authorized": false,
+    "automatic_retry_authorized": false,
+    "target_admission_authorized": false
+  },
+  "restore": {
+    "private_artifact": {
+      "artifact_id": 16657025966,
+      "run_id": 49067655665,
+      "bytes": 17097649,
+      "sha256": "11a9d629a7494eb231ae98e0a09aa13c9c15269df4ade8c9b79fb44457e34271"
+    },
+    "state_member": {
+      "path": "prepared-unit-state.tar.gz",
+      "bytes": 16887305,
+      "sha256": "7092e3d0f5a5c2e67925f4ccb8ad7691e22c4d35c88e49c5f0b5c542b7d030ba"
+    },
+    "inventory_member": {
+      "path": "unit-state-inventory.json",
+      "bytes": 822465,
+      "sha256": "860692af11f20ac43dd156faf35cb3ed5b010b43a4fa874211e64697672e1f23"
+    },
+    "restore_prefix": "baseline"
+  },
+  "consumer": {
+    "id": "S1-04-D10",
+    "mode": "deep",
+    "handle": "/root/d10_consumer"
+  },
+  "limits": {
+    "index_calls": 2,
+    "read_calls": 3,
+    "body_bytes_total": 100000
+  },
+  "mailbox": {
+    "branch": "genesis-d10-mailbox",
+    "path_pattern": "requests/{run}/{seq:04d}.json",
+    "poll_seconds": 10,
+    "deadline_seconds": 3300,
+    "maximum_native_queries": 5,
+    "maximum_request_bytes": 16384
+  },
+  "binding_destination_path": "evaluation-admission-d10-01/binding.json",
+  "selected_review_cell_count": 80,
+  "supplement_cells_per_reviewer": 10,
+  "preserved_cells_per_reviewer": 30,
+  "bounded_adaptive_consumer_authorized": null,
+  "read_budget_reset_authorized": false,
+  "automatic_retry_authorized": false,
+  "descriptor_rehost_authorized": false,
+  "target_admission_authorized": false,
+  "production_activation": false,
+  "review_evidence": [
+    {
+      "reviewer": "/root/resume_j1",
+      "decision_id": null,
+      "request_ref": {
+        "payload_path": "evaluation-admission-d10-01/J1-request.md",
+        "sha256": null
+      },
+      "response_ref": {
+        "payload_path": "evaluation-admission-d10-01/J1-response.md",
+        "sha256": null
+      }
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "decision_id": null,
+      "request_ref": {
+        "payload_path": "evaluation-admission-d10-01/J2-request.md",
+        "sha256": null
+      },
+      "response_ref": {
+        "payload_path": "evaluation-admission-d10-01/J2-response.md",
+        "sha256": null
+      }
+    }
+  ]
+}

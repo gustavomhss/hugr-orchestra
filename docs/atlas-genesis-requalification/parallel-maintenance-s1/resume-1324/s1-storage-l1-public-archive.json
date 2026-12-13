@@ -1,0 +1,12 @@
+{
+  "schema": "genesis.public-documentary-archive/v1",
+  "path": "s1-storage-l1-public.zip",
+  "members": 70,
+  "bytes": 252609,
+  "sha256": "e3d910d515db3551b1658c2b6fe7a42f64a84c6f07ee9322b073ce76b1b6f8b9",
+  "git_blob_sha1": "e7574d87310b340bf2ed299c9d8631b509a8a403",
+  "uncompressed_bytes": 1019081,
+  "private_oracles": false,
+  "current_peer_opinions": false,
+  "semantic_verdict": "NOT_CLAIMED"
+}
