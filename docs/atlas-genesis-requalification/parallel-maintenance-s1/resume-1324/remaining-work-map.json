@@ -106,7 +106,11 @@
     "corrective": 21,
     "repeat": false
   },
-  "next_minimal_documentary_batch": [],
+  "next_minimal_documentary_batch": [
+    "s1.runtime.effect_sqlite.l1",
+    "s1.runtime.http_recorder.l1",
+    "s1.runtime.llm_recording.l1"
+  ],
   "S5_historical": {
     "source_ref": "b9a94e462fe89d312be6c0a60cb444e922ae9745",
     "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/s5-atlas-validation-20261129/binding-observations/status.json",
@@ -310,5 +314,15 @@
     "s1.runtime.llm_providers.l1",
     "s1.subslice05.llm-contracts.l2"
   ],
-  "next_documentary_selection": "Select the next prepared independent predecessor batch by existing DAG; no new authoring implied."
+  "next_documentary_selection": "Frozen existing three-body storage predecessor packet, 12139bodybytes/93148packetbytes; awaiting same-pair message-only evaluation, no new body patches.",
+  "maintenance_stage": {
+    "status": "PAIRED_MECHANICAL_RECONCILIATION_PASS",
+    "scope": "M0-M7 and AC07/AC09 for current API+Domains unit in R2",
+    "release_ref": "reviews/maintenance-release.json",
+    "release_sha256": "110d77915befeef2e863f00a12870b99f1768782db3137a4e64aaeb67b84d6bd",
+    "current_mechanical_pending": false,
+    "historical_CURRENT_M5": "NOT_MET_RECONCILIATION_REQUIRED retained unchanged",
+    "independent_consumers_accepted_here": false,
+    "global_acceptance": false
+  }
 }

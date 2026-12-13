@@ -1,0 +1,195 @@
+{
+  "schema": "genesis.maintenance-mechanical-release/v1",
+  "coordinator": "/root",
+  "recorded_utc": "2026-12-13T07:10:55.833348+00:00",
+  "status": "PAIRED_MECHANICAL_RECONCILIATION_PASS",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R2": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "baseline_candidate": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "target_candidate": "e840992d0f6262721a20c49c26fed91414670422feb9c292f019fd837ea92912",
+  "target_manifest": "d60366d94d1bc6c3702abc2215b2127d4b3ad61fd4320872879f3e7bcba28774",
+  "request": {
+    "path": "maintenance-applicability-review/request.md",
+    "bytes": 3870,
+    "sha256": "663ddf8e1d2191cd985943d220517bceea6521fa51970a382b2b156f33984e4b"
+  },
+  "input_manifest": {
+    "path": "maintenance-applicability-review/input-manifest.json",
+    "files": 161,
+    "bytes": 58803,
+    "sha256": "f96e5d011a3744870a45c439a432768300f763949f233199efa8edd1bdd9076e"
+  },
+  "original_responses": [
+    {
+      "reviewer": "/root/resume_j1",
+      "path": "reviews/maintenance-j1-original.md",
+      "bytes": 17985,
+      "sha256": "d77c7f2341c8aae54c30ed1cc6aaef6f68e6a622d14dbc2b323fa411cf18b278",
+      "scope_verdict": "PASS_M0_M7_AC07_AC09_FOR_EXACT_CURRENT_API_DOMAINS_UNIT",
+      "subclauses": 14,
+      "literal_subclause_rows": [
+        "| **1. Falha entre geração e ativação** | **PASS** | NR1‑01 injeta falha na fronteira real, após preparação durável e antes da ativação. Confere HOLD ou manifesto anterior válido e projeção preservada. O mecanismo de commit conserva aplicabilidade em R2. |",
+        "| **2. Interrupção/retomada e reúso durável** | **PASS** | NR1‑01 reabre o preparado/CAS e verifica que a geração não se repete. M6 acrescenta reabertura real de processos do target R2 e orçamento persistente. RB‑19, isoladamente baseado em reseed de store, não foi usado como prova de disco. |",
+        "| **3. Leituras concorrentes** | **PASS por reúso aplicável** | NR1‑04 tem worker separado, barreira e asserção de sobreposição com a ativação efetiva; aceita apenas manifestos completos esperados ou HOLD. Não alego nova execução concorrente do target atual. |",
+        "| **4. Manifesto atual válido e ausência de fallback stale** | **PASS** | NR1‑02 recusa leitura corrente após drift e falha de ativação; M5 R2 confirma HOLD do fechamento afetado e READY independente. A admissão/leitura corrente do target vincula manifesto, plano e geração exatos. |",
+        "| **5. Rollback incompatível recusado; histórico rotulado** | **PASS** | NR1‑02 recusa source drift, binding antigo e republicação incompatível. M5 V2 mantém histórico incompatível em HOLD e retorna histórico compatível explicitamente rotulado após restauração. |",
+        "| **6. Input declarado alterado** | **PASS** | M5 pelo leitor governado atual, acompanhado de RP‑5 sobre alteração real de arquivo observado. |",
+        "| **7. Input novo em escopo registrado** | **PASS** | RP‑5 observa novo membro real; preparação nativa R2 recusa `member-scope/new.txt` sem binding e o aceita após declaração. RB‑03/RB‑14/TC‑04 complementam consumo, omissão e mudança durante rebuild. |",
+        "| **8. Artefato obrigatório ausente** | **PASS** | M7 remove o artefato Domains e obtém HOLD por integridade; Session independente continua READY. |",
+        "| **9. Referência de índice quebrada** | **PASS por reúso aplicável** | RP‑1 recusa root ligado a artefato de outro `need` em read/index; o controle de publicação verifica recusa tanto no check quanto no `atlas-emit`. O guard pertinente permanece em R2, cujo teste nativo de root inválido também passou. |",
+        "| **10. Versão incompatível de dependência** | **PASS por reúso aplicável** | IFIT‑5 e `ownership-update` substituem o resultado do predecessor mantendo a referência antiga no dependente: leitura/publicação recusam. Alteração somente de autoridade também muda o resultado; revalidação explícita restaura compatibilidade. Isso é distinto de retirar uma aresta em M2. |",
+        "| **11. Geração inválida** | **PASS** | M7 recusa a política com geração incompatível em `evaluation-policy-binding`, antes de conceder autoridade. As regressões R2 incluem geração alterada e plano incompatível. Não atribuo a esse controle uma corrupção de manifesto que ele não realizou. |",
+        "| **12. Invalidez local versus compartilhada** | **PASS** | M5/M7 preservam a seleção independente quando a falha é local; corrupção da projeção ou manifesto compartilhado segura ambas as seleções. |",
+        "| **13. Controles bons/ruins nas portas reais** | **PASS** | Histórico usa runtime composto, check, emissão e disco reais com fixtures identificadas; os controles correntes usam preparação, admissão e leitura nativas do candidato. Fixtures semânticas sintéticas não são apresentadas como votos da campanha. |",
+        "| **14. Workflow e proteção de branch separados** | **PASS de relato e delimitação** | Resultados de execução e configuração de proteção estão identificados separadamente, incluindo falhas e limites de acesso administrativo. |"
+      ],
+      "mandatory_open_findings": []
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "path": "reviews/maintenance-j2-original.md",
+      "bytes": 20907,
+      "sha256": "06d50146b07a8e9b2a23eab3aa690acb33bcdca25aed33f91a6a36dea5c1be02",
+      "scope_verdict": "PASS_M0_M7_AC07_AC09_FOR_EXACT_CURRENT_API_DOMAINS_UNIT",
+      "subclauses": 14,
+      "literal_subclause_rows": [
+        "| **AC07 — falha entre geração e ativação** | **PASS** | NR1-01 executado no CI histórico, com publicação real e falha na fronteira. O commit durável permanece idêntico; os guardas acrescentados em R2 não removem essa fronteira. Não houve nova injeção no target. |",
+        "| **AC07 — interrupção/retomada e completions duráveis** | **PASS** | NR1-01 preserva candidato/CAS e evita nova autoria. O target atual acrescenta admissão e reabertura efetivas. **RB-19 isoladamente não seria prova de disco**, pois usa store em memória e reseeding. |",
+        "| **AC07 — leitor concorrente** | **PASS** | NR1-04 contém Worker real e condição contra aprovação sem sobreposição efetiva. A ponte é o mecanismo de publicação conservado, com diferenças de R2 examinadas. As duas leituras atuais são sequenciais. |",
+        "| **AC07 — manifesto atual válido ou HOLD; sem fallback stale** | **PASS** | NR1-02 recusa current após drift/falha. M5 atual recusa SDK/Domains incompatíveis; o target admitido é lido sob seu manifesto e geração exatos. |",
+        "| **AC07 — rollback incompatível e histórico rotulado** | **PASS** | NR1-02 recusa fonte/binding incompatíveis e conserva a projeção. M5 V2 mantém HOLD histórico incompatível; o checkpoint compatível retorna `historical: true`. |",
+        "| **AC09 — input declarado alterado** | **PASS** | M5 usa drift real do README; RP-5 verifica versões por bytes efetivos. A recusa não depende de repetir o recibo como observação. |",
+        "| **AC09 — novo input em escopo registrado** | **PASS** | RP-5 cria arquivo real e detecta mudança de membership; RB-03 vincula a adição, RB-14 recusa cobertura ausente e TC-04 recusa churn posterior ao planejamento. Estes últimos usam observações controladas e foram executados em R2. |",
+        "| **AC09 — artefato ausente** | **PASS** | M7 remove o artefato Domains e obtém `evaluation-artifact-integrity`; Session independente permanece READY. |",
+        "| **AC09 — referência de índice quebrada** | **PASS** | RP-1 força root apontando para artefato de outro need; index/read, check e emissão recusam. A condição permanece em R2; o controle nativo `wrong root need` também passa no run R2. |",
+        "| **AC09 — versão de dependência incompatível** | **PASS** | IFIT-5 substitui o resultado do predecessor mantendo o vínculo antigo do dependente. `ownership-update` confirma a recusa pela emissão governada, inclusive para mudança somente de autoridade. M2 não foi usado como substituto dessa prova. |",
+        "| **AC09 — geração inválida** | **PASS** | M7 real recusa a política incompatível antes da autoridade de consumo. O CI R2 cobre separadamente geração/contexto alterados e plano incompatível. Não denomino a primeira recusa “manifesto corrompido”. |",
+        "| **AC09 — invalidade local versus compartilhada** | **PASS** | M5/M7 observam fechamento afetado em HOLD e Session independente READY; perda de manifesto ou corrupção da projeção compartilhados bloqueiam ambas as seleções. |",
+        "| **AC09 — entradas reais, controles positivos e negativos** | **PASS** | Fixtures históricas usam compose/check/emit e disco reais, com autoridade sintética identificada. Os runs atuais acrescentam admissão e leitura do candidato real; não converti votos de fixture em decisões da campanha. |",
+        "| **AC09 — workflow versus proteção de branch** | **PASS para o reporte exigido** | Resultados históricos e R2 são separados da configuração observada. O ruleset consultado não exige status checks; a leitura administrativa legada é incompleta por 403. Não há alegação de enforcement completo. |"
+      ],
+      "mandatory_open_findings": []
+    }
+  ],
+  "M0_M7_decisions_literal": [
+    {
+      "reviewer": "/root/resume_j1",
+      "case": "M0",
+      "verdict_literal": "PASS",
+      "basis_literal": "Baseline completo retorna `evaluation-reuse`, sem afetados, receitas ou novos pedidos semânticos. A recusa anterior por membership/input permanece histórica."
+    },
+    {
+      "reviewer": "/root/resume_j1",
+      "case": "M1",
+      "verdict_literal": "PASS",
+      "basis_literal": "O LF no README produz três chamadas previstas: Boundaries, SDK e Surface. Domains pertence ao conjunto afetado, mas seus predecessores conservam o resultado completo; os dez resultados permanecem iguais. O contrato anterior de duas receitas e sua execução frustrada não foram reclassificados."
+    },
+    {
+      "reviewer": "/root/resume_j1",
+      "case": "M2",
+      "verdict_literal": "PASS",
+      "basis_literal": "Remover a aresta SDK de Domains mantendo o recibo aceito produz `ownership-dependency-changed`, antes de executar receitas."
+    },
+    {
+      "reviewer": "/root/resume_j1",
+      "case": "M3",
+      "verdict_literal": "PASS",
+      "basis_literal": "Omissão do input congelado do pedido do produtor, nas declarações do registry, produz `ownership-input-unavailable`/`undeclared-input`, sem receitas."
+    },
+    {
+      "reviewer": "/root/resume_j1",
+      "case": "M4",
+      "verdict_literal": "PASS",
+      "basis_literal": "Input indisponível por symlink no controle descartável produz HOLD antes das receitas; a indisponibilidade não é tratada como ausência válida."
+    },
+    {
+      "reviewer": "/root/resume_j1",
+      "case": "M5",
+      "verdict_literal": "PASS — reconciliação corrente R2",
+      "basis_literal": "SDK/Domains com drift ficam HOLD; a seleção Session independente permanece READY. Histórico incompatível fica HOLD; após restauração, a leitura histórica compatível fica READY e rotulada. **CURRENT‑M5 original permanece `NOT_MET_RECONCILIATION_REQUIRED`.**"
+    },
+    {
+      "reviewer": "/root/resume_j1",
+      "case": "M6",
+      "verdict_literal": "PASS",
+      "basis_literal": "Preparação privada inicialmente só com CAS, seguida de admissão nativa exata e duas leituras reais em processos distintos sobre o mesmo store. A evidência agora supera a expectativa prospectiva de reabertura."
+    },
+    {
+      "reviewer": "/root/resume_j1",
+      "case": "M7",
+      "verdict_literal": "PASS",
+      "basis_literal": "Escopo errado, artefato obrigatório ausente, política com geração inválida e corrupção compartilhada são recusados nos pontos correspondentes. A restauração retorna READY sem zerar os contadores anteriores."
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "case": "M0",
+      "verdict_literal": "PASS",
+      "basis_literal": "O preparo real devolveu `evaluation-reuse`, manifesto baseline exato, `affected: []`, `calls: []` e zero pedidos de evidência semântica. A leitura inicial de Domains foi READY. [Preparo M0](sandbox:/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/02-MEMBERSHIP2-M0-preparation.json)"
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "case": "M1",
+      "verdict_literal": "PASS",
+      "basis_literal": "O LF acrescentado ao README produziu quatro afetados e exatamente três chamadas: Boundaries, SDK e Surface. Domains não executou receita; os dez resultados completos permaneceram iguais. Mudaram a observação do README e os três bindings diretos. O alcance é o adapter fixo deste delta. [Preparo M1](sandbox:/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/06-MEMBERSHIP2-M1-preparation.json), [preservação de identidades](sandbox:/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/07-MEMBERSHIP2-M1-identity-preservation.json)"
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "case": "M2",
+      "verdict_literal": "PASS",
+      "basis_literal": "A omissão da dependência SDK de Domains produziu `ownership-dependency-changed` antes de qualquer receita. Isso demonstra a recusa da aresta omitida; a prova de versão incompatível é tratada separadamente em AC09. [M2](sandbox:/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/03-MEMBERSHIP2-M2-preparation.json)"
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "case": "M3",
+      "verdict_literal": "PASS",
+      "basis_literal": "A retirada do input real `file:genesis-stage2/domains/request-original.md` produziu `ownership-input-unavailable`, com `undeclared-input`, sem chamadas de receita. [M3](sandbox:/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/04-MEMBERSHIP2-M3-preparation.json)"
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "case": "M4",
+      "verdict_literal": "PASS",
+      "basis_literal": "O symlink do README tornou a fonte indisponível e provocou HOLD antes das receitas. A indisponibilidade não foi convertida em ausência ou reúso bem-sucedido. [M4](sandbox:/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/05-MEMBERSHIP2-M4-preparation.json)"
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "case": "M5",
+      "verdict_literal": "PASS para o sucessor prospectivo",
+      "basis_literal": "Com drift, SDK e Domains retornaram HOLD; Session permaneceu READY e indexável **no mesmo candidato**. A consulta histórica incompatível também foi recusada. Após restauração compatível, SDK retornou READY com `historical: true`. O `CURRENT-M5` original continua não atendido. [Localidade e histórico](sandbox:/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/11-MEMBERSHIP2-M5-scope-locality-and-historical-compatibility.json), [checkpoint histórico compatível](sandbox:/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/12-MEMBERSHIP2-M5-ADDITIONAL-compatible-checkpoint-historical.json)"
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "case": "M6",
+      "verdict_literal": "PASS",
+      "basis_literal": "O target inicialmente continha somente CAS, sem autoridade de leitura. Posteriormente, o run `49075795746` realizou a admissão exata e duas leituras em processos distintos sobre o mesmo store, sem reset de contador. [Estado anterior à admissão](sandbox:/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/08-MEMBERSHIP2-M6-private-target-only.json), [reabertura efetiva](sandbox:/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/process-reopen-evidence.json)"
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "case": "M7",
+      "verdict_literal": "PASS",
+      "basis_literal": "Wrong scope, ausência do artefato requerido, política com geração incompatível e falhas da projeção/manifesto compartilhados foram recusados. A falha local preservou Session; as falhas compartilhadas bloquearam ambas as seleções. O checkpoint restaurado voltou a ser legível, com contadores preservados. [Artefato ausente](sandbox:/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/14-MEMBERSHIP2-M7-required-artifact-missing.json), [geração/política](sandbox:/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/15-MEMBERSHIP2-M7-invalid-generation-policy.json), [manifesto compartilhado](sandbox:/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/17-MEMBERSHIP2-M7-shared-manifest-missing.json), [restauração](sandbox:/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/18-MEMBERSHIP2-M7-checkpoint-restored.json)"
+    }
+  ],
+  "AC07_current": "PASS_SCOPED_MECHANICAL_APPLICABILITY",
+  "AC09_current": "PASS_SCOPED_MECHANICAL_APPLICABILITY",
+  "historical_preserved": {
+    "old_M0_M1": "Original preparation failures unchanged; old two-recipe M1 expectation not rewritten",
+    "CURRENT_M5": "NOT_MET_RECONCILIATION_REQUIRED retained for old experiment; current R2 successor independently reconciled",
+    "historical_CI43077167418": "220 tests PASS then workflow failure on two guard gates",
+    "consumer_calls61": "No replay"
+  },
+  "evidence_scope": {
+    "historical_mechanism": "NR1-01/02/04 + RP1/IFIT5/update, exact CI and implementation applicability",
+    "current_baseline": "Run49072942680:20observations,17readattempts,16debits,1index,121968bodybytes",
+    "current_target": "Run49075795746:actualadmission,2sequentialprocessreads,0index,87338bodybytes",
+    "branch_configuration": "Reported separately; no complete required-CI enforcement attestation"
+  },
+  "scope_limits": [
+    "No new target concurrency/crash/power-loss/host-migration experiment claimed",
+    "D10 and other independent consumers remain separate",
+    "No new native binding, ratification, finalization or production activation",
+    "No global acceptance or closure of unrelated semantic/documentary obligations",
+    "Final integrated campaign guard still required"
+  ],
+  "transcription": "Full original messages preserved by ROOT as UTF-8 with final LF; no host/provider-byte attestation",
+  "global_acceptance": false
+}
