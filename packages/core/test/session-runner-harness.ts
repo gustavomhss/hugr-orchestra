@@ -60,7 +60,12 @@ const defaultConfig = Layer.succeed(
   }),
 )
 
-export function make(input: {
+export function make(input: Parameters<typeof layer>[0]) {
+  return testEffect(layer(input))
+}
+
+/** A fresh runner scope for each database open in tests that cross a restart. */
+export function layer(input: {
   client: Layer.Layer<LLMClientService>
   models: Layer.Layer<SessionRunnerModel.Service>
   echo: Layer.Layer<never, Tool.RegistrationError, ToolRegistry.Service>
@@ -116,45 +121,43 @@ export function make(input: {
       })
     }),
   ).pipe(Layer.provide(runnerLayer))
-  return testEffect(
-    AppNodeBuilder.build(
-      LayerNode.group([
-        Database.node,
-        EventV2.node,
-        QuestionV2.node,
-        SessionProjector.node,
-        SessionStore.node,
-        ApplicationTools.node,
-        AgentV2.node,
-        ToolRegistry.node,
-        ToolRegistry.toolsNode,
-        echoNode,
-        SessionRunnerModel.node,
-        SessionSubagentModels.node,
-        SystemContextRegistry.node,
-        SkillGuidance.node,
-        ReferenceGuidance.node,
-        Config.node,
-        Snapshot.node,
-        node,
-        SessionExecution.node,
-        SessionV2.node,
-        ...(input.nodes ?? []),
-      ]),
-      [
-        [LayerNodePlatform.llmClient, input.client],
-        [PermissionV2.node, permissions],
-        [SessionRunnerModel.node, input.models],
-        [SystemContextRegistry.node, input.systemContext],
-        [Location.node, Location.boundNode({ directory })],
-        [SkillGuidance.node, input.skillGuidance],
-        [ReferenceGuidance.node, referenceGuidance],
-        [Snapshot.node, Snapshot.noopLayer],
-        [SessionExecution.node, execution],
-        [Config.node, config],
-        ...extra,
-      ],
-    ),
+  return AppNodeBuilder.build(
+    LayerNode.group([
+      Database.node,
+      EventV2.node,
+      QuestionV2.node,
+      SessionProjector.node,
+      SessionStore.node,
+      ApplicationTools.node,
+      AgentV2.node,
+      ToolRegistry.node,
+      ToolRegistry.toolsNode,
+      echoNode,
+      SessionRunnerModel.node,
+      SessionSubagentModels.node,
+      SystemContextRegistry.node,
+      SkillGuidance.node,
+      ReferenceGuidance.node,
+      Config.node,
+      Snapshot.node,
+      node,
+      SessionExecution.node,
+      SessionV2.node,
+      ...(input.nodes ?? []),
+    ]),
+    [
+      [LayerNodePlatform.llmClient, input.client],
+      [PermissionV2.node, permissions],
+      [SessionRunnerModel.node, input.models],
+      [SystemContextRegistry.node, input.systemContext],
+      [Location.node, Location.boundNode({ directory })],
+      [SkillGuidance.node, input.skillGuidance],
+      [ReferenceGuidance.node, referenceGuidance],
+      [Snapshot.node, Snapshot.noopLayer],
+      [SessionExecution.node, execution],
+      [Config.node, config],
+      ...extra,
+    ],
   )
 }
 
