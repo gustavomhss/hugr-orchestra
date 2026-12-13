@@ -1,0 +1,639 @@
+{
+  "schema": "genesis.merge-maintenance.dependency-materiality/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "baseline_campaign": "27027581bfdaa502071eabc7d388c048647c8d37",
+  "scope": "Targeted S2 and Platform200 upper-layer propagation of release, recovery, independent Genesis read and browser-interaction claims",
+  "source_ledger_routes": [
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/delta-ledger.json",
+      "git_blob": "8849f84a993143281c880ed0c1cbf70ecd3ca4a2",
+      "key": "s2.l1.app-session",
+      "prs": [
+        1990
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/delta-ledger.json",
+      "git_blob": "8849f84a993143281c880ed0c1cbf70ecd3ca4a2",
+      "key": "s2.l1.desktop-web",
+      "prs": [
+        1990,
+        1999,
+        2006,
+        2007
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-04/delta-ledger.json",
+      "git_blob": "32f985f586f5de51b7579329a844adf85e572855",
+      "key": "platform200:a-03",
+      "prs": [
+        1990,
+        1999,
+        2006,
+        2007
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-04/delta-ledger.json",
+      "git_blob": "32f985f586f5de51b7579329a844adf85e572855",
+      "key": "platform200:a-04",
+      "prs": [
+        1990,
+        1999,
+        2006,
+        2007
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-04/delta-ledger.json",
+      "git_blob": "32f985f586f5de51b7579329a844adf85e572855",
+      "key": "s2.l1.app-session",
+      "prs": [
+        2009
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-05/delta-ledger.json",
+      "git_blob": "90991ce0e6d85d67a6a42b88e4f52e0256b40f16",
+      "key": "s2.l1.desktop-web",
+      "prs": [
+        2008
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/delta-ledger.json",
+      "git_blob": "e454070dbbfb4c12d2d799ae6305712a5dfbc82c",
+      "key": "s2.l1.desktop-web",
+      "prs": [
+        2008
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/delta-ledger.json",
+      "git_blob": "e454070dbbfb4c12d2d799ae6305712a5dfbc82c",
+      "key": "platform200:a-03",
+      "prs": [
+        2008
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/delta-ledger.json",
+      "git_blob": "e454070dbbfb4c12d2d799ae6305712a5dfbc82c",
+      "key": "platform200:a-04",
+      "prs": [
+        2008
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/delta-ledger.json",
+      "git_blob": "e454070dbbfb4c12d2d799ae6305712a5dfbc82c",
+      "key": "s2.l1.app-session",
+      "prs": [
+        2008
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/ui-craft-1977/residual-02/delta-ledger.json",
+      "git_blob": "d1a609ddb599969b8181a199f3290d5438b47834",
+      "key": "s2.l1.app-session",
+      "prs": [
+        1977
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/ui-craft-1977/residual-02/delta-ledger.json",
+      "git_blob": "d1a609ddb599969b8181a199f3290d5438b47834",
+      "key": "s2.l1.design-tui",
+      "prs": [
+        1977
+      ]
+    }
+  ],
+  "source_refs": [
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "packages/app-shell/src/context/server-session.ts",
+      "git_blob": "ec6920b8fcfcc7c3a1e8bb59f5449c1c71d4bdd7"
+    },
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "packages/app-shell/src/pages/session/use-session-git-initialization.tsx",
+      "git_blob": "d2f74aab8ca5545d1ceb07810d9d3cfedce47b12"
+    },
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "docs/guides/session-recovery.md",
+      "git_blob": "79408859dc48b437a2bc35fa30e83ac8623199cd"
+    },
+    {
+      "path": ".github/workflows/release-cli.yml",
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "git_blob": "c7a8f53dd2af7208336dcfcf3d451b8d74b97485"
+    },
+    {
+      "path": ".github/workflows/release-desktop.yml",
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "git_blob": "abaceb18b61a26639461230ab7e449aa7cfb1f07"
+    },
+    {
+      "path": ".github/workflows/release-installed.yml",
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "git_blob": "4cdf679a874504e554b4d69ec25d04bfc13715b0"
+    },
+    {
+      "path": "docs/guides/releases.md",
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "git_blob": "f1e04e7c970ba06f416692b4bff91324ed0d5871"
+    },
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog.ts",
+      "git_blob": "a07d996aec43a1951ba85ce54426a4d450725285"
+    },
+    {
+      "path": ".github/workflows/distribution-bundle.yml",
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "git_blob": "db62647c849590c9902288dbdedba11583b0eb89"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/genesis-read.ts",
+      "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+      "git_blob": "ef6856ffa6eb8e7d62d313e1174925e8a4089882"
+    },
+    {
+      "path": "docs/guides/atlas-screen.md",
+      "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+      "git_blob": "3ea932f3db9f34186e16bb21a66dfba5148c13c9"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/genesis-knowledge.ts",
+      "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+      "git_blob": "e8539d91ba4286e97ed6b8d01196d7be7b26453a"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "apps/desktop/src/main/owned-serve.ts",
+      "git_blob": "f71a38b5757fb9413f1943b01f4a8375741cc182"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "apps/cli/script/build.ts",
+      "git_blob": "fd1715f21ee6dad8dc76f1db506c2d389e15f54f"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "docs/guides/desktop-startup.md",
+      "git_blob": "2c647593f70af144f56ca022391ae05da4ab9ea0"
+    },
+    {
+      "path": "docs/guides/releases.md",
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "git_blob": "2bf7ea5905c6979f4a0a1355ebc22706fb49dc6d"
+    },
+    {
+      "path": ".github/workflows/release-installed.yml",
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "git_blob": "a6f2364b894b4c48b1f10bf57d007d7aafa06731"
+    },
+    {
+      "path": ".github/actions/installed-linux-journey/action.yml",
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "git_blob": "f8d0fbd91c2c96a4fd66064e8c24ee7eb54c0c41"
+    },
+    {
+      "path": "docs/guides/atlas-screen.md",
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "git_blob": "bae1218c9e08d8b2047601421ffb1cf1466b3d52"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-records.tsx",
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "git_blob": "1e3d5ad27e8eac189aebdcf816617ae55dc3d829"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "packages/app-shell/src/components/status-popover-body.tsx",
+      "git_blob": "7ad6b988476b4788516ca2dd1a4ae26517321ff6"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "packages/app-shell/src/orchestra/chapters/cicd-dialogs.tsx",
+      "git_blob": "af926215c8bd6d0cf76d073abf866a6197aec321"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "packages/app-shell/src/orchestra/chapters/cicd.tsx",
+      "git_blob": "f387942d3472a1713a8954f847de30ab2bb5f7b2"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "packages/app-shell/src/orchestra/chapters/inbox/inbox-detail.tsx",
+      "git_blob": "838372384e3c31e18467aff28832b14ff78cd245"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "packages/app-shell/src/pages/error.tsx",
+      "git_blob": "418319285c6bab803fe115e4b52e32c2ccdb94ba"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "packages/ui/src/components/animated-number.tsx",
+      "git_blob": "3772ccc6814725f3a8ad63c243dad707cf64798b"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "packages/ui/src/components/avatar-source.ts",
+      "git_blob": "0af1fcb2d936c36d814397b2af152cee786c3962"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "packages/ui/src/components/scroll-view.tsx",
+      "git_blob": "976b126ba7a488e6febbf0a05e9c572f26d6cb69"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "packages/ui/src/v2/components/dialog-v2.tsx",
+      "git_blob": "a85b718243bf20d9df34145a8495fdc9a2c11f01"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "packages/ui/src/v2/components/line-comment-v2.tsx",
+      "git_blob": "fce8dfdb39dc2d6ba01428f78f8ea3180356f63e"
+    }
+  ],
+  "reused_ci": [
+    {
+      "run": 49164026939,
+      "head": "facdc916554fc90599c8327a3878e0ad8abf194f",
+      "conclusion": "success",
+      "scope": "functional installed Beta; original receipt limits retained"
+    },
+    {
+      "run": 49163350115,
+      "head": "facdc916554fc90599c8327a3878e0ad8abf194f",
+      "conclusion": "success",
+      "scope": "Linux installed restart; scripted provider"
+    },
+    {
+      "run": 48239404389,
+      "head": "11129e26d6952649ceecc2c458cf7d6885ec9abe",
+      "conclusion": "success",
+      "scope": "original integrated visual qualification"
+    }
+  ],
+  "patches": [
+    {
+      "key": "s2.l2.desktop-web",
+      "base": {
+        "commit": "27027581bfdaa502071eabc7d388c048647c8d37",
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-desktop-web.md",
+        "git_blob": "e63fc03b968fca13a0ec9bc9fdd494102cf51b47",
+        "bytes": 23347
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## Host adapters own platform differences and copy",
+      "patch": "**Merge dependency delta (#2008).** The later installed Beta run 49164026939 passed nine original package cells at facdc916554fc90599c8327a3878e0ad8abf194f (DEB/RPM/AppImage, macOS Intel/ARM64 DMG/ZIP, Windows x64/ARM64 NSIS); macOS and Windows were unsigned. Linux recovery run 49163350115 on that source passed with scripted provider, actual process restart, preserved seven messages/output digest, revoked trust and absent denied file. These are scoped predecessor receipts, not exact shipping-revision or signed-rollout acceptance. Owned startup retains authenticated health/version checks; listener indication is not readiness. Linux installed release uses a separate scripted-loopback delivery receipt (renderer reload, three turns, one MCP receipt call, exact source/tree and delivery digest), not process-restart or provider-entitlement proof. Evidence: this round's merge ledger; no new admission or execution.\n\n",
+      "output": "bodies/s2.l2.desktop-web.md",
+      "output_bytes": 24268,
+      "preparation_deep_ceiling": 64000,
+      "preparation_section_ceiling": 16000,
+      "max_section_bytes": 2932,
+      "predecessor_claim_routes": [
+        "s2.l1.desktop-web"
+      ],
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l3.desktop-web",
+      "base": {
+        "commit": "27027581bfdaa502071eabc7d388c048647c8d37",
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-desktop-web.md",
+        "git_blob": "8e6198612bb1d969e6e9ecda2f41e5bfc5f6560a",
+        "bytes": 19720
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## Carry changes through shared UI and distribution",
+      "patch": "**Merge dependency delta (#2008).** Separate build→installation→promotion from startup and recovery. Producer artifacts are qualified by exact source/tree/digests; the nine-cell functional Beta run 49164026939 at facdc916554fc90599c8327a3878e0ad8abf194f is not signed release or rollout proof. Recovery run 49163350115 at that source covers actual restart on Linux with scripted provider and preserved history/trust controls. The installed Linux release journey instead verifies same backend, delivery receipt and unchanged history after renderer reload, with default scripted loopback; neither a reload nor three synthetic provider turns alone proves restart, actual external provider or signing. Preserve the original red receipt and the #1933 isolation reservation. Evidence: this round's merge ledger; no new admission or execution.\n\n",
+      "output": "bodies/s2.l3.desktop-web.md",
+      "output_bytes": 20562,
+      "preparation_deep_ceiling": 64000,
+      "preparation_section_ceiling": 16000,
+      "max_section_bytes": 3436,
+      "predecessor_claim_routes": [
+        "s2.l1.desktop-web"
+      ],
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l4.desktop-web",
+      "base": {
+        "commit": "27027581bfdaa502071eabc7d388c048647c8d37",
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-50/l4-desktop-web.md",
+        "git_blob": "f7a8f4687ef63c36eab8d1341c0200b2ab0a8122",
+        "bytes": 14756
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## Verification and boundaries",
+      "patch": "**Merge dependency delta (#2008).** For an installed-release incident identify the exact original producer artifact and source/tree, installed-cell receipt, signature/update requirements, and promotion receipt separately. The later functional nine-cell run and Linux process-restart proof are valid only at their recorded source; unsigned macOS/Windows are not signed release qualification. Use the installed Linux scripted delivery/reload receipt for that journey, not as restart or live-provider evidence; unsigned rehearsal with explicitly authorized synthetic free-provider mode is separate. Do not rerun passed predecessor cells solely because the documentation moved. Recheck only changed executable paths/qualification scope. Do not promote or sign based on a functional pilot. Evidence: this round's merge ledger; no new admission or execution.\n\n",
+      "output": "bodies/s2.l4.desktop-web.md",
+      "output_bytes": 15610,
+      "preparation_deep_ceiling": 64000,
+      "preparation_section_ceiling": 16000,
+      "max_section_bytes": 9692,
+      "predecessor_claim_routes": [
+        "s2.l1.desktop-web"
+      ],
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l2.app-session",
+      "base": {
+        "commit": "27027581bfdaa502071eabc7d388c048647c8d37",
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-app-session.md",
+        "git_blob": "589d9a0024189d29b8d7be92aad841e49b4627b8",
+        "bytes": 30378
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        1990,
+        1977,
+        2008,
+        2009
+      ],
+      "anchor": "## Skills catalog, content and editing ownership",
+      "patch": "**Merge dependency delta (#1990, #1977, #2008, #2009).** Recovery reads history with pages bounded to 200 messages; Session generation/load owner guards late reads, and reconnect invalidates stale review state. Git initialization can change project identity after consent without moving the old Session. Atlas Library reads approved Genesis independently of map/Facts/review queue. Home prefetch is scoped to selected trusted built-in Desktop project; successful in-memory read is keyed by server object/directory, retained up to 60 seconds, invalidated on context change and bypassed on explicit Refresh. Memory preview counts selected records, displays literal scope and separates proposals from rules/PR history; preview does not establish injection or approval. Inbox pending confirmation/focus, CI log tail ownership and local MCP-toggle/debug-export pending guards are client contracts, not proof of durable effects. Evidence: this round's merge ledger; no new admission or execution.\n\n",
+      "output": "bodies/s2.l2.app-session.md",
+      "output_bytes": 31370,
+      "preparation_deep_ceiling": 64000,
+      "preparation_section_ceiling": 16000,
+      "max_section_bytes": 5320,
+      "predecessor_claim_routes": [
+        "s2.l1.app-session"
+      ],
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l3.app-session",
+      "base": {
+        "commit": "27027581bfdaa502071eabc7d388c048647c8d37",
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-app-session.md",
+        "git_blob": "0903ebc048eeca393055550802cfdfc718a1977d",
+        "bytes": 20088
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        1990,
+        1977,
+        2008,
+        2009
+      ],
+      "anchor": "## Render and localize under caller-owned lifetimes",
+      "patch": "**Merge dependency delta (#1990, #1977, #2008, #2009).** Treat a recovered view and a recovered execution separately: bounded history reads (200 per request) reconcile under active Session/load generation; invalidated review drafts require fresh status before another decision. Git initialization can create a new project context while retaining the old Session and history. For Atlas, selected server object+directory own warm Genesis reads; Refresh bypasses reuse and selection change invalidates it. Code map, Facts and review queue may be unavailable while approved Genesis is readable. Memory preview record count/scope do not establish delivery, approval or activation. Inbox confirmation remains item/thread-scoped and preview is not a sent effect. Evidence: this round's merge ledger; no new admission or execution.\n\n",
+      "output": "bodies/s2.l3.app-session.md",
+      "output_bytes": 20913,
+      "preparation_deep_ceiling": 64000,
+      "preparation_section_ceiling": 16000,
+      "max_section_bytes": 3825,
+      "predecessor_claim_routes": [
+        "s2.l1.app-session"
+      ],
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l4.app-session",
+      "base": {
+        "commit": "27027581bfdaa502071eabc7d388c048647c8d37",
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-50/l4-app-session.md",
+        "git_blob": "d453673d9392d338feb8bea4fc83dbb9352f5b59",
+        "bytes": 15476
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        1990,
+        1977,
+        2008,
+        2009
+      ],
+      "anchor": "## Verification and boundaries",
+      "patch": "**Merge dependency delta (#1990, #1977, #2008, #2009).** For current Atlas Library diagnose selected project/server, the approved generation and receipt/body read separately from code map/Facts/review queue; explicitly refresh rather than infer publication from a warm read. Preserve recorded Memory scope and count records, not instructions; check actual delivery separately. For recovery verify owner generation and page bounds, invalidate stale review drafts, and do not replay a failed review submit without refreshed status. For Git initialization preserve the old Session identity and require consent for project change. For UI mutations preserve pending guards and connected item/thread focus checks; a preview or busy indicator is not execution evidence. Reuse the #1977 integrated receipt within its original interaction scope, not as exhaustive accessibility or a fresh current-revision test. Evidence: this round's merge ledger; no new admission or execution.\n\n",
+      "output": "bodies/s2.l4.app-session.md",
+      "output_bytes": 16448,
+      "preparation_deep_ceiling": 64000,
+      "preparation_section_ceiling": 16000,
+      "max_section_bytes": 10279,
+      "predecessor_claim_routes": [
+        "s2.l1.app-session"
+      ],
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l2.design-tui",
+      "base": {
+        "commit": "27027581bfdaa502071eabc7d388c048647c8d37",
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-48/l2-design-tui.md",
+        "git_blob": "9d717b9310248afa8d55d96f7a3e0d0ff659682c",
+        "bytes": 25427
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        1977
+      ],
+      "anchor": "## Localization, direction and two theme systems",
+      "patch": "**Merge dependency delta (#1977).** Browser primitives now guard nested keyboard ownership and disabled/composing/prevented/repeated activation. Scroll thumbs use bounded actual track geometry; reduced-motion keyboard scroll is instant. Animated digits snap within a finite track if motion is reduced or bounds would be exceeded. Avatar fallback is grapheme-aware when available and image failure is scoped to the current source. Dialog autofocus skips disabled candidates. Line-comment mention selection requires ready, error-free results matching the current query; unshifted Enter during loading is prevented. These are bounded browser interaction contracts, not changes to TUI protocol, server authority or evidence of universal accessibility. Evidence: this round's merge ledger; no new admission or execution.\n\n",
+      "output": "bodies/s2.l2.design-tui.md",
+      "output_bytes": 26244,
+      "preparation_deep_ceiling": 64000,
+      "preparation_section_ceiling": 16000,
+      "max_section_bytes": 3980,
+      "predecessor_claim_routes": [
+        "s2.l1.design-tui"
+      ],
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l4.design-tui",
+      "base": {
+        "commit": "27027581bfdaa502071eabc7d388c048647c8d37",
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-50/l4-design-tui.md",
+        "git_blob": "3ca8363f87528bffcd074da12b8ef5f714fe1291",
+        "bytes": 15704
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        1977
+      ],
+      "anchor": "## Verification and boundaries",
+      "patch": "**Merge dependency delta (#1977).** For browser focus/scroll/mention regressions preserve actual nested scroll ownership, bounded thumb geometry, reduced-motion behavior, keyboard composition/descendant guards, ready current-query selection and caller-controlled lifetimes. Distinguish disabled autofocus, avatar source failure and pending feedback from native permission or TUI protocol. Original integrated #1977 run 48239404389 records 377 passes, one skip and zero failures across ten jobs, sampled visual acceptance only. Reuse the applicable receipt; target new regressions instead of repeating the visual campaign or assuming universal RTL/accessibility correctness. Evidence: this round's merge ledger; no new admission or execution.\n\n",
+      "output": "bodies/s2.l4.design-tui.md",
+      "output_bytes": 16447,
+      "preparation_deep_ceiling": 64000,
+      "preparation_section_ceiling": 16000,
+      "max_section_bytes": 10533,
+      "predecessor_claim_routes": [
+        "s2.l1.design-tui"
+      ],
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "platform200:relations",
+      "base": {
+        "commit": "0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261113-external-platform-200/bodies/relations.md",
+        "git_blob": "c2e7e24114e5f757f19e86a2799f7a9cec0ceb37",
+        "bytes": 16935
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        1990,
+        1999,
+        2006,
+        2007,
+        2008
+      ],
+      "anchor": "## R6 — Nix separa medição, proveniência e verificação de saídas",
+      "patch": "**Delta de dependência (#1990, #1999, #2006, #2007, #2008).** A publicação direta descrita em R5 permanece histórica. No fluxo atual os produtores CLI/Desktop constroem artefatos originais e recusam publish=true; a promoção pertence a release-promote, sem recompilar/editar os aprovados. release-installed verifica identidades/digests dos produtores, instalação e assinatura/update quando aplicáveis. Snapshot de modelos e pares Omni GNU portáveis (floor GLIBC_2.17, supervisor estático) vinculam os produtores e bytes arquivados, não a execução de Nix. A matriz funcional posterior #2008 passou nove células no seu SHA, com macOS/Windows unsigned; Linux scripted delivery/reload e rehearsal unsigned não substituem assinatura/promoção. P025/P036/P037 conservam seus locadores históricos; release-installed e guia são fontes adicionais, não membros novos das 200 primárias. Evidência: ledger desta rodada; sem novo aceite ou execução.\n\n",
+      "output": "bodies/platform200-relations.md",
+      "output_bytes": 17896,
+      "native_size_gate": "NOT_EVALUATED",
+      "predecessor_claim_routes": [
+        "platform200:a-03",
+        "platform200:a-04"
+      ],
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "platform200:ownership",
+      "base": {
+        "commit": "0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261113-external-platform-200/bodies/ownership.md",
+        "git_blob": "baaf77cdc6cc543763630d4ea045c3892030550d",
+        "bytes": 9280
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        1990,
+        1999,
+        2006,
+        2007,
+        2008
+      ],
+      "anchor": "## Tratar divergência sem transferir autoridade",
+      "patch": "**Delta de dependência (#1990, #1999, #2006, #2007, #2008).** A linha histórica de release da matriz não governa o fluxo atual: produção CLI/Desktop, qualificação instalada dos artefatos originais e release-promote são responsabilidades distintas. Produtor recusa publicação direta; promoção exige recibos/digests e não recompila nem altera o aprovado. Qualificação funcional Beta unsigned não concede autoridade de assinatura ou rollout. O owner do índice/receita Nix não herda qualificação instalada nem autorização de promoção. Preservar os 200 membros históricos e registrar evidência adicional separadamente. Evidência: ledger desta rodada; sem novo aceite ou execução.\n\n",
+      "output": "bodies/platform200-ownership.md",
+      "output_bytes": 9985,
+      "native_size_gate": "NOT_EVALUATED",
+      "predecessor_claim_routes": [
+        "platform200:a-03",
+        "platform200:a-04"
+      ],
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "platform200:maintenance",
+      "base": {
+        "commit": "0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261113-external-platform-200/bodies/maintenance.md",
+        "git_blob": "9eb20d9f5925d2d1f45d3c5c5758e7851df913d2",
+        "bytes": 9810
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        1990,
+        1999,
+        2006,
+        2007,
+        2008
+      ],
+      "anchor": "## M4 — Há novo hash Nix, formato de recibo ou controle negativo?",
+      "patch": "**Delta de dependência (#1990, #1999, #2006, #2007, #2008).** Para M3, supersede somente a rota histórica de publicação direta: conferir produtores originais, snapshot de modelos, pares Omni e bytes/ABI, source/tree/digests, release-installed e release-promote sem rebuild. Reutilizar os nove resultados funcionais #2008 no SHA original e manter o red anterior como histórico; macOS/Windows unsigned exigem prova de assinatura quando requerida. Distinguir a jornada Linux installed default scripted-loopback (delivery digest e reload) de restart, rehearsal unsigned e opção live sintética explicitamente autorizada. Não tratar rehearsal, Nix evaluation ou relato como qualificação assinada. Atualizar locadores por overlay sem reescrever a população original; verificar somente os gates afetados. Evidência: ledger desta rodada; sem novo aceite ou execução.\n\n",
+      "output": "bodies/platform200-maintenance.md",
+      "output_bytes": 10685,
+      "native_size_gate": "NOT_EVALUATED",
+      "predecessor_claim_routes": [
+        "platform200:a-03",
+        "platform200:a-04"
+      ],
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "retentions": [
+    {
+      "key": "s2.l3.design-tui",
+      "base": {
+        "commit": "27027581bfdaa502071eabc7d388c048647c8d37",
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-design-tui.md",
+        "git_blob": "fa1b5a5caa3d8f0cd9e3a8f2a2df395985062dd2"
+      },
+      "disposition": "Existing caller/resource lifetime and verification boundary remain applicable in inspected #1977 scope; detailed browser deltas reside in L2/L4. Native predecessor identities still require reconciliation."
+    },
+    {
+      "key": "s2.l4.entry",
+      "base": {
+        "commit": "27027581bfdaa502071eabc7d388c048647c8d37",
+        "path": "docs/atlas-genesis-requalification/review-intake-s2-50/l4-entry.md",
+        "git_blob": "89a55a7eec066348f61724c05403905de4d0952f"
+      },
+      "disposition": "Stable navigation routes and H2 headings unchanged; no new text successor for the inspected scope. Rebind actual dependency identities before admission."
+    },
+    {
+      "key": "platform200:entry",
+      "base": {
+        "commit": "0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261113-external-platform-200/README.md",
+        "git_blob": "d63b19e30bdae5047b1a9d05d2195402ac3ba8b6"
+      },
+      "disposition": "Historical inventory, route to L3 R4–R6 and authority limits remain applicable. New release details live in existing related bodies; do not modify the original inventory or imply native binding."
+    }
+  ],
+  "summary": {
+    "s2_updated": 8,
+    "s5_updated": 3,
+    "retained_bodies": 3,
+    "additional_distinct_text_successors": 11,
+    "additional_patch_events": 11,
+    "distinct_text_successors": 57,
+    "accumulated_patch_events": 83
+  },
+  "limits": [
+    "Prepared S2 and historical Platform200 bodies are preserved; successors are author-side deltas, not native accepted results.",
+    "The S5 historical original is pinned rather than overwritten; historical package/manifest membership and three reservations remain intact.",
+    "S2 caps checked; S5 native size gates not evaluated. No blanket closure of remaining routes, dependency edges, prior receipt references or all merges.",
+    "No new product tests, independent votes, native predecessor/result identity reconciliation, admission, cursor advancement, publication or activation."
+  ],
+  "semantic_review": "NOT_ISSUED",
+  "native_binding": "NOT_RUN",
+  "publication": false,
+  "cursor_advanced": false
+}
