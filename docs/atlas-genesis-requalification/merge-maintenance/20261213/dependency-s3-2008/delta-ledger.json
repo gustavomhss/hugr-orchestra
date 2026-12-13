@@ -1,0 +1,234 @@
+{
+  "schema": "genesis.merge-maintenance.dependency-materiality/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "baseline_campaign": "66813ccfaa271f42549d1c241f9f2739654dd8e8",
+  "pr": 2008,
+  "scope": "S3 upper-layer author-side propagation of previously sourced staffing and native human-step changes",
+  "source_ledgers": [
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-05/delta-ledger.json",
+      "git_blob": "90991ce0e6d85d67a6a42b88e4f52e0256b40f16"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/delta-ledger.json",
+      "git_blob": "e454070dbbfb4c12d2d799ae6305712a5dfbc82c"
+    }
+  ],
+  "source_refs": [
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "modules/maestro/coordination/src/seats/billy.ts",
+      "git_blob": "80e1f6e1bcd95a61dfe2e6bf0362878114e860a4"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "modules/maestro/coordination/src/seats/frankie.ts",
+      "git_blob": "e422ef057f8ae5b35ce362d86d54ec4e0958f424"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "modules/maestro/coordination/src/seats/patty.ts",
+      "git_blob": "f2e9431aada416e0bc5b7b3820a6366374342727"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "modules/maestro/coordination/src/seats/rosie.ts",
+      "git_blob": "b753c303092519730af371657dd11515ba12d08b"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "docs/guides/agents.md",
+      "git_blob": "fb7a61284b6d272dc516e97ba2c4b21c00918c2f"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+      "git_blob": "203544185425ccb780f06d60fd40eb7df82e2d88"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "modules/maestro/coordination/src/v2/governance/workflow-admission.ts",
+      "git_blob": "67a415c72d742731a5e7335860a6ee82801fb23a"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "modules/relay/src/arm/evaluate.ts",
+      "git_blob": "277aac6b183b66beeba121f9d1a021a2595d9291"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "modules/relay/src/arm/settlement.ts",
+      "git_blob": "284b51d1bd1d41cbdadae1733ba6f6888a8e085e"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "packages/core/src/relay-workflow-transition.ts",
+      "git_blob": "052e9f990d7b8f37f206f43439b3170f5a811e2a"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "packages/core/src/relay-workflow-session.ts",
+      "git_blob": "89a91ec40c761b2a6be8b68a5e08ded43bdb5ee8"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "docs/guides/workflows.md",
+      "git_blob": "4fb432a003539893849d74323a8ccf8485722679"
+    },
+    {
+      "path": "packages/core/src/relay-workflow-binding.ts",
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "git_blob": "e985e92b9e51173565ffc27f16816a055ec79a8c"
+    }
+  ],
+  "patches": [
+    {
+      "key": "s3-l3-flows",
+      "base": {
+        "commit": "66813ccfaa271f42549d1c241f9f2739654dd8e8",
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-27/l3-flows.md",
+        "git_blob": "1d5c5efa2054f7bc61cee36495b5c651bf52f1d1",
+        "bytes": 16557
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## 4. F3 — efeito Relay possivelmente ocorreu, mas receipt/state não foram aplicados",
+      "patch": "**Delta de dependência — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** No fluxo nativo atual, Patty e Rosie podem executar dentro dos write roots atribuídos; Billy e Frankie fornecem revisão consultiva read-only, sem autoridade de aceite. Work card não fecha o gate Maestro/Lucy. Ao alcançar WP human, o host pede ao dono `workflow_approval` explícito (15 min), separado da aprovação inicial e de grants salvos. Após resposta revalida revisão, grounding, placement e posição; checks continuam obrigatórios. Sem decisão válida, manter pendência; disposição durável autenticada pode ser reconciliada sem repetir a decisão/efeito. Não há provider turn para decidir o passo human, nem extensão dessa capacidade a hooks/arms standalone. O sprint nativo exige ao menos um WP que não seja human nem inject. Evidência reutilizada: ledger das rodadas 05/06 e fontes pinadas no registro deste delta. Não constitui nova aprovação ou execução.\n\n",
+      "output": "bodies/s3-l3-flows.md",
+      "output_bytes": 17534,
+      "preparation_ceiling": 18000,
+      "predecessor_claim_routes": [
+        "s3-l2-maestro",
+        "s3-l2-relay",
+        "s1.core.boundaries"
+      ],
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s3-l4-entry",
+      "base": {
+        "commit": "66813ccfaa271f42549d1c241f9f2739654dd8e8",
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-28/l4-entry.md",
+        "git_blob": "7df31a292d179de6026369c35753d41035cb7a13",
+        "bytes": 10148
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## 2. Regra de identidade e nome exibido",
+      "patch": "**Delta de dependência — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** Para dispatch de Patty/Rosie/Billy/Frankie, use ownership §2–3 e L1 Maestro (staffing mudou; autoridade não se deduz do label). Para workflow human aguardando decisão ou resume, use operational §4, L2 Relay e L3 F2/F3; não use o diagnóstico de tool approval Claude como substituto da decisão do dono naquele passo. Evidência reutilizada: ledger das rodadas 05/06 e fontes pinadas no registro deste delta. Não constitui nova aprovação ou execução.\n\n",
+      "output": "bodies/s3-l4-entry.md",
+      "output_bytes": 10697,
+      "preparation_ceiling": 16000,
+      "predecessor_claim_routes": [
+        "s3-l1-maestro",
+        "s3-l1-relay",
+        "s3-l3-flows"
+      ],
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s3-l4-ownership",
+      "base": {
+        "commit": "66813ccfaa271f42549d1c241f9f2739654dd8e8",
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-28/l4-ownership.md",
+        "git_blob": "1cf796f880c403ebc6fe88e51913a004ee429a25",
+        "bytes": 9424
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## 4. Mudança de skill",
+      "patch": "**Delta de dependência — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** Os quatro especialistas agora são staffed: Patty/Rosie executam com write roots atribuídos (ausência de paths não amplia acesso); Billy/Frankie revisam de modo consultivo read-only, sem commands, edição, approval, publicação ou delegação. Rosie não decide comportamento de produto. O roster não transfere o gate de Maestro/Lucy ao worker. No workflow human, owner decide via `workflow_approval`; o host Maestro/Core vincula e revalida Task/plan/placement/posição, e Relay aplica checks e settlement. Nenhum desses owners herda a autoridade do outro; Atlas Memory não se amplia por staffing. Evidência reutilizada: ledger das rodadas 05/06 e fontes pinadas no registro deste delta. Não constitui nova aprovação ou execução.\n\n",
+      "output": "bodies/s3-l4-ownership.md",
+      "output_bytes": 10255,
+      "preparation_ceiling": 16000,
+      "predecessor_claim_routes": [
+        "s3-l1-maestro",
+        "s3-l1-relay",
+        "s3-l3-flows"
+      ],
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s3-l4-maintenance",
+      "base": {
+        "commit": "66813ccfaa271f42549d1c241f9f2739654dd8e8",
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-28/l4-maintenance.md",
+        "git_blob": "09641559e542347c2218b93e297644b3a3685c90",
+        "bytes": 12617
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## 6. Adicionar preset/capability asset",
+      "patch": "**Delta de dependência — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** Ao mudar staffing/dispatch, preservar write roots de Patty/Rosie, recusa de commands/edits/approval/publicação/delegação em Billy/Frankie e gate de Maestro/Lucy. Para human WP, verificar `workflow_approval` explícito com deadline de 15 min e revalidação posterior; approval salvo, provider text ou Bash approval não satisfazem a porta. Negativos relevantes: sprint só human/inject (work-required), boundary hook/standalone/all-gates, revisão/placement/token divergente, recusa/timeout, check obrigatório falho e interrupção após disposição autenticada. Reutilizar receipts válidos; apenas regressões efetivamente novas pedem novo CI. Esta lista é obrigação de manutenção, não afirma que os testes foram executados aqui. Evidência reutilizada: ledger das rodadas 05/06 e fontes pinadas no registro deste delta. Não constitui nova aprovação ou execução.\n\n",
+      "output": "bodies/s3-l4-maintenance.md",
+      "output_bytes": 13586,
+      "preparation_ceiling": 16000,
+      "predecessor_claim_routes": [
+        "s3-l1-maestro",
+        "s3-l1-relay",
+        "s3-l2-relay",
+        "s1.core.boundaries"
+      ],
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s3-l4-operational",
+      "base": {
+        "commit": "66813ccfaa271f42549d1c241f9f2739654dd8e8",
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-28/l4-operational.md",
+        "git_blob": "61932dd9a427b3c0b46b65f2edcca4c3948f4713",
+        "bytes": 12266
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## 5. Dock sem canal ou ação incerta",
+      "patch": "**Delta de dependência — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** Se a WP atual é human no workflow nativo, diferencie decisão pendente de `human-release` do arm parked e de resposta de provider. Verifique Task/plan revision/Location/placement, token e posição vinculados; `workflow_approval` explícito expira em 15 min, e grant salvo não serve. Após consentimento o host revalida essas identidades e grounding; checks seguem aplicáveis. Recusa/timeout não autoriza avanço. Se existir disposição durável autenticada pendente, reconcilie-a antes de pedir outra decisão ou repetir efeito. Não trate hook/arm standalone como workflow human nativo. Evidência reutilizada: ledger das rodadas 05/06 e fontes pinadas no registro deste delta. Não constitui nova aprovação ou execução.\n\n",
+      "output": "bodies/s3-l4-operational.md",
+      "output_bytes": 13085,
+      "preparation_ceiling": 16000,
+      "predecessor_claim_routes": [
+        "s3-l1-relay",
+        "s3-l2-relay",
+        "s3-l3-flows",
+        "s1.core.boundaries"
+      ],
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "summary": {
+    "additional_distinct_text_successors": 5,
+    "additional_patch_events": 5,
+    "distinct_text_successors": 36,
+    "accumulated_patch_events": 62
+  },
+  "limits": [
+    "Historical receipt scope remains unchanged. These are successors of prepared candidate bodies, not new accepted native results.",
+    "This is targeted semantic materiality propagation of earlier pinned claims, not new exhaustive source review or fresh CI.",
+    "Native predecessor/result identities must be reconciled in the real package; body blobs and SHA-256 of text are not Atlas native result/input hashes.",
+    "No blanket closure of S1/S2/S4/S5 dependent candidates or remaining source routing; original pair unavailable; no synthetic votes."
+  ],
+  "semantic_review": "NOT_ISSUED",
+  "native_binding": "NOT_RUN",
+  "publication": false,
+  "cursor_advanced": false
+}
