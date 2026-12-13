@@ -1,5 +1,31 @@
 # Genesis — estado atual da campanha
 
+## Diretriz do proprietário — manutenção incremental por merge (13/12/2026)
+
+**Esta diretriz substitui a fila de requalificação documental integral descrita nos checkpoints históricos abaixo.** O proprietário determinou que o Genesis seja mantido incrementalmente pelo Git: acompanhar os merges e atualizar o conhecimento afetado, não refazer sua qualificação a cada alteração do codebase. Os checkpoints, resultados, pareceres, artefatos e limitações anteriores permanecem preservados; não são uma lista automática de novas tarefas.
+
+### Ponto de partida e cursor
+
+- Aceite global histórico: PR [#1764](https://github.com/gustavomhss/hugr-orchestra/pull/1764), merge `4e56212ab38f875baa59a628cceccc870bdf85c4`, geração isolada `efbd46f321ca0b5775186383c919070011b2a9ca8768a07af12211effc933cbf`. Respeitar o alcance das aprovações, os pins por artefato, os UNKNOWN e as três reservas S5. Aceite histórico não é ativação produtiva.
+- Reaproveitar o trabalho já executado na campanha, incluindo os 190 corpos recuperados, o índice de referências, o DAG e os recibos/deltas anteriores. O alvo de comparação da campanha foi C `96f273df8a5896e6aef0343b60d5a424ba5e2f66`; C **não** é declarado cursor integralmente sincronizado nem nova geração aprovada.
+- Alvo observado em dev: `d373b3b5c59b17fafa49c4cc55e25a967c633052` (PR #2007). A comparação C..dev informa 871 commits e retornou apenas 300 arquivos (limite da API); não serve como inventário completo. Obter diff integral via Git em CI Linux, não transformar a lista truncada em cobertura.
+- O cursor de manutenção avançará somente sobre os merges efetivamente processados e com recibos atribuídos. Para a ponte inicial, reconciliar pins históricos com os merges já examinados e os deltas preparados até C; registrar exceções não resolvidas separadamente. Não reiniciar a autoria nem marcar C como sincronizado por conveniência.
+
+### Fluxo normal
+
+1. Percorrer a cadeia first-parent de dev desde o último cursor reconciliado; usar o diff real do primeiro pai ao commit integrado, inclusive squash/rebase/fast-forward e resolução de conflitos. PR/merge é a unidade de rastreio, não uma justificativa automática de revisão.
+2. Cruzar paths antigos/novos (inclusive adições, remoções e renames) com o índice de fontes, contratos públicos, ownership, testes/receitas relevantes e dependências de build. Classificar paths não mapeados explicitamente; não presumir ausência de impacto.
+3. Preservar os corpos e as aprovações anteriores no alcance em que fatos/contratos/autoridade continuam válidos. Se houver apenas mudança de localização/identidade ou implementação interna sem impacto nas afirmações, atualizar a proveniência necessária com prova delimitada, sem repetir julgamentos semânticos.
+4. Alterar somente as afirmações afetadas pelo diff e seus dependentes materialmente impactados. Revisar o delta, não os critérios intactos. Reutilizar evidência válida já coletada; testar apenas regressões novas ou cuja aplicabilidade tenha mudado. Preservar controles de binding/admissão exigidos pelo runtime e distinguir prova mecânica de aprovação semântica.
+5. Registrar commit/PR, paths/claims afetados, corpos preservados/alterados, decisões reutilizadas e sua aplicabilidade, provas novas e pendências. Publicar atualização governada somente quando o conjunto pretendido estiver efetivamente validado; o cursor e a geração ativa nunca avançam por uma declaração não provada.
+
+### Transição imediata
+
+- Suspender o envio automático dos 42 corpos da fila S1, bem como a admissão/execução Native16 e demais casos apenas por constarem da campanha anterior. Manter os pacotes intactos. Decidir cada caso remanescente com base em um delta de merge relevante, regressão nova ou obrigação já aberta e não satisfeita pelo aceite anterior; não dispensar automaticamente obrigações reais.
+- Reaproveitar `incremental-review.py`, `delta_batch.py`, `incremental-reuse-01.json`, os roteamentos por fonte e o DAG antes de criar qualquer nova infraestrutura. Não reprocessar o corpus completo a cada merge.
+- Não substituir os juízes persistentes da execução encerrada/suspensa nem simular votos. Revisões novas genuinamente necessárias seguem a autoridade aplicável; preservar decisões e impedimentos anteriores, sem atribuir aprovação a material que não foi julgado.
+- O fechamento da campanha passa a significar **ponte inicial de merges reconciliada + fila de deltas reais resolvida ou explicitamente segregada + manutenção incremental**, não aprovação novamente de todo o conhecimento. Nenhum merge em dev, ativação de produção, nova execução nativa ou aceite semântico decorre deste registro.
+
 ## Retomada de g1 — 13 de dezembro de 2026
 
 **Core, LocalContracts, IntegratedImpact (L3), Maintenance (L4), LLM Turns, LLM Providers, LLM Contracts L2, Storage L1 ×3, Storage Evidence L2 R1, Extensions L1 ×3 e Extension Contracts L2 R1 receberam as duas aprovações documentais desta retomada. O novo candidato com cobertura completa dos inputs foi admitido nativamente no runtime qualificado R2: o CI 49072942680 terminou com sucesso e as 20 observações dos controles prospectivos atenderam às expectativas. O target de manutenção recebeu as duas decisões independentes (80 células PASS), foi admitido no CI 49075795746 e forneceu duas leituras READY em processos distintos, com o mesmo store preservado e 87.338 bytes cumulativos cobrados. M0–M7 e AC07/AC09 desta unidade receberam ambos os PASS mecânicos. A admissão e as falhas do candidato anterior continuam preservadas.**
