@@ -1,304 +1,230 @@
-name: omni-artifacts
-
-# hugr-omni's shipped binaries for the eight platforms: each job runs native/omni/scripts/build-artifacts.mjs (the
-# script the mirror's release.yml also calls) on that platform's own OS and CPU and uploads `omni-<id>`, a directory
-# with hugr_omni.node and hugr-omni-supervisor[.exe]. With `pack`, it also packs the npm packages and proves a clean
-# install (bindings/node/npm/{pack,verify}.mjs), as release.yml does, and uploads `npm-<id>`. Called by other
-# workflows, or started by hand. omni-artifacts-proof.yml owns the PR label trigger.
+name: omni-win-x64-createprocess-diagnostic
 on:
-  workflow_call:
-    inputs:
-      pack:
-        description: "Also pack the npm packages and prove a clean install"
-        type: boolean
-        default: false
-      ref:
-        description: "Branch, tag or commit to build (default: the caller's ref)"
-        type: string
-        default: ""
   workflow_dispatch:
-    inputs:
-      native_qualification:
-        description: "Qualify the four macOS and Windows targets. Requires pack and a full source SHA in ref."
-        type: boolean
-        default: false
-      pack:
-        description: "Also pack the npm packages and prove a clean install"
-        type: boolean
-        default: false
-      ref:
-        description: "Branch, tag or commit to build (default: the dispatched ref)"
-        type: string
-        default: ""
-
-# Alternate checkout refs must never receive cache publication authority.
-cache-mode: read
-
 permissions:
   contents: read
-
 jobs:
-  canonical-main:
-    name: Canonical main npm package for native qualification
-    if: inputs.native_qualification
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    env:
-      HUGR_PROOF_HEAD: ${{ inputs.ref }}
+  capture:
+    name: Native CreateProcessW attribution on Windows x64
+    if: github.repository == 'gustavomhss/hugr-orchestra'
+    runs-on: windows-2022
+    timeout-minutes: 22
     steps:
-      - name: Require an immutable native qualification source
-        env:
-          PACK: ${{ inputs.pack }}
-        shell: bash
-        run: |
-          if [[ "$PACK" != true || ! "$HUGR_PROOF_HEAD" =~ ^[0-9a-f]{40}$ ]]; then
-            echo '::error::Native qualification needs pack=true and a full lowercase Git SHA in ref.'
-            exit 1
-          fi
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: ${{ env.HUGR_PROOF_HEAD }}
+          ref: 3bbffb27e7012283eb801f24b877ebd68b70c66a
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: "22"
-      - name: Pack and identify the shared main tarball
+      - name: Prepare the fixture and direct Win32 probe
         working-directory: native/omni
-        run: |
-          test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
-          node bindings/node/npm/pack.mjs dist/npm-main --main-only
-          sha256sum dist/npm-main/tarballs/*.tgz
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: omni-canonical-main-${{ env.HUGR_PROOF_HEAD }}
-          path: native/omni/dist/npm-main/tarballs/*.tgz
-          if-no-files-found: error
-          retention-days: 30
-
-  build:
-    name: omni ${{ matrix.id }}
-    needs: canonical-main
-    if: always() && !cancelled() && (!inputs.native_qualification || needs.canonical-main.result == 'success')
-    strategy:
-      fail-fast: false
-      matrix:
-        # build: zig (glibc 2.17 floor), alpine (musl, inside rust:alpine) or native; the triples are in
-        # build-artifacts.mjs. runtimes: what verify.mjs proves.
-        include: >-
-          ${{ fromJSON(format('[{0}{1}]',
-            '{"id":"darwin-arm64","os":"macos-15","build":"native","runtimes":"node bun deno"},
-             {"id":"darwin-x64","os":"macos-15-intel","build":"native","runtimes":"node bun deno"},
-             {"id":"win32-x64-msvc","os":"windows-2022","build":"native","runtimes":"node bun deno"},
-             {"id":"win32-arm64-msvc","os":"windows-11-arm","build":"native","runtimes":"node bun deno"}',
-            !inputs.native_qualification && ',
-             {"id":"linux-x64-gnu","os":"ubuntu-24.04","build":"zig","runtimes":"node bun deno"},
-             {"id":"linux-arm64-gnu","os":"ubuntu-24.04-arm","build":"zig","runtimes":"node bun deno"},
-             {"id":"linux-x64-musl","os":"ubuntu-24.04","build":"alpine","runtimes":"node bun"},
-             {"id":"linux-arm64-musl","os":"ubuntu-24.04-arm","build":"alpine","runtimes":"node bun"}' || '')) }}
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: ${{ inputs.native_qualification && 150 || 40 }}
-    env:
-      CARGO_TERM_COLOR: always
-      HUGR_BUN: npx -y bun@${{ inputs.native_qualification && '1.4.5' || '1' }}
-      HUGR_DENO: npx -y deno@${{ inputs.native_qualification && '2.9.6' || '2' }}
-      HUGR_PROOF_HEAD: ${{ inputs.native_qualification && inputs.ref || '' }}
-      HUGR_PROOF_ID: ${{ matrix.id }}
-    defaults:
-      run:
-        shell: bash
-        working-directory: native/omni
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-        with:
-          ref: ${{ inputs.ref || '' }}
-          persist-credentials: false
-
-      - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: "22"
-          architecture: ${{ inputs.native_qualification && (runner.arch == 'ARM64' && 'arm64' || 'x64') || '' }}
-
-      - name: Artifact gate controls
-        run: node --test scripts/artifacts.node-smoke.mjs
-
-      # An image without rustup (windows-11-arm may be one) gets it here; build-artifacts.mjs installs the toolchain.
-      - name: rustup (Windows images without it)
-        if: runner.os == 'Windows'
-        run: |
-          if ! command -v rustup >/dev/null; then
-            host=$([ "$RUNNER_ARCH" = ARM64 ] && echo aarch64-pc-windows-msvc || echo x86_64-pc-windows-msvc)
-            curl -sSfL -o "$RUNNER_TEMP/rustup-init.exe" "https://static.rust-lang.org/rustup/dist/$host/rustup-init.exe"
-            "$RUNNER_TEMP/rustup-init.exe" -y --default-toolchain none --profile minimal
-            printf '%s\n' "$USERPROFILE\.cargo\bin" >> "$GITHUB_PATH"
-          fi
-
-      - name: Rust cache
-        if: matrix.build != 'alpine'
-        uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: native/omni -> target
-          key: release-${{ matrix.id }}
-          save-if: false
-
-      - name: Setup zig
-        if: matrix.build == 'zig'
-        uses: mlugg/setup-zig@v2
-
-      - name: Install cargo-zigbuild
-        if: matrix.build == 'zig'
-        uses: taiki-e/install-action@v2
-        with:
-          tool: cargo-zigbuild
-
-      - name: Identify the native checkout and prepare workload tools
-        id: native_tools
-        if: inputs.native_qualification
-        run: |
-          test "$(git rev-parse HEAD)" = "$HUGR_PROOF_HEAD"
-          case "$HUGR_PROOF_ID" in
-            darwin-arm64) host=aarch64-apple-darwin; cpu=arm64 ;;
-            darwin-x64) host=x86_64-apple-darwin; cpu=x64 ;;
-            win32-arm64-msvc) host=aarch64-pc-windows-msvc; cpu=arm64 ;;
-            win32-x64-msvc) host=x86_64-pc-windows-msvc; cpu=x64 ;;
-            *) exit 1 ;;
-          esac
-          test "$(node -p 'process.arch')" = "$cpu"
-          rustup set default-host "$host"
-          rustup toolchain install --no-self-update
-          test "$(rustc -vV | sed -n 's/^host: //p')" = "$host"
-          if [[ "$RUNNER_OS" = Windows ]]; then
-            command -v powershell.exe
-          else
-            command -v bash
-            command -v zsh
-            command -v python3
-            if ! command -v pwsh; then brew install --cask powershell; fi
-          fi
-          command -v pwsh
-          node -p 'JSON.stringify({ source: process.env.HUGR_PROOF_HEAD, target: process.env.HUGR_PROOF_ID, os: process.platform, cpu: process.arch, runtime: process.version, node: process.execPath, repository: process.env.GITHUB_REPOSITORY, run: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT, job: process.env.GITHUB_JOB })'
-          k9_receipt="$(node -p 'require("node:path").resolve("dist/npm/proofs", process.env.HUGR_PROOF_ID + "-node.json")')"
-          printf 'HUGR_PROOF_K9_RECEIPT=%s\n' "$k9_receipt" >> "$GITHUB_ENV"
-
-      # The addon and the supervisor, with the checks of each build (glibc floor, musl linking, static C runtime).
-      - name: Build (${{ matrix.build }})
-        run: node scripts/build-artifacts.mjs ${{ matrix.id }}
-
-      - name: Real artifact mutation controls
-        run: HUGR_PROOF_REAL=true node --test scripts/artifacts.node-smoke.mjs
-
-      - name: Upload omni-${{ matrix.id }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: omni-${{ matrix.id }}
-          path: native/omni/dist/omni/${{ matrix.id }}/
-          if-no-files-found: error
-
-      # pack.mjs replaces its output directory: dist/npm, so dist/omni stays.
-      - name: Pack
-        if: inputs.pack
-        run: node bindings/node/npm/pack.mjs dist/npm ${{ matrix.id }}
-
-      - name: Keep the local native tarball and remove the host-specific main tarball
-        if: inputs.native_qualification
-        run: |
-          version="$(node -p 'require("./bindings/node/package.json").version')"
-          rm "dist/npm/tarballs/hugr-omni-$version.tgz"
-
-      - name: Download the canonical main tarball from this run
-        if: inputs.native_qualification
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: omni-canonical-main-${{ env.HUGR_PROOF_HEAD }}
-          path: native/omni/dist/npm/tarballs/
-
-      - name: Require the canonical main and matching native tarball
-        if: inputs.native_qualification
-        run: |
-          node -e '
-            const assert = require("node:assert/strict");
-            const { readdirSync } = require("node:fs");
-            const { name, version } = require("./bindings/node/package.json");
-            const { nativePackageName, npmTarballName } = require("./bindings/node/npm-names.cjs");
-            const nativeName = nativePackageName(process.env.HUGR_PROOF_ID);
-            const expected = [name, nativeName].map((pkg) => npmTarballName(pkg, version)).sort();
-            assert.deepEqual(readdirSync("dist/npm/tarballs").sort(), expected);
-          '
-
-      - name: Clean install and run (${{ matrix.runtimes }})
-        if: inputs.pack && matrix.build != 'alpine'
-        run: for rt in ${{ matrix.runtimes }}; do node bindings/node/npm/verify.mjs dist/npm/tarballs $rt; done
-
-      # musl: the proof runs under Alpine (node:22-alpine), with npm and Bun's musl build; Deno has no musl build.
-      - name: Clean install and run on Alpine (${{ matrix.runtimes }})
-        if: inputs.pack && matrix.build == 'alpine'
-        run: |
-          echo 'Deno: N/A on musl; no supported musl runtime build (GUARANTEES.md platform tiers).'
-          docker run --rm -v "$PWD":/w -w /w -e HUGR_BUN -e HUGR_PROOF_ID node:22-alpine sh -euc '
-            apk add --no-cache git tar >/dev/null
-            for rt in ${{ matrix.runtimes }}; do node bindings/node/npm/verify.mjs dist/npm/tarballs $rt; done'
-
-      - name: Upload npm-${{ matrix.id }}
-        if: inputs.pack
-        uses: actions/upload-artifact@v4
-        with:
-          name: npm-${{ matrix.id }}
-          path: |
-            native/omni/dist/npm/tarballs/*.tgz
-            native/omni/dist/npm/proofs/*.json
-          if-no-files-found: error
-
-      - name: Build the locked QA host and fixtures
-        if: inputs.native_qualification
-        run: |
-          cargo build --locked --release --workspace --bins
-          cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}"
-
-      - name: Original K4 with the staged release binaries (Rust and Node)
-        id: k4
-        if: inputs.native_qualification
-        run: node scripts/k4-ci.mjs
-
-      - name: Retain original K4 results before full QA
-        if: inputs.native_qualification && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: omni-native-k4-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
-          path: native/omni/qa/out/k4-ci/
-          if-no-files-found: error
-          retention-days: 30
-
-      - name: Full native workloads and real orphan control (Rust and Node)
-        if: inputs.native_qualification && matrix.id != 'win32-arm64-msvc' && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
-        run: node scripts/qa-ci.mjs
-
-      # Git Bash can prevent the legacy PowerShell QA-C child from submitting its command on ARM64.
-      - name: Full Windows ARM64 workloads and real orphan control (Rust and Node)
-        if: inputs.native_qualification && matrix.id == 'win32-arm64-msvc' && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
         shell: pwsh
-        run: node scripts/qa-ci.mjs
-
-      - name: Native source contracts, runtime idioms and hardening
-        if: inputs.native_qualification && !cancelled() && steps.native_tools.outcome == 'success'
         run: |
-          HUGR_NATIVE_CPU="$(node -p 'process.arch')"
-          export HUGR_NATIVE_CPU
-          npx -y node@24 -e 'require("node:assert/strict").equal(process.arch, process.env.HUGR_NATIVE_CPU); console.log(process.version, process.arch, process.execPath)'
-          node scripts/ci.mjs --release --source-only
+          if ($env:RUNNER_ARCH -ne 'X64' -or $env:GITHUB_RUN_ATTEMPT -ne '1') { throw 'Unexpected runner' }
+          if ((git rev-parse HEAD) -ne '3bbffb27e7012283eb801f24b877ebd68b70c66a') { throw 'Unexpected source' }
+          cargo build --locked --release -p omni-fixture
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force 'qa/out/createprocess' | Out-Null
+          $source = @'
+          #define WIN32_LEAN_AND_MEAN
+          #include <windows.h>
+          #include <stdio.h>
+          #include <stdlib.h>
+          #include <string.h>
+          #include <wchar.h>
 
-      - name: Keep native qualification evidence including failures
-        if: always() && inputs.native_qualification
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+          enum { ENV = 1, CWD = 2, JOB = 4, GROUP = 8, LIST = 16, FULL = 31, PAIRS = 108, WARM = 12 };
+          static const wchar_t *fixture;
+          static wchar_t cwd[32768];
+          static char cwd_utf8[131072];
+          static wchar_t *environment;
+          static LARGE_INTEGER frequency;
+
+          static void die(const char *site) {
+              fprintf(stderr, "%s: Win32 code %lu\n", site, GetLastError());
+              exit(1);
+          }
+
+          static void close_handle(HANDLE h) {
+              if (!CloseHandle(h)) die("CloseHandle");
+          }
+
+          static void pipe_ends(HANDLE *parent, HANDLE *child, SECURITY_ATTRIBUTES *attributes) {
+              if (!CreatePipe(parent, child, attributes, 0)) die("CreatePipe");
+              if (!SetHandleInformation(*parent, HANDLE_FLAG_INHERIT, 0)) die("SetHandleInformation");
+          }
+
+          static void check_output(HANDLE pipe, const char *first, const char *second) {
+              char output[4096];
+              DWORD size = 0;
+              for (;;) {
+                  DWORD got = 0;
+                  if (size >= sizeof(output) - 1) die("oversized control output");
+                  if (!ReadFile(pipe, output + size, (DWORD)sizeof(output) - 1 - size, &got, NULL)) {
+                      if (GetLastError() == ERROR_BROKEN_PIPE) break;
+                      die("ReadFile(control)");
+                  }
+                  if (!got) break;
+                  size += got;
+              }
+              output[size] = 0;
+              if (!strstr(output, first) || (second && !strstr(output, second))) {
+                  fprintf(stderr, "Control output mismatch (read %lu bytes)\n", size);
+                  exit(1);
+              }
+          }
+
+          static double child(unsigned flags, BOOL control) {
+              wchar_t line[4096];
+              const wchar_t *args = control ? L"cwd getenv=HUGR_WIN_CREATE_CONTROL err=WIN-CREATE-STDERR exit=0" : L"exit=0";
+              if (swprintf_s(line, _countof(line), L"\"%ls\" %ls", fixture, args) < 0) die("command line");
+
+              SECURITY_ATTRIBUTES inherit = {sizeof(inherit), NULL, TRUE};
+              HANDLE ends[3], out, err;
+              ends[0] = CreateFileW(L"NUL", GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, &inherit, OPEN_EXISTING, 0, NULL);
+              if (ends[0] == INVALID_HANDLE_VALUE) die("CreateFileW(NUL)");
+              pipe_ends(&out, &ends[1], &inherit);
+              pipe_ends(&err, &ends[2], &inherit);
+
+              HANDLE job = CreateJobObjectW(NULL, NULL);
+              if (!job) die("CreateJobObjectW");
+              JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits = {0};
+              limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+              if (!SetInformationJobObject(job, JobObjectExtendedLimitInformation, &limits, sizeof(limits)))
+                  die("SetInformationJobObject");
+
+              STARTUPINFOEXW info = {0};
+              info.StartupInfo.cb = sizeof(info.StartupInfo);
+              info.StartupInfo.dwFlags = STARTF_USESTDHANDLES;
+              info.StartupInfo.hStdInput = ends[0];
+              info.StartupInfo.hStdOutput = ends[1];
+              info.StartupInfo.hStdError = ends[2];
+              DWORD create_flags = CREATE_UNICODE_ENVIRONMENT;
+              if (flags & GROUP) create_flags |= CREATE_NEW_PROCESS_GROUP;
+              if (flags & (JOB | LIST)) {
+                  SIZE_T bytes = 0;
+                  DWORD count = ((flags & JOB) ? 1u : 0u) + ((flags & LIST) ? 1u : 0u);
+                  InitializeProcThreadAttributeList(NULL, count, 0, &bytes);
+                  if (!bytes) die("attribute size");
+                  info.lpAttributeList = HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, bytes);
+                  if (!info.lpAttributeList || !InitializeProcThreadAttributeList(info.lpAttributeList, count, 0, &bytes))
+                      die("InitializeProcThreadAttributeList");
+                  if ((flags & JOB) && !UpdateProcThreadAttribute(info.lpAttributeList, 0, PROC_THREAD_ATTRIBUTE_JOB_LIST,
+                                                                 &job, sizeof(job), NULL, NULL))
+                      die("UpdateProcThreadAttribute(Job)");
+                  if ((flags & LIST) && !UpdateProcThreadAttribute(info.lpAttributeList, 0, PROC_THREAD_ATTRIBUTE_HANDLE_LIST,
+                                                                  ends, sizeof(ends), NULL, NULL))
+                      die("UpdateProcThreadAttribute(Handle)");
+                  create_flags |= EXTENDED_STARTUPINFO_PRESENT;
+                  info.StartupInfo.cb = sizeof(info);
+              }
+
+              PROCESS_INFORMATION process = {0};
+              LARGE_INTEGER before, after;
+              QueryPerformanceCounter(&before);
+              BOOL ok = CreateProcessW(fixture, line, NULL, NULL, TRUE, create_flags,
+                                       (flags & ENV) ? environment : NULL, (flags & CWD) ? cwd : NULL,
+                                       &info.StartupInfo, &process);
+              DWORD error = ok ? ERROR_SUCCESS : GetLastError();
+              QueryPerformanceCounter(&after);
+              if (!ok) {
+                  SetLastError(error);
+                  die("CreateProcessW");
+              }
+              if (!process.dwProcessId) die("spawn PID");
+              if (control) {
+                  BOOL member = FALSE;
+                  if (!IsProcessInJob(process.hProcess, job, &member) || (member != ((flags & JOB) != 0)))
+                      die("IsProcessInJob");
+              }
+              close_handle(ends[0]);
+              close_handle(ends[1]);
+              close_handle(ends[2]);
+              if (WaitForSingleObject(process.hProcess, 10000) != WAIT_OBJECT_0) {
+                  TerminateProcess(process.hProcess, 1);
+                  die("WaitForSingleObject");
+              }
+              DWORD status = 1;
+              if (!GetExitCodeProcess(process.hProcess, &status) || status != 0) die("child exit");
+              if (control) {
+                  check_output(out, cwd_utf8, "CREATE-PROCESS-CONTROL");
+                  check_output(err, "WIN-CREATE-STDERR", NULL);
+              }
+              close_handle(out);
+              close_handle(err);
+              close_handle(process.hThread);
+              close_handle(process.hProcess);
+              close_handle(job);
+              if (info.lpAttributeList) {
+                  DeleteProcThreadAttributeList(info.lpAttributeList);
+                  if (!HeapFree(GetProcessHeap(), 0, info.lpAttributeList)) die("HeapFree");
+              }
+              return (double)(after.QuadPart - before.QuadPart) * 1000000.0 / (double)frequency.QuadPart;
+          }
+
+          int wmain(int argc, wchar_t **argv) {
+              if (argc != 2 || !QueryPerformanceFrequency(&frequency)) return 2;
+              fixture = argv[1];
+              DWORD len = GetCurrentDirectoryW(_countof(cwd), cwd);
+              if (!len || len >= _countof(cwd) ||
+                  !WideCharToMultiByte(CP_UTF8, 0, cwd, -1, cwd_utf8, sizeof(cwd_utf8), NULL, NULL))
+                  die("GetCurrentDirectoryW");
+              if (!SetEnvironmentVariableW(L"HUGR_WIN_CREATE_CONTROL", L"CREATE-PROCESS-CONTROL"))
+                  die("SetEnvironmentVariableW");
+              environment = GetEnvironmentStringsW();
+              if (!environment) die("GetEnvironmentStringsW");
+              struct comparison { const char *name; unsigned flags; } cells[] = {
+                  {"env", FULL & ~ENV}, {"cwd", FULL & ~CWD}, {"job", FULL & ~JOB},
+                  {"group", FULL & ~GROUP}, {"handle_list", FULL & ~LIST}, {"plain", 0},
+              };
+              for (unsigned i = 0; i < _countof(cells); ++i) {
+                  child(FULL, TRUE);
+                  child(cells[i].flags, TRUE);
+              }
+              puts("comparison,pair,warm,full_us,alternate_us");
+              for (unsigned pair = 0; pair < PAIRS; ++pair) {
+                  for (unsigned cell = 0; cell < _countof(cells); ++cell) {
+                      unsigned i = (pair + cell) % _countof(cells);
+                      double full = 0, alt = 0;
+                      if (pair % 2 == 0) {
+                          full = child(FULL, FALSE);
+                          alt = child(cells[i].flags, FALSE);
+                      } else {
+                          alt = child(cells[i].flags, FALSE);
+                          full = child(FULL, FALSE);
+                      }
+                      printf("%s,%u,%u,%.3f,%.3f\n", cells[i].name, pair, (unsigned)(pair < WARM), full, alt);
+                  }
+              }
+              if (!FreeEnvironmentStringsW(environment)) die("FreeEnvironmentStringsW");
+              return 0;
+          }
+          '@
+          $source | Set-Content -Encoding ascii 'qa/out/createprocess/createprocess.c'
+          $vswhere = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft Visual Studio/Installer/vswhere.exe'
+          $instance = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $instance) { throw 'Visual C++ x64 toolchain unavailable' }
+          Import-Module (Join-Path $instance 'Common7/Tools/Microsoft.VisualStudio.DevShell.dll')
+          Enter-VsDevShell -VsInstallPath $instance -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          & cl.exe /nologo /O2 /W3 /D_WIN32_WINNT=0x0A00 qa/out/createprocess/createprocess.c /Fe:qa/out/createprocess/createprocess.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Measure the native call with one input changed per control
+        working-directory: native/omni
+        shell: pwsh
+        run: |
+          $root = 'qa/out/createprocess'
+          $fixture = (Resolve-Path 'target/release/omni-fixture.exe').Path
+          & "$root/createprocess.exe" $fixture | Set-Content -Encoding ascii "$root/paired.csv"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          (Get-FileHash -Algorithm SHA256 $fixture).Hash | Set-Content "$root/fixture.sha256"
+          (Get-CimInstance Win32_Processor | Select-Object -First 1).Name | Set-Content "$root/cpu.txt"
+          (Get-CimInstance Win32_OperatingSystem).Version | Set-Content "$root/os.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
         with:
-          name: omni-native-qualification-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
+          name: omni-win-x64-createprocess-paired
           path: |
-            native/omni/dist/omni/${{ matrix.id }}/
-            native/omni/dist/npm/tarballs/*.tgz
-            native/omni/dist/npm/proofs/*.json
-            native/omni/qa/out/k4-ci/
-            native/omni/qa/out/qa-ci/
-            native/omni/target/release/omni-qa*
-            native/omni/target/release/omni-fixture*
-          if-no-files-found: warn
+            native/omni/qa/out/createprocess/*.csv
+            native/omni/qa/out/createprocess/*.c
+            native/omni/qa/out/createprocess/*.txt
+            native/omni/qa/out/createprocess/*.sha256
+          if-no-files-found: error
           retention-days: 30
