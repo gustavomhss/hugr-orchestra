@@ -26,29 +26,38 @@ const releasePath = process.env.FIXTURE_RELEASE!
 const offered: string[] = JSON.parse(readFileSync(process.env.FIXTURE_TOOLS!, "utf8"))
 const subscriptionId = `fixture-subscription-${process.pid}`
 const logEpoch = "fixture-epoch"
+const attributed = process.env.FIXTURE_ATTRIBUTION_MODE !== undefined
 appendFileSync(process.env.FIXTURE_PID_FILE!, String(process.pid) + "\n")
-if (readFileSync(process.env.FIXTURE_PROFILE_MODE!, "utf8") === "enabled") {
-  // Inspect only the generated instruction source and declared paths, never account/config contents.
+const profileMode = readFileSync(process.env.FIXTURE_PROFILE_MODE!, "utf8")
+if (profileMode === "enabled" || profileMode === "standalone") {
+  // Inspect only owned instruction/configuration sources and declared paths, never native account contents.
   const expected = JSON.parse(readFileSync(process.env.FIXTURE_PROFILE_EXPECTED!, "utf8"))
   const home = process.env.HOME
   if (!home || !path.isAbsolute(home) || process.env.USERPROFILE !== home ||
-      path.dirname(home) !== expected.root || process.cwd() !== path.dirname(expected.root))
+      path.dirname(home) !== expected.root ||
+      process.cwd() !== (profileMode === "standalone" ? expected.workspace : path.dirname(expected.root)))
     throw new Error("The profile must isolate instruction HOME while retaining the fixture workspace")
   const expectedEnvironment = {
     ZCODE_STORAGE_DIR: expected.storageRoot,
     ZCODE_SESSION_DB_PATH: expected.sessionDatabase,
-    ZCODE_CREDENTIALS_FILE: expected.credentialsFile,
-    ZCODE_BUILTIN_PROVIDER_CONFIG_FILE: expected.builtinProviderConfig,
+    ...(profileMode === "standalone" ? { ZCODE_DATA_BASE_DIR: expected.nativeDataRoot } : {
+      ZCODE_CREDENTIALS_FILE: expected.credentialsFile,
+      ZCODE_BUILTIN_PROVIDER_CONFIG_FILE: expected.builtinProviderConfig,
+    }),
     ZCODE_PERSONAL_PROVIDER_CONFIG_FILE: expected.personalProviderConfig,
   }
   const environment = Object.fromEntries(Object.keys(expectedEnvironment).map((key) => [key, process.env[key]]))
   if (Object.entries(expectedEnvironment).some(([key, value]) => environment[key] !== value) ||
-      process.env.ZCODE_SESSION_DB !== undefined || process.env.ZCODE_DATA_BASE_DIR !== undefined)
+      process.env.ZCODE_SESSION_DB !== undefined ||
+      (profileMode === "standalone" ? process.env.ZCODE_CREDENTIALS_FILE !== undefined ||
+        process.env.ZCODE_BUILTIN_PROVIDER_CONFIG_FILE !== undefined : process.env.ZCODE_DATA_BASE_DIR !== undefined))
     throw new Error("The profile must retain the explicitly bound native paths")
   const file = path.join(home, ".zcode", "AGENTS.md")
   const text = readFileSync(file, "utf8")
+  const configFile = path.join(home, ".zcode", "cli", "config.json")
   appendFileSync(process.env.FIXTURE_PROFILE_WITNESS!, JSON.stringify({ pid: process.pid, home, file, text,
-    cwd: process.cwd(), environment }) + "\n")
+    cwd: process.cwd(), environment, ...(profileMode === "standalone"
+      ? { configFile, config: JSON.parse(readFileSync(configFile, "utf8")) } : {}) }) + "\n")
 }
 const write = (value: unknown) => process.stdout.write(JSON.stringify(value) + "\n")
 const reply = (id: number | string, result: unknown) => write({ id, result })
@@ -140,7 +149,7 @@ for await (const line of lines) {
       throw new Error("Query must identify the observed completed turn")
     reply(request.id, { results: [{ key: request.params.commands[0],
       result: mode === "unknown" ? "unknown" : acknowledgement(current),
-      ...(mode === "unknown" ? {} : { turn: { turnId: `turn-${current.commandId}`, state: "completedSuccess" } }),
+      ...(mode === "unknown" ? {} : { turn: { turnId: productTurnId(current), state: "completedSuccess" } }),
     }] })
     continue
   }
@@ -155,7 +164,28 @@ await mcp?.close()
 
 function acknowledgement(command: Command) {
   return { commandId: command.commandId, status: "accepted", revisionAtDecision: 1,
-    result: { type: "inputAccepted", delivery: "startNow", inputId: `input-${command.commandId}` } }
+    result: { type: "inputAccepted", delivery: "startNow", inputId: attributed ? command.commandId : `input-${command.commandId}` } }
+}
+
+function productTurnId(command: Command) {
+  return attributed ? `msg_${command.commandId}` : `turn-${command.commandId}`
+}
+
+// Scripted native facts only. They exercise the product host's mandatory attribution, not a real account/model.
+function modelFact(command: Command, status: "model_request_started" | "model_request_completed") {
+  if (!attributed || readFileSync(process.env.FIXTURE_ATTRIBUTION_MODE!, "utf8") !== "enabled") return
+  const selection = command.payload.modelSelection as { providerId: string; modelId: string }
+  const fact = {
+    version: 1, kind: "model.request.status", eventId: `${status}-${command.commandId}`,
+    eventSeq: status === "model_request_started" ? 1 : 2, occurredAt: 123,
+    sessionId: command.sessionId, sourceCommandId: command.commandId, turnId: `turn_runtime_${command.commandId}`,
+    requestId: `request-${command.commandId}`, querySource: "main_turn", status,
+    providerId: selection.providerId, modelId: selection.modelId,
+    transport: "anthropic-messages", attempt: 0, maxAttempts: 1,
+    ...(status === "model_request_completed" ? { durationMs: 1 } : {}),
+  }
+  appendFileSync(process.env.FIXTURE_ATTRIBUTION_WITNESS!, JSON.stringify(fact) + "\n")
+  write({ method: "v4/telemetry/event", params: fact })
 }
 
 function frame(payload: unknown, deliveryKind: string, fromSeq: number, toSeq: number) {
@@ -194,7 +224,8 @@ async function turn(command: Command) {
   const offset = Number(saved.rows.at(-1)?.rowId ?? 0)
   const startSeq = saved.seq
   const startRevision = saved.revision
-  const turnId = `turn-${command.commandId}`
+  const turnId = productTurnId(command)
+  modelFact(command, "model_request_started")
   // This legacy notification family also carries ordinary text-turn lifecycle observations.
   if (mode === "text-only") write({ method: "computer-use/operation-event", params: {
     kind: "turn-started", eventId: `fixture-turn-started-${command.commandId}`, sequenceNumber: 1,
@@ -226,6 +257,7 @@ async function turn(command: Command) {
   if (offered.length) started.push({ op: "row.appended", row: tool("running") })
   delta(started)
   if (offered.length === 0) {
+    modelFact(command, "model_request_completed")
     delta([
       { op: "row.appended", row: text("Fixture text without tools", "complete") },
       { op: "row.upserted", row: header("completedSuccess") },
@@ -274,6 +306,7 @@ async function turn(command: Command) {
     while (!existsSync(releasePath)) await new Promise<void>((resolve) => setTimeout(resolve, 5))
     delta([{ op: "row.upserted", row: text(`MCP reply: ${answer}`, "complete") }])
   }
+  modelFact(command, "model_request_completed")
   delta([{ op: "row.upserted", row: header("completedSuccess") }, control(true)])
   completed = true
   writeFileSync(savedPath, JSON.stringify(saved))
@@ -294,3 +327,4 @@ async function connectMcp(servers: Mcp[], toolAllowlist: unknown) {
     throw new Error("The MCP inventory must equal the current Core tool offer")
   return client
 }
+

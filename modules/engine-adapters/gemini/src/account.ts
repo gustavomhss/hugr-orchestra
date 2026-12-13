@@ -1,76 +1,156 @@
 export * as GeminiAccount from "./account"
 
+import path from "node:path"
+import { RequestError } from "@agentclientprotocol/sdk"
 import { AppProcess } from "@orchestra/core/process"
 import { CliObservation } from "@orchestra/engine-common/cli-observation"
+import { InstalledRuntime } from "@orchestra/engine-common/installed-runtime"
 import { ExecutionHost } from "@orchestra/core/session/runner"
 import { Effect } from "effect"
 
-export type Options = CliObservation.Options
+export interface Options extends Omit<CliObservation.Options, "executable"> {
+  /** An owner override is authoritative. Otherwise use only absolute owner PATH entries. */
+  readonly executable?: string
+}
 
 export interface Observation {
   readonly account: ExecutionHost.AccountObservation
   readonly version?: string
-  /** Whether the documented quota command returned structured data, not a subscription or login receipt. */
-  readonly quotaProbe: "not-probed" | "unavailable" | "json-response"
+  readonly reason?: "not-installed" | "invalid-executable" | "invalid-cwd" | "version-unavailable" |
+    "session-unobserved" | "authentication-required" | "session-unavailable" | "closed"
 }
 
-const unknown: Observation = { account: ExecutionHost.UNKNOWN_ACCOUNT, quotaProbe: "not-probed" }
+export interface SessionBinding {
+  readonly executable: string
+  readonly cwd: string
+  readonly env: Readonly<Record<string, string | undefined>>
+  readonly coreSessionID?: string
+  readonly nativeSessionID?: string
+}
 
-/** A fixed, non-inference CLI query. Capture only a bounded response and never project vendor stderr or raw JSON. */
+/** Only the managed process calls this observer; it does not admit a prompt or authorize a tool. */
+export interface SessionObserver {
+  readonly begin: (binding: SessionBinding) => Effect.Effect<{
+    readonly accepted: (nativeSessionID: string) => void
+    readonly rejected: (error: unknown) => void
+    readonly close: () => void
+  }, Error>
+}
+
+const unknown: Observation = { account: ExecutionHost.UNKNOWN_ACCOUNT, reason: "session-unobserved" }
+
+/** Discover and identify the installed CLI. No quota JSON, ACP conversation or credentials are read. */
 export function observe(options: Options): Effect.Effect<Observation, never, AppProcess.Service> {
-  return Effect.gen(function* () {
-    const query = (args: readonly string[]) => CliObservation.read(options, args)
-    const reported = yield* query(["--version"])
-    const version = reported === undefined ? undefined : parseVersion(reported)
-    if (!version) return unknown
-    const account: ExecutionHost.AccountObservation = { installation: "installed", authentication: "unknown" }
-    // The quota subcommand is documented only at and after 1.5.22. Do not invoke it on an unrecognized version.
-    if (!supportsUsage(version)) return { account, version, quotaProbe: "not-probed" }
-    const raw = yield* query(["usage", "--json"])
-    return { account, version, quotaProbe: raw !== undefined && structured(raw) ? "json-response" : "unavailable" }
-  })
-}
-
-function parseVersion(raw: string) {
-  // A single, bounded stable version; arbitrary banners and prerelease formats remain unknown.
-  const match = /^(?:(?:agy|Antigravity CLI)(?: version)?\s+)?v?(\d{1,5}\.\d{1,5}\.\d{1,5})$/i.exec(raw.trim())
-  return match?.[1]
-}
-
-function supportsUsage(version: string) {
-  const [major = 0, minor = 0, patch = 0] = version.split(".").map(Number)
-  return major > 1 || major === 1 && (minor > 5 || minor === 5 && patch >= 22)
-}
-
-function structured(raw: string) {
-  try {
-    const value: unknown = JSON.parse(raw)
-    // The vendor documents JSON output but not a stable field schema. Treat it as response evidence only.
-    return typeof value === "object" && value !== null &&
-      (Array.isArray(value) ? value.length > 0 : Object.keys(value).length > 0)
-  } catch {
-    return false
-  }
+  return installation(options).pipe(Effect.map((result) => result.observation))
 }
 
 /**
- * Private qualification account service. Capture the trusted invocation once at the global
- * service scope; Location hosts share this port. A completed quota query is not sign-in proof.
- * The documented interactive CLI login has not established a machine-readable receipt for
- * the existing AccountPort sign-in actions, so expose no action until that mapping is qualified.
+ * One owner captures installation once. Polls never spawn an ACP conversation: a bound, managed
+ * new/resume attempt supplies authentication evidence when the existing turn actually opens it.
  */
 export function make(options: Options) {
+  const discovered = installation(options)
   return Effect.gen(function* () {
-    const processes = yield* AppProcess.Service
-    const fixed: Options = { executable: options.executable, cwd: options.cwd, env: { ...options.env } }
+    const initial = yield* discovered
+    const invocation = initial.invocation
+    let observation = initial.observation
     let closed = false
     yield* Effect.addFinalizer(() => Effect.sync(() => { closed = true }))
+    const observer: SessionObserver = {
+      begin: (binding) => Effect.sync(() => {
+        if (closed || !invocation) throw new Error("Gemini native installation is unavailable")
+        if (binding.executable !== invocation.executable || binding.cwd !== invocation.cwd ||
+            !sameEnvironment(binding.env, invocation.env) || !identity(binding.coreSessionID) ||
+            (binding.nativeSessionID !== undefined && !identity(binding.nativeSessionID)))
+          throw new Error("Gemini account observation does not match the owned Session invocation")
+        const expected = binding.nativeSessionID
+        let settled = false
+        let ended = false
+        return {
+          accepted: (nativeSessionID: string) => {
+            if (closed || ended || settled) throw new Error("Gemini Session observation is no longer active")
+            if (!identity(nativeSessionID) || (expected !== undefined && nativeSessionID !== expected))
+              throw new Error("Gemini account observation returned a different native Session")
+            settled = true
+            observation = {
+              account: { installation: "installed", authentication: "signed-in" },
+              version: initial.observation.version,
+            }
+          },
+          rejected: (error: unknown) => {
+            if (closed || ended || settled) return
+            settled = true
+            // AcpProcess wraps the SDK error once. Do not accept a matching arbitrary JSON object,
+            // stderr text, nested provider message or an error from the subsequent model turn.
+            const cause = error instanceof Error ? error.cause : undefined
+            const authenticationRequired = cause instanceof RequestError &&
+              cause.code === -32000 && cause.message === "Authentication required"
+            observation = {
+              account: { installation: "installed", authentication: authenticationRequired ? "signed-out" : "unknown" },
+              version: initial.observation.version,
+              reason: authenticationRequired ? "authentication-required" : "session-unavailable",
+            }
+          },
+          close: () => { ended = true },
+        }
+      }),
+    }
     return {
-      observe: Effect.suspend(() => closed ? Effect.succeed(unknown) : observe(fixed)).pipe(
-        Effect.provideService(AppProcess.Service, processes),
-        Effect.map((result) => result.account),
-      ),
-      login: "unsupported",
-    } satisfies ExecutionHost.AccountPort
+      observe: Effect.sync(() => closed ? ExecutionHost.UNKNOWN_ACCOUNT : observation.account),
+      inspect: Effect.sync((): Observation => closed ? { ...unknown, reason: "closed" } : observation),
+      invocation,
+      observer,
+      // The native terminal login remains native. This port does not invent a browser/code receipt.
+      login: "unsupported" as const,
+    }
   })
 }
+
+function installation(options: Options) {
+  const fixed = { executable: options.executable, cwd: options.cwd, env: { ...options.env } }
+  return Effect.gen(function* () {
+    if (!path.isAbsolute(fixed.cwd)) return {
+      observation: { account: ExecutionHost.UNKNOWN_ACCOUNT, reason: "invalid-cwd" } as Observation,
+      invocation: undefined,
+    }
+    const found = yield* InstalledRuntime.resolve({
+      name: process.platform === "win32" ? "agy.exe" : "agy",
+      executable: fixed.executable,
+      environment: fixed.env,
+    })
+    if (found.status === "unavailable") return {
+      observation: {
+        account: { installation: found.reason === "not-installed" ? "uninstalled" : "unknown", authentication: "unknown" },
+        reason: found.reason,
+      } as Observation,
+      invocation: undefined,
+    }
+    const invocation = Object.freeze({ executable: found.executable, cwd: fixed.cwd, env: found.env })
+    const raw = yield* CliObservation.read(invocation, ["--version"])
+    const version = raw === undefined ? undefined
+      : /^(?:(?:agy|Antigravity CLI)(?: version)?\s+)?v?(\d{1,5}\.\d{1,5}\.\d{1,5})$/i.exec(raw.trim())?.[1]
+    return version ? {
+      observation: {
+        account: { installation: "installed", authentication: "unknown" },
+        version, reason: "session-unobserved",
+      } as Observation,
+      invocation,
+    } : {
+      observation: {
+        account: { installation: "installed", authentication: "unknown" }, reason: "version-unavailable",
+      } as Observation,
+      invocation: undefined,
+    }
+  })
+}
+
+function sameEnvironment(first: SessionBinding["env"], second: SessionBinding["env"]) {
+  const entries = Object.entries(first).filter(([, value]) => value !== undefined)
+  return entries.length === Object.keys(second).length && entries.every(([name, value]) => second[name] === value)
+}
+
+function identity(value: unknown): value is string {
+  return typeof value === "string" && value.length > 0 && value.length <= 512 &&
+    value === value.trim() && !/[\x00-\x1f\x7f]/.test(value)
+}
+

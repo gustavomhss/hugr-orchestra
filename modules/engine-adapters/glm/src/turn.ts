@@ -16,6 +16,7 @@ type Turn = Parameters<typeof ZCodeDelivery.prepare>[0]
 type Options = ZCodeDelivery.Options & ZCodeProcess.Options & {
   /** Explicit private profile; never inferred from the caller's global native configuration. */
   readonly instructionProfile?: ZCodeInstructionProfile.Options
+  readonly requireRequestAttribution?: boolean
 }
 const OUTPUT_EVENTS = 128
 const OUTPUT_BYTES = 4 * 1024 * 1024
@@ -99,6 +100,7 @@ function streamed(
           const result = yield* ZCodeProcess.run(profile ? { ...invocation, env: profile.env } : invocation, delivery.plan, {
             mcpServers: mcp ? [mcp.descriptor] : [],
             toolNames,
+            requireRequestAttribution: requested.requireRequestAttribution,
             beforePrompt: () => mcp ? Effect.runPromise(mcp.activate) : Promise.resolve(),
             beforeClose: () => mcp ? Effect.runPromise(mcp.receipt) : Promise.resolve(),
             emit,
@@ -122,4 +124,5 @@ function streamed(
     }))
   })
 }
+
 

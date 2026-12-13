@@ -15,7 +15,7 @@ import { GeminiInstructionProfile } from "./instruction-profile"
 type Turn = HostedText.Turn & Pick<ExecutionHost.Turn, "model"> & {
   readonly session?: Pick<ExecutionHost.Turn["session"], "id">
 }
-type Options = Omit<GeminiProcess.Options, "resumeID" | "onUpdate" | "mcpServers" | "model" | "thoughtLevel" | "instructionProfile"> & {
+type Options = Omit<GeminiProcess.Options, "resumeID" | "onUpdate" | "mcpServers" | "model" | "thoughtLevel" | "instructionProfile" | "coreSessionID"> & {
   /** Private file-source composition only; native discovery and aggregate rules budgeting remain unqualified. */
   readonly instructionProfile?: GeminiInstructionProfile.Options
   /** Trusted translation only; the runner's model is the requested identity. */
@@ -104,6 +104,8 @@ function execute(turn: Turn, captured: ReturnType<typeof capture>, emit: (event:
         // Only the captured mapping supplies selectors; residual caller fields cannot override it.
         ...captured.invocation,
         ...selected,
+        observer: captured.observer,
+        coreSessionID: captured.coreSessionID,
         instructionProfile,
         resumeID: sessionId,
         mcpServers: mcp ? [mcp.descriptor] : [],
@@ -230,6 +232,7 @@ function capture(turn: Turn, options: Options) {
   return {
     selected: selection(turn.model, options.mapping),
     invocation: { executable: options.executable, cwd: options.cwd, env: { ...options.env } },
+    observer: options.observer,
     coreSessionID: turn.session?.id,
     canonical: turn.model ? { ...turn.model } : undefined,
     instructionProfile: options.instructionProfile ? { root: options.instructionProfile.root } : undefined,
@@ -252,3 +255,4 @@ function identity(value: unknown): value is string {
   return typeof value === "string" && value.length > 0 && value.length <= 512 &&
     value === value.trim() && !/[\x00-\x1f\x7f]/.test(value)
 }
+

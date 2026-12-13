@@ -1,12 +1,17 @@
 import { expect, test } from "bun:test"
+import { existsSync } from "node:fs"
+import { mkdir, writeFile } from "node:fs/promises"
+import path from "node:path"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { AppProcess } from "@orchestra/core/process"
 import { ModelV2 } from "@orchestra/core/model"
 import { ProviderV2 } from "@orchestra/core/provider"
+import { SessionSchema } from "@orchestra/core/session/schema"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
 import { Effect, Exit, Fiber, Layer } from "effect"
 import { GeminiProcess } from "../src/process"
 import { GeminiTurn } from "../src/turn"
+import { GeminiRuntime } from "../src/runtime"
 import { fixture, gone } from "./fixture/process"
 import { mapping, ref } from "./fixture/selection"
 import { SessionMessage } from "@orchestra/core/session/message"
@@ -26,6 +31,47 @@ const processes = Layer.effect(AppProcess.Service, Effect.gen(function* () {
 const run = <A, E>(effect: Effect.Effect<A, E, AppProcess.Service>) =>
   Effect.runPromise(effect.pipe(Effect.provide(processes)))
 const attempt = <A>(use: () => Promise<A>) => Effect.tryPromise({ try: use, catch: (error) => error })
+
+test.skipIf(process.platform !== "linux")("runtime observation follows the existing owned turn and its native resume without extra ACP sessions", async () => {
+  expectSpawn(import.meta.path)
+  await using peer = await fixture("normal")
+  const home = path.join(peer.directory, "home")
+  const settings = path.join(home, ".gemini", "antigravity-cli", "settings.json")
+  await mkdir(path.dirname(settings), { recursive: true })
+  await writeFile(settings, JSON.stringify({ toolPermission: "strict" }))
+  const f = qualification()
+  const events: LLMEvent[] = []
+  const session = { id: SessionSchema.ID.make("ses_fixture_runtime_core_session") }
+  await run(Effect.scoped(Effect.gen(function* () {
+    const runtime = yield* GeminiRuntime.make({
+      executable: peer.executable, cwd: peer.directory, env: { ...peer.env, HOME: home },
+      instructionProfile: peer.instructionProfile,
+    })
+    const options = runtime.turnOptions(mapping)!
+    f.user("msg_runtime_first", "First owned input")
+    expect(yield* GeminiTurn.run({ ...f.turn(), session }, options, (event) => events.push(event)))
+      .toBe("fixture-process-conversation")
+    expect(yield* runtime.account.observe).toEqual({ installation: "installed", authentication: "signed-in" })
+    f.user("msg_runtime_second", "Second owned input")
+    expect(yield* GeminiTurn.run({ ...f.turn(["Current baseline"]), session }, options, (event) => events.push(event)))
+      .toBe("fixture-process-conversation")
+    expect((yield* Effect.promise(peer.requests)).map((request) => request.method)).toEqual([
+      "initialize", "session/new", "session/prompt", "initialize", "session/resume", "session/prompt",
+    ])
+    const commands = yield* Effect.promise(peer.commands)
+    expect(commands[0]).toEqual(["--version"])
+    expect(commands).toHaveLength(3)
+    expect(commands.slice(1).every((args) => args[0] === "acp" && args[1] === "--add-dir" && args.length === 3)).toBe(true)
+    const profiles = yield* Effect.promise(peer.profiles)
+    expect(profiles).toHaveLength(2)
+    expect(profiles.every((profile) => !existsSync(profile.file))).toBe(true)
+    expect((yield* Effect.promise(peer.pids)).every(gone)).toBe(true)
+    expect(f.state.value).toHaveProperty("sessionId", "fixture-process-conversation")
+    expect(f.state.value).not.toHaveProperty("pendingDelivery")
+    expect(events.filter(LLMEvent.is.stepFinish)).toHaveLength(2)
+  })))
+})
+
 
 test.skipIf(process.platform !== "linux")("managed process exchanges ACP frames, drains stderr and exits with its scope", async () => {
   expectSpawn(import.meta.path)
@@ -327,3 +373,4 @@ test.skipIf(process.platform !== "linux")("a Gemini mapping without a thought se
   expect(events.filter(LLMEvent.is.stepFinish)).toHaveLength(1)
   expect(gone(await peer.pid())).toBe(true)
 })
+

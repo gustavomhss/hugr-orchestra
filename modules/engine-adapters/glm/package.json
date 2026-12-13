@@ -6,7 +6,8 @@
   "type": "module",
   "license": "MIT",
   "exports": {
-    "./probe": "./src/probe.ts"
+    "./probe": "./src/probe.ts",
+    "./host": "./src/host.ts"
   },
   "scripts": {
     "test": "bun test --timeout 30000",
