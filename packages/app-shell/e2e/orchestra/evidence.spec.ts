@@ -3,6 +3,9 @@ import { editor, evidenceFixture, evidencePage, runCard } from "./evidence.fixtu
 
 test.setTimeout(120_000)
 
+// A successful retry cannot show where the original session stopped rendering.
+if (process.env.CI && process.platform === "win32") test.use({ trace: "retain-on-failure-and-retries" })
+
 for (const sample of [
   {
     command: "bun test",
