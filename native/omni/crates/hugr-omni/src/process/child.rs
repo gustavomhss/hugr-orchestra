@@ -8,11 +8,13 @@ use tokio::runtime::Handle;
 
 use super::life::{self, Life};
 use super::{Options, deadline, memory};
-use crate::client::{self, HostStdio, Spawned};
+use crate::client::{self, HostStdio, Tree};
 use crate::error::Error;
 use crate::io::{Lines, Output, Pumps, Source, Stdin};
 use crate::spawn::{self, Mode, Request};
 use crate::types::{DroppedBytes, Exit, MemoryLimit, ProcessInfo, PtySize, Reason};
+
+type Attached = Result<(Pumps, Option<Stdin>), Error>;
 
 /// A running process and its tree. What pipe and PTY children share.
 ///
@@ -165,16 +167,9 @@ impl Child {
 
     /// Wires a started tree to its output and input; on failure the tree is killed before the error returns. With
     /// an input, a task settles it with `Closed` once the root exited (contract §9).
-    fn start(
-        rt: &Handle,
-        spawned: Spawned,
-        text: bool,
-        grace: Duration,
-        collection_limit: Option<usize>,
-    ) -> Result<Child, Error> {
-        let Spawned { tree, pid, stdio } = spawned;
+    fn start(rt: &Handle, tree: Tree, pid: u32, grace: Duration, attached: Attached) -> Result<Child, Error> {
         let life = Life::new(tree);
-        let (pumps, stdin) = match ends(rt, stdio, text, collection_limit) {
+        let (pumps, stdin) = match attached {
             Ok(ends) => ends,
             Err(e) => {
                 life.kill();
@@ -281,7 +276,11 @@ impl Deref for PtyChild {
     }
 }
 
-fn launch(req: &Request, opts: &Options) -> Result<(&'static tokio::runtime::Runtime, Duration, Spawned), Error> {
+fn launch(
+    req: &Request,
+    opts: &Options,
+    collection_limit: Option<usize>,
+) -> Result<(&'static tokio::runtime::Runtime, Child), Error> {
     #[cfg(windows)]
     let mut snapshot = client::Snapshot::default();
     #[cfg(windows)]
@@ -291,11 +290,12 @@ fn launch(req: &Request, opts: &Options) -> Result<(&'static tokio::runtime::Run
     deadline::refuse_if_cancelled(opts)?;
     let rt = client::runtime()?;
     let grace = spec.grace;
+    let setup = |stdio| ends(rt.handle(), stdio, opts.text, collection_limit);
     #[cfg(windows)]
-    let spawned = snapshot.spawn(spec)?;
+    let (tree, pid, attached) = snapshot.spawn(spec, setup)?;
     #[cfg(not(windows))]
-    let spawned = client::spawn(spec)?;
-    Ok((rt, grace, spawned))
+    let (tree, pid, attached) = client::attach(spec, setup)?;
+    Ok((rt, Child::start(rt.handle(), tree, pid, grace, attached)?))
 }
 
 /// Starts a pipe child (`InvalidArgument` if `req.mode` is a terminal).
@@ -303,8 +303,7 @@ pub(crate) fn spawn_pipe(req: &Request, opts: &Options, collection_limit: Option
     if let Mode::Pty(_) = req.mode {
         return Err(Error::pty_needs_spawn_pty());
     }
-    let (rt, grace, spawned) = launch(req, opts)?;
-    let child = Child::start(rt.handle(), spawned, opts.text, grace, collection_limit)?;
+    let (rt, child) = launch(req, opts, collection_limit)?;
     if opts.backpressure {
         child.inner.pumps.hold(); // before anyone can claim the output
     }
@@ -315,11 +314,10 @@ pub(crate) fn spawn_pipe(req: &Request, opts: &Options, collection_limit: Option
 
 /// Starts a terminal child.
 pub(crate) fn spawn_pty(req: &Request, opts: &Options, collection_limit: Option<usize>) -> Result<PtyChild, Error> {
-    let (rt, grace, spawned) = launch(req, opts)?;
+    let (rt, child) = launch(req, opts, collection_limit)?;
     // `start` returns with the terminal's reader running (`io::Pumps::start`); only then may the held Unix root exec
     // (ADR-0005 R9), or a program that prints and exits at once can lose its output on macOS. An exec failure comes
     // back here; dropping `child` then ends the tree and lets the readers go.
-    let child = Child::start(rt.handle(), spawned, opts.text, grace, collection_limit)?;
     child.inner.life.go()?;
     deadline::arm(rt.handle(), &child.inner, req.timeout, opts.cancel.clone());
     memory::arm(rt.handle(), &child.inner, child.pid, req.max_rss_bytes);

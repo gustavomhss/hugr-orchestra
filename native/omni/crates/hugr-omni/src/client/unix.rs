@@ -2,6 +2,9 @@
 //! (`docs/protocol.md`). Linux creates every descriptor with CLOEXEC atomically; macOS sets it right
 //! after creation (the window is declared in GUARANTEES).
 
+#[cfg(target_os = "macos")]
+mod direct;
+
 use std::collections::VecDeque;
 use std::ffi::{CStr, OsStr};
 use std::io;
@@ -302,6 +305,15 @@ pub(super) fn send(sock: BorrowedFd<'_>, data: &[u8], fds: &[OwnedFd]) -> io::Re
 
 /// One `recvmsg` into `buf`; received descriptors (CLOEXEC) are appended to `fds`. `Ok(0)` is EOF.
 pub(super) fn recv(sock: BorrowedFd<'_>, buf: &mut [u8], fds: &mut VecDeque<OwnedFd>) -> io::Result<usize> {
+    recv_with_retry(sock, buf, fds, true)
+}
+
+fn recv_with_retry(
+    sock: BorrowedFd<'_>,
+    buf: &mut [u8],
+    fds: &mut VecDeque<OwnedFd>,
+    retry: bool,
+) -> io::Result<usize> {
     let mut iov = libc::iovec {
         iov_base: buf.as_mut_ptr().cast(),
         iov_len: buf.len(),
@@ -320,7 +332,7 @@ pub(super) fn recv(sock: BorrowedFd<'_>, buf: &mut [u8], fds: &mut VecDeque<Owne
             break n;
         }
         let e = io::Error::last_os_error();
-        if e.kind() != io::ErrorKind::Interrupted {
+        if !retry || e.kind() != io::ErrorKind::Interrupted {
             return Err(e);
         }
     };

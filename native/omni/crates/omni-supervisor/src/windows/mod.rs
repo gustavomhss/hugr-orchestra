@@ -243,9 +243,10 @@ impl Supervisor {
             .min()
     }
 
-    fn request(&mut self, m: Msg, now: Instant) {
+    fn request(&mut self, mut m: Msg, now: Instant) {
         let reply = match m {
-            Msg::Spawn(s) => self.spawn(s),
+            // Borrow through send: free decoded argv and environment strings after queuing the reply.
+            Msg::Spawn(ref mut s) => self.spawn(s),
             Msg::Go { req, id } => {
                 // Windows holds no root before exec: `Go` is a no-op.
                 let result = if self.live(id).is_some() { Ack::Ok } else { Ack::Unknown };
@@ -321,11 +322,11 @@ impl Supervisor {
         self.trees.get_mut(&id).filter(|t| !t.released)
     }
 
-    fn spawn(&mut self, mut s: Spawn) -> Msg {
+    fn spawn(&mut self, s: &mut Spawn) -> Msg {
         let req = s.req;
         let failed = |code, errno, msg| Msg::SpawnFailed { req, code, errno, msg };
         if self.trees.len() >= self.max_trees {
-            spawn::discard(&s, self.channel as RawHandle);
+            spawn::discard(s, self.channel as RawHandle);
             let msg = format!(
                 "the supervisor holds its limit of {} trees (alive, or not released yet)",
                 self.max_trees
@@ -335,9 +336,8 @@ impl Supervisor {
         let id = self.next_id;
         self.next_id += 1;
         let members = &self.members;
-        let root = match spawn::spawn(&mut s, self.channel as RawHandle, &mut self.launch, |job| {
-            members.watch(id, job)
-        }) {
+        let channel = self.channel as RawHandle;
+        let root = match spawn::spawn(s, channel, &mut self.launch, |job| members.watch(id, job)) {
             Ok(root) => root,
             Err(f) => {
                 members.forget(id);
@@ -363,6 +363,7 @@ impl Supervisor {
     }
 
     fn exited(&mut self, id: u64, code: u32, now: Instant) {
+        self.root_watch.exited(id);
         let Some(t) = self.trees.get_mut(&id) else { return };
         t.root_exited(code, now);
         if !t.released {

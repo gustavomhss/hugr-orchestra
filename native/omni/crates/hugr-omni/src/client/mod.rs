@@ -37,6 +37,8 @@ use crate::error::Error;
 use crate::spawn::Spec;
 use channel::{Answer, Class, Gen, LifeTx, Want};
 use hold::{GoEnd, Hold};
+#[cfg(not(windows))]
+pub(crate) use start::attach;
 use start::{Registry, failed, locate, spawn_on};
 #[cfg(unix)]
 use unix as sys;

@@ -16,37 +16,38 @@ use super::spawn::Stdio;
 
 /// `CreateProcessW` inside `job`; `pc` = the pseudoconsole of a terminal root.
 pub(super) fn create(
-    app: &[u16],
+    mut app: Vec<u16>,
     line: &mut [u16],
     env: &[u16],
-    cwd: &[u16],
+    mut cwd: Vec<u16>,
     job: &OwnedHandle,
     stdio: Option<&Stdio>,
     pc: Option<isize>,
 ) -> io::Result<(u32, OwnedHandle)> {
-    let cwd: Vec<u16> = cwd.iter().copied().chain([0]).collect();
-    let app: Vec<u16> = app.iter().copied().chain([0]).collect();
+    cwd.push(0);
+    app.push(0);
     // The attribute list points at these two: declared first, so they outlive it.
     let jobs: [HANDLE; 1] = [job.as_raw_handle()];
-    let mut inherit: Vec<HANDLE> = Vec::new();
+    let mut inherit: [HANDLE; 3] = [std::ptr::null_mut(); 3];
+    let mut count = 0;
     let mut si = STARTUPINFOEXW::default();
     si.StartupInfo.cb = size_of::<STARTUPINFOEXW>() as u32;
     si.StartupInfo.dwFlags = STARTF_USESTDHANDLES; // a terminal root gets explicit null handles
     if let Some(io) = stdio {
-        let err = io.stderr.as_ref().unwrap_or(&io.stdout);
-        for h in [&io.stdin, &io.stdout, err] {
+        let start = &mut si.StartupInfo;
+        start.hStdInput = io.stdin.as_raw_handle();
+        start.hStdOutput = io.stdout.as_raw_handle();
+        start.hStdError = io.stderr.as_ref().unwrap_or(&io.stdout).as_raw_handle();
+        // take_pipes validated distinct handles. Merged stderr aliases stdout and needs no extra slot.
+        inherit = [start.hStdInput, start.hStdOutput, start.hStdError];
+        count = if io.stderr.is_some() { 3 } else { 2 };
+        for &h in &inherit[..count] {
             // Inheritable only for this call; HANDLE_LIST keeps them from any other child.
             // SAFETY: a handle we own.
-            if unsafe { SetHandleInformation(h.as_raw_handle(), HANDLE_FLAG_INHERIT, HANDLE_FLAG_INHERIT) } == 0 {
+            if unsafe { SetHandleInformation(h, HANDLE_FLAG_INHERIT, HANDLE_FLAG_INHERIT) } == 0 {
                 return Err(io::Error::last_os_error());
             }
-            if !inherit.contains(&h.as_raw_handle()) {
-                inherit.push(h.as_raw_handle());
-            }
         }
-        si.StartupInfo.hStdInput = io.stdin.as_raw_handle();
-        si.StartupInfo.hStdOutput = io.stdout.as_raw_handle();
-        si.StartupInfo.hStdError = err.as_raw_handle();
     }
     let mut attrs = Attributes::new(2)?;
     // SAFETY: `jobs`, `inherit` and the pseudoconsole outlive `attrs`, and none of them moves before it is dropped.
@@ -65,7 +66,7 @@ pub(super) fn create(
             None => attrs.set(
                 PROC_THREAD_ATTRIBUTE_HANDLE_LIST as usize,
                 inherit.as_ptr().cast(),
-                size_of_val(inherit.as_slice()),
+                size_of_val(&inherit[..count]),
             )?,
         }
     }

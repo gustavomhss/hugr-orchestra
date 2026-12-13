@@ -25,7 +25,9 @@ pub(super) fn exe(argv0: &[u16], args: &[Vec<u16>]) -> Result<Vec<u16>, &'static
     if argv0.contains(&QUOTE) {
         return Err("argv[0] contains a double quote");
     }
-    let mut cmd = vec![QUOTE];
+    // Reserve quotes, separators and a terminator. Escaping may still grow the line.
+    let mut cmd = Vec::with_capacity(argv0.len() + 3 + args.iter().map(|a| a.len() + 1).sum::<usize>());
+    cmd.push(QUOTE);
     cmd.extend_from_slice(argv0);
     cmd.push(QUOTE);
     for arg in args {
