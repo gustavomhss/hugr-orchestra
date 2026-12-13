@@ -1,0 +1,59 @@
+{
+  "schema": "genesis.native16-inventory-order-diagnosis/v1",
+  "recorded_utc": "2026-12-13T14:57:31.462980+00:00",
+  "failed_run": 49124222793,
+  "failed_job": 151112190057,
+  "control_commit": "15b314fecd7dc35a6c098890632d5e01654d6d54",
+  "observed_failure": "Public ZIP expanded inventory differs",
+  "native_commands_executed": 0,
+  "root_or_runtime_created": false,
+  "manifest_order": "Lexicographic POSIX path string order",
+  "helper_order": "pathlib.Path ordering by path components from sorted(root.rglob(...))",
+  "row_count": 83,
+  "different_positions": 39,
+  "first_differences": [
+    {
+      "position": 25,
+      "expected_path": "genesis-native16/evidence/s1-next/l3/holds-preserved.json",
+      "observed_path": "genesis-native16/evidence/s1/core-next/exact-patches.json"
+    },
+    {
+      "position": 26,
+      "expected_path": "genesis-native16/evidence/s1-next/l3/literal-patches.json",
+      "observed_path": "genesis-native16/evidence/s1/core-next/holds-preserved.json"
+    },
+    {
+      "position": 27,
+      "expected_path": "genesis-native16/evidence/s1-next/l3/mechanical-receipt.json",
+      "observed_path": "genesis-native16/evidence/s1/core-next/mechanical-receipt.json"
+    },
+    {
+      "position": 28,
+      "expected_path": "genesis-native16/evidence/s1-next/l3/metadata.json",
+      "observed_path": "genesis-native16/evidence/s1/core-next/producer-request.md"
+    },
+    {
+      "position": 29,
+      "expected_path": "genesis-native16/evidence/s1-next/l3/predecessor-reconciliation.json",
+      "observed_path": "genesis-native16/evidence/s1/core-next/producer-response.md"
+    },
+    {
+      "position": 30,
+      "expected_path": "genesis-native16/evidence/s1-next/l3/recipe.json",
+      "observed_path": "genesis-native16/evidence/s1/core-next/public-contract-v1.json"
+    },
+    {
+      "position": 31,
+      "expected_path": "genesis-native16/evidence/s1-next/l3/supplement-01/evidence.md",
+      "observed_path": "genesis-native16/evidence/s1/core-next/source-capture-index.json"
+    },
+    {
+      "position": 32,
+      "expected_path": "genesis-native16/evidence/s1-next/l4/r1/holds-preserved.json",
+      "observed_path": "genesis-native16/evidence/s1/core-next/source-deltas-all.md"
+    }
+  ],
+  "normalizing_both_lists_by_exact_path_makes_them_identical": true,
+  "bytes_sizes_hashes_and_file_set_unchanged": true,
+  "correction": "Compare both inventory lists sorted by row.path; retain duplicate/type/containment/size/hash checks and all 83 immutable files. New executor/config revision only; no package/source/body changes."
+}

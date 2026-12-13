@@ -35,9 +35,9 @@ jobs:
         run: |
           set -euo pipefail
           unset ATLAS_RATIFY_TOKEN
-          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/ci/prepare-native16.py \
-            --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/ci/config.json \
-            --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/ci/config.sha256
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/ci/inventory-order/prepare-native16.py \
+            --config docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/ci/inventory-order/config.json \
+            --config-sha-file docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/ci/inventory-order/config.sha256
       - name: Preserve public preparation metadata
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

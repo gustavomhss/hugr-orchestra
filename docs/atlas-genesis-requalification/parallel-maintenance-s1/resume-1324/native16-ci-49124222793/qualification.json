@@ -1,0 +1,51 @@
+{
+  "schema": "genesis.native16-preparation-ci-qualification/v1",
+  "run_id": 49124222793,
+  "job_id": 151112190057,
+  "attempt": 1,
+  "control_commit": "15b314fecd7dc35a6c098890632d5e01654d6d54",
+  "status": "FAILED_BEFORE_ANY_NATIVE_OPERATION",
+  "workflow_conclusion": "failure",
+  "phase": "VALIDATING_PUBLIC_INPUTS",
+  "native_commands": 0,
+  "runtime_restored": false,
+  "source_or_baseline_created": false,
+  "native_candidate_created": false,
+  "admission_or_consumer_operations": 0,
+  "generation": "NOT_ASSIGNED",
+  "public_artifact": {
+    "id": 16679799212,
+    "path": "public-artifact.zip",
+    "bytes": 34574,
+    "sha256": "5bb7b51602d614e3aec34582901aa7b5cb88729573d4b1ec32700069f4cf46e2"
+  },
+  "private_artifact_metadata_only": {
+    "id": 16680461273,
+    "bytes": 681,
+    "sha256": "464ad37d408860e0881cd15ed2f307792aad8cb19244de8d4de8f0621decfadd",
+    "downloaded_by_ROOT": false
+  },
+  "preserved_files": [
+    {
+      "path": "job.log",
+      "bytes": 21860,
+      "sha256": "71d1d0eb8331261293f24a36090ad2b6afd408c0e1ec31a2dc70a6e6e7c764e8"
+    },
+    {
+      "path": "state.json",
+      "bytes": 815,
+      "sha256": "52d665a5a9d58f7db45b30bfe0ba2bd7091196397ade207df61b42bc0f347b17"
+    },
+    {
+      "path": "failure.json",
+      "bytes": 213,
+      "sha256": "6a027b6046080f0a0258d92f149f6d95461b36c3a9171a4bbfe1a508afef3c32"
+    },
+    {
+      "path": "inventory-order-diagnosis.json",
+      "bytes": 2584,
+      "sha256": "1470f90214d761083441e37766a13dd06a0d032157b601548bdbcb63af5bfef0"
+    }
+  ],
+  "disposition": "Preserve this attempt; one prospective inventory comparison correction without changing package/body/source/criteria; new commit and CI run required."
+}

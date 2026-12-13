@@ -1,0 +1,10 @@
+{
+  "failures": [
+    {
+      "phase": "VALIDATING_PUBLIC_INPUTS",
+      "error_type": "RuntimeError",
+      "message": "Public ZIP expanded inventory differs"
+    }
+  ],
+  "private_trace": "failure-traces.txt"
+}

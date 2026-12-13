@@ -1,0 +1,26 @@
+{
+  "schema": "genesis.native16-preparation-state/v1",
+  "phase": "FAILED_OR_INTERRUPTED_PRESERVED",
+  "started_utc": "2026-12-13T14:54:18.817639+00:00",
+  "run_id": "49124222793",
+  "run_attempt": "1",
+  "control_commit": "15b314fecd7dc35a6c098890632d5e01654d6d54",
+  "commands": [],
+  "automatic_retry": false,
+  "native_admission": "NOT_RUN",
+  "native_consumption": "NOT_RUN",
+  "generation": "NOT_ASSIGNED",
+  "target_prepared": false,
+  "production_activation": false,
+  "global_acceptance": false,
+  "updated_utc": "2026-12-13T14:54:18.862632+00:00",
+  "finished_utc": "2026-12-13T14:54:18.862929+00:00",
+  "failures": [
+    {
+      "phase": "VALIDATING_PUBLIC_INPUTS",
+      "error_type": "RuntimeError",
+      "message": "Public ZIP expanded inventory differs"
+    }
+  ],
+  "preparation_complete": false
+}
