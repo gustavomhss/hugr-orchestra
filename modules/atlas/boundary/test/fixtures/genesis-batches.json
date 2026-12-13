@@ -1,0 +1,42 @@
+{
+  "entries": [
+    {
+      "key": "fixture.entry",
+      "artifact": "8bc28e94804395ae663759417ee19148f5c87b19fef3761c635241756389134a"
+    },
+    {
+      "key": "fixture.entry.1",
+      "artifact": "402e2f04f92de40d23ec5db48a04144a3b1504874ea424a617cbd45fe2489e3f"
+    },
+    {
+      "key": "fixture.entry.2",
+      "artifact": "a97eb8c9fc213001640f545838cd0a0df54f00da7d801585e55a73699f8beb50"
+    },
+    {
+      "key": "fixture.entry.3",
+      "artifact": "6bd3b6665596757e1f3d852b66c429425f808384dfb6346abb938fcc9543f8c6"
+    },
+    {
+      "key": "fixture.entry.4",
+      "artifact": "93bbed0c6ab128ea6f51e865c8e09cb94714b02236b30a9babe3a915405505c9"
+    },
+    {
+      "key": "fixture.entry.5",
+      "artifact": "ad0596e3e26bc0649adc07fe4121f99626ee9b29badf31bd4ad05d479d71992b"
+    },
+    {
+      "key": "fixture.entry.6",
+      "artifact": "3c9dc8c61987ed8b441a65a308ed134a8bb2906d36122f317a29180857487ba2"
+    },
+    {
+      "key": "fixture.entry.7",
+      "artifact": "4de9521b1a9d235bfc51ff1b10ad6db709f968b7e858d4b9b9e8462f00d55d32"
+    },
+    {
+      "key": "fixture.entry.8",
+      "artifact": "e178faf2cbba1dd858ae1a75fdd9d485127237414b739c041d04c7159d8a2057"
+    }
+  ],
+  "manifest": "374e0943873b5c2dfa32378ed6b29571cf1cca53edb232a585df7d7d53bf1473",
+  "invalid": "db82be34d8b68f927d605ce02628dc2091c352655c0c625bbafdc5b9302df97c"
+}

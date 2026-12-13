@@ -1,9 +1,13 @@
 import { useDialog } from "@orchestra/ui/context/dialog"
 import { createMediaQuery } from "@solid-primitives/media"
-import { Show, startTransition } from "solid-js"
+import { createEffect, onCleanup, Show, startTransition } from "solid-js"
 import { useCommand } from "@/context/command"
 import { useLanguage } from "@/context/language"
+import { useLayout } from "@/context/layout"
+import { usePlatform } from "@/context/platform"
+import { ServerConnection } from "@/context/server"
 import { useTabs } from "@/context/tabs"
+import { prefetchAtlasGenesis, retainAtlasGenesisProject } from "@/orchestra/chapters/atlas/genesis-read"
 import { OrchestraHome } from "@/orchestra/chapters/kpis-home"
 import { createHomeController } from "./home/home-controller"
 import { createHomeProjectsController } from "./home/home-projects-controller"
@@ -18,7 +22,40 @@ export function NewHome() {
   const command = useCommand()
   const dialog = useDialog()
   const language = useLanguage()
+  const layout = useLayout()
+  const platform = usePlatform()
   const tabs = useTabs()
+  createEffect(() => {
+    if (platform.platform !== "desktop" || !layout.ready()) return
+    const server = home.server.focusedContext()?.sdk
+    const directory = server && ServerConnection.key(server.server) === home.selection.value().server
+      ? home.project.selected()?.worktree
+      : undefined
+    retainAtlasGenesisProject(server, directory)
+    if (!directory || !server || !ServerConnection.builtin(server.server) || !server.isReady()) return
+    const abort = new AbortController()
+    const prefetch = { idle: 0, pending: false }
+    const schedule = () => {
+      if (prefetch.idle || prefetch.pending) return
+      prefetch.idle = window.requestIdleCallback(() => {
+        prefetch.idle = 0
+        if (document.visibilityState !== "visible") return
+        prefetch.pending = true
+        void prefetchAtlasGenesis(server, directory, abort.signal).catch(() => {
+          // Home does not use the result. Atlas reports verification failures when opened.
+        }).finally(() => {
+          prefetch.pending = false
+        })
+      }, { timeout: 500 })
+    }
+    schedule()
+    window.addEventListener("focus", schedule)
+    onCleanup(() => {
+      window.removeEventListener("focus", schedule)
+      window.cancelIdleCallback(prefetch.idle)
+      abort.abort()
+    })
+  })
   command.register("home.palette", () => [
     {
       id: "command.palette",

@@ -457,9 +457,6 @@ for (const projectionStatus of [503, 501]) {
       },
     )
     try {
-      const projectionResponse = page.waitForResponse(
-        (response) => new URL(response.url()).pathname === "/api/atlas/snapshot",
-      )
       await page.goto(
         new URL(atlasHref("explore", "", {
           surface: "knowledge",
@@ -468,13 +465,13 @@ for (const projectionStatus of [503, 501]) {
           prepare: "operation:synthetic-recorded-operation",
         }), baseURL).href,
       )
-      expect((await projectionResponse).status()).toBe(projectionStatus)
       const atlas = page.locator('[data-component="orchestra-atlas"][data-atlas-experience="2"]')
       const content = atlas.locator("main.atw-main")
       const navigation = atlas.locator('[data-atlas-v2="navigation"]')
       const library = atlas.locator('[data-atlas-reading="library"]')
       const search = library.getByRole("searchbox", { name: "Buscar documentos e observações do Genesis" })
       await expect(search).toBeEnabled()
+      expect(reads.some((url) => new URL(url).pathname === "/api/atlas/snapshot")).toBe(false)
       await expect(content.getByRole("alert")).toHaveCount(0)
       await expect(atlas.locator('[data-atlas-v2="operation-recovery"]')).toHaveCount(0)
       expect(fixture.requests.filter((request) => request.path.startsWith("/api/atlas/workspace/operations/"))).toEqual([])
@@ -497,7 +494,11 @@ for (const projectionStatus of [503, 501]) {
       await expect(result).toBeFocused()
 
       // A verified Genesis fixture never manufactures a readable or empty project projection.
+      const projectionResponse = page.waitForResponse(
+        (response) => new URL(response.url()).pathname === "/api/atlas/snapshot",
+      )
       await navigation.getByRole("link", { name: "Fatos", exact: true }).click()
+      expect((await projectionResponse).status()).toBe(projectionStatus)
       await expect(library).toHaveCount(0)
       await expect(atlas.locator('[data-atlas-v2="knowledge-library"]')).toHaveCount(0)
       if (projectionStatus === 501)

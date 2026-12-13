@@ -26,6 +26,8 @@ In a narrow window, the navigation shows the current section. Open that control 
 
 ## Read the Library
 
+On Desktop, Home can start reading the selected trusted project's approved Library in the background. The built-in server keeps one successful reading in the window for up to a minute. Opening the Library can reuse that work while the project stays selected. **Refresh** requests a new verification. The Library can open before Atlas loads Facts, the code graph or the review queue.
+
 Choose a document, observation or source excerpt. An observation shows the document it belongs to beside its text; its kind and source path supply additional context. Excerpts belong to the source record as a whole; the original record does not assign them to individual observations. Use subjects, tabs and search to narrow the available collection, then return from the reader to continue browsing.
 
 If a search or subject returns no results, **Clear filter** restores the available collection and returns keyboard focus to search. It clears the search text, subject and result page while keeping the selected Documents or Observations tab and the investigation's scope and context target.
@@ -47,6 +49,20 @@ Switch to **List** for a linear reading of the same objects. The detail controls
 Read counts with their labels. A card's fact count concerns non-retired facts; the inspector's **Facts and candidates** can also include candidates and retired records attached to the object or its descendants. Relationship totals include containment and dependencies, while the side counts concern consumer and dependency objects.
 
 Selection, scope, impact origin and context target have separate roles. Inspecting a consumer does not silently make it the origin of your impact analysis or the recipient of prepared work. Browser back and forward preserve the investigation's URL state. See [Explore with Atlas 2](atlas-exploration.md) for the map, relationship inspector and keyboard controls.
+
+### Index repository files without installing project dependencies
+
+For a file-level map, create a local `.atlas/file-index.json` after Atlas setup, then choose **Index**.
+
+```json
+{ "schema": "orchestra-file-index/v1", "contexts": [] }
+```
+
+The indexer reads tracked files from the working tree and records their SHA-256 digests. It extracts literal JavaScript and TypeScript module links, local TypeScript and JavaScript project references, CSS imports and tracked symlink destinations. Other files, including binary assets, get content identities. An existing index from another tool is protected. Back it up and supply its exact digest in `replaceSha256` only if you intend to replace it. Remove the setting file to return to the language-specific indexers.
+
+For each generated `index.scip`, the private `.atlas/file-index-<index SHA-256>.json` report lists paths, byte ranges, targets and supporting evidence. External package identities come from runtime modules, locked packages or pinned dependencies. A package binding does not guarantee that every subpath is exported at runtime. Missing destinations stay visible. Computed imports, untracked files and language-level definitions require separate investigation. File coverage alone cannot certify semantic coverage or freshness.
+
+Use `additional` for an explicit list of repository-relative local source paths. Each optional `contexts` entry records a source path in `source`, its `sha256`, the exact import `specifier`, its `target` and the reason in `evidence`. A copied script can have a different execution directory from its storage directory. For a reference to an external Git source, use a `git:<revision>:<path>` target and an `externalSha256` matching the source bytes in `.atlas/file-index-evidence/<digest>`. These entries document the operator's resolution context. They leave application imports untouched. Review them whenever the source changes.
 
 ## Inspect blast radius and changes
 

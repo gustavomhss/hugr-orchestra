@@ -300,6 +300,11 @@ test("Genesis Home preserves facts and Explore reads the approved body and revie
   atlas.setGenesis(genesisFixture("a", "Approved entry"))
   await openAtlas(page)
   const main = page.locator(".atlas-main")
+  const library = main.locator('[data-atlas-reading="library"]')
+  await expect(library.getByRole("link", { name: /Approved entry/ })).toBeVisible()
+  expect(atlas.requests.filter((request) =>
+    ["/api/atlas/snapshot", "/api/atlas/review"].includes(request.path),
+  )).toEqual([])
   await navigate(page, "overview")
   const home = main.locator('[data-atlas-v2="home-workspace"]')
   await expect(home.locator("dt").filter({ hasText: "Recorded facts" }).locator("xpath=following-sibling::dd[1]"))
@@ -312,7 +317,6 @@ test("Genesis Home preserves facts and Explore reads the approved body and revie
   await detail.locator("[data-fact-identity] > summary").click()
   await expect(detail.locator(".atv-identity-code").filter({ hasText: original.hash })).toHaveText(original.hash)
   await navigate(page, "explore")
-  const library = main.locator('[data-atlas-reading="library"]')
   await library.getByRole("searchbox", { name: "Search Genesis documents and observations" }).fill("search phrase")
   await library.getByRole("link", { name: /Approved entry/ }).click()
   const reader = library.locator('[data-atlas-reading="reader"]')
