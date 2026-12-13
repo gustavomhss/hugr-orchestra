@@ -314,7 +314,16 @@ jobs:
           fi
 
       - name: Exact-source release omni binaries
+        if: runner.os != 'Linux'
         uses: ./.github/actions/omni-binaries
+
+      # Use the same portable GNU build as the WSL guests. A native Cargo build links Ubuntu 24.04's glibc.
+      - name: Download the portable GNU Omni pair from this run
+        if: runner.os == 'Linux'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: omni-${{ matrix.omni }}
+          path: ${{ runner.temp }}/portable-omni
 
       # stage-omni reads the pair under <dir>/<platform>-<arch>/ or directly under <dir>; the CLI build under
       # <dir>/<omni id>/ (as test/omni-smoke/build.ts lays it out).
@@ -325,6 +334,12 @@ jobs:
           set -euo pipefail
           dir="$RUNNER_TEMP/omni-artifacts"
           mkdir -p "$dir/$OMNI_ID"
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            HUGR_OMNI_ADDON="$RUNNER_TEMP/portable-omni/hugr_omni.node"
+            HUGR_OMNI_SUPERVISOR="$RUNNER_TEMP/portable-omni/hugr-omni-supervisor"
+            chmod +x "$HUGR_OMNI_SUPERVISOR"
+            printf 'HUGR_OMNI_ADDON=%s\nHUGR_OMNI_SUPERVISOR=%s\n' "$HUGR_OMNI_ADDON" "$HUGR_OMNI_SUPERVISOR" >> "$GITHUB_ENV"
+          fi
           for target in "$dir/$OMNI_ID" "$dir"; do
             cp "$HUGR_OMNI_ADDON" "$target/hugr_omni.node"
             cp "$HUGR_OMNI_SUPERVISOR" "$target/$(basename "$HUGR_OMNI_SUPERVISOR")"
@@ -415,6 +430,27 @@ jobs:
           mkdir -p feed
           cp apps/desktop/dist/latest*.yml feed/
           ls -l installers feed
+
+      - name: Verify portable Omni in the Desktop DEB and bundled CLI
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          extracted=$(mktemp -d "$RUNNER_TEMP/desktop-deb.XXXXXX")
+          dpkg-deb -x installers/orchestra-desktop-linux-amd64.deb "$extracted"
+          resources="$extracted/opt/HuGR Orchestra/resources"
+          for folder in "$resources/omni" "$resources/cli/omni-linux-x64-baseline"; do
+            cmp "$HUGR_OMNI_ADDON" "$folder/hugr_omni.node"
+            cmp "$HUGR_OMNI_SUPERVISOR" "$folder/hugr-omni-supervisor"
+            test -x "$folder/hugr-omni-supervisor"
+          done
+          floor=$(objdump -T "$resources/omni/hugr_omni.node" | grep -Eo 'GLIBC_([0-9]+\.)+[0-9]+' | sort -V | tail -1)
+          test "$floor" = GLIBC_2.17
+          supervisor=$(readelf --wide --program-headers --dynamic "$resources/omni/hugr-omni-supervisor")
+          if grep -Eq '^[[:space:]]*INTERP[[:space:]]|\(NEEDED\)' <<< "$supervisor"; then
+            echo "RELEASE_DESKTOP_OMNI_SUPERVISOR_NOT_STATIC" >&2
+            exit 1
+          fi
+          echo "Verified both DEB Omni pairs, addon $floor and static supervisor"
 
       - name: Require the packaged app to read the desktop-latest feed
         working-directory: apps/desktop/dist
