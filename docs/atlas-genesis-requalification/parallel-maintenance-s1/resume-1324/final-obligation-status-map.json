@@ -2,8 +2,8 @@
   "schema": "genesis.final-obligation-documentary-status-map/v1",
   "purpose": "Map exactly the 51 native final obligation IDs to already-recorded scoped maintenance, documentary support, original consumers and pending integration. No new criteria or native final verdicts.",
   "as_of": {
-    "basis": "ROOT observed and froze D10 execution/answer; judgment remains pending. Storage L1 and Storage Evidence L2 R1 have actual paired documentary releases. Current S1 partition: 10 admitted + 13 documentary accepted pending binding/consumption + 46 documentary pending.",
-    "recorded_utc": "2026-12-13T08:35:53.932359+00:00"
+    "basis": "D10 exact frozen response and observed native consumption received both independent final PASS judgments; seven original cases remain. S1 documentary partition remains 10 admitted +13 documentary accepted pending binding/consumption +46 documentary pending.",
+    "recorded_utc": "2026-12-13T13:56:53.773804+00:00"
   },
   "native_set": {
     "source": "native-obligations",
@@ -69,7 +69,7 @@
       "S1-04-D13"
     ],
     "D10": {
-      "status": "EXECUTED_ANSWER_FROZEN_JUDGMENT_PENDING",
+      "status": "PAIRED_PASS_CASE_CLOSED",
       "run_id": 49082257085,
       "job_id": 150979687803,
       "control_commit": "862e50decf12fb786116cc70fdda4809863475f9",
@@ -79,8 +79,12 @@
       "qualification_ref": "d10-ci-49082257085/qualification.json",
       "qualification_sha256": "d94900b90db9d91163cc750dea34c32152fbd51679f92a61b33edcbf181daf4e",
       "answer_sha256": "b370d3d2d816ab322bbaa245fb86deb956cb20e66e7bb51c3220c01fa73d8b35",
-      "oracle_release_to_pair": "USER_APPROVAL_REQUESTED",
-      "replay": false
+      "oracle_release_to_pair": "USER_AUTHORIZED_CASE_ONLY_DELIVERED",
+      "replay": false,
+      "judgment_ref": "reviews/d10-final-release.json",
+      "judgment_sha256": "935807abbff16504917eedf93110cb7009d842fb0262ca0bfce3cc2448925826",
+      "mandatory_findings": [],
+      "closed": true
     },
     "other_seven": [
       "S1-O1",
@@ -96,7 +100,19 @@
       "corrective": 21,
       "repeat": false
     },
-    "budgets": "Original per-case limits remain in original-cases:/public_cases; no modification or normalization."
+    "budgets": "Original per-case limits remain in original-cases:/public_cases; no modification or normalization.",
+    "remaining_cases": [
+      "S1-O1",
+      "S1-O2",
+      "S1-04-M1",
+      "S1-04-M2",
+      "S1-04-D11",
+      "S1-04-D12",
+      "S1-04-D13"
+    ],
+    "closed_cases_this_recovery": [
+      "S1-04-D10"
+    ]
   },
   "layers_and_bindings": {
     "source": "remaining-work",
@@ -181,7 +197,7 @@
         "DOD-3",
         "DOD-6"
       ],
-      "meaning": "Original real-reader use and independent response evidence. D10 is in flight; seven other original cases remain. Existing 61 closed calls are not repeated."
+      "meaning": "Original real-reader use and independent response evidence. D10 is closed with actual paired final PASS for its exact frozen answer and trace; seven other original cases remain. Existing61 historical/corrective closed calls are not repeated."
     },
     "documentary_layers_and_binding": {
       "ids": [
@@ -262,7 +278,8 @@
         "remaining-work",
         "original-cases",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "D10-final-release"
       ]
     },
     {
@@ -282,7 +299,8 @@
         "remaining-work",
         "original-cases",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "D10-final-release"
       ]
     },
     {
@@ -302,7 +320,8 @@
         "remaining-work",
         "original-cases",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "D10-final-release"
       ]
     },
     {
@@ -518,7 +537,8 @@
         "remaining-work",
         "original-cases",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "D10-final-release"
       ]
     },
     {
@@ -531,7 +551,8 @@
       "documentary_status": "SCOPED_EVIDENCE_AVAILABLE_FINAL_CRITERION_NOT_DISCHARGED",
       "evidence_refs": [
         "remaining-work",
-        "original-cases"
+        "original-cases",
+        "D10-final-release"
       ]
     },
     {
@@ -543,7 +564,8 @@
       "documentary_status": "INDEPENDENT_CONSUMER_EVIDENCE_STILL_PENDING",
       "evidence_refs": [
         "remaining-work",
-        "original-cases"
+        "original-cases",
+        "D10-final-release"
       ]
     },
     {
@@ -555,7 +577,8 @@
       "documentary_status": "INDEPENDENT_CONSUMER_EVIDENCE_STILL_PENDING",
       "evidence_refs": [
         "remaining-work",
-        "original-cases"
+        "original-cases",
+        "D10-final-release"
       ]
     },
     {
@@ -690,7 +713,8 @@
         "remaining-work",
         "original-cases",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "D10-final-release"
       ]
     },
     {
@@ -710,7 +734,8 @@
         "remaining-work",
         "original-cases",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "D10-final-release"
       ]
     },
     {
@@ -782,7 +807,8 @@
       "documentary_status": "INDEPENDENT_CONSUMER_EVIDENCE_STILL_PENDING",
       "evidence_refs": [
         "remaining-work",
-        "original-cases"
+        "original-cases",
+        "D10-final-release"
       ]
     },
     {
@@ -794,7 +820,8 @@
       "documentary_status": "INDEPENDENT_CONSUMER_EVIDENCE_STILL_PENDING",
       "evidence_refs": [
         "remaining-work",
-        "original-cases"
+        "original-cases",
+        "D10-final-release"
       ]
     },
     {
@@ -869,7 +896,8 @@
         "remaining-work",
         "original-cases",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "D10-final-release"
       ]
     },
     {
@@ -931,7 +959,8 @@
         "remaining-work",
         "original-cases",
         "storage-L1-release",
-        "storage-L2-release"
+        "storage-L2-release",
+        "D10-final-release"
       ]
     },
     {
@@ -969,7 +998,8 @@
         "remaining-work",
         "original-cases",
         "native-obligations",
-        "maintenance-release"
+        "maintenance-release",
+        "D10-final-release"
       ]
     },
     {
@@ -1003,7 +1033,8 @@
         "target-qualified",
         "remaining-work",
         "original-cases",
-        "native-obligations"
+        "native-obligations",
+        "D10-final-release"
       ]
     },
     {
@@ -1050,7 +1081,8 @@
         "target-qualified",
         "remaining-work",
         "original-cases",
-        "native-obligations"
+        "native-obligations",
+        "D10-final-release"
       ]
     },
     {
@@ -1191,8 +1223,8 @@
     {
       "id": "remaining-work",
       "path": "/workspace/scratch/1324cbe454b9/genesis-resume/remaining-work-map.json",
-      "bytes": 14682,
-      "sha256": "e1d30809d397f49bc365c633da731cd1916823824d9438304d21cd5cc1f572ef",
+      "bytes": 15105,
+      "sha256": "81221b5cda23f3efb9a6cc112db5442e6f5d371d029ac27128db514b0339705a",
       "json_pointers": [
         "/current_documentary_pending",
         "/current_binding_pending",
@@ -1296,9 +1328,15 @@
       "path": "guard-ci-49087735480/qualification.json",
       "bytes": 1882,
       "sha256": "ed75e755c97971f966cf1caea2d2e86efb29fca5247136572f32611ebcd1326f"
+    },
+    {
+      "id": "D10-final-release",
+      "path": "reviews/d10-final-release.json",
+      "bytes": 10495,
+      "sha256": "935807abbff16504917eedf93110cb7009d842fb0262ca0bfce3cc2448925826"
     }
   ],
-  "reading_boundary": "Only frozen obligation/normative objects, public candidate metadata, coordinator release metadata and remaining-work inventory. No original current judge opinion, oracle payload or reserved answer was opened for this task.",
+  "reading_boundary": "Initial inventory audit used public metadata only. Subsequent ROOT update adds actual independently received D10 decisions, scoped release metadata and the authorized case-only oracle comparison; no other case expected answer is incorporated.",
   "actions": {
     "product_or_tests": false,
     "remote_writes": false,
@@ -1320,5 +1358,6 @@
     "waivers": [],
     "prior_failure_preserved": 49087082428,
     "scope": "Guard result only; obligations remain PENDING_FINAL_EVIDENCE and no global or consumer judgment is implied."
-  }
+  },
+  "initial_auditor_reading_boundary": "Only frozen obligation/normative objects, public candidate metadata, coordinator release metadata and remaining-work inventory. No original current judge opinion, oracle payload or reserved answer was opened for this task."
 }

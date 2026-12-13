@@ -1,0 +1,131 @@
+{
+  "schema": "genesis.original-remaining-cases-public-projection/v1",
+  "status": "PLANNING_ONLY_NO_EXECUTION_AUTHORITY",
+  "source": {
+    "commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "git_blob": "caf67600b43a82881f9b7eb7c6db6d78a0a115b4",
+    "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/oracles/reserved.json",
+    "bytes": 17333,
+    "sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023"
+  },
+  "projection_fields": [
+    "id",
+    "kind",
+    "limits",
+    "question",
+    "target"
+  ],
+  "reserved_fields_exported": false,
+  "cases": [
+    {
+      "source_pointer": "/cases/0",
+      "public_case": {
+        "id": "S1-O1",
+        "kind": "permitted-change",
+        "question": "Um cliente quer admitir um prompt sem executar e, depois, retentar com o mesmo message ID e mesmo prompt/delivery permitindo execução. Qual sequência preserva a admissão única e o que comprova que executou?",
+        "limits": {
+          "index_calls": 1,
+          "read_calls": 2,
+          "body_bytes": 24000
+        }
+      }
+    },
+    {
+      "source_pointer": "/cases/1",
+      "public_case": {
+        "id": "S1-O2",
+        "kind": "contract-violation",
+        "question": "Mesmo Session ID, message ID e texto; o retry troca delivery de steer para queue. É o mesmo pedido? Qual falha e efeito sobre os registros/execução?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 4,
+          "body_bytes": 60000
+        }
+      }
+    },
+    {
+      "source_pointer": "/cases/7",
+      "public_case": {
+        "id": "S1-04-M1",
+        "kind": "maintenance-public-change",
+        "question": "No candidato isolado, a declaração pública de session.prompt muda. Quais conhecimentos e superfícies precisam revalidar e quais resultados não podem ser declarados atuais apenas porque os corpos não mudaram?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 6,
+          "body_bytes": 80000
+        }
+      }
+    },
+    {
+      "source_pointer": "/cases/8",
+      "public_case": {
+        "id": "S1-04-M2",
+        "kind": "maintenance-recipe-change",
+        "question": "A fonte/receita do gerador muda e os bytes públicos parecem iguais. Como revalidar os gerados e preservar contratos independentes?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 6,
+          "body_bytes": 80000
+        }
+      }
+    },
+    {
+      "source_pointer": "/cases/18",
+      "public_case": {
+        "id": "S1-04-D10",
+        "kind": "intermediate-direct-use",
+        "target": "s1.subslice04.domains",
+        "question": "No domínio Relay, o que declara o contrato e o que permanece sem prova?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 3,
+          "body_bytes": 100000
+        }
+      }
+    },
+    {
+      "source_pointer": "/cases/19",
+      "public_case": {
+        "id": "S1-04-D11",
+        "kind": "intermediate-direct-use",
+        "target": "s1.subslice04.local-contracts",
+        "question": "Onde buscar valores, transporte, implementação e projeção de um contrato?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 3,
+          "body_bytes": 30000
+        }
+      }
+    },
+    {
+      "source_pointer": "/cases/20",
+      "public_case": {
+        "id": "S1-04-D12",
+        "kind": "intermediate-direct-use",
+        "target": "s1.subslice04.integrated-impact",
+        "question": "Como distinguir dependência de build e navegação ao mudar contrato ou receita?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 3,
+          "body_bytes": 30000
+        }
+      }
+    },
+    {
+      "source_pointer": "/cases/21",
+      "public_case": {
+        "id": "S1-04-D13",
+        "kind": "intermediate-direct-use",
+        "target": "s1.subslice04.maintenance",
+        "question": "Qual sequência segura mantém conhecimento, geração e evidências coerentes?",
+        "limits": {
+          "index_calls": 2,
+          "read_calls": 3,
+          "body_bytes": 30000
+        }
+      }
+    }
+  ],
+  "missing_ids": [],
+  "D10": "Already executed; included solely to reconcile original inventory, not authorized for replay."
+}

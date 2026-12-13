@@ -100,7 +100,6 @@
     "S1-O2",
     "S1-04-M1",
     "S1-04-M2",
-    "S1-04-D10",
     "S1-04-D11",
     "S1-04-D12",
     "S1-04-D13"
@@ -342,7 +341,7 @@
     "s1.runtime.llm_recording.l1"
   ],
   "D10_stage": {
-    "status": "EXECUTED_ANSWER_FROZEN_JUDGMENT_PENDING",
+    "status": "PAIRED_PASS_CASE_CLOSED",
     "run_id": 49082257085,
     "job_id": 150979687803,
     "control_commit": "862e50decf12fb786116cc70fdda4809863475f9",
@@ -352,8 +351,12 @@
     "qualification_ref": "d10-ci-49082257085/qualification.json",
     "qualification_sha256": "d94900b90db9d91163cc750dea34c32152fbd51679f92a61b33edcbf181daf4e",
     "answer_sha256": "b370d3d2d816ab322bbaa245fb86deb956cb20e66e7bb51c3220c01fa73d8b35",
-    "oracle_release_to_pair": "USER_APPROVAL_REQUESTED",
-    "replay": false
+    "oracle_release_to_pair": "USER_AUTHORIZED_CASE_ONLY_DELIVERED",
+    "replay": false,
+    "judgment_ref": "reviews/d10-final-release.json",
+    "judgment_sha256": "935807abbff16504917eedf93110cb7009d842fb0262ca0bfce3cc2448925826",
+    "mandatory_findings": [],
+    "closed": true
   },
   "additional_documentary_accepted_thirteen": [
     "s1.core.session-admission",
@@ -385,5 +388,18 @@
     "next_selection": "PREPARED_INDEPENDENT_EXTENSION_TRIO_SELECTED",
     "global_acceptance": false
   },
-  "next_documentary_selection_ref": "next-documentary-selection.json"
+  "next_documentary_selection_ref": "next-documentary-selection.json",
+  "original_consumer_cases_at_recovery": [
+    "S1-O1",
+    "S1-O2",
+    "S1-04-M1",
+    "S1-04-M2",
+    "S1-04-D10",
+    "S1-04-D11",
+    "S1-04-D12",
+    "S1-04-D13"
+  ],
+  "completed_original_consumer_cases_this_recovery": [
+    "S1-04-D10"
+  ]
 }

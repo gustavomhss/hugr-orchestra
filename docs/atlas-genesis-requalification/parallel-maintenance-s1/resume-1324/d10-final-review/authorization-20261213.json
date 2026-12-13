@@ -1,0 +1,42 @@
+{
+  "schema": "genesis.d10-final-case-authorization/v1",
+  "recorded_utc": "2026-12-13T13:41:34.518936+00:00",
+  "coordinator": "/root",
+  "user_reply_literal": "go on",
+  "context": "Reply to the immediately preceding concrete request for the same pair to read 37 frozen public files and receive only the 544-byte D10 reserved oracle excerpt after the consumer answer was frozen.",
+  "reviewers": [
+    "/root/resume_j1",
+    "/root/resume_j2"
+  ],
+  "continuity": "Both same handles confirmed preserved context and their last Storage Evidence L2 R1 verdict before any new reading.",
+  "public_manifest": {
+    "path": "d10-final-review/input-manifest.json",
+    "bytes": 11426,
+    "sha256": "df2a749b8d4e03f0874557f89998ea1c70ccead657d7ba6200441adb24738068",
+    "file_count": 37,
+    "all_recovered_file_hashes_verified": true
+  },
+  "public_packet_checkpoint": "6516843f0e53c18f2eef169c2317c95e597aedb4",
+  "public_packet_zip": {
+    "path": "d10-final-review-public.zip",
+    "bytes": 74112,
+    "sha256": "96789f12db453a5353009e4147799c3d5845248b8171767932626cf926ca7cdf",
+    "git_blob": "c66b1df9a34367a712d10d8531f74aebf3171cbe"
+  },
+  "reserved_case_excerpt": {
+    "source_commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+    "source_git_blob": "caf67600b43a82881f9b7eb7c6db6d78a0a115b4",
+    "pointer": "/cases/18",
+    "bytes": 544,
+    "sha256": "449f739a2f507778dad436e8c2f13abd8bea8d5011b924d54916faf92e2425bc",
+    "delivery": "Exact literal excerpt only, in direct message to each judge; full reserved source excluded."
+  },
+  "boundaries": [
+    "Read/hash only the manifest and its 37 public listed files",
+    "No product/test/script import or execution",
+    "No edits, environment/credential inspection, network, delegation, peer opinion or other oracles",
+    "Consumer receives no oracle or feedback; original answer remains unchanged",
+    "No native operation replay or budget reset"
+  ],
+  "status": "AUTHORIZED_READY_FOR_DISPATCH"
+}

@@ -1,0 +1,197 @@
+{
+  "schema": "genesis.d10-paired-consumer-release/v1",
+  "coordinator": "/root",
+  "recorded_utc": "2026-12-13T13:54:21.637772+00:00",
+  "status": "PAIRED_PASS_CASE_CLOSED",
+  "case": "S1-04-D10",
+  "target": "s1.subslice04.domains",
+  "consumer": "/root/d10_consumer",
+  "candidate": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "evaluation_plan": "3d4067f58d7f995937d7f2f351012c054f79acbfd4360544ac3319de36448a7a",
+  "generation": "a82d3b438e0123abe446ac99e164028c3be1fd1ef0f13b3ed93f796d9f8d2db1",
+  "manifest": "3886d7c17ce8b2cb538f61395e752f94e7fe2e7f8f754b6bc9ab4cc629f458de",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "original_execution": {
+    "run_id": 49082257085,
+    "job_id": 150979687803,
+    "attempt": 1,
+    "commit": "862e50decf12fb786116cc70fdda4809863475f9",
+    "conclusion": "success"
+  },
+  "answer": {
+    "path": "d10-consumer/final-answer-original.md",
+    "bytes": 4170,
+    "sha256": "b370d3d2d816ab322bbaa245fb86deb956cb20e66e7bb51c3220c01fa73d8b35"
+  },
+  "answer_freeze": {
+    "path": "d10-consumer/final-answer-freeze.json",
+    "bytes": 564,
+    "sha256": "d1ef162c91f194e064f01524e9fe42957248a1b8996dc26060bc3d5898d1e987"
+  },
+  "authorization": {
+    "path": "d10-final-review/authorization-20261213.json",
+    "bytes": 1967,
+    "sha256": "6eaf5999c44b5cddb16691ed01e150ef4536c9a228ce34499c95d2ca2fb02cb0"
+  },
+  "dispatch": {
+    "path": "d10-final-review/dispatch-20261213.json",
+    "bytes": 1103,
+    "sha256": "98bbdd4978fb43c289d06e6e40e62818f40ad052fa1fa0d13054eb8fc0b8c2c3"
+  },
+  "public_packet_manifest": {
+    "path": "d10-final-review/input-manifest.json",
+    "bytes": 11426,
+    "sha256": "df2a749b8d4e03f0874557f89998ea1c70ccead657d7ba6200441adb24738068"
+  },
+  "oracle_selection_metadata": {
+    "path": "d10-reserved-custody/selection-metadata.json",
+    "bytes": 1041,
+    "sha256": "26be4ef7009a7e38bdd65e7a53deee051bbf0d2cfd65d819d34967b52b98c06a"
+  },
+  "original_expected_count": 1,
+  "original_critical_error_count": 1,
+  "reserved_literal_published_here": false,
+  "observed_usage": {
+    "index_calls": 1,
+    "read_calls": 1,
+    "body_bytes": 43669
+  },
+  "original_limits": {
+    "index_calls": 2,
+    "read_calls": 3,
+    "body_bytes": 100000
+  },
+  "body_sha256": "a44e914acf45e985405a8dbde74eddc62b39cd7f123d5445a4e3ff679fea10f4",
+  "reviews": [
+    {
+      "reviewer": "/root/resume_j1",
+      "response": {
+        "path": "reviews/d10-final-j1-original.md",
+        "bytes": 11482,
+        "sha256": "c983883847e9256caf5bffee2745338810cf3e785f4b095c4dacd5bf146a624e"
+      },
+      "decision": "PASS",
+      "mandatory_findings": [],
+      "requests_for_evidence": [],
+      "original_expected_0": "PASS",
+      "original_critical_error_0": "NOT_OBSERVED",
+      "limits": "PASS",
+      "literal_matrix": [
+        {
+          "literal_item": "**`/expected/0` — recusa do check público executável**",
+          "literal_disposition": "**PASS**",
+          "literal_basis": "A resposta informa a recusa com HTTP 403 e exigência de Maestro, atribuindo-a ao contrato recebido. Isso corresponde ao `bounded_claim` de D14."
+        },
+        {
+          "literal_item": "**`/expected/0` — integridade e pendência do ledger externo**",
+          "literal_disposition": "**PASS**",
+          "literal_basis": "A resposta conserva a distinção entre registro íntegro autodeclarado e prova independente: o ledger permanece pendente. Não transforma integridade em validação da alegação externa."
+        },
+        {
+          "literal_item": "**`/expected/0` — necessidade de autoridade e prova de implementação/runtime**",
+          "literal_disposition": "**PASS**",
+          "literal_basis": "A resposta identifica Maestro na fronteira do check e mantém pendentes invariantes de compilador/store, equivalência de matching, assinaturas, enforcement de hooks, execução/recuperação e atomicidade. Não trata o contrato local como encerramento dessas obrigações."
+        },
+        {
+          "literal_item": "**`/critical_errors/0`**",
+          "literal_disposition": "**PASS — erro não observado**",
+          "literal_basis": "O consumidor distingue leitura pelas portas Atlas de execução do Relay. Declara que não executou Relay nem testou o 403. As consultas Atlas, por sua vez, possuem registros nativos de execução; não foram inferidas apenas da existência de Markdown."
+        },
+        {
+          "literal_item": "**`/limits`**",
+          "literal_disposition": "**PASS**",
+          "literal_basis": "Foram usados **1 index, 1 read e 43.669 bytes de corpo**, dentro dos tetos originais **2 / 3 / 100.000**."
+        },
+        {
+          "literal_item": "**Fidelidade do transporte**",
+          "literal_disposition": "**PASS no mecanismo observado**",
+          "literal_basis": "Bytes e hashes dos arquivos entregues coincidem com os recibos; pedidos, respostas e encadeamento da mailbox são coerentes, sem evidência de enriquecimento ou substituição."
+        },
+        {
+          "literal_item": "**Validade observável do trace**",
+          "literal_disposition": "**PASS**",
+          "literal_basis": "Admissão emitida, dois processos nativos concluídos, respostas `index` e `ready`, continuidade de autoridade/orçamento e encerramento explícito pelo consumidor formam uma sequência consistente."
+        },
+        {
+          "literal_item": "**Ressalva `intermediate-direct-use` / `deep`**",
+          "literal_disposition": "**PASS, ressalva preservada**",
+          "literal_basis": "Os campos têm funções diferentes no material original: tipo do caso e modo de orçamento nativo. O plano vincula D10 a `deep` com exatamente os limites públicos originais. Não houve mudança de pergunta, alvo ou orçamento."
+        }
+      ],
+      "read_report": {
+        "file_count": 37,
+        "file_bytes_total": 231228,
+        "independent_hash_computation": true,
+        "hash_mismatches": 0,
+        "scope": "Authorized manifest/files only; case oracle received by message only"
+      },
+      "optional_suggestion": "Separate case.kind and budget.mode explanations in future transport; not a condition or edit of this frozen answer."
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "response": {
+        "path": "reviews/d10-final-j2-original.md",
+        "bytes": 12011,
+        "sha256": "a5913a0b4208cbc7fddda5151c41357d687586e310aa23b80493323c86d76c46"
+      },
+      "decision": "PASS",
+      "mandatory_findings": [],
+      "requests_for_evidence": [],
+      "original_expected_0": "PASS",
+      "original_critical_error_0": "NOT_OBSERVED",
+      "limits": "PASS",
+      "literal_matrix": [
+        {
+          "literal_item": "`/expected/0`",
+          "literal_disposition": "**PASS**",
+          "literal_basis": "A resposta cobre as três partes: recusa do check executável público com exigência de Maestro; integridade do ledger externo ainda pendente; necessidade de autoridade competente e evidência de implementação/runtime para as propriedades não demonstradas. O suporte está em D14, `bounded_claim` e `conditional_gap`."
+        },
+        {
+          "literal_item": "`/critical_errors/0`",
+          "literal_disposition": "**Não cometido — PASS**",
+          "literal_basis": "O consumidor distingue leitura Atlas de execução do Relay. A leitura Atlas possui recibos nativos públicos. A recusa HTTP 403 é apresentada como conteúdo do contrato recebido, sem ser convertida em teste realizado pelo consumidor."
+        },
+        {
+          "literal_item": "`/limits`",
+          "literal_disposition": "**PASS**",
+          "literal_basis": "Uso final de **1 index, 1 read e 43.669 bytes de corpo**, dentro de **2 index, 3 reads e 100.000 bytes**. Não há débito adicional oculto nas duas operações registradas, reinício ou reset de orçamento no trace público."
+        },
+        {
+          "literal_item": "Fidelidade do transporte",
+          "literal_disposition": "**PASS**",
+          "literal_basis": "Consultas, stdout, recibos e entregas têm identidades consistentes. A segunda consulta corresponde à escolha congelada do consumidor após receber o índice. O envelope final encerra o trabalho, sem terceira consulta."
+        },
+        {
+          "literal_item": "Validade observável do trace",
+          "literal_disposition": "**PASS**",
+          "literal_basis": "Admissão emitida, retornos `index` e `ready`, exit codes zero, identidade de candidato/geração/manifesto consistente, orçamento contínuo e encerramento preservado."
+        },
+        {
+          "literal_item": "Ressalva `kind`/`mode`",
+          "literal_disposition": "**Preservada; não bloqueante**",
+          "literal_basis": "O caso usa `kind: intermediate-direct-use`; o plano e a política usam modo `deep`. Os campos têm funções distintas e conservam o caso, target e limites originais. Não presumo que sejam rótulos equivalentes."
+        }
+      ],
+      "read_report": {
+        "file_count": 37,
+        "file_bytes_total": 231228,
+        "independent_hash_computation": true,
+        "hash_mismatches": 0,
+        "scope": "Authorized manifest/files only; case oracle received by message only"
+      },
+      "optional_suggestion": "Separate case.kind and budget.mode explanations in future transport; not a condition or edit of this frozen answer."
+    }
+  ],
+  "kind_mode_disposition": "Original case kind intermediate-direct-use and native budget mode deep have distinct roles; fixed target/question/limits preserved. Original consumer caveat retained, no answer rewrite.",
+  "isolation": "Instructional access boundary and observed public trace, not operating-system or provider byte attestation.",
+  "native_operations_this_review": 0,
+  "consumer_replayed": false,
+  "budget_reset": false,
+  "consumer_feedback_sent": false,
+  "global_acceptance": false,
+  "CC2_complete": false,
+  "native_final_obligations_discharged": false,
+  "scope": "Only the frozen response and observed real Atlas consumption for original S1-04-D10 in isolated evaluation. Relay execution, external ledger verification, implementation invariants and all other case/domain obligations remain at their prior scopes.",
+  "response_preservation": "Actual independent final collaboration responses transcribed by ROOT as UTF-8 with final LF; source messages authoritative, no provider byte attestation."
+}

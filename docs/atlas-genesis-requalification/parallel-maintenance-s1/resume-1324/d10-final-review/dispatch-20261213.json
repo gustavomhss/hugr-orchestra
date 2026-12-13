@@ -1,0 +1,33 @@
+{
+  "schema": "genesis.d10-final-review-dispatch/v1",
+  "coordinator": "/root",
+  "recorded_utc": "2026-12-13T13:45:08.961990+00:00",
+  "authorization_ref": "d10-final-review/authorization-20261213.json",
+  "public_manifest_sha256": "df2a749b8d4e03f0874557f89998ea1c70ccead657d7ba6200441adb24738068",
+  "case": "S1-04-D10",
+  "reserved_literal_bytes": 544,
+  "reserved_literal_sha256": "449f739a2f507778dad436e8c2f13abd8bea8d5011b924d54916faf92e2425bc",
+  "calls": [
+    {
+      "ordinal": 1,
+      "tool": "collaboration.followup_task",
+      "target": "/root/resume_j1",
+      "returned_normally": true,
+      "host_message_id": null
+    },
+    {
+      "ordinal": 2,
+      "tool": "collaboration.followup_task",
+      "target": "/root/resume_j2",
+      "returned_normally": true,
+      "host_message_id": null
+    }
+  ],
+  "status": "DISPATCHED_AWAITING_INDEPENDENT_VERDICTS",
+  "host_byte_attestation": false,
+  "oracle_full_source_delivered": false,
+  "consumer_feedback_sent": false,
+  "native_replay": false,
+  "source_packet_rewritten": false,
+  "public_record_excludes_reserved_literal": true
+}
