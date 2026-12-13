@@ -418,12 +418,14 @@ export function make(now: () => number = Date.now, platform: NodeJS.Platform = p
       }
     },
     snapshot,
+    primeCPU: cpu.prime,
   }
 }
 
 const monitor = make()
 export const observe = monitor.observe
 export const snapshot = monitor.snapshot
+export const primeCPU = monitor.primeCPU
 export const inspect = monitor.inspect
 export const inventory = monitor.inventory
 export const localInventory = monitor.localInventory

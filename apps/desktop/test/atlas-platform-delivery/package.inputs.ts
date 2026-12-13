@@ -46,6 +46,20 @@ async function restore(directory: string, name: string) {
   return receipt
 }
 
+const windowsTargets = ["windows-x64-baseline", "windows-arm64", "linux-arm64", "linux-x64-baseline"]
+
+export async function exportWindowsClis(dist: string, output: string, version: string) {
+  const root = path.resolve(import.meta.dirname, "../../../..")
+  const args = ["--dist", dist, "--out", output, "--version", version]
+  await command([
+    process.execPath, "apps/cli/script/export-artifacts.ts", ...args,
+    ...windowsTargets.flatMap((target) => ["--target", target]),
+  ], root)
+  // The standalone CLI export omits the Desktop companion. Bind every native and WSL
+  // reader to its parent before the transport receipt seals the directory.
+  await command([process.execPath, "apps/cli/script/attach-genesis-artifacts.ts", ...args], root)
+}
+
 async function main() {
   requireCI()
   assert.equal(git("rev-parse", "HEAD"), required("ATLAS_DELIVERY_SOURCE"))
@@ -78,11 +92,10 @@ async function main() {
   }
   const output = path.join(temporary, "atlas-native-windows-cli")
   if (stage === "cli-export") {
-    const root = path.resolve(import.meta.dirname, "../../../..")
-    const targets = ["windows-x64-baseline", "windows-arm64", "linux-arm64", "linux-x64-baseline"]
-    await command([process.execPath, "apps/cli/script/export-artifacts.ts", "--dist", "apps/cli/dist", "--out", output, "--version", required("ORCHESTRA_VERSION"), ...targets.flatMap((target) => ["--target", target])], root)
-    for (const target of targets) {
-      const bin = path.join(root, "apps/cli/dist", `cli-${target}`, "bin")
+    const dist = path.resolve(import.meta.dirname, "../../../cli/dist")
+    await exportWindowsClis(dist, output, required("ORCHESTRA_VERSION"))
+    for (const target of windowsTargets) {
+      const bin = path.join(dist, `cli-${target}`, "bin")
       for (const kind of ["tree-sitter", "ripgrep"]) await cp(path.join(bin, kind), path.join(output, `${kind}-${target}`), { recursive: true })
       await mkdir(path.join(output, `omni-${target}`))
       for (const name of ["hugr_omni.node", target.startsWith("windows-") ? "hugr-omni-supervisor.exe" : "hugr-omni-supervisor"])

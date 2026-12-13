@@ -7,6 +7,7 @@ import { app } from "electron"
 import { credentialKeyEnv } from "./credential-key-env"
 import { MAC_SIGNED } from "./constants"
 import { getLogger } from "./logging"
+import { ripgrepEnv } from "./ripgrep-env"
 import { getUserShell, loadShellEnvAsync } from "./shell-env"
 import { getStore } from "./store"
 import { DEFAULT_SERVER_URL_KEY } from "./store-keys"
@@ -77,15 +78,18 @@ export function loadDesktopShellEnv(userDataPath: string) {
 }
 
 /** The per-launch environment of the desktop-owned `orchestra serve`. */
-export async function sidecarLaunchEnv(userDataPath: string) {
-  const { ripgrepEnv } = await import("./ripgrep-env")
+export async function sidecarLaunchEnv(userDataPath: string, shellReady?: Promise<unknown>) {
   const outDir = dirname(fileURLToPath(import.meta.url))
   const claudeExecutable = join(
     app.isPackaged ? process.resourcesPath : resolve(outDir, "../../resources"),
     "claude-code",
     process.platform === "win32" ? "claude.exe" : "claude",
   )
-  await access(claudeExecutable)
+  // The path is fixed by the package. Check it while the login shell is running,
+  // then assemble the environment only after the shell has been accepted.
+  const [shell, resource] = await Promise.allSettled([shellReady, access(claudeExecutable)])
+  if (shell.status === "rejected") throw shell.reason
+  if (resource.status === "rejected") throw resource.reason
   // A build wipes its own output (ORC-006): an app launched from there loses these resources while it runs.
   if (app.isPackaged && process.resourcesPath.split(sep).join("/").includes("/apps/desktop/dist"))
     getLogger().warn("running from a build output that the next build deletes; install the app elsewhere", {

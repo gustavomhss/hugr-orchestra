@@ -1,6 +1,6 @@
 import { sentryVitePlugin } from "@sentry/vite-plugin"
 import { defineConfig } from "electron-vite"
-import appPlugin from "@orchestra/app/vite"
+import { desktopPlugins } from "@orchestra/app/vite"
 // Config loading externalizes package imports; use the generated JavaScript bootstrap.
 import { WorkspacePaths } from "@orchestra/script/workspace-paths/bootstrap"
 import path from "node:path"
@@ -90,7 +90,7 @@ const require = __cjs_mod__.createRequire(import.meta.url);
     },
   },
   renderer: {
-    plugins: [appPlugin, sentry],
+    plugins: [desktopPlugins, sentry],
     publicDir: path.join(workspace.module("app"), "public"),
     root: "src/renderer",
     build: {

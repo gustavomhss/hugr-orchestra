@@ -225,6 +225,8 @@ logical bytes stay unread.
 
 The reading above Trees shows the fraction of reported logical-CPU time spent outside idle between two samples, with source `node.os.cpus`, the actual sample window and reading age. It normalizes the summed time counters, not per-core percentages. The first sample, an empty CPU list, zero counter progress, topology changes and counter resets do not produce a new numeric reading. The server retains the last valid reading with its timestamp and enforces a minimum 250 ms sample window across concurrent readers.
 
+On macOS the bundled server takes an initial counter sample when it starts listening. If you open Monitor within five seconds, the first reading can use that sample once at least 250 ms have elapsed. If the sample is older, Monitor starts a fresh measurement and shows the number when it has enough data.
+
 These counters are the operating system values returned by [Node’s `os.cpus()` API](https://nodejs.org/api/os.html#oscpus). This is host activity, not per-process or per-session attribution, CPU pressure, a cgroup capacity estimate, or memory pressure. A stale reading remains visible with increasing age. Process reading ages compare server timestamps to each other and then advance using the client’s monotonic clock, avoiding clock offsets between remote servers and the app.
 
 ## Cache, Temporary and Logs

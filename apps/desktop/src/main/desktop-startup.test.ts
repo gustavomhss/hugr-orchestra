@@ -6,7 +6,15 @@ import { createServer } from "node:http"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { runStartupCommand } from "./background-cli"
-import { createStartupFence, prioritizeOwnedStartup } from "./desktop-startup"
+import { createStartupFence, hasActivityCustody, prioritizeOwnedStartup } from "./desktop-startup"
+
+test("custody startup consumes either inherited key even when its value is empty", () => {
+  expect(hasActivityCustody({})).toBe(false)
+  expect(hasActivityCustody({ ORCHESTRA_ACTIVITY_CUSTODY_SOCKET: "" })).toBe(true)
+  expect(hasActivityCustody({ ORCHESTRA_ACTIVITY_CUSTODY_FD: "" })).toBe(true)
+  expect(hasActivityCustody({ ORCHESTRA_ACTIVITY_CUSTODY_SOCKET: "/tmp/custody" })).toBe(true)
+  expect(hasActivityCustody({ ORCHESTRA_ACTIVITY_CUSTODY_FD: "3" })).toBe(true)
+})
 
 test("owned startup can finish early or give the native window a turn", async () => {
   const owned = Promise.withResolvers<void>()
