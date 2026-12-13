@@ -1,0 +1,577 @@
+{
+  "schema": "genesis.merge-maintenance-delta/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "pr": 1977,
+  "baseline_campaign": "4c9d9921c7c1151e044c4fd3bb938aa4cb1332a3",
+  "prior_residual": "docs/atlas-genesis-requalification/merge-maintenance/20261213/ui-craft-1977/residual-materiality-01.json",
+  "scope_routing": "docs/atlas-genesis-requalification/merge-maintenance/20261213/ui-craft-1977/scope-routing.json",
+  "original_ci": {
+    "run": 48239404389,
+    "scope": "Original integration only"
+  },
+  "patches": [
+    {
+      "key": "s2.l1.app-session",
+      "base": {
+        "commit": "4c9d9921c7c1151e044c4fd3bb938aa4cb1332a3",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/ui-craft-1977/bodies/s2.l1.app-session.md",
+        "git_blob": "6045802a895ea7e171db88c54d7e90ac7abcef4c"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        1977
+      ],
+      "anchor": "## Navigation, settings and feature-family disposition",
+      "patch": "**Claim-level maintenance — #1977 residual interactions, current dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** The MCP status popover refuses a new row or switch toggle while a toggle mutation is pending; every switch is disabled for that interval. This is a client-side guard, not cross-client serialization or MCP authority. The CI/CD log viewer follows live output only while running with log content and the reader remains near the tail (less than 24 px); its animation frame rechecks follow state and connection. CI/CD search displays no matches only with a settled ready/empty workflow inventory and no matching cards/workflows; loading, unavailable and error remain separate. Inbox confirmation focus is conditional on connected composer plus matching item and thread; cancel returns focus to the textarea only while the same item is composing and confirmation is cleared. Desktop error-page debug-log export guards concurrent requests locally and releases the guard in finally, while host export/reporting remains separate. These are renderer-side interaction/feedback contracts, not proofs of native effects, authorization or durable execution.\n\nPinned sources: [packages/app-shell/src/components/status-popover-body.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/components/status-popover-body.tsx); [packages/app-shell/src/orchestra/chapters/cicd-dialogs.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/orchestra/chapters/cicd-dialogs.tsx); [packages/app-shell/src/orchestra/chapters/cicd.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/orchestra/chapters/cicd.tsx); [packages/app-shell/src/orchestra/chapters/inbox/inbox-detail.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/orchestra/chapters/inbox/inbox-detail.tsx); [packages/app-shell/src/pages/error.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/pages/error.tsx). Original integrated evidence [48239404389](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48239404389) retains its exact original scope; no fresh product test or independent semantic vote.\n\n",
+      "output": "bodies/s2.l1.app-session.md",
+      "output_commit": "f000007495b82cd61392c3922756702fc559a3b2",
+      "output_git_blob": "ad9f002f626fad025036d991b78122508f2598d4",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/components/status-popover-body.tsx",
+          "git_blob": "7ad6b988476b4788516ca2dd1a4ae26517321ff6"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/cicd-dialogs.tsx",
+          "git_blob": "af926215c8bd6d0cf76d073abf866a6197aec321"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/cicd.tsx",
+          "git_blob": "f387942d3472a1713a8954f847de30ab2bb5f7b2"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/inbox/inbox-detail.tsx",
+          "git_blob": "838372384e3c31e18467aff28832b14ff78cd245"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/pages/error.tsx",
+          "git_blob": "418319285c6bab803fe115e4b52e32c2ccdb94ba"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l1.design-tui",
+      "base": {
+        "commit": "4c9d9921c7c1151e044c4fd3bb938aa4cb1332a3",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/ui-craft-1977/bodies/s2.l1.design-tui.md",
+        "git_blob": "48749442cba4993d7762dc8128890358def625a5"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        1977
+      ],
+      "anchor": "## Generation, assets and source ownership",
+      "patch": "**Claim-level maintenance — #1977 residual browser primitives, current dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** Animated digit updates use a finite 30-cell track, snap to the middle digit band when reduced motion, zero delta or track bounds prevent animation, and normalize only on a transform transition ending at the strip itself. Avatar initials take a first grapheme when Intl.Segmenter is available (otherwise a first code point); image failure is scoped to the current source and source change resets it. ScrollView keyboard scrolling chooses instant behavior under reduced motion; the bounded thumb behavior is already recorded above. Dialog autofocus selects an enabled, non-aria-disabled target. Line-comment mention selection requires an open list, no loading/error and a filter equal to the current query; the visible list and active descendant derive from ready results. Unshifted Enter during mention loading is prevented; selected option scrolling uses the actual list viewport. These are browser interaction contracts, not claims about TUI protocol, storage, permission enforcement or universal accessibility.\n\nPinned sources: [packages/ui/src/components/animated-number.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/ui/src/components/animated-number.tsx); [packages/ui/src/components/avatar-source.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/ui/src/components/avatar-source.ts); [packages/ui/src/components/scroll-view.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/ui/src/components/scroll-view.tsx); [packages/ui/src/v2/components/dialog-v2.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/ui/src/v2/components/dialog-v2.tsx); [packages/ui/src/v2/components/line-comment-v2.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/ui/src/v2/components/line-comment-v2.tsx). Original integrated evidence [48239404389](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48239404389) retains its exact original scope; no fresh product test or independent semantic vote.\n\n",
+      "output": "bodies/s2.l1.design-tui.md",
+      "output_commit": "2896778bcb71ad5519def8b82c3cb6092faf665e",
+      "output_git_blob": "912e809e2ffcbc69356ba0dcf499dec3427f8dc0",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/ui/src/components/animated-number.tsx",
+          "git_blob": "3772ccc6814725f3a8ad63c243dad707cf64798b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/ui/src/components/avatar-source.ts",
+          "git_blob": "0af1fcb2d936c36d814397b2af152cee786c3962"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/ui/src/components/scroll-view.tsx",
+          "git_blob": "976b126ba7a488e6febbf0a05e9c572f26d6cb69"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/ui/src/v2/components/dialog-v2.tsx",
+          "git_blob": "a85b718243bf20d9df34145a8495fdc9a2c11f01"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/ui/src/v2/components/line-comment-v2.tsx",
+          "git_blob": "fce8dfdb39dc2d6ba01428f78f8ea3180356f63e"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "rows": [
+    {
+      "path": "packages/app-shell/src/components/dialog-manage-models.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "888d4b097d3c652ae788e89d6e7ab2e22953b3c5"
+      },
+      "observation": "Model management filter clear restores search focus; status announcement.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/components/dialog-select-model.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "52a0739e535fae7c05d494cb4f490f8969e131a8"
+      },
+      "observation": "Model picker clear restores focus; unavailable reason remains exposed as title; retain model availability/selection authority.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/components/server-unavailable.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "d06126d231a290908c3e5cfa552c345caf126721"
+      },
+      "observation": "Unavailable server alert/retry remains, layout scroll and wrapping change.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/components/status-popover-body.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "7ad6b988476b4788516ca2dd1a4ae26517321ff6"
+      },
+      "observation": "MCP popover row and switch guard any pending mutation; all switches disabled during pending; active server state announced.",
+      "action": "APP_SUPPLEMENT",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/activity/page.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "42f109f3a0e90464be5d817c145914fc8dcaa03f"
+      },
+      "observation": "Escape clears active tab filter unless composing; activity authority unchanged.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/agents-view.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "4ac2b48a4ee5891bf97a4a2eddd1ebfe8ed221b3"
+      },
+      "observation": "Clearing agent filters resets search/filter/page and restores focus; range status announced.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/cicd-dialogs.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "af926215c8bd6d0cf76d073abf866a6197aec321"
+      },
+      "observation": "Live log tail follows only while near bottom (24 px); checks connected log and follow state again in animation frame.",
+      "action": "APP_SUPPLEMENT",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/cicd.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "f387942d3472a1713a8954f847de30ab2bb5f7b2"
+      },
+      "observation": "Filtered no-match result requires settled ready/empty inventory; loading/unavailable/error have distinct branches.",
+      "action": "APP_SUPPLEMENT",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/env.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "7e4d4e146689af24c7fad042266694e807e73368"
+      },
+      "observation": "Environment search clear restores focus; existing request and secret authority not changed by observed delta.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/home-start.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "9cec9a138cbb1c3cc283688a77ecb03bbbc3b280"
+      },
+      "observation": "Folder chooser disabled without focused server, handler independently returns without server. Existing Home claim already captures known server gate and trust boundary.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/inbox/feeds.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "28b0c163acbb3565b7177672046f611301a9ad9c"
+      },
+      "observation": "Inbox source form marks pending state and retry status; URL input direction/spellcheck change.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/inbox/inbox-detail.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "838372384e3c31e18467aff28832b14ff78cd245"
+      },
+      "observation": "Inbox confirmation/cancel focus returns only for connected composer and matching item/thread or active compose state; existing preview is not an effect.",
+      "action": "APP_SUPPLEMENT",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/lean-detail.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "ec8c754f5a54949dcdc6d8a855e00a958b787a83"
+      },
+      "observation": "Lean history busy/partial state and keyboard dismissal, focusable recorded command; no claim about reduction engine or raw data completeness.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/lean-view.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "b47ddc88809af077ba55f02e8174a993d516b269"
+      },
+      "observation": "Lean view filter reset, focus and loading/error state; preserve generation-scoped failure and engine boundary.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/schedule.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "0aa99a5ff5c209e33b4dd0dfecb3d0b6e48566d1"
+      },
+      "observation": "Locale-aware visible task search, loading/missed/error announcements; no change to scheduling cadence or host execution from inspected delta.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/shortcuts-editor.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "a358b5bfce3579f3adcd4f1c0a25009431621ac0"
+      },
+      "observation": "Shortcut search reset and focus; existing conflict/save contract retained.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/maestro-entry.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "72c7a819ec653d35cc3b7d6d5299566fd88c226f"
+      },
+      "observation": "Maestro entry clears query and returns focus; no new Maestro authority.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/pages/error.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "418319285c6bab803fe115e4b52e32c2ccdb94ba"
+      },
+      "observation": "Debug-log export uses local exporting guard, disables action and releases guard in finally; existing reporting/host boundary unchanged.",
+      "action": "APP_SUPPLEMENT",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/apps-panel-library.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "aa0c87a6b026ae1e5364364f8c956dba1ba0ce8a"
+      },
+      "observation": "App Dock popover tab wrap falls back to container if no tabbable items; announces empty lists/find counts.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/composer/session-followup-dock.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "15d612fe833cbdb01ae8416f2da41fe24d98e635"
+      },
+      "observation": "Followup dock native collapse affordance, expanded/controls and send busy state; no new dispatch semantics.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/composer/session-revert-dock.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "c37c797e65b56880423132f3d0fc73bc33d668bc"
+      },
+      "observation": "Revert dock native collapse affordance, unique controlled list and restore pending state; no new restore authority.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/composer/session-todo-dock.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "747c539046dd7e97721a718ea69159feafc3090d"
+      },
+      "observation": "Todo dock native collapse affordance and controlled list/preview; no task execution change.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/session-fallback.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "339ce2ed83745a45aa381baf087dd0d54f83ba1a"
+      },
+      "observation": "Session error alert and wrapping close/retry buttons; existing recovery boundary retained.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/terminal-panel-v2.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "53312ddb52c107c79f0291c92462ab6826edca16"
+      },
+      "observation": "Keyboard terminal pane resize bounded by available height; ignores composing/prevented/modified events; terminal readiness announced. Existing keyboard containment covers interaction family; no PTY/lifetime change.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/timeline/timeline-error-row.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "95e3212d678d63ca7f848de6ddd8c2d024b3b4c1"
+      },
+      "observation": "Timeline error presentation/wrapped recovery action; no change to provider key update authority.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/session-ui/src/components/file-search.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "a7c33ec9e152b6fef586a07c82acaf42fc2e7529"
+      },
+      "observation": "File search suppresses composing keystrokes; announces count and labels; existing keyboard guard family.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/session-ui/src/components/message-part/user.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "c7d81a7da3d1eee6752834dfc1e5bd64ee39ec8a"
+      },
+      "observation": "User-message image preview only activates on Enter/Space for image with no composing/prevented/repeat; existing attachment/keyboard family.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/session-ui/src/v2/components/session-review-empty-no-git-v2.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "c309f1bdb5feff3b41bd7e70572c8cb7c18b2f6d"
+      },
+      "observation": "Git initialization button announces existing pending guard; no change to Git consent/authority.",
+      "action": "RETAIN_EXISTING_CLAIM_IN_INSPECTED_SCOPE",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/ui/src/components/animated-number.tsx",
+      "document_routes": [
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "3772ccc6814725f3a8ad63c243dad707cf64798b"
+      },
+      "observation": "Finite digit track animation bounds, reduced-motion snap and transform-only transition-end handling.",
+      "action": "DESIGN_SUPPLEMENT",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/ui/src/components/avatar-source.ts",
+      "document_routes": [
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "0af1fcb2d936c36d814397b2af152cee786c3962"
+      },
+      "observation": "Avatar fallback uses grapheme segmentation when available; image failure scoped to matching source and resets on source change.",
+      "action": "DESIGN_SUPPLEMENT",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/ui/src/components/scroll-view.tsx",
+      "document_routes": [
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "976b126ba7a488e6febbf0a05e9c572f26d6cb69"
+      },
+      "observation": "Thumb track bounds already documented in existing delta; keyboard scrolling uses instant behavior on reduced motion.",
+      "action": "DESIGN_SUPPLEMENT",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/ui/src/v2/components/dialog-v2.tsx",
+      "document_routes": [
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "a85b718243bf20d9df34145a8495fdc9a2c11f01"
+      },
+      "observation": "Dialog autofocus skips disabled/aria-disabled candidates; ordinary focus allows scroll to target.",
+      "action": "DESIGN_SUPPLEMENT",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    },
+    {
+      "path": "packages/ui/src/v2/components/line-comment-v2.tsx",
+      "document_routes": [
+        "s2.l1.design-tui"
+      ],
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "fce8dfdb39dc2d6ba01428f78f8ea3180356f63e"
+      },
+      "observation": "Line-comment mention selection gated on open, settled, error-free current query; loading Enter suppressed; list and active descendant follow valid results.",
+      "action": "DESIGN_SUPPLEMENT",
+      "evidence": "Per-file PR #1977 patch and pinned current source; author-side static materiality only"
+    }
+  ],
+  "summary": {
+    "prior_inspected": 18,
+    "new_inspected": 33,
+    "total_inspected": 51,
+    "remaining_in_this_screened_net_interaction_subset": 0,
+    "retentions": 23,
+    "material_source_dispositions": 10,
+    "additional_text_patches": 2,
+    "distinct_text_successors": 31,
+    "accumulated_patch_events": 57
+  },
+  "limits": [
+    "Author-side static materiality only for the 51 targeted residual interaction candidates, not the full merge/path population or other residual routes.",
+    "Preserve exact historical bodies and receipt limits; supplements are not accepted native bodies.",
+    "No new product tests or substituted independent decisions, native admission, cursor advance, publication or activation."
+  ],
+  "semantic_review": "NOT_ISSUED",
+  "native_binding": "NOT_RUN",
+  "publication": false,
+  "cursor_advanced": false
+}
