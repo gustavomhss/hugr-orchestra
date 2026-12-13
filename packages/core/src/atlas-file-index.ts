@@ -238,7 +238,7 @@ export async function fileIndex(root: string, inventory: string, contexts: Conte
         const evidence = external.get(target) ?? new Set<string>()
         evidence.add(ref.evidence)
         external.set(target, evidence)
-        const local = "local " + symbols.length
+        const local: string = "local " + symbols.length
         symbols.push({
           symbol: local,
           displayName: ref.specifier,
