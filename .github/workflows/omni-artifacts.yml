@@ -31,7 +31,9 @@ jobs:
           f=Path('crates/omni-fixture/src/main.rs')
           src=f.read_text()
           assert 'Step::Exit(code) => exit(code),' in src
-          f.write_text(src.replace('let mut out = Out::new();','let at = || std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |v| v.as_nanos()); let begin = at(); let mut out = Out::new();').replace('Step::Exit(code) => exit(code),','Step::Exit(code) => { let end = at(); out.write(Stream::Stdout, format!("{} {begin} {end}", std::process::id()).as_bytes()); exit(code) },'))
+          assert src.count('run(steps, &mut out)') == 1
+          src=src.replace('run(steps, &mut out)', 'run(steps, &mut out, begin)').replace('fn run(steps: Vec<Step>, out: &mut Out)', 'fn run(steps: Vec<Step>, out: &mut Out, begin: u128)')
+          f.write_text(src.replace('let mut out = Out::new();','let at = || std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |v| v.as_nanos()); let begin = at(); let mut out = Out::new();').replace('Step::Exit(code) => exit(code),','Step::Exit(code) => { let end = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |v| v.as_nanos()); out.write(Stream::Stdout, format!("{} {begin} {end}", std::process::id()).as_bytes()); exit(code) },'))
           PY
           cargo build --locked --release -p omni-fixture --bin omni-fixture
           cp target/release/omni-fixture target/release/marked
