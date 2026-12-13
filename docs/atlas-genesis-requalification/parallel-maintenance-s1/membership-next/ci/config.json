@@ -1,0 +1,160 @@
+{
+  "schema": "genesis.membership-preparation-ci/v1",
+  "operation": "native-prepare-only",
+  "repository": "gustavomhss/hugr-orchestra",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "roots": {
+    "source": "/tmp/genesis-membership-v2-1324cbe454b9/source",
+    "baseline": "/tmp/genesis-membership-v2-1324cbe454b9/baseline",
+    "target": "/tmp/genesis-membership-v2-1324cbe454b9/target"
+  },
+  "executor_sha256": "b1cb524ea7f6711afa77a7cc92ad981eee13ad890fcb4f99f687326607ce9455",
+  "expected_inputs": {
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-next/ci/expected-inputs.json",
+    "bytes": 3975,
+    "sha256": "4f2732ab93e1857d3378779a4c265cb38554cd71611915b3c039c56eb92ae7cd"
+  },
+  "runtime_artifact": {
+    "artifact_id": 16655876232,
+    "run_id": 49065186221,
+    "bytes": 81002128,
+    "sha256": "20956b49b0f0f7d149509347c3232634a61ad61c9dc0d37c5fa82d95e9170d8e",
+    "files": [
+      {
+        "path": "genesis-evaluation-runtime.tar.gz",
+        "bytes": 81364748,
+        "sha256": "58a56b3bbe4a89f52d5918882a591129f0568fe2220d7fe0fa26220c07b713b8"
+      },
+      {
+        "path": "runtime-metadata.json",
+        "bytes": 865,
+        "sha256": "7d1f02a42aec55e49dec0dd4283fe6f7da557877b53f685d17b43c7a83e85f40"
+      },
+      {
+        "path": "runtime-identity.json",
+        "bytes": 128329,
+        "sha256": "b2366ad143c38d6dddd87f4d8ef16ecc71f7674a006116c65bced9923ff914b9"
+      },
+      {
+        "path": "checksums.sha256",
+        "bytes": 276,
+        "sha256": "73d9f7791d9a09ce04fe306b014f4c3b62ad4897485b38e6c8f980f9d6b4a89f"
+      }
+    ]
+  },
+  "runtime_metadata_expected": {
+    "schema": "genesis.runtime-followup-ci/v1",
+    "source_revision": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+    "base_source_revision": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "base_runtime_run": 48890248054,
+    "base_artifact_id": 16577141058,
+    "run_id": "49065186221",
+    "run_attempt": "1",
+    "bun_version": "1.3.14",
+    "bun_sha256": "a8f9ebd1770ddc8e55dab7a68d4ec1ec1eebf374bb97cc65cf2c3cb373fc6791",
+    "node_version": "v24.22.3",
+    "patch_manifest_sha256": "46481ead644dd34e3e1128b17c289318f38ad0651004ea0de88aa72c9264d9c4",
+    "tests_passed": 96,
+    "tests_failed": 0,
+    "tests_pending": 0,
+    "runtime_identity_unchanged_during_tests": true,
+    "qualification": "CHANGE_SCOPED_BUILD_AND_SYNTHETIC_REGRESSIONS_ONLY",
+    "campaign_candidate_admission": false,
+    "campaign_consumer_calls": 0,
+    "production_activation": false,
+    "global_acceptance": false
+  },
+  "source_artifact": {
+    "artifact_id": 16653908874,
+    "run_id": 49061440384,
+    "bytes": 23211559,
+    "sha256": "8885db9be0615b29e325764e744a296c4861d856c0fe2ebdaff0044dcc8e6937",
+    "state_member": {
+      "path": "current-unit-state.tar.gz",
+      "bytes": 22052255,
+      "sha256": "ff49f3cf3d86cb899acd5fc99c4fd5f85025beeb25d15f7a86143dae5832dbf3"
+    },
+    "source_regular_bytes": 30987363,
+    "source_members_without_root": 2486
+  },
+  "overlay": {
+    "parts": [
+      {
+        "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-next/ci/inputs/overlay.part-000.b64",
+        "bytes": 196609,
+        "sha256": "b7d8c5f25e1a92d97f5b6408337a004aa74ab4577fd0a5f60d8021c2b3f1fd86"
+      },
+      {
+        "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-next/ci/inputs/overlay.part-001.b64",
+        "bytes": 196609,
+        "sha256": "100ecaaa57859697a12b27b2a73c6bc890b8e752bdbd4efd04c27d8113180e93"
+      },
+      {
+        "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-next/ci/inputs/overlay.part-002.b64",
+        "bytes": 196609,
+        "sha256": "e0f93697cbc9a5a788654297aa4e06517f9573ea5d32bd36dae9ce5db9ffdf9c"
+      },
+      {
+        "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-next/ci/inputs/overlay.part-003.b64",
+        "bytes": 31249,
+        "sha256": "63e8b50c64b9b3f36a3a7ddec5b83c6e954c1d00f7bb436c86b56281ddfc52a8"
+      }
+    ],
+    "bytes": 465804,
+    "sha256": "92cfc7672d4d60924d3aabe043ca3c278f551ec40a7e1b6b0d6b2b7395b88e70",
+    "maximum_regular_bytes": 2405469
+  },
+  "overlay_manifest": {
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-next/ci/inputs/proposal-overlay-manifest.json",
+    "bytes": 6074,
+    "sha256": "9523de818f15c701d71b74f40e06d6bc15ec20588df3ca63eec0cf67e63ff7e9"
+  },
+  "compatibility_decision": {
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-next/ci/compatibility-decision.md",
+    "bytes": 8658,
+    "sha256": "484207de43bd2d0cfc23a52a8c0ae5a6e5896c691fb351a2315b5f7b9e66e805"
+  },
+  "additional_documents": [
+    {
+      "source": {
+        "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-next/ci/controls-prospective.json",
+        "bytes": 10876,
+        "sha256": "d2b47fd235a54a8287aae33ca1f5afc64b3057fd4ed1ae134666d95ea0077251"
+      },
+      "destination_path": "evaluation-plan-membership-v2/controls-prospective.json"
+    }
+  ],
+  "maintenance_control_path": "evaluation-plan-membership-v2/controls-prospective.json",
+  "maintenance_operations": [
+    "MEMBERSHIP2-M0",
+    "MEMBERSHIP2-M1",
+    "MEMBERSHIP2-M2",
+    "MEMBERSHIP2-M3",
+    "MEMBERSHIP2-M4",
+    "MEMBERSHIP2-M5",
+    "MEMBERSHIP2-M6",
+    "MEMBERSHIP2-M7",
+    "PRESERVATION"
+  ],
+  "additional_consumers": [
+    {
+      "id": "MAINT-SHARED",
+      "mode": "deep"
+    },
+    {
+      "id": "MAINT-MANIFEST",
+      "mode": "deep"
+    }
+  ],
+  "paths": {
+    "prepared_v1": "evaluation-plan-membership-v2/native-prepared.json",
+    "instantiated_case": "evaluation-plan-membership-v2/maintenance-case-instantiated.json",
+    "compatibility_decision": "evaluation-plan-membership-v2/compatibility-decision.md",
+    "runtime_qualification": "evaluation-plan-membership-v2/runtime-qualification.json",
+    "implementation_prefix": "evaluation-plan-membership-v2/implementation",
+    "obligations": "evaluation-plan-membership-v2/obligations.json",
+    "plan": "evaluation-plan-membership-v2/plan.json",
+    "prepared_v2": "evaluation-plan-membership-v2/evaluation-prepared.json"
+  }
+}

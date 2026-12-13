@@ -1,0 +1,19 @@
+{
+  "schema": "genesis.membership-preparation-static-check/v1",
+  "status": "AST_AND_METADATA_VERIFIED_ONLY",
+  "product_executed": false,
+  "tests_executed": false,
+  "remote_writes": false,
+  "executor_sha256": "b1cb524ea7f6711afa77a7cc92ad981eee13ad890fcb4f99f687326607ce9455",
+  "config_sha256": "a07106f582f48ab8236fbd203d58ce29d3c7841de6d965143e16fd6470651fde",
+  "checked_repo_references": 8,
+  "overlay_files": 29,
+  "source_members_without_root": 2486,
+  "original_metadata_files": 3,
+  "criteria": 51,
+  "consumer_cases": 10,
+  "runtime_implementation_files": 21,
+  "actual_V1_V2_ids": "PENDING_NATIVE_CI_OUTPUT",
+  "control_prefix": "docs/atlas-genesis-requalification/parallel-maintenance-s1/membership-next/ci/",
+  "qualified_runtime": "6bbb5dfb61d003b88ae5414a37605b442e95ece9"
+}

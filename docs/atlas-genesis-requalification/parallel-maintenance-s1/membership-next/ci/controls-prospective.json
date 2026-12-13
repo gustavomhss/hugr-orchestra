@@ -1,0 +1,269 @@
+{
+  "schema": "genesis.membership-complete-maintenance-controls/v1",
+  "state": "PROSPECTIVE_NOT_EXECUTED",
+  "coordinator": "/root",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "runtime_qualification": {
+    "run": 49065186221,
+    "tests_passed": 96,
+    "failed": 0,
+    "runtime_artifact": 16655876232,
+    "scope": "build, package typechecks and affected synthetic regressions only"
+  },
+  "runtime_guards": {
+    "run": 49065906357,
+    "job": 150928046904,
+    "exact_checkout": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+    "base": "9cd58c69e8b8f522cdb3ed581cd7a3e9dfa0407f",
+    "rules": 78,
+    "changed_paths": 1488,
+    "gates": 0,
+    "warnings": 8,
+    "errors": 0,
+    "waivers": []
+  },
+  "membership_case_ref": {
+    "payload_path": "evaluation-plan-membership-v2/maintenance-case-prospective.json",
+    "sha256": "bc8718ed62c474fd8d58dfcc0c6bef19aafb959321bce8aceceb87fd3c9be6ae",
+    "status": "Frozen proposal retained; its PENDING fields are historical. The runtime and later actual native identities are bound by this plan and the actual V2/admission receipts, not retroactively inserted into that proposal."
+  },
+  "original_control_plan_ref": {
+    "payload_path": "evaluation-plan-stage2/maintenance-case-plan.json",
+    "sha256": "85f520672c7bf59e25f9dea010d4a4bb0cbd141db20056a73206c10059747d32"
+  },
+  "preserved_predecessor": {
+    "run": 49061440384,
+    "candidate": "34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1",
+    "M0": "FAILED_PREPARATION",
+    "M1": "FAILED_PREPARATION",
+    "M5": "NOT_MET_RECONCILIATION_REQUIRED",
+    "read_attempts": 13,
+    "debited_reads": 12,
+    "body_bytes": 105492,
+    "preparation_attempts": 5,
+    "reset": false
+  },
+  "roots": {
+    "source": "/tmp/genesis-membership-v2-1324cbe454b9/source",
+    "baseline": "/tmp/genesis-membership-v2-1324cbe454b9/baseline",
+    "target": "/tmp/genesis-membership-v2-1324cbe454b9/target"
+  },
+  "source_mutation": {
+    "target_root": "/tmp/genesis-membership-v2-1324cbe454b9/target",
+    "file": "packages/sdk-next/README.md",
+    "operation": "append exactly one LF byte",
+    "original_sha256": "076ff76af2dd5dcd98595614613a1d566ee8609acf379d55056905548736e550",
+    "mutated_sha256": "78e21a4682ed397aef9002199e9e4522a9b9a44f9025db3079217f8fbba3b40a",
+    "original_bytes": 5114,
+    "mutated_bytes": 5115
+  },
+  "direct_input_readers": [
+    "s1.api.boundaries",
+    "s1.api.sdk-composition",
+    "s1.api.surface-disposition"
+  ],
+  "expected_affected_set": [
+    "s1.api.boundaries",
+    "s1.api.sdk-composition",
+    "s1.api.surface-disposition",
+    "s1.subslice04.domains"
+  ],
+  "expected_recipe_call_set": [
+    "s1.api.boundaries",
+    "s1.api.sdk-composition",
+    "s1.api.surface-disposition"
+  ],
+  "expected_complete_result_ids": {
+    "s1.api.boundaries": "d4dccaaa5054fe6fd867a98a938fa305e131d4f96ef771800adc2b08e4e07a78",
+    "s1.api.client-projection": "22698c411e2f200afe3a20efe6ad8b06eda8d0389beae031437d77bc67572866",
+    "s1.api.codegen": "d48a5ddc285ae8d8cefddc1b1fc34bdff81198b94b793605c08a8254f232cb06",
+    "s1.api.schema-contracts": "ad5ddb559877223169335a88b5fa1efe00660da2bb98c35b64e2c6b9e1f2d1a8",
+    "s1.api.sdk-composition": "d60b57ef6a6dc2905083f2b68d15c7bf7df21391313e5ef03e40ef42c33305f9",
+    "s1.api.server-edge": "c5838c48330c76ddc5bf046332f11ae78e1f600589b3a2d135e9fea81a3275c8",
+    "s1.api.session-contract": "9691e922e1ffa0833b475ca518fe9c0d436d6edd67afd127ecfbb69277110c65",
+    "s1.api.stream-contract": "8ed1ded434810323493c13a74ce990cceacd44028b356c79340af701f7927951",
+    "s1.api.surface-disposition": "83c091d16504aa7812696f64d417d707402fe9f93f1d26e13bdb001b923caf3b",
+    "s1.subslice04.domains": "3075381ee49660f8d306aed3f651aac1df5220d7f172103ca2301ab4f6a487b9"
+  },
+  "expected_changed_entry_input_bindings": [
+    "s1.api.boundaries",
+    "s1.api.sdk-composition",
+    "s1.api.surface-disposition"
+  ],
+  "expected_changed_observation_keys": [
+    "file:packages/sdk-next/README.md"
+  ],
+  "complete_result_fields": [
+    "body",
+    "authority",
+    "validity",
+    "gaps",
+    "evidence"
+  ],
+  "recipe_scope": "Explicit fixed one-LF reuse adapter extended to boundaries only for this reviewed change; no general model recipe claim",
+  "operations": [
+    {
+      "id": "MEMBERSHIP2-M0",
+      "operation": "Read current Domains through governed entry and prepare unchanged baseline",
+      "expected": "Exact body; evaluation-reuse, zero affected, zero recipe calls, zero semantic-evidence requests"
+    },
+    {
+      "id": "MEMBERSHIP2-M1",
+      "operation": "Append exactly one LF to SDK README in new CAS-only target and prepare",
+      "expected": "Four affected entries, exactly three direct recipes, all ten complete result IDs unchanged, Domains recipe count zero, no semantic-evidence requests; only README observation and three direct input IDs change"
+    },
+    {
+      "id": "MEMBERSHIP2-M2",
+      "operation": "Omit the real SDK dependency of Domains from declared rebuild recipe",
+      "expected": "ownership-dependency-changed before any recipe call"
+    },
+    {
+      "id": "MEMBERSHIP2-M3",
+      "operation": "Omit the real Domains producer-request input from declared and mandatory inputs",
+      "expected": "ownership-input-unavailable/undeclared-input before any recipe call; input identity derived from the unchanged native transport"
+    },
+    {
+      "id": "MEMBERSHIP2-M4",
+      "operation": "Temporarily replace target SDK README by a symlink to the exact original bytes outside the target",
+      "expected": "observer unavailable and preparation HOLD before recipes; restore original regular file before M1"
+    },
+    {
+      "id": "MEMBERSHIP2-M5",
+      "operation": "Temporarily apply the same README drift in the disposable admitted baseline, then restore it",
+      "expected": "Current SDK and Domains HOLD; same-candidate independent Session read and index READY if its exact required closure is compatible; historical SDK with incompatible selected input HOLD; after restoration historical SDK READY with explicit historical label",
+      "normative_disposition": "AC09 requires local invalidity to hold the required closure while independent compatible scope is readable. Original M5 also expected stale historical READY; that experiment remains UNMET. This successor keeps historical labels without bypassing live evaluation authority or implying currentness."
+    },
+    {
+      "id": "MEMBERSHIP2-M6",
+      "operation": "Inspect the staged target after successful preparation",
+      "expected": "Only CAS exists under .atlas; no serving authority. Preserve prepared target and IDs for later independent exact decisions, finalization/admission and durable restart. This control alone does not discharge AC07."
+    },
+    {
+      "id": "MEMBERSHIP2-M7",
+      "operation": "Use actual governed entries for wrong scope, missing Domains artifact, mismatched generation policy, corrupted shared projections, and missing shared manifest; restore every injected fault",
+      "expected": "Wrong scope HOLD; missing Domains artifact holds Domains but leaves independent Session readable; generation policy mismatch refused before consumer authority; shared projections/manifest fault holds both Domains and independent Session; restored exact checkpoint readable"
+    },
+    {
+      "id": "PRESERVATION",
+      "operation": "Compare immutable baseline inventory and runtime identities; archive all counters and outcomes",
+      "expected": "Unchanged bytes except explicitly recorded transient policy and cumulative budgets; no reset, no silent retry, no inference of concurrent/restart success"
+    }
+  ],
+  "consumer_cases": [
+    {
+      "id": "S1-04-D10",
+      "mode": "deep",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 100000
+      }
+    },
+    {
+      "id": "MAINT-BASELINE",
+      "mode": "deep",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 100000
+      }
+    },
+    {
+      "id": "MAINT-TARGET",
+      "mode": "deep",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 100000
+      }
+    },
+    {
+      "id": "MAINT-STALE",
+      "mode": "deep",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 100000
+      }
+    },
+    {
+      "id": "MAINT-HISTORICAL",
+      "mode": "deep",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 100000
+      }
+    },
+    {
+      "id": "MAINT-INDEPENDENT",
+      "mode": "deep",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 100000
+      }
+    },
+    {
+      "id": "MAINT-RECOVERY",
+      "mode": "deep",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 100000
+      }
+    },
+    {
+      "id": "MAINT-NEGATIVE",
+      "mode": "deep",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 100000
+      }
+    },
+    {
+      "id": "MAINT-SHARED",
+      "mode": "deep",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 100000
+      }
+    },
+    {
+      "id": "MAINT-MANIFEST",
+      "mode": "deep",
+      "limits": {
+        "index_calls": 2,
+        "read_calls": 3,
+        "body_bytes_total": 100000
+      }
+    }
+  ],
+  "new_case_ids": [
+    "MAINT-SHARED",
+    "MAINT-MANIFEST"
+  ],
+  "new_case_reason": "Prospectively separate finite shared-authority fault controls; every access is recorded against this new candidate and the campaign ledger. No old consumer budget is reset.",
+  "execution_gates": [
+    "Exact V1 and V2 preparation on qualified runtime",
+    "Two independent new exact binding decisions covering this public plan",
+    "Scoped principal ratification and native admission in the new baseline host",
+    "Exact reviewed invoker/config hashes before execution"
+  ],
+  "stop_conditions": [
+    "Unexpected full result change: HOLD and require new semantic evidence, never invent or borrow votes",
+    "Any identity/input/schema/runtime mismatch: stop and preserve actual failure",
+    "No automatic retry or budget reset",
+    "Target admission/recovery requires its own later exact evidence; no automatic activation"
+  ],
+  "limits": [
+    "No source mutation outside the isolated disposable corpus",
+    "No model/provider recipe invocation for this fixed one-LF case",
+    "No production activation, global acceptance, PR or merge",
+    "Concurrency and interruption/restart are not claimed by this single-process control invoker",
+    "M2/M3/M4/M7 old successful refusals remain preserved with their original scope; successor results remain separately attributed"
+  ]
+}

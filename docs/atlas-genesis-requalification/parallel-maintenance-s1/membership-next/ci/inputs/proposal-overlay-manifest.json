@@ -1,0 +1,158 @@
+{
+  "schema": "genesis.membership-proposal-overlay/v1",
+  "status": "METADATA_ONLY_NOT_NATIVE_PREPARED",
+  "archive": "proposal-overlay.tar.gz",
+  "archive_bytes": 465804,
+  "archive_sha256": "92cfc7672d4d60924d3aabe043ca3c278f551ec40a7e1b6b0d6b2b7395b88e70",
+  "allowed_destination": "new source/baseline roots only, never old active materializations",
+  "existing_destination_rule": "an existing file may only be retained if exact SHA-256 matches; no silent overwrite",
+  "operational_state_included": false,
+  "private_oracle_payloads_included": false,
+  "files": [
+    {
+      "path": "evaluation-plan-correction-02/finalized-inputs-manifest-original.json",
+      "bytes": 12654,
+      "sha256": "0c254b090467add3b017ac0356710a89f30824b38a8ffa4ccd01a426d48b7bb3"
+    },
+    {
+      "path": "evaluation-plan-correction-02/materialization-original.json",
+      "bytes": 696518,
+      "sha256": "b19bdf6b4fa0ca7d423625efbcfcfdb188c2556dfad999566cb09826863397e9"
+    },
+    {
+      "path": "evaluation-plan-correction-02/native-prepare-receipt-original.json",
+      "bytes": 1744,
+      "sha256": "4d04bdeebd067c8f71c68bca6eae4cceecd67eb570af87b5f1515f0c68ebff04"
+    },
+    {
+      "path": "evaluation-plan-correction-02/operator-scope-original.md",
+      "bytes": 4304,
+      "sha256": "a6665790a68dc4a20f736b52aefda5b392c89b6552a72c73e144650707fa8bc2"
+    },
+    {
+      "path": "evaluation-plan-correction-02/predecessor-preservation.json",
+      "bytes": 5389,
+      "sha256": "67a46ff912dcf979be2eb2ba341ce361409d5080cdf183c2a37b1f94de8babeb"
+    },
+    {
+      "path": "evaluation-plan-correction-02/selected-original-cases.json",
+      "bytes": 8394,
+      "sha256": "d0ccb8938b7fa05a93deb867d6aeb75269a79a86dd39c45dd2b56a57af7e3700"
+    },
+    {
+      "path": "evaluation-plan-membership-v2/maintenance-case-prospective.json",
+      "bytes": 5965,
+      "sha256": "bc8718ed62c474fd8d58dfcc0c6bef19aafb959321bce8aceceb87fd3c9be6ae"
+    },
+    {
+      "path": "evaluation-plan-payload/normative/evaluation-admission-criteria-v1.json",
+      "bytes": 1560,
+      "sha256": "fe3d5a382e705da7fb2464bf9c62f52be410313bdbbaae3263d3f158470ac392"
+    },
+    {
+      "path": "evaluation-plan-payload/normative/evaluation-admission.md",
+      "bytes": 7386,
+      "sha256": "1ec5b3e0deb36a0b793621b75263f36fed4e4e94889ae56951de36c66e2c29e3"
+    },
+    {
+      "path": "evaluation-plan-payload/public/consumer-public-cases.json",
+      "bytes": 33282,
+      "sha256": "bcfeb4097dfaf6a02e8babc61b8f2dfb47055d7af2ac2620afc4e9517b471c16"
+    },
+    {
+      "path": "evaluation-plan-stage2/api-production-contract-original.json",
+      "bytes": 10021,
+      "sha256": "7dcc9df0003b99722b18538fab1e45adb3ac60e6697397677200feddce40909e"
+    },
+    {
+      "path": "evaluation-plan-stage2/documentary-release.json",
+      "bytes": 2414,
+      "sha256": "64bdd9738e1398fad4c7ce5a70f1a37165965cfffab170d035d9548191e976eb"
+    },
+    {
+      "path": "evaluation-plan-stage2/maintenance-case-plan.json",
+      "bytes": 7739,
+      "sha256": "85f520672c7bf59e25f9dea010d4a4bb0cbd141db20056a73206c10059747d32"
+    },
+    {
+      "path": "evaluation-plan-stage2/maintenance-expected-inputs.json",
+      "bytes": 770,
+      "sha256": "69be4c6d7c518843f75b1c5b61a8bdc215e76500fde51ed1c7dc9935d9d3948f"
+    },
+    {
+      "path": "evaluation-plan-stage2/native-prepare-receipt.json",
+      "bytes": 1394,
+      "sha256": "90c2e849868c8f431b035b9348beb8e1d2eb05e4ba8a586a8e1158d139f6142a"
+    },
+    {
+      "path": "evaluation-plan-stage2/oracle-custody.json",
+      "bytes": 824,
+      "sha256": "6ae77cd859e4230cc0fd8980aa21d7ff64214e044a6af813f667317ff0bcae57"
+    },
+    {
+      "path": "evaluation-plan-stage2/predecessor-preservation.json",
+      "bytes": 1546,
+      "sha256": "641bfe25d208e191e4f755a308de55bd202aafb3786b36955c3337cee3fff81a"
+    },
+    {
+      "path": "evaluation-plan-stage2/selected-original-d10.json",
+      "bytes": 582,
+      "sha256": "11a5ffe95e9cb877f76cf0fd4793e5d19e0f35eac40536e23b0b96c395c21b28"
+    },
+    {
+      "path": "genesis-stage2/bodies/correction-02/s1.api.codegen.md",
+      "bytes": 7972,
+      "sha256": "88db9579af94374261366439d059533119ac9f03bcb122f1a1e0164f7a87f743"
+    },
+    {
+      "path": "genesis-stage2/bodies/correction-02/s1.api.schema-contracts.md",
+      "bytes": 10673,
+      "sha256": "0f2037c99d38c5a73daf55531bbd3eb7cf22b8dee90c09791ca2852c64106aa6"
+    },
+    {
+      "path": "genesis-stage2/bodies/correction-02/s1.api.session-contract.md",
+      "bytes": 8238,
+      "sha256": "127e1ba75174aebab8e317fc68c0c381a0470211150c6774740f9bcf03e0e584"
+    },
+    {
+      "path": "genesis-stage2/bodies/s1.api.boundaries.md",
+      "bytes": 6057,
+      "sha256": "7e0b9b2089dde4324baf0e1420975aeb993059d117842558fd731b497b2a74cc"
+    },
+    {
+      "path": "genesis-stage2/bodies/s1.api.client-projection.md",
+      "bytes": 6787,
+      "sha256": "96a2d0ab123e80d938522aef2287dcd2b95b7a0fedc415c57eb99b3d489b8ed5"
+    },
+    {
+      "path": "genesis-stage2/bodies/s1.api.sdk-composition.md",
+      "bytes": 4958,
+      "sha256": "ce4fcf4e264d4ad1b0ebd5b77c2db51121d6838bdd60f5e70eb0891217a5b38a"
+    },
+    {
+      "path": "genesis-stage2/bodies/s1.api.server-edge.md",
+      "bytes": 7476,
+      "sha256": "d9b503632d23fb20ffb41a087f90349fffa8eedf6fe6c620d0cb0345c93aa1c9"
+    },
+    {
+      "path": "genesis-stage2/bodies/s1.api.stream-contract.md",
+      "bytes": 4980,
+      "sha256": "c5c7b44625ce128439ea855a086df57c821f7e9374d91268cb26fbd0b314d03c"
+    },
+    {
+      "path": "genesis-stage2/bodies/s1.api.surface-disposition.md",
+      "bytes": 11282,
+      "sha256": "76f690e740435f97754fabc330113fe0b435d971cb77e7db473d57b3ea628c07"
+    },
+    {
+      "path": "genesis-stage2/bodies/s1.subslice04.domains.md",
+      "bytes": 43669,
+      "sha256": "a44e914acf45e985405a8dbde74eddc62b39cd7f123d5445a4e3ff679fea10f4"
+    },
+    {
+      "path": "genesis-stage2/native-package-domains-membership-v2.json",
+      "bytes": 1490891,
+      "sha256": "a675681135ea2a4e399fa1486a4da013927215af84509f77a9fcc36b31605ef9"
+    }
+  ]
+}

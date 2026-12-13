@@ -1,0 +1,127 @@
+{
+  "schema": "genesis.membership-preparation-expected/v1",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "original_metadata": {
+    "plan": {
+      "archive_path": "baseline/evaluation-plan-stage2/plan.json",
+      "bytes": 77452,
+      "sha256": "02dee2dfd1e1419f223142c8864d074799e16f4d76f9013e2c9f679a898d7383"
+    },
+    "obligations": {
+      "archive_path": "baseline/evaluation-plan-stage2/obligations.json",
+      "bytes": 4483,
+      "sha256": "5bad4dc93f2af65cbbc4335e380ad75b9449fda79b6bc1abcd734be4c8b032d1"
+    },
+    "prepared_v1": {
+      "archive_path": "baseline/evaluation-plan-stage2/native-prepared.json",
+      "bytes": 628456,
+      "sha256": "a9b7ce64519c93374611e4382b4707b0703bac6d6c7b34e40ced154002bc1e89"
+    }
+  },
+  "original_package": {
+    "path": "genesis-stage2/native-package-domains-v1.json",
+    "bytes": 900780,
+    "sha256": "8fde625d0756045704d7fcbc38dad3e6d320e6776f606ca3053b7bb1dd5b878a"
+  },
+  "new_package": {
+    "path": "genesis-stage2/native-package-domains-membership-v2.json",
+    "bytes": 1490891,
+    "sha256": "a675681135ea2a4e399fa1486a4da013927215af84509f77a9fcc36b31605ef9"
+  },
+  "case_template": {
+    "path": "evaluation-plan-membership-v2/maintenance-case-prospective.json",
+    "bytes": 5965,
+    "sha256": "bc8718ed62c474fd8d58dfcc0c6bef19aafb959321bce8aceceb87fd3c9be6ae"
+  },
+  "final_criteria": [
+    "GO-A1",
+    "GO-A2",
+    "GO-A3",
+    "GO-A4",
+    "GO-A5",
+    "GO-A6",
+    "GO-A7",
+    "GO-I1",
+    "GO-I2",
+    "GO-I3",
+    "GO-I4",
+    "GO-I5",
+    "GO-I6",
+    "GO-I7",
+    "GO-I8",
+    "AC-01",
+    "AC-02",
+    "AC-03",
+    "AC-04",
+    "AC-05",
+    "AC-06",
+    "AC-07",
+    "AC-08",
+    "AC-09",
+    "AC-10",
+    "CC-1",
+    "CC-2",
+    "CC-3",
+    "CC-4",
+    "CC-5",
+    "CC-6",
+    "CC-7",
+    "SC-1",
+    "SC-2",
+    "SC-3",
+    "SC-4",
+    "SC-5",
+    "QS-1",
+    "QS-2",
+    "QS-3",
+    "QS-4",
+    "QS-5",
+    "QS-6",
+    "DOD-1",
+    "DOD-2",
+    "DOD-3",
+    "DOD-4",
+    "DOD-5",
+    "DOD-6",
+    "DOD-7",
+    "runtime-import-binding"
+  ],
+  "added_entry_bindings": 1595,
+  "readme_direct_readers": [
+    "s1.api.boundaries",
+    "s1.api.sdk-composition",
+    "s1.api.surface-disposition"
+  ],
+  "runtime_implementation_paths": [
+    "modules/atlas/packages/adapter-io/src/evaluation-manifest-binding.ts",
+    "modules/atlas/packages/adapter-io/src/evaluation-read-budget.ts",
+    "modules/atlas/packages/adapter-io/src/evaluation-rebuild.ts",
+    "modules/atlas/packages/adapter-io/src/evaluation-runtime-identity.ts",
+    "modules/atlas/packages/adapter-io/src/evaluation-state-io.ts",
+    "modules/atlas/packages/adapter-io/src/genesis-evaluation-binding.ts",
+    "modules/atlas/packages/adapter-io/src/genesis-evaluation.ts",
+    "modules/atlas/packages/adapter-io/src/genesis-native-binding.ts",
+    "modules/atlas/packages/adapter-io/src/genesis-native-format.ts",
+    "modules/atlas/packages/adapter-io/src/genesis-native-io.ts",
+    "modules/atlas/packages/adapter-io/src/genesis-native.ts",
+    "modules/atlas/packages/adapter-io/src/ownership-access.ts",
+    "modules/atlas/packages/adapter-io/src/ownership-evaluation-policy.ts",
+    "modules/atlas/packages/adapter-io/src/ownership-input.ts",
+    "modules/atlas/packages/adapter-io/src/ownership-rebuild.ts",
+    "modules/atlas/packages/adapter-io/src/store-evaluation-identity.ts",
+    "modules/atlas/packages/knowledge/src/ownership/evaluation.ts",
+    "modules/atlas/packages/knowledge/src/ownership/read.ts",
+    "modules/atlas/packages/knowledge/src/ownership/shape.ts",
+    "modules/atlas/packages/knowledge/src/ownership/types.ts",
+    "modules/atlas/scripts/genesis-evaluation.ts"
+  ],
+  "historical_current_run_budget_contribution": {
+    "run_id": 49061440384,
+    "read_attempts": 13,
+    "charged_reads": 12,
+    "index_calls": 0,
+    "body_bytes": 105492,
+    "reset": false,
+    "meaning": "Preserved contribution of this historical run only, not a reset or claim about all campaign totals"
+  }
+}
