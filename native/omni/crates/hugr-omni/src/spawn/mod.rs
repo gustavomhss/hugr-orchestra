@@ -6,7 +6,6 @@
 mod env;
 mod path;
 mod resolve;
-#[cfg(unix)]
 mod sys;
 #[cfg(test)]
 mod tests;

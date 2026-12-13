@@ -123,9 +123,9 @@ pub(super) fn absolute(
 
 /// `dir` checked to be a directory (symlinks followed). `given` is the cwd as passed, for the message.
 pub(super) fn directory(given: Option<&Path>, dir: PathBuf) -> Result<PathBuf, Error> {
-    match std::fs::metadata(&dir) {
-        Ok(meta) if meta.is_dir() => Ok(dir),
-        Ok(_) => Err(Error::cwd_not_directory(given, &dir)),
+    match super::sys::is_dir(&dir) {
+        Ok(true) => Ok(dir),
+        Ok(false) => Err(Error::cwd_not_directory(given, &dir)),
         Err(err) if matches!(err.kind(), io::ErrorKind::NotFound | io::ErrorKind::NotADirectory) => {
             Err(Error::cwd_missing(given, &dir))
         }

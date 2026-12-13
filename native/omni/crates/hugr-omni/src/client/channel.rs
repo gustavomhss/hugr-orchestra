@@ -11,6 +11,7 @@
 //! deadline on a control request ends the generation. An observation timeout settles only its waiter,
 //! holding one slot for validation of the late reply.
 
+mod inbound;
 mod request;
 mod route;
 
@@ -115,7 +116,7 @@ pub(super) enum Answer {
 type Reply = Result<Answer, Error>;
 
 enum Waiter {
-    Sync(mpsc::SyncSender<Reply>),
+    Sync(Arc<inbound::Slot>),
     Async(oneshot::Sender<Reply>),
     Ignore,
 }
@@ -160,6 +161,7 @@ pub(super) struct Gen {
     home: u32,
     bound: Duration,
     chan: Chan,
+    input: inbound::Reader,
     next: AtomicU64,
     /// Wakes the writer task (a frame was queued).
     wake: Notify,
@@ -207,6 +209,7 @@ impl Gen {
             home: std::process::id(),
             bound,
             chan,
+            input: inbound::Reader::default(),
             next: AtomicU64::new(1),
             wake: Notify::new(),
             sooner: Notify::new(),
@@ -299,6 +302,7 @@ impl Gen {
                 st.hello.take(),
             )
         };
+        self.discard_input();
         self.chan.close(self.bound);
         tasks.iter().for_each(AbortHandle::abort);
         drop(hello);
@@ -313,7 +317,7 @@ impl Gen {
 
 fn deliver(to: Waiter, reply: Reply) {
     match to {
-        Waiter::Sync(tx) => _ = tx.try_send(reply),
+        Waiter::Sync(slot) => slot.deliver(reply),
         Waiter::Async(tx) => _ = tx.send(reply),
         Waiter::Ignore => {}
     }

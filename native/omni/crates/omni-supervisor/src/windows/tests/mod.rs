@@ -151,7 +151,7 @@ impl Looped {
             );
             if self.out.len() > 0 {
                 let (frames, at) = (self.out.take().unwrap(), Instant::now());
-                self.out.written();
+                self.out.written(&self.inbox);
                 let mut rest = frames.as_slice();
                 while let Some((m, n)) = omni_proto::decode(rest).unwrap() {
                     self.seen.push((at, m));
@@ -237,8 +237,7 @@ fn a_full_reply_budget_with_an_empty_inbox_recovers_when_the_writer_drains() {
     // A request arrives while nothing can be admitted; then the writer drains everything.
     assert!(inbox.request(Msg::Go { req: 9999, id: 7 }));
     assert!(out.take().is_some());
-    out.written();
-    inbox.progress();
+    out.written(&inbox);
     assert!(
         until(|| out.len() == 1),
         "the owner never admitted the request after the writer drained"

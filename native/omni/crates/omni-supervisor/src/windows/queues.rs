@@ -67,6 +67,16 @@ impl Inbox {
         self.q.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
+    fn wake_owner(&self, q: MutexGuard<'_, Queues>) {
+        // The owner checks all predicates and marks itself waiting under the same lock.
+        // Release it before notifying so the awakened thread can immediately take the item.
+        let waiting = q.waiting;
+        drop(q);
+        if waiting {
+            self.owner.notify_one();
+        }
+    }
+
     pub(super) fn event(&self, event: Event) {
         let mut q = self.lock();
         if matches!(event, Event::HostGone) {
@@ -76,7 +86,7 @@ impl Inbox {
             q.host_gone = true;
         }
         q.events.push_back(event);
-        self.owner.notify_one();
+        self.wake_owner(q);
     }
 
     /// Blocks while the inbox is full; `false` once the host is gone.
@@ -89,14 +99,15 @@ impl Inbox {
             return false;
         }
         q.requests.push_back(msg);
-        self.owner.notify_one();
+        self.wake_owner(q);
         true
     }
 
     /// The writer drained frames: wakes the owner so it recomputes admission.
-    pub(super) fn progress(&self) {
-        self.lock().progress = true;
-        self.owner.notify_one();
+    fn progress(&self) {
+        let mut q = self.lock();
+        q.progress = true;
+        self.wake_owner(q);
     }
 
     /// The next event, else (if `admit`) the next request, waiting until `until`. `None` on timeout, or when
@@ -108,7 +119,11 @@ impl Inbox {
                 return Some(Item::Event(e));
             }
             if admit && let Some(m) = q.requests.pop_front() {
-                self.reader.notify_one();
+                let was_full = q.requests.len() == MAX_REQUESTS - 1;
+                drop(q);
+                if was_full {
+                    self.reader.notify_all();
+                }
                 return Some(Item::Request(m));
             }
             if q.progress {
@@ -166,6 +181,8 @@ pub(super) enum Refused {
 struct OutQ {
     frames: VecDeque<Vec<u8>>,
     in_flight: usize,
+    /// The owner observed a full reply budget and needs to recheck it after the next drain.
+    notify_progress: bool,
     closed: bool,
 }
 
@@ -192,12 +209,25 @@ impl Outbox {
         if q.frames.len() + q.in_flight >= CAPACITY {
             return Err(Refused::Full);
         }
+        let wake = q.frames.is_empty() && q.in_flight == 0;
         q.frames.push_back(frame);
-        self.cv.notify_one();
+        drop(q);
+        if wake {
+            self.cv.notify_one();
+        }
         Ok(())
     }
 
+    /// Check admission and subscribe to writer progress in one critical section. If the writer
+    /// already drained, we see the free slots. Otherwise it must signal us before waiting again.
+    pub(super) fn admit(&self, owed: usize) -> bool {
+        let mut q = self.lock();
+        q.notify_progress = q.frames.len() + q.in_flight + owed >= MAX_REPLIES;
+        !q.notify_progress
+    }
+
     /// Frames not yet written, including the batch being written.
+    #[cfg(test)]
     pub(super) fn len(&self) -> usize {
         let q = self.lock();
         q.frames.len() + q.in_flight
@@ -217,16 +247,85 @@ impl Outbox {
             if q.closed {
                 return None;
             }
-            if !q.frames.is_empty() {
-                q.in_flight = q.frames.len();
-                return Some(q.frames.drain(..).flatten().collect());
+            if let Some(mut first) = q.frames.pop_front() {
+                q.in_flight = q.frames.len() + 1;
+                if q.frames.is_empty() {
+                    return Some(first);
+                }
+                // Never make the owner wait on concatenation, even under a reply flood.
+                let rest = std::mem::take(&mut q.frames);
+                drop(q);
+                first.reserve(rest.iter().map(Vec::len).sum());
+                for frame in rest {
+                    first.extend_from_slice(&frame);
+                }
+                return Some(first);
             }
             q = self.cv.wait(q).unwrap_or_else(PoisonError::into_inner);
         }
     }
 
-    /// The batch from `take` was written.
-    pub(super) fn written(&self) {
-        self.lock().in_flight = 0;
+    /// The batch from `take` was written. An ordinary write needs no trip through the owner.
+    pub(super) fn written(&self, inbox: &Inbox) {
+        let mut q = self.lock();
+        q.in_flight = 0;
+        let notify = std::mem::take(&mut q.notify_progress);
+        drop(q);
+        if notify {
+            inbox.progress();
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn writer_only_notifies_the_owner_when_drain_can_change_admission() {
+        let inbox = Inbox::default();
+        let out = Outbox::default();
+        let first = Msg::Stopped { req: 2, id: 1 };
+        out.send(&first).unwrap();
+        assert!(out.admit(0));
+        let ptr = out.lock().frames.front().unwrap().as_ptr();
+        let bytes = out.take().unwrap();
+        assert_eq!(bytes.as_ptr(), ptr, "a single reply must retain its allocation");
+        assert_eq!(omni_proto::decode(&bytes).unwrap(), Some((first, bytes.len())));
+        out.written(&inbox);
+        assert!(!inbox.lock().progress);
+        assert!(out.admit(MAX_REPLIES - 1));
+
+        out.send(&Msg::Stopped { req: 3, id: 2 }).unwrap();
+        let _in_flight = out.take().unwrap();
+        assert!(!out.admit(MAX_REPLIES - 1));
+        out.written(&inbox);
+        assert!(inbox.lock().progress, "the owner has not yet entered next");
+        assert!(inbox.next(false, Some(Instant::now())).is_none());
+        assert!(!inbox.lock().progress);
+        assert!(out.admit(MAX_REPLIES - 1));
+    }
+
+    #[test]
+    fn a_reply_queued_during_a_write_stays_behind_the_full_batch() {
+        let inbox = Inbox::default();
+        let out = Outbox::default();
+        let mut expected = Vec::new();
+        for req in [11, 12] {
+            let msg = Msg::Stopped { req, id: 4 };
+            out.send(&msg).unwrap();
+            omni_proto::encode(&msg, &mut expected).unwrap();
+        }
+        let batch = out.take().unwrap();
+        let last = Msg::Stopped { req: 13, id: 4 };
+        out.send(&last).unwrap();
+        assert_eq!(out.len(), 3);
+        assert_eq!(batch, expected);
+        out.written(&inbox);
+        assert_eq!(out.len(), 1);
+        let bytes = out.take().unwrap();
+        assert_eq!(omni_proto::decode(&bytes).unwrap(), Some((last, bytes.len())));
+        out.written(&inbox);
+        assert_eq!(out.len(), 0);
     }
 }

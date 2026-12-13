@@ -46,58 +46,77 @@ pub(super) fn find(
     probe: impl Fn(&Path) -> io::Result<Entry>,
 ) -> Result<PathBuf, Error> {
     let exts = LazyCell::new(|| extensions(env, os));
-    let (bases, path) = if path::has_separator(program, os) || path::kind(program, os) == Kind::DriveRelative {
-        let base = path::join(cwd, program, os).ok_or_else(|| Error::drive_relative_command(program))?;
-        (vec![base], None)
-    } else {
-        let path = env::get(env, "PATH", os).ok_or_else(|| Error::no_path(program, None))?;
-        let bases: Vec<PathBuf> = path::split_path(path, os)
-            .iter()
-            .filter_map(|dir| path::join(cwd, dir.as_os_str(), os))
-            .filter_map(|dir| path::join(&dir, program, os))
-            .collect();
-        if bases.is_empty() {
-            return Err(Error::no_path(program, Some(path)));
-        }
-        (bases, Some(path))
-    };
-    let candidates = bases.iter().flat_map(|base| {
-        let as_written = (os == Os::Unix || path::extension(base.as_os_str()).is_some()).then(|| base.to_path_buf());
-        let exts = &exts;
-        // A successful as-written probe never needs to parse PATHEXT or build a suffixed path.
-        let suffixes = std::iter::once_with(move || exts.iter()).flatten();
-        as_written.into_iter().chain(suffixes.map(move |ext| {
-            let mut name = base.as_os_str().to_os_string();
-            name.push(ext);
-            PathBuf::from(name)
-        }))
-    });
     let mut skipped = None;
-    for candidate in candidates {
-        let refusal: fn(&OsStr, &Path) -> Error = match probe(&candidate) {
-            Err(err) if matches!(err.kind(), io::ErrorKind::NotFound | io::ErrorKind::NotADirectory) => continue,
+    let mut runnable = |candidate: &Path| -> Result<bool, Error> {
+        let refusal: fn(&OsStr, &Path) -> Error = match probe(candidate) {
+            Err(err) if matches!(err.kind(), io::ErrorKind::NotFound | io::ErrorKind::NotADirectory) => {
+                return Ok(false);
+            }
             Err(err) if err.kind() == io::ErrorKind::PermissionDenied => Error::access_denied,
-            Err(err) => return Err(Error::lookup_failed(program, &candidate, &err)),
+            Err(err) => return Err(Error::lookup_failed(program, candidate, &err)),
             Ok(Entry::Dir) => Error::is_directory,
             Ok(Entry::File { executable }) => match os {
-                Os::Unix if executable => return Ok(candidate),
+                Os::Unix if executable => return Ok(true),
                 Os::Unix => Error::no_execute_permission,
-                Os::Windows if startable(&candidate) => return Ok(candidate),
+                Os::Windows if startable(candidate) => return Ok(true),
                 Os::Windows => Error::not_startable,
             },
         };
-        skipped.get_or_insert((candidate, refusal));
+        skipped.get_or_insert_with(|| (candidate.to_path_buf(), refusal));
+        Ok(false)
+    };
+
+    // Move a successful base straight into the launch spec. Only allocate suffixes after a miss.
+    let mut search = |base: &mut PathBuf| -> Result<bool, Error> {
+        if (os == Os::Unix || path::extension(base.as_os_str()).is_some()) && runnable(base)? {
+            return Ok(true);
+        }
+        for ext in exts.iter() {
+            let mut name = base.as_os_str().to_os_string();
+            name.push(ext);
+            let candidate = PathBuf::from(name);
+            if runnable(&candidate)? {
+                *base = candidate;
+                return Ok(true);
+            }
+        }
+        Ok(false)
+    };
+
+    let kind = path::kind(program, os);
+    if kind != Kind::Relative || path::has_separator(program, os) {
+        let mut base = path::join(cwd, program, os).ok_or_else(|| Error::drive_relative_command(program))?;
+        if search(&mut base)? {
+            return Ok(base);
+        }
+        return Err(match skipped {
+            Some((candidate, refusal)) => refusal(program, &candidate),
+            None => Error::no_such_program(program, &base, &exts),
+        });
     }
-    Err(match (skipped, path) {
-        (Some((candidate, refusal)), _) => refusal(program, &candidate),
-        (None, Some(path)) => Error::not_on_path(program, path, &exts),
-        (None, None) => Error::no_such_program(program, bases.first().map_or(cwd, PathBuf::as_path), &exts),
+
+    let path = env::get(env, "PATH", os).ok_or_else(|| Error::no_path(program, None))?;
+    let mut empty = true;
+    for mut base in path::split_path(path, os)
+        .iter()
+        .filter_map(|dir| path::join(cwd, dir.as_os_str(), os))
+        .filter_map(|dir| path::join(&dir, program, os))
+    {
+        empty = false;
+        if search(&mut base)? {
+            return Ok(base);
+        }
+    }
+    Err(match skipped {
+        Some((candidate, refusal)) => refusal(program, &candidate),
+        None if empty => Error::no_path(program, Some(path)),
+        None => Error::not_on_path(program, path, &exts),
     })
 }
 
 /// What the file system says about `path` (symlinks followed).
 fn probe(path: &Path) -> io::Result<Entry> {
-    if std::fs::metadata(path)?.is_dir() {
+    if super::sys::is_dir(path)? {
         return Ok(Entry::Dir);
     }
     Ok(Entry::File {

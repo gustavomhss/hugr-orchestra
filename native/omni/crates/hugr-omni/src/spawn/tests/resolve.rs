@@ -230,3 +230,40 @@ fn windows_paths_resolve_against_the_childs_cwd_never_the_hosts() {
         .collect();
     assert_eq!(*asked.borrow(), expected);
 }
+
+#[test]
+fn direct_program_keeps_the_probed_path_and_rechecks_on_every_launch() {
+    use std::cell::Cell;
+
+    let program = r"C:\bin\App.EXE";
+    let first = Cell::new(None);
+    let resolved = windows(program, &[], |path| {
+        assert_eq!(path, Path::new(program));
+        assert!(first.replace(Some(path.as_os_str().as_encoded_bytes().as_ptr())).is_none());
+        Ok(Entry::File { executable: true })
+    })
+    .unwrap();
+    assert_eq!(first.get(), Some(resolved.as_os_str().as_encoded_bytes().as_ptr()));
+    let directory = fs(&[(resolved, DIR)]);
+    expect_err(
+        windows(program, &[], directory),
+        ErrorCode::NotExecutable,
+        &["is a directory"],
+    );
+}
+
+#[test]
+fn direct_program_preserves_first_refusal_unless_a_later_probe_fails_with_io() {
+    let program = r"C:\bin\app.exe";
+    let env = vars(&[("PATHEXT", ".CMD")]);
+    let denied = (PathBuf::from(program), Err(ErrorKind::PermissionDenied));
+    let suffix = PathBuf::from(r"C:\bin\app.exe.cmd");
+    let data = fs(&[denied.clone(), (suffix.clone(), DIR)]);
+    expect_err(
+        windows(program, &env, data),
+        ErrorCode::NotExecutable,
+        &["permission denied"],
+    );
+    let broken = fs(&[denied, (suffix, Err(ErrorKind::InvalidData))]);
+    expect_err(windows(program, &env, broken), ErrorCode::Io, &["invalid data"]);
+}

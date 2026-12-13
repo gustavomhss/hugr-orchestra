@@ -41,9 +41,9 @@ pub(super) fn has_separator(path: &OsStr, os: Os) -> bool {
 /// `path` made absolute against the absolute directory `base`; `None` for a Windows drive-relative `path`.
 pub(super) fn join(base: &Path, path: &OsStr, os: Os) -> Option<PathBuf> {
     match (os, kind(path, os)) {
+        (_, Kind::Absolute) => Some(PathBuf::from(path)),
         (Os::Unix, _) => Some(base.join(path)),
         (Os::Windows, Kind::DriveRelative) => None,
-        (Os::Windows, Kind::Absolute) => Some(PathBuf::from(path)),
         (Os::Windows, Kind::RootRelative) => Some(match drive(base.as_os_str().as_encoded_bytes()) {
             Some(letter) => concat(&format!("{letter}:"), path),
             // A UNC or `\\?\` base: std's rule, which is Windows' own on the only host that has such bases.

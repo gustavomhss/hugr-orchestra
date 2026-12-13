@@ -168,3 +168,45 @@ fn the_binary_is_found_by_env_then_module_then_executable() {
     }
     assert_io(pick(None, &dirs), "was not found");
 }
+
+/// A different synchronous caller may own the read when a pair of replies is already in flight.
+/// Transfer the entire unread suffix, including an exit following the second reply.
+#[test]
+fn reversed_spawn_replies_and_exit_share_one_write() {
+    let (sup, mut peer) = pair(BOUND);
+    let launch = || {
+        let sup = sup.clone();
+        std::thread::spawn(move || spawn_on(&sup, spec(false)))
+    };
+    let first = launch();
+    let Msg::Spawn(a) = peer.recv() else { panic!("expected Spawn") };
+    let second = launch();
+    let Msg::Spawn(b) = peer.recv() else { panic!("expected Spawn") };
+    let mut bytes = Vec::new();
+    for (req, id, pid) in [(b.req, 21, 901), (a.req, 22, 902)] {
+        omni_proto::encode(
+            &Msg::Spawned {
+                req,
+                id,
+                pid,
+                pty_ends: [0, 0],
+            },
+            &mut bytes,
+        )
+        .unwrap();
+    }
+    omni_proto::encode(
+        &Msg::Exited {
+            id: 22,
+            exit: Exit::Code(42),
+        },
+        &mut bytes,
+    )
+    .unwrap();
+    peer.send_raw(&bytes);
+    let one = first.join().unwrap().unwrap();
+    let two = second.join().unwrap().unwrap();
+    assert_eq!((one.pid, two.pid), (902, 901));
+    assert_eq!(block(one.tree.exited()).unwrap(), Exit::Code(42));
+    assert!(sup.alive());
+}

@@ -3,7 +3,7 @@
 use std::borrow::Borrow;
 use std::io;
 use std::sync::atomic::Ordering;
-use std::sync::mpsc;
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use omni_proto::{Msg, encode};
@@ -22,17 +22,15 @@ impl Gen {
         msg: impl FnOnce(u64) -> M,
         fds: Vec<Pipe>,
     ) -> Reply {
-        let (tx, rx) = mpsc::sync_channel(1);
-        self.request(want, id, Class::Normal, Waiter::Sync(tx), msg, fds)?;
-        match rx.recv_timeout(self.bound) {
-            Ok(reply) => reply,
-            Err(mpsc::RecvTimeoutError::Timeout) => {
-                let ms = self.bound.as_millis();
-                self.die(format!("it did not answer a {} request within {ms} ms", want.name()));
-                Err(self.gone())
-            }
-            Err(mpsc::RecvTimeoutError::Disconnected) => Err(self.gone()),
+        let slot = Arc::new(super::inbound::Slot::default());
+        self.request(want, id, Class::Normal, Waiter::Sync(slot.clone()), msg, fds)?;
+        let direct = cfg!(any(windows, target_os = "macos")) && matches!(want, Want::Spawn { pty: false });
+        if let Some(reply) = self.wait_for_reply(&slot, direct) {
+            return reply;
         }
+        let ms = self.bound.as_millis();
+        self.die(format!("it did not answer a {} request within {ms} ms", want.name()));
+        Err(self.gone())
     }
 
     /// A request whose reply is awaited without blocking any thread (its deadline is watched).

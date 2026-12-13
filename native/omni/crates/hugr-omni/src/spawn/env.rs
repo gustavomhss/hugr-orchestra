@@ -116,6 +116,7 @@ impl Os {
     fn same_name(self, a: &OsStr, b: &OsStr) -> bool {
         match self {
             Os::Unix => a == b,
+            Os::Windows if a.is_ascii() && b.is_ascii() => a.eq_ignore_ascii_case(b),
             Os::Windows => {
                 let (a, b) = (utf16(a), utf16(b));
                 a.len() == b.len() && a.iter().zip(&b).all(|(&x, &y)| fold(x) == fold(y))

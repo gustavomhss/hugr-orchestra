@@ -270,3 +270,17 @@ fn prepare_finds_npm_cmd_on_the_childs_final_path() {
     assert!(spec.env.iter().any(|(name, _)| name.eq_ignore_ascii_case("SystemRoot")));
     std::fs::remove_dir_all(&root).unwrap();
 }
+
+#[test]
+fn file_kind_is_fresh_after_replacement_and_removal() {
+    let root = scratch("file-kind");
+    let item = root.join("item.exe");
+    std::fs::create_dir(&item).unwrap();
+    assert!(super::sys::is_dir(&item).unwrap());
+    std::fs::remove_dir(&item).unwrap();
+    std::fs::write(&item, []).unwrap();
+    assert!(!super::sys::is_dir(&item).unwrap());
+    std::fs::remove_file(&item).unwrap();
+    assert_eq!(super::sys::is_dir(&item).unwrap_err().kind(), io::ErrorKind::NotFound);
+    std::fs::remove_dir(root).unwrap();
+}

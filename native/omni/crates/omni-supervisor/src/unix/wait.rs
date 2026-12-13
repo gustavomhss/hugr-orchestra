@@ -26,6 +26,10 @@ impl Sup {
         let stop_end = fds.len();
         #[cfg(target_os = "macos")]
         let stop_deadline = None;
+        #[cfg(target_os = "macos")]
+        if let Some(fd) = self.trees.scanner.as_ref().and_then(|s| s.wake_fd()) {
+            fds.push(pollfd(fd, libc::POLLIN));
+        }
         let now = Instant::now();
         #[cfg(target_os = "linux")]
         let isolated = self
