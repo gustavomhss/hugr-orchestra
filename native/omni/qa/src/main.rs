@@ -9,6 +9,7 @@ mod bounded;
 mod control;
 mod fetch;
 mod invoke;
+mod k4_agent;
 mod oracle;
 mod plan;
 mod record;
@@ -21,6 +22,7 @@ use std::process::ExitCode;
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
+        Some("k4-agent") => k4_agent::main(&args),
         Some("runner") => rust::main(args.get(1..).unwrap_or_default()),
         _ => plan::main(&args),
     }
