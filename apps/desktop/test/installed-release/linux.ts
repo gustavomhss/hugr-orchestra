@@ -3,6 +3,7 @@ import { spawn } from "node:child_process"
 import { mkdir, readFile, realpath, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { setTimeout } from "node:timers/promises"
+import { dailyTask } from "./daily-task"
 import { rendererCsp } from "../../src/main/renderer-origin"
 import { command, systemEnvironment } from "../atlas-delivery/launch.command"
 import { emergency, identity, observe, remaining, type Identity } from "../atlas-delivery/launch.process"
@@ -21,7 +22,9 @@ const evidence = join(temp, "evidence")
 assert.equal(evidence, required("ORCHESTRA_DELIVERY_EVIDENCE"))
 const known = new Map<string, Identity>()
 const result = {
-  schemaVersion: 1, kind: "linux-deb-installed-release", status: "failed", step: "verify-installation",
+  schemaVersion: 1,
+  kind: process.env.GITHUB_WORKFLOW === "installed-linux-rehearsal" ? "linux-deb-installed-rehearsal" : "linux-deb-installed-release",
+  status: "failed", step: "verify-installation",
   observations: {} as Record<string, unknown>, failure: undefined as string | undefined,
 }
 let app: ReturnType<typeof spawn> | undefined
@@ -174,6 +177,16 @@ try {
   await renderer.screenshot({ path: join(evidence, "atlas-code-map.png"), animations: "disabled" })
   result.observations.atlas = { snapshotMs, inspectorMs: Math.round(performance.now() - openedAt), projectPath, revision, snapshotStatus: snapshot.status(), sample, tracked: true,
     inspected: true, projectEntry: "native open-project deep link", coverage: "fresh Git structural read" }
+
+  result.step = "maestro-mcp-delivery"
+  result.observations.delivery = await dailyTask({
+    page: renderer, temp, evidence, origin: health.origin, backendPID: health.body.pid,
+    open: async (directory) => {
+      await command(receipt.launcher, [`orchestra://open-project?directory=${encodeURIComponent(directory)}`], {
+        cwd: receipt.installedRoot, env: native.environment, timeout: 30_000,
+      })
+    },
+  })
 
   result.step = "normal-quit"
   await observe(known, main)
