@@ -9,7 +9,6 @@ import {
   checkCount,
   type Flow,
   type FlowNode,
-  HUMAN,
   listedSteps,
   nodeOf,
   phaseOf,
@@ -70,8 +69,7 @@ export function WorkflowDetails(props: Props) {
     ) : undefined
   const kindLabel = () => {
     if (props.node.type === START) return copy.t("orchestra.workflows.details.startKind")
-    // A human step is no longer offered, but documents made before may still hold one.
-    const key = workflowKey(props.node.type) ?? (props.node.type === HUMAN ? "human" : undefined)
+    const key = workflowKey(props.node.type)
     const label = key ? copy.t(`orchestra.workflows.type.${key}`) : props.node.type
     const phase = phaseOf(props.flow, props.node.id)
     return [label, phase ? copy.t("orchestra.workflows.details.phase", { phase: phase.name }) : undefined]

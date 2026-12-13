@@ -5,9 +5,9 @@ Audience: agents. Status: current.
 Integrity manifest for the Relay documentation set. Each hash is SHA-256 of the file's bytes.
 Regenerate after any documentation change (`bin/gen-doc-index.py`).
 
-- **Generated:** 2026-12-01T09:23:37Z
+- **Generated:** 2026-12-13T18:03:25Z
 - **Files:** 75
-- **Root hash** (SHA-256 of the sorted `<sha256>  <path>` manifest): `4169def8e0ed33d726f02b0b01fd1c7133776f9ff24fa43c6e1abad442fa1b31`
+- **Root hash** (SHA-256 of the sorted `<sha256>  <path>` manifest): `0bd9feb847453d67376c1436de55f42d0871669d81bba245d04e8d7c43aad2e1`
 
 | File | Lines | Bytes | SHA-256 |
 |---|---|---|---|
@@ -16,7 +16,7 @@ Regenerate after any documentation change (`bin/gen-doc-index.py`).
 | `CONTRIBUTING.md` | 60 | 2842 | `953c9d8f8dced59cb5f460b3b2adf522fd791f0c51bc16252eaab35edef8a02b` |
 | `PRODUCT.md` | 114 | 11642 | `b277ced56835e975bf4159661593a43952550b8cbf153abfc11aaca2d67f0a91` |
 | `README.md` | 142 | 8323 | `7db61c7076b66cc627ce8769e0bb2b0932b9259d82778ed306871349fc4cb981` |
-| `SPEC.md` | 489 | 38719 | `125cde67fdd6b598320a57b4e7dbebb61e90097507c4236465997fdb08150f83` |
+| `SPEC.md` | 497 | 39443 | `36b28baa9235f5828b9b89de206bbff8448f3802c1b673273aec5212356f90f1` |
 | `WHITEPAPER.md` | 123 | 7684 | `febba8ec4a88c9f2a8e4222039a9fab007eafe81c9f935a3b6ef731d292c912d` |
 | `benchmark/DESIGN.md` | 83 | 5594 | `96c0f824a36bf6fb4b7b2763cfba95499d1933680c6c7a8d4fcd3ce7df47e443` |
 | `benchmark/GOALS.md` | 44 | 3053 | `d138b4cdafe719702adf55d27e8f98628e862538fd399cf3733453e07fbaf29f` |
@@ -60,7 +60,7 @@ Regenerate after any documentation change (`bin/gen-doc-index.py`).
 | `docs/sdk.md` | 165 | 9710 | `e76b61e8ee8571c9c68ba6c5be45081d0215f48fb927feecb8f5f0fafa9e02f3` |
 | `docs/skills/relay-arm-hook/SKILL.md` | 114 | 14360 | `d8be9b58576e2a076b2b56a8f6beac031fa3907cdd342043b7b4a118ea5fb23b` |
 | `docs/skills/relay-audit/SKILL.md` | 114 | 15918 | `bcf595da0aa73e725cc20972299e7d9c6404ada243f79070be351cac02f32831` |
-| `docs/skills/relay-authoring/SKILL.md` | 105 | 6332 | `5de50cd7142e48bfd01d793e2ffc88077eb904b389c0ea55db8763d1a0cfbd6d` |
+| `docs/skills/relay-authoring/SKILL.md` | 108 | 6618 | `e6596ca2730d33e2648bf0241a79e804ea4f70b44786e410c1cc053c38f231b7` |
 | `docs/skills/relay-autodecompose/SKILL.md` | 98 | 5339 | `d2b11f5e65f9614f6ca6a1d123e31cd1fb7aaee5755bea3bc3b30599c5c35f37` |
 | `docs/skills/relay-benchmark/SKILL.md` | 144 | 12613 | `db5c6a14cc1baf0540bd4c36346f6f85f366fbdadec0e5db196f15d5ef09f8e7` |
 | `docs/skills/relay-blast-radius/SKILL.md` | 135 | 18979 | `9fc1138491e9bbf9b9da0d6118ee2db91d59e87b33d54fb5d7832153e7549404` |

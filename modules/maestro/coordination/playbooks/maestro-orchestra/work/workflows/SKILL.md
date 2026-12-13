@@ -46,4 +46,4 @@ One authorization allows one dispatch. Preconditions: clean git tree, a reviewab
 - Human approval steps cannot run yet.
 - Run, Use in chat, release, rerun and cancel all happen in Maestro's chat.
 - Of the templates, 5 can run and 4 cannot yet.
-- Seats `frankie`, `patty`, `rosie` and `billy` are not staffed and cannot take work.
+- Seat availability does not waive workflow authorization or completion checks.

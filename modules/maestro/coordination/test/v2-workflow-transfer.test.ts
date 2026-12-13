@@ -227,3 +227,76 @@ test("explicit interruption after real rebind preserves exact SQL recovery and a
     expect(f.calls.tools).toEqual([])
   }).pipe(Effect.ensuring(parked.release))))
 }, 30_000)
+
+test("the authority must explicitly approve each attempt, even under an allow policy", async () => {
+  expectSpawn(import.meta.path)
+  const provider = gate()
+  await Effect.runPromise(open({ approval: "allow", provider: provider.hold }, (f) => Effect.gen(function* () {
+    yield* f.prompt(f.old.id)
+    const before = yield* f.bytes()
+    const request = Effect.gen(function* () {
+      while (true) {
+        const item = (yield* f.permission.forSession(f.authority.id)).find((entry) => entry.action === "workflow_approval")
+        if (item) return item
+        yield* Effect.sleep("10 millis")
+      }
+    }).pipe(Effect.timeout("5 seconds"))
+
+    const running = yield* f.execution.resume(f.old.id).pipe(Effect.exit, Effect.forkChild)
+    const first = yield* request
+    expect(first.metadata).toMatchObject({
+      nativeSafety: true, executionSessionID: f.old.id, token: f.token,
+      expected: { position: "consent", attempt: 0 }, message: "Review the patch.",
+    })
+    expect(first.save).toBeUndefined()
+    expect(yield* f.permission.forSession(f.old.id)).toEqual([])
+    expect(f.calls.provider).toEqual([])
+    expect(yield* f.bytes()).toEqual(before)
+    yield* f.permission.reply({ requestID: first.id, reply: "reject" })
+    const refused = yield* Fiber.join(running).pipe(Effect.timeout("5 seconds"))
+    expect(Exit.isFailure(refused)).toBe(true)
+    if (Exit.isFailure(refused)) expect(Cause.pretty(refused.cause)).toContain("WORKFLOW_APPROVAL_REFUSED")
+    expect(yield* f.bytes()).toEqual(before)
+    expect(f.calls.provider).toEqual([])
+
+    const stopped = yield* f.execution.resume(f.old.id).pipe(Effect.exit, Effect.forkChild)
+    const second = yield* request
+    expect(second.id).not.toBe(first.id)
+    yield* f.execution.interrupt(f.old.id).pipe(Effect.timeout("5 seconds"))
+    yield* Fiber.join(stopped).pipe(Effect.timeout("5 seconds"))
+    expect(yield* f.permission.forSession(f.authority.id)).toEqual([])
+    expect(yield* f.bytes()).toEqual(before)
+    expect(f.calls.provider).toEqual([])
+
+    const resumed = yield* f.execution.resume(f.old.id).pipe(Effect.exit, Effect.forkChild)
+    const third = yield* request
+    expect(third.id).not.toBe(second.id)
+    expect(Result.isFailure(yield* f.permission.reply({ requestID: second.id, reply: "once" }).pipe(Effect.result))).toBe(true)
+    expect(f.calls.provider).toEqual([])
+    yield* f.permission.reply({ requestID: third.id, reply: "once" })
+    yield* provider.entered
+    expect(f.calls.provider).toEqual([f.old.id])
+    expect((yield* f.workflow.current(f.bound(f.old.id))).view.wp).toBe("work")
+    const ledger = Buffer.from((yield* f.bytes())["ledger.jsonl"], "base64").toString("utf8")
+    expect(ledger).toContain("workflow-disposition")
+    expect(ledger).toContain(third.id)
+    expect(ledger).not.toContain(first.id)
+    expect(ledger).not.toContain(second.id)
+    yield* provider.release
+    yield* Fiber.join(resumed).pipe(Effect.timeout("5 seconds"))
+  }).pipe(Effect.ensuring(provider.release))))
+}, 30_000)
+
+test("a policy deny holds a human step without an approval card or provider turn", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(open({ approval: "deny" }, (f) => Effect.gen(function* () {
+    yield* f.prompt(f.old.id)
+    const before = yield* f.bytes()
+    const denied = yield* f.execution.resume(f.old.id).pipe(Effect.exit, Effect.timeout("5 seconds"))
+    expect(Exit.isFailure(denied)).toBe(true)
+    if (Exit.isFailure(denied)) expect(Cause.pretty(denied.cause)).toContain("WORKFLOW_APPROVAL_REFUSED")
+    expect(yield* f.permission.forSession(f.authority.id)).toEqual([])
+    expect(f.calls.provider).toEqual([])
+    expect(yield* f.bytes()).toEqual(before)
+  })))
+}, 30_000)

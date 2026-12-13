@@ -16,6 +16,7 @@ export interface View extends RelayArm.WorkflowPosition {
   readonly index: number
   readonly wp: string
   readonly instructions: string
+  readonly human?: { readonly instructions: string }
   readonly pending?: RelayArm.WorkflowCheckpoint
   readonly tools?: RelaySprint.StepTools
 }
@@ -111,6 +112,7 @@ export const read = Effect.fn("RelayWorkflowCurrentStep.read")(function* (
     state: state === "escalated" ? "awaiting-human" : state,
     index, wp: wp.id,
     pending,
+    ...(wp.kind === "human" ? { human: { instructions: wp.instructions ?? wp.id } } : {}),
     ...(wp.tools ? { tools: wp.tools } : {}),
     instructions: [expand(macro), expand(wp.instructions),
       wp.self_check?.length

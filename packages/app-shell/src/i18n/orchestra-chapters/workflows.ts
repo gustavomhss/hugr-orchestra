@@ -463,7 +463,6 @@ export const WORKFLOWS_COPY = {
   "orchestra.workflows.issue.check-repeated": "{{name}}: two checks are both called “{{id}}”. Each check needs its own name.",
   "orchestra.workflows.issue.inject-empty": "{{name}} needs text or a file to hand over.",
   "orchestra.workflows.issue.context-alone": "{{name}} has no step after it to receive it.",
-  "orchestra.workflows.issue.human-unsupported": "{{name}}: Maestro can't run Human approval steps. Remove this step.",
   "orchestra.workflows.issue.phase-gap":
     "The {{phase}} phase must be one unbroken run of steps. Move {{name}} into the phase or out of the middle of it.",
   "orchestra.workflows.issue.skill-missing":
@@ -1116,8 +1115,6 @@ export const WORKFLOWS_COPY_BR: Record<keyof typeof WORKFLOWS_COPY, string> = {
     "{{name}}: duas verificações se chamam “{{id}}”. Cada verificação precisa do seu próprio nome.",
   "orchestra.workflows.issue.inject-empty": "{{name}} precisa de um texto ou de um arquivo para entregar.",
   "orchestra.workflows.issue.context-alone": "{{name}} não tem um passo depois para recebê-lo.",
-  "orchestra.workflows.issue.human-unsupported":
-    "{{name}}: o Maestro não consegue executar etapas de Aprovação humana. Remova esta etapa.",
   "orchestra.workflows.issue.phase-gap":
     "A fase {{phase}} precisa ser um trecho contínuo de etapas. Mova {{name}} para dentro da fase ou para fora do meio dela.",
   "orchestra.workflows.issue.skill-missing":

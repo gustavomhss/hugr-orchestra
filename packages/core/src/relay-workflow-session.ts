@@ -20,6 +20,8 @@ export interface Current {
 export interface Host {
   readonly current: (bound: Schema.Schema.Type<typeof MaestroEvent.Task.WorkflowBound.data>) =>
     Effect.Effect<Current, RelayWorkflowBinding.Held>
+  readonly approve?: (current: Current, pending?: RelayArm.WorkflowApproval) =>
+    Effect.Effect<RelayArm.Evaluation, RelayWorkflowBinding.Held>
   readonly settle: (current: Current, settlement: RelayArm.WorkflowSettlement) =>
     Effect.Effect<RelayArm.Evaluation, RelayWorkflowBinding.Held>
 }
@@ -68,10 +70,17 @@ export const current = Effect.fn("RelayWorkflowSession.current")(function* (sess
 })
 
 export const reconcile = Effect.fn("RelayWorkflowSession.reconcile")(function* (current: Current) {
-  if (!current.view.pending) return
+  const pending = current.view.pending?.settlement
   const host = yield* nativeHost
   if (!host) return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_NATIVE_HOST_UNBOUND" })
-  const evaluation = yield* host.settle(current, current.view.pending.settlement)
+  // A repair can already have moved the cursor. Its signed identity takes priority over the next step's kind.
+  if (pending && "assistantMessageID" in pending) return yield* continues(yield* host.settle(current, pending))
+  if (!pending && !current.view.human) return
+  if (!host.approve) return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_APPROVAL_UNAVAILABLE" })
+  const evaluation = yield* host.approve(current, pending)
+  // A failed check holds for an explicit resume, never a loop of approval cards.
+  if (evaluation.outcome === "gate-fail" || evaluation.outcome === "regression-fail")
+    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_APPROVED_CHECK_FAILED" })
   return yield* continues(evaluation)
 })
 

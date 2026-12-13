@@ -73,8 +73,7 @@ export const acquire = Effect.fn("RelayWorkflowBinding.acquire")(function* (inpu
           : error),
     )
     const sprint = Schema.decodeUnknownOption(RelaySprint.Sprint)(compiled.sprint)
-    if (Option.isNone(sprint) || !compiled.sprint.work_packages.length ||
-      compiled.sprint.work_packages.some((wp) => wp.kind === "human"))
+    if (Option.isNone(sprint) || !hasWork(sprint.value))
       return yield* new Held({ reason: "WORKFLOW_TOOLING_NOT_RUNNABLE" })
     if (compiled.bindings.some((skill) => digest(Buffer.from(skill.content, "utf8")) !== skill.sha256))
       return yield* new Held({ reason: "WORKFLOW_SKILL_DIGEST_MISMATCH" })
@@ -147,8 +146,7 @@ export const revalidate = Effect.fn("RelayWorkflowBinding.revalidate")(function*
 })
 
 /**
- * What acquisition admits before it binds anything: a profile whose tools exist, a sprint that compiles with its skills,
- * and no step kind the arm cannot run (`human` records `unknown-kind`). A refusal says why in words for the owner.
+ * Admission checks tooling and skill resolution. An owner decision is requested only when its step is reached.
  */
 export const admission = (
   document: RelayAuthoring.Document | RelayAuthoring.Version,
@@ -156,11 +154,15 @@ export const admission = (
 ) =>
   AuthoringStore.runnable(document).pipe(
     Effect.andThen(AuthoringGraph.compile(document, skills)),
-    Effect.flatMap((compiled) => compiled.sprint.work_packages.some((wp) => wp.kind === "human")
-      ? Effect.fail(new AuthoringGraph.Refusal({ status: 409, code: "step-unsupported",
-        message: "Human approval steps cannot run yet. Remove them to run this workflow." }))
-      : Effect.succeed(compiled.sprint)),
+    Effect.flatMap((compiled) => hasWork(compiled.sprint) ? Effect.succeed(compiled.sprint) :
+      Effect.fail(new AuthoringGraph.Refusal({ status: 409, code: "work-required",
+        message: "Include a work step alongside human decisions and context." }))),
   )
+
+// A decision does not consume the Task prompt. At least one agent step must receive it.
+function hasWork(sprint: RelaySprint.Sprint) {
+  return sprint.work_packages.some((wp) => wp.kind !== "human" && wp.kind !== "inject")
+}
 
 /**
  * Every workflow in the project as Maestro may select it: a published one with its admitted sprint, or the reason it

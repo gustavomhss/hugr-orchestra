@@ -16,7 +16,7 @@ import { GitCli } from "@orchestra/core/git-cli"
 import { Global } from "@orchestra/core/global"
 import { Location } from "@orchestra/core/location"
 import { LocationServiceMap } from "@orchestra/core/location-service-map"
-import { PermissionV2 } from "@orchestra/core/permission"
+import { PermissionSaved, PermissionV2 } from "@orchestra/core/permission"
 import { ReferenceGuidance } from "@orchestra/core/reference/guidance"
 import { Relay } from "@orchestra/core/relay"
 import { RelayWorkflowBinding } from "@orchestra/core/relay-workflow-binding"
@@ -46,6 +46,7 @@ import { repo } from "./lucy-pr-entry"
 import { worktree } from "./v2-governance"
 
 type Controls = {
+  readonly approval?: "allow" | "deny"
   readonly beforeRebind?: Effect.Effect<void>
   readonly afterRebind?: Effect.Effect<void>
   readonly provider?: Effect.Effect<void>
@@ -120,7 +121,7 @@ export function open<A, E>(controls: Controls, body: (fixture: Fixture) => Effec
     }))
     const graph = AppNodeBuilder.build(LayerNode.group([
       Database.node, EventV2.node, SessionStore.node, LocationServiceMap.node,
-      SessionV2.node, SessionExecution.node, MaestroWorkflowHostV2.node,
+      SessionV2.node, SessionExecution.node, MaestroWorkflowHostV2.node, PermissionSaved.node,
     ]), [
       [Database.node, Database.layerFromPath(path.join(directory, "session.sqlite"))],
       [SessionExecution.node, SessionExecutionLocal.node],
@@ -137,20 +138,22 @@ export function open<A, E>(controls: Controls, body: (fixture: Fixture) => Effec
       [ReferenceGuidance.node, Layer.succeed(ReferenceGuidance.Service, { load: () => Effect.succeed(SystemContext.empty) })],
       [SkillV2.node, Layer.mock(SkillV2.Service, { list: () => Effect.succeed([]) })],
       [SystemContextRegistry.node, systemContextLayer],
-      [PermissionV2.node, Layer.mock(PermissionV2.Service, { assert: () => Effect.void, authorize: () => Effect.void, cancelSession: () => Effect.void })],
+      ...(controls.approval ? [] : [[PermissionV2.node, Layer.mock(PermissionV2.Service, {
+        assert: () => Effect.void, authorize: () => Effect.void, cancelSession: () => Effect.void,
+      })] as const]),
       [Config.node, Layer.succeed(Config.Service, { entries: () => Effect.succeed([new Config.Document({
         type: "document", info: new Config.Info({ compaction: new ConfigCompaction.Info({ auto: false }) }),
       })]) })],
       [Global.node, Global.layerWith({ home: directory, config: path.join(directory, ".global"), data: path.join(directory, ".data") })],
     ], [tools])
     return yield* Effect.gen(function* () {
-      const fixture = yield* setup(directory)
+      const fixture = yield* setup(directory, controls.approval)
       return yield* body({ ...fixture, calls })
     }).pipe(Effect.provide(graph))
   }))
 }
 
-function setup(directory: string) {
+function setup(directory: string, approval: Controls["approval"]) {
   return Effect.gen(function* () {
     const sessions = yield* SessionV2.Service
     const execution = yield* SessionExecution.Service
@@ -163,7 +166,16 @@ function setup(directory: string) {
     const context = yield* locations.contextEffect(authority.location)
     const relay = Context.get(context, Relay.Service)
     const agents = Context.get(context, AgentV2.Service)
-    yield* agents.transform((draft) => draft.update(AgentV2.ID.make("backend"), (agent) => { agent.engine = "claude-code" }))
+    const permission = Context.get(context, PermissionV2.Service)
+    yield* agents.transform((draft) => {
+      draft.update(AgentV2.ID.make("backend"), (agent) => {
+        agent.engine = "claude-code"
+        if (approval) agent.permissions = [{ action: "*", resource: "*", effect: "allow" }]
+      })
+      if (approval) draft.update(AgentV2.defaultID, (agent) => {
+        agent.permissions = [{ action: "workflow_approval", resource: "*", effect: approval }]
+      })
+    })
     const child = () => sessions.create({ agent: AgentV2.ID.make("backend"), parentID: authority.id, location: authority.location })
     const old = yield* child()
     const next = yield* child()
@@ -171,7 +183,10 @@ function setup(directory: string) {
     const authoring = yield* AuthoringStore.open(relay.paths.root, authority.projectID)
     const plan = yield* AuthoringGraph.project("Holder transfer acceptance", {
       retry_budget: 0,
-      work_packages: [{ id: "work", instructions: "Perform the controlled provider turn.", checklist: [{ id: "review", host_check: "cold-review" }] }],
+      work_packages: [
+        ...(approval ? [{ id: "consent", kind: "human" as const, instructions: "Review the patch." }] : []),
+        { id: "work", instructions: "Perform the controlled provider turn.", checklist: [{ id: "review", host_check: "cold-review" }] },
+      ],
     })
     const saved = yield* authoring.save({ body: plan })
     yield* authoring.publish(saved.id, saved.versionId)
@@ -201,7 +216,7 @@ function setup(directory: string) {
     })
     const held = () => relay.holder(token).pipe(Effect.map(Option.getOrUndefined))
     const recorded = () => WorkflowRecordsV2.holders(database.db, token)
-    return { directory, sessions, execution, database, events, store, workflow, relay, old, next, last, token, bound, prompt, moves, bytes, held, recorded }
+    return { directory, sessions, execution, database, events, store, workflow, relay, authority, permission, old, next, last, token, bound, prompt, moves, bytes, held, recorded }
   })
 }
 

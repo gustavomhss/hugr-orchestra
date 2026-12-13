@@ -428,8 +428,8 @@ describe("step configuration", () => {
     expect(issues(retype(linear(), "b", "relay.execute", { skill: "" }), [], [])).toEqual([])
   })
 
-  test("a human approval step in an existing document blocks publishing", () => {
-    expect(issues(retype(linear(), "c", "relay.human"))).toEqual([{ code: "human-unsupported", node: "c" }])
+  test("a human approval step can be published alongside work", () => {
+    expect(issues(retype(linear(), "c", "relay.human"))).toEqual([])
   })
 
   test("a check ID used twice is flagged on the later step, naming the first", () => {

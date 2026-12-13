@@ -28,7 +28,7 @@ export interface Chain extends Schema.Schema.Type<typeof Chain> {}
 const Timestamp = NonNegativeInt
 
 // Kinds recorded on envelopes and items. `execute` is the default and is never written.
-export const RecordedKind = Schema.Literals(["gate", "review", "inject"])
+export const RecordedKind = Schema.Literals(["gate", "review", "inject", "human"])
 export type RecordedKind = typeof RecordedKind.Type
 
 export const Cost = Schema.Struct({

@@ -88,6 +88,12 @@ const checks = (bound: Record<string, RelayArm.HostCheck>) => new Map(Object.ent
 const verify = (env: Env) => Effect.runPromise(LedgerVerify.verify(path.join(env.arm, "ledger.jsonl")))
 
 describe("all-gates", () => {
+  test("standalone evaluation cannot walk past a human decision", async () => {
+    const arm = await armed([{ id: "consent", kind: "human", checklist: [cmd("check", "true")] }, { id: "work" }])
+    expect(await arm.fire({ mode: "all-gates" })).toMatchObject({ outcome: "defect", defect: "unknown-kind", wp: "consent" })
+    expect((await entries(arm.env)).map((entry) => entry.event)).toEqual(["unknown-kind"])
+  })
+
   test("advances through every gate under one lock and completes", async () => {
     const arm = await armed([
       { id: "A", checklist: [cmd("a", "true")] },
