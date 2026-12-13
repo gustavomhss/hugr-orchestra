@@ -1,0 +1,20 @@
+{
+  "schema": "genesis.control-import-repair/v1",
+  "recorded_utc": "2026-12-13T02:39:33.938366+00:00",
+  "run_id": 49057311524,
+  "job_id": 150900418148,
+  "artifact_id": 16652690211,
+  "artifact_sha256": "1018af5d97eaecd4bed5ff46811a3f7de5233fd2392734a9226b5944e5191e7f",
+  "failure": "Typecheck: isOwnershipBody/isOwnershipResult not exported by public @atlas/knowledge barrel; consequent unknown-narrowing errors.",
+  "repair": "Control invoker imports the existing frozen compiled shape guards through their actual relative module; public product surface and qualified runtime unchanged.",
+  "old_control_sha256": "edb06bca5f246e6e680199519dc47e5a18306483252c760610989294557b9a33",
+  "control_sha256": "4e8db41c60c303869891ddccfa4bc2ea5cf18399916649585d7515851b31e556",
+  "old_bootstrap_sha256": "a7e408cbc5bbc782a14381c09e28385bbd0f93fcddedad56837e698ef5bd6e1d",
+  "bootstrap_sha256": "abd475f84c8a8351df10242ececaa4ebd3acec37511f535caeb21225ada4e52d",
+  "config_sha256": "84e858206ba0c30a347a5e24193194d64080800f538b1749a983f35b5bbb4e09",
+  "archive_unchanged": "6472ec608e7704bdb375a092fba87f5f2e859a5b6eaddf9817844dd61c547a3c",
+  "native_operations_in_failed_run": 0,
+  "input_or_candidate_or_plan_or_binding_changed": false,
+  "local_tests_executed": false,
+  "CI_typecheck_required": true
+}
