@@ -1481,6 +1481,8 @@
       "test/review-toolkit/rustsec-native-refresh.test.ts": 300
     },
     "packages/core:windows": {
+      "test/actions/readback.test.ts": 84,
+      "test/skill-discovery-bounds.test.ts": 93,
       "test/tool-safety-appcontainer-runtimes.test.ts": 240
     },
     "modules/maestro/coordination:linux": {
@@ -1576,6 +1578,12 @@
     }
   },
   "provenance": {
+    "packages/core": {
+      "run": "49146533925",
+      "job": "151184044471",
+      "source": "d415335125354e12fb561a2275592e49a2ab35ca",
+      "windows": "Shard 10/16 started the test step after 321 seconds. Consecutive file-start markers span 92.002 seconds for skill-discovery-bounds and 83.321 seconds for actions/readback. Round up to whole seconds for scheduling only. The job was cancelled later during omni-spawner. Keep cold timings, platform budgets and assertions unchanged."
+    },
     "apps/desktop": {
       "run": "43427741510",
       "job": "131893934858",

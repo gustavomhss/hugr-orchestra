@@ -437,6 +437,14 @@ describe("test shard planner", () => {
     expect(packageShards(timings, "packages/core", "linux")).toBeGreaterThan(1)
   })
 
+  test("Windows Core distributes the two long discovery and readback cases from shard 10", () => {
+    const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
+    const bins = plannedBins(timings, "packages/core", "windows")
+    const selected = ["test/skill-discovery-bounds.test.ts", "test/actions/readback.test.ts"]
+    for (const file of selected) expect(bins.flatMap((bin) => bin.names).filter((name) => name === file)).toEqual([file])
+    expect(bins.filter((bin) => bin.names.some((name) => selected.includes(name)))).toHaveLength(2)
+  })
+
   test("a network proof reserves its declared budget without rewriting its measured time", () => {
     const actual = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
     const file = "test/review-toolkit/rustsec-native-refresh.test.ts"
