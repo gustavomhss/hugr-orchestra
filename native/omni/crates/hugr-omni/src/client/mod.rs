@@ -42,6 +42,8 @@ use start::{Registry, failed, locate, spawn_on};
 use unix as sys;
 #[cfg(windows)]
 use windows as sys;
+#[cfg(windows)]
+pub(crate) use windows::inherited_environment;
 
 /// A host-side pipe or terminal end.
 #[cfg(unix)]

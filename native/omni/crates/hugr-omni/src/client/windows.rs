@@ -2,6 +2,10 @@
 //! started with `bInheritHandles = FALSE`, only the client whose pid we created is accepted, and handles
 //! cross with non-inheritable `DuplicateHandle`. No inheritable host handle exists at any point.
 
+mod environment;
+
+pub(crate) use environment::inherited_environment;
+
 use std::collections::VecDeque;
 use std::ffi::{OsStr, OsString};
 use std::hash::{BuildHasher, Hasher, RandomState};

@@ -107,8 +107,25 @@ pub(crate) struct Spec {
 /// Validates `req` per contract §3 (InvalidArgument / InvalidCwd), builds the final environment and resolves the program
 /// against the child's final PATH (NotFound / NotExecutable). Never starts or executes anything.
 pub(crate) fn prepare(req: &Request) -> Result<Spec, Error> {
+    prepare_with(req, || env::build(req))
+}
+
+/// Prepare plain Windows inheritance using a fresh snapshot from the client when available.
+#[cfg(windows)]
+pub(crate) fn prepare_windows(
+    req: &Request,
+    inherited: impl FnOnce() -> Option<Vec<(OsString, OsString)>>,
+) -> Result<Spec, Error> {
+    if req.inherit_env && req.env.is_empty() {
+        prepare_with(req, || inherited().unwrap_or_else(|| env::build(req)))
+    } else {
+        prepare(req)
+    }
+}
+
+fn prepare_with(req: &Request, environment: impl FnOnce() -> Vec<(OsString, OsString)>) -> Result<Spec, Error> {
     validate::check(req, HOST)?;
-    let env = env::build(req);
+    let env = environment();
     let cwd = validate::cwd(req)?;
     let program = resolve::program(&req.program, &env, &cwd)?;
     if req.verbatim.is_some() {

@@ -281,12 +281,23 @@ impl Deref for PtyChild {
     }
 }
 
+fn prepare(req: &Request) -> Result<spawn::Spec, Error> {
+    #[cfg(windows)]
+    {
+        spawn::prepare_windows(req, client::inherited_environment)
+    }
+    #[cfg(not(windows))]
+    {
+        spawn::prepare(req)
+    }
+}
+
 /// Starts a pipe child (`InvalidArgument` if `req.mode` is a terminal).
 pub(crate) fn spawn_pipe(req: &Request, opts: &Options, collection_limit: Option<usize>) -> Result<PipeChild, Error> {
     if let Mode::Pty(_) = req.mode {
         return Err(Error::pty_needs_spawn_pty());
     }
-    let spec = spawn::prepare(req)?;
+    let spec = prepare(req)?;
     deadline::refuse_if_cancelled(opts)?;
     let rt = client::runtime()?;
     let grace = spec.grace;
@@ -302,7 +313,7 @@ pub(crate) fn spawn_pipe(req: &Request, opts: &Options, collection_limit: Option
 
 /// Starts a terminal child.
 pub(crate) fn spawn_pty(req: &Request, opts: &Options, collection_limit: Option<usize>) -> Result<PtyChild, Error> {
-    let spec = spawn::prepare(req)?;
+    let spec = prepare(req)?;
     deadline::refuse_if_cancelled(opts)?;
     let rt = client::runtime()?;
     let grace = spec.grace;
