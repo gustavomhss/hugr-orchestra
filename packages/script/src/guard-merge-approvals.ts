@@ -48,7 +48,7 @@ export async function resolveMergeApprovals(
   requireValue(Array.isArray(context.parents) && context.parents.every(commit) && new Set(context.parents).size === context.parents.length &&
     !context.parents.includes(context.head), "PARENTS")
   requireValue(["forced", "created", "deleted"].every((key) => typeof event[key] === "boolean"), "CONTEXT")
-  requireValue(["refs/heads/dev", "refs/heads/atlas-platform-delivery"].includes(context.ref), "REF")
+  requireValue(["refs/heads/dev", "refs/heads/atlas-platform-delivery", "refs/heads/atlas-apple-signing"].includes(context.ref), "REF")
   const result: Decision = {
     status: "resolved", reason: "feature-branch",
     source: { repository: context.repository, repositoryId, ref: context.ref, head: context.head, base: context.base, parents: [...context.parents] },

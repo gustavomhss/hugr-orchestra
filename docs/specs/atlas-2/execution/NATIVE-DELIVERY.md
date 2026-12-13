@@ -131,7 +131,9 @@ The campaign policy is now distinct from each payload's existing `signed | funct
 | `signed` | `signed`, observed `verified` | `signed`, observed `verified` | `functional`, observed `not-applicable` |
 | `macos-signed` | `signed`, observed `verified` | `functional`, observed `unsigned` | `functional`, observed `not-applicable` |
 
-`atlas-apple-signing` and the previous implementation branch use `functional` before review and integration. A new
+`atlas-apple-signing` and `atlas-platform-delivery` use `functional` before review and integration.
+Both feature refs run the base guard engine with an empty approval set. Neither may inherit PR labels.
+Only an eligible merge on `dev` can resolve an approval. A new
 legitimate `dev` merge uses `macos-signed`; only its two Mac producers request the existing `release` environment.
 Windows never attempts Azure signing in this policy, and a failed Apple signature never falls back to unsigned.
 The protected environment's branch policy and the strict meaning of `signed` remain unchanged.
