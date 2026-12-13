@@ -1,0 +1,165 @@
+{
+  "schema": "genesis.merge-maintenance-delta/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "previous_frozen_packet": 16699818626,
+  "patches": [
+    {
+      "key": "s1.core.extensions",
+      "base": {
+        "commit": "d59fab0d8e9c9415f3f9f3398af3262b4dd73634",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-02/bodies/s1.core.extensions.md",
+        "git_blob": "a935b3da09a511b6a6c4f7b57152fb9732228661",
+        "body_sha256": "741cea4197b20d920bf20cf65687f16a0101fc366174a047a0587bb1b6861a36"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## Normative intent and gaps",
+      "patch": "**Post-pin correction — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** MCP SDK runtime transport, client, stdio, OAuth and schema imports are deferred into initialization of the Location-scoped MCP service; catalog schema imports are deferred at the catalog consumer. The listener can serve authenticated requests before a Location loads these components. This changes initialization timing, not the previously stated authorization, deadline, cleanup or remote-effect contracts.\n\nPinned sources: [packages/core/src/mcp.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/mcp.ts); [packages/core/src/mcp/runtime.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/mcp/runtime.ts); [packages/core/src/mcp/catalog.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/mcp/catalog.ts). Author-side correction; no independent verdict or native publication.\n\n",
+      "output": "bodies/s1.core.extensions.md",
+      "source_refs": [
+        {
+          "path": "packages/core/src/mcp.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "9e321fedaab46d11b0ef1c2060b0084a86a5e2ed"
+        },
+        {
+          "path": "packages/core/src/mcp/runtime.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "51c5beb824c10a165c40caebfc7e0bba8a1ab294"
+        },
+        {
+          "path": "packages/core/src/mcp/catalog.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "8cb3792557732bc578f0081170b36671ee2070af"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.boundaries",
+      "base": {
+        "commit": "d59fab0d8e9c9415f3f9f3398af3262b4dd73634",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-05/bodies/s1.core.boundaries.md",
+        "git_blob": "72fb00f8b5c8b87cd56a444b8a8f6493e261a27a",
+        "body_sha256": "f29741acb444f59c94bf78b78ee96da99097564f40ec98119bb7422dccc18a1d"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "### 5.3 Fence, checkpoint e recibo autenticado têm funções distintas",
+      "patch": "**Post-pin correction — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** A aquisição não recusa mais todo sprint que contém human. O sprint decodificado deve conter ao menos um WP cujo kind não seja human nem inject. A admissão de authoring exige o mesmo e recusa com HTTP 409 / work-required quando ausente. O consentimento do dono é solicitado ao alcançar o passo, não na compilação; os controles de binding e posição da rodada 05 continuam.\n\nPinned sources: [packages/core/src/relay-workflow-binding.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/relay-workflow-binding.ts). Author-side correction; no independent verdict or native publication.\n\n",
+      "output": "bodies/s1.core.boundaries.md",
+      "source_refs": [
+        {
+          "path": "packages/core/src/relay-workflow-binding.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "e985e92b9e51173565ffc27f16816a055ec79a8c"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.session-admission",
+      "base": {
+        "commit": "d59fab0d8e9c9415f3f9f3398af3262b4dd73634",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/bodies/s1.core.session-admission.md",
+        "git_blob": "c1c660ad421b44951fd3adab703134a68003cd80",
+        "body_sha256": "12ff1d9f2f6b3811752c5570338fbf41054029f4e9117cd030e6f771e34cfdc2"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## Historical source anchors",
+      "patch": "**Post-pin correction — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** An ordinary durable prompt admission and a native workflow owner decision remain distinct. For a nonterminal attempt the runner checks pending workflow state or an active human step after beforeTurn and before agent selection; reconciliation can return without entering provider admission. This does not change durable prompt identity or grant permission to a different Session. Placement acquisition is scoped and preserves contention and release semantics.\n\nPinned sources: [packages/core/src/session/runner/llm.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session/runner/llm.ts); [packages/core/src/session/store.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session/store.ts). Author-side correction; no independent verdict or native publication.\n\n",
+      "output": "bodies/s1.core.session-admission.md",
+      "source_refs": [
+        {
+          "path": "packages/core/src/session/runner/llm.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d"
+        },
+        {
+          "path": "packages/core/src/session/store.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.session-execution",
+      "base": {
+        "commit": "d59fab0d8e9c9415f3f9f3398af3262b4dd73634",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/bodies/s1.core.session-execution.md",
+        "git_blob": "1a819680a734ad3d43edd36ce7ea34d78e607004",
+        "body_sha256": "460186b146e91e77b3437485db9a25cd49f0f4c9b4285f3bcb5c625e7d46a432"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## Historical source anchors",
+      "patch": "**Post-pin correction — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** After governance.beforeTurn, a nonterminal attempt reconciles pending workflow settlement or an active human step before agent selection. It returns on an advance, a human step, or absent promotion; an already complete workflow also stops without promotion. A human decision is not a provider-generated answer. The store exposes scoped acquirePlacement, composed by withPlacement; read/move contention and release on failure or interruption remain process-local, not distributed exclusion.\n\nPinned sources: [packages/core/src/session/runner/llm.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session/runner/llm.ts); [packages/core/src/session/store.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session/store.ts). Author-side correction; no independent verdict or native publication.\n\n",
+      "output": "bodies/s1.core.session-execution.md",
+      "source_refs": [
+        {
+          "path": "packages/core/src/session/runner/llm.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d"
+        },
+        {
+          "path": "packages/core/src/session/store.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.subslice01.session-state-completion",
+      "base": {
+        "commit": "d59fab0d8e9c9415f3f9f3398af3262b4dd73634",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/bodies/s1.subslice01.session-state-completion.md",
+        "git_blob": "9e600f4d944639b5c55be8f6a2c7d399a6342752",
+        "body_sha256": "deba3f182ad9e1e8ad59c573659a0bb5fc3a5ddce3871ff5e883f0980334acac"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## 7. Verification routes and exact dispositions — historical record",
+      "patch": "**Post-pin correction — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** The pending-workflow-only control flow is extended to a nonterminal active human step, which enters reconciliation before agent selection and returns without a provider turn deciding that step. Placement acquisition is an explicit scoped resource reused by withPlacement; reader counts and exclusive move sentinel preserve contention. The enclosing scope releases placement on exit. This does not redefine the message/store schema or close historical recovery cases.\n\nPinned sources: [packages/core/src/session/runner/llm.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session/runner/llm.ts); [packages/core/src/session/store.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session/store.ts). Author-side correction; no independent verdict or native publication.\n\n",
+      "output": "bodies/s1.subslice01.session-state-completion.md",
+      "source_refs": [
+        {
+          "path": "packages/core/src/session/runner/llm.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d"
+        },
+        {
+          "path": "packages/core/src/session/store.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "scope": "Core post-pin corrections only; exact reversibility; no semantic admission. The second part addresses distribution and memory.",
+  "publication": false,
+  "cursor_advanced": false
+}
