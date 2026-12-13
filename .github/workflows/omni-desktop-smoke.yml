@@ -278,6 +278,16 @@ jobs:
         with:
           node-version: '24.15'
           install-flags: --frozen-lockfile
+      - name: Bundle the Mac startup observer
+        id: startup-driver
+        working-directory: apps/desktop
+        run: bun ./test/omni-smoke/build-mac-startup.ts
+      - name: Verify the observer under Node before building Desktop
+        working-directory: apps/desktop
+        env:
+          STARTUP_HOST: ${{ runner.environment }}
+          STARTUP_DRIVER_SHA256: ${{ steps.startup-driver.outputs.sha256 }}
+        run: BUN_BIN="$(command -v bun)" node test/omni-smoke/mac-startup.node.mjs --preflight
       - uses: ./.github/actions/omni-binaries
       - name: Build the exact unsigned Desktop
         working-directory: apps/desktop
@@ -286,12 +296,11 @@ jobs:
         working-directory: apps/desktop
         env:
           STARTUP_HOST: ${{ runner.environment }}
+          STARTUP_DRIVER_SHA256: ${{ steps.startup-driver.outputs.sha256 }}
         run: |
           set -euo pipefail
           unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
-          bun build test/omni-smoke/mac-startup.ts --target=node --format=esm --packages=external --outfile=test/omni-smoke/mac-startup.node.mjs
-          cp test/atlas-delivery/launch.shell test/omni-smoke/launch.shell
-          BUN_BIN="$(command -v bun)" node test/omni-smoke/mac-startup.node.mjs
+          BUN_BIN="$(command -v bun)" node test/omni-smoke/mac-startup.node.mjs --observe
       - name: Preserve timings on both sides of the five-second limit
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

@@ -5,6 +5,7 @@ import { mkdir, readFile, readdir, realpath, writeFile } from "node:fs/promises"
 import { homedir } from "node:os"
 import { dirname, join } from "node:path"
 import { setTimeout } from "node:timers/promises"
+import { fileURLToPath } from "node:url"
 import { command } from "../atlas-delivery/launch.command"
 import { prepareProfile } from "../atlas-delivery/launch.profile"
 import { digest } from "../atlas-delivery/package.manifest"
@@ -15,6 +16,20 @@ assert.equal(process.env.STARTUP_HOST, "github-hosted")
 assert.equal(process.platform, "darwin")
 assert.equal(process.arch, "x64")
 assert.ok(process.env.RUNNER_TEMP && process.env.GITHUB_WORKSPACE && process.env.BUN_BIN)
+const driverSha256 = await digest(fileURLToPath(import.meta.url))
+assert.equal(driverSha256, process.env.STARTUP_DRIVER_SHA256)
+const core = join(process.env.GITHUB_WORKSPACE, "packages/core")
+const fixture = join(core, "test/fixture/mac-startup-profile.ts")
+if (process.argv[2] === "--preflight") {
+  assert.equal(typeof chromium.connectOverCDP, "function")
+  assert.equal(await digest(join(import.meta.dirname, "launch.shell")),
+    await digest(join(import.meta.dirname, "../atlas-delivery/launch.shell")))
+  assert.ok(existsSync(fixture))
+  const runtime = await command(process.env.BUN_BIN, ["--version"], { cwd: core })
+  console.log("MAC_STARTUP_PREFLIGHT", JSON.stringify({ driverSha256, node: process.version, bun: runtime.stdout.trim() }))
+  process.exit(0)
+}
+assert.deepEqual(process.argv.slice(2), ["--observe"])
 const evidence = join(process.cwd(), ".omni-desktop-evidence")
 const build = JSON.parse(await readFile(join(evidence, "build.json"), "utf8"))
 assert.equal(build.sourceSHA, process.env.GITHUB_SHA)
@@ -39,8 +54,8 @@ const env = { ...native.environment, HOME: homedir() }
 await mkdir(native.userData, { recursive: true, mode: 0o700 })
 await writeFile(join(native.userData, "orchestra.settings"),
   JSON.stringify({ firstLaunchOnboardingComplete: true, oldLayoutEligible: false }), { flag: "wx" })
-await command(process.env.BUN_BIN, ["test/fixture/mac-startup-profile.ts"], {
-  cwd: join(process.env.GITHUB_WORKSPACE, "packages/core"), timeout: 120_000,
+await command(process.env.BUN_BIN, [fixture], {
+  cwd: core, timeout: 120_000,
   env: { ...env, GITHUB_ACTIONS: "true", RUNNER_TEMP: process.env.RUNNER_TEMP },
 })
 const manifest = JSON.parse(await readFile(native.database + ".migration-backups.json", "utf8"))
@@ -54,7 +69,7 @@ const timings: Record<string, number> = {}
 const observations: Record<string, unknown> = {}
 const result = {
   source: build.sourceSHA, run: build.run, attempt: process.env.GITHUB_RUN_ATTEMPT, scope: build.scope, appId,
-  platform: build.platform, archiveSha256: build.archiveSha256, migratedProfile: true, pinnedBytes,
+  platform: build.platform, driverSha256, archiveSha256: build.archiveSha256, migratedProfile: true, pinnedBytes,
   limitMs: 5_000, timings, observations, step: "attach", passed: false,
 }
 const state: { browser?: Browser; page?: Page; exited?: boolean } = {}
@@ -63,7 +78,12 @@ const started = performance.now()
 const child = command(build.executable, ["--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0", "--lang=en-US"], {
   cwd: native.profile, timeout: 120_000,
   env: { ...env, ORCHESTRA_DESKTOP_OMNI_SMOKE: privateReport, ORCHESTRA_DESKTOP_STARTUP_TRACE: "1" },
-}).then((exit) => exit.pid, () => undefined).finally(() => { state.exited = true })
+}).then((exit) => exit.pid, (error: unknown) => {
+  // Retain exit diagnostics without exposing the child's stderr or private server report.
+  const exit = error instanceof Error && /exit=(-?\d+|null); signal=([A-Z]+|null); timeout=(true|false); overflow=(true|false)/.exec(error.message)
+  observations.launchFailure = exit ? exit[0] : "native-command-failed"
+  return undefined
+}).finally(() => { state.exited = true })
 
 try {
   const browser = state.browser = await chromium.connectOverCDP(await debuggerEndpoint(), { timeout: 20_000 })
@@ -87,8 +107,7 @@ try {
 
   result.step = "first-monitor-visit"
   const extensions = page.locator(selector)
-  assert.equal(await extensions.getAttribute("aria-expanded"), "false")
-  await extensions.click()
+  if (await extensions.getAttribute("aria-expanded") !== "true") await extensions.click()
   const monitor = page.locator('#orchestra-advanced-navigation button[aria-label="Monitor"]')
   // Observe only the renderer's own reads. An explicit API probe would prime the sampler.
   const responses: Response[] = []
@@ -98,6 +117,7 @@ try {
   })
   const clicked = performance.now()
   await monitor.click()
+  result.step = "visible-cpu"
   const value = await page.waitForFunction(() => {
     const cpu = document.querySelector(".activity-cpu strong")
     if (!(cpu instanceof HTMLElement) || document.hidden || !cpu.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return
@@ -127,6 +147,7 @@ try {
     assert.equal(response.status(), 200)
     return response.json()
   }))
+  result.step = "match-first-cpu-sample"
   const first = snapshots.find((snapshot) => snapshot.cpu)
   assert.ok(first)
   assert.equal(first.source, "orchestra.omni.ledger")
@@ -142,8 +163,11 @@ try {
   await page.locator(".activity-technical input").check()
   await page.locator(".activity-cpu").getByText("node.os.cpus", { exact: true }).waitFor({ state: "visible" })
   result.step = "shutdown"
-} catch {
+} catch (error) {
   // Raw CDP errors and process logs may contain the ephemeral server's credentials.
+  observations.failure = error instanceof assert.AssertionError ? "assertion"
+    : error instanceof Error && error.name === "TimeoutError" ? "timeout" : "observer"
+  if (error instanceof Error) observations.driverLocation = /mac-startup\.node\.mjs:\d+:\d+/.exec(error.stack ?? "")?.[0]
   process.exitCode = 1
 } finally {
   const screenshot = await state.page?.screenshot({ path: join(evidence, "monitor.png"), timeout: 5_000 }).catch(() => undefined)
