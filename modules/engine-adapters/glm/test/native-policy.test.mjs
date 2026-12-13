@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test"
+import { resolve } from "node:path"
 import { CLI_VERSION, codingPlanRegistry, nativeFactoryOptions, observeNativeRegistry, SOURCE } from "../native/policy.mjs"
 
 // Unit data represents a published native snapshot. It is not live account or entitlement evidence.
@@ -66,14 +67,19 @@ test("trusted native composition retains the actual auth port and explicit Core 
   const routing = { nativeRouting: true }
   const selected = { providerId: "unit-coding-plan", modelId: "unit-model", options: { reasoningLevel: "disabled" } }
   const tools = ["mcp__orchestra__unit"]
-  const options = nativeFactoryOptions({
-    sessionId: "unit-session", workspaceHookTrustEnabled: true,
-    runtimeConfig: { workingDirectory: "/owned/workspace", toolAllowlist: tools, mcp: { enabled: true, servers: {} } },
-  }, {
-    cwd: "/owned/workspace", env: { HOME: "/owned/home", ZCODE_DATA_BASE_DIR: "/native-account" },
+  const cwd = resolve("owned", "workspace")
+  const owner = {
+    cwd, env: { HOME: resolve("owned", "home"), ZCODE_DATA_BASE_DIR: resolve("native-account") },
     registry, hookPolicy, providerEndpointRoutingPort: routing,
     provider: { configuredDefaultModelSelection: selected, providerRuntimeHeadersPort: headers },
-  })
+  }
+  const create = (workingDirectory) => nativeFactoryOptions({
+    sessionId: "unit-session", workspaceHookTrustEnabled: true,
+    runtimeConfig: { workingDirectory, toolAllowlist: tools, mcp: { enabled: true, servers: {} } },
+  }, owner)
+  expect(() => create(resolve("owned", "other"))).toThrow("Native conversation workspace differs from its process owner")
+  const options = create(cwd)
+  expect(options.workspaceKey).toBe(cwd)
   expect(options.providerRuntimeHeadersPort).toBe(headers)
   expect(options.providerEndpointRoutingPort).toBe(routing)
   expect(options.providerRegistry).toBe(registry)
@@ -83,5 +89,5 @@ test("trusted native composition retains the actual auth port and explicit Core 
   expect(options.workspaceHookReviewHost).toBeUndefined()
   expect(options.runtimeConfig.toolAllowlist).toEqual(tools)
   expect(options.runtimeConfig.toolAllowlist).not.toBe(tools)
-  expect(options.env).toEqual({ HOME: "/owned/home", ZCODE_DATA_BASE_DIR: "/native-account" })
+  expect(options.env).toEqual({ HOME: resolve("owned", "home"), ZCODE_DATA_BASE_DIR: resolve("native-account") })
 })

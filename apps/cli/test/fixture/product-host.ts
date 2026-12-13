@@ -9,6 +9,7 @@ const home = fs.mkdtempSync(path.join(os.tmpdir(), "orchestra-product-host-"))
 process.once("exit", () => fs.rmSync(home, { recursive: true, force: true }))
 Object.assign(process.env, {
   ORCHESTRA_DB: ":memory:",
+  ORCHESTRA_ZCODE_ACCOUNT_TYPE: "zai",
   ORCHESTRA_INHERIT_CREDENTIALS: "0",
   ORCHESTRA_DISABLE_MODELS_FETCH: "true",
   XDG_DATA_HOME: path.join(home, "data"),
