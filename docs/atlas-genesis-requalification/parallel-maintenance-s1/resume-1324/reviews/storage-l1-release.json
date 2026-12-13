@@ -1,0 +1,420 @@
+{
+  "schema": "genesis.paired-storage-l1-documentary-release/v1",
+  "coordinator": "/root",
+  "recorded_utc": "2026-12-13T07:46:20.427392+00:00",
+  "status": "PAIRED_DOCUMENTARY_PASS",
+  "scope": "Three exact prepared runtime storage L1 bodies; historical H and bounded static comparison C",
+  "source_H": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "packet": {
+    "path": "s1-next-batch/review-packet.md",
+    "bytes": 93148,
+    "sha256": "2a46deddde57632e684ebc80e541eac6b6f7cb1c93cf105658ee273daa86db11"
+  },
+  "manifest": {
+    "path": "s1-next-batch/manifest.json",
+    "bytes": 12161,
+    "sha256": "a47b1275f61820e8ae1784531185b53bd78c5a1a64f304d6635361c1cd808c97"
+  },
+  "transmission": {
+    "path": "s1-next-batch/dispatch/transmission.json",
+    "bytes": 20419,
+    "sha256": "4eb250075c17ae8cbaee8bf12462d4fb97b61ea3e167300f6ef5de137567a0fc"
+  },
+  "bodies": [
+    {
+      "key": "s1.runtime.effect_sqlite.l1",
+      "path": "s1-next-batch/bodies/s1.runtime.effect_sqlite.l1.md",
+      "bytes": 4228,
+      "sha256": "71b9fbf5521fd024b90b83c1bfc51cdc044e4f247042f6fefba253804928cde6"
+    },
+    {
+      "key": "s1.runtime.http_recorder.l1",
+      "path": "s1-next-batch/bodies/s1.runtime.http_recorder.l1.md",
+      "bytes": 4094,
+      "sha256": "0bd59a50c329cae7858a5b035213b65ac853bd04b7ccf5cdd7f6b72982f9f3b9"
+    },
+    {
+      "key": "s1.runtime.llm_recording.l1",
+      "path": "s1-next-batch/bodies/s1.runtime.llm_recording.l1.md",
+      "bytes": 3817,
+      "sha256": "af2f69adb8bfc89a1a63caf0997995f4c2630632c72bb2343f32cde8e24438b7"
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "/root/resume_j1",
+      "original_response": {
+        "path": "reviews/storage-l1-j1-original.md",
+        "bytes": 14223,
+        "sha256": "b8dd78b7f6085476a018adb64a97f2540f6f2ee49a6f59665d2d35bdb19c6c5d"
+      },
+      "actual_local_cells": 63,
+      "global_CC2": "HOLD",
+      "criteria": [
+        {
+          "criterion": "GO-A1",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS.** Explica adapter, transação, finalização, migração e limites Node; E21/E22/C30–C33.",
+            "s1.runtime.http_recorder.l1": "**PASS.** Explica modos, matching, replay, redação e empacotamento; C34–C39/E23–E30.",
+            "s1.runtime.llm_recording.l1": "**PASS.** Explica harness, ledger, fixtures e o significado limitado das declarações; C12–C14."
+          }
+        },
+        {
+          "criterion": "GO-A2",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS.** Original e dois patches do ledger 91 preservam conhecimento utilizável.",
+            "s1.runtime.http_recorder.l1": "**PASS.** Reutiliza o corpo histórico e dois patches, mantendo contratos e lacunas.",
+            "s1.runtime.llm_recording.l1": "**PASS.** Ledger 92 e dois patches conservam a síntese e os limites de cobertura."
+          }
+        },
+        {
+          "criterion": "GO-A3",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS.** Âncoras conduzem aos ramos de transação, migração e Node necessários à consulta.",
+            "s1.runtime.http_recorder.l1": "**PASS.** A distinção HTTP/socket interno/público orienta o aprofundamento pertinente.",
+            "s1.runtime.llm_recording.l1": "**PASS.** Harness, ledger, adapter e deltas de testes permitem consulta delimitada."
+          }
+        },
+        {
+          "criterion": "GO-A4",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS.** Reúso declarado de 32 referências iguais; delta AGENTS separado do domínio.",
+            "s1.runtime.http_recorder.l1": "**PASS.** Reúso declarado de 24 referências iguais; não presume integração ou execução.",
+            "s1.runtime.llm_recording.l1": "**PASS.** Distingue 54 ocorrências iguais de AGENTS e dos dois testes alterados."
+          }
+        },
+        {
+          "criterion": "GO-A5",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS.** Autoridade histórica, comparação C e adoção atual permanecem distintas.",
+            "s1.runtime.http_recorder.l1": "**PASS.** Observação de fonte não vira disponibilidade, compatibilidade ou replay atual.",
+            "s1.runtime.llm_recording.l1": "**PASS.** Validade histórica e declarações atuais não se tornam conformance de provider."
+          }
+        },
+        {
+          "criterion": "GO-A6",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS.** Identidade/replay são atribuídos ao trabalho mecânico; interpretação está delimitada.",
+            "s1.runtime.http_recorder.l1": "**PASS.** Os patches e suportes permitem revisão finita sem novo mecanismo de execução.",
+            "s1.runtime.llm_recording.l1": "**PASS.** A revisão trata aplicabilidade e dois deltas estáticos, sem novo inventário."
+          }
+        },
+        {
+          "criterion": "GO-A7",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS.** Documenta pacotes e protocolo existentes, sem plataforma adicional.",
+            "s1.runtime.http_recorder.l1": "**PASS.** Não propõe store, API ou orquestração substituta.",
+            "s1.runtime.llm_recording.l1": "**PASS.** Usa o harness, ledger e registros existentes, sem novo gate."
+          }
+        },
+        {
+          "criterion": "QS-1",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS.** C30/C31 sustentam recusas; ausência de consumidores Node é atribuída à documentação.",
+            "s1.runtime.http_recorder.l1": "**PASS.** Diferencia garantias locais e limitações de cronologia, paths, segredos e rede.",
+            "s1.runtime.llm_recording.l1": "**PASS.** Distingue declaração, fixture, skip, lacuna e recibo; deltas não viram resultados."
+          }
+        },
+        {
+          "criterion": "QS-2",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS.** Permite localizar falha de limpeza, recusa de migração e limite do adapter.",
+            "s1.runtime.http_recorder.l1": "**PASS.** Permite escolher modo e reconhecer diferenças entre APIs e fronteiras do replay.",
+            "s1.runtime.llm_recording.l1": "**PASS.** Permite interpretar cassette ausente, ledger obsoleto e caso renomeado."
+          }
+        },
+        {
+          "criterion": "QS-3",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS.** Dois patches de temporalidade/aplicabilidade; nenhum mecanismo produtivo novo.",
+            "s1.runtime.http_recorder.l1": "**PASS.** Reúso do preparado, sem alteração de implementação ou política de recorder.",
+            "s1.runtime.llm_recording.l1": "**PASS.** Preserva o corpo e acrescenta apenas a comparação já preparada."
+          }
+        },
+        {
+          "criterion": "QS-4",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS.** Respeita conexão, scope, savepoints e journal, mantendo Core fora da autoridade.",
+            "s1.runtime.http_recorder.l1": "**PASS.** Trata validação, persistência de cassette e exports com limites explícitos.",
+            "s1.runtime.llm_recording.l1": "**PASS.** O harness não substitui autorização, operação do provider ou contrato de transporte."
+          }
+        },
+        {
+          "criterion": "QS-5",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS.** Há implementação literal decisiva; execução controlada permanece nos quatro holds.",
+            "s1.runtime.http_recorder.l1": "**PASS.** Há ramos literais de replay/redação/pack; os quatro holds operacionais permanecem.",
+            "s1.runtime.llm_recording.l1": "**PASS.** Há harness e asserts literais; execução e conformance permanecem nos três holds."
+          }
+        },
+        {
+          "criterion": "QS-6",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS.** Fontes e deltas finitos; nenhum custo ou resultado de execução inventado.",
+            "s1.runtime.http_recorder.l1": "**PASS.** Reutiliza suporte histórico e declara ausência de medição da montagem.",
+            "s1.runtime.llm_recording.l1": "**PASS.** Mantém amostragem e metadados históricos, sem alegar novo censo gratuito."
+          }
+        },
+        {
+          "criterion": "CC-1",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS local.** 33 ocorrências declaradas, quatro holds e três gaps reconciliados no pacote.",
+            "s1.runtime.http_recorder.l1": "**PASS local.** 25 ocorrências declaradas, quatro holds e três gaps com disposição.",
+            "s1.runtime.llm_recording.l1": "**PASS local.** 57 ocorrências e profundidades históricas explicitadas; três holds e três gaps preservados."
+          }
+        },
+        {
+          "criterion": "CC-2",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS local / HOLD completo.** L1 útil examinado; acesso real e cadeia L1–L4 não demonstrados.",
+            "s1.runtime.http_recorder.l1": "**PASS local / HOLD completo.** Contribuição documental aceita; consumo e cadeia completa permanecem abertos.",
+            "s1.runtime.llm_recording.l1": "**PASS local / HOLD completo.** Evidência local útil; binding, consumidores e níveis superiores não fechados."
+          }
+        },
+        {
+          "criterion": "CC-3",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS.** Decisões e consequências aparecem nos contratos de falha, init e limitação Node.",
+            "s1.runtime.http_recorder.l1": "**PASS.** Modos, matching, cronologia, redação e exports possuem conteúdo concreto.",
+            "s1.runtime.llm_recording.l1": "**PASS.** Regras do harness e interpretação das evidências são explicadas substantivamente."
+          }
+        },
+        {
+          "criterion": "CC-7",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS.** README/AGENTS, paridade de queries, stream Node e integração Core têm disposição explícita.",
+            "s1.runtime.http_recorder.l1": "**PASS.** Scripts, exports, fixture não lida e verificações não executadas permanecem delimitados.",
+            "s1.runtime.llm_recording.l1": "**PASS.** Cobertura histórica, metadata-only, observer e testes não executados permanecem visíveis."
+          }
+        },
+        {
+          "criterion": "GO-I1",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS.** Original, preparado, referências e antes/depois dos dois patches estão identificados.",
+            "s1.runtime.http_recorder.l1": "**PASS.** Identidades e patches preservam a separação entre original e sucessor documental.",
+            "s1.runtime.llm_recording.l1": "**PASS.** Linhagem do ledger 92 e patches não substitui o registro histórico."
+          }
+        },
+        {
+          "criterion": "GO-I2",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS.** Igualdade de fonte não prova uso, paridade ou integração; README não vira censo.",
+            "s1.runtime.http_recorder.l1": "**PASS.** Fonte e intenção de verificação não viram execução ou garantia completa de segurança.",
+            "s1.runtime.llm_recording.l1": "**PASS.** Nomes de casos e amostras não viram execução, sucesso ou cobertura integral."
+          }
+        },
+        {
+          "criterion": "GO-I7",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS.** Material recebido foi tratado como dado; nenhuma operação foi realizada.",
+            "s1.runtime.http_recorder.l1": "**PASS.** Código de rede, ambiente e escrita permaneceu evidência textual, sem execução.",
+            "s1.runtime.llm_recording.l1": "**PASS.** Nenhum teste, credencial, fixture regenerada ou oracle foi acessado nesta revisão."
+          }
+        },
+        {
+          "criterion": "GO-I8",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS.** A decisão usa os ramos substantivos; hashes e nomes de testes não bastaram.",
+            "s1.runtime.http_recorder.l1": "**PASS.** A diferença real entre APIs e suas recusas fundamenta o julgamento.",
+            "s1.runtime.llm_recording.l1": "**PASS.** A decisão depende das regras e asserts transcritos, sem inferir resultado pelos metadados."
+          }
+        }
+      ],
+      "mandatory_findings": [],
+      "evidence_requests": []
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "original_response": {
+        "path": "reviews/storage-l1-j2-original.md",
+        "bytes": 14840,
+        "sha256": "d068d8e20a506d3c70040a68f9d6385a148aeb451bcf2b34b8af95946a51fe85"
+      },
+      "actual_local_cells": 63,
+      "global_CC2": "HOLD",
+      "criteria": [
+        {
+          "criterion": "GO-A1",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS** — Explica transação, falhas, migração e fronteira Node; E21/C30/C31/E22/C33.",
+            "s1.runtime.http_recorder.l1": "**PASS** — Explica modos, matching, segurança limitada, sockets e pacote; C34–C39/E23–E30.",
+            "s1.runtime.llm_recording.l1": "**PASS** — Explica harness, ledger, fixtures e valor probatório; C12–C14/ΔC."
+          }
+        },
+        {
+          "criterion": "GO-A2",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS** — Reutiliza original e dois patches do ledger 91, preservando limites.",
+            "s1.runtime.http_recorder.l1": "**PASS** — Reutiliza original e dois patches do ledger 91, sem nova autoria de implementação.",
+            "s1.runtime.llm_recording.l1": "**PASS** — Reutiliza original e dois patches do ledger 92; deltas estão separados."
+          }
+        },
+        {
+          "criterion": "GO-A3",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS** — Corpo completo e suporte decisivo permitem consulta delimitada; E21–E22/C30–C33.",
+            "s1.runtime.http_recorder.l1": "**PASS** — Evidência permite localizar modo, replay, redaction e exports sem ampliar a fatia.",
+            "s1.runtime.llm_recording.l1": "**PASS** — Harness e dois testes alterados têm suporte literal localizado; C12–C14/ΔC."
+          }
+        },
+        {
+          "criterion": "GO-A4",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS** — Reúso das 32 identidades atribuído ao ledger; AGENTS separado da adoção da aplicação.",
+            "s1.runtime.http_recorder.l1": "**PASS** — Reúso das 24 identidades mantém a distinção das APIs e os limites históricos.",
+            "s1.runtime.llm_recording.l1": "**PASS** — Separa 54 ocorrências iguais dos dois testes alterados e do delta AGENTS."
+          }
+        },
+        {
+          "criterion": "GO-A5",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS** — Autoridade histórica, comparação C e ausência de execução são explícitas.",
+            "s1.runtime.http_recorder.l1": "**PASS** — Fonte histórica e identidade C não se tornam integração ou teste atual.",
+            "s1.runtime.llm_recording.l1": "**PASS** — Declarações, sampling histórico, atualidade C e execução ficam distintos."
+          }
+        },
+        {
+          "criterion": "GO-A6",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS** — Replay de patches é evidência mecânica atribuída; interpretação está apoiada no código.",
+            "s1.runtime.http_recorder.l1": "**PASS** — Identidade e seleção mecânica não substituem a análise de replay e redaction.",
+            "s1.runtime.llm_recording.l1": "**PASS** — Scan/replay preservados; a interpretação dos asserts permanece delimitada."
+          }
+        },
+        {
+          "criterion": "GO-A7",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS** — Usa protocolo e registros existentes; não introduz camada de armazenamento.",
+            "s1.runtime.http_recorder.l1": "**PASS** — Nenhuma plataforma ou porta nova é proposta pela documentação.",
+            "s1.runtime.llm_recording.l1": "**PASS** — Harness e registros existentes são descritos sem criar mecanismo paralelo."
+          }
+        },
+        {
+          "criterion": "QS-1",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS** — Afirmações decisivas correspondem aos excertos; uso de Core permanece lacuna.",
+            "s1.runtime.http_recorder.l1": "**PASS** — Recusas, cronologia e limites são rastreáveis; não promete segurança completa.",
+            "s1.runtime.llm_recording.l1": "**PASS** — Distingue declaração, fixture, skip, gap e recibo; C12–C14/ΔC."
+          }
+        },
+        {
+          "criterion": "QS-2",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS** — Orienta onde verificar cleanup, upgrade, paridade e adoção Node/Core.",
+            "s1.runtime.http_recorder.l1": "**PASS** — Permite escolher modo/API e identificar provas de replay ou pacote ainda necessárias.",
+            "s1.runtime.llm_recording.l1": "**PASS** — Permite avaliar ausência, renomeação e valor de uma cassette sem inferir PASS."
+          }
+        },
+        {
+          "criterion": "QS-3",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS** — Dois patches preparados; nenhuma mudança de produto ou mecanismo adicional.",
+            "s1.runtime.http_recorder.l1": "**PASS** — Mesmos bytes preparados e nenhum novo mecanismo de recorder.",
+            "s1.runtime.llm_recording.l1": "**PASS** — Reúso do preparado; mudanças limitadas à autoridade e comparação estática."
+          }
+        },
+        {
+          "criterion": "QS-4",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS** — Preserva conexão, finalização, journal e separação adapter/aplicação.",
+            "s1.runtime.http_recorder.l1": "**PASS** — Preserva fronteiras de entrada, cassette, API interna/pública e exportação.",
+            "s1.runtime.llm_recording.l1": "**PASS** — Preserva responsabilidade do harness e necessidade de evidência do consumidor/provider."
+          }
+        },
+        {
+          "criterion": "QS-5",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS** — E21/C30/C31/E22 sustentam os mecanismos; execução continua nos holds.",
+            "s1.runtime.http_recorder.l1": "**PASS** — Código sustenta os contratos documentados; não há alegação de replay ou build executado.",
+            "s1.runtime.llm_recording.l1": "**PASS** — Asserções alteradas estão transcritas; nenhuma delas é convertida em resultado de teste."
+          }
+        },
+        {
+          "criterion": "QS-6",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS** — Revisão finita e reúso explícito; custo não medido não é declarado zero.",
+            "s1.runtime.http_recorder.l1": "**PASS** — Mesmo escopo econômico declarado, sem novo censo ou reset.",
+            "s1.runtime.llm_recording.l1": "**PASS** — Reúso de amostras e notas; nenhuma contagem de execução/custo inventada."
+          }
+        },
+        {
+          "criterion": "CC-1",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS local** — 33 ocorrências e três gaps reconciliados no registro atribuído; não fecha S1.",
+            "s1.runtime.http_recorder.l1": "**PASS local** — 25 ocorrências e três gaps mantêm o escopo do corpo; não são censo global.",
+            "s1.runtime.llm_recording.l1": "**PASS local** — 57 ocorrências e três gaps preservados; metadata-only não vira leitura."
+          }
+        },
+        {
+          "criterion": "CC-2",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS local / HOLD superior** — Contribuição documental útil; acesso real e cadeia L1–L4 não demonstrados aqui.",
+            "s1.runtime.http_recorder.l1": "**PASS local / HOLD superior** — Corpo documental suficiente; consumo e cadeia completa permanecem abertos.",
+            "s1.runtime.llm_recording.l1": "**PASS local / HOLD superior** — Registro de evidência útil; não fecha consumidores, níveis superiores ou missão."
+          }
+        },
+        {
+          "criterion": "CC-3",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS** — Há substância sobre comportamento, decisões de falha e manutenção, além dos títulos.",
+            "s1.runtime.http_recorder.l1": "**PASS** — Há consequências concretas dos modos, APIs, matching e empacotamento.",
+            "s1.runtime.llm_recording.l1": "**PASS** — Há regras concretas de evidência, ausência e manutenção do ledger."
+          }
+        },
+        {
+          "criterion": "CC-7",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS** — README/AGENTS, queries, Node e obrigações Core recebem disposição explícita; HG.",
+            "s1.runtime.http_recorder.l1": "**PASS** — Scripts, exports, fixture não lida e compatibilidade permanecem qualificados; HG.",
+            "s1.runtime.llm_recording.l1": "**PASS** — Sampling, metadata-only, observer histórico e testes não executados permanecem visíveis."
+          }
+        },
+        {
+          "criterion": "GO-I1",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS** — Original, autoridade e dois patches preservados com identidades declaradas.",
+            "s1.runtime.http_recorder.l1": "**PASS** — Original e patches preservados; nenhuma alteração nova de corpo.",
+            "s1.runtime.llm_recording.l1": "**PASS** — Original, patches e limites históricos conservados, sem reescrever prova anterior."
+          }
+        },
+        {
+          "criterion": "GO-I2",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS** — README de consumidores não é import analysis; fonte igual não comprova integração.",
+            "s1.runtime.http_recorder.l1": "**PASS** — Fixture e código não comprovam rede, segurança, pacote ou consumidores reais.",
+            "s1.runtime.llm_recording.l1": "**PASS** — Intenção e asserções não viram execução; cassette renomeada não vira prova."
+          }
+        },
+        {
+          "criterion": "GO-I7",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS** — Revisão por mensagens públicas; instruções importadas tratadas como dados.",
+            "s1.runtime.http_recorder.l1": "**PASS** — Nenhuma operação ou acesso a segredos foi realizado nesta revisão.",
+            "s1.runtime.llm_recording.l1": "**PASS** — Nenhum teste, provider, oracle ou credencial foi acessado nesta revisão."
+          }
+        },
+        {
+          "criterion": "GO-I8",
+          "literal_cells": {
+            "s1.runtime.effect_sqlite.l1": "**PASS** — Parecer apoiado em conteúdo e limites; hashes não foram usados como suficiência.",
+            "s1.runtime.http_recorder.l1": "**PASS** — Distinções semânticas verificadas nos trechos, além de estrutura e identidades.",
+            "s1.runtime.llm_recording.l1": "**PASS** — Nomes, counts e hashes não substituem asserções, execução ou juízo independente."
+          }
+        }
+      ],
+      "mandatory_findings": [],
+      "evidence_requests": []
+    }
+  ],
+  "actual_local_cells": 126,
+  "new_body_patches": 0,
+  "preserved_holds": 11,
+  "preserved_gaps": 9,
+  "global_CC2": "HOLD",
+  "native_binding": "PENDING",
+  "consumer_acceptance": "NOT_CLAIMED",
+  "higher_layer_release": false,
+  "global_acceptance": false,
+  "response_preservation": "Complete actual agent messages transcribed by ROOT as UTF-8 with final LF; not provider byte attestation"
+}

@@ -1,0 +1,172 @@
+{
+  "schema": "genesis.d10-consumer-operation/v1",
+  "case": "S1-04-D10",
+  "consumer": "/root/d10_consumer",
+  "mode": "deep",
+  "run": "49082257085",
+  "sequence": 1,
+  "candidate": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "generation": "a82d3b438e0123abe446ac99e164028c3be1fd1ef0f13b3ed93f796d9f8d2db1",
+  "manifest": "3886d7c17ce8b2cb538f61395e752f94e7fe2e7f8f754b6bc9ab4cc629f458de",
+  "request": {
+    "operation": "index",
+    "query": {
+      "scope": "orchestra.s1",
+      "need": "component"
+    }
+  },
+  "request_origin": "INDEPENDENT_CONSUMER",
+  "request_transport": {
+    "origin": "INITIAL_INDEPENDENT_CONSUMER_REQUEST",
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/d10-executor-draft/initial-request.json",
+    "bytes": 98,
+    "sha256": "38dad2ee3dbd2234d30095aebf46a9f8b4b0785870b045dd56d7f366e3325e1b"
+  },
+  "original_request": {
+    "bytes": 98,
+    "sha256": "38dad2ee3dbd2234d30095aebf46a9f8b4b0785870b045dd56d7f366e3325e1b"
+  },
+  "native_query": {
+    "bytes": 53,
+    "sha256": "a4b44fade3eab81140498bd1419452c427c49b3f37bde1973f8dec95bbe64cb6"
+  },
+  "native_command": {
+    "schema": "genesis.d10-command-attempt/v1",
+    "label": "native-call-001",
+    "argv": [
+      "/home/runner/work/_temp/genesis-d10-1324/runtime/bin/bun",
+      "/home/runner/work/_temp/genesis-d10-1324/runtime/modules/atlas/scripts/genesis-evaluation.ts",
+      "index",
+      "/tmp/genesis-membership-v2-1324cbe454b9/baseline",
+      "/home/runner/work/_temp/genesis-d10-1324/results/private/queries/call-001/query.json"
+    ],
+    "cwd": "/home/runner/work/_temp/genesis-d10-1324/runtime/modules/atlas",
+    "started_utc": "2026-12-13T07:34:11.102134+00:00",
+    "status": "COMPLETED",
+    "automatic_retry": false,
+    "environment_keys": [
+      "ATLAS_ACTOR",
+      "GIT_CONFIG_GLOBAL",
+      "GIT_CONFIG_NOSYSTEM",
+      "GIT_OPTIONAL_LOCKS",
+      "GIT_TERMINAL_PROMPT",
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "PATH",
+      "TZ"
+    ],
+    "github_credentials_not_forwarded": true,
+    "ratifier_forwarded_only_for_this_admission": false,
+    "pid": 3653,
+    "exit_code": 0,
+    "finished_utc": "2026-12-13T07:34:13.724340+00:00",
+    "elapsed_seconds": 2.621845,
+    "stdout": {
+      "private_path": "operations/08-native-call-001/stdout.txt",
+      "bytes": 2572,
+      "sha256": "7a64b8cbbad2076b7e3e3c230684ee1ad5d28dff7c7616a0a3b5706865fd9a15"
+    },
+    "stderr": {
+      "private_path": "operations/08-native-call-001/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "response_kind": "index",
+  "observed_evaluation": {
+    "phase": "evaluation",
+    "evaluationPlan": "3d4067f58d7f995937d7f2f351012c054f79acbfd4360544ac3319de36448a7a",
+    "obligationSet": "67a61fcb3816b1d8e75ba5c07def05b4db58ce2d90924ce66ddbb6f9520b0c4c",
+    "evaluationCandidate": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+    "generation": "a82d3b438e0123abe446ac99e164028c3be1fd1ef0f13b3ed93f796d9f8d2db1",
+    "manifest": "3886d7c17ce8b2cb538f61395e752f94e7fe2e7f8f754b6bc9ab4cc629f458de"
+  },
+  "observed_evaluation_context": null,
+  "before": {
+    "schema": "genesis.d10-host-budget-snapshot/v1",
+    "label": "call-001-before",
+    "recorded_utc": "2026-12-13T07:34:11.101418+00:00",
+    "root": "/tmp/genesis-membership-v2-1324cbe454b9/baseline",
+    "device": 64512,
+    "inode": 5015538,
+    "files": {
+      "evaluation-store.json": {
+        "bytes": 584,
+        "sha256": "d9cf2ecd775893ef54d22efcae2631a564aef7108565a2d7ffd6ac0f1628b05e"
+      },
+      "evaluation-policy.json": {
+        "bytes": 620,
+        "sha256": "8046b5014e4568a965acf8522c4bba6c78a34b4148cada451244d677feeec9e9"
+      },
+      "policy.json": {
+        "bytes": 134,
+        "sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96"
+      }
+    },
+    "budgets": [],
+    "pending_budget_entries": []
+  },
+  "after": {
+    "schema": "genesis.d10-host-budget-snapshot/v1",
+    "label": "call-001-after",
+    "recorded_utc": "2026-12-13T07:34:13.726164+00:00",
+    "root": "/tmp/genesis-membership-v2-1324cbe454b9/baseline",
+    "device": 64512,
+    "inode": 5015538,
+    "files": {
+      "evaluation-store.json": {
+        "bytes": 584,
+        "sha256": "d9cf2ecd775893ef54d22efcae2631a564aef7108565a2d7ffd6ac0f1628b05e"
+      },
+      "evaluation-policy.json": {
+        "bytes": 620,
+        "sha256": "8046b5014e4568a965acf8522c4bba6c78a34b4148cada451244d677feeec9e9"
+      },
+      "policy.json": {
+        "bytes": 134,
+        "sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96"
+      }
+    },
+    "budgets": [
+      {
+        "file": "evaluation-budget-3f0e5f3b43f132b2bb30a5536f23b759cadf19f0b88fe059afa5e1c0bd01899a.json",
+        "bytes": 287,
+        "sha256": "c39b83cc0babf6908cecfa26a0cf18ae52d0faf4386b5ce47225087474c20dd8",
+        "value": {
+          "schema": "evaluation-read-budget/v1",
+          "candidate": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+          "generation": "a82d3b438e0123abe446ac99e164028c3be1fd1ef0f13b3ed93f796d9f8d2db1",
+          "consumer": "S1-04-D10",
+          "mode": "deep",
+          "index_calls": 1,
+          "read_calls": 0,
+          "body_bytes_total": 0
+        }
+      }
+    ],
+    "pending_budget_entries": []
+  },
+  "attempts_used": {
+    "index_calls": 1,
+    "read_calls": 0
+  },
+  "limits": {
+    "index_calls": 2,
+    "read_calls": 3,
+    "body_bytes_total": 100000
+  },
+  "native_response_complete": true,
+  "stdout_json_parsed": true,
+  "continuation_allowed": true,
+  "failure": null,
+  "automatic_retry": false,
+  "budget_reset": false,
+  "domain_source_or_oracle_opened_by_bridge": false,
+  "isolation": "Instruction-bounded two-file delivery; no operating-system sandbox assertion",
+  "interpretation": "NONE",
+  "stdout": {
+    "bytes": 2572,
+    "sha256": "7a64b8cbbad2076b7e3e3c230684ee1ad5d28dff7c7616a0a3b5706865fd9a15"
+  }
+}

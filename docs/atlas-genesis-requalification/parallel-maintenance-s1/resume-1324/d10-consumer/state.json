@@ -16,5 +16,44 @@
   "restriction": "Instructional: no tools/files/network/other agents; not claimed technical isolation",
   "query_execution": "NOT_RUN",
   "first_query_choice": "Consumer chose index only; preserve adaptivity on the same host/store before any later read",
-  "next_gate": "Concrete finite faithful CI bridge and same-pair ISOLATED-PLAN supplement for D10-specific baseline generation"
+  "next_gate": "Concrete finite faithful CI bridge and same-pair ISOLATED-PLAN supplement for D10-specific baseline generation",
+  "current_status": "ANSWER_FROZEN_EXECUTION_CLOSED_JUDGMENT_PENDING",
+  "ci_run": 49082257085,
+  "ci_job": 150979687803,
+  "execution_commit": "862e50decf12fb786116cc70fdda4809863475f9",
+  "candidate_id": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "generation": "a82d3b438e0123abe446ac99e164028c3be1fd1ef0f13b3ed93f796d9f8d2db1",
+  "transport_exception": "Only original stdout and receipt for each already executed native query, at exact delivered paths",
+  "consumer_initial_reconfirmation": "Same operation/query; not a second call",
+  "updated_utc": "2026-12-13T07:34:20.638176+00:00",
+  "native_manifest": "3886d7c17ce8b2cb538f61395e752f94e7fe2e7f8f754b6bc9ab4cc629f458de",
+  "actual_native_calls": 2,
+  "native_debits": {
+    "schema": "evaluation-read-budget/v1",
+    "candidate": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+    "generation": "a82d3b438e0123abe446ac99e164028c3be1fd1ef0f13b3ed93f796d9f8d2db1",
+    "consumer": "S1-04-D10",
+    "mode": "deep",
+    "index_calls": 1,
+    "read_calls": 1,
+    "body_bytes_total": 43669
+  },
+  "latest_response_sha256": "aab4e393d1553f889861c9835c84f7fe49af88648da27bc3d7666973e2b20102",
+  "ci_conclusion": "success",
+  "final_answer": {
+    "path": "d10-consumer/final-answer-original.md",
+    "bytes": 4170,
+    "sha256": "b370d3d2d816ab322bbaa245fb86deb956cb20e66e7bb51c3220c01fa73d8b35"
+  },
+  "final_answer_freeze": {
+    "path": "d10-consumer/final-answer-freeze.json",
+    "bytes": 564,
+    "sha256": "d1ef162c91f194e064f01524e9fe42957248a1b8996dc26060bc3d5898d1e987"
+  },
+  "qualification": {
+    "path": "d10-ci-49082257085/qualification.json",
+    "bytes": 4197,
+    "sha256": "d94900b90db9d91163cc750dea34c32152fbd51679f92a61b33edcbf181daf4e"
+  },
+  "additional_queries": false
 }

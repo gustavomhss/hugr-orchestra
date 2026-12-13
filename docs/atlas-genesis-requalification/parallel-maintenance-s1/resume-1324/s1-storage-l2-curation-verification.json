@@ -1,0 +1,12 @@
+{
+  "schema": "genesis.storage-l2-curation-coordinator-verification/v1",
+  "coordinator": "/root",
+  "recorded_utc": "2026-12-13T07:30:28.723429+00:00",
+  "scope": "Curated material only; no patch, judgment or release",
+  "manifest_sha256": "4cf66292a0b64e8888a4af9cf30d79c167cef903b89cec35c0668fa9a17fddf5",
+  "verified_files": 33,
+  "body_sha256": "ebe4a3a632164af1cc9c9c1e37b49a8baff21dd46fa27a0cec81c05aa9aba04a",
+  "gate": "WAITING_THREE_L1_PAIRED_DECISIONS",
+  "native_execution": false,
+  "oracle_access": false
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "genesis.d10-actual-ci-qualification/v1",
+  "coordinator": "/root",
+  "recorded_utc": "2026-12-13T07:47:48.946384+00:00",
+  "run": 49082257085,
+  "job": 150979687803,
+  "attempt": 1,
+  "ci_conclusion": "success",
+  "control_commit": "862e50decf12fb786116cc70fdda4809863475f9",
+  "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "candidate_id": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "generation": "a82d3b438e0123abe446ac99e164028c3be1fd1ef0f13b3ed93f796d9f8d2db1",
+  "manifest": "3886d7c17ce8b2cb538f61395e752f94e7fe2e7f8f754b6bc9ab4cc629f458de",
+  "native_admission": "EMITTED",
+  "actual_admission_stdout": {
+    "path": "d10-ci-49082257085/coordinator-records/07-native-admit-stdout.txt",
+    "bytes": 880,
+    "sha256": "d9a56006e57432c745e793a179d32003c5b67668f16b418197673f234ff1a385"
+  },
+  "gates": [
+    {
+      "gate": "shape",
+      "pass": true
+    },
+    {
+      "gate": "truth",
+      "pass": true
+    },
+    {
+      "gate": "authz",
+      "pass": true
+    },
+    {
+      "gate": "ratify",
+      "pass": true
+    }
+  ],
+  "admission_pid": 2306,
+  "query_pids": [
+    3653,
+    3751
+  ],
+  "queries_attempted": 2,
+  "actual_debits": {
+    "schema": "evaluation-read-budget/v1",
+    "candidate": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+    "generation": "a82d3b438e0123abe446ac99e164028c3be1fd1ef0f13b3ed93f796d9f8d2db1",
+    "consumer": "S1-04-D10",
+    "mode": "deep",
+    "index_calls": 1,
+    "read_calls": 1,
+    "body_bytes_total": 43669
+  },
+  "same_root_device_inode": {
+    "root": "/tmp/genesis-membership-v2-1324cbe454b9/baseline",
+    "device": 64512,
+    "inode": 5015538
+  },
+  "authority_files_unchanged_between_queries": true,
+  "ledger_continuity_verified": true,
+  "pending_budget_files": [],
+  "materialization_files_preserved_from_preparation": 2015,
+  "only_added_files_from_preparation": [
+    "evaluation-admission-d10-01/J1-request.md",
+    "evaluation-admission-d10-01/J1-response.md",
+    "evaluation-admission-d10-01/J2-request.md",
+    "evaluation-admission-d10-01/J2-response.md",
+    "evaluation-admission-d10-01/binding.json"
+  ],
+  "query_period_materialization_files_unchanged": 2020,
+  "runtime_identity": {
+    "equal": true,
+    "before_sha256": "b2366ad143c38d6dddd87f4d8ef16ecc71f7674a006116c65bced9923ff914b9",
+    "after_sha256": "b2366ad143c38d6dddd87f4d8ef16ecc71f7674a006116c65bced9923ff914b9"
+  },
+  "private_custody": {
+    "schema": "genesis.d10-state-export/v1",
+    "exported": true,
+    "recorded_utc": "2026-12-13T07:38:50.881145+00:00",
+    "native_operations": 0,
+    "archive": {
+      "path": "d10-baseline-state.tar.gz",
+      "bytes": 9436120,
+      "sha256": "4b1451608fd4c0fe1078ae2e8d5ee9e72d504536cf28d027f1c5eed80f9c0b9f"
+    },
+    "inventory_sha256": "a1cf872277b657c127b7327e37881b72dec71bdb1cb448adde502028b5493ac2",
+    "source_restored": false,
+    "target_restored": false,
+    "budget_reset": false,
+    "classification": "Private custody only: complete baseline, opaque CAS and actual host-bound descriptor/ledgers. Not a rehost or replay authorization."
+  },
+  "public_artifact": {
+    "id": 16662534737,
+    "path": "d10-ci-49082257085/public.zip",
+    "bytes": 68482,
+    "sha256": "f28f310d571fac958b42074db6b33be3118ce37970d4c83bebae81b719b68cbc"
+  },
+  "private_artifact": {
+    "id": 16662758954,
+    "path": "d10-ci-49082257085/private.zip",
+    "bytes": 10022043,
+    "sha256": "a4c1483285fd3aab95225be54150a280fe7560484fe84db5d5a05daab615bf89"
+  },
+  "actual_final_answer": {
+    "path": "d10-consumer/final-answer-original.md",
+    "bytes": 4170,
+    "sha256": "b370d3d2d816ab322bbaa245fb86deb956cb20e66e7bb51c3220c01fa73d8b35"
+  },
+  "consumer_access_report": "Consumer reports complete reading of exactly four delivered files; one display truncation was recovered by reading smaller ranges. No outside access reported. Instruction-bounded separation only; not OS/provider attestation.",
+  "no_reset_or_automatic_replay": true,
+  "consumer_finished_without_further_queries": true,
+  "case_verdict": "PENDING_INDEPENDENT_JUDGMENT",
+  "global_acceptance": false
+}

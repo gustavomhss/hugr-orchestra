@@ -1,0 +1,150 @@
+[
+  {
+    "path": "public/admission-native-metadata.json",
+    "bytes": 637
+  },
+  {
+    "path": "public/config-original.json",
+    "bytes": 12426
+  },
+  {
+    "path": "public/consumer-file-transport.md",
+    "bytes": 2416
+  },
+  {
+    "path": "public/consumer-finish.json",
+    "bytes": 940
+  },
+  {
+    "path": "public/executor.py",
+    "bytes": 55775
+  },
+  {
+    "path": "public/export-state.json",
+    "bytes": 636
+  },
+  {
+    "path": "public/generation-allocation-original.json",
+    "bytes": 590
+  },
+  {
+    "path": "public/generation-allocation-provenance-original.json",
+    "bytes": 1015
+  },
+  {
+    "path": "public/mailbox/0002-receipt.json",
+    "bytes": 350
+  },
+  {
+    "path": "public/mailbox/0003-receipt.json",
+    "bytes": 350
+  },
+  {
+    "path": "public/native-descriptor-original.json",
+    "bytes": 584
+  },
+  {
+    "path": "public/operations/02-node-version/receipt.json",
+    "bytes": 1085
+  },
+  {
+    "path": "public/operations/01-control-head/receipt.json",
+    "bytes": 1082
+  },
+  {
+    "path": "public/operations/03-bun-version/receipt.json",
+    "bytes": 1134
+  },
+  {
+    "path": "public/operations/05-baseline-source-head/receipt.json",
+    "bytes": 1107
+  },
+  {
+    "path": "public/operations/06-native-init-store/receipt.json",
+    "bytes": 1492
+  },
+  {
+    "path": "public/operations/04-runtime-identity-before/receipt.json",
+    "bytes": 1336
+  },
+  {
+    "path": "public/operations/07-native-admit/receipt.json",
+    "bytes": 1477
+  },
+  {
+    "path": "public/operations/08-native-call-001/receipt.json",
+    "bytes": 1393
+  },
+  {
+    "path": "public/operations/09-native-call-002/receipt.json",
+    "bytes": 1393
+  },
+  {
+    "path": "public/operations/10-runtime-identity-after/receipt.json",
+    "bytes": 1333
+  },
+  {
+    "path": "public/principal-ratification-original.json",
+    "bytes": 7073
+  },
+  {
+    "path": "public/runtime-identity-comparison.json",
+    "bytes": 193
+  },
+  {
+    "path": "public/runtime-metadata-original.json",
+    "bytes": 865
+  },
+  {
+    "path": "public/snapshots/after-admission.json",
+    "bytes": 719
+  },
+  {
+    "path": "public/snapshots/before-consumption.json",
+    "bytes": 722
+  },
+  {
+    "path": "public/snapshots/call-001-after.json",
+    "bytes": 1331
+  },
+  {
+    "path": "public/snapshots/call-001-before.json",
+    "bytes": 719
+  },
+  {
+    "path": "public/snapshots/call-002-after.json",
+    "bytes": 1335
+  },
+  {
+    "path": "public/snapshots/final.json",
+    "bytes": 1326
+  },
+  {
+    "path": "public/state.json",
+    "bytes": 4742
+  },
+  {
+    "path": "public/snapshots/call-002-before.json",
+    "bytes": 1332
+  },
+  {
+    "path": "public/unit-custody.json",
+    "bytes": 383
+  },
+  {
+    "path": "responses/call-001/receipt.json",
+    "bytes": 6025
+  },
+  {
+    "path": "responses/call-001/stdout.json",
+    "bytes": 2572
+  },
+  {
+    "path": "responses/call-002/receipt.json",
+    "bytes": 6805
+  },
+  {
+    "path": "responses/call-002/stdout.json",
+    "bytes": 62835
+  }
+]

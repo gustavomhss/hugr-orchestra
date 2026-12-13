@@ -1,0 +1,31 @@
+{
+  "schema": "genesis.d10-faithful-delivery/v1",
+  "coordinator": "/root",
+  "delivered_utc": "2026-12-13T07:36:54.850899+00:00",
+  "consumer": "/root/d10_consumer",
+  "sequence": 2,
+  "native_artifact_id": 16662613992,
+  "artifact_sha256": "c671efc1ac496929d3bd09de7f1dc51167cc4e4f392a1668bd4051fe97898ec3",
+  "stdout": {
+    "bytes": 62835,
+    "sha256": "aab4e393d1553f889861c9835c84f7fe49af88648da27bc3d7666973e2b20102"
+  },
+  "receipt": {
+    "bytes": 6805,
+    "sha256": "484a17ff290b339a790809e9f4190776997b83f55f2e53ccee0bc016da3adb34"
+  },
+  "delivery": "Two exact paths via collaboration.send_message, sequential complete reading permitted",
+  "enrichment": false,
+  "consumer_read_confirmation": "Consumer final answer reports all four exact files fully read before final choice; one display truncation recovered by smaller ranges",
+  "native_debits": {
+    "schema": "evaluation-read-budget/v1",
+    "candidate": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+    "generation": "a82d3b438e0123abe446ac99e164028c3be1fd1ef0f13b3ed93f796d9f8d2db1",
+    "consumer": "S1-04-D10",
+    "mode": "deep",
+    "index_calls": 1,
+    "read_calls": 1,
+    "body_bytes_total": 43669
+  },
+  "provider_byte_attestation": false
+}

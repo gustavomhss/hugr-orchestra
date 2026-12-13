@@ -1,0 +1,38 @@
+{
+  "schema": "genesis.d10-label-provenance/v1",
+  "consumer_observation_preserved_verbatim": true,
+  "original_public_case_kind": "intermediate-direct-use",
+  "public_case_source": {
+    "path": "membership-review/references/payload/evaluation-plan-stage2/selected-original-d10.json",
+    "bytes": 582,
+    "sha256": "11a5ffe95e9cb877f76cf0fd4793e5d19e0f35eac40536e23b0b96c395c21b28"
+  },
+  "native_budget_mode": "deep",
+  "native_plan_source": {
+    "path": "membership-review/preparation/evaluation-plan.json",
+    "bytes": 78326,
+    "sha256": "98de48ff7be88eae01119b29d329b46421a452cd072a82f4761469ad24ed4940"
+  },
+  "pointers": {
+    "case_kind": "/case/kind",
+    "native_mode": "/consumer_modes/S1-04-D10",
+    "native_limits": "/read_limits/deep"
+  },
+  "native_limits": {
+    "index_calls": 2,
+    "read_calls": 3,
+    "body_bytes_total": 100000
+  },
+  "literal_original_case_limits": {
+    "index_calls": 2,
+    "read_calls": 3,
+    "body_bytes": 100000
+  },
+  "coordinator_interpretation": "The source fields are different axes: task kind and native budget mode. This observation is supplied for independent assessment; it does not change the original consumer answer.",
+  "initial_instruction_provenance": "Retrospective literal transcription by the same consumer from its message context after answer freeze; no provider byte attestation or new domain answer.",
+  "initial_instruction": {
+    "path": "d10-consumer/initial-instruction-recovered.txt",
+    "bytes": 1645,
+    "sha256": "ec568fce35445938d27292e2d1df815f5f95fe74018229ca4ad6330b4ced1421"
+  }
+}

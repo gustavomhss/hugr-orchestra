@@ -1,0 +1,8 @@
+{
+  "commit": "a95e7c980cc387918d3dccf205cccbf6c3beddf3",
+  "tree": "11394e449812f8b9022648715227d0ce278f7cee",
+  "branch": "genesis-d10-mailbox",
+  "path": "requests/49082257085/0003.json",
+  "source": "Consumer final answer explicitly closed without more queries",
+  "native_query": false
+}

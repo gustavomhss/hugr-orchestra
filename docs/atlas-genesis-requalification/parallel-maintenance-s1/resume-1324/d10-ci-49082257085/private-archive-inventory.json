@@ -1,0 +1,214 @@
+[
+  {
+    "path": "d10-state-inventory.json",
+    "bytes": 455233
+  },
+  {
+    "path": "d10-baseline-state.tar.gz",
+    "bytes": 9436120
+  },
+  {
+    "path": "mailbox/0003.json",
+    "bytes": 365
+  },
+  {
+    "path": "mailbox/0002.json",
+    "bytes": 468
+  },
+  {
+    "path": "materialization-before.json",
+    "bytes": 385180
+  },
+  {
+    "path": "operations/01-control-head/stderr.txt",
+    "bytes": 0
+  },
+  {
+    "path": "operations/01-control-head/stdout.txt",
+    "bytes": 41
+  },
+  {
+    "path": "operations/02-node-version/stderr.txt",
+    "bytes": 0
+  },
+  {
+    "path": "operations/02-node-version/stdout.txt",
+    "bytes": 9
+  },
+  {
+    "path": "operations/03-bun-version/stderr.txt",
+    "bytes": 0
+  },
+  {
+    "path": "operations/03-bun-version/stdout.txt",
+    "bytes": 7
+  },
+  {
+    "path": "operations/04-runtime-identity-before/stderr.txt",
+    "bytes": 0
+  },
+  {
+    "path": "operations/04-runtime-identity-before/stdout.txt",
+    "bytes": 123640
+  },
+  {
+    "path": "operations/05-baseline-source-head/stderr.txt",
+    "bytes": 0
+  },
+  {
+    "path": "operations/05-baseline-source-head/stdout.txt",
+    "bytes": 41
+  },
+  {
+    "path": "operations/06-native-init-store/stderr.txt",
+    "bytes": 0
+  },
+  {
+    "path": "operations/06-native-init-store/stdout.txt",
+    "bytes": 85
+  },
+  {
+    "path": "operations/07-native-admit/stderr.txt",
+    "bytes": 0
+  },
+  {
+    "path": "operations/07-native-admit/stdout.txt",
+    "bytes": 880
+  },
+  {
+    "path": "operations/08-native-call-001/stderr.txt",
+    "bytes": 0
+  },
+  {
+    "path": "operations/08-native-call-001/stdout.txt",
+    "bytes": 2572
+  },
+  {
+    "path": "operations/09-native-call-002/stderr.txt",
+    "bytes": 0
+  },
+  {
+    "path": "operations/09-native-call-002/stdout.txt",
+    "bytes": 62835
+  },
+  {
+    "path": "operations/10-runtime-identity-after/stderr.txt",
+    "bytes": 0
+  },
+  {
+    "path": "preparation-unit-state-inventory.json",
+    "bytes": 822465
+  },
+  {
+    "path": "operations/10-runtime-identity-after/stdout.txt",
+    "bytes": 123640
+  },
+  {
+    "path": "queries/call-001/query.json",
+    "bytes": 53
+  },
+  {
+    "path": "queries/call-001/request-original.json",
+    "bytes": 98
+  },
+  {
+    "path": "queries/call-002/query.json",
+    "bytes": 85
+  },
+  {
+    "path": "queries/call-001/started.json",
+    "bytes": 486
+  },
+  {
+    "path": "queries/call-002/request-original.json",
+    "bytes": 468
+  },
+  {
+    "path": "queries/call-002/started.json",
+    "bytes": 615
+  },
+  {
+    "path": "snapshots/after-admission/evaluation-policy.json",
+    "bytes": 565
+  },
+  {
+    "path": "snapshots/after-admission/evaluation-store.json",
+    "bytes": 584
+  },
+  {
+    "path": "snapshots/after-admission/policy.json",
+    "bytes": 134
+  },
+  {
+    "path": "snapshots/before-consumption/evaluation-policy.json",
+    "bytes": 620
+  },
+  {
+    "path": "snapshots/before-consumption/evaluation-store.json",
+    "bytes": 584
+  },
+  {
+    "path": "snapshots/before-consumption/policy.json",
+    "bytes": 134
+  },
+  {
+    "path": "snapshots/call-001-after/evaluation-policy.json",
+    "bytes": 620
+  },
+  {
+    "path": "snapshots/call-001-after/evaluation-store.json",
+    "bytes": 584
+  },
+  {
+    "path": "snapshots/call-001-after/policy.json",
+    "bytes": 134
+  },
+  {
+    "path": "snapshots/call-001-before/evaluation-policy.json",
+    "bytes": 620
+  },
+  {
+    "path": "snapshots/call-001-before/evaluation-store.json",
+    "bytes": 584
+  },
+  {
+    "path": "snapshots/call-001-before/policy.json",
+    "bytes": 134
+  },
+  {
+    "path": "snapshots/call-002-after/evaluation-policy.json",
+    "bytes": 620
+  },
+  {
+    "path": "snapshots/call-002-after/evaluation-store.json",
+    "bytes": 584
+  },
+  {
+    "path": "snapshots/call-002-after/policy.json",
+    "bytes": 134
+  },
+  {
+    "path": "snapshots/call-002-before/evaluation-policy.json",
+    "bytes": 620
+  },
+  {
+    "path": "snapshots/call-002-before/evaluation-store.json",
+    "bytes": 584
+  },
+  {
+    "path": "snapshots/call-002-before/policy.json",
+    "bytes": 134
+  },
+  {
+    "path": "snapshots/final/evaluation-policy.json",
+    "bytes": 620
+  },
+  {
+    "path": "snapshots/final/evaluation-store.json",
+    "bytes": 584
+  },
+  {
+    "path": "snapshots/final/policy.json",
+    "bytes": 134
+  }
+]

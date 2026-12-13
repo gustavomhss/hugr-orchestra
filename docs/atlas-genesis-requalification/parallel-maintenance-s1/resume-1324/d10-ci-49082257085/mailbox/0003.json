@@ -1,0 +1,9 @@
+{
+  "schema": "genesis.d10-mailbox/v1",
+  "seq": 3,
+  "run": "49082257085",
+  "candidate": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "generation": "a82d3b438e0123abe446ac99e164028c3be1fd1ef0f13b3ed93f796d9f8d2db1",
+  "previousResponseSha256": "aab4e393d1553f889861c9835c84f7fe49af88648da27bc3d7666973e2b20102",
+  "operation": "finish"
+}

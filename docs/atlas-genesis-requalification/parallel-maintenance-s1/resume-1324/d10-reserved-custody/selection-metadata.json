@@ -1,0 +1,20 @@
+{
+  "schema": "genesis.exact-reserved-case-selection/v1",
+  "source_commit": "d81a973d98ebe9b1f6db779bfc78af5152f14041",
+  "source_path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/subslices/04-api/oracles/reserved.json",
+  "source_git_blob": "caf67600b43a82881f9b7eb7c6db6d78a0a115b4",
+  "source_bytes": 17333,
+  "source_sha256": "d6966c3eb500b6c2061cef8ced0cb57de3ab253bc1744ee83cf1489f3ad63023",
+  "json_pointer": "/cases/18",
+  "start_utf8_byte": 15101,
+  "selected_bytes": 544,
+  "selected_sha256": "449f739a2f507778dad436e8c2f13abd8bea8d5011b924d54916faf92e2425bc",
+  "selection_is_exact_literal_source_span": true,
+  "source_declared_frozen_at": "2026-11-14 22:46:16 UTC",
+  "source_declared_status": "FROZEN_BEFORE_NEW_UPPER_LAYER_PRODUCTION_AND_CONSUMERS",
+  "case_was_not_created_or_changed_for_this_run": true,
+  "root_first_read_after_answer_freeze": true,
+  "consumer_exposed": false,
+  "current_pair_exposed": false,
+  "authorization_status": "PENDING_USER_APPROVAL_FOR_CASE_ONLY_FINAL_JUDGMENT"
+}

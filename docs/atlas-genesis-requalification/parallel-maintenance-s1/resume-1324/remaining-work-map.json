@@ -18,7 +18,7 @@
     "s1.subslice04.domains"
   ],
   "L4_state": "PAIRED_DOCUMENTARY_PASS_20_LOCAL_PASS_CC2_FINAL_HOLD",
-  "current_documentary_pending": 50,
+  "current_documentary_pending": 47,
   "after_exact_L4_paired_acceptance": {
     "count": 53,
     "keys": [
@@ -79,7 +79,7 @@
     "independent": 30,
     "dependent": 23
   },
-  "classification": "All50 currently pending bodies already prepared; bounded review/applicability queue, not new authoring tasks. Historical53-item checkpoint remains separately preserved.",
+  "classification": "All47 currently pending bodies already prepared; bounded review/applicability queue, not new authoring tasks. Historical checkpoints remain separately preserved.",
   "current_binding_pending": [
     "s1.core.session-admission",
     "s1.core.session-execution",
@@ -89,7 +89,10 @@
     "s1.subslice04.maintenance",
     "s1.runtime.llm_turns.l1",
     "s1.runtime.llm_providers.l1",
-    "s1.subslice05.llm-contracts.l2"
+    "s1.subslice05.llm-contracts.l2",
+    "s1.runtime.effect_sqlite.l1",
+    "s1.runtime.http_recorder.l1",
+    "s1.runtime.llm_recording.l1"
   ],
   "remaining_original_consumer_cases": [
     "S1-O1",
@@ -107,9 +110,7 @@
     "repeat": false
   },
   "next_minimal_documentary_batch": [
-    "s1.runtime.effect_sqlite.l1",
-    "s1.runtime.http_recorder.l1",
-    "s1.runtime.llm_recording.l1"
+    "s1.subslice05.storage-evidence.l2"
   ],
   "S5_historical": {
     "source_ref": "b9a94e462fe89d312be6c0a60cb444e922ae9745",
@@ -218,10 +219,11 @@
     "reviews/l3-release.json",
     "reviews/l4-release.json",
     "reviews/llm-l1-release.json",
-    "reviews/llm-l2-release.json"
+    "reviews/llm-l2-release.json",
+    "reviews/storage-l1-release.json"
   ],
   "current_documentary_reconciliation": {
-    "after": "Paired LLM Contracts L2 R1 documentary release",
+    "after": "Paired Storage runtime L1 documentary release",
     "remaining_keys": [
       "s1.core.automation",
       "s1.core.boundaries",
@@ -238,10 +240,7 @@
       "s1.core.tools",
       "s1.runtime.codemode.l1",
       "s1.runtime.codemode_openapi.l1",
-      "s1.runtime.effect_sqlite.l1",
       "s1.runtime.guides_intent.l1",
-      "s1.runtime.http_recorder.l1",
-      "s1.runtime.llm_recording.l1",
       "s1.runtime.maintenance_intent.l1",
       "s1.runtime.plugin.l1",
       "s1.subslice01.config-project-supplement",
@@ -274,8 +273,8 @@
       "s1.l4.safe-change",
       "s1.l4.ownership-entry"
     ],
-    "count": 50,
-    "independent": 28,
+    "count": 47,
+    "independent": 25,
     "dependent": 22
   },
   "additional_documentary_accepted_eight": [
@@ -314,7 +313,7 @@
     "s1.runtime.llm_providers.l1",
     "s1.subslice05.llm-contracts.l2"
   ],
-  "next_documentary_selection": "Frozen existing three-body storage predecessor packet, 12139bodybytes/93148packetbytes; awaiting same-pair message-only evaluation, no new body patches.",
+  "next_documentary_selection": "Reconcile the existing aggregate prerequisite clause using the exact four documentary releases; retain all holds/gaps; then same-pair L2 review.",
   "maintenance_stage": {
     "status": "PAIRED_MECHANICAL_RECONCILIATION_PASS",
     "scope": "M0-M7 and AC07/AC09 for current API+Domains unit in R2",
@@ -324,5 +323,33 @@
     "historical_CURRENT_M5": "NOT_MET_RECONCILIATION_REQUIRED retained unchanged",
     "independent_consumers_accepted_here": false,
     "global_acceptance": false
+  },
+  "additional_documentary_accepted_twelve": [
+    "s1.core.session-admission",
+    "s1.core.session-execution",
+    "s1.core.persistence",
+    "s1.subslice04.local-contracts",
+    "s1.subslice04.integrated-impact",
+    "s1.subslice04.maintenance",
+    "s1.runtime.llm_turns.l1",
+    "s1.runtime.llm_providers.l1",
+    "s1.subslice05.llm-contracts.l2",
+    "s1.runtime.effect_sqlite.l1",
+    "s1.runtime.http_recorder.l1",
+    "s1.runtime.llm_recording.l1"
+  ],
+  "D10_stage": {
+    "status": "EXECUTED_ANSWER_FROZEN_JUDGMENT_PENDING",
+    "run_id": 49082257085,
+    "job_id": 150979687803,
+    "control_commit": "862e50decf12fb786116cc70fdda4809863475f9",
+    "index_calls": 1,
+    "read_calls": 1,
+    "body_bytes_total": 43669,
+    "qualification_ref": "d10-ci-49082257085/qualification.json",
+    "qualification_sha256": "d94900b90db9d91163cc750dea34c32152fbd51679f92a61b33edcbf181daf4e",
+    "answer_sha256": "b370d3d2d816ab322bbaa245fb86deb956cb20e66e7bb51c3220c01fa73d8b35",
+    "oracle_release_to_pair": "USER_APPROVAL_REQUESTED",
+    "replay": false
   }
 }

@@ -1,0 +1,19 @@
+{
+  "schema": "genesis.storage-l2-r1-coordinator-freeze/v1",
+  "coordinator": "/root",
+  "recorded_utc": "2026-12-13T07:53:16.192386+00:00",
+  "manifest_sha256": "7f2d114bbe64f4accddeb4466d33cefc9e1e9a975ad43eb6f270f2afbbae0174",
+  "verified_files": 47,
+  "packet_bytes": 54878,
+  "packet_sha256": "4d9f4887531a8bfb147e5590095746670e217ac0f5ed0e35b09c42284bcdccaa",
+  "literal_sections_verified": 8,
+  "message_parts": 6,
+  "body_bytes": 12764,
+  "body_sha256": "1441deb99f8b2d891e03a8c00736adbfa504916b3becf31696378cc11cb467c9",
+  "new_reversible_patch_count": 1,
+  "unchanged_prefix": 508,
+  "unchanged_suffix": 12037,
+  "preserved_holds": 20,
+  "preserved_gaps": 17,
+  "scope": "Prepared for same-pair message-only review; no L2 acceptance or native execution inferred"
+}

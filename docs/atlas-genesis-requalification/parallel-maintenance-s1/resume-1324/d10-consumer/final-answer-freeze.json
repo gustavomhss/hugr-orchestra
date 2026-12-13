@@ -1,0 +1,14 @@
+{
+  "schema": "genesis.consumer-final-answer-freeze/v1",
+  "case": "S1-04-D10",
+  "consumer": "/root/d10_consumer",
+  "frozen_utc": "2026-12-13T07:38:46.527568+00:00",
+  "bytes": 4170,
+  "sha256": "b370d3d2d816ab322bbaa245fb86deb956cb20e66e7bb51c3220c01fa73d8b35",
+  "source": "Original independent consumer final message transcribed by ROOT with final LF",
+  "provider_byte_attestation": false,
+  "oracle_opened_by_ROOT_before_this_freeze": false,
+  "reviewer_opinions_supplied_to_consumer": false,
+  "further_queries_requested": false,
+  "judgment": "PENDING"
+}

@@ -1,0 +1,1220 @@
+{
+  "schema": "genesis.final-obligation-documentary-status-map/v1",
+  "purpose": "Map exactly the 51 native final obligation IDs to already-recorded scoped maintenance, documentary support, original consumers and pending integration. No new criteria or native final verdicts.",
+  "as_of": {
+    "basis": "ROOT observed D10 CI success and froze its actual answer; final D10 judgment awaits case-only oracle permission. Three storage L1 have actual paired documentary release.",
+    "recorded_utc": "2026-12-13T07:51:33.873435+00:00"
+  },
+  "native_set": {
+    "source": "native-obligations",
+    "id": "67a61fcb3816b1d8e75ba5c07def05b4db58ce2d90924ce66ddbb6f9520b0c4c",
+    "criterion_count": 51,
+    "literal_source_status": "PENDING_FINAL_EVIDENCE",
+    "original_candidate": "9a2c302fb87b6c36ee19de242be74dd1ba4174ce80a345e6487590599e1e5cb3",
+    "original_contract": "3503d5acc84be88be7ec60ed768745bb7d75c9121c62597d9c51788df0af6bc3",
+    "current_target_candidate": "e840992d0f6262721a20c49c26fed91414670422feb9c292f019fd837ea92912",
+    "current_target_evaluation_plan": "ec3b9ed6c2452f653a5fed37ab028d8745ff4360645eab1e9e7a52bd31cfbe68",
+    "native_final_discharge_receipt_provided": false,
+    "native_final_discharge_claimed_for_any_row": false,
+    "note": "The unchanged frozen obligation object retains PENDING_FINAL_EVIDENCE. Scoped documentary/mechanical releases and evaluation admission are separate evidence; this map neither mutates that object nor supplies a final-discharge receipt."
+  },
+  "counts_are_different_axes": {
+    "native_final_criteria": 51,
+    "families": {
+      "GO-A": 7,
+      "GO-I": 8,
+      "AC": 10,
+      "CC": 7,
+      "SC": 5,
+      "QS": 6,
+      "DOD": 7,
+      "runtime-import-binding": 1
+    },
+    "S1_documentary_bodies_pending": 47,
+    "body_count_source": "remaining-work:/current_documentary_pending",
+    "body_count_is_not_obligation_count": true,
+    "workstream_memberships_overlap_and_must_not_be_summed": true,
+    "three_storage_L1_subtracted_after_actual_paired_release": true
+  },
+  "maintenance": {
+    "source": "maintenance-release",
+    "literal_status": "PAIRED_MECHANICAL_RECONCILIATION_PASS",
+    "current_unit_scope": "Exact ten API+Domains entries; current baseline ea2bae and target e840992d",
+    "AC07": "PASS_SCOPED_MECHANICAL_APPLICABILITY",
+    "AC09": "PASS_SCOPED_MECHANICAL_APPLICABILITY",
+    "M0_M7": "Paired current-scope reconciliation accepted according to ROOT release metadata; not 8 extra native criteria.",
+    "actual_target_manifest": "d60366d94d1bc6c3702abc2215b2127d4b3ad61fd4320872879f3e7bcba28774",
+    "native_target_admission_and_reads_recorded": true,
+    "historical_M5": "Old CURRENT-M5 remains NOT_MET_RECONCILIATION_REQUIRED; successor acceptance does not rewrite it.",
+    "scope_limits_literal": [
+      "No new target concurrency/crash/power-loss/host-migration experiment claimed",
+      "D10 and other independent consumers remain separate",
+      "No new native binding, ratification, finalization or production activation",
+      "No global acceptance or closure of unrelated semantic/documentary obligations",
+      "Final integrated campaign guard still required"
+    ],
+    "global_acceptance_literal": false
+  },
+  "consumers": {
+    "source": "remaining-work",
+    "original_cases": [
+      "S1-O1",
+      "S1-O2",
+      "S1-04-M1",
+      "S1-04-M2",
+      "S1-04-D10",
+      "S1-04-D11",
+      "S1-04-D12",
+      "S1-04-D13"
+    ],
+    "D10": {
+      "status": "EXECUTED_ANSWER_FROZEN_JUDGMENT_PENDING",
+      "run_id": 49082257085,
+      "job_id": 150979687803,
+      "control_commit": "862e50decf12fb786116cc70fdda4809863475f9",
+      "index_calls": 1,
+      "read_calls": 1,
+      "body_bytes_total": 43669,
+      "qualification_ref": "d10-ci-49082257085/qualification.json",
+      "qualification_sha256": "d94900b90db9d91163cc750dea34c32152fbd51679f92a61b33edcbf181daf4e",
+      "answer_sha256": "b370d3d2d816ab322bbaa245fb86deb956cb20e66e7bb51c3220c01fa73d8b35",
+      "oracle_release_to_pair": "USER_APPROVAL_REQUESTED",
+      "replay": false
+    },
+    "other_seven": [
+      "S1-O1",
+      "S1-O2",
+      "S1-04-M1",
+      "S1-04-M2",
+      "S1-04-D11",
+      "S1-04-D12",
+      "S1-04-D13"
+    ],
+    "closed_calls_preserved": {
+      "historical": 40,
+      "corrective": 21,
+      "repeat": false
+    },
+    "budgets": "Original per-case limits remain in original-cases:/public_cases; no modification or normalization."
+  },
+  "layers_and_bindings": {
+    "source": "remaining-work",
+    "documentarily_accepted_pending_binding": [
+      "s1.core.session-admission",
+      "s1.core.session-execution",
+      "s1.core.persistence",
+      "s1.subslice04.local-contracts",
+      "s1.subslice04.integrated-impact",
+      "s1.subslice04.maintenance",
+      "s1.runtime.llm_turns.l1",
+      "s1.runtime.llm_providers.l1",
+      "s1.subslice05.llm-contracts.l2",
+      "s1.runtime.effect_sqlite.l1",
+      "s1.runtime.http_recorder.l1",
+      "s1.runtime.llm_recording.l1"
+    ],
+    "pending_documentary_bodies": 47,
+    "current_upper_CC2": "HOLD for complete cumulative L1-L4 and actual reader/consumer evidence; local documentary support is reusable.",
+    "storage_L1": "Actual paired documentary PASS, 126 local cells, 11 holds and 9 gaps retained; native binding/consumption pending.",
+    "target_admission_boundary": "The current ten-entry target has native evaluation admission. The original runtime-import-binding and all 50 original normative IDs remain final obligations at their proper scopes; no blanket final release inferred."
+  },
+  "workstreams": {
+    "maintenance_current_unit": {
+      "ids": [
+        "GO-A4",
+        "GO-A5",
+        "GO-A6",
+        "GO-A7",
+        "GO-I1",
+        "GO-I3",
+        "GO-I4",
+        "GO-I5",
+        "GO-I7",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-09",
+        "AC-10",
+        "CC-4",
+        "CC-5",
+        "CC-7",
+        "SC-3",
+        "SC-5",
+        "QS-4",
+        "QS-5",
+        "QS-6",
+        "DOD-2",
+        "DOD-3",
+        "DOD-4",
+        "DOD-6"
+      ],
+      "meaning": "Evidence of accepted M0-M7 and scoped AC07/AC09 for the exact current API+Domains unit. Related global IDs receive support, not a fabricated final native discharge."
+    },
+    "independent_consumers": {
+      "ids": [
+        "GO-A1",
+        "GO-A2",
+        "GO-A3",
+        "GO-I8",
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "CC-2",
+        "CC-3",
+        "SC-1",
+        "SC-2",
+        "QS-2",
+        "QS-5",
+        "DOD-1",
+        "DOD-3",
+        "DOD-6"
+      ],
+      "meaning": "Original real-reader use and independent response evidence. D10 is in flight; seven other original cases remain. Existing 61 closed calls are not repeated."
+    },
+    "documentary_layers_and_binding": {
+      "ids": [
+        "GO-A1",
+        "GO-A2",
+        "GO-A3",
+        "GO-A4",
+        "GO-A5",
+        "GO-A6",
+        "GO-A7",
+        "GO-I1",
+        "GO-I2",
+        "GO-I7",
+        "GO-I8",
+        "AC-01",
+        "AC-04",
+        "AC-10",
+        "CC-1",
+        "CC-2",
+        "CC-3",
+        "CC-7",
+        "QS-1",
+        "QS-2",
+        "QS-3",
+        "QS-4",
+        "QS-5",
+        "QS-6",
+        "DOD-1",
+        "DOD-2",
+        "DOD-6",
+        "runtime-import-binding"
+      ],
+      "meaning": "Reusable exact documentary bodies, required layer coverage and applicable native binding/read access. A documentary PASS is not native admission."
+    },
+    "economics_and_ledger": {
+      "ids": [
+        "GO-A6",
+        "GO-I6",
+        "AC-08",
+        "CC-6",
+        "SC-4",
+        "QS-6",
+        "DOD-5"
+      ],
+      "meaning": "Original authorized execution/evaluation accounting and final reconciliation; no new budget or spending gate is created by this map."
+    },
+    "final_integration_and_acceptance": {
+      "ids": [
+        "GO-A5",
+        "AC-09",
+        "CC-7",
+        "DOD-1",
+        "DOD-2",
+        "DOD-3",
+        "DOD-4",
+        "DOD-5",
+        "DOD-6",
+        "DOD-7"
+      ],
+      "meaning": "Original integrated evidence/reporting, applicable CI and owner/governed integration. Maintenance release explicitly retains the final integrated campaign guard and denies global acceptance."
+    }
+  },
+  "obligations": [
+    {
+      "id": "GO-A1",
+      "source_pointer": "/criteria/0",
+      "workstreams": [
+        "independent_consumers",
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release",
+        "remaining-work",
+        "original-cases"
+      ]
+    },
+    {
+      "id": "GO-A2",
+      "source_pointer": "/criteria/1",
+      "workstreams": [
+        "independent_consumers",
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release",
+        "remaining-work",
+        "original-cases"
+      ]
+    },
+    {
+      "id": "GO-A3",
+      "source_pointer": "/criteria/2",
+      "workstreams": [
+        "independent_consumers",
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release",
+        "remaining-work",
+        "original-cases"
+      ]
+    },
+    {
+      "id": "GO-A4",
+      "source_pointer": "/criteria/3",
+      "workstreams": [
+        "maintenance_current_unit",
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release",
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ]
+    },
+    {
+      "id": "GO-A5",
+      "source_pointer": "/criteria/4",
+      "workstreams": [
+        "maintenance_current_unit",
+        "documentary_layers_and_binding",
+        "final_integration_and_acceptance"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release",
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ]
+    },
+    {
+      "id": "GO-A6",
+      "source_pointer": "/criteria/5",
+      "workstreams": [
+        "maintenance_current_unit",
+        "documentary_layers_and_binding",
+        "economics_and_ledger"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release",
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ]
+    },
+    {
+      "id": "GO-A7",
+      "source_pointer": "/criteria/6",
+      "workstreams": [
+        "maintenance_current_unit",
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release",
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ]
+    },
+    {
+      "id": "GO-I1",
+      "source_pointer": "/criteria/7",
+      "workstreams": [
+        "maintenance_current_unit",
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release",
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ]
+    },
+    {
+      "id": "GO-I2",
+      "source_pointer": "/criteria/8",
+      "workstreams": [
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release"
+      ]
+    },
+    {
+      "id": "GO-I3",
+      "source_pointer": "/criteria/9",
+      "workstreams": [
+        "maintenance_current_unit"
+      ],
+      "documentary_status": "SCOPED_EVIDENCE_AVAILABLE_FINAL_CRITERION_NOT_DISCHARGED",
+      "evidence_refs": [
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ]
+    },
+    {
+      "id": "GO-I4",
+      "source_pointer": "/criteria/10",
+      "workstreams": [
+        "maintenance_current_unit"
+      ],
+      "documentary_status": "SCOPED_EVIDENCE_AVAILABLE_FINAL_CRITERION_NOT_DISCHARGED",
+      "evidence_refs": [
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ]
+    },
+    {
+      "id": "GO-I5",
+      "source_pointer": "/criteria/11",
+      "workstreams": [
+        "maintenance_current_unit"
+      ],
+      "documentary_status": "SCOPED_EVIDENCE_AVAILABLE_FINAL_CRITERION_NOT_DISCHARGED",
+      "evidence_refs": [
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ]
+    },
+    {
+      "id": "GO-I6",
+      "source_pointer": "/criteria/12",
+      "workstreams": [
+        "economics_and_ledger"
+      ],
+      "documentary_status": "FINAL_ACCOUNTING_OBLIGATION_NOT_DISCHARGED_BY_THIS_MAP",
+      "evidence_refs": [
+        "native-obligations",
+        "maintenance-release"
+      ]
+    },
+    {
+      "id": "GO-I7",
+      "source_pointer": "/criteria/13",
+      "workstreams": [
+        "maintenance_current_unit",
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release",
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ]
+    },
+    {
+      "id": "GO-I8",
+      "source_pointer": "/criteria/14",
+      "workstreams": [
+        "independent_consumers",
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release",
+        "remaining-work",
+        "original-cases"
+      ]
+    },
+    {
+      "id": "AC-01",
+      "source_pointer": "/criteria/15",
+      "workstreams": [
+        "independent_consumers",
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "SCOPED_EVIDENCE_AVAILABLE_FINAL_CRITERION_NOT_DISCHARGED",
+      "evidence_refs": [
+        "remaining-work",
+        "original-cases"
+      ]
+    },
+    {
+      "id": "AC-02",
+      "source_pointer": "/criteria/16",
+      "workstreams": [
+        "independent_consumers"
+      ],
+      "documentary_status": "INDEPENDENT_CONSUMER_EVIDENCE_STILL_PENDING",
+      "evidence_refs": [
+        "remaining-work",
+        "original-cases"
+      ]
+    },
+    {
+      "id": "AC-03",
+      "source_pointer": "/criteria/17",
+      "workstreams": [
+        "independent_consumers"
+      ],
+      "documentary_status": "INDEPENDENT_CONSUMER_EVIDENCE_STILL_PENDING",
+      "evidence_refs": [
+        "remaining-work",
+        "original-cases"
+      ]
+    },
+    {
+      "id": "AC-04",
+      "source_pointer": "/criteria/18",
+      "workstreams": [
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "SCOPED_EVIDENCE_AVAILABLE_FINAL_CRITERION_NOT_DISCHARGED",
+      "evidence_refs": []
+    },
+    {
+      "id": "AC-05",
+      "source_pointer": "/criteria/19",
+      "workstreams": [
+        "maintenance_current_unit"
+      ],
+      "documentary_status": "SCOPED_EVIDENCE_AVAILABLE_FINAL_CRITERION_NOT_DISCHARGED",
+      "evidence_refs": [
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ]
+    },
+    {
+      "id": "AC-06",
+      "source_pointer": "/criteria/20",
+      "workstreams": [
+        "maintenance_current_unit"
+      ],
+      "documentary_status": "SCOPED_EVIDENCE_AVAILABLE_FINAL_CRITERION_NOT_DISCHARGED",
+      "evidence_refs": [
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ]
+    },
+    {
+      "id": "AC-07",
+      "source_pointer": "/criteria/21",
+      "workstreams": [
+        "maintenance_current_unit"
+      ],
+      "documentary_status": "SCOPED_MAINTENANCE_ACCEPTANCE_RECORDED",
+      "evidence_refs": [
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ],
+      "literal_release_metadata": {
+        "source": "maintenance-release",
+        "pointer": "/AC07_current",
+        "value": "PASS_SCOPED_MECHANICAL_APPLICABILITY"
+      }
+    },
+    {
+      "id": "AC-08",
+      "source_pointer": "/criteria/22",
+      "workstreams": [
+        "economics_and_ledger"
+      ],
+      "documentary_status": "FINAL_ACCOUNTING_OBLIGATION_NOT_DISCHARGED_BY_THIS_MAP",
+      "evidence_refs": [
+        "native-obligations",
+        "maintenance-release"
+      ]
+    },
+    {
+      "id": "AC-09",
+      "source_pointer": "/criteria/23",
+      "workstreams": [
+        "maintenance_current_unit",
+        "final_integration_and_acceptance"
+      ],
+      "documentary_status": "SCOPED_MAINTENANCE_ACCEPTANCE_RECORDED",
+      "evidence_refs": [
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ],
+      "literal_release_metadata": {
+        "source": "maintenance-release",
+        "pointer": "/AC09_current",
+        "value": "PASS_SCOPED_MECHANICAL_APPLICABILITY"
+      }
+    },
+    {
+      "id": "AC-10",
+      "source_pointer": "/criteria/24",
+      "workstreams": [
+        "maintenance_current_unit",
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "SCOPED_EVIDENCE_AVAILABLE_FINAL_CRITERION_NOT_DISCHARGED",
+      "evidence_refs": [
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ]
+    },
+    {
+      "id": "CC-1",
+      "source_pointer": "/criteria/25",
+      "workstreams": [
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release"
+      ]
+    },
+    {
+      "id": "CC-2",
+      "source_pointer": "/criteria/26",
+      "workstreams": [
+        "independent_consumers",
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_SUPPORT_FINAL_CC2_HOLD",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release",
+        "remaining-work",
+        "original-cases"
+      ]
+    },
+    {
+      "id": "CC-3",
+      "source_pointer": "/criteria/27",
+      "workstreams": [
+        "independent_consumers",
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release",
+        "remaining-work",
+        "original-cases"
+      ]
+    },
+    {
+      "id": "CC-4",
+      "source_pointer": "/criteria/28",
+      "workstreams": [
+        "maintenance_current_unit"
+      ],
+      "documentary_status": "SCOPED_EVIDENCE_AVAILABLE_FINAL_CRITERION_NOT_DISCHARGED",
+      "evidence_refs": [
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ]
+    },
+    {
+      "id": "CC-5",
+      "source_pointer": "/criteria/29",
+      "workstreams": [
+        "maintenance_current_unit"
+      ],
+      "documentary_status": "SCOPED_EVIDENCE_AVAILABLE_FINAL_CRITERION_NOT_DISCHARGED",
+      "evidence_refs": [
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ]
+    },
+    {
+      "id": "CC-6",
+      "source_pointer": "/criteria/30",
+      "workstreams": [
+        "economics_and_ledger"
+      ],
+      "documentary_status": "FINAL_ACCOUNTING_OBLIGATION_NOT_DISCHARGED_BY_THIS_MAP",
+      "evidence_refs": [
+        "native-obligations",
+        "maintenance-release"
+      ]
+    },
+    {
+      "id": "CC-7",
+      "source_pointer": "/criteria/31",
+      "workstreams": [
+        "maintenance_current_unit",
+        "documentary_layers_and_binding",
+        "final_integration_and_acceptance"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release",
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ]
+    },
+    {
+      "id": "SC-1",
+      "source_pointer": "/criteria/32",
+      "workstreams": [
+        "independent_consumers"
+      ],
+      "documentary_status": "INDEPENDENT_CONSUMER_EVIDENCE_STILL_PENDING",
+      "evidence_refs": [
+        "remaining-work",
+        "original-cases"
+      ]
+    },
+    {
+      "id": "SC-2",
+      "source_pointer": "/criteria/33",
+      "workstreams": [
+        "independent_consumers"
+      ],
+      "documentary_status": "INDEPENDENT_CONSUMER_EVIDENCE_STILL_PENDING",
+      "evidence_refs": [
+        "remaining-work",
+        "original-cases"
+      ]
+    },
+    {
+      "id": "SC-3",
+      "source_pointer": "/criteria/34",
+      "workstreams": [
+        "maintenance_current_unit"
+      ],
+      "documentary_status": "SCOPED_EVIDENCE_AVAILABLE_FINAL_CRITERION_NOT_DISCHARGED",
+      "evidence_refs": [
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ]
+    },
+    {
+      "id": "SC-4",
+      "source_pointer": "/criteria/35",
+      "workstreams": [
+        "economics_and_ledger"
+      ],
+      "documentary_status": "FINAL_ACCOUNTING_OBLIGATION_NOT_DISCHARGED_BY_THIS_MAP",
+      "evidence_refs": [
+        "native-obligations",
+        "maintenance-release"
+      ]
+    },
+    {
+      "id": "SC-5",
+      "source_pointer": "/criteria/36",
+      "workstreams": [
+        "maintenance_current_unit"
+      ],
+      "documentary_status": "SCOPED_EVIDENCE_AVAILABLE_FINAL_CRITERION_NOT_DISCHARGED",
+      "evidence_refs": [
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ]
+    },
+    {
+      "id": "QS-1",
+      "source_pointer": "/criteria/37",
+      "workstreams": [
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release"
+      ]
+    },
+    {
+      "id": "QS-2",
+      "source_pointer": "/criteria/38",
+      "workstreams": [
+        "independent_consumers",
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release",
+        "remaining-work",
+        "original-cases"
+      ]
+    },
+    {
+      "id": "QS-3",
+      "source_pointer": "/criteria/39",
+      "workstreams": [
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release"
+      ]
+    },
+    {
+      "id": "QS-4",
+      "source_pointer": "/criteria/40",
+      "workstreams": [
+        "maintenance_current_unit",
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release",
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ]
+    },
+    {
+      "id": "QS-5",
+      "source_pointer": "/criteria/41",
+      "workstreams": [
+        "maintenance_current_unit",
+        "independent_consumers",
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release",
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified",
+        "remaining-work",
+        "original-cases"
+      ]
+    },
+    {
+      "id": "QS-6",
+      "source_pointer": "/criteria/42",
+      "workstreams": [
+        "maintenance_current_unit",
+        "documentary_layers_and_binding",
+        "economics_and_ledger"
+      ],
+      "documentary_status": "LOCAL_DOCUMENTARY_ACCEPTANCES_EXIST_FINAL_SCOPE_OPEN",
+      "evidence_refs": [
+        "Core-L2-release",
+        "L3-release",
+        "L4-release",
+        "LLM-L1-release",
+        "LLM-L2-release",
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified"
+      ]
+    },
+    {
+      "id": "DOD-1",
+      "source_pointer": "/criteria/43",
+      "workstreams": [
+        "independent_consumers",
+        "documentary_layers_and_binding",
+        "final_integration_and_acceptance"
+      ],
+      "documentary_status": "FINAL_INTEGRATED_OBLIGATION_REMAINS",
+      "evidence_refs": [
+        "remaining-work",
+        "original-cases",
+        "native-obligations",
+        "maintenance-release"
+      ]
+    },
+    {
+      "id": "DOD-2",
+      "source_pointer": "/criteria/44",
+      "workstreams": [
+        "maintenance_current_unit",
+        "documentary_layers_and_binding",
+        "final_integration_and_acceptance"
+      ],
+      "documentary_status": "FINAL_INTEGRATED_OBLIGATION_REMAINS",
+      "evidence_refs": [
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified",
+        "native-obligations"
+      ]
+    },
+    {
+      "id": "DOD-3",
+      "source_pointer": "/criteria/45",
+      "workstreams": [
+        "maintenance_current_unit",
+        "independent_consumers",
+        "final_integration_and_acceptance"
+      ],
+      "documentary_status": "FINAL_INTEGRATED_OBLIGATION_REMAINS",
+      "evidence_refs": [
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified",
+        "remaining-work",
+        "original-cases",
+        "native-obligations"
+      ]
+    },
+    {
+      "id": "DOD-4",
+      "source_pointer": "/criteria/46",
+      "workstreams": [
+        "maintenance_current_unit",
+        "final_integration_and_acceptance"
+      ],
+      "documentary_status": "FINAL_INTEGRATED_OBLIGATION_REMAINS",
+      "evidence_refs": [
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified",
+        "native-obligations"
+      ]
+    },
+    {
+      "id": "DOD-5",
+      "source_pointer": "/criteria/47",
+      "workstreams": [
+        "economics_and_ledger",
+        "final_integration_and_acceptance"
+      ],
+      "documentary_status": "FINAL_ACCOUNTING_OBLIGATION_NOT_DISCHARGED_BY_THIS_MAP",
+      "evidence_refs": [
+        "native-obligations",
+        "maintenance-release"
+      ]
+    },
+    {
+      "id": "DOD-6",
+      "source_pointer": "/criteria/48",
+      "workstreams": [
+        "maintenance_current_unit",
+        "independent_consumers",
+        "documentary_layers_and_binding",
+        "final_integration_and_acceptance"
+      ],
+      "documentary_status": "FINAL_INTEGRATED_OBLIGATION_REMAINS",
+      "evidence_refs": [
+        "maintenance-release",
+        "baseline-controls",
+        "target-qualified",
+        "remaining-work",
+        "original-cases",
+        "native-obligations"
+      ]
+    },
+    {
+      "id": "DOD-7",
+      "source_pointer": "/criteria/49",
+      "workstreams": [
+        "final_integration_and_acceptance"
+      ],
+      "documentary_status": "FINAL_INTEGRATED_OBLIGATION_REMAINS",
+      "evidence_refs": [
+        "native-obligations",
+        "maintenance-release"
+      ]
+    },
+    {
+      "id": "runtime-import-binding",
+      "source_pointer": "/criteria/50",
+      "workstreams": [
+        "documentary_layers_and_binding"
+      ],
+      "documentary_status": "EVALUATION_ADMISSION_EXISTS_OTHER_BINDINGS_PENDING",
+      "evidence_refs": [
+        "target-binding",
+        "target-qualified",
+        "admission-boundary",
+        "remaining-work"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "native-obligations",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review/preparation/obligations.json",
+      "bytes": 5386,
+      "sha256": "aee2227ac12098e5fdf8e44dc865a68d92bf64bd804d2727bada4f3424c5c284",
+      "json_pointers": [
+        "/criteria",
+        "/status",
+        "/original_candidate",
+        "/original_contract"
+      ]
+    },
+    {
+      "id": "target-binding",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/target-prepared.json",
+      "bytes": 1068570,
+      "sha256": "e5bbaf04104302bd5b759660465e2525585e1ef12c7dd67748b0cd61dc09cff8",
+      "json_pointers": [
+        "/candidate_id",
+        "/candidate/evaluation"
+      ]
+    },
+    {
+      "id": "original-norm",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-closeout-map/sources/genesis-ownership-plan.md",
+      "bytes": 28267,
+      "sha256": "6164db5c520fd86f12f36b0165bae8cd5b4091a62d7b80596b77774f9a26d697",
+      "commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "repository_path": "modules/atlas/docs/design/genesis-ownership-plan.md",
+      "git_blob_sha": "b45a73f17c34341097a8c8725a1df6260cd273b5"
+    },
+    {
+      "id": "maintenance-release",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/reviews/maintenance-release.json",
+      "bytes": 18596,
+      "sha256": "110d77915befeef2e863f00a12870b99f1768782db3137a4e64aaeb67b84d6bd",
+      "json_pointers": [
+        "/status",
+        "/AC07_current",
+        "/AC09_current",
+        "/evidence_scope",
+        "/scope_limits",
+        "/global_acceptance"
+      ],
+      "checkpoint_commit_prefix_reported_by_ROOT": "a624989"
+    },
+    {
+      "id": "Core-L2-release",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/reviews/release.json",
+      "bytes": 4417,
+      "sha256": "4e50f100d0fd642fd08f87442a0c83253393b7f740c9ee9dc4ec7a323888de47",
+      "json_pointers": [
+        "/decision",
+        "/units",
+        "/limits"
+      ]
+    },
+    {
+      "id": "L3-release",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/reviews/l3-release.json",
+      "bytes": 4124,
+      "sha256": "f91956485b2ca5fab780b11df4a62277f1cb21718178f50e6a5f99e323533855",
+      "json_pointers": [
+        "/decision",
+        "/unit",
+        "/criteria_local_pass",
+        "/criteria_final_hold",
+        "/limits"
+      ]
+    },
+    {
+      "id": "L4-release",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/reviews/l4-release.json",
+      "bytes": 4817,
+      "sha256": "f954bf88489fb258fcef2583423a6a0cb210ee89ce00e9bd9f763b9013d12858",
+      "json_pointers": [
+        "/decision",
+        "/unit",
+        "/criteria_local_pass",
+        "/criteria_final_hold",
+        "/limits"
+      ]
+    },
+    {
+      "id": "LLM-L1-release",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/reviews/llm-l1-release.json",
+      "bytes": 8031,
+      "sha256": "6e69daaa515dfb27dca0e994c26dd70668c0ae92ef8676d0902127758ae85b27",
+      "json_pointers": [
+        "/status",
+        "/bodies",
+        "/native_admission",
+        "/global_acceptance"
+      ]
+    },
+    {
+      "id": "LLM-L2-release",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/reviews/llm-l2-release.json",
+      "bytes": 15762,
+      "sha256": "7c17e9625816937fd979ecff3eff521ca0754c53f2fa148913136aa1756922bd",
+      "json_pointers": [
+        "/status",
+        "/bodies",
+        "/native_admission",
+        "/global_acceptance"
+      ]
+    },
+    {
+      "id": "remaining-work",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/remaining-work-map.json",
+      "bytes": 13309,
+      "sha256": "e64d8c500ad32b6471ed74d24ad41b1f2c540a4ce43bb489d35ae7d2b238b2b1",
+      "json_pointers": [
+        "/current_documentary_pending",
+        "/current_binding_pending",
+        "/remaining_original_consumer_cases",
+        "/preserve_closed_consumer_calls",
+        "/current_documentary_reconciliation"
+      ]
+    },
+    {
+      "id": "baseline-controls",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/ci/control-summary.json",
+      "bytes": 3766,
+      "sha256": "a5fa4f725523a333c27a369c56b4889c3efefd2b6d5a12f2ba3ddf8b802b90e3",
+      "json_pointers": [
+        "/observations",
+        "/limits",
+        "/original_m5_preserved"
+      ]
+    },
+    {
+      "id": "target-qualified",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/qualification.json",
+      "bytes": 3943,
+      "sha256": "3f1bebc41e9aae3aa2e9863be4150f21d9b1f63d97a7adf7a09a26bbf0387cee",
+      "json_pointers": [
+        "/admission_gates",
+        "/native_emission",
+        "/actual_ownership_manifest",
+        "/reads",
+        "/scope"
+      ]
+    },
+    {
+      "id": "admission-boundary",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review/references/payload/evaluation-plan-payload/normative/evaluation-admission.md",
+      "bytes": 7386,
+      "sha256": "1ec5b3e0deb36a0b793621b75263f36fed4e4e94889ae56951de36c66e2c29e3"
+    },
+    {
+      "id": "original-cases",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review/references/payload/evaluation-plan-stage2/api-production-contract-original.json",
+      "bytes": 10021,
+      "sha256": "7dcc9df0003b99722b18538fab1e45adb3ac60e6697397677200feddce40909e",
+      "json_pointers": [
+        "/public_cases"
+      ]
+    },
+    {
+      "id": "mechanical-map",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/clause-map.json",
+      "bytes": 15499,
+      "sha256": "4c6c82b67f652c579d7fa2e3d6453c1ff0ee158e6680e58a0722508aa85c3877",
+      "json_pointers": [
+        "/clauses",
+        "/shared_seams"
+      ]
+    },
+    {
+      "id": "storage-L1-release",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/reviews/storage-l1-release.json",
+      "bytes": 24250,
+      "sha256": "62b2cf24d279bc01aa1358a51b68faf89516b86d337bdde68b98c08123cf5598"
+    },
+    {
+      "id": "D10-qualified",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/d10-ci-49082257085/qualification.json",
+      "bytes": 4197,
+      "sha256": "d94900b90db9d91163cc750dea34c32152fbd51679f92a61b33edcbf181daf4e"
+    }
+  ],
+  "reading_boundary": "Only frozen obligation/normative objects, public candidate metadata, coordinator release metadata and remaining-work inventory. No original current judge opinion, oracle payload or reserved answer was opened for this task.",
+  "actions": {
+    "product_or_tests": false,
+    "remote_writes": false,
+    "new_requirements": false,
+    "new_budget_or_counter_reset": false,
+    "native_final_status_written": false
+  }
+}

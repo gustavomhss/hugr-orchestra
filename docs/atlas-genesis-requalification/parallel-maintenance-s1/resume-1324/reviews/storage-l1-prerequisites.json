@@ -1,0 +1,37 @@
+{
+  "schema": "genesis.documentary-prerequisite-release/v1",
+  "coordinator": "/root",
+  "release": {
+    "path": "reviews/storage-l1-release.json",
+    "bytes": 24250,
+    "sha256": "62b2cf24d279bc01aa1358a51b68faf89516b86d337bdde68b98c08123cf5598"
+  },
+  "bodies": [
+    {
+      "key": "s1.runtime.effect_sqlite.l1",
+      "path": "s1-next-batch/bodies/s1.runtime.effect_sqlite.l1.md",
+      "bytes": 4228,
+      "sha256": "71b9fbf5521fd024b90b83c1bfc51cdc044e4f247042f6fefba253804928cde6"
+    },
+    {
+      "key": "s1.runtime.http_recorder.l1",
+      "path": "s1-next-batch/bodies/s1.runtime.http_recorder.l1.md",
+      "bytes": 4094,
+      "sha256": "0bd59a50c329cae7858a5b035213b65ac853bd04b7ccf5cdd7f6b72982f9f3b9"
+    },
+    {
+      "key": "s1.runtime.llm_recording.l1",
+      "path": "s1-next-batch/bodies/s1.runtime.llm_recording.l1.md",
+      "bytes": 3817,
+      "sha256": "af2f69adb8bfc89a1a63caf0997995f4c2630632c72bb2343f32cde8e24438b7"
+    }
+  ],
+  "status": "PAIRED_DOCUMENTARY_PASS",
+  "scope": "Documentary predecessor authority only; no native binding, consumer, operational or upper/global CC2 acceptance",
+  "paired_reviewers": [
+    "/root/resume_j1",
+    "/root/resume_j2"
+  ],
+  "preserved_holds": 11,
+  "preserved_gaps": 9
+}
