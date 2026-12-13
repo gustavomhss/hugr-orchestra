@@ -10,6 +10,9 @@ import { topicLabels, useReadingNavigation, type ReadingNavigation } from "./nav
 import { investigationHref } from "../v2/state"
 import "./reading.css"
 
+const libraryIndexes = new WeakMap<Parameters<typeof indexGenesis>[0], IndexedGenesis>()
+const emptyIndex = indexGenesis([])
+
 export function AtlasReadingLibrary() {
   const atlas = useAtlas()
   const language = useLanguage()
@@ -24,7 +27,15 @@ export function AtlasReadingLibrary() {
     const value = result()
     return value?.kind === "knowledge" ? value : undefined
   }
-  const index = createMemo(() => indexGenesis(active()?.documents ?? []))
+  const index = createMemo(() => {
+    const documents = active()?.documents
+    if (!documents) return emptyIndex
+    const previous = libraryIndexes.get(documents)
+    if (previous) return previous
+    const current = indexGenesis(documents)
+    libraryIndexes.set(documents, current)
+    return current
+  })
   return (
     <section class="atr-library" data-atlas-reading="library" aria-busy={atlas.genesisKnowledge.loading}>
       <Show
@@ -122,17 +133,18 @@ function LibraryIndex(props: { index: IndexedGenesis; nav: ReadingNavigation }) 
   const topic = () => nav.query().gscope ?? ""
   const documents = createMemo(() => {
     const items = topic() ? (props.index.documentsByScope.get(topic()) ?? []) : props.index.indexed
-    return items.filter((item) => item.search.includes(term()))
+    const query = term()
+    return query ? items.filter((item) => item.search.includes(query)) : items
   })
-  const observations = createMemo(() =>
-    documents().flatMap(({ document, sources }) =>
-      sources.flatMap((source) =>
-        source.observations
-          .filter((item) => !term() || [item.text, source.path].some((value) => value.toLowerCase().includes(term())))
-          .map((item) => ({ document, source, item })),
-      ),
-    ),
-  )
+  const observations = createMemo(() => {
+    const query = term()
+    return documents().flatMap(({ document, sources }) => sources.flatMap((source) => {
+      const items = query && !source.path.toLowerCase().includes(query)
+        ? source.observations.filter((item) => item.text.toLowerCase().includes(query))
+        : source.observations
+      return items.map((item) => ({ document, source, item }))
+    }))
+  })
   const collection = () => {
     const list = nav.query().glist
     if (list === "documents" || list === "observations") return list
