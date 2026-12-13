@@ -1,7 +1,7 @@
 import { expect } from "bun:test"
 import fs from "fs/promises"
 import path from "path"
-import { Effect, Layer } from "effect"
+import { Deferred, Effect, Fiber, Layer } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { eq } from "drizzle-orm"
 import { Database } from "@orchestra/core/database/database"
@@ -186,6 +186,33 @@ executionTest.live("resumes and background wakes bind the recorded project and u
       [SessionExecution.node, SessionExecutionLocal.node],
       [node, makeLocationNode({ service: SessionRunner.Service, layer: runner, deps: [Location.node] })],
     ])))
+  }), 60_000,
+)
+
+it.live("a cancelled placement reader releases only its Session and a busy move publishes nothing", () =>
+  Effect.gen(function* () {
+    const f = yield* fixture()
+    const sessions = yield* SessionV2.Service
+    const store = yield* SessionStore.Service
+    const held = yield* sessions.create({ location: f.location })
+    const sibling = yield* sessions.create({ location: f.location })
+    const before = yield* durable(held.id)
+    const entered = yield* Deferred.make<boolean>()
+    const reader = yield* Effect.scoped(Effect.gen(function* () {
+      const acquired = yield* SessionStore.acquirePlacement(store, held.id, "read")
+      yield* Deferred.succeed(entered, acquired)
+      yield* Effect.never
+    })).pipe(Effect.forkChild({ startImmediately: true }))
+    expect(yield* Deferred.await(entered)).toBe(true)
+    const move = sessions.move({ sessionID: held.id, location: f.other })
+    expect(yield* move.pipe(Effect.flip)).toMatchObject({ _tag: "Session.BusyError", sessionID: held.id })
+    expect(yield* durable(held.id)).toEqual(before)
+    yield* sessions.move({ sessionID: sibling.id, location: f.other })
+    expect((yield* sessions.get(sibling.id)).location).toEqual(f.other)
+    yield* Fiber.interrupt(reader)
+    yield* move
+    expect((yield* sessions.get(held.id)).location).toEqual(f.other)
+    expect((yield* durable(held.id)).events).toHaveLength(before.events.length + 1)
   }), 60_000,
 )
 
