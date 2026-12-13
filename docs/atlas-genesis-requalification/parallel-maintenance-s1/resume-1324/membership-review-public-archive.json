@@ -1,0 +1,13 @@
+{
+  "schema": "genesis.frozen-public-admission-packet-archive/v1",
+  "path": "membership-review-public.zip",
+  "bytes": 4552468,
+  "sha256": "4ddcb7a10b278d48a11f4336c02b54b68461aeedd90b0d3301b282fe920dd0c4",
+  "git_blob": "70ae35b51962fe8b9cc0d7b89814638749987d1b",
+  "base64_chars": 6069960,
+  "members": 828,
+  "manifest_sha256": "3690559cc08b57404de12c8e76d813e77c8f91092c52221e78d42dc958ee7c22",
+  "candidate_id": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "no_current_responses": true,
+  "no_oracle_payloads": true
+}

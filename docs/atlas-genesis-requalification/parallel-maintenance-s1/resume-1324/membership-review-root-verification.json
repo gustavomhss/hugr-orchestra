@@ -1,0 +1,27 @@
+{
+  "schema": "genesis.public-packet-root-verification/v1",
+  "coordinator": "/root",
+  "manifest_sha256": "3690559cc08b57404de12c8e76d813e77c8f91092c52221e78d42dc958ee7c22",
+  "manifest_bytes": 242568,
+  "verified_files": 827,
+  "verified_payload_bytes": 18067600,
+  "unexpected_files": [],
+  "symlinks": [],
+  "candidate_id": "ea2bae7b52381668c42d1db0120418ba803891d711c51c44e11e088d077a2c44",
+  "requests": [
+    {
+      "reviewer": "/root/resume_j1",
+      "path": "evaluation-admission-membership-v2/J1-request.md",
+      "bytes": 6782,
+      "sha256": "046bae38126e8433874484e2c38f30d3c13fe9ee23dd3cec40ab5d77293937bc"
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "path": "evaluation-admission-membership-v2/J2-request.md",
+      "bytes": 6782,
+      "sha256": "24885e5d8797dfd9e124ac9acbdfe9b2f8a8cf3c03b5392ea565800182450088"
+    }
+  ],
+  "read_scope": "Only listed public files; no current judge responses or reserved oracle payloads",
+  "execution": "Metadata/hash reads only; no product/test execution"
+}
