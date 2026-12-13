@@ -582,6 +582,7 @@
   border-block-start: var(--atm-line) solid var(--mx-line);
 }
 .atlas-v2 .atk-memory-rule p {
+  white-space: pre-wrap;
   overflow-wrap: anywhere;
   font-size: var(--atv-body);
   line-height: 1.7;
@@ -591,6 +592,17 @@
   color: var(--mx-dim);
   font-size: var(--atv-meta);
   overflow-wrap: anywhere;
+}
+.atk-rule-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--atm-space-xs);
+}
+.atk-rule-scope code {
+  padding-inline: var(--atm-space-xs);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
 }
 .atk-memory-rule.is-proposal {
   padding-inline-start: var(--atm-space-lg);

@@ -13,7 +13,7 @@ import { seatName } from "../kit/format"
 import { openAtlasSheet } from "../sheets/state"
 import type { AtlasViewProps } from "../views"
 import { taskLog } from "../views/memory-data"
-import { AtlasMemoryOtherRules, AtlasMemoryPullRequests } from "./memory-records"
+import { AtlasMemoryOtherRules, AtlasMemoryPullRequests, AtlasMemoryRuleContent } from "./memory-records"
 import { AtlasIdentityValue, AtlasPathSummary } from "./exploration-identity"
 import { investigationHref, memoryResumePatch } from "./state"
 import { memoryCheckpointKey, selectedCheckpoint } from "./knowledge-data"
@@ -635,7 +635,9 @@ export function AtlasMemoryWorkspace(
                       <span class="atv-eyebrow">{memberName(member())}</span>
                       <h2>{language.t("orchestra.atlas.memory.project.rules")}</h2>
                     </div>
-                    <span>{language.plural("orchestra.atlas.memory.rules", rules().length, { n: rules().length })}</span>
+                    <Show when={rules().length > 0 || (memory().bound && !readUnavailable())}>
+                      <span>{language.t("orchestra.atlas.knowledge.recordCount", { count: rules().length })}</span>
+                    </Show>
                   </div>
                   <p class="atk-section-description">{language.t("orchestra.atlas.knowledge.rulesDescription")}</p>
                   <RecordedContentNote content={{
@@ -660,11 +662,7 @@ export function AtlasMemoryWorkspace(
                   >
                     {(rule) => (
                       <div class="atk-memory-rule">
-                        <p dir="auto">{rule.rule}</p>
-                        <code dir="ltr" title={rule.scope}>{rule.scope}</code>
-                        <Show when={rule.grounding}>
-                          <small dir="auto">{rule.grounding}</small>
-                        </Show>
+                        <AtlasMemoryRuleContent text={rule.rule} scope={rule.scope} grounding={rule.grounding} />
                       </div>
                     )}
                   </For>
@@ -678,8 +676,7 @@ export function AtlasMemoryWorkspace(
                     <For each={proposals()}>
                       {(proposal) => (
                         <div class="atk-memory-rule is-proposal">
-                          <p dir="auto">{proposal.rule}</p>
-                          <code dir="ltr" title={proposal.scope}>{proposal.scope}</code>
+                          <AtlasMemoryRuleContent text={proposal.rule} scope={proposal.scope} />
                           <small>{language.t("orchestra.atlas.memory.proposal.by", { by: proposal.by })}</small>
                           <div class="atk-actions">
                             <Btn
