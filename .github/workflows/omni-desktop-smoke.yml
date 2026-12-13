@@ -30,14 +30,18 @@ on:
         description: Run the packaged Lucy skills proof instead of the omni lifecycle smokes
         type: boolean
         default: false
+      mac_startup_only:
+        description: Measure first interactive window and first Monitor CPU in packaged macOS Intel Desktop
+        type: boolean
+        default: false
       lean_native_only:
         description: Run the packaged macOS Desktop global Lean proof
         type: boolean
         default: false
 
 concurrency:
-  group: omni-desktop-smoke-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: omni-desktop-smoke-${{ github.event.pull_request.number || github.ref }}${{ inputs.mac_startup_only && '-mac-startup' || '' }}
+  cancel-in-progress: ${{ !inputs.mac_startup_only }}
 
 permissions:
   contents: read
@@ -48,17 +52,17 @@ jobs:
   # Linux producer builds all three, as runtime-products.yml does, with the omni pairs and tree-sitter
   # bundles built on their own hosts, and hands them to the Windows build as ORCHESTRA_CLI_PREBUILT_DIR.
   guest-omni:
-    if: ${{ !inputs.lean_native_only && !inputs.activity_monitor_only && !inputs.activity_monitor_demo && !inputs.windows_monitor_reuse_run_id }}
+    if: ${{ !inputs.mac_startup_only && !inputs.lean_native_only && !inputs.activity_monitor_only && !inputs.activity_monitor_demo && !inputs.windows_monitor_reuse_run_id }}
     uses: ./.github/workflows/omni-artifacts.yml
 
   guest-tree-sitter:
-    if: ${{ !inputs.lean_native_only && !inputs.activity_monitor_only && !inputs.activity_monitor_demo && !inputs.windows_monitor_reuse_run_id }}
+    if: ${{ !inputs.mac_startup_only && !inputs.lean_native_only && !inputs.activity_monitor_only && !inputs.activity_monitor_demo && !inputs.windows_monitor_reuse_run_id }}
     uses: ./.github/workflows/tree-sitter-artifacts.yml
     with:
       targets: '["linux-arm64","win32-x64"]'
 
   windows-cli:
-    if: ${{ !inputs.windows_monitor_reuse_run_id }}
+    if: ${{ !inputs.mac_startup_only && !inputs.windows_monitor_reuse_run_id }}
     needs: [guest-omni, guest-tree-sitter]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -139,7 +143,7 @@ jobs:
 
   smoke:
     name: actual packaged desktop (${{ matrix.os }})
-    if: ${{ !inputs.windows_monitor_reuse_run_id }}
+    if: ${{ !inputs.mac_startup_only && !inputs.windows_monitor_reuse_run_id }}
     needs: [windows-cli]
     strategy:
       fail-fast: false
@@ -260,9 +264,50 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  mac-startup:
+    name: packaged macOS Intel Desktop startup and Monitor
+    if: inputs.mac_startup_only
+    runs-on: macos-15-intel
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: '24.15'
+          install-flags: --frozen-lockfile
+      - uses: ./.github/actions/omni-binaries
+      - name: Build the exact unsigned Desktop
+        working-directory: apps/desktop
+        run: bun test/omni-smoke/build.ts
+      - name: Observe one launch and one first Monitor visit
+        working-directory: apps/desktop
+        env:
+          STARTUP_HOST: ${{ runner.environment }}
+        run: |
+          set -euo pipefail
+          unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
+          bun build test/omni-smoke/mac-startup.ts --target=node --format=esm --packages=external --outfile=test/omni-smoke/mac-startup.node.mjs
+          cp test/atlas-delivery/launch.shell test/omni-smoke/launch.shell
+          BUN_BIN="$(command -v bun)" node test/omni-smoke/mac-startup.node.mjs
+      - name: Preserve timings on both sides of the five-second limit
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mac-startup-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            apps/desktop/.omni-desktop-evidence/build.json
+            apps/desktop/.omni-desktop-evidence/mac-startup.json
+            apps/desktop/.omni-desktop-evidence/monitor.png
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+
   lean-native:
     name: packaged macOS Desktop global Lean
-    if: inputs.lean_native_only
+    if: ${{ !inputs.mac_startup_only && inputs.lean_native_only }}
     runs-on: macos-15
     timeout-minutes: 30
     steps:
@@ -299,7 +344,7 @@ jobs:
 
   windows-monitor-reuse:
     name: reuse packaged Windows Activity Monitor
-    if: ${{ inputs.windows_monitor_reuse_run_id != '' }}
+    if: ${{ !inputs.mac_startup_only && inputs.windows_monitor_reuse_run_id != '' }}
     runs-on: windows-2022
     timeout-minutes: 30
     permissions:
@@ -383,7 +428,7 @@ jobs:
 
   activity-monitor-core:
     name: Activity Monitor admission and custody tests
-    if: inputs.activity_monitor_demo
+    if: ${{ !inputs.mac_startup_only && inputs.activity_monitor_demo }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -413,7 +458,7 @@ jobs:
 
   activity-monitor:
     name: Packaged Activity Monitor (Ubuntu 24.04)
-    if: inputs.activity_monitor_only || inputs.activity_monitor_demo
+    if: ${{ !inputs.mac_startup_only && (inputs.activity_monitor_only || inputs.activity_monitor_demo) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
