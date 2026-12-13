@@ -181,7 +181,10 @@ function setup(directory: string, approval: Controls["approval"]) {
         if (approval) agent.permissions = [{ action: "*", resource: "*", effect: "allow" }]
       })
       if (approval) draft.update(AgentV2.defaultID, (agent) => {
-        agent.permissions = [{ action: "workflow_approval", resource: "*", effect: approval }]
+        agent.permissions = [
+          { action: "workflow_approval", resource: "*", effect: approval },
+          { action: "bash", resource: "*", effect: "ask" },
+        ]
       })
     })
     const child = () => sessions.create({ agent: AgentV2.ID.make("backend"), parentID: authority.id, location: authority.location })
@@ -254,9 +257,9 @@ function setup(directory: string, approval: Controls["approval"]) {
       const arm = path.join(relay.paths.arms, token)
       return Object.fromEntries(await Promise.all((await fs.readdir(arm)).sort().map(async (name) => [name, (await fs.readFile(path.join(arm, name))).toString("base64")])))
     })
-    const request = Effect.gen(function* () {
+    const request = (action: "workflow_approval" | "bash") => Effect.gen(function* () {
       while (true) {
-        const item = (yield* permission.forSession(authority.id)).find((entry) => entry.action === "workflow_approval")
+        const item = (yield* permission.forSession(authority.id)).find((entry) => entry.action === action)
         if (item) return item
         yield* Effect.sleep("10 millis")
       }
