@@ -1,0 +1,510 @@
+{
+  "schema": "genesis.merge-maintenance.residual-materiality/v1",
+  "pr": 1977,
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "baseline_campaign": "be7cb925d17551d3989e7190fe62964766be4de3",
+  "scope_routing": "docs/atlas-genesis-requalification/merge-maintenance/20261213/ui-craft-1977/scope-routing.json",
+  "original_ci": {
+    "run": 48239404389,
+    "scope": "Original integration only; not a claim-specific new test."
+  },
+  "purpose": "Author-side targeted materiality disposition of residual interaction candidates; preserve historical bodies/approvals within their scope, do not requalify per file.",
+  "rows": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-library.tsx",
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "b002e5e96401b93874307da5663afa149ef1179f"
+      },
+      "document_routes": [
+        "s2.l1.app-session",
+        "S4:L1:atlas-engine"
+      ],
+      "observation": "Filter clearing and partial-state announcement; current add-fact affordance remains writable-gated and unavailable projection is not an empty authoritative corpus.",
+      "disposition": "Retain renderer separation of unavailable/empty and S4 engine authority; no new engine or publication contract.",
+      "action": "RETAIN_EXISTING_CLAIM_NO_NEW_TEXT_SUCCESSOR_IN_INSPECTED_SCOPE",
+      "evidence": "PR #1977 per-file patch plus pinned current source; targeted static inspection only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx",
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "5c2d94cfda45b6f8b7bffd0f6309c121a32ba60d"
+      },
+      "document_routes": [
+        "s2.l1.app-session",
+        "S4:L1:atlas-engine"
+      ],
+      "observation": "Search clear restores focus, recorded text direction and scope presentation. Current proposals are member-filtered; discard/index controls require bound+writable+not busy. Search does not select an ambiguous legacy checkpoint.",
+      "disposition": "Retain owner-scoped memory and separate approval/injection semantics; visual scope display is not an authority or confidentiality change.",
+      "action": "RETAIN_EXISTING_CLAIM_NO_NEW_TEXT_SUCCESSOR_IN_INSPECTED_SCOPE",
+      "evidence": "PR #1977 per-file patch plus pinned current source; targeted static inspection only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/relay/import-dialog.tsx",
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "02e3b6850174b6163271f105a492350e50e159fb"
+      },
+      "document_routes": [
+        "s2.l1.app-session",
+        "s3-l1-relay"
+      ],
+      "observation": "Validation errors linked to input; current import still refuses invalid parsed definition, uses ordinary create and current-owner callback.",
+      "disposition": "Retain import/authoring and host enforcement scope; accessibility does not admit or execute a workflow.",
+      "action": "RETAIN_EXISTING_CLAIM_NO_NEW_TEXT_SUCCESSOR_IN_INSPECTED_SCOPE",
+      "evidence": "PR #1977 per-file patch plus pinned current source; targeted static inspection only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/relay/executions.tsx",
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "cb1207a9404609c67616c46e1a65aaf0ce2a96f7"
+      },
+      "document_routes": [
+        "s2.l1.app-session",
+        "s3-l1-relay"
+      ],
+      "observation": "Roving tab stop and bounded arrow/Home/End selection of displayed runs; empty/missing receipt status announced.",
+      "disposition": "Retain execution/receipt authority; keyboard selection invokes onSelect only, not workflow execution or approval.",
+      "action": "RETAIN_EXISTING_CLAIM_NO_NEW_TEXT_SUCCESSOR_IN_INSPECTED_SCOPE",
+      "evidence": "PR #1977 per-file patch plus pinned current source; targeted static inspection only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/relay/canvas-node.tsx",
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "ae4be09dd09815c62aed460b95d222dfa09c6166"
+      },
+      "document_routes": [
+        "s2.l1.app-session",
+        "s3-l1-relay"
+      ],
+      "observation": "Space selection ignores composition/prevented/repeated activation; port label title.",
+      "disposition": "Retain authoring graph and host enforcement semantics; this patch changes interaction, not graph compiler.",
+      "action": "RETAIN_EXISTING_CLAIM_NO_NEW_TEXT_SUCCESSOR_IN_INSPECTED_SCOPE",
+      "evidence": "PR #1977 per-file patch plus pinned current source; targeted static inspection only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/relay/editor-head.tsx",
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "d414d5bf04ccbad9c4fb258a03f50c502e760ff1"
+      },
+      "document_routes": [
+        "s2.l1.app-session",
+        "s3-l1-relay"
+      ],
+      "observation": "Composition guard for rename key handler, install busy and expanded-state announcement, publish reason ID.",
+      "disposition": "Retain separate read-only, publish and installation controls; no new publication authority inferred.",
+      "action": "RETAIN_EXISTING_CLAIM_NO_NEW_TEXT_SUCCESSOR_IN_INSPECTED_SCOPE",
+      "evidence": "PR #1977 per-file patch plus pinned current source; targeted static inspection only"
+    },
+    {
+      "path": "packages/app-shell/src/components/dialog-connect-provider.tsx",
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "eddfba304255a8664cf1563c1101f85565b9c228"
+      },
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "observation": "Picker skips composition, pending connection and prevented key events; Enter on button uses native activation; form feedback.",
+      "disposition": "Retain provider selection versus provider auth distinction; no new OAuth, storage or credential guarantee.",
+      "action": "RETAIN_EXISTING_CLAIM_NO_NEW_TEXT_SUCCESSOR_IN_INSPECTED_SCOPE",
+      "evidence": "PR #1977 per-file patch plus pinned current source; targeted static inspection only"
+    },
+    {
+      "path": "packages/app-shell/src/components/dialog-select-mcp.tsx",
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "345fd94f2a2709583e208ee4df64d52ccd1635fa"
+      },
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "observation": "Layout class on existing propagation-stop wrapper.",
+      "disposition": "Retain MCP interaction/transport authority.",
+      "action": "RETAIN_EXISTING_CLAIM_NO_NEW_TEXT_SUCCESSOR_IN_INSPECTED_SCOPE",
+      "evidence": "PR #1977 per-file patch plus pinned current source; targeted static inspection only"
+    },
+    {
+      "path": "packages/app-shell/src/components/settings-v2/models.tsx",
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "662e6180b051b1e2efb757c62bf548fac41cdc33"
+      },
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "observation": "Filter clear focuses search; status and identifier direction.",
+      "disposition": "Retain scoped models/catalog selection; no model execution guarantee.",
+      "action": "RETAIN_EXISTING_CLAIM_NO_NEW_TEXT_SUCCESSOR_IN_INSPECTED_SCOPE",
+      "evidence": "PR #1977 per-file patch plus pinned current source; targeted static inspection only"
+    },
+    {
+      "path": "packages/app-shell/src/components/settings-v2/servers.tsx",
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "410d9bc9bbb219804356e64020210f4e74d1af84"
+      },
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "observation": "Search clear focuses input; errors/status and names made legible.",
+      "disposition": "Retain scoped server identity and transport authority.",
+      "action": "RETAIN_EXISTING_CLAIM_NO_NEW_TEXT_SUCCESSOR_IN_INSPECTED_SCOPE",
+      "evidence": "PR #1977 per-file patch plus pinned current source; targeted static inspection only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/guardrails/guardrails.tsx",
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "2371c8302e1e5de7d0a73fc51d80c24686bd8929"
+      },
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "observation": "Key event filtering, search clear/back focus, inspectable errors and flagged/pass text.",
+      "disposition": "Retain distinction between display and actual guardrail enforcement.",
+      "action": "RETAIN_EXISTING_CLAIM_NO_NEW_TEXT_SUCCESSOR_IN_INSPECTED_SCOPE",
+      "evidence": "PR #1977 per-file patch plus pinned current source; targeted static inspection only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/mcp.tsx",
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "6ff47de1e674357079725ccf8bdfb14e59a5f988"
+      },
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "observation": "Search clear/Escape and focus; list fetching and action pending states announced.",
+      "disposition": "Retain existing MCP status and auth authority; not a new permission or deadline.",
+      "action": "RETAIN_EXISTING_CLAIM_NO_NEW_TEXT_SUCCESSOR_IN_INSPECTED_SCOPE",
+      "evidence": "PR #1977 per-file patch plus pinned current source; targeted static inspection only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/plugins.tsx",
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "65eba7c36541b9bbc6dd0e00a06a418995aaaf80"
+      },
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "observation": "Server result resets to undefined immediately before serialized behavior push; busy feedback reflects pending result, rather than displaying old result as current.",
+      "disposition": "Retain existing scoped action/failure distinction; this changes feedback state, not server authorization. No assertion that all pending mutations are blocked.",
+      "action": "RETAIN_EXISTING_CLAIM_NO_NEW_TEXT_SUCCESSOR_IN_INSPECTED_SCOPE",
+      "evidence": "PR #1977 per-file patch plus pinned current source; targeted static inspection only"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/skills.tsx",
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "00854dd19fa05d71cfa6f25955c6699276bfc030"
+      },
+      "document_routes": [
+        "s2.l1.app-session"
+      ],
+      "observation": "Clear search/source and focus, Escape handling, refresh/open busy and error announcements.",
+      "disposition": "Retain registered skill write boundaries; no new save permission.",
+      "action": "RETAIN_EXISTING_CLAIM_NO_NEW_TEXT_SUCCESSOR_IN_INSPECTED_SCOPE",
+      "evidence": "PR #1977 per-file patch plus pinned current source; targeted static inspection only"
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/orchestra-pull-request.tsx",
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "1499bda5b4c66dace127df91cdb832e6a043ec4e"
+      },
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "observation": "Title direction and focusable proposal body.",
+      "disposition": "Retain proposal/approval separation; rendering a PR body does not submit it.",
+      "action": "RETAIN_EXISTING_CLAIM_NO_NEW_TEXT_SUCCESSOR_IN_INSPECTED_SCOPE",
+      "evidence": "PR #1977 per-file patch plus pinned current source; targeted static inspection only"
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/v2/review-panel-v2.tsx",
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "eaa0842658eb8b822d49d6ce479eacfc9baea1ef"
+      },
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "observation": "Escape clears file search, list navigation only when diffs ready, active-descendant bound to available results.",
+      "disposition": "Retain review retrieval and decision authority; file navigation is not approval.",
+      "action": "RETAIN_EXISTING_CLAIM_NO_NEW_TEXT_SUCCESSOR_IN_INSPECTED_SCOPE",
+      "evidence": "PR #1977 per-file patch plus pinned current source; targeted static inspection only"
+    },
+    {
+      "path": "packages/session-ui/src/v2/components/prompt-input/index.tsx",
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "d7f5ef5142a68e034078a60e0871af42556ce8e8"
+      },
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "observation": "Attachment keyboard activation only with handler and non-repeated, non-composing event; remove labels identify item.",
+      "disposition": "Retain renderer/dispatch separation and already authored keyboard containment claim.",
+      "action": "RETAIN_EXISTING_CLAIM_NO_NEW_TEXT_SUCCESSOR_IN_INSPECTED_SCOPE",
+      "evidence": "PR #1977 per-file patch plus pinned current source; targeted static inspection only"
+    },
+    {
+      "path": "packages/session-ui/src/v2/components/session-review-v2.tsx",
+      "source": {
+        "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+        "git_blob": "2a373416ef36bc24702133155b31547e8e4d1abd"
+      },
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ],
+      "observation": "Keyboard sidebar resizing clamped, file cycling requires >1 file, excludes composing/editable and listed interactive surfaces.",
+      "disposition": "Retain existing review presentation and keyboard containment; no backend decision change.",
+      "action": "RETAIN_EXISTING_CLAIM_NO_NEW_TEXT_SUCCESSOR_IN_INSPECTED_SCOPE",
+      "evidence": "PR #1977 per-file patch plus pinned current source; targeted static inspection only"
+    }
+  ],
+  "summary": {
+    "screened_net_residual_before": 51,
+    "inspected": 18,
+    "remaining": 33,
+    "additional_text_patches": 0,
+    "distinct_text_successors": 31,
+    "accumulated_patch_events": 55
+  },
+  "remaining_interaction_paths": [
+    {
+      "path": "packages/app-shell/src/components/dialog-manage-models.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/components/dialog-select-model.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/components/server-unavailable.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/components/status-popover-body.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/activity/page.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/agents-view.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/cicd-dialogs.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/cicd.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/env.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/home-start.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/inbox/feeds.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/inbox/inbox-detail.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/lean-detail.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/lean-view.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/schedule.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/shortcuts-editor.tsx",
+      "document_routes": [
+        "s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/maestro-entry.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/pages/error.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/apps-panel-library.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/composer/session-followup-dock.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/composer/session-revert-dock.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/composer/session-todo-dock.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/session-fallback.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/terminal-panel-v2.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/timeline/timeline-error-row.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/session-ui/src/components/file-search.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/session-ui/src/components/message-part/user.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/session-ui/src/v2/components/session-review-empty-no-git-v2.tsx",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/ui/src/components/animated-number.tsx",
+      "document_routes": [
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/ui/src/components/avatar-source.ts",
+      "document_routes": [
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/ui/src/components/scroll-view.tsx",
+      "document_routes": [
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/ui/src/v2/components/dialog-v2.tsx",
+      "document_routes": [
+        "s2.l1.design-tui"
+      ]
+    },
+    {
+      "path": "packages/ui/src/v2/components/line-comment-v2.tsx",
+      "document_routes": [
+        "s2.l1.design-tui"
+      ]
+    }
+  ],
+  "limits": [
+    "The 18 dispositions apply only to inspected patch materiality at existing claim granularity. They are neither full file audits nor independent semantic approvals.",
+    "No blanket classification of the remaining interaction paths, other path families, later merge deltas, dependency edges or historical receipts.",
+    "No new product tests, native package or runtime admission; no cursor advancement, publication or activation.",
+    "Original pair /root/resume_j1 and /root/resume_j2 unavailable in this conversation; no substituted decisions."
+  ],
+  "semantic_review": "NOT_ISSUED",
+  "native_binding": "NOT_RUN",
+  "publication": false,
+  "cursor_advanced": false
+}
