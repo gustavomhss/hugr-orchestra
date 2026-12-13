@@ -1,7 +1,7 @@
 {
   "schema": "genesis.runtime-followup-patch/v1",
   "base_runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
-  "ci_bootstrap_sha256": "12e5917b8b634f12636c57e7b91b276ceca3d2614b34a9785f37fea637b25933",
+  "ci_bootstrap_sha256": "409e202aa4a5907d73df7ad72822c64150f06b37608bf2b18ca01418a1411c22",
   "patches": [
     {
       "name": "membership-preflight.patch",
@@ -88,5 +88,18 @@
     "packages/adapter-io/test/ownership-observe.test.ts",
     "packages/adapter-io/test/ownership-rebuild.test.ts"
   ],
-  "scope": "Compile successor and run affected synthetic regressions; no live campaign candidate, admission, consumer or budget operation."
+  "scope": "Compile successor and run affected synthetic regressions; no live campaign candidate, admission, consumer or budget operation.",
+  "test_timeout_ms": 120000,
+  "prior_attempt": {
+    "run": 49064289673,
+    "commit": "4e1d777141f52d2b5915fba63592e4593c34d10b",
+    "artifact": 16655361224,
+    "zip_sha256": "e2d749941d2b080cff261db43271aa8219ae2539e959bcc1dbb8803f6c7c8086",
+    "passed": 94,
+    "failed": 2,
+    "failure": "Vitest default 5000ms timeout in native shared-ceiling and composed evaluation tests",
+    "assertion_changes": false,
+    "product_deadline_changes": false,
+    "why_same_seven_suites": "The failed invocation ended before the required after-runtime-identity capture and release packaging. Repeat this bounded qualification gate with explicit harness timeout; preserve its complete old outcome. No campaign consumers are repeated."
+  }
 }

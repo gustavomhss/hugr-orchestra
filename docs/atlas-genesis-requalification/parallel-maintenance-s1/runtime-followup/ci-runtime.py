@@ -30,7 +30,7 @@ def save(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
 
-def command(label, argv, cwd, timeout=600):
+def command(label, argv, cwd, timeout=600, allow_failure=False):
     path = RESULTS / 'operations' / label
     path.mkdir(parents=True, exist_ok=False)
     record = {'label': label, 'argv': [str(x) for x in argv], 'cwd': str(cwd),
@@ -52,7 +52,8 @@ def command(label, argv, cwd, timeout=600):
     if result.returncode:
         print((path / 'stdout.txt').read_text(errors='replace')[-16000:])
         print((path / 'stderr.txt').read_text(errors='replace')[-8000:])
-        raise RuntimeError('Command failed: ' + label)
+        if not allow_failure:
+            raise RuntimeError('Command failed: ' + label)
     return (path / 'stdout.txt').read_bytes()
 
 def run():
@@ -103,11 +104,14 @@ def run():
     assert before != original_identity, 'A changed runtime must have a new observed identity'
     save(RESULTS / 'runtime-identity.json', before)
     command('tests', ['node', 'node_modules/vitest/vitest.mjs', 'run', *manifest['tests'],
-                     '--reporter=verbose', '--reporter=json', '--outputFile=' + str(RESULTS / 'vitest.json')], ATLAS, timeout=900)
+                     '--testTimeout=' + str(manifest['test_timeout_ms']),
+                     '--reporter=verbose', '--reporter=json', '--outputFile=' + str(RESULTS / 'vitest.json')],
+            ATLAS, timeout=900, allow_failure=True)
     result = json.loads((RESULTS / 'vitest.json').read_bytes())
-    assert result['success'] and result['numFailedTests'] == 0
     after = json.loads(command('successor-identity-after', [bun, '-e', identity_code], ATLAS))
     assert before == after, 'Tests changed the successor execution tree'
+    save(RESULTS / 'runtime-identity-after.json', after)
+    assert result['success'] and result['numFailedTests'] == 0
     for change in manifest['files']:
         assert sha((RUNTIME / change['path']).read_bytes()) == change['new_sha256']
     metadata = {'schema': 'genesis.runtime-followup-ci/v1', 'source_revision': os.environ['GITHUB_SHA'],
