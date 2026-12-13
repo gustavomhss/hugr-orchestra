@@ -1,0 +1,616 @@
+{
+  "schema": "genesis.merge-maintenance.dependency-materiality/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "baseline_campaign": "053857e02e4ccc44a51bef2e2133a228575dcccf",
+  "scope": "Targeted propagation of previously pinned Core human-step/shared-read and Atlas independent read/index claims; not whole-corpus qualification",
+  "source_ledger_routes": [
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/delta-ledger.json",
+      "git_blob": "8849f84a993143281c880ed0c1cbf70ecd3ca4a2",
+      "key": "s1.core.project",
+      "prs": [
+        1990
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/delta-ledger.json",
+      "git_blob": "8849f84a993143281c880ed0c1cbf70ecd3ca4a2",
+      "key": "s1.core.session-admission",
+      "prs": [
+        1976,
+        1990,
+        2003,
+        2004
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/delta-ledger.json",
+      "git_blob": "8849f84a993143281c880ed0c1cbf70ecd3ca4a2",
+      "key": "s1.core.session-execution",
+      "prs": [
+        1976,
+        1990,
+        1991,
+        1992,
+        1993,
+        1994,
+        1995,
+        1996,
+        1998,
+        2001,
+        2002,
+        2003,
+        2004
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/delta-ledger.json",
+      "git_blob": "8849f84a993143281c880ed0c1cbf70ecd3ca4a2",
+      "key": "s1.subslice01.session-state-completion",
+      "prs": [
+        1990,
+        1976,
+        2003,
+        2004
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/delta-ledger.json",
+      "git_blob": "8849f84a993143281c880ed0c1cbf70ecd3ca4a2",
+      "key": "S4:L1:atlas-engine",
+      "prs": [
+        2006,
+        2007
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/delta-ledger.json",
+      "git_blob": "8849f84a993143281c880ed0c1cbf70ecd3ca4a2",
+      "key": "s2.l1.app-session",
+      "prs": [
+        1990
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-04/delta-ledger.json",
+      "git_blob": "32f985f586f5de51b7579329a844adf85e572855",
+      "key": "S4:L1:atlas-engine",
+      "prs": [
+        2009
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-04/delta-ledger.json",
+      "git_blob": "32f985f586f5de51b7579329a844adf85e572855",
+      "key": "S4:L1:host-boundaries",
+      "prs": [
+        2009
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-04/delta-ledger.json",
+      "git_blob": "32f985f586f5de51b7579329a844adf85e572855",
+      "key": "s2.l1.app-session",
+      "prs": [
+        2009
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-05/delta-ledger.json",
+      "git_blob": "90991ce0e6d85d67a6a42b88e4f52e0256b40f16",
+      "key": "s1.core.boundaries",
+      "prs": [
+        2008
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-05/delta-ledger.json",
+      "git_blob": "90991ce0e6d85d67a6a42b88e4f52e0256b40f16",
+      "key": "s1.core.project",
+      "prs": [
+        2008
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-05/delta-ledger.json",
+      "git_blob": "90991ce0e6d85d67a6a42b88e4f52e0256b40f16",
+      "key": "s1.subslice01.session-lifecycle.l2",
+      "prs": [
+        2008
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-05/delta-ledger.json",
+      "git_blob": "90991ce0e6d85d67a6a42b88e4f52e0256b40f16",
+      "key": "s1.subslice02.authority.l2",
+      "prs": [
+        2008
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/delta-ledger.json",
+      "git_blob": "e454070dbbfb4c12d2d799ae6305712a5dfbc82c",
+      "key": "s1.core.boundaries",
+      "prs": [
+        2008
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/delta-ledger.json",
+      "git_blob": "e454070dbbfb4c12d2d799ae6305712a5dfbc82c",
+      "key": "s1.core.session-admission",
+      "prs": [
+        2008
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/delta-ledger.json",
+      "git_blob": "e454070dbbfb4c12d2d799ae6305712a5dfbc82c",
+      "key": "s1.core.session-execution",
+      "prs": [
+        2008
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/delta-ledger.json",
+      "git_blob": "e454070dbbfb4c12d2d799ae6305712a5dfbc82c",
+      "key": "s1.subslice01.session-state-completion",
+      "prs": [
+        2008
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/delta-ledger.json",
+      "git_blob": "e454070dbbfb4c12d2d799ae6305712a5dfbc82c",
+      "key": "s2.l1.app-session",
+      "prs": [
+        2008
+      ]
+    }
+  ],
+  "source_refs": [
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "packages/core/src/session/store.ts",
+      "git_blob": "6e7308bb78313f62bd2765f3d40d69d27a2a8c33"
+    },
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "packages/core/src/location-mutation.ts",
+      "git_blob": "8abad7f34f11debb23ae56f851a46276a960057d"
+    },
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "packages/core/src/tool/read-references.ts",
+      "git_blob": "86b3f03c829543189685305a42312586efc74897"
+    },
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "docs/audits/launch-isolation-1933.md",
+      "git_blob": "a6065ce04eca4a7d9f612558fce8b40c4c5a65e1"
+    },
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "packages/core/src/session/runner/llm.ts",
+      "git_blob": "1c81d6cf5478291e895aef6613f5663c911f79e3"
+    },
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "packages/core/src/session/runner/execution-host.ts",
+      "git_blob": "571704ca9a7bac8ed476c49e033ffaecb9bc0147"
+    },
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "packages/core/src/session/run-coordinator.ts",
+      "git_blob": "92dec525269184ca3f1e7bc144e094754a63f331"
+    },
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "packages/core/src/host/session-execution.ts",
+      "git_blob": "f9f119a4a5dce130ca61818e9e53b83869448158"
+    },
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "docs/specs/plugin-mode/production-delivery.md",
+      "git_blob": "b6a4def1552d6653b928d1d76f1ad7a010a64048"
+    },
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "modules/atlas/packages/index/src/build.ts",
+      "git_blob": "c34e45af5ebea1c1658d7d9231f5c70262db8f01"
+    },
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "modules/atlas/packages/adapter-io/src/open-questions-source.ts",
+      "git_blob": "8cd71698b7727941861ffcdb86bd48b0f7a1ba1a"
+    },
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog.ts",
+      "git_blob": "a07d996aec43a1951ba85ce54426a4d450725285"
+    },
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "modules/atlas/packages/adapter-io/src/genesis-knowledge.ts",
+      "git_blob": "426244147e928d2cbf56b4e710279f4722c199b1"
+    },
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "packages/app-shell/src/context/server-session.ts",
+      "git_blob": "ec6920b8fcfcc7c3a1e8bb59f5449c1c71d4bdd7"
+    },
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "packages/app-shell/src/pages/session/use-session-git-initialization.tsx",
+      "git_blob": "d2f74aab8ca5545d1ceb07810d9d3cfedce47b12"
+    },
+    {
+      "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+      "path": "docs/guides/session-recovery.md",
+      "git_blob": "79408859dc48b437a2bc35fa30e83ac8623199cd"
+    },
+    {
+      "path": "packages/core/src/atlas-file-index.ts",
+      "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+      "git_blob": "a46ed6c124ca17f9df55b3897d1f8084c662f431"
+    },
+    {
+      "path": "packages/core/src/atlas-module-resolver.ts",
+      "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+      "git_blob": "982be7869d27a634b2de9f7cbc5da7498359fe37"
+    },
+    {
+      "path": "packages/core/src/atlas-resource-links.ts",
+      "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+      "git_blob": "07ac2be30089c66bc0f1a03d9308902522113b4c"
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/genesis-knowledge.ts",
+      "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+      "git_blob": "e8539d91ba4286e97ed6b8d01196d7be7b26453a"
+    },
+    {
+      "path": "docs/guides/atlas-screen.md",
+      "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+      "git_blob": "3ea932f3db9f34186e16bb21a66dfba5148c13c9"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/genesis-read.ts",
+      "commit": "660a1003649585d6c3130fc50d417b66b62de807",
+      "git_blob": "ef6856ffa6eb8e7d62d313e1174925e8a4089882"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+      "git_blob": "203544185425ccb780f06d60fd40eb7df82e2d88"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "modules/maestro/coordination/src/v2/governance/workflow-admission.ts",
+      "git_blob": "67a415c72d742731a5e7335860a6ee82801fb23a"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "modules/relay/src/arm/evaluate.ts",
+      "git_blob": "277aac6b183b66beeba121f9d1a021a2595d9291"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "modules/relay/src/arm/settlement.ts",
+      "git_blob": "284b51d1bd1d41cbdadae1733ba6f6888a8e085e"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "packages/core/src/relay-workflow-transition.ts",
+      "git_blob": "052e9f990d7b8f37f206f43439b3170f5a811e2a"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "packages/core/src/relay-workflow-session.ts",
+      "git_blob": "89a91ec40c761b2a6be8b68a5e08ded43bdb5ee8"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "docs/guides/workflows.md",
+      "git_blob": "4fb432a003539893849d74323a8ccf8485722679"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "packages/core/src/tool/read.ts",
+      "git_blob": "f933fbe76ececf59a278a857fa68e41f39e60d08"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "packages/core/src/tool/read-references.ts",
+      "git_blob": "f9265e90e56f4bb2a46cc81b1c264811e37a144b"
+    },
+    {
+      "path": "packages/core/src/session/store.ts",
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "git_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "docs/audits/launch-isolation-1933.md",
+      "git_blob": "d5fcba501f7e3495f492e91f72330a670471f251"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "packages/core/src/reference.ts",
+      "git_blob": "bd06a34c2ef41cc372483829732fc9df79d3d7cf"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "packages/core/src/repository-cache.ts",
+      "git_blob": "967673afc802ca2d84b57cbd09423d308cef2685"
+    },
+    {
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "path": "docs/guides/git-references.md",
+      "git_blob": "bf52ded808cbc7bcd5e913238a85417e533c1109"
+    },
+    {
+      "path": "packages/core/src/relay-workflow-binding.ts",
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "git_blob": "e985e92b9e51173565ffc27f16816a055ec79a8c"
+    },
+    {
+      "path": "packages/core/src/session/runner/llm.ts",
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "git_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d"
+    },
+    {
+      "path": "docs/guides/atlas-screen.md",
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "git_blob": "bae1218c9e08d8b2047601421ffb1cf1466b3d52"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-records.tsx",
+      "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "git_blob": "1e3d5ad27e8eac189aebdcf816617ae55dc3d829"
+    }
+  ],
+  "patches": [
+    {
+      "key": "s1.l2.runtime-ownership",
+      "base": {
+        "commit": "053857e02e4ccc44a51bef2e2133a228575dcccf",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-105.json",
+        "git_blob": "b4f7201bc74102fbfbf976d8e450c3faa3117cc4",
+        "json_pointer": "/documents/0/candidate/body",
+        "bytes": 12724
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## Roteiro de ownership e evidência",
+      "patch": "**Delta por merge (#2008).** Workflow human é admissível apenas no boundary nativo de workflow: sprint exige ao menos um WP que não seja human/inject, decisão explícita do owner com prazo de 15 min e binding/posição revalidados. Grant salvo, autorização de comando e turno de provider não substituem essa decisão. Checks e settlement continuam obrigatórios; disposição autenticada pendente pode ser reconciliada. A exclusão de placement é scoped e process-local, não isolamento entre tenants/hosts. Evidência: ledger desta rodada; sem novo aceite.\n\n",
+      "output": "bodies/s1.l2.runtime-ownership.md",
+      "output_bytes": 13291,
+      "native_size_gate": "NOT_EVALUATED",
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.subslice03.boundary-flow",
+      "base": {
+        "commit": "053857e02e4ccc44a51bef2e2133a228575dcccf",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-101.json",
+        "git_blob": "a283b93dfd9a168729d51856b0fb40ec6eb6855c",
+        "json_pointer": "/documents/0/candidate/body",
+        "bytes": 20205
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## 6. Workflow: fence, checkpoint e settlement autenticado",
+      "patch": "**Delta por merge (#2008).** Aquisição de workflow nativo não recusa todo human: exige ao menos um WP não human/inject (authoring: 409/work-required se ausente). Ao alcançar human, o host pede `workflow_approval` explícito ao owner, com ID próprio, token/binding/posição e deadline de 15 minutos. Depois revalida revisão, Task/placement e grounding; arm aceita human somente no boundary workflow apropriado e fora de all-gates. Checks exigidos permanecem. Recusa/timeout deixa pendência; se houver disposição durável autenticada, reconcilie-a. Não decidir por texto de agente, provider turn, grant salvo ou aprovação Bash. Evidência: ledger desta rodada; sem novo aceite.\n\n",
+      "output": "bodies/s1.subslice03.boundary-flow.md",
+      "output_bytes": 20896,
+      "native_size_gate": "NOT_EVALUATED",
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.l3.session-provider-flow",
+      "base": {
+        "commit": "053857e02e4ccc44a51bef2e2133a228575dcccf",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-108.json",
+        "git_blob": "ead5eb13da8687b50355aa76ad79bbe53a460687",
+        "json_pointer": "/documents/0/candidate/body",
+        "bytes": 10985
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## Compilar, publicar a chamada e liquidar",
+      "patch": "**Delta por merge (#2008).** A passagem drain→provider da tabela é ordinária: após governance.beforeTurn, o runner não terminal reconcilia settlement pendente ou passo human ativo antes de selecionar agente; retorna ao avançar, estar em human ou não haver promoção, e workflow completo também pode terminar sem promoção. A decisão humana não é provider turn. Em leitura compartilhada após consentimento, read readquire placements do owner original e recipiente, revalida referência/baseline inclusive após aprovação de Git storage, mantém as duas até sair do scope e recusa move conflitante com busy; falha, recusa e interrupção liberam aquisições. IDs derivados não transferem ownership/expiry da evidência nem autorizam nova leitura. Evidência: ledger desta rodada; sem novo aceite.\n\n",
+      "output": "bodies/s1.l3.session-provider-flow.md",
+      "output_bytes": 11801,
+      "native_size_gate": "NOT_EVALUATED",
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.l3.ownership-impact-map",
+      "base": {
+        "commit": "053857e02e4ccc44a51bef2e2133a228575dcccf",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-115.json",
+        "git_blob": "4553d349d4e7cf94a94d213a729d054ea4d81a8e",
+        "json_pointer": "/documents/0/candidate/body",
+        "bytes": 14233
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## Persistência e evidência exigem reconciliação",
+      "patch": "**Delta por merge (#2008).** No caminho shared read, ownership do conteúdo original e placement do recipiente são distintos; após consentimento a folha readquire ambos, revalida referência/baseline e retém as aquisições no scope. Move conflitante é busy; IDs de navegação derivados pertencem ao recipiente sem mudar owner/expiry original. Refresh de referência Git serializa o cache e preserva checkout editado/incompleto/divergente ao substituir por cópia verificada; offline verificado pode permanecer. A decisão `workflow_approval` do owner, binding/settlement autenticado, approval de dispatch e autorização da tool são portas diferentes. Nenhum lock local qualifica isolamento distribuído. Evidência: ledger desta rodada; sem novo aceite.\n\n",
+      "output": "bodies/s1.l3.ownership-impact-map.md",
+      "output_bytes": 14996,
+      "native_size_gate": "NOT_EVALUATED",
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.l4.safe-change",
+      "base": {
+        "commit": "053857e02e4ccc44a51bef2e2133a228575dcccf",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-116.json",
+        "git_blob": "3ed88a914bdc904b3d9ea19bfb3038a292df4030",
+        "json_pointer": "/documents/0/candidate/body",
+        "bytes": 17147
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "### Trilha D: banco, replay, recorder e processo",
+      "patch": "**Delta por merge (#2008).** Se o delta toca shared read/move, verificar reaquisição de ambas placements após consentimento, referência/baseline após aprovação Git storage, busy de move e release em falha/recusa/interrupção; não confundir IDs derivados com transferência de ownership ou grant. Se toca refresh Git, preservar checkout editado/incompleto/divergente e `preservedPath`, validar substituto antes de selecionar e não apagar cópia offline verificada por conveniência. Para workflow human, testar somente lacuna real: decisão explícita vinculada, expiração 15 min, revisão/posição divergente, recusa, checks obrigatórios e reconciliação autenticada sem duplicar efeito/provider turn. Reaproveitar recibos aplicáveis; não repetir suite por drift de commit. Evidência: ledger desta rodada; sem novo aceite.\n\n",
+      "output": "bodies/s1.l4.safe-change.md",
+      "output_bytes": 17989,
+      "native_size_gate": "NOT_EVALUATED",
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "S4:L2:atlas-system",
+      "base": {
+        "commit": "053857e02e4ccc44a51bef2e2133a228575dcccf",
+        "path": "docs/atlas-genesis-requalification/review-intake-s4-15/atlas-system.md",
+        "git_blob": "1a11f38109252563e7db4a710019c1c782127069",
+        "bytes": 7119
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2006,
+        2007,
+        2009
+      ],
+      "anchor": "## Fronteira externa e pontos de manutenção",
+      "patch": "**Delta por merge (#2006, #2007, #2009).** Catálogo Git local, SCIP e leitura Genesis são independentes: arquivos podem aparecer sem knowledge/index; file-index opt-in produz SCIP de arquivos e report com bytes pinados, não semântica de linguagem. Library lê Genesis aprovado sem code map/Facts/review queue. CAS reutiliza somente identidade verificada por fingerprint de bytes, relê/decodifica a cada read; limites de abertura (32) e lotes (4 entries/8 reviews) não dispensam scope/result/review/body binding. Prefetch/cache não publica nem ratifica. Evidência: ledger desta rodada; sem novo aceite.\n\n",
+      "output": "bodies/S4-L2-atlas-system.md",
+      "output_bytes": 7730,
+      "preparation_ceiling": 8000,
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "S4:L3:system-flows",
+      "base": {
+        "commit": "053857e02e4ccc44a51bef2e2133a228575dcccf",
+        "path": "docs/atlas-genesis-requalification/review-intake-s4-15/system-flows.md",
+        "git_blob": "7a06ea6cc78f3870fa62e87d381472637b770bc5",
+        "bytes": 8466
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2009
+      ],
+      "anchor": "## Mudanças propagam por resultados e vínculos",
+      "patch": "**Delta por merge (#2009).** Library lê Genesis aprovado sem depender de code map/Facts/review queue; a verificação nativa mantém scope e vínculos de geração/result/review/body. File-index opt-in gera cobertura de arquivos, não prova semântica ou publicação. Prefetch da Library não muda autoridade. Evidência: ledger desta rodada; sem novo aceite.\n\n",
+      "output": "bodies/S4-L3-system-flows.md",
+      "output_bytes": 8829,
+      "preparation_ceiling": 9000,
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "S4:L4:ownership",
+      "base": {
+        "commit": "053857e02e4ccc44a51bef2e2133a228575dcccf",
+        "path": "docs/atlas-genesis-requalification/review-intake-s4-16/ownership.md",
+        "git_blob": "07b5957fdc2f99a45f4546d6d225bd1ae7886927",
+        "bytes": 8254
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2006,
+        2007,
+        2009
+      ],
+      "anchor": "## Continuity reduz o pedido e conserva recuperação",
+      "patch": "**Delta por merge (#2006, #2007, #2009).** Separe ownership de catálogo Git, geração SCIP e publicação/leitura Genesis. `.atlas/file-index.json` opt-in e report de byte ranges governam cobertura estática; contexto declarado precisa dos bytes correspondentes, índice de outro produtor exige digest explícito para substituir. Library não depende de mapa/Facts/review queue; cache/prefetch não ampliam scope. Owner de índice não herda ratificação/publicação; owner de renderização não certifica geração ativa. Evidência: ledger desta rodada; sem novo aceite.\n\n",
+      "output": "bodies/S4-L4-ownership.md",
+      "output_bytes": 8833,
+      "preparation_ceiling": 9500,
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "S4:L4:maintenance",
+      "base": {
+        "commit": "053857e02e4ccc44a51bef2e2133a228575dcccf",
+        "path": "docs/atlas-genesis-requalification/review-intake-s4-16/maintenance.md",
+        "git_blob": "01a723f966443a85f34409d7bee8f5edf5edeca1",
+        "bytes": 7856
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2006,
+        2007,
+        2009
+      ],
+      "anchor": "## Preparar outputs aceitos e reconstruir candidato privado",
+      "patch": "**Delta por merge (#2006, #2007, #2009).** Para manutenção file-index, fixar inventário Git, fontes adicionais, bytes SHA-256, report e produtor de SCIP; preservar índice alheio sem digest explícito de substituição. Resolver externos/ausências sem inferir subpath runtime ou cobertura semântica. Para Genesis, sucesso do cache de identidade exige fingerprint exato e read/decode novos; não inferir hit por timestamp/tamanho. Reutilize evidência de merges, propague só claims/resultados afetados e preserve contratos/inputs dos demais. Library sem mapa não significa que a publicação esteja incorreta. Evidência: ledger desta rodada; sem novo aceite.\n\n",
+      "output": "bodies/S4-L4-maintenance.md",
+      "output_bytes": 8523,
+      "preparation_ceiling": 9500,
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "S4:L4:operational",
+      "base": {
+        "commit": "053857e02e4ccc44a51bef2e2133a228575dcccf",
+        "path": "docs/atlas-genesis-requalification/review-intake-s4-16/operational.md",
+        "git_blob": "95fa3fd611cfbd6ab623680ae5248a79b533d3e3",
+        "bytes": 7717
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2006,
+        2007,
+        2009
+      ],
+      "anchor": "## Saídas e códigos de saída",
+      "patch": "**Delta por merge (#2006, #2007, #2009).** Diagnóstico da Library: ausência de code map, Facts ou fila de review não impede por si leitura Genesis aprovado. Confirme geração/scope/result/receipt/body pela porta; cache e prefetch não são publicação. O reader relê bytes limitados e decodifica novo valor, reutiliza apenas fingerprint de identidade já verificada. Catálogo de arquivos sem SCIP e SCIP file-level sem semântica de linguagem são estados válidos e distintos; indisponível não é vazio. Isso não altera comandos históricos F, budgets ou gates. Evidência: ledger desta rodada; sem novo aceite.\n\n",
+      "output": "bodies/S4-L4-operational.md",
+      "output_bytes": 8341,
+      "preparation_ceiling": 9500,
+      "exact_text_reversal": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "summary": {
+    "s1_updated": 5,
+    "s4_updated": 5,
+    "additional_distinct_text_successors": 10,
+    "additional_patch_events": 10,
+    "distinct_text_successors": 46,
+    "accumulated_patch_events": 72
+  },
+  "limits": [
+    "Only targeted claims in these prepared bodies; prior approved receipts retain exact scope. S1 size/native gates not evaluated; S4 preparation caps checked.",
+    "No blanket closure of dependency graph, other merges or source routes. S1/S4 entry navigation not rewritten merely for transitive edges; remaining materiality must be reconciled where actually applicable.",
+    "No new product tests, native predecessor/result identities or independent review; source refs inherited from scoped historical merge ledgers, not a fresh source audit.",
+    "No publication, activation or cursor movement."
+  ],
+  "semantic_review": "NOT_ISSUED",
+  "native_binding": "NOT_RUN",
+  "publication": false,
+  "cursor_advanced": false
+}

@@ -34,6 +34,10 @@ A [rodada 06](merge-maintenance/20261213/round-06/delta-ledger.json) materializa
 
 [Ledger de dependências](merge-maintenance/20261213/dependency-s3-2008/delta-ledger.json): cinco corpos preparados (L3 flows, L4 entry/ownership/maintenance/operational) receberam somente os impactos materiais de staffing e decisão humana nativa, com fontes já pinadas nas rodadas 05/06. 36 sucessores textuais distintos e 62 eventos de patch. Reversão exata e ceilings de preparação checados. Evidência histórica permanece no seu alcance; identidades nativas de dependência ainda não reconciliadas. Nenhuma nova execução de produto, aprovação independente, avanço do cursor, binding ou publicação. Demais famílias permanecem em aberto.
 
+### Propagação material S1/S4 — #2006, #2007, #2008, #2009
+
+[Ledger de dependências](merge-maintenance/20261213/dependency-s1-s4/delta-ledger.json): cinco corpos S1 e cinco S4 recebem deltas delimitados de workflow human, shared read/placement/Git reference, catálogo/file-index e consumo independente de Genesis. Fontes e recibos anteriores reutilizados no alcance original; 46 sucessores distintos / 72 eventos de patch. Reversões exatas e ceilings de preparação S4 checados; gates nativos/limites S1 ainda não avaliados. Sem nova execução, voto independente, binding, cursor ou publicação. Não se declara encerramento dos demais dependentes e rotas residuais.
+
 ## Diretriz do proprietário — manutenção incremental por merge (13/12/2026)
 
 **Esta diretriz substitui a fila de requalificação documental integral descrita nos checkpoints históricos abaixo.** O proprietário determinou que o Genesis seja mantido incrementalmente pelo Git: acompanhar os merges e atualizar o conhecimento afetado, não refazer sua qualificação a cada alteração do codebase. Os checkpoints, resultados, pareceres, artefatos e limitações anteriores permanecem preservados; não são uma lista automática de novas tarefas.
