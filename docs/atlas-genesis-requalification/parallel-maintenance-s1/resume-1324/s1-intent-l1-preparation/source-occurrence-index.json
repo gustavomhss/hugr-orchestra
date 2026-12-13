@@ -1,0 +1,1331 @@
+{
+  "schema": "genesis.intent-l1-occurrence-index/v1",
+  "H": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+  "C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "occurrences": [
+    {
+      "document_key": "s1.runtime.guides_intent.l1",
+      "index": 0,
+      "id": "S1-R-0015",
+      "path": "AGENTS.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+      "current_git_blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+      "claim_family": "Permission, tools and MCP guidance",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "reuse_notes": [
+        {
+          "id": "S2-R-014",
+          "path": "docs/atlas-genesis-requalification/s2-locator-and-reuse-overlay-33.json",
+          "git_blob_sha": "9ef44708e4ca150c7ba7d443c448cf5e36121aac",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "id": "S3-R-008",
+          "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+          "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "id": "S4-R-012",
+          "path": "docs/atlas-genesis-requalification/s4-current-source-delta-notes-05.json",
+          "git_blob_sha": "f70aa7912049a0ec36d655e244287539f9ffb20b",
+          "scope": "COMPLETE_TEXT_DELTA_REVIEW"
+        }
+      ],
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/ef3b523b0c00aed722582b870c1919188edc4c4f.txt",
+        "C": "sources/by-blob/643ec9f8f960895b2e3294f7f2cc25db6f8488e4.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.guides_intent.l1",
+      "index": 1,
+      "id": "S1-R-0032",
+      "path": "docs/guides/claude-mode.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "77e0c8baca27404196d3c1536003321d8ea036df",
+      "current_git_blob": "8ba8850e459071fed715bb61f80d36230cb2a241",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Model, hosted execution and limits",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+        "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+        "entry_index": 14,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "base_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+        "entry_index": 6,
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/77e0c8baca27404196d3c1536003321d8ea036df.txt",
+        "C": "sources/by-blob/8ba8850e459071fed715bb61f80d36230cb2a241.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.guides_intent.l1",
+      "index": 2,
+      "id": "S1-R-0033",
+      "path": "docs/guides/config-errors.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "bf6413cf2175b7804616709506aec44b5e1f5c31",
+      "current_git_blob": "f8208acfdfba01b8fce1ec35af119b3c45a8e5d3",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Configuration and schema guidance",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+        "entry_index": 7,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/bf6413cf2175b7804616709506aec44b5e1f5c31.txt",
+        "C": "sources/by-blob/f8208acfdfba01b8fce1ec35af119b3c45a8e5d3.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.guides_intent.l1",
+      "index": 3,
+      "id": "S1-R-0034",
+      "path": "docs/guides/credentials.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "9e6c450c0a51ac92c9adc5852db920b575f2150a",
+      "current_git_blob": "0ee11a1e4eb7d3b9de285bf54e2531b9357c4a50",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Credential, backup and integration guidance",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+        "entry_index": 8,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/9e6c450c0a51ac92c9adc5852db920b575f2150a.txt",
+        "C": "sources/by-blob/0ee11a1e4eb7d3b9de285bf54e2531b9357c4a50.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.guides_intent.l1",
+      "index": 4,
+      "id": "S1-R-0035",
+      "path": "docs/guides/database-backups.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "a661c599a3519440fd8d990bf1d48d21d3885467",
+      "current_git_blob": "b1d2bcab6c09dad8fda9126db6eb721a0493fd85",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Credential, backup and integration guidance",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+        "entry_index": 9,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/a661c599a3519440fd8d990bf1d48d21d3885467.txt",
+        "C": "sources/by-blob/b1d2bcab6c09dad8fda9126db6eb721a0493fd85.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.guides_intent.l1",
+      "index": 5,
+      "id": "S1-R-0036",
+      "path": "docs/guides/hooks.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "175b3030591420b8321395c414f935d96ca9689e",
+      "current_git_blob": "2ba545007b9985fe8fa6631c2e1238ce4ee075c3",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Hooks, plugins and trust guidance",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+        "entry_index": 10,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/175b3030591420b8321395c414f935d96ca9689e.txt",
+        "C": "sources/by-blob/2ba545007b9985fe8fa6631c2e1238ce4ee075c3.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.guides_intent.l1",
+      "index": 6,
+      "id": "S1-R-0037",
+      "path": "docs/guides/integrations.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "2443f982a4b768e09d631fbfda2cbe9e8f487587",
+      "current_git_blob": "2443f982a4b768e09d631fbfda2cbe9e8f487587",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Credential, backup and integration guidance",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/2443f982a4b768e09d631fbfda2cbe9e8f487587.txt",
+        "C": "sources/by-blob/2443f982a4b768e09d631fbfda2cbe9e8f487587.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.guides_intent.l1",
+      "index": 7,
+      "id": "S1-R-0038",
+      "path": "docs/guides/limits.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "1d3249ed885223d71292a90c8b50f3893302f95d",
+      "current_git_blob": "b1b1704a666eb8021f5bdbcd52bd8de859ca2941",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Model, hosted execution and limits",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+        "entry_index": 11,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/1d3249ed885223d71292a90c8b50f3893302f95d.txt",
+        "C": "sources/by-blob/b1b1704a666eb8021f5bdbcd52bd8de859ca2941.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.guides_intent.l1",
+      "index": 8,
+      "id": "S1-R-0039",
+      "path": "docs/guides/mcp-and-cli-failures.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "c918be0376df020b50a94ba12f2e47e2504737bf",
+      "current_git_blob": "7a04cd73d768e34dae7737fbf1540c6ffdc81bdb",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Permission, tools and MCP guidance",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+        "entry_index": 12,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/c918be0376df020b50a94ba12f2e47e2504737bf.txt",
+        "C": "sources/by-blob/7a04cd73d768e34dae7737fbf1540c6ffdc81bdb.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.guides_intent.l1",
+      "index": 9,
+      "id": "S1-R-0040",
+      "path": "docs/guides/mcp-project-trust.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "da47586309cc0c24ca4b7427b358c3706b648a46",
+      "current_git_blob": "8e305e7ea20608575bf0f8db32124882cafc14cd",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Hooks, plugins and trust guidance",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+        "entry_index": 13,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/da47586309cc0c24ca4b7427b358c3706b648a46.txt",
+        "C": "sources/by-blob/8e305e7ea20608575bf0f8db32124882cafc14cd.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.guides_intent.l1",
+      "index": 10,
+      "id": "S1-R-0041",
+      "path": "docs/guides/models.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "1acc49061d975b65c05cb2c194cd612b802914d8",
+      "current_git_blob": "be32535597ffcf789cb9de3e113aab43eded330f",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Model, hosted execution and limits",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+        "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+        "entry_index": 4,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "base_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+        "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+        "entry_index": 1,
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/1acc49061d975b65c05cb2c194cd612b802914d8.txt",
+        "C": "sources/by-blob/be32535597ffcf789cb9de3e113aab43eded330f.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.guides_intent.l1",
+      "index": 11,
+      "id": "S1-R-0042",
+      "path": "docs/guides/permissions.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "4ece5d1d331da22ad5d67441e01f6ccef6717eb8",
+      "current_git_blob": "3d312d98375308b16712ed2b0885e450451e7798",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Permission, tools and MCP guidance",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-70.json",
+        "git_blob_sha": "7934dae60000cb119a36068659d41bda0fe677fd",
+        "entry_index": 2,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "base_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+        "entry_index": 14,
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/4ece5d1d331da22ad5d67441e01f6ccef6717eb8.txt",
+        "C": "sources/by-blob/3d312d98375308b16712ed2b0885e450451e7798.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.guides_intent.l1",
+      "index": 12,
+      "id": "S1-R-0043",
+      "path": "docs/guides/plugins.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "4a271a325f679e25a990e51f89ea0009d8c48131",
+      "current_git_blob": "4a271a325f679e25a990e51f89ea0009d8c48131",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Hooks, plugins and trust guidance",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/4a271a325f679e25a990e51f89ea0009d8c48131.txt",
+        "C": "sources/by-blob/4a271a325f679e25a990e51f89ea0009d8c48131.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.guides_intent.l1",
+      "index": 13,
+      "id": "S1-R-0044",
+      "path": "docs/guides/tools.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "a0999eb640a65a12991e92c5cea72fd81624abd1",
+      "current_git_blob": "da76296044c8a10ae88481a90be9133ce20f44e0",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Permission, tools and MCP guidance",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+        "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+        "entry_index": 15,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "base_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+        "entry_index": 15,
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/a0999eb640a65a12991e92c5cea72fd81624abd1.txt",
+        "C": "sources/by-blob/da76296044c8a10ae88481a90be9133ce20f44e0.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.guides_intent.l1",
+      "index": 14,
+      "id": "S1-R-1866",
+      "path": "schema/config.json",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "ba9b5d2121a9a3bda733cba0459094b69757ede6",
+      "current_git_blob": "894f505f88ca3e60aa9fab9d5921f1e581a8042e",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Configuration and schema guidance",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+        "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+        "entry_index": 6,
+        "scope": "COMPLETE_STATIC_JSON_STRUCTURE_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/ba9b5d2121a9a3bda733cba0459094b69757ede6.txt",
+        "C": "sources/by-blob/894f505f88ca3e60aa9fab9d5921f1e581a8042e.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 0,
+      "id": "S1-R-0001",
+      "path": ".orchestra/skills/claude-code-maintenance/SKILL.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "7f3c5b9525fbe1b7bd7a34f60e6f143a8f5505d7",
+      "current_git_blob": "766270410e127094393010cd1c68c92f092b46b6",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Maintenance skills and root instructions",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+        "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+        "entry_index": 13,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "base_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+        "entry_index": 0,
+        "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/7f3c5b9525fbe1b7bd7a34f60e6f143a8f5505d7.txt",
+        "C": "sources/by-blob/766270410e127094393010cd1c68c92f092b46b6.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 1,
+      "id": "S1-R-0002",
+      "path": ".orchestra/skills/claude-mode-maintenance/SKILL.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "398b0505f2cb06d475eb4fcbf4f90f7b571d8270",
+      "current_git_blob": "a1b41b4ae1fafdf18c45ef3920419c970027500f",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Maintenance skills and root instructions",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+        "entry_index": 1,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/398b0505f2cb06d475eb4fcbf4f90f7b571d8270.txt",
+        "C": "sources/by-blob/a1b41b4ae1fafdf18c45ef3920419c970027500f.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 2,
+      "id": "S1-R-0003",
+      "path": ".orchestra/skills/effect/SKILL.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "16271c12b0043464ad4f4dea7da7ac61f0d29722",
+      "current_git_blob": "064b95085baf4abe1c8358b1127b47dc59bec3dc",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Maintenance skills and root instructions",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+        "entry_index": 2,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/16271c12b0043464ad4f4dea7da7ac61f0d29722.txt",
+        "C": "sources/by-blob/064b95085baf4abe1c8358b1127b47dc59bec3dc.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 3,
+      "id": "S1-R-0012",
+      "path": ".orchestra/skills/permissions-usage/SKILL.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "c6b2bffe3c496da0fe2f8c4c161366403710016d",
+      "current_git_blob": "894579ba0ea8166380bdfa11b1e97237c827091e",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Maintenance skills and root instructions",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+        "entry_index": 3,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/c6b2bffe3c496da0fe2f8c4c161366403710016d.txt",
+        "C": "sources/by-blob/894579ba0ea8166380bdfa11b1e97237c827091e.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 4,
+      "id": "S1-R-0015",
+      "path": "AGENTS.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "ef3b523b0c00aed722582b870c1919188edc4c4f",
+      "current_git_blob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "route": "CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE",
+      "claim_family": "Maintenance skills and root instructions",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "reuse_notes": [
+        {
+          "id": "S2-R-014",
+          "path": "docs/atlas-genesis-requalification/s2-locator-and-reuse-overlay-33.json",
+          "git_blob_sha": "9ef44708e4ca150c7ba7d443c448cf5e36121aac",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "id": "S3-R-008",
+          "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+          "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "id": "S4-R-012",
+          "path": "docs/atlas-genesis-requalification/s4-current-source-delta-notes-05.json",
+          "git_blob_sha": "f70aa7912049a0ec36d655e244287539f9ffb20b",
+          "scope": "COMPLETE_TEXT_DELTA_REVIEW"
+        }
+      ],
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/ef3b523b0c00aed722582b870c1919188edc4c4f.txt",
+        "C": "sources/by-blob/643ec9f8f960895b2e3294f7f2cc25db6f8488e4.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 5,
+      "id": "S1-R-0022",
+      "path": "docs/architecture/phase-plans/70-90-briefs/FAC-PLUGIN.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "0184770b62c7e569adc4757bec75a168eb3da00b",
+      "current_git_blob": "0184770b62c7e569adc4757bec75a168eb3da00b",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Historical phase cards and storage specifications",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/0184770b62c7e569adc4757bec75a168eb3da00b.txt",
+        "C": "sources/by-blob/0184770b62c7e569adc4757bec75a168eb3da00b.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 6,
+      "id": "S1-R-0023",
+      "path": "docs/architecture/phase-plans/70-90-briefs/RD-ACP.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "0b8081937561a162bbeae6ceae3f30259c71dbad",
+      "current_git_blob": "0b8081937561a162bbeae6ceae3f30259c71dbad",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Historical phase cards and storage specifications",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/0b8081937561a162bbeae6ceae3f30259c71dbad.txt",
+        "C": "sources/by-blob/0b8081937561a162bbeae6ceae3f30259c71dbad.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 7,
+      "id": "S1-R-0024",
+      "path": "docs/architecture/phase-plans/70-90-briefs/RD-CLAUDE.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "49b8bdade6c270b5ba97a9f1857418dc58dbbb1f",
+      "current_git_blob": "49b8bdade6c270b5ba97a9f1857418dc58dbbb1f",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Historical phase cards and storage specifications",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/49b8bdade6c270b5ba97a9f1857418dc58dbbb1f.txt",
+        "C": "sources/by-blob/49b8bdade6c270b5ba97a9f1857418dc58dbbb1f.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 8,
+      "id": "S1-R-0026",
+      "path": "docs/architecture/phase-plans/70-90-briefs/RD-DATABASE.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "b2e822a40d503999229f1ea4b0aea58e3fc5dfdb",
+      "current_git_blob": "b2e822a40d503999229f1ea4b0aea58e3fc5dfdb",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Historical phase cards and storage specifications",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/b2e822a40d503999229f1ea4b0aea58e3fc5dfdb.txt",
+        "C": "sources/by-blob/b2e822a40d503999229f1ea4b0aea58e3fc5dfdb.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 9,
+      "id": "S1-R-0027",
+      "path": "docs/architecture/phase-plans/70-90-briefs/RD-PLUGIN.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "bd6861f7b1bc400fcf72c7126dd63c6a9e9327d4",
+      "current_git_blob": "bd6861f7b1bc400fcf72c7126dd63c6a9e9327d4",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Historical phase cards and storage specifications",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/bd6861f7b1bc400fcf72c7126dd63c6a9e9327d4.txt",
+        "C": "sources/by-blob/bd6861f7b1bc400fcf72c7126dd63c6a9e9327d4.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 10,
+      "id": "S1-R-0030",
+      "path": "docs/architecture/phase-plans/70-90-briefs/RN-SQLITE.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "3ac1fed6930a53f1cfbe29466f62d02fef0d9df8",
+      "current_git_blob": "3ac1fed6930a53f1cfbe29466f62d02fef0d9df8",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Historical phase cards and storage specifications",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/3ac1fed6930a53f1cfbe29466f62d02fef0d9df8.txt",
+        "C": "sources/by-blob/3ac1fed6930a53f1cfbe29466f62d02fef0d9df8.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 11,
+      "id": "S1-R-0045",
+      "path": "docs/specs/database/integrity-followups.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "23e4f2a883b42894f8cd2cfa929377acc246df16",
+      "current_git_blob": "0462ce88fd838b62371701c35503ea12031d9320",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Historical phase cards and storage specifications",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+        "entry_index": 16,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/23e4f2a883b42894f8cd2cfa929377acc246df16.txt",
+        "C": "sources/by-blob/0462ce88fd838b62371701c35503ea12031d9320.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 12,
+      "id": "S1-R-0053",
+      "path": "docs/specs/storage/effect-sqlite-package.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "782350ef3e0889351d99ec7ed740ee696aaa6476",
+      "current_git_blob": "5125a1f768699ee225c8ee5f5ae38d13cb4d4ae6",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Historical phase cards and storage specifications",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+        "entry_index": 19,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/782350ef3e0889351d99ec7ed740ee696aaa6476.txt",
+        "C": "sources/by-blob/5125a1f768699ee225c8ee5f5ae38d13cb4d4ae6.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 13,
+      "id": "S1-R-0054",
+      "path": "docs/specs/storage/remove-orchestra-db.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "85fdbfcf3d21d1d708be632dc4471fe145deadb5",
+      "current_git_blob": "aea91c7725a3b813c90713692d1d722cab06b4a1",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Historical phase cards and storage specifications",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+        "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+        "entry_index": 20,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/85fdbfcf3d21d1d708be632dc4471fe145deadb5.txt",
+        "C": "sources/by-blob/aea91c7725a3b813c90713692d1d722cab06b4a1.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 14,
+      "id": "S1-R-0339",
+      "path": "packages/codemode/bunfig.toml",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "625b8da1173ddfb1ccb758c54f1585e90dbe2b6a",
+      "current_git_blob": "625b8da1173ddfb1ccb758c54f1585e90dbe2b6a",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Package configuration, examples and proposed designs",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/625b8da1173ddfb1ccb758c54f1585e90dbe2b6a.txt",
+        "C": "sources/by-blob/625b8da1173ddfb1ccb758c54f1585e90dbe2b6a.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 15,
+      "id": "S1-R-0341",
+      "path": "packages/codemode/package.json",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "1e1facca4d10cd39a12772af5c454236774c9c52",
+      "current_git_blob": "7604e321d35bcb4ea337398b1e8e8568b0348c6e",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Package configuration, examples and proposed designs",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+        "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+        "entry_index": 11,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/1e1facca4d10cd39a12772af5c454236774c9c52.txt",
+        "C": "sources/by-blob/7604e321d35bcb4ea337398b1e8e8568b0348c6e.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 16,
+      "id": "S1-R-0377",
+      "path": "packages/codemode/tsconfig.json",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "fe5c4d217b2e0feaa3d3c9c5bd9223446561d1b2",
+      "current_git_blob": "fe5c4d217b2e0feaa3d3c9c5bd9223446561d1b2",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Package configuration, examples and proposed designs",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/fe5c4d217b2e0feaa3d3c9c5bd9223446561d1b2.txt",
+        "C": "sources/by-blob/fe5c4d217b2e0feaa3d3c9c5bd9223446561d1b2.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 17,
+      "id": "S1-R-1418",
+      "path": "packages/effect-drizzle-sqlite/bunfig.toml",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "625b8da1173ddfb1ccb758c54f1585e90dbe2b6a",
+      "current_git_blob": "625b8da1173ddfb1ccb758c54f1585e90dbe2b6a",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Package configuration, examples and proposed designs",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/625b8da1173ddfb1ccb758c54f1585e90dbe2b6a.txt",
+        "C": "sources/by-blob/625b8da1173ddfb1ccb758c54f1585e90dbe2b6a.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 18,
+      "id": "S1-R-1421",
+      "path": "packages/effect-drizzle-sqlite/package.json",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727",
+      "current_git_blob": "6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Package configuration, examples and proposed designs",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727.txt",
+        "C": "sources/by-blob/6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 19,
+      "id": "S1-R-1443",
+      "path": "packages/effect-drizzle-sqlite/tsconfig.json",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "2bc480ffbb603a3144b086d1f2a6c128d111bf46",
+      "current_git_blob": "2bc480ffbb603a3144b086d1f2a6c128d111bf46",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Package configuration, examples and proposed designs",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/2bc480ffbb603a3144b086d1f2a6c128d111bf46.txt",
+        "C": "sources/by-blob/2bc480ffbb603a3144b086d1f2a6c128d111bf46.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 20,
+      "id": "S1-R-1445",
+      "path": "packages/effect-sqlite-node/package.json",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "9d761d16b59bc62abaad776389c6fa02c18d72f9",
+      "current_git_blob": "9d761d16b59bc62abaad776389c6fa02c18d72f9",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Package configuration, examples and proposed designs",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/9d761d16b59bc62abaad776389c6fa02c18d72f9.txt",
+        "C": "sources/by-blob/9d761d16b59bc62abaad776389c6fa02c18d72f9.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 21,
+      "id": "S1-R-1447",
+      "path": "packages/effect-sqlite-node/tsconfig.json",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "2bc480ffbb603a3144b086d1f2a6c128d111bf46",
+      "current_git_blob": "2bc480ffbb603a3144b086d1f2a6c128d111bf46",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Package configuration, examples and proposed designs",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/2bc480ffbb603a3144b086d1f2a6c128d111bf46.txt",
+        "C": "sources/by-blob/2bc480ffbb603a3144b086d1f2a6c128d111bf46.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 22,
+      "id": "S1-R-1449",
+      "path": "packages/llm/DESIGN.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "ffecbe8fe85fff1c88d21c70bb447074cad9f683",
+      "current_git_blob": "ffecbe8fe85fff1c88d21c70bb447074cad9f683",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Package configuration, examples and proposed designs",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/ffecbe8fe85fff1c88d21c70bb447074cad9f683.txt",
+        "C": "sources/by-blob/ffecbe8fe85fff1c88d21c70bb447074cad9f683.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 23,
+      "id": "S1-R-1451",
+      "path": "packages/llm/bunfig.toml",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "625b8da1173ddfb1ccb758c54f1585e90dbe2b6a",
+      "current_git_blob": "625b8da1173ddfb1ccb758c54f1585e90dbe2b6a",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Package configuration, examples and proposed designs",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/625b8da1173ddfb1ccb758c54f1585e90dbe2b6a.txt",
+        "C": "sources/by-blob/625b8da1173ddfb1ccb758c54f1585e90dbe2b6a.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 24,
+      "id": "S1-R-1454",
+      "path": "packages/llm/package.json",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+      "current_git_blob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Package configuration, examples and proposed designs",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/44778fe89942ba8a70dbd6b97c3da656e1e22ac0.txt",
+        "C": "sources/by-blob/44778fe89942ba8a70dbd6b97c3da656e1e22ac0.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 25,
+      "id": "S1-R-1565",
+      "path": "packages/llm/tsconfig.json",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "2bc480ffbb603a3144b086d1f2a6c128d111bf46",
+      "current_git_blob": "2bc480ffbb603a3144b086d1f2a6c128d111bf46",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Package configuration, examples and proposed designs",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/2bc480ffbb603a3144b086d1f2a6c128d111bf46.txt",
+        "C": "sources/by-blob/2bc480ffbb603a3144b086d1f2a6c128d111bf46.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 26,
+      "id": "S1-R-1568",
+      "path": "packages/plugin/bunfig.toml",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "6a7a84a36a8a7ca8625c92217cf090743d8a42d2",
+      "current_git_blob": "6a7a84a36a8a7ca8625c92217cf090743d8a42d2",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Package configuration, examples and proposed designs",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/6a7a84a36a8a7ca8625c92217cf090743d8a42d2.txt",
+        "C": "sources/by-blob/6a7a84a36a8a7ca8625c92217cf090743d8a42d2.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 27,
+      "id": "S1-R-1569",
+      "path": "packages/plugin/package.json",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "3f696f1b3b6543ba659ca95b6c4880eccf04a3dc",
+      "current_git_blob": "3f696f1b3b6543ba659ca95b6c4880eccf04a3dc",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Package configuration, examples and proposed designs",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/3f696f1b3b6543ba659ca95b6c4880eccf04a3dc.txt",
+        "C": "sources/by-blob/3f696f1b3b6543ba659ca95b6c4880eccf04a3dc.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 28,
+      "id": "S1-R-1574",
+      "path": "packages/plugin/src/v2/effect/PLAN.md",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "889e8d056b5bdedaeec259c9f5976783c54ad789",
+      "current_git_blob": "889e8d056b5bdedaeec259c9f5976783c54ad789",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Package configuration, examples and proposed designs",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/889e8d056b5bdedaeec259c9f5976783c54ad789.txt",
+        "C": "sources/by-blob/889e8d056b5bdedaeec259c9f5976783c54ad789.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 29,
+      "id": "S1-R-1608",
+      "path": "packages/plugin/tsconfig.json",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "553713f7d4a0282a527c91819be964fbfb722ebe",
+      "current_git_blob": "7b0bbec68322e0a8f964877e8f237e1908a879f0",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Package configuration, examples and proposed designs",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+        "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+        "entry_index": 23,
+        "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/553713f7d4a0282a527c91819be964fbfb722ebe.txt",
+        "C": "sources/by-blob/7b0bbec68322e0a8f964877e8f237e1908a879f0.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 30,
+      "id": "S1-R-1866",
+      "path": "schema/config.json",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "ba9b5d2121a9a3bda733cba0459094b69757ede6",
+      "current_git_blob": "894f505f88ca3e60aa9fab9d5921f1e581a8042e",
+      "route": "CURRENT_SOURCE_DELTA_REVIEW",
+      "claim_family": "Generated configuration schema",
+      "disposition": "UPDATE_BOUNDED_STATIC_DELTA",
+      "effective_note": {
+        "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+        "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+        "entry_index": 6,
+        "scope": "COMPLETE_STATIC_JSON_STRUCTURE_COMPARISON"
+      },
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/ba9b5d2121a9a3bda733cba0459094b69757ede6.txt",
+        "C": "sources/by-blob/894f505f88ca3e60aa9fab9d5921f1e581a8042e.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 31,
+      "id": "S1-R-1869",
+      "path": "tooling/http-recorder/bunfig.toml",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "625b8da1173ddfb1ccb758c54f1585e90dbe2b6a",
+      "current_git_blob": "625b8da1173ddfb1ccb758c54f1585e90dbe2b6a",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Package configuration, examples and proposed designs",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/625b8da1173ddfb1ccb758c54f1585e90dbe2b6a.txt",
+        "C": "sources/by-blob/625b8da1173ddfb1ccb758c54f1585e90dbe2b6a.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 32,
+      "id": "S1-R-1870",
+      "path": "tooling/http-recorder/package.json",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "cbee51daaf63a3bf771afb7e0d3ec23acb24e015",
+      "current_git_blob": "cbee51daaf63a3bf771afb7e0d3ec23acb24e015",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Package configuration, examples and proposed designs",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/cbee51daaf63a3bf771afb7e0d3ec23acb24e015.txt",
+        "C": "sources/by-blob/cbee51daaf63a3bf771afb7e0d3ec23acb24e015.txt"
+      }
+    },
+    {
+      "document_key": "s1.runtime.maintenance_intent.l1",
+      "index": 33,
+      "id": "S1-R-1889",
+      "path": "tooling/http-recorder/tsconfig.json",
+      "historical_commit": "1cde2ff7a71bcf7aecb5d030917b577165135d38",
+      "historical_git_blob": "32abb2c0d1969d0167facb402c5aad4f2a88fc71",
+      "current_git_blob": "32abb2c0d1969d0167facb402c5aad4f2a88fc71",
+      "route": "CURRENT_EXACT_REUSE_CANDIDATE",
+      "claim_family": "Package configuration, examples and proposed designs",
+      "disposition": "PRESERVE_BOUNDED_SOURCE_SCOPE",
+      "semantic_admission": "PENDING",
+      "source_files": {
+        "H": "sources/by-blob/32abb2c0d1969d0167facb402c5aad4f2a88fc71.txt",
+        "C": "sources/by-blob/32abb2c0d1969d0167facb402c5aad4f2a88fc71.txt"
+      }
+    }
+  ],
+  "unique_source_blobs": 64,
+  "selected_note_references": [
+    {
+      "path": "docs/atlas-genesis-requalification/s2-locator-and-reuse-overlay-33.json",
+      "git_blob_sha": "9ef44708e4ca150c7ba7d443c448cf5e36121aac",
+      "selected": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "occurrence": "S1-R-0015",
+          "entry_index": null,
+          "id": "S2-R-014",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "occurrence": "S1-R-0015",
+          "entry_index": null,
+          "id": "S2-R-014",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        }
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s3-relay-l1-intake-20.json",
+      "git_blob_sha": "586d39962538789465fb9ccbd28e0d144f51ce7f",
+      "selected": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "occurrence": "S1-R-0015",
+          "entry_index": null,
+          "id": "S3-R-008",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "occurrence": "S1-R-0015",
+          "entry_index": null,
+          "id": "S3-R-008",
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        }
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s4-current-source-delta-notes-05.json",
+      "git_blob_sha": "f70aa7912049a0ec36d655e244287539f9ffb20b",
+      "selected": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "occurrence": "S1-R-0015",
+          "entry_index": null,
+          "id": "S4-R-012",
+          "scope": "COMPLETE_TEXT_DELTA_REVIEW"
+        },
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "occurrence": "S1-R-0015",
+          "entry_index": null,
+          "id": "S4-R-012",
+          "scope": "COMPLETE_TEXT_DELTA_REVIEW"
+        }
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-68.json",
+      "git_blob_sha": "b9a67c7226551e1171c501eeaf82ca4d7c5d7942",
+      "selected": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "occurrence": "S1-R-0032",
+          "entry_index": 6,
+          "id": null,
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "occurrence": "S1-R-0033",
+          "entry_index": 7,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "occurrence": "S1-R-0034",
+          "entry_index": 8,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "occurrence": "S1-R-0035",
+          "entry_index": 9,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "occurrence": "S1-R-0036",
+          "entry_index": 10,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "occurrence": "S1-R-0038",
+          "entry_index": 11,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "occurrence": "S1-R-0039",
+          "entry_index": 12,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "occurrence": "S1-R-0040",
+          "entry_index": 13,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "occurrence": "S1-R-0042",
+          "entry_index": 14,
+          "id": null,
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "occurrence": "S1-R-0044",
+          "entry_index": 15,
+          "id": null,
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "occurrence": "S1-R-0001",
+          "entry_index": 0,
+          "id": null,
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "occurrence": "S1-R-0002",
+          "entry_index": 1,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "occurrence": "S1-R-0003",
+          "entry_index": 2,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "occurrence": "S1-R-0012",
+          "entry_index": 3,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "occurrence": "S1-R-0045",
+          "entry_index": 16,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "occurrence": "S1-R-0053",
+          "entry_index": 19,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "occurrence": "S1-R-0054",
+          "entry_index": 20,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        }
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-71.json",
+      "git_blob_sha": "219be26cd2d8bda340c045d8866fa3a2b2d3a615",
+      "selected": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "occurrence": "S1-R-0032",
+          "entry_index": 14,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "occurrence": "S1-R-0041",
+          "entry_index": 4,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "occurrence": "S1-R-0044",
+          "entry_index": 15,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "occurrence": "S1-R-0001",
+          "entry_index": 13,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        }
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-65.json",
+      "git_blob_sha": "aefb34f634335f90c4058b9d3dd26b29e90d43aa",
+      "selected": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "occurrence": "S1-R-0041",
+          "entry_index": 1,
+          "id": null,
+          "scope": "TARGETED_STATIC_TEXT_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "occurrence": "S1-R-0341",
+          "entry_index": 11,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        }
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-static-comparison-followup-70.json",
+      "git_blob_sha": "7934dae60000cb119a36068659d41bda0fe677fd",
+      "selected": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "occurrence": "S1-R-0042",
+          "entry_index": 2,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        }
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-63.json",
+      "git_blob_sha": "9ead602dac479a2beba03f8ff7be0ba9e0989b6f",
+      "selected": [
+        {
+          "key": "s1.runtime.guides_intent.l1",
+          "occurrence": "S1-R-1866",
+          "entry_index": 6,
+          "id": null,
+          "scope": "COMPLETE_STATIC_JSON_STRUCTURE_COMPARISON"
+        },
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "occurrence": "S1-R-1866",
+          "entry_index": 6,
+          "id": null,
+          "scope": "COMPLETE_STATIC_JSON_STRUCTURE_COMPARISON"
+        }
+      ]
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/s1-shared-source-delta-notes-66.json",
+      "git_blob_sha": "4fe8f7227d044f0e9e02ea8dc0b72185283fa420",
+      "selected": [
+        {
+          "key": "s1.runtime.maintenance_intent.l1",
+          "occurrence": "S1-R-1608",
+          "entry_index": 23,
+          "id": null,
+          "scope": "COMPLETE_STATIC_TEXT_COMPARISON"
+        }
+      ]
+    }
+  ],
+  "scope": "Pinned identities and references, not semantic judgments. Source blob copies are staging data, not an authorized review allowlist."
+}

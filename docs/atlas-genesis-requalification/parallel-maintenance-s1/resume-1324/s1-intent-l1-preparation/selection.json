@@ -1,0 +1,125 @@
+{
+  "schema": "genesis.prepared-next-documentary-selection/v1",
+  "coordinator": "/root",
+  "previous_selection_preserved": "next-documentary-selection-extensions-l2-original.json",
+  "selection_basis": "Finish the two independent library intent L1 bodies before bounded Intent Authority L2 reconciliation; prior Extension Contracts L2 has its own paired documentary PASS.",
+  "source_prepared_set": {
+    "commit": "96c10d6745279a33d8e9f4c8669c09fa43c1d76e",
+    "path": "docs/atlas-genesis-requalification/s1-prepared-candidate-set-117.json",
+    "git_blob_sha": "a50037cebeb3a3a5e9f242d90b901b92134ef220",
+    "sha256": "dbc2dca0e54a70803c6ad1d96860cd2cb99a40dabcf48bc7f27733495a9e5d39"
+  },
+  "bodies": [
+    {
+      "key": "s1.runtime.guides_intent.l1",
+      "layer": 1,
+      "need": "operational",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.runtime.guides_intent.l1.md",
+        "git_blob_sha": "2ea7925a5e882eeefc298dc7d2e427662948ca61",
+        "sha256": "22303bf38d880468d845ec54732c2138f293243058d8cf8f1c6b9152c2587488",
+        "byte_length": 3362
+      },
+      "candidate": {
+        "ledger": {
+          "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-91.json",
+          "git_blob_sha": "0f08ba6d0f7ce95f50371b4cdde1e12768672f27",
+          "sha256": "a3675652a8672a45f140d6d88edabaa3f16186746d7e8336fe1eeec1699e628a",
+          "byte_length": 128640,
+          "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743"
+        },
+        "json_pointer": "/documents/3/candidate/body",
+        "encoding": "utf-8",
+        "sha256": "c0865b1acb4e8d4033ced448248ef3525ef454e7067a86eb48a42eff1e8f1f2a",
+        "byte_length": 4648
+      },
+      "reference_occurrences": 15,
+      "exact_patches": 2,
+      "claim_families": 5,
+      "build_dependencies": [],
+      "predecessor_gate": "NO_BUILD_PREDECESSORS",
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+      "semantic_admission": "PENDING",
+      "new_independent_decisions": [],
+      "effective_hold_count": 5,
+      "hold_evidence": {
+        "path": "docs/atlas-genesis-requalification/s1-transitive-hold-closure-117.json",
+        "document_key": "s1.runtime.guides_intent.l1",
+        "scope": "All local and transitive current limitations; historical gaps are a separate category."
+      },
+      "historical_review_refs": [
+        {
+          "commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/judgments/l1-c-v1-supplement-j1.md",
+          "sha256": "04afb713dffce7764a161aeeadd9d774de6f9b2da43242d3edef179431490228"
+        },
+        {
+          "commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/judgments/l1-c-v1-supplement-j2.md",
+          "sha256": "fdeaf3a22ce75dd557932f07a92e1750fd5ddfd0ec2fa1849df0c056c06cccc8"
+        }
+      ],
+      "reader_budget_status": null,
+      "current_claim_status": null
+    },
+    {
+      "key": "s1.runtime.maintenance_intent.l1",
+      "layer": 1,
+      "need": "maintenance",
+      "original": {
+        "commit": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+        "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.runtime.maintenance_intent.l1.md",
+        "git_blob_sha": "d57129a86e289f09330926e910190ab7168183db",
+        "sha256": "98d6626bcf2ae923fb8a905cef874bc3e086a42a71abc129a2e9471c0864bcb8",
+        "byte_length": 3852
+      },
+      "candidate": {
+        "ledger": {
+          "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-92.json",
+          "git_blob_sha": "0d394c51ca68592efc5d459d3fa65698dfa56cd1",
+          "sha256": "2037274f99f8b2ebef60a0711a119f947d42280ea4f06d13256f6854a2ea0e48",
+          "byte_length": 187651,
+          "commit": "a0e9ed5502203d2f30eb394c17236e7966da6743"
+        },
+        "json_pointer": "/documents/3/candidate/body",
+        "encoding": "utf-8",
+        "sha256": "97b72b595dbbbd2aa46e8ea5df04c1abc82d85e5a8ecfa355308f3dc8534b531",
+        "byte_length": 4826
+      },
+      "reference_occurrences": 34,
+      "exact_patches": 2,
+      "claim_families": 4,
+      "build_dependencies": [],
+      "predecessor_gate": "NO_BUILD_PREDECESSORS",
+      "review_state": "CANDIDATE_AUTHORED_NOT_ADMITTED",
+      "semantic_admission": "PENDING",
+      "new_independent_decisions": [],
+      "effective_hold_count": 4,
+      "hold_evidence": {
+        "path": "docs/atlas-genesis-requalification/s1-transitive-hold-closure-117.json",
+        "document_key": "s1.runtime.maintenance_intent.l1",
+        "scope": "All local and transitive current limitations; historical gaps are a separate category."
+      },
+      "historical_review_refs": [
+        {
+          "commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/judgments/l1-c-v1-supplement-j1.md",
+          "sha256": "04afb713dffce7764a161aeeadd9d774de6f9b2da43242d3edef179431490228"
+        },
+        {
+          "commit": "a8df22ae3a140c58c63f62ce2a634c84f415c943",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/judgments/l1-c-v1-supplement-j2.md",
+          "sha256": "fdeaf3a22ce75dd557932f07a92e1750fd5ddfd0ec2fa1849df0c056c06cccc8"
+        }
+      ],
+      "reader_budget_status": null,
+      "current_claim_status": null
+    }
+  ],
+  "prepared_body_bytes_total": 9474,
+  "current_stage": "BOUNDED_PUBLIC_REVIEW_PACKAGE_PREPARATION_AUTHORIZED",
+  "native_admission": false,
+  "automatic_acceptance": false,
+  "scope": "Reuse exact prepared bodies, original four patches, source pins, holds and unknowns; complete 21-criterion independent documentary review still required."
+}

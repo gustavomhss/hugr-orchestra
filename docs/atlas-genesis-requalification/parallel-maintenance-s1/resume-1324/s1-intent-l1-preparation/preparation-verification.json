@@ -1,0 +1,61 @@
+{
+  "schema": "genesis.intent-l1-preparation-verification/v1",
+  "state": "BODY_AND_EVIDENCE_PREPARATION_ONLY_NOT_FROZEN_NOT_DISPATCHED",
+  "base_campaign_commit": "942e3e5f7d50a3509352ec284367a31e74fdbef2",
+  "documents": [
+    {
+      "key": "s1.runtime.guides_intent.l1",
+      "original_bytes": 3362,
+      "original_sha256": "22303bf38d880468d845ec54732c2138f293243058d8cf8f1c6b9152c2587488",
+      "candidate_bytes": 4648,
+      "candidate_sha256": "c0865b1acb4e8d4033ced448248ef3525ef454e7067a86eb48a42eff1e8f1f2a",
+      "original_retrieval": "Git blob SHA; historical commit path lookup returned 404 for Guides; exact bytes match ledger",
+      "ledger_git_blob": "0f08ba6d0f7ce95f50371b4cdde1e12768672f27",
+      "ledger_sha256": "a3675652a8672a45f140d6d88edabaa3f16186746d7e8336fe1eeec1699e628a",
+      "exact_patches_forward_and_reverse": 2,
+      "occurrences": 15,
+      "holds": 5,
+      "historical_gaps": 2,
+      "build_dependencies": 0,
+      "new_patches": 0,
+      "semantic_decisions": 0
+    },
+    {
+      "key": "s1.runtime.maintenance_intent.l1",
+      "original_bytes": 3852,
+      "original_sha256": "98d6626bcf2ae923fb8a905cef874bc3e086a42a71abc129a2e9471c0864bcb8",
+      "candidate_bytes": 4826,
+      "candidate_sha256": "97b72b595dbbbd2aa46e8ea5df04c1abc82d85e5a8ecfa355308f3dc8534b531",
+      "original_retrieval": "Git blob SHA; historical commit path lookup returned 404 for Guides; exact bytes match ledger",
+      "ledger_git_blob": "0d394c51ca68592efc5d459d3fa65698dfa56cd1",
+      "ledger_sha256": "2037274f99f8b2ebef60a0711a119f947d42280ea4f06d13256f6854a2ea0e48",
+      "exact_patches_forward_and_reverse": 2,
+      "occurrences": 34,
+      "holds": 4,
+      "historical_gaps": 3,
+      "build_dependencies": 0,
+      "new_patches": 0,
+      "semantic_decisions": 0
+    }
+  ],
+  "totals": {
+    "candidate_bytes": 9474,
+    "historical_patches": 4,
+    "source_occurrences": 49,
+    "hold_memberships": 9,
+    "historical_gap_memberships": 5,
+    "expected_cells_per_judge": 42,
+    "actual_semantic_decisions": 0
+  },
+  "source_blob_stage": "ATTACHED_EXACT_GIT_BLOBS_BY_TREE_REFERENCE_NOT_SEMANTICALLY_READ",
+  "source_blob_count": 64,
+  "note_reference_groups": 9,
+  "not_yet_done": [
+    "Verify source literal spans and precise note selectors, and reconcile historical producer request/recipe/coverage and exact original 21-criterion matrix.",
+    "Complete public review request and explicit allowlist; freeze only after full scope verification.",
+    "Dispatch to the original two persistent judges; no replacement or self-judgment."
+  ],
+  "product_or_test_execution": "NOT_RUN",
+  "new_native_calls": 0,
+  "publication_activation": false
+}
