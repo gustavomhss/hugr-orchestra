@@ -1,0 +1,99 @@
+{
+  "schema": "genesis.stage2-plan-inputs/v1",
+  "state": "FROZEN_INPUTS_EVALUATION_NOT_PREPARED",
+  "native_candidate": "6092385e82b615f40c01597564b9f0441bb367a6d8c169a7e24fa5984fde7bc5",
+  "source_root": "/tmp/genesis-current-unit-0aad3fcda615/source",
+  "evaluation_root": "/tmp/genesis-current-unit-0aad3fcda615/baseline",
+  "plan_path": "evaluation-plan-stage2/plan.json",
+  "plan_sha256": "02dee2dfd1e1419f223142c8864d074799e16f4d76f9013e2c9f679a898d7383",
+  "entries": 10,
+  "consumer_ids": [
+    "S1-04-D10",
+    "MAINT-BASELINE",
+    "MAINT-TARGET",
+    "MAINT-STALE",
+    "MAINT-HISTORICAL",
+    "MAINT-INDEPENDENT",
+    "MAINT-RECOVERY",
+    "MAINT-NEGATIVE"
+  ],
+  "preserved_nine_results": true,
+  "native_operations_executed_by_builder": 0,
+  "files": [
+    {
+      "path": "evaluation-plan-stage2/native-prepared.json",
+      "bytes": 628456,
+      "sha256": "a9b7ce64519c93374611e4382b4707b0703bac6d6c7b34e40ced154002bc1e89"
+    },
+    {
+      "path": "evaluation-plan-stage2/native-prepare-receipt.json",
+      "bytes": 1394,
+      "sha256": "90c2e849868c8f431b035b9348beb8e1d2eb05e4ba8a586a8e1158d139f6142a"
+    },
+    {
+      "path": "evaluation-plan-stage2/native-prepare-stdout.json",
+      "bytes": 500107,
+      "sha256": "656d5cefd8b632c1ccbaee7811a744a84f2d00c1f6cd9cacc0eace0a812658b0"
+    },
+    {
+      "path": "evaluation-plan-stage2/predecessors/correction-02-plan.json",
+      "bytes": 70972,
+      "sha256": "b6706a100a61b2ab9326f2c424e00b62a7ba07c3bea504fdc139ad01443b7700"
+    },
+    {
+      "path": "evaluation-plan-stage2/predecessors/correction-02-obligations.json",
+      "bytes": 3103,
+      "sha256": "c95fdf8846617bd34b632fca3a9f0b1fe1f452d3dfe3b7bffceee15ae1607a1a"
+    },
+    {
+      "path": "evaluation-plan-stage2/predecessors/correction-02-prepared.json",
+      "bytes": 723084,
+      "sha256": "21cf0d0ad852be836a03719be2ef9690c9951a033cedd86a5d51ff6de7be5662"
+    },
+    {
+      "path": "evaluation-plan-stage2/maintenance-case-plan.json",
+      "bytes": 7739,
+      "sha256": "85f520672c7bf59e25f9dea010d4a4bb0cbd141db20056a73206c10059747d32"
+    },
+    {
+      "path": "evaluation-plan-stage2/maintenance-expected-inputs.json",
+      "bytes": 770,
+      "sha256": "69be4c6d7c518843f75b1c5b61a8bdc215e76500fde51ed1c7dc9935d9d3948f"
+    },
+    {
+      "path": "evaluation-plan-stage2/api-production-contract-original.json",
+      "bytes": 10021,
+      "sha256": "7dcc9df0003b99722b18538fab1e45adb3ac60e6697397677200feddce40909e"
+    },
+    {
+      "path": "evaluation-plan-stage2/selected-original-d10.json",
+      "bytes": 582,
+      "sha256": "11a5ffe95e9cb877f76cf0fd4793e5d19e0f35eac40536e23b0b96c395c21b28"
+    },
+    {
+      "path": "evaluation-plan-stage2/oracle-custody.json",
+      "bytes": 824,
+      "sha256": "6ae77cd859e4230cc0fd8980aa21d7ff64214e044a6af813f667317ff0bcae57"
+    },
+    {
+      "path": "evaluation-plan-stage2/documentary-release.json",
+      "bytes": 2414,
+      "sha256": "64bdd9738e1398fad4c7ce5a70f1a37165965cfffab170d035d9548191e976eb"
+    },
+    {
+      "path": "evaluation-plan-stage2/predecessor-preservation.json",
+      "bytes": 1546,
+      "sha256": "641bfe25d208e191e4f755a308de55bd202aafb3786b36955c3337cee3fff81a"
+    },
+    {
+      "path": "evaluation-plan-stage2/obligations.json",
+      "bytes": 4483,
+      "sha256": "5bad4dc93f2af65cbbc4335e380ad75b9449fda79b6bc1abcd734be4c8b032d1"
+    },
+    {
+      "path": "evaluation-plan-stage2/plan.json",
+      "bytes": 77452,
+      "sha256": "02dee2dfd1e1419f223142c8864d074799e16f4d76f9013e2c9f679a898d7383"
+    }
+  ]
+}

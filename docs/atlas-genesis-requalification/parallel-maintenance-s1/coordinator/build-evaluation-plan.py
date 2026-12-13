@@ -11,7 +11,9 @@ PACKAGE='genesis-stage2/native-package-domains-v1.json'
 sha=lambda raw:hashlib.sha256(raw).hexdigest()
 encode=lambda value:(json.dumps(value,ensure_ascii=False,indent=2)+'\n').encode()
 def refpath(ref):
-    return ref['payload_path'] if 'payload_path' in ref else f"genesis-inputs/references/{ref['commit']}/{ref['path']}"
+    # NativeReference.commit is provenance; the adapter reads the captured
+    # bytes at ref.path. Historical archival input keys are separate.
+    return ref['payload_path'] if 'payload_path' in ref else ref['path']
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
@@ -29,10 +31,11 @@ def main():
     assert candidate['source_revision']==candidate['observed_head']=='96f273df8a5896e6aef0343b60d5a424ba5e2f66'
     assert candidate['transport']['path']==PACKAGE
     release=json.loads((BASE/'coordinator/documentary-release.json').read_text())
-    assert release['state']=='PAIRED_DOCUMENTARY_PASS' and release['body_sha256']=='2cd8f486b5cd8bde088e92a5cd252eed45d88a281819eef8c8aac8495e4e3832'
+    assert release['state']=='PAIRED_DOCUMENTARY_PASS' and release['predecessor_body_sha256']=='2cd8f486b5cd8bde088e92a5cd252eed45d88a281819eef8c8aac8495e4e3832'
     assert release['reviewers']==['/root/genesis_parallel_j1','/root/genesis_parallel_j2']
     source=UNIT/'source';root=UNIT/'baseline';assert not root.exists()
     package=json.loads((source/PACKAGE).read_text())
+    assert next(e for e in package['artifacts'] if e['key']=='s1.subslice04.domains')['body']['sha256']==release['body_sha256']
     assert sha((source/PACKAGE).read_bytes())==candidate['transport']['sha256']
     assert len(candidate['entries'])==len(package['artifacts'])==10
     shutil.copytree(source,root,ignore=lambda path,names:['.atlas'] if Path(path)==source and '.atlas' in names else [],symlinks=True)
@@ -92,7 +95,12 @@ def main():
     assert domains['validity']=='supported' and len(domains['semantic_review_refs'])==2
     for ref in domains['semantic_review_refs']:assert sha((root/refpath(ref)).read_bytes())==ref['sha256']
     entries.append({'key':domains['key'],'semantic_refs':domains['semantic_review_refs'],'applicability':'Two actual current source-documentary reviews for exact body '+domains['body']['sha256']+'; 21 local documentary criteria only. Three exact required predecessor results preserved. Admission, consumers, current maintenance and final AC duties remain separate.','limits':json.dumps({'gaps':domains['gaps'],'phase':'evaluation only','global_acceptance':False},ensure_ascii=False)})
-    for path,expected in oldplan['implementation'].items():assert sha((root/path).read_bytes())==expected
+    for path,expected in oldplan['implementation'].items():
+        dest=root/path
+        if not dest.exists():
+            raw=(OLD/path).read_bytes();assert sha(raw)==expected
+            dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
+        assert sha(dest.read_bytes())==expected
     cases=controls['consumer_cases'];ids=[case['id'] for case in cases];assert len(ids)==len(set(ids))
     plan={'schema':'genesis-evaluation-plan/v1','package_path':PACKAGE,'original_prepared':newprepared_ref,'obligations':obligations_ref,'entries':entries,'consumer_ids':ids,'consumer_modes':{case['id']:case['mode'] for case in cases},'read_limits':{'routine':{'index_calls':2,'read_calls':3,'body_bytes_total':30000},'deep':{'index_calls':2,'read_calls':3,'body_bytes_total':100000}},'maintenance':{'state':'NOT_EXECUTED','operations_requested_by_this_plan':[c['id'] for c in controls['controls']],'control_plan_ref':controls_ref,'original_public_contract_ref':original_public_ref,'selected_cases_ref':selected_ref,'predecessor_preservation_ref':preservation_ref,'authorization':'User-authorized parallel maintenance and remaining API/S1 work. Exact policy and new paired admission decisions are still required; plan itself grants no authority.','source_mutation_scope':'Isolated disposable current-unit control copies only; exact bounded changes in control plan.','read_budget_reset_authorized':False,'automatic_promotion':False,'production_activation':False,'remaining_duties':preservation['limits']},'implementation':copy.deepcopy(oldplan['implementation']),'isolation':{'root':str(root),'original_root':str(source)}}
     plan_raw=encode(plan);payload('plan.json',plan_raw)

@@ -1,0 +1,22 @@
+{
+  "schema": "genesis.current-unit-invoker-authoring/v1",
+  "author": "/root/current_unit_runner",
+  "validation": "TypeScript syntax parsing only; no typecheck, runtime call or test execution",
+  "syntax_diagnostics": [],
+  "files": [
+    {
+      "name": "current-unit-controls.ts",
+      "bytes": 28793,
+      "sha256": "edb06bca5f246e6e680199519dc47e5a18306483252c760610989294557b9a33"
+    },
+    {
+      "name": "README.md",
+      "bytes": 8622,
+      "sha256": "517ad69410eceaf77826e74759a39670be9f20078ad9b8f19031ad8d10e48d8e"
+    }
+  ],
+  "product_tests_executed": 0,
+  "native_operations_executed": 0,
+  "remote_writes": 0,
+  "oracle_private_read": false
+}

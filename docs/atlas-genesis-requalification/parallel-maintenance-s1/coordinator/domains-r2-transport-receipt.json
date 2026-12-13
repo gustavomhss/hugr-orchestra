@@ -1,0 +1,107 @@
+{
+  "schema": "genesis.domains-r2-transport/v1",
+  "recorded_utc": "2026-12-13T01:53:14.642568+00:00",
+  "root": "/tmp/genesis-current-unit-0aad3fcda615/source",
+  "package_path": "genesis-stage2/native-package-domains-v1.json",
+  "package_sha256": "8fde625d0756045704d7fcbc38dad3e6d320e6776f606ca3053b7bb1dd5b878a",
+  "package_bytes": 900780,
+  "predecessor_package_sha256": "9c05b9b812f24ef91e2f64c2da1efdbc1652108afd6286ccbb10a30defde68de",
+  "preserved_nine_artifact_records": true,
+  "preserved_nine_body_bytes": true,
+  "domains_body_sha256": "a44e914acf45e985405a8dbde74eddc62b39cd7f123d5445a4e3ff679fea10f4",
+  "domains_bytes": 43669,
+  "real_semantic_review_refs": [
+    {
+      "payload_path": "genesis-stage2/domains/r2/J1-response.md",
+      "sha256": "8dd3f8b921a57330ed6f43f329a598d654bd6916655beb7aa97dd06839d1d045"
+    },
+    {
+      "payload_path": "genesis-stage2/domains/r2/J2-response.md",
+      "sha256": "54002c5adde60597ae4fd393cc91dce37f99370118d4be2dc88d328b36263eeb"
+    }
+  ],
+  "source_refs_unchanged": true,
+  "build_dependencies_unchanged": true,
+  "source_occurrences": 190,
+  "documentary_scope_only": true,
+  "native_operations_executed": 0,
+  "global_acceptance": false,
+  "r1_transport_note": "The blocked staged package remains historical evidence. Its referenced stable paths in this new portable root now carry R2; the original staged source is preserved separately and unchanged.",
+  "new_provenance_files": [
+    {
+      "path": "genesis-stage2/domains/predecessors/r1/assembly-recipe.json",
+      "bytes": 6048,
+      "sha256": "69af071fa539be5f3a312c1d954c6ea23a9a587944940d90f8cad9b20d21dd0e"
+    },
+    {
+      "path": "genesis-stage2/domains/predecessors/r1/request-original.md",
+      "bytes": 4375,
+      "sha256": "d1ce2f055ee1b5fb8216c8a1c0b6e20e5fe1f02b21b8d6f67a3dd41bae7901c6"
+    },
+    {
+      "path": "genesis-stage2/domains/predecessors/r1/producer-response.md",
+      "bytes": 1903,
+      "sha256": "fcda017d0e4fbcb6d19b4e36b49df73d6708f79de369dab3a91793b355188b65"
+    },
+    {
+      "path": "genesis-stage2/domains/predecessors/r1/body.md",
+      "bytes": 43595,
+      "sha256": "2cd8f486b5cd8bde088e92a5cd252eed45d88a281819eef8c8aac8495e4e3832"
+    },
+    {
+      "path": "genesis-stage2/domains/predecessors/r1/artifact.json",
+      "bytes": 75939,
+      "sha256": "e41c2888bbd08ad5ae38d3470dc792c0b0dab0afc961451eac563de4dab44a72"
+    },
+    {
+      "path": "genesis-stage2/domains/r2/literal-patches.json",
+      "bytes": 1859,
+      "sha256": "b34b2e478c677cde3d5c46df753cdb91a9b15a5718a1da94d35faa0d914a4702"
+    },
+    {
+      "path": "genesis-stage2/domains/r2/review-delta-r2.md",
+      "bytes": 4614,
+      "sha256": "4254850fe80a4b775ed748f28b8b15e1aff284a92adf7cfef958234afcebc21a"
+    },
+    {
+      "path": "genesis-stage2/domains/r2/mechanical-verification.json",
+      "bytes": 376,
+      "sha256": "c0d62534f5ac6532ddfed26ac3cc8b82c669859fad873368746d27c58ac0f067"
+    },
+    {
+      "path": "genesis-stage2/domains/r2/documentary-release.json",
+      "bytes": 2414,
+      "sha256": "64bdd9738e1398fad4c7ce5a70f1a37165965cfffab170d035d9548191e976eb"
+    },
+    {
+      "path": "genesis-stage2/domains/r2/producer-request-record.md",
+      "bytes": 1190,
+      "sha256": "81998e38c3bb292f95c3dfb355352b7f269957bcd7ce8701cd0a2f45baabcb63"
+    },
+    {
+      "path": "genesis-stage2/domains/r2/producer-response.md",
+      "bytes": 1032,
+      "sha256": "9ea0a00d28c21bf3402513df0f73429b36ec3c69b20fc23c04e8785ca2aa4770"
+    },
+    {
+      "path": "genesis-stage2/domains/r2/J1-request.txt",
+      "bytes": 5075,
+      "sha256": "6a4b23b0e3b345c730d4a6246506db4983234430eb376e45585e508e35931724"
+    },
+    {
+      "path": "genesis-stage2/domains/r2/J1-response.md",
+      "bytes": 12417,
+      "sha256": "8dd3f8b921a57330ed6f43f329a598d654bd6916655beb7aa97dd06839d1d045"
+    },
+    {
+      "path": "genesis-stage2/domains/r2/J2-request.txt",
+      "bytes": 5075,
+      "sha256": "2fb00a694e5b22e74ab39aec94a201e1db7da0c89cda3762c5882081d7240e34"
+    },
+    {
+      "path": "genesis-stage2/domains/r2/J2-response.md",
+      "bytes": 12405,
+      "sha256": "54002c5adde60597ae4fd393cc91dce37f99370118d4be2dc88d328b36263eeb"
+    }
+  ]
+}

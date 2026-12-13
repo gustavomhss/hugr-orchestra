@@ -1,0 +1,50 @@
+{
+  "schema": "genesis.admission-literal-packet/v1",
+  "packet": "/workspace/scratch/0aad3fcda615/genesis-parallel/coordinator/admission-01/review-packet.md",
+  "bytes": 110977,
+  "sha256": "b5070ca33a7c83428da46ece3c06fc6214155c845bc92ae867691ecadb7b7ad0",
+  "candidate_id": "34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1",
+  "reviewers": [
+    "/root/genesis_parallel_j1",
+    "/root/genesis_parallel_j2"
+  ],
+  "tools_allowed": false,
+  "parts": [
+    {
+      "path": "/workspace/scratch/0aad3fcda615/genesis-parallel/coordinator/admission-01/parts/part-01.md",
+      "bytes": 17961,
+      "sha256": "3cfc44787e2b71a4564ea31a6ecd473cc8fa96144d7787044d0d66efc52a278f"
+    },
+    {
+      "path": "/workspace/scratch/0aad3fcda615/genesis-parallel/coordinator/admission-01/parts/part-02.md",
+      "bytes": 17980,
+      "sha256": "964bfc3b825f9adf7db6b37f6f511a5a208259a815ad792f52d2b1ef3a6bab85"
+    },
+    {
+      "path": "/workspace/scratch/0aad3fcda615/genesis-parallel/coordinator/admission-01/parts/part-03.md",
+      "bytes": 17989,
+      "sha256": "64c62327e92eb10f843b4b4d328af2059eee7a1c70758cb15b9db6b02cd45a15"
+    },
+    {
+      "path": "/workspace/scratch/0aad3fcda615/genesis-parallel/coordinator/admission-01/parts/part-04.md",
+      "bytes": 17978,
+      "sha256": "51fbda89dac81b545f70b783f123cea0607343df6670efd5e117195e928a6037"
+    },
+    {
+      "path": "/workspace/scratch/0aad3fcda615/genesis-parallel/coordinator/admission-01/parts/part-05.md",
+      "bytes": 17877,
+      "sha256": "1611f1f77a792f42060bb1f5fa7ebbf6c2f8e39610a5c31b205a7970d4118519"
+    },
+    {
+      "path": "/workspace/scratch/0aad3fcda615/genesis-parallel/coordinator/admission-01/parts/part-06.md",
+      "bytes": 17889,
+      "sha256": "38d9dc7ee4645646537e8f2ed74d44e98ddaca33a9e3a5c8d4c614fdaf1b2852"
+    },
+    {
+      "path": "/workspace/scratch/0aad3fcda615/genesis-parallel/coordinator/admission-01/parts/part-07.md",
+      "bytes": 3303,
+      "sha256": "23cc94891399c3f999cdc4387536e7c0f762191e4094a30656bfb7834776cba4"
+    }
+  ],
+  "native_admission": false
+}

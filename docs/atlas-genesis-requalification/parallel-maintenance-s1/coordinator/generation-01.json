@@ -1,0 +1,16 @@
+{
+  "schema": "genesis.independent-evaluation-generation/v1",
+  "actor": "/root",
+  "method": "secrets.token_hex(32), chosen after successful candidate preparation; no candidate/receipt/manifest as generation preimage",
+  "candidate_id": "34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1",
+  "generation": "8dfb79557367ed1483742c1978156b989e8f463bf79f550212ef195173a885a5",
+  "target_generation": "73ba81a2a5ddcd0e9c9b0b1b4cd971080838012441a8b1beb2ee0591074359bc",
+  "chosen_at_utc": "2026-12-13T01:58:33.910903+00:00",
+  "evaluation": {
+    "phase": "evaluation",
+    "evaluationPlan": "1615c5dc81fd14861d1a0652e2ff6fb8c27f4f794cfa4f29e2968d2aab80d142",
+    "obligationSet": "b8f700e1f19875305f2061d1aba685924f1c826646f4a3c0e718b7281ad83294"
+  },
+  "target_generation_fixed_before_target_plan": true,
+  "old_generations_unchanged": true
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "genesis.judge-response-retransmission/v1",
+  "recorded_utc": "2026-12-13T01:55:24.958579+00:00",
+  "source": "The same persistent J1 and J2 were asked to retransmit their exact R1 final report from their own context without tools or rewriting. Both explicitly returned it as a literal retransmission, not a new vote.",
+  "host_byte_attestation": false,
+  "first_delivery_byte_equality_independently_verified": false,
+  "wrappers_excluded": true,
+  "newline": "UTF-8 serialized with one final LF",
+  "current_vote_unchanged": "Both R2 documentary PASS; original R1 FIX-FIRST preserved.",
+  "files": [
+    {
+      "path": "/workspace/scratch/0aad3fcda615/genesis-parallel/coordinator/documentary-reviews/J1-R1-retransmitted.md",
+      "reviewer": "/root/genesis_parallel_j1",
+      "bytes": 16571,
+      "sha256": "4f3cba6b6083b86c38e2fbdb0fc371abccaca4b0791316dae4f0c6948c88b728"
+    },
+    {
+      "path": "/workspace/scratch/0aad3fcda615/genesis-parallel/coordinator/documentary-reviews/J2-R1-retransmitted.md",
+      "reviewer": "/root/genesis_parallel_j2",
+      "bytes": 15326,
+      "sha256": "2dd82a795b2a08edeb34e3ac9802133a9286366e327716d677b64a4bef82eeb9"
+    }
+  ]
+}

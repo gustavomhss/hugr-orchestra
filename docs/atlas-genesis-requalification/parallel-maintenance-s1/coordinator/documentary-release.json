@@ -1,0 +1,41 @@
+{
+  "schema": "genesis.domains-documentary-release/v1",
+  "state": "PAIRED_DOCUMENTARY_PASS",
+  "artifact": "s1.subslice04.domains",
+  "body_bytes": 43669,
+  "body_sha256": "a44e914acf45e985405a8dbde74eddc62b39cd7f123d5445a4e3ff679fea10f4",
+  "predecessor_body_sha256": "2cd8f486b5cd8bde088e92a5cd252eed45d88a281819eef8c8aac8495e4e3832",
+  "packet_sha256": "4254850fe80a4b775ed748f28b8b15e1aff284a92adf7cfef958234afcebc21a",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "reviewers": [
+    "/root/genesis_parallel_j1",
+    "/root/genesis_parallel_j2"
+  ],
+  "reviews": [
+    {
+      "reviewer": "/root/genesis_parallel_j1",
+      "verdict": "PASS",
+      "scope": "21 local source-documentary criteria only",
+      "request_path": "/workspace/scratch/0aad3fcda615/genesis-parallel/coordinator/documentary-reviews/J1-R2-request.txt",
+      "request_sha256": "6a4b23b0e3b345c730d4a6246506db4983234430eb376e45585e508e35931724",
+      "response_path": "/workspace/scratch/0aad3fcda615/genesis-parallel/coordinator/documentary-reviews/J1-R2-response.md",
+      "response_sha256": "8dd3f8b921a57330ed6f43f329a598d654bd6916655beb7aa97dd06839d1d045",
+      "source": "Actual collaboration final response text serialized as UTF-8. No host byte attestation claimed."
+    },
+    {
+      "reviewer": "/root/genesis_parallel_j2",
+      "verdict": "PASS",
+      "scope": "21 local source-documentary criteria only",
+      "request_path": "/workspace/scratch/0aad3fcda615/genesis-parallel/coordinator/documentary-reviews/J2-R2-request.txt",
+      "request_sha256": "2fb00a694e5b22e74ab39aec94a201e1db7da0c89cda3762c5882081d7240e34",
+      "response_path": "/workspace/scratch/0aad3fcda615/genesis-parallel/coordinator/documentary-reviews/J2-R2-response.md",
+      "response_sha256": "54002c5adde60597ae4fd393cc91dce37f99370118d4be2dc88d328b36263eeb",
+      "source": "Actual collaboration final response text serialized as UTF-8. No host byte attestation claimed."
+    }
+  ],
+  "r1_verdicts": "Both original R1 FIX-FIRST retained; not retroactively PASS. F01 endpoint count, F02 factory-only native default, F03 vendor verification claim withdrawn.",
+  "limits": "Dated documentary L1 only,24 domains/190historicaloccurrences with scoped currentdeltas; current runtime/consumer/maintenance/upperlayers/global duties remain.",
+  "native_admission": false,
+  "consumer_D10": "NOT_RUN",
+  "global_acceptance": false
+}

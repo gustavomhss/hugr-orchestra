@@ -1,0 +1,116 @@
+{
+  "schema": "genesis.parallel-maintenance-s1/v1",
+  "recorded_at_utc": "2026-12-13T02:07:05.807946+00:00",
+  "authorization": "User: ok do it, after explicitly proposing maintenance/consistency and remaining API/S1 in parallel.",
+  "repository": "gustavomhss/hugr-orchestra",
+  "campaign_branch": "genesis-requalification",
+  "last_remote_head": "003b1004f0487147df9e0e3a0830785da717204e",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "skill_commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+  "closed_predecessor": {
+    "candidate": "e4efc9df466afab2f9ef5ec85f177229699625a1572194e0ec19ffb4dc019795",
+    "generation": "fb766a582a8641ee7e3b9d9378fe20161b73b4ccaa44cac92b909ee05dab7e9d",
+    "manifest": "b788d3c14a667f3cb91351846059ce9105690f9013d51016dad24e908e0f8671",
+    "historical_native_calls": 40,
+    "corrective_native_calls": 21,
+    "replay_or_reset_allowed": false
+  },
+  "roles": {
+    "coordinator": "/root",
+    "s1_producer": "/root/s1_delivery_continue",
+    "reuse_reconciler": "/root/maintenance_reuse",
+    "mechanism_test_author": "/root/v2_maintenance_controls",
+    "new_pair": {
+      "J1": "/root/genesis_parallel_j1",
+      "J2": "/root/genesis_parallel_j2",
+      "fork_turns": "none",
+      "tools_allowed": false,
+      "scope": "Current parallel execution; no historic handle reuse",
+      "first_packet_sha256": "a30b7e716ad721b964b68214e58f2480c67eb248f5f8bdc5d240e6ebf8d425d7"
+    },
+    "prior_session_handles_status": "Not active in current agent inventory; previous files preserved, new producer continuation recorded. No new judge pair existed.",
+    "current_unit_control_author": "/root/current_unit_runner"
+  },
+  "queue": [
+    {
+      "id": "maintenance-proof-reuse",
+      "state": "DONE_SCOPED_RECONCILIATION",
+      "artifact": "../maintenance-reuse/report.json"
+    },
+    {
+      "id": "s1-corpus-materialization",
+      "state": "DONE_PREPARATION_ONLY",
+      "artifact": "../s1/preparation-reuse-verification.json",
+      "bodies": 69
+    },
+    {
+      "id": "s1-domains-source-review",
+      "state": "PAIRED_R2_DOCUMENTARY_PASS",
+      "artifact": "documentary-release.json"
+    },
+    {
+      "id": "s1-domains-evaluation-admission",
+      "state": "NATIVE_V1_V2_PREPARED_AWAITING_NEW_EXACT_ADMIT_DECISIONS",
+      "entries_planned": 10
+    },
+    {
+      "id": "maintenance-v2-mechanism-ci",
+      "state": "MECHANISM_CI_PASS_ACTUAL_UNIT_PENDING",
+      "artifact": "../maintenance-controls"
+    },
+    {
+      "id": "maintenance-current-unit",
+      "state": "CONTROL_INVOKER_AUTHORED_CI_BOOTSTRAP_PREPARING_ADMISSION_PENDING",
+      "requires": "An admitted isolated candidate with real dependency edges; Domains may supply baseline when ready."
+    },
+    {
+      "id": "s1-ready-intake-wave",
+      "state": "ASSEMBLY_IN_PROGRESS",
+      "ordinary_units": 31
+    },
+    {
+      "id": "s1-economy-research-holds",
+      "state": "PRESERVED_NEEDS_EXACT_RESOLUTION"
+    }
+  ],
+  "new_native_operations": 2,
+  "product_tests_this_run": "11_FIXTURE_MECHANISM_TESTS_PASS_LINUX_CI_ONLY",
+  "new_judgments": "DOMAINS_R1_BOTH_FIX_FIRST_R2_BOTH_DOCUMENTARY_PASS",
+  "production_activation": false,
+  "global_acceptance": false,
+  "paid_external_calls": 0,
+  "usage_tokens": "UNKNOWN",
+  "provider_physical_attempts": "UNKNOWN",
+  "provider_billing": "UNKNOWN",
+  "boundaries": [
+    "Separate writer areas and immutable previous stores/candidates.",
+    "Root sole remote writer; GitHub MCP only.",
+    "Product tests Linux CI; mechanism fixtures never actual campaign decisions.",
+    "Fixed original reserved API oracle in coordinator custody; producers and fresh consumers excluded.",
+    "No 69-body acceptance inferred from recovery; no old14/current4 rerun."
+  ],
+  "maintenance_ci": {
+    "run_id": 49048943709,
+    "job_id": 150873070207,
+    "commit": "e5ca77a8c494f9c3fe18b5c2e9b32c80fe4ffadb",
+    "state": "PASS",
+    "fixture_only": true,
+    "tests_passed": 11,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "artifact_id": 16648606988,
+    "artifact_sha256": "05e91cde8c6d978908fd974b110f932c030ffe2ba439352d94456de5c913419a",
+    "typecheck": "PASS",
+    "runtime_identity_unchanged": true
+  },
+  "current_native_candidate": "6092385e82b615f40c01597564b9f0441bb367a6d8c169a7e24fa5984fde7bc5",
+  "current_evaluation_candidate": "34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1",
+  "next_prepared_units": {
+    "core_l1_count": 3,
+    "core_packet_sha256": "231846e57f589687809821048eaa56778b251b55476b8efc5bf29dd369f82532",
+    "l2_local_contracts_body_sha256": "2a22bc098b7c35d32e65ac4201af06877be273c2a092e71635e1526fe489a618",
+    "l2_packet_sha256": "cdb591df52799af80a615af5a8f6a26f5226425c25adbda3331928caec76306d",
+    "review_state": "NOT_DISPATCHED"
+  }
+}
