@@ -1,35 +1,43 @@
 # Genesis — estado atual da campanha
 
-## Manutenção e restante de S1 em paralelo — execução em andamento
+## Retomada de g1 — 13 de dezembro de 2026
 
-As duas frentes estão em execução. **Domains R2 recebeu PASS documental dos dois revisores atuais**, após três correções delimitadas: contagem dos endpoints Atlas, escopo da inicialização de `native` e retirada da afirmação de verificação vendor não demonstrada no pacote. O corpo final tem 43.669 bytes, SHA-256 `a44e914acf45e985405a8dbde74eddc62b39cd7f123d5445a4e3ff679fea10f4`. O [release documental](parallel-maintenance-s1/coordinator/documentary-release.json), os [pareceres R2](parallel-maintenance-s1/coordinator/documentary-reviews/) e os pareceres R1 retransmitidos pelos próprios autores preservam o alcance e o histórico. Não se declara atestação de bytes pelo Host.
+**A admissão nativa do candidato de dez artefatos passou. Core e LocalContracts receberam as duas aprovações documentais da dupla desta retomada. A manutenção foi executada e revelou duas incompatibilidades que permanecem abertas.**
 
-A preparação nativa v1 e a preparação de avaliação v2 concluíram com saída zero e stderr vazio. **O candidato cumulativo de dez artefatos é `34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1`.** Os nove resultados completos anteriores, seus inputs, dependências e evidências semânticas permanecem iguais. Domains acrescenta três dependências de build reais. O [recibo de transformação](parallel-maintenance-s1/coordinator/admission-01/mechanical-reconciliation.json) registra as identidades; duas novas decisões exatas de admissão ainda são necessárias. Nenhuma admissão nova nem consulta D10 foi executada neste checkpoint.
+O candidato é `34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1`, generation `8dfb79557367ed1483742c1978156b989e8f463bf79f550212ef195173a885a5`, manifest `57417a6e2365cad187659c5eb5bb3611288db871d832b7a2db771ae7fe0ca4a0`. Fonte C `96f273df8a5896e6aef0343b60d5a424ba5e2f66` e runtime R `34da8aa2aa2685324894aa3f8c52cfcf6d525b12` continuam identificados separadamente do commit do transporte e dos controles.
 
-Em paralelo, estão preparados o pacote dos três L1 Core exigidos pelas camadas seguintes e o sucessor de `local-contracts` (10.476 bytes, dois patches). **Preparado não significa aprovado:** Core e L2 ainda aguardam o par de revisão. O [arquivo completo deste avanço](parallel-maintenance-s1/checkpoint-02/parallel-domains-r2-pre-admission-evidence.zip) conserva corpos, patches, fontes capturadas, pedidos, respostas, revisão e preparação nativa; seu [recibo de integridade](parallel-maintenance-s1/checkpoint-02/archive-receipt.json) identifica 611 entradas. Conteúdos privados dos oracles foram excluídos.
+### O que foi concluído nesta retomada
 
-Na manutenção, [11 testes de mecanismo passaram em Linux](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49048943709), sem falhas ou skips, com typecheck aprovado e identidade do runtime preservada. O [invocador dos controles reais](parallel-maintenance-s1/maintenance-current/current-unit-controls.ts) está escrito; sua execução depende da admissão atual e do bootstrap CI. Os testes anteriores usam fixtures e não concedem PASS à unidade real.
+- **Admissão isolada:** [run 49061440384](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49061440384), commit `3bc24bbfa8b604abc5378c9714a6825ecf5c0266`. Shape, truth, authz e ratify passaram; houve emissão real. A ratificação nominal de `/root` ficou restrita a essa operação e vinculada às duas decisões originais de `/root/genesis_parallel_j1` e `/root/genesis_parallel_j2`. Não se atribui autoria dessas decisões à dupla nova.
+- **Core documental:** `s1.core.session-admission`, `s1.core.session-execution` e `s1.core.persistence` passaram com `/root/resume_j1` e `/root/resume_j2`, nos corpos exatos recuperados.
+- **LocalContracts documental:** `s1.subslice04.local-contracts`, 10.476 bytes, SHA-256 `2a22bc098b7c35d32e65ac4201af06877be273c2a092e71635e1526fe489a618`, passou com a mesma dupla. Isso libera a reconciliação do L3 `integrated-impact` pelas dependências inferiores aceitas; L4 ainda depende do novo L3.
+- **Preservação:** nenhum dos 4.111 arquivos da entrada original foi alterado ou removido. O estado emitido, todos os ledgers e os resultados desta execução foram arquivados por identidade; os 61 acessos históricos/corretivos anteriores não foram repetidos.
 
-O controle M5 conserva uma premissa que exige reconciliação: o runtime congelado valida todos os inputs do candidato antes da seleção. Portanto, a expectativa de leitura independente dentro de um mesmo candidato alterado não recebe PASS por inferência. A evidência real e a interpretação do escopo independente de AC-09 serão julgadas explicitamente. O [plano finito](parallel-maintenance-s1/coordinator/maintenance-case-plan.json) e seus limites permanecem preservados.
+O [release dos quatro corpos](parallel-maintenance-s1/resume-1324/reviews/release.json) vincula os [quatro pareceres completos](parallel-maintenance-s1/resume-1324/reviews/) e a autorização explícita do usuário para leitura direta dos pacotes públicos. Os documentos continuam históricos com deltas atuais delimitados. CC-2, consumo real, bindings próprios, camadas superiores e aceite global não foram encerrados por esses PASS.
 
-As 40 chamadas históricas e as 21 corretivas anteriores não foram repetidas nem tiveram orçamento resetado. Fonte C, runtime R, critérios e oracles originais continuam congelados. Não há aceite global, ativação, PR ou merge. O [registro anterior](https://github.com/gustavomhss/hugr-orchestra/blob/003b1004f0487147df9e0e3a0830785da717204e/docs/atlas-genesis-requalification/CURRENT.md) permanece disponível; abaixo está o fechamento da correção anterior.
+### Resultado real da manutenção
 
-## Correção 02 do bloco 2: pendências documentais resolvidas
+| Controle | Resultado observado | Limite |
+| --- | --- | --- |
+| M0 | Leitura baseline passou; preparação de reúso recusada | `ownership-input-changed`, `membership-version-did-not-change` para `EXP-CORE.md` |
+| M1 | Preparação da alteração isolada recusada antes das receitas | Mesma incompatibilidade entre inputs seletivos e cobertura exigida pelo rebuild; zero chamadas de receita |
+| M2 | Omissão real de dependência recusada | `ownership-dependency-changed`, zero receitas |
+| M3 | Input do pedido do produtor omitido e recusado | `ownership-input-unavailable` / `undeclared-input`, zero receitas |
+| M4 | Fonte tornada indisponível por link simbólico e recusada | `ownership-input-unavailable`, zero receitas |
+| M5 | Expectativa original não atendida | O runtime valida o candidato inteiro antes da seleção; staging separado e histórico novamente compatível não substituem a prova de isolamento por escopo |
+| M6 | Ausência de serving state no target confirmada | Apenas CAS foi criado. Não houve preparação bem-sucedida, finalização, admissão ou retomada durável do target |
+| M7 | Escopo incorreto, CAS ausente, política de geração incompatível e projeções corrompidas foram recusados; checkpoint restaurado foi legível | O caso de política não é apresentado como manifesto inválido fabricado; não há experimento concorrente |
 
-A mesma dupla encerrou a revisão das quatro pendências. **P1, O3 e A1 passaram na execução nova. V1 recebeu FIX-FIRST inicialmente e PASS para a resposta preservada mais um complemento solicitado após revisão.** O [relatório completo](review-121-evaluation/gene11-continuation/block-2-20261212/correction-02/closeout/README.md) e o [estado estruturado](review-121-evaluation/gene11-continuation/block-2-20261212/correction-02/closeout/state.json) distinguem esses resultados e preservam todos os pareceres.
+O [resumo bruto](parallel-maintenance-s1/resume-1324/maintenance-summary.json) conserva os 17 resultados e as falhas. A [reconciliação](parallel-maintenance-s1/resume-1324/current-run-reconciliation.json) registra **13 tentativas de leitura, 12 chamadas debitadas, 105.492 bytes de corpos e cinco tentativas de preparação**, sem chamadas de receita/modelo ou novos votos semânticos durante o invocador. As identidades do runtime antes/depois coincidem. A conclusão do CI é **failure**, por M0 e M1; não se declara manutenção aprovada.
 
-O sucessor foi admitido em avaliação isolada e os quatro consumidores fizeram 21 chamadas nativas: 5 índices, 16 leituras e 114.702 bytes de corpos. Os ledgers conferem com os recibos e a recusa de um índice foi debitada. O complemento não acrescentou chamadas, testes, mudanças de candidato ou reset de orçamento.
+Os recibos importados vinculam arquivos seletivos enquanto o rebuild exige a cobertura de todos os membros dos diretórios declarados. Resolver isso exige novo contrato/candidato ou uma correção explícita de runtime compatível com o contrato, com revisão e provas afetadas. Não filtrar artificialmente a listagem de membros, alterar o resultado original nem repetir o bootstrap zerando ledgers. O estado ativo arquivado não autoriza editar descriptor para reativação em outro host.
 
-**Guard Linux: SUCCESS no commit `8f388f9cafaf78dc668baf72a9fce99f67ded79a`.** A [execução 49042724960](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49042724960) verificou 78 regras e 1.197 caminhos alterados, com zero bloqueios, zero erros e 16 avisos não bloqueantes. O [recibo completo](review-121-evaluation/gene11-continuation/block-2-20261212/correction-02/closeout/ci/receipt.json) fixa checkout, base, workflow e logs. Este registro posterior apenas anexa o resultado; o commit testado permanece o indicado acima.
+### Próximo trabalho
 
-## Continuidade e limite do resultado
+1. Reconciliar e julgar `s1.subslice04.integrated-impact` usando Core e LocalContracts aceitos; depois produzir/julgar `maintenance` pela dependência correta.
+2. Corrigir explicitamente a incompatibilidade importação/rebuild e a seleção V2 por fechamento de dependências, preservando R e as falhas como evidência. Qualquer revisão recebe nova identidade de runtime/candidato e executa somente as provas afetadas.
+3. Completar a preparação/admissão/retomada do target, consumidores e controles restantes; depois concluir restante de S1, consolidação S2–S5 e integração. S5 continua sendo CLI, Omni, distribuição e infraestrutura.
 
-Os dez PASS da [rodada original dos catorze casos](review-121-evaluation/gene11-continuation/block-2-20261212/review-01/report.md) continuam como evidência do candidato original. Não foram repetidos nem transformados em catorze PASS sob o sucessor. O bloco 1 permanece fechado em seu escopo. O [checkpoint de preparação](review-121-evaluation/gene11-continuation/block-2-20261212/correction-02/pre-admission/README.md) preserva as fontes e identidades anteriores à admissão.
+O bloco 1 e a correção 02 do bloco 2 preservam seus alcances anteriores: dez PASS originais, três novos PASS corretivos e V1 com complemento aceito, sem alegar catorze PASS sob um único candidato novo. Os 190 corpos recuperados e 51 obrigações não são percentuais nem uma lista nova de trabalho.
 
-O próximo lote da [sequência registrada](review-121-evaluation/gene11-continuation/block-2-20261212/review-01/remaining-work.md) é manutenção e consistência aplicáveis: confrontar as provas existentes para AC-05/06/07/09/10 e executar apenas lacunas reais de reúso, rebuild, recuperação, recusa e preservação, em configuração governada própria. Nenhuma operação desse lote foi iniciada nesta correção.
-
-Depois permanecem camadas API posteriores e restante de S1, consolidação S2–S5 e integração. S5 é CLI, Omni, distribuição e infraestrutura. A campanha conserva 190 corpos recuperados e 51 obrigações de aceite; essas contagens não são porcentagens nem tarefas novas. Não há aceite global, produção, PR ou merge neste fechamento.
-
-## Histórico
-
-O [histórico até o bloco 1](history/CURRENT-20261212-block1.md), o [arquivo de execução original](https://github.com/gustavomhss/hugr-orchestra/commit/178d3e65cf5abb90eeac38a995c49d05252cc706) e todos os pareceres anteriores permanecem preservados. O fechamento atual substitui os estados de progresso, sem reescrever seus registros históricos.
+Não há aceite global, ativação em produção, PR ou merge neste checkpoint. O guard do novo checkpoint ainda não foi executado; o guard anterior continua atribuído somente ao commit que testou. O [estado anterior completo](history/CURRENT-20261213-before-resume.md) preserva o fechamento anterior e todos os links de evidência.

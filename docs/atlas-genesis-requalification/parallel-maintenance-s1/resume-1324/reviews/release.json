@@ -1,0 +1,127 @@
+{
+  "schema": "genesis.s1-documentary-release/v1",
+  "execution": "1324cbe454b9",
+  "coordinator": "/root",
+  "reviewers": [
+    "/root/resume_j1",
+    "/root/resume_j2"
+  ],
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "protocol": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+  "authorization": {
+    "path": "authorization.json",
+    "sha256": "51d30d7da8438d29ce40e07aec760e96d7a8dc9c195eb05db0d5779593e4b01a"
+  },
+  "decision": "RELEASE_EXACT_DOCUMENTARY_BODIES_FOR_REQUIRED_UPPER_SYNTHESIS",
+  "units": [
+    {
+      "key": "s1.core.session-admission",
+      "bytes": 6010,
+      "sha256": "6105aa67108e80f7091ee71839ef6cb2f5dff024097f6deb8a2c0f04cb69cc6d",
+      "verdict": "PAIRED_DOCUMENTARY_PASS",
+      "responses": [
+        "core-j1-original.md",
+        "core-j2-original.md"
+      ],
+      "native_admission": false,
+      "real_consumer": false,
+      "cc2": "HOLD_FINAL"
+    },
+    {
+      "key": "s1.core.session-execution",
+      "bytes": 5963,
+      "sha256": "7aa097d4de37d20d1361b9566ebddd0b3e1b124b5c539653c944e7b7dbf478c2",
+      "verdict": "PAIRED_DOCUMENTARY_PASS",
+      "responses": [
+        "core-j1-original.md",
+        "core-j2-original.md"
+      ],
+      "native_admission": false,
+      "real_consumer": false,
+      "cc2": "HOLD_FINAL"
+    },
+    {
+      "key": "s1.core.persistence",
+      "bytes": 7530,
+      "sha256": "d16d4ac4136a9b64a1d42a340954cdf772c97c39a533800ee73527a7b9ae9e8d",
+      "verdict": "PAIRED_DOCUMENTARY_PASS",
+      "responses": [
+        "core-j1-original.md",
+        "core-j2-original.md"
+      ],
+      "native_admission": false,
+      "real_consumer": false,
+      "cc2": "HOLD_FINAL"
+    },
+    {
+      "key": "s1.subslice04.local-contracts",
+      "bytes": 10476,
+      "sha256": "2a22bc098b7c35d32e65ac4201af06877be273c2a092e71635e1526fe489a618",
+      "verdict": "PAIRED_DOCUMENTARY_PASS",
+      "responses": [
+        "l2-j1-original.md",
+        "l2-j2-original.md"
+      ],
+      "native_admission": false,
+      "real_consumer": false,
+      "cc2": "HOLD_FINAL"
+    }
+  ],
+  "responses": [
+    {
+      "path": "core-j1-original.md",
+      "bytes": 11770,
+      "sha256": "86396296813c48cc687dffd9b44b0f0fb49e4fd3d6075f1a23e4a7dcb36afafb"
+    },
+    {
+      "path": "core-j2-original.md",
+      "bytes": 11846,
+      "sha256": "e9a5488f0d62ae8c1f756d57b0d984c0dd224a6c70fc25eea4f9ec5c7b38edc3"
+    },
+    {
+      "path": "l2-j1-original.md",
+      "bytes": 9993,
+      "sha256": "840f23440688a1df486c3a2944ae9068fa0cb37f452e993deb755942926594ad"
+    },
+    {
+      "path": "l2-j2-original.md",
+      "bytes": 10310,
+      "sha256": "0c40bcd982b3e7885f62f116911c9a5483b71398116b90ef31213558ba25c498"
+    }
+  ],
+  "limits": [
+    "CC-2 remains HOLD for complete L1-L4 and real access",
+    "No current runtime binding or consumer execution is inferred for these four bodies",
+    "Current lower source comparisons remain bounded as stated in the bodies",
+    "No global acceptance, publication or production activation",
+    "Historical judgments stay separately attributed and are not replaced"
+  ],
+  "transport": {
+    "core": "Canonical full public packet superseded partial manual delivery before judgment. See authorization record.",
+    "local_contracts": "Canonical public packet directly read after explicit user authorization.",
+    "responses": "Final agent responses transcribed from the actual collaboration output, preserving their text and a terminal LF. Response file hashes identify these preserved bytes; they are not provider attestations."
+  },
+  "packet_refs": [
+    {
+      "recovery_relative_path": "public/s1/core-next/review-packet.md",
+      "bytes": 143415,
+      "sha256": "231846e57f589687809821048eaa56778b251b55476b8efc5bf29dd369f82532"
+    },
+    {
+      "recovery_relative_path": "public/s1/l2-local-contracts/review-packet.md",
+      "bytes": 90666,
+      "sha256": "cdb591df52799af80a615af5a8f6a26f5226425c25adbda3331928caec76306d"
+    },
+    {
+      "recovery_relative_path": "verification.json",
+      "bytes": 42021,
+      "sha256": "ea3ae4dea8f1cf0a3077918a6f9ec9eebb228b9b126ed29f4d5221870177ee41"
+    }
+  ],
+  "next_release": {
+    "unit": "s1.subslice04.integrated-impact",
+    "action": "May produce/reconcile L3 using exact accepted required lower bodies",
+    "l4": "Wait for exact paired acceptance of the new required L3"
+  }
+}

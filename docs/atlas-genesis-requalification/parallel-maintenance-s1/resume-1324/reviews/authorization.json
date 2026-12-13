@@ -1,0 +1,21 @@
+{
+  "schema": "genesis.review-reader-authorization/v1",
+  "execution": "1324cbe454b9",
+  "authority": "explicit-user-response",
+  "question_item_id": "[\"request_user_input_async\",\"call_0ca963c504d645a5a59b6ecc088dc653\",0]",
+  "question": "Os pacotes públicos de Core e LocalContracts já estão recuperados e tiveram seus hashes conferidos. A regra congelada de execute-genesis/judging.md proíbe os juízes de abrir arquivos, obrigando o envio do texto em partes. Você autoriza a nova dupla desta retomada (/root/resume_j1 e /root/resume_j2) a ler diretamente apenas esses pacotes públicos e as evidências públicas de manutenção vinculadas aos candidatos avaliados? Eles continuam sem poder editar, executar produto/testes, acessar oracles reservados ou consultar o parecer um do outro. Enquanto isso, o CI segue em andamento.",
+  "answer": "Autorizar leitura direta dos pacotes públicos pela dupla",
+  "reviewers": ["/root/resume_j1", "/root/resume_j2"],
+  "effective": "prospective-from-user-reply",
+  "protocol_pin": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+  "scope": ["frozen-public-Core-packet", "frozen-public-LocalContracts-packet", "public-maintenance-evidence-bound-to-evaluated-candidates"],
+  "permitted": ["read-explicitly-allowlisted-public-files", "hash-read-file-bytes"],
+  "prohibited": ["edit", "execute-product", "execute-tests", "private-oracles", "other-current-reviewer-opinion", "delegate"],
+  "prior_transport": {
+    "resume_j1": "Received only part 1 of the manual session-execution packet before authorization. That transport had additional Markdown backticks around CURRENT_DELTA_PRIOR_NOTE_REUSE_CANDIDATE in route metadata, no body change. The discrepancy was disclosed; the canonical full Core packet superseded partial manual transport before judgment.",
+    "resume_j2": "Received introduction only before authorization; canonical full Core packet supplied before judgment."
+  },
+  "historical_reviewers": ["/root/genesis_parallel_j1", "/root/genesis_parallel_j2"],
+  "historical_reviewers_active": false,
+  "historical_reviews": "Preserved attributable originals; not represented as live opinions of the new pair."
+}

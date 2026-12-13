@@ -1,0 +1,110 @@
+{
+  "schema": "genesis.current-unit-run-reconciliation/v1",
+  "run_id": 49061440384,
+  "commit": "3bc24bbfa8b604abc5378c9714a6825ecf5c0266",
+  "artifact_id": 16653908874,
+  "artifact_sha256": "8885db9be0615b29e325764e744a296c4861d856c0fe2ebdaff0044dcc8e6937",
+  "candidate": "34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1",
+  "generation": "8dfb79557367ed1483742c1978156b989e8f463bf79f550212ef195173a885a5",
+  "manifest": "57417a6e2365cad187659c5eb5bb3611288db871d832b7a2db771ae7fe0ca4a0",
+  "input_archive": {
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/current-unit-ci/input.tar.gz",
+    "sha256": "6472ec608e7704bdb375a092fba87f5f2e859a5b6eaddf9817844dd61c547a3c",
+    "members": 5097,
+    "regular_bytes": 71505619
+  },
+  "original_input_files": 4111,
+  "exported_files": 6309,
+  "changed_original_files": [],
+  "missing_original_files": [],
+  "preservation": {
+    "path": "current-attempt-preservation.zip",
+    "bytes": 1905572,
+    "sha256": "ead489d1f9447fbb2aa50315d9ccf903676a84999bd0892200a78f32bfb53b0a",
+    "unique_new_payloads": 57,
+    "tar_members_recorded": 7857
+  },
+  "native_admission": "EMITTED_ALL_FOUR_GATES_PASS",
+  "controls_exit_code": 2,
+  "unexpected_control_failures": [
+    "CURRENT-M0/preparation",
+    "CURRENT-M1/preparation"
+  ],
+  "known_m5_status": "NOT_MET_RECONCILIATION_REQUIRED",
+  "target_prepared": false,
+  "target_state": "CAS_ONLY_CREATED_NO_SUCCESSFUL_TARGET_PREPARATION",
+  "native_read_attempts": 13,
+  "charged_read_calls": 12,
+  "charged_body_bytes": 105492,
+  "native_preparation_attempts": 5,
+  "recipe_adapter_calls": [],
+  "new_semantic_reviews": 0,
+  "budgets": [
+    {
+      "schema": "evaluation-read-budget/v1",
+      "candidate": "34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1",
+      "generation": "8dfb79557367ed1483742c1978156b989e8f463bf79f550212ef195173a885a5",
+      "consumer": "MAINT-STALE",
+      "mode": "deep",
+      "index_calls": 0,
+      "read_calls": 2,
+      "body_bytes_total": 0
+    },
+    {
+      "schema": "evaluation-read-budget/v1",
+      "candidate": "34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1",
+      "generation": "8dfb79557367ed1483742c1978156b989e8f463bf79f550212ef195173a885a5",
+      "consumer": "MAINT-BASELINE",
+      "mode": "deep",
+      "index_calls": 0,
+      "read_calls": 2,
+      "body_bytes_total": 48627
+    },
+    {
+      "schema": "evaluation-read-budget/v1",
+      "candidate": "34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1",
+      "generation": "8dfb79557367ed1483742c1978156b989e8f463bf79f550212ef195173a885a5",
+      "consumer": "MAINT-RECOVERY",
+      "mode": "deep",
+      "index_calls": 0,
+      "read_calls": 1,
+      "body_bytes_total": 43669
+    },
+    {
+      "schema": "evaluation-read-budget/v1",
+      "candidate": "34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1",
+      "generation": "8dfb79557367ed1483742c1978156b989e8f463bf79f550212ef195173a885a5",
+      "consumer": "MAINT-INDEPENDENT",
+      "mode": "deep",
+      "index_calls": 0,
+      "read_calls": 2,
+      "body_bytes_total": 8238
+    },
+    {
+      "schema": "evaluation-read-budget/v1",
+      "candidate": "34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1",
+      "generation": "8dfb79557367ed1483742c1978156b989e8f463bf79f550212ef195173a885a5",
+      "consumer": "MAINT-HISTORICAL",
+      "mode": "deep",
+      "index_calls": 0,
+      "read_calls": 2,
+      "body_bytes_total": 4958
+    },
+    {
+      "schema": "evaluation-read-budget/v1",
+      "candidate": "34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1",
+      "generation": "8dfb79557367ed1483742c1978156b989e8f463bf79f550212ef195173a885a5",
+      "consumer": "MAINT-NEGATIVE",
+      "mode": "deep",
+      "index_calls": 0,
+      "read_calls": 3,
+      "body_bytes_total": 0
+    }
+  ],
+  "repetition_rule": "Do not rerun current-unit bootstrap from its original CAS-only input as a retry. It now has emitted state and consumed ledgers. Preserve all attempts. Any prospective new candidate/runtime must identify changed inputs, controls and cumulative cost; a rehosted active store is not authorized by this archive.",
+  "historical_consumer_calls": 40,
+  "corrective_consumer_calls": 21,
+  "maintenance_acceptance": "NOT_CLAIMED",
+  "production_activation": false,
+  "global_acceptance": false
+}
