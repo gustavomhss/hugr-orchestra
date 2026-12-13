@@ -1,8 +1,21 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## Retomada de 13/12/2026 · Comunicação e inventário do supervisor
+
+Candidato de desempenho `1c8d1c4b`, separado de `dev`. Foram aprovados 606 testes nativos
+selecionados. Na comparação de seis máquinas, o PID ficou no limite ou abaixo dele em 6/12 blocos
+da versão nova e 1/12 da base. A ida e volta da versão nova passou em 12/12. O pior déficit até o PID
+foi 48,954 µs no Mac Intel e 38,350 µs no Windows x64. Os dois Macs ARM64 reportaram M1, os dois
+Intel reportaram i7-8700B. Somente o Windows apresentou dois modelos. **K4 bloqueado**.
+
+A [evidência do candidato](docs/evidence/qualification-2026-12-03/runs/1c8d1c4b/README.md) inclui a comparação nativa e os recibos.
+A [falha oficial anterior](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49055625098)
+continua registrada. Exceções de PID anteriores não se aplicam. Sem K4 oficial até demonstrar margem
+em CPUs distintas. Sem merge com gates pendentes, sem tag e sem publicação.
+
 ## Qualificação do candidato standalone
 
-Esta seção é o ponto de retomada atual; os relatos abaixo são históricos. A fonte canônica é
+Esta seção preserva o histórico de qualificação do candidato anterior. A fonte canônica é
 `gustavomhss/hugr-orchestra`, branch `dev`, diretório `native/omni`. `gustavomhss/hugr-omni` é o mirror read-only,
 atualizado exclusivamente pelo workflow canônico existente.
 

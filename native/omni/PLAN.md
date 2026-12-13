@@ -1,5 +1,25 @@
 # hugr-omni — Plano de execução
 
+## Retomada de 13/12/2026 · Comunicação e inventário do supervisor
+
+Candidato de desempenho `1c8d1c4b`, separado de `dev`. Foram aprovados 606 testes nativos
+selecionados. Na comparação de seis máquinas, o PID ficou no limite ou abaixo dele em 6/12 blocos
+da versão nova e 1/12 da base. A ida e volta da versão nova passou em 12/12. O pior déficit até o PID
+foi 48,954 µs no Mac Intel e 38,350 µs no Windows x64. Os dois Macs ARM64 reportaram M1, os dois
+Intel reportaram i7-8700B. Somente o Windows apresentou dois modelos. **K4 bloqueado**.
+
+A [evidência do candidato](docs/evidence/qualification-2026-12-03/runs/1c8d1c4b/README.md) inclui a comparação nativa e os recibos.
+A [falha oficial anterior](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49055625098)
+continua registrada. Exceções de PID anteriores não se aplicam. Sem K4 oficial até demonstrar margem
+em CPUs distintas. Sem merge com gates pendentes, sem tag e sem publicação.
+
+**Decisão técnica do lead para W05.** O macOS usa no máximo um worker adicional de leitura
+para o inventário das sessões elegíveis. Apenas a thread de controle altera árvores, cria processos,
+envia sinais, recolhe filhos e responde ao host. Lote vencido, inválido ou incompleto exige confirmação
+pelo controle. Mantêm-se a prioridade da morte do host, os prazos, duas varreduras completas vazias
+e a raiz retida. A consulta de atributos no Windows fica restrita a caminhos simples em `spawn/sys.rs`
+e na validação do supervisor. Sem nova feature ou dependência.
+
 > Status: **G0 assinado (B)** · contrato congelado (D5) · primeira onda (W00, W01, W03–W06) na `main` (PR #4) · segunda onda (W02, W07, W09, W10, W12, W12w) na `main` (GitLab, `c2e745b`): contrato 36/36 · 2026-10-02
 > Repo: `github.com/gustavomhss/hugr-omni` (público) · CI: GitHub Actions (`scripts/ci.mjs`) · Licença: MIT OR Apache-2.0
 > Lead/orquestrador: Claude (sessão principal). Execução: sub-agentes Claude. Revisão: Codex CLI.

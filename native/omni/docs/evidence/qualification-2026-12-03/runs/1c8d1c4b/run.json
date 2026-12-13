@@ -1,0 +1,157 @@
+{
+  "id": 49060513790,
+  "run_attempt": 1,
+  "head_sha": "d053a877e43a2215785876ce07415077a199f0b2",
+  "created_at": "2026-12-13T03:14:46Z",
+  "updated_at": "2026-12-13T03:31:17Z",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "Build win32-x64-msvc",
+      "id": 150910750853,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T03:14:49Z",
+      "completed_at": "2026-12-13T03:21:38Z"
+    },
+    {
+      "name": "Build darwin-x64",
+      "id": 150910751102,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T03:14:52Z",
+      "completed_at": "2026-12-13T03:29:41Z"
+    },
+    {
+      "name": "Build darwin-arm64",
+      "id": 150910751165,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T03:14:50Z",
+      "completed_at": "2026-12-13T03:20:27Z"
+    },
+    {
+      "name": "Measure darwin-x64 on macos-26-intel (b)",
+      "id": 150914858150,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T03:30:03Z",
+      "completed_at": "2026-12-13T03:30:17Z"
+    },
+    {
+      "name": "Measure win32-x64-msvc on windows-2022 (a)",
+      "id": 150914858172,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T03:30:52Z",
+      "completed_at": "2026-12-13T03:31:04Z"
+    },
+    {
+      "name": "Measure darwin-x64 on macos-15-intel (a)",
+      "id": 150914858214,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T03:30:22Z",
+      "completed_at": "2026-12-13T03:30:35Z"
+    },
+    {
+      "name": "Measure win32-x64-msvc on windows-2025 (b)",
+      "id": 150914858228,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T03:29:45Z",
+      "completed_at": "2026-12-13T03:29:59Z"
+    },
+    {
+      "name": "Measure darwin-arm64 on macos-15 (a)",
+      "id": 150914858271,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T03:31:05Z",
+      "completed_at": "2026-12-13T03:31:16Z"
+    },
+    {
+      "name": "Measure darwin-arm64 on macos-26 (b)",
+      "id": 150914858330,
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T03:29:53Z",
+      "completed_at": "2026-12-13T03:30:04Z"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16654570277,
+      "name": "omni-rust-evidence-darwin-arm64-b",
+      "digest": "sha256:defd9a3e229db6e15f52a0125637fe70b02f6c2b2e84cb3a66cfce0c350bec53",
+      "size_in_bytes": 10192
+    },
+    {
+      "id": 16654320822,
+      "name": "omni-rust-evidence-win32-x64-msvc-a",
+      "digest": "sha256:1f00de07e29d11d374ad152d4b63a90313f9c9a3cc010bcf4986a29b5d204535",
+      "size_in_bytes": 9249
+    },
+    {
+      "id": 16654207184,
+      "name": "omni-rust-evidence-darwin-x64-a",
+      "digest": "sha256:28973d6c42321fe3065a14367eebb2876927a30a2a502dc3faf329b98312776c",
+      "size_in_bytes": 10856
+    },
+    {
+      "id": 16654166129,
+      "name": "omni-rust-style-darwin-arm64",
+      "digest": "sha256:ab66ddcccfa2ad04a1f003db739042fdcc4364539e2a2e72f47ee6082d2c5b72",
+      "size_in_bytes": 469
+    },
+    {
+      "id": 16654152840,
+      "name": "omni-rust-evidence-win32-x64-msvc-b",
+      "digest": "sha256:c8585ea7083745d726a42eb933d36c486d09f3c7ade199d094c8d5afff56053c",
+      "size_in_bytes": 9669
+    },
+    {
+      "id": 16654146823,
+      "name": "omni-rust-evidence-darwin-x64-b",
+      "digest": "sha256:fbfb894542e49728a7f24bfb380b264c986899dfbc8e23672767fb61597e8547",
+      "size_in_bytes": 10794
+    },
+    {
+      "id": 16653909192,
+      "name": "omni-rust-evidence-darwin-arm64-a",
+      "digest": "sha256:92ac8b420019a2f82fa8ce65d02c080d92b78fcca44314772c28a37d29bce1cd",
+      "size_in_bytes": 10229
+    },
+    {
+      "id": 16653788460,
+      "name": "omni-rust-binaries-darwin-x64",
+      "digest": "sha256:8aff3fcf76875f4c9cc6f75a6ab4ad45ae1ad34f7446349bff48d4f15d242a9c",
+      "size_in_bytes": 2350701
+    },
+    {
+      "id": 16653762309,
+      "name": "omni-rust-binaries-darwin-arm64",
+      "digest": "sha256:1a804e4e33f626f99811ee17b268c70059e28e68a3a4271fc00ae17895634635",
+      "size_in_bytes": 2317353
+    },
+    {
+      "id": 16653524381,
+      "name": "omni-rust-style-darwin-x64",
+      "digest": "sha256:3e06b93e909a8f188825cda2deba6d62c751c915851aaf00eaeab71bf0bcb622",
+      "size_in_bytes": 469
+    },
+    {
+      "id": 16653448978,
+      "name": "omni-rust-style-win32-x64-msvc",
+      "digest": "sha256:4d590754aefa7eba1ae9d9d0f6d34c8b736f8b7e19ccf57882bba13dd37e4b02",
+      "size_in_bytes": 462
+    },
+    {
+      "id": 16653328824,
+      "name": "omni-rust-binaries-win32-x64-msvc",
+      "digest": "sha256:9d2f8040197fdcb6cf7403bc2be99699ffcec45825acc4c16a7c4762c8b89788",
+      "size_in_bytes": 3541415
+    }
+  ]
+}
