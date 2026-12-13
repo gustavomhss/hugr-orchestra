@@ -11,7 +11,7 @@ use serde::Deserialize;
 use serde_json::json;
 use tokio::task::JoinHandle;
 
-use crate::setup::{K4_WARM, Mode};
+use hugr_omni::binding::trace_cycles;
 
 const WIDTH: usize = 10;
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
@@ -92,9 +92,10 @@ fn run(args: &[String]) -> Result<()> {
         .enable_all()
         .build()?;
     let control = config.phase == "control";
-    let pairs = K4_WARM + Mode::Full.samples();
+    assert!(control);
+    let pairs = 32u32;
     let mut out = stdout().lock();
-    for pair in 0..pairs + u32::from(control) {
+    for pair in 0..pairs {
         let first_probe = pair % 2 == 0;
         for probe in [first_probe, !first_probe] {
             let arm = if probe { "probe" } else { "std" };
@@ -105,7 +106,7 @@ fn run(args: &[String]) -> Result<()> {
                 .map_err(|err| format!("pair {pair} {arm}: {err}"))?;
             let mut record = json!({
                 "phase": config.phase, "mode": config.mode, "pair": pair, "arm": arm,
-                "totalNs": data.total_ns, "pidNs": data.pid_ns, "matched": true,
+                "cycles": data.cycles, "totalNs": data.total_ns, "pidNs": data.pid_ns, "matched": true,
             });
             if injected {
                 record["injectedNs"] = json!(data.injected_ns);
@@ -120,6 +121,7 @@ fn run(args: &[String]) -> Result<()> {
 
 #[derive(Default)]
 struct Batch {
+    cycles: [u64; WIDTH],
     total_ns: u128,
     pid_ns: [u128; WIDTH],
     injected_ns: u128,
@@ -131,12 +133,14 @@ async fn batch(config: &Config, omni: bool, injected: bool) -> Result<Batch> {
     let mut results = Vec::with_capacity(WIDTH);
     let start = Instant::now();
     for (index, command) in config.commands.iter().enumerate() {
+        let cycles = trace_cycles()?;
         let child = if omni {
             start_omni(command, &mut data.pid_ns[index])
         } else {
             let fault = injected && index == 4;
             start_std(command, &mut data.pid_ns[index], fault, &mut data.injected_ns)
         };
+        data.cycles[index] = trace_cycles()? - cycles;
         let child = match child {
             Ok(child) => child,
             Err(err) => {

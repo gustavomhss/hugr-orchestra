@@ -376,3 +376,19 @@ fn millis(d: Duration) -> u32 {
 fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
     m.lock().unwrap_or_else(PoisonError::into_inner)
 }
+
+/// Read-only, disposable Windows diagnostic of the calling thread.
+#[cfg(windows)]
+pub fn trace_cycles() -> std::io::Result<u64> {
+    use windows_sys::Win32::System::Threading::GetCurrentThread;
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        fn QueryThreadCycleTime(thread: *mut std::ffi::c_void, cycles: *mut u64) -> i32;
+    }
+    let mut cycles = 0;
+    // SAFETY: the current-thread pseudo-handle stays valid and cycles is a writable u64.
+    if unsafe { QueryThreadCycleTime(GetCurrentThread(), &mut cycles) } == 0 {
+        return Err(std::io::Error::last_os_error());
+    }
+    Ok(cycles)
+}
