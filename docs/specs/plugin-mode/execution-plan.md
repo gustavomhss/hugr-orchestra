@@ -1,6 +1,6 @@
 # Universal Plugin Mode — execution plan
 
-Status: the universal v1 contract is frozen. The Common/Core/Claude foundation was delivered in [PR #1976](https://github.com/gustavomhss/hugr-orchestra/pull/1976), merge `cd2f12e432f30f2e8f7e07ac4e66ece719291259`. Private Gemini/Core/MCP and GLM process/MCP/tool-registration follow-ups are delivered in PRs #1994–#1996; see the [current continuation checkpoint](#11-current-continuation-checkpoint-2026-12-12) and [receipt addendum](qualification-wp08.md#private-adapter-continuation-2026-12-12). Only Claude is production-registered. Live WP06/WP07 and full-epic acceptance remain pending under the unchanged A–E requirements, tracked in [issue #1979](https://github.com/gustavomhss/hugr-orchestra/issues/1979). The foundation's frozen source qualification and historical red/green evidence retain their original scopes below and in the [conformance ledger](conformance-wp02.md).
+Status: the Common/Core/Claude foundation and private follow-ups through #2002 are delivered. The owner has now required usable provider delivery. [Section 12](#12-production-delivery-checkpoint-2026-12-12) and the [prospective production record](production-delivery.md) describe the changed release decision and source-bound GLM integration in [PR #2003](https://github.com/gustavomhss/hugr-orchestra/pull/2003). Historical sections 1–11 and their receipts retain their original scopes; their Claude-only and private-batch statements describe those earlier checkpoints. No historical live A–E checklist is marked complete. [Issue #1979](https://github.com/gustavomhss/hugr-orchestra/issues/1979) tracks the remaining Gemini work and disclosed external-service observations.
 
 ## 1. Frozen baseline
 
@@ -271,4 +271,15 @@ The authorized private implementation and its scoped regression work in #2002 ar
 
 Do not repeat completed installation/capability probes, general foundation qualification, selector-only fixtures or the native A/B/C proof to restate the same unqualified status. There is no further generic fixture or cleanup campaign queued for this batch. Full provider admission remains open until the corresponding original A–E obligations are met.
 
+## 12. Production delivery checkpoint (2026-12-12)
+
+The owner has explicitly required usable Gemini/GLM delivery after the private implementation batch and confirmed that developer accounts are unavailable. The [prospective production record](production-delivery.md) changes the earlier private-batch delivery decision: supported source-bound software can be released on the recorded native integration evidence and per-user native runtime admission. The historical A–E live-service observations are not marked complete or reinterpreted as fixture results.
+
+[PR #2003](https://github.com/gustavomhss/hugr-orchestra/pull/2003) registers the GLM host in the one existing product registry, supplies the native standalone provider composition, binds owned configuration/context to each Session and requires main-request attribution before completed-input retirement. Native ZCode retains account credentials, provider selection and its inference loop. Core retains Session policy, tools, permissions, settlement and recovery. The [installation guide](../../guides/plugin-mode.md) describes the full supported Linux source runtime; no released vendor binary or authenticated developer account is claimed.
+
+Fresh native credential presence and eligible model observations are prerequisites for a GLM turn, but they do not verify current subscription entitlement, remaining quota or real-service acceptance. The new production record keeps those limits explicit. A real provider refusal does not become a completed input or an API fallback.
+
+Gemini's installed runtime and actual managed-Session account observer now avoid treating quota output as authentication. Its supported native permission/profile composition is being completed separately; the PR and [issue #1979](https://github.com/gustavomhss/hugr-orchestra/issues/1979) carry the current result. GLM registration does not qualify Gemini automatically.
+
+The source and receipt ledger in the production record replaces neither the earlier failed jobs nor the foundation's accepted evidence. Required final-head Guards/Atlas status, any other required check and the actual merge identity are recorded in PR #2003. No general foundation rerun, provider-version search or developer-account request is part of this continuation.
 

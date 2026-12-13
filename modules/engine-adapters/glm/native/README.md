@@ -117,10 +117,13 @@ complete license into the runtime.
 ## Finite validation
 
 ```sh
-bun run test:ci engine-glm test/native-policy.test.mjs test/native-launcher.ci.test.ts --os linux
+bun run test:ci engine-glm test/native-policy.test.mjs --os linux
 ```
 
-The CI case reuses the completed native source-build setup and its integrity pins. It builds
+The native launcher case is retained in the [immutable CI snapshot](https://github.com/gustavomhss/hugr-orchestra/blob/04b3be63605653d7fd68c36989e32bf07616d6c9/modules/engine-adapters/glm/test/native-launcher.ci.test.ts),
+with its [successful Linux receipt](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49043295403/job/150854555437).
+That snapshot-only case is not part of routine package discovery. It reuses the
+completed native source-build setup and its integrity pins. It builds
 this composition, observes the real empty native account, and performs only
 `runtime/capabilities`, a deferred no-tools session creation and a V4 initial
 snapshot, followed by EOF and joined cleanup. It supplies no model input, model

@@ -84,10 +84,10 @@ function complete(stdout: Buffer, exitCode: number, truncated: boolean) {
 }
 
 /**
- * Private qualification seam for the documented official browser/polling flow. The caller owns explicit
+ * Supported native browser/polling flow. The global account owner controls explicit
  * initiation and the user gesture that opens the URL. No stdin code, no credential reads, no browser opener,
  * no OAuth implementation and no retries. The existing AppProcess scope owns and joins the whole process.
- * Only fixture execution is currently qualified; do not register this as a live product account port.
+ * Completion is separate from the fresh native account observation and never asserts subscription entitlement.
  */
 export function run(options: Options, onURL: (url: string) => void) {
   return Effect.scoped(Effect.gen(function* () {
@@ -133,7 +133,8 @@ export function run(options: Options, onURL: (url: string) => void) {
   )
 }
 
-/** Fixture-only owner for a browser-only attempt; the future global account service must own its Scope. */
+/** Browser-only attempt lifetime owned by the global ZCode runtime/account service Scope. */
 export function makeAuthorization(options: Options, maxDurationMs?: number) {
   return BrowserAuthorization.make((onURL) => run(options, onURL), maxDurationMs)
 }
+

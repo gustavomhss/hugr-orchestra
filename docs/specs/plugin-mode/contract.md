@@ -1,5 +1,7 @@
 # Universal Plugin Mode — contract v1
 
+Current delivery decision: the [2026-12-12 production record](production-delivery.md) explicitly supersedes the earlier private-batch release ordering for the source-bound GLM integration. It does not change this contract's Core authority, native tool restrictions, delivery/uncertainty semantics or distinction between readiness and service acceptance. Historical real-service qualification receipts retain their original scope.
+
 Status: WP01 semantic contract frozen; implementation and runtime extraction gated by WP02 conformance. [Execution plan](execution-plan.md) · [WP01 review](review-wp01.md) · [Tracked consumer inventory](inventory-wp01.md). Frozen pre-refactor baseline: `718c8c971e25d254f6f04ebe783048750b8ff6ba`.
 
 ## 1. Axioms and ownership
@@ -150,3 +152,4 @@ Sources (checked 2026-12-09):
 - https://antigravity.google/docs/sdk/authentication/
 
 Start with recorded protocol fixtures and Linux CI, then qualify real authenticated use without accessing credentials. Do not install or launch a provider IDE. Do not expose Gemini/GLM as available before qualification.
+
