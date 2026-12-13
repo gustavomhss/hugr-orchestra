@@ -1,0 +1,146 @@
+{
+  "schema": "genesis.structured-source-delta-overlay/v1",
+  "target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+  "original_package_scope": "S5 historical isolated generation; exact document IDs from verified merge-bridge artifact 16691150707",
+  "rows": [
+    {
+      "key": "s5.cli.source-l1.adopted",
+      "original_body_sha256": "0f382c3dfecee0b1173f4f9e70702f3b57308dcb3f34137d980a484fa708cd19",
+      "prs": [
+        1976,
+        2003,
+        2004,
+        2005
+      ],
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "apps/cli/src/host.ts",
+          "git_blob": "60b87fefbccc7b13e400cab39c55f57e82f0e444"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/host.ts",
+          "git_blob": "1a21fa00863b3dbb4374d68d02cb2bc380cceefd"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/runner/execution-host.ts",
+          "git_blob": "571704ca9a7bac8ed476c49e033ffaecb9bc0147"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "docs/specs/plugin-mode/production-delivery.md",
+          "git_blob": "b6a4def1552d6653b928d1d76f1ad7a010a64048"
+        }
+      ],
+      "claim_delta": "Single CLI registry composes Claude, ZCode/GLM and Gemini qualified native hosts. Account observations and model eligibility remain distinct; preserve one provider turn and Core-owned tool settlement. Development loopback qualification is not a paid or authenticated service receipt."
+    },
+    {
+      "key": "platform200:a-03",
+      "original_body_sha256": "690a9b65eae04a4cba640384e5c699c0654472c057f854622feb7148168d42aa",
+      "prs": [
+        1990,
+        1999,
+        2006,
+        2007
+      ],
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": ".github/workflows/distribution-bundle.yml",
+          "git_blob": "db62647c849590c9902288dbdedba11583b0eb89"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": ".github/workflows/release-cli.yml",
+          "git_blob": "c7a8f53dd2af7208336dcfcf3d451b8d74b97485"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": ".github/workflows/release-desktop.yml",
+          "git_blob": "abaceb18b61a26639461230ab7e449aa7cfb1f07"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": ".github/workflows/release-installed.yml",
+          "git_blob": "4cdf679a874504e554b4d69ec25d04bfc13715b0"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "docs/guides/releases.md",
+          "git_blob": "f1e04e7c970ba06f416692b4bff91324ed0d5871"
+        }
+      ],
+      "claim_delta": "Producers build and verify immutable original packages; GNU Omni portable addon/static supervisor checked in archive and both Desktop DEB locations. Installed proof, signing, catalog identity and promotion remain separate gates. Run 49123118792 has two Windows producer failures; aggregate not green."
+    },
+    {
+      "key": "platform200:a-04",
+      "original_body_sha256": "ce0b80571ed5985df188996f604dfb5fe8cea91e128fe1c6fa9257fc0f8c271d",
+      "prs": [
+        1990,
+        1999
+      ],
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": ".github/workflows/distribution-bundle.yml",
+          "git_blob": "db62647c849590c9902288dbdedba11583b0eb89"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": ".github/workflows/release-cli.yml",
+          "git_blob": "c7a8f53dd2af7208336dcfcf3d451b8d74b97485"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "docs/guides/releases.md",
+          "git_blob": "f1e04e7c970ba06f416692b4bff91324ed0d5871"
+        }
+      ],
+      "claim_delta": "The CLI producer verifies the original GNU archive pair, GLIBC_2.17 import floor and static supervisor. Installed Linux qualification remains Ubuntu 22.04. No automatic release promotion."
+    },
+    {
+      "key": "platform200:manifest",
+      "original_body_sha256": "293392e28b20da40124af6ed710f3fb29fc6f208446ff966448617562c4e8c1d",
+      "prs": [
+        1990,
+        1999,
+        2006,
+        2007
+      ],
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": ".github/workflows/distribution-bundle.yml",
+          "git_blob": "db62647c849590c9902288dbdedba11583b0eb89"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": ".github/workflows/release-cli.yml",
+          "git_blob": "c7a8f53dd2af7208336dcfcf3d451b8d74b97485"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": ".github/workflows/release-desktop.yml",
+          "git_blob": "abaceb18b61a26639461230ab7e449aa7cfb1f07"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": ".github/workflows/release-installed.yml",
+          "git_blob": "4cdf679a874504e554b4d69ec25d04bfc13715b0"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "docs/guides/releases.md",
+          "git_blob": "f1e04e7c970ba06f416692b4bff91324ed0d5871"
+        }
+      ],
+      "claim_delta": "Update distribution-related source references in the structured record manifest only at the associated record pointers; record new workflow release-installed. Keep unrelated manifest entries, original body bytes and scope unchanged. This overlay is not a rebuilt native manifest."
+    }
+  ],
+  "limits": [
+    "These are scoped delta records, not modifications of historical JSON/native manifests. Resolve and apply exact original record pointers before materialization.",
+    "No new binding or approval; prior scope preserved. Other changed source entries remain distinct."
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "schema": "genesis.merge-maintenance-delta/v1",
+  "previous_rounds": [
+    "../delta-ledger.json",
+    "../round-02/delta-ledger.json"
+  ],
+  "target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+  "patches": [
+    {
+      "key": "s1.api.boundaries",
+      "base": {
+        "commit": "395e8a1d6ec393a82e3ff34df1326b02bc1164a9",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-82.json",
+        "git_blob": "3c69c289e74c517b63d8ed31a71906c2d7856eb4",
+        "json_pointer": "/documents/0/candidate/body",
+        "body_sha256": "74ae7b7a836d25d3930060f5b932b1fcab56a150fac54a832922d67d8f90c232"
+      },
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## Evidence and gaps",
+      "patch": "**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1976, #2003, #2004, #2005).** The merged product has one execution registry contribution, not one registry per provider. `Host.merge` rejects duplicate contribution IDs, multiple replacements of the execution registry, reserved ownership and duplicate contributed nodes/Location nodes. CLI composition supplies ClaudeCodeHost, ZCodeHost and GeminiHost to one ExecutionHost.Service, with the catalog references in the same plugin-mode contribution. Mandatory qualification requires stream, cancel, session-identity and context-delivery. Each supported capability must be known, documented and qualified, and when negotiated must also be present in the observed subset; negotiation cannot expand authority. The Claude compatibility profile is specifically historical. Installation/authentication observations are not model admission or paid-service proof.\n\nPinned sources: [apps/cli/src/host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/apps/cli/src/host.ts); [packages/core/src/host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/host.ts); [packages/core/src/session/runner/execution-host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session/runner/execution-host.ts). Historical body and evidence limits retained; no new semantic vote or native publication.\n\n",
+      "output": "bodies/s1.api.boundaries.md",
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "apps/cli/src/host.ts",
+          "git_blob": "60b87fefbccc7b13e400cab39c55f57e82f0e444"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/host.ts",
+          "git_blob": "1a21fa00863b3dbb4374d68d02cb2bc380cceefd"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/runner/execution-host.ts",
+          "git_blob": "571704ca9a7bac8ed476c49e033ffaecb9bc0147"
+        }
+      ],
+      "prs": [
+        1976,
+        2003,
+        2004,
+        2005
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.api.schema-contracts",
+      "base": {
+        "commit": "395e8a1d6ec393a82e3ff34df1326b02bc1164a9",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-84.json",
+        "git_blob": "44123ee2d6c1620cc5081ac8ada731602856c451",
+        "json_pointer": "/documents/0/candidate/body",
+        "body_sha256": "1206109b07417146217dedcdf90904f2df18efbad8b6a5dd48e5663d04fe9858"
+      },
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## Evidence and limits",
+      "patch": "**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1976, #2003, #2004).** The current shared agent schema accepts a syntactic EngineID consisting of lowercase alphanumeric hyphen-separated segments. A well-formed engine value is not proof that the host exists, is qualified or is available. The runtime registry and capability/model checks retain that authority. Claude, GLM and Gemini are product registrations, not an exhaustive list hard-coded into the wire identifier's syntax. Optional legacy account observation remains unknown when absent; do not infer authentication from a syntactically valid agent.\n\nPinned sources: [packages/schema/src/agent.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/schema/src/agent.ts); [packages/core/src/session/runner/execution-host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session/runner/execution-host.ts). Historical body and evidence limits retained; no new semantic vote or native publication.\n\n",
+      "output": "bodies/s1.api.schema-contracts.md",
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/schema/src/agent.ts",
+          "git_blob": "38ea97bf510e4d82cac53fbf31c711a6f97b1efc"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/runner/execution-host.ts",
+          "git_blob": "571704ca9a7bac8ed476c49e033ffaecb9bc0147"
+        }
+      ],
+      "prs": [
+        1976,
+        2003,
+        2004
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.models",
+      "base": {
+        "commit": "395e8a1d6ec393a82e3ff34df1326b02bc1164a9",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-88.json",
+        "git_blob": "6c16d7ab8cdbc2c6a2382f22dc52df547611ccdb",
+        "json_pointer": "/documents/3/candidate/body",
+        "body_sha256": "982a2f19de3774226ddc8dcc14294922772f90fe82ab2f568430be90e7aceb2b"
+      },
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## Normative intent and limits",
+      "patch": "**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1959, #1976, #1991, #2003, #2004, #2005).** The primary agent's selected engine determines hosted catalog availability; a secondary hosted seat cannot switch the native provider picker. AdditionalProviders/Models/DefaultModel are reference overrides, not synthesized API credentials. Resolve requires a registered qualified host, matching provider, enabled models and the host's describeModel decision; preference/default is selected from eligible models. The runner checks hosted admission before retiring the inbox input and still owns tool settlement. Google AI Studio native Gemini routing is distinct from external Gemini ACP. The GLM selection checks observed native account/model eligibility; managed Gemini setup may be attempted with unknown/signed-out observation and must then establish actual setup/model support. Keep native request correlation, quota and real-service evidence separate from catalog readiness.\n\nPinned sources: [packages/core/src/host/catalog-availability.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/host/catalog-availability.ts); [packages/core/src/session/runner/execution-host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session/runner/execution-host.ts); [packages/core/src/session/runner/llm.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session/runner/llm.ts); [packages/core/src/session/runner/model.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session/runner/model.ts); [modules/engine-adapters/glm/src/host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/modules/engine-adapters/glm/src/host.ts); [modules/engine-adapters/gemini/src/host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/modules/engine-adapters/gemini/src/host.ts). Historical body and evidence limits retained; no new semantic vote or native publication.\n\n",
+      "output": "bodies/s1.core.models.md",
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/host/catalog-availability.ts",
+          "git_blob": "fa91b7b9902e71f5785f37d83fe4df816780f0a7"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/runner/execution-host.ts",
+          "git_blob": "571704ca9a7bac8ed476c49e033ffaecb9bc0147"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/runner/llm.ts",
+          "git_blob": "1c81d6cf5478291e895aef6613f5663c911f79e3"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/runner/model.ts",
+          "git_blob": "28d8ef952c223c9c5625ec9c1ab3adcc4b692e2f"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "modules/engine-adapters/glm/src/host.ts",
+          "git_blob": "bb7c71a93af46087c7324216e6508ff849edacfe"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "modules/engine-adapters/gemini/src/host.ts",
+          "git_blob": "694aeca95a91ad54170daa3fcdba0bad4fa2b2ce"
+        }
+      ],
+      "prs": [
+        1959,
+        1976,
+        1991,
+        2003,
+        2004,
+        2005
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.project",
+      "base": {
+        "commit": "395e8a1d6ec393a82e3ff34df1326b02bc1164a9",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-89.json",
+        "git_blob": "31941cba32df448c0deff2b710d88f30114dff51",
+        "json_pointer": "/documents/1/candidate/body",
+        "body_sha256": "5af19d6b90be142e59feae4e6b217a22910e013dc484a01ea7b76d65a1b67fd8"
+      },
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## Normative intent and limits",
+      "patch": "**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1990).** The current placement boundary compares recorded project ID, directory and optional workspace ID. Location readers can overlap; an exclusive move fails/busy while readers hold placement and prevents new reads until release. Before providing a Location, reload the Session, resolve the current project and verify the cached or refreshed Location against the recorded placement. Shared read continuations keep the original content owner and require live placement validation on actual use, not metadata inspection alone. Same path, a prior approval, a Session ID or UI selection alone cannot authorize a different project or resource. The trust model is one local account; this is not a tenant or OS-isolation guarantee.\n\nPinned sources: [packages/core/src/session/store.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session/store.ts); [packages/core/src/location-mutation.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/location-mutation.ts); [packages/core/src/tool/read-references.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/tool/read-references.ts); [docs/audits/launch-isolation-1933.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/audits/launch-isolation-1933.md). Historical body and evidence limits retained; no new semantic vote or native publication.\n\n",
+      "output": "bodies/s1.core.project.md",
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/store.ts",
+          "git_blob": "6e7308bb78313f62bd2765f3d40d69d27a2a8c33"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/location-mutation.ts",
+          "git_blob": "8abad7f34f11debb23ae56f851a46276a960057d"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/tool/read-references.ts",
+          "git_blob": "86b3f03c829543189685305a42312586efc74897"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "docs/audits/launch-isolation-1933.md",
+          "git_blob": "a6065ce04eca4a7d9f612558fce8b40c4c5a65e1"
+        }
+      ],
+      "prs": [
+        1990
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.runtime",
+      "base": {
+        "commit": "395e8a1d6ec393a82e3ff34df1326b02bc1164a9",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-89.json",
+        "git_blob": "31941cba32df448c0deff2b710d88f30114dff51",
+        "json_pointer": "/documents/3/candidate/body",
+        "body_sha256": "d24ea81cef34b102bdd33bd389566274aaad733b111698cd0f4ed32d3b02730e"
+      },
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## Normative intent and gaps",
+      "patch": "**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1976, #1990, #2003, #2004).** Runtime composition now keeps one qualified execution-host registry owner while vendor services contribute their own native account/runtime lifecycle. A legacy registry lacking optional observations does not establish sign-in; native account ownership is distinct from a Location or HTTP caller. The pinned-artifact acquisition path retries a network interruption once within the original deadline, not HTTP or digest failures; verify integrity before disk publication. The registry changes and release-transfer recovery are independent contracts; neither supplies native service entitlement or publication authorization.\n\nPinned sources: [packages/core/src/host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/host.ts); [apps/cli/src/host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/apps/cli/src/host.ts); [packages/core/src/pinned-artifact.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/pinned-artifact.ts); [packages/core/src/session/runner/execution-host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session/runner/execution-host.ts). Historical body and evidence limits retained; no new semantic vote or native publication.\n\n",
+      "output": "bodies/s1.core.runtime.md",
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/host.ts",
+          "git_blob": "1a21fa00863b3dbb4374d68d02cb2bc380cceefd"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "apps/cli/src/host.ts",
+          "git_blob": "60b87fefbccc7b13e400cab39c55f57e82f0e444"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/pinned-artifact.ts",
+          "git_blob": "c83ed8e89cf48fc99a184e13f6f593683c584a02"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/runner/execution-host.ts",
+          "git_blob": "571704ca9a7bac8ed476c49e033ffaecb9bc0147"
+        }
+      ],
+      "prs": [
+        1976,
+        1990,
+        2003,
+        2004
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.session-admission",
+      "base": {
+        "commit": "395e8a1d6ec393a82e3ff34df1326b02bc1164a9",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-90.json",
+        "git_blob": "5d6dff1546e50191a0c47cd145d65431e8ad079d",
+        "json_pointer": "/documents/1/candidate/body",
+        "body_sha256": "6105aa67108e80f7091ee71839ef6cb2f5dff024097f6deb8a2c0f04cb69cc6d"
+      },
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## Historical source anchors",
+      "patch": "**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1976, #1990, #2003, #2004).** Hosted input remains pending in the durable inbox until the selected host admission can run; registering an engine or viewing a model is not completed provider work. Model/capability admission uses the registered host and qualified ports, with unsupported optional behavior refused. The recorded Session placement is checked against the live project before Location-scoped operations. These deltas do not redefine PromptAdmitted/Prompted semantics or establish clustered execution.\n\nPinned sources: [packages/core/src/session/store.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session/store.ts); [packages/core/src/session/runner/llm.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session/runner/llm.ts); [packages/core/src/session/runner/execution-host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session/runner/execution-host.ts). Historical body and evidence limits retained; no new semantic vote or native publication.\n\n",
+      "output": "bodies/s1.core.session-admission.md",
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/store.ts",
+          "git_blob": "6e7308bb78313f62bd2765f3d40d69d27a2a8c33"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/runner/llm.ts",
+          "git_blob": "1c81d6cf5478291e895aef6613f5663c911f79e3"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/runner/execution-host.ts",
+          "git_blob": "571704ca9a7bac8ed476c49e033ffaecb9bc0147"
+        }
+      ],
+      "prs": [
+        1976,
+        1990,
+        2003,
+        2004
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.session-execution",
+      "base": {
+        "commit": "395e8a1d6ec393a82e3ff34df1326b02bc1164a9",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-90.json",
+        "git_blob": "5d6dff1546e50191a0c47cd145d65431e8ad079d",
+        "json_pointer": "/documents/2/candidate/body",
+        "body_sha256": "7aa097d4de37d20d1361b9566ebddd0b3e1b124b5c539653c944e7b7dbf478c2"
+      },
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## Historical source anchors",
+      "patch": "**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1976, #1990, #1991, #1992, #1993, #1994, #1995, #1996, #1998, #2001, #2002, #2003, #2004).** Execution routing now uses the Session placement service: a forced resume, background wake or Location-provided operation cannot silently bind a different project. Process-local exclusive coordination distinguishes busy and waiting operations, preserving pending resumes unless explicitly discarded; it is not a distributed lock. Hosted turns use the same runner and Core tool authority; unsupported live steering remains in the ordinary durable inbox. Gemini and GLM native delivery must preserve the exact requested identity, pending delivery, admitted tool settlement and joined cleanup; uncertain delivery remains a hold, not an automatic replay. The historical fixture-only stages #1991–#2002 are superseded for registration by #2003/#2004, not relabeled as real-service passes.\n\nPinned sources: [packages/core/src/session/store.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session/store.ts); [packages/core/src/session/run-coordinator.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session/run-coordinator.ts); [packages/core/src/host/session-execution.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/host/session-execution.ts); [packages/core/src/session/runner/llm.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session/runner/llm.ts); [packages/core/src/session/runner/execution-host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session/runner/execution-host.ts); [docs/specs/plugin-mode/production-delivery.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/specs/plugin-mode/production-delivery.md). Historical body and evidence limits retained; no new semantic vote or native publication.\n\n",
+      "output": "bodies/s1.core.session-execution.md",
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/store.ts",
+          "git_blob": "6e7308bb78313f62bd2765f3d40d69d27a2a8c33"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/run-coordinator.ts",
+          "git_blob": "92dec525269184ca3f1e7bc144e094754a63f331"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/host/session-execution.ts",
+          "git_blob": "f9f119a4a5dce130ca61818e9e53b83869448158"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/runner/llm.ts",
+          "git_blob": "1c81d6cf5478291e895aef6613f5663c911f79e3"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/runner/execution-host.ts",
+          "git_blob": "571704ca9a7bac8ed476c49e033ffaecb9bc0147"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "docs/specs/plugin-mode/production-delivery.md",
+          "git_blob": "b6a4def1552d6653b928d1d76f1ad7a010a64048"
+        }
+      ],
+      "prs": [
+        1976,
+        1990,
+        1991,
+        1992,
+        1993,
+        1994,
+        1995,
+        1996,
+        1998,
+        2001,
+        2002,
+        2003,
+        2004
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.subslice01.session-state-completion",
+      "base": {
+        "commit": "395e8a1d6ec393a82e3ff34df1326b02bc1164a9",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-95.json",
+        "git_blob": "f37c55017e762f351c210c2309441caddc8140b1",
+        "json_pointer": "/documents/0/candidate/body",
+        "body_sha256": "8b4e7c7b59864dda7c6b151f24be2a03b2b46a36ac62836e2e039a44c93d630a"
+      },
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## 7. Verification routes and exact dispositions — historical record",
+      "patch": "**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1990, #1976, #2003, #2004).** The store adds a live placement service separate from recording-only stores: durable Session/project/Location identity is rechecked before providing context and held for the operation. A move owns the placement through durable commit. Cached Location identity can be invalidated/refreshed, not adopted blindly. The coordinator remains current-process authority; outstanding work and unknown delivery cannot be silently replayed. These are source deltas, not new evidence that every recovery or concurrency scenario ran.\n\nPinned sources: [packages/core/src/session/store.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session/store.ts); [packages/core/src/session/run-coordinator.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session/run-coordinator.ts); [packages/core/src/host/session-execution.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/host/session-execution.ts); [packages/core/src/session/runner/llm.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/core/src/session/runner/llm.ts). Historical body and evidence limits retained; no new semantic vote or native publication.\n\n",
+      "output": "bodies/s1.subslice01.session-state-completion.md",
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/store.ts",
+          "git_blob": "6e7308bb78313f62bd2765f3d40d69d27a2a8c33"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/run-coordinator.ts",
+          "git_blob": "92dec525269184ca3f1e7bc144e094754a63f331"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/host/session-execution.ts",
+          "git_blob": "f9f119a4a5dce130ca61818e9e53b83869448158"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/runner/llm.ts",
+          "git_blob": "1c81d6cf5478291e895aef6613f5663c911f79e3"
+        }
+      ],
+      "prs": [
+        1990,
+        1976,
+        2003,
+        2004
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "S4:L1:atlas-engine",
+      "base": {
+        "commit": "395e8a1d6ec393a82e3ff34df1326b02bc1164a9",
+        "path": "docs/atlas-genesis-requalification/review-intake-s4-07/atlas-engine.md",
+        "git_blob": "7c9fa5f4c20aea3891e3f0750d04150368560b9e"
+      },
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## Maintenance starting points and bounded gaps",
+      "patch": "**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#2006, #2007).** Question ranking now derives the dependency-edge ledger directly from SCIP once per call when blast is needed, rather than constructing the full spatial tree; unresolved targets remain explicitly unresolved. Catalog territory matching compiles the index once for the matching project; stale file/directory conflicts are represented as gaps rather than changing tracked Git identity. Genesis CAS identity reuse caches only successful identity verification (bounded to 2,048 entries); each read reopens the bounded file, SHA-256 fingerprints exact bytes and decodes a fresh value. Matching timestamps, size or path is not a hit; fingerprint change requires re-verification. No general performance, authenticity, activation or full cross-language coverage claim follows.\n\nPinned sources: [modules/atlas/packages/index/src/build.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/modules/atlas/packages/index/src/build.ts); [modules/atlas/packages/adapter-io/src/open-questions-source.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/modules/atlas/packages/adapter-io/src/open-questions-source.ts); [modules/atlas/packages/adapter-io/src/surface/read-catalog.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/modules/atlas/packages/adapter-io/src/surface/read-catalog.ts); [modules/atlas/packages/adapter-io/src/genesis-knowledge.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/modules/atlas/packages/adapter-io/src/genesis-knowledge.ts). Historical body and evidence limits retained; no new semantic vote or native publication.\n\n",
+      "output": "bodies/S4-L1-atlas-engine.md",
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "modules/atlas/packages/index/src/build.ts",
+          "git_blob": "c34e45af5ebea1c1658d7d9231f5c70262db8f01"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "modules/atlas/packages/adapter-io/src/open-questions-source.ts",
+          "git_blob": "8cd71698b7727941861ffcdb86bd48b0f7a1ba1a"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog.ts",
+          "git_blob": "a07d996aec43a1951ba85ce54426a4d450725285"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "modules/atlas/packages/adapter-io/src/genesis-knowledge.ts",
+          "git_blob": "426244147e928d2cbf56b4e710279f4722c199b1"
+        }
+      ],
+      "prs": [
+        2006,
+        2007
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l1.app-session",
+      "base": {
+        "commit": "395e8a1d6ec393a82e3ff34df1326b02bc1164a9",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-02/bodies/s2.l1.app-session.md",
+        "git_blob": "49946c78d6519fbc70c29db9f9d63573dc157043"
+      },
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## Navigation, settings and feature-family disposition",
+      "patch": "**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1990).** History recovery is separate from resolution of an interrupted execution. Reconnect may cover empty history or multiple retained pages; each message request is bounded by the 200-message API page size. Per-Session generation and load ownership guard application of stale results. Switching Session/server or reconnecting invalidates stale review status/drafts; failed review submissions must refresh before a new decision, not silently resubmit. Initializing Git may change project identity; the UI asks for confirmation, keeps the original Session tab/history and offers a new draft in the new project. A UI catalog update does not rewrite the old Session placement.\n\nPinned sources: [packages/app-shell/src/context/server-session.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/app-shell/src/context/server-session.ts); [packages/app-shell/src/pages/session/use-session-git-initialization.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/packages/app-shell/src/pages/session/use-session-git-initialization.tsx); [docs/guides/session-recovery.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/guides/session-recovery.md). Historical body and evidence limits retained; no new semantic vote or native publication.\n\n",
+      "output": "bodies/s2.l1.app-session.md",
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/app-shell/src/context/server-session.ts",
+          "git_blob": "ec6920b8fcfcc7c3a1e8bb59f5449c1c71d4bdd7"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/app-shell/src/pages/session/use-session-git-initialization.tsx",
+          "git_blob": "d2f74aab8ca5545d1ceb07810d9d3cfedce47b12"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "docs/guides/session-recovery.md",
+          "git_blob": "79408859dc48b437a2bc35fa30e83ac8623199cd"
+        }
+      ],
+      "prs": [
+        1990
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l1.desktop-web",
+      "base": {
+        "commit": "395e8a1d6ec393a82e3ff34df1326b02bc1164a9",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-02/bodies/s2.l1.desktop-web.md",
+        "git_blob": "44bfaa6504d89d8b36c208edb4d9daa8d0cdeb4b"
+      },
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## Open evidence and maintenance consequences",
+      "patch": "**Incremental merge delta — dev `d373b3b5c59b17fafa49c4cc55e25a967c633052` (#1990, #1999, #2006, #2007).** Release producers build immutable original artifacts; promotion is separate and must reuse approved source/version/digests. Linux GNU CLI and Desktop use the portable Omni addon and static supervisor; CLI archive and both Desktop DEB copies verify producer bytes and the GLIBC_2.17 import floor, with installed Linux observation on Ubuntu 22.04. macOS signing/notarization and update-feed/archive identities are separate from Windows unsigned functional scope. The clean-project Atlas first-read and Windows bounded read-only retry are part of the installed journey contract. At target dev the post-merge Atlas platform-delivery run 49123118792 is RED: both Windows installer producers failed, so Windows consumers were skipped and aggregate nine-cell functional/signing qualification is incomplete. Linux three and macOS four installed Atlas cells passed in that run. Do not turn this into full 0.3.12 release authorization or a native Windows pass.\n\nPinned sources: [.github/workflows/release-cli.yml](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/.github/workflows/release-cli.yml); [.github/workflows/release-desktop.yml](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/.github/workflows/release-desktop.yml); [.github/workflows/release-installed.yml](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/.github/workflows/release-installed.yml); [docs/guides/releases.md](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/guides/releases.md); [modules/atlas/packages/adapter-io/src/surface/read-catalog.ts](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/modules/atlas/packages/adapter-io/src/surface/read-catalog.ts). Historical body and evidence limits retained; no new semantic vote or native publication.\n\n",
+      "output": "bodies/s2.l1.desktop-web.md",
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": ".github/workflows/release-cli.yml",
+          "git_blob": "c7a8f53dd2af7208336dcfcf3d451b8d74b97485"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": ".github/workflows/release-desktop.yml",
+          "git_blob": "abaceb18b61a26639461230ab7e449aa7cfb1f07"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": ".github/workflows/release-installed.yml",
+          "git_blob": "4cdf679a874504e554b4d69ec25d04bfc13715b0"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "docs/guides/releases.md",
+          "git_blob": "f1e04e7c970ba06f416692b4bff91324ed0d5871"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog.ts",
+          "git_blob": "a07d996aec43a1951ba85ce54426a4d450725285"
+        }
+      ],
+      "prs": [
+        1990,
+        1999,
+        2006,
+        2007
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "structured_overlay": "structured-deltas-s5.json",
+  "qualification": "qualification-reuse.json",
+  "preserved_body_count": 11,
+  "cursor_advanced": false,
+  "limits": [
+    "No new product execution, independent vote, native binding or activation.",
+    "Round 03 supersedes round 02 only for the two S2 successor texts. S5 overlays are not structured record materialization.",
+    "Do not equate zero Own stale units with current corpus completeness."
+  ]
+}

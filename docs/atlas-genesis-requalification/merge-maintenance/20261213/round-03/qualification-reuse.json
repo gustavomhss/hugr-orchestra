@@ -1,0 +1,59 @@
+{
+  "schema": "genesis.merge-evidence-reuse/v1",
+  "source": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+  "own_worklist": {
+    "workflow": ".github/workflows/atlas-worklist.yml",
+    "run": 49123118655,
+    "artifact": 16679688503,
+    "zip_sha256": "23d9658d2bde56f7275f858aaae40e0cf2352758208d175a4dcc0f9a573b18e9",
+    "downloaded_and_digest_verified": true,
+    "content": {
+      "units": []
+    },
+    "scope": "Own snapshot anchored units only; not historical 190-document corpus synchronization."
+  },
+  "runtime": {
+    "run": 49123118673,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 151108708858,
+        "platform": "linux-x64",
+        "conclusion": "success"
+      },
+      {
+        "id": 151108709220,
+        "platform": "win32-arm64",
+        "conclusion": "success"
+      }
+    ],
+    "scope": "Exact observed workflow, not complete installed-product qualification."
+  },
+  "installed_atlas": {
+    "run": 49123118792,
+    "conclusion": "failure",
+    "failed_producers": [
+      151111074680,
+      151111074706
+    ],
+    "skipped_windows_consumers": [
+      151112895316,
+      151113563477
+    ],
+    "passed_installed_cells": [
+      151111817257,
+      151111817276,
+      151111817283,
+      151112509452,
+      151112509523,
+      151117173900,
+      151117173951
+    ],
+    "aggregate_job": 151120683768,
+    "expected_cells": 9,
+    "aggregate": "functionalGates=incomplete-or-failed; signingPolicyGates=incomplete-or-failed; platformTrustGates=incomplete-or-limited; independentQualification=pending-independent-review",
+    "scope": "Record original red and successful cells without claiming current release approved."
+  },
+  "new_tests": 0,
+  "publication": false
+}
