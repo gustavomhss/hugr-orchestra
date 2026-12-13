@@ -4,7 +4,8 @@ import { mkdir, readFile, realpath, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { command, systemEnvironment } from "../atlas-delivery/launch.command"
 import { expect, type Page } from "../atlas-delivery/playwright"
-import { filename, modelName, prompt, taskPeer } from "./task-peer"
+import { freeModel } from "./live-contract"
+import { filename, taskPeer } from "./task-peer"
 
 type Message = {
   id: string
@@ -50,7 +51,15 @@ export async function dailyTask(input: {
     return response.status === 204 ? null : response.json()
   }, { path, post, project, origin: input.origin }) as Promise<T>
 
-  const peer = await taskPeer()
+  const relay = process.env.ORCHESTRA_INSTALLED_RELAY
+  if (relay) {
+    assert.equal(process.env.GITHUB_WORKFLOW, "installed-linux-rehearsal")
+    assert.equal(process.env.GITHUB_EVENT_NAME, "workflow_dispatch")
+    assert.equal(process.env.GITHUB_RUN_ATTEMPT, "1")
+    assert.equal(process.env.OPENROUTER_API_KEY, undefined)
+  }
+  const peer = await taskPeer(relay, process.env.GITHUB_WORKFLOW === "installed-linux-rehearsal")
+  const prompt = peer.task
   try {
     await writeFile(join(project, "orchestra.json"), JSON.stringify(peer.config), { flag: "wx", mode: 0o600 })
     await git(["init"])
@@ -67,7 +76,7 @@ export async function dailyTask(input: {
       await expect(page.locator(".orchestra-profile small")).toHaveAttribute("title", project)
       await page.locator('[data-component="orchestra-sidebar"]').getByRole("button", { name: "Chat", exact: true }).click()
       const composer = page.locator('[data-component="prompt-input-v2"]')
-      await expect(composer).toContainText(modelName)
+      await expect(composer).toContainText(peer.label)
       await composer.locator('[data-component="prompt-input"][contenteditable="true"]').fill(prompt)
       const [response] = await Promise.all([
         page.waitForResponse((response) => {
@@ -78,13 +87,28 @@ export async function dailyTask(input: {
         composer.locator('[data-action="prompt-submit"]').click(),
       ])
       assert.equal(response.status(), 200)
-      const admission = (await response.json() as { data: { sessionID: string; id: string } }).data
+      const admission = (await response.json() as { data: { sessionID: string; id: string; prompt: { text: string } } }).data
+      assert.equal(admission.prompt.text, prompt)
       assert.match(admission.sessionID, /^ses_[\w-]+$/)
       const route = "/api/session/" + admission.sessionID
       assert.equal(new URL(response.url()).pathname, route + "/prompt")
       const session = (await request<{ data: { location: { directory: string } } }>(route)).data
       assert.equal(session.location.directory, project)
-      await expect.poll(() => peer.state.turns, { timeout: 90_000 }).toBe(3)
+      if (relay) {
+        await expect.poll(() => peer.state.refused > 0 || peer.state.turns === 3, { timeout: 390_000 }).toBe(true)
+        assert.equal(peer.state.refused, 0)
+        assert.equal(peer.live.requests, 3)
+        assert.equal(peer.live.turns.length, 3)
+        assert.equal(new Set(peer.live.turns.map((turn) => turn.responseIdSha256)).size, 3)
+        for (const turn of peer.live.turns) {
+          assert.equal(turn.model, freeModel)
+          assert.equal(turn.cost, 0)
+          assert.ok(Number.isSafeInteger(turn.totalTokens) && turn.totalTokens > 0)
+          assert.match(turn.responseIdSha256, /^[a-f0-9]{64}$/)
+        }
+      } else {
+        await expect.poll(() => peer.state.turns, { timeout: 90_000 }).toBe(3)
+      }
       const delivered = "Delivered " + peer.state.result
       await expect(page.getByText(delivered, { exact: true })).toBeVisible()
       const history = async () => (await request<{ data: Message[] }>(route + "/context")).data
@@ -126,7 +150,8 @@ export async function dailyTask(input: {
       assert.equal(content, peer.state.result)
       return {
         project, revision, sessionID: admission.sessionID, messageID: admission.id, agent: "maestro",
-        model: "fixture/delivery", providerTurns: peer.state.turns, provider: "scripted-loopback",
+        model: "fixture/delivery", providerTurns: peer.state.turns, provider: relay ? "openrouter-free-relay" : "scripted-loopback",
+        upstream: relay ? { ...peer.live, context: "synthetic-only" } : undefined,
         mcp: { name: "issue_receipt", transport: "streamable-http-loopback", id: peer.state.tool, calls: peer.state.calls },
         output: { file: filename, sha256: createHash("sha256").update(content).digest("hex") },
         rendererReload: "same-backend-same-history", backendPID: input.backendPID,
@@ -139,7 +164,7 @@ export async function dailyTask(input: {
     await peer.close()
     await writeFile(join(input.evidence, "task-peer.json"), JSON.stringify({
       turns: peer.state.turns, mcpLists: peer.state.listed, mcpCalls: peer.state.calls,
-      refused: peer.state.refused, tool: peer.state.tool,
+      refused: peer.state.refused, tool: peer.state.tool, live: relay ? peer.live : undefined,
     }), { flag: "wx" })
   }
 }

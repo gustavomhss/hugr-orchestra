@@ -7,6 +7,6 @@
     }
   },
   "references": [],
-  "include": ["*.ts", "../atlas-platform-delivery/*.ts", "../installed-release/linux.ts", "../installed-release/prepare-linux.ts"],
+  "include": ["*.ts", "../atlas-platform-delivery/*.ts", "../installed-release/linux.ts", "../installed-release/prepare-linux.ts", "../installed-release/live-relay.ts", "../installed-release/task-peer.test.ts"],
   "exclude": []
 }

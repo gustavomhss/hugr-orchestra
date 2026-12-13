@@ -1,8 +1,9 @@
 import { expect, test } from "bun:test"
-import { filename, prompt, taskPeer } from "./task-peer"
+import { freeModel, livePrompt, liveSession, writeResult } from "./live-contract"
+import { filename, taskPeer } from "./task-peer"
 
 test("the installed task peer requires the discovered MCP identity and the actual receipt before allowing a write", async () => {
-  const peer = await taskPeer()
+  const peer = await taskPeer(undefined, true)
   try {
     const endpoint = peer.config.mcp.servers.delivery.url
     const model = peer.config.providers.fixture.api.url + "/chat/completions"
@@ -11,10 +12,10 @@ test("the installed task peer requires the discovered MCP identity and the actua
       redirect: "error", signal: AbortSignal.timeout(2000),
     })
     const tool = "mcp_" + "a".repeat(43)
-    const message = { role: "user", content: prompt }
+    const message = { role: "user", content: livePrompt }
     const turn = (messages: object[]) => post(model, {
       model: "delivery", messages: [message, ...messages],
-      tools: [{ function: { name: tool, description: "issue_receipt" } }, { function: { name: "write" } }],
+      tools: [{ function: { name: tool, description: 'MCP server "delivery", tool "issue_receipt".' } }, { function: { name: "write" } }],
     })
     const call = () => post(endpoint, { id: 3, method: "tools/call", params: { name: "issue_receipt", arguments: {} } })
     expect((await call()).status).toBe(400)
@@ -30,11 +31,77 @@ test("the installed task peer requires the discovered MCP identity and the actua
     const write = await (await turn([delivery])).text()
     expect(write).toContain(filename)
     expect(write).toContain(receipt)
-    const response = await turn([delivery, { role: "tool", tool_call_id: "call_delivery", content: "Created " + filename }])
+    const response = await turn([delivery, { role: "tool", tool_call_id: "call_delivery", content: writeResult }])
     expect(await response.text()).toContain("Delivered " + receipt)
     expect(peer.state.turns).toBe(3)
     expect(peer.state.refused).toBe(3)
   } finally {
     await peer.close()
   }
+})
+
+const receipt = "receipt-81ee5b42-14e4-495c-b8e0-12b194827955"
+const decision = (name: string, args: object) => ({
+  id: "gen-" + name, model: freeModel,
+  usage: { cost: 0, total_tokens: 123 },
+  choices: [{ finish_reason: "tool_calls", message: {
+    role: "assistant", tool_calls: [{ type: "function", function: { name, arguments: JSON.stringify(args) } }],
+  } }],
+})
+
+test("the live relay binds three free model decisions to the synthetic prompt and observed results", () => {
+  const session = liveSession()
+  const first = session.request(0, "")
+  expect(first.messages).toEqual([{ role: "user", content: livePrompt }])
+  expect(first.model).toBe("nvidia/nemotron-3-ultra-550b-a55b:free")
+  expect(first.provider).toEqual({ allow_fallbacks: false, max_price: { prompt: 0, completion: 0, request: 0 } })
+  expect(first.tools.map((tool) => tool.function.name)).toEqual(["issue_receipt", "write"])
+  const firstDecision = session.accept(decision("issue_receipt", {}))
+  expect(firstDecision.call?.name).toBe("issue_receipt")
+  expect(firstDecision.observation).toEqual({
+    model: freeModel, cost: 0, totalTokens: 123, responseIdSha256: new Bun.CryptoHasher("sha256").update("gen-issue_receipt").digest("hex"),
+  })
+  expect(session.request(1, receipt).messages.at(-1)).toEqual({ role: "tool", tool_call_id: "call_receipt", content: receipt })
+  const args = { path: filename, content: receipt }
+  expect(session.accept(decision("write", args)).call?.args).toEqual(args)
+  expect(session.request(2, writeResult).messages.at(-1)).toEqual({ role: "tool", tool_call_id: "call_delivery", content: writeResult })
+  const content = "Delivered " + receipt
+  expect(session.accept({
+    id: "gen-final", model: freeModel, usage: { cost: 0, total_tokens: 180 },
+    choices: [{ finish_reason: "stop", message: { role: "assistant", content } }],
+  }).content).toBe(content)
+  expect(() => session.request(3, "")).toThrow()
+})
+
+test("the live relay refuses extra context, overlapping turns, paid responses, substituted tools and writes", () => {
+  expect(() => liveSession().request(0, "private context")).toThrow()
+  const valid = decision("issue_receipt", {})
+  for (const response of [
+    { ...valid, model: "other:free" },
+    { ...valid, id: "" },
+    { ...valid, usage: { cost: 0, total_tokens: 0 } },
+    { ...valid, usage: { cost: 1, total_tokens: 12 } },
+    decision("read", {}), decision("issue_receipt", { extra: true }),
+  ]) {
+    const session = liveSession()
+    session.request(0, "")
+    expect(() => session.request(0, "")).toThrow()
+    expect(() => session.accept(response)).toThrow()
+  }
+  for (const args of [{ path: "../other.txt", content: receipt }, { path: filename, content: "forged" }]) {
+    const session = liveSession()
+    session.request(0, "")
+    session.accept(valid)
+    session.request(1, receipt)
+    expect(() => session.accept(decision("write", args))).toThrow()
+  }
+  const replay = liveSession()
+  replay.request(0, "")
+  replay.accept(valid)
+  replay.request(1, receipt)
+  expect(() => replay.accept({ ...decision("write", { path: filename, content: receipt }), id: valid.id })).toThrow()
+  const session = liveSession()
+  session.request(0, "")
+  session.accept(valid)
+  expect(() => session.request(1, receipt + " extra context")).toThrow()
 })

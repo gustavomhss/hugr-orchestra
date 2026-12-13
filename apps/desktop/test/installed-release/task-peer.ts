@@ -2,14 +2,21 @@ import assert from "node:assert/strict"
 import { randomUUID } from "node:crypto"
 import { once } from "node:events"
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http"
+import { livePrompt, writeResult, type liveSession } from "./live-contract"
+
+type Decision = ReturnType<ReturnType<typeof liveSession>["accept"]>
 
 export const filename = "delivery.txt"
 export const modelName = "Installed task fixture"
 export const prompt = "Call issue_receipt once. Save its exact result in delivery.txt, then confirm delivery."
 
-// Only the peers are scripted. The installed client must discover the opaque MCP
+// The installed client must discover the opaque MCP
 // name and carry a fresh result across two provider turns before it can write it.
-export async function taskPeer() {
+export async function taskPeer(relay?: string, rehearsal = false) {
+  if (relay) assert.match(relay, /^http:\/\/127\.0\.0\.1:[1-9]\d{0,4}\/[a-f0-9-]{36}$/)
+  const task = relay || rehearsal ? livePrompt : prompt
+  const label = relay ? "OpenRouter free relay" : modelName
+  const live = { requests: 0, turns: [] as Decision["observation"][], rejectedStatus: undefined as number | undefined }
   const state = { listed: 0, calls: 0, result: "", tool: "", turns: 0, refused: 0 }
   const server = createServer({ requestTimeout: 15_000 }, (request, response) => {
     if (request.method !== "POST") return response.writeHead(405).end()
@@ -31,9 +38,9 @@ export async function taskPeer() {
       { action: "provider.use", effect: "allow", resource: "fixture" },
     ] },
     providers: { fixture: {
-      name: modelName, env: [],
+      name: label, env: [],
       api: { type: "aisdk", package: "@ai-sdk/openai-compatible", url: origin + "/v1", settings: { apiKey: "fixture-only" } },
-      models: { delivery: { name: modelName, limit: { context: 128_000, output: 2048 },
+      models: { delivery: { name: label, limit: { context: 128_000, output: 2048 },
         capabilities: { tools: true, input: ["text"], output: ["text"] } } },
     } },
     agents: { maestro: { model: "fixture/delivery", steps: 4, permissions: [
@@ -44,7 +51,7 @@ export async function taskPeer() {
     formatter: false, lsp: false,
     mcp: { servers: { delivery: { type: "remote", url: origin + "/mcp", oauth: false } } },
   }
-  return { config, state, close: async () => {
+  return { config, state, live, task, label, close: async () => {
     const closed = once(server, "close")
     server.close()
     server.closeAllConnections()
@@ -103,8 +110,55 @@ export async function taskPeer() {
     // Auxiliary requests such as title generation have no tools and cannot advance the task.
     if (!input.tools?.length) return complete("Installed delivery")
     const messages = input.messages ?? []
-    assert.ok(messages.some((m) => m.role === "user" && JSON.stringify(m.content).includes(prompt)))
+    assert.ok(messages.some((m) => m.role === "user" && JSON.stringify(m.content).includes(task)))
     const tools = input.tools.map((tool) => tool.function)
+    const results = messages.filter((message) => message.role === "tool")
+    if (relay || rehearsal) {
+      // Re-serialize only verified synthetic results. Never pass through model messages,
+      // dynamic descriptions or the installed client's hashed MCP identity.
+      const mcp = tools.filter((tool) => /^mcp_[\w-]{43}$/.test(tool.name) &&
+        tool.description?.startsWith('MCP server "delivery", tool "issue_receipt".'))
+      assert.equal(mcp.length, 1)
+      if (state.turns === 0) state.tool = mcp[0]!.name
+      assert.equal(mcp[0]!.name, state.tool)
+      assert.equal(tools.filter((tool) => tool.name === "write").length, 1)
+      assert.equal(results.length, state.turns)
+      if (state.turns > 0) {
+        assert.equal(state.calls, 1)
+        assert.equal(results[0]!.tool_call_id, "call_receipt")
+        assert.equal(results[0]!.content, state.result)
+      }
+      if (state.turns === 2) {
+        assert.equal(results[1]!.tool_call_id, "call_delivery")
+        assert.equal(results[1]!.content, writeResult)
+      }
+    }
+    if (relay) {
+      assert.equal(live.requests, state.turns)
+      assert.ok(state.turns < 3 && state.refused === 0)
+      live.requests++
+      const reply = await fetch(relay, {
+        method: "POST", redirect: "error", signal: AbortSignal.timeout(125_000),
+        body: JSON.stringify({ phase: state.turns, result: results.at(-1)?.content ?? "" }),
+      })
+      if (!reply.ok) {
+        live.rejectedStatus = (await reply.json() as { status: number }).status
+        throw new Error("Live relay rejected the turn")
+      }
+      const decision = await reply.json() as Decision
+      live.turns.push(decision.observation)
+      if (decision.call) {
+        const call = decision.call
+        assert.equal(call.name, state.turns === 0 ? "issue_receipt" : "write")
+        assert.deepEqual(call.args, state.turns === 0 ? {} : { path: filename, content: state.result })
+        state.turns++
+        return complete("", { ...call, name: call.name === "issue_receipt" ? state.tool : call.name })
+      }
+      assert.equal(state.turns, 2)
+      assert.equal(decision.content, "Delivered " + state.result)
+      state.turns++
+      return complete(decision.content)
+    }
     if (state.turns === 0) {
       const mcp = tools.filter((tool) => /^mcp_[\w-]{43}$/.test(tool.name) && tool.description?.includes("issue_receipt"))
       assert.equal(mcp.length, 1)
@@ -112,7 +166,7 @@ export async function taskPeer() {
       state.turns++
       return complete("", { name: state.tool, id: "call_receipt", args: {} })
     }
-    const output = messages.filter((message) => message.role === "tool").at(-1)
+    const output = results.at(-1)
     assert.ok(state.result && typeof output?.content === "string")
     if (state.turns === 1) {
       assert.equal(output.tool_call_id, "call_receipt")

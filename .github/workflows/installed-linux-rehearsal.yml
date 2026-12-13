@@ -3,6 +3,15 @@ name: installed-linux-rehearsal
 # Explicit opt-in only. This workflow is never a release producer or a promotion gate.
 on:
   workflow_dispatch:
+    inputs:
+      live_provider:
+        description: Authorize one synthetic Desktop task with up to three OpenRouter free model requests
+        type: boolean
+        default: false
+      expected_sha:
+        description: Exact reviewed commit required for the live task
+        type: string
+        default: ""
   push:
     branches: [rehearsal-linux]
 
@@ -34,10 +43,19 @@ jobs:
         with:
           persist-credentials: false
       - id: checkout
+        env:
+          LIVE: ${{ inputs.live_provider == true }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
         run: |
           set -euo pipefail
           test "$GITHUB_RUN_ATTEMPT" = 1
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [[ "$LIVE" == true ]]; then
+            test "$GITHUB_EVENT_NAME" = workflow_dispatch
+            test "$GITHUB_REPOSITORY" = gustavomhss/hugr-orchestra
+            test "$GITHUB_REF_TYPE" = branch
+            test "$EXPECTED_SHA" = "$GITHUB_SHA"
+          fi
           echo "tree=$(git rev-parse HEAD^{tree})" >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/setup-bun
         with:
@@ -121,6 +139,49 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           persist-credentials: false
+      # Start the isolated relay before installing any project dependencies. The
+      # observer never inherits the credential and only receives a local URL.
+      # The relay reconstructs only the synthetic task, two tool schemas and
+      # validated results. No repository, profile, native prompt, local path,
+      # session ID or dynamic tool metadata is forwarded to OpenRouter.
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        if: inputs.live_provider == true
+        with:
+          node-version: "24.15.0"
+      - name: Start the bounded free model relay
+        id: relay
+        if: >-
+          github.event_name == 'workflow_dispatch' && inputs.live_provider == true &&
+          github.repository == 'gustavomhss/hugr-orchestra' && github.ref_type == 'branch' &&
+          inputs.expected_sha == github.sha && github.run_attempt == '1'
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          set +x
+          set -euo pipefail
+          credential="${OPENROUTER_API_KEY:?Missing OpenRouter credential}"
+          unset OPENROUTER_API_KEY
+          ulimit -c 0
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          relay=$(mktemp -d /tmp/installed-relay.XXXXXXXX)
+          for file in live-contract.ts live-relay.ts; do
+            git show "$GITHUB_SHA:apps/desktop/test/installed-release/$file" > "$relay/$file"
+          done
+          chmod 755 "$relay"
+          chmod 444 "$relay"/*.ts
+          cd "$relay"
+          umask 077
+          printf '%s' "$credential" | sudo -n -u nobody -- /usr/bin/env -i \
+            /usr/bin/timeout 1200 "$(command -v node)" live-relay.ts > endpoint 2>/dev/null &
+          unset credential
+          for attempt in {1..50}; do
+            if [[ -s endpoint ]]; then break; fi
+            sleep 0.1
+          done
+          read -r endpoint < endpoint
+          rm endpoint
+          [[ "$endpoint" =~ ^http://127[.]0[.]0[.]1:[1-9][0-9]{0,4}/[a-f0-9-]{36}$ ]]
+          echo "endpoint=$endpoint" >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/setup-bun
         with:
           node-version: "24.15.0"
@@ -133,6 +194,14 @@ jobs:
           name: release-desktop-feed
           path: ${{ runner.temp }}/feed
       - uses: ./.github/actions/installed-linux-journey
+        with:
+          relay: ${{ steps.relay.outputs.endpoint }}
+          live: ${{ inputs.live_provider == true }}
+      - name: Retire the relay if the journey stopped early
+        if: always() && steps.relay.outputs.endpoint != ''
+        env:
+          ENDPOINT: ${{ steps.relay.outputs.endpoint }}
+        run: curl --noproxy '*' --silent --max-time 3 -X DELETE "$ENDPOINT" || true
       - name: Record the standalone rehearsal boundary
         if: always()
         env:
