@@ -1,5 +1,11 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## 13/12/2026 · K4 v2
+
+[Protocolo aprovado e congelado](docs/k4-agent.md). A validação dos controles e a prova de
+margem em CPUs distintas precedem o oficial. Nenhuma exceção anterior vale para esta etapa.
+O experimento eb7a6883 continua rejeitado. As qualificações abaixo são históricas.
+
 ## Qualificação do candidato standalone
 
 Esta seção é o ponto de retomada atual; os relatos abaixo são históricos. A fonte canônica é

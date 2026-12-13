@@ -140,7 +140,7 @@ Workloads reais, executados por um agente "usuário" scriptado em cada linguagem
 | **K1** processos órfãos após cada tarefa | **0** |
 | **K2** travamentos (tarefa sem retorno após timeout + graça) | **0** |
 | **K3** latência de stop (kill → árvore morta), p95 | ≤ graceMs + 500 ms |
-| **K4** overhead de spawn (latência até o PID e ida-e-volta de um filho trivial), p50 | ≤ 1,25× o stdlib **ou** ≤ +0,3 ms absolutos, o que for mais folgado |
+| **K4** [rodada de dez comandos](docs/k4-agent.md), p50 e p95 | ≤ stdlib + 3 ms em série e em paralelo. Por posição até o PID ≤ max(1,25 × stdlib, stdlib + 0,3 ms) |
 | **K5** bytes de saída perdidos ou corrompidos (dentro dos limites documentados) | **0** |
 | **K6** soak de 1000 tarefas: fds/handles voltam ao baseline; crescimento de RSS | ≤ 10 MB |
 | **K7** crashes do host | **0** |

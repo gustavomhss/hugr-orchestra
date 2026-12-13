@@ -118,11 +118,10 @@ Run the applicable `scripts/ci.mjs --release` checks in the authorized CI lane. 
 `conformance/pending.txt` is a source condition, not proof that all contract checks ran. Keep WP-H reconciliation,
 per-platform guarantees and the full runtime/artifact matrix tied to their actual receipts.
 
-The product K4 path is `node scripts/k4-ci.mjs`. It requires the real release supervisor, addon and QA
-crate; retain `qa/out/k4-ci/receipt.json`, its raw records and artifact hashes. The Linux reference threshold is
-at most **1.25 times the standard library or 0.3 ms extra**, applied to both time-to-PID and observed exit. The fast gate's echo-supervisor roundtrip
-is a transport measurement and does not close this requirement. The historical loaded-macOS measurement does
-not replace a quiet Linux release measurement. A failing K4 value requires an owner decision; do not invent a waiver.
+Use the [approved K4 v2 protocol](docs/k4-agent.md). Retain every A/A, negative and margin receipt.
+Require distinct CPU models and positive headroom before the single official run on the frozen candidate.
+The official entry point is `node scripts/k4-ci.mjs`. Keep `qa/out/k4-ci/receipt.json` with the raw data
+and binary hashes. The trivial child timings remain diagnostic. All other release checks still apply.
 
 Full Linux x64 glibc workloads use the existing `scripts/qa-ci.mjs` wrapper. Qualification requires all 20
 full invocations and all 20 negative-control invocations, the five applicable interactive programs, QA-A..E
