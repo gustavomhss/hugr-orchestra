@@ -1,0 +1,13 @@
+{
+  "path": "private/native16-prepared-unit-state.tar.gz",
+  "bytes": 20434994,
+  "sha256": "7ca9f0dd0afc2dfc77948b087a9876c654dd7e905707634f21d7e66dd342fe2f",
+  "classification": "principal-custodied source/CAS including original reserved payloads; not a reviewer packet",
+  "cas_only_by_root": {
+    "source": true,
+    "baseline": true
+  },
+  "source_and_baseline_cas_only": true,
+  "target_exists": false,
+  "descriptor_policy_projection_budget_created": false
+}

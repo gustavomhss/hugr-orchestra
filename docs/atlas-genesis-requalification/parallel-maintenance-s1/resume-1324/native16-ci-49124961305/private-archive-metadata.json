@@ -1,0 +1,29 @@
+{
+  "artifact_id": 16680677717,
+  "zip_bytes": 20656590,
+  "zip_sha256": "1e291f32866a15d653c214ea2e618c1a4da64b05ac613f48196acc290479be4c",
+  "members": [
+    {
+      "path": "native16-prepared-unit-state.tar.gz",
+      "bytes": 20434994,
+      "sha256": "7ca9f0dd0afc2dfc77948b087a9876c654dd7e905707634f21d7e66dd342fe2f"
+    },
+    {
+      "path": "unit-state-inventory.json",
+      "bytes": 870492,
+      "sha256": "5a933e1b62b811a11c26e74bc949455366fc2a5e295508441c7bbc17dcb13545",
+      "json_type": "list",
+      "json_fields": null
+    }
+  ],
+  "payload_opened": false,
+  "restored_or_executed": false,
+  "tar_members": 5464,
+  "regular_members": 4373,
+  "regular_bytes": 112520756,
+  "root_components": [
+    "baseline",
+    "source"
+  ],
+  "nonregular_types": []
+}

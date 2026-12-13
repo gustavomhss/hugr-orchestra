@@ -1,0 +1,76 @@
+{
+  "schema": "genesis.native16-ci-qualification/v1",
+  "status": "PREPARATION_SUCCESS_CAS_ONLY_REVIEW_REQUIRED",
+  "run_id": 49124961305,
+  "job_id": 151114524548,
+  "run_attempt": 1,
+  "control_commit": "0dd01ae25da759e78821c066042197ea3dd8ec1d",
+  "first_failed_run_preserved": 49124222793,
+  "one_line_inventory_order_revision": true,
+  "preparation_result_sha256": "6ab0c84d4347cf814d03a69ebb221e431228683d71faa1148006e43e65667127",
+  "v1_candidate": "3fc0dda8a72c47c062437f4d88d19562f40ef8f4d24eabf97d3dfbec9599c031",
+  "v2_candidate": "18ab46b7da9f805ad56bed36996b82e51436e40cb67530318b263034cd78e300",
+  "plan": "785faf7c71f6a7e46e5fc270097517cec40c22e73bbf8c1fed8f7ed17ca8335c",
+  "obligations": "3ee3cc53a207a6e471179a33b27bd14b154b6090092d717f2a315ae33bc8bc4a",
+  "native_commands": 2,
+  "native_command_stdout_equals_prepared_json": true,
+  "ten_prior_entries_fully_equal": true,
+  "six_documentary_body_bytes_exact": true,
+  "all_16_v1_to_v2_artifacts_inputs_dependencies_equal": true,
+  "source_before_files": 1987,
+  "source_after_files": 2071,
+  "added_public_input_files": 83,
+  "additional_generated_v1_file": 1,
+  "every_previous_source_inventory_row_preserved": true,
+  "file_observation_cross_checks": {
+    "source": {
+      "file_observations": 1111,
+      "sha256_matches": 1111,
+      "version_only_no_independent_sha_claim": 0
+    },
+    "baseline": {
+      "file_observations": 1161,
+      "sha256_matches": 1084,
+      "version_only_no_independent_sha_claim": 77
+    }
+  },
+  "runtime_before_after_exact": true,
+  "original_51_criteria_preserved": true,
+  "original_oracle_refs_preserved_without_oracle_payload_access": true,
+  "historical_normative_refs_preserved": true,
+  "private_inventory": {
+    "path": "unit-state-inventory.json",
+    "bytes": 870492,
+    "sha256": "5a933e1b62b811a11c26e74bc949455366fc2a5e295508441c7bbc17dcb13545",
+    "roots": {
+      "source": {
+        "regular_files": 2158,
+        "regular_bytes": 51218695,
+        "atlas_cas_only": true
+      },
+      "baseline": {
+        "regular_files": 2215,
+        "regular_bytes": 61302061,
+        "atlas_cas_only": true
+      }
+    }
+  },
+  "public_artifact": {
+    "id": 16680402766,
+    "bytes": 1826452,
+    "sha256": "98bfb6554bf759c4e97e5b5912663b96af9cdf21e2df2c87fd8bcf5824a72f50"
+  },
+  "private_artifact": {
+    "id": 16680677717,
+    "bytes": 20656590,
+    "sha256": "1e291f32866a15d653c214ea2e618c1a4da64b05ac613f48196acc290479be4c"
+  },
+  "native_identity_basis": "Actual pinned native CLI output; no JSON SHA256 substitute for native CAS identity.",
+  "new_admission": false,
+  "new_consumer_accesses": 0,
+  "new_generation": null,
+  "historical_budget_reset": false,
+  "D10_replayed": false,
+  "global_acceptance": false,
+  "local_operations": "Data/hash/archive metadata only; no product import, tests, source execution or private-state restoration."
+}
