@@ -1,0 +1,188 @@
+{
+  "schema": "genesis.merge-delta-review-custody/v1",
+  "state": "PUBLIC_PACKET_MECHANICALLY_VERIFIED_AWAITING_ORIGINAL_REVIEWERS",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "campaign": "7dac6e35ea297748c57f4e4cc9211b6650ed534c",
+  "control_commit": "f8d5d9294b42223ec4dffc8185bc215d98b627f2",
+  "ci": {
+    "run": 49172230126,
+    "job": 151265455666,
+    "conclusion": "success",
+    "artifact": 16699818626,
+    "archive_sha256": "99fbbbbff0019f6fabe989d65e9857874d7ace8693d9f8eda1e4ebb773370555",
+    "archive_bytes": 549492,
+    "manifest_sha256": "8b7b2aed3bb0e4ef73443370b9f302c627a99f6d97108c630913520d46cef151",
+    "manifest_files": 118,
+    "independent_download_check": "All manifest-listed files matched exact lengths and SHA256; no extra entries except manifest itself."
+  },
+  "scope": {
+    "text_patch_events": 42,
+    "distinct_text_successors": 31,
+    "structured_overlay": 1,
+    "verified_source_pins": 89,
+    "declared_dependency_other_candidates": 42,
+    "prior_receipts_verified": 562,
+    "prior_receipt_refs_pending": 18,
+    "prior_candidate_records": 124,
+    "original_document_population": 190,
+    "remaining_source_routes_at_consolidation": {
+      "DELTA_AUTHORED_SOURCE_SCOPE_CHECK_REMAINS": 60,
+      "DIRECT_CLAIM_MATERIALITY_CHECK": 110,
+      "MEMBERSHIP_OR_NEW_SOURCE_CHECK": 137,
+      "OWNER_ROUTING_REQUIRED": 546
+    },
+    "new_merge_paths": 228
+  },
+  "post_pin_drift": {
+    "packet_member": "post-pin-drift.json",
+    "source_paths": 8,
+    "document_edges": 18,
+    "rows": [
+      {
+        "path": "packages/core/src/mcp.ts",
+        "previous_git_blob": "e0d4e2f4bf5b10e4f2f97bf9737cc6ccafe95854",
+        "current_git_blob": "9e321fedaab46d11b0ef1c2060b0084a86a5e2ed",
+        "documents": [
+          "s1.core.extensions"
+        ],
+        "disposition": "EXISTING_CLAIM_RETAIN_NEW_STARTUP_LOCATOR",
+        "claim": "The cited change moves SDK transport/OAuth imports into Location-layer initialization via mcp/runtime.ts. Retain existing MCP authority/deadline claims within their actual original scope; this refactor does not itself prove changed deadlines or new authentication guarantees. Startup/lazy-loading claim is separate.",
+        "additional_sources": [
+          {
+            "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+            "path": "packages/core/src/mcp/runtime.ts",
+            "git_blob": "51c5beb824c10a165c40caebfc7e0bba8a1ab294"
+          },
+          {
+            "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+            "path": "packages/core/src/mcp/catalog.ts",
+            "git_blob": "8cb3792557732bc578f0081170b36671ee2070af"
+          }
+        ],
+        "approval": "NOT_ISSUED"
+      },
+      {
+        "path": "packages/core/src/relay-workflow-binding.ts",
+        "previous_git_blob": "09c78306c4635c429916dd9a4cb4386dc37f9074",
+        "current_git_blob": "e985e92b9e51173565ffc27f16816a055ec79a8c",
+        "documents": [
+          "s1.core.boundaries"
+        ],
+        "disposition": "MATERIAL_CLAIM_SUPPLEMENT",
+        "claim": "Acquisition/admission no longer rejects every human step. The compiled sprint must contain at least one step whose kind is neither human nor inject; authoring admission otherwise refuses with work-required (409). Human consent is requested at the reached position, not at compilation. This supplements the already-authored #2008 consent/settlement delta.",
+        "additional_sources": [],
+        "approval": "NOT_ISSUED"
+      },
+      {
+        "path": "docs/guides/limits.md",
+        "previous_git_blob": "ecd42db7eb7a29db29e319e5c7c014de452d506b",
+        "current_git_blob": "d3befb94ba26b172c5ec111986c32021e93f2063",
+        "documents": [
+          "s1.runtime.llm_providers.l1"
+        ],
+        "disposition": "ROSTER_AND_WORKFLOW_CHANGES_ALREADY_ADDRESSED",
+        "claim": "Only the Seats and Workflows rows changed: scoped writes, advisory review/audit, Lucy governed review, human approval through Maestro. These claims are covered by the #2008 Maestro/Relay and guide deltas; the provider route row is unchanged.",
+        "additional_sources": [],
+        "approval": "NOT_ISSUED"
+      },
+      {
+        "path": "packages/core/src/session/runner/llm.ts",
+        "previous_git_blob": "1c81d6cf5478291e895aef6613f5663c911f79e3",
+        "current_git_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d",
+        "documents": [
+          "s1.core.models",
+          "s1.core.session-admission",
+          "s1.core.session-execution",
+          "s1.subslice01.session-state-completion"
+        ],
+        "disposition": "MATERIAL_CONTROL_FLOW_SUPPLEMENT",
+        "claim": "After beforeTurn and before selecting the agent, the runner reconciles pending workflow state or an active human step. The return branch avoids continuing into a provider turn for the human step. This does not alter the existing ordinary hosted-model selection claim; qualify the human-step branch separately from normal provider turns.",
+        "additional_sources": [],
+        "approval": "NOT_ISSUED"
+      },
+      {
+        "path": "packages/core/src/session/store.ts",
+        "previous_git_blob": "6e7308bb78313f62bd2765f3d40d69d27a2a8c33",
+        "current_git_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2",
+        "documents": [
+          "s1.core.session-admission",
+          "s1.core.session-execution",
+          "s1.subslice01.session-state-completion"
+        ],
+        "disposition": "COVERED_BY_SHARED_READ_PLACEMENT_DELTA",
+        "claim": "withPlacement delegates to scoped acquirePlacement; it retains the same read/move contention rule and releases on scope termination. The new explicit acquirePlacement lifetime is used by shared-read consumption and already appears in #2008 project, lifecycle and tool-authority successors. It does not prove distributed locking.",
+        "additional_sources": [],
+        "approval": "NOT_ISSUED"
+      },
+      {
+        "path": ".github/workflows/release-installed.yml",
+        "previous_git_blob": "4cdf679a874504e554b4d69ec25d04bfc13715b0",
+        "current_git_blob": "a6f2364b894b4c48b1f10bf57d007d7aafa06731",
+        "documents": [
+          "s2.l1.desktop-web",
+          "platform200:a-03"
+        ],
+        "disposition": "MATERIAL_GATE_SUPPLEMENT",
+        "claim": "The release job delegates the original Linux DEB installation/driver to installed-linux-journey composite. In addition to Atlas, the composite requires a Maestro/MCP delivery screenshot and exact source/tree, same backend, clean exit, one issue_receipt call, three model turns, matching renderer history and output SHA-256 in journey.json. Default release invocation uses scripted-loopback (live false and relay empty); the separate rehearsal may opt into explicitly authorized free-provider decisions. These are declared gates, not proof that release signing or promotion occurred.",
+        "additional_sources": [
+          {
+            "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+            "path": ".github/actions/installed-linux-journey/action.yml",
+            "git_blob": "f8d0fbd91c2c96a4fd66064e8c24ee7eb54c0c41"
+          }
+        ],
+        "approval": "NOT_ISSUED"
+      },
+      {
+        "path": "docs/guides/releases.md",
+        "previous_git_blob": "f1e04e7c970ba06f416692b4bff91324ed0d5871",
+        "current_git_blob": "2bf7ea5905c6979f4a0a1355ebc22706fb49dc6d",
+        "documents": [
+          "platform200:a-03",
+          "platform200:a-04"
+        ],
+        "disposition": "MATERIAL_REHEARSAL_SCOPE_SUPPLEMENT",
+        "claim": "Guide adds unsigned Linux-only rehearsal and scripted installed Maestro/MCP delivery. A separate explicit first-attempt zero-price live relay can exercise synthetic decisions without a provider key in Desktop. It is not the original signed-release qualification, full Maestro prompt, direct provider integration or cross-platform proof. Preserve the older artifact and signing requirements.",
+        "additional_sources": [],
+        "approval": "NOT_ISSUED"
+      },
+      {
+        "path": "docs/guides/atlas-screen.md",
+        "previous_git_blob": "3ea932f3db9f34186e16bb21a66dfba5148c13c9",
+        "current_git_blob": "bae1218c9e08d8b2047601421ffb1cf1466b3d52",
+        "documents": [
+          "S4:L1:atlas-engine",
+          "S4:L1:host-boundaries",
+          "s2.l1.app-session",
+          "s1.runtime.guides_intent.l1"
+        ],
+        "disposition": "MATERIAL_MEMORY_PRESENTATION_SUPPLEMENT",
+        "claim": "Library and file-index claims are unchanged by this guide diff. The memory preview counts selected records, not individual numbered instructions; it shows recorded scope including literal wildcard and does not establish delivery into a Session. Source implementation renders recorded scope; do not infer authority, semantic expansion or successful delivery.",
+        "additional_sources": [
+          {
+            "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-records.tsx",
+            "git_blob": "1e3d5ad27e8eac189aebdcf816617ae55dc3d829"
+          }
+        ],
+        "approval": "NOT_ISSUED"
+      }
+    ],
+    "limits": "Static author-side applicability and claim supplements for review. They are an addendum to the frozen packet, not already included in its manifest, nor independent decisions, native inputs or closed residual source routing."
+  },
+  "admission": {
+    "reviewers": [
+      "/root/resume_j1",
+      "/root/resume_j2"
+    ],
+    "authorization_ref": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/public-review-read-authorization-20261213.json",
+    "availability": "Persistent original pair not callable in this conversation",
+    "actual_decisions": 0,
+    "exact_native_candidate_prepared": false,
+    "native_binding": false,
+    "publication": false,
+    "activation": false,
+    "cursor_advanced": false
+  },
+  "next": "Resume ROOT and original independent reviewers with frozen artifact and separately pinned materiality addendum. Resolve affected claims and open source/dependency routing; construct native package with exact unchanged/replaced inputs and real semantic evidence; obtain distinct exact runtime-binding decisions before governed publication. No additional review cycle solely for commit drift."
+}
