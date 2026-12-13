@@ -234,16 +234,8 @@ test("the authority must explicitly approve each attempt, even under an allow po
   await Effect.runPromise(open({ approval: "allow", provider: provider.hold }, (f) => Effect.gen(function* () {
     yield* f.prompt(f.old.id)
     const before = yield* f.bytes()
-    const request = Effect.gen(function* () {
-      while (true) {
-        const item = (yield* f.permission.forSession(f.authority.id)).find((entry) => entry.action === "workflow_approval")
-        if (item) return item
-        yield* Effect.sleep("10 millis")
-      }
-    }).pipe(Effect.timeout("5 seconds"))
-
     const running = yield* f.execution.resume(f.old.id).pipe(Effect.exit, Effect.forkChild)
-    const first = yield* request
+    const first = yield* f.request
     expect(first.metadata).toMatchObject({
       nativeSafety: true, executionSessionID: f.old.id, token: f.token,
       expected: { position: "consent", attempt: 0 }, message: "Review the patch.",
@@ -260,7 +252,7 @@ test("the authority must explicitly approve each attempt, even under an allow po
     expect(f.calls.provider).toEqual([])
 
     const stopped = yield* f.execution.resume(f.old.id).pipe(Effect.exit, Effect.forkChild)
-    const second = yield* request
+    const second = yield* f.request
     expect(second.id).not.toBe(first.id)
     yield* f.execution.interrupt(f.old.id).pipe(Effect.timeout("5 seconds"))
     yield* Fiber.join(stopped).pipe(Effect.timeout("5 seconds"))
@@ -269,7 +261,7 @@ test("the authority must explicitly approve each attempt, even under an allow po
     expect(f.calls.provider).toEqual([])
 
     const resumed = yield* f.execution.resume(f.old.id).pipe(Effect.exit, Effect.forkChild)
-    const third = yield* request
+    const third = yield* f.request
     expect(third.id).not.toBe(second.id)
     expect(Result.isFailure(yield* f.permission.reply({ requestID: second.id, reply: "once" }).pipe(Effect.result))).toBe(true)
     expect(f.calls.provider).toEqual([])
@@ -298,5 +290,30 @@ test("a policy deny holds a human step without an approval card or provider turn
     expect(yield* f.permission.forSession(f.authority.id)).toEqual([])
     expect(f.calls.provider).toEqual([])
     expect(yield* f.bytes()).toEqual(before)
+  })))
+}, 30_000)
+
+test("a newer authority plan during consent holds before any non-final decision is graded", async () => {
+  expectSpawn(import.meta.path)
+  await Effect.runPromise(open({ approval: "allow" }, (f) => Effect.gen(function* () {
+    yield* f.prompt(f.old.id)
+    const before = yield* f.bytes()
+    const running = yield* f.execution.resume(f.old.id).pipe(Effect.exit, Effect.forkChild)
+    const request = yield* f.request
+    const revision = yield* f.recordPlan("Replacement workflow")
+    expect(revision).not.toBe(request.metadata?.planRevisionID)
+    yield* f.permission.reply({ requestID: request.id, reply: "once" })
+    const stale = yield* Fiber.join(running).pipe(Effect.timeout("5 seconds"))
+    expect(Exit.isFailure(stale)).toBe(true)
+    if (Exit.isFailure(stale)) expect(Cause.pretty(stale.cause)).toContain("WORKFLOW_PLAN_REVISION_STALE")
+    expect(yield* f.bytes()).toEqual(before)
+    expect(f.calls.provider).toEqual([])
+    expect(f.calls.tools).toEqual([])
+    const direct = yield* f.execution.resume(f.old.id).pipe(Effect.exit, Effect.timeout("5 seconds"))
+    expect(Exit.isFailure(direct)).toBe(true)
+    if (Exit.isFailure(direct)) expect(Cause.pretty(direct.cause)).toContain("WORKFLOW_PLAN_REVISION_STALE")
+    expect(yield* f.permission.forSession(f.authority.id)).toEqual([])
+    expect(yield* f.bytes()).toEqual(before)
+    expect(f.calls.provider).toEqual([])
   })))
 }, 30_000)

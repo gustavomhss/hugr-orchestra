@@ -15,14 +15,17 @@ trusting the agent's report. Claim: checked progression and attributable evidenc
 ## Workflows
 
 - Built in the Workflows screen: one document, two views (List, Canvas). Parts: Start (goal and retry budget, default 3),
-  Phase (a group of steps, becomes one sprint), Step (provide context, task, review or gate), Check.
+  Phase (a group of steps, becomes one sprint), Step (provide context, task, review, human approval or gate), Check.
 - A check is a command that must exit 0, or a question for a judge model.
 - Edits save to a draft in the project's `authoring.sqlite3`. Only a published version runs; a run is bound to the version
   it started with. "Test now" runs one check for up to 60 seconds and shows up to 32 KiB (guide figures, not code-verified).
 - Maestro runs a workflow only when asked, finding it by id or name through `maestro_workflows`. The start follows the
   governed rules: plan revision, cold review of the plan, owner approval (`approve` or `aprovo`), one dispatch.
-- One seat works the whole run in one child session. Linear only; no steps that wait for a human; the app never starts a
-  run on its own.
+- One seat works through a linear plan in one child session. The app never starts a run on its own.
+- A native human approval step pauses before the next provider call. The owner answers a one-time request in
+  Maestro's session. Never infer this answer from plan approval or saved permissions. A denial, Stop or a
+  15-minute timeout leaves the step in place. Resume only on request. Approval still requires all step checks.
+  A failed check on a human step holds for an explicit resume. Standalone ARM cannot collect this decision.
 
 ## Hooks
 
@@ -42,7 +45,7 @@ or routing dry-run as a successful check, security guarantee or installed protec
 
 ## Settling a turn
 
-A run is bound to a session. Each turn the current step is injected and the seat's tools are narrowed to what the step
+A run is bound to a session. Each agent turn the current work step is injected and the seat's tools are narrowed to what the step
 allows; the seat never sees later steps. When the turn ends, Relay runs the step's checks.
 
 | Outcome | Ledger event | Effect |

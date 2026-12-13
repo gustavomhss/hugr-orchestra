@@ -10,7 +10,7 @@ Orchestra is an early release. This page lists what is not built, is opt-in, or 
 | Providers | The native session core routes Anthropic Messages, OpenAI Responses, OpenAI-compatible chat and Google AI Studio Gemini. Bedrock Converse and OpenAI Chat are implemented in the model layer but are not yet routed by the native session core. Native Vertex is also unsupported. See [Models and engines](models.md). |
 | Agent terminal | Opt-in, with shell integration; not on Windows. |
 | Seat confinement | As described, on macOS and Linux. |
-| Workflows | Human approval runs through Maestro. Four templates remain read-only. |
+| Workflows | Human approval runs through Maestro. Four of nine templates require unavailable tools. |
 | Hooks | Whole project only; cannot be imported. |
 | Sessions | One process, no clustering; provider work is not retried automatically after a crash. |
 | Atlas | Activity shows code rows; agent events are not served to it yet. |

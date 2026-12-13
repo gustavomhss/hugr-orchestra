@@ -72,12 +72,18 @@ export const before = Effect.fn("WorkflowAdmissionV2.before")(function* (
       "WORKFLOW_APPROVED_SCOPE_MISMATCH",
       `Plan revision ${revision.id} approved writePaths ${JSON.stringify(revision.workflowBinding.writePaths)}; this Task passed ${JSON.stringify(writePaths)}. Retry with exactly the approved writePaths, in the same order.`,
     )
+  yield* currentRevision(services, revision)
+  return { revision, token: receipt.token }
+})
+
+// Consent can arrive long after dispatch. Recheck the same plan, upstream author and Atlas source at the decision.
+const currentRevision = Effect.fn("WorkflowAdmissionV2.currentRevision")(function* (services: Services, revision: Revision) {
   const newest = yield* services.db
     .select({ id: EventV2.EventTable.id })
     .from(EventV2.EventTable)
     .where(
       and(
-        eq(EventV2.EventTable.aggregate_id, input.parent.id),
+        eq(EventV2.EventTable.aggregate_id, revision.sessionID),
         inArray(
           EventV2.EventTable.type,
           [1, 2, 3].map((version) => EventV2.versionedType(MaestroEvent.PlanRevision.Recorded.type, version)),
@@ -89,13 +95,12 @@ export const before = Effect.fn("WorkflowAdmissionV2.before")(function* (
     .pipe(Effect.orDie)
   if (newest?.id !== revision.id) return yield* hold("WORKFLOW_PLAN_REVISION_STALE")
   yield* upstream(services, revision)
-  if (!revision.grounding) return { revision, token: receipt.token }
+  if (!revision.grounding) return
   const source = yield* MaestroAtlasSourceV2.read(services.atlas, {
-    projectID: input.parent.projectID,
+    projectID: revision.workflowBinding.publication.projectID,
     directory: services.location.directory,
   }).pipe(Effect.mapError(() => hold("WORKFLOW_CONTEXT_SOURCE_STALE")))
   if (source.identityHash !== revision.grounding.sourceIdentityHash) return yield* hold("WORKFLOW_CONTEXT_SOURCE_STALE")
-  return { revision, token: receipt.token }
 })
 
 /**
@@ -167,21 +172,31 @@ export const bound = (db: Database.Interface["db"], executionSessionID: string) 
 export const turn = Effect.fn("WorkflowAdmissionV2.turn")(function* (
   services: Services & { readonly canonical: (id: string) => string },
   session: SessionSchema.Info,
+  decision?: Schema.Schema.Type<typeof MaestroEvent.Task.WorkflowBound.data>,
 ) {
-  const binding = (yield* bound(services.db, session.id))?.binding
+  const recorded = yield* bound(services.db, session.id)
+  if (decision && !isDeepStrictEqual(recorded, decision)) return yield* hold("WORKFLOW_TASK_BINDING_MISMATCH")
+  const binding = recorded?.binding
   if (!binding) return
   if (session.parentID !== binding.authoritySessionID) return yield* hold("WORKFLOW_HOST_LINEAGE_MISMATCH")
-  if ((yield* LogicalTaskV2.read(services, session.id))?.taskId !== binding.logicalTaskID)
-    return yield* hold("WORKFLOW_LOGICAL_TASK_MISMATCH")
+  const logical = yield* LogicalTaskV2.read(services, session.id)
+  if (!logical || logical.taskId !== binding.logicalTaskID || (decision && (
+    logical.executionSessionID !== session.id || logical.projectID !== session.projectID ||
+    !session.agent || services.canonical(logical.memberID) !== services.canonical(session.agent)
+  ))) return yield* hold("WORKFLOW_LOGICAL_TASK_MISMATCH")
   const approved = WriteRootsV2.read(
     yield* WriteRootsV2.bind(services.atlas.fs, services.location, binding.definition.writePaths, []),
   )
   if (!approved || !isDeepStrictEqual(WriteRootsV2.read(yield* services.store.permissions(session.id)), approved))
     return yield* hold("WORKFLOW_APPROVED_SCOPE_MISMATCH")
-  yield* upstream(
-    services,
-    yield* GovernanceRecordsV2.readWorkflowRevision(services.db, binding.planRevisionID).pipe(Effect.mapError(held)),
-  )
+  const revision = yield* GovernanceRecordsV2.readWorkflowRevision(services.db, binding.planRevisionID).pipe(Effect.mapError(held))
+  if (!decision) return yield* upstream(services, revision)
+  if (revision.sessionID !== binding.authoritySessionID ||
+    revision.workflowBinding.publication.projectID !== session.projectID ||
+    revision.upstreamAttribution?.parentSessionID !== revision.sessionID ||
+    !isDeepStrictEqual(revision.workflowBinding, binding.definition))
+    return yield* hold("WORKFLOW_PLAN_REVISION_MISMATCH")
+  yield* currentRevision(services, revision)
 })
 
 // The earlier runtime's continuation scope check: every file changed since the approved context's HEAD, tracked or not, lies inside an
