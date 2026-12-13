@@ -1,0 +1,400 @@
+--- a/modules/atlas/packages/adapter-io/src/evaluation-manifest-binding.ts
++++ b/modules/atlas/packages/adapter-io/src/evaluation-manifest-binding.ts
+@@ -1,27 +1,72 @@
+-import { id } from "@atlas/kernel"
++import { asHash, id } from "@atlas/kernel"
+ import type { Hash } from "@atlas/contracts"
+ import { isEvaluationOwnershipManifest, isEvaluationOwnershipArtifact, isEvaluationOwnershipReceipt } from "@atlas/knowledge"
++import type { OwnershipQuery } from "@atlas/knowledge"
+ import type { StoreApi } from "@atlas/kernel"
+ import type { EvaluationAccess } from "./ownership-evaluation-policy.js"
+-import { nativeRecord } from "./genesis-native-format.js"
++import { nativeDigest, nativePath, nativeRecord, nativeReference, nativeReferencePath } from "./genesis-native-format.js"
+ import { evaluationRuntimeIdentity } from "./evaluation-runtime-identity.js"
+ 
+-/** Content-addressed candidate mapping is checked at attach AND current selection, not just import. */
+-export function evaluationManifestRefusal(store: StoreApi, manifestHash: Hash, access: EvaluationAccess, current: (key: string) => string | undefined): string | undefined {
++/** Admission checks the complete candidate. A governed read may select its required closure only;
++ * shared authority, candidate identity and non-entry evidence remain mandatory for every selection. */
++export function evaluationManifestRefusal(store: StoreApi, manifestHash: Hash, access: EvaluationAccess, current: (key: string) => string | undefined,
++  selection?: Pick<OwnershipQuery, "key" | "need">): string | undefined {
+   try {
+     const manifest = store.get(manifestHash)
+     if (!isEvaluationOwnershipManifest(manifest) || id(manifest) !== manifestHash) return "evaluation-manifest-integrity"
++    if (manifest.scope !== access.scope || manifest.evaluationCandidate !== access.context.evaluationCandidate ||
++      manifest.generation !== access.context.generation || JSON.stringify(manifest.evaluation) !== JSON.stringify(access.context.evaluation))
++      return "evaluation-manifest-authority"
+     const candidate = nativeRecord(store.get(access.context.evaluationCandidate), "evaluation candidate")
+     if (id(candidate) !== access.context.evaluationCandidate || candidate.kind !== "genesis-evaluation-candidate" || candidate.version !== 2 || candidate.phase !== "evaluation" || candidate.scope !== access.scope || candidate.repo_root !== access.root || JSON.stringify(candidate.evaluation) !== JSON.stringify(access.context.evaluation)) return "evaluation-candidate-identity"
+     if (JSON.stringify(candidate.runtime_identity) !== JSON.stringify(evaluationRuntimeIdentity())) return "evaluation-runtime-drift"
+     if (JSON.stringify(candidate.roots) !== JSON.stringify(manifest.roots) || !Array.isArray(candidate.entries) || candidate.entries.length !== manifest.entries.length || !Array.isArray(candidate.observations)) return "evaluation-candidate-coverage"
++    const expectedEntries = candidate.entries.map((raw) => nativeRecord(raw, "candidate entry"))
++    if (expectedEntries.some((entry) => typeof entry.key !== "string" || !Array.isArray(entry.inputs) || !Array.isArray(entry.dependencies)) ||
++      new Set(expectedEntries.map((entry) => entry.key)).size !== expectedEntries.length) return "evaluation-candidate-coverage"
++    const entries = new Map(expectedEntries.map((entry) => [String(entry.key), entry]))
++    if (manifest.entries.some((entry) => !entries.has(entry.key))) return "evaluation-candidate-coverage"
++    const declared = new Set<string>()
++    const observed = new Map<string, string>()
+     for (const raw of candidate.observations) {
+       const observation = nativeRecord(raw, "observation")
+-      if (typeof observation.key !== "string" || current(observation.key) !== observation.version) return "evaluation-input-drift"
++      if (typeof observation.key !== "string" || typeof observation.version !== "string" || observed.has(observation.key))
++        return "evaluation-candidate-coverage"
++      observed.set(observation.key, observation.version)
++    }
++    for (const entry of expectedEntries) for (const raw of entry.inputs as unknown[]) {
++      const input = nativeRecord(raw, "candidate input")
++      if (typeof input.key !== "string" || typeof input.version !== "string" || observed.get(input.key) !== input.version)
++        return "evaluation-candidate-coverage"
++      declared.add(input.key)
++    }
++    const shared = sharedEvaluationInputs(store, candidate, access)
++    if ([...shared].some((key) => !observed.has(key))) return "evaluation-candidate-coverage"
++    for (const [key, version] of observed)
++      if ((selection === undefined || shared.has(key) || !declared.has(key)) && current(key) !== version) return "evaluation-input-drift"
++    // Source validity belongs to the selected build closure; navigation does not add dependencies.
++    const required = new Set<string>(selection === undefined ? manifest.entries.map((entry) => entry.key) : [])
++    if (selection !== undefined) {
++      if ((selection.need === undefined) === (selection.key === undefined)) return undefined
++      const selected = selection.key ?? manifest.roots[selection.need!]
++      if (selected === undefined || !entries.has(selected)) return undefined
++      const pending = [selected]
++      while (pending.length > 0) {
++        const key = pending.pop()!
++        if (required.has(key)) continue
++        const entry = entries.get(key)
++        if (entry === undefined) return "evaluation-entry-missing"
++        required.add(key)
++        for (const raw of entry.dependencies as unknown[]) {
++          const dependency = nativeRecord(raw, "candidate dependency")
++          if (typeof dependency.key !== "string") return "evaluation-candidate-coverage"
++          pending.push(dependency.key)
++        }
++      }
+     }
+     for (const entry of manifest.entries) {
+-      const expected = candidate.entries.map((x) => nativeRecord(x, "candidate entry")).find((x) => x.key === entry.key)
+-      if (!expected) return "evaluation-entry-missing"
++      if (!required.has(entry.key)) continue
++      const expected = entries.get(entry.key)!
+       const artifact = store.get(entry.artifact), recipe = nativeRecord(expected.artifact, "candidate artifact")
+       if (!isEvaluationOwnershipArtifact(artifact) || id(artifact) !== entry.artifact) return "evaluation-artifact-integrity"
+       for (const key of ["key", "scope", "title", "layer", "need", "result", "navigation"])
+@@ -29,7 +74,48 @@
+       const receipt = store.get(artifact.receipt)
+       if (!isEvaluationOwnershipReceipt(receipt) || id(receipt) !== artifact.receipt || receipt.contract !== expected.contract ||
+         JSON.stringify(receipt.inputs) !== JSON.stringify(expected.inputs) || JSON.stringify(receipt.dependencies) !== JSON.stringify(expected.dependencies)) return "evaluation-receipt-drift"
++      // Historical is a response label here, not permission to bypass the live evaluation binding.
++      if (selection !== undefined && receipt.inputs.some((input) => current(input.key) !== input.version)) return "evaluation-input-drift"
+     }
+     return undefined
+   } catch { return "evaluation-binding-unverifiable" }
+ }
++
++/** Authority evidence remains shared even when a recipe also declares its path as a local input.
++ * Rebuild plans retain the original plan's references; expected live versions come from this exact
++ * candidate's captured observations, not from a reconstructed serialization of the source files. */
++function sharedEvaluationInputs(store: StoreApi, candidate: Record<string, unknown>, access: EvaluationAccess): ReadonlySet<string> {
++  const shared = new Set([`file:${nativePath(candidate.plan_path)}`])
++  const addReference = (value: unknown) => shared.add(`file:${nativeReferencePath(nativeReference(value))}`)
++  const pending = [access.context.evaluation.evaluationPlan]
++  const visited = new Set<Hash>()
++  while (pending.length > 0) {
++    const hash = pending.pop()!
++    if (visited.has(hash)) throw new Error("evaluation-plan-lineage-cycle")
++    visited.add(hash)
++    const plan = nativeRecord(store.get(hash), "evaluation authority plan")
++    if (id(plan) !== hash) throw new Error("evaluation-plan-integrity")
++    if (plan.schema === "genesis-evaluation-rebuild-plan/v1") {
++      pending.push(asHash(nativeDigest(plan.original_plan, 64, "original_plan")))
++      continue
++    }
++    if (plan.schema !== "genesis-evaluation-plan/v1" || !Array.isArray(plan.entries)) throw new Error("evaluation-plan-version")
++    addReference(plan.original_prepared)
++    addReference(plan.obligations)
++    for (const raw of plan.entries) {
++      const entry = nativeRecord(raw, "evaluation authority entry")
++      if (!Array.isArray(entry.semantic_refs) || entry.semantic_refs.length < 2) throw new Error("evaluation-semantic-evidence")
++      for (const reference of entry.semantic_refs) addReference(reference)
++    }
++    for (const path of Object.keys(nativeRecord(plan.implementation, "evaluation implementation"))) shared.add(`file:${nativePath(path)}`)
++  }
++  const obligations = nativeRecord(store.get(access.context.evaluation.obligationSet), "evaluation obligations")
++  if (id(obligations) !== access.context.evaluation.obligationSet || obligations.schema !== "genesis-obligation-set/v1")
++    throw new Error("evaluation-obligations")
++  for (const name of ["normative_refs", "oracle_refs"]) {
++    const references = obligations[name]
++    if (!Array.isArray(references) || references.length === 0) throw new Error("evaluation-final-evidence-refs")
++    for (const reference of references) addReference(reference)
++  }
++  return shared
++}
+--- a/modules/atlas/packages/adapter-io/src/ownership-access.ts
++++ b/modules/atlas/packages/adapter-io/src/ownership-access.ts
+@@ -26,7 +26,7 @@
+ }) {
+   const fail = (reason: OwnershipRefusal["reason"], evidence: readonly string[]): OwnershipRefusal => ({ kind: "hold", reason, evidence,
+     ...(deps.evaluation === undefined ? {} : { evaluation_context: { ...deps.evaluation.context, phase: "evaluation", manifest: null } }) })
+-  const published = (scope: string, operation: "read" | "index" = "read") => {
++  const published = (scope: string, operation: "read" | "index" = "read", selection?: Pick<OwnershipQuery, "key" | "need">) => {
+     if (deps.evaluation !== undefined) {
+       try { assertEvaluationComposition(deps.evaluation.root, deps.evaluation); deps.evaluation.assert(operation) } catch { return fail("ownership-untrusted", ["evaluation-policy-denied"]) }
+       if (scope !== deps.evaluation.scope) return fail("ownership-scope", [scope])
+@@ -52,7 +52,7 @@
+     if (refs.length === 0) return fail("ownership-unpublished", [scope])
+     if (refs.length !== 1) return fail("ownership-ambiguous", [scope])
+     if (deps.evaluation !== undefined) {
+-      const refused = evaluationManifestRefusal(deps.access.store, refs[0]!, deps.evaluation, deps.current)
++      const refused = evaluationManifestRefusal(deps.access.store, refs[0]!, deps.evaluation, deps.current, selection)
+       if (refused !== undefined) return fail("ownership-untrusted", [refused])
+     }
+     return { manifest: refs[0]! }
+@@ -61,15 +61,15 @@
+   return {
+     read(query: OwnershipQuery): OwnershipRead {
+       try { deps.evaluation?.charge("read") } catch { return fail("ownership-limit", ["evaluation-budget-refused"]) }
+-      const selected = published(query.scope)
+-      const result = "kind" in selected ? selected : readOwnership(deps.access.store, selected.manifest, query, deps.current, deps.evaluation?.context)
++      const selected = published(query.scope, "read", query)
++      const result = "kind" in selected ? selected : readOwnership(deps.access.store, selected.manifest, query, deps.current, deps.evaluation?.context, { evaluationSelection: "required-closure" })
+       if (result.kind !== "hold") try { deps.evaluation?.charge("body", new TextEncoder().encode(result.body).length) } catch { return fail("ownership-limit", ["evaluation-budget-refused"]) }
+       return result
+     },
+     index(scope: string, need: OwnershipNeed): OwnershipIndex {
+       try { deps.evaluation?.assert("index"); deps.evaluation?.charge("index") } catch { return fail("ownership-untrusted", ["evaluation-policy-denied"]) }
+-      const selected = published(scope, "index")
+-      return "kind" in selected ? selected : indexOwnership(deps.access.store, selected.manifest, { scope, need }, deps.current, deps.evaluation?.context)
++      const selected = published(scope, "index", { need })
++      return "kind" in selected ? selected : indexOwnership(deps.access.store, selected.manifest, { scope, need }, deps.current, deps.evaluation?.context, { evaluationSelection: "required-closure" })
+     },
+   }
+ }
+--- a/modules/atlas/packages/adapter-io/test/genesis-evaluation.test.ts
++++ b/modules/atlas/packages/adapter-io/test/genesis-evaluation.test.ts
+@@ -67,7 +67,7 @@
+     contract: { criteria: ["fixture-source-binding"], oracle_ref: reference("native/oracle.md") },
+     required_artifact_keys: ["evidence", "entry", "navigation"],
+     artifacts: [artifact("evidence", "bodies/evidence.md", 1, "evidence", "src/util.ts"), artifact("entry", "bodies/entry.md", 4, "entry", "src/util.ts"), artifact("navigation", "bodies/navigation.md", 2, "component", "src/native-nav.ts")],
+-    roots: { entry: "entry" }, missing_required_artifact_keys: [], known_limits: ["Synthetic test data only"],
++    roots: { entry: "entry", component: "navigation" }, missing_required_artifact_keys: [], known_limits: ["Synthetic test data only"],
+   }
+   pack.artifacts[1]!.build_dependencies = [{ key: "evidence", same_package: true }]
+   pack.artifacts[1]!.navigation = ["navigation"]
+@@ -102,11 +102,15 @@
+ import { createDiskStore } from "../src/store.js"
+ import { ownershipInput } from "../src/ownership-input.js"
+ import { nativeCasDirectory } from "../src/genesis-native-io.js"
+-import { OWNERSHIP_ADMISSION_CRITERIA } from "@atlas/knowledge"
++import { OWNERSHIP_ADMISSION_CRITERIA, isEvaluationOwnershipManifest } from "@atlas/knowledge"
+ 
+ describe("isolated evaluation composed admission, synthetic CI only", () => {
+   it("prepares, admits with exact new fixture decisions, reads with bounds, survives restart and refuses operational access and source drift", async () => {
+-    const original = fixture(), origin = original.prepare()
++    const original = fixture()
++    original.write("native/evaluation-plan.json", "Synthetic original-plan placeholder, before isolated preparation.\n")
++    // Shared authority may also be an entry's declared input; another closure must not hide its drift.
++    original.pack.artifacts[2]!.input_keys.push("file:native/evaluation-plan.json", "file:native/semantic-a.md")
++    const origin = original.prepare()
+     const root = mkdtempSync(join(tmpdir(), "atlas-evaluation-positive-"))
+     cleanups.push(() => rmSync(root, { recursive: true, force: true }))
+     cpSync(join(original.repoPath, "src"), join(root, "src"), { recursive: true })
+@@ -118,7 +122,9 @@
+       criteria: origin.candidate.criteria, normative_refs: [ref("native/protocol.md")], oracle_refs: [ref("native/oracle.md")], status: "PENDING_FINAL_EVIDENCE" })
+     write("native/evaluation-plan.json", { schema: "genesis-evaluation-plan/v1", package_path: "native/native-package.json", original_prepared: ref("native/original.json"), obligations: ref("native/obligations.json"),
+       entries: origin.candidate.entries.map((e) => ({ key: e.key, semantic_refs: [ref("native/semantic-a.md"), ref("native/semantic-b.md")], applicability: "synthetic semantic unit only", limits: "not campaign acceptance" })),
+-      consumer_ids: ["synthetic-case"], consumer_modes: { "synthetic-case": "routine" }, read_limits: { routine: { index_calls: 2, read_calls: 3, body_bytes_total: 4096 } },
++      consumer_ids: ["synthetic-case", "scope-current", "scope-historical", "scope-local-cas", "scope-shared", "scope-plan-overlap", "scope-manifest"],
++      consumer_modes: Object.fromEntries(["synthetic-case", "scope-current", "scope-historical", "scope-local-cas", "scope-shared", "scope-plan-overlap", "scope-manifest"].map((name) => [name, "routine"])),
++      read_limits: { routine: { index_calls: 2, read_calls: 3, body_bytes_total: 4096 } },
+       maintenance: { mode: "synthetic-not-run" }, implementation: { "native/recipe.md": ref("native/recipe.md").sha256 }, isolation: { root, original_root: original.repoPath } })
+     const prepared = prepareEvaluation(root, "native/evaluation-plan.json"), generation = id({ generation: "synthetic-evaluation" })
+     initializeEvaluationStore(root, prepared.candidate_id, generation)
+@@ -304,6 +310,80 @@
+     expect(await admitEvaluationRebuildTarget(targetRoot, target.prepared, "native/target-approval.json")).toMatchObject({ kind: "evaluation-admission-attempt", emission: { ok: true, data: { emitted: true } } })
+     expect(() => composeRuntime(targetRoot)).toThrow("evaluation-operational-composition-refused")
+     expect(() => composeRuntime(root)).toThrow("evaluation-operational-composition-refused")
++    // Actual native admission above is unchanged: every entry was checked before publication.
++    // These consumers have separate finite fixture budgets; none resets an existing ledger.
++    const selectScopeConsumer = (consumer: string) => write(".atlas/evaluation-policy.json", {
++      ...operatorPolicy, operations: ["read", "index"], consumer: { id: consumer, mode: "routine" },
++    })
++    const scopeRuntime = () => composeRuntime(root, loadEvaluationAccess(root))
++    const utilPath = join(root, "src/util.ts"), utilBytes = readFileSync(utilPath)
++    writeFileSync(utilPath, "export const changedForScopeControl = true\n")
++    try {
++      selectScopeConsumer("scope-current")
++      expect(scopeRuntime().ownership.read({ scope: "core", key: "entry", maxBytes: 4096 }))
++        .toMatchObject({ kind: "hold", evidence: ["evaluation-input-drift"] })
++      expect(scopeRuntime().ownership.read({ scope: "core", key: "navigation", maxBytes: 4096 }))
++        .toMatchObject({ kind: "ready", historical: false, checked: ["navigation"] })
++      expect(scopeRuntime().ownership.index("core", "component"))
++        .toMatchObject({ kind: "index", key: "navigation", checked: ["navigation"] })
++      selectScopeConsumer("scope-historical")
++      expect(scopeRuntime().ownership.read({ scope: "core", key: "entry", historical: true, maxBytes: 4096 }))
++        .toMatchObject({ kind: "hold", evidence: ["evaluation-input-drift"] })
++      expect(scopeRuntime().ownership.read({ scope: "core", key: "navigation", historical: true, maxBytes: 4096 }))
++        .toMatchObject({ kind: "ready", historical: true, checked: ["navigation"] })
++    } finally { writeFileSync(utilPath, utilBytes) }
++    expect(scopeRuntime().ownership.read({ scope: "core", key: "entry", historical: true, maxBytes: 4096 }))
++      .toMatchObject({ kind: "ready", historical: true })
++
++    const acceptedManifest = store.get(admitted.ownership)
++    if (!isEvaluationOwnershipManifest(acceptedManifest)) throw new Error("synthetic admitted manifest missing")
++    const navigationRef = acceptedManifest.entries.find((entry) => entry.key === "navigation")!.artifact
++    const navigationPath = join(nativeCasDirectory(root), navigationRef.slice(0, 2), navigationRef)
++    const navigationBytes = readFileSync(navigationPath)
++    selectScopeConsumer("scope-local-cas")
++    rmSync(navigationPath)
++    try {
++      expect(scopeRuntime().ownership.read({ scope: "core", key: "entry", maxBytes: 4096 }))
++        .toMatchObject({ kind: "ready", historical: false })
++      expect(scopeRuntime().ownership.read({ scope: "core", key: "navigation", maxBytes: 4096 }))
++        .toMatchObject({ kind: "hold", evidence: ["evaluation-artifact-integrity"] })
++    } finally { writeFileSync(navigationPath, navigationBytes) }
++
++    const sharedPath = join(root, "native/semantic-a.md"), sharedBytes = readFileSync(sharedPath)
++    expect(prepared.candidate.entries.find((entry) => entry.key === "navigation")!.inputs.some((input) => input.key === "file:native/semantic-a.md")).toBe(true)
++    expect(prepared.candidate.entries.find((entry) => entry.key === "entry")!.inputs.some((input) => input.key === "file:native/semantic-a.md")).toBe(false)
++    selectScopeConsumer("scope-shared")
++    writeFileSync(sharedPath, "Changed shared admission evidence\n")
++    try {
++      for (const key of ["entry", "navigation"])
++        expect(scopeRuntime().ownership.read({ scope: "core", key, maxBytes: 4096 }))
++          .toMatchObject({ kind: "hold", evidence: ["evaluation-input-drift"] })
++      expect(scopeRuntime().ownership.index("core", "component").kind).toBe("hold")
++    } finally { writeFileSync(sharedPath, sharedBytes) }
++
++    const planPath = join(root, prepared.candidate.plan_path), planBytes = readFileSync(planPath)
++    expect(prepared.candidate.entries.find((entry) => entry.key === "navigation")!.inputs.some((input) => input.key === `file:${prepared.candidate.plan_path}`)).toBe(true)
++    expect(prepared.candidate.entries.find((entry) => entry.key === "entry")!.inputs.some((input) => input.key === `file:${prepared.candidate.plan_path}`)).toBe(false)
++    selectScopeConsumer("scope-plan-overlap")
++    writeFileSync(planPath, Buffer.concat([planBytes, Buffer.from("\n")]))
++    try {
++      for (const key of ["entry", "navigation"])
++        expect(scopeRuntime().ownership.read({ scope: "core", key, maxBytes: 4096 }))
++          .toMatchObject({ kind: "hold", evidence: ["evaluation-input-drift"] })
++      expect(scopeRuntime().ownership.index("core", "entry").kind).toBe("hold")
++    } finally { writeFileSync(planPath, planBytes) }
++
++    const manifestPath = join(nativeCasDirectory(root), admitted.ownership.slice(0, 2), admitted.ownership)
++    const manifestBytes = readFileSync(manifestPath)
++    selectScopeConsumer("scope-manifest")
++    rmSync(manifestPath)
++    try {
++      for (const key of ["entry", "navigation"])
++        expect(scopeRuntime().ownership.read({ scope: "core", key, maxBytes: 4096 }))
++          .toMatchObject({ kind: "hold", evidence: ["evaluation-manifest-integrity"] })
++      expect(scopeRuntime().ownership.index("core", "component").kind).toBe("hold")
++    } finally { writeFileSync(manifestPath, manifestBytes) }
++
+     write(".atlas/evaluation-policy.json", { ...operatorPolicy, operations: ["read", "index"], consumer: { id: "synthetic-case", mode: "routine" } })
+     const runtime = () => composeRuntime(root, loadEvaluationAccess(root))
+     expect(runtime().ownership.index("core", "entry")).toMatchObject({ kind: "index", evaluation: { phase: "evaluation", evaluationCandidate: prepared.candidate_id } })
+--- a/modules/atlas/packages/knowledge/src/ownership/read.ts
++++ b/modules/atlas/packages/knowledge/src/ownership/read.ts
+@@ -16,6 +16,12 @@
+   isOwnershipReview,
+ } from "./shape.js"
+ 
++export interface OwnershipReadOptions {
++  /** Only the governed selector uses this after checking shared candidate/manifest authority.
++   * Admission and default evaluation resolution continue to validate every entry. */
++  readonly evaluationSelection?: "required-closure"
++}
++
+ /** Low-level CAS resolver; publication authority is supplied only by the existing governed adapter. */
+ export function readOwnership(
+   store: StoreApi,
+@@ -23,10 +29,11 @@
+   query: OwnershipQuery,
+   current: (key: string) => string | undefined,
+   context?: OwnershipEvaluationContext,
++  options: OwnershipReadOptions = {},
+ ): OwnershipRead {
+   if (context !== undefined && !isOwnershipEvaluationContext(context)) return hold("ownership-phase", [manifestRef, "invalid-context"])
+   const captured = context === undefined ? undefined : { ...context, evaluation: { ...context.evaluation } }
+-  const read = resolveOwnership(store, manifestRef, query, current, captured)
++  const read = resolveOwnership(store, manifestRef, query, current, captured, options)
+   return captured === undefined ? read : { ...read, evaluation: ownershipEvaluationLabel(captured, manifestRef) }
+ }
+ 
+@@ -36,6 +43,7 @@
+   query: OwnershipQuery,
+   current: (key: string) => string | undefined,
+   context: OwnershipEvaluationContext | undefined,
++  options: OwnershipReadOptions,
+ ): OwnershipRead {
+   const manifest = load(store, manifestRef, (value): value is OwnershipManifest | EvaluationOwnershipManifest =>
+     context === undefined ? isOwnershipManifest(value) : isEvaluationOwnershipManifest(value))
+@@ -111,8 +119,9 @@
+   }
+ 
+   // An explicit traversal stack avoids a deep, finite dependency chain overflowing the process stack.
+-  // Evaluation validates every required entry, including disconnected entries, before serving any body.
+-  const pending: { key: string; leave?: Checked }[] = context === undefined
++  // Admission/default evaluation validates the complete inventory. Governed reads select a required
++  // closure only after their shared authority binding has been checked by the adapter.
++  const pending: { key: string; leave?: Checked }[] = context === undefined || options.evaluationSelection === "required-closure"
+     ? [{ key: selected }] : [...entries.keys()].reverse().map((key) => ({ key }))
+   while (pending.length > 0) {
+     const entry = pending.pop()!
+@@ -159,8 +168,9 @@
+   query: Pick<OwnershipQuery, "scope" | "need">,
+   current: (key: string) => string | undefined,
+   context?: OwnershipEvaluationContext,
++  options: OwnershipReadOptions = {},
+ ): OwnershipIndex {
+-  const read = readOwnership(store, manifest, { ...query, maxBytes: Number.MAX_SAFE_INTEGER }, current, context)
++  const read = readOwnership(store, manifest, { ...query, maxBytes: Number.MAX_SAFE_INTEGER }, current, context, options)
+   if (read.kind === "hold") return read
+   return {
+     kind: "index", manifest: read.manifest, artifact: read.artifact, result: read.result, receipt: read.receipt,
+--- a/modules/atlas/packages/knowledge/test/ownership-evaluation.test.ts
++++ b/modules/atlas/packages/knowledge/test/ownership-evaluation.test.ts
+@@ -165,4 +165,46 @@
+     expect(read.evaluation?.phase).toBe("evaluation")
+   })
+ 
++
++  it("keeps full-inventory evaluation as the default and permits an explicit required closure", () => {
++    const f = fixture()
++    const inputs = [{ key: "file:independent", version: "v1" }]
++    const dependencies: readonly { key: string; result: Hash }[] = []
++    const reviews = ["synthetic-independent-a", "synthetic-independent-b"].map((reviewer) => f.store.put({
++      kind: "ownership-review", version: 2, evaluation: f.context.evaluation, evaluationCandidate: f.context.evaluationCandidate,
++      reviewer, contract: f.receipt.contract, inputs: id({ inputs, dependencies }), result: f.artifact.result,
++      criteria: [...f.contract.criteria], verdict: "pass", provenance: "synthetic CI only",
++    }))
++    const receipt = f.store.put({ ...f.receipt, inputs, dependencies, reviews })
++    const artifact = f.store.put({ ...f.artifact, key: "independent", need: "component", receipt })
++    const manifest = f.store.put({ ...f.manifest, roots: { ...f.manifest.roots, component: "independent" },
++      entries: [...f.manifest.entries, { key: "independent", artifact }] })
++    const current = (key: string) => key === "file:input" ? "changed" : "v1"
++    const query = { ...f.query, key: "independent" }
++    expect(readOwnership(f.store, manifest, query, current, f.context).kind).toBe("hold")
++    expect(readOwnership(f.store, manifest, query, current, f.context, { evaluationSelection: "required-closure" }))
++      .toMatchObject({ kind: "ready", checked: ["independent"] })
++    expect(indexOwnership(f.store, manifest, { scope: "unit", need: "component" }, current, f.context, { evaluationSelection: "required-closure" }))
++      .toMatchObject({ kind: "index", checked: ["independent"] })
++    expect(readOwnership(f.store, manifest, f.query, current, f.context, { evaluationSelection: "required-closure" }))
++      .toMatchObject({ kind: "hold", reason: "ownership-input-changed" })
++  })
++
++  it("requires a selected entry's dependency closure even when a direct input is current", () => {
++    const f = fixture()
++    const inputs = [{ key: "file:parent", version: "v1" }]
++    const dependencies = [{ key: "entry", result: f.artifact.result }]
++    const reviews = ["synthetic-parent-a", "synthetic-parent-b"].map((reviewer) => f.store.put({
++      kind: "ownership-review", version: 2, evaluation: f.context.evaluation, evaluationCandidate: f.context.evaluationCandidate,
++      reviewer, contract: f.receipt.contract, inputs: id({ inputs, dependencies }), result: f.artifact.result,
++      criteria: [...f.contract.criteria], verdict: "pass", provenance: "synthetic CI only",
++    }))
++    const receipt = f.store.put({ ...f.receipt, inputs, dependencies, reviews })
++    const artifact = f.store.put({ ...f.artifact, key: "parent", receipt })
++    const manifest = f.store.put({ ...f.manifest, entries: [...f.manifest.entries, { key: "parent", artifact }] })
++    expect(readOwnership(f.store, manifest, { ...f.query, key: "parent" },
++      (key) => key === "file:input" ? undefined : "v1", f.context, { evaluationSelection: "required-closure" }))
++      .toMatchObject({ kind: "hold", reason: "ownership-input-unavailable", evidence: ["entry", "file:input"] })
++  })
++
+ })

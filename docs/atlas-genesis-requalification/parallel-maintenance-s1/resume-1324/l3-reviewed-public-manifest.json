@@ -1,0 +1,181 @@
+{
+  "schema": "genesis.public-review-preservation/v1",
+  "unit": "s1.subslice04.integrated-impact",
+  "archive": {
+    "path": "l3-reviewed-public.zip",
+    "bytes": 135500,
+    "sha256": "84d019902734f7f4bdeca0dae03192a6084d3d691277ec94a50642907b23a990"
+  },
+  "files": [
+    {
+      "path": "reviews/l3-j1-original.md",
+      "bytes": 9804,
+      "sha256": "0b500f35dab993dfa8378949071a09cd9545d3614dd6ebbcb5f3709f99c5568a"
+    },
+    {
+      "path": "reviews/l3-j1-supplement-01.md",
+      "bytes": 2217,
+      "sha256": "069ff912ab5a25f4dcdb1de5ea8440b7472ac9c626c334692d51a61644408323"
+    },
+    {
+      "path": "reviews/l3-j2-original.md",
+      "bytes": 9276,
+      "sha256": "88577c249b412ac85eedc94fd5e5cd073ae25dbd01fd19634e681503a5e00b57"
+    },
+    {
+      "path": "reviews/l3-j2-supplement-01.md",
+      "bytes": 6411,
+      "sha256": "8a5b563f996f67cbb22be24e59e3e83fbf1dec06c0f3d0210c54f6a3759f3b08"
+    },
+    {
+      "path": "reviews/l3-release.json",
+      "bytes": 4124,
+      "sha256": "f91956485b2ca5fab780b11df4a62277f1cb21718178f50e6a5f99e323533855"
+    },
+    {
+      "path": "s1-next/dependency-map.json",
+      "bytes": 8761,
+      "sha256": "92c2b888c2eaff70ae984abc13cba8a8351b3cf0c1b829cf351871a1ece92350"
+    },
+    {
+      "path": "s1-next/evidence/normative-lines-42-129.md",
+      "bytes": 8423,
+      "sha256": "7939cf90a1acb084bab91b6f36602f28269a813256a14bf6dc0f36dd0e2bf26d"
+    },
+    {
+      "path": "s1-next/l3/body-delta.diff",
+      "bytes": 12537,
+      "sha256": "f3ba122db29ed15827a7ee52e03242bb603985b01a665ce7b0fc3d3f4e8780f1"
+    },
+    {
+      "path": "s1-next/l3/body-integrated-impact-r1.md",
+      "bytes": 20908,
+      "sha256": "a2b26dedb72045d63640535da24ad71438b44fd475079e902c6ddb1a7ca7756d"
+    },
+    {
+      "path": "s1-next/l3/dispatch/index.json",
+      "bytes": 2254,
+      "sha256": "f04f813ffd08411051336dd8a89dfd1cd123ddf108ac9d4a157023c9036567df"
+    },
+    {
+      "path": "s1-next/l3/dispatch/messages/part-01.txt",
+      "bytes": 9821,
+      "sha256": "0f98aefaf582880151d3efaf55b54fe68b651d54985b731703dcf86c00a3672a"
+    },
+    {
+      "path": "s1-next/l3/dispatch/messages/part-02.txt",
+      "bytes": 9730,
+      "sha256": "fedae956d346d449251e09eebaadb794fe425df37084216e402f1441cba0ad54"
+    },
+    {
+      "path": "s1-next/l3/dispatch/messages/part-03.txt",
+      "bytes": 9954,
+      "sha256": "6fe50fc91a09b7d189b76d8fbc1bce646faf6eadda60d43d7e5da10c6828a1cc"
+    },
+    {
+      "path": "s1-next/l3/dispatch/messages/part-04.txt",
+      "bytes": 9968,
+      "sha256": "99d0fb9e5d5eb11a5f5a8a27ef61aff41b26a864fb9e882d45eb1c4cfeb97014"
+    },
+    {
+      "path": "s1-next/l3/dispatch/messages/part-05.txt",
+      "bytes": 4860,
+      "sha256": "3011fe49822db15eb4c7c47418d1cae8a37b2c0cac55425449314d28be32562f"
+    },
+    {
+      "path": "s1-next/l3/holds-preserved.json",
+      "bytes": 75300,
+      "sha256": "a88a0dcf25445a41356c585af79c15462b4909d206f87c9ce065dd12c8a93820"
+    },
+    {
+      "path": "s1-next/l3/literal-patches.json",
+      "bytes": 9135,
+      "sha256": "b4a5a45350cb319ce25f4b9ef4b776ba25e8c50716f849bf2afac819e6dbaf90"
+    },
+    {
+      "path": "s1-next/l3/mechanical-receipt.json",
+      "bytes": 1634,
+      "sha256": "7573e911020018f885526b64fd904e8427ee2054a38c22e475dab2a804fff247"
+    },
+    {
+      "path": "s1-next/l3/metadata.json",
+      "bytes": 26806,
+      "sha256": "1b802e18fb61ba929256b3a93606e18363f09f328a770f36fd57a06764e40169"
+    },
+    {
+      "path": "s1-next/l3/predecessor-reconciliation.json",
+      "bytes": 20962,
+      "sha256": "2bdf1da94452b30e53d42e3a551bfdd178b8d95b17e9d19aa0ac46fe344b4069"
+    },
+    {
+      "path": "s1-next/l3/recipe.json",
+      "bytes": 3260,
+      "sha256": "ce6e6e0750574c17a636c4af7b99c324cbcbaba403fa2c5da4ad33dac3f85b58"
+    },
+    {
+      "path": "s1-next/l3/review-packet-index.json",
+      "bytes": 3385,
+      "sha256": "779efe8729a78f8cb2b46d3f16f86a5368bb2de1b41599f857aca88db6e9ce91"
+    },
+    {
+      "path": "s1-next/l3/review-packet.md",
+      "bytes": 44333,
+      "sha256": "13b4619356f8c3b409d054de314989322e9a2a3f2a164708cbcf1c3cf83554a3"
+    },
+    {
+      "path": "s1-next/l3/review-sections/01-scope-and-criteria.md",
+      "bytes": 4387,
+      "sha256": "f348897e886419876c1768b5bb783058452e86f8c076b0e146c44a2436d59dbe"
+    },
+    {
+      "path": "s1-next/l3/review-sections/02-exact-body.md",
+      "bytes": 20957,
+      "sha256": "aec54f454b29c2d0263b6e5f4b5ac93866647c24a7828b2e30163ed1bff008f2"
+    },
+    {
+      "path": "s1-next/l3/review-sections/03-new-literal-patches.md",
+      "bytes": 9505,
+      "sha256": "03b11724896874fa0c25b365544006107c63fd066b5536f7b8e981305415ff74"
+    },
+    {
+      "path": "s1-next/l3/review-sections/04-predecessor-differences.md",
+      "bytes": 5534,
+      "sha256": "bede8c3b0c4417bc5f5e6326790fcc2684f5c509a6d3bacab27070ff861921f4"
+    },
+    {
+      "path": "s1-next/l3/review-sections/05-normative-evidence-and-limits.md",
+      "bytes": 3942,
+      "sha256": "fb9ebdfaf58b3036e7cb12da2e7dbdd2f44a09876e074c61dfd6c8b727af79e0"
+    },
+    {
+      "path": "s1-next/l3/supplement-01/codegen-predecessor-exact.md",
+      "bytes": 7972,
+      "sha256": "88db9579af94374261366439d059533119ac9f03bcb122f1a1e0164f7a87f743"
+    },
+    {
+      "path": "s1-next/l3/supplement-01/evidence.md",
+      "bytes": 2586,
+      "sha256": "1b598556e7786ab89257709af25436ad7eec408e262fbd05ceb5bf8ec27b89a0"
+    },
+    {
+      "path": "s1-next/producer-request-finite.md",
+      "bytes": 2528,
+      "sha256": "d4f6b7e56c98d693b76456491bd94494bfd5fd62e26a3ecbbde634236e83d07b"
+    },
+    {
+      "path": "s1-next/producer-response.md",
+      "bytes": 3569,
+      "sha256": "a62e6f2c7fa0c23f7b6a4d3ca0e0fb40a1cdd8082ddb0b495f87d0d524b8a682"
+    },
+    {
+      "path": "s1-next/transmission-receipt.json",
+      "bytes": 3558,
+      "sha256": "936e60df66ff14f315a4af3380fdf8f0278f0413356baf51cbab13661b2c2c0a"
+    }
+  ],
+  "recovered_lower_package": {
+    "sha256": "c506ab29be3f99b81a61fb78f9d3f6a9a2becf2d77b0389085aba02e94a81739",
+    "bytes": 2549560
+  },
+  "authority": "Preservation only; exact documentary decision and limitations in reviews/l3-release.json"
+}

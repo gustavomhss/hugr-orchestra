@@ -1,0 +1,111 @@
+{
+  "schema": "genesis.s1-documentary-release/v1",
+  "execution": "1324cbe454b9",
+  "coordinator": "/root",
+  "reviewers": [
+    "/root/resume_j1",
+    "/root/resume_j2"
+  ],
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "protocol": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+  "unit": "s1.subslice04.integrated-impact",
+  "body": {
+    "path": "s1-next/l3/body-integrated-impact-r1.md",
+    "bytes": 20908,
+    "sha256": "a2b26dedb72045d63640535da24ad71438b44fd475079e902c6ddb1a7ca7756d"
+  },
+  "decision": "PAIRED_DOCUMENTARY_PASS",
+  "required_findings_open": [],
+  "criteria_local_pass": 20,
+  "criteria_final_hold": [
+    "CC-2"
+  ],
+  "initial_responses": [
+    {
+      "path": "reviews/l3-j1-original.md",
+      "bytes": 9804,
+      "sha256": "0b500f35dab993dfa8378949071a09cd9545d3614dd6ebbcb5f3709f99c5568a"
+    },
+    {
+      "path": "reviews/l3-j2-original.md",
+      "bytes": 9276,
+      "sha256": "88577c249b412ac85eedc94fd5e5cd073ae25dbd01fd19634e681503a5e00b57"
+    }
+  ],
+  "initial_j2_decision_preserved": "REQUEST_EVIDENCE: J2-L3-E1",
+  "supplement": {
+    "path": "s1-next/l3/supplement-01/evidence.md",
+    "bytes": 2586,
+    "sha256": "1b598556e7786ab89257709af25436ad7eec408e262fbd05ceb5bf8ec27b89a0"
+  },
+  "supplemental_responses": [
+    {
+      "path": "reviews/l3-j1-supplement-01.md",
+      "bytes": 2217,
+      "sha256": "069ff912ab5a25f4dcdb1de5ea8440b7472ac9c626c334692d51a61644408323"
+    },
+    {
+      "path": "reviews/l3-j2-supplement-01.md",
+      "bytes": 6411,
+      "sha256": "8a5b563f996f67cbb22be24e59e3e83fbf1dec06c0f3d0210c54f6a3759f3b08"
+    }
+  ],
+  "finding_disposition": {
+    "J2-L3-E1": "Closed by actual J2 supplemental response after exact static Codegen/package.json support; candidate body unchanged."
+  },
+  "packet": {
+    "path": "s1-next/l3/review-packet.md",
+    "bytes": 44333,
+    "sha256": "13b4619356f8c3b409d054de314989322e9a2a3f2a164708cbcf1c3cf83554a3"
+  },
+  "parts": [
+    {
+      "path": "s1-next/l3/dispatch/messages/part-01.txt",
+      "bytes": 9821,
+      "sha256": "0f98aefaf582880151d3efaf55b54fe68b651d54985b731703dcf86c00a3672a"
+    },
+    {
+      "path": "s1-next/l3/dispatch/messages/part-02.txt",
+      "bytes": 9730,
+      "sha256": "fedae956d346d449251e09eebaadb794fe425df37084216e402f1441cba0ad54"
+    },
+    {
+      "path": "s1-next/l3/dispatch/messages/part-03.txt",
+      "bytes": 9954,
+      "sha256": "6fe50fc91a09b7d189b76d8fbc1bce646faf6eadda60d43d7e5da10c6828a1cc"
+    },
+    {
+      "path": "s1-next/l3/dispatch/messages/part-04.txt",
+      "bytes": 9968,
+      "sha256": "99d0fb9e5d5eb11a5f5a8a27ef61aff41b26a864fb9e882d45eb1c4cfeb97014"
+    },
+    {
+      "path": "s1-next/l3/dispatch/messages/part-05.txt",
+      "bytes": 4860,
+      "sha256": "3011fe49822db15eb4c7c47418d1cae8a37b2c0cac55425449314d28be32562f"
+    }
+  ],
+  "transmission": {
+    "path": "s1-next/transmission-receipt.json",
+    "bytes": 3558,
+    "sha256": "936e60df66ff14f315a4af3380fdf8f0278f0413356baf51cbab13661b2c2c0a"
+  },
+  "read_mode": "Literal public packet and supplement delivered in messages. Reviewers did not open files or run tools for L3. Hash verification belongs to ROOT, not the judges.",
+  "response_preservation": "Actual final collaboration responses transcribed with a terminal LF. J2 supplement retransmitted by the same judge after context compaction, without a new judgment. Hashes identify preserved text bytes, not provider payload attestation.",
+  "predecessors": {
+    "path": "reviews/release.json",
+    "bytes": 4417,
+    "sha256": "4e50f100d0fd642fd08f87442a0c83253393b7f740c9ee9dc4ec7a323888de47"
+  },
+  "next_release": {
+    "unit": "s1.subslice04.maintenance",
+    "action": "May reconcile and produce L4 from the accepted exact required predecessors; new independent judgments still required."
+  },
+  "limits": [
+    "Documentary acceptance only",
+    "No native preparation, binding, admission or consumer result for this L3 body",
+    "Maintenance failures M0/M1 and original M5 remain open",
+    "All operational and superior holds remain",
+    "No production activation, global acceptance, PR or merge"
+  ]
+}

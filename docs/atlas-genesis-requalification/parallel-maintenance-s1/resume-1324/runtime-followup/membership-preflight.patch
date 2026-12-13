@@ -1,0 +1,151 @@
+--- a/modules/atlas/packages/adapter-io/src/ownership-input.ts
++++ b/modules/atlas/packages/adapter-io/src/ownership-input.ts
+@@ -40,6 +40,25 @@
+  *  negative lookup under a valid root (corroborated by a successful enumeration of the existing
+  *  ancestor with identity checks); everything else is `unavailable`. */
+ export function observeOwnershipInput(repoPath: string, key: string, seams: OwnershipObserveSeams = {}): OwnershipInputObservation {
++  return observeOwnershipInputCaptured(repoPath, key, seams)
++}
++
++export type OwnershipMembershipObservation =
++  | { readonly kind: "present"; readonly version: string; readonly members: readonly string[] }
++  | { readonly kind: "absent" | "unavailable" }
++
++/** The exact effective list whose bytes produced a members:v2 observation. This is the same
++ *  strict observer, not a second enumeration or a caller-filtered view of the directory. */
++export function observeOwnershipMembership(repoPath: string, key: string, seams: OwnershipObserveSeams = {}): OwnershipMembershipObservation {
++  if (!key.startsWith("members:")) return { kind: "unavailable" }
++  let members: readonly string[] | undefined
++  const observed = observeOwnershipInputCaptured(repoPath, key, seams, (captured) => { members = [...captured] })
++  if (observed.kind !== "present") return observed
++  return members === undefined ? { kind: "unavailable" } : { ...observed, members }
++}
++
++function observeOwnershipInputCaptured(repoPath: string, key: string, seams: OwnershipObserveSeams,
++  captureMembers?: (members: readonly string[]) => void): OwnershipInputObservation {
+   const prefix = key.startsWith("file:") ? "file:" : key.startsWith("members:") ? "members:" : undefined
+   if (prefix === undefined) return { kind: "unavailable" }
+   const relPath = key.slice(prefix.length)
+@@ -141,7 +160,9 @@
+       if (stillThere.isSymbolicLink || !stillThere.isDirectory) return { kind: "unavailable" }
+     } catch { return { kind: "unavailable" } }
+     effective.sort()
+-    return { kind: "present", version: String(id({ kind: "ownership-membership", version: 2, bytes: Array.from(new TextEncoder().encode(effective.join("\0"))) })) }
++    const version = String(id({ kind: "ownership-membership", version: 2, bytes: Array.from(new TextEncoder().encode(effective.join("\0"))) }))
++    captureMembers?.(effective)
++    return { kind: "present", version }
+   }
+   const missingAncestor = ancestorAbsent(relPath)
+   if (missingAncestor === "unavailable") return { kind: "unavailable" }
+--- a/modules/atlas/packages/adapter-io/src/genesis-native.ts
++++ b/modules/atlas/packages/adapter-io/src/genesis-native.ts
+@@ -7,7 +7,7 @@
+ import type { NativeReference } from "./genesis-native-format.js"
+ import { decodeNativeUtf8, nativeBlobSha, nativeBody, nativeCasDirectory, nativeImplementation, nativeIoUrl, nativePut, nativeRoot, nativeSha256, readNativeFile } from "./genesis-native-io.js"
+ import { nativeBindingUrl, validateNativeBinding } from "./genesis-native-binding.js"
+-import { observeOwnershipInput, ownershipInput, ownershipInputMaxBytes } from "./ownership-input.js"
++import { observeOwnershipInput, observeOwnershipMembership, ownershipInput, ownershipInputMaxBytes } from "./ownership-input.js"
+ import { ownershipClaim } from "./ownership-access.js"
+ import { headSha } from "./run-git.js"
+ import { createDiskStore } from "./store.js"
+@@ -61,9 +61,18 @@
+     // Protocol/contract evidence is also a live input. The transport JSON is immutable evidence,
+     // not a whole-scope dependency that would invalidate unrelated artifacts whenever a WP is added.
+     const inputKeys = [...new Set([...source.input_keys, `file:${nativeReferencePath(pack.protocol_ref)}`])]
++    const declaredKeys = new Set(inputKeys)
+     const inputs = inputKeys.map((key) => {
+-      const observed = observeOwnershipInput(root, key)
++      const membership = key.startsWith("members:") ? observeOwnershipMembership(root, key) : undefined
++      const observed = membership ?? observeOwnershipInput(root, key)
+       if (observed.kind !== "present") throw new Error(`native-input-${observed.kind}: ${key}`)
++      if (membership?.kind === "present") {
++        // Rebuild requires complete per-member bindings (G2.2 RB-14). A directory version
++        // alone detects names, not content edits. Require the producer to declare the full
++        // captured selection explicitly; never invent bindings after review or filter members.
++        const unbound = membership.members.find((path) => !declaredKeys.has(`file:${path}`))
++        if (unbound !== undefined) throw new Error(`native-membership-input-coverage: ${source.key}: ${key}: file:${unbound}`)
++      }
+       const bytes = key.startsWith("file:") ? readNativeFile(root, key.slice(5), ownershipInputMaxBytes) : undefined
+       if (bytes !== undefined && expectedFiles.has(key.slice(5)) && nativeSha256(bytes) !== expectedFiles.get(key.slice(5)))
+         throw new Error(`native-source-drift: ${key}`)
+--- a/modules/atlas/packages/adapter-io/test/genesis-native.test.ts
++++ b/modules/atlas/packages/adapter-io/test/genesis-native.test.ts
+@@ -109,6 +109,25 @@
+     expect(entry.dependencies.map((dependency) => dependency.key)).toEqual(["evidence"])
+     expect(entry.artifact.navigation).toEqual(["navigation"])
+     expect(f.runtime().ownership.read({ scope: "core", need: "entry", maxBytes: 4096 }).kind).toBe("hold")
++  })
++
++  it("requires explicit coverage of the actual members before preparing a native candidate", () => {
++    const f = fixture(), artifact = f.pack.artifacts[0]!
++    f.write("member-scope/alpha.txt", "alpha\n"); f.write("member-scope/beta.txt", "beta\n")
++    artifact.input_keys.push("members:member-scope", "file:member-scope/alpha.txt")
++    expect(() => f.prepare()).toThrow("native-membership-input-coverage: evidence: members:member-scope: file:member-scope/beta.txt")
++    artifact.input_keys.push("file:member-scope/beta.txt")
++    const complete = f.prepare(), inputs = complete.candidate.entries[0]!.inputs
++    for (const key of ["members:member-scope", "file:member-scope/alpha.txt", "file:member-scope/beta.txt"])
++      expect(inputs.find((input) => input.key === key)?.version).toBe(f.current(key))
++    expect(f.prepare()).toEqual(complete)
++
++    f.write("member-scope/new.txt", "new eligible member\n")
++    expect(() => f.prepare()).toThrow("native-membership-input-coverage: evidence: members:member-scope: file:member-scope/new.txt")
++    artifact.input_keys.push("file:member-scope/new.txt")
++    expect(f.prepare().candidate.entries[0]!.inputs.some((input) => input.key === "file:member-scope/new.txt")).toBe(true)
++    rmSync(join(f.repoPath, "member-scope/alpha.txt"))
++    expect(() => f.prepare()).toThrow("native-input-absent: file:member-scope/alpha.txt")
+   })
+ 
+   it("prepares and serves a complete source at the shared ceiling, then detects last-byte drift", async () => {
+--- a/modules/atlas/packages/adapter-io/test/evaluation-rebuild.test.ts
++++ b/modules/atlas/packages/adapter-io/test/evaluation-rebuild.test.ts
+@@ -11,8 +11,9 @@
+ import { nativeSha256 } from "../src/genesis-native-io.js"
+ 
+ // Synthetic fixtures ONLY: neither votes nor runtime operations for the Genesis campaign.
+-function fixture() {
++function fixture(withMembership = false) {
+   const store = createStore(), current = new Map([ ["file:source", "s1"], ["file:recipe", "r1"] ])
++  if (withMembership) { current.set("members:src", "members-1"); current.set("file:src/member", "member-1") }
+   const source = { body: "old body" }, calls: string[] = []
+   const plan = store.put({ schema: "genesis-evaluation-plan/v1", consumer_ids: ["test"], consumer_modes: { test: "routine" }, read_limits: { routine: { index_calls: 2, read_calls: 2, body_bytes_total: 1024 } }, maintenance: { synthetic: true }, isolation: { root: "/synthetic", original_root: "/original" } })
+   const evaluation = { phase: "evaluation" as const, evaluationPlan: plan, obligationSet: store.put({ obligations: "unchanged synthetic" }) }
+@@ -42,10 +43,10 @@
+     scope: "test.scope", roots: { entry: "entry" }, entries: [{ key: "entry", artifact: store.put(artifact) }] }
+   const prepared: PreparedEvaluation = { schema: "genesis-native-prepared/v2", candidate_id: candidateId, candidate }
+   const request: EvaluationRebuildRequest = { store, baseline: prepared, manifest: store.put(manifest), context, targetGeneration: id({ generation: "target" }),
+-    recipes: new Map([["entry", { key: "entry", recipeInputKey: "file:recipe", recipeVersion: "r1", declaredInputs: ["file:source", "file:recipe"], required: [],
+-      run: (input: OwnershipRecipeInput) => { calls.push("entry"); return { body: new TextDecoder().decode(input.bytes.get("file:source")) } } }]]),
++    recipes: new Map([["entry", { key: "entry", recipeInputKey: "file:recipe", recipeVersion: "r1", declaredInputs: [...current.keys()], required: [],
++      run: (input: OwnershipRecipeInput) => { calls.push("entry"); const body = new TextDecoder().decode(input.bytes.get("file:source")); return { body: withMembership ? body.trimEnd() : body } } }]]),
+     observe: (key) => current.has(key) ? { kind: "present", version: current.get(key)! } : { kind: "absent" },
+-    readCapturedBytes: (key) => new TextEncoder().encode(key === "file:source" ? source.body : "recipe bytes"), listMembers: () => [],
++    readCapturedBytes: (key) => new TextEncoder().encode(key === "file:source" ? source.body : "recipe bytes"), listMembers: () => withMembership ? ["src/member"] : [],
+     semanticEvidence: (key, target) => [store.put({ newSemantic: "a", key, target }), store.put({ newSemantic: "b", key, target })] }
+   return { store, current, source, calls, request }
+ }
+@@ -76,6 +77,25 @@
+     expect(result.kind).toBe("evaluation-reuse")
+     expect(f.calls).toEqual([])
+     expect(result.kind === "evaluation-reuse" && result.manifest).toBe(f.request.manifest)
++  })
++
++  it("reuses complete membership bindings and preserves their scope on a same-result content edit", () => {
++    const f = fixture(true)
++    expect(prepareEvaluationUpdate(f.request).kind).toBe("evaluation-reuse")
++    expect(f.calls).toEqual([])
++    let semanticCalls = 0
++    f.source.body = "old body\n"; f.current.set("file:source", "s2")
++    const target = prepareEvaluationUpdate({ ...f.request, semanticEvidence: () => { semanticCalls++; return undefined } })
++    expect(target.kind).toBe("prepared-evaluation-update")
++    if (target.kind !== "prepared-evaluation-update") return
++    expect(target.affected).toEqual(["entry"]); expect(target.calls).toEqual(["entry"])
++    expect(f.calls).toEqual(["entry"]); expect(semanticCalls).toBe(0)
++    const before = f.request.baseline.candidate, after = target.prepared.candidate
++    expect(after.observations.map((input) => input.key).sort()).toEqual(before.observations.map((input) => input.key).sort())
++    expect(after.entries[0]!.artifact.result).toBe(before.entries[0]!.artifact.result)
++    expect(after.entries[0]!.inputs.find((input) => input.key === "file:source")?.version).toBe("s2")
++    for (const key of ["members:src", "file:src/member"])
++      expect(after.entries[0]!.inputs.find((input) => input.key === key)).toEqual(before.entries[0]!.inputs.find((input) => input.key === key))
+   })
+ 
+   it("produces new candidate before new exact reviews, then only a private phase-preserving manifest", () => {

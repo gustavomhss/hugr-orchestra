@@ -1,0 +1,20 @@
+{
+  "schema": "genesis.repository-guard-receipt/v1",
+  "commit": "97d7f501de3e98d62e56678092e20203ecca7230",
+  "branch": "genesis-guard-1324",
+  "run_id": 49063340569,
+  "job_id": 150919841316,
+  "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/49063340569",
+  "conclusion": "success",
+  "engine_source": "origin/dev",
+  "base_commit": "9cd58c69e8b8f522cdb3ed581cd7a3e9dfa0407f",
+  "rules": 78,
+  "changed_paths": 1258,
+  "gate_findings": 0,
+  "warning_findings": 26,
+  "errors": 0,
+  "waivers": [],
+  "prior_failure": {"run_id": 49062891739, "gates": 2, "warnings": 26},
+  "fixes": ["Preserved exact historical raw job log by immutable Git reference instead of an agent-scratch path in the current tree", "Replaced swallowed JSON/UTF-8 parse failures with explicit diagnostic classification in the native-operation helper", "Always ran the origin/dev guard engine; removed reliance on unavailable rg in the runner"],
+  "scope": "Repository guard result for this exact commit only. Later campaign checkpoints and the separately versioned runtime successor are not certified by this run."
+}
