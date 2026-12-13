@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test"
+import { AbsolutePath } from "@orchestra/schema/schema"
 import { Effect } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises"
@@ -62,7 +63,7 @@ test("a fresh project's first Atlas read maps the Git index without installing a
       data: data.path,
       projectId: "bootstrap-test",
       accessContextId: "project:bootstrap-test:local-project-read",
-      location: { directory: checkout.path },
+      location: { directory: AbsolutePath.make(checkout.path) },
     })
     expect(yield* host.prepare({ kind: "context", member: "backend", scope: "src", expectedManifestId: first.readManifest.manifestId }))
       .toMatchObject({ state: "blocked", reason: "store-unavailable" })
