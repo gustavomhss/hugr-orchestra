@@ -1,0 +1,39 @@
+name: Genesis freeze incremental delta packet
+on:
+  push:
+    branches: [genesis-merge-delta-delivery-20261213]
+    paths:
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/freeze-delta-packet.py'
+      - '.github/workflows/genesis-freeze-delta-packet.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  freeze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+      - name: Fetch only exact missing source pins
+        run: |
+          set -euo pipefail
+          for pin in d373b3b5c59b17fafa49c4cc55e25a967c633052 660a1003649585d6c3130fc50d417b66b62de807 7a32f2582a509f6507bf48c402d1bfb9f09e4410 8fecb6f8c7b55bf2da3a85c4c10f8a8de77d9534 0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3; do
+            git cat-file -e "$pin^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$pin"
+          done
+      - name: Reuse verified artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16691150707/zip" > "$RUNNER_TEMP/bridge.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16696743332/zip" > "$RUNNER_TEMP/consolidation.zip"
+      - name: Freeze and verify exact delta packet
+        run: python3 docs/atlas-genesis-requalification/merge-maintenance/20261213/freeze-delta-packet.py "$RUNNER_TEMP/bridge.zip" "$RUNNER_TEMP/consolidation.zip" "$RUNNER_TEMP/delta-review"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-incremental-delta-review-${{ github.sha }}
+          path: ${{ runner.temp }}/delta-review/
+          if-no-files-found: error
+          retention-days: 30
