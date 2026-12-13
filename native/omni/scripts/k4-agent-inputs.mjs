@@ -55,7 +55,8 @@ export function prepareInputs(root, cache, env) {
     const cwd = join(base, name);
     mkdirSync(cwd);
     run(cwd, ["init", "-q"]);
-    run(cwd, ["fetch", "-q", "--depth", "1", url, commit]);
+    // A background auto-maintenance process can overlap later batches. Keep fetch synchronous.
+    run(cwd, ["fetch", "--no-auto-maintenance", "--no-write-commit-graph", "-q", "--depth", "1", url, commit]);
     run(cwd, ["checkout", "-q", "--detach", "FETCH_HEAD"]);
     commits[name] = run(cwd, ["rev-parse", "HEAD"]).stdout.toString().trim();
     assert.equal(commits[name], commit, `unexpected ${name} checkout`);
