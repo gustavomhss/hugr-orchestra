@@ -52,7 +52,7 @@ const steps = [
   { name: "plan sections", on: lint, cmd: ["python3", "scripts/plan-sections-check.py"] },
   { name: "rustfmt", on: lint, cmd: ["cargo", "fmt", "--all", "--", "--check"] },
   { name: "surface checks (own tests)", on: lint, cmd: ["node", "--test", "scripts/surface-check/surface.test.mjs", "scripts/guarantees-check/check.test.mjs", "scripts/skill-check/check.test.mjs"] },
-  { name: "K4 receipt controls", on: lint, cmd: ["node", "--test", "scripts/k4-ci.test.mjs"] },
+  { name: "K4 receipt controls", on: lint, cmd: ["node", "--test", "scripts/k4-ci.test.mjs", "scripts/k4-agent-judge.test.mjs", "scripts/k4-readiness.test.mjs"] },
   { name: "service docs receipt controls", on: lint, cmd: ["node", "--test", "scripts/readme-check/service.test.mjs"] },
   { name: "session cgroup oracle controls", on: lint, cmd: ["python3", "qa/session-proof/support_test.py"] },
   { name: "installed loader policy controls (simulated platforms)", on: lint, cmd: ["node", "--test", "bindings/node/test/loader-policy.mjs"] },
@@ -131,7 +131,7 @@ function packageSteps() {
       return null;
     } },
     { name: "K9 build and ABI receipt", on: ["linux"], release: true, cmd: ["node", "scripts/build-artifacts.mjs", "linux-x64-gnu"] },
-    { name: "K4 real spawn and exit with shipped binaries (Rust and Node)", on: ["linux"], release: true, cmd: ["node", "scripts/k4-ci.mjs"] },
+    { name: "K4 agent Git batches with shipped binaries (Rust and Node)", on: ["linux"], release: true, cmd: ["node", "scripts/k4-ci.mjs"] },
     { name: "K9 artifact mutation controls", on: ["linux"], release: true, cmd: ["node", "--test", "scripts/artifacts.node-smoke.mjs"], env: () => ({ HUGR_PROOF_REAL: "true" }) },
     { name: "K9 pack", on: ["linux"], release: true, cmd: ["node", "bindings/node/npm/pack.mjs", "dist/npm", "linux-x64-gnu"] },
     { name: "K9 build", on: ["darwin"], release: true, cmd: () => ["cargo", "build", "--release", "-p", "hugr-omni-node", "-p", "omni-supervisor", "-p", "omni-service", "--target", host()] },

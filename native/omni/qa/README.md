@@ -60,14 +60,30 @@ gets `CARGO_NET_OFFLINE=true` and `npm_config_offline=true`.
 The std arm runs the same tasks and is reported next to omni, not judged: its K1/K2 is what hugr-omni removes.
 K9–K11 are not this harness's (W14, Q2, the design partners).
 
-### Linux release K4 gate
+### Release K4 v2
 
-`node scripts/k4-ci.mjs` runs only the existing Rust and Node K4 measurements from this harness, sequentially,
-on Linux GitHub Actions. Each measures `omni-fixture exit=0` with 30 warm-up spawns and 1000 measured samples per
-arm, alternating Omni and the language's stdlib. Each fixture must exit with code zero; status checks happen after
-the measured elapsed time is captured. Both the time to the PID and the time to observed exit must satisfy
-the unchanged target above. A missing arm, incomplete run, malformed measurement or failure record cannot pass.
-The separate echo-supervisor regression measures IPC; it is not this product K4 measurement.
+The `qa/run` K4 row above reports the historical trivial-child diagnostic. The
+[approved release protocol](../docs/k4-agent.md) uses two sequences of the five Git commands
+from QA-E with the pinned semver and commander checkouts. Each language runs the ten commands
+in series and concurrently. Each mode requires 30 warm-up pairs followed by 1,000 measured
+pairs in alternating order. Each batch ends after the last exit and all output bytes arrive.
+Every output and exit code must match the precomputed reference, including warm-ups.
+
+Each arm uses nearest ranks 500 and 950. At each rank the entire batch must take at most
+3 ms longer than the standard library. Each of the ten synchronous calls must return its PID
+within the larger of 1.25 times the reference and the reference plus 300 µs at that rank.
+Do not pool languages, modes, positions, targets or processors.
+
+1. Run `node scripts/k4-agent.mjs <rust|node> <series|parallel>` in an isolated Actions job per
+   cell on each of the five native targets. Keep every control including the delayed pair.
+2. Extract the artifacts from the exact trusted control run in separate subdirectories and
+   run `node scripts/k4-readiness.mjs <directory> --controls-only` before margin measurements.
+3. Run `node scripts/k4-ci.mjs --margin` once per scheduled CPU with release artifacts.
+   Keep all of `qa/out/k4-margin`. Validate the combined control and margin artifacts with
+   `node scripts/k4-readiness.mjs <directory>` against the same candidate before authorizing
+   any official job. Require two distinct models on each Mac architecture and Windows x64.
+4. Only after that review, use the official command below. The synthetic judge tests and
+   diagnostic timings alone cannot qualify any target.
 
 Build prerequisites, from the Omni root, using the same target directory for all three commands:
 
@@ -84,8 +100,9 @@ The gate selects the native release QA runner and fixture, and requires the stag
 must match `proof.json` from `build-artifacts.mjs` and this checkout. It never substitutes a native host build or
 an earlier debug addon. Rust measures the core statically linked into the QA host with the distribution supervisor;
 Node measures the distribution addon and supervisor through the checkout JS binding. The Node arm uses the current
-Node executable (22+). It runs Rust once, then Node once, with a 180 s bound for each and no retries. K4 alone needs
-no pinned workload downloads or orphan-oracle queries.
+Node executable (22+). The diagnostic runs once per language. The agent runs use a separate deadline
+of one hour per invocation. Git fetches the two pinned commits before timing begins. No network,
+dependency installation or orphan-oracle work is included in the timed batches.
 
 The receipt is `qa/out/k4-ci/receipt.json`, beside the runners' raw stdout and stderr; `HUGR_K4_OUT` can choose
 another output directory. It retains the checked-out source commit and Omni tree, SHA-256 hashes of the measured

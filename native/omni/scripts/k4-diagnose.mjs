@@ -78,7 +78,8 @@ function executable(name) {
 }
 
 function inputs(qualification, root, directory) {
-  assert.equal(qualification.schema, "hugr-omni-k4-ci-v1", "unrecognized qualification receipt");
+  assert.equal(qualification.schema, "hugr-omni-k4-ci-v2", "unrecognized qualification receipt");
+  assert.equal(qualification.phase, "official");
   assert(["pass", "fail", "error"].includes(qualification.status), "qualification has no final status");
   assert(Array.isArray(qualification.runs) && qualification.runs.length > 0, "no existing K4 run to diagnose");
   assert.equal(qualification.samplesPerArm, 1000);

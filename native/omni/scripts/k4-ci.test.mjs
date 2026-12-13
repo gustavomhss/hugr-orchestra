@@ -108,3 +108,25 @@ test("Windows ARM64 proof binds installed executable hashes to the native build 
   assert.throws(() => verifyArtifact(proof, source, files, proof.id, packed), /installed package receipt/);
   assert.throws(() => verifyArtifact(proof, source, { ...files, service: undefined }, proof.id), /build-artifacts receipt/);
 });
+
+test("K4 v2 distinguishes informational timings, missing data and strict positive margin", async () => {
+  const { verdict } = await import("./k4-ci.mjs");
+  const diag = ["rust", "node"].map((name) => ({ name, result: { pass: false } }));
+  const agents = (phase) => ["rust", "node"].flatMap((language) => ["series", "parallel"].map((mode) => ({
+    phase, language, mode, pass: true, result: { pass: true, metrics: Array.from({ length: 22 },
+      () => ({ pass: true, marginNs: 1 })) },
+  })));
+  for (const phase of ["official", "margin"]) {
+    const all = agents(phase);
+    assert.equal(verdict(phase, diag, all), "pass");
+    assert.equal(verdict(phase, [{ name: "rust", error: "malformed" }, diag[1]], all), "error");
+    assert.throws(() => verdict(phase, diag, all.slice(1)));
+    assert.throws(() => verdict(phase, diag, [all[0], ...all.slice(0, 3)]));
+    all[2].result.metrics[21].marginNs = 0;
+    assert.equal(verdict(phase, diag, all), phase === "margin" ? "fail" : "pass");
+    all[2].result.metrics[21].marginNs = -1;
+    assert.equal(verdict(phase, diag, all), "fail");
+    all[2].result.metrics.pop();
+    assert.equal(verdict(phase, diag, all), "error");
+  }
+});

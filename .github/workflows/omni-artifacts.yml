@@ -255,12 +255,12 @@ jobs:
           cargo build --locked --release --workspace --bins
           cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir "${CARGO_TARGET_DIR:-target}"
 
-      - name: Original K4 with the staged release binaries (Rust and Node)
+      - name: K4 v2 agent batches with the staged release binaries (Rust and Node)
         id: k4
         if: inputs.native_qualification
         run: node scripts/k4-ci.mjs
 
-      - name: Retain original K4 results before full QA
+      - name: Retain K4 v2 results before full QA
         if: inputs.native_qualification && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

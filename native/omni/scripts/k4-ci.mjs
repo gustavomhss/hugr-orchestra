@@ -3,10 +3,12 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
-import { mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { availableParallelism, cpus, loadavg, release } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { agentRuns, sources } from "./k4-agent.mjs";
 
 const SAMPLES = 1000;
 const WARM = 30;
@@ -190,20 +192,39 @@ function measure(name, command, args, root, env, out, boundMs) {
   return run;
 }
 
+/** An invalid diagnostic blocks the run. A valid trivial-child timing is informational only. */
+export function verdict(phase, runs, agents) {
+  assert(["margin", "official"].includes(phase));
+  assert.deepEqual(runs.map((run) => run.name), ["rust", "node"]);
+  assert.deepEqual(agents.map((run) => [run.phase, run.language, run.mode]),
+    ["rust", "node"].flatMap((lang) => ["series", "parallel"].map((mode) => [phase, lang, mode])));
+  if (runs.some((run) => run.error || typeof run.result?.pass !== "boolean") ||
+      agents.some((run) => run.error || !Array.isArray(run.result?.metrics) || run.result.metrics.length !== 22)) return "error";
+  const pass = agents.every((run) => run.pass === true && run.result.pass === true &&
+    run.result.metrics.every((metric) => metric.pass === true && Number.isFinite(metric.marginNs) &&
+      (phase === "official" ? metric.marginNs >= 0 : metric.marginNs > 0)));
+  return pass ? "pass" : "fail";
+}
+
 function main() {
   assert.equal(process.env.GITHUB_ACTIONS, "true", "K4 qualification runs only on GitHub Actions");
   const native = artifactTarget();
   // The existing full QA cap applies the Windows factor of three.
   const boundMs = native.host.os === "win32" ? 540_000 : 180_000;
   assert(Number(process.versions.node.split(".")[0]) >= 22, "the QA TS runner requires Node 22+");
-  assert.equal(process.argv.length, 2, "usage: node scripts/k4-ci.mjs (HUGR_K4_OUT chooses the receipt directory)");
+  assert.equal(process.env.GITHUB_RUN_ATTEMPT, "1", "no retries");
+  const phase = process.argv[2] === "--margin" ? "margin" : "official";
+  assert.equal(process.argv.length, phase === "margin" ? 3 : 2, "usage: node scripts/k4-ci.mjs [--margin]");
   const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
   const target = resolve(root, process.env.CARGO_TARGET_DIR ?? "target");
-  const out = resolve(root, process.env.HUGR_K4_OUT ?? "qa/out/k4-ci");
+  const out = resolve(root, process.env.HUGR_K4_OUT ?? (phase === "margin" ? "qa/out/k4-margin" : "qa/out/k4-ci"));
+  assert(!existsSync(join(out, "receipt.json")), "refusing to replace K4 evidence");
   mkdirSync(out, { recursive: true });
-  const receipt = { schema: "hugr-omni-k4-ci-v1", status: "error", started: new Date().toISOString(),
-    scope: native.id + " release SDK using the staged npm supervisor/addon; existing QA K4 measurement only",
-    target: native.id, criterion: CRITERION,
+  const receipt = { schema: "hugr-omni-k4-ci-v2", phase, status: "error", started: new Date().toISOString(),
+    scope: native.id + " agent batches with staged npm supervisor/addon",
+    target: native.id, criterion: { ranks: [500, 950], width: 10, totalAdditionalNs: 3_000_000,
+      pidRatio: 1.25, pidAdditionalNs: 300_000, operator: "OR", protocol: "docs/k4-agent.md" },
+    diagnostic: { criterion: CRITERION, qualifyingTimings: false },
     hosts: { rust: "QA executable with the core statically linked; staged npm supervisor",
       node: "staged npm addon/supervisor via the checkout JS binding; clean installation qualified separately" },
     samplesPerArm: SAMPLES, warmupPerArm: WARM, runnerBoundMs: boundMs,
@@ -217,7 +238,7 @@ function main() {
       node: process.version, napi: process.versions.napi, rustc: checked("rustc", ["-vV"], root) };
     const binaries = { qa: join(target, "release/omni-qa" + native.suffix),
       fixture: join(target, "release/omni-fixture" + native.suffix), node: process.execPath, ...stagedArtifact(root, native) };
-    const measuredSources = ["scripts/k4-ci.mjs", "qa/Cargo.toml", "qa/Cargo.lock", "qa/src/rust/perf.rs", "qa/src/setup.rs",
+    const measuredSources = [...sources, "scripts/k4-ci.mjs", "qa/Cargo.toml", "qa/Cargo.lock", "qa/src/rust/perf.rs", "qa/src/setup.rs",
       "qa/src/record.rs", "qa/src/report/kpis.rs", "qa/node/perf.mjs", "qa/node/qa.mjs", "qa/node/runner.mjs", "bindings/node/index.js"];
     const paths = { ...binaries, ...Object.fromEntries(measuredSources.map((path) => [path, join(root, path)])) };
     receipt.identityBefore = identity(paths);
@@ -234,15 +255,16 @@ function main() {
     receipt.runnerEnvironment = runnerEnvironment;
     receipt.runs.push(measure("rust", binaries.qa, ["runner", "K4", "omni"], root, env, out, boundMs));
     receipt.runs.push(measure("node", binaries.node, [join(root, "qa/node/qa.mjs"), "K4", "omni"], root, env, out, boundMs));
+    receipt.agentRuns = agentRuns(phase, { rust: binaries.qa, node: binaries.node }, env, out, ["rust", "node"], ["series", "parallel"]);
     receipt.identityAfter = identity(paths);
     assert.deepEqual(receipt.identityAfter, receipt.identityBefore, "a measured binary or source changed during K4");
     assert.deepEqual(source(root), receipt.source, "the source identity changed during K4");
-    receipt.status = receipt.runs.some((run) => run.error) ? "error" : receipt.runs.every((run) => run.result.pass) ? "pass" : "fail";
+    receipt.status = verdict(phase, receipt.runs, receipt.agentRuns);
   } catch (error) {
     receipt.error = error.message;
   } finally {
     receipt.finished = new Date().toISOString();
-    writeFileSync(join(out, "receipt.json"), JSON.stringify(receipt, null, 2) + "\n");
+    writeFileSync(join(out, "receipt.json"), JSON.stringify(receipt, null, 2) + "\n", { flag: "wx" });
     console.log("OMNI_K4_RECEIPT=" + JSON.stringify(receipt));
     process.exitCode = receipt.status === "pass" ? 0 : 1;
   }
