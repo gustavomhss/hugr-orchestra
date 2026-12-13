@@ -72,9 +72,15 @@ pub(super) fn helper(name: &str, f: impl FnOnce() + Send + 'static) -> io::Resul
 }
 
 fn read_requests(io: &Overlapped, inbox: &Inbox) {
-    let (mut buf, mut start, mut chunk) = (Vec::new(), 0, vec![0u8; 64 * 1024]);
+    read_frames(inbox, |buf| io.read(buf));
+    inbox.event(Event::HostGone);
+}
+
+/// Decode in the read buffer itself. Only a partial frame following a complete one needs moving.
+fn read_frames(inbox: &Inbox, mut read: impl FnMut(&mut [u8]) -> io::Result<usize>) {
+    let (mut buf, mut start, mut end) = (vec![0u8; 64 * 1024], 0, 0);
     loop {
-        match omni_proto::decode(buf.get(start..).unwrap_or_default()) {
+        match omni_proto::decode(&buf[start..end]) {
             Ok(Some((msg, used))) => {
                 start += used;
                 let request = matches!(
@@ -97,17 +103,23 @@ fn read_requests(io: &Overlapped, inbox: &Inbox) {
                 }
             }
             Ok(None) => {
-                buf.drain(..start);
+                if start > 0 && start < end {
+                    buf.copy_within(start..end, 0);
+                }
+                end -= start;
                 start = 0;
-                match io.read(&mut chunk) {
-                    Ok(n) => buf.extend_from_slice(chunk.get(..n).unwrap_or_default()),
-                    Err(_) => break,
+                if end == buf.len() {
+                    // The codec rejects lengths above MAX_FRAME before asking for more input.
+                    buf.resize((2 * end).min(omni_proto::MAX_FRAME + 4), 0);
+                }
+                match read(&mut buf[end..]) {
+                    Ok(n) if n > 0 && n <= buf.len() - end => end += n,
+                    _ => break,
                 }
             }
             Err(_) => break,
         }
     }
-    inbox.event(Event::HostGone);
 }
 
 fn write_replies(io: &Overlapped, out: &Outbox, inbox: &Inbox) {
@@ -123,8 +135,7 @@ fn write_replies(io: &Overlapped, out: &Outbox, inbox: &Inbox) {
                 }
             }
         }
-        out.written();
-        inbox.progress();
+        out.written(inbox);
     }
 }
 
@@ -200,5 +211,69 @@ impl Overlapped {
             }
         }
         Ok(n as usize)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::io::Read;
+    use std::time::Instant;
+
+    use omni_proto::{Slot, Spawn};
+
+    use super::{Inbox, Msg, read_frames};
+    use crate::windows::queues::Item;
+
+    #[test]
+    fn fragmented_requests_survive_compaction_and_growth() {
+        let requests = [
+            Msg::Go { req: 1, id: 1 },
+            Msg::Spawn(Spawn {
+                req: 2,
+                program: b"program".to_vec(),
+                argv: vec![vec![b'a'; 128 * 1024]],
+                env: Vec::new(),
+                cwd: Vec::new(),
+                pty: None,
+                stdin: Slot::Null,
+                stderr: Slot::Pipe,
+                grace_ms: 1,
+                handles: [0; 3],
+                verbatim: None,
+            }),
+            Msg::Release { req: 3, id: 2 },
+        ];
+        let mut bytes = Vec::new();
+        for msg in &requests {
+            omni_proto::encode(msg, &mut bytes).unwrap();
+        }
+        let mut input = bytes.as_slice();
+        let mut chunks = [1, 2, 23].into_iter();
+        let inbox = Inbox::default();
+        read_frames(&inbox, |buf| {
+            let n = chunks.next().unwrap_or(buf.len());
+            input.read(&mut buf[..n])
+        });
+        assert!(input.is_empty());
+        for expected in requests {
+            let Some(Item::Request(actual)) = inbox.next(true, Some(Instant::now())) else {
+                panic!("missing request");
+            };
+            assert_eq!(actual, expected);
+        }
+        assert!(!inbox.has_requests());
+    }
+
+    #[test]
+    fn invalid_lengths_and_reply_kinds_stop_before_the_next_request() {
+        let mut reply = Vec::new();
+        omni_proto::encode(&Msg::Stopped { req: 1, id: 7 }, &mut reply).unwrap();
+        for mut bytes in [vec![0; 4], vec![0xff; 4], reply] {
+            omni_proto::encode(&Msg::Go { req: 2, id: 1 }, &mut bytes).unwrap();
+            let mut input = bytes.as_slice();
+            let inbox = Inbox::default();
+            read_frames(&inbox, |buf| input.read(buf));
+            assert!(!inbox.has_requests());
+        }
     }
 }

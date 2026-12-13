@@ -43,7 +43,7 @@ use crate::Args;
 use boot::start;
 use diag::Diag;
 use members::Members;
-use queues::{Event, Inbox, Item, MAX_REPLIES, MAX_TREES, Outbox, Refused};
+use queues::{Event, Inbox, Item, MAX_TREES, Outbox, Refused};
 use root_watch::RootWatch;
 use selective_stop::PendingReceipt;
 use tree::Tree;
@@ -142,9 +142,8 @@ impl Supervisor {
                 return Some(ExitCode::FAILURE);
             }
         }
-        let owed =
-            self.out.len() + self.stop_waiters + usize::from(self.observation.is_some()) + self.control_stops.len();
-        let admit = self.host_gone.is_none() && owed < MAX_REPLIES;
+        let owed = self.stop_waiters + usize::from(self.observation.is_some()) + self.control_stops.len();
+        let admit = self.host_gone.is_none() && self.out.admit(owed);
         let wake = self.wake(now, admit).into_iter().chain(wait_until).min();
         let item = self.inbox.next(admit, wake);
         // The wait can be long: deadlines due by now go first, and the item is handled at the time it arrived.

@@ -22,7 +22,7 @@ use super::trees::{Exec, PIN_MAX, Stopping, Tree, Trees};
 use super::watch;
 
 /// Sweep interval while a tree is being stopped.
-const SWEEP: Duration = Duration::from_millis(10);
+pub(super) const SWEEP: Duration = Duration::from_millis(10);
 
 impl Trees {
     /// When the loop must sweep next, if any tree needs it.
@@ -31,7 +31,11 @@ impl Trees {
     }
 
     pub(super) fn sweep(&mut self, now: Instant, out: &mut Vec<Msg>) {
-        if now < self.next_scan {
+        #[cfg(target_os = "macos")]
+        let collecting = self.collecting();
+        #[cfg(target_os = "linux")]
+        let collecting = false;
+        if !collecting && now < self.next_scan {
             return;
         }
         let ids: Vec<u64> = self
@@ -44,7 +48,14 @@ impl Trees {
             return;
         }
         let sids: HashSet<i32> = ids.iter().filter_map(|id| Some(self.map.get(id)?.pid)).collect();
+        #[cfg(target_os = "linux")]
         let inventory = self.inventory(&sids, false);
+        #[cfg(target_os = "macos")]
+        let inventory = match self.scan_exited(now, &ids) {
+            super::sweep_macos::Scan::Waiting => return,
+            super::sweep_macos::Scan::Complete(inventory) => Some(inventory),
+            super::sweep_macos::Scan::Inline => self.inventory(&sids, false),
+        };
         self.complete = inventory.is_some();
         let mut tx = Signals {
             pidfd: self.pidfd,
@@ -217,7 +228,7 @@ pub(super) fn live_entries(members: &[Member]) -> Vec<ProcEntry> {
 /// The processes being torn down that belong to `t` (pid, pgid): a member at the previous complete scan,
 /// or in one of the tree's groups (the root's, or a member's), or a child of the root or of a member.
 /// A stranger matched this way only delays the confirmation by its teardown; it is never signalled.
-fn dying(t: &Tree, members: &[Member], exiting: &[Exiting]) -> Vec<(i32, i32)> {
+pub(super) fn dying(t: &Tree, members: &[Member], exiting: &[Exiting]) -> Vec<(i32, i32)> {
     let pids: HashSet<i32> = t
         .known
         .iter()

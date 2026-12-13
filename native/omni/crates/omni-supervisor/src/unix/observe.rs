@@ -181,7 +181,7 @@ fn empty_with(req: u64, id: u64, footprint: bool) -> Msg {
     empty(req, id)
 }
 
-fn block_sigchld() -> bool {
+pub(super) fn block_sigchld() -> bool {
     // SAFETY: sigset_t is plain old data. The calls use a live mask and change only this thread.
     unsafe {
         let mut mask: libc::sigset_t = std::mem::zeroed();

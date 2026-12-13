@@ -32,6 +32,8 @@ mod setup;
 mod spawn;
 mod start_child;
 mod sweep;
+#[cfg(target_os = "macos")]
+mod sweep_macos;
 mod sys;
 mod trees;
 mod wait;
@@ -279,6 +281,11 @@ impl Sup {
             let Some(msg) = self.chan.next()? else { break };
             self.handle(msg)?;
             if self.backlogged() {
+                break;
+            }
+            // Do not bury the worker's completion behind a whole batch of expensive spawns.
+            #[cfg(target_os = "macos")]
+            if self.trees.collecting() {
                 break;
             }
         }

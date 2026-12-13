@@ -100,17 +100,13 @@ impl Chan {
         self.sock.writable().await
     }
 
-    pub(super) async fn recv(&self, buf: &mut [u8], fds: &mut VecDeque<OwnedFd>) -> io::Result<usize> {
-        loop {
-            self.sock.readable().await?;
-            match self
-                .sock
-                .try_io(Interest::READABLE, || recv(self.sock.as_fd(), buf, fds))
-            {
-                Err(e) if e.kind() == io::ErrorKind::WouldBlock => continue,
-                other => return other,
-            }
-        }
+    pub(super) fn poll_read(&self, cx: &mut std::task::Context<'_>) -> std::task::Poll<io::Result<()>> {
+        self.sock.poll_read_ready(cx)
+    }
+
+    pub(super) fn try_recv(&self, buf: &mut [u8], fds: &mut VecDeque<OwnedFd>) -> io::Result<usize> {
+        self.sock
+            .try_io(Interest::READABLE, || recv(self.sock.as_fd(), buf, fds))
     }
 
     /// Both directions end: a live supervisor reads EOF, stops every tree as on host death and exits. One

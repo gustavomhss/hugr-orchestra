@@ -25,6 +25,7 @@ use super::create::create;
 use super::{cmdline, job};
 use crate::pty_windows::{self, ConPty, ConPtyEnds};
 
+mod cwd;
 mod env;
 
 use env::EnvMemo;
@@ -129,23 +130,7 @@ pub(super) fn spawn(
             program_path.display()
         )));
     }
-    let cwd = text(&s.cwd, "cwd")?;
-    let cwd_path = PathBuf::from(OsString::from_wide(&cwd));
-    match std::fs::metadata(&cwd_path) {
-        Ok(m) if m.is_dir() => {}
-        Ok(_) => {
-            return Err(os_failure(
-                &cwd_path.display().to_string(),
-                &io::Error::from_raw_os_error(ERROR_DIRECTORY as i32),
-            ));
-        }
-        Err(e) => {
-            return Err(Failure {
-                code: FailCode::BadCwd,
-                ..os_failure(&cwd_path.display().to_string(), &e)
-            });
-        }
-    }
+    let cwd = cwd::checked(&s.cwd)?;
     let verbatim = match &s.verbatim {
         Some(tail) => Some(text(tail, "the verbatim command line")?),
         None => None,

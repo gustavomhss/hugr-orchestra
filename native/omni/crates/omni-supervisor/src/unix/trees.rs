@@ -66,6 +66,8 @@ pub(super) struct Trees {
     pub pidfd: bool,
     pub next_scan: Instant,
     pub pin_backoff: Duration,
+    #[cfg(target_os = "macos")]
+    pub scanner: Option<super::sweep_macos::Scanner>,
     /// Set at host death: every tree, including one inserted later, is stopped with its grace from here.
     host_dead: Option<Instant>,
     pub reserve: Reserve,
@@ -87,8 +89,10 @@ impl Trees {
             pidfd,
             next_scan: Instant::now(),
             pin_backoff: PIN_MIN,
-            host_dead: None,
             reserve: Reserve::new(),
+            #[cfg(target_os = "macos")]
+            scanner: super::sweep_macos::Scanner::start(),
+            host_dead: None,
             complete: true,
             cap: MAX_TREES,
         }
@@ -340,6 +344,11 @@ impl Trees {
 
     /// Host death: every tree not gone gets a `Stop` with its own grace, from one shared instant.
     pub(super) fn host_death(&mut self, now: Instant) {
+        #[cfg(target_os = "macos")]
+        if let Some(mut scanner) = self.scanner.take() {
+            // Stop-all always takes its own shared inventory on the control thread.
+            scanner.cancel(&mut self.map);
+        }
         self.host_dead = Some(now);
         let ids: Vec<(u64, u32)> = self
             .map

@@ -2,22 +2,19 @@
 //! its waiter. Anything the protocol does not allow is a violation that ends the generation (R6).
 
 use std::collections::VecDeque;
-use std::convert::Infallible;
 use std::io;
 use std::mem;
 use std::sync::Arc;
 use std::time::Instant;
 
 use omni_proto::{
-    Exit, INFO_FOOTPRINT, INFO_MEMBER_FREEZE, INFO_OBSERVE, INFO_SELECTIVE_STOP, INFO_STOP_BATCH, Msg, VERSION, decode,
+    Exit, INFO_FOOTPRINT, INFO_MEMBER_FREEZE, INFO_OBSERVE, INFO_SELECTIVE_STOP, INFO_STOP_BATCH, Msg, VERSION,
 };
 use tokio::sync::watch;
 
 use super::{Answer, Gen, Life, LifeTx, State, Waiter, Want, deliver};
 use crate::client::{Pipe, lock};
 use crate::error::Error;
-
-const READ_CHUNK: usize = 64 * 1024;
 
 /// A reply to deliver and a tree change to publish, both outside the state lock.
 type Routed = (Option<(Waiter, Answer)>, Option<Event>);
@@ -67,46 +64,7 @@ impl Gen {
         }
     }
 
-    /// Reads frames until the channel ends or breaks the protocol, then ends the generation.
-    pub(super) async fn read_loop(self: Arc<Self>) {
-        let why = match self.read().await {
-            Err(why) => why,
-            Ok(never) => match never {},
-        };
-        self.die(why);
-    }
-
-    async fn read(&self) -> Result<Infallible, String> {
-        let accepted = self.chan.accept().await;
-        accepted.map_err(|e| format!("its channel did not connect: {e}"))?;
-        let mut chunk = vec![0; READ_CHUNK];
-        let (mut buf, mut fds) = (Vec::new(), VecDeque::new());
-        loop {
-            let n = self.chan.recv(&mut chunk, &mut fds).await;
-            let n = n.map_err(|e| format!("reading its channel failed: {e}"))?;
-            if n == 0 {
-                return Err(match buf.is_empty() {
-                    true => "it closed the channel (the process ended)".into(),
-                    false => "it closed the channel in the middle of a frame".into(),
-                });
-            }
-            buf.extend_from_slice(chunk.get(..n).unwrap_or_default());
-            let mut used = 0;
-            while let Some((msg, len)) =
-                decode(buf.get(used..).unwrap_or_default()).map_err(|e| format!("it sent a malformed frame ({e})"))?
-            {
-                used += len;
-                self.dispatch(msg, &mut fds)?;
-            }
-            buf.drain(..used.min(buf.len()));
-            // A descriptor rides on the first byte of its frame: only a partial frame may own one.
-            if fds.len() > usize::from(!buf.is_empty()) {
-                return Err("it sent a descriptor that no frame accounts for".into());
-            }
-        }
-    }
-
-    fn dispatch(&self, msg: Msg, fds: &mut VecDeque<Pipe>) -> Result<(), String> {
+    pub(super) fn dispatch(&self, msg: Msg, fds: &mut VecDeque<Pipe>) -> Result<(), String> {
         let (reply, event) = {
             let mut st = lock(&self.st);
             self.route(&mut st, msg, fds)?

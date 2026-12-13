@@ -90,14 +90,14 @@ impl Chan {
         self.pipe.writable().await
     }
 
-    pub(super) async fn recv(&self, buf: &mut [u8], _fds: &mut VecDeque<OwnedHandle>) -> io::Result<usize> {
-        loop {
-            self.pipe.readable().await?;
-            match self.pipe.try_read(buf) {
-                Err(e) if e.kind() == io::ErrorKind::WouldBlock => continue,
-                Err(e) if e.kind() == io::ErrorKind::BrokenPipe => return Ok(0),
-                other => return other,
-            }
+    pub(super) fn poll_read(&self, cx: &mut std::task::Context<'_>) -> std::task::Poll<io::Result<()>> {
+        self.pipe.poll_read_ready(cx)
+    }
+
+    pub(super) fn try_recv(&self, buf: &mut [u8], _fds: &mut VecDeque<OwnedHandle>) -> io::Result<usize> {
+        match self.pipe.try_read(buf) {
+            Err(e) if e.kind() == io::ErrorKind::BrokenPipe => Ok(0),
+            other => other,
         }
     }
 
