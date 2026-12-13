@@ -69,7 +69,7 @@ let observing: Promise<void> | undefined
 
 try {
   assert.equal(receipt.schemaVersion, 1)
-  assert.equal(receipt.source, process.env.GITHUB_SHA)
+  assert.equal(receipt.source, process.env.ORCHESTRA_RELEASE_SOURCE)
   assert.equal(receipt.tree, process.env.ORCHESTRA_RELEASE_TREE)
   assert.match(receipt.source, /^[0-9a-f]{40}$/)
   assert.match(receipt.tree, /^[0-9a-f]{40}$/)
@@ -78,6 +78,7 @@ try {
   assert.equal(receipt.producerRun, process.env.ORCHESTRA_RELEASE_RUN)
   assert.equal(receipt.producerAttempt, process.env.ORCHESTRA_RELEASE_ATTEMPT)
   assert.equal(receipt.version, process.env.ORCHESTRA_RELEASE_VERSION)
+  assert.match(receipt.proofRun, /^[1-9]\d*$/)
   assert.equal(receipt.proofRun, process.env.GITHUB_RUN_ID)
   assert.equal(receipt.proofAttempt, process.env.GITHUB_RUN_ATTEMPT)
   assert.equal(receipt.platform, process.platform)
@@ -106,7 +107,7 @@ try {
   delete native.environment.SHELL
   delete native.environment.ENV
   delete native.environment.BASH_ENV
-  const project = join(dirname(profile), `installed-project-${process.env.GITHUB_RUN_ID}`)
+  const project = join(dirname(profile), `installed-project-${receipt.proofRun}`)
   await mkdir(project, { recursive: false })
   await writeFile(join(project, "README.md"), "Disposable installed Desktop qualification project.\n", { flag: "wx" })
   await writeFile(join(project, "sample.ts"), "export const installedAtlasSample = 'Atlas qualification'\n", { flag: "wx" })
@@ -223,8 +224,15 @@ try {
   const trust = page.waitForResponse((response) => response.url().startsWith(backend.origin + "/api/trust/approve") && response.request().method() === "POST", { timeout: 60_000 })
     .then((response) => ({ response }), (error: unknown) => ({ error }))
   await page.getByRole("button", { name: "Choose folder and trust it", exact: true }).click({ noWaitAfter: true })
-  const picker = process.platform === "darwin"
-    ? await command("osascript", [join(import.meta.dirname, "installed-release-picker.applescript"), String(pid), expectedProject], { timeout: 45_000 })
+  const macPicker = process.platform === "darwin"
+  if (macPicker) {
+    const current = await identity(main.pid)
+    assert.equal(current?.startTicks, main.startTicks, "The native picker must belong to the launched process")
+    assert.equal(current?.executable, main.executable)
+  }
+  // Native helpers receive a restricted environment. Bind the fixture to this run with an explicit argument.
+  const picker = macPicker
+    ? await command("osascript", [join(import.meta.dirname, "installed-release-picker.applescript"), String(main.pid), expectedProject, receipt.proofRun], { timeout: 45_000 })
     : await command("pwsh.exe", ["-NoLogo", "-NoProfile", "-NonInteractive", "-File", join(import.meta.dirname, "installed-release-picker.ps1"), "-DesktopPID", String(pid), "-Directory", expectedProject], { timeout: 45_000 })
   const trustResult = await trust
   if ("error" in trustResult) throw trustResult.error

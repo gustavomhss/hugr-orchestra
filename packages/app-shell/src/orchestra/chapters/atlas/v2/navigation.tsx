@@ -44,6 +44,7 @@ export type AtlasNavigationProps = {
   route: AtlasRoute
   model?: AtlasModel
   onNavigate: (href: string) => void
+  onToolsOpen: () => void
 }
 
 export function AtlasNavigation(props: AtlasNavigationProps) {
@@ -173,6 +174,9 @@ export function AtlasNavigation(props: AtlasNavigationProps) {
           <details
             class="atw-nav-help"
             data-active={toolsActive() || undefined}
+            onToggle={(event) => {
+              if (event.currentTarget.open) props.onToolsOpen()
+            }}
             onFocusOut={(event) => {
               if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return
               event.currentTarget.open = false

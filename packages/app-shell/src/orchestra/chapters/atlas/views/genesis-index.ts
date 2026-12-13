@@ -32,11 +32,11 @@ function indexDocument(document: GenesisDocument) {
   const parsed = decodeJSON(document.text)
   const raw = parsed._tag === "Some" ? parsed.value : undefined
   const array = records(raw)
-  const patch = packet(raw)
+  const patch = array._tag === "None" ? packet(raw) : undefined
   const values =
     array._tag === "Some"
       ? array.value
-      : patch._tag === "Some"
+      : patch?._tag === "Some"
         ? ("records" in patch.value ? patch.value.records : patch.value.patched_records).map((item) => item.candidate)
         : []
   const sources = values.flatMap((value, index) => {
@@ -63,6 +63,7 @@ function indexDocument(document: GenesisDocument) {
       ? [...document.text.matchAll(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[ \t]*$|^#{2,6}[ \t]+(.+?)[ \t]*$/gm)]
       : []
   const sections = blocks.filter((block) => block[2] !== undefined)
+  let search: string | undefined
   return {
     document,
     sources,
@@ -71,16 +72,18 @@ function indexDocument(document: GenesisDocument) {
       title: section[2],
       text: document.text.slice(section.index + section[0].length, sections[index + 1]?.index).trim(),
     })),
-    search: [
-      document.title,
-      document.key,
-      document.scope,
-      document.text,
-      ...document.inputs.map((input) => input.key),
-      ...sources.flatMap((source) => [source.path, ...source.observations.map((observation) => observation.text)]),
-    ]
-      .join("\n")
-      .toLowerCase(),
+    get search() {
+      return (search ??= [
+        document.title,
+        document.key,
+        document.scope,
+        document.text,
+        ...document.inputs.map((input) => input.key),
+        ...sources.flatMap((source) => [source.path, ...source.observations.map((observation) => observation.text)]),
+      ]
+        .join("\n")
+        .toLowerCase())
+    },
   }
 }
 

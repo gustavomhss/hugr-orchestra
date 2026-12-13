@@ -178,6 +178,25 @@ const index = Effect.fn("AtlasIndex.index")(function* (
 ) {
   const before = yield* health()
   if (before.state === "empty") return EMPTY
+  if (existsSync(join(root, ".atlas", "file-index.json"))) {
+    const tool = "orchestra-file-index"
+    const listing = yield* dependencies.processes.run(
+      ChildProcess.make("git", ["--no-optional-locks", "-c", "core.fsmonitor=false", "ls-files", "--full-name", "-z"], {
+        cwd: root, stdin: "ignore",
+      }),
+      { timeout: "30 seconds", maxOutputBytes: 32 * 1024 * 1024, maxErrorBytes: 64_000 },
+    ).pipe(Effect.catch(() => Effect.succeed(null)))
+    if (!listing || listing.exitCode !== 0 || listing.stdoutTruncated) {
+      return indexed(false, tool, null, null, "Cannot enumerate tracked files")
+    }
+    return yield* Effect.tryPromise(async () => {
+      const { updateFileIndex } = await import("./atlas-file-index")
+      return updateFileIndex(root, new TextDecoder("utf-8", { fatal: true }).decode(listing.stdout))
+    }).pipe(Effect.match({
+      onSuccess: (count) => indexed(true, tool, 0, count, null),
+      onFailure: (error) => indexed(true, tool, 1, null, firstLine(error.cause)),
+    }))
+  }
   const planned = PACKAGES.flatMap(([tool, pkg]) =>
     before.index.configured.filter((lang) => lang.plan.tool === tool).map((lang) => ({ ...lang.plan, pkg })),
   )[0]
