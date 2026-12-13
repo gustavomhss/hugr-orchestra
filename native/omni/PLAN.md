@@ -1,5 +1,11 @@
 # hugr-omni — Plano de execução
 
+## 13/12/2026 · Insumos de margem no Mac Intel
+
+[CI 49145876984](docs/evidence/qualification-2026-12-03/runs/6f3666a5/README.md) compilou e identificou
+os cinco binários de 64b89218. Nenhuma medição foi iniciada. A calibração segue bloqueada,
+e a autorização para testar localmente não permite simular um recibo de GitHub Actions.
+
 ## 13/12/2026 · Infraestrutura de CPU do K4 v2
 
 [A auditoria de capacidade](docs/evidence/qualification-2026-12-03/runs/903961ca/README.md)

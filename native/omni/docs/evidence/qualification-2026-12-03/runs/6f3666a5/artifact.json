@@ -1,0 +1,14 @@
+{
+  "id": 16689443800,
+  "name": "intel-inputs-64b89218",
+  "size_in_bytes": 3386079,
+  "digest": "sha256:f24323d675b882034f63e5439f99fd87c679f8e681922f39d96c036bb80ff243",
+  "expires_at": "2027-01-12T18:21:18Z",
+  "workflow_run": {
+    "id": 49145876984,
+    "repository_id": 1405035578,
+    "head_repository_id": 1405035578,
+    "head_branch": "omni-intel-inputs",
+    "head_sha": "6f3666a58d53ee251d53ea5734278b740621c087"
+  }
+}

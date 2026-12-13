@@ -1,0 +1,35 @@
+{
+  "kind": "build-only",
+  "source": {
+    "headSHA": "64b89218bcc917f5e762ddcaf5c9f6260de13d12",
+    "treeHash": "397ee72070311076c205ade163c00bfc7bd16ec1",
+    "omniTreeHash": "a8eb69222c4229955b8150cd0cdc101f49dc2c64"
+  },
+  "files": {
+    "qa": {
+      "path": "target/release/omni-qa",
+      "sha256": "3ca74b93ab1a0d8682b88885984adcc86011ca339442be5ee22bbd929aa96582"
+    },
+    "fixture": {
+      "path": "target/release/omni-fixture",
+      "sha256": "55c101820051ed0f255b89b200655b6052cf5a94e6d90f2ebe4d4383e34f04e4"
+    },
+    "addon": {
+      "path": "dist/omni/darwin-x64/hugr_omni.node",
+      "sha256": "dba201e68d87a8de24ea87a7ceb504441f17633e2031570ee9fd223f3a648709"
+    },
+    "supervisor": {
+      "path": "dist/omni/darwin-x64/hugr-omni-supervisor",
+      "sha256": "8b24d3ded56593e3391918b42128d55661aff54554c8f5df419cf09a1cabc981"
+    },
+    "service": {
+      "path": "dist/omni/darwin-x64/hugr-omni-service",
+      "sha256": "0f4cc7636e9c7a70665122655985df1cc873723034b62a72420a580de1830eb5"
+    }
+  },
+  "node": "v22.23.5",
+  "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-apple-darwin\nrelease: 1.98.0\nLLVM version: 22.1.8\n",
+  "run": "49145876984",
+  "attempt": "1",
+  "workflow": "6f3666a58d53ee251d53ea5734278b740621c087"
+}
