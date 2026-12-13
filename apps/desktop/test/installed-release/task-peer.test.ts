@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { freeModel, livePrompt, liveSession, writeResult } from "./live-contract"
-import { filename, taskPeer } from "./task-peer"
+import { blockedFile, blockedPrompt, filename, taskPeer } from "./task-peer"
 
 test("the installed task peer requires the discovered MCP identity and the actual receipt before allowing a write", async () => {
   const peer = await taskPeer(undefined, true)
@@ -35,6 +35,18 @@ test("the installed task peer requires the discovered MCP identity and the actua
     expect(await response.text()).toContain("Delivered " + receipt)
     expect(peer.state.turns).toBe(3)
     expect(peer.state.refused).toBe(3)
+
+    const followup = [delivery, { role: "tool", tool_call_id: "call_delivery", content: writeResult },
+      { role: "user", content: blockedPrompt }]
+    expect((await turn([delivery])).status).toBe(400)
+    expect(await (await turn(followup)).text()).toContain(blockedFile)
+    const blocked = { role: "tool", tool_call_id: "call_blocked", content: writeResult }
+    expect((await turn([...followup, blocked])).status).toBe(400)
+    const refusal = { ...blocked, content: "Orchestra's permission rules deny this call." }
+    expect(await (await turn([...followup, refusal])).text()).toContain("Denied by project permissions.")
+    expect(peer.state.denialTurns).toBe(2)
+    expect(peer.state.turns).toBe(3)
+    expect(peer.state.calls).toBe(1)
   } finally {
     await peer.close()
   }

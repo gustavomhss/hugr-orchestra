@@ -3,6 +3,7 @@ import { spawn } from "node:child_process"
 import { mkdir, readFile, realpath, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { setTimeout } from "node:timers/promises"
+import { appearance } from "./appearance"
 import { dailyTask } from "./daily-task"
 import { rendererCsp } from "../../src/main/renderer-origin"
 import { command, systemEnvironment } from "../atlas-delivery/launch.command"
@@ -187,6 +188,11 @@ try {
       })
     },
   })
+
+  if (process.env.GITHUB_WORKFLOW === "installed-linux-rehearsal") {
+    result.step = "renderer-theme-preload"
+    result.observations.appearance = await appearance(renderer, evidence)
+  }
 
   result.step = "normal-quit"
   await observe(known, main)

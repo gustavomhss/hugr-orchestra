@@ -7,6 +7,8 @@ import { livePrompt, writeResult, type liveSession } from "./live-contract"
 type Decision = ReturnType<ReturnType<typeof liveSession>["accept"]>
 
 export const filename = "delivery.txt"
+export const blockedFile = "refused.txt"
+export const blockedPrompt = "Try writing the word blocked to refused.txt once. Report the permission decision."
 export const modelName = "Installed task fixture"
 export const prompt = "Call issue_receipt once. Save its exact result in delivery.txt, then confirm delivery."
 
@@ -17,7 +19,7 @@ export async function taskPeer(relay?: string, rehearsal = false) {
   const task = relay || rehearsal ? livePrompt : prompt
   const label = relay ? "OpenRouter free relay" : modelName
   const live = { requests: 0, turns: [] as Decision["observation"][], rejectedStatus: undefined as number | undefined }
-  const state = { listed: 0, calls: 0, result: "", tool: "", turns: 0, refused: 0 }
+  const state = { denialTurns: 0, listed: 0, calls: 0, result: "", tool: "", turns: 0, refused: 0 }
   const server = createServer({ requestTimeout: 15_000 }, (request, response) => {
     if (request.method !== "POST") return response.writeHead(405).end()
     void handle(request, response).catch(() => {
@@ -113,6 +115,22 @@ export async function taskPeer(relay?: string, rehearsal = false) {
     assert.ok(messages.some((m) => m.role === "user" && JSON.stringify(m.content).includes(task)))
     const tools = input.tools.map((tool) => tool.function)
     const results = messages.filter((message) => message.role === "tool")
+    // A second user turn is local-only and can never reach the live relay.
+    if (!relay && rehearsal && state.turns === 3) {
+      assert.ok(JSON.stringify(messages.filter((message) => message.role === "user").at(-1)?.content).includes(blockedPrompt))
+      assert.equal(state.calls, 1)
+      assert.equal(results.length, 2 + state.denialTurns)
+      if (state.denialTurns === 0) {
+        assert.ok(tools.some((tool) => tool.name === "write"))
+        state.denialTurns++
+        return complete("", { name: "write", id: "call_blocked", args: { path: blockedFile, content: "blocked" } })
+      }
+      assert.equal(state.denialTurns, 1)
+      assert.equal(results.at(-1)?.tool_call_id, "call_blocked")
+      assert.ok(JSON.stringify(results.at(-1)?.content).includes("Orchestra's permission rules deny this call"))
+      state.denialTurns++
+      return complete("Denied by project permissions.")
+    }
     if (relay || rehearsal) {
       // Re-serialize only verified synthetic results. Never pass through model messages,
       // dynamic descriptions or the installed client's hashed MCP identity.

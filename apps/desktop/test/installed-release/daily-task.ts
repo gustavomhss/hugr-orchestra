@@ -1,11 +1,11 @@
 import assert from "node:assert/strict"
 import { createHash } from "node:crypto"
-import { mkdir, readFile, realpath, writeFile } from "node:fs/promises"
+import { mkdir, readFile, readdir, realpath, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { command, systemEnvironment } from "../atlas-delivery/launch.command"
 import { expect, type Page } from "../atlas-delivery/playwright"
 import { freeModel } from "./live-contract"
-import { filename, taskPeer } from "./task-peer"
+import { blockedFile, blockedPrompt, filename, taskPeer } from "./task-peer"
 
 type Message = {
   id: string
@@ -58,7 +58,8 @@ export async function dailyTask(input: {
     assert.equal(process.env.GITHUB_RUN_ATTEMPT, "1")
     assert.equal(process.env.OPENROUTER_API_KEY, undefined)
   }
-  const peer = await taskPeer(relay, process.env.GITHUB_WORKFLOW === "installed-linux-rehearsal")
+  const rehearsal = process.env.GITHUB_WORKFLOW === "installed-linux-rehearsal"
+  const peer = await taskPeer(relay, rehearsal)
   const prompt = peer.task
   try {
     await writeFile(join(project, "orchestra.json"), JSON.stringify(peer.config), { flag: "wx", mode: 0o600 })
@@ -139,6 +140,25 @@ export async function dailyTask(input: {
       await expect(page.getByText(delivered, { exact: true })).toBeVisible()
       assert.equal((await request<{ pid: number }>("/api/health")).pid, input.backendPID)
       assert.deepEqual(await history(), messages)
+      if (!relay && rehearsal) {
+        const before = await readdir(project)
+        assert.ok(!before.includes(blockedFile))
+        await composer.locator('[data-component="prompt-input"][contenteditable="true"]').fill(blockedPrompt)
+        await composer.locator('[data-action="prompt-submit"]').click()
+        await expect(page.getByText("Denied by project permissions.", { exact: true })).toBeVisible()
+        const after = await history()
+        assert.deepEqual(after.filter((message) => message.type === "user").map((message) => message.text), [prompt, blockedPrompt])
+        const actions = after.flatMap((message) => message.content ?? []).filter((part) => part.type === "tool")
+        assert.equal(actions.length, 3)
+        const denied = actions[2]!
+        assert.equal(denied.name, "write")
+        assert.equal(denied.state?.status, "error")
+        assert.deepEqual(denied.state.input, { path: blockedFile, content: "blocked" })
+        assert.ok(JSON.stringify(denied.state).includes("Orchestra's permission rules deny this call"))
+        assert.equal(peer.state.denialTurns, 2)
+        assert.deepEqual((await readdir(project)).sort(), before.sort())
+        await page.screenshot({ path: join(input.evidence, "maestro-denial.png"), animations: "disabled" })
+      }
       assert.equal(peer.state.refused, 0)
       assert.equal(peer.state.calls, 1)
       assert.equal(peer.state.turns, 3)
@@ -154,6 +174,7 @@ export async function dailyTask(input: {
         upstream: relay ? { ...peer.live, context: "synthetic-only" } : undefined,
         mcp: { name: "issue_receipt", transport: "streamable-http-loopback", id: peer.state.tool, calls: peer.state.calls },
         output: { file: filename, sha256: createHash("sha256").update(content).digest("hex") },
+        denial: peer.state.denialTurns ? { file: blockedFile, providerTurns: peer.state.denialTurns, outcome: "policy-denied-file-absent" } : undefined,
         rendererReload: "same-backend-same-history", backendPID: input.backendPID,
       }
     } finally {
@@ -163,7 +184,7 @@ export async function dailyTask(input: {
   } finally {
     await peer.close()
     await writeFile(join(input.evidence, "task-peer.json"), JSON.stringify({
-      turns: peer.state.turns, mcpLists: peer.state.listed, mcpCalls: peer.state.calls,
+      turns: peer.state.turns, denialTurns: peer.state.denialTurns, mcpLists: peer.state.listed, mcpCalls: peer.state.calls,
       refused: peer.state.refused, tool: peer.state.tool, live: relay ? peer.live : undefined,
     }), { flag: "wx" })
   }
