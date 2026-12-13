@@ -17,8 +17,6 @@ jobs:
     name: Admit exact reviewed candidate and collect controls once
     runs-on: ubuntu-24.04
     timeout-minutes: 35
-    env:
-      GENESIS_WORK: ${{ runner.temp }}/genesis-membership-admission-1324
     steps:
       - name: Checkout frozen control inputs
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
@@ -32,6 +30,7 @@ jobs:
       - name: Restore new CAS-only candidate, admit and invoke controls once
         shell: bash
         env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-membership-admission-1324
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
@@ -42,6 +41,8 @@ jobs:
       - name: Preserve owned state after any result
         if: always()
         shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-membership-admission-1324
         run: |
           set -euo pipefail
           unset ATLAS_RATIFY_TOKEN

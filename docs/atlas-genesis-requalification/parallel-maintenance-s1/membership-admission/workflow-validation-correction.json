@@ -1,0 +1,29 @@
+{
+  "schema": "genesis.workflow-validation-correction/v1",
+  "invalid_commit": "5395f4c8c884cbc9a47e1279b3465b784eb73820",
+  "runs": [
+    {
+      "id": 49072767790,
+      "conclusion": "failure",
+      "jobs": 0,
+      "artifacts": 0
+    },
+    {
+      "id": 49072770059,
+      "conclusion": "failure",
+      "jobs": 0,
+      "artifacts": 0
+    }
+  ],
+  "observed": "Both workflow records completed before any job; no native command or budget debit occurred.",
+  "static_cause": "runner context is unavailable at jobs.<job_id>.env; available at jobs.<job_id>.steps.env.",
+  "authority": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#context-availability",
+  "correction": "Move identical GENESIS_WORK expression from job env to the two command step env maps; preserve upload paths, candidate, executor, config, policies, ratification, control script and budget allocation.",
+  "original_workflow_sha256": "953de5420075cef83e4d312ac782f4d049f6bbf5280a507ead704f91911a9c4b",
+  "corrected_workflow_sha256": "c03915df7da008dd835c3d7ba691cbc9daefe2ed350d2c70f49e61d2c495bb22",
+  "yaml_parse": "PASS",
+  "step_environment_scope": "PASS",
+  "new_execution_is_first_native_attempt": true,
+  "automatic_rerun": false,
+  "budget_reset": false
+}
