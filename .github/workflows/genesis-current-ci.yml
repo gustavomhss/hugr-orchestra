@@ -18,7 +18,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      GENESIS_WORK: ${{ runner.temp }}/genesis-current
       GENESIS_CONTROL_DIR: docs/atlas-genesis-requalification/parallel-maintenance-s1/current-unit-ci
     steps:
       - name: Checkout the frozen control commit
@@ -40,6 +39,8 @@ jobs:
           path: ${{ runner.temp }}/genesis-current/runtime-archive
       - name: Restore, typecheck and execute the current unit once
         shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-current
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
@@ -54,6 +55,8 @@ jobs:
       - name: Preserve complete or interrupted state
         if: always()
         shell: bash
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-current
         run: |
           set -euo pipefail
           mkdir -p "$GENESIS_WORK/results"

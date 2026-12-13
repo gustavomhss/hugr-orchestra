@@ -1,0 +1,17 @@
+{
+  "schema": "genesis.ci-preexecution-failure/v1",
+  "recorded_utc": "2026-12-13T02:37:12.619531+00:00",
+  "run_id": 49057207194,
+  "commit": "78d06c0d1943a7c045d2532cecb6256ff01fc867",
+  "run_attempt": 1,
+  "status": "completed",
+  "conclusion": "failure",
+  "actual_jobs": [],
+  "native_operations_executed": 0,
+  "consumer_calls": 0,
+  "diagnosis": "Workflow had runner.temp in jobs.current-unit.env; this context is not allowed at job env but is allowed at step env. Official GitHub context-availability table checked. No annotation text was returned through available read endpoints.",
+  "source": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#context-availability",
+  "correction": "Move GENESIS_WORK to the two shell steps env; candidate, plan, binding, archive and native invoker unchanged.",
+  "retry_kind": "New corrected workflow commit; previous run had zero jobs, no native state to reset",
+  "corrected_workflow_sha256": "92531136a0d284bda017c41b00c47749f3c1a28c29581a1e8a7620d6013679d1"
+}
