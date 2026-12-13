@@ -1,0 +1,11 @@
+{
+  "schema": "genesis.immutable-ci-log-reference/v1",
+  "original_path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/correction-02/closeout/ci/job.log",
+  "preserved_commit": "98e5ad191533c384a56a14815382cc7854036c2a",
+  "url": "https://github.com/gustavomhss/hugr-orchestra/blob/98e5ad191533c384a56a14815382cc7854036c2a/docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/correction-02/closeout/ci/job.log",
+  "git_blob": "d6ac9b2e54e650f01ec79eb21d4ec5dda6a00727",
+  "bytes": 207261,
+  "sha256": "6064961a594883bd02470e4d94bef4c467620b7930165bfd53a1d1fd065dc51f",
+  "verification": "Decoded GitHub file bytes hashed and matched the unchanged original receipt.",
+  "disposition": "Remove the raw job.log working-file path from the current tree, retaining its immutable Git snapshot and original receipt. No evidence content or historical result is replaced."
+}

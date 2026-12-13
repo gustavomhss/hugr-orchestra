@@ -1,0 +1,31 @@
+{
+  "schema": "genesis.continuation-guard-attempt/v1",
+  "run_id": 49062891739,
+  "job_id": 150918401361,
+  "commit": "91db866946af61ba58d8003990ca4566b34665f1",
+  "base_dev": "9cd58c69e8b8f522cdb3ed581cd7a3e9dfa0407f",
+  "conclusion": "failure",
+  "summary": {
+    "rules": 78,
+    "changed_paths": 1257,
+    "gates": 2,
+    "warnings": 26,
+    "errors": 0
+  },
+  "engine_limit": "rg was unavailable in the workflow condition; the fallback branch engine ran. The next workflow requires the origin/dev engine unconditionally, without depending on rg.",
+  "findings": [
+    {
+      "rule": "agent-scratch",
+      "path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/block-2-20261212/correction-02/closeout/ci/job.log",
+      "resolution": "Keep immutable source snapshot and exact hash reference; remove raw tool-output path from current tree."
+    },
+    {
+      "rule": "py-bare-except",
+      "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/coordinator/native-operation.py",
+      "line": 43,
+      "resolution": "Catch only JSON/Unicode decode errors, record their class, and handle non-object JSON explicitly; preserve process exit code and original output files."
+    }
+  ],
+  "approval_waivers": [],
+  "runtime_or_candidate_executed": false
+}

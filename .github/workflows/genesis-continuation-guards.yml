@@ -23,10 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           git rev-parse HEAD origin/dev
-          runner=script/guards/run.ts
-          if git show origin/dev:script/guards/run.ts 2>/dev/null | rg -q -- '--cwd'; then
-            mkdir -p "$RUNNER_TEMP/genesis-guards-base"
-            git archive origin/dev script/guards | tar -x -C "$RUNNER_TEMP/genesis-guards-base"
-            runner="$RUNNER_TEMP/genesis-guards-base/script/guards/run.ts"
-          fi
+          mkdir -p "$RUNNER_TEMP/genesis-guards-base"
+          git archive origin/dev script/guards | tar -x -C "$RUNNER_TEMP/genesis-guards-base"
+          runner="$RUNNER_TEMP/genesis-guards-base/script/guards/run.ts"
           GUARDRAIL_APPROVED="" bun run "$runner" --cwd "$PWD" --base origin/dev

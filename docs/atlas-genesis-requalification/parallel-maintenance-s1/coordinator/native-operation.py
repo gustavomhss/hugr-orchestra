@@ -39,8 +39,12 @@ def main():
     summary={k:receipt[k] for k in ['operation','exit_code','elapsed_seconds','stdout_bytes','stderr_bytes']}
     try:
         value=json.loads(stdout)
-        summary.update({k:value[k] for k in ['schema','kind','candidate_id','ownership','manifest','reason'] if k in value})
-    except (ValueError,TypeError):pass
+        if isinstance(value, dict):
+            summary.update({k:value[k] for k in ['schema','kind','candidate_id','ownership','manifest','reason'] if k in value})
+        else:
+            summary['stdout_json_type'] = type(value).__name__
+    except (json.JSONDecodeError, UnicodeDecodeError) as error:
+        summary['stdout_parse_error'] = type(error).__name__
     if stderr:summary['stderr']=stderr.decode('utf-8',errors='replace')[:3000]
     print(json.dumps(summary))
     raise SystemExit(proc.returncode)
