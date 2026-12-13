@@ -1,8 +1,15 @@
 name: K4 isolated host controls
 on:
   workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [audit, intel, apple, controls]
+        default: audit
+        required: true
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: omni-k4-isolated-hosts
   cancel-in-progress: false
@@ -11,78 +18,64 @@ defaults:
     shell: bash
     working-directory: native/omni
 jobs:
-  build:
+
+  audit:
     if: github.repository == 'gustavomhss/hugr-orchestra' && github.run_attempt == 1
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64, triple: x86_64-unknown-linux-gnu }
-          - { target: darwin-x64, runner: macos-15-intel, arch: x64, triple: x86_64-apple-darwin }
-          - { target: darwin-arm64, runner: macos-15, arch: arm64, triple: aarch64-apple-darwin }
-          - { target: win32-x64-msvc, runner: windows-2022, arch: x64, triple: x86_64-pc-windows-msvc }
-          - { target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64, triple: aarch64-pc-windows-msvc }
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 30
-    env:
-      TRIPLE: ${{ matrix.triple }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: .github/omni-k4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+      - name: Validate runner checks and the original binaries without running any workload
+        working-directory: .github/omni-k4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD^)" = 55573c69ae3328ee4d40e4aade865b8ff6aa1c20
+          git diff --exit-code HEAD^ HEAD -- :/native/omni
+          node --test host.test.mjs
+          python3 verify.py
+
+  inventory:
+    needs: audit
+    if: inputs.operation == 'intel' || inputs.operation == 'apple'
+    runs-on: ${{ inputs.operation == 'intel' && 'omni-k4-intel-alt' || 'omni-k4-apple-alt' }}
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           persist-credentials: false
-          sparse-checkout: native/omni
+          sparse-checkout: .github/omni-k4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22.23.5"
-          architecture: ${{ matrix.arch }}
-      - name: Check K4 controls on the Linux builder
-        if: runner.os == 'Linux'
-        run: |
-          node --test scripts/k4-{readiness,agent-judge,isolation,ci}.test.mjs
-          python3 scripts/file-size-guard.py
-      - name: Native Rust on Windows when absent
-        if: runner.os == 'Windows'
-        run: |
-          if ! command -v rustup >/dev/null; then
-            curl -fsSL -o "$RUNNER_TEMP/rustup-init.exe" "https://static.rust-lang.org/rustup/dist/$TRIPLE/rustup-init.exe"
-            "$RUNNER_TEMP/rustup-init.exe" -y --default-toolchain none --profile minimal
-            printf '%s\n' "$USERPROFILE\.cargo\bin" >> "$GITHUB_PATH"
-          fi
-      - name: Compile and identify the runner outside the measurement VM
-        run: |
-          rustup set default-host "$TRIPLE"
-          rustup toolchain install --no-self-update
-          test "$(rustc -vV | sed -n 's/^host: //p')" = "$TRIPLE"
-          cargo build --release --locked --manifest-path qa/Cargo.toml --target-dir target
-          bin=omni-qa
-          if [[ "$RUNNER_OS" = Windows ]]; then bin=omni-qa.exe; fi
-          mkdir -p qa/out/builder
-          cp "target/release/$bin" qa/out/builder/
-          cd qa/out/builder
-          printf '%s\n' "$GITHUB_SHA" > head
-          if [[ "$RUNNER_OS" = macOS ]]; then shasum -a 256 "$bin" > SHA256SUMS; else sha256sum "$bin" > SHA256SUMS; fi
-          cat SHA256SUMS
+      - name: Record the second CPU without running K4
+        working-directory: .github/omni-k4
+        env:
+          PROFILE: ${{ inputs.operation }}
+        run: node host.mjs "$PROFILE" host.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
         with:
-          name: qa-${{ matrix.target }}-${{ github.sha }}
-          path: native/omni/qa/out/builder/
+          name: inventory-${{ inputs.operation }}
+          path: .github/omni-k4/host.json
           if-no-files-found: error
-          retention-days: 7
+
   focus:
-    needs: build
-    if: github.run_attempt == 1
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { target: darwin-arm64, runner: macos-15, arch: arm64, cells: '[{"language":"node","mode":"series"}]' }
-          - { target: win32-x64-msvc, runner: windows-2022, arch: x64, cells: '[{"language":"rust","mode":"parallel"}]' }
+    needs: audit
+    if: inputs.operation == 'controls' && github.run_attempt == 1
     uses: ./.github/workflows/omni-k4-lane.yml
     with:
-      target: ${{ matrix.target }}
-      arch: ${{ matrix.arch }}
-      runner: ${{ matrix.runner }}
-      cells: ${{ matrix.cells }}
+      target: win32-x64-msvc
+      arch: x64
+      runner: omni-k4-win16-55573c69
+      cells: '[{"language":"rust","mode":"parallel"}]'
 
   observe:
     needs: focus
@@ -93,7 +86,7 @@ jobs:
         include:
           - { target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64, cells: '[{"language":"rust","mode":"series"},{"language":"rust","mode":"parallel"},{"language":"node","mode":"series"},{"language":"node","mode":"parallel"}]' }
           - { target: darwin-x64, runner: macos-15-intel, arch: x64, cells: '[{"language":"rust","mode":"series"},{"language":"rust","mode":"parallel"},{"language":"node","mode":"series"},{"language":"node","mode":"parallel"}]' }
-          - { target: darwin-arm64, runner: macos-15, arch: arm64, cells: '[{"language":"rust","mode":"series"},{"language":"rust","mode":"parallel"},{"language":"node","mode":"parallel"}]' }
+          - { target: darwin-arm64, runner: macos-15, arch: arm64, cells: '[{"language":"rust","mode":"series"},{"language":"rust","mode":"parallel"},{"language":"node","mode":"series"},{"language":"node","mode":"parallel"}]' }
           - { target: win32-x64-msvc, runner: windows-2022, arch: x64, cells: '[{"language":"rust","mode":"series"},{"language":"node","mode":"series"},{"language":"node","mode":"parallel"}]' }
           - { target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64, cells: '[{"language":"rust","mode":"series"},{"language":"rust","mode":"parallel"},{"language":"node","mode":"series"},{"language":"node","mode":"parallel"}]' }
     uses: ./.github/workflows/omni-k4-lane.yml
@@ -104,7 +97,7 @@ jobs:
       cells: ${{ matrix.cells }}
 
   review:
-    if: always() && !cancelled() && github.run_attempt == 1
+    if: always() && !cancelled() && inputs.operation == 'controls' && github.run_attempt == 1
     needs: [focus, observe]
     runs-on: ubuntu-24.04
     timeout-minutes: 10

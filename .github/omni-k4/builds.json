@@ -1,0 +1,27 @@
+{
+  "darwin-x64": {
+    "id": 16688095505,
+    "zip": "5f1da99aa46983c1e38a419c61d25e63dd204a7ca304db9634652dfe0f770f72",
+    "bin": "3ca74b93ab1a0d8682b88885984adcc86011ca339442be5ee22bbd929aa96582"
+  },
+  "win32-arm64-msvc": {
+    "id": 16688030275,
+    "zip": "d78a7d66f4e9004aa06ea47644df26871a7165efb7538c4e2574bb14fd2b2bfc",
+    "bin": "8eef00626449cf674056226ec39cc8430204ceda4ed4e55556967feae234ceff"
+  },
+  "win32-x64-msvc": {
+    "id": 16687811962,
+    "zip": "46892222f3893ac7418884cb4a4805a3efe0e522640f81d25d433ef9dcb9c467",
+    "bin": "1bb64ed13cbbe883d9209670b23060a7d144c9ef3a73fe421e548871dae112de"
+  },
+  "darwin-arm64": {
+    "id": 16687447980,
+    "zip": "1acda783fad0f23397240d18e6c97a75ad3e97bab43659bd57489d5416522d77",
+    "bin": "df2664d31ecb7e50ffee84831dea04c7590e2049dd0f0a2d9839884854c29728"
+  },
+  "linux-x64-gnu": {
+    "id": 16686973230,
+    "zip": "452279cd48e86c3e2edbb6b1da1e6028fe18fe486b72a879603e563b21a42cff",
+    "bin": "eec578fd035ab0d854a6aed1826cf1041fd5f6e522fdf1417755e3d596060fde"
+  }
+}
