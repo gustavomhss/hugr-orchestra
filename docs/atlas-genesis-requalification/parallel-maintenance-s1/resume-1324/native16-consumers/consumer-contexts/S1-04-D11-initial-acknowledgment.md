@@ -1,0 +1,1 @@
+Meu handle real é `/root/native16_d11_consumer`. Este contexto não recebeu fontes, respostas nem oracle. Aguardarei a abertura do caso S1-04-D11, sem escolher consulta antes da admissão.

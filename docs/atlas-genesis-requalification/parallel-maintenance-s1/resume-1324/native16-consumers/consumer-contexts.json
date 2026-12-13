@@ -1,0 +1,69 @@
+{
+  "schema": "genesis.native16-fresh-consumer-contexts/v1",
+  "recorded_utc": "2026-12-13T15:32:49.110140+00:00",
+  "source": "ROOT transcription of exact visible task dispatch and acknowledgment messages; not a provider byte attestation",
+  "contexts": [
+    {
+      "id": "S1-04-D11",
+      "handle": "/root/native16_d11_consumer",
+      "fork_turns": "none",
+      "task_creation_observed": true,
+      "status": "INITIAL_ACKNOWLEDGED_AWAITING_ADMISSION_AND_CASE_OPEN",
+      "initial_instruction": {
+        "path": "consumer-contexts/S1-04-D11-initial-instruction.txt",
+        "bytes": 2379,
+        "sha256": "451a7f04db3df94c6cacec7f348a64029a32f281ce2b5bf7e69f18ce484b689b"
+      },
+      "initial_acknowledgment": {
+        "path": "consumer-contexts/S1-04-D11-initial-acknowledgment.md",
+        "bytes": 189,
+        "sha256": "57f5af6a4d84412fa1dd61df72a91fb220f98908f11a6304da8be716ae7f1319"
+      },
+      "query_selected": false,
+      "native_response_delivered": false,
+      "oracle_delivered": false
+    },
+    {
+      "id": "S1-04-D12",
+      "handle": "/root/native16_d12_consumer",
+      "fork_turns": "none",
+      "task_creation_observed": true,
+      "status": "INITIAL_ACKNOWLEDGED_AWAITING_ADMISSION_AND_CASE_OPEN",
+      "initial_instruction": {
+        "path": "consumer-contexts/S1-04-D12-initial-instruction.txt",
+        "bytes": 2385,
+        "sha256": "7c047943fd2d21eadb32721003563acf92fdcf62066fe016fa839d8973be9921"
+      },
+      "initial_acknowledgment": {
+        "path": "consumer-contexts/S1-04-D12-initial-acknowledgment.md",
+        "bytes": 208,
+        "sha256": "7834d9e7d3194aa47fc5f30958668191a1282800003a119d0d03b8e479c67471"
+      },
+      "query_selected": false,
+      "native_response_delivered": false,
+      "oracle_delivered": false
+    },
+    {
+      "id": "S1-04-D13",
+      "handle": "/root/native16_d13_consumer",
+      "fork_turns": "none",
+      "task_creation_observed": true,
+      "status": "INITIAL_ACKNOWLEDGED_AWAITING_ADMISSION_AND_CASE_OPEN",
+      "initial_instruction": {
+        "path": "consumer-contexts/S1-04-D13-initial-instruction.txt",
+        "bytes": 2377,
+        "sha256": "d3a17ea00371f96fa4871956797cb1e9c69732f377bd9ff874ed1404310176df"
+      },
+      "initial_acknowledgment": {
+        "path": "consumer-contexts/S1-04-D13-initial-acknowledgment.md",
+        "bytes": 165,
+        "sha256": "5e2c12658586f2933dffe35d7c3cabb1b5df4811afee2342978faf6845b54783"
+      },
+      "query_selected": false,
+      "native_response_delivered": false,
+      "oracle_delivered": false
+    }
+  ],
+  "native_operation_count": 0,
+  "sandbox_claim": "Instruction-scoped contexts sharing tools; no operating-system sandbox asserted."
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "genesis.native16-consumer-generation-allocation-provenance/v1",
+  "allocation_kind": "ROOT_PROSPECTIVE_METADATA_ONLY",
+  "allocation_seed": {
+    "schema": "genesis.root-generation-allocation-seed/v1",
+    "allocator": "/root",
+    "candidate_id": "18ab46b7da9f805ad56bed36996b82e51436e40cb67530318b263034cd78e300",
+    "execution_id": "genesis-native16-consumers-1324cbe454b9-first-use-01",
+    "allocated_utc": "2026-12-13T15:30:08.807741+00:00",
+    "nonce_hex": "f166d38600b9e1c97541cb4c400183030c7e0154951a08e8bd0fda42b8373a64"
+  },
+  "derivation": "sha256(UTF-8 JSON of allocation_seed, keys sorted, compact separators, no trailing newline)",
+  "generation": "32f8c4bc7b299cfe4b64c0a9fa446a6ce64c9e2b096dbf1ba7011339fc75e2a4",
+  "allocation": {
+    "path": "generation-allocation.json",
+    "bytes": 742,
+    "sha256": "f3b234145d1b8b6d5882546597d25d1dfb97b1ed31cc33bc908643a3dca94396"
+  },
+  "native_identity_claim": false,
+  "basis": {
+    "campaign_checkpoint": "43b9692bc0a090563f269f337338750bd83cc8c7",
+    "preparation_control_commit": "0dd01ae25da759e78821c066042197ea3dd8ec1d",
+    "preparation_run_id": 49124961305,
+    "preparation_job_id": 151114524548,
+    "preparation_status": "PREPARATION_COMPLETE_REVIEW_REQUIRED",
+    "native_generation_observed_in_preparation": "NOT_ASSIGNED",
+    "native_admission_observed": "NOT_RUN",
+    "native_consumption_observed": "NOT_RUN",
+    "qualification_ref": "native16-ci-49124961305/qualification.json",
+    "remaining_original_cases_ref": "remaining-work-map.json",
+    "selected_first_use_cases": [
+      "S1-04-D11",
+      "S1-04-D12",
+      "S1-04-D13"
+    ],
+    "execution_branch_read": "genesis-upper-1324: GitHub API 404 before allocation",
+    "mailbox_branch_read": "genesis-upper-mailbox1324: GitHub API 404 before allocation"
+  },
+  "scope": "One new admission and first use of S1-04-D11, S1-04-D12 and S1-04-D13 in sequence on one Linux CI host, following actual paired bindings and ROOT exact ratification. No prior generation, ledger or initialized descriptor is resumed.",
+  "policy_selection": "Each fixed policy is installed atomically only after the prior CLI process groups have exited and, between consumers, after the prior consumer has explicitly finished. All earlier ledgers, descriptor, manifest and generation remain unchanged.",
+  "native_operations_for_allocation": 0,
+  "consumers_spawned_for_allocation": 0,
+  "judgment_claimed": false,
+  "admission_claimed": false,
+  "ratification_claimed": false,
+  "closed_calls_replayed": false,
+  "budget_reset_authorized": false
+}

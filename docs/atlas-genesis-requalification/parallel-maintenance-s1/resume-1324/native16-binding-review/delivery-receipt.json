@@ -1,0 +1,63 @@
+{
+  "schema": "genesis.native16-binding-review-delivery/v1",
+  "status": "LOCAL_FIXED_PUBLIC_PACKAGE_READY_FOR_ROOT_VERIFICATION_NO_DISPATCH",
+  "assembled_utc": "2026-12-13T15:34:36.271283+00:00",
+  "manifest": {
+    "path": "manifest.json",
+    "bytes": 42919,
+    "sha256": "69fd169ef4d472cf64d123ae3d25cab46529331df5f672b40ae3fb914e9b33c1"
+  },
+  "allowlist": {
+    "path": "allowlist.json",
+    "bytes": 10576,
+    "sha256": "3fb90c24ed57980651931a6f2b9588b0af7c3e82f72b7bfdbdfe3dd7e3e796b4"
+  },
+  "zip": {
+    "path": "delivery/native16-binding-review-public.zip",
+    "bytes": 2187098,
+    "sha256": "a27c7dd0c296f59155e6660243f3dd1a32d1428727d7238ea7e479939e62a905"
+  },
+  "review_file_count_including_manifest": 160,
+  "review_file_bytes_including_manifest": 8063549,
+  "zip_members_verified_against_local_bytes": 160,
+  "core_objects": {
+    "review-request.md": {
+      "path": "review-request.md",
+      "bytes": 7886,
+      "sha256": "653a769cfcb0c9c39792d1b39400af25446c9c9efe17f0a8cb7d6b801f83d5ae"
+    },
+    "entry-map.json": {
+      "path": "entry-map.json",
+      "bytes": 246562,
+      "sha256": "782a6a9cb8e7573e53494ee407e4eb7370f935aa4fa336ae6d1bd41baaaccbe8"
+    },
+    "criteria-mapping.json": {
+      "path": "criteria-mapping.json",
+      "bytes": 4317,
+      "sha256": "e05ac63d6daf8b594dedcf2bbb471cd587d8b565620af413ebb5b2b5910ef2fb"
+    },
+    "response-format.json": {
+      "path": "response-format.json",
+      "bytes": 13186,
+      "sha256": "e6cbf1d635172b3a4478a40e15001a6f8220741be92fb71b250f1e61d51a3f96"
+    },
+    "execution-allocation-map.json": {
+      "path": "execution-allocation-map.json",
+      "bytes": 4781,
+      "sha256": "470f72a95e81232bd9c1658fcea8a9a6fa0a12ded4eaa229a2d2b6eac1dd6e4d"
+    },
+    "package-verification.json": {
+      "path": "package-verification.json",
+      "bytes": 4983,
+      "sha256": "81544fb17d90e35ae3da965060b88211706b160b95c0cc8a290c0b675ba05c5b"
+    }
+  },
+  "native_candidate": "18ab46b7da9f805ad56bed36996b82e51436e40cb67530318b263034cd78e300",
+  "review_dispatches": 0,
+  "native_operations_by_curator": 0,
+  "product_tests_by_curator": 0,
+  "remote_writes_by_curator": 0,
+  "body_or_native_candidate_or_original_executor_modifications": 0,
+  "provider_or_host_byte_attestation_claimed": false,
+  "limits": "Mechanical local container/hash verification only; no semantic admission decision, consumer result or execution authorization."
+}

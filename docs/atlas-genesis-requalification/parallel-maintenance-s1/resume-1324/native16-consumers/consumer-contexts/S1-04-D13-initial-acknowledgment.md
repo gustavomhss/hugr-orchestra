@@ -1,0 +1,1 @@
+Confirmo meu handle real: `/root/native16_d13_consumer`. Este contexto não recebeu fontes, respostas ou oracle. Aguardarei a abertura do caso sem escolher consulta.

@@ -1,0 +1,128 @@
+{
+  "schema": "genesis.recovered-operation-state/v2",
+  "recorded_utc": "2026-12-13T13:48:03.618065+00:00",
+  "repository": "gustavomhss/hugr-orchestra",
+  "branch": "genesis-requalification",
+  "campaign_head": "43b9692bc0a090563f269f337338750bd83cc8c7",
+  "campaign_tree": "069b1332ff366eb17c5d753370a93ac706a7afd5",
+  "recovery_basis": "Verified remote branch and recovered public packet archive; local working files recreated after temporary workspace renewal.",
+  "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "last_integrated_guard": {
+    "tested_commit": "ff078ef28d0a52ac2b3c6a53564aeba2a7352ac4",
+    "run_id": 49087735480,
+    "status": "SUCCESS",
+    "gates": 0,
+    "warnings": 50,
+    "errors": 0
+  },
+  "D10": {
+    "status": "PAIRED_PASS_CASE_CLOSED",
+    "run_id": 49082257085,
+    "job_id": 150979687803,
+    "control_commit": "862e50decf12fb786116cc70fdda4809863475f9",
+    "index_calls": 1,
+    "read_calls": 1,
+    "body_bytes_total": 43669,
+    "qualification_ref": "d10-ci-49082257085/qualification.json",
+    "qualification_sha256": "d94900b90db9d91163cc750dea34c32152fbd51679f92a61b33edcbf181daf4e",
+    "answer_sha256": "b370d3d2d816ab322bbaa245fb86deb956cb20e66e7bb51c3220c01fa73d8b35",
+    "oracle_release_to_pair": "USER_AUTHORIZED_CASE_ONLY_DELIVERED",
+    "replay": false,
+    "judgment_ref": "reviews/d10-final-release.json",
+    "judgment_sha256": "935807abbff16504917eedf93110cb7009d842fb0262ca0bfce3cc2448925826",
+    "mandatory_findings": [],
+    "closed": true
+  },
+  "documentary_pending": 42,
+  "documentary_accepted_pending_binding": 17,
+  "next_documentary_batch": "Guides Intent L1 + Maintenance Intent L1",
+  "native_operations_this_turn": 0,
+  "native_private_state_restored": false,
+  "closed_historical_calls_preserved": {
+    "historical": 40,
+    "corrective": 21,
+    "repeat": false
+  },
+  "writer": "/root",
+  "constraints": [
+    "GitHub MCP writes only; expected SHA, no force",
+    "Native product/build/test execution Linux CI only",
+    "No rehosting initialized native state",
+    "No replay/reset of closed consumer calls",
+    "Same judges may directly read only enumerated public files in frozen manifest packets; user authorization is prospective across lots; no edits/native/oracle/peer opinions/delegation"
+  ],
+  "remaining_original_cases": [
+    "S1-O1",
+    "S1-O2",
+    "S1-04-M1",
+    "S1-04-M2",
+    "S1-04-D11",
+    "S1-04-D12",
+    "S1-04-D13"
+  ],
+  "checkpoint_saved_utc": "2026-12-13T15:36:31.346099+00:00",
+  "extensions_l1_packet": {
+    "state": "PAIRED_DOCUMENTARY_PASS",
+    "commit": "380cd6149e1b8c609000e27c91fbe7fbacb37850",
+    "packet_bytes": 95217,
+    "packet_sha256": "6ceb0118d42842154fed2d93f1bf7a1a24fc2b0b1659eea17da210461049d6ca",
+    "release": "reviews/extensions-l1-release.json"
+  },
+  "native16": {
+    "state": "PREPARATION_COMPLETE_REVIEW_REQUIRED",
+    "control_commit": "0dd01ae25da759e78821c066042197ea3dd8ec1d",
+    "receipt_commit": "9a82e038920c948a331ae62b305e3b4553091511",
+    "branch": "genesis-native16-1324",
+    "actual_native_results_claimed": true,
+    "native_prepare_calls": 2,
+    "admission_calls": 0,
+    "consumer_query_calls": 0,
+    "candidate_v2": "18ab46b7da9f805ad56bed36996b82e51436e40cb67530318b263034cd78e300",
+    "generation": null
+  },
+  "prospective_public_read_authorization": "public-review-read-authorization-20261213.json",
+  "native16_preparation": {
+    "run_id": 49124961305,
+    "job_id": 151114524548,
+    "status": "SUCCESS_CAS_ONLY_NOT_ADMITTED",
+    "control_commit": "0dd01ae25da759e78821c066042197ea3dd8ec1d",
+    "qualification": "native16-ci-49124961305/qualification.json",
+    "first_failure_preserved": 49124222793
+  },
+  "extensions_l2_review": {
+    "freeze_commit": "f3e35502f78575e6747c71ca81bd5492d760feba",
+    "manifest_sha256": "d053f11b49a79f9783e54f710b6d0af20336650be519120e1815490743558c84",
+    "same_pair_activated_direct_read": true,
+    "pair_final": "PAIRED_DOCUMENTARY_PASS",
+    "release_ref": "reviews/extensions-l2-r1-release.json",
+    "release_sha256": "2e6b1599495d389f03a8ffd62c0825ffb2e387a142d3604cb7065045fa5b6ac3",
+    "publication_commit": "43b9692bc0a090563f269f337338750bd83cc8c7",
+    "local_pass_cells": 42,
+    "complete_CC2": "HOLD",
+    "mandatory_findings": []
+  },
+  "consumer_executor": {
+    "state": "FROZEN_AUTHORED_NOT_RUN",
+    "commit": "43b9692bc0a090563f269f337338750bd83cc8c7",
+    "manifest_sha256": "fa80e956b10fda293c59268548ece040aa2054709e7342b52d055681f9a49742",
+    "executor_sha256": "d530e5a0951ecd54deaa938d5797582b4253b5dc3187b8db0c0e13773bd513a1",
+    "configuration_nulls": 33,
+    "binding_decision_nulls": 128,
+    "actual_native_operations": 0
+  },
+  "native16_binding_review": {
+    "state": "PUBLIC_FROZEN_PENDING_PAIRED_REVIEW",
+    "manifest": "native16-binding-review/manifest.json",
+    "manifest_sha256": "69fd169ef4d472cf64d123ae3d25cab46529331df5f672b40ae3fb914e9b33c1",
+    "required_cells": 128,
+    "actual_cells": 0
+  },
+  "prospective_consumer_generation": "32f8c4bc7b299cfe4b64c0a9fa446a6ce64c9e2b096dbf1ba7011339fc75e2a4",
+  "consumer_contexts": [
+    "/root/native16_d11_consumer",
+    "/root/native16_d12_consumer",
+    "/root/native16_d13_consumer"
+  ],
+  "consumer_context_state": "FRESH_ACK_ONLY_NO_QUERIES",
+  "mailbox_initial_commit": "43b9692bc0a090563f269f337338750bd83cc8c7"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "genesis.native16-initial-mailbox-lease/v1",
+  "repository": "gustavomhss/hugr-orchestra",
+  "branch": "genesis-upper-mailbox1324",
+  "initial_commit": "43b9692bc0a090563f269f337338750bd83cc8c7",
+  "initial_tree": "069b1332ff366eb17c5d753370a93ac706a7afd5",
+  "absence_observed_before_create": true,
+  "creation": "GitHub MCP create_branch",
+  "readback_confirmed": true,
+  "request_envelopes_published": 0,
+  "created_by": "/root",
+  "recorded_utc": "2026-12-13T15:32:49.110404+00:00"
+}

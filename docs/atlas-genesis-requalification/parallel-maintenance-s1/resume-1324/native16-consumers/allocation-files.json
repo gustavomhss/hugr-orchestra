@@ -1,0 +1,37 @@
+{
+  "schema": "genesis.root-prospective-allocation-files/v1",
+  "generation": "32f8c4bc7b299cfe4b64c0a9fa446a6ce64c9e2b096dbf1ba7011339fc75e2a4",
+  "native_operation_count": 0,
+  "files": [
+    {
+      "path": "generation-allocation.json",
+      "bytes": 742,
+      "sha256": "f3b234145d1b8b6d5882546597d25d1dfb97b1ed31cc33bc908643a3dca94396"
+    },
+    {
+      "path": "generation-allocation-provenance.json",
+      "bytes": 2577,
+      "sha256": "9490cad3be92dee5f83eb5c1dde1c27c9ea8050430c89ca5406e34f76175a988"
+    },
+    {
+      "path": "evaluation-policy.json",
+      "bytes": 560,
+      "sha256": "e3c591046b4c02fb22968e0c58fc1088b870018e80a431052f6345ba03bf7246"
+    },
+    {
+      "path": "read-policy-S1-04-D11.json",
+      "bytes": 618,
+      "sha256": "226462de827cd5584caff0259ee5cb26dee60089c090aef0eb3199fde2d06375"
+    },
+    {
+      "path": "read-policy-S1-04-D12.json",
+      "bytes": 618,
+      "sha256": "75f896a1dc887f4f259c2e7fe9ee3bc4c10fb00132dbed3a3149c29dd0b91e0b"
+    },
+    {
+      "path": "read-policy-S1-04-D13.json",
+      "bytes": 618,
+      "sha256": "ab26030ccf6f9b57891ba2fac6fdafe555b62a815ed708b7fe8dd57954a704c1"
+    }
+  ]
+}
