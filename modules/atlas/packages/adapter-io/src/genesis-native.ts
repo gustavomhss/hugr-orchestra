@@ -7,7 +7,7 @@ import { nativeFormatUrl, nativePath, nativeRecord, nativeReferenceKey, nativeRe
 import type { NativeReference } from "./genesis-native-format.js"
 import { decodeNativeUtf8, nativeBlobSha, nativeBody, nativeCasDirectory, nativeImplementation, nativeIoUrl, nativePut, nativeRoot, nativeSha256, readNativeFile } from "./genesis-native-io.js"
 import { nativeBindingUrl, validateNativeBinding } from "./genesis-native-binding.js"
-import { observeOwnershipInput, ownershipInput, ownershipInputMaxBytes } from "./ownership-input.js"
+import { observeOwnershipInput, observeOwnershipMembership, ownershipInput, ownershipInputMaxBytes } from "./ownership-input.js"
 import { ownershipClaim } from "./ownership-access.js"
 import { headSha } from "./run-git.js"
 import { createDiskStore } from "./store.js"
@@ -61,9 +61,18 @@ export function prepareNativePackage(repoPath: string, packagePath: string): Pre
     // Protocol/contract evidence is also a live input. The transport JSON is immutable evidence,
     // not a whole-scope dependency that would invalidate unrelated artifacts whenever a WP is added.
     const inputKeys = [...new Set([...source.input_keys, `file:${nativeReferencePath(pack.protocol_ref)}`])]
+    const declaredKeys = new Set(inputKeys)
     const inputs = inputKeys.map((key) => {
-      const observed = observeOwnershipInput(root, key)
+      const membership = key.startsWith("members:") ? observeOwnershipMembership(root, key) : undefined
+      const observed = membership ?? observeOwnershipInput(root, key)
       if (observed.kind !== "present") throw new Error(`native-input-${observed.kind}: ${key}`)
+      if (membership?.kind === "present") {
+        // Rebuild requires complete per-member bindings (G2.2 RB-14). A directory version
+        // alone detects names, not content edits. Require the producer to declare the full
+        // captured selection explicitly; never invent bindings after review or filter members.
+        const unbound = membership.members.find((path) => !declaredKeys.has(`file:${path}`))
+        if (unbound !== undefined) throw new Error(`native-membership-input-coverage: ${source.key}: ${key}: file:${unbound}`)
+      }
       const bytes = key.startsWith("file:") ? readNativeFile(root, key.slice(5), ownershipInputMaxBytes) : undefined
       if (bytes !== undefined && expectedFiles.has(key.slice(5)) && nativeSha256(bytes) !== expectedFiles.get(key.slice(5)))
         throw new Error(`native-source-drift: ${key}`)

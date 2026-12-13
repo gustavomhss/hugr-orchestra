@@ -11,8 +11,9 @@ import { evaluationRuntimeIdentity } from "../src/evaluation-runtime-identity.js
 import { nativeSha256 } from "../src/genesis-native-io.js"
 
 // Synthetic fixtures ONLY: neither votes nor runtime operations for the Genesis campaign.
-function fixture() {
+function fixture(withMembership = false) {
   const store = createStore(), current = new Map([ ["file:source", "s1"], ["file:recipe", "r1"] ])
+  if (withMembership) { current.set("members:src", "members-1"); current.set("file:src/member", "member-1") }
   const source = { body: "old body" }, calls: string[] = []
   const plan = store.put({ schema: "genesis-evaluation-plan/v1", consumer_ids: ["test"], consumer_modes: { test: "routine" }, read_limits: { routine: { index_calls: 2, read_calls: 2, body_bytes_total: 1024 } }, maintenance: { synthetic: true }, isolation: { root: "/synthetic", original_root: "/original" } })
   const evaluation = { phase: "evaluation" as const, evaluationPlan: plan, obligationSet: store.put({ obligations: "unchanged synthetic" }) }
@@ -42,10 +43,10 @@ function fixture() {
     scope: "test.scope", roots: { entry: "entry" }, entries: [{ key: "entry", artifact: store.put(artifact) }] }
   const prepared: PreparedEvaluation = { schema: "genesis-native-prepared/v2", candidate_id: candidateId, candidate }
   const request: EvaluationRebuildRequest = { store, baseline: prepared, manifest: store.put(manifest), context, targetGeneration: id({ generation: "target" }),
-    recipes: new Map([["entry", { key: "entry", recipeInputKey: "file:recipe", recipeVersion: "r1", declaredInputs: ["file:source", "file:recipe"], required: [],
-      run: (input: OwnershipRecipeInput) => { calls.push("entry"); return { body: new TextDecoder().decode(input.bytes.get("file:source")) } } }]]),
+    recipes: new Map([["entry", { key: "entry", recipeInputKey: "file:recipe", recipeVersion: "r1", declaredInputs: [...current.keys()], required: [],
+      run: (input: OwnershipRecipeInput) => { calls.push("entry"); const body = new TextDecoder().decode(input.bytes.get("file:source")); return { body: withMembership ? body.trimEnd() : body } } }]]),
     observe: (key) => current.has(key) ? { kind: "present", version: current.get(key)! } : { kind: "absent" },
-    readCapturedBytes: (key) => new TextEncoder().encode(key === "file:source" ? source.body : "recipe bytes"), listMembers: () => [],
+    readCapturedBytes: (key) => new TextEncoder().encode(key === "file:source" ? source.body : "recipe bytes"), listMembers: () => withMembership ? ["src/member"] : [],
     semanticEvidence: (key, target) => [store.put({ newSemantic: "a", key, target }), store.put({ newSemantic: "b", key, target })] }
   return { store, current, source, calls, request }
 }
@@ -76,6 +77,25 @@ describe("two-stage private evaluation rebuild, synthetic CI only", () => {
     expect(result.kind).toBe("evaluation-reuse")
     expect(f.calls).toEqual([])
     expect(result.kind === "evaluation-reuse" && result.manifest).toBe(f.request.manifest)
+  })
+
+  it("reuses complete membership bindings and preserves their scope on a same-result content edit", () => {
+    const f = fixture(true)
+    expect(prepareEvaluationUpdate(f.request).kind).toBe("evaluation-reuse")
+    expect(f.calls).toEqual([])
+    let semanticCalls = 0
+    f.source.body = "old body\n"; f.current.set("file:source", "s2")
+    const target = prepareEvaluationUpdate({ ...f.request, semanticEvidence: () => { semanticCalls++; return undefined } })
+    expect(target.kind).toBe("prepared-evaluation-update")
+    if (target.kind !== "prepared-evaluation-update") return
+    expect(target.affected).toEqual(["entry"]); expect(target.calls).toEqual(["entry"])
+    expect(f.calls).toEqual(["entry"]); expect(semanticCalls).toBe(0)
+    const before = f.request.baseline.candidate, after = target.prepared.candidate
+    expect(after.observations.map((input) => input.key).sort()).toEqual(before.observations.map((input) => input.key).sort())
+    expect(after.entries[0]!.artifact.result).toBe(before.entries[0]!.artifact.result)
+    expect(after.entries[0]!.inputs.find((input) => input.key === "file:source")?.version).toBe("s2")
+    for (const key of ["members:src", "file:src/member"])
+      expect(after.entries[0]!.inputs.find((input) => input.key === key)).toEqual(before.entries[0]!.inputs.find((input) => input.key === key))
   })
 
   it("produces new candidate before new exact reviews, then only a private phase-preserving manifest", () => {

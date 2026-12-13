@@ -67,7 +67,7 @@ function fixture() {
     contract: { criteria: ["fixture-source-binding"], oracle_ref: reference("native/oracle.md") },
     required_artifact_keys: ["evidence", "entry", "navigation"],
     artifacts: [artifact("evidence", "bodies/evidence.md", 1, "evidence", "src/util.ts"), artifact("entry", "bodies/entry.md", 4, "entry", "src/util.ts"), artifact("navigation", "bodies/navigation.md", 2, "component", "src/native-nav.ts")],
-    roots: { entry: "entry" }, missing_required_artifact_keys: [], known_limits: ["Synthetic test data only"],
+    roots: { entry: "entry", component: "navigation" }, missing_required_artifact_keys: [], known_limits: ["Synthetic test data only"],
   }
   pack.artifacts[1]!.build_dependencies = [{ key: "evidence", same_package: true }]
   pack.artifacts[1]!.navigation = ["navigation"]
@@ -102,11 +102,15 @@ import { prepareEvaluationUpdate } from "../src/evaluation-rebuild.js"
 import { createDiskStore } from "../src/store.js"
 import { ownershipInput } from "../src/ownership-input.js"
 import { nativeCasDirectory } from "../src/genesis-native-io.js"
-import { OWNERSHIP_ADMISSION_CRITERIA } from "@atlas/knowledge"
+import { OWNERSHIP_ADMISSION_CRITERIA, isEvaluationOwnershipManifest } from "@atlas/knowledge"
 
 describe("isolated evaluation composed admission, synthetic CI only", () => {
   it("prepares, admits with exact new fixture decisions, reads with bounds, survives restart and refuses operational access and source drift", async () => {
-    const original = fixture(), origin = original.prepare()
+    const original = fixture()
+    original.write("native/evaluation-plan.json", "Synthetic original-plan placeholder, before isolated preparation.\n")
+    // Shared authority may also be an entry's declared input; another closure must not hide its drift.
+    original.pack.artifacts[2]!.input_keys.push("file:native/evaluation-plan.json", "file:native/semantic-a.md")
+    const origin = original.prepare()
     const root = mkdtempSync(join(tmpdir(), "atlas-evaluation-positive-"))
     cleanups.push(() => rmSync(root, { recursive: true, force: true }))
     cpSync(join(original.repoPath, "src"), join(root, "src"), { recursive: true })
@@ -118,7 +122,9 @@ describe("isolated evaluation composed admission, synthetic CI only", () => {
       criteria: origin.candidate.criteria, normative_refs: [ref("native/protocol.md")], oracle_refs: [ref("native/oracle.md")], status: "PENDING_FINAL_EVIDENCE" })
     write("native/evaluation-plan.json", { schema: "genesis-evaluation-plan/v1", package_path: "native/native-package.json", original_prepared: ref("native/original.json"), obligations: ref("native/obligations.json"),
       entries: origin.candidate.entries.map((e) => ({ key: e.key, semantic_refs: [ref("native/semantic-a.md"), ref("native/semantic-b.md")], applicability: "synthetic semantic unit only", limits: "not campaign acceptance" })),
-      consumer_ids: ["synthetic-case"], consumer_modes: { "synthetic-case": "routine" }, read_limits: { routine: { index_calls: 2, read_calls: 3, body_bytes_total: 4096 } },
+      consumer_ids: ["synthetic-case", "scope-current", "scope-historical", "scope-local-cas", "scope-shared", "scope-plan-overlap", "scope-manifest"],
+      consumer_modes: Object.fromEntries(["synthetic-case", "scope-current", "scope-historical", "scope-local-cas", "scope-shared", "scope-plan-overlap", "scope-manifest"].map((name) => [name, "routine"])),
+      read_limits: { routine: { index_calls: 2, read_calls: 3, body_bytes_total: 4096 } },
       maintenance: { mode: "synthetic-not-run" }, implementation: { "native/recipe.md": ref("native/recipe.md").sha256 }, isolation: { root, original_root: original.repoPath } })
     const prepared = prepareEvaluation(root, "native/evaluation-plan.json"), generation = id({ generation: "synthetic-evaluation" })
     initializeEvaluationStore(root, prepared.candidate_id, generation)
@@ -304,6 +310,80 @@ describe("isolated evaluation composed admission, synthetic CI only", () => {
     expect(await admitEvaluationRebuildTarget(targetRoot, target.prepared, "native/target-approval.json")).toMatchObject({ kind: "evaluation-admission-attempt", emission: { ok: true, data: { emitted: true } } })
     expect(() => composeRuntime(targetRoot)).toThrow("evaluation-operational-composition-refused")
     expect(() => composeRuntime(root)).toThrow("evaluation-operational-composition-refused")
+    // Actual native admission above is unchanged: every entry was checked before publication.
+    // These consumers have separate finite fixture budgets; none resets an existing ledger.
+    const selectScopeConsumer = (consumer: string) => write(".atlas/evaluation-policy.json", {
+      ...operatorPolicy, operations: ["read", "index"], consumer: { id: consumer, mode: "routine" },
+    })
+    const scopeRuntime = () => composeRuntime(root, loadEvaluationAccess(root))
+    const utilPath = join(root, "src/util.ts"), utilBytes = readFileSync(utilPath)
+    writeFileSync(utilPath, "export const changedForScopeControl = true\n")
+    try {
+      selectScopeConsumer("scope-current")
+      expect(scopeRuntime().ownership.read({ scope: "core", key: "entry", maxBytes: 4096 }))
+        .toMatchObject({ kind: "hold", evidence: ["evaluation-input-drift"] })
+      expect(scopeRuntime().ownership.read({ scope: "core", key: "navigation", maxBytes: 4096 }))
+        .toMatchObject({ kind: "ready", historical: false, checked: ["navigation"] })
+      expect(scopeRuntime().ownership.index("core", "component"))
+        .toMatchObject({ kind: "index", key: "navigation", checked: ["navigation"] })
+      selectScopeConsumer("scope-historical")
+      expect(scopeRuntime().ownership.read({ scope: "core", key: "entry", historical: true, maxBytes: 4096 }))
+        .toMatchObject({ kind: "hold", evidence: ["evaluation-input-drift"] })
+      expect(scopeRuntime().ownership.read({ scope: "core", key: "navigation", historical: true, maxBytes: 4096 }))
+        .toMatchObject({ kind: "ready", historical: true, checked: ["navigation"] })
+    } finally { writeFileSync(utilPath, utilBytes) }
+    expect(scopeRuntime().ownership.read({ scope: "core", key: "entry", historical: true, maxBytes: 4096 }))
+      .toMatchObject({ kind: "ready", historical: true })
+
+    const acceptedManifest = store.get(admitted.ownership)
+    if (!isEvaluationOwnershipManifest(acceptedManifest)) throw new Error("synthetic admitted manifest missing")
+    const navigationRef = acceptedManifest.entries.find((entry) => entry.key === "navigation")!.artifact
+    const navigationPath = join(nativeCasDirectory(root), navigationRef.slice(0, 2), navigationRef)
+    const navigationBytes = readFileSync(navigationPath)
+    selectScopeConsumer("scope-local-cas")
+    rmSync(navigationPath)
+    try {
+      expect(scopeRuntime().ownership.read({ scope: "core", key: "entry", maxBytes: 4096 }))
+        .toMatchObject({ kind: "ready", historical: false })
+      expect(scopeRuntime().ownership.read({ scope: "core", key: "navigation", maxBytes: 4096 }))
+        .toMatchObject({ kind: "hold", evidence: ["evaluation-artifact-integrity"] })
+    } finally { writeFileSync(navigationPath, navigationBytes) }
+
+    const sharedPath = join(root, "native/semantic-a.md"), sharedBytes = readFileSync(sharedPath)
+    expect(prepared.candidate.entries.find((entry) => entry.key === "navigation")!.inputs.some((input) => input.key === "file:native/semantic-a.md")).toBe(true)
+    expect(prepared.candidate.entries.find((entry) => entry.key === "entry")!.inputs.some((input) => input.key === "file:native/semantic-a.md")).toBe(false)
+    selectScopeConsumer("scope-shared")
+    writeFileSync(sharedPath, "Changed shared admission evidence\n")
+    try {
+      for (const key of ["entry", "navigation"])
+        expect(scopeRuntime().ownership.read({ scope: "core", key, maxBytes: 4096 }))
+          .toMatchObject({ kind: "hold", evidence: ["evaluation-input-drift"] })
+      expect(scopeRuntime().ownership.index("core", "component").kind).toBe("hold")
+    } finally { writeFileSync(sharedPath, sharedBytes) }
+
+    const planPath = join(root, prepared.candidate.plan_path), planBytes = readFileSync(planPath)
+    expect(prepared.candidate.entries.find((entry) => entry.key === "navigation")!.inputs.some((input) => input.key === `file:${prepared.candidate.plan_path}`)).toBe(true)
+    expect(prepared.candidate.entries.find((entry) => entry.key === "entry")!.inputs.some((input) => input.key === `file:${prepared.candidate.plan_path}`)).toBe(false)
+    selectScopeConsumer("scope-plan-overlap")
+    writeFileSync(planPath, Buffer.concat([planBytes, Buffer.from("\n")]))
+    try {
+      for (const key of ["entry", "navigation"])
+        expect(scopeRuntime().ownership.read({ scope: "core", key, maxBytes: 4096 }))
+          .toMatchObject({ kind: "hold", evidence: ["evaluation-input-drift"] })
+      expect(scopeRuntime().ownership.index("core", "entry").kind).toBe("hold")
+    } finally { writeFileSync(planPath, planBytes) }
+
+    const manifestPath = join(nativeCasDirectory(root), admitted.ownership.slice(0, 2), admitted.ownership)
+    const manifestBytes = readFileSync(manifestPath)
+    selectScopeConsumer("scope-manifest")
+    rmSync(manifestPath)
+    try {
+      for (const key of ["entry", "navigation"])
+        expect(scopeRuntime().ownership.read({ scope: "core", key, maxBytes: 4096 }))
+          .toMatchObject({ kind: "hold", evidence: ["evaluation-manifest-integrity"] })
+      expect(scopeRuntime().ownership.index("core", "component").kind).toBe("hold")
+    } finally { writeFileSync(manifestPath, manifestBytes) }
+
     write(".atlas/evaluation-policy.json", { ...operatorPolicy, operations: ["read", "index"], consumer: { id: "synthetic-case", mode: "routine" } })
     const runtime = () => composeRuntime(root, loadEvaluationAccess(root))
     expect(runtime().ownership.index("core", "entry")).toMatchObject({ kind: "index", evaluation: { phase: "evaluation", evaluationCandidate: prepared.candidate_id } })

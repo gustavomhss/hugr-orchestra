@@ -40,6 +40,25 @@ const isAllowedRel = (relPath: string): boolean =>
  *  negative lookup under a valid root (corroborated by a successful enumeration of the existing
  *  ancestor with identity checks); everything else is `unavailable`. */
 export function observeOwnershipInput(repoPath: string, key: string, seams: OwnershipObserveSeams = {}): OwnershipInputObservation {
+  return observeOwnershipInputCaptured(repoPath, key, seams)
+}
+
+export type OwnershipMembershipObservation =
+  | { readonly kind: "present"; readonly version: string; readonly members: readonly string[] }
+  | { readonly kind: "absent" | "unavailable" }
+
+/** The exact effective list whose bytes produced a members:v2 observation. This is the same
+ *  strict observer, not a second enumeration or a caller-filtered view of the directory. */
+export function observeOwnershipMembership(repoPath: string, key: string, seams: OwnershipObserveSeams = {}): OwnershipMembershipObservation {
+  if (!key.startsWith("members:")) return { kind: "unavailable" }
+  let members: readonly string[] | undefined
+  const observed = observeOwnershipInputCaptured(repoPath, key, seams, (captured) => { members = [...captured] })
+  if (observed.kind !== "present") return observed
+  return members === undefined ? { kind: "unavailable" } : { ...observed, members }
+}
+
+function observeOwnershipInputCaptured(repoPath: string, key: string, seams: OwnershipObserveSeams,
+  captureMembers?: (members: readonly string[]) => void): OwnershipInputObservation {
   const prefix = key.startsWith("file:") ? "file:" : key.startsWith("members:") ? "members:" : undefined
   if (prefix === undefined) return { kind: "unavailable" }
   const relPath = key.slice(prefix.length)
@@ -141,7 +160,9 @@ export function observeOwnershipInput(repoPath: string, key: string, seams: Owne
       if (stillThere.isSymbolicLink || !stillThere.isDirectory) return { kind: "unavailable" }
     } catch { return { kind: "unavailable" } }
     effective.sort()
-    return { kind: "present", version: String(id({ kind: "ownership-membership", version: 2, bytes: Array.from(new TextEncoder().encode(effective.join("\0"))) })) }
+    const version = String(id({ kind: "ownership-membership", version: 2, bytes: Array.from(new TextEncoder().encode(effective.join("\0"))) }))
+    captureMembers?.(effective)
+    return { kind: "present", version }
   }
   const missingAncestor = ancestorAbsent(relPath)
   if (missingAncestor === "unavailable") return { kind: "unavailable" }

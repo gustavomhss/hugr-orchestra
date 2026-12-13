@@ -1,0 +1,92 @@
+{
+  "schema": "genesis.runtime-followup-patch/v1",
+  "base_runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "ci_bootstrap_sha256": "12e5917b8b634f12636c57e7b91b276ceca3d2614b34a9785f37fea637b25933",
+  "patches": [
+    {
+      "name": "membership-preflight.patch",
+      "sha256": "57a6abc231cd6d3656253791511fd20d5093e733f0a431699fd5670e1a16c860",
+      "bytes": 11395
+    },
+    {
+      "name": "scope-local-v2.patch",
+      "sha256": "49e4f9780efd322501d4819413857facb0fcc12dc7ae0840e7ea697c7156dfda",
+      "bytes": 29382
+    }
+  ],
+  "files": [
+    {
+      "path": "modules/atlas/packages/adapter-io/src/genesis-native.ts",
+      "base_sha256": "07c8103ef3809ff6d91e8678fa4193e397706a93f7705fc990aaa29d32d44a84",
+      "new_sha256": "46af62d9841331992886ab3a56b10b008ca97976e49d3c3e6cd19bb93ef64cb0",
+      "base_bytes": 12432,
+      "new_bytes": 13173
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/ownership-input.ts",
+      "base_sha256": "9cb3d220d5f2de83e34c0303e5e6744c83e08a22e5ffdf5f5151355d88056f36",
+      "new_sha256": "f08b583367051a9640423273f7188e37c8a58e8b8956ff3e1a1b9d1cff5fbfb0",
+      "base_bytes": 10304,
+      "new_bytes": 11487
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/evaluation-rebuild.test.ts",
+      "base_sha256": "0dfb9a23fb59a906077ca75c010bcf17ea58e39f7e9e93486fa91defff8b3516",
+      "new_sha256": "d5e2f74f51a435890ff3cd5de60d3015f903a012e4027161f7cb74d1f1712dc5",
+      "base_bytes": 11211,
+      "new_bytes": 12767
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/genesis-native.test.ts",
+      "base_sha256": "cc156c5d4d174314ab4dd8a245c8ca823597837ce3fb160e1bf25afe16b15a29",
+      "new_sha256": "4ff15b20d975a55582864b2613cb0f80b37bdd877371eddaccec775805eab65f",
+      "base_bytes": 17893,
+      "new_bytes": 19266
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/evaluation-manifest-binding.ts",
+      "base_sha256": "ed6c4a178c4f720b4db662cb1566252ac2ea885e48faa6548ff1b9b75ea0cee0",
+      "new_sha256": "ce5239bf93c05051af2bc313a7d970092caf81e31153e12f5acd19b687db9e30",
+      "base_bytes": 3164,
+      "new_bytes": 8812
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/ownership-access.ts",
+      "base_sha256": "b7c401180b3e9f6d634e6c2de0bb920751dcb2a0072887902cd6e1e9ccd60308",
+      "new_sha256": "f49a85ad140afe3625945a1172a6eaee323f815c0c4b7a15a5a603667db8239e",
+      "base_bytes": 4582,
+      "new_bytes": 4758
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/genesis-evaluation.test.ts",
+      "base_sha256": "40c8ff865358b4b609ba01c2ec2af97380f972ae78592dc6a2101782b8043989",
+      "new_sha256": "92b719d190479aff00a6fe9355ac5b3ecacd6a3b057951967b3bae6a62c5e722",
+      "base_bytes": 26852,
+      "new_bytes": 32717
+    },
+    {
+      "path": "modules/atlas/packages/knowledge/src/ownership/read.ts",
+      "base_sha256": "3489e4b680a53b32bc03456d7bdaea2334a72141ba772189aed561abd5fd3404",
+      "new_sha256": "a5cb2f3b0c438f83b8f058387348ef1a7a7b5689f323467e3ea9cfc6da071616",
+      "base_bytes": 12979,
+      "new_bytes": 13520
+    },
+    {
+      "path": "modules/atlas/packages/knowledge/test/ownership-evaluation.test.ts",
+      "base_sha256": "b177cbd8a9956911e6ff0d78f8da909836c7a11bb540213d9e2d0099e0e37a6b",
+      "new_sha256": "567c022207a0ba5c79d437cf55277af2e12a43761af634cf5e49333b79ac1aa9",
+      "base_bytes": 11348,
+      "new_bytes": 14511
+    }
+  ],
+  "tests": [
+    "packages/adapter-io/test/genesis-native.test.ts",
+    "packages/adapter-io/test/evaluation-rebuild.test.ts",
+    "packages/adapter-io/test/genesis-evaluation.test.ts",
+    "packages/knowledge/test/ownership-evaluation.test.ts",
+    "packages/adapter-io/test/ownership-input.test.ts",
+    "packages/adapter-io/test/ownership-observe.test.ts",
+    "packages/adapter-io/test/ownership-rebuild.test.ts"
+  ],
+  "scope": "Compile successor and run affected synthetic regressions; no live campaign candidate, admission, consumer or budget operation."
+}

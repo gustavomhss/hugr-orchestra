@@ -26,7 +26,7 @@ export function createOwnershipAccess(deps: {
 }) {
   const fail = (reason: OwnershipRefusal["reason"], evidence: readonly string[]): OwnershipRefusal => ({ kind: "hold", reason, evidence,
     ...(deps.evaluation === undefined ? {} : { evaluation_context: { ...deps.evaluation.context, phase: "evaluation", manifest: null } }) })
-  const published = (scope: string, operation: "read" | "index" = "read") => {
+  const published = (scope: string, operation: "read" | "index" = "read", selection?: Pick<OwnershipQuery, "key" | "need">) => {
     if (deps.evaluation !== undefined) {
       try { assertEvaluationComposition(deps.evaluation.root, deps.evaluation); deps.evaluation.assert(operation) } catch { return fail("ownership-untrusted", ["evaluation-policy-denied"]) }
       if (scope !== deps.evaluation.scope) return fail("ownership-scope", [scope])
@@ -52,7 +52,7 @@ export function createOwnershipAccess(deps: {
     if (refs.length === 0) return fail("ownership-unpublished", [scope])
     if (refs.length !== 1) return fail("ownership-ambiguous", [scope])
     if (deps.evaluation !== undefined) {
-      const refused = evaluationManifestRefusal(deps.access.store, refs[0]!, deps.evaluation, deps.current)
+      const refused = evaluationManifestRefusal(deps.access.store, refs[0]!, deps.evaluation, deps.current, selection)
       if (refused !== undefined) return fail("ownership-untrusted", [refused])
     }
     return { manifest: refs[0]! }
@@ -61,15 +61,15 @@ export function createOwnershipAccess(deps: {
   return {
     read(query: OwnershipQuery): OwnershipRead {
       try { deps.evaluation?.charge("read") } catch { return fail("ownership-limit", ["evaluation-budget-refused"]) }
-      const selected = published(query.scope)
-      const result = "kind" in selected ? selected : readOwnership(deps.access.store, selected.manifest, query, deps.current, deps.evaluation?.context)
+      const selected = published(query.scope, "read", query)
+      const result = "kind" in selected ? selected : readOwnership(deps.access.store, selected.manifest, query, deps.current, deps.evaluation?.context, { evaluationSelection: "required-closure" })
       if (result.kind !== "hold") try { deps.evaluation?.charge("body", new TextEncoder().encode(result.body).length) } catch { return fail("ownership-limit", ["evaluation-budget-refused"]) }
       return result
     },
     index(scope: string, need: OwnershipNeed): OwnershipIndex {
       try { deps.evaluation?.assert("index"); deps.evaluation?.charge("index") } catch { return fail("ownership-untrusted", ["evaluation-policy-denied"]) }
-      const selected = published(scope, "index")
-      return "kind" in selected ? selected : indexOwnership(deps.access.store, selected.manifest, { scope, need }, deps.current, deps.evaluation?.context)
+      const selected = published(scope, "index", { need })
+      return "kind" in selected ? selected : indexOwnership(deps.access.store, selected.manifest, { scope, need }, deps.current, deps.evaluation?.context, { evaluationSelection: "required-closure" })
     },
   }
 }

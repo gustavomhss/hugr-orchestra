@@ -16,6 +16,12 @@ import {
   isOwnershipReview,
 } from "./shape.js"
 
+export interface OwnershipReadOptions {
+  /** Only the governed selector uses this after checking shared candidate/manifest authority.
+   * Admission and default evaluation resolution continue to validate every entry. */
+  readonly evaluationSelection?: "required-closure"
+}
+
 /** Low-level CAS resolver; publication authority is supplied only by the existing governed adapter. */
 export function readOwnership(
   store: StoreApi,
@@ -23,10 +29,11 @@ export function readOwnership(
   query: OwnershipQuery,
   current: (key: string) => string | undefined,
   context?: OwnershipEvaluationContext,
+  options: OwnershipReadOptions = {},
 ): OwnershipRead {
   if (context !== undefined && !isOwnershipEvaluationContext(context)) return hold("ownership-phase", [manifestRef, "invalid-context"])
   const captured = context === undefined ? undefined : { ...context, evaluation: { ...context.evaluation } }
-  const read = resolveOwnership(store, manifestRef, query, current, captured)
+  const read = resolveOwnership(store, manifestRef, query, current, captured, options)
   return captured === undefined ? read : { ...read, evaluation: ownershipEvaluationLabel(captured, manifestRef) }
 }
 
@@ -36,6 +43,7 @@ function resolveOwnership(
   query: OwnershipQuery,
   current: (key: string) => string | undefined,
   context: OwnershipEvaluationContext | undefined,
+  options: OwnershipReadOptions,
 ): OwnershipRead {
   const manifest = load(store, manifestRef, (value): value is OwnershipManifest | EvaluationOwnershipManifest =>
     context === undefined ? isOwnershipManifest(value) : isEvaluationOwnershipManifest(value))
@@ -111,8 +119,9 @@ function resolveOwnership(
   }
 
   // An explicit traversal stack avoids a deep, finite dependency chain overflowing the process stack.
-  // Evaluation validates every required entry, including disconnected entries, before serving any body.
-  const pending: { key: string; leave?: Checked }[] = context === undefined
+  // Admission/default evaluation validates the complete inventory. Governed reads select a required
+  // closure only after their shared authority binding has been checked by the adapter.
+  const pending: { key: string; leave?: Checked }[] = context === undefined || options.evaluationSelection === "required-closure"
     ? [{ key: selected }] : [...entries.keys()].reverse().map((key) => ({ key }))
   while (pending.length > 0) {
     const entry = pending.pop()!
@@ -159,8 +168,9 @@ export function indexOwnership(
   query: Pick<OwnershipQuery, "scope" | "need">,
   current: (key: string) => string | undefined,
   context?: OwnershipEvaluationContext,
+  options: OwnershipReadOptions = {},
 ): OwnershipIndex {
-  const read = readOwnership(store, manifest, { ...query, maxBytes: Number.MAX_SAFE_INTEGER }, current, context)
+  const read = readOwnership(store, manifest, { ...query, maxBytes: Number.MAX_SAFE_INTEGER }, current, context, options)
   if (read.kind === "hold") return read
   return {
     kind: "index", manifest: read.manifest, artifact: read.artifact, result: read.result, receipt: read.receipt,

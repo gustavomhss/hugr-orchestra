@@ -111,6 +111,25 @@ describe("Genesis native adapter", () => {
     expect(f.runtime().ownership.read({ scope: "core", need: "entry", maxBytes: 4096 }).kind).toBe("hold")
   })
 
+  it("requires explicit coverage of the actual members before preparing a native candidate", () => {
+    const f = fixture(), artifact = f.pack.artifacts[0]!
+    f.write("member-scope/alpha.txt", "alpha\n"); f.write("member-scope/beta.txt", "beta\n")
+    artifact.input_keys.push("members:member-scope", "file:member-scope/alpha.txt")
+    expect(() => f.prepare()).toThrow("native-membership-input-coverage: evidence: members:member-scope: file:member-scope/beta.txt")
+    artifact.input_keys.push("file:member-scope/beta.txt")
+    const complete = f.prepare(), inputs = complete.candidate.entries[0]!.inputs
+    for (const key of ["members:member-scope", "file:member-scope/alpha.txt", "file:member-scope/beta.txt"])
+      expect(inputs.find((input) => input.key === key)?.version).toBe(f.current(key))
+    expect(f.prepare()).toEqual(complete)
+
+    f.write("member-scope/new.txt", "new eligible member\n")
+    expect(() => f.prepare()).toThrow("native-membership-input-coverage: evidence: members:member-scope: file:member-scope/new.txt")
+    artifact.input_keys.push("file:member-scope/new.txt")
+    expect(f.prepare().candidate.entries[0]!.inputs.some((input) => input.key === "file:member-scope/new.txt")).toBe(true)
+    rmSync(join(f.repoPath, "member-scope/alpha.txt"))
+    expect(() => f.prepare()).toThrow("native-input-absent: file:member-scope/alpha.txt")
+  })
+
   it("prepares and serves a complete source at the shared ceiling, then detects last-byte drift", async () => {
     const f = fixture()
     const bytes = new Uint8Array(ownershipInputMaxBytes).fill(97)

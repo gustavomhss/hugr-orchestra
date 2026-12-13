@@ -165,4 +165,46 @@ describe("evaluation ownership authority, synthetic CI only", () => {
     expect(read.evaluation?.phase).toBe("evaluation")
   })
 
+
+  it("keeps full-inventory evaluation as the default and permits an explicit required closure", () => {
+    const f = fixture()
+    const inputs = [{ key: "file:independent", version: "v1" }]
+    const dependencies: readonly { key: string; result: Hash }[] = []
+    const reviews = ["synthetic-independent-a", "synthetic-independent-b"].map((reviewer) => f.store.put({
+      kind: "ownership-review", version: 2, evaluation: f.context.evaluation, evaluationCandidate: f.context.evaluationCandidate,
+      reviewer, contract: f.receipt.contract, inputs: id({ inputs, dependencies }), result: f.artifact.result,
+      criteria: [...f.contract.criteria], verdict: "pass", provenance: "synthetic CI only",
+    }))
+    const receipt = f.store.put({ ...f.receipt, inputs, dependencies, reviews })
+    const artifact = f.store.put({ ...f.artifact, key: "independent", need: "component", receipt })
+    const manifest = f.store.put({ ...f.manifest, roots: { ...f.manifest.roots, component: "independent" },
+      entries: [...f.manifest.entries, { key: "independent", artifact }] })
+    const current = (key: string) => key === "file:input" ? "changed" : "v1"
+    const query = { ...f.query, key: "independent" }
+    expect(readOwnership(f.store, manifest, query, current, f.context).kind).toBe("hold")
+    expect(readOwnership(f.store, manifest, query, current, f.context, { evaluationSelection: "required-closure" }))
+      .toMatchObject({ kind: "ready", checked: ["independent"] })
+    expect(indexOwnership(f.store, manifest, { scope: "unit", need: "component" }, current, f.context, { evaluationSelection: "required-closure" }))
+      .toMatchObject({ kind: "index", checked: ["independent"] })
+    expect(readOwnership(f.store, manifest, f.query, current, f.context, { evaluationSelection: "required-closure" }))
+      .toMatchObject({ kind: "hold", reason: "ownership-input-changed" })
+  })
+
+  it("requires a selected entry's dependency closure even when a direct input is current", () => {
+    const f = fixture()
+    const inputs = [{ key: "file:parent", version: "v1" }]
+    const dependencies = [{ key: "entry", result: f.artifact.result }]
+    const reviews = ["synthetic-parent-a", "synthetic-parent-b"].map((reviewer) => f.store.put({
+      kind: "ownership-review", version: 2, evaluation: f.context.evaluation, evaluationCandidate: f.context.evaluationCandidate,
+      reviewer, contract: f.receipt.contract, inputs: id({ inputs, dependencies }), result: f.artifact.result,
+      criteria: [...f.contract.criteria], verdict: "pass", provenance: "synthetic CI only",
+    }))
+    const receipt = f.store.put({ ...f.receipt, inputs, dependencies, reviews })
+    const artifact = f.store.put({ ...f.artifact, key: "parent", receipt })
+    const manifest = f.store.put({ ...f.manifest, entries: [...f.manifest.entries, { key: "parent", artifact }] })
+    expect(readOwnership(f.store, manifest, { ...f.query, key: "parent" },
+      (key) => key === "file:input" ? undefined : "v1", f.context, { evaluationSelection: "required-closure" }))
+      .toMatchObject({ kind: "hold", reason: "ownership-input-unavailable", evidence: ["entry", "file:input"] })
+  })
+
 })

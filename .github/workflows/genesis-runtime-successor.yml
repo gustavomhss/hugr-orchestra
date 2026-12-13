@@ -1,0 +1,56 @@
+name: Genesis runtime successor
+
+on:
+  push:
+    branches: [genesis-runtime-1324]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  runtime:
+    name: Compile explicit successor and run affected regressions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GENESIS_WORK: ${{ runner.temp }}/genesis-runtime-successor
+    steps:
+      - name: Checkout the exact successor commit
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Setup the qualified Node version
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.22.3
+      - name: Retrieve the qualified base runtime by artifact identity
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '16577141058'
+          run-id: 48890248054
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/genesis-runtime-successor/runtime-archive
+      - name: Verify base bytes, compile successor, and run exact tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 docs/atlas-genesis-requalification/parallel-maintenance-s1/runtime-followup/ci-runtime.py
+      - name: Preserve all diagnostic results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-runtime-results-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/genesis-runtime-successor/results
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve the compiled successor after passing its regressions
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-runtime-successor-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/genesis-runtime-successor/runtime-release
+          if-no-files-found: error
+          retention-days: 14
