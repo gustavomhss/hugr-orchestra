@@ -1523,6 +1523,7 @@
       "test/lucy-engagement-variant-replay.test.ts": 39,
       "test/lucy-fix-review-concurrency.test.ts": 25.4,
       "test/lucy-fix-review-evidence.test.ts": 310.9,
+      "test/lucy-fix-review-quota.test.ts": 237.8,
       "test/lucy-fix-review-lifecycle.test.ts": 28,
       "test/lucy-fix-review-native.test.ts": 37.9,
       "test/lucy-fix-review-scope.test.ts": 85.7,

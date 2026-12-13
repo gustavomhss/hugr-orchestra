@@ -303,6 +303,9 @@ describe("test shard planner", () => {
     expect(bins[0]?.names).toEqual([currency])
     const evidence = "test/lucy-fix-review-evidence.test.ts"
     expect(bins.find((bin) => bin.names.includes(evidence))?.names).toEqual([evidence])
+    // Run 49146533925, job 151184050685 spent 237.818 s on F6 alone. Keep all 125 native operations.
+    const quota = "test/lucy-fix-review-quota.test.ts"
+    expect(bins.find((bin) => bin.names.includes(quota))?.names).toEqual([quota])
     expect(bins.slice(1).every((bin) => bin.names.length > 0)).toBe(true)
     expect(bins.flatMap((bin) => bin.names).toSorted()).toEqual(files)
     expect(new Set(bins.flatMap((bin) => bin.names)).size).toBe(files.length)
@@ -341,6 +344,7 @@ describe("test shard planner", () => {
       ["test/lucy-history-public.test.ts", 95.1],
       ["test/lucy-history-quota.test.ts", 107.3],
       ["test/lucy-fix-review-evidence.test.ts", 310.9],
+      ["test/lucy-fix-review-quota.test.ts", 237.8],
       ["test/lucy-pr-entry.test.ts", 6.2],
     ] as const) expect(weights.find((entry) => entry.name === file)?.weight).toBeGreaterThanOrEqual(seconds)
     const bins = plannedBins(timings, directory, "windows")
