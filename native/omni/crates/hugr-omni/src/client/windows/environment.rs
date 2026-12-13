@@ -38,16 +38,16 @@ impl Snapshot {
 
     /// Consume the spec built from this snapshot. Its environment must still be the exact
     /// ordered values from read(), with no overrides or edits since program resolution.
-    pub(crate) fn spawn(self, spec: crate::spawn::Spec) -> Result<crate::client::Spawned, crate::error::Error> {
+    pub(crate) fn spawn<T>(self, spec: crate::spawn::Spec, setup: impl FnOnce(crate::client::HostStdio) -> T) -> Result<(crate::client::Tree, u32, T), crate::error::Error> {
         let Some(words) = self.0 else {
-            return crate::client::spawn(spec);
+            return crate::client::start::attach(spec, setup);
         };
         let sup = crate::client::supervisor(&spec)?;
         crate::client::start::spawn_recycling(&sup, spec, |values| {
             if let Ok(mut last) = LAST.try_lock() {
                 *last = Some(Decoded { words, values });
             }
-        })
+        }, setup)
     }
 }
 

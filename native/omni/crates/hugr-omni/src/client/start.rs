@@ -6,13 +6,19 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Condvar, Mutex};
 use std::time::Duration;
 
-use omni_proto::{FailCode, Msg, Slot};
+use omni_proto::FailCode;
 
-use super::channel::{Answer, Gen, Want};
-use super::{HostStdio, Pipe, Spawned, Tree, lock, millis, sys};
+use super::channel::Gen;
+use super::{lock, sys};
 use crate::error::{Error, ErrorCode};
-use crate::spawn::{Mode, Spec};
-use crate::types::Stdin;
+
+mod connect;
+#[cfg(test)]
+pub(super) use connect::spawn_with;
+pub(super) use connect::spawn_on;
+pub(crate) use connect::attach;
+#[cfg(windows)]
+pub(super) use connect::spawn_recycling;
 
 #[cfg(unix)]
 pub(super) const EXE: &str = "hugr-omni-supervisor";
@@ -108,137 +114,6 @@ impl Attempt {
             None => Err(Error::supervisor_start_timed_out(wait)),
         }
     }
-}
-
-/// One `Spawn` round trip on `sup`: creates the pipes, hands the child's ends over, and returns the
-/// host's ends with the tree (rolled back if the host cannot take its terminal ends).
-pub(super) fn spawn_on(sup: &Arc<Gen>, spec: Spec) -> Result<Spawned, Error> {
-    spawn_with(sup, spec, std::convert::identity)
-}
-
-#[cfg(windows)]
-pub(super) fn spawn_recycling(
-    sup: &Arc<Gen>,
-    spec: Spec,
-    recycle: impl FnOnce(Vec<(OsString, OsString)>),
-) -> Result<Spawned, Error> {
-    let mut request = None;
-    let result = spawn_with(sup, spec, |msg| &*request.insert(msg));
-    if let Some(Msg::Spawn(sent)) = request {
-        let restored = sent
-            .env
-            .into_iter()
-            .map(|(key, value)| {
-                // SAFETY: both vectors came from into_encoded_bytes in spawn_with.
-                // The channel borrowed the message immutably. No bytes came from the supervisor.
-                unsafe {
-                    (
-                        OsString::from_encoded_bytes_unchecked(key),
-                        OsString::from_encoded_bytes_unchecked(value),
-                    )
-                }
-            })
-            .collect();
-        recycle(restored);
-    }
-    result
-}
-
-fn spawn_with<M: std::borrow::Borrow<Msg>>(
-    sup: &Arc<Gen>,
-    spec: Spec,
-    wrap: impl FnOnce(Msg) -> M,
-) -> Result<Spawned, Error> {
-    sup.home()?;
-    let pty = match spec.mode {
-        Mode::Pty(size) => Some((size.cols, size.rows)),
-        Mode::Pipe => None,
-    };
-    let piped = pty.is_none() && spec.stdin == Stdin::Pipe;
-    let merged = pty.is_none() && spec.merge_stderr;
-    let (host, handles, fds) = match pty {
-        Some(_) => ([None, None, None], [0; 3], Vec::new()),
-        None => {
-            let created = pipes(piped, merged);
-            let (host, child) = created.map_err(|e| Error::host_ends("cannot create the child's pipes", &e))?;
-            let given = sup.chan().hand_over(child);
-            let (handles, fds) = given.map_err(|e| Error::host_ends("cannot pass the pipes to the supervisor", &e))?;
-            (host, handles, fds)
-        }
-    };
-    let program = spec.program;
-    let frame = |req| {
-        // Transfer the prepared OS strings as raw Unix bytes or Windows WTF-8.
-        wrap(Msg::Spawn(omni_proto::Spawn {
-            req,
-            program: program.as_os_str().as_encoded_bytes().to_vec(),
-            argv: spec.argv.into_iter().map(OsString::into_encoded_bytes).collect(),
-            env: spec
-                .env
-                .into_iter()
-                .map(|(name, value)| (name.into_encoded_bytes(), value.into_encoded_bytes()))
-                .collect(),
-            cwd: spec.cwd.into_os_string().into_encoded_bytes(),
-            pty,
-            stdin: if piped { Slot::Pipe } else { Slot::Null },
-            stderr: if merged { Slot::Merge } else { Slot::Pipe },
-            grace_ms: millis(spec.grace),
-            handles,
-            verbatim: spec.verbatim.map(OsString::into_encoded_bytes),
-        }))
-    };
-    let answer = sup
-        .call(Want::Spawn { pty: pty.is_some() }, 0, frame, fds)
-        .inspect_err(|_| {
-            // An error with the generation alive means nothing was sent (too big, admission): take the ends back.
-            if sup.alive() {
-                sup.chan().reclaim(handles);
-            }
-        });
-    let (id, pid, ends, life) = match answer? {
-        Answer::Spawned { id, pid, ends, life } => (id, pid, ends, life),
-        Answer::Failed { code, errno, msg } => return Err(failed(code, errno, &msg, &program.to_string_lossy())),
-        _ => {
-            return Err(Error::supervisor_refused(
-                "Spawn",
-                &program.to_string_lossy(),
-                "it sent an unexpected reply",
-            ));
-        }
-    };
-    let tree = Tree::new(sup.clone(), id, life, cfg!(unix) && pty.is_some());
-    let stdio = match (ends, host) {
-        (Some(ends), _) => sup.chan().pty(ends),
-        (None, [stdin, Some(stdout), stderr]) => Ok(HostStdio::Pipes { stdin, stdout, stderr }),
-        (None, _) => Err(std::io::Error::other("the supervisor sent no terminal ends")),
-    };
-    match stdio {
-        Ok(stdio) => Ok(Spawned { tree, pid, stdio }),
-        Err(e) => {
-            // The tree exists in the supervisor: end it (dropping it then sends Release).
-            tree.stop_detached(Duration::ZERO);
-            Err(Error::host_ends(
-                "cannot take the terminal ends of the started program",
-                &e,
-            ))
-        }
-    }
-}
-
-/// The host's and the child's ends, in stdin, stdout, stderr order (stdout is always a pipe).
-type Ends3 = [Option<Pipe>; 3];
-
-fn pipes(piped: bool, merged: bool) -> std::io::Result<(Ends3, Ends3)> {
-    let (in_host, in_child) = match piped {
-        true => sys::pipe().map(|(r, w)| (Some(w), Some(r)))?,
-        false => (None, None),
-    };
-    let (out_r, out_w) = sys::pipe()?;
-    let (err_host, err_child) = match merged {
-        true => (None, None),
-        false => sys::pipe().map(|(r, w)| (Some(r), Some(w)))?,
-    };
-    Ok(([in_host, Some(out_r), err_host], [in_child, Some(out_w), err_child]))
 }
 
 /// The error for a `SpawnFailed` reply about `program`.

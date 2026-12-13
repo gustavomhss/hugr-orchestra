@@ -114,7 +114,8 @@ pub(super) fn spawn(
     let stdio = take_pipes(s, channel)?
         .map(|pipes| pipes.with_input(launch))
         .transpose()?;
-    let program = text(&s.program, "program")?;
+    let mut program = Vec::with_capacity(s.program.len() + 1); // space for CreateProcessW's terminator
+    cmdline::append_wide(&s.program, &mut program).ok_or_else(|| bad_text("program"))?;
     let argv = s
         .argv
         .iter()
@@ -183,7 +184,7 @@ pub(super) fn spawn(
         None => None,
     };
     let pc = pty.as_ref().map(|(p, _)| p.handle());
-    match create(&app, &mut line, env, &cwd, &job, stdio.as_ref(), pc) {
+    match create(app, &mut line, env, cwd, &job, stdio.as_ref(), pc) {
         Ok((pid, process)) => Ok(Root { pid, process, job, pty }),
         Err(e) => {
             if let Some((p, _)) = pty {
@@ -297,7 +298,7 @@ fn cmd_exe() -> io::Result<Vec<u16>> {
         }
         if n < buf.len() {
             buf.truncate(n);
-            buf.extend("\\cmd.exe".encode_utf16().chain([0]));
+            buf.extend("\\cmd.exe".encode_utf16());
             return Ok(buf);
         }
         buf.resize(n, 0);

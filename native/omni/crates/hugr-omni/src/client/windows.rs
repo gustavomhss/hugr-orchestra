@@ -12,7 +12,7 @@ use std::hash::{BuildHasher, Hasher, RandomState};
 use std::io;
 use std::os::windows::ffi::OsStrExt;
 use std::os::windows::ffi::OsStringExt;
-use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
+use std::os::windows::io::{AsRawHandle, FromRawHandle, IntoRawHandle, OwnedHandle};
 use std::path::{Path, PathBuf};
 use std::ptr::{null, null_mut};
 use std::sync::Arc;
@@ -149,7 +149,7 @@ impl Chan {
         let mut values = [0u64; 3];
         for (value, handle) in values.iter_mut().zip(child) {
             let Some(handle) = handle else { continue };
-            match self.give(&handle) {
+            match self.give(handle) {
                 Ok(v) => *value = v,
                 Err(e) => {
                     self.reclaim(values);
@@ -165,19 +165,19 @@ impl Chan {
         values.iter().filter(|v| **v != 0).for_each(|v| self.discard(*v));
     }
 
-    fn give(&self, handle: &OwnedHandle) -> io::Result<u64> {
+    fn give(&self, handle: OwnedHandle) -> io::Result<u64> {
         let mut remote: HANDLE = null_mut();
-        // SAFETY: both process handles and `handle` are valid; the copy is created in the peer, not
-        // inheritable; nothing is closed here.
+        // SAFETY: both processes are live handles. CLOSE_SOURCE consumes our unique pipe
+        // end even on failure. The remote copy is non-inheritable and belongs to the peer.
         let ok = unsafe {
             DuplicateHandle(
                 GetCurrentProcess(),
-                handle.as_raw_handle(),
+                handle.into_raw_handle(),
                 self.peer.as_raw_handle(),
                 &mut remote,
                 0,
                 FALSE,
-                DUPLICATE_SAME_ACCESS,
+                DUPLICATE_SAME_ACCESS | DUPLICATE_CLOSE_SOURCE,
             )
         };
         match ok {

@@ -100,17 +100,23 @@ struct Frames {
 }
 
 impl Frames {
+    fn append(&mut self, n: usize) -> Result<bool, String> {
+        if n == 0 {
+            return Err(match self.buf.is_empty() {
+                true => "it closed the channel (the process ended)".into(),
+                false => "it closed the channel in the middle of a frame".into(),
+            });
+        }
+        self.buf.extend_from_slice(self.chunk.get(..n).unwrap_or_default());
+        Ok(true)
+    }
+
     /// Read at most one chunk. On WouldBlock, register before suspending. The synchronous
     /// caller can itself be a runtime worker with exhausted cooperative scheduling budget.
     fn receive(&mut self, sup: &Gen, waker: &Waker) -> Result<bool, String> {
         for _ in 0..2 {
             match sup.chan.try_recv(&mut self.chunk, &mut self.fds) {
-                Ok(0) if self.buf.is_empty() => return Err("it closed the channel (the process ended)".into()),
-                Ok(0) => return Err("it closed the channel in the middle of a frame".into()),
-                Ok(n) => {
-                    self.buf.extend_from_slice(self.chunk.get(..n).unwrap_or_default());
-                    return Ok(true);
-                }
+                Ok(n) => return self.append(n),
                 Err(e) if e.kind() == io::ErrorKind::WouldBlock => {}
                 Err(e) => return Err(format!("reading its channel failed: {e}")),
             }
@@ -208,8 +214,7 @@ impl Gen {
         }
     }
 
-    pub(super) fn wait_for_reply(&self, slot: &Arc<Slot>, direct: bool) -> Option<Reply> {
-        let start = Instant::now();
+    pub(super) fn wait_for_reply(&self, slot: &Arc<Slot>, direct: bool, start: Instant) -> Option<Reply> {
         if direct {
             let idle = lock(&self.input.idle).take_if(|f| f.buf.is_empty() && f.fds.is_empty());
             if let Some(mut frames) = idle {
@@ -229,13 +234,29 @@ impl Gen {
     }
 
     fn direct_read(&self, slot: &Arc<Slot>, start: Instant, frames: &mut Frames) -> Poll<Option<Reply>> {
+        #[cfg(not(target_os = "macos"))]
         let waker = Waker::from(slot.clone());
         // Bound unrelated cleanup traffic. Never reset the caller's original deadline.
         for _ in 0..8 {
             if start.elapsed() >= self.bound {
                 break;
             }
-            match frames.receive(self, &waker) {
+            #[cfg(target_os = "macos")]
+            let received = {
+                // The background reader may have delivered this reply before lending its storage.
+                // Once we own it only shutdown can settle the slot, and shutdown wakes the socket.
+                if let Some(reply) = lock(&slot.state).reply.take() {
+                    return Poll::Ready(Some(reply));
+                }
+                match self.chan.recv_spawn(&mut frames.chunk, &mut frames.fds, start, self.bound) {
+                    Ok(Some(n)) => frames.append(n),
+                    Ok(None) => break,
+                    Err(e) => Err(format!("reading its channel failed: {e}")),
+                }
+            };
+            #[cfg(not(target_os = "macos"))]
+            let received = frames.receive(self, &waker);
+            match received {
                 Ok(true) => {
                     if let Err(why) = frames.dispatch(self, Some(slot)) {
                         self.die(why);

@@ -22,10 +22,25 @@ impl Gen {
         msg: impl FnOnce(u64) -> M,
         fds: Vec<Pipe>,
     ) -> Reply {
+        self.call_during(want, id, msg, fds, || {})
+    }
+
+    /// Run bounded host setup after admission, with no channel lock held. It cannot
+    /// return an error here: even a failed setup must consume the peer's verdict.
+    pub(in crate::client) fn call_during<M: Borrow<Msg>>(
+        &self,
+        want: Want,
+        id: u64,
+        msg: impl FnOnce(u64) -> M,
+        fds: Vec<Pipe>,
+        setup: impl FnOnce(),
+    ) -> Reply {
         let slot = Arc::new(super::inbound::Slot::default());
         self.request(want, id, Class::Normal, Waiter::Sync(slot.clone()), msg, fds)?;
+        let start = Instant::now();
+        setup();
         let direct = cfg!(any(windows, target_os = "macos")) && matches!(want, Want::Spawn { pty: false });
-        if let Some(reply) = self.wait_for_reply(&slot, direct) {
+        if let Some(reply) = self.wait_for_reply(&slot, direct, start) {
             return reply;
         }
         let ms = self.bound.as_millis();

@@ -57,7 +57,7 @@ fn recycled_spawn_preserves_wtf8_buffers_on_refusal() {
         launch.env = vec![("=C:".into(), OsString::from_wide(&[0xd800]))];
         let before = launch.env[0].1.as_encoded_bytes().as_ptr();
         let mut restored = None;
-        let result = crate::client::start::spawn_recycling(&sup, launch, |env| restored = Some(env));
+        let result = crate::client::start::spawn_recycling(&sup, launch, |env| restored = Some(env), std::convert::identity);
         assert_eq!(result.expect_err("refused").code(), ErrorCode::InvalidArgument);
         let values = restored.expect("returned the outbound environment");
         assert_eq!(values[0].1.as_encoded_bytes().as_ptr(), before);
@@ -284,4 +284,52 @@ fn congestion_then_recovery() {
     );
     peer.spawned(3);
     assert_eq!(caller.join().unwrap().unwrap().tree.id, 3);
+}
+
+/// Setup is provisional. The caller must not report a local setup failure over a refusal,
+/// or lose ownership of a tree that was actually accepted.
+#[test]
+fn pipe_setup_respects_the_supervisor_verdict() {
+    use std::sync::mpsc;
+    use crate::client::start::spawn_with;
+    use crate::types::Stdin;
+
+    let (sup, mut peer) = pair(BOUND);
+    for accept in [false, true] {
+        let (ready, signal) = mpsc::channel();
+        let launch = Arc::clone(&sup);
+        let caller = std::thread::spawn(move || {
+            let mut s = spec(false);
+            s.stdin = Stdin::Closed;
+            spawn_with(&launch, s, std::convert::identity, |pipes| {
+                ready.send(()).unwrap();
+                drop(pipes);
+                Err::<(), _>("reader setup failed")
+            })
+        });
+        let Msg::Spawn(s) = peer.recv() else {
+            panic!("expected Spawn");
+        };
+        #[cfg(windows)]
+        sup.chan().reclaim(s.handles); // the peer is this test process
+        if cfg!(any(windows, target_os = "macos")) {
+            signal.recv_timeout(BOUND).expect("setup starts before the answer");
+            assert!(sup.preparing.try_lock().is_err());
+        }
+        if accept {
+            peer.send(&Msg::Spawned { req: s.req, id: 1, pid: 1001, pty_ends: [0, 0] });
+            let (tree, pid, attached) = caller.join().unwrap().unwrap();
+            assert_eq!(pid, 1001);
+            assert_eq!(attached, Err("reader setup failed"));
+            tree.stop_detached(std::time::Duration::ZERO);
+            drop(tree);
+            assert!(matches!(peer.recv(), Msg::Stop { id: 1, grace_ms: 0, .. }));
+            assert!(matches!(peer.recv(), Msg::Release { id: 1, .. }));
+        } else {
+            peer.send(&Msg::SpawnFailed { req: s.req, code: FailCode::BadCwd, errno: 0, msg: "cwd".into() });
+            assert_eq!(caller.join().unwrap().unwrap_err().code(), ErrorCode::InvalidCwd);
+        }
+        assert!(sup.preparing.try_lock().is_ok());
+        assert!(sup.alive());
+    }
 }

@@ -162,6 +162,7 @@ pub(super) struct Gen {
     bound: Duration,
     chan: Chan,
     input: inbound::Reader,
+    pub(super) preparing: Mutex<()>,
     next: AtomicU64,
     /// Wakes the writer task (a frame was queued).
     wake: Notify,
@@ -210,6 +211,7 @@ impl Gen {
             bound,
             chan,
             input: inbound::Reader::default(),
+            preparing: Mutex::new(()),
             next: AtomicU64::new(1),
             wake: Notify::new(),
             sooner: Notify::new(),
