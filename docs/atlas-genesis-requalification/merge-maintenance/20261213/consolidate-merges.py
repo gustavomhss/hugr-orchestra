@@ -86,6 +86,21 @@ for i in z.infolist():
  if i.is_dir() or i.file_size>8*1024*1024: continue
  data=z.read(i)
  if sha(data) in wanted: matches[sha(data)].append((i.filename,data))
+# The archived package binds the bodies, but the adopted source-tier bodies also
+# have exact independent custody in the original reuse catalog. Do not demand a
+# redundant ZIP member when the original Git bytes satisfy the same identity.
+catalog=json.loads(read(S5,"modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/transport-reuse-catalog.json"))
+locators={"s5.cli.source-l1.adopted":catalog["cli"]["body"],"platform200:manifest":catalog["platform"]["manifest"]}
+for unit in catalog["platform"]["verified_documentary_units"]:
+ locators["platform200:"+unit["id"].lower()]=unit["body"]
+for row in overlays:
+ key=row["key"]; digest=row["original_body_sha256"]
+ if not matches[digest]:
+  source=locators[key]
+  require(source["sha256"]==digest,"reuse catalog digest mismatch "+key)
+  raw=read(source["commit"],source["path"])
+  require(sha(raw)==digest,"original source body SHA256 mismatch "+key)
+  matches[digest].append(("git:"+source["commit"]+":"+source["path"],raw))
 def walk(obj,parts=()):
  if isinstance(obj,dict):
   yield parts,obj

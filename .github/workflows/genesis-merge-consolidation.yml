@@ -20,7 +20,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git fetch --no-tags --depth 1 origin d373b3b5c59b17fafa49c4cc55e25a967c633052 b9a94e462fe89d312be6c0a60cb444e922ae9745
+          git fetch --no-tags --depth 1 origin d373b3b5c59b17fafa49c4cc55e25a967c633052 b9a94e462fe89d312be6c0a60cb444e922ae9745 8fecb6f8c7b55bf2da3a85c4c10f8a8de77d9534 0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3
       - name: Download original existing evidence
         env:
           GH_TOKEN: ${{ github.token }}
