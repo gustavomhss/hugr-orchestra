@@ -1,16 +1,11 @@
 export * as McpCatalog from "./catalog"
 
 import type { Client } from "@modelcontextprotocol/sdk/client/index.js"
-import { ListToolsResultSchema, ToolSchema } from "@modelcontextprotocol/sdk/types.js"
 import type { ToolContent } from "@orchestra/llm"
 import { Effect } from "effect"
 
 const DEFAULT_TIMEOUT = 30_000
 const MAX_LIST_PAGES = 1_000
-
-const TolerantListToolsResultSchema = ListToolsResultSchema.extend({
-  tools: ToolSchema.omit({ outputSchema: true }).array(),
-})
 
 export async function paginate<T, R extends { nextCursor?: string }>(
   list: (cursor?: string) => Promise<R>,
@@ -113,7 +108,9 @@ function listTools(client: Client, timeout: number) {
             return await client.listTools(params, { timeout })
           } catch (error) {
             if (!(error instanceof Error) || !isOutputSchemaValidationError(error)) throw error
-            return client.request({ method: "tools/list", params }, TolerantListToolsResultSchema, { timeout })
+            const { ListToolsResultSchema, ToolSchema } = await import("@modelcontextprotocol/sdk/types.js")
+            const tolerant = ListToolsResultSchema.extend({ tools: ToolSchema.omit({ outputSchema: true }).array() })
+            return client.request({ method: "tools/list", params }, tolerant, { timeout })
           }
         },
         (result) => result.tools,

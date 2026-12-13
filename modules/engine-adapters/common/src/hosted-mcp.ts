@@ -3,9 +3,7 @@ export * as HostedMcp from "./hosted-mcp"
 import { createHash, randomBytes, randomUUID } from "node:crypto"
 import { createServer, type ServerResponse } from "node:http"
 import type { Socket } from "node:net"
-import { Server } from "@modelcontextprotocol/sdk/server/index.js"
-import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js"
-import { CallToolRequestSchema, ListToolsRequestSchema, type CallToolResult } from "@modelcontextprotocol/sdk/types.js"
+import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js"
 import { ExecutionHost } from "@orchestra/core/session/runner"
 import type { ToolContent } from "@orchestra/llm"
 import { Effect } from "effect"
@@ -19,6 +17,9 @@ const BODY_BYTES = 4 * 1024 * 1024
 /** Private MCP transport only: the runner remains the sole tool execution and settlement authority. */
 export function open(turn: Turn, options: { readonly governed: ReturnType<typeof ExecutionHost.governedPlaybookGate> }) {
   return Effect.gen(function* () {
+    const { Server } = yield* Effect.promise(() => import("@modelcontextprotocol/sdk/server/index.js"))
+    const { StreamableHTTPServerTransport } = yield* Effect.promise(() => import("@modelcontextprotocol/sdk/server/streamableHttp.js"))
+    const { CallToolRequestSchema, ListToolsRequestSchema } = yield* Effect.promise(() => import("@modelcontextprotocol/sdk/types.js"))
     const tools = turn.tools.map((tool) => ({
       name: tool.name,
       description: tool.description,
