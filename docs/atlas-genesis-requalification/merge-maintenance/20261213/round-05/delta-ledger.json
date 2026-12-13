@@ -1,0 +1,572 @@
+{
+  "schema": "genesis.merge-maintenance-delta/v1",
+  "previous_target": "660a1003649585d6c3130fc50d417b66b62de807",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "previous_intake": "docs/atlas-genesis-requalification/merge-maintenance/20261213/delta-intake.json",
+  "patches": [
+    {
+      "key": "s3-l1-maestro",
+      "base": {
+        "commit": "f19917805e827609eb474d0512c6fd4c145a917e",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-02/bodies/s3-l1-maestro.md",
+        "git_blob": "197ba3fc493dc46e93bff867a143d8c3dcdce2b6"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## 3. Portas que o consumidor deve reconhecer",
+      "patch": "**Incremental merge delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** **A disponibilidade dos quatro seats na tabela histórica mudou.** Patty (frontend) e Rosie (documentação) agora são staffed executores com write roots explícitos e work cards distintos; ausência de paths não amplia acesso. Billy (security review) e Frankie (process audit) agora são staffed revisores consultivos read-only, sem commands, edits, aprovação, publicação ou delegação. Billy não executa probes vivos. Os quatro mantêm strictResume, toolkit/Atlas memory desabilitados e MCP vazio nas definições. Rosie não decide comportamento de produto. Resultados e evidências dos workers não são aceite. A condição staffed:false da tabela H continua apenas histórica; não descreve a composição atual. O guia de agentes distingue os dez papéis, o Live não dispatchável e os gates do host. Preservar as responsabilidades de Maestro e Lucy e as verificações de roster, placement e escopo.\n\nPinned sources: [modules/maestro/coordination/src/seats/billy.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/seats/billy.ts); [modules/maestro/coordination/src/seats/frankie.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/seats/frankie.ts); [modules/maestro/coordination/src/seats/patty.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/seats/patty.ts); [modules/maestro/coordination/src/seats/rosie.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/seats/rosie.ts); [docs/guides/agents.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/agents.md). [Merged PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). Existing evidence remains scoped to its own source; no fresh product test, semantic vote or native publication.\n\n",
+      "output": "bodies/s3-l1-maestro.md",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/seats/billy.ts",
+          "git_blob": "80e1f6e1bcd95a61dfe2e6bf0362878114e860a4"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/seats/frankie.ts",
+          "git_blob": "e422ef057f8ae5b35ce362d86d54ec4e0958f424"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/seats/patty.ts",
+          "git_blob": "f2e9431aada416e0bc5b7b3820a6366374342727"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/seats/rosie.ts",
+          "git_blob": "b753c303092519730af371657dd11515ba12d08b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/agents.md",
+          "git_blob": "fb7a61284b6d272dc516e97ba2c4b21c00918c2f"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s3-l1-relay",
+      "base": {
+        "commit": "f19917805e827609eb474d0512c6fd4c145a917e",
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-20/l1-relay.md",
+        "git_blob": "4bdfcaac0b796cf87b6777d60a7dcb25406005ba"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## 5. Auditoria, persistência e recuperação",
+      "patch": "**Incremental merge delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** O passo human deixou de ser uma espécie genericamente não executável na composição nativa de workflow. O host adquire a Task/arm/plan/Location vinculados, revalida a revisão e solicita ao dono uma decisão explícita de workflow_approval; não usa provider message, grant salvo, aprovação de Bash ou texto do agente. O pedido tem limite de 15 minutos. Após consentimento, revalida owner/child placement, revisão mais recente, source grounding e posição. A transição só aceita o objeto de aprovação nativo vinculado ao token/binding/settlement (ou reconcilia disposição assinada pendente). Arm evaluate admite human apenas em workflow com boundary human do host e fora de all-gates. Checks, inclusive host_check obrigatório, continuam aplicáveis. Recusa/timeout mantém decisão pendente; resume exige decisão atual, salvo reconciliação de uma disposição durável já autenticada. A regra não habilita aprovação humana arbitrária em hook/standalone arm.\n\nPinned sources: [modules/maestro/coordination/src/v2/workflow/host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/v2/workflow/host.ts); [modules/maestro/coordination/src/v2/governance/workflow-admission.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/v2/governance/workflow-admission.ts); [modules/relay/src/arm/evaluate.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/relay/src/arm/evaluate.ts); [modules/relay/src/arm/settlement.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/relay/src/arm/settlement.ts); [packages/core/src/relay-workflow-transition.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/relay-workflow-transition.ts); [packages/core/src/relay-workflow-session.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/relay-workflow-session.ts); [docs/guides/workflows.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/workflows.md). [Merged PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). Existing evidence remains scoped to its own source; no fresh product test, semantic vote or native publication.\n\n",
+      "output": "bodies/s3-l1-relay.md",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+          "git_blob": "203544185425ccb780f06d60fd40eb7df82e2d88"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/governance/workflow-admission.ts",
+          "git_blob": "67a415c72d742731a5e7335860a6ee82801fb23a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/relay/src/arm/evaluate.ts",
+          "git_blob": "277aac6b183b66beeba121f9d1a021a2595d9291"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/relay/src/arm/settlement.ts",
+          "git_blob": "284b51d1bd1d41cbdadae1733ba6f6888a8e085e"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-transition.ts",
+          "git_blob": "052e9f990d7b8f37f206f43439b3170f5a811e2a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-session.ts",
+          "git_blob": "89a91ec40c761b2a6be8b68a5e08ded43bdb5ee8"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/workflows.md",
+          "git_blob": "4fb432a003539893849d74323a8ccf8485722679"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s3-l2-relay",
+      "base": {
+        "commit": "f19917805e827609eb474d0512c6fd4c145a917e",
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-26/l2-relay.md",
+        "git_blob": "80f7a419ac5cb46c332b964efb2e07a945e525e9"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## 6. Diagnóstico mínimo",
+      "patch": "**Incremental merge delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** Para um passo human, o diagnóstico atual distingue espera por decisão do dono de espera por resposta de modelo ou autorização de comando. Verificar plan revision, Task, token, posição e Location atuais. Uma aprovação salva não satisfaz workflow_approval; o pedido explícito expira em 15 minutos. Depois da resposta, revalidar a definição e origem/placement, aplicar os checks exigidos e assentar a decisão vinculada. Se houve interrupção após disposição assinada, reconciliar essa disposição/cursor; não emitir outra aprovação nem executar novamente efeitos por conveniência. A regra anterior de não aceitar kind desconhecido continua; o kind human só se torna admissível no boundary nativo de workflow.\n\nPinned sources: [modules/maestro/coordination/src/v2/workflow/host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/v2/workflow/host.ts); [modules/maestro/coordination/src/v2/governance/workflow-admission.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/v2/governance/workflow-admission.ts); [modules/relay/src/arm/evaluate.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/relay/src/arm/evaluate.ts); [modules/relay/src/arm/settlement.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/relay/src/arm/settlement.ts); [packages/core/src/relay-workflow-transition.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/relay-workflow-transition.ts); [packages/core/src/relay-workflow-session.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/relay-workflow-session.ts); [docs/guides/workflows.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/workflows.md). [Merged PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). Existing evidence remains scoped to its own source; no fresh product test, semantic vote or native publication.\n\n",
+      "output": "bodies/s3-l2-relay.md",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+          "git_blob": "203544185425ccb780f06d60fd40eb7df82e2d88"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/governance/workflow-admission.ts",
+          "git_blob": "67a415c72d742731a5e7335860a6ee82801fb23a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/relay/src/arm/evaluate.ts",
+          "git_blob": "277aac6b183b66beeba121f9d1a021a2595d9291"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/relay/src/arm/settlement.ts",
+          "git_blob": "284b51d1bd1d41cbdadae1733ba6f6888a8e085e"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-transition.ts",
+          "git_blob": "052e9f990d7b8f37f206f43439b3170f5a811e2a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-session.ts",
+          "git_blob": "89a91ec40c761b2a6be8b68a5e08ded43bdb5ee8"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/workflows.md",
+          "git_blob": "4fb432a003539893849d74323a8ccf8485722679"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s3-l2-maestro",
+      "base": {
+        "commit": "f19917805e827609eb474d0512c6fd4c145a917e",
+        "path": "docs/atlas-genesis-requalification/review-intake-s3-26/l2-maestro.md",
+        "git_blob": "3495da2c07f7044276e7f232f7aee53746be4b96"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## 4. Decisões locais de manutenção",
+      "patch": "**Incremental merge delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** O dispatch atual pode escolher Patty e Rosie apenas com escopo de escrita atribuído; Billy e Frankie devolvem evidência consultiva sem autoridade de aprovar, editar, executar comandos ou publicar. O work card do worker não encerra o gate de Maestro/Lucy. Para passo human de workflow, distinguir a aprovação inicial do dispatch do consentimento novo para a decisão naquele passo: `askOwner` vincula token/binding/posição e a autoridade da Task, tem prazo de 15 minutos e o host revalida a revisão/lineage/grounding depois da espera. Se mudar a revisão, Task ou posição, manter HOLD, não reaproveitar texto de aprovação antigo. Esta atualização altera apenas os casos que dependem de roster disponível e decisão humana; as regras históricas do companion UTF-8 e os demais resultados não são reavaliados.\n\nPinned sources: [modules/maestro/coordination/src/seats/billy.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/seats/billy.ts); [modules/maestro/coordination/src/seats/frankie.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/seats/frankie.ts); [modules/maestro/coordination/src/seats/patty.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/seats/patty.ts); [modules/maestro/coordination/src/seats/rosie.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/seats/rosie.ts); [docs/guides/agents.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/agents.md); [modules/maestro/coordination/src/v2/workflow/host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/v2/workflow/host.ts); [modules/maestro/coordination/src/v2/governance/workflow-admission.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/v2/governance/workflow-admission.ts); [packages/core/src/relay-workflow-transition.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/relay-workflow-transition.ts). [Merged PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). Existing evidence remains scoped to its own source; no fresh product test, semantic vote or native publication.\n\n",
+      "output": "bodies/s3-l2-maestro.md",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/seats/billy.ts",
+          "git_blob": "80e1f6e1bcd95a61dfe2e6bf0362878114e860a4"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/seats/frankie.ts",
+          "git_blob": "e422ef057f8ae5b35ce362d86d54ec4e0958f424"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/seats/patty.ts",
+          "git_blob": "f2e9431aada416e0bc5b7b3820a6366374342727"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/seats/rosie.ts",
+          "git_blob": "b753c303092519730af371657dd11515ba12d08b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/agents.md",
+          "git_blob": "fb7a61284b6d272dc516e97ba2c4b21c00918c2f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+          "git_blob": "203544185425ccb780f06d60fd40eb7df82e2d88"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/governance/workflow-admission.ts",
+          "git_blob": "67a415c72d742731a5e7335860a6ee82801fb23a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-transition.ts",
+          "git_blob": "052e9f990d7b8f37f206f43439b3170f5a811e2a"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.boundaries",
+      "base": {
+        "commit": "f19917805e827609eb474d0512c6fd4c145a917e",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-02/bodies/s1.core.boundaries.md",
+        "git_blob": "8cd225a12d35c6d81aad11b94d0447c7507e0a08"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "### 5.3 Fence, checkpoint e recibo autenticado têm funções distintas",
+      "patch": "**Incremental merge delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** **Supersede apenas a limitação histórica de passo human.** Core expõe `askOwner` com `askExplicit`, ação workflow_approval, ID próprio, metadados delimitados e deadline de 15 minutos. A aprovação carregada é vinculada ao token, binding e settlement esperado; transition recusa mismatches. `RelayWorkflowSession` conduz posição human/pending pelo port approve, não por um turno de modelo; checks falhos mantêm HOLD para resume explícito. O host revalida a autorização durável e placement após consentimento e preserva o gate final. Autorização de comando, approval do plano, decisão humana de passo e disposição autenticada continuam portas diferentes.\n\nPinned sources: [modules/maestro/coordination/src/v2/workflow/host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/v2/workflow/host.ts); [modules/maestro/coordination/src/v2/governance/workflow-admission.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/v2/governance/workflow-admission.ts); [modules/relay/src/arm/evaluate.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/relay/src/arm/evaluate.ts); [modules/relay/src/arm/settlement.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/relay/src/arm/settlement.ts); [packages/core/src/relay-workflow-transition.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/relay-workflow-transition.ts); [packages/core/src/relay-workflow-session.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/relay-workflow-session.ts); [docs/guides/workflows.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/workflows.md). [Merged PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). Existing evidence remains scoped to its own source; no fresh product test, semantic vote or native publication.\n\n",
+      "output": "bodies/s1.core.boundaries.md",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+          "git_blob": "203544185425ccb780f06d60fd40eb7df82e2d88"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/governance/workflow-admission.ts",
+          "git_blob": "67a415c72d742731a5e7335860a6ee82801fb23a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/relay/src/arm/evaluate.ts",
+          "git_blob": "277aac6b183b66beeba121f9d1a021a2595d9291"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/relay/src/arm/settlement.ts",
+          "git_blob": "284b51d1bd1d41cbdadae1733ba6f6888a8e085e"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-transition.ts",
+          "git_blob": "052e9f990d7b8f37f206f43439b3170f5a811e2a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-session.ts",
+          "git_blob": "89a91ec40c761b2a6be8b68a5e08ded43bdb5ee8"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/workflows.md",
+          "git_blob": "4fb432a003539893849d74323a8ccf8485722679"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.project",
+      "base": {
+        "commit": "f19917805e827609eb474d0512c6fd4c145a917e",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/bodies/s1.core.project.md",
+        "git_blob": "836084b6baa2780db87240d449ee46f006d0c2f7"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## Normative intent and limits",
+      "patch": "**Incremental merge delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** Shared reference consumption now reacquires both the original content owner's and recipient's placement in the enclosing read scope after consent, rechecks reference/baseline validity and revalidates on linked Git storage approval. A conflicting move refuses busy; failure, denial and interruption release both placements. Derived navigation IDs belong to the recipient while the original evidence retains its owner and expiry. A new path read is an independent chain under current permissions. Separately, Git reference refresh serializes the cache path, stages and verifies a replacement when the prior checkout is edited/incomplete/divergent, preserves the prior directory and reports preservedPath; an unavailable network may retain a verified offline copy. Do not treat either process-local placement or cache locking as tenant/OS isolation; #1933 remains open.\n\nPinned sources: [packages/core/src/tool/read.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/tool/read.ts); [packages/core/src/tool/read-references.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/tool/read-references.ts); [packages/core/src/session/store.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session/store.ts); [docs/audits/launch-isolation-1933.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/audits/launch-isolation-1933.md); [packages/core/src/reference.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/reference.ts); [packages/core/src/repository-cache.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/repository-cache.ts); [docs/guides/git-references.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/git-references.md). [Merged PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). Existing evidence remains scoped to its own source; no fresh product test, semantic vote or native publication.\n\n",
+      "output": "bodies/s1.core.project.md",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read.ts",
+          "git_blob": "f933fbe76ececf59a278a857fa68e41f39e60d08"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read-references.ts",
+          "git_blob": "f9265e90e56f4bb2a46cc81b1c264811e37a144b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/store.ts",
+          "git_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/audits/launch-isolation-1933.md",
+          "git_blob": "d5fcba501f7e3495f492e91f72330a670471f251"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/reference.ts",
+          "git_blob": "bd06a34c2ef41cc372483829732fc9df79d3d7cf"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/repository-cache.ts",
+          "git_blob": "967673afc802ca2d84b57cbd09423d308cef2685"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/git-references.md",
+          "git_blob": "bf52ded808cbc7bcd5e913238a85417e533c1109"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.subslice01.session-lifecycle.l2",
+      "base": {
+        "commit": "f19917805e827609eb474d0512c6fd4c145a917e",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-105.json",
+        "git_blob": "b4f7201bc74102fbfbf976d8e450c3faa3117cc4",
+        "json_pointer": "/documents/1/candidate/body",
+        "body_sha256": "eb518aee9e634159c3dd50f2a61c66bcc2fff782abc96b447335b4da173c9142"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## Persistência e diagnóstico",
+      "patch": "**Incremental merge delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** O fluxo de leitura compartilhada precisa manter ambas as placements após consentimento até o encerramento do escopo; não basta a checagem inicial de Session. Mudar placement conflitante retorna busy; cancelamento/falha/recusa libera as aquisições. Resume de workflow human vai pela autoridade explícita do dono e não cria provider turn para decidir. O passo continua pendente em recusa/timeout; uma disposição assinada pendente pode ser reconciliada. Os limites de exclusão process-local e recuperação de efeitos desconhecidos continuam válidos.\n\nPinned sources: [packages/core/src/tool/read.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/tool/read.ts); [packages/core/src/tool/read-references.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/tool/read-references.ts); [packages/core/src/session/store.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session/store.ts); [docs/audits/launch-isolation-1933.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/audits/launch-isolation-1933.md); [packages/core/src/relay-workflow-session.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/relay-workflow-session.ts); [packages/core/src/relay-workflow-transition.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/relay-workflow-transition.ts). [Merged PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). Existing evidence remains scoped to its own source; no fresh product test, semantic vote or native publication.\n\n",
+      "output": "bodies/s1.subslice01.session-lifecycle.l2.md",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read.ts",
+          "git_blob": "f933fbe76ececf59a278a857fa68e41f39e60d08"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read-references.ts",
+          "git_blob": "f9265e90e56f4bb2a46cc81b1c264811e37a144b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/store.ts",
+          "git_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/audits/launch-isolation-1933.md",
+          "git_blob": "d5fcba501f7e3495f492e91f72330a670471f251"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-session.ts",
+          "git_blob": "89a91ec40c761b2a6be8b68a5e08ded43bdb5ee8"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-transition.ts",
+          "git_blob": "052e9f990d7b8f37f206f43439b3170f5a811e2a"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.subslice02.authority.l2",
+      "base": {
+        "commit": "f19917805e827609eb474d0512c6fd4c145a917e",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-105.json",
+        "git_blob": "b4f7201bc74102fbfbf976d8e450c3faa3117cc4",
+        "json_pointer": "/documents/2/candidate/body",
+        "body_sha256": "76404de7b190ece8197da57371dff5cc093e53124d613edf443a2ca4a2734993"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## Uso direto",
+      "patch": "**Incremental merge delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** Uma autorização de read que aguardou o usuário não preserva indefinidamente placement/grant. A folha reobtém ambas as placements e revalida referência/baseline antes do consumo, inclusive após consentimento de Git storage. Isso não amplia um grant nem autoriza outro dono. `workflow_approval` é pedido explícito vinculado à Task/plan/step, com ID próprio e prazo de 15 minutos; regra salva, autorização Bash, review de código e decisão do usuário são autoridades distintas. O host verifica novamente a linhagem e os checks depois de consentimento. Os limites de MCP remoto, sandbox e efeitos ambíguos da análise anterior permanecem.\n\nPinned sources: [packages/core/src/tool/read.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/tool/read.ts); [packages/core/src/tool/read-references.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/tool/read-references.ts); [packages/core/src/session/store.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session/store.ts); [docs/audits/launch-isolation-1933.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/audits/launch-isolation-1933.md); [packages/core/src/relay-workflow-transition.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/relay-workflow-transition.ts); [modules/maestro/coordination/src/v2/workflow/host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/v2/workflow/host.ts). [Merged PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). Existing evidence remains scoped to its own source; no fresh product test, semantic vote or native publication.\n\n",
+      "output": "bodies/s1.subslice02.authority.l2.md",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read.ts",
+          "git_blob": "f933fbe76ececf59a278a857fa68e41f39e60d08"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read-references.ts",
+          "git_blob": "f9265e90e56f4bb2a46cc81b1c264811e37a144b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/store.ts",
+          "git_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/audits/launch-isolation-1933.md",
+          "git_blob": "d5fcba501f7e3495f492e91f72330a670471f251"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-transition.ts",
+          "git_blob": "052e9f990d7b8f37f206f43439b3170f5a811e2a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+          "git_blob": "203544185425ccb780f06d60fd40eb7df82e2d88"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l1.desktop-web",
+      "base": {
+        "commit": "f19917805e827609eb474d0512c6fd4c145a917e",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/bodies/s2.l1.desktop-web.md",
+        "git_blob": "d6360153eeda3e0040646414485f0e78aef3ae57"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "## Open evidence and maintenance consequences",
+      "patch": "**Incremental merge delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** The previous RED installed matrix remains historical, not a current blocker by itself. The later functional Beta run 49164026939 at facdc916554fc90599c8327a3878e0ad8abf194f completed successfully; PR #2008 records nine original installed cells (Linux DEB/RPM/AppImage, macOS Intel/ARM64 DMG/ZIP, Windows x64/ARM64 NSIS) with zero automatic retries. macOS and Windows were unsigned; the independent review described in the PR is supervised-pilot scope, not signed release qualification or #1933 closure. Linux installed recovery run 49163350115 on that same source succeeded; the PR records a real process restart with preserved seven messages, output digest, revoked trust and absent denied file using a scripted provider. Source changes preserve authenticated health/version checks, bound startup/stop cleanup, and build orchestra-genesis.exe for Windows. Do not equate a listener hint with readiness or the qualified predecessor with an exact shipping-revision pass.\n\nPinned sources: [apps/desktop/src/main/owned-serve.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/apps/desktop/src/main/owned-serve.ts); [apps/cli/script/build.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/apps/cli/script/build.ts); [docs/guides/desktop-startup.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/desktop-startup.md); [docs/guides/releases.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/releases.md). [Merged PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). Existing evidence remains scoped to its own source; no fresh product test, semantic vote or native publication.\n\n",
+      "output": "bodies/s2.l1.desktop-web.md",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/owned-serve.ts",
+          "git_blob": "f71a38b5757fb9413f1943b01f4a8375741cc182"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/cli/script/build.ts",
+          "git_blob": "fd1715f21ee6dad8dc76f1db506c2d389e15f54f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/desktop-startup.md",
+          "git_blob": "2c647593f70af144f56ca022391ae05da4ab9ea0"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/releases.md",
+          "git_blob": "2bf7ea5905c6979f4a0a1355ebc22706fb49dc6d"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.runtime.guides_intent.l1",
+      "base": {
+        "commit": "f19917805e827609eb474d0512c6fd4c145a917e",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-04/bodies/s1.runtime.guides_intent.l1.md",
+        "git_blob": "271e60ce584d257f63518c2f3edc765feb80e852"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "operation": "INSERT_BEFORE_UNIQUE_ANCHOR",
+      "anchor": "**Historical boundary and gaps.**",
+      "patch": "**Incremental merge delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** The current authored guides now describe staffed Patty/Rosie/Billy/Frankie, bounded explicit human approval in Maestro workflows, preservation of edited/interrupted Git reference checkouts, and separate unsigned Linux rehearsal versus signed original-package qualification. A work card is not an approval; a saved permission cannot approve a human workflow step, and refusal/timeout leaves the step pending. A preserved Git cache directory is not automatically deleted. The functional installed matrix, scripted local provider, startup acceptance and live provider/release qualification are separate scopes. These guide claims supersede older guide descriptions only in those areas; inspect the implementation pins and scoped receipts rather than treating the prose as operational proof.\n\nPinned sources: [docs/guides/agents.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/agents.md); [docs/guides/workflows.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/workflows.md); [docs/guides/git-references.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/git-references.md); [docs/guides/desktop-startup.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/desktop-startup.md); [docs/guides/releases.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/releases.md). [Merged PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). Existing evidence remains scoped to its own source; no fresh product test, semantic vote or native publication.\n\n",
+      "output": "bodies/s1.runtime.guides_intent.l1.md",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/agents.md",
+          "git_blob": "fb7a61284b6d272dc516e97ba2c4b21c00918c2f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/workflows.md",
+          "git_blob": "4fb432a003539893849d74323a8ccf8485722679"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/git-references.md",
+          "git_blob": "bf52ded808cbc7bcd5e913238a85417e533c1109"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/desktop-startup.md",
+          "git_blob": "2c647593f70af144f56ca022391ae05da4ab9ea0"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/releases.md",
+          "git_blob": "2bf7ea5905c6979f4a0a1355ebc22706fb49dc6d"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "merge_source_routing": "merge-2008-source-routing.json",
+  "prior_verification": {
+    "run": 49163073809,
+    "artifact": 16696743332,
+    "patches": 25
+  },
+  "evidence": {
+    "functional_atlas": {
+      "run": 49164026939,
+      "head": "facdc916554fc90599c8327a3878e0ad8abf194f",
+      "conclusion": "success",
+      "scope": "9 original functional Beta cells per PR #2008; macOS and Windows unsigned; supervised pilot, not public rollout"
+    },
+    "linux_recovery": {
+      "run": 49163350115,
+      "head": "facdc916554fc90599c8327a3878e0ad8abf194f",
+      "conclusion": "success",
+      "scope": "scripted provider, original profile/process restart, as described by PR"
+    },
+    "shared_read": {
+      "run": 49162091529,
+      "head": "22135c8b77e61aaf52bb5490951b144103a489ea",
+      "conclusion": "success",
+      "scope": "29 cases per OS per PR; #1933 open"
+    },
+    "workflow": {
+      "run": 49145827301,
+      "head": "ffd53fde06eccbf65a31dbef827ec422a67aa64c",
+      "conclusion": "success",
+      "scope": "25 focused workflow cases per PR; exact previous run, not re-execution"
+    }
+  },
+  "remaining": [
+    "Resolve prior raw source materiality and build dependency impact; do not restart previous 190-body campaign.",
+    "Review only genuinely affected claims in remaining documents and new #2008 paths. Existing historical qualification/custody remains pinned.",
+    "Native preparation and exact-delta independent decisions remain absent; no Atlas publication."
+  ],
+  "cursor_advanced": false,
+  "publication": false,
+  "activation": false
+}

@@ -1,0 +1,1920 @@
+{
+  "schema": "genesis.merge-followup-source-routing/v1",
+  "from": "660a1003649585d6c3130fc50d417b66b62de807",
+  "to": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "merge": 2008,
+  "net_paths": 228,
+  "comparison_commit_count": 41,
+  "changes": [
+    {
+      "path": ".github/actions/installed-linux-journey/action.yml",
+      "status": "added",
+      "changes": 65,
+      "source_delta_docs": [],
+      "owner_area": ".github/actions",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": ".github/actions/setup-bun/action.yml",
+      "status": "modified",
+      "changes": 10,
+      "source_delta_docs": [],
+      "owner_area": ".github/actions",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": ".github/workflows/installed-linux-rehearsal.yml",
+      "status": "added",
+      "changes": 221,
+      "source_delta_docs": [],
+      "owner_area": ".github/workflows",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": ".github/workflows/omni-artifacts.yml",
+      "status": "modified",
+      "changes": 27,
+      "source_delta_docs": [],
+      "owner_area": ".github/workflows",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": ".github/workflows/omni-desktop-smoke.yml",
+      "status": "modified",
+      "changes": 77,
+      "source_delta_docs": [],
+      "owner_area": ".github/workflows",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": ".github/workflows/omni.yml",
+      "status": "modified",
+      "changes": 47,
+      "source_delta_docs": [],
+      "owner_area": ".github/workflows",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": ".github/workflows/release-installed.yml",
+      "status": "modified",
+      "changes": 18,
+      "source_delta_docs": [],
+      "owner_area": ".github/workflows",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "status": "modified",
+      "changes": 8,
+      "source_delta_docs": [],
+      "owner_area": ".github/workflows",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "status": "modified",
+      "changes": 4,
+      "source_delta_docs": [],
+      "owner_area": ".github/workflows",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": ".orchestra/skills/maestro-ownership/SKILL.md",
+      "status": "modified",
+      "changes": 10,
+      "source_delta_docs": [],
+      "owner_area": ".orchestra/skills",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": ".orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+      "status": "modified",
+      "changes": 7,
+      "source_delta_docs": [],
+      "owner_area": ".orchestra/skills",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "README.md",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "README.md",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/cli/script/build.ts",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [
+        "s2.l1.desktop-web"
+      ],
+      "owner_area": "apps/cli",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "apps/cli/src/commands/handlers/serve-runtime.ts",
+      "status": "modified",
+      "changes": 33,
+      "source_delta_docs": [],
+      "owner_area": "apps/cli",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/cli/src/omni-entry.ts",
+      "status": "modified",
+      "changes": 6,
+      "source_delta_docs": [],
+      "owner_area": "apps/cli",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/cli/src/services/daemon.ts",
+      "status": "modified",
+      "changes": 5,
+      "source_delta_docs": [],
+      "owner_area": "apps/cli",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/cli/test/build-runtime.test.ts",
+      "status": "modified",
+      "changes": 9,
+      "source_delta_docs": [],
+      "owner_area": "apps/cli",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/cli/test/fixture/native-roster.ts",
+      "status": "added",
+      "changes": 28,
+      "source_delta_docs": [],
+      "owner_area": "apps/cli",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/electron.vite.config.ts",
+      "status": "modified",
+      "changes": 4,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/scripts/cli-staging.test.ts",
+      "status": "modified",
+      "changes": 9,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/README.md",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/activity-custody.ts",
+      "status": "modified",
+      "changes": 16,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/background-cli.ts",
+      "status": "modified",
+      "changes": 6,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/cli-artifacts.ts",
+      "status": "modified",
+      "changes": 42,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/cli-cache.test.ts",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/desktop-main.ts",
+      "status": "added",
+      "changes": 742,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/desktop-startup.test.ts",
+      "status": "modified",
+      "changes": 76,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/desktop-startup.ts",
+      "status": "modified",
+      "changes": 85,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/disk-cache.test.ts",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/index.ts",
+      "status": "modified",
+      "changes": 736,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/install-state.test.ts",
+      "status": "modified",
+      "changes": 17,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/install-state.ts",
+      "status": "modified",
+      "changes": 6,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/native-fixture-diagnostics.test.ts",
+      "status": "modified",
+      "changes": 22,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/onboarding.ts",
+      "status": "modified",
+      "changes": 6,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/owned-serve-wakeup.test.ts",
+      "status": "added",
+      "changes": 183,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/owned-serve.test.ts",
+      "status": "modified",
+      "changes": 28,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/owned-serve.ts",
+      "status": "modified",
+      "changes": 74,
+      "source_delta_docs": [
+        "s2.l1.desktop-web"
+      ],
+      "owner_area": "apps/desktop",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "apps/desktop/src/main/ripgrep-env.ts",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/server.ts",
+      "status": "modified",
+      "changes": 30,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/shell-env.ts",
+      "status": "modified",
+      "changes": 5,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/store.ts",
+      "status": "modified",
+      "changes": 18,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/renderer/html.test.ts",
+      "status": "modified",
+      "changes": 36,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/tsconfig.json",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/test/atlas-platform-delivery/package.inputs.test.ts",
+      "status": "added",
+      "changes": 41,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/test/atlas-platform-delivery/package.inputs.ts",
+      "status": "modified",
+      "changes": 23,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/test/installed-release/appearance.ts",
+      "status": "added",
+      "changes": 58,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/test/installed-release/daily-task.ts",
+      "status": "added",
+      "changes": 209,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/test/installed-release/linux.ts",
+      "status": "modified",
+      "changes": 202,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/test/installed-release/live-contract.ts",
+      "status": "added",
+      "changes": 92,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/test/installed-release/live-relay.ts",
+      "status": "added",
+      "changes": 61,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/test/installed-release/task-peer.test.ts",
+      "status": "added",
+      "changes": 119,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/test/installed-release/task-peer.ts",
+      "status": "added",
+      "changes": 202,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/test/omni-smoke/build-mac-startup.ts",
+      "status": "added",
+      "changes": 28,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/test/omni-smoke/mac-startup.ts",
+      "status": "added",
+      "changes": 326,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "apps/desktop/test/omni-smoke/tsconfig.json",
+      "status": "modified",
+      "changes": 5,
+      "source_delta_docs": [],
+      "owner_area": "apps/desktop",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "bun.lock",
+      "status": "modified",
+      "changes": 258,
+      "source_delta_docs": [],
+      "owner_area": "bun.lock",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "docs/architecture/skills.md",
+      "status": "modified",
+      "changes": 6,
+      "source_delta_docs": [],
+      "owner_area": "docs/architecture",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "docs/audits/codeql-exports.md",
+      "status": "added",
+      "changes": 12,
+      "source_delta_docs": [],
+      "owner_area": "docs/audits",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "docs/audits/launch-isolation-1933.md",
+      "status": "modified",
+      "changes": 24,
+      "source_delta_docs": [
+        "s1.core.project",
+        "s1.subslice01.session-lifecycle.l2",
+        "s1.subslice02.authority.l2"
+      ],
+      "owner_area": "docs/audits",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "docs/guides/activity-monitor.md",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "docs/guides",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "docs/guides/agents.md",
+      "status": "modified",
+      "changes": 13,
+      "source_delta_docs": [
+        "s3-l1-maestro",
+        "s3-l2-maestro",
+        "s1.runtime.guides_intent.l1"
+      ],
+      "owner_area": "docs/guides",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "docs/guides/appearance.md",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "docs/guides",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "docs/guides/atlas-screen.md",
+      "status": "modified",
+      "changes": 4,
+      "source_delta_docs": [],
+      "owner_area": "docs/guides",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "docs/guides/database-backups.md",
+      "status": "modified",
+      "changes": 16,
+      "source_delta_docs": [],
+      "owner_area": "docs/guides",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "docs/guides/desktop-startup.md",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [
+        "s2.l1.desktop-web",
+        "s1.runtime.guides_intent.l1"
+      ],
+      "owner_area": "docs/guides",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "docs/guides/first-run.md",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "docs/guides",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "docs/guides/git-references.md",
+      "status": "added",
+      "changes": 16,
+      "source_delta_docs": [
+        "s1.core.project",
+        "s1.runtime.guides_intent.l1"
+      ],
+      "owner_area": "docs/guides",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "docs/guides/home.md",
+      "status": "modified",
+      "changes": 8,
+      "source_delta_docs": [],
+      "owner_area": "docs/guides",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "docs/guides/limits.md",
+      "status": "modified",
+      "changes": 4,
+      "source_delta_docs": [],
+      "owner_area": "docs/guides",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "docs/guides/maestro.md",
+      "status": "modified",
+      "changes": 9,
+      "source_delta_docs": [],
+      "owner_area": "docs/guides",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "docs/guides/relay.md",
+      "status": "modified",
+      "changes": 10,
+      "source_delta_docs": [],
+      "owner_area": "docs/guides",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "docs/guides/releases.md",
+      "status": "modified",
+      "changes": 8,
+      "source_delta_docs": [
+        "s2.l1.desktop-web",
+        "s1.runtime.guides_intent.l1"
+      ],
+      "owner_area": "docs/guides",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "docs/guides/review.md",
+      "status": "modified",
+      "changes": 5,
+      "source_delta_docs": [],
+      "owner_area": "docs/guides",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "docs/guides/tools.md",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "docs/guides",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "docs/guides/workflows.md",
+      "status": "modified",
+      "changes": 18,
+      "source_delta_docs": [
+        "s3-l1-relay",
+        "s3-l2-relay",
+        "s1.core.boundaries",
+        "s1.runtime.guides_intent.l1"
+      ],
+      "owner_area": "docs/guides",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/NATIVE-DELIVERY.md",
+      "status": "modified",
+      "changes": 4,
+      "source_delta_docs": [],
+      "owner_area": "docs/specs",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/app-dock/src/dock-mcp.ts",
+      "status": "modified",
+      "changes": 38,
+      "source_delta_docs": [],
+      "owner_area": "modules/app-dock",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/src/v2/host.ts",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "modules/engine-adapters",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/test/credential-access.test.ts",
+      "status": "modified",
+      "changes": 8,
+      "source_delta_docs": [],
+      "owner_area": "modules/engine-adapters",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/engine-adapters/common/src/acp-process.ts",
+      "status": "modified",
+      "changes": 5,
+      "source_delta_docs": [],
+      "owner_area": "modules/engine-adapters",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/engine-adapters/common/src/acp-session.ts",
+      "status": "modified",
+      "changes": 21,
+      "source_delta_docs": [],
+      "owner_area": "modules/engine-adapters",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/engine-adapters/common/src/hosted-mcp.ts",
+      "status": "modified",
+      "changes": 7,
+      "source_delta_docs": [],
+      "owner_area": "modules/engine-adapters",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/engine-adapters/common/src/ndjson-process.ts",
+      "status": "modified",
+      "changes": 30,
+      "source_delta_docs": [],
+      "owner_area": "modules/engine-adapters",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/engine-adapters/common/test/process.test.ts",
+      "status": "modified",
+      "changes": 36,
+      "source_delta_docs": [],
+      "owner_area": "modules/engine-adapters",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/engine-adapters/gemini/src/account.ts",
+      "status": "modified",
+      "changes": 6,
+      "source_delta_docs": [],
+      "owner_area": "modules/engine-adapters",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/account.test.ts",
+      "status": "modified",
+      "changes": 19,
+      "source_delta_docs": [],
+      "owner_area": "modules/engine-adapters",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/package.json",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/agents/team/SKILL.md",
+      "status": "modified",
+      "changes": 36,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/engines/models/SKILL.md",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/engines/relay/SKILL.md",
+      "status": "modified",
+      "changes": 11,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/work/workflows/SKILL.md",
+      "status": "modified",
+      "changes": 14,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/billy.ts",
+      "status": "modified",
+      "changes": 16,
+      "source_delta_docs": [
+        "s3-l1-maestro",
+        "s3-l2-maestro"
+      ],
+      "owner_area": "modules/maestro",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/frankie.ts",
+      "status": "modified",
+      "changes": 16,
+      "source_delta_docs": [
+        "s3-l1-maestro",
+        "s3-l2-maestro"
+      ],
+      "owner_area": "modules/maestro",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/patty.ts",
+      "status": "modified",
+      "changes": 18,
+      "source_delta_docs": [
+        "s3-l1-maestro",
+        "s3-l2-maestro"
+      ],
+      "owner_area": "modules/maestro",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/prompt/billy.txt",
+      "status": "modified",
+      "changes": 13,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/prompt/frankie.txt",
+      "status": "modified",
+      "changes": 13,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/prompt/patty.txt",
+      "status": "modified",
+      "changes": 13,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/prompt/rosie.txt",
+      "status": "modified",
+      "changes": 13,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/rosie.ts",
+      "status": "modified",
+      "changes": 18,
+      "source_delta_docs": [
+        "s3-l1-maestro",
+        "s3-l2-maestro"
+      ],
+      "owner_area": "modules/maestro",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/governance.ts",
+      "status": "modified",
+      "changes": 32,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/governance/caller.ts",
+      "status": "modified",
+      "changes": 13,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/governance/work-result.ts",
+      "status": "modified",
+      "changes": 8,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/governance/workflow-admission.ts",
+      "status": "modified",
+      "changes": 37,
+      "source_delta_docs": [
+        "s3-l1-relay",
+        "s3-l2-relay",
+        "s3-l2-maestro",
+        "s1.core.boundaries"
+      ],
+      "owner_area": "modules/maestro",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+      "status": "modified",
+      "changes": 61,
+      "source_delta_docs": [
+        "s3-l1-relay",
+        "s3-l2-relay",
+        "s3-l2-maestro",
+        "s1.core.boundaries",
+        "s1.subslice02.authority.l2"
+      ],
+      "owner_area": "modules/maestro",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "modules/maestro/coordination/test/fixture/workflow-proposal.ts",
+      "status": "added",
+      "changes": 117,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/test/fixture/workflow-transfer.ts",
+      "status": "modified",
+      "changes": 85,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/test/lucy-fix-review-evidence.test.ts",
+      "status": "modified",
+      "changes": 88,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/test/lucy-fix-review-quota.test.ts",
+      "status": "added",
+      "changes": 89,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/test/roster.test.ts",
+      "status": "modified",
+      "changes": 16,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/test/seat-framework.test.ts",
+      "status": "modified",
+      "changes": 15,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/test/seat-skills-build.test.ts",
+      "status": "modified",
+      "changes": 4,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-seats.test.ts",
+      "status": "modified",
+      "changes": 15,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-settle.test.ts",
+      "status": "modified",
+      "changes": 31,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-skills.test.ts",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-task-governance.test.ts",
+      "status": "modified",
+      "changes": 108,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-team.test.ts",
+      "status": "modified",
+      "changes": 9,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-workflow-plan-e2e.test.ts",
+      "status": "modified",
+      "changes": 110,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-workflow-transfer.test.ts",
+      "status": "modified",
+      "changes": 99,
+      "source_delta_docs": [],
+      "owner_area": "modules/maestro",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/relay/SPEC.md",
+      "status": "modified",
+      "changes": 10,
+      "source_delta_docs": [],
+      "owner_area": "modules/relay",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/relay/docs/INDEX.md",
+      "status": "modified",
+      "changes": 16,
+      "source_delta_docs": [],
+      "owner_area": "modules/relay",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/relay/docs/authoring-sprints.md",
+      "status": "modified",
+      "changes": 3,
+      "source_delta_docs": [],
+      "owner_area": "modules/relay",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/relay/docs/skills/relay-arm-hook/SKILL.md",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "modules/relay",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/relay/docs/skills/relay-authoring/SKILL.md",
+      "status": "modified",
+      "changes": 3,
+      "source_delta_docs": [],
+      "owner_area": "modules/relay",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/relay/docs/skills/relay-blast-radius/SKILL.md",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "modules/relay",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/relay/docs/skills/relay-design/SKILL.md",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "modules/relay",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/relay/src/arm/evaluate.ts",
+      "status": "modified",
+      "changes": 41,
+      "source_delta_docs": [
+        "s3-l1-relay",
+        "s3-l2-relay",
+        "s1.core.boundaries"
+      ],
+      "owner_area": "modules/relay",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "modules/relay/src/arm/settlement.ts",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [
+        "s3-l1-relay",
+        "s3-l2-relay",
+        "s1.core.boundaries"
+      ],
+      "owner_area": "modules/relay",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "modules/relay/src/arm/state.ts",
+      "status": "modified",
+      "changes": 22,
+      "source_delta_docs": [],
+      "owner_area": "modules/relay",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/relay/test/arm-guarantees.test.ts",
+      "status": "modified",
+      "changes": 6,
+      "source_delta_docs": [],
+      "owner_area": "modules/relay",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/specialists/billy/skills/billy-controls/SKILL.md",
+      "status": "added",
+      "changes": 11,
+      "source_delta_docs": [],
+      "owner_area": "modules/specialists",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/specialists/frankie/skills/frankie-evidence/SKILL.md",
+      "status": "added",
+      "changes": 11,
+      "source_delta_docs": [],
+      "owner_area": "modules/specialists",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/specialists/patty/skills/patty-interface/SKILL.md",
+      "status": "added",
+      "changes": 11,
+      "source_delta_docs": [],
+      "owner_area": "modules/specialists",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "modules/specialists/rosie/skills/rosie-document/SKILL.md",
+      "status": "added",
+      "changes": 11,
+      "source_delta_docs": [],
+      "owner_area": "modules/specialists",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "package.json",
+      "status": "modified",
+      "changes": 9,
+      "source_delta_docs": [],
+      "owner_area": "package.json",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-assistive-reader.spec.ts",
+      "status": "modified",
+      "changes": 28,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+      "status": "modified",
+      "changes": 46,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/chapter-workspaces.spec.ts",
+      "status": "modified",
+      "changes": 18,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/compact-navigation.fixture.ts",
+      "status": "modified",
+      "changes": 3,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/home-session-start.spec.ts",
+      "status": "added",
+      "changes": 71,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/timeline/persistent-event-stream.ts",
+      "status": "modified",
+      "changes": 12,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/unit/persistent-event-stream.test.ts",
+      "status": "modified",
+      "changes": 19,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/app.tsx",
+      "status": "modified",
+      "changes": 3,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/workflows.ts",
+      "status": "modified",
+      "changes": 11,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+      "status": "modified",
+      "changes": 33,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-records.tsx",
+      "status": "modified",
+      "changes": 22,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx",
+      "status": "modified",
+      "changes": 15,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/home-start.tsx",
+      "status": "modified",
+      "changes": 69,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/kpis.css",
+      "status": "modified",
+      "changes": 31,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/kpis.tsx",
+      "status": "modified",
+      "changes": 8,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/palette/generated/palette-amoled.css",
+      "status": "modified",
+      "changes": 3,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/palette/generated/palette-github.css",
+      "status": "modified",
+      "changes": 3,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/palette/generated/palette-graphite.css",
+      "status": "modified",
+      "changes": 3,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/palette/generated/palette-gruvbox.css",
+      "status": "modified",
+      "changes": 3,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/palette/generated/palette-nord.css",
+      "status": "modified",
+      "changes": 3,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/relay/catalog.ts",
+      "status": "modified",
+      "changes": 13,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/relay/details-workflow.tsx",
+      "status": "modified",
+      "changes": 4,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/relay/graph.test.ts",
+      "status": "modified",
+      "changes": 4,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/relay/graph.ts",
+      "status": "modified",
+      "changes": 9,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/composer/session-permission-dock.tsx",
+      "status": "modified",
+      "changes": 16,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/utils/path-key.test.ts",
+      "status": "added",
+      "changes": 12,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/src/utils/path-key.ts",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/app-shell/vite.js",
+      "status": "modified",
+      "changes": 32,
+      "source_delta_docs": [],
+      "owner_area": "packages/app-shell",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/README.md",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/package.json",
+      "status": "modified",
+      "changes": 10,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/src/activity-cpu.ts",
+      "status": "modified",
+      "changes": 20,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/src/activity-monitor.ts",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/src/installation/version.ts",
+      "status": "modified",
+      "changes": 3,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/src/mcp.ts",
+      "status": "modified",
+      "changes": 30,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/src/mcp/catalog.ts",
+      "status": "modified",
+      "changes": 9,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/src/mcp/runtime.ts",
+      "status": "added",
+      "changes": 8,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/src/models-dev-embedded.ts",
+      "status": "added",
+      "changes": 9,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/src/models-dev.ts",
+      "status": "modified",
+      "changes": 9,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/src/npm.ts",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/src/plugin/sdk-reconcile.ts",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/src/plugin/sdk-registry.ts",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/src/reference.ts",
+      "status": "modified",
+      "changes": 69,
+      "source_delta_docs": [
+        "s1.core.project"
+      ],
+      "owner_area": "packages/core",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "packages/core/src/relay-workflow-binding.ts",
+      "status": "modified",
+      "changes": 18,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/src/relay-workflow-currentstep.ts",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/src/relay-workflow-evaluator.ts",
+      "status": "modified",
+      "changes": 7,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/src/relay-workflow-session.ts",
+      "status": "modified",
+      "changes": 13,
+      "source_delta_docs": [
+        "s3-l1-relay",
+        "s3-l2-relay",
+        "s1.core.boundaries",
+        "s1.subslice01.session-lifecycle.l2"
+      ],
+      "owner_area": "packages/core",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "packages/core/src/relay-workflow-transition.ts",
+      "status": "modified",
+      "changes": 68,
+      "source_delta_docs": [
+        "s3-l1-relay",
+        "s3-l2-relay",
+        "s3-l2-maestro",
+        "s1.core.boundaries",
+        "s1.subslice01.session-lifecycle.l2",
+        "s1.subslice02.authority.l2"
+      ],
+      "owner_area": "packages/core",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "packages/core/src/repository-cache.ts",
+      "status": "modified",
+      "changes": 368,
+      "source_delta_docs": [
+        "s1.core.project"
+      ],
+      "owner_area": "packages/core",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "packages/core/src/review-toolkit/axe-browser.ts",
+      "status": "modified",
+      "changes": 41,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/src/session/runner/llm.ts",
+      "status": "modified",
+      "changes": 4,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/src/session/store.ts",
+      "status": "modified",
+      "changes": 12,
+      "source_delta_docs": [
+        "s1.core.project",
+        "s1.subslice01.session-lifecycle.l2",
+        "s1.subslice02.authority.l2"
+      ],
+      "owner_area": "packages/core",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "packages/core/src/tool/read-references.ts",
+      "status": "modified",
+      "changes": 25,
+      "source_delta_docs": [
+        "s1.core.project",
+        "s1.subslice01.session-lifecycle.l2",
+        "s1.subslice02.authority.l2"
+      ],
+      "owner_area": "packages/core",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "packages/core/src/tool/read.ts",
+      "status": "modified",
+      "changes": 26,
+      "source_delta_docs": [
+        "s1.core.project",
+        "s1.subslice01.session-lifecycle.l2",
+        "s1.subslice02.authority.l2"
+      ],
+      "owner_area": "packages/core",
+      "state": "SCOPED_DELTA_AUTHORED_NOT_GLOBAL_CLOSURE"
+    },
+    {
+      "path": "packages/core/test/activity-cpu.test.ts",
+      "status": "modified",
+      "changes": 19,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/fixture/mac-startup-profile.ts",
+      "status": "added",
+      "changes": 34,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/fixture/read-tool.ts",
+      "status": "modified",
+      "changes": 8,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/fixture/sdk-registry.ts",
+      "status": "modified",
+      "changes": 4,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/http-guarded-client.test.ts",
+      "status": "modified",
+      "changes": 24,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/npm-config.test.ts",
+      "status": "modified",
+      "changes": 10,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/npm-sdk.test.ts",
+      "status": "modified",
+      "changes": 19,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/permission-audit.test.ts",
+      "status": "modified",
+      "changes": 61,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/plugin/models-dev.test.ts",
+      "status": "modified",
+      "changes": 15,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/reference.test.ts",
+      "status": "modified",
+      "changes": 33,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/relay-workflow-binding.test.ts",
+      "status": "modified",
+      "changes": 13,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/relay-workflow-evaluator.test.ts",
+      "status": "modified",
+      "changes": 16,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/repository-cache.test.ts",
+      "status": "modified",
+      "changes": 206,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/review-toolkit/lucy-c03-axe-runtime.test.ts",
+      "status": "modified",
+      "changes": 4,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/session-backup-recovery.test.ts",
+      "status": "added",
+      "changes": 160,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/session-parent-placement.test.ts",
+      "status": "modified",
+      "changes": 29,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/session-runner-harness.ts",
+      "status": "modified",
+      "changes": 83,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/setup-bun-cache.test.ts",
+      "status": "modified",
+      "changes": 53,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/tcp-proxy-startup.test.ts",
+      "status": "modified",
+      "changes": 26,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/tool-read-format-output.test.ts",
+      "status": "modified",
+      "changes": 51,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/tool-read-sharing.test.ts",
+      "status": "modified",
+      "changes": 59,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/core/test/tool-read-source.test.ts",
+      "status": "modified",
+      "changes": 49,
+      "source_delta_docs": [],
+      "owner_area": "packages/core",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/schema/src/relay-arm.ts",
+      "status": "modified",
+      "changes": 10,
+      "source_delta_docs": [],
+      "owner_area": "packages/schema",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/schema/src/relay-ledger.ts",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "packages/schema",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/schema/src/relay-sprint.ts",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "packages/schema",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/script/src/guard-merge-approvals.ts",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "packages/script",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/script/src/test-timings.json",
+      "status": "modified",
+      "changes": 16,
+      "source_delta_docs": [],
+      "owner_area": "packages/script",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/script/test/guard-merge-approvals.test.ts",
+      "status": "modified",
+      "changes": 23,
+      "source_delta_docs": [],
+      "owner_area": "packages/script",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/script/test/module-boundaries.test.ts",
+      "status": "modified",
+      "changes": 5,
+      "source_delta_docs": [],
+      "owner_area": "packages/script",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/script/test/omni-cache-scope.test.ts",
+      "status": "modified",
+      "changes": 37,
+      "source_delta_docs": [],
+      "owner_area": "packages/script",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/script/test/test-plan.test.ts",
+      "status": "modified",
+      "changes": 16,
+      "source_delta_docs": [],
+      "owner_area": "packages/script",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/server/test/session-move-http.test.ts",
+      "status": "modified",
+      "changes": 40,
+      "source_delta_docs": [],
+      "owner_area": "packages/server",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/session-ui/package.json",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "packages/session-ui",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "packages/ui/package.json",
+      "status": "modified",
+      "changes": 2,
+      "source_delta_docs": [],
+      "owner_area": "packages/ui",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "patches/@npmcli%2Farborist@10.0.5.patch",
+      "status": "added",
+      "changes": 25,
+      "source_delta_docs": [],
+      "owner_area": "patches/@npmcli%2Farborist@10.0.5.patch",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "patches/pacote@21.5.0.patch",
+      "status": "removed",
+      "changes": 18,
+      "source_delta_docs": [],
+      "owner_area": "patches/pacote@21.5.0.patch",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "script/atlas-genesis/summary-table.mjs",
+      "status": "added",
+      "changes": 5,
+      "source_delta_docs": [],
+      "owner_area": "script/atlas-genesis",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "script/atlas-genesis/summary-table.test.mjs",
+      "status": "added",
+      "changes": 9,
+      "source_delta_docs": [],
+      "owner_area": "script/atlas-genesis",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "script/atlas-genesis/summary.mjs",
+      "status": "modified",
+      "changes": 6,
+      "source_delta_docs": [],
+      "owner_area": "script/atlas-genesis",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "script/module-architecture.json",
+      "status": "modified",
+      "changes": 9,
+      "source_delta_docs": [],
+      "owner_area": "script/module-architecture.json",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    },
+    {
+      "path": "script/skill-source-registry.json",
+      "status": "modified",
+      "changes": 32,
+      "source_delta_docs": [],
+      "owner_area": "script/skill-source-registry.json",
+      "state": "MERGE_SCOPE_RETAINED_RELEVANCE_OPEN"
+    }
+  ],
+  "limits": "Git comparison contains all 228 changed files reported by PR #2008, below 300-file API cap. Only actual source pins in the patch ledger are treated as inspected. No blanket semantic or membership closure."
+}
