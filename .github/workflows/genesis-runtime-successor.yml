@@ -13,8 +13,6 @@ jobs:
     name: Compile explicit successor and run affected regressions
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    env:
-      GENESIS_WORK: ${{ runner.temp }}/genesis-runtime-successor
     steps:
       - name: Checkout the exact successor commit
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
@@ -34,6 +32,8 @@ jobs:
           merge-multiple: true
           path: ${{ runner.temp }}/genesis-runtime-successor/runtime-archive
       - name: Verify base bytes, compile successor, and run exact tests
+        env:
+          GENESIS_WORK: ${{ runner.temp }}/genesis-runtime-successor
         shell: bash
         run: |
           set -euo pipefail
