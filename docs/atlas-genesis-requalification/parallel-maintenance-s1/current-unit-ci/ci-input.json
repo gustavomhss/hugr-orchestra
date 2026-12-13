@@ -1,8 +1,8 @@
 {
   "schema": "genesis.current-unit-ci-input/v1",
   "phase": "prepare-only",
-  "execution_id": "current-unit-0aad3fcda615-attempt-01",
-  "bootstrap_sha256": "abd475f84c8a8351df10242ececaa4ebd3acec37511f535caeb21225ada4e52d",
+  "execution_id": "current-unit-1324cbe454b9-attempt-01",
+  "bootstrap_sha256": "1cd17aff0c79225a2ef0fbd1945cd7a6396a7c3f1f9386b0c03802cd1fa435c9",
   "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
   "runtime_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
   "actor": "/root",
@@ -47,5 +47,9 @@
       "path": "control/maintenance-expected-inputs.json",
       "sha256": "69be4c6d7c518843f75b1c5b61a8bdc215e76500fde51ed1c7dc9935d9d3948f"
     }
+  },
+  "principal_ratification": {
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/current-unit-ci/lead-ratification.json",
+    "sha256": "806600d569617e85def699f5cd8dc6af8e3034d1672a40be5968aa3d4ff32f8c"
   }
 }

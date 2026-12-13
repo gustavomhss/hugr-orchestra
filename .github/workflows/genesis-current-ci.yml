@@ -2,7 +2,7 @@ name: Genesis current-unit maintenance
 
 on:
   push:
-    branches: [genesis-current-ci]
+    branches: [genesis-resume-1324]
 
 permissions:
   contents: read

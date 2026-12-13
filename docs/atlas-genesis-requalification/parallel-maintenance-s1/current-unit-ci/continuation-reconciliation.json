@@ -1,0 +1,118 @@
+{
+  "schema": "genesis.current-unit-continuation-reconciliation/v1",
+  "recorded_at_utc": "2026-12-13T03:21:54.494569+00:00",
+  "decision": "CONTINUE_FROM_ORIGINAL_CAS_ONLY_CARRIER_AFTER_KNOWN_REFUSAL",
+  "original_input_archive": {
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/current-unit-ci/input.tar.gz",
+    "sha256": "6472ec608e7704bdb375a092fba87f5f2e859a5b6eaddf9817844dd61c547a3c",
+    "members": 5097,
+    "regular_bytes": 71505619
+  },
+  "prior_run": 49057508473,
+  "prior_artifact": 16651568860,
+  "prior_commit": "da481baf67b345cac34da60b1819653288241d44",
+  "prior_zip_sha256": "8a238c9e00089ad72e0d31087bfe5467bc6a9b8afa590341c88400607641dcd2",
+  "prior_state_archive": {
+    "path": "current-unit-state.tar.gz",
+    "bytes": 14201469,
+    "sha256": "5f075d44bd050794607996abc1c58ad93797ba72100b11795ec02dc41fb660cb"
+  },
+  "preservation_delta": {
+    "path": "prior-attempt-preservation.zip",
+    "bytes": 898406,
+    "sha256": "3d723a179742e378d96bfadb690a77fd3176f99ada4e6c4e114d11b40ef4eafe",
+    "contents": "Complete original result files plus every added CAS/native-state file. Combine with the unchanged original carrier to reconstruct the failed unit. Native host descriptor preserved as evidence only."
+  },
+  "input_files": 4111,
+  "result_files": 4158,
+  "added_files": [
+    "baseline/.atlas/cas/06/060141a7b49e53eccb0a73d8b09c3acaa54b430aa7b73c0d94f2a6022f087d7c",
+    "baseline/.atlas/cas/0a/0aa8094106dd230df6e2beec1dd126cb9bc4ed71b852af3f7600e66364f3e1f6",
+    "baseline/.atlas/cas/0e/0e0643c29043eeab21ee75cd5fc62dc86a7b32d3a970fe43ab4339a4e8653e74",
+    "baseline/.atlas/cas/11/1186102c875dd5dd28fa8a012b52d771460a7f3a66bc7d05c34d98baa886be81",
+    "baseline/.atlas/cas/15/152b58547c1a325fa7bd3f0e9f4a278ac399460fd06e6489b60906ddddf38296",
+    "baseline/.atlas/cas/22/2287f374454a2a2abf612718f0e357b02345dd0c51ed07bbe887e75fc5f8683b",
+    "baseline/.atlas/cas/23/232c96e6bd9ce4864cdb8b376baa3c9ba74e24b9ae277da526977352ea5161e8",
+    "baseline/.atlas/cas/27/270982c4430fa9631cb0b861c2b54cd73fc88965ddc922a955d23baa0c92b2f7",
+    "baseline/.atlas/cas/2b/2b958901f5f56ed5daad687d160981656a5664c994aac3488da76c135b6f5972",
+    "baseline/.atlas/cas/2d/2daa8bdf38ec878ee41753985f493d8f45e5bdc37bf2e8d65ecbca6d6fc082f4",
+    "baseline/.atlas/cas/36/36556fd5a5b7c9c108754c8a772a27a65b926d6875b203cf119975b82cb07dab",
+    "baseline/.atlas/cas/3a/3a7e730f3c9c6bd622c77943ef2e922996ccaecd3c7822b5858693b0311fc068",
+    "baseline/.atlas/cas/4a/4aa9439399169c961946aa3dda94add3f506229d574aa377c1c8e0741021f5e8",
+    "baseline/.atlas/cas/4e/4e865b99e297800293c547e02b604378787829f3bc4e9fd3b901623fca3fb15d",
+    "baseline/.atlas/cas/50/507619907765c6d3ecc290cbf16cf3e719785097b91034454b081373a279cdcb",
+    "baseline/.atlas/cas/53/538d796dfe0a3c30b917448a3e72a1d47a78b49ad6548ae11c58fc4da42e6c73",
+    "baseline/.atlas/cas/57/57417a6e2365cad187659c5eb5bb3611288db871d832b7a2db771ae7fe0ca4a0",
+    "baseline/.atlas/cas/63/63150b5ae0b4f86a22c600b2b58bd698ab9b663b7f91d718091fbec2bb5925bf",
+    "baseline/.atlas/cas/65/65a7da77b6f7f62464d6c21d1ad24e473a9e16b38a86d15fb3dafce085a5bb02",
+    "baseline/.atlas/cas/7a/7a9f148106f0270c0973290a9b9c4bd59edfbfe0b63417e66adbd40afe2b5793",
+    "baseline/.atlas/cas/92/9257e59b25e376ef90279241ca0e9a0a0a9f2d9b4b7b2d7d224e1b67fb379c83",
+    "baseline/.atlas/cas/99/99da9d63a5917fbf8c6fbc828b4bbef42033118e9ddf982b16e7ce372fba43db",
+    "baseline/.atlas/cas/a9/a998680881d572423258965eb90453fa74dbc0ffffb3747ec55adb73409eecec",
+    "baseline/.atlas/cas/aa/aa3076829724bcdcd8c08c59d291f815eadaac365757972fd6a7cba0b9d3baaf",
+    "baseline/.atlas/cas/ab/abd88cb245cad48f54c97b946b2a23709e2d334c02372a3711c23485a8f1492a",
+    "baseline/.atlas/cas/ac/ac2d7bb2314ffe4e25d14c73cbc278434b6362a114c85e765cc914c9b60919ed",
+    "baseline/.atlas/cas/ae/aea80738f31e1f238ca5d0ee62cf009b318281f523029be32d759b6701727993",
+    "baseline/.atlas/cas/b0/b0f9924a0c70cc2bb46bd4944c08cb58a60297b386e642fa87f7899cb8780b6d",
+    "baseline/.atlas/cas/b4/b4c97f1cac58f5033d9619cc8a17a9cc41c0e7cab1df77a3b821bb7427a9d2c0",
+    "baseline/.atlas/cas/b5/b5172741264d4c1315b5142883f347a315c7575f0b2d6ed643298c15ddead63f",
+    "baseline/.atlas/cas/b5/b5dc0959f6684ba7868859dc6a309d80221c5eac4f824023fe89e9e5b84270f3",
+    "baseline/.atlas/cas/ba/bad61f8f46a83f878eeeddc21dbdd9d55b935c0d62beed5acedf1c5676c0abc7",
+    "baseline/.atlas/cas/ba/bae04af6af912e41e8587d0f41584b9094e350eede0ddb231a73c01ad3205c04",
+    "baseline/.atlas/cas/be/becea582831547ce259fce3e5f7f4ad4d8def7a545c41b9ea7b74a58525aa13a",
+    "baseline/.atlas/cas/c1/c11bec539b06ce067b19a45186926e810af5aaf6c94109711d7408eacca627ba",
+    "baseline/.atlas/cas/d3/d38e15e356a055c2ddbe1861a35cac452d23335e3e897f2a4e09a7d46deebf14",
+    "baseline/.atlas/cas/d6/d6f5c70117aa53f05cbce42e17a86ee9c55e23949a6fd5c15a7cc7267cbeb443",
+    "baseline/.atlas/cas/d7/d7226774981414e265938e7c26193002b2f79a16dcea0d1732098be2f7d89100",
+    "baseline/.atlas/cas/e0/e065b349286e4e1e2e2489ab2f5a5a5b348462e8a805a2b9219a13317076eec5",
+    "baseline/.atlas/cas/e6/e69548238522eb062082b72ebe89d50a8a9d84787f86f18bccd28e754e834995",
+    "baseline/.atlas/cas/e7/e74c972dfddde5d8179d4d5b2de661b35519b124ca50845ebd2f5a78d1e186bc",
+    "baseline/.atlas/cas/f7/f75c84e014ad731ffa6f71f90f9b4eb84b8a60adf81b63166ca4e593852efa89",
+    "baseline/.atlas/cas/fc/fca1a7b14b04a8a6bd6312a4a731cbcea3474952ff1e0eb3c16dd62def54d2d6",
+    "baseline/.atlas/cas/fd/fd77cc333f801cd0ed3862fc99aa57ae4208d9027fa4f28a662fc797daf66367",
+    "baseline/.atlas/evaluation-policy.json",
+    "baseline/.atlas/evaluation-store.json",
+    "baseline/.atlas/policy.json"
+  ],
+  "changed_files": [],
+  "removed_files": [],
+  "previous_effects": {
+    "init_store": "COMPLETED",
+    "admission": "HOLD_KNOW8",
+    "emission": false,
+    "new_cas_objects": 44,
+    "projection_present": false,
+    "consumer_budget_files": [],
+    "target_present": false,
+    "maintenance_controls_run": false,
+    "uncertain_commands": []
+  },
+  "continuation": "A new explicit Linux invocation uses the exact original CAS-only archive. It creates its own real host descriptor, never rewrites/reactivates the archived descriptor. The previous state and all 44 extra CAS objects remain preserved. No consumer budget existed to reset.",
+  "new_execution_id": "current-unit-1324cbe454b9-attempt-01",
+  "candidate_id": "34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1",
+  "generation": "8dfb79557367ed1483742c1978156b989e8f463bf79f550212ef195173a885a5",
+  "prior_runs_preserved": [
+    {
+      "run": 49057207194,
+      "result": "workflow validation failure; no job"
+    },
+    {
+      "run": 49057311524,
+      "result": "control package typecheck failure before native initialization"
+    },
+    {
+      "run": 49057508473,
+      "result": "native admission refused at ratify"
+    }
+  ],
+  "previous_consumer_calls": {
+    "historical": 40,
+    "corrective": 21,
+    "new_in_failed_current_run": 0
+  },
+  "automatic_retry": false,
+  "new_semantic_votes": 0,
+  "runtime_or_source_changes": false,
+  "production_activation": false,
+  "global_acceptance": false
+}

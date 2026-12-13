@@ -1,0 +1,109 @@
+{
+  "schema": "genesis.current-unit-principal-ratification/v1",
+  "recorded_at_utc": "2026-12-13T03:21:54.505724+00:00",
+  "decision": "RATIFY_THIS_EXACT_ISOLATED_ADMISSION",
+  "ratifier": "/root",
+  "role": "principal / reconcile lead",
+  "operation": "admit",
+  "scope": "orchestra.s1",
+  "source_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "runtime_R": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "candidate_id": "34c4fad02cbe1ef7204581499572709c08979a81999cd71f58e54a659d0242a1",
+  "generation": "8dfb79557367ed1483742c1978156b989e8f463bf79f550212ef195173a885a5",
+  "evaluation_plan": "1615c5dc81fd14861d1a0652e2ff6fb8c27f4f794cfa4f29e2968d2aab80d142",
+  "obligation_set": "b8f700e1f19875305f2061d1aba685924f1c826646f4a3c0e718b7281ad83294",
+  "authorization": {
+    "previous_instruction": "ok do it",
+    "current_instruction": "ok go on",
+    "scope": "Continue the recovered g1 campaign: isolated current-unit admission, then the separately authorized finite maintenance controls; remaining S1 work in parallel."
+  },
+  "decision_statement": "I, /root, the principal responsible for this authorized operation, deliberately ratify the exact T2 advisory composed isolated-evaluation admission after verifying both preserved independent PASS decisions, all 80 exact admission cells, request/response hashes, prepared candidate and unchanged policies. I assume responsibility for this bounded governed write. This is neither a third semantic vote nor a claim of human reading, target admission, production activation or global acceptance.",
+  "governance_class": {
+    "kind": "advisory",
+    "tier": "T2",
+    "origin": "composed",
+    "predicate": false,
+    "contested": false,
+    "full_ratification_required": true,
+    "fast_path_requested": false
+  },
+  "exact_files": {
+    "prepared": {
+      "path": "control/prepared.json",
+      "sha256": "ed08899ebc1712c177ecadabede90415c7743e4d643612f5d45b63cbc5feafec"
+    },
+    "binding": {
+      "path": "baseline/evaluation-admission-stage2/binding.json",
+      "sha256": "00fedd54dd165d31b0c559cf16cda5084be3d72e6c6f34d1ad01f0996eed5329"
+    },
+    "ordinary_policy": {
+      "path": "control/ordinary-policy.json",
+      "sha256": "77401c5fd0da4f469985f0b65f8cab702ed0e774287bdd143409b0d72764db96"
+    },
+    "evaluation_policy": {
+      "path": "control/evaluation-policy.json",
+      "sha256": "bdfeb96ce6ec6d04941ccbf6f5e2f81b86da0fb3827351150dfe12c185938add"
+    }
+  },
+  "review_evidence": [
+    {
+      "reviewer": "/root/genesis_parallel_j1",
+      "decision_id": "sha256:d6789b8478801954d95ed8cfbd90eacc6bdf3c3e7260b03ebeea47bb475510e1",
+      "request_ref": {
+        "payload_path": "evaluation-admission-stage2/request-record.md",
+        "sha256": "68829a2d368eab7b59bee75620333bdbe15abd862312f72d2da12d0ef29811ef"
+      },
+      "response_ref": {
+        "payload_path": "evaluation-admission-stage2/J1-response.md",
+        "sha256": "d6789b8478801954d95ed8cfbd90eacc6bdf3c3e7260b03ebeea47bb475510e1"
+      }
+    },
+    {
+      "reviewer": "/root/genesis_parallel_j2",
+      "decision_id": "sha256:cdb9d78ddc7e4b96925884bab19abe25b8a46a4df4ac6a4af69ca864c2833bb4",
+      "request_ref": {
+        "payload_path": "evaluation-admission-stage2/request-record.md",
+        "sha256": "68829a2d368eab7b59bee75620333bdbe15abd862312f72d2da12d0ef29811ef"
+      },
+      "response_ref": {
+        "payload_path": "evaluation-admission-stage2/J2-response.md",
+        "sha256": "cdb9d78ddc7e4b96925884bab19abe25b8a46a4df4ac6a4af69ca864c2833bb4"
+      }
+    }
+  ],
+  "selected_review_cell_count": 80,
+  "procedure_basis": [
+    {
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "path": "modules/atlas/packages/knowledge/src/ratify/ratify.ts",
+      "scope": "Nominal responsibility belongs to reconcile/lead; not authentication."
+    },
+    {
+      "commit": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+      "path": "modules/atlas/packages/adapter-io/src/genesis-evaluation.ts",
+      "scope": "finishEvaluationAdmission constructs advisory T2 and retains runtime.check and governed emit."
+    },
+    {
+      "commit": "ee2521a5b966bd505cc95bd1c733e09e12f33531",
+      "path": ".orchestra/skills/execute-genesis/references/judging.md",
+      "scope": "Principal releases the layer after the two decisions; judges do not publish."
+    },
+    {
+      "commit": "96c10d6745279a33d8e9f4c8669c09fa43c1d76e",
+      "path": "docs/atlas-genesis-requalification/review-121-evaluation/gene11-continuation/admission/lead-ratification-v3.json",
+      "scope": "Precedent only. Its candidate/decision is not reused as current authority."
+    }
+  ],
+  "prior_attempt_reconciliation": {
+    "path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/current-unit-ci/continuation-reconciliation.json",
+    "sha256": "203807e97e0c9eb6a7a64fc344709a6c85cabc67dc9728465bf03c640b527976"
+  },
+  "limits": [
+    "Only the exact current baseline admission; target generation excluded.",
+    "No source, runtime, candidate, policy or reviewer-decision changes.",
+    "No inherited token for any other subprocess.",
+    "New contested, T0 or predicate state is outside this ratification.",
+    "No M5/AC09 PASS inferred; the original expectation remains unchanged.",
+    "No reset of historical/corrective budgets; all attempts preserved."
+  ]
+}

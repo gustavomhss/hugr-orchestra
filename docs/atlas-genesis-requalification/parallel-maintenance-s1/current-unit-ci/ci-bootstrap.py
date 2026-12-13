@@ -44,6 +44,54 @@ def checked(root, ref):
     require(re.fullmatch('[0-9a-f]{64}', ref['sha256']) is not None and sha(path) == ref['sha256'], 'Input checksum differs: ' + ref['path'])
     return path
 
+def validate_ratification(repo, cfg, files, baseline):
+    reference = cfg['principal_ratification']
+    require(set(reference) == {'path', 'sha256'}, 'Exact principal ratification reference required')
+    original = checked(repo, reference).read_bytes()
+    receipt = json.loads(original)
+    expected = {'schema':'genesis.current-unit-principal-ratification/v1', 'decision':'RATIFY_THIS_EXACT_ISOLATED_ADMISSION',
+        'ratifier':'/root', 'operation':'admit', 'source_C':C, 'runtime_R':R, 'candidate_id':cfg['candidate_id'],
+        'generation':cfg['generation'], 'evaluation_plan':cfg['evaluation_plan'], 'obligation_set':cfg['obligation_set'], 'scope':'orchestra.s1'}
+    require(all(receipt.get(key) == value for key, value in expected.items()), 'Principal ratification identities or scope differ')
+    checked(repo, receipt['prior_attempt_reconciliation'])
+    governance = {'kind':'advisory', 'tier':'T2', 'origin':'composed', 'predicate':False, 'contested':False,
+        'full_ratification_required':True, 'fast_path_requested':False}
+    require(receipt.get('governance_class') == governance and all(type(receipt['governance_class'][key]) is bool
+        for key in ('predicate', 'contested', 'full_ratification_required', 'fast_path_requested')), 'Ratification covers only uncontested composed T2 advisory admission')
+    names = {'prepared', 'binding', 'ordinary_policy', 'evaluation_policy'}
+    require(set(receipt['exact_files']) == names, 'Exact ratified admission files required')
+    for name in names:
+        require(receipt['exact_files'][name] == cfg['files'][name], 'Ratified file reference differs: ' + name)
+        checked(files[name].parent, {'path':files[name].name, 'sha256':cfg['files'][name]['sha256']})
+    prepared = json.loads(files['prepared'].read_bytes())
+    binding = json.loads(files['binding'].read_bytes())
+    require(binding['schema'] == 'genesis-evaluation-binding/v1' and binding['purpose'] == 'isolated-evaluation-admission'
+        and binding['candidate_id'] == prepared['candidate_id'] == cfg['candidate_id'], 'Ratified binding candidate or purpose differs')
+    reviewers = binding['reviewers']; decisions = binding['decisions']
+    require(len(reviewers) == len(set(reviewers)) == len(decisions) == 2
+        and [decision['reviewer'] for decision in decisions] == reviewers, 'Two exact distinct ratified reviewers required')
+    keys = {entry['key'] for entry in prepared['candidate']['entries']}
+    require(len(keys) == 10, 'Ten distinct ratified candidate entries required')
+    criteria = {'ADMIT-EXACT-TRANSFORM', 'ADMIT-SOURCE-BINDINGS', 'ADMIT-SEMANTIC-SCOPE', 'ADMIT-ISOLATED-PLAN'}
+    review_evidence = []
+    for decision in decisions:
+        require(decision['verdict'] == 'PASS' and decision['purpose'] == 'isolated-evaluation-admission'
+            and decision['candidate_id'] == cfg['candidate_id'], 'Ratified decision is not an exact admission PASS')
+        entries = decision['entries']
+        require(len(entries) == 10 and {entry['key'] for entry in entries} == keys, 'Ratified decision does not cover the ten entries')
+        for entry in entries:
+            votes = entry['criteria']
+            require(len(votes) == 4 and {vote['id'] for vote in votes} == criteria and all(vote['verdict'] == 'PASS' for vote in votes), 'Ratified admission criteria are incomplete')
+        for name in ('request_ref', 'response_ref'):
+            ref = decision[name]
+            checked(baseline, {'path':ref['payload_path'], 'sha256':ref['sha256']})
+        require(decision['decision_id'] == 'sha256:' + decision['response_ref']['sha256'], 'Ratified response identity differs')
+        review_evidence.append({key:decision[key] for key in ('reviewer', 'decision_id', 'request_ref', 'response_ref')})
+    require(decisions[0]['response_ref']['sha256'] != decisions[1]['response_ref']['sha256'], 'Distinct original review responses required')
+    require(receipt['review_evidence'] == review_evidence, 'Principal ratification review evidence differs from actual binding')
+    require(receipt['selected_review_cell_count'] == 80, 'Ratified admission must preserve all eighty exact decisions')
+    return original
+
 def inventory(root):
     if not root.exists(): return []
     rows = []
@@ -71,14 +119,19 @@ def execute(args):
         state['phase'] = name; state['updated_utc'] = now(); save(state_path, state, False)
         print(json.dumps({'phase': name}), flush=True)
     def command(label, argv, cwd, timeout=600, env_extra=None):
+        if env_extra and 'ATLAS_RATIFY_TOKEN' in env_extra:
+            require(label == 'admit' and env_extra['ATLAS_RATIFY_TOKEN'] == '/root', 'Ratifier marker is limited to this principal admission')
         operation = results / 'operations' / f'{len(state["commands"])+1:02d}-{label}'
         operation.mkdir(parents=True, exist_ok=False)
         receipt = {'schema': 'genesis.ci-command-attempt/v1', 'label': label, 'argv': [str(x) for x in argv],
             'cwd': str(cwd), 'started_utc': now(), 'status': 'STARTED', 'automatic_retry': False,
             'stdout': str(operation / 'stdout.txt'), 'stderr': str(operation / 'stderr.txt')}
+        if env_extra and 'ATLAS_RATIFY_TOKEN' in env_extra:
+            receipt['explicit_environment'] = {'ATLAS_ACTOR':'/root', 'ATLAS_RATIFY_TOKEN':'/root'}
         save(operation / 'receipt.json', receipt)
         state['commands'].append({'label': label, 'receipt': str((operation / 'receipt.json').relative_to(results))}); save(state_path, state, False)
-        environment = os.environ.copy(); environment['ATLAS_ACTOR'] = '/root'; environment.update(env_extra or {})
+        environment = os.environ.copy(); environment.pop('ATLAS_RATIFY_TOKEN', None)
+        environment['ATLAS_ACTOR'] = '/root'; environment.update(env_extra or {})
         start = time.monotonic()
         with (operation / 'stdout.txt').open('xb') as stdout, (operation / 'stderr.txt').open('xb') as stderr:
             try:
@@ -148,6 +201,7 @@ def execute(args):
             require(native.is_dir() and sorted(p.name for p in native.iterdir()) == ['cas'], 'Archive must be CAS-only: no marker, projection, policy or counters')
             for path in carrier.rglob('*'): require(not path.is_symlink() and (path.is_dir() or path.is_file()), 'Carrier alias or non-regular entry')
         require(sha(staging / 'baseline/packages/sdk-next/README.md') == cfg['readme_original_sha256'], 'README baseline differs')
+        ratification_original = validate_ratification(repo, cfg, files, staging / 'baseline')
         phase('RESTORING_QUALIFIED_RUNTIME')
         runtime_archive = work / 'runtime-archive'
         checksums = []
@@ -193,7 +247,13 @@ def execute(args):
             with (root / '.atlas' / name).open('xb') as out: out.write(files[source].read_bytes())
         phase('ADMITTING_WITH_REAL_PAIRED_BINDING')
         binding_rel = str(relpath(cfg['files']['binding']['path']).relative_to('baseline'))
-        admitted_path = command('admit', [bun, cli, 'admit', root, files['prepared'], binding_rel], atlas, 600)
+        require(validate_ratification(repo, cfg, files, root) == ratification_original, 'Principal ratification changed after input validation')
+        with (results / 'principal-ratification-original.json').open('xb') as out: out.write(ratification_original)
+        save(results / 'principal-ratification-binding.json', {'schema':'genesis.current-unit-ratification-binding/v1',
+            'source':cfg['principal_ratification'], 'preserved_original':'principal-ratification-original.json',
+            'candidate_id':cfg['candidate_id'], 'generation':cfg['generation'], 'operation':'admit', 'ratifier':'/root',
+            'marker_scope':'Only this admit subprocess; inherited ratifier markers removed from every subprocess'})
+        admitted_path = command('admit', [bun, cli, 'admit', root, files['prepared'], binding_rel], atlas, 600, {'ATLAS_RATIFY_TOKEN':'/root'})
         admitted = json.loads(admitted_path.read_bytes())
         require(admitted['kind'] == 'evaluation-admission-attempt' and admitted['candidate_id'] == cfg['candidate_id'] and admitted['generation'] == cfg['generation'], 'Native admission identity differs')
         require(admitted['emission']['ok'] is True and admitted['emission']['data']['emitted'] is True and re.fullmatch('[0-9a-f]{64}', admitted['ownership']), 'Native admission did not emit')
