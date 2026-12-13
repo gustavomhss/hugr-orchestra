@@ -1,6 +1,6 @@
 # Universal Plugin Mode — execution plan
 
-Status: the Common/Core/Claude foundation and private follow-ups through #2002 are delivered. The owner has now required usable provider delivery. [Section 12](#12-production-delivery-checkpoint-2026-12-12) and the [prospective production record](production-delivery.md) describe the changed release decision and source-bound GLM integration in [PR #2003](https://github.com/gustavomhss/hugr-orchestra/pull/2003). Historical sections 1–11 and their receipts retain their original scopes; their Claude-only and private-batch statements describe those earlier checkpoints. No historical live A–E checklist is marked complete. [Issue #1979](https://github.com/gustavomhss/hugr-orchestra/issues/1979) tracks the remaining Gemini work and disclosed external-service observations.
+Status: the Common/Core/Claude foundation and private follow-ups through #2002 are delivered. GLM is merged in [PR #2003](https://github.com/gustavomhss/hugr-orchestra/pull/2003). [Section 13](#13-gemini-managed-native-delivery-2026-12-12) and the [production record](production-delivery.md) describe the subsequent Gemini composition and its actual native context/MCP evidence. Historical sections 1–12 and their receipts retain their original scopes; their Claude-only and private-batch statements describe those earlier checkpoints. No historical live A–E checklist is marked complete. [Issue #1979](https://github.com/gustavomhss/hugr-orchestra/issues/1979) records the software delivery and separately disclosed external-service observations.
 
 ## 1. Frozen baseline
 
@@ -282,4 +282,17 @@ Fresh native credential presence and eligible model observations are prerequisit
 Gemini's installed runtime and actual managed-Session account observer now avoid treating quota output as authentication. Its supported native permission/profile composition is being completed separately; the PR and [issue #1979](https://github.com/gustavomhss/hugr-orchestra/issues/1979) carry the current result. GLM registration does not qualify Gemini automatically.
 
 The source and receipt ledger in the production record replaces neither the earlier failed jobs nor the foundation's accepted evidence. Required final-head Guards/Atlas status, any other required check and the actual merge identity are recorded in PR #2003. No general foundation rerun, provider-version search or developer-account request is part of this continuation.
+
+## 13. Gemini managed-native delivery (2026-12-12)
+
+The same prospective delivery decision now applies to the standalone Gemini composition. The CLI registers the host in the existing registry, with one global account/runtime owner and Session-bound owned native workspaces. The product keeps the vendor's native account routing and default prompt components. It does not require an API key, introduce another Core owner or infer sign-in from installation.
+
+Official CLI 1.5.29 completed the managed A/B proof in [49049806193](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49049806193/job/150875874550): 119 assertions, five Omni spawns, zero delegated. The same native conversation resumed in a new process with only the current Core instructions in each actual main request. Each round admitted its exact current Core MCP transport, received the real owned echo response and completed with ordinary text; native process and both owned files were gone before completion. Literal localhost responses do not establish real-service inference or subscription entitlement.
+
+The failed earlier body-carrier experiment remains [49048806721](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49048806721/job/150872603264). Native resume kept the first agent body. Managed v3 fixes that concrete behavior with a static agent and one explicit refreshable rule file, without enabling ambient customization inheritance. Private v1 identity remains compatible. The [production record](production-delivery.md#gemini-managed-native-delivery) records the exact native artifact, source composition, paired actual-Core fixture evidence, generated lock, typechecks and failed attempts.
+
+The supported initial route uses exact Google model IDs without variants or untranslated API options, text input and a complete rule projection within the documented per-file limit. Native configuration, executable identity and account route are rechecked before handoff. Unknown/signed-out Gemini status permits a requested managed setup without changing the displayed observation or Claude's existing account gate. Actual setup still owns the authentication verdict.
+
+The software delivery closes the implementation/registration gap under the owner's prospective release decision. Historical live A–E observations remain explicitly unperformed, with their original scope; no developer-account request or generic fixture campaign is queued to restate that limitation. The final product PR records exact-head required checks and the verified merge identity.
+
 

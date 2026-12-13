@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test"
 import { CLAUDE_MODE_PATH, enableClaudeMode, setMaestroEngine } from "../claude-mode-entry"
 import { ClientError, type ProvidersExecutionHostsOutput } from "@orchestra/client"
+import { Provider } from "@orchestra/schema/provider"
 import {
   hostChoices, mayChooseHost, readHostInventory, readAccount, sendCode, startSignIn,
   startHostSignIn, submitHostSignIn, canSignInHost, browserAttempt, type ClaudeProviders, type HostInventory, type HostProviders,
@@ -201,6 +202,52 @@ test("empty inventory, explicit legacy support and failed discovery never collap
   expect(hostChoices(offline, "fixture-existing")).toEqual([{ id: "fixture-existing", reason: "unknown" }])
 })
 
+test("installed qualified Gemini can attempt managed setup while its account status remains unknown or signed out", () => {
+  for (const authentication of ["unknown", "signed-out"] as const) {
+    const inventory = { kind: "known", hosts: [{
+      id: "gemini", registration: "registered", providerID: Provider.ID.google, qualification: "qualified",
+      account: { installation: "installed", authentication }, login: "unsupported",
+    }] } satisfies HostInventory
+    expect(hostChoices(inventory, "gemini")).toEqual([{
+      id: "gemini", reason: authentication === "unknown" ? "unknown" : "signedOut", canAttemptSetup: true,
+    }])
+    expect(mayChooseHost(inventory, "gemini")).toBe(true)
+    expect(inventory.hosts[0]).toMatchObject({ account: { installation: "installed", authentication }, login: "unsupported" })
+    expect(canSignInHost(inventory, "gemini")).toBe(false)
+  }
+})
+
+test("managed Gemini setup does not make an absent, uninstalled or unqualified host selectable", () => {
+  for (const state of [
+    { qualification: "unqualified", installation: "installed" },
+    { qualification: "qualified", installation: "uninstalled" },
+    { qualification: "qualified", installation: "unknown" },
+  ] as const) {
+    const inventory = { kind: "known", hosts: [{
+      id: "gemini", registration: "registered", providerID: Provider.ID.google, qualification: state.qualification,
+      account: { installation: state.installation, authentication: "unknown" }, login: "unsupported",
+    }] } satisfies HostInventory
+    expect(mayChooseHost(inventory, "gemini")).toBe(false)
+    expect(hostChoices(inventory, "gemini")[0]).not.toHaveProperty("canAttemptSetup")
+  }
+  expect(mayChooseHost({ kind: "known", hosts: [] }, "gemini")).toBe(false)
+  expect(mayChooseHost({ kind: "legacy" }, "gemini", true)).toBe(false)
+  expect(mayChooseHost({ kind: "unavailable" }, "gemini", true)).toBe(false)
+})
+
+test("Gemini session-based account discovery leaves Claude and every other host's account gate unchanged", () => {
+  for (const id of ["claude-code", "glm", "fixture-other"]) {
+    for (const authentication of ["unknown", "signed-out"] as const) {
+      const inventory: HostInventory = { kind: "known", hosts: [{
+        id, registration: "registered", qualification: "qualified",
+        account: { installation: "installed", authentication }, login: "supported",
+      }] }
+      expect(mayChooseHost(inventory, id, true)).toBe(false)
+      expect(hostChoices(inventory, id)).toEqual([{ id, reason: authentication === "unknown" ? "unknown" : "signedOut" }])
+    }
+  }
+})
+
 test("entrypoint must not switch to Claude on a legacy signed-in boolean when the modern registry excludes it", async () => {
   const { options, calls } = fixture({ signedIn: true })
   const location = { directory: "/repo/session", project: { id: "project", directory: "/repo/session" } }
@@ -331,3 +378,4 @@ test("managed browser lifecycle keeps exact engine, Location and attempt ID with
   expect(await browserAttempt({ ...client, executionHostLoginCancel: async () => { throw failure } },
     result.attempt, "cancel")).toEqual({ error: failure })
 })
+

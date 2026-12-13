@@ -22,6 +22,7 @@ export function withSession<A, E, R>(
     const observation = fixed.observer ? yield* fixed.observer.begin({
       executable: fixed.executable, cwd: fixed.cwd, env: fixed.env,
       coreSessionID: fixed.coreSessionID, nativeSessionID: fixed.resumeID,
+      additionalDirectories: fixed.instructionProfile ? [fixed.instructionProfile.directory] : [],
     }) : undefined
     if (observation) yield* Effect.addFinalizer(() => Effect.sync(observation.close))
     let opened = false
@@ -29,7 +30,8 @@ export function withSession<A, E, R>(
       ...fixed,
       // This documented source directory expands the native workspace list; canonical cwd is unchanged.
       args: fixed.instructionProfile
-        ? [...GeminiSession.argumentsForCLI, "--add-dir", fixed.instructionProfile.directory]
+        ? [...GeminiSession.argumentsForCLI, "--add-dir", fixed.instructionProfile.directory,
+          ...(fixed.instructionProfile.agentName ? ["--agent", fixed.instructionProfile.agentName] : [])]
         : GeminiSession.argumentsForCLI,
       diagnosticName: "Gemini ACP",
     }, (session) => Effect.gen(function* () {

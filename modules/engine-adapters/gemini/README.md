@@ -2,6 +2,59 @@
 
 ## Purpose and ownership
 
+Gemini Plugin Mode runs the standalone Antigravity CLI `agy` through its ACP subprocess protocol. The CLI owns cached native authentication, its prompt components, model requests and native conversation. Orchestra keeps the existing Core Session, canonical project context, offered tools, authorization, execution/settlement and durable delivery. The [production record](../../../docs/specs/plugin-mode/production-delivery.md) records the supported configuration and exact evidence; the [setup guide](../../../docs/guides/gemini-plugin-mode.md) describes installation and use.
+
+## Product composition
+
+The [host](src/host.ts) uses one [global runtime owner](src/product-runtime.ts), captures the installed executable/environment and binds each turn to its own native workspace and the canonical Core Session. The supported CLI version is **1.5.29**. Native auto-update is disabled for the owned invocation; executable identity drift refuses another handoff. The current model policy uses exact Google catalog ID/native selector equality and variantless requests; there are no inferred aliases or API option translations.
+
+An installed host may attempt its actual managed ACP setup while authentication is unknown. The UI preserves that observed status rather than manufacturing a sign-in. Only the same bound Session's successful setup or its typed authentication-required error updates authentication. Ordinary account polling does not start ACP sessions. Native sign-in remains an external official CLI operation, and setup success is not proof of current subscription entitlement or model inference.
+
+## Managed native context and tools
+
+The production host always supplies the [managed v3 profile](src/instruction-profile.ts). Its stable selected primary-agent file references one explicit rule file containing the current Core instructions. The native agent retains its default prompt components and fixed customization restrictions. Its identity binds the canonical Core workspace, owned native cwd, executable, exact model mapping and policy bytes. Existing private v1 `AGENTS.md` profiles retain their original identity and behavior.
+
+The explicit rule is the refreshable native context channel; the agent body stays static. Native cold resume retained an earlier dynamic agent body in the failed [49048806721](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49048806721/job/150872603264) experiment. The new carrier uses the documented [`rules:` agent field](https://antigravity.google/docs/changelog/?tab=cli) and [per-turn rule refresh](https://antigravity.google/docs/customization-discovery/#when-changes-take-effect), without inheriting ambient customizations. Instructions exceeding 24,000 UTF-8 bytes or containing native `@` references are refused before handoff; they are not truncated or expanded.
+
+The [configuration preflight](src/native-configuration.ts) checks the applicable native global and owned-workspace sources immediately before each managed spawn. It refuses executable hooks, unsupported inherited repository/plugin discovery and invalid observations. It reads no credential files and changes no user configuration. The account route also requires native strict permissions, no explicit API model provider and no ADC opt-in.
+
+Only the explicit current Core MCP server is attached. The [permission decoder](src/permission.ts) requires the version-bound native direct MCP identity, the correlated normalized request and an exact currently materialized Core tool. Common ACP defaults still refuse permissions. The managed decoder returns at most a one-time native transport permission during the owned active prompt; Core `turn.execute` separately owns actual authorization and settlement. Native titles, display text, lazy tool dispatchers and permission IDs do not become Core authority or fabricated MCP call IDs. Terminal turns have no admitted tools.
+
+## Lifetime and compatibility
+
+Each turn uses a managed process and exact recorded native resume identity. Model/mode selection must be advertised and confirmed before prompting. Current instructions are acquired before native startup; native process, MCP and instruction-file cleanup join before completed-input retirement. Ambiguous handoffs remain pending without automatic replay.
+
+No Core schema, second registry, credential broker or alternate conversation owner is introduced. The public package entry remains the host required by product composition. Optional native compaction, background work, native shell/filesystem tools and provider usage attribution are not advertised merely because the native CLI supports them.
+
+## Commands and evidence
+
+Use package-native `bun run typecheck` and Linux `bun run test:ci engine-gemini --os linux`. Native executable/loopback proofs live on immutable CI snapshots outside routine package discovery. The actual permission-identity observation is [49046520319](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49046520319/job/150865134156): official 1.5.29, 43 assertions, one refused owned echo request, zero Core effects, joined process death and unchanged binary. Its predecessor remains a failed fixture attempt because the literal call omitted the newly observed required `toolSummary` field.
+
+The managed v3 composition then passed [49049806193](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49049806193/job/150875874550): 119 assertions, exact native cold resume, only the current A/B instructions in each main request, one owned Core echo per turn, ordinary text completion, both files removed and process gone. This native fixture uses a controlled Core execution port. The separate actual product-host/Core Harness test passed [49050198315](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49050198315/job/150877185349), including pending metadata and cleanup before real Core retirement. The complete package attempt, its corrected counter and final typecheck receipts are recorded in the production record. No real account, subscription entitlement or external model inference is claimed by these fixtures.
+
+<!-- module-contract:start (generated by script/module-readme.ts from script/module-architecture.json; do not edit) -->
+## Module contract
+- Package: `@orchestra/engine-gemini` at `modules/engine-adapters/gemini` (alias `engine-gemini`)
+- Summary: Gemini Plugin Mode host: version-bound standalone ACP, managed native context and Core-owned tools.
+- Layer: `product`; may depend on: `foundation`, `native`, `library`, `contract`, `extension-api`, `module`, `platform`, `product`
+- Status: `canonical`
+- Owner: Gemini engine maintainer
+- Public entry: explicit `exports` in package.json
+- Legacy and compatibility: none
+- Enforced by `bun run check:boundaries`; exceptions in `script/boundary-ledger.json`.
+<!-- module-contract:end -->
+
+## Historical private qualification record
+
+The archived material below records the private stages and their original limits. Statements that the host was unregistered or that all ACP permissions were refused describe those stages. Their receipts are preserved rather than promoted to real-service evidence.
+
+<details>
+<summary>Private qualification through the managed-runtime preparation</summary>
+
+# @orchestra/engine-gemini
+
+## Purpose and ownership
+
 Gemini CLI harness integration for Plugin Mode. This module owns the Gemini-specific ACP entrypoints, fixed CLI command and qualification fixtures. The shared engine-common package owns the ACP transport and scoped subprocess bridge. It does not register a production execution host, install a vendor IDE, or authenticate accounts.
 
 ## Public entry points and consumers
@@ -33,17 +86,7 @@ Model-turn qualification remains fixture-only: real SDK connections over in-memo
 
 Google documents that hook failures may be ignored. Do not claim fail-closed enforcement until live tests establish an independent deny-by-default boundary covering missing hooks, crashes, timeouts, provider settings, and final turns. Authentication, MCP execution, tool/event mapping, model selection, cancellation and resume still need live provider evidence.
 
-<!-- module-contract:start (generated by script/module-readme.ts from script/module-architecture.json; do not edit) -->
-## Module contract
-- Package: `@orchestra/engine-gemini` at `modules/engine-adapters/gemini` (alias `engine-gemini`)
-- Summary: Gemini external harness adapter: ACP session transport and qualification; not registered for production.
-- Layer: `product`; may depend on: `foundation`, `native`, `library`, `contract`, `extension-api`, `module`, `platform`, `product`
-- Status: `canonical`
-- Owner: Gemini engine maintainer
-- Public entry: explicit `exports` in package.json
-- Legacy and compatibility: none
-- Enforced by `bun run check:boundaries`; exceptions in `script/boundary-ledger.json`.
-<!-- module-contract:end -->
+
 
 ## Standalone CLI evidence (2026-12-09)
 
@@ -122,3 +165,5 @@ The implementation therefore does not invent decoders for those missing report f
 [Linux CI run 48854352684](https://github.com/gustavomhss/hugr-orchestra/actions/runs/48854352684) executed the official standalone CLI 1.5.29 through the existing AppProcess/Omni and NDJSON transport. The pinned archive matched the vendor manifest's SHA-512; the executable SHA-256 remained unchanged after execution. ACP initialization reported protocol 1 and server version 1.5.29. `session/new` returned `Authentication required` (`-32000`) with no login or model prompt. Both the process used for setup and a separately interrupted idle ACP process were observed gone after scoped cleanup. The focused test passed with 25 assertions and six Omni spawns.
 
 This establishes the pinned binary and unauthenticated process behavior only. It does not establish subscription entitlement, actual inference identity, pre-effect native-tool enforcement, active-turn cancellation, resume, or termination of unobserved descendants. The commands used fresh HOME/XDG directories and an explicit environment; vendor networking and telemetry were not disabled. Gemini remains private and unregistered. [Issue #1979](https://github.com/gustavomhss/hugr-orchestra/issues/1979) retains the exact digests, snapshot, original failed attempts and remaining admission gates.
+
+</details>

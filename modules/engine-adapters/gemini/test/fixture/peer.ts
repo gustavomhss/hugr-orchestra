@@ -10,30 +10,45 @@ import { CallToolResultSchema } from "@modelcontextprotocol/sdk/types.js"
 const args = process.argv.slice(2)
 if (process.env.FIXTURE_COMMANDS) appendFileSync(process.env.FIXTURE_COMMANDS, JSON.stringify(args) + "\n")
 if (args.length === 1 && args[0] === "--version") {
-  console.log("1.5.29")
+  console.log(process.env.FIXTURE_VERSION ?? "1.5.29")
   process.exit(0)
 }
-const instructionDirectory = args.length === 3 && args[0] === "acp" && args[1] === "--add-dir" && path.isAbsolute(args[2]!)
+const managed = process.env.FIXTURE_MANAGED === "1"
+const instructionDirectory = (args.length === 3 || managed && args.length === 5 && args[3] === "--agent") &&
+  args[0] === "acp" && args[1] === "--add-dir" && path.isAbsolute(args[2]!)
   ? args[2] : undefined
 if (args.join(" ") !== "acp" && instructionDirectory === undefined) throw new Error("Expected the fixed ACP command")
-if (instructionDirectory && !existsSync(path.join(instructionDirectory, "AGENTS.md")))
+const agentName = managed && args.length === 5 ? args[4] : undefined
+if (managed && (!agentName || !/^orchestra-core-[0-9a-f]{32}$/.test(agentName)))
+  throw new Error("Expected the owned managed agent name")
+const instructionFile = instructionDirectory ? agentName
+  ? path.join(instructionDirectory, ".agents", "agents", `${agentName}.md`)
+  : path.join(instructionDirectory, "AGENTS.md") : undefined
+const ruleFile = agentName && instructionDirectory ? path.join(instructionDirectory, "AGENTS.md") : undefined
+if (instructionFile && !existsSync(instructionFile))
   throw new Error("The instruction source must exist before the managed peer starts")
+if (ruleFile && !existsSync(ruleFile))
+  throw new Error("The managed rule must exist before the managed peer starts")
 const mode = process.env.FIXTURE_MODE
 const usesMcp = mode === "mcp" || mode === "mcp-terminal"
-let model = mode === "select" || mode === "missing-model" || mode === "ignore-model" ? "fixture-flash" : "fixture-pro"
+const primaryModel = process.env.FIXTURE_NATIVE_MODEL ?? "fixture-pro"
+let model = mode === "select" || mode === "missing-model" || mode === "ignore-model" ? "fixture-flash" : primaryModel
 let thoughtLevel = mode === "select" || mode === "missing-model" || mode === "ignore-model" || mode === "missing-thought" || mode === "ignore-thought" ? "low" : "high"
+let executionMode = "plan"
 const configOptions = (): SessionConfigOption[] => [
   {
     id: "model-selector", category: "model", name: "Model", type: "select", currentValue: model,
-    options: [{ value: "fixture-flash", name: "Flash" }, ...(mode === "missing-model" ? [] : [{ value: "fixture-pro", name: "Pro" }])],
+    options: [{ value: "fixture-flash", name: "Flash" }, ...(mode === "missing-model" ? [] : [{ value: primaryModel, name: "Pro" }])],
   },
   {
     id: "thinking-selector", category: "thought_level", name: "Thinking", type: "select", currentValue: thoughtLevel,
     options: [{ group: "levels", name: "Levels", options: [
       { value: "low", name: "Low" },
-      ...(model === "fixture-pro" && mode !== "missing-thought" ? [{ value: "high", name: "High" }] : []),
+      ...(model === primaryModel && mode !== "missing-thought" ? [{ value: "high", name: "High" }] : []),
     ] }],
   },
+  ...(managed ? [{ id: "mode", name: "Mode", type: "select" as const, currentValue: executionMode,
+    options: [{ value: "default", name: "Default" }, { value: "plan", name: "Plan" }] }] : []),
 ]
 writeFileSync(process.env.FIXTURE_PID_FILE!, String(process.pid))
 if (process.env.FIXTURE_PIDS) appendFileSync(process.env.FIXTURE_PIDS, `${process.pid}\n`)
@@ -46,10 +61,19 @@ const update = (sessionId: string, text: string) => process.stdout.write(JSON.st
 let pending: number | undefined
 let mcp: Client | undefined
 const lines = createInterface({ input: process.stdin })
+const permissions = new Map<number, (result: unknown) => void>()
+let nextPermission = 9000
+if (managed) lines.on("line", (line) => {
+  const message = JSON.parse(line)
+  if (message.method !== undefined) return
+  const resolve = permissions.get(message.id)
+  if (resolve) { permissions.delete(message.id); resolve(message.result) }
+})
 for await (const line of lines) {
   const request = JSON.parse(line)
   const log = process.env.FIXTURE_REQUESTS
   if (log) appendFileSync(log, JSON.stringify(request) + "\n")
+  if (managed && request.method === undefined) continue
   switch (request.method) {
     case "initialize":
       // Exceed an ordinary pipe buffer to prove stderr drains independently.
@@ -79,16 +103,18 @@ for await (const line of lines) {
     case "session/set_config_option":
       if (request.params.configId === "model-selector" && mode !== "ignore-model") model = request.params.value
       if (request.params.configId === "thinking-selector" && mode !== "ignore-thought") thoughtLevel = request.params.value
+      if (managed && request.params.configId === "mode") executionMode = request.params.value
       reply(request.id, { configOptions: configOptions() })
       break
     case "session/prompt":
       if (instructionDirectory) {
         // Record the actual file supplied by Orchestra at dispatch. This deliberate fixture read
         // verifies composition only; it is not a vendor discovery, request, or instruction receipt.
-        const file = path.join(instructionDirectory, "AGENTS.md")
+        const file = instructionFile!
         appendFileSync(process.env.FIXTURE_PROFILES!, JSON.stringify({
           pid: process.pid, sessionId: request.params.sessionId, directory: instructionDirectory, file,
           text: readFileSync(file, "utf8"), cwd: process.cwd(), args,
+          ...(managed ? { agentName, nativeHome: process.env.HOME, ruleFile, ruleText: readFileSync(ruleFile!, "utf8") } : {}),
         }) + "\n")
       }
       if (mode === "exit") process.exit(17)
@@ -98,6 +124,24 @@ for await (const line of lines) {
       }
       if (usesMcp) {
         if (!mcp) throw new Error("Fixture MCP client was not connected during session setup")
+        if (managed) {
+          // Exact observed native shape; SDK parsing drops name/args, so the managed adapter
+          // must use its preserved raw envelope. Approval here only reaches the Core MCP port.
+          const input = { text: "fixture mcp echo" }
+          const permission = { jsonrpc: "2.0", id: nextPermission++, method: "session/request_permission", params: {
+            sessionId: request.params.sessionId,
+            toolCall: { sessionUpdate: "tool_call", toolCallId: "fixture-owned-mcp-echo", title: "Run mcp_orchestra_echo",
+              kind: "other", status: "pending", name: "mcp_orchestra_echo", args: input, rawInput: input },
+            options: [{ optionId: "allow", name: "Allow", kind: "allow_once" },
+              { optionId: "deny", name: "Deny", kind: "reject_once" }],
+          } }
+          const approval = new Promise<unknown>((resolve) => permissions.set(permission.id, resolve))
+          appendFileSync(process.env.FIXTURE_PERMISSIONS!, JSON.stringify(permission) + "\n")
+          process.stdout.write(JSON.stringify(permission) + "\n")
+          const response = await approval
+          if (JSON.stringify(response) !== JSON.stringify({ outcome: { outcome: "selected", optionId: "allow" } }))
+            throw new Error("Managed Core MCP transport permission was refused")
+        }
         // These ACP observations deliberately use an unrelated ID. Only the Core MCP settlement
         // owns the persisted tool call; the adapter cannot infer a correlation from these updates.
         process.stdout.write(JSON.stringify({ jsonrpc: "2.0", method: "session/update", params: {

@@ -271,7 +271,7 @@ export function ClaudeModeSection(props: { directory?: string }) {
               </option>
               <For each={choices()}>
                 {(choice) => (
-                  <option value={choice.id} selected={engine() === choice.id} disabled={choice.reason !== undefined}>
+                  <option value={choice.id} selected={engine() === choice.id} disabled={choice.reason !== undefined && !choice.canAttemptSetup}>
                     {choice.id === "claude-code"
                       ? language.t("orchestra.providers.claudeMode.engine.claudeCode")
                       : language.t("orchestra.providers.claudeMode.engine.host", { host: choice.id })}
@@ -414,3 +414,4 @@ export function ClaudeModeSection(props: { directory?: string }) {
     </section>
   )
 }
+

@@ -31,6 +31,8 @@ export function withSession<A, E, R>(
         resumeID: options.resumeID,
         model: options.model,
         thoughtLevel: options.thoughtLevel,
+        mode: options.mode,
+        onPermission: options.onPermission,
         mcpServers: options.mcpServers,
         onUpdate: options.onUpdate,
         input: transport.input,
@@ -41,3 +43,4 @@ export function withSession<A, E, R>(
     return yield* use({ ...session, pid: transport.pid })
   }))
 }
+

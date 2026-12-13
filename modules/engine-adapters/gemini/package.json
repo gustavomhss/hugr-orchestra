@@ -7,7 +7,10 @@
   "license": "MIT",
   "exports": {
     "./session": "./src/session.ts",
-    "./process": "./src/process.ts"
+    "./process": "./src/process.ts",
+    "./host": "./src/host.ts",
+    "./runtime": "./src/runtime.ts",
+    "./product-runtime": "./src/product-runtime.ts"
   },
   "scripts": {
     "test": "bun test --timeout 30000",
@@ -28,4 +31,5 @@
     "typescript": "catalog:"
   }
 }
+
 

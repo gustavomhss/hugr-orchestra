@@ -2,7 +2,7 @@
 
 Plugin Mode runs Orchestra through an external execution harness instead of Orchestra's native model loop. This guide covers Claude Code and your Claude subscription. The app retains the same Maestro, seats, board, workflows, permissions and skills; the external harness owns model execution.
 
-The CLI product also registers the source-pinned GLM/ZCode host. Follow [GLM installation and setup](plugin-mode.md) for its separate native runtime and account requirements. Gemini remains a private adapter candidate and is not offered for product execution.
+The CLI product also registers the source-pinned GLM/ZCode host and the version-bound standalone Gemini host. Follow [GLM installation and setup](plugin-mode.md) or [Gemini installation and setup](gemini-plugin-mode.md) for their separate native runtime and account requirements.
 
 ## Set up Plugin Mode with Claude Code
 
@@ -48,6 +48,8 @@ can be selected only when it is registered, qualified, installed and signed in. 
 **Not qualified**, **Not registered** and **Status unknown** explain unavailable choices. A previously configured engine
 stays visible when unavailable; Orchestra does not replace it automatically with Native Mode or another harness.
 See the [selection rules](../../packages/app-shell/src/orchestra/chapters/claude-mode-account.ts).
+
+Gemini observes sign-in through its requested native Session setup. Its installed, qualified entry can therefore attempt setup while its label remains unknown or signed out. That Gemini-specific behavior does not change Claude Code's signed-in prerequisite.
 
 When the account observation reports signed out, **Claude account** shows **Not connected** and the Claude Code choice
 is disabled. Sign in before selecting it. If the page says **Could not check the Claude sign-in. This is not a sign-out.**,
