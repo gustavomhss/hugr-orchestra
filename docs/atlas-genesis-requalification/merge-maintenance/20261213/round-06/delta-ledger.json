@@ -1,0 +1,524 @@
+{
+  "schema": "genesis.merge-maintenance-delta/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "previous_frozen_packet": {
+    "artifact": 16699818626,
+    "sha256": "99fbbbbff0019f6fabe989d65e9857874d7ace8693d9f8eda1e4ebb773370555",
+    "run": 49172230126,
+    "manifest_files": 118,
+    "mechanical_events": 42
+  },
+  "core_commit": "c90d47aa5d3a7c31ad45ec97557801afd4729500",
+  "patches": [
+    {
+      "key": "s1.core.extensions",
+      "base": {
+        "commit": "d59fab0d8e9c9415f3f9f3398af3262b4dd73634",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-02/bodies/s1.core.extensions.md",
+        "git_blob": "a935b3da09a511b6a6c4f7b57152fb9732228661",
+        "body_sha256": "741cea4197b20d920bf20cf65687f16a0101fc366174a047a0587bb1b6861a36"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## Normative intent and gaps",
+      "patch": "**Post-pin correction — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** MCP SDK runtime transport, client, stdio, OAuth and schema imports are deferred into initialization of the Location-scoped MCP service; catalog schema imports are deferred at the catalog consumer. The listener can serve authenticated requests before a Location loads these components. This changes initialization timing, not the previously stated authorization, deadline, cleanup or remote-effect contracts.\n\nPinned sources: [packages/core/src/mcp.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/mcp.ts); [packages/core/src/mcp/runtime.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/mcp/runtime.ts); [packages/core/src/mcp/catalog.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/mcp/catalog.ts). Author-side correction; no independent verdict or native publication.\n\n",
+      "output": "bodies/s1.core.extensions.md",
+      "source_refs": [
+        {
+          "path": "packages/core/src/mcp.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "9e321fedaab46d11b0ef1c2060b0084a86a5e2ed"
+        },
+        {
+          "path": "packages/core/src/mcp/runtime.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "51c5beb824c10a165c40caebfc7e0bba8a1ab294"
+        },
+        {
+          "path": "packages/core/src/mcp/catalog.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "8cb3792557732bc578f0081170b36671ee2070af"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.boundaries",
+      "base": {
+        "commit": "d59fab0d8e9c9415f3f9f3398af3262b4dd73634",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-05/bodies/s1.core.boundaries.md",
+        "git_blob": "72fb00f8b5c8b87cd56a444b8a8f6493e261a27a",
+        "body_sha256": "f29741acb444f59c94bf78b78ee96da99097564f40ec98119bb7422dccc18a1d"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "### 5.3 Fence, checkpoint e recibo autenticado têm funções distintas",
+      "patch": "**Post-pin correction — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** A aquisição não recusa mais todo sprint que contém human. O sprint decodificado deve conter ao menos um WP cujo kind não seja human nem inject. A admissão de authoring exige o mesmo e recusa com HTTP 409 / work-required quando ausente. O consentimento do dono é solicitado ao alcançar o passo, não na compilação; os controles de binding e posição da rodada 05 continuam.\n\nPinned sources: [packages/core/src/relay-workflow-binding.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/relay-workflow-binding.ts). Author-side correction; no independent verdict or native publication.\n\n",
+      "output": "bodies/s1.core.boundaries.md",
+      "source_refs": [
+        {
+          "path": "packages/core/src/relay-workflow-binding.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "e985e92b9e51173565ffc27f16816a055ec79a8c"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.session-admission",
+      "base": {
+        "commit": "d59fab0d8e9c9415f3f9f3398af3262b4dd73634",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/bodies/s1.core.session-admission.md",
+        "git_blob": "c1c660ad421b44951fd3adab703134a68003cd80",
+        "body_sha256": "12ff1d9f2f6b3811752c5570338fbf41054029f4e9117cd030e6f771e34cfdc2"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## Historical source anchors",
+      "patch": "**Post-pin correction — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** An ordinary durable prompt admission and a native workflow owner decision remain distinct. For a nonterminal attempt the runner checks pending workflow state or an active human step after beforeTurn and before agent selection; reconciliation can return without entering provider admission. This does not change durable prompt identity or grant permission to a different Session. Placement acquisition is scoped and preserves contention and release semantics.\n\nPinned sources: [packages/core/src/session/runner/llm.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session/runner/llm.ts); [packages/core/src/session/store.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session/store.ts). Author-side correction; no independent verdict or native publication.\n\n",
+      "output": "bodies/s1.core.session-admission.md",
+      "source_refs": [
+        {
+          "path": "packages/core/src/session/runner/llm.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d"
+        },
+        {
+          "path": "packages/core/src/session/store.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.session-execution",
+      "base": {
+        "commit": "d59fab0d8e9c9415f3f9f3398af3262b4dd73634",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/bodies/s1.core.session-execution.md",
+        "git_blob": "1a819680a734ad3d43edd36ce7ea34d78e607004",
+        "body_sha256": "460186b146e91e77b3437485db9a25cd49f0f4c9b4285f3bcb5c625e7d46a432"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## Historical source anchors",
+      "patch": "**Post-pin correction — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** After governance.beforeTurn, a nonterminal attempt reconciles pending workflow settlement or an active human step before agent selection. It returns on an advance, a human step, or absent promotion; an already complete workflow also stops without promotion. A human decision is not a provider-generated answer. The store exposes scoped acquirePlacement, composed by withPlacement; read/move contention and release on failure or interruption remain process-local, not distributed exclusion.\n\nPinned sources: [packages/core/src/session/runner/llm.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session/runner/llm.ts); [packages/core/src/session/store.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session/store.ts). Author-side correction; no independent verdict or native publication.\n\n",
+      "output": "bodies/s1.core.session-execution.md",
+      "source_refs": [
+        {
+          "path": "packages/core/src/session/runner/llm.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d"
+        },
+        {
+          "path": "packages/core/src/session/store.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.subslice01.session-state-completion",
+      "base": {
+        "commit": "d59fab0d8e9c9415f3f9f3398af3262b4dd73634",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/bodies/s1.subslice01.session-state-completion.md",
+        "git_blob": "9e600f4d944639b5c55be8f6a2c7d399a6342752",
+        "body_sha256": "deba3f182ad9e1e8ad59c573659a0bb5fc3a5ddce3871ff5e883f0980334acac"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## 7. Verification routes and exact dispositions — historical record",
+      "patch": "**Post-pin correction — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** The pending-workflow-only control flow is extended to a nonterminal active human step, which enters reconciliation before agent selection and returns without a provider turn deciding that step. Placement acquisition is an explicit scoped resource reused by withPlacement; reader counts and exclusive move sentinel preserve contention. The enclosing scope releases placement on exit. This does not redefine the message/store schema or close historical recovery cases.\n\nPinned sources: [packages/core/src/session/runner/llm.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session/runner/llm.ts); [packages/core/src/session/store.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session/store.ts). Author-side correction; no independent verdict or native publication.\n\n",
+      "output": "bodies/s1.subslice01.session-state-completion.md",
+      "source_refs": [
+        {
+          "path": "packages/core/src/session/runner/llm.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d"
+        },
+        {
+          "path": "packages/core/src/session/store.ts",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l1.desktop-web",
+      "base": {
+        "commit": "c90d47aa5d3a7c31ad45ec97557801afd4729500",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-05/bodies/s2.l1.desktop-web.md",
+        "git_blob": "5427ac30686870f8f18f1654ec15cb114a68d64d",
+        "body_sha256": "fa7e30704d6c163df67007fe01f21d3daf5f78904627c623dd95887dc9933b2d"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## Open evidence and maintenance consequences",
+      "patch": "**Post-pin correction — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** The installed Linux release lane delegates the verified DEB journey to installed-linux-journey, defaulting to scripted-loopback without a relay. Its receipt gate checks the exact release source/tree, clean exit, delivery screenshot, same renderer/delivery backend, three provider turns, one issue_receipt MCP call, unchanged history after renderer reload and delivery.txt SHA-256. This is not itself a process-restart, signing or public-rollout proof. The separate unsigned Linux rehearsal can opt into an explicitly authorized first-attempt synthetic free-provider relay; it cannot substitute for original signed release validation.\n\nPinned sources: [.github/workflows/release-installed.yml](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/.github/workflows/release-installed.yml); [.github/actions/installed-linux-journey/action.yml](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/.github/actions/installed-linux-journey/action.yml); [docs/guides/releases.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/releases.md). Author-side correction; no independent verdict or native publication.\n\n",
+      "output": "bodies/s2.l1.desktop-web.md",
+      "source_refs": [
+        {
+          "path": ".github/workflows/release-installed.yml",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "a6f2364b894b4c48b1f10bf57d007d7aafa06731"
+        },
+        {
+          "path": ".github/actions/installed-linux-journey/action.yml",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "f8d0fbd91c2c96a4fd66064e8c24ee7eb54c0c41"
+        },
+        {
+          "path": "docs/guides/releases.md",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "2bf7ea5905c6979f4a0a1355ebc22706fb49dc6d"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "platform200:a-03",
+      "base": {
+        "commit": "c90d47aa5d3a7c31ad45ec97557801afd4729500",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-04/bodies/platform200-a-03.md",
+        "git_blob": "16195e3a5b9cc95f58e85a8c0b42f09f77197a09",
+        "body_sha256": "97283e7ab653302c27a10829574a3e4366339dd41dc82287e0744b338d434aa8"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## P039 — .github/workflows/test.yml",
+      "patch": "**Post-pin correction — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** A lane Linux de release-installed delega a instalação e o driver à action installed-linux-journey. Por padrão usa três turns scripted-loopback, sem relay; exige recibo de entrega com source/tree exatos, mesmo backend, saída normal, uma chamada MCP issue_receipt, hash de delivery.txt, histórico igual após reload e screenshot. O rehearsal Linux unsigned é separado; live opt-in exige autorização e identidade exata, limita a três requisições sintéticas de preço zero e não substitui assinatura, promoção ou prova do provider direto. O resultado funcional posterior de #2008 permanece no SHA original; não converte o RED anterior em PASS retroativo.\n\nPinned sources: [.github/workflows/release-installed.yml](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/.github/workflows/release-installed.yml); [.github/actions/installed-linux-journey/action.yml](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/.github/actions/installed-linux-journey/action.yml); [docs/guides/releases.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/releases.md). Author-side correction; no independent verdict or native publication.\n\n",
+      "output": "bodies/platform200-a-03.md",
+      "source_refs": [
+        {
+          "path": ".github/workflows/release-installed.yml",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "a6f2364b894b4c48b1f10bf57d007d7aafa06731"
+        },
+        {
+          "path": ".github/actions/installed-linux-journey/action.yml",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "f8d0fbd91c2c96a4fd66064e8c24ee7eb54c0c41"
+        },
+        {
+          "path": "docs/guides/releases.md",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "2bf7ea5905c6979f4a0a1355ebc22706fb49dc6d"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "platform200:a-04",
+      "base": {
+        "commit": "c90d47aa5d3a7c31ad45ec97557801afd4729500",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-04/bodies/platform200-a-04.md",
+        "git_blob": "cbf0a57dab4162b67d4b742c7a4f26f0ccac3e97",
+        "body_sha256": "2a16fb3fd5e170ea16eacc6b22279dcda138401d67193d32e18bb8b1f4306d2e"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## P108 — nix/W5-readiness.md",
+      "patch": "**Post-pin correction — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** O guia acrescenta rehearsal Linux unsigned do DEB, entrega Maestro/MCP em loopback e modo live explicitamente autorizado de até três decisões sintéticas de preço zero. Exige identidade exata do candidato e recibo. O cenário não qualifica o prompt completo do Maestro, integração direta do provider, assinatura ou instalação nas demais plataformas. A derivação Nix e a validação de release continuam separadas.\n\nPinned sources: [docs/guides/releases.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/releases.md). Author-side correction; no independent verdict or native publication.\n\n",
+      "output": "bodies/platform200-a-04.md",
+      "source_refs": [
+        {
+          "path": "docs/guides/releases.md",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "2bf7ea5905c6979f4a0a1355ebc22706fb49dc6d"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l1.app-session",
+      "base": {
+        "commit": "c90d47aa5d3a7c31ad45ec97557801afd4729500",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-04/bodies/s2.l1.app-session.md",
+        "git_blob": "0acdc37022308eb3870ba86cc15dfba44780c362",
+        "body_sha256": "e28a86f8c3425839388954dad4b5b50ee783a26ca9e7541a5403c4efce9b65b8"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "## Navigation, settings and feature-family disposition",
+      "patch": "**Post-pin correction — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** The Atlas project-memory preview counts selected records, not the individual numbered instructions inside them. Display the recorded scope as supplied, including a literal wildcard; retain the rule/proposal/PR-history distinctions. The preview establishes neither delivery to the active Session nor scope expansion or approval. Independent Library reading and file-level indexing remain separate.\n\nPinned sources: [docs/guides/atlas-screen.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/atlas-screen.md); [packages/app-shell/src/orchestra/chapters/atlas/v2/memory-records.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/orchestra/chapters/atlas/v2/memory-records.tsx). Author-side correction; no independent verdict or native publication.\n\n",
+      "output": "bodies/s2.l1.app-session.md",
+      "source_refs": [
+        {
+          "path": "docs/guides/atlas-screen.md",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "bae1218c9e08d8b2047601421ffb1cf1466b3d52"
+        },
+        {
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-records.tsx",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "1e3d5ad27e8eac189aebdcf816617ae55dc3d829"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.runtime.guides_intent.l1",
+      "base": {
+        "commit": "c90d47aa5d3a7c31ad45ec97557801afd4729500",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-05/bodies/s1.runtime.guides_intent.l1.md",
+        "git_blob": "447004fa554960b80a1942afd9d3026d3d603204",
+        "body_sha256": "432bbeb3d537afeb3acc66775005bc7b5fa47ab752253ba6fde6ed654a4f9371"
+      },
+      "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "prs": [
+        2008
+      ],
+      "anchor": "**Historical boundary and gaps.**",
+      "patch": "**Post-pin correction — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410` (#2008).** The Memory guide distinguishes selected records from individual instructions, displays the recorded scope including a literal wildcard, and declines to infer Session delivery from a preview. The Limits guide replaces unstaffed-seat and non-runnable-human-step statements with scoped writers, advisory reviewers and Maestro human approvals. Its native provider routing row is unchanged by #2008. These statements do not create a new runtime or semantic receipt.\n\nPinned sources: [docs/guides/atlas-screen.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/atlas-screen.md); [docs/guides/limits.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/limits.md). Author-side correction; no independent verdict or native publication.\n\n",
+      "output": "bodies/s1.runtime.guides_intent.l1.md",
+      "source_refs": [
+        {
+          "path": "docs/guides/atlas-screen.md",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "bae1218c9e08d8b2047601421ffb1cf1466b3d52"
+        },
+        {
+          "path": "docs/guides/limits.md",
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "git_blob": "d3befb94ba26b172c5ec111986c32021e93f2063"
+        }
+      ],
+      "old_bytes_preserved": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "post_pin_edge_dispositions": [
+    {
+      "key": "s1.core.extensions",
+      "path": "packages/core/src/mcp.ts",
+      "old_blob": "e0d4e2f4bf5b10e4f2f97bf9737cc6ccafe95854",
+      "current_blob": "9e321fedaab46d11b0ef1c2060b0084a86a5e2ed",
+      "disposition": "AUTHOR_CLAIM_SUPPLEMENT_APPLIED",
+      "reason": "Exact-source supplement in this ledger.",
+      "successor": "bodies/s1.core.extensions.md",
+      "independent_verdict": "NOT_ISSUED"
+    },
+    {
+      "key": "s1.core.boundaries",
+      "path": "packages/core/src/relay-workflow-binding.ts",
+      "old_blob": "09c78306c4635c429916dd9a4cb4386dc37f9074",
+      "current_blob": "e985e92b9e51173565ffc27f16816a055ec79a8c",
+      "disposition": "AUTHOR_CLAIM_SUPPLEMENT_APPLIED",
+      "reason": "Exact-source supplement in this ledger.",
+      "successor": "bodies/s1.core.boundaries.md",
+      "independent_verdict": "NOT_ISSUED"
+    },
+    {
+      "key": "s1.runtime.llm_providers.l1",
+      "path": "docs/guides/limits.md",
+      "old_blob": "ecd42db7eb7a29db29e319e5c7c014de452d506b",
+      "current_blob": "d3befb94ba26b172c5ec111986c32021e93f2063",
+      "disposition": "EXISTING_CLAIM_RETAINED_SCOPED",
+      "reason": "Provider routing row unchanged; guide/roster statements updated separately.",
+      "successor": null,
+      "independent_verdict": "NOT_ISSUED"
+    },
+    {
+      "key": "s1.core.models",
+      "path": "packages/core/src/session/runner/llm.ts",
+      "old_blob": "1c81d6cf5478291e895aef6613f5663c911f79e3",
+      "current_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d",
+      "disposition": "EXISTING_CLAIM_RETAINED_SCOPED",
+      "reason": "Human step is intercepted before ordinary model selection; runner and state claims amended.",
+      "successor": null,
+      "independent_verdict": "NOT_ISSUED"
+    },
+    {
+      "key": "s1.core.session-admission",
+      "path": "packages/core/src/session/runner/llm.ts",
+      "old_blob": "1c81d6cf5478291e895aef6613f5663c911f79e3",
+      "current_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d",
+      "disposition": "AUTHOR_CLAIM_SUPPLEMENT_APPLIED",
+      "reason": "Exact-source supplement in this ledger.",
+      "successor": "bodies/s1.core.session-admission.md",
+      "independent_verdict": "NOT_ISSUED"
+    },
+    {
+      "key": "s1.core.session-execution",
+      "path": "packages/core/src/session/runner/llm.ts",
+      "old_blob": "1c81d6cf5478291e895aef6613f5663c911f79e3",
+      "current_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d",
+      "disposition": "AUTHOR_CLAIM_SUPPLEMENT_APPLIED",
+      "reason": "Exact-source supplement in this ledger.",
+      "successor": "bodies/s1.core.session-execution.md",
+      "independent_verdict": "NOT_ISSUED"
+    },
+    {
+      "key": "s1.subslice01.session-state-completion",
+      "path": "packages/core/src/session/runner/llm.ts",
+      "old_blob": "1c81d6cf5478291e895aef6613f5663c911f79e3",
+      "current_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d",
+      "disposition": "AUTHOR_CLAIM_SUPPLEMENT_APPLIED",
+      "reason": "Exact-source supplement in this ledger.",
+      "successor": "bodies/s1.subslice01.session-state-completion.md",
+      "independent_verdict": "NOT_ISSUED"
+    },
+    {
+      "key": "s1.core.session-admission",
+      "path": "packages/core/src/session/store.ts",
+      "old_blob": "6e7308bb78313f62bd2765f3d40d69d27a2a8c33",
+      "current_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2",
+      "disposition": "AUTHOR_CLAIM_SUPPLEMENT_APPLIED",
+      "reason": "Exact-source supplement in this ledger.",
+      "successor": "bodies/s1.core.session-admission.md",
+      "independent_verdict": "NOT_ISSUED"
+    },
+    {
+      "key": "s1.core.session-execution",
+      "path": "packages/core/src/session/store.ts",
+      "old_blob": "6e7308bb78313f62bd2765f3d40d69d27a2a8c33",
+      "current_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2",
+      "disposition": "AUTHOR_CLAIM_SUPPLEMENT_APPLIED",
+      "reason": "Exact-source supplement in this ledger.",
+      "successor": "bodies/s1.core.session-execution.md",
+      "independent_verdict": "NOT_ISSUED"
+    },
+    {
+      "key": "s1.subslice01.session-state-completion",
+      "path": "packages/core/src/session/store.ts",
+      "old_blob": "6e7308bb78313f62bd2765f3d40d69d27a2a8c33",
+      "current_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2",
+      "disposition": "AUTHOR_CLAIM_SUPPLEMENT_APPLIED",
+      "reason": "Exact-source supplement in this ledger.",
+      "successor": "bodies/s1.subslice01.session-state-completion.md",
+      "independent_verdict": "NOT_ISSUED"
+    },
+    {
+      "key": "s2.l1.desktop-web",
+      "path": ".github/workflows/release-installed.yml",
+      "old_blob": "4cdf679a874504e554b4d69ec25d04bfc13715b0",
+      "current_blob": "a6f2364b894b4c48b1f10bf57d007d7aafa06731",
+      "disposition": "AUTHOR_CLAIM_SUPPLEMENT_APPLIED",
+      "reason": "Exact-source supplement in this ledger.",
+      "successor": "bodies/s2.l1.desktop-web.md",
+      "independent_verdict": "NOT_ISSUED"
+    },
+    {
+      "key": "platform200:a-03",
+      "path": ".github/workflows/release-installed.yml",
+      "old_blob": "4cdf679a874504e554b4d69ec25d04bfc13715b0",
+      "current_blob": "a6f2364b894b4c48b1f10bf57d007d7aafa06731",
+      "disposition": "AUTHOR_CLAIM_SUPPLEMENT_APPLIED",
+      "reason": "Exact-source supplement in this ledger.",
+      "successor": "bodies/platform200-a-03.md",
+      "independent_verdict": "NOT_ISSUED"
+    },
+    {
+      "key": "platform200:a-03",
+      "path": "docs/guides/releases.md",
+      "old_blob": "f1e04e7c970ba06f416692b4bff91324ed0d5871",
+      "current_blob": "2bf7ea5905c6979f4a0a1355ebc22706fb49dc6d",
+      "disposition": "AUTHOR_CLAIM_SUPPLEMENT_APPLIED",
+      "reason": "Exact-source supplement in this ledger.",
+      "successor": "bodies/platform200-a-03.md",
+      "independent_verdict": "NOT_ISSUED"
+    },
+    {
+      "key": "platform200:a-04",
+      "path": "docs/guides/releases.md",
+      "old_blob": "f1e04e7c970ba06f416692b4bff91324ed0d5871",
+      "current_blob": "2bf7ea5905c6979f4a0a1355ebc22706fb49dc6d",
+      "disposition": "AUTHOR_CLAIM_SUPPLEMENT_APPLIED",
+      "reason": "Exact-source supplement in this ledger.",
+      "successor": "bodies/platform200-a-04.md",
+      "independent_verdict": "NOT_ISSUED"
+    },
+    {
+      "key": "S4:L1:atlas-engine",
+      "path": "docs/guides/atlas-screen.md",
+      "old_blob": "3ea932f3db9f34186e16bb21a66dfba5148c13c9",
+      "current_blob": "bae1218c9e08d8b2047601421ffb1cf1466b3d52",
+      "disposition": "EXISTING_CLAIM_RETAINED_SCOPED",
+      "reason": "Memory preview presentation changes do not change the previously cited index, Library/CAS, or host-boundary claims; UI and guide successors amended.",
+      "successor": null,
+      "independent_verdict": "NOT_ISSUED"
+    },
+    {
+      "key": "S4:L1:host-boundaries",
+      "path": "docs/guides/atlas-screen.md",
+      "old_blob": "3ea932f3db9f34186e16bb21a66dfba5148c13c9",
+      "current_blob": "bae1218c9e08d8b2047601421ffb1cf1466b3d52",
+      "disposition": "EXISTING_CLAIM_RETAINED_SCOPED",
+      "reason": "Memory preview presentation changes do not change the previously cited index, Library/CAS, or host-boundary claims; UI and guide successors amended.",
+      "successor": null,
+      "independent_verdict": "NOT_ISSUED"
+    },
+    {
+      "key": "s2.l1.app-session",
+      "path": "docs/guides/atlas-screen.md",
+      "old_blob": "3ea932f3db9f34186e16bb21a66dfba5148c13c9",
+      "current_blob": "bae1218c9e08d8b2047601421ffb1cf1466b3d52",
+      "disposition": "AUTHOR_CLAIM_SUPPLEMENT_APPLIED",
+      "reason": "Exact-source supplement in this ledger.",
+      "successor": "bodies/s2.l1.app-session.md",
+      "independent_verdict": "NOT_ISSUED"
+    },
+    {
+      "key": "s1.runtime.guides_intent.l1",
+      "path": "docs/guides/atlas-screen.md",
+      "old_blob": "3ea932f3db9f34186e16bb21a66dfba5148c13c9",
+      "current_blob": "bae1218c9e08d8b2047601421ffb1cf1466b3d52",
+      "disposition": "AUTHOR_CLAIM_SUPPLEMENT_APPLIED",
+      "reason": "Exact-source supplement in this ledger.",
+      "successor": "bodies/s1.runtime.guides_intent.l1.md",
+      "independent_verdict": "NOT_ISSUED"
+    }
+  ],
+  "counts": {
+    "new_patches": 10,
+    "distinct_text_successors": 31,
+    "total_patch_events": 52,
+    "post_pin_edges_authored_or_scoped_retained": 18
+  },
+  "limits": [
+    "Author-side source materiality only; no independent verdict. Prior packet is immutable; these ten successors are its additive change set.",
+    "No inference of complete residual routing, dependency or native candidate closure."
+  ],
+  "cursor_advanced": false,
+  "publication": false,
+  "activation": false
+}
