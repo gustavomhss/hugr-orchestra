@@ -21,6 +21,7 @@ export function snapshotReadManifest(input: {
   readonly orientation: ReturnType<typeof readOrientationState>
   readonly territory: ReturnType<typeof readTerritoryState>
   readonly values: SnapshotValues
+  readonly bootstrap: boolean
 }): AtlasReadManifest {
   const artifacts = input.sources.artifacts()
   const projection = artifact(artifacts, ".atlas/projection.json")
@@ -34,6 +35,7 @@ export function snapshotReadManifest(input: {
     // Independent domain reads are useful for inspection. They are not a transaction over one revision, and
     // neither content digests nor equal before/after HEAD observations supply that missing guarantee.
     "independent-domain-reads-not-a-single-revision-proof",
+    ...(input.bootstrap ? ["atlas-store-missing"] : []),
     ...(input.options.projectId === undefined ? ["host-project-identity-unavailable"] : []),
     ...(input.options.accessContextId === undefined ? ["host-access-context-unavailable"] : []),
     ...(changed ? ["git-state-changed-during-read"] : []),

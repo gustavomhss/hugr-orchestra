@@ -33,7 +33,7 @@ export async function prepare(page: Page, backend: Connection, corpus: Corpus, e
     extensionsClickCompleted: false, extensionsExpandedAfter: null as string | null,
     atlasVisible: false, snapshotWaitRegisteredAt: null as string | null,
     atlasClickCompletedAt: null as string | null, atlasCurrent: null as string | null,
-    preparationDestination: "code-map", codeMapMenuToggleCompleted: false, codeMapVisible: false,
+    preparationDestination: "operations", codeMapMenuToggleCompleted: false, codeMapVisible: false,
     codeMapClickCompletedAt: null as string | null, codeMapCurrent: null as string | null, setupVisible: false,
   }
   evidence.actions.push({ generation, name: "open-atlas-navigation", observation: navigation })
@@ -56,7 +56,7 @@ export async function prepare(page: Page, backend: Connection, corpus: Corpus, e
   navigation.atlasVisible = true
   const initialSnapshotReading = page.waitForResponse((response) => matches(response, backend, corpus, "/api/atlas/snapshot"))
   navigation.snapshotWaitRegisteredAt = new Date().toISOString()
-  const [emptyReading] = await Promise.all([
+  const [structuralReading] = await Promise.all([
     initialSnapshotReading,
     (async () => {
       await atlas.click()
@@ -65,8 +65,13 @@ export async function prepare(page: Page, backend: Connection, corpus: Corpus, e
       navigation.atlasCurrent = await atlas.getAttribute("aria-current")
     })(),
   ])
-  const empty = envelope(await evidence.response(emptyReading, "empty-snapshot", generation), corpus)
-  assert.deepEqual(empty, { state: "empty" })
+  const structural = Schema.decodeUnknownSync(AtlasSnapshotResult)(
+    envelope(await evidence.response(structuralReading, "structural-snapshot", generation), corpus),
+  )
+  assert.equal(structural.state, "ok")
+  if (structural.state !== "ok") throw new Error("The fresh project did not yield a structural snapshot")
+  assert.equal(structural.readManifest?.code?.revision, corpus.revision)
+  assert.ok(structural.catalog?.nodes.some((node) => node.id === anchor && node.tracked))
   const destinations = page.locator('[data-atlas-v2="navigation"]')
   await expect(destinations).toBeVisible()
   const mapLink = destinations.locator('a[data-atlas-destination="code-map"]')
@@ -80,7 +85,13 @@ export async function prepare(page: Page, backend: Connection, corpus: Corpus, e
   navigation.codeMapClickCompletedAt = new Date().toISOString()
   await expect(mapLink).toHaveAttribute("aria-current", "page")
   navigation.codeMapCurrent = await mapLink.getAttribute("aria-current")
-  const setup = page.locator('[data-atlas-v2="setup-workspace"]')
+  if (!(await destinations.locator('[data-atlas-destination="genesis"]').isVisible())) {
+    if (!(await destinations.locator('.atw-nav-help summary').isVisible()))
+      await destinations.locator('[data-atlas-nav-toggle]').click()
+    await destinations.locator('.atw-nav-help summary').click()
+  }
+  await destinations.locator('[data-atlas-destination="genesis"]').click()
+  const setup = page.locator('[data-atlas-v2="operations-workspace"]')
   await expect(setup).toBeVisible()
   navigation.setupVisible = true
   assert.equal(existsSync(join(corpus.directory, ".atlas")), false)

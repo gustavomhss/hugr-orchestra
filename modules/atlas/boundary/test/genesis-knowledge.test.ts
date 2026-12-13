@@ -30,7 +30,13 @@ test("reads native reviewer bindings and refuses a replaced body at the approved
       provenance: "Native binding to fixture approval reviewer-a",
     }])
 
-    await writeObject(fixture.body, { kind: "ownership-body", bytes: [65] })
+    // Reusing the identity check must not reuse mutable results or trust same-size replacements.
+    documents[0]!.reviews[0]!.provenance = "modified by caller"
+    const reread = await readGenesisKnowledge([fixture.scope], mounts)
+    expect(reread[0]?.reviews[0]?.provenance).toBe("Native binding to fixture approval reviewer-a")
+    const original = fixture.objects[fixture.body as keyof typeof fixture.objects]
+    if (!("bytes" in original)) throw new Error("Expected a body fixture")
+    await writeObject(fixture.body, { ...original, bytes: [66, ...original.bytes.slice(1)] })
     await expect(readGenesisKnowledge([fixture.scope], mounts)).rejects.toThrow("Genesis CAS identity mismatch")
   } finally {
     await rm(root, { recursive: true, force: true })

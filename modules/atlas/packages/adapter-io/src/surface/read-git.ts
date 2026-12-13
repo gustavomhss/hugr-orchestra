@@ -35,8 +35,8 @@ export function trackedFiles(repoPath: string): readonly string[] {
 }
 
 /** Which durable store files git tracks (store-provenance.ts asks the same question for the read gate). */
-export function trackedStore(repoPath: string): AtlasTracked {
-  const files = nulSplit(gitOut(repoPath, ["ls-files", "-z", "--", ".atlas"]))
+export function trackedStore(repoPath: string, tracked?: readonly string[]): AtlasTracked {
+  const files = tracked?.filter((path) => path.startsWith(".atlas/")) ?? nulSplit(gitOut(repoPath, ["ls-files", "-z", "--", ".atlas"]))
   return {
     projection: files.some((file) => PROJECTION_FILE.test(file)),
     cas: files.filter((file) => file.startsWith(".atlas/cas/")).length,
@@ -70,6 +70,7 @@ export function childrenOf(tracked: readonly string[]): Readonly<Record<string, 
 
 /** Each pending fact as served by the snapshot, with explicit drift whenever a stored currentness claim is disproven. */
 export function withDrift(repoPath: string, pending: readonly PendingFact[]): readonly AtlasFact[] {
+  if (pending.length === 0) return []
   if (objectId(gitOut(repoPath, ["rev-parse", "HEAD"])) === "") {
     return pending.map((row) =>
       row.fact.storedFreshness === "FRESH"

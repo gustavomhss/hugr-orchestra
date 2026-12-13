@@ -132,6 +132,16 @@ jobs:
         run: xcrun clang -O2 -framework AppKit apps/desktop/test/atlas-delivery/launch.macos.m -o "$ATLAS_DELIVERY_NATIVE_OBSERVER"
       - name: Install the verified native artifact
         run: bun apps/desktop/test/installed-release/prepare.ts
+      - name: Initialize the native process observer before launching the application
+        if: runner.os == 'Windows'
+        timeout-minutes: 2
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $started = [DateTime]::UtcNow
+          $table = pwsh.exe -NoLogo -NoProfile -NonInteractive -File apps/desktop/test/atlas-delivery/launch.windows.ps1 -Action snapshot | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $table.observer -ne 'Win32_Process' -or !$table.rows.Count) { throw 'Native observation unavailable' }
+          Write-Output "Observer ready in $(([DateTime]::UtcNow - $started).TotalSeconds) seconds"
       - name: Observe the production renderer and onboarding
         working-directory: apps/desktop
         run: |
@@ -141,6 +151,57 @@ jobs:
         if: always()
         with:
           name: installed-${{ matrix.os }}-${{ matrix.arch }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
+          retention-days: 30
+
+  desktop-linux:
+    needs: candidate
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    env:
+      ORCHESTRA_RELEASE_TREE: ${{ needs.candidate.outputs.tree }}
+      ORCHESTRA_RELEASE_ATTEMPT: ${{ needs.candidate.outputs.attempt }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15.0"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.desktop_run }}
+          name: desktop-linux-x64
+          path: ${{ runner.temp }}/installer
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.desktop_run }}
+          name: release-desktop-feed
+          path: ${{ runner.temp }}/feed
+      - name: Reserve Linux delivery evidence path
+        run: echo "ORCHESTRA_DELIVERY_EVIDENCE=$RUNNER_TEMP/evidence" >> "$GITHUB_ENV"
+      - name: Install the verified DEB and the isolated display dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          bun --no-env-file apps/desktop/test/installed-release/prepare-linux.ts
+          sudo apt-get install -y --no-install-recommends xvfb xauth dbus-x11
+      - name: Observe the installed renderer and Atlas Code map
+        working-directory: apps/desktop
+        run: |
+          set -euo pipefail
+          driver="$PWD/test/atlas-delivery/installed-linux-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.node.mjs"
+          trap 'rm -f -- "$driver"' EXIT
+          bun --no-env-file build test/installed-release/linux.ts --target=node --format=esm --packages=external --outfile="$driver"
+          cp "$driver" "$ORCHESTRA_DELIVERY_EVIDENCE/driver.node.mjs"
+          xvfb-run -a -s '-screen 0 1600x1200x24 -nolisten tcp' dbus-run-session -- node "$driver"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: installed-linux-x64-${{ github.run_attempt }}
           path: ${{ runner.temp }}/evidence/
           if-no-files-found: error
           retention-days: 30
@@ -291,5 +352,72 @@ jobs:
             apps/desktop/.omni-desktop-evidence/lean-global.json
             apps/desktop/.omni-desktop-evidence/lean-release-upgrade.json
           include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
+  inventory:
+    needs: candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Record the digest of each original installer, update feed and CLI archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PYTHON'
+          import base64,hashlib,json,os,pathlib,subprocess,tarfile,tempfile,zipfile
+          from pathlib import Path
+          source=os.environ['ORCHESTRA_RELEASE_SOURCE']
+          assert source == os.environ['GITHUB_SHA']
+          repo=os.environ['GITHUB_REPOSITORY']
+          def api(path):
+              return json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/actions/{path}']))
+          results=[]
+          for run,targets in [(int(os.environ['CLI_RUN']),{'release-assembled':'cli','models-dev-snapshot':'models-cli'}),(int(os.environ['ORCHESTRA_RELEASE_RUN']),{'release-desktop-feed':'feed','models-dev-snapshot':'models-desktop',**{'desktop-'+key:'desktop' for key in ['linux-x64','win-x64','win-arm64','mac-x64','mac-arm64']}})]:
+              batch=api(f'runs/{run}/artifacts?per_page=100')
+              assert batch['total_count']==len(batch['artifacts'])
+              for item in batch['artifacts']:
+                  name=item['name']
+                  if name not in targets:continue
+                  prefix=targets.pop(name)
+                  assert item['workflow_run']['head_sha']==source and item['workflow_run']['id']==run and not item['expired']
+                  print(run,name,flush=True)
+                  record=dict(id=item['id'],name=name,runId=run,sha256=item['digest'].removeprefix('sha256:'),size=item['size_in_bytes'],members=[])
+                  with tempfile.TemporaryDirectory() as tmp:
+                      path=Path(tmp)/'payload.zip'
+                      with path.open('wb') as out:
+                          subprocess.run(['gh','api',f"repos/{repo}/actions/artifacts/{item['id']}/zip"],stdout=out,check=True)
+                      with path.open('rb') as inp:
+                          assert path.stat().st_size==record['size'] and hashlib.file_digest(inp,'sha256').hexdigest()==record['sha256']
+                      with zipfile.ZipFile(path) as z:
+                          for member in z.infolist():
+                              if member.is_dir():continue
+                              p=pathlib.PurePosixPath(member.filename)
+                              assert not p.is_absolute() and '..' not in p.parts and chr(92) not in member.filename
+                              a,b=hashlib.sha256(),hashlib.sha512()
+                              with z.open(member) as data:
+                                  for chunk in iter(lambda:data.read(1024**2),b''):
+                                      a.update(chunk)
+                                      b.update(chunk)
+                              ref=dict(path=prefix+'/'+member.filename,size=member.file_size,sha256=a.hexdigest(),sha512=base64.b64encode(b.digest()).decode())
+                              if prefix=='feed' or p.name=='SHA256SUMS':ref['content']=z.read(member).decode()
+                              if p.name.endswith('.tgz'):
+                                  with z.open(member) as stream,tarfile.open(fileobj=stream,mode='r|gz') as archive:
+                                      for entry in archive:
+                                          if entry.name!='package/package.json':continue
+                                          assert entry.isfile() and entry.size<200000
+                                          package=json.load(archive.extractfile(entry))
+                                          ref.update(name=package['name'],version=package['version'])
+                                          break
+                                      assert ref['name'].startswith('@humanguardrail/cli') and ref['version']==os.environ['ORCHESTRA_RELEASE_VERSION']
+                              record['members'].append(ref)
+                  results.append(record)
+              assert not targets
+          Path('archive-inventory.json').write_text(json.dumps(dict(source=source,observer=os.environ['GITHUB_SHA'],run=os.environ['GITHUB_RUN_ID'],archives=results),indent=2))
+          PYTHON
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: archive-inventory
+          path: archive-inventory.json
           if-no-files-found: error
           retention-days: 30

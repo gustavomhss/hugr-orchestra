@@ -33,6 +33,7 @@ type State = {
   // The server has no `atlas` routes.
   unavailable: boolean
   loading: boolean
+  storeMissing: boolean
   error?: string
   health?: AtlasOutput<"health">
   reasoning: Record<string, AtlasOutput<"reasoning">>
@@ -40,15 +41,15 @@ type State = {
   pending: AtlasWrite[]
 }
 
-type Held = { snapshot?: AtlasSnapshot; review?: AtlasReview; empty: boolean }
+type Held = { snapshot?: AtlasSnapshot; review?: AtlasReview; empty: boolean; storeMissing: boolean }
 /** The last snapshot and review read per server and directory, painted at once when Atlas opens again. */
 export const createAtlasWarm = () => createWarm<Held>(8)
 const shared = createAtlasWarm()
 // A window focus rereads only when the last read is older than this, so alt-tabbing does not hammer the server.
 export const FOCUS_REFRESH_MS = 60_000
 
-// One selected owner (server + directory), like the Lean controller. D6: the snapshot is read on select, on
-// refresh, and again after every write; reasoning, own briefings and health are read on demand and cached.
+// One selected owner (server + directory), like the Lean controller. The snapshot is read on select,
+// on refresh, and again after every write; reasoning, own briefings and health are read on demand and cached.
 export function createAtlasController(
   describe: (error: unknown) => { message: string; unavailable?: boolean },
   options: { warm?: ReturnType<typeof createAtlasWarm>; now?: () => number } = {},
@@ -56,6 +57,7 @@ export function createAtlasController(
   const warm = options.warm ?? shared
   const now = options.now ?? Date.now
   // Snapshots are replaced whole; keep their payload out of the store's recursive input unwrapping.
+  const [preview, setPreview] = createSignal<AtlasSnapshot>()
   const [snapshot, setSnapshot] = createSignal<AtlasSnapshot>()
   const [state, setState] = createStore<State>({
     get snapshot() {
@@ -64,6 +66,7 @@ export function createAtlasController(
     empty: false,
     unavailable: false,
     loading: false,
+    storeMissing: false,
     reasoning: {},
     own: {},
     pending: [],
@@ -90,12 +93,14 @@ export function createAtlasController(
     if (result.unavailable) {
       cancel()
       batch(() => {
+        setPreview(undefined)
         setSnapshot(undefined)
         setState({
           review: undefined,
           empty: false,
           unavailable: true,
           loading: false,
+          storeMissing: false,
           pending: [],
           error: undefined,
         })
@@ -125,10 +130,18 @@ export function createAtlasController(
     const [data, review] = await batch(() => {
       const abort = request()
       read = abort
+      setPreview(undefined)
       setState({ loading: true, error: undefined })
       // D34: both requests start under the same abort before loading observers can select another owner.
       return Promise.all([
-        run((transport, signal) => transport.snapshot(signal), abort),
+        run((transport, signal) => transport.snapshot(signal), abort).then((data) => {
+          // A first structural reading can render before the independent review log finishes.
+          // Do not cache this provisional reading or pair it with a previous review.
+          if (data !== undefined && !state.snapshot && !isAtlasEmpty(data) && order === life.sequence && !abort.signal.aborted) {
+            setPreview(() => data)
+          }
+          return data
+        }),
         run((transport, signal) => transport.review(signal), abort),
       ])
     })
@@ -137,19 +150,23 @@ export function createAtlasController(
     if (life.disposed || state.unavailable || order !== life.sequence) return
     // A loading observer can select another owner. Notify it after the accepted reading is published.
     batch(() => {
+      setPreview(undefined)
       setState("loading", false)
       if (data === undefined || order < life.accepted) return
       life.accepted = order
-      life.readAt = now()
+      life.readAt = review === undefined ? 0 : now()
       if (isAtlasEmpty(data)) {
         life.readVersion++
-        warm.write(state.key!, { empty: true })
+        if (review !== undefined) warm.write(state.key!, { empty: true, storeMissing: true })
+        setPreview(undefined)
         setSnapshot(undefined)
-        setState({ review: undefined, empty: true, reasoning: {}, own: {}, health: undefined })
+        setState({ review: undefined, empty: true, storeMissing: true, reasoning: {}, own: {}, health: undefined })
         return
       }
       const kept = review === undefined || isAtlasEmpty(review) ? undefined : review
-      warm.write(state.key!, { snapshot: data, review: kept, empty: false })
+      if (review !== undefined) {
+        warm.write(state.key!, { snapshot: data, review: kept, empty: false, storeMissing: isAtlasEmpty(review) })
+      }
       const changed = !same(state.snapshot, data)
       if (changed) {
         life.readVersion++
@@ -160,6 +177,7 @@ export function createAtlasController(
         ...(changed ? { reasoning: {}, own: {}, health: undefined } : {}),
         ...(same(state.review, kept) ? {} : { review: kept }),
         empty: false,
+        storeMissing: review !== undefined && isAtlasEmpty(review),
       })
     })
   }
@@ -205,6 +223,7 @@ export function createAtlasController(
 
   return {
     state,
+    preview,
     refresh,
     revalidate,
     reasoning,
@@ -241,6 +260,7 @@ export function createAtlasController(
     async select(next: AtlasOwner) {
       if (life.disposed) return
       cancel()
+      life.sequence++
       owner = { ...next }
       life.accepted = 0
       life.readAt = 0
@@ -249,6 +269,7 @@ export function createAtlasController(
       // A directory read before shows its last snapshot while the fresh read runs.
       const held = warm.read(key)
       batch(() => {
+        setPreview(undefined)
         setSnapshot(() => held?.snapshot)
         setState({
           key,
@@ -256,6 +277,7 @@ export function createAtlasController(
           empty: held?.empty ?? false,
           unavailable: false,
           loading: false,
+          storeMissing: held?.storeMissing ?? false,
           error: undefined,
           health: undefined,
           reasoning: {},
@@ -269,6 +291,7 @@ export function createAtlasController(
       life.disposed = true
       owner = undefined
       cancel()
+      setPreview(undefined)
     },
   }
 }

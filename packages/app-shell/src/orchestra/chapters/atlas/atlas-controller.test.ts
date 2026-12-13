@@ -80,6 +80,31 @@ describe("atlas controller", () => {
     expect(source.calls).toEqual(["snapshot", "review"])
   })
 
+  test("renders a first snapshot before review settles, without caching the partial read", async () => {
+    const pending = Promise.withResolvers<AtlasOutput<"review">>()
+    const warm = createAtlasWarm()
+    const controller = createAtlasController(describeError, { warm })
+    const selecting = controller.select(owner(fake({ review: () => pending.promise }).transport))
+    await Promise.resolve()
+    await Promise.resolve()
+    expect(controller.preview()?.project).toBe("demo")
+    expect(controller.state.snapshot).toBeUndefined()
+    expect(warm.read(controller.state.key!)).toBeUndefined()
+    pending.resolve(review)
+    await selecting
+    expect(controller.preview()).toBeUndefined()
+    expect(controller.state.snapshot?.project).toBe("demo")
+    expect(controller.state.review?.held).toEqual(["k5"])
+  })
+
+  test("a structural snapshot with an empty review keeps setup available", async () => {
+    const controller = createAtlasController(describeError, { warm: createAtlasWarm() })
+    await controller.select(owner(fake({ review: async () => ({ state: "empty" } as AtlasOutput<"review">) }).transport))
+    expect(controller.state.snapshot?.project).toBe("demo")
+    expect(controller.state.storeMissing).toBe(true)
+    expect(controller.state.empty).toBe(false)
+  })
+
   test("an absent store reads as empty (D5)", async () => {
     const source = fake({ snapshot: () => Promise.resolve({ state: "empty" } as unknown as AtlasOutput<"snapshot">) })
     const controller = createAtlasController(describeError, { warm: createAtlasWarm() })

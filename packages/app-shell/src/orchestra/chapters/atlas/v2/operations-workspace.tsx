@@ -16,7 +16,7 @@ export function AtlasOperationsWorkspace(props: AtlasViewProps & { active?: bool
   const discovery = () => props.route.query.operationTab === "discovery"
   const [health, { refetch }] = createResource(
     () =>
-      props.active !== false && !discovery()
+      props.active !== false && !discovery() && !atlas.controller.state.storeMissing
         ? (props.model.R.readManifest?.manifestId ?? props.model.R.head)
         : undefined,
     async () => {
@@ -45,6 +45,13 @@ export function AtlasOperationsWorkspace(props: AtlasViewProps & { active?: bool
           />
         }
       />
+      <Show when={atlas.controller.state.storeMissing}>
+        <section class="atk-operation-panel">
+          <h2>{language.t("orchestra.atlas.knowledge.setupTitle")}</h2>
+          <p>{language.t("orchestra.atlas.knowledge.setupDescription")}</p>
+          <AtlasSetup />
+        </section>
+      </Show>
       <nav class="atw-perspectives" aria-label={language.t("orchestra.atlas.workspace.operations")}>
         <button
           type="button"

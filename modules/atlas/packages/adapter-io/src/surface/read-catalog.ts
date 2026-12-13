@@ -1,5 +1,5 @@
 import { basename, posix } from "node:path"
-import { assign, globLiteralPrefixLen, nodeHashOfPath, pathMatchesGlob } from "@atlas/index"
+import { compileTerritoryIndex, nodeHashOfPath } from "@atlas/index"
 import type { TerritoryCatalog } from "@atlas/index"
 import { runGit } from "../run-git.js"
 import type { CatalogIndexRead } from "./read-catalog-index.js"
@@ -17,10 +17,11 @@ export interface CatalogCodeWitness {
 }
 
 /** Enumerate the Git index even when no knowledge store, facts or code index exists. */
-export function readCatalogCode(repoPath: string): CatalogCodeRead & { readonly recaptureWitness: () => CatalogCodeWitness } {
-  const stage = gitRead(repoPath, ["ls-files", "--stage", "-z"])
-  const revision = gitRead(repoPath, ["rev-parse", "--verify", "HEAD"])?.trim() ?? null
-  const tree = revision === null ? null : gitRead(repoPath, ["rev-parse", `${revision}^{tree}`])?.trim() ?? null
+export function readCatalogCode(repoPath: string, mode?: "local"): CatalogCodeRead & { readonly recaptureWitness: () => CatalogCodeWitness } {
+  const read = (args: readonly string[]) => gitRead(repoPath, args, mode)
+  const stage = read(["ls-files", "--stage", "-z"])
+  const revision = read(["rev-parse", "--verify", "HEAD"])?.trim() ?? null
+  const tree = revision === null ? null : read(["rev-parse", `${revision}^{tree}`])?.trim() ?? null
   const files = [...new Set((stage ?? "").split("\0").filter(Boolean).flatMap((entry) => {
     const tab = entry.indexOf("\t")
     return tab === -1 ? [] : [entry.slice(tab + 1)]
@@ -36,10 +37,14 @@ export function readCatalogCode(repoPath: string): CatalogCodeRead & { readonly 
       workingTreeConsumed: false,
     },
     files,
-    matchesHead: revision !== null && gitRead(repoPath, ["diff-index", "--cached", "--name-only", "-z", revision, "--"]) === "",
+    matchesHead: revision !== null && read([
+      "diff-index", "--cached", "--name-only", "-z",
+      ...(mode === "local" ? ["--no-ext-diff", "--no-textconv"] : []),
+      revision, "--",
+    ]) === "",
     recaptureWitness() {
-      const currentStage = gitRead(repoPath, ["ls-files", "--stage", "-z"])
-      const currentRevision = gitRead(repoPath, ["rev-parse", "--verify", "HEAD"])?.trim() ?? null
+      const currentStage = read(["ls-files", "--stage", "-z"])
+      const currentRevision = read(["rev-parse", "--verify", "HEAD"])?.trim() ?? null
       // Reuse only the deterministic digest of an identical input from this read. Both Git observations stay fresh.
       const currentDigest = currentStage === stage
         ? trackedDigest
@@ -71,11 +76,11 @@ export function structuralCatalog(
   const indexDirectories = new Set(index.files.flatMap((file) => parentPaths(file)))
   // A stale index may call a current directory a file (or put a child under a current file). Preserve Git identity
   // and expose the conflict as a gap instead of changing the kind of a tracked object to make its edges fit.
-  const conflicting = index.files.filter((file) => trackedDirectories.has(file) || indexDirectories.has(file) || parentPaths(file).some((parent) => tracked.has(parent) || indexFiles.has(parent)))
-  const indexed = new Set(index.files.filter((file) => !conflicting.includes(file)))
+  const conflicting = new Set(index.files.filter((file) => trackedDirectories.has(file) || indexDirectories.has(file) || parentPaths(file).some((parent) => tracked.has(parent) || indexFiles.has(parent))))
+  const indexed = new Set(index.files.filter((file) => !conflicting.has(file)))
   const files = [...new Set([...tracked, ...indexed])].sort()
   const directories = [...new Set(files.flatMap((file) => parentPaths(file)))].sort()
-  const catalog = territory?.projectId === options.projectId ? territory : null
+  const territoryIndex = territory && territory.projectId === options.projectId ? compileTerritoryIndex(territory) : undefined
   const node = (path: string, kind: AtlasCatalogNode["kind"]): AtlasCatalogNode => ({
     id: path,
     path,
@@ -85,7 +90,7 @@ export function structuralCatalog(
     tracked: path === "." ? code.source.enumeration === "complete" : kind === "file" ? tracked.has(path) : trackedDirectories.has(path),
     indexed: kind === "file" && indexed.has(path),
     dependencyId: kind === "file" && indexed.has(path) ? String(nodeHashOfPath(path)) : null,
-    territoryIndex: catalog === null ? null : territoryIndex(path, catalog),
+    territoryIndex: territoryIndex?.(path) ?? null,
   })
   const nodes = [node(".", "repo"), ...directories.filter((path) => path !== ".").map((path) => node(path, "directory")), ...files.map((path) => node(path, "file"))]
   const ids = new Set(nodes.map((entry) => entry.id))
@@ -109,7 +114,7 @@ export function structuralCatalog(
     ...(index.dynamic > 0 ? ["dynamic-dependency-edges"] : []),
     ...(index.unmapped > 0 || index.discardedDocuments > 0 ? ["unmapped-index-document-or-edge"] : []),
     ...(index.identityConflicts > 0 ? ["ambiguous-native-dependency-identity"] : []),
-    ...(conflicting.length > 0 ? ["catalog-path-kind-conflict"] : []),
+    ...(conflicting.size > 0 ? ["catalog-path-kind-conflict"] : []),
     ...(territory !== null && territory.projectId !== options.projectId ? ["territory-project-identity-unavailable-or-mismatched"] : []),
   ]
   return {
@@ -148,22 +153,30 @@ export function structuralCatalog(
   }
 }
 
-function territoryIndex(path: string, catalog: TerritoryCatalog): number | null {
-  const assigned = assign(path, catalog)
-  if (assigned.kind !== "assigned") return null
-  const matches = catalog.territories.flatMap((territory, index) => territory.globs.filter((glob) => pathMatchesGlob(path, glob)).map((glob) => ({ index, prefix: globLiteralPrefixLen(glob) })))
-  matches.sort((a, b) => b.prefix - a.prefix || a.index - b.index)
-  return matches[0]?.index ?? null
-}
-
 function parents(path: string): readonly string[] {
   const parts = path.split("/")
   return [".", ...parts.slice(0, -1).map((_, index) => parts.slice(0, index + 1).join("/"))]
 }
 
-function gitRead(repoPath: string, args: readonly string[]): string | undefined {
+function gitRead(repoPath: string, args: readonly string[], mode?: "local"): string | undefined {
   try {
-    return runGit(repoPath, args)
+    if (mode !== "local") return runGit(repoPath, args)
+    // First read is safe before the project is trusted for execution. Use this project's own index,
+    // disable fsmonitor and keep missing promisor objects from causing network traffic.
+    return runGit(repoPath, ["--no-optional-locks", "--git-dir=.git", "--work-tree=.", "-c", "core.fsmonitor=false", ...args], {
+      env: {
+        ...process.env,
+        GIT_ALLOW_PROTOCOL: "",
+        GIT_NO_LAZY_FETCH: "1",
+        GIT_OPTIONAL_LOCKS: "0",
+        GIT_COMMON_DIR: undefined,
+        GIT_INDEX_FILE: undefined,
+        GIT_OBJECT_DIRECTORY: undefined,
+        GIT_ALTERNATE_OBJECT_DIRECTORIES: undefined,
+      },
+      timeout: 2_000,
+      maxBuffer: 8 * 1024 * 1024,
+    })
   } catch {
     return undefined
   }

@@ -22,7 +22,7 @@ import {
   type AtlasContextValue,
   type AtlasGenesisKnowledgeState,
 } from "./atlas-context"
-import { createAtlasController } from "./atlas-controller"
+import { createAtlasController, createAtlasWarm, FOCUS_REFRESH_MS } from "./atlas-controller"
 import { createAtlasModel } from "./atlas-model"
 import { AtlasKeys, AtlasPalette, AtlasShortcuts } from "./atlas-palette"
 import { atlasHref, parseAtlasRoute, withQuery } from "./atlas-route"
@@ -33,6 +33,10 @@ import { createToaster, Toast } from "./kit/toast"
 import { AtlasSheetHost } from "./sheets/host"
 import { AtlasReadingLibrary } from "./reading/library"
 import { AtlasNavigation } from "./v2/navigation"
+
+// A renderer may reconnect to the same URL under a different identity. Bind reuse to the
+// local sidecar object, and retain only its most recent successful project read.
+const recentLibrary = new WeakMap<ServerConnection.Any, { directory: string; value: AtlasGenesisKnowledgeState; readAt: number }>()
 
 const AtlasWorkspace = lazy(() => import("./v2/workspace"))
 const AtlasMemoryWorkspace = lazy(async () => {
@@ -52,6 +56,7 @@ export default function AtlasPage(props: ChapterPageProps) {
     route().view === "explore" &&
     (route().query.surface === "knowledge" || (!route().query.surface && route().query.corpus === "genesis"))
   const host = createAtlasHostState()
+  const local = props.server.type === "sidecar" && props.server.variant === "base"
   const controller = createAtlasController((error) => {
     if (error instanceof AtlasAPIError)
       return {
@@ -59,15 +64,14 @@ export default function AtlasPage(props: ChapterPageProps) {
         unavailable: error.reason === "unsupported",
       }
     return { message: formatServerError(error, language.t, language.t("error.chain.unknown")) }
-  })
+  }, local ? {} : { warm: createAtlasWarm() })
   const transport = createAtlasAPI(sdk(), serverSDK().orchestra)
   void controller.select({
     server: ServerConnection.key(props.server),
     directory: props.directory,
     transport,
   })
-  // Fetch and evaluate the workspace while the native snapshot/review pair is read. The model still
-  // publishes that pair together; loading its code must not add a second wait after the data arrives.
+  // Load the workspace code alongside the snapshot and review reads.
   void AtlasWorkspace.preload().catch(() => {
     // This background preload is best-effort; rendering the lazy workspace still exposes its load error.
   })
@@ -75,12 +79,27 @@ export default function AtlasPage(props: ChapterPageProps) {
   onCleanup(() => genesisRead.current?.abort())
   // Genesis verifies its own corpus. A failed project projection must not prevent that independent read.
   // ChapterRoute remounts this page when server/directory changes; cleanup aborts the preceding owner's read.
-  const [genesisKnowledge, { refetch: refetchGenesis }] = createResource<AtlasGenesisKnowledgeState>(async () => {
+  const genesisRefresh = { checkedAt: Date.now(), expiry: undefined as number | undefined }
+  onCleanup(() => window.clearTimeout(genesisRefresh.expiry))
+  const [genesisKnowledge, { refetch: refetchGenesis }] = createResource<AtlasGenesisKnowledgeState>(async (_, info) => {
+    const held = local ? recentLibrary.get(props.server) : undefined
+    if (!info.refetching && held && held.directory === props.directory && Date.now() >= held.readAt && Date.now() - held.readAt < FOCUS_REFRESH_MS) {
+      genesisRefresh.checkedAt = held.readAt
+      genesisRefresh.expiry = window.setTimeout(() => refreshGenesis(), held.readAt + FOCUS_REFRESH_MS - Date.now())
+      return held.value
+    }
+    window.clearTimeout(genesisRefresh.expiry)
+    recentLibrary.delete(props.server)
     genesisRead.current?.abort()
     const request = new AbortController()
     genesisRead.current = request
     try {
-      return await transport.genesisKnowledge(request.signal)
+      const value = await transport.genesisKnowledge(request.signal)
+      if (local && !request.signal.aborted && value.kind === "knowledge") {
+        genesisRefresh.checkedAt = Date.now()
+        recentLibrary.set(props.server, { directory: props.directory, value, readAt: genesisRefresh.checkedAt })
+      }
+      return value
     } catch (error) {
       if (request.signal.aborted) return { kind: "not-configured" } as const
       if (error instanceof AtlasAPIError && error.reason === "unsupported") {
@@ -103,19 +122,25 @@ export default function AtlasPage(props: ChapterPageProps) {
   const refreshGenesis = () => {
     void refetchGenesis()
   }
-  const genesisRefresh = { checkedAt: Date.now() }
   makeEventListener(window, "focus", () => {
     void controller.revalidate()
-    if (Date.now() - genesisRefresh.checkedAt < 60_000) return
+    if (Date.now() - genesisRefresh.checkedAt < FOCUS_REFRESH_MS) return
     genesisRefresh.checkedAt = Date.now()
     refreshGenesis()
   })
   const model = createMemo(() => {
-    const snapshot = controller.state.snapshot
+    const snapshot = controller.state.snapshot ?? controller.preview()
     return snapshot ? createAtlasModel(unwrap(snapshot)) : undefined
   })
-  const withoutCatalog = createMemo(() => {
+  const visibleModel = createMemo(() => {
     const current = model()
+    if (!controller.preview()) return current
+    const view = route().view
+    if (view === "overview") return current
+    if (view === "explore" && !route().query.fact && (!route().query.surface || route().query.surface === "map")) return current
+  })
+  const withoutCatalog = createMemo(() => {
+    const current = visibleModel()
     if (!current) return
     if (!current.R.catalog || current.R.catalog.manifestId !== current.R.readManifest?.manifestId) return current
   })
@@ -274,7 +299,7 @@ export default function AtlasPage(props: ChapterPageProps) {
             >
               <AtlasOperationRecovery operationId={route().query.hostOperation} host={host} />
             </Match>
-            <Match when={libraryView() && (!model() || withoutCatalog())}>
+            <Match when={libraryView() && (!visibleModel() || withoutCatalog())}>
               <AtlasReadingLibrary />
             </Match>
             <Match when={controller.state.unavailable}>
@@ -293,7 +318,7 @@ export default function AtlasPage(props: ChapterPageProps) {
             <Match when={controller.state.empty}>
               <AtlasSetupWorkspace />
             </Match>
-            <Match when={model()}>
+            <Match when={visibleModel()}>
               {(current) => (
                 <div class="atw-workspace-host">
                   <AtlasWorkspace route={route()} model={current()} host={host} />

@@ -41,7 +41,8 @@ export function open(services: Services, binding: Binding) {
   })
   const compose = Effect.fn("AtlasHost.compose")(function* (input: AtlasHostPrepareInput, acceptChangedManifest = false): Effect.fn.Return<Composed, AtlasWorkspace.Unavailable> {
     const before = yield* snapshot()
-    if (before.state !== "ok") return blocked("store-unavailable")
+    if (before.state !== "ok" || before.readManifest.consistency.limitations.includes("atlas-store-missing"))
+      return blocked("store-unavailable")
     if (before.readManifest.projectId !== binding.projectId) return blocked("project-binding-mismatch")
     if (!acceptChangedManifest && input.expectedManifestId !== before.readManifest.manifestId)
       return blocked("read-changed", [before.readManifest.manifestId])

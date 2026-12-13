@@ -118,6 +118,27 @@ it.live("a raw download is the executable itself", () =>
   }), 30_000,
 )
 
+it.live("a bad notice after a verified batch leaves no install, and a clean install includes every notice", () =>
+  Effect.gen(function* () {
+    const f = yield* fixture
+    const target = path.join(f.installs, "batch")
+    const notices = Array.from({ length: 5 }, (_, i): PinnedArtifact.Artifact => ({
+      url: `http://127.0.0.1:${f.server.port}/buf-Test-arm64`,
+      integrity: f.sri(f.raw),
+      format: "raw",
+      entries: [{ from: "buf-Test-arm64", to: `notices/${i}.txt` }],
+    }))
+    const bad = notices.with(4, { ...notices[4], integrity: f.sri(f.genuine) })
+    const failure = yield* Effect.flip(PinnedArtifact.install(target, [f.tgz()], undefined, bad))
+    expect(failure.cause).toBe("integrity-mismatch")
+    expect(yield* f.leftovers()).toEqual([])
+    yield* PinnedArtifact.install(target, [f.tgz()], undefined, notices)
+    expect(yield* PinnedArtifact.installed(target)).toBe(true)
+    const files = yield* Effect.promise(() => readdir(path.join(target, "notices")))
+    expect(files.sort()).toEqual(["0.txt", "1.txt", "2.txt", "3.txt", "4.txt"])
+  }), 30_000,
+)
+
 it.live("only a connection loss retries the pinned download, once", () =>
   Effect.gen(function* () {
     const f = yield* fixture

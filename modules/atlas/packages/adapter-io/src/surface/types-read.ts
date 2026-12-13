@@ -5,6 +5,8 @@ export interface AtlasSurfaceOptions {
   readonly projectId?: string
   /** The host's read profile, not a claim about an authenticated actor. */
   readonly accessContextId?: string
+  /** An absent store can still return a read-only catalog from the project's local Git index. */
+  readonly structuralWhenAbsent?: boolean
 }
 
 export interface AtlasReadArtifact {

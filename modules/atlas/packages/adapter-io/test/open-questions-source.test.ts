@@ -73,6 +73,8 @@ describe("open-questions-source", () => {
       ["tier", "src/util.ts", 3],
       ["tier", "src/app.ts", 0],
     ])
+    // The recorded graph still answers the interview even when tracked worktree contents are unavailable.
+    rmSync(join(repo.repoPath, "src", "util.ts"), { force: true })
     expect(interviewOf(repo.repoPath).batch).toEqual(ranked)
 
     rmSync(indexPath)

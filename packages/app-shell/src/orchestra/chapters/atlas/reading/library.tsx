@@ -47,6 +47,14 @@ export function AtlasReadingLibrary() {
               <Match when={result()?.kind === "not-configured"}>
                 <p role="status">{language.t("orchestra.atlas.genesis.knowledge.notConfigured")}</p>
                 <p>{language.t("orchestra.atlas.v2.library.scopeNote")}</p>
+                <Show when={atlas.model()?.R.catalog}>
+                  {(catalog) => (
+                    <AtlasLink href={investigationHref(atlas.route(), "explore", { surface: "map" })}>
+                      {language.t("orchestra.atlas.v2.library.openMap", { count: catalog().coverage.extraction.trackedFiles })}
+                      <Icon name="arrow" />
+                    </AtlasLink>
+                  )}
+                </Show>
                 <AtlasLink href={investigationHref(atlas.route(), "facts")}>
                   {language.t("orchestra.atlas.v2.library.openFacts")}
                   <Icon name="arrow" />

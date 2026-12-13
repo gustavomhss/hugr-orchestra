@@ -1,0 +1,217 @@
+import assert from "node:assert/strict"
+import { spawn } from "node:child_process"
+import { mkdir, readFile, realpath, writeFile } from "node:fs/promises"
+import { join } from "node:path"
+import { setTimeout } from "node:timers/promises"
+import { rendererCsp } from "../../src/main/renderer-origin"
+import { command, systemEnvironment } from "../atlas-delivery/launch.command"
+import { emergency, identity, observe, remaining, type Identity } from "../atlas-delivery/launch.process"
+import { prepareProfile } from "../atlas-delivery/launch.profile"
+import { chromium, expect, type Browser, type Page } from "../atlas-delivery/playwright"
+import { verifyFile, writeJSON, type FileReceipt } from "../atlas-platform-delivery/package.manifest"
+import { requireCI, required } from "../atlas-platform-delivery/platforms"
+
+requireCI()
+assert.equal(`${process.platform}-${process.arch}`, "linux-x64")
+assert.equal(process.release.name, "node")
+assert.ok(required("DISPLAY"))
+assert.ok(required("DBUS_SESSION_BUS_ADDRESS"))
+const temp = await realpath(required("RUNNER_TEMP"))
+const evidence = join(temp, "evidence")
+assert.equal(evidence, required("ORCHESTRA_DELIVERY_EVIDENCE"))
+const known = new Map<string, Identity>()
+const result = {
+  schemaVersion: 1, kind: "linux-deb-installed-release", status: "failed", step: "verify-installation",
+  observations: {} as Record<string, unknown>, failure: undefined as string | undefined,
+}
+let app: ReturnType<typeof spawn> | undefined
+let main: Identity | undefined
+let browser: Browser | undefined
+let page: Page | undefined
+
+try {
+  const receipt = JSON.parse(await readFile(join(evidence, "install.json"), "utf8")) as {
+    source: string; tree: string; version: string; appId: string; platform: string; arch: string;
+    producerRun: string; producerAttempt: string; proofRun: string; proofAttempt: string;
+    installedRoot: string; launcher: string; installer: FileReceipt; executable: FileReceipt; archive: FileReceipt;
+  }
+  assert.deepEqual([
+    receipt.source, receipt.tree, receipt.version, receipt.producerRun, receipt.producerAttempt, receipt.proofRun, receipt.proofAttempt,
+  ], ["GITHUB_SHA", "ORCHESTRA_RELEASE_TREE", "ORCHESTRA_RELEASE_VERSION", "ORCHESTRA_RELEASE_RUN", "ORCHESTRA_RELEASE_ATTEMPT",
+    "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"].map(required))
+  assert.equal(`${receipt.platform}-${receipt.arch}`, "linux-x64")
+  assert.equal(receipt.appId, "ai.hugr.orchestra")
+  assert.equal(await realpath(receipt.launcher), receipt.executable.path)
+  await Promise.all([receipt.installer, receipt.executable, receipt.archive].map(verifyFile))
+  result.observations.installation = { source: receipt.source, tree: receipt.tree, version: receipt.version,
+    producerRun: receipt.producerRun, producerAttempt: receipt.producerAttempt, installerSha256: receipt.installer.sha256,
+    executable: receipt.executable, archive: receipt.archive }
+
+  const native = await prepareProfile({ profile: join(temp, "linux-release-profile"), appId: receipt.appId,
+    cellId: "release-linux-x64-deb", packageSha256: receipt.installer.sha256, generation: 1 })
+  for (const name of ["ORCHESTRA_TEST_HOME", "SHELL", "ENV", "BASH_ENV"]) delete native.environment[name]
+
+  const project = join(temp, "atlas-release-project")
+  const sample = "sample.ts"
+  await mkdir(project)
+  await writeFile(join(project, sample), 'export const installedAtlasSample = "Atlas qualification"\n', { flag: "wx" })
+  const gitEnv = { ...systemEnvironment(), GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" }
+  const git = (args: string[]) => command("git", ["-c", "core.hooksPath=/dev/null", "-c", "user.name=Atlas qualification",
+    "-c", "user.email=atlas@example.invalid", "-c", "commit.gpgsign=false", ...args], { cwd: project, env: gitEnv })
+  await git(["init"])
+  await git(["add", sample])
+  await git(["commit", "-m", "Create disposable qualification project"])
+  const revision = (await git(["rev-parse", "HEAD"])).stdout.trim()
+  const projectPath = await realpath(project)
+
+  result.step = "launch-installed-desktop"
+  const child = app = spawn(receipt.executable.path, ["--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0", "--lang=en-US"], {
+    cwd: receipt.installedRoot, env: native.environment, stdio: ["ignore", "ignore", "pipe"],
+  })
+  const lifecycle: { error?: Error; exit?: { code: number | null; signal: string | null }; port?: string } = {}
+  child.once("error", (error) => { lifecycle.error = error })
+  child.once("exit", (code, signal) => { lifecycle.exit = { code, signal } })
+  let tail = ""
+  child.stderr?.on("data", (chunk: Buffer) => {
+    tail = (tail + chunk.toString()).slice(-4096)
+    const port = /DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)\//.exec(tail)?.[1]
+    if (port) lifecycle.port = port
+  })
+  const pid = child.pid
+  assert.ok(pid)
+  const observedMain = await waitFor("installed image", () => identity(pid), 10_000)
+  main = observedMain
+  known.set(`${main.pid}:${main.startTicks}`, main)
+  assert.equal(main.executable, receipt.executable.path)
+  assert.equal(main.flags.noSandbox, false)
+  const cdp = await waitFor("private renderer debugger", async () => {
+    if (lifecycle.error) throw lifecycle.error
+    if (lifecycle.exit) throw new Error(`Installed Desktop exited before renderer attachment (${JSON.stringify(lifecycle.exit)})`)
+    if (!lifecycle.port) return
+    const active = await readFile(join(native.userData, "DevToolsActivePort"), "utf8").catch(() => "")
+    if (active.split(/\r?\n/)[0] === lifecycle.port) return `http://127.0.0.1:${lifecycle.port}`
+  }, 90_000)
+
+  result.step = "production-renderer"
+  browser = await chromium.connectOverCDP(cdp, { timeout: 8000 })
+  const contexts = browser.contexts()
+  assert.equal(contexts.length, 1)
+  const renderers = () => contexts[0]!.pages().filter((candidate) => /^oc:\/\/renderer\/index\.html(?:\?splash)?$/.test(candidate.url()))
+  await expect.poll(() => renderers().length).toBe(1)
+  const renderer = page = renderers()[0]!
+  await expect(renderer.locator('.comet-splash')).toHaveCount(0)
+  await expect(renderer.locator('[data-component="home-start"][data-step="folder"]')).toBeVisible()
+  const health = await renderer.evaluate(async () => {
+    const main = (window as unknown as { api: { awaitInitialization(): Promise<{
+      url: string; username: string; password: string; healthChecked: boolean
+    }> } }).api
+    const connection = await main.awaitInitialization()
+    const url = new URL(connection.url)
+    if (url.protocol !== "http:" || !["127.0.0.1", "[::1]", "localhost"].includes(url.hostname) || url.username || url.password)
+      throw new Error("Desktop did not expose a loopback backend")
+    const response = await fetch(new URL("/api/health", url), {
+      headers: { authorization: `Basic ${btoa(`${connection.username}:${connection.password}`)}` },
+      redirect: "error", signal: AbortSignal.timeout(15_000),
+    })
+    return { visible: document.visibilityState === "visible", origin: url.origin, healthChecked: connection.healthChecked,
+      status: response.status, body: await response.json() as { healthy: boolean; pid: number; version: string } }
+  })
+  assert.equal(health.visible, true)
+  assert.equal(health.healthChecked, true)
+  assert.equal(health.status, 200)
+  assert.equal(health.body.healthy, true)
+  assert.equal(health.body.version, receipt.version)
+  await observe(known, main)
+  assert.ok([...known.values()].some((process) => process.pid === health.body.pid), "The healthy backend must belong to the installed app")
+  const policy = await renderer.evaluate(async () => {
+    const response = await fetch("oc://renderer/index.html", { cache: "no-store" })
+    return { status: response.status, url: response.url, enforced: response.headers.get("content-security-policy") }
+  })
+  assert.deepEqual(policy, { status: 200, url: "oc://renderer/index.html", enforced: rendererCsp })
+  result.observations.renderer = { initialUrl: renderer.url(), mainPID: pid, backendPID: health.body.pid,
+    backendVersion: health.body.version, visible: health.visible, launcher: receipt.launcher, policy }
+  await renderer.screenshot({ path: join(evidence, "first-run.png"), animations: "disabled" })
+
+  result.step = "open-project-and-atlas"
+  const link = `orchestra://open-project?directory=${encodeURIComponent(projectPath)}`
+  await command(receipt.launcher, [link], { cwd: receipt.installedRoot, env: native.environment, timeout: 30_000 })
+  await expect(renderer.locator('.orchestra-profile small')).toHaveAttribute("title", projectPath)
+  const extensions = renderer.getByRole("button", { name: "Extensions", exact: true })
+  if (await extensions.getAttribute("aria-expanded") === "false") await extensions.click()
+  await expect(extensions).toHaveAttribute("aria-expanded", "true")
+  const atlas = renderer.locator("#orchestra-advanced-navigation").getByRole("button", { name: "Atlas", exact: true })
+  const openedAt = performance.now()
+  const [snapshot] = await Promise.all([
+    renderer.waitForResponse((response) => {
+      const url = new URL(response.url())
+      return url.origin === health.origin && url.pathname === "/api/atlas/snapshot" && response.request().method() === "GET" &&
+        url.searchParams.get("location[directory]") === projectPath
+    }, { timeout: 8000 }),
+    atlas.click(),
+  ])
+  const body = await snapshot.body()
+  const snapshotMs = Math.round(performance.now() - openedAt)
+  await writeFile(join(evidence, "atlas-snapshot.json"), body, { flag: "wx" })
+  assert.equal(snapshot.status(), 200)
+  const snapshotData = (JSON.parse(body.toString()) as { data: { state: string; readManifest?: { code: { revision: string } };
+    catalog?: { nodes: { id: string; tracked: boolean }[] } } }).data
+  assert.equal(snapshotData.state, "ok")
+  assert.equal(snapshotData.readManifest?.code.revision, revision)
+  assert.ok(snapshotData.catalog?.nodes.some((node) => node.id === sample && node.tracked))
+
+  const navigation = renderer.locator('[data-atlas-v2="navigation"]')
+  const map = navigation.locator('a[data-atlas-destination="code-map"]')
+  if (!(await map.isVisible())) await navigation.locator("[data-atlas-nav-toggle]").click()
+  await map.click()
+  await expect(map).toHaveAttribute("aria-current", "page")
+  const explorer = renderer.locator('[data-atlas-v2="explorer"]')
+  await expect(explorer).toHaveAttribute("data-presentation", "map")
+  await expect(explorer.locator(".atv-canvas-scroll")).toHaveAttribute("data-ready", "true")
+  await explorer.locator(`article[data-node-id="${sample}"] button.atv-node-select`).click()
+  const inspector = renderer.locator('[data-atlas-v2="inspector"]')
+  await expect(inspector).toHaveAttribute("data-selected-id", sample)
+  await expect(inspector.getByRole("heading", { name: sample, level: 2, exact: true })).toBeVisible()
+  await renderer.screenshot({ path: join(evidence, "atlas-code-map.png"), animations: "disabled" })
+  result.observations.atlas = { snapshotMs, inspectorMs: Math.round(performance.now() - openedAt), projectPath, revision, snapshotStatus: snapshot.status(), sample, tracked: true,
+    inspected: true, projectEntry: "native open-project deep link", coverage: "fresh Git structural read" }
+
+  result.step = "normal-quit"
+  await observe(known, main)
+  assert.equal(lifecycle.exit, undefined)
+  // The window may disappear before Electron can return its own close acknowledgement.
+  const closeRequest = renderer.evaluate(() => (window as unknown as { api: { runDesktopMenuAction(action: "window.close"): Promise<void> } })
+    .api.runDesktopMenuAction("window.close")).then(() => "acknowledged", () => "renderer-disconnected")
+  const exit = await waitFor("normal Desktop quit", async () => lifecycle.exit, 30_000)
+  assert.deepEqual(exit, { code: 0, signal: null })
+  await waitFor("observed processes to stop", async () => {
+    const processes = await remaining(known)
+    if (processes.every((entry) => entry.terminated)) return processes
+  }, 15_000)
+  await verifyFile(receipt.executable)
+  result.observations.exit = { ...exit, closeRequest: await closeRequest }
+  result.status = "passed"
+  result.step = "completed"
+} catch (error) {
+  result.failure = error instanceof Error ? error.message : String(error)
+  if (page && !page.isClosed()) await page.screenshot({ path: join(evidence, "failure.png"), timeout: 5_000 }).catch(() => undefined)
+} finally {
+  if (app && result.status !== "passed") {
+    if (main) await observe(known, main).catch(() => undefined)
+    if (known.size > 0) result.observations.cleanup = await emergency(known).catch(() => ({ status: "cleanup-failed" }))
+    if (app.exitCode === null && app.signalCode === null) app.kill("SIGKILL")
+  }
+  await browser?.close().catch(() => undefined)
+  await writeJSON(join(evidence, "journey.json"), result)
+  console.log(`Installed Linux DEB journey ${result.status} at ${result.step}`)
+  if (result.status !== "passed") process.exitCode = 1
+}
+
+async function waitFor<T>(label: string, read: () => Promise<T | undefined>, timeout: number) {
+  const deadline = Date.now() + timeout
+  while (Date.now() < deadline) {
+    const value = await read()
+    if (value !== undefined) return value
+    await setTimeout(200)
+  }
+  throw new Error(`Timed out waiting for ${label}`)
+}
