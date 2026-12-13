@@ -1,7 +1,7 @@
 {
   "schema": "genesis.correction-02-closeout/v1",
-  "recorded_at_utc": "2026-12-12T23:52:18.082243+00:00",
-  "state": "DOCUMENTARY_RESIDUALS_RESOLVED_PAIRED; LINUX_GUARD_PENDING",
+  "recorded_at_utc": "2026-12-13T00:01:41.168455+00:00",
+  "state": "DOCUMENTARY_RESIDUALS_RESOLVED_PAIRED; LINUX_GUARD_SUCCESS",
   "repository": "gustavomhss/hugr-orchestra",
   "branch": "genesis-requalification",
   "candidate_id": "e4efc9df466afab2f9ef5ec85f177229699625a1572194e0ec19ffb4dc019795",
@@ -171,17 +171,41 @@
   "merge_performed": false,
   "consumer_phase_product_tests": "NOT_RUN",
   "ci": {
-    "status": "PENDING",
+    "status": "SUCCESS",
     "workflow": "Genesis consumer evidence guard",
     "control_branch": "genesis-consumer-guard",
     "platform": "ubuntu-24.04",
     "command": "bun run check:guards --base origin/dev",
-    "exact_tested_commit": null
+    "exact_tested_commit": "8f388f9cafaf78dc668baf72a9fce99f67ded79a",
+    "control_commit": "dcdcca1a000065c7cc67ace429705469bd93e007",
+    "run_id": 49042724960,
+    "run_attempt": 1,
+    "job_id": 150852733540,
+    "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/49042724960",
+    "bun_version": "1.3.14",
+    "origin_dev": "3d5ef87cfc293f94957010c5efa807ffb3aea8a2",
+    "merge_base": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+    "guard_summary": {
+      "rules": 78,
+      "changed_paths": 1197,
+      "gate_findings": 0,
+      "warning_findings": 16,
+      "errors": 0
+    },
+    "warning_categories": {
+      "binary-added": 6,
+      "large-file": 9,
+      "ts-double-cast": 1
+    },
+    "receipt": "ci/receipt.json",
+    "decoded_job_log_sha256": "6064961a594883bd02470e4d94bef4c467620b7930165bfd53a1d1fd065dc51f",
+    "receipt_update_is_not_tested_commit": true
   },
   "limits": [
     "P1/V1/O3 disclosed a Ready communication tool use during initial no-tools readiness; original statements and review qualifications remain.",
     "Instruction-bounded shared workspace; no OS sandbox or provider host-byte attestation claim.",
     "V1 initial omission and FIX-FIRST remain; final PASS is original answer plus identified feedback-informed addendum.",
     "Historical ten PASS remain tied to their earlier candidate; no 14 fresh passes claimed."
-  ]
+  ],
+  "closeout_publication_commit": "8f388f9cafaf78dc668baf72a9fce99f67ded79a"
 }

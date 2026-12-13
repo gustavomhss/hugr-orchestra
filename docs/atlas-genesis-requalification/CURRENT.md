@@ -6,7 +6,7 @@ A mesma dupla encerrou a revisão das quatro pendências. **P1, O3 e A1 passaram
 
 O sucessor foi admitido em avaliação isolada e os quatro consumidores fizeram 21 chamadas nativas: 5 índices, 16 leituras e 114.702 bytes de corpos. Os ledgers conferem com os recibos e a recusa de um índice foi debitada. O complemento não acrescentou chamadas, testes, mudanças de candidato ou reset de orçamento.
 
-**Guard Linux do novo checkpoint: pendente.** O recibo posterior registrará o commit exato testado. O resultado Linux anterior continua ligado a `178d3e65cf5abb90eeac38a995c49d05252cc706`.
+**Guard Linux: SUCCESS no commit `8f388f9cafaf78dc668baf72a9fce99f67ded79a`.** A [execução 49042724960](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49042724960) verificou 78 regras e 1.197 caminhos alterados, com zero bloqueios, zero erros e 16 avisos não bloqueantes. O [recibo completo](review-121-evaluation/gene11-continuation/block-2-20261212/correction-02/closeout/ci/receipt.json) fixa checkout, base, workflow e logs. Este registro posterior apenas anexa o resultado; o commit testado permanece o indicado acima.
 
 ## Continuidade e limite do resultado
 
