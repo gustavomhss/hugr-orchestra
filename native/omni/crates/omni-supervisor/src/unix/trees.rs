@@ -167,6 +167,7 @@ impl Trees {
 
     /// Records root exits (without reaping) and sends `Exited` for roots that exec'd.
     pub(super) fn observe_exits(&mut self, out: &mut Vec<Msg>) {
+        let prior = self.next_wake();
         let mut changed = false;
         for (&id, t) in &mut self.map {
             if t.exit.is_none() && !t.gone {
@@ -180,6 +181,7 @@ impl Trees {
         }
         if changed {
             self.scan_now();
+            if crate::phase::mode() == 2 { self.batch(prior); }
         }
     }
 
@@ -292,6 +294,7 @@ impl Trees {
         if abandon {
             t.exec = Exec::Abandoned;
         }
+        crate::phase::mark("stop", id, 0);
         let deadline = now + Duration::from_millis(u64::from(grace_ms));
         match &mut t.stop {
             Some(s) => {

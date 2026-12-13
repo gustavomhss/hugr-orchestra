@@ -194,8 +194,10 @@ impl Sup {
                 self.trees.exec_ready(id, &mut self.out);
             }
             if ready.sigchld {
+                crate::phase::mark("signal", 0, 0);
                 drain(&self.sigchld);
                 self.trees.observe_exits(&mut self.out);
+                if crate::phase::mode() >= 1 && !self.out.is_empty() { self.emit(); }
             }
             #[cfg(target_os = "linux")]
             if let Err(closed) = self.advance_isolated(now) {
@@ -345,11 +347,17 @@ impl Sup {
     }
     /// Queues pending messages and sends what fits.
     fn emit(&mut self) {
+        let notified = self.out.iter().find_map(|m| if let Msg::Exited { id, .. } = m { Some(*id) } else { None });
+        if let Some(id) = notified { crate::phase::mark("emit", id, 0); }
         self.queue_out();
         if self.exit_by.is_none()
             && let Err(closed) = self.chan.flush()
         {
             self.channel_closed(closed, Instant::now());
+        }
+        if let Some(id) = notified {
+            crate::phase::mark("flushed", id, u32::from(self.chan.wants_write()));
+            crate::phase::finish("supervisor");
         }
     }
     /// Moves pending messages to the channel queue without sending (so it cannot notice host death). A list

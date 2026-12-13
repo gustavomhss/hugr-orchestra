@@ -62,6 +62,7 @@ impl Sup {
         let nfds = libc::nfds_t::try_from(fds.len()).unwrap_or(0);
         // SAFETY: `fds` is a live array of `nfds` pollfd entries; negative fds are ignored by poll.
         let n = unsafe { libc::poll(fds.as_mut_ptr(), nfds, timeout) };
+        if n < 0 && super::sys::errno() == libc::EINTR { crate::phase::mark("interrupt", 0, 0); }
         let hit = |i: usize| n > 0 && fds.get(i).is_some_and(|p| p.revents != 0);
         let base = if alive { 3 } else { 1 };
         Ready {

@@ -105,7 +105,10 @@ impl Child {
 
     /// Resolves when the root process exits; every call returns the same `Exit` (contract §5).
     pub async fn wait(&self) -> Result<Exit, Error> {
-        self.inner.life.wait().await
+        let answer = self.inner.life.wait().await;
+        crate::phase::mark("wait", 0, self.pid);
+        crate::phase::finish("host");
+        answer
     }
 
     /// Ends the whole tree with one deadline: graceful first, forced after `grace` (default: the command's).
@@ -309,6 +312,7 @@ pub(crate) fn spawn_pipe(req: &Request, opts: &Options, collection_limit: Option
     }
     deadline::arm(rt.handle(), &child.inner, req.timeout, opts.cancel.clone());
     memory::arm(rt.handle(), &child.inner, child.pid, req.max_rss_bytes);
+    crate::phase::mark("pid", 0, child.pid);
     Ok(PipeChild { child })
 }
 

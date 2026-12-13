@@ -71,6 +71,7 @@ impl Gen {
         };
         match event {
             Some(Event::Exited(life, id, exit)) => {
+                crate::phase::mark("route", id, 0);
                 let mut twice = false;
                 life.send_modify(|l| {
                     twice = l.exit.is_some();

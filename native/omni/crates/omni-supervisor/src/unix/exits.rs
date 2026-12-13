@@ -9,6 +9,7 @@ use super::trees::{Exec, Tree};
 pub(super) fn exited_msg(id: u64, t: &mut Tree, out: &mut Vec<Msg>) {
     if let (Some(exit), Exec::Running, false) = (t.exit, &t.exec, t.exited_sent) {
         t.exited_sent = true;
+        crate::phase::mark("observed", id, t.pid.cast_unsigned());
         out.push(Msg::Exited { id, exit });
     }
 }

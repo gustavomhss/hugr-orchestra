@@ -12,6 +12,9 @@
 // W00 scaffold: seams are declared before their callers exist. The lead removes this when B2 lands.
 #![allow(dead_code)]
 
+#[path = "../../../scripts/phase.rs"]
+mod phase;
+
 #[cfg(unix)]
 mod pty_unix;
 #[cfg(windows)]

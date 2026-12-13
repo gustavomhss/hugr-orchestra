@@ -54,7 +54,12 @@ impl Trees {
         let inventory = match self.scan_exited(now, &ids) {
             super::sweep_macos::Scan::Waiting => return,
             super::sweep_macos::Scan::Complete(inventory) => Some(inventory),
-            super::sweep_macos::Scan::Inline => self.inventory(&sids, false),
+            super::sweep_macos::Scan::Inline => {
+                crate::phase::mark("inline", 0, 0);
+                let value = self.inventory(&sids, false);
+                crate::phase::mark("returned", 0, 0);
+                value
+            }
         };
         self.complete = inventory.is_some();
         let mut tx = Signals {

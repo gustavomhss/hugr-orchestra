@@ -101,6 +101,7 @@ impl Sup {
     ) -> Result<(), Closed> {
         // Registered before anything that can notice host death, so the child always gets its stop.
         let id = self.trees.insert(pid, master, grace_ms, exec);
+        crate::phase::mark("spawn", id, pid.cast_unsigned());
         #[cfg(target_os = "linux")]
         if let Some(tree) = self.trees.map.get_mut(&id) {
             tree.member = member;

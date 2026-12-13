@@ -107,6 +107,7 @@ impl Frames {
                 false => "it closed the channel in the middle of a frame".into(),
             });
         }
+        crate::phase::mark("read", 0, n as u32);
         self.buf.extend_from_slice(self.chunk.get(..n).unwrap_or_default());
         Ok(true)
     }

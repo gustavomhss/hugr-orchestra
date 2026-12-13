@@ -100,7 +100,9 @@ impl Scanner {
                     return;
                 }
                 while let Ok(job) = jobs.recv() {
+                    crate::phase::mark("scan", 0, job.sessions.len() as u32);
                     let inventory = procs::scan_until(&job.sessions, false, Some(job.until));
+                    crate::phase::mark("scanned", 0, u32::from(inventory.is_some()));
                     if job.answer.try_send(inventory).is_ok() {
                         signal(&notify);
                     }
@@ -154,6 +156,7 @@ impl Scanner {
             match batch.result.try_recv() {
                 Ok(Some(inventory)) if batch.roots == roots => return Scan::Complete(inventory),
                 Ok(Some(inventory)) => {
+                    crate::phase::mark("superseded", 0, roots.len() as u32);
                     if remember(&batch.roots, &inventory, trees) {
                         return Scan::Inline;
                     }
@@ -182,6 +185,12 @@ impl Scanner {
 }
 
 impl Trees {
+    pub(super) fn batch(&mut self, prior: Option<Instant>) {
+        if self.map.values().any(|t| !t.gone && (t.stop.is_some() || !t.known.is_empty())) { return; }
+        let until = self.next_scan + SWEEP;
+        self.next_scan = prior.unwrap_or(until).min(until);
+    }
+
     pub(super) fn collecting(&self) -> bool {
         self.scanner.as_ref().is_some_and(|s| s.pending.is_some())
     }
