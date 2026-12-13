@@ -22,6 +22,7 @@ export function withSession<A, E, R>(
 ) {
   const label = options.diagnosticName ?? "ACP"
   return NdjsonProcess.withTransport({
+    bufferOutputFrames: true,
     executable: options.executable, args: options.args, cwd: options.cwd, env: options.env, diagnosticName: label,
   }, (transport) => Effect.gen(function* () {
     const session = yield* Effect.tryPromise({

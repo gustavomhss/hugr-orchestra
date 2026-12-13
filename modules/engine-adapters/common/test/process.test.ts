@@ -139,6 +139,29 @@ test.skipIf(process.platform !== "linux")("fragmented UTF-8 notifications surviv
   expect(gone(await f.pid())).toBe(true)
 })
 
+test.skipIf(process.platform !== "linux")("the ACP decoder receives a clean final frame but no prefix from an oversized line", async () => {
+  expectSpawn(import.meta.path)
+  const read = (script: string, seen: string[]) => run(NdjsonProcess.withTransport({
+    executable: process.execPath, args: ["--eval", script], cwd: import.meta.dir, env: {},
+    diagnosticName: "fixture", bufferOutputFrames: true,
+  }, (transport) => attempt(async () => {
+    const reader = transport.input.getReader()
+    while (true) {
+      const next = await reader.read()
+      if (next.done) break
+      seen.push(Buffer.from(next.value).toString("utf8"))
+    }
+  })).pipe(Effect.exit))
+  const complete: string[] = []
+  expect(Exit.isSuccess(await read('process.stdout.write("1\\n2")', complete))).toBe(true)
+  expect(complete.join("")).toBe("1\n2")
+  const oversized: string[] = []
+  const rejected = await read(`process.stdout.write("x".repeat(${NdjsonProcess.MAX_FRAME_BYTES + 1}))`, oversized)
+  expect(Exit.isFailure(rejected)).toBe(true)
+  if (Exit.isFailure(rejected)) expect(String(Cause.squash(rejected.cause))).toContain("stdout exceeded the NDJSON frame budget")
+  expect(oversized.length).toBe(0)
+})
+
 test.skipIf(process.platform !== "linux")("an oversized partial NDJSON frame fails the owning ACP scope without waiting for a newline", async () => {
   expectSpawn(import.meta.path)
   await using f = await fixture("oversized")
