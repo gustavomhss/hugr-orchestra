@@ -1,0 +1,105 @@
+{
+  "schema": "genesis.target-native-qualification/v1",
+  "coordinator": "/root",
+  "verified_at_utc": "2026-12-13T06:23:27.349299+00:00",
+  "run_id": 49075795746,
+  "job_id": 150959404942,
+  "commit": "9e9c702d2fc9569e263bda6dee3e3bda33343d50",
+  "runtime_R": "6bbb5dfb61d003b88ae5414a37605b442e95ece9",
+  "candidate_id": "e840992d0f6262721a20c49c26fed91414670422feb9c292f019fd837ea92912",
+  "plan": "ec3b9ed6c2452f653a5fed37ab028d8745ff4360645eab1e9e7a52bd31cfbe68",
+  "generation": "0e26bac9173d59ae55c4ff7a1ad922bffe1ba91640853210f7f514e0d0783427",
+  "actual_ownership_manifest": "d60366d94d1bc6c3702abc2215b2127d4b3ad61fd4320872879f3e7bcba28774",
+  "admission_gates": {
+    "wouldEmit": true,
+    "gates": [
+      {
+        "gate": "shape",
+        "pass": true
+      },
+      {
+        "gate": "truth",
+        "pass": true
+      },
+      {
+        "gate": "authz",
+        "pass": true
+      },
+      {
+        "gate": "ratify",
+        "pass": true
+      }
+    ]
+  },
+  "native_emission": true,
+  "reads": [
+    {
+      "ordinal": 1,
+      "pid": 3593,
+      "kind": "ready",
+      "body_bytes": 43669,
+      "body_sha256": "a44e914acf45e985405a8dbde74eddc62b39cd7f123d5445a4e3ff679fea10f4",
+      "ledger": {
+        "schema": "evaluation-read-budget/v1",
+        "candidate": "e840992d0f6262721a20c49c26fed91414670422feb9c292f019fd837ea92912",
+        "generation": "0e26bac9173d59ae55c4ff7a1ad922bffe1ba91640853210f7f514e0d0783427",
+        "consumer": "MAINT-TARGET",
+        "mode": "deep",
+        "index_calls": 0,
+        "read_calls": 1,
+        "body_bytes_total": 43669
+      },
+      "stdout_sha256": "9a45100fda6a597820d007871df1ae1f61a5114794b6256d9759970370d7e0a5"
+    },
+    {
+      "ordinal": 2,
+      "pid": 3632,
+      "kind": "ready",
+      "body_bytes": 43669,
+      "body_sha256": "a44e914acf45e985405a8dbde74eddc62b39cd7f123d5445a4e3ff679fea10f4",
+      "ledger": {
+        "schema": "evaluation-read-budget/v1",
+        "candidate": "e840992d0f6262721a20c49c26fed91414670422feb9c292f019fd837ea92912",
+        "generation": "0e26bac9173d59ae55c4ff7a1ad922bffe1ba91640853210f7f514e0d0783427",
+        "consumer": "MAINT-TARGET",
+        "mode": "deep",
+        "index_calls": 0,
+        "read_calls": 2,
+        "body_bytes_total": 87338
+      },
+      "stdout_sha256": "9a45100fda6a597820d007871df1ae1f61a5114794b6256d9759970370d7e0a5"
+    }
+  ],
+  "separate_processes_and_sequential_exit_confirmed": true,
+  "same_native_store_preserved": true,
+  "root": "/tmp/genesis-membership-v2-1324cbe454b9/target",
+  "device": 66305,
+  "inode": 4764570,
+  "descriptor_sha256": "9264cbdcffb07ca6fcbf7106e7be6b74a1bca7e942554139e4d1f9751ee9a160",
+  "source_files_preserved": 2020,
+  "only_five_review_files_added_outside_native_state": true,
+  "runtime_identity_unchanged": true,
+  "automatic_retry": false,
+  "budget_reset": false,
+  "old_61_consumer_calls_replayed": false,
+  "baseline_and_source_operational_state_restored": false,
+  "public_artifact": {
+    "id": 16659074815,
+    "bytes": 39776,
+    "sha256": "febc4cd5d1bbeb76db7f525f12fc98d7a8f37592a757ee25c8464d08b6b5070c"
+  },
+  "private_artifact": {
+    "id": 16660016607,
+    "bytes": 11121532,
+    "sha256": "ea27719ca1d13fcb3e6bc5cf9ac6223ca83fc214706803d3b094c67f10488bcf"
+  },
+  "state_archive": {
+    "path": "admitted-target-state.tar.gz",
+    "bytes": 9992745,
+    "sha256": "40bd5fd232fdab53f931d41a3314dde09be775a2ccbbe7fef3e2423694d6cf4b"
+  },
+  "state_inventory_sha256": "924a925a3e891368ea016eacc35db5a5e75765ddcaae8b819639bb816bb966e4",
+  "scope": "Actual isolated target admission and two sequential new-process Domains reads on one host. No concurrency, power-loss, host migration, D10 answer or global acceptance inferred.",
+  "reserved_oracle_payloads_opened": false,
+  "raw_files_examined": "Native stdout/stderr referenced by the ten public operation receipts, prepared envelope, inventories and opaque archive hash; no CAS payload opened"
+}

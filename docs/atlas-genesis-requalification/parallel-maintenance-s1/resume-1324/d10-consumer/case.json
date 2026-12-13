@@ -1,0 +1,11 @@
+{
+  "id": "S1-04-D10",
+  "kind": "intermediate-direct-use",
+  "target": "s1.subslice04.domains",
+  "question": "No domínio Relay, o que declara o contrato e o que permanece sem prova?",
+  "limits": {
+    "index_calls": 2,
+    "read_calls": 3,
+    "body_bytes": 100000
+  }
+}

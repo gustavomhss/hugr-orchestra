@@ -1,0 +1,11 @@
+{
+  "schema": "genesis.public-evidence-archive/v1",
+  "path": "d10-continuation-planning-public.zip",
+  "bytes": 29126,
+  "sha256": "e6385d0d24146e803f8aa1c7411fd8f078a5f8af8f55dcd76956883d094415be",
+  "git_blob_sha1": "a22202e2ece55640c3302915bb43e546ba5f77c6",
+  "members": 7,
+  "uncompressed_bytes": 70197,
+  "private_oracle_payloads_included": false,
+  "native_state_included": false
+}

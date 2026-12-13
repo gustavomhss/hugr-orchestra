@@ -1,0 +1,20 @@
+{
+  "schema": "genesis.llm-l2-public-prerequisite-receipt/v1",
+  "coordinator": "/root",
+  "unit": {
+    "key": "s1.subslice05.llm-contracts.l2",
+    "path": "s1-llm-l2-next/r1/bodies/s1.subslice05.llm-contracts.l2.md",
+    "bytes": 10335,
+    "sha256": "c83b2e2284538408374be422af5adac6fab61945d3d6d77b02ae3d3a57364ee6",
+    "disposition": "DOCUMENTARY_PREREQUISITE_RELEASED"
+  },
+  "release_ref": {
+    "path": "reviews/llm-l2-release.json",
+    "bytes": 15762,
+    "sha256": "7c17e9625816937fd979ecff3eff521ca0754c53f2fa148913136aa1756922bd"
+  },
+  "CC2_final": "HOLD",
+  "native_binding": "PENDING",
+  "consumer_qualification": "PENDING",
+  "peer_opinions_included": false
+}

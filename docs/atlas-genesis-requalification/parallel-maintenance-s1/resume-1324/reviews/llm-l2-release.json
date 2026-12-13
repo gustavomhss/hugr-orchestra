@@ -1,0 +1,338 @@
+{
+  "schema": "genesis.llm-l2-documentary-release/v1",
+  "coordinator": "/root",
+  "recorded_utc": "2026-12-13T06:31:56.334118+00:00",
+  "status": "PAIRED_DOCUMENTARY_PASS_WITH_FINAL_CC2_HOLD",
+  "bodies": [
+    {
+      "key": "s1.subslice05.llm-contracts.l2",
+      "path": "s1-llm-l2-next/r1/bodies/s1.subslice05.llm-contracts.l2.md",
+      "bytes": 10335,
+      "sha256": "c83b2e2284538408374be422af5adac6fab61945d3d6d77b02ae3d3a57364ee6",
+      "documentary_verdict": "PAIRED_PASS",
+      "native_binding": "PENDING",
+      "consumer_qualification": "PENDING"
+    }
+  ],
+  "review_packet": {
+    "path": "s1-llm-l2-next/r1/review-packet.md",
+    "bytes": 39169,
+    "sha256": "754df79b2e2396461a0d8e4b987278a723fc386a06b12f99c3e989041b1f2778"
+  },
+  "dispatch": {
+    "path": "s1-llm-l2-transmission-receipt.json",
+    "bytes": 9269,
+    "sha256": "b267a5017736e79dac8d59c91a6bc38cd7592f1ac7d2ea245a61b37e8dbe6614"
+  },
+  "reviews": [
+    {
+      "reviewer": "/root/resume_j1",
+      "response": {
+        "path": "reviews/llm-l2-j1-original.md",
+        "bytes": 11645,
+        "sha256": "a2b59c168f8b6adddf0be9da06dd7096c420de886d4a719c63d78dd246617448"
+      },
+      "literal_matrix": [
+        {
+          "criterion": "GO-A1",
+          "literal_label": "**GO-A1**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "A sequência e a tabela de superfícies explicam request, turno, codecs, settlement e continuação, com consequências de manutenção. P1/P2/C1 e S1/S2 sustentam as distinções."
+        },
+        {
+          "criterion": "GO-A2",
+          "literal_label": "**GO-A2**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "O original, o preparado e os três patches anteriores permanecem identificados; o novo ajuste resolve a mudança de autoridade dos inputs sem reautoria geral."
+        },
+        {
+          "criterion": "GO-A3",
+          "literal_label": "**GO-A3**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "Corpo completo, três inputs exatos e referências P1/P2/C1/S1/S2 oferecem aprofundamento delimitado e identificam quando buscar evidência Core."
+        },
+        {
+          "criterion": "GO-A4",
+          "literal_label": "**GO-A4**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "O reúso das duas folhas é restrito ao contrato estático; as interpretações inferiores e os deltas afetados permanecem vinculados. Não há novo censo."
+        },
+        {
+          "criterion": "GO-A5",
+          "literal_label": "**GO-A5**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "O cabeçalho distingue história, baseline C, liberação documental dos inferiores e julgamento próprio do L2. Hashes históricos não viram versões correntes por inferência."
+        },
+        {
+          "criterion": "GO-A6",
+          "literal_label": "**GO-A6**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "Identidades, replay e partição são apresentados como mecânicos; a suficiência da composição foi examinada neste parecer. Não há resultado executado fabricado."
+        },
+        {
+          "criterion": "GO-A7",
+          "literal_label": "**GO-A7**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "A síntese usa protocolo, ledgers, dependências e fronteiras existentes, sem nova plataforma, store ou gate."
+        },
+        {
+          "criterion": "QS-1",
+          "literal_label": "**QS-1 — Fidelidade**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "Os deltas reproduzem os limites de P1/P2/C1. A sequência histórica do runner permanece explicitamente separada da aplicabilidade atual targeted."
+        },
+        {
+          "criterion": "QS-2",
+          "literal_label": "**QS-2 — Utilidade**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "O mantenedor consegue distinguir falha de codec/handler de falha de provider e localizar a necessidade de evidência Core, Tools ou de consumidor."
+        },
+        {
+          "criterion": "QS-3",
+          "literal_label": "**QS-3 — Simplicidade**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "Um patch novo de autoridade, com antes/depois explícitos; não altera produto ou mecanismo de execução."
+        },
+        {
+          "criterion": "QS-4",
+          "literal_label": "**QS-4 — Engenharia**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "S1/S2 sustentam validação e projeção canônica. A síntese preserva responsabilidades de caller, runner, persistência e host."
+        },
+        {
+          "criterion": "QS-5",
+          "literal_label": "**QS-5 — Evidência**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "O excerto de Tool.make e a íntegra de ToolRuntime sustentam a conversão e os eventos decisivos. Testes, adoção e execução permanecem abertos."
+        },
+        {
+          "criterion": "QS-6",
+          "literal_label": "**QS-6 — Economia**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "Revisão de aplicabilidade com delta mínimo e reúso da evidência pertinente. Custos/tokens não medidos não são declarados zero."
+        },
+        {
+          "criterion": "CC-1",
+          "literal_label": "**CC-1**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "Um L2, três dependências documentais e duas folhas diretas estão reconciliados no pedido. As contagens históricas não são usadas como censo atual de S1."
+        },
+        {
+          "criterion": "CC-2",
+          "literal_label": "**CC-2**",
+          "literal_disposition": "**PASS na contribuição documental local; HOLD superior**",
+          "literal_basis": "Este L2 é adequado no alcance declarado. Cadeia completa necessária L1–L4, disponibilidade pelo leitor real, consumidores e fechamento global não foram demonstrados."
+        },
+        {
+          "criterion": "CC-3",
+          "literal_label": "**CC-3**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "Há conteúdo substancial sobre contratos, responsabilidade, falhas, impacto e manutenção; a decisão não depende da presença de títulos ou hashes."
+        },
+        {
+          "criterion": "CC-7",
+          "literal_label": "**CC-7**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "Guias, contagens históricas, N03/N04/N06/X01, host, adoção de rotas, Tools/completions e os 16 holds/12 gaps têm disposição explícita."
+        },
+        {
+          "criterion": "GO-I1",
+          "literal_label": "**GO-I1**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "Originais, preparado, referências e patches são preservados como registros atribuídos. O novo corpo e o ajuste temporal possuem identidade e vínculo próprios."
+        },
+        {
+          "criterion": "GO-I2",
+          "literal_label": "**GO-I2**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "Mesma fonte não é tratada como prova de caller/composição. Intenção documental, implementação estática e execução permanecem distintas."
+        },
+        {
+          "criterion": "GO-I7",
+          "literal_label": "**GO-I7**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "A revisão usou somente mensagens públicas e contexto pertinente, sem operação governada, oracle ou opinião atual do par. Texto importado foi tratado como evidência."
+        },
+        {
+          "criterion": "GO-I8",
+          "literal_label": "**GO-I8**",
+          "literal_disposition": "PASS local",
+          "literal_basis": "A liberação dos inputs e a integridade relatada não foram usadas como aceite automático do L2. Examinei a composição e seu suporte decisivo."
+        }
+      ],
+      "distinct_criteria": 21,
+      "documentary_verdict": "PASS",
+      "mandatory_findings": [],
+      "CC2_local": "PASS",
+      "CC2_final": "HOLD",
+      "own_hash_computation_claimed": false,
+      "message_only": true
+    },
+    {
+      "reviewer": "/root/resume_j2",
+      "response": {
+        "path": "reviews/llm-l2-j2-original.md",
+        "bytes": 11340,
+        "sha256": "5cf459e98794622aace518815234e0d2950cb5557e964c8aa2e3f1cf6fd5495b"
+      },
+      "literal_matrix": [
+        {
+          "criterion": "GO-A1",
+          "literal_label": "**GO-A1**",
+          "literal_disposition": "PASS",
+          "literal_basis": "“Sequência e contratos” explica request, turno, codecs, settlement e continuação com consequências úteis."
+        },
+        {
+          "criterion": "GO-A2",
+          "literal_label": "**GO-A2**",
+          "literal_disposition": "PASS",
+          "literal_basis": "Original, preparado e patches estão identificados; a reconciliação reutiliza a síntese histórica sem reiniciar sua autoria."
+        },
+        {
+          "criterion": "GO-A3",
+          "literal_label": "**GO-A3**",
+          "literal_disposition": "PASS",
+          "literal_basis": "Corpo completo, três inputs exatos e suporte literal suficiente; aprofundamento permanece delimitado."
+        },
+        {
+          "criterion": "GO-A4",
+          "literal_label": "**GO-A4**",
+          "literal_disposition": "PASS",
+          "literal_basis": "S1/S2 e inferiores sustentam o reúso; a seção de impacto identifica os responsáveis quando uma mudança ultrapassa esses limites."
+        },
+        {
+          "criterion": "GO-A5",
+          "literal_label": "**GO-A5**",
+          "literal_disposition": "PASS",
+          "literal_basis": "Abertura e manifesto distinguem autoridade histórica, comparação C, liberação inferior e decisão própria do L2."
+        },
+        {
+          "criterion": "GO-A6",
+          "literal_label": "**GO-A6**",
+          "literal_disposition": "PASS",
+          "literal_basis": "Replay, hashes e closure são apresentados como verificações mecânicas atribuídas, sem substituir o juízo semântico."
+        },
+        {
+          "criterion": "GO-A7",
+          "literal_label": "**GO-A7**",
+          "literal_disposition": "PASS",
+          "literal_basis": "Usa protocolo, topologia e interfaces existentes; nenhum mecanismo ou gate produtivo novo."
+        },
+        {
+          "criterion": "QS-1",
+          "literal_label": "**QS-1**",
+          "literal_disposition": "PASS",
+          "literal_basis": "Os dois deltas derivados são fiéis a P1/P2/C1 e mantêm evidência estática separada de lacunas."
+        },
+        {
+          "criterion": "QS-2",
+          "literal_label": "**QS-2**",
+          "literal_disposition": "PASS",
+          "literal_basis": "O diagnóstico distingue erro de codec/handler de falha de provider e indica a necessidade de Core para efeitos e continuação."
+        },
+        {
+          "criterion": "QS-3",
+          "literal_label": "**QS-3**",
+          "literal_disposition": "PASS",
+          "literal_basis": "O único patch novo reconcilia autoridade; contratos e comportamento produtivo não são alterados."
+        },
+        {
+          "criterion": "QS-4",
+          "literal_label": "**QS-4**",
+          "literal_disposition": "PASS",
+          "literal_basis": "Preserva schema, projeção canônica, responsabilidades do runner e fronteiras de host/persistência."
+        },
+        {
+          "criterion": "QS-5",
+          "literal_label": "**QS-5**",
+          "literal_disposition": "PASS",
+          "literal_basis": "C02 e S2 integral sustentam decode/encode, captura de `ToolFailure` e projeção de eventos."
+        },
+        {
+          "criterion": "QS-6",
+          "literal_label": "**QS-6**",
+          "literal_disposition": "PASS",
+          "literal_basis": "Revisão de aplicabilidade com delta finito; custo/tokens não medidos, sem alegação de custo zero."
+        },
+        {
+          "criterion": "CC-1",
+          "literal_label": "**CC-1**",
+          "literal_disposition": "PASS",
+          "literal_basis": "Uma unidade, três dependências e cinco ocorrências congeladas estão delimitadas; nenhum censo atual completo de S1 é alegado."
+        },
+        {
+          "criterion": "CC-2",
+          "literal_label": "**CC-2 — local**",
+          "literal_disposition": "**PASS**",
+          "literal_basis": "A contribuição documental do L2 é sustentada e útil dentro dos limites declarados."
+        },
+        {
+          "criterion": "CC-2",
+          "literal_label": "**CC-2 — superior**",
+          "literal_disposition": "**HOLD**",
+          "literal_basis": "Cadeia completa L1–L4, portas reais, consumidores e aceite global exigem evidências próprias. Esta linha explicita o alcance superior do mesmo critério."
+        },
+        {
+          "criterion": "CC-3",
+          "literal_label": "**CC-3**",
+          "literal_disposition": "PASS",
+          "literal_basis": "Há contratos, decisões de manutenção e consequências substanciais; cabeçalhos e hashes não são usados como suficiência."
+        },
+        {
+          "criterion": "CC-7",
+          "literal_label": "**CC-7**",
+          "literal_disposition": "PASS",
+          "literal_basis": "Contagens históricas, guias, N03/N04/N06/X01, host e pendências R2 recebem disposição explícita."
+        },
+        {
+          "criterion": "GO-I1",
+          "literal_label": "**GO-I1**",
+          "literal_disposition": "PASS",
+          "literal_basis": "Originais, preparado e referências permanecem identificados; o patch novo apresenta antes/depois e identidade própria."
+        },
+        {
+          "criterion": "GO-I2",
+          "literal_label": "**GO-I2**",
+          "literal_disposition": "PASS",
+          "literal_basis": "Igualdade de fonte não é promovida a prova de caller, autorização, composição ou execução."
+        },
+        {
+          "criterion": "GO-I7",
+          "literal_label": "**GO-I7**",
+          "literal_disposition": "PASS",
+          "literal_basis": "Esta revisão usou somente mensagens públicas e contexto próprio pertinente, sem ferramentas, produto, oracle ou consulta ao par."
+        },
+        {
+          "criterion": "GO-I8",
+          "literal_label": "**GO-I8**",
+          "literal_disposition": "PASS",
+          "literal_basis": "Integridade e liberação inferior não determinaram o voto; o corpo inteiro recebeu avaliação independente."
+        }
+      ],
+      "distinct_criteria": 21,
+      "documentary_verdict": "PASS",
+      "mandatory_findings": [],
+      "CC2_local": "PASS",
+      "CC2_final": "HOLD",
+      "own_hash_computation_claimed": false,
+      "message_only": true
+    }
+  ],
+  "preserved_holds": 16,
+  "preserved_gaps": 12,
+  "new_body_patches": 1,
+  "patch": {
+    "path": "s1-llm-l2-next/r1/new-patch.json",
+    "bytes": 1693,
+    "sha256": "2f7ab7e393a8d2cc1ef9818b5a92ecd9624c3437d3cde2c203019f33411973ab"
+  },
+  "native_admission": false,
+  "global_acceptance": false,
+  "optional_suggestion": {
+    "reviewer": "/root/resume_j2",
+    "text": "Numa futura edição editorial, título do passo 3: Executar um turno.",
+    "disposition": "OPTIONAL_NOT_APPLIED_NOT_A_GATE"
+  },
+  "transcription": "Full actual independently received collaboration responses transcribed by ROOT with terminal LF; source messages authoritative, no provider byte attestation",
+  "next_allowed_documentary_step": "Reuse this exact L2 in its eligible dependent documentary synthesis while completing remaining independent predecessors; no native or consumer authority inferred."
+}

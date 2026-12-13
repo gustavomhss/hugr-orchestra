@@ -18,7 +18,7 @@
     "s1.subslice04.domains"
   ],
   "L4_state": "PAIRED_DOCUMENTARY_PASS_20_LOCAL_PASS_CC2_FINAL_HOLD",
-  "current_documentary_pending": 51,
+  "current_documentary_pending": 50,
   "after_exact_L4_paired_acceptance": {
     "count": 53,
     "keys": [
@@ -79,7 +79,7 @@
     "independent": 30,
     "dependent": 23
   },
-  "classification": "All listed bodies already prepared; this is a bounded review/applicability queue, not 53 new authoring tasks.",
+  "classification": "All50 currently pending bodies already prepared; bounded review/applicability queue, not new authoring tasks. Historical53-item checkpoint remains separately preserved.",
   "current_binding_pending": [
     "s1.core.session-admission",
     "s1.core.session-execution",
@@ -88,7 +88,8 @@
     "s1.subslice04.integrated-impact",
     "s1.subslice04.maintenance",
     "s1.runtime.llm_turns.l1",
-    "s1.runtime.llm_providers.l1"
+    "s1.runtime.llm_providers.l1",
+    "s1.subslice05.llm-contracts.l2"
   ],
   "remaining_original_consumer_cases": [
     "S1-O1",
@@ -105,9 +106,7 @@
     "corrective": 21,
     "repeat": false
   },
-  "next_minimal_documentary_batch": [
-    "s1.subslice05.llm-contracts.l2"
-  ],
+  "next_minimal_documentary_batch": [],
   "S5_historical": {
     "source_ref": "b9a94e462fe89d312be6c0a60cb444e922ae9745",
     "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s5/resume-20261128/s5-atlas-validation-20261129/binding-observations/status.json",
@@ -214,10 +213,11 @@
     "reviews/release.json",
     "reviews/l3-release.json",
     "reviews/l4-release.json",
-    "reviews/llm-l1-release.json"
+    "reviews/llm-l1-release.json",
+    "reviews/llm-l2-release.json"
   ],
   "current_documentary_reconciliation": {
-    "after": "Paired LLM Turns and Providers documentary release",
+    "after": "Paired LLM Contracts L2 R1 documentary release",
     "remaining_keys": [
       "s1.core.automation",
       "s1.core.boundaries",
@@ -252,7 +252,6 @@
       "s1.subslice03.research-flow",
       "s1.subslice05.extension-contracts.l2",
       "s1.subslice05.intent-authority.l2",
-      "s1.subslice05.llm-contracts.l2",
       "s1.subslice05.storage-evidence.l2",
       "s1.l2.runtime-ownership",
       "s1.subslice01.session-lifecycle.l2",
@@ -271,9 +270,9 @@
       "s1.l4.safe-change",
       "s1.l4.ownership-entry"
     ],
-    "count": 51,
+    "count": 50,
     "independent": 28,
-    "dependent": 23
+    "dependent": 22
   },
   "additional_documentary_accepted_eight": [
     "s1.core.session-admission",
@@ -289,10 +288,27 @@
     "candidate": "e840992d0f6262721a20c49c26fed91414670422feb9c292f019fd837ea92912",
     "review": "PAIRED_TARGET_ADMISSION_PASS",
     "actual_review_cells": 80,
-    "native_admission": "NOT_RUN",
-    "separate_process_reads": "NOT_RUN",
+    "native_admission": "EMITTED",
+    "separate_process_reads": "TWO_READY",
     "planned_reads": 2,
     "budget_reset": false,
-    "scope": "Target first admission and same-host process reopen only; maintenance applicability and original consumer cases remain separate"
-  }
+    "scope": "Target first admission and same-host process reopen only; maintenance applicability and original consumer cases remain separate",
+    "actual_manifest": "d60366d94d1bc6c3702abc2215b2127d4b3ad61fd4320872879f3e7bcba28774",
+    "actual_reads": 2,
+    "body_bytes_total": 87338,
+    "run_id": 49075795746,
+    "job_id": 150959404942
+  },
+  "additional_documentary_accepted_nine": [
+    "s1.core.session-admission",
+    "s1.core.session-execution",
+    "s1.core.persistence",
+    "s1.subslice04.local-contracts",
+    "s1.subslice04.integrated-impact",
+    "s1.subslice04.maintenance",
+    "s1.runtime.llm_turns.l1",
+    "s1.runtime.llm_providers.l1",
+    "s1.subslice05.llm-contracts.l2"
+  ],
+  "next_documentary_selection": "Select the next prepared independent predecessor batch by existing DAG; no new authoring implied."
 }

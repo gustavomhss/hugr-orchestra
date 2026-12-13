@@ -1,0 +1,975 @@
+{
+  "schema": "genesis.maintenance-applicability-review-inputs/v1",
+  "frozen_at_utc": "2026-12-13T06:46:10.292788+00:00",
+  "files": [
+    {
+      "relative_path": "maintenance-applicability/curation-public/R2/modules/atlas/docs/design/genesis-g3-recovery-contract.md",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/R2/modules/atlas/docs/design/genesis-g3-recovery-contract.md",
+      "bytes": 3541,
+      "sha256": "dc230ac5d0cdeaa5e4434b79f13ab6e849fbc6b9270b2b47316d30d4e957f9c4"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/R2/modules/atlas/docs/design/genesis-global-completion-plan.md",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/R2/modules/atlas/docs/design/genesis-global-completion-plan.md",
+      "bytes": 18420,
+      "sha256": "b528c1003d8ed38d64475970b335b565fbef1ce4ebb4324ae4be402ce70d1108"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/R2/modules/atlas/docs/design/genesis-native-runtime.md",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/R2/modules/atlas/docs/design/genesis-native-runtime.md",
+      "bytes": 10497,
+      "sha256": "79f3a9c9cc2c547845b9d86893183124ca52d070d700ccdba5d76d3e0da24e3f"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/R2/modules/atlas/packages/adapter-io/src/governed-emit.ts",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/R2/modules/atlas/packages/adapter-io/src/governed-emit.ts",
+      "bytes": 33517,
+      "sha256": "ae1c8d39a315a109772eb1068e8e5bd835408f341d520265662108cae9d8d3c5"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/R2/modules/atlas/packages/adapter-io/src/sidecar-commit.ts",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/R2/modules/atlas/packages/adapter-io/src/sidecar-commit.ts",
+      "bytes": 29968,
+      "sha256": "89042790cf9b6065af58205887a565f1aa1208e977831ee1745d04118c815d9b"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/R2/modules/atlas/packages/adapter-io/src/store.ts",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/R2/modules/atlas/packages/adapter-io/src/store.ts",
+      "bytes": 22352,
+      "sha256": "bd4bd82db6fef939920af834f643da53f8049bbd59066d7fe27315db602efd80"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/R2/modules/atlas/packages/adapter-io/test/g3-recovery.test.ts",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/R2/modules/atlas/packages/adapter-io/test/g3-recovery.test.ts",
+      "bytes": 5448,
+      "sha256": "7cd08bd938eead4486ce6a467f03e0f7565f92588ab80cdf0851f5eace85adb3"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/R2/modules/atlas/packages/adapter-io/test/genesis-native-recovery.test.ts",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/R2/modules/atlas/packages/adapter-io/test/genesis-native-recovery.test.ts",
+      "bytes": 23178,
+      "sha256": "8e33b9721ef0ea7b8979a696c9493c53d069483d727f64e327c4165341e7bcb4"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/R2/modules/atlas/packages/adapter-io/test/genesis-native.test.ts",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/R2/modules/atlas/packages/adapter-io/test/genesis-native.test.ts",
+      "bytes": 19266,
+      "sha256": "4ff15b20d975a55582864b2613cb0f80b37bdd877371eddaccec775805eab65f"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/R2/modules/atlas/packages/adapter-io/test/ownership-input.test.ts",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/R2/modules/atlas/packages/adapter-io/test/ownership-input.test.ts",
+      "bytes": 2460,
+      "sha256": "7f1d43801b5d83c360950d0a6c8e05a270cd22c416d2b9d2b8ce56fb506ce1e6"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/R2/modules/atlas/packages/adapter-io/test/ownership-publication.test.ts",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/R2/modules/atlas/packages/adapter-io/test/ownership-publication.test.ts",
+      "bytes": 6569,
+      "sha256": "6d850e5d169f81f81c3ca4842483ceb8dae23c62a00b78bd824ce9cdfd0d2363"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/R2/modules/atlas/packages/adapter-io/test/ownership-update.test.ts",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/R2/modules/atlas/packages/adapter-io/test/ownership-update.test.ts",
+      "bytes": 6082,
+      "sha256": "2e04205a3fd17dbf85d8e15b4b77ed3180e6bd8d204df7fd672ba7562892993c"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/R2/modules/atlas/packages/knowledge/src/ownership/read.ts",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/R2/modules/atlas/packages/knowledge/src/ownership/read.ts",
+      "bytes": 13520,
+      "sha256": "a5cb2f3b0c438f83b8f058387348ef1a7a7b5689f323467e3ea9cfc6da071616"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/R2/modules/atlas/packages/knowledge/test/ownership-read.test.ts",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/R2/modules/atlas/packages/knowledge/test/ownership-read.test.ts",
+      "bytes": 13883,
+      "sha256": "c893b0764dc4a44cc5a3a20c7930a76b0a371d355a19de946cb823ad688f6f03"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/README.md",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/README.md",
+      "bytes": 8286,
+      "sha256": "f8c9692ad35303866769329566fb0de02538895acd913ba700047b0a8e9447c1"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/ci-43077167418-job-130719912965.log",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/ci-43077167418-job-130719912965.log",
+      "bytes": 102156,
+      "sha256": "199a7ec749e45ac231d46179fc50972c4a06f266f3a80491dc3d7c134ff540ab"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/ci-log-origin.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/ci-log-origin.json",
+      "bytes": 565,
+      "sha256": "981ae65e9c12e3579be225a89f066dbf7e2aef6cafb0e255855424dd48d0803b"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/clause-map.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/clause-map.json",
+      "bytes": 15499,
+      "sha256": "4c6c82b67f652c579d7fa2e3d6453c1ff0ee158e6680e58a0722508aa85c3877"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/diffs/governed-emit.ts.diff",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/diffs/governed-emit.ts.diff",
+      "bytes": 4344,
+      "sha256": "4c8dd352ee84439d76dfce4ed2f723007f2c86a73870da5dbdefbda19b9310c2"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/diffs/read.ts.diff",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/diffs/read.ts.diff",
+      "bytes": 10165,
+      "sha256": "db26394fce795d262a3027451945cdc9614f830d0319b3204705c8403db1971a"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/diffs/store.ts.diff",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/diffs/store.ts.diff",
+      "bytes": 885,
+      "sha256": "58184113b46d4c70a0ba13dd33a0fdeb7e1f22239f285a7c84488c913bb227f5"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/historical/modules/atlas/packages/adapter-io/src/governed-emit.ts",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/historical/modules/atlas/packages/adapter-io/src/governed-emit.ts",
+      "bytes": 31947,
+      "sha256": "100195cd37c3c245df2f9a2a5690293c61dc8c8ac6893042a752751a5cba7165"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/historical/modules/atlas/packages/adapter-io/src/sidecar-commit.ts",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/historical/modules/atlas/packages/adapter-io/src/sidecar-commit.ts",
+      "bytes": 29968,
+      "sha256": "89042790cf9b6065af58205887a565f1aa1208e977831ee1745d04118c815d9b"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/historical/modules/atlas/packages/adapter-io/src/store.ts",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/historical/modules/atlas/packages/adapter-io/src/store.ts",
+      "bytes": 22233,
+      "sha256": "839d474f68d471436ed9b4a20189f8fcedc815edac148d49559161a4ceff2c3c"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/historical/modules/atlas/packages/knowledge/src/ownership/read.ts",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/historical/modules/atlas/packages/knowledge/src/ownership/read.ts",
+      "bytes": 9229,
+      "sha256": "2f0183c0e9e7c57eee19cbae881bf9463aecdd7686d3c12d5c3542f76825cb15"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/historical-ci-link.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/historical-ci-link.json",
+      "bytes": 5317,
+      "sha256": "dd2f43459c4bc35e41d4c3c2957dd755afcfd69470efddfe3aa65369dae73c07"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/literal-excerpts.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/literal-excerpts.json",
+      "bytes": 43056,
+      "sha256": "9cf2b0d445a1143d09b3871a8564fc9107ba56fc40717c4b35c9c66380f989a9"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/manifest.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/manifest.json",
+      "bytes": 5847,
+      "sha256": "de131b270dd7f2112d29c0fd688817c7aed5ac0cad22a38bc91944ae942ba954"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/sources-extra-origin.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/sources-extra-origin.json",
+      "bytes": 653,
+      "sha256": "55c1be6db88e3a4b2f60d8ff1d16a29ef19178acce6ff7979bed5391d22b0efe"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/sources-last-origin.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/sources-last-origin.json",
+      "bytes": 460,
+      "sha256": "c38cee853db55ab6946a5502a7acc0b444bd11ede87a7af4d907b1c82b69a42f"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/sources-origin.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/sources-origin.json",
+      "bytes": 7365,
+      "sha256": "39a2ac7b28cac709fd1830406abe8f7037316a91df47feb4d9d1f304d6f7d1ab"
+    },
+    {
+      "relative_path": "maintenance-applicability/curation-public/sources.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/curation-public/sources.json",
+      "bytes": 26199,
+      "sha256": "e75319733188c2a0c4214d10d936ea39e8bc58b51ad1a96c75c1cec2fd66e418"
+    },
+    {
+      "relative_path": "maintenance-closeout-map/README.md",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-closeout-map/README.md",
+      "bytes": 10421,
+      "sha256": "41291a83f9a2bd007ee730106773a497b78578c383cc8b82a8a57b0ce96f7aa5"
+    },
+    {
+      "relative_path": "maintenance-closeout-map/decisive-quotes.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-closeout-map/decisive-quotes.json",
+      "bytes": 3868,
+      "sha256": "09e85220a94e7fbb3d5df4896f91bc5578a32ffc871f4a7f41dc0d1d080e491f"
+    },
+    {
+      "relative_path": "maintenance-closeout-map/manifest.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-closeout-map/manifest.json",
+      "bytes": 1433,
+      "sha256": "f0975635c3c56452ebd6095a3306e32419c172842f038338ece98e78d7dc7c91"
+    },
+    {
+      "relative_path": "maintenance-closeout-map/map.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-closeout-map/map.json",
+      "bytes": 14835,
+      "sha256": "aa5738b60e60852b7a67f085ecb0326167cae371ed6e64521cd30de4633555fa"
+    },
+    {
+      "relative_path": "maintenance-closeout-map/normative-source.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-closeout-map/normative-source.json",
+      "bytes": 513,
+      "sha256": "683d18bf8b150d2ad9bb5dd20a5c1ed59309ca5264df283cb9b9ecd0694b43e9"
+    },
+    {
+      "relative_path": "maintenance-closeout-map/remaining-public-cases.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-closeout-map/remaining-public-cases.json",
+      "bytes": 8592,
+      "sha256": "35ea519384c951af90c3d50148363fa5b612a889a3335c1e611ed1eacf1ccd85"
+    },
+    {
+      "relative_path": "maintenance-closeout-map/reusable-r2-evidence.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-closeout-map/reusable-r2-evidence.json",
+      "bytes": 23619,
+      "sha256": "c3c1be030e747d131f133bc4269757ba1b7ad87d6a98f31eb25f3962e531baf7"
+    },
+    {
+      "relative_path": "maintenance-closeout-map/sources/genesis-ownership-plan.md",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-closeout-map/sources/genesis-ownership-plan.md",
+      "bytes": 28267,
+      "sha256": "6164db5c520fd86f12f36b0165bae8cd5b4091a62d7b80596b77774f9a26d697"
+    },
+    {
+      "relative_path": "maintenance-closeout-map/sources.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-closeout-map/sources.json",
+      "bytes": 35933,
+      "sha256": "63a0705a8cb24595224a0e02222be62b6e3611971adf3305170ce87b0c8bbd11"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/admission-native-metadata.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/admission-native-metadata.json",
+      "bytes": 947,
+      "sha256": "63998e1784cf427468abb361e4cc437e3f0c2bbe9843b7396c6f6a516f160f21"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/config-original.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/config-original.json",
+      "bytes": 10436,
+      "sha256": "7f8ccf542887859f626601aa1df84792e39a3b46bf194e933ef351a1968c3f36"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/executor.py",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/executor.py",
+      "bytes": 43788,
+      "sha256": "a9ade273eb7cf1c869cc5f2281f65ae67e214b00ac527c7280530331586a7e8a"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/export-state.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/export-state.json",
+      "bytes": 701,
+      "sha256": "78fd6f8a70b837a991e49c1afe3e44e319bc5395a9bfc3aa40475ae30f00fdc5"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/generation-allocation-original.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/generation-allocation-original.json",
+      "bytes": 447,
+      "sha256": "6cd7179de755aa143d64b6373b6868f16241e96ce0dc0d7841224858785557f6"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/native-descriptor-original.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/native-descriptor-original.json",
+      "bytes": 582,
+      "sha256": "9264cbdcffb07ca6fcbf7106e7be6b74a1bca7e942554139e4d1f9751ee9a160"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/operations/01-control-head/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/operations/01-control-head/receipt.json",
+      "bytes": 916,
+      "sha256": "adbefad2982e39172ac829182aa2089f1ab8976a6e40259c4983dad7daa8f10d"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/operations/02-node-version/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/operations/02-node-version/receipt.json",
+      "bytes": 932,
+      "sha256": "da9bdf0a168d121cc6e08ef5fcfdd1a9d230176bd75f2d7e91d230d431d86576"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/operations/03-bun-version/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/operations/03-bun-version/receipt.json",
+      "bytes": 994,
+      "sha256": "6f3ea0ca6602023e032e1d3b052c73dc54f4ff3220945f96ebbd972e02ee5936"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/operations/04-runtime-identity-before/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/operations/04-runtime-identity-before/receipt.json",
+      "bytes": 1196,
+      "sha256": "c6e98ba86e2dfb6af72ac4ce1ede2dc70b4a4eadf8da0359db7674e79ad70cbb"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/operations/05-target-source-head/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/operations/05-target-source-head/receipt.json",
+      "bytes": 933,
+      "sha256": "774a8e0665ebef6818f96872602f4ff13f2c64ef027972e641b2c8edc6d8d106"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/operations/06-native-init-store/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/operations/06-native-init-store/receipt.json",
+      "bytes": 1360,
+      "sha256": "c2efb5ba554cabd069ac17200acd3bd38bbfb326a8d7ae63996f0f07c4c99861"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/operations/07-native-admit-target/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/operations/07-native-admit-target/receipt.json",
+      "bytes": 1385,
+      "sha256": "3d0534e61978ae76c3463c6c92cbca34d5cf70951b07fddeaa3fd254f24ad534"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/operations/08-native-domains-read-1/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/operations/08-native-domains-read-1/receipt.json",
+      "bytes": 1340,
+      "sha256": "b0e736fba91c905190263dc993cbaf803a58a81539da2fd12c7117a307908fb2"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/operations/09-native-domains-read-2/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/operations/09-native-domains-read-2/receipt.json",
+      "bytes": 1340,
+      "sha256": "115ac510112e1af6997e5c0fd5a5ceb6df1527996a3e5c42fcfddb3da8bc27b1"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/operations/10-runtime-identity-after/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/operations/10-runtime-identity-after/receipt.json",
+      "bytes": 1192,
+      "sha256": "f9d7c61b6937e41651eb4c71294e75f358d0fe8761811f65c37379862766f8be"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/principal-ratification-original.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/principal-ratification-original.json",
+      "bytes": 7445,
+      "sha256": "5be789a628c4a38324f5780e0f33fdabe9db191d7d098253e0c23c5df03f5716"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/process-reopen-evidence.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/process-reopen-evidence.json",
+      "bytes": 1585,
+      "sha256": "399c55b211572dd637ebe68941bbe13a2878924f9dd6bcbcb7c7f49b45ba6e15"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/read-1-metadata.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/read-1-metadata.json",
+      "bytes": 1447,
+      "sha256": "3d5b099cdaaf1e6ee54d598bf5b4b8915def9dcd3445119abc74d9adf6a829bb"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/read-2-metadata.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/read-2-metadata.json",
+      "bytes": 1447,
+      "sha256": "da171b1ef6666000d32cc32ebdee3604b6e63fd460175e924c188b8fd1f997f8"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/runtime-identity-comparison.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/runtime-identity-comparison.json",
+      "bytes": 193,
+      "sha256": "de32a15a70818bea2991b376bd0f9ac9bcd604dadd14a887b53edbe770a1c5e0"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/runtime-metadata-original.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/runtime-metadata-original.json",
+      "bytes": 865,
+      "sha256": "7d1f02a42aec55e49dec0dd4283fe6f7da557877b53f685d17b43c7a83e85f40"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/snapshots/after-admission/metadata.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/snapshots/after-admission/metadata.json",
+      "bytes": 720,
+      "sha256": "66e0bd0378f6b2a26f11653c69c954234485b09dcd022d11a2f04fe77695a57f"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/snapshots/after-read-1/evaluation-budget-1c773660893998bb491b5e5263f506498935e1afdc2865397a3e2e9089126687.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/snapshots/after-read-1/evaluation-budget-1c773660893998bb491b5e5263f506498935e1afdc2865397a3e2e9089126687.json",
+      "bytes": 294,
+      "sha256": "10665039270d05c400f57a8e429eca85d5d16bd09aac9fee534b7215a5067c37"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/snapshots/after-read-1/metadata.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/snapshots/after-read-1/metadata.json",
+      "bytes": 1337,
+      "sha256": "b28488ed3069300c10f2fba84103a62c90c81d9ada1073e3461cbeb895bbe9c5"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/snapshots/after-read-2/evaluation-budget-1c773660893998bb491b5e5263f506498935e1afdc2865397a3e2e9089126687.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/snapshots/after-read-2/evaluation-budget-1c773660893998bb491b5e5263f506498935e1afdc2865397a3e2e9089126687.json",
+      "bytes": 294,
+      "sha256": "b4f40491387509394ee91b98c3a6045c034619671093520e1bf37d41aa20192b"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/snapshots/after-read-2/metadata.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/snapshots/after-read-2/metadata.json",
+      "bytes": 1337,
+      "sha256": "f5ec290d4d38a52eddbd54859807f459062f6bdd07a6c5dc985ed9bc23576a74"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/snapshots/before-first-read/metadata.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/snapshots/before-first-read/metadata.json",
+      "bytes": 722,
+      "sha256": "3ad9bb2f214511e9c2f3f81be5eb02c3271510fe96183b280ad0df6dc5f53e92"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/snapshots/before-read-1/metadata.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/snapshots/before-read-1/metadata.json",
+      "bytes": 718,
+      "sha256": "7c0bc8e35d270b269dc5ca9e7aa491e32e7651f52d723969a632373d9b8b2508"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/snapshots/before-read-2/evaluation-budget-1c773660893998bb491b5e5263f506498935e1afdc2865397a3e2e9089126687.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/snapshots/before-read-2/evaluation-budget-1c773660893998bb491b5e5263f506498935e1afdc2865397a3e2e9089126687.json",
+      "bytes": 294,
+      "sha256": "10665039270d05c400f57a8e429eca85d5d16bd09aac9fee534b7215a5067c37"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/snapshots/before-read-2/metadata.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/snapshots/before-read-2/metadata.json",
+      "bytes": 1338,
+      "sha256": "46f168e81352f8a186d67fc6c0482d503a81082e8c011f1887e94ff3017df114"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/state.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/state.json",
+      "bytes": 2417,
+      "sha256": "9e35f04050b608a4fdb79bd0fe64e6b741db99537832508f5b6b1f90d07c5a67"
+    },
+    {
+      "relative_path": "target-ci-49075795746/public/unit-custody.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/public/unit-custody.json",
+      "bytes": 453,
+      "sha256": "1b583a2352118587972f2a475ee387adb2a9babd3d2251f191c3628414c53153"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/actual-control-input-binding.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/actual-control-input-binding.json",
+      "bytes": 679,
+      "sha256": "6918938ea8238430107100d675f3261aed4d101d002d44363d9f6ae8a740a5fd"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/actual-control-input.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/actual-control-input.json",
+      "bytes": 1775,
+      "sha256": "7504da045a47531dc4722c87dc67ce0b860fa86c8beac0efbf5e4b834f23fbfb"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/admission-native-metadata.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/admission-native-metadata.json",
+      "bytes": 858,
+      "sha256": "549b9a7a438cc9d814d840937c263d6f2a95700f32816b90c7ef349e4a83dfcd"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/budgets-after/evaluation-budget-0645268978780b27733b44d85cccfd735874eaadcf59625c6606fc6ef130a206.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/budgets-after/evaluation-budget-0645268978780b27733b44d85cccfd735874eaadcf59625c6606fc6ef130a206.json",
+      "bytes": 297,
+      "sha256": "35143916a0b949e02da6051271c508dd0bcc4baff479278a2357e5274d1d52d8"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/budgets-after/evaluation-budget-1e578c2b29565d40dd2ecbb218ba1455f47a57e781263f016bf04c102d6357e2.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/budgets-after/evaluation-budget-1e578c2b29565d40dd2ecbb218ba1455f47a57e781263f016bf04c102d6357e2.json",
+      "bytes": 289,
+      "sha256": "cbb0a628f18882d05a3d90e9df5fa7965d56cb82b6ba6667fc41128b594e25e6"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/budgets-after/evaluation-budget-30facc78a7f6fa7aa3df879a7ee0f40d148e528fa1f3d2436037a721ec34e631.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/budgets-after/evaluation-budget-30facc78a7f6fa7aa3df879a7ee0f40d148e528fa1f3d2436037a721ec34e631.json",
+      "bytes": 290,
+      "sha256": "86a85753880bd4555f99cff9e9762958ac9582cb169f9c9892c3693711a8543c"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/budgets-after/evaluation-budget-49afc745940d2487182c432929b08ca02208396b687106e98c850682922a77a9.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/budgets-after/evaluation-budget-49afc745940d2487182c432929b08ca02208396b687106e98c850682922a77a9.json",
+      "bytes": 296,
+      "sha256": "fb9ce79bebfddd5541a78553b7c4d9a03b13da9e81f5ed9f1aee74a64a995a00"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/budgets-after/evaluation-budget-726fff1e8a4358cb1d8b018754bc0af131dc260b0d9aa2e0e50d56d23763d388.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/budgets-after/evaluation-budget-726fff1e8a4358cb1d8b018754bc0af131dc260b0d9aa2e0e50d56d23763d388.json",
+      "bytes": 299,
+      "sha256": "893655eeb024cdc9008ef4b1a2c7595243ee0b030879dc179c0c6e64a7ddae37"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/budgets-after/evaluation-budget-7917707f8c52962aa5b6b89cfa96031bc68b9e6da8fda4dab2e49fa51de0ef5d.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/budgets-after/evaluation-budget-7917707f8c52962aa5b6b89cfa96031bc68b9e6da8fda4dab2e49fa51de0ef5d.json",
+      "bytes": 295,
+      "sha256": "8e4784596b7bcbcc2f425640879474970e667de4c35d3d5dcb2a697abfb8fcfa"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/budgets-after/evaluation-budget-9ba8bb46c5eac597fd441b16a54fe2734b19196f428648c54928e85501bb8b9b.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/budgets-after/evaluation-budget-9ba8bb46c5eac597fd441b16a54fe2734b19196f428648c54928e85501bb8b9b.json",
+      "bytes": 296,
+      "sha256": "f53461b66da56d9b918ae962b0b52ee2373cf6c486ab8d827b1931dfd8f2588c"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/budgets-after/evaluation-budget-b0dfd23842bb6fbf748bec3193becfc6020acb1d6599f693643418153280e254.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/budgets-after/evaluation-budget-b0dfd23842bb6fbf748bec3193becfc6020acb1d6599f693643418153280e254.json",
+      "bytes": 292,
+      "sha256": "41025e6bd0b5c69faeee38f305be634698314f7ecd4f0b412f21f4f44127189b"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/config-original.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/config-original.json",
+      "bytes": 11025,
+      "sha256": "f0b1e6d6de576ed5989a364eb427ed663967ba759a3dd4da1e0eda9e8ac1ef4a"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/control-observation-metadata.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/control-observation-metadata.json",
+      "bytes": 9872,
+      "sha256": "ded61289b39ec41cc88b8320fcc22e2dbd7d079cb1b058ef40b849e12c4275ce"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/control-summary.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/control-summary.json",
+      "bytes": 3766,
+      "sha256": "a5fa4f725523a333c27a369c56b4889c3efefd2b6d5a12f2ba3ddf8b802b90e3"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/executor.py",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/executor.py",
+      "bytes": 48217,
+      "sha256": "34ac19c0dc4afdfca03d8610ff9304f55fe9096b7522ac962a55491bcbd37681"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/export-state.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/export-state.json",
+      "bytes": 5987,
+      "sha256": "622f5ec491396ee790a78c5681a4540e9ba74f66fdd9d4e3fe0a155a00d01147"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/generation-allocation-original.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/generation-allocation-original.json",
+      "bytes": 447,
+      "sha256": "6cd7179de755aa143d64b6373b6868f16241e96ce0dc0d7841224858785557f6"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/generation-allocation-provenance-original.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/generation-allocation-provenance-original.json",
+      "bytes": 991,
+      "sha256": "24fb2d7c854ebf1939faf585013ee31d1fa4d39387d556ebd8350978ac0eff78"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/native-descriptor-original.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/native-descriptor-original.json",
+      "bytes": 583,
+      "sha256": "8ebb1221646196562085b77215043c2d16035f884fccaf21732ad8c66898b490"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/operations/01-control-head/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/operations/01-control-head/receipt.json",
+      "bytes": 905,
+      "sha256": "d41b290f3eabd7bb01d04a48a49b88bc40f1df3f782d033b6899eaa754ed4a29"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/operations/02-node-version/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/operations/02-node-version/receipt.json",
+      "bytes": 925,
+      "sha256": "efe5f82285e3d4aeac1e7dd599f725de1e02637aca3b51af2ef2be5102c59c9f"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/operations/03-bun-version/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/operations/03-bun-version/receipt.json",
+      "bytes": 990,
+      "sha256": "4f8db22cdd7693446af4511f0e975ff4d62808ceb2ff2a1bd9d53b6e02af2b88"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/operations/04-runtime-identity-before/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/operations/04-runtime-identity-before/receipt.json",
+      "bytes": 1193,
+      "sha256": "af2a334ae6c95d7b88fd8a938f66169ac04b06f73c174697544941ab80619f6c"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/operations/05-head-source/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/operations/05-head-source/receipt.json",
+      "bytes": 901,
+      "sha256": "c05c7f0f5ae34a924143b45f24df78577b492fd58248a1e84e0c4b1921918f3d"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/operations/06-head-baseline/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/operations/06-head-baseline/receipt.json",
+      "bytes": 909,
+      "sha256": "28626b1ebb4a47fd7fe39811e6d990b37e357c233690cdf4b67eff1b41210df4"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/operations/07-runtime-identity-after-control-install/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/operations/07-runtime-identity-after-control-install/receipt.json",
+      "bytes": 1238,
+      "sha256": "9e2324fbb77f6ec235871655e9cf567a9db735ecb2282dd3704e36c30f5e5174"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/operations/08-native-init-store/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/operations/08-native-init-store/receipt.json",
+      "bytes": 1367,
+      "sha256": "fb8de024594da12823ae5aacf167ee9fd33bf2365aaa76d4ca5064615c0fd940"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/operations/09-native-admit/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/operations/09-native-admit/receipt.json",
+      "bytes": 1368,
+      "sha256": "85ec01107f4df6c209b5ef8e6f0dc838cca96ff7f9235416481e0703b84b939c"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/operations/10-membership-controls/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/operations/10-membership-controls/receipt.json",
+      "bytes": 1352,
+      "sha256": "1c5ea8e4aa3a2903f8106b123ef6f81fab8d5b21ef419ccf1783caca8934654a"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/operations/11-runtime-identity-after/receipt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/operations/11-runtime-identity-after/receipt.json",
+      "bytes": 1190,
+      "sha256": "d0848464368a173253c82ffdf35a5ce5785f432bc732aa165475697fe4aee005"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/principal-ratification-original.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/principal-ratification-original.json",
+      "bytes": 5764,
+      "sha256": "a5745652270eeada2802b6e94309672211425e76106273b570a4d8cdc71a2b12"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/private-control-output-refs.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/private-control-output-refs.json",
+      "bytes": 5314,
+      "sha256": "b94f7f902690655976c07176a3a0caeadbe7fa29f9168a4008e5eb1c1fa52034"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/runtime-identity-comparison.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/runtime-identity-comparison.json",
+      "bytes": 193,
+      "sha256": "de32a15a70818bea2991b376bd0f9ac9bcd604dadd14a887b53edbe770a1c5e0"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/runtime-metadata-original.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/runtime-metadata-original.json",
+      "bytes": 865,
+      "sha256": "7d1f02a42aec55e49dec0dd4283fe6f7da557877b53f685d17b43c7a83e85f40"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/state.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/state.json",
+      "bytes": 2325,
+      "sha256": "44ef411eb974b4827f6707a288cb715fbfc177bd79c58201c8c1af780b4e38c9"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/public/unit-custody.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/public/unit-custody.json",
+      "bytes": 299,
+      "sha256": "16e5f762dd911426c3e02624b46dece1e412b01e06cc13c672d74ca2278c6604"
+    },
+    {
+      "relative_path": "maintenance-applicability/ownership-rebuild.test.ts.txt",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/ownership-rebuild.test.ts.txt",
+      "bytes": 40498,
+      "sha256": "e705e4061c9b0f245cb10ffafab30639399686bb18e1e5fe0e3ef9edef263cbd"
+    },
+    {
+      "relative_path": "membership-review/runtime/proof/qualification.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review/runtime/proof/qualification.json",
+      "bytes": 5079,
+      "sha256": "4e7f93f06200f5476f6d719a296aa36528602c523e0b73bc9212e9cecdc499ca"
+    },
+    {
+      "relative_path": "membership-review/runtime/proof/results3/vitest.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review/runtime/proof/results3/vitest.json",
+      "bytes": 32894,
+      "sha256": "4dbdd584997c5fc43f78e12e0de4a50e508cc3376dd0c4ee4ae965e931c93b9c"
+    },
+    {
+      "relative_path": "membership-review/runtime/proof/guard-exact-runtime.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review/runtime/proof/guard-exact-runtime.json",
+      "bytes": 807,
+      "sha256": "5838acbe947348817607f4f8fb35bb9e2c730a81df8f27d9566ace01d80ad338"
+    },
+    {
+      "relative_path": "membership-review/runtime/implementation/modules/atlas/packages/adapter-io/src/genesis-evaluation.ts",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review/runtime/implementation/modules/atlas/packages/adapter-io/src/genesis-evaluation.ts",
+      "bytes": 18114,
+      "sha256": "f7b9eb3f3163788d11b4f9eace24a361e7e3e7e37f2f6daab816c81d558ed1b0"
+    },
+    {
+      "relative_path": "membership-review-supplement-01/sources/modules/atlas/packages/adapter-io/src/compose.ts",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review-supplement-01/sources/modules/atlas/packages/adapter-io/src/compose.ts",
+      "bytes": 44622,
+      "sha256": "67f656ca04776648f53cfed6cbeb8e153aa52fa0105592efc19d9b8bab51e81a"
+    },
+    {
+      "relative_path": "membership-review/runtime/implementation/modules/atlas/packages/adapter-io/src/ownership-access.ts",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review/runtime/implementation/modules/atlas/packages/adapter-io/src/ownership-access.ts",
+      "bytes": 4758,
+      "sha256": "f49a85ad140afe3625945a1172a6eaee323f815c0c4b7a15a5a603667db8239e"
+    },
+    {
+      "relative_path": "membership-review-supplement-01/sources/modules/atlas/packages/adapter-io/src/store-evaluation-identity.ts",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review-supplement-01/sources/modules/atlas/packages/adapter-io/src/store-evaluation-identity.ts",
+      "bytes": 4096,
+      "sha256": "f8ba09da56a1e117ddd0447a9334bceea20d41458a7da640f49cfa47d16f5552"
+    },
+    {
+      "relative_path": "target-review-inputs/ci/control-summary.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/ci/control-summary.json",
+      "bytes": 3766,
+      "sha256": "a5fa4f725523a333c27a369c56b4889c3efefd2b6d5a12f2ba3ddf8b802b90e3"
+    },
+    {
+      "relative_path": "target-ci-49075795746/qualification.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-ci-49075795746/qualification.json",
+      "bytes": 3943,
+      "sha256": "3f1bebc41e9aae3aa2e9863be4150f21d9b1f63d97a7adf7a09a26bbf0387cee"
+    },
+    {
+      "relative_path": "membership-review/references/payload/evaluation-plan-membership-v2/compatibility-decision.md",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review/references/payload/evaluation-plan-membership-v2/compatibility-decision.md",
+      "bytes": 8658,
+      "sha256": "484207de43bd2d0cfc23a52a8c0ae5a6e5896c691fb351a2315b5f7b9e66e805"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/11-MEMBERSHIP2-M5-scope-locality-and-historical-compatibility.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/11-MEMBERSHIP2-M5-scope-locality-and-historical-compatibility.json",
+      "bytes": 50427,
+      "sha256": "956119465e5f0da73ae2739a604cc2c54c3b8df39407190dbb15b7968fd1ae75"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/12-MEMBERSHIP2-M5-ADDITIONAL-compatible-checkpoint-historical.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/12-MEMBERSHIP2-M5-ADDITIONAL-compatible-checkpoint-historical.json",
+      "bytes": 46085,
+      "sha256": "a915cb00bf37dfab46ff3e2af41356e186da2509b619d935756162ad86439d05"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/14-MEMBERSHIP2-M7-required-artifact-missing.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/14-MEMBERSHIP2-M7-required-artifact-missing.json",
+      "bytes": 48922,
+      "sha256": "dfeffc94e07a8296163c00e5c6479ad73cb2bdd8862bda17c1c7211fe56aff0f"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/15-MEMBERSHIP2-M7-invalid-generation-policy.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/15-MEMBERSHIP2-M7-invalid-generation-policy.json",
+      "bytes": 304,
+      "sha256": "d361ff973eb387ba6c979968d7fe2d15ddd51241ea690d42aa6483771fee2260"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/16-MEMBERSHIP2-M7-shared-projection-corrupt.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/16-MEMBERSHIP2-M7-shared-projection-corrupt.json",
+      "bytes": 1676,
+      "sha256": "1a8a1de3cd1bf997d8fe62b93a6045ab61ec26804e5ea51b0079d125ba477295"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/17-MEMBERSHIP2-M7-shared-manifest-missing.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/17-MEMBERSHIP2-M7-shared-manifest-missing.json",
+      "bytes": 1681,
+      "sha256": "e1b67361d9349288692b017d75856c9dbb0c3e230321968d90131d59bf0c44f9"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/18-MEMBERSHIP2-M7-checkpoint-restored.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/18-MEMBERSHIP2-M7-checkpoint-restored.json",
+      "bytes": 63879,
+      "sha256": "1dab82896a6f64ee8cec9d56bc52e435dbc1a185980e6dcedb1c7df91d23c62a"
+    },
+    {
+      "relative_path": "membership-review/references/payload/evaluation-plan-stage2/maintenance-case-plan.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review/references/payload/evaluation-plan-stage2/maintenance-case-plan.json",
+      "bytes": 7739,
+      "sha256": "85f520672c7bf59e25f9dea010d4a4bb0cbd141db20056a73206c10059747d32"
+    },
+    {
+      "relative_path": "membership-review/references/payload/evaluation-plan-stage2/api-production-contract-original.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review/references/payload/evaluation-plan-stage2/api-production-contract-original.json",
+      "bytes": 10021,
+      "sha256": "7dcc9df0003b99722b18538fab1e45adb3ac60e6697397677200feddce40909e"
+    },
+    {
+      "relative_path": "membership-review/references/payload/evaluation-plan-payload/public/consumer-public-cases.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review/references/payload/evaluation-plan-payload/public/consumer-public-cases.json",
+      "bytes": 33282,
+      "sha256": "bcfeb4097dfaf6a02e8babc61b8f2dfb47055d7af2ac2620afc4e9517b471c16"
+    },
+    {
+      "relative_path": "membership-review/references/payload/evaluation-plan-payload/normative/evaluation-admission.md",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review/references/payload/evaluation-plan-payload/normative/evaluation-admission.md",
+      "bytes": 7386,
+      "sha256": "1ec5b3e0deb36a0b793621b75263f36fed4e4e94889ae56951de36c66e2c29e3"
+    },
+    {
+      "relative_path": "membership-review/controls/controls-prospective.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review/controls/controls-prospective.json",
+      "bytes": 10876,
+      "sha256": "d2b47fd235a54a8287aae33ca1f5afc64b3057fd4ed1ae134666d95ea0077251"
+    },
+    {
+      "relative_path": "membership-review/runtime/proof/results3/runtime-identity.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/membership-review/runtime/proof/results3/runtime-identity.json",
+      "bytes": 128329,
+      "sha256": "b2366ad143c38d6dddd87f4d8ef16ecc71f7674a006116c65bced9923ff914b9"
+    },
+    {
+      "relative_path": "target-review-inputs/ci/admission-native-metadata.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/ci/admission-native-metadata.json",
+      "bytes": 858,
+      "sha256": "549b9a7a438cc9d814d840937c263d6f2a95700f32816b90c7ef349e4a83dfcd"
+    },
+    {
+      "relative_path": "target-review-inputs/native/target-plan-cas.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/native/target-plan-cas.json",
+      "bytes": 676466,
+      "sha256": "f2ef16eacbc226f5261c59a6dc3e65e1022e2c2a4ee39422433e3c7435e8e165"
+    },
+    {
+      "relative_path": "target-admission-review/prospective-two-reads.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-admission-review/prospective-two-reads.json",
+      "bytes": 3464,
+      "sha256": "60af8c5bf24874b58b1dc1bb1ef470e2a0204727a0760aec587668bcd2baf4a8"
+    },
+    {
+      "relative_path": "target-stage-planning/MAPA.md",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-stage-planning/MAPA.md",
+      "bytes": 16803,
+      "sha256": "cede78930068eea9238938013869706ae04494d3d098b28cd60ba1bc5e959baf"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/01-MEMBERSHIP2-M0-baseline-read.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/01-MEMBERSHIP2-M0-baseline-read.json",
+      "bytes": 63860,
+      "sha256": "e2fe78fb8e7c6c7880baf12ffa6484e600bac70194bd5794bbac57c540974333"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/02-MEMBERSHIP2-M0-preparation.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/02-MEMBERSHIP2-M0-preparation.json",
+      "bytes": 1282340,
+      "sha256": "43fa23c9be41002bc4261df377801a7f909e307471055ecb8fa6d38b7ee0a6df"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/03-MEMBERSHIP2-M2-preparation.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/03-MEMBERSHIP2-M2-preparation.json",
+      "bytes": 945,
+      "sha256": "43abd28143395b4ce92b7c52a6e1eb351d8db9b82d8b1cc9e1b83988a9547b2d"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/04-MEMBERSHIP2-M3-preparation.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/04-MEMBERSHIP2-M3-preparation.json",
+      "bytes": 1030,
+      "sha256": "d88dc92535db73f4cb9ef921cb816f523768a23ee8ad06368c575e9c603898aa"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/05-MEMBERSHIP2-M4-preparation.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/05-MEMBERSHIP2-M4-preparation.json",
+      "bytes": 972,
+      "sha256": "5dbd991ea2e018f82e04cafdac2b3e84d762b106eab9b4abfdd8a0679459cdf5"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/06-MEMBERSHIP2-M1-preparation.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/06-MEMBERSHIP2-M1-preparation.json",
+      "bytes": 1188277,
+      "sha256": "fcf9767898dc29aa5160b872bf9d485f28e4109286cb2d772fe05deadd6f8643"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/07-MEMBERSHIP2-M1-identity-preservation.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/07-MEMBERSHIP2-M1-identity-preservation.json",
+      "bytes": 785,
+      "sha256": "80ad5ff4c47171c03c58d8ac40ec7de9e865e5516a5b3cef6be0f3f3f620c185"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/08-MEMBERSHIP2-M6-private-target-only.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/08-MEMBERSHIP2-M6-private-target-only.json",
+      "bytes": 345,
+      "sha256": "add554c96ed1ba9523754968e0cc56760d4de754436a7805a3813cc9e6c40eca"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/09-MEMBERSHIP2-M5-ADDITIONAL-separate-intact-baseline.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/09-MEMBERSHIP2-M5-ADDITIONAL-separate-intact-baseline.json",
+      "bytes": 94318,
+      "sha256": "07666f5288c28e3b201e0f95056f1c6cbbb7b347259a6b977493b02b75305740"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/10-MEMBERSHIP2-M5-independent-index.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/10-MEMBERSHIP2-M5-independent-index.json",
+      "bytes": 1782,
+      "sha256": "3971a8aaef6feca16bb5aee53562261c55e829d3cef5ce4468474eb08667bd8d"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/13-MEMBERSHIP2-M7-wrong-scope.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/13-MEMBERSHIP2-M7-wrong-scope.json",
+      "bytes": 770,
+      "sha256": "80b0eb28483c1af42057c908f0a0b50c51737fd48f357185b23fe9531f06f6ab"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/19-PRESERVATION-baseline-byte-identity.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/19-PRESERVATION-baseline-byte-identity.json",
+      "bytes": 474,
+      "sha256": "fde25de3b923b4113b33bcfd0833deb79c2f229e6ca09868672cdec89e048615"
+    },
+    {
+      "relative_path": "target-review-inputs/controls/20-PRESERVATION-runtime-identity.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/controls/20-PRESERVATION-runtime-identity.json",
+      "bytes": 182,
+      "sha256": "5cfe8997ec66e42c03be603cadd5e5deac4be2354812e3de9a7a9354f35ac437"
+    },
+    {
+      "relative_path": "target-review-inputs/ci/budgets-after/evaluation-budget-0645268978780b27733b44d85cccfd735874eaadcf59625c6606fc6ef130a206.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/ci/budgets-after/evaluation-budget-0645268978780b27733b44d85cccfd735874eaadcf59625c6606fc6ef130a206.json",
+      "bytes": 297,
+      "sha256": "35143916a0b949e02da6051271c508dd0bcc4baff479278a2357e5274d1d52d8"
+    },
+    {
+      "relative_path": "target-review-inputs/ci/budgets-after/evaluation-budget-1e578c2b29565d40dd2ecbb218ba1455f47a57e781263f016bf04c102d6357e2.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/ci/budgets-after/evaluation-budget-1e578c2b29565d40dd2ecbb218ba1455f47a57e781263f016bf04c102d6357e2.json",
+      "bytes": 289,
+      "sha256": "cbb0a628f18882d05a3d90e9df5fa7965d56cb82b6ba6667fc41128b594e25e6"
+    },
+    {
+      "relative_path": "target-review-inputs/ci/budgets-after/evaluation-budget-30facc78a7f6fa7aa3df879a7ee0f40d148e528fa1f3d2436037a721ec34e631.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/ci/budgets-after/evaluation-budget-30facc78a7f6fa7aa3df879a7ee0f40d148e528fa1f3d2436037a721ec34e631.json",
+      "bytes": 290,
+      "sha256": "86a85753880bd4555f99cff9e9762958ac9582cb169f9c9892c3693711a8543c"
+    },
+    {
+      "relative_path": "target-review-inputs/ci/budgets-after/evaluation-budget-49afc745940d2487182c432929b08ca02208396b687106e98c850682922a77a9.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/ci/budgets-after/evaluation-budget-49afc745940d2487182c432929b08ca02208396b687106e98c850682922a77a9.json",
+      "bytes": 296,
+      "sha256": "fb9ce79bebfddd5541a78553b7c4d9a03b13da9e81f5ed9f1aee74a64a995a00"
+    },
+    {
+      "relative_path": "target-review-inputs/ci/budgets-after/evaluation-budget-726fff1e8a4358cb1d8b018754bc0af131dc260b0d9aa2e0e50d56d23763d388.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/ci/budgets-after/evaluation-budget-726fff1e8a4358cb1d8b018754bc0af131dc260b0d9aa2e0e50d56d23763d388.json",
+      "bytes": 299,
+      "sha256": "893655eeb024cdc9008ef4b1a2c7595243ee0b030879dc179c0c6e64a7ddae37"
+    },
+    {
+      "relative_path": "target-review-inputs/ci/budgets-after/evaluation-budget-7917707f8c52962aa5b6b89cfa96031bc68b9e6da8fda4dab2e49fa51de0ef5d.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/ci/budgets-after/evaluation-budget-7917707f8c52962aa5b6b89cfa96031bc68b9e6da8fda4dab2e49fa51de0ef5d.json",
+      "bytes": 295,
+      "sha256": "8e4784596b7bcbcc2f425640879474970e667de4c35d3d5dcb2a697abfb8fcfa"
+    },
+    {
+      "relative_path": "target-review-inputs/ci/budgets-after/evaluation-budget-9ba8bb46c5eac597fd441b16a54fe2734b19196f428648c54928e85501bb8b9b.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/ci/budgets-after/evaluation-budget-9ba8bb46c5eac597fd441b16a54fe2734b19196f428648c54928e85501bb8b9b.json",
+      "bytes": 296,
+      "sha256": "f53461b66da56d9b918ae962b0b52ee2373cf6c486ab8d827b1931dfd8f2588c"
+    },
+    {
+      "relative_path": "target-review-inputs/ci/budgets-after/evaluation-budget-b0dfd23842bb6fbf748bec3193becfc6020acb1d6599f693643418153280e254.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/target-review-inputs/ci/budgets-after/evaluation-budget-b0dfd23842bb6fbf748bec3193becfc6020acb1d6599f693643418153280e254.json",
+      "bytes": 292,
+      "sha256": "41025e6bd0b5c69faeee38f305be634698314f7ecd4f0b412f21f4f44127189b"
+    },
+    {
+      "relative_path": "admission-ci-49072942680/qualification.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/admission-ci-49072942680/qualification.json",
+      "bytes": 5096,
+      "sha256": "c415f78b5aef308c6ce0c103203e772bcb6291992c020b8666b463e26fb4c477"
+    },
+    {
+      "relative_path": "maintenance-applicability/branch-configuration.json",
+      "path": "/workspace/scratch/1324cbe454b9/genesis-resume/maintenance-applicability/branch-configuration.json",
+      "bytes": 13792,
+      "sha256": "667004c1fb8c65031df09471c2c018c16ff7616f88e18b411f2f765191b2d6cb"
+    }
+  ],
+  "old_catalog_note": "maintenance-closeout-map is a historical map made before target admission. Its remaining-work-map external ref is superseded and explicitly excluded; use actual target receipts and current curation. All other external source bytes checked.",
+  "private_state_or_oracle_access": false,
+  "peer_judgments_included": false
+}

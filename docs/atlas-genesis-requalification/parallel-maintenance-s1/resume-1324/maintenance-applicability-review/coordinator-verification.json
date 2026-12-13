@@ -1,0 +1,17 @@
+{
+  "schema": "genesis.maintenance-coordinator-verification/v1",
+  "coordinator": "/root",
+  "manifest_sha256": "f96e5d011a3744870a45c439a432768300f763949f233199efa8edd1bdd9076e",
+  "public_files": 161,
+  "curator_manifest_sha256": "de131b270dd7f2112d29c0fd688817c7aed5ac0cad22a38bc91944ae942ba954",
+  "curator_payload_files": 31,
+  "curator_payload_bytes": 527028,
+  "curation_external_sources_verified": 46,
+  "historical_ci_log_independently_fetched": true,
+  "historical_log_bytes": 102156,
+  "historical_log_sha256": "199a7ec749e45ac231d46179fc50972c4a06f266f3a80491dc3d7c134ff540ab",
+  "historical_tests_passed": 220,
+  "historical_run_conclusion_preserved": "failure after successful tests, two guard gates",
+  "source_code_seams_examined": "NR1-01/02/04 real disk publication + worker anti-vacuity; root/need and result identity examples; full diffs available",
+  "not_a_judge_decision": true
+}

@@ -1,0 +1,216 @@
+{
+  "schema": "genesis.llm-l2-r1-transmission-receipt/v1",
+  "sender": "/root/s1_next",
+  "authorization": "ROOT explicitly authorized only frozen LLM L2 R1 packet and four indexed parts for two named reviewers; eight send_message calls, no followup_task.",
+  "packet": {
+    "path": "review-packet.md",
+    "bytes": 39169,
+    "sha256": "754df79b2e2396461a0d8e4b987278a723fc386a06b12f99c3e989041b1f2778"
+  },
+  "manifest": {
+    "path": "/workspace/scratch/1324cbe454b9/genesis-resume/s1-llm-l2-next/r1/manifest.json",
+    "bytes": 5894,
+    "sha256": "7ab4b4fbf3d20642133a77c8a7ddea2e01c99f01cf5924e2bb160bb59a744d5c"
+  },
+  "dispatch_index": {
+    "path": "/workspace/scratch/1324cbe454b9/genesis-resume/s1-llm-l2-next/r1/dispatch/index.json",
+    "bytes": 1698,
+    "sha256": "e33683dc6921fe37da22b603a6ac6f5966327c2fab7257fc68a7defc97802948"
+  },
+  "recipients": [
+    "/root/resume_j1",
+    "/root/resume_j2"
+  ],
+  "call_count": 8,
+  "parts_per_recipient": 4,
+  "calls": [
+    {
+      "local_call_identifier": "llm-l2-r1-send-01",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j1",
+      "part": 1,
+      "part_count": 4,
+      "source_path": "dispatch/messages/part-01.txt",
+      "index_payload_bytes": 9887,
+      "index_payload_sha256": "4aa5954c7055d258463c76d2b62d69534296881f59e9d88c2a2c61dc922b0a21",
+      "source_leading_LF_count": 1,
+      "source_trailing_LF_count": 1,
+      "expected_framed_argument_bytes": 10113,
+      "expected_framed_argument_sha256": "4d235117c46a71a52f0d9fc94161273f6b646a2f9164ca6d22fc84256c9e3be5",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Call completed with empty displayed result; not a host delivery acknowledgement or byte attestation.",
+      "correction_of": null
+    },
+    {
+      "local_call_identifier": "llm-l2-r1-send-02",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j2",
+      "part": 1,
+      "part_count": 4,
+      "source_path": "dispatch/messages/part-01.txt",
+      "index_payload_bytes": 9887,
+      "index_payload_sha256": "4aa5954c7055d258463c76d2b62d69534296881f59e9d88c2a2c61dc922b0a21",
+      "source_leading_LF_count": 1,
+      "source_trailing_LF_count": 1,
+      "expected_framed_argument_bytes": 10113,
+      "expected_framed_argument_sha256": "4d235117c46a71a52f0d9fc94161273f6b646a2f9164ca6d22fc84256c9e3be5",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Call completed with empty displayed result; not a host delivery acknowledgement or byte attestation.",
+      "correction_of": null
+    },
+    {
+      "local_call_identifier": "llm-l2-r1-send-03",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j1",
+      "part": 2,
+      "part_count": 4,
+      "source_path": "dispatch/messages/part-02.txt",
+      "index_payload_bytes": 9592,
+      "index_payload_sha256": "6edb0d8c1be2ef2fb70662d0bdf538968ead38d6f6bbb993b6698f822149af78",
+      "source_leading_LF_count": 0,
+      "source_trailing_LF_count": 2,
+      "expected_framed_argument_bytes": 9818,
+      "expected_framed_argument_sha256": "c94b7dd93c1aad6220e16f4cffbd214ac94e47efce57b641fcb5496918fb9525",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Call completed with empty displayed result; not a host delivery acknowledgement or byte attestation.",
+      "correction_of": null
+    },
+    {
+      "local_call_identifier": "llm-l2-r1-send-04",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j2",
+      "part": 2,
+      "part_count": 4,
+      "source_path": "dispatch/messages/part-02.txt",
+      "index_payload_bytes": 9592,
+      "index_payload_sha256": "6edb0d8c1be2ef2fb70662d0bdf538968ead38d6f6bbb993b6698f822149af78",
+      "source_leading_LF_count": 0,
+      "source_trailing_LF_count": 2,
+      "expected_framed_argument_bytes": 9818,
+      "expected_framed_argument_sha256": "c94b7dd93c1aad6220e16f4cffbd214ac94e47efce57b641fcb5496918fb9525",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Call completed with empty displayed result; not a host delivery acknowledgement or byte attestation.",
+      "correction_of": null
+    },
+    {
+      "local_call_identifier": "llm-l2-r1-send-05",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j1",
+      "part": 3,
+      "part_count": 4,
+      "source_path": "dispatch/messages/part-03.txt",
+      "index_payload_bytes": 9846,
+      "index_payload_sha256": "217695b814115e14949ce751c2ab4bac261e675e3a98fc866b70454c55e74107",
+      "source_leading_LF_count": 0,
+      "source_trailing_LF_count": 2,
+      "expected_framed_argument_bytes": 10072,
+      "expected_framed_argument_sha256": "5ead6e29be9174756dd8de63d28790859374592d3a2c7b3bc9655aff7e6f4e98",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Call completed with empty displayed result; not a host delivery acknowledgement or byte attestation.",
+      "correction_of": null
+    },
+    {
+      "local_call_identifier": "llm-l2-r1-send-06",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j2",
+      "part": 3,
+      "part_count": 4,
+      "source_path": "dispatch/messages/part-03.txt",
+      "index_payload_bytes": 9846,
+      "index_payload_sha256": "217695b814115e14949ce751c2ab4bac261e675e3a98fc866b70454c55e74107",
+      "source_leading_LF_count": 0,
+      "source_trailing_LF_count": 2,
+      "expected_framed_argument_bytes": 10072,
+      "expected_framed_argument_sha256": "5ead6e29be9174756dd8de63d28790859374592d3a2c7b3bc9655aff7e6f4e98",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Call completed with empty displayed result; not a host delivery acknowledgement or byte attestation.",
+      "correction_of": null
+    },
+    {
+      "local_call_identifier": "llm-l2-r1-send-07",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j1",
+      "part": 4,
+      "part_count": 4,
+      "source_path": "dispatch/messages/part-04.txt",
+      "index_payload_bytes": 9844,
+      "index_payload_sha256": "3676c60a5734195dedc65ef15274e9f10807d268abb8fc138618ffef7e0a8d31",
+      "source_leading_LF_count": 0,
+      "source_trailing_LF_count": 1,
+      "expected_framed_argument_bytes": 10070,
+      "expected_framed_argument_sha256": "06ec1d8a55cb68951acac267aa444b11ca24cd801fd0a17f8c65c7620de12d04",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Call completed with empty displayed result; not a host delivery acknowledgement or byte attestation.",
+      "correction_of": null
+    },
+    {
+      "local_call_identifier": "llm-l2-r1-send-08",
+      "tool": "collaboration.send_message",
+      "recipient": "/root/resume_j2",
+      "part": 4,
+      "part_count": 4,
+      "source_path": "dispatch/messages/part-04.txt",
+      "index_payload_bytes": 9844,
+      "index_payload_sha256": "3676c60a5734195dedc65ef15274e9f10807d268abb8fc138618ffef7e0a8d31",
+      "source_leading_LF_count": 0,
+      "source_trailing_LF_count": 1,
+      "expected_framed_argument_bytes": 10070,
+      "expected_framed_argument_sha256": "06ec1d8a55cb68951acac267aa444b11ca24cd801fd0a17f8c65c7620de12d04",
+      "observed_tool_return": {
+        "displayed_content": "",
+        "reported_error": null,
+        "reported_truncation": null,
+        "provider_delivery_id": null
+      },
+      "return_interpretation": "Call completed with empty displayed result; not a host delivery acknowledgement or byte attestation.",
+      "correction_of": null
+    }
+  ],
+  "corrections": [],
+  "retries": 0,
+  "framing": "External header ends in one LF. The indexed literal payload follows with its own leading/trailing LF counts preserved. External literal payload ends footer follows the payload. Expected framed hashes identify constructed local messages, not independently captured host bytes.",
+  "host_byte_attestation": false,
+  "tool_reported_errors": 0,
+  "tool_reported_truncations": 0,
+  "source_packet_or_manifest_modified": false,
+  "followup_task_used": false,
+  "judge_status_or_opinions_read": false,
+  "full_releases_or_target_packets_opened": false,
+  "semantic_verdict": null,
+  "scope": "Internal literal transport only. ROOT will start the two reviewers separately."
+}

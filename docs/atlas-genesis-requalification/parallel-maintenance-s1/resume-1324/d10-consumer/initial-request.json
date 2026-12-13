@@ -1,0 +1,12 @@
+{
+  "confirmation": "Ainda não recebi resposta, corpo ou oracle deste caso.",
+  "queries": [
+    {
+      "port": "ownership.index",
+      "arguments": {
+        "scope": "orchestra.s1",
+        "need": "component"
+      }
+    }
+  ]
+}

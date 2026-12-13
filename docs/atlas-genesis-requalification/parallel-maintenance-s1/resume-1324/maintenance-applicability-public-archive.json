@@ -1,0 +1,11 @@
+{
+  "schema": "genesis.public-evidence-archive/v1",
+  "path": "maintenance-applicability-public.zip",
+  "bytes": 1213394,
+  "sha256": "d85524963a3d10186d0b376b01e8abec3aadb77ecf3cabeaada92389db3eabfb",
+  "git_blob_sha1": "3d04041817d22d98e9686e117b85c0862ea9c7b6",
+  "members": 164,
+  "uncompressed_bytes": 4861734,
+  "private_oracle_payloads_included": false,
+  "native_state_included": false
+}

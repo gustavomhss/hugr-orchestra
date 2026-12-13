@@ -1,0 +1,20 @@
+{
+  "schema": "genesis.d10-independent-consumer-start/v1",
+  "consumer_handle": "/root/d10_consumer",
+  "fork_turns": "none",
+  "case": {
+    "path": "d10-consumer/case.json",
+    "bytes": 275,
+    "sha256": "f1cc398f8f333c05fcbc459c5a7838c6f3659cc141d8a7976702da6972078c6e"
+  },
+  "initial_request": {
+    "path": "d10-consumer/initial-request.json",
+    "bytes": 235,
+    "sha256": "63b410a836003cd45b34dd010dccffa79ff54fd9b1167753ae27e008af3ea542"
+  },
+  "effective_input_scope": "Only literal public case, public Atlas port signatures and original limits; no body, answer, source code or reserved oracle supplied",
+  "restriction": "Instructional: no tools/files/network/other agents; not claimed technical isolation",
+  "query_execution": "NOT_RUN",
+  "first_query_choice": "Consumer chose index only; preserve adaptivity on the same host/store before any later read",
+  "next_gate": "Concrete finite faithful CI bridge and same-pair ISOLATED-PLAN supplement for D10-specific baseline generation"
+}

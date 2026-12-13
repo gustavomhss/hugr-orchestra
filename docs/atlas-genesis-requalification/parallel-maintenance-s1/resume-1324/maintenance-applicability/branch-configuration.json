@@ -1,0 +1,276 @@
+{
+  "schema": "genesis.branch-configuration-observation/v1",
+  "observed_at_utc": "2026-12-13T06:46:10.151Z",
+  "scope": "Read-only configuration observation, not a workflow result and not a configuration change",
+  "dev_branch": {
+    "name": "dev",
+    "commit": {
+      "sha": "511abf36706f923e5488e6235edab549e1c805ea",
+      "node_id": "C_kwDOU78kOtoAKDUxMWFiZjM2NzA2ZjkyM2U1NDg4ZTYyMzVlZGFiNTQ5ZTFjODA1ZWE",
+      "commit": {
+        "author": {
+          "name": "gustavomhss",
+          "email": "gmhelmold@gmail.com",
+          "date": "2026-12-13T05:39:27Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2026-12-13T05:39:27Z"
+        },
+        "message": "Merge pull request #2006 from gustavomhss/release-0.3.12\n\nfix(atlas): open tracked projects without setup and qualify Orchestra 0.3.12",
+        "tree": {
+          "sha": "f79452c5942c59ac567b80210d2f426efae9bbde",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/f79452c5942c59ac567b80210d2f426efae9bbde"
+        },
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/511abf36706f923e5488e6235edab549e1c805ea",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHi+PCRC1aQ7uu5UhlAAA8bwQABqT9V9zaCPNZVdrI5/hw8wd\npLv8REdskXV514lVv8QIs5vklr/JSoFfknldxgGsn9cUsUSFnS+9hEzs2fXooPGI\nQoudaA7zFts4+Qt+lZ9znwjAaX4ic6tREM/79bb+9Jp5w+ln/L98b5imVt2vZ9cd\nPh28HgrhHawg4kY7T7ryX9/epPmYR6IXgxIvVx9OP4JsoDUTHMmybeDlcCqJnIZJ\nqZfDptENnAxwcm3RKpIfcaA2ewEfiDibQGm3a5SKcpaJnxfJRQDLVIujd5wKl9SN\najaBLACnLHBdtCpkdYDj8vgQ59WvsufVeA7OjvCqx7L/TI/I83o+qkH1y6Bg13QL\n0LSq4NEdXu0Mh8cf+IXtYMaLd1CXCGKocbaTq3AxCWGwE3BEfvFN+bk3Q/vFlopy\nVOkf1EdbaK7A5z7DIE2hgPZOdF7YfJsY7UzY+AbtGqGilA3F8kgClzYovRPX3wHp\nn+xFchn4A9rLy+HzUihisxIVk5lgrStqq8uEjTRewCXlIa8jf/q2oNBvhZzypQWf\nsrWIu/ub5u1tqEdtRmCTQvySGLgBqeHJsXCGzfVGnZbss1E5djSbipPE4q9aNdui\nz9Obkg4dUSNEZ1uOZlYuLRgmQvea9DTNtNYI13mJ3GIz3mIOvgEaEe5m9H6d4uUX\n3Nd0/cl/PgvN+NYV/7XR\n=VfN7\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree f79452c5942c59ac567b80210d2f426efae9bbde\nparent 9cd58c69e8b8f522cdb3ed581cd7a3e9dfa0407f\nparent c54e48045352be191f41cf064440f23957a5461f\nauthor gustavomhss <gmhelmold@gmail.com> 1797140367 -0300\ncommitter GitHub <noreply@github.com> 1797140367 -0300\n\nMerge pull request #2006 from gustavomhss/release-0.3.12\n\nfix(atlas): open tracked projects without setup and qualify Orchestra 0.3.12",
+          "verified_at": "2026-12-13T05:39:28Z"
+        }
+      },
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/511abf36706f923e5488e6235edab549e1c805ea",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/511abf36706f923e5488e6235edab549e1c805ea",
+      "comments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/511abf36706f923e5488e6235edab549e1c805ea/comments",
+      "author": {
+        "login": "gustavomhss",
+        "id": 228147811,
+        "node_id": "U_kgDODZlCYw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/gustavomhss",
+        "html_url": "https://github.com/gustavomhss",
+        "followers_url": "https://api.github.com/users/gustavomhss/followers",
+        "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+        "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+        "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+        "repos_url": "https://api.github.com/users/gustavomhss/repos",
+        "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "9cd58c69e8b8f522cdb3ed581cd7a3e9dfa0407f",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/9cd58c69e8b8f522cdb3ed581cd7a3e9dfa0407f",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/9cd58c69e8b8f522cdb3ed581cd7a3e9dfa0407f"
+        },
+        {
+          "sha": "c54e48045352be191f41cf064440f23957a5461f",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/c54e48045352be191f41cf064440f23957a5461f",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/c54e48045352be191f41cf064440f23957a5461f"
+        }
+      ]
+    },
+    "_links": {
+      "self": "https://api.github.com/repos/gustavomhss/hugr-orchestra/branches/dev",
+      "html": "https://github.com/gustavomhss/hugr-orchestra/tree/dev"
+    },
+    "protected": true,
+    "protection": {
+      "enabled": false,
+      "required_status_checks": {
+        "enforcement_level": "off",
+        "contexts": [],
+        "checks": []
+      }
+    },
+    "protection_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/branches/dev/protection"
+  },
+  "campaign_branch": {
+    "name": "genesis-requalification",
+    "commit": {
+      "sha": "9e9c702d2fc9569e263bda6dee3e3bda33343d50",
+      "node_id": "C_kwDOU78kOtoAKDllOWM3MDJkMmZjOTU2OWUyNjNiZGE2ZGVlM2UzYmRhMzMzNDNkNTA",
+      "commit": {
+        "author": {
+          "name": "gustavomhss",
+          "email": "gmhelmold@gmail.com",
+          "date": "2026-12-13T06:16:17Z"
+        },
+        "committer": {
+          "name": "gustavomhss",
+          "email": "gmhelmold@gmail.com",
+          "date": "2026-12-13T06:16:17Z"
+        },
+        "message": "feat(genesis): bind exact target admission and bounded process reads",
+        "tree": {
+          "sha": "754bba7da6d002dca7df7208af4858bf553a167c",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/754bba7da6d002dca7df7208af4858bf553a167c"
+        },
+        "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/9e9c702d2fc9569e263bda6dee3e3bda33343d50",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/9e9c702d2fc9569e263bda6dee3e3bda33343d50",
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/9e9c702d2fc9569e263bda6dee3e3bda33343d50",
+      "comments_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/9e9c702d2fc9569e263bda6dee3e3bda33343d50/comments",
+      "author": {
+        "login": "gustavomhss",
+        "id": 228147811,
+        "node_id": "U_kgDODZlCYw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/gustavomhss",
+        "html_url": "https://github.com/gustavomhss",
+        "followers_url": "https://api.github.com/users/gustavomhss/followers",
+        "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+        "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+        "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+        "repos_url": "https://api.github.com/users/gustavomhss/repos",
+        "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "gustavomhss",
+        "id": 228147811,
+        "node_id": "U_kgDODZlCYw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/gustavomhss",
+        "html_url": "https://github.com/gustavomhss",
+        "followers_url": "https://api.github.com/users/gustavomhss/followers",
+        "following_url": "https://api.github.com/users/gustavomhss/following{/other_user}",
+        "gists_url": "https://api.github.com/users/gustavomhss/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/gustavomhss/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/gustavomhss/subscriptions",
+        "organizations_url": "https://api.github.com/users/gustavomhss/orgs",
+        "repos_url": "https://api.github.com/users/gustavomhss/repos",
+        "events_url": "https://api.github.com/users/gustavomhss/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/gustavomhss/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "5548920cda7b6f1a246cffebe9ed2db85c4fa39e",
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/5548920cda7b6f1a246cffebe9ed2db85c4fa39e",
+          "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/5548920cda7b6f1a246cffebe9ed2db85c4fa39e"
+        }
+      ]
+    },
+    "_links": {
+      "self": "https://api.github.com/repos/gustavomhss/hugr-orchestra/branches/genesis-requalification",
+      "html": "https://github.com/gustavomhss/hugr-orchestra/tree/genesis-requalification"
+    },
+    "protected": false,
+    "protection": {
+      "enabled": false,
+      "required_status_checks": {
+        "enforcement_level": "off",
+        "contexts": [],
+        "checks": []
+      }
+    },
+    "protection_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/branches/genesis-requalification/protection"
+  },
+  "rulesets": [
+    {
+      "id": 25919324,
+      "name": "dev-safety",
+      "target": "branch",
+      "source_type": "Repository",
+      "source": "gustavomhss/hugr-orchestra",
+      "enforcement": "active",
+      "node_id": "RRS_lACqUmVwb3NpdG9yec5TvyQ6zgGLf1w",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/gustavomhss/hugr-orchestra/rulesets/25919324"
+        },
+        "html": {
+          "href": "https://github.com/gustavomhss/hugr-orchestra/rules/25919324"
+        }
+      },
+      "created_at": "2026-10-26T19:49:21.229-03:00",
+      "updated_at": "2026-10-26T19:49:21.247-03:00"
+    }
+  ],
+  "dev_safety": {
+    "id": 25919324,
+    "name": "dev-safety",
+    "target": "branch",
+    "source_type": "Repository",
+    "source": "gustavomhss/hugr-orchestra",
+    "enforcement": "active",
+    "conditions": {
+      "ref_name": {
+        "exclude": [],
+        "include": [
+          "refs/heads/dev"
+        ]
+      }
+    },
+    "rules": [
+      {
+        "type": "non_fast_forward"
+      },
+      {
+        "type": "deletion"
+      }
+    ],
+    "node_id": "RRS_lACqUmVwb3NpdG9yec5TvyQ6zgGLf1w",
+    "created_at": "2026-10-26T19:49:21.229-03:00",
+    "updated_at": "2026-10-26T19:49:21.247-03:00",
+    "bypass_actors": [],
+    "current_user_can_bypass": "never",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/gustavomhss/hugr-orchestra/rulesets/25919324"
+      },
+      "html": {
+        "href": "https://github.com/gustavomhss/hugr-orchestra/rules/25919324"
+      }
+    }
+  },
+  "legacy_protection_access": {
+    "error": "GitHub API error 403: {\"message\":\"Resource not accessible by integration\",\"documentation_url\":\"https://docs.github.com/rest/branches/branch-protection#get-branch-protection\",\"status\":\"403\"}",
+    "error_code": "FORBIDDEN",
+    "error_data": {
+      "message": "Resource not accessible by integration",
+      "documentation_url": "https://docs.github.com/rest/branches/branch-protection#get-branch-protection",
+      "status": "403"
+    }
+  },
+  "interpretation": "Readable active dev-safety ruleset protects dev against deletion/non-fast-forward only. No required status checks appear in that ruleset. Branch details report legacy required checks enforcement off. Full legacy protection endpoint is 403 for this integration, so do not claim complete administrative attestation. No settings changed."
+}
