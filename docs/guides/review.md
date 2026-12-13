@@ -547,6 +547,7 @@ lanes that this setting can accept.
 ## Handoffs
 
 When a change crosses a trust boundary, or needs a legal or residual-risk call, `lucy` lists a handoff naming the
-lane, the reason and the evidence. The security review and process audit seats are not built yet, so those handoffs
-show `"covered": false`: nobody checked them.
+lane, the reason and the evidence. A handoff marked `"covered": false` is a request for further work. Ask Maestro
+to assign a separate read-only assessment to `billy` for security controls or `frankie` for process evidence.
+That assessment does not modify the original coverage or grant approval.
 

@@ -34,7 +34,9 @@ it.live.skipIf(process.env.ORCHESTRA_TEST_C03_NATIVE !== "true" || process.platf
   yield* ToolSafetySandboxRuntime.ready()
   const prepared = yield* ReviewAxeRuntime.prepare()
   expect(prepared.status, JSON.stringify(prepared)).toBe("prepared")
-  const pass = yield* ReviewAxeRuntime.run({ document: Buffer.from(JSON.stringify({ images: [{ alt: "Blue square" }] })) })
+  const pass = yield* ReviewAxeRuntime.run({
+    document: Buffer.from(JSON.stringify({ images: [{ alt: "Blue square" }, { alt: 'Céu azul & "mar" <paisagem>' }] })),
+  })
   const fail = yield* ReviewAxeRuntime.run({ document: Buffer.from(JSON.stringify({ images: [{}] })) })
   expect(pass.status, JSON.stringify(pass)).toBe("pass")
   expect(fail.status, JSON.stringify(fail)).toBe("fail")

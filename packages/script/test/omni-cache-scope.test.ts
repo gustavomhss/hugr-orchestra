@@ -34,7 +34,21 @@ type Workflow = {
   }>
 }
 
-test("omni gate keeps its dispatch controls and limits every job's cache mode to read", async () => {
+const eventHead = "${{ github.sha }}"
+const artifactHead = "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}"
+
+function checkSource(steps: Step[], checkout: Step) {
+  const guard = artifactStep(steps, "Check the requested source")
+  expect(steps[0]).toBe(guard)
+  expect(steps[1]).toBe(checkout)
+  expect(guard.env?.REQUESTED_REF).toBe("${{ inputs.ref }}")
+  expect(guard.shell).toBe("bash")
+  expect(guard["working-directory"]).toBe(".")
+  expect(guard.if).toBeUndefined()
+  expect(guard["continue-on-error"]).toBeUndefined()
+}
+
+test("omni gate pins every checkout to the event and limits every job's cache mode to read", async () => {
   const workflow = YAML.parse(await Bun.file(path.join(workflows, "omni.yml")).text()) as Workflow
   const inputs = workflow.on?.workflow_dispatch?.inputs
   expect(inputs?.ref?.type).toBe("string")
@@ -52,11 +66,12 @@ test("omni gate keeps its dispatch controls and limits every job's cache mode to
   for (const job of jobs) {
     expect(modes.has(job["cache-mode"])).toBe(true)
     const checkouts = (job.steps ?? []).filter((step) => step.uses?.startsWith("actions/checkout@"))
-    expect(checkouts.length).toBeGreaterThan(0)
-    for (const checkout of checkouts) {
-      expect(checkout.with?.ref).toBe("${{ inputs.ref || '' }}")
-    }
+    expect(checkouts).toHaveLength(1)
+    checkSource(job.steps ?? [], checkouts[0]!)
+    expect(checkouts[0]!.with?.ref).toBe(eventHead)
+    expect(checkouts[0]!.with?.["persist-credentials"]).toBe(false)
   }
+  expect(artifactStep(workflow.jobs!.gate!.steps!, "Rust cache").with?.["save-if"]).toBe("false")
 })
 
 test("artifact builds preserve revision inputs and limit cache mode to read", async () => {
@@ -101,7 +116,11 @@ function artifactPins(workflow: Workflow) {
     expect(job["continue-on-error"]).toBeUndefined()
     const checkouts = (job.steps ?? []).filter((step) => step.uses?.startsWith("actions/checkout@"))
     expect(checkouts).toHaveLength(1)
-    expect(checkouts[0]!.with?.ref).toBe(name === "canonical-main" ? "${{ env.HUGR_PROOF_HEAD }}" : "${{ inputs.ref || '' }}")
+    expect(checkouts[0]!.with?.ref).toBe(name === "canonical-main" ? eventHead : artifactHead)
+    if (name === "build") {
+      checkSource(job.steps ?? [], checkouts[0]!)
+      expect(job.steps![0]!.env?.SOURCE_SHA).toBe(artifactHead)
+    }
     expect(checkouts[0]!.with?.["persist-credentials"]).toBe(false)
     expect([checkouts[0]!.if, checkouts[0]!["continue-on-error"]]).toEqual([undefined, undefined])
     for (const step of job.steps ?? []) expect(step.env?.HUGR_PROOF_HEAD).toBeUndefined()
@@ -120,8 +139,8 @@ function artifactPins(workflow: Workflow) {
   expect(guard.shell).toBe("bash")
   expect(guard.env?.PACK).toBe("${{ inputs.pack }}")
   expect(guard.run?.trim()).toBe([
-    'if [[ "$PACK" != true || ! "$HUGR_PROOF_HEAD" =~ ^[0-9a-f]{40}$ ]]; then',
-    "  echo '::error::Native qualification needs pack=true and a full lowercase Git SHA in ref.'",
+    'if [[ "$PACK" != true || ! "$HUGR_PROOF_HEAD" =~ ^[0-9a-f]{40}$ || "$HUGR_PROOF_HEAD" != "$GITHUB_SHA" ]]; then',
+    "  echo '::error::Native qualification needs pack=true and the full lowercase dispatched SHA in ref.'",
     "  exit 1",
     "fi",
   ].join("\n"))
@@ -155,6 +174,8 @@ test("artifact revision and cache mutations of the real workflow are rejected", 
     (copy) => { copy.jobs!.build!.env!.HUGR_PROOF_HEAD = "${{ inputs.ref }}" },
     (copy) => { copy.jobs!["canonical-main"]!.steps!.find((step) => step.uses?.startsWith("actions/checkout@"))!.with!.ref = "${{ inputs.ref || '' }}" },
     (copy) => { copy.jobs!.build!.steps!.find((step) => step.uses?.startsWith("actions/checkout@"))!.with!.ref = "${{ env.HUGR_PROOF_HEAD }}" },
+    (copy) => { copy.jobs!.build!.steps!.find((step) => step.uses?.startsWith("actions/checkout@"))!.with!.ref = "${{ inputs.ref || '' }}" },
+    (copy) => { copy.jobs!.build!.steps![0]!.env!.SOURCE_SHA = "${{ inputs.ref }}" },
     (copy) => { copy.jobs!["canonical-main"]!.steps = copy.jobs!["canonical-main"]!.steps!.filter((step) => step.name !== mainGuard) },
     (copy) => { const steps = copy.jobs!["canonical-main"]!.steps!; const guard = artifactStep(steps, mainGuard); steps.splice(steps.indexOf(guard), 1); steps.push(guard) },
     (copy) => { const guard = artifactStep(copy.jobs!["canonical-main"]!.steps!, mainGuard); guard.run = guard.run!.replace("{40}", "{1,40}") },

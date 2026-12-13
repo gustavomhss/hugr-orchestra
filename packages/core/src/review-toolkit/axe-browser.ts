@@ -1,6 +1,6 @@
 export * as ReviewAxeBrowser from "./axe-browser"
 
-import { createHash } from "node:crypto"
+import { createHash, randomBytes } from "node:crypto"
 import { lstat, mkdtemp, readdir, readFile, realpath, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
@@ -94,8 +94,43 @@ export const run = Effect.fn("ReviewAxeBrowser.run")(function* (input: { readonl
     )
     const source = yield* Effect.promise(() => readFile(path.join(root, "axe.min.js"), "utf8"))
     if (createHash("sha256").update(source).digest("hex") !== ReviewAxeRuntime.PACKAGE.bundleSha256 || /<\/script/i.test(source)) return refused("bundle-changed")
-    const encoded = Buffer.from(JSON.stringify(parsed)).toString("base64")
-    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Lucy image accessibility</title></head><body><main id="fixture"></main><script>${source}</script><script>(async()=>{const images=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('${encoded}'),c=>c.charCodeAt(0))));for(const [index,item] of images.entries()){const img=document.createElement('img');img.id='lucy-image-'+index;img.width=40;img.height=40;img.src='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="40" height="40"%3E%3Crect width="40" height="40" fill="blue"/%3E%3C/svg%3E';if(Object.hasOwn(item,'alt'))img.setAttribute('alt',item.alt);document.querySelector('#fixture').append(img)}const r=await axe.run(document,{runOnly:{type:'rule',values:['image-alt']}});const output={documentSha256:'${digest}',policySha256:'${ReviewAxeRuntime.POLICY_SHA256}',version:axe.version,violations:r.violations.map(x=>({id:x.id,targets:x.nodes.map(n=>n.target[0])})),passes:r.passes.map(x=>({id:x.id,targets:x.nodes.map(n=>n.target[0])})),incomplete:r.incomplete.map(x=>x.id),inapplicable:r.inapplicable.map(x=>x.id)};document.body.setAttribute('data-lucy-result',btoa(JSON.stringify(output)))})().catch(()=>document.body.setAttribute('data-lucy-error','scan-failed'))</script></body></html>`
+    // Keep the verified bundle and the fixed runner separate from the captured document.
+    const encoded = Buffer.from(JSON.stringify({
+      images: parsed, documentSha256: digest, policySha256: ReviewAxeRuntime.POLICY_SHA256,
+    })).toString("base64")
+    const nonce = randomBytes(24).toString("base64")
+    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'nonce-${nonce}'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Lucy image accessibility</title></head>
+<body data-lucy-input="${encoded}"><main id="fixture"></main>
+<script nonce="${nonce}">${source}</script>
+<script nonce="${nonce}">
+(async () => {
+  const bytes = Uint8Array.from(atob(document.body.dataset.lucyInput), c => c.charCodeAt(0))
+  const input = JSON.parse(new TextDecoder().decode(bytes))
+  for (const [index, item] of input.images.entries()) {
+    const img = document.createElement("img")
+    img.id = "lucy-image-" + index
+    img.width = 40
+    img.height = 40
+    img.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="40" height="40"%3E%3Crect width="40" height="40" fill="blue"/%3E%3C/svg%3E'
+    if (Object.hasOwn(item, "alt")) img.setAttribute("alt", item.alt)
+    document.querySelector("#fixture").append(img)
+  }
+  const result = await axe.run(document, { runOnly: { type: "rule", values: ["image-alt"] } })
+  const summarize = rule => ({ id: rule.id, targets: rule.nodes.map(node => node.target[0]) })
+  const output = {
+    documentSha256: input.documentSha256,
+    policySha256: input.policySha256,
+    version: axe.version,
+    violations: result.violations.map(summarize),
+    passes: result.passes.map(summarize),
+    incomplete: result.incomplete.map(rule => rule.id),
+    inapplicable: result.inapplicable.map(rule => rule.id),
+  }
+  document.body.setAttribute("data-lucy-result", btoa(JSON.stringify(output)))
+})().catch(() => document.body.setAttribute("data-lucy-error", "scan-failed"))
+</script></body></html>`
     const fixture = path.join(scratch, "fixture.html")
     yield* Effect.promise(() => writeFile(fixture, html, { flag: "wx" }))
     const executable = path.join(root, "browser", "chrome-headless-shell")

@@ -64,7 +64,8 @@ runs:
       id: inputs
       shell: bash
       env:
-        RELEASE_TESTS: ${{ runner.os == 'Windows' && github.event_name == 'workflow_dispatch' && github.workflow == 'test' && startsWith(github.ref, 'refs/heads/release-') }}
+        WARM_DEV_CACHE: ${{ github.ref == 'refs/heads/dev' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.workflow_ref == format('{0}/.github/workflows/cache-warm.yml@refs/heads/dev', github.repository) }}
+        RELEASE_TESTS: ${{ runner.os == 'Windows' && github.event_name == 'workflow_dispatch' && github.workflow_ref == format('{0}/.github/workflows/test.yml@{1}', github.repository, github.ref) && startsWith(github.ref, 'refs/heads/release-') }}
       run: |
         set -euo pipefail
         git ls-files -z > "$RUNNER_TEMP/orchestra-install-files"
@@ -76,6 +77,7 @@ runs:
         // A qualification install must never supply the dependency tree for a signing or publishing job.
         const prefix = process.env.RELEASE_TESTS === 'true' ? 'test-only-' : ''
         appendFileSync(process.env.GITHUB_OUTPUT, `hash=${prefix}${key}\n`)
+        appendFileSync(process.env.GITHUB_OUTPUT, `warm-dev-cache=${process.env.WARM_DEV_CACHE}\n`)
         appendFileSync(process.env.GITHUB_OUTPUT, `release-test=${process.env.RELEASE_TESTS}\n`)
         NODE
 
@@ -174,17 +176,17 @@ runs:
       shell: bash
       run: git diff --exit-code -- ':(glob)**/package.json' package.json ':(glob)**/bun.lock' bun.lock ':(glob)**/bun.lockb' bun.lockb
 
-    # Keep ordinary cache writes on dev. A 700 MB copy on each test:ci branch evicts shared entries.
+    # Only the dedicated warmer publishes shared entries. A dev ref alone does not identify its workflow.
     # The release matrix may seed one isolated Windows dependency tree before its unit jobs begin.
     - name: Save Bun dependencies
-      if: runner.os != 'Windows' && steps.modules-cache.outputs.cache-hit != 'true' && steps.bun-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/dev'
+      if: runner.os != 'Windows' && steps.modules-cache.outputs.cache-hit != 'true' && steps.bun-cache.outputs.cache-hit != 'true' && steps.inputs.outputs.warm-dev-cache == 'true'
       uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
         path: ${{ steps.cache.outputs.dir }}
         key: ${{ steps.keys.outputs.bun }}
 
     - name: Save node_modules
-      if: inputs.allow-lockfile-update != 'true' && (inputs.install-flags == '' || inputs.install-flags == '--frozen-lockfile') && steps.modules-cache.outputs.cache-hit != 'true' && (github.ref == 'refs/heads/dev' || (steps.inputs.outputs.release-test == 'true' && inputs.seed-release-tests == 'true' && github.job == 'omni'))
+      if: inputs.allow-lockfile-update != 'true' && (inputs.install-flags == '' || inputs.install-flags == '--frozen-lockfile') && steps.modules-cache.outputs.cache-hit != 'true' && (steps.inputs.outputs.warm-dev-cache == 'true' || (steps.inputs.outputs.release-test == 'true' && inputs.seed-release-tests == 'true' && github.job == 'omni'))
       uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
         path: |

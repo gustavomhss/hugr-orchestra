@@ -6,6 +6,7 @@
 // site, i.e. the ranked frontier the run was cut from, read off the `site:` ledger rows) and prints Markdown.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
+import { armRow } from "./summary-table.mjs"
 
 const dir = process.argv[2]
 if (dir === undefined) {
@@ -74,10 +75,7 @@ const lines = [
   "",
   "| arm | exit | planned sites | visited | candidates (seeded) | quarantined | partial |",
   "| --- | ---- | ------------- | ------- | ------------------- | ----------- | ------- |",
-  ...armRows.map(
-    (r) =>
-      `| ${r.arm} | ${r.code} | ${r.planned} | ${r.visited} | ${r.seeded} | ${r.quarantine} | ${r.partial.replace(/\|/g, "\\|")} |`,
-  ),
+  ...armRows.map(armRow),
   "",
   "`seeded` counts what this run staged; a re-run over the same commit seeds 0 for candidates already staged.",
   "Exit 1 is a partial pass (the per-arm budget was reached). Each arm's ranked frontier is in `frontier-<arm>.tsv`.",
