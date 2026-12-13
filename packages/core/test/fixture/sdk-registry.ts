@@ -8,7 +8,7 @@ const sdk = sdkPackageMetadata()
 export const planted = 'throw new Error("planted SDK copy ran"); export const tool = () => {}; export const marker = true\n'
 
 // Real HTTP packuments and npm tarballs, consumed by the installed Arborist/pacote.
-export async function registry(root: string) {
+export async function registry(root: string, archiveOrigin?: string) {
   const packages = new Map<string, { manifest: Record<string, unknown>; bytes: Buffer }>()
   const hits: string[] = []
   const held = new Map<string, { entered: () => void; wait: Promise<void> }>()
@@ -56,7 +56,7 @@ export async function registry(root: string) {
       packages.set(name, {
         bytes,
         manifest: { ...pkg, dist: {
-          tarball: `${url}/tarballs/${encodeURIComponent(name)}.tgz`,
+          tarball: `${archiveOrigin ?? url}/tarballs/${encodeURIComponent(name)}.tgz`,
           integrity: `sha512-${createHash("sha512").update(bytes).digest("base64")}`,
         } },
       })

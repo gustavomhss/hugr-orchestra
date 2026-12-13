@@ -51,6 +51,22 @@ export function AtlasMemoryPullRequests(props: { records: readonly AtlasMemoryPr
   )
 }
 
+export function AtlasMemoryRuleContent(props: { text: string; scope: string; grounding?: string }) {
+  const language = useLanguage()
+  return (
+    <>
+      <p dir="auto">{props.text}</p>
+      <small class="atk-rule-scope">
+        {language.t("orchestra.atlas.activity.recordedScope")}
+        <code dir="ltr">{props.scope}</code>
+      </small>
+      <Show when={props.grounding}>
+        <small dir="auto">{props.grounding}</small>
+      </Show>
+    </>
+  )
+}
+
 export function AtlasMemoryOtherRules(props: { rules: readonly AtlasMemoryRule[] }) {
   const language = useLanguage()
   return (
@@ -65,11 +81,7 @@ export function AtlasMemoryOtherRules(props: { rules: readonly AtlasMemoryRule[]
         <For each={props.rules}>
           {(rule) => (
             <div class="atk-memory-rule">
-              <p dir="auto">{rule.rule}</p>
-              <code dir="ltr" title={rule.scope}>{rule.scope}</code>
-              <Show when={rule.grounding}>
-                <small dir="auto">{rule.grounding}</small>
-              </Show>
+              <AtlasMemoryRuleContent text={rule.rule} scope={rule.scope} grounding={rule.grounding} />
             </div>
           )}
         </For>

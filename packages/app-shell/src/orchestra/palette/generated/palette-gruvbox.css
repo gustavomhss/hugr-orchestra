@@ -2200,6 +2200,9 @@ html[data-orchestra-palette="gruvbox"][data-color-scheme] body[data-new-layout] 
 [data-orchestra-palette="gruvbox"] .home-range button:active:where(:not(:disabled, [aria-disabled="true"])) {
   background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
 }
+[data-orchestra-palette="gruvbox"] .home-start-session [role="status"] {
+  color: var(--mx-dim);
+}
 [data-orchestra-palette="gruvbox"] .home-kpi {
   border: 1px solid var(--orchestra-border-muted);
   background: var(--orchestra-surface);

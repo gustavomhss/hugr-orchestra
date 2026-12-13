@@ -92,6 +92,25 @@ test("relative executable overrides and project-relative observation directories
   })
 })
 
+test.skipIf(process.platform !== "linux")("matching ACP error fields without SDK identity cannot sign the account out", async () => {
+  expectSpawn(import.meta.path)
+  await using f = await fixture("1.5.29")
+  await Effect.runPromise(Effect.scoped(Effect.gen(function* () {
+    const account = yield* GeminiAccount.make(f.options)
+    if (!account.invocation) throw new Error("Missing fixture invocation")
+    const attempt = yield* account.observer.begin({ ...account.invocation, coreSessionID: "fixture-session" })
+    attempt.rejected(new Error("Gemini ACP setup failed", {
+      cause: { code: -32000, message: "Authentication required" },
+    }))
+    attempt.close()
+    expect(yield* account.inspect).toEqual({
+      account: { installation: "installed", authentication: "unknown" },
+      version: "1.5.29", reason: "session-unavailable",
+    })
+  })).pipe(Effect.provide(processes)))
+  expect(await f.calls()).toEqual(["--version"])
+})
+
 test.skipIf(process.platform !== "linux")("shared account polls reuse captured installation without creating sessions or claiming host qualification", async () => {
   expectSpawn(import.meta.path)
   await using f = await fixture("1.5.29")

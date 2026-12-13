@@ -5,7 +5,7 @@
 [Current source map](source-paths.md) · [Source registry](../../script/skill-source-registry.json)
 
 Use this page to choose the source that owns the work. Each source name opens its authored directory.
-The inventory contains **396 tracked SKILL.md files across 16 source groups**, including nested skill nodes.
+The inventory contains **400 tracked SKILL.md files across 20 source groups**, including nested skill nodes.
 
 - Changing a specialist tree: start with [seat skill tree maintenance](../../.orchestra/skills/seat-skill-tree-maintenance/SKILL.md), then its shipped source below.
 - Changing orchestration: start with [Maestro ownership](../../.orchestra/skills/maestro-ownership/SKILL.md).
@@ -20,8 +20,12 @@ Seat definitions declare the entry roots and access scope. Nested nodes and shar
 | [Maestro playbooks](../../modules/maestro/coordination/playbooks) | Maestro | shipped-playbook | 51 | Orchestration and project management playbooks embedded with the application. |
 | [archie planning](../../modules/specialists/archie/skills) | archie | shipped-seat | 11 | Planning, work packages and hooks for the archie seat. |
 | [backend implementation](../../modules/specialists/backend/skills) | backend | shipped-seat | 60 | Implementation and engineering procedures for the backend seat. |
+| [billy security controls](../../modules/specialists/billy/skills) | billy | shipped-seat | 1 | Advisory review of documented safeguards and supplied evidence for the billy seat. |
+| [frankie audit evidence](../../modules/specialists/frankie/skills) | frankie | shipped-seat | 1 | Tracing decisions to revisions, approvals and receipts for the frankie seat. |
 | [jimmy research](../../modules/specialists/jimmy/skills) | jimmy | shipped-seat | 2 | Web research and calibration for the jimmy seat. |
 | [lucy review](../../modules/specialists/lucy/skills) | lucy | shipped-seat | 68 | Review procedures, lenses and audits for the lucy seat. |
+| [patty frontend implementation](../../modules/specialists/patty/skills) | patty | shipped-seat | 1 | Scoped interface changes, accessibility and visual checks for the patty seat. |
+| [rosie documentation](../../modules/specialists/rosie/skills) | rosie | shipped-seat | 1 | Documentation changes grounded in implementation and test evidence for the rosie seat. |
 | [Shared team stack](../../modules/specialists/team/skills) | Maestro and specialist seats | shipped-seat | 25 | One authored team-stack tree shared by seats that declare its roots. |
 
 ## Maintenance instructions

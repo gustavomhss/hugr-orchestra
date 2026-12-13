@@ -2,7 +2,7 @@ export * as ReadTool from "./read"
 
 import { ToolFailure } from "@orchestra/llm"
 import path from "node:path"
-import { Effect, Layer, Option, Schema } from "effect"
+import { Effect, Layer, Schema } from "effect"
 import { makeLocationNode } from "../effect/app-node"
 import { FileSystem } from "../filesystem"
 import { Image } from "../image"
@@ -120,12 +120,6 @@ const layer = Layer.effectDiscard(
               return !!recipient && !!contentOwner && !recipient.time.archived && !contentOwner.time.archived &&
                 SessionStore.matchesLocation(recipient, location) && SessionStore.matchesLocation(contentOwner, location)
             })
-            const withOwner = (sessionID: string, load: Effect.Effect<string, ReadReferences.ReferenceError>) =>
-              SessionStore.withPlacement(sessions, SessionSchema.ID.make(sessionID), "read", Effect.gen(function* () {
-                if (!(yield* validateOwner(sessionID))) return yield* new ReadReferences.ReferenceError({ reason: "unavailable" })
-                return yield* load
-              })).pipe(Effect.flatMap((result) => Option.isSome(result)
-                ? Effect.succeed(result.value) : Effect.fail(new ReadReferences.ReferenceError({ reason: "unavailable" }))))
             const prepared = input.ref === undefined ? undefined
               : yield* references.resolve(input.ref, context.sessionID, validateOwner)
             const operation = prepared?.operation
@@ -215,8 +209,25 @@ const layer = Layer.effectDiscard(
               }
               yield* permission.assert({ action: name, resources: [storage.resource], save: ["*"],
                 sessionID: context.sessionID, agent: context.agent, source })
+              if (prepared?.shared) yield* references.resolve(prepared.ref, context.sessionID, validateOwner)
               yield* revalidate(directory, storage)
             })
+            // Consent can outlive a placement or a grant. Keep both Sessions in place
+            // from the post-consent check through acquisition, even for a fresh source page.
+            const grant = prepared ?? baseline
+            if (grant?.shared) {
+              if (!(yield* SessionStore.acquirePlacement(sessions, SessionSchema.ID.make(grant.ownerSessionID), "read")) ||
+                !(yield* SessionStore.acquirePlacement(sessions, context.sessionID, "read")))
+                return yield* new ReadReferences.ReferenceError({ reason: "unavailable" })
+              if (prepared) yield* references.resolve(prepared.ref, context.sessionID, validateOwner)
+              if (baseline) yield* ReadBaselines.resolve(references, baseline.ref, context.sessionID, validateOwner)
+            }
+            const withOwner = (sessionID: string, load: Effect.Effect<string, ReadReferences.ReferenceError>) =>
+              Effect.gen(function* () {
+                if (!grant?.shared || grant.ownerSessionID !== sessionID || !(yield* validateOwner(sessionID)))
+                  return yield* new ReadReferences.ReferenceError({ reason: "unavailable" })
+                return yield* load
+              })
             yield* revalidate(requestedPath, target)
             if (operation?.kind === "retained") {
               if (operation.source.gitCommonDir) yield* authorizeGitStorage(operation.source.gitCommonDir)
@@ -453,6 +464,7 @@ const layer = Layer.effectDiscard(
             }
             return presentation
           }).pipe(
+            Effect.scoped,
             Effect.mapError((error) => {
               if (error instanceof ToolFailure) return error
               if (input.select && "since" in input.select &&

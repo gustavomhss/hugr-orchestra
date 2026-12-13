@@ -19,6 +19,9 @@ import { ReadTool } from "@orchestra/core/tool/read"
 import { WriteTool } from "@orchestra/core/tool/write"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { ToolOutputStore } from "@orchestra/core/tool-output-store"
+import { ReadReferences } from "../src/tool/read-references"
+import { ReadSharing } from "../src/tool/read-sharing"
+import { tmpdir } from "./fixture/tmpdir"
 import { tempLocationLayer } from "./fixture/location"
 import { toolIdentity } from "./lib/tool"
 import { testEffect } from "./lib/effect"
@@ -38,6 +41,7 @@ const it = testEffect(
       ToolRegistry.node,
       ToolRegistry.toolsNode,
       ReadTool.node,
+      ReadReferences.node,
       WriteTool.node,
       FSUtil.node,
     ]),
@@ -149,6 +153,63 @@ it.live(
       const fs = yield* FSUtil.Service
       expect(yield* fs.readFileString(path.join(location.directory, "private/secret.txt"))).toBe("PRIVATE_SENTINEL")
     }),
+)
+
+it.live("a real Session handoff does not transfer read or external-directory approval", () =>
+  Effect.gen(function* () {
+    yield* setup([{ action: "*", resource: "*", effect: "allow" }])
+    const database = yield* Database.Service
+    const location = yield* Location.Service
+    const sessions = yield* SessionStore.Service
+    const registry = yield* ToolRegistry.Service
+    const references = yield* ReadReferences.Service
+    const saved = yield* PermissionSaved.Service
+    const external = yield* Effect.acquireRelease(
+      Effect.promise(() => tmpdir()),
+      (dir) => Effect.promise(() => dir[Symbol.asyncDispose]()),
+    )
+    const file = path.join(external.path, "pages.txt")
+    yield* Effect.promise(() => Bun.write(file, "source page\nrecipient page"))
+    const child = SessionV2.ID.make("ses_permission_recipient")
+    yield* database.db.insert(SessionTable).values({
+      id: child, parent_id: sessionID, project_id: location.project.id, directory: location.directory,
+      slug: "recipient", title: "recipient", version: "test", agent: agentID,
+    }).run().pipe(Effect.orDie)
+    const tools = yield* registry.materialize()
+    const first = yield* tools.settle({
+      ...toolIdentity, sessionID, agent: agentID,
+      call: { type: "tool-call", name: "read", id: "first-page", input: { path: file, limit: 1 } },
+    })
+    expect(first.result.type).toBe("text")
+    expect(String(first.result.value)).toContain("source page")
+    const page = Schema.Struct({ read: Schema.Struct({ next: Schema.Struct({ ref: Schema.String }) }) })
+    const ref = Schema.decodeUnknownSync(page)(first.output?.structured).read.next.ref
+    const handoff = ReadReferences.invocation({ sessionID, callID: "handoff" })
+    const transferred = yield* ReadSharing.transfer({ references, sessions, location, from: sessionID, to: child, text: ref })
+      .pipe(Effect.provideService(ReadReferences.CurrentInvocation, handoff))
+    yield* references.finish(handoff, true)
+    expect(transferred.shared).toEqual([ref])
+
+    const next = (id: string) => tools.settle({
+      ...toolIdentity, sessionID: child, agent: agentID,
+      call: { type: "tool-call", name: "read", id, input: { ref } },
+    })
+    for (const action of ["external_directory", "read"]) {
+      yield* saved.add({ projectID: location.project.id, action, resources: ["*"] })
+      yield* database.db.update(SessionTable)
+        .set({ permission: [{ permission: action, pattern: "*", action: "deny" }] })
+        .where(eq(SessionTable.id, child)).run().pipe(Effect.orDie)
+      const refused = yield* next("denied-" + action)
+      expect(refused.result.type).toBe("error")
+      expect(String(refused.result.value)).toContain("deny rules: " + action)
+      expect(JSON.stringify(refused)).not.toContain("recipient page")
+    }
+    yield* database.db.update(SessionTable).set({ permission: [] })
+      .where(eq(SessionTable.id, child)).run().pipe(Effect.orDie)
+    const allowed = yield* next("approved")
+    expect(allowed.result.type).toBe("text")
+    expect(String(allowed.result.value)).toContain("recipient page")
+  }),
 )
 
 it.effect("Session allow overrides agent ask while missing-agent deny remains closed", () =>

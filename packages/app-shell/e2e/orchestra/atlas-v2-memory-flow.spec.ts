@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test"
-import { SYNTHETIC } from "./atlas-v2-synthetic.data"
+import { SYNTHETIC, syntheticSnapshot } from "./atlas-v2-synthetic.data"
 import { setupSyntheticAtlas } from "./atlas-v2-synthetic.fixture"
 import { createCaptureHarness } from "./atlas-v2-capture.helpers"
 
@@ -353,3 +353,47 @@ for (const width of [1440, 390])
       }
     }
   })
+
+test("Atlas 2 shows multiline instructions as one recorded entry with a labelled scope @production-channel", async ({ page }, testInfo) => {
+  if (!process.env.CI) throw new Error("Run Atlas regressions through GitHub Actions test-ci, not locally")
+  expect(testInfo.config.metadata.bundle).toBe("production")
+  const fixture = await setupSyntheticAtlas(page, "light")
+  const text = [
+    "1. Check the source. [Source: AGENTS.md:8]",
+    "2. Preserve  double spaces.",
+    "3. Keep <code> literal.",
+    "4. Preserve the original wording.",
+    "5. Review the result.",
+  ].join("\n")
+  fixture.setSnapshot({
+    ...syntheticSnapshot,
+    memory: {
+      ...syntheticSnapshot.memory,
+      backend: syntheticSnapshot.memory.backend.map((record) =>
+        record.kind === "project" ? { ...record, text, scope: "*" } : record,
+      ),
+    },
+  })
+  const h = createCaptureHarness(page, testInfo, fixture, { width: 1440, height: 900, theme: "light" })
+  let completed = false
+  try {
+    await h.go("memory", {}, "backend")
+    const project = h.surface("memory-workspace").locator(".atk-project-rules")
+    await expect(project.getByText("Registros: 1", { exact: true })).toBeVisible()
+    const rule = project.locator(".atk-memory-rule")
+    await expect(rule).toHaveCount(1)
+    await expect(rule.locator("p")).toHaveJSProperty("innerText", text)
+    await expect(rule.locator(".atk-rule-scope")).toContainText("Escopo registrado")
+    await expect(rule.locator(".atk-rule-scope code")).toHaveText("*")
+    await h.capture("memory-record-lines", project)
+    h.healthy(["memory-record-lines"])
+    completed = true
+  } finally {
+    try {
+      await h.finish(completed)
+    } finally {
+      await page.close()
+      await fixture.dispose()
+    }
+  }
+})

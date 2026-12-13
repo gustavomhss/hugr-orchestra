@@ -1,7 +1,6 @@
 export * as ClaudeCodeHost from "./host"
 
 import type { CanUseTool, HookCallback, PermissionResult, SDKMessage, SDKUserMessage } from "@anthropic-ai/claude-agent-sdk"
-import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js"
 import type { Host } from "@orchestra/core/host"
 import { makeLocationNode } from "@orchestra/core/effect/app-node"
 import { ExecutionHost, HostedDelivery, HostedToolSettlement } from "@orchestra/core/session/runner"
@@ -566,6 +565,7 @@ function follow(iterator: AsyncIterator<SDKMessage>, live: Background, turn: Exe
 
 /** The `orchestra` MCP server: lists the served tools and settles each call through the runner. */
 async function server(tools: ReadonlyArray<ToolDefinition>, callID: (name: string, args: Record<string, unknown>) => string, execute: ExecutionHost.Turn["execute"], governedLoad: () => void) {
+  const { CallToolRequestSchema, ListToolsRequestSchema } = await import("@modelcontextprotocol/sdk/types.js")
   const { createSdkMcpServer } = await import("@anthropic-ai/claude-agent-sdk")
   const mcp = createSdkMcpServer({ name: MCP_SERVER, tools: [] })
   mcp.instance.server.setRequestHandler(ListToolsRequestSchema, async () => ({

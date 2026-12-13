@@ -83,9 +83,28 @@ test("inconsistent event, checkout, repository, ref and merge parents fail resol
   }
 })
 
-test("valid feature, direct and forced pushes grant nothing without consulting PR authorization", async () => {
+test("every feature branch in Atlas runtime checks receives zero approvals without consulting GitHub", async () => {
+  const workflow = YAML.parse(await Bun.file(path.join(repo, workflowPath)).text()) as { on: { push: { branches: string[] } } }
+  const branches = workflow.on.push.branches.filter((branch) => branch !== "dev")
+  expect(branches.sort()).toEqual(["atlas-apple-signing", "atlas-platform-delivery"])
+  for (const branch of branches) {
+    const f = fixture()
+    f.context.ref = "refs/heads/" + branch
+    f.event.ref = f.context.ref
+    expect(await resolveMergeApprovals(f.context, token, f.request)).toMatchObject({
+      status: "resolved", reason: "feature-branch", approved: [], labels: [], source: { ref: f.context.ref },
+    })
+    expect(f.calls).toEqual([])
+  }
+  const f = fixture()
+  f.context.ref = "refs/heads/atlas-apple-signing-extra"
+  f.event.ref = f.context.ref
+  await expect(resolveMergeApprovals(f.context, token, f.request)).rejects.toThrow("GUARD_APPROVAL_REF")
+  expect(f.calls).toEqual([])
+})
+
+test("valid direct and forced pushes grant nothing without consulting PR authorization", async () => {
   for (const mutate of [
-    (f: ReturnType<typeof fixture>) => { f.context.ref = "refs/heads/atlas-platform-delivery"; f.event.ref = f.context.ref },
     (f: ReturnType<typeof fixture>) => { f.context.parents = [base] },
     (f: ReturnType<typeof fixture>) => { f.context.parents = [base, head, other] },
     (f: ReturnType<typeof fixture>) => { f.event.forced = true },

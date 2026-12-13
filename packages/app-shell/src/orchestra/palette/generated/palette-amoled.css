@@ -2199,6 +2199,9 @@ html[data-orchestra-palette="amoled"][data-color-scheme] body[data-new-layout] [
 [data-orchestra-palette="amoled"] .home-range button:active:where(:not(:disabled, [aria-disabled="true"])) {
   background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
 }
+[data-orchestra-palette="amoled"] .home-start-session [role="status"] {
+  color: var(--mx-dim);
+}
 [data-orchestra-palette="amoled"] .home-kpi {
   border: 1px solid var(--orchestra-border-muted);
   background: var(--orchestra-surface);

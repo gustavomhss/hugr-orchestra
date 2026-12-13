@@ -1,0 +1,25 @@
+diff --git a/lib/arborist/reify.js b/lib/arborist/reify.js
+--- a/lib/arborist/reify.js
++++ b/lib/arborist/reify.js
+@@ -994,6 +994,19 @@
+       // #registryResolved applies replace-registry-host, rewriting a public-registry pin to the configured proxy/mirror so it matches.
+       const resolvedURL = new URL(this.#registryResolved(node.resolved))
+-      // pickRegistry only consults spec.scope, so a bare-name (tag) parse is sufficient and avoids a node.version dependency.
+-      const registry = new URL(pickRegistry(npa(node.name), this.options))
++      // npm aliases install under a different name. Only the declared target's
++      // scope can select its registry. Never trust a package name on its own.
++      const name = node.packageName || node.name
++      if (name !== node.name) {
++        if (!node.edgesIn?.size) {
++          return false
++        }
++        for (const edge of node.edgesIn) {
++          const spec = npa.resolve(edge.name, edge.spec)
++          if (!edge.valid || spec.type !== 'alias' || spec.subSpec.name !== name) {
++            return false
++          }
++        }
++      }
++      const registry = new URL(pickRegistry(npa(name), this.options))
+       const registryPath = registry.pathname.replace(/\/?$/, '/')
+       return resolvedURL.origin === registry.origin &&

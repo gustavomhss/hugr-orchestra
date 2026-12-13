@@ -14,6 +14,8 @@ export interface Options {
   readonly cwd: string
   readonly env: Record<string, string | undefined>
   readonly diagnosticName: string
+  /** Keep incomplete stdout away from decoders that parse and log pending bytes on cancellation. */
+  readonly bufferOutputFrames?: boolean
 }
 
 export interface Transport {
@@ -48,8 +50,9 @@ export function withTransport<A, E, R>(options: Options, use: (transport: Transp
     const failed = yield* Deferred.make<never, Error>()
     const toChild = new TransformStream<Uint8Array, Uint8Array>()
     const fail = (error: Error) => Deferred.fail(failed, error).pipe(Effect.asVoid)
-    // Preserve byte boundaries exactly. The protocol SDK still owns decoding, framing and JSON validation.
+    // Flush an unterminated final frame on normal EOF only, never on interruption or budget failure.
     const fromChild = Stream.toReadableStream(bounded(child.stdout, label, "stdout", fail).pipe(
+      (output) => options.bufferOutputFrames ? completeFrames(output) : output,
       Stream.interruptWhen(Deferred.await(closed)),
     ))
     yield* bounded(Stream.fromReadableStream({
@@ -98,5 +101,30 @@ function bounded<E, R>(
       }
       return Effect.succeed(chunk)
     })))
+  })
+}
+
+// Applied after the byte limit. Keep a single growing buffer for fragmented frames, and forward
+// complete chunks without copying. The SDK still owns UTF-8 decoding and protocol validation.
+function completeFrames<E, R>(source: Stream.Stream<Uint8Array, E, R>) {
+  return Stream.suspend(() => {
+    let tail = new Uint8Array(0)
+    let used = 0
+    const frames = source.pipe(Stream.map((chunk) => {
+      const end = chunk.lastIndexOf(10) + 1
+      if (!used && end === chunk.length) return chunk
+      const ready = end && used ? Buffer.concat([tail.subarray(0, used), chunk.subarray(0, end)]) : chunk.subarray(0, end)
+      if (end) used = 0
+      const next = used + chunk.length - end
+      if (tail.length < next) {
+        const grown = new Uint8Array(Math.min(MAX_FRAME_BYTES, Math.max(next, tail.length * 2)))
+        grown.set(tail.subarray(0, used))
+        tail = grown
+      }
+      tail.set(chunk.subarray(end), used)
+      used = next
+      return ready
+    }), Stream.filter((chunk) => chunk.length > 0))
+    return Stream.concat(frames, Stream.suspend(() => used ? Stream.succeed(tail.subarray(0, used)) : Stream.empty))
   })
 }

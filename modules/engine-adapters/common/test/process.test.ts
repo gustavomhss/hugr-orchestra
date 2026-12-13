@@ -8,6 +8,7 @@ import { AppProcess } from "@orchestra/core/process"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
 import { Cause, Effect, Exit, Fiber } from "effect"
 import { AcpProcess } from "../src/acp-process"
+import { AcpSession } from "../src/acp-session"
 import { CliObservation } from "../src/cli-observation"
 import { NdjsonProcess } from "../src/ndjson-process"
 
@@ -46,6 +47,18 @@ function gone(pid: number) {
 const run = <A, E>(effect: Effect.Effect<A, E, AppProcess.Service>) =>
   Effect.runPromise(effect.pipe(Effect.provide(processes)))
 const attempt = <A>(use: () => Promise<A>) => Effect.tryPromise({ try: use, catch: (error) => error })
+
+test("cancellation during ACP loading leaves both caller-owned streams untouched", async () => {
+  const controller = new AbortController()
+  const input = new ReadableStream<Uint8Array>()
+  const output = new WritableStream<Uint8Array>()
+  const opening = AcpSession.open({ input, output, cwd: import.meta.dir, onUpdate: () => {} }, controller.signal)
+  const reason = new Error("ACP scope closed")
+  controller.abort(reason)
+  await expect(opening).rejects.toBe(reason)
+  expect(input.locked).toBe(false)
+  expect(output.locked).toBe(false)
+})
 
 test("native CLI observations require successful, bounded output", async () => {
   expectSpawn(import.meta.path)
@@ -124,6 +137,29 @@ test.skipIf(process.platform !== "linux")("fragmented UTF-8 notifications surviv
   expect(answer.stopReason).toBe("end_turn")
   expect(updates).toEqual(["fixture café ☕"])
   expect(gone(await f.pid())).toBe(true)
+})
+
+test.skipIf(process.platform !== "linux")("the ACP decoder receives a clean final frame but no prefix from an oversized line", async () => {
+  expectSpawn(import.meta.path)
+  const read = (script: string, seen: string[]) => run(NdjsonProcess.withTransport({
+    executable: process.execPath, args: ["--eval", script], cwd: import.meta.dir, env: {},
+    diagnosticName: "fixture", bufferOutputFrames: true,
+  }, (transport) => attempt(async () => {
+    const reader = transport.input.getReader()
+    while (true) {
+      const next = await reader.read()
+      if (next.done) break
+      seen.push(Buffer.from(next.value).toString("utf8"))
+    }
+  })).pipe(Effect.exit))
+  const complete: string[] = []
+  expect(Exit.isSuccess(await read('process.stdout.write("1\\n2")', complete))).toBe(true)
+  expect(complete.join("")).toBe("1\n2")
+  const oversized: string[] = []
+  const rejected = await read(`process.stdout.write("x".repeat(${NdjsonProcess.MAX_FRAME_BYTES + 1}))`, oversized)
+  expect(Exit.isFailure(rejected)).toBe(true)
+  if (Exit.isFailure(rejected)) expect(String(Cause.squash(rejected.cause))).toContain("stdout exceeded the NDJSON frame budget")
+  expect(oversized.length).toBe(0)
 })
 
 test.skipIf(process.platform !== "linux")("an oversized partial NDJSON frame fails the owning ACP scope without waiting for a newline", async () => {

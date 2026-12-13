@@ -29,18 +29,30 @@ test("Atlas source journey is announced by Orca through native keyboard input @p
     const text = bytes.subarray(offset).toString("utf8")
     const output = text.split("\n").filter((line) => line.includes("SPEECH OUTPUT:")).join("\n")
     const dispatched = text.split("\n").filter((line) => line.includes("SPEECH DISPATCHER: Speaking")).join("\n")
-    const utterances = (value: string, prefix: string) => value.split("\n").map((line) => {
-      const spoken = line.slice(line.indexOf(prefix) + prefix.length)
-      const voice = spoken.indexOf("' {")
-      return spoken.slice(0, voice < 0 ? spoken.lastIndexOf("'") : voice).replace(/<[^>]*>/g, "")
-        .replaceAll("&amp;", "&").replaceAll("&lt;", "<").replaceAll("&gt;", ">")
-    }).join(" ").replace(/\s+/g, " ").trim()
+    // Parse speech markup once, in an inert XML document. Keep the raw lines as evidence.
+    const utterances = await page.evaluate((logs) => {
+      const parser = new DOMParser()
+      const read = (value: string, prefix: string) => value.split("\n").flatMap((line) => {
+        const start = line.indexOf(prefix)
+        if (start < 0) return []
+        const spoken = line.slice(start + prefix.length)
+        const voice = spoken.indexOf("' {")
+        const end = voice < 0 ? spoken.lastIndexOf("'") : voice
+        if (end < 0) return []
+        const text = spoken.slice(0, end)
+        const document = parser.parseFromString("<speech>" + text + "</speech>", "application/xml")
+        return document.querySelector("parsererror") ? text : document.documentElement.textContent
+      }).join(" ").replace(/\s+/g, " ").trim()
+      return {
+        spokenText: read(logs.output, "SPEECH OUTPUT: '"),
+        dispatchedText: read(logs.dispatched, "SPEECH DISPATCHER: Speaking '"),
+      }
+    }, { output, dispatched })
     return {
       byteStart: offset,
       byteEnd: bytes.byteLength,
       output, dispatched,
-      spokenText: utterances(output, "SPEECH OUTPUT: '"),
-      dispatchedText: utterances(dispatched, "SPEECH DISPATCHER: Speaking '"),
+      ...utterances,
       keyboard: text.split("\n").filter((line) => /KEYBOARDEVENT|KEYBOARD EVENT|KeyboardEvent/.test(line)).join("\n"),
     }
   }

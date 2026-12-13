@@ -32,7 +32,7 @@ export async function reconcile(tree: Arborist.Node, directory: string, dist: { 
   if (targets.size) await tree.meta?.save()
 }
 
-// Shrinkwrap.add is present in the installed Arborist 9 SPI, but omitted from
+// Shrinkwrap.add is present in the installed Arborist 10 SPI, but omitted from
 // its public declarations. Fail if that capability disappears; never skip it.
 function addMetadata(meta: Arborist.Shrinkwrap, node: Arborist.Node) {
   if (!("add" in meta) || typeof meta.add !== "function")

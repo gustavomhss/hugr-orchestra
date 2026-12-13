@@ -28,6 +28,8 @@ The local server runs in a folder of its own, `global` inside the app's data fol
 
 The window paints before the app looks for updates or tidies its saved window data; both now wait until the first window is shown. While the local server starts, the app already loads the Home and session screens, and it does not ask the server whether it is up a second time once the server has answered the app's own startup check.
 
+On macOS the app checks its bundled components while it loads the shell environment. When the local server starts listening, the app can immediately retry its authenticated health check. It still requires a healthy response with the expected version before proceeding. The offline model catalog loads when first needed.
+
 ## The app itself fails before a window opens
 
 If the app fails very early (for example an unreadable settings file), it shows a dialog titled "HuGR Orchestra could not start" with a short message and the log folder, then exits. The log folder is `logs` inside the app's data folder; each run has its own timestamped folder, and `main.log` has the full error.

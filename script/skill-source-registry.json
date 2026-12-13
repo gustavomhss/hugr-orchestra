@@ -82,6 +82,22 @@
       "purpose": "Implementation and engineering procedures for the backend seat."
     },
     {
+      "id": "specialist-billy",
+      "path": "modules/specialists/billy/skills",
+      "title": "billy security controls",
+      "owner": "billy",
+      "lifecycle": "shipped-seat",
+      "purpose": "Advisory review of documented safeguards and supplied evidence for the billy seat."
+    },
+    {
+      "id": "specialist-frankie",
+      "path": "modules/specialists/frankie/skills",
+      "title": "frankie audit evidence",
+      "owner": "frankie",
+      "lifecycle": "shipped-seat",
+      "purpose": "Tracing decisions to revisions, approvals and receipts for the frankie seat."
+    },
+    {
       "id": "specialist-jimmy",
       "path": "modules/specialists/jimmy/skills",
       "title": "jimmy research",
@@ -96,6 +112,22 @@
       "owner": "lucy",
       "lifecycle": "shipped-seat",
       "purpose": "Review procedures, lenses and audits for the lucy seat."
+    },
+    {
+      "id": "specialist-patty",
+      "path": "modules/specialists/patty/skills",
+      "title": "patty frontend implementation",
+      "owner": "patty",
+      "lifecycle": "shipped-seat",
+      "purpose": "Scoped interface changes, accessibility and visual checks for the patty seat."
+    },
+    {
+      "id": "specialist-rosie",
+      "path": "modules/specialists/rosie/skills",
+      "title": "rosie documentation",
+      "owner": "rosie",
+      "lifecycle": "shipped-seat",
+      "purpose": "Documentation changes grounded in implementation and test evidence for the rosie seat."
     },
     {
       "id": "specialist-team",

@@ -335,7 +335,7 @@ export const WORKFLOWS_COPY = {
   "orchestra.workflows.editor.useInChatTitle": "Start a chat that asks Maestro to use this workflow",
   "orchestra.workflows.editor.unpublish": "Unpublish",
   "orchestra.workflows.editor.discardChanges": "Discard unpublished changes",
-  "orchestra.workflows.editor.serverIssue.noSteps": "Add a first step after Start.",
+  "orchestra.workflows.editor.serverIssue.noSteps": "Add a work step. Context and human approval alone cannot run.",
   "orchestra.workflows.editor.serverIssue.noAction": "Add at least one action.",
   "orchestra.workflows.editor.serverIssue.duplicateCheck": "Two checks share a name. Give each check its own name.",
   "orchestra.workflows.editor.serverIssue.phase":
@@ -463,12 +463,11 @@ export const WORKFLOWS_COPY = {
   "orchestra.workflows.issue.check-repeated": "{{name}}: two checks are both called “{{id}}”. Each check needs its own name.",
   "orchestra.workflows.issue.inject-empty": "{{name}} needs text or a file to hand over.",
   "orchestra.workflows.issue.context-alone": "{{name}} has no step after it to receive it.",
-  "orchestra.workflows.issue.human-unsupported": "{{name}}: Maestro can't run Human approval steps. Remove this step.",
   "orchestra.workflows.issue.phase-gap":
     "The {{phase}} phase must be one unbroken run of steps. Move {{name}} into the phase or out of the middle of it.",
   "orchestra.workflows.issue.skill-missing":
     "{{name}} uses the skill “{{skill}}”, which doesn't exist. Choose another skill, or No skill.",
-  "orchestra.workflows.issue.no-steps": "Add a first step after Start.",
+  "orchestra.workflows.issue.no-steps": "Add a work step. Context and human approval alone cannot run.",
   "orchestra.workflows.issue.no-trigger": "Add a trigger.",
   "orchestra.workflows.issue.trigger-count": "A hook has exactly one trigger.",
   "orchestra.workflows.issue.needs-before": "{{name}} needs a Before event. The operation has already happened.",
@@ -987,7 +986,7 @@ export const WORKFLOWS_COPY_BR: Record<keyof typeof WORKFLOWS_COPY, string> = {
   "orchestra.workflows.editor.useInChatTitle": "Iniciar um chat que pede ao Maestro para usar este workflow",
   "orchestra.workflows.editor.unpublish": "Despublicar",
   "orchestra.workflows.editor.discardChanges": "Descartar alterações não publicadas",
-  "orchestra.workflows.editor.serverIssue.noSteps": "Adicione uma primeira etapa depois de Start.",
+  "orchestra.workflows.editor.serverIssue.noSteps": "Adicione uma etapa de trabalho. Só contexto e aprovação humana não bastam.",
   "orchestra.workflows.editor.serverIssue.noAction": "Adicione pelo menos uma ação.",
   "orchestra.workflows.editor.serverIssue.duplicateCheck": "Duas verificações têm o mesmo nome. Dê a cada uma o seu próprio nome.",
   "orchestra.workflows.editor.serverIssue.phase":
@@ -1116,13 +1115,11 @@ export const WORKFLOWS_COPY_BR: Record<keyof typeof WORKFLOWS_COPY, string> = {
     "{{name}}: duas verificações se chamam “{{id}}”. Cada verificação precisa do seu próprio nome.",
   "orchestra.workflows.issue.inject-empty": "{{name}} precisa de um texto ou de um arquivo para entregar.",
   "orchestra.workflows.issue.context-alone": "{{name}} não tem um passo depois para recebê-lo.",
-  "orchestra.workflows.issue.human-unsupported":
-    "{{name}}: o Maestro não consegue executar etapas de Aprovação humana. Remova esta etapa.",
   "orchestra.workflows.issue.phase-gap":
     "A fase {{phase}} precisa ser um trecho contínuo de etapas. Mova {{name}} para dentro da fase ou para fora do meio dela.",
   "orchestra.workflows.issue.skill-missing":
     "{{name}} usa a skill “{{skill}}”, que não existe. Escolha outra skill, ou Sem skill.",
-  "orchestra.workflows.issue.no-steps": "Adicione uma primeira etapa depois de Start.",
+  "orchestra.workflows.issue.no-steps": "Adicione uma etapa de trabalho. Só contexto e aprovação humana não bastam.",
   "orchestra.workflows.issue.no-trigger": "Adicione um gatilho.",
   "orchestra.workflows.issue.trigger-count": "Um hook tem exatamente um gatilho.",
   "orchestra.workflows.issue.needs-before": "{{name}} precisa de um evento Antes. A operação já aconteceu.",

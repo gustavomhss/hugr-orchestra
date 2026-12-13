@@ -178,9 +178,9 @@ const layer = Layer.effect(
       yield* governance.beforeTurn(session)
       const workflow = attempt.terminal ? undefined
         : yield* RelayWorkflowSession.current(session.id).pipe(Effect.provide(workflowContext), Effect.orDie)
-      if (workflow?.view.pending) {
+      if (workflow?.view.pending || (workflow?.view.human && workflow.view.state === "active")) {
         const advances = yield* RelayWorkflowSession.reconcile(workflow).pipe(Effect.provide(workflowContext), Effect.orDie)
-        if (advances || !promotion) return { type: advances ? "workflow-reconciled" : "workflow-complete" } as const
+        if (advances || workflow.view.human || !promotion) return { type: advances ? "workflow-reconciled" : "workflow-complete" } as const
       }
       if (workflow?.view.state === "complete" && !promotion) return { type: "workflow-complete" as const }
       const agent = yield* agents.select(session.agent)

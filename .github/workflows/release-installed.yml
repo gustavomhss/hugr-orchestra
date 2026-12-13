@@ -181,23 +181,7 @@ jobs:
           run-id: ${{ inputs.desktop_run }}
           name: release-desktop-feed
           path: ${{ runner.temp }}/feed
-      - name: Reserve Linux delivery evidence path
-        run: echo "ORCHESTRA_DELIVERY_EVIDENCE=$RUNNER_TEMP/evidence" >> "$GITHUB_ENV"
-      - name: Install the verified DEB and the isolated display dependencies
-        run: |
-          set -euo pipefail
-          sudo apt-get update -qq
-          bun --no-env-file apps/desktop/test/installed-release/prepare-linux.ts
-          sudo apt-get install -y --no-install-recommends xvfb xauth dbus-x11
-      - name: Observe the installed renderer and Atlas Code map
-        working-directory: apps/desktop
-        run: |
-          set -euo pipefail
-          driver="$PWD/test/atlas-delivery/installed-release-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.node.mjs"
-          trap 'rm -f -- "$driver"' EXIT
-          bun test/atlas-delivery/build-installed-driver.ts "$driver"
-          cp "$driver" "$ORCHESTRA_DELIVERY_EVIDENCE/driver.node.mjs"
-          xvfb-run -a -s '-screen 0 1600x1200x24 -nolisten tcp' dbus-run-session -- node "$driver"
+      - uses: ./.github/actions/installed-linux-journey
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

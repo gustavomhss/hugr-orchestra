@@ -508,13 +508,18 @@ describe("workflow catalog and publish admission", () => {
     const byID = new Map(listed.map((entry) => [entry.id, entry]))
     expect(byID.get(f.draft.id)).toMatchObject({ publishedVersionID: f.draft.versionId, reason: undefined })
     expect(byID.get(f.draft.id)?.sprint).toEqual(acquired.sprint)
-    expect(byID.get(human.id)).toMatchObject({ publishedVersionID: human.versionId, sprint: undefined,
-      reason: "Human approval steps cannot run yet. Remove them to run this workflow." })
+    const approved = yield* RelayWorkflowBinding.acquire({ ...f.input, documentID: human.id })
+    expect(byID.get(human.id)).toMatchObject({ publishedVersionID: human.versionId, sprint: approved.sprint })
+    expect(approved.sprint.work_packages.at(-1)).toMatchObject({ kind: "human", instructions: "Sign off." })
+    expect(yield* RelayWorkflowBinding.admission(human, f.port.skills)).toEqual(approved.sprint)
     expect(byID.get(profiled.id)?.sprint).toBeUndefined()
     expect(byID.get(profiled.id)?.reason).toContain("design profile")
     // The publish route refuses what the catalog reports.
-    const refusal = yield* RelayWorkflowBinding.admission(human, f.port.skills).pipe(Effect.flip)
-    expect(refusal).toMatchObject({ status: 409, code: "step-unsupported" })
+    const only = yield* f.store.save({ body: yield* AuthoringGraph.project("No worker", {
+      work_packages: [{ id: "sign", kind: "human", instructions: "Sign off." }],
+    }) })
+    expect(yield* RelayWorkflowBinding.admission(only, f.port.skills).pipe(Effect.flip))
+      .toMatchObject({ status: 409, code: "work-required" })
     expect(yield* RelayWorkflowBinding.admission(profiled, f.port.skills).pipe(Effect.flip))
       .toMatchObject({ status: 409, code: "profile-tools-missing" })
     expect(yield* RelayWorkflowBinding.admission(graph, f.port.skills)).toEqual(acquired.sprint)

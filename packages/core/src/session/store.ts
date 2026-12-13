@@ -84,7 +84,14 @@ export function withPlacement<A, E>(
   mode: "read" | "move",
   effect: Effect.Effect<A, E>,
 ) {
-  return Effect.acquireUseRelease(
+  return Effect.scoped(acquirePlacement(store, sessionID, mode).pipe(
+    Effect.flatMap((held) => held ? effect.pipe(Effect.asSome) : Effect.succeedNone),
+  ))
+}
+
+/** Keep the placement until the enclosing operation exits, including failure and interruption. */
+export function acquirePlacement(store: Interface, sessionID: SessionSchema.ID, mode: "read" | "move") {
+  return Effect.acquireRelease(
     Effect.sync(() => {
       const active = placementUses.get(store) ?? new Map<SessionSchema.ID, number>()
       const count = active.get(sessionID) ?? 0
@@ -93,13 +100,12 @@ export function withPlacement<A, E>(
       placementUses.set(store, active)
       return active
     }),
-    (active) => active ? effect.pipe(Effect.asSome) : Effect.succeedNone,
     (active) => Effect.sync(() => {
       const count = active?.get(sessionID) ?? 0
       if (count > 1) active?.set(sessionID, count - 1)
       if (count === 1 || count === -1) active?.delete(sessionID)
     }),
-  )
+  ).pipe(Effect.map((active) => active !== undefined))
 }
 
 // Only execution and maintenance need the live Location map. Recording-only stores stay independent of it.

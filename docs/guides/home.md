@@ -10,6 +10,12 @@ Home is the first entry in the sidebar. The line above the title reads **Project
 
 With no project open, Home asks **Pick the folder Maestro works in**, with a warning that an agent reads and changes files in the folder you trust. Choose **Choose folder and trust it** to pick one, or **Open Providers** to set up a model provider first.
 
+## Start working in the project
+
+When the selected period has no session activity, **Open Providers** and **Start a session** appear above the dashboard tiles. Home asks the server which models Maestro can use in the selected project. It highlights provider setup if none are available, or the session button when a model is available. You can still open a draft while the check runs or choose **Retry** if the check fails.
+
+This check does not send a prompt. The session checks its own model and workspace again when you submit your message.
+
 ## The tiles
 
 | Tile | What it counts |
@@ -34,7 +40,7 @@ A tile can show a state word instead of a number:
 
 ## Blocks
 
-- **Sessions by impact** ranks the period's sessions by impact, with their tokens, messages and changed files. **View all** and **Top 5** switch the length. A session that is still going shows **running**. With no activity, the page says **No session activity in this period.** and offers **Start a session**.
+- **Sessions by impact** ranks the period's sessions by impact, with their tokens, messages and changed files. **View all** and **Top 5** switch the length. A session that is still going shows **running**. With no activity, the block says **No session activity in this period.**
 - **Spend by model** shows spend per model, in tokens and cost. **Manage** opens **Settings** at **Models**. With no runs, it says **No model runs in this period.**
 
 ## Export and tracking

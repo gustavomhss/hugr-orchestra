@@ -2,7 +2,9 @@ export * as CallerGateV2 from "./caller"
 
 import { ToolFailure } from "@orchestra/llm"
 import { Effect } from "effect"
+import { AgentV2 } from "@orchestra/core/agent"
 import { PermissionV2 } from "@orchestra/core/permission"
+import { Seats, type Seat } from "../../seats"
 import type { nativeProfiles } from "../../roster"
 import type { MaestroSeats } from "../seats-service"
 
@@ -26,3 +28,14 @@ export const check = Effect.fn("CallerGateV2.check")(function* (
   if (PermissionV2.evaluate("task", target, rules).effect !== "deny") return
   return yield* new ToolFailure({ message: `Task denied: ${caller} may not start ${target}` })
 })
+
+/** Only new dispatches use current staffing. Continuations keep their existing reservation or task checks. */
+export function seatFailure(seat: Seat, input: { caller: string; continuing: boolean; card?: string }) {
+  if (input.continuing) return
+  if (!Seats.staffed(seat))
+    return new ToolFailure({ message: `Task denied: seat-unstaffed: \`${seat.id}\` is not staffed yet.` })
+  if (input.caller === AgentV2.defaultID && Seats.requiresCard(seat) && !input.card)
+    return new ToolFailure({
+      message: `Task denied: card-required: \`${seat.id}\` builds tracked work; pass \`card\` with its board card (create one first).`,
+    })
+}

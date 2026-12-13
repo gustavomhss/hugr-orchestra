@@ -15,6 +15,7 @@ import { FSUtil } from "@orchestra/core/fs-util"
 import { SessionV2 } from "@orchestra/core/session"
 import { SessionSubagentModels } from "@orchestra/core/session/subagent-models"
 import { SessionRecoveryControl } from "@orchestra/core/session/recovery-control"
+import { SessionStore } from "@orchestra/core/session/store"
 import { SessionExecution } from "@orchestra/core/session/execution"
 import { makeSessionGroup } from "@orchestra/protocol/groups/session"
 import { SchemaErrorMiddleware } from "@orchestra/protocol/middleware/schema-error"
@@ -38,6 +39,7 @@ const services = AppNodeBuilder.build(
     AppProcess.node,
     FSUtil.node,
     SessionV2.node,
+    SessionStore.node,
     SessionExecution.node,
     SessionSubagentModels.node, SessionRecoveryControl.node,
     SessionProcess.node,
@@ -84,6 +86,44 @@ async function initRepo(directory: string) {
   await $`git add tracked.txt`.cwd(directory).quiet()
   await $`git commit -m root`.cwd(directory).quiet()
 }
+
+it.live(
+  "both HTTP move modes reject a busy Session and a different project without transferring files",
+  () =>
+    Effect.gen(function* () {
+      expectSpawn(import.meta.path)
+      const store = yield* SessionStore.Service
+      const directory = Effect.acquireRelease(
+        Effect.promise(() => tmpdir()),
+        (tmp) => Effect.promise(() => tmp[Symbol.asyncDispose]()),
+      )
+      const source = (yield* directory).path
+      const destination = (yield* directory).path
+      yield* Effect.promise(() => initRepo(source))
+      const created = yield* post("/api/session", { location: { directory: source } }).pipe(
+        Effect.flatMap(HttpClientResponse.schemaBodyJson(Info)),
+      )
+      yield* Effect.promise(() => fs.writeFile(path.join(source, "tracked.txt"), "changed\n"))
+      const url = `/api/session/${created.data.id}`
+      for (const moveChanges of [false, true]) {
+        const body = { location: { directory: destination }, moveChanges }
+        yield* Effect.scoped(Effect.gen(function* () {
+          expect(yield* SessionStore.acquirePlacement(store, created.data.id, "read")).toBe(true)
+          const busy = yield* post(url + "/move", body)
+          expect(busy.status).toBe(409)
+          expect(yield* busy.json).toMatchObject({ _tag: "ConflictError", resource: created.data.id })
+        }))
+        const mismatch = yield* post(url + "/move", body)
+        expect(mismatch.status).toBe(400)
+        expect(yield* mismatch.json).toMatchObject({ _tag: "InvalidRequestError", field: "location" })
+        const current = yield* request(url).pipe(Effect.flatMap(HttpClientResponse.schemaBodyJson(Info)))
+        expect(current.data.location).toEqual(created.data.location)
+        expect(yield* Effect.promise(() => fs.readFile(path.join(source, "tracked.txt"), "utf8"))).toBe("changed\n")
+        expect(yield* Effect.promise(() => Bun.file(path.join(destination, "tracked.txt")).exists())).toBe(false)
+      }
+    }),
+  30_000,
+)
 
 it.live(
   "real HTTP move with moveChanges copies uncommitted changes to the destination and retains the source",

@@ -100,9 +100,18 @@ describe("native seat framework", () => {
     expect(Seats.research()?.id).toBe("jimmy")
     expect(Seats.planner()?.id).toBe("archie")
     expect(Seats.approver()?.id).toBe("lucy")
-    expect(Object.values(Seats.all).filter((seat) => !Seats.staffed(seat)).map((seat) => seat.id).toSorted()).toEqual(
-      ["billy", "frankie", "patty", "rosie"],
-    )
+    for (const id of ["billy", "frankie", "patty", "rosie"]) {
+      const seat = Seats.all[id]
+      expect(Seats.staffed(seat)).toBe(true)
+      expect(seat.skills).toHaveLength(1)
+      expect(seat.prompt).toContain("`" + seat.skills[0] + "`")
+      expect(seat.prompt).toContain("Forbidden: " + seat.forbiddenActions.join(", ") + ".")
+      expect(seat.strictResume).toBe(true)
+      expect(Seats.requiresCard(seat)).toBe(id === "patty" || id === "rosie")
+      expect(seat.atlasMemory).toBe(false)
+      expect(seat.toolkit).toBe(false)
+      expect(seat.mcp).toEqual([])
+    }
   })
 
   test("Atlas Memory remains closed to approved native owners", () => {

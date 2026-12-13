@@ -324,7 +324,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
-          fetch-depth: ${{ (matrix.shard || matrix.boundaryShard == '1/2') && '1' || '0' }}
+          # Server tests create their own Git histories. Fetching every upstream ref cost 29 s
+          # of the 10 min Windows job in run 49146533925. Keep full history for the repo gates.
+          fetch-depth: ${{ (matrix.shard || matrix.boundaryShard == '1/2' || matrix.part == 'windows-server') && '1' || '0' }}
 
       - name: Setup Bun
         uses: ./.github/actions/setup-bun

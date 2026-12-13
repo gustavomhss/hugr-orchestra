@@ -6,6 +6,7 @@ import path from "node:path"
 import { omniTargets, requireOmniFiles } from "@orchestra/script/omni"
 import { requireElfLibc, requireTreeSitterBundle, treeSitterArtifactKey, treeSitterBundle } from "@orchestra/script/tree-sitter-prebuilds"
 import { namedTargets } from "../script/targets"
+import { expectNativeRoster } from "./fixture/native-roster"
 
 const root = path.resolve(import.meta.dirname, "..")
 const version = "1.18.27-closure-test"
@@ -152,13 +153,7 @@ test("compiled native CLI exposes owned help/version and isolated service/serve 
       const address = /server listening on (http:\/\/\S+)/.exec(output)
       if (!address) throw new Error("Missing foreground address")
       await authenticatedHealth(address[1], password.stdout, child.pid)
-      // The packaged seat skills let the roster load, so the native seats are registered as agents.
-      const agents = await fetch(new URL(`/api/agent?location[directory]=${encodeURIComponent(home)}`, address[1]), {
-        headers: { authorization: `Basic ${Buffer.from(`orchestra:${password.stdout}`).toString("base64")}` },
-        signal: AbortSignal.timeout(30_000),
-      })
-      expect(agents.status).toBe(200)
-      expect(((await agents.json()) as { data: { id: string }[] }).data.map((agent) => agent.id)).toContain("backend")
+      await expectNativeRoster(address[1], password.stdout, home)
     } finally {
       child.kill()
       await child.exited

@@ -71,3 +71,22 @@ test("sampler retains the last valid timestamp and does not shorten its window f
   expect(next()).toEqual(first)
   expect(next()).toEqual({ source: "node.os.cpus", percent: 0, windowMs: 1000, sampledAt: 4000 })
 })
+
+test("a fresh startup baseline supplies the first reading without bypassing the cadence floor", () => {
+  const samples = [sample(0, 0, 0), sample(70, 30, 100), sample(175, 75, 250), sample(1000, 1000, 2000)]
+  const next = make(() => samples.shift()!)
+  next.prime()
+  next.prime()
+  expect(next()).toBeUndefined()
+  expect(next()).toEqual({ source: "node.os.cpus", percent: 30, windowMs: 250, sampledAt: 1250 })
+  next.prime()
+  expect(next()?.windowMs).toBe(1750)
+})
+
+test("a delayed first Monitor visit discards the startup baseline and waits for current counters", () => {
+  const samples = [sample(0, 0, 0), sample(0, 5001, 5001), sample(1000, 5001, 6001)]
+  const next = make(() => samples.shift()!)
+  next.prime()
+  expect(next()).toBeUndefined()
+  expect(next()).toEqual({ source: "node.os.cpus", percent: 0, windowMs: 1000, sampledAt: 7001 })
+})

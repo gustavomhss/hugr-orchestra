@@ -4,6 +4,16 @@ import { Effect } from "effect"
 import { NpmConfig } from "@orchestra/core/npm-config"
 import { tmpdir } from "./fixture/tmpdir"
 
+test("npm workspace discovery resolves the Core glob release", async () => {
+  const direct = await Bun.file(Bun.resolveSync("glob/package.json", import.meta.dir)).json()
+  for (const entry of ["@npmcli/arborist", "@npmcli/config"]) {
+    const owner = path.dirname(Bun.resolveSync(entry, import.meta.dir))
+    const workspaces = path.dirname(Bun.resolveSync("@npmcli/map-workspaces", owner))
+    const nested = await Bun.file(Bun.resolveSync("glob/package.json", workspaces)).json()
+    expect(nested).toMatchObject({ name: "glob", version: direct.version })
+  }
+})
+
 describe("NpmConfig.load", () => {
   test("reads registry from project .npmrc", async () => {
     await using tmp = await tmpdir()

@@ -18,6 +18,7 @@ export async function setupCompactNavigation(
     scheme?: "dark" | "light"
     projectName?: string
     sessions?: Parameters<typeof mockOrchestraServer>[1]["sessions"]
+    provider?: Parameters<typeof mockOrchestraServer>[1]["provider"]
     // Home shows no profile until one is chosen; a returning user has the repository chosen and persisted.
     selected?: boolean
   } = {},
@@ -35,7 +36,7 @@ export async function setupCompactNavigation(
   await mockOrchestraServer(page, {
     directory,
     project,
-    provider: { all: [], connected: [], default: {} },
+    provider: input.provider ?? { all: [], connected: [], default: {} },
     sessions: input.sessions ?? [],
     pageMessages: () => ({ items: [] }),
   })

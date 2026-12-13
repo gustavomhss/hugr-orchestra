@@ -26,6 +26,7 @@ import {
   type Period,
   type Totals,
 } from "./kpis-data"
+import { HomeSessionStart } from "./home-start"
 import { createWarm } from "../warm"
 import "./kit.css"
 import "./kpis.css"
@@ -493,6 +494,9 @@ export function KpiDashboard(props: {
             </For>
           </div>
         </header>
+        <Show when={exportable() && !sessions().length}>
+          <HomeSessionStart sdk={props.sdk} directory={props.directory} openProviders={props.openProviders} newSession={props.newSession} />
+        </Show>
         {props.extra}
         <Show when={activity().status === "loading"}>
           <p class="orchestra-sr-only" role="status">
@@ -572,10 +576,6 @@ export function KpiDashboard(props: {
               <Show when={exportable() && sessions().length === 0}>
                 <div class="home-first">
                   <strong>{language.t("orchestra.home.sessionsEmpty")}</strong>
-                  <span>{language.t("orchestra.home.sessionsHint")}</span>
-                  <button type="button" class="mx-btn primary" onClick={props.newSession}>
-                    {language.t("orchestra.home.startSession")}
-                  </button>
                 </div>
               </Show>
               <For each={sessions()}>

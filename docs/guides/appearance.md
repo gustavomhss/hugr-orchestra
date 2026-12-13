@@ -17,6 +17,8 @@ For the other settings in General, see [General settings](settings-advanced.md).
 - **Nord**
 - **AMOLED**
 
+Desktop applies the saved theme as the window opens. **System** follows your operating system’s light or dark setting.
+
 ## Background
 
 **Background** is the photo behind the glass. Choose one from the grid of photos. **Orchestra** is the default.

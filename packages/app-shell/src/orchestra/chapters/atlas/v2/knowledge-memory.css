@@ -582,6 +582,7 @@
   border-block-start: var(--atm-line) solid var(--mx-line);
 }
 .atlas-v2 .atk-memory-rule p {
+  white-space: pre-wrap;
   overflow-wrap: anywhere;
   font-size: var(--atv-body);
   line-height: 1.7;
@@ -591,6 +592,17 @@
   color: var(--mx-dim);
   font-size: var(--atv-meta);
   overflow-wrap: anywhere;
+}
+.atk-rule-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--atm-space-xs);
+}
+.atk-rule-scope code {
+  padding-inline: var(--atm-space-xs);
+  border-radius: var(--orchestra-radius-sm);
+  background: var(--mx-soft);
 }
 .atk-memory-rule.is-proposal {
   padding-inline-start: var(--atm-space-lg);
@@ -769,9 +781,28 @@
   outline-offset: -2px;
 }
 @container atlas-frame (max-width: 420px) {
-  .atk-resume .atk-actions > .mx-btn,
+  .atlas-v2[data-atlas-v2="memory-workspace"][data-memory-selected="true"] {
+    padding-block-start: var(--atm-space-md);
+    --atw-section-gap: var(--atm-space-md);
+  }
+  .atk-memory-record > header {
+    margin-block-end: var(--atm-space-md);
+  }
+  .atlas-v2 .atk-memory-summary {
+    padding-block: var(--atm-space-md);
+  }
+  .atk-resume {
+    margin-block-start: var(--atm-space-md);
+  }
+  /* Full rows keep the checkpoint and current-memory choices readable in longer locales. */
+  .atk-resume .atk-actions > .mx-btn {
+    flex: 1 1 100%;
+  }
   .atk-memory-rule .atk-actions > .mx-btn {
     flex: 1 1 120px;
+  }
+  .atk-resume .atk-actions > .mx-btn,
+  .atk-memory-rule .atk-actions > .mx-btn {
     min-block-size: var(--atm-control);
     justify-content: center;
     text-align: center;

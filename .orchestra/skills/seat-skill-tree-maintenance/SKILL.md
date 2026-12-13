@@ -19,6 +19,13 @@ Maestro itself (prompt, roster, dispatch, board, playbooks): `maestro-ownership`
 - A release embeds every tree through `apps/cli/script/packaged-skills.ts`; `seat-skill-root.ts` extracts it to the
   cache at run time. Running from source reads the folders in place.
 
+## Keep the source catalog current
+
+When a seat gets its first tree, register `modules/specialists/<id>/skills` as `shipped-seat` in
+`script/skill-source-registry.json`. After staging added, moved or deleted `SKILL.md` paths, run
+`bun script/skill-inventory.ts --write` from the repository root. Include the generated
+`docs/architecture/skills.md` in the same change. The generator counts paths in the Git index.
+
 ## Rules (`SeatSkillContent.validate` enforces them at build and load)
 
 - A node is a directory with a `SKILL.md`. Its frontmatter `name` is its path joined with `-`, for example

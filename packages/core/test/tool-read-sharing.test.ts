@@ -203,10 +203,65 @@ describe("explicit read evidence handoffs", () => {
         Effect.forkChild({ startImmediately: true }),
       )
       yield* Deferred.await(entered)
-      expect(Option.isNone(yield* SessionStore.withPlacement(f.store, parent, "move", Effect.void))).toBe(true)
+      for (const id of [parent, child])
+        expect(Option.isNone(yield* SessionStore.withPlacement(f.store, id, "move", Effect.void))).toBe(true)
+      expect(Option.isSome(yield* SessionStore.withPlacement(f.store, outsider, "move", Effect.void))).toBe(true)
       yield* Deferred.succeed(release, undefined)
       expect((yield* Fiber.join(pending)).result.type).toBe("text")
-      expect(Option.isSome(yield* SessionStore.withPlacement(f.store, parent, "move", Effect.void))).toBe(true)
+      for (const id of [parent, child])
+        expect(Option.isSome(yield* SessionStore.withPlacement(f.store, id, "move", Effect.void))).toBe(true)
+    })),
+  )
+
+  it.live("a shared source page rechecks both placements after consent and releases both on refusal", () =>
+    withTools((f) => Effect.gen(function* () {
+      yield* Effect.promise(() => Bun.write(path.join(f.root, "pages.txt"), "one\ntwo\nthree"))
+      const first = yield* settleTool(f.registry, call({ path: "pages.txt", limit: 1 }, "source-page"))
+      const ref = Schema.decodeUnknownSync(Navigation)(first.output?.structured).read.next!.ref
+      expect((yield* handoff(f, parent, child, ref)).shared).toEqual([ref])
+      expect((yield* f.refs.resolve(ref, child)).operation.kind).toBe("continue")
+      for (const id of [parent, child]) {
+        const entered = yield* Deferred.make<void>()
+        const release = yield* Deferred.make<void>()
+        f.controls.holdPermission = { entered, release }
+        const pending = yield* settleTool(f.registry, call({ ref }, "consent-" + id, child)).pipe(
+          Effect.forkChild({ startImmediately: true }),
+        )
+        yield* Deferred.await(entered)
+        const original = f.sessions.get(id)!
+        f.sessions.set(id, { ...original, location: { directory: AbsolutePath.make(f.root + "-moved") } })
+        yield* Deferred.succeed(release, undefined)
+        const refused = yield* Fiber.join(pending)
+        expect(refused.result.type).toBe("error")
+        expect(String(refused.result.value)).toContain("unavailable in this session")
+        expect(refused.output).toBeUndefined()
+        f.sessions.set(id, original)
+        f.controls.holdPermission = undefined
+
+        const moving = yield* SessionStore.withPlacement(f.store, id, "move",
+          settleTool(f.registry, call({ ref }, "moving-" + id, child)))
+        if (Option.isNone(moving)) throw new Error("Refused read kept its placement")
+        expect(moving.value.result.type).toBe("error")
+        expect(moving.value.output).toBeUndefined()
+        expect(Option.isSome(yield* SessionStore.withPlacement(f.store, parent, "move", Effect.void))).toBe(true)
+      }
+      const resumed = yield* settleTool(f.registry, call({ ref }, "source-resumed", child))
+      expect(resumed.result.type).toBe("text")
+      expect(String(resumed.result.value)).toContain("two")
+      const third = Schema.decodeUnknownSync(Navigation)(resumed.output?.structured).read.next!.ref
+      const derived = yield* f.refs.resolve(third, child)
+      expect(derived.ownerSessionID).toBe(parent)
+      expect(derived.expiresAt).toBe((yield* f.refs.resolve(ref, parent)).expiresAt)
+      expect(Exit.isFailure(yield* f.refs.resolve(third, parent).pipe(Effect.exit))).toBe(true)
+      const sender = f.sessions.get(parent)!
+      f.sessions.set(parent, { ...sender, location: { directory: AbsolutePath.make(f.root + "-moved") } })
+      const refused = yield* settleTool(f.registry, call({ ref: third }, "third-moved", child))
+      expect(refused.result.type).toBe("error")
+      expect(refused.output).toBeUndefined()
+      f.sessions.set(parent, sender)
+      const restored = yield* settleTool(f.registry, call({ ref: third }, "third-restored", child))
+      expect(restored.result.type).toBe("text")
+      expect(String(restored.result.value)).toContain("three")
     })),
   )
 

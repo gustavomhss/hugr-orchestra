@@ -12,7 +12,6 @@ import { makeGlobalNode } from "./effect/app-node"
 import { filesystem } from "./effect/app-node-platform"
 import { LayerNode } from "./effect/layer-node"
 import { makeRuntime } from "./effect/runtime"
-import { NpmConfig } from "./npm-config"
 import { PluginSdkPackage } from "./plugin/sdk-package"
 
 export class InstallFailedError extends Schema.TaggedErrorClass<InstallFailedError>()("NpmInstallFailedError", {
@@ -108,6 +107,7 @@ const layer = Layer.effect(
         // Keep their lock and listener alive until they settle; only this acquired
         // critical section is masked, not the caller's outer installation effect.
         return yield* Effect.gen(function* () {
+          const { NpmConfig } = yield* Effect.promise(() => import("./npm-config"))
           const { Arborist } = yield* Effect.promise(() => import("@npmcli/arborist"))
           const { PluginSdkRegistry } = yield* Effect.promise(() => import("./plugin/sdk-registry"))
           const { PluginSdkReconcile } = yield* Effect.promise(() => import("./plugin/sdk-reconcile"))

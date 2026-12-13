@@ -137,6 +137,7 @@ export class ReferenceError extends Schema.TaggedErrorClass<ReferenceError>()("R
 export interface Resolved {
   readonly ref: string
   /** Content ownership can remain external through recipient-owned replay continuations. */
+  readonly ownerSessionID: string
   readonly shared?: true
   readonly operation: Operation
   readonly expiresAt: number
@@ -162,7 +163,9 @@ export interface Interface {
 export class Service extends Context.Service<Service, Interface>()("@orchestra/v2/ReadReferences") {}
 
 type Evidence = { readonly value: unknown; readonly bytes: number }
+type SourceGrant = Pick<Resolved, "ownerSessionID" | "expiresAt">
 type Entry = {
+  readonly sourceGrant?: SourceGrant
   readonly ref: string
   readonly owner: Owner
   readonly recipients: Set<string>
@@ -186,6 +189,7 @@ type Artifact = {
   deleting: boolean
 }
 type Pending = {
+  sourceGrant?: SourceGrant
   readonly candidates: Set<string>
   readonly references: Set<string>
   readonly artifacts: Set<string>
@@ -351,7 +355,12 @@ const layer = Layer.effect(
         artifact.binding = binding
         pinArtifact(current, artifact)
       }
-      const extra = () => copied.bytes + (copied.evidence &&
+      // A recipient owns its new IDs, but following a shared source or replay
+      // cannot replace the original placement check or renew its lifetime.
+      const grant = invocations.get(current)?.sourceGrant
+      const sourceGrant = !artifact || artifact.sessionID === grant?.ownerSessionID ? grant : undefined
+      const bytes = copied.bytes + (sourceGrant ? Buffer.byteLength(sourceGrant.ownerSessionID, "utf8") : 0)
+      const extra = () => bytes + (copied.evidence &&
         !Array.from(references.values()).some((entry) => entry.evidence === copied.evidence) ? copied.evidence.bytes : 0)
       while (references.size >= MAX_REFERENCES || metadataUsage() + extra() > MAX_METADATA_BYTES) {
         if (!evict()) return yield* new ReferenceError({ reason: "capacity" })
@@ -360,7 +369,7 @@ const layer = Layer.effect(
       if (current.closed) return yield* new ReferenceError({ reason: "inactive" })
       const ref = (operation.kind === "baseline" ? "readbase_" : "readref_") + randomUUID().replaceAll("-", "")
       references.set(ref, {
-        ref, owner: Object.freeze({ ...owner }), recipients: new Set(), grants: new Set(), operation: copied.operation, bytes: copied.bytes,
+        ref, owner: Object.freeze({ ...owner }), recipients: new Set(), grants: new Set(), operation: copied.operation, bytes, sourceGrant,
         evidence: copied.evidence, artifact: artifact?.key, pins: new Set(), active: false, expiresAt: 0,
       })
       pending(current).candidates.add(ref)
@@ -386,7 +395,8 @@ const layer = Layer.effect(
           Effect.timeoutOrElse({ duration: remaining, orElse: () => new ReferenceError({ reason: "unavailable" }) }),
         )
       }
-      const contentOwner = entry.artifact ? artifacts.get(entry.artifact)?.sessionID : entry.owner.sessionID
+      const contentOwner = entry.artifact ? artifacts.get(entry.artifact)?.sessionID
+        : entry.sourceGrant?.ownerSessionID ?? entry.owner.sessionID
       // Metadata-only inspection has no invocation and cannot pin/load an artifact. Actual shared use must validate placement.
       if (!contentOwner || (contentOwner !== sessionID &&
         ((current && !validateOwner) || (validateOwner && !(yield* validateOwner(contentOwner))))))
@@ -397,7 +407,10 @@ const layer = Layer.effect(
       if (entry.expiresAt <= now) return yield* new ReferenceError({ reason: "expired" })
       if (current) {
         entry.pins.add(current)
-        pending(current).references.add(ref)
+        const state = pending(current)
+        state.references.add(ref)
+        if (!baseline && contentOwner !== sessionID)
+          state.sourceGrant ??= { ownerSessionID: contentOwner, expiresAt: entry.expiresAt }
         if (entry.artifact) {
           const artifact = artifacts.get(entry.artifact)
           if (!artifact || artifact.deleting) return yield* new ReferenceError({ reason: "artifact" })
@@ -405,7 +418,7 @@ const layer = Layer.effect(
         }
       }
       return Object.freeze({
-        ref, operation: entry.operation, expiresAt: entry.expiresAt,
+        ref, operation: entry.operation, expiresAt: entry.expiresAt, ownerSessionID: contentOwner,
         ...(contentOwner !== sessionID ? { shared: true as const } : {}),
       })
     })
@@ -473,7 +486,7 @@ const layer = Layer.effect(
             continue
           }
           entry.active = true
-          entry.expiresAt = now + TTL_MILLIS
+          entry.expiresAt = entry.sourceGrant?.expiresAt ?? now + TTL_MILLIS
         }
         for (const grant of state?.grants ?? []) {
           grant.entry.grants.delete(grant)

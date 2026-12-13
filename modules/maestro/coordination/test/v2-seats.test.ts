@@ -87,6 +87,21 @@ test("the review seat keeps its review_* tools and shares the code intelligence 
   expect(effect("billy", "skill", "lucy-review")).toBe("deny")
 })
 
+test("specialists keep access to their own guidance and only writers get execution tools", () => {
+  const roots = { billy: "billy-controls", frankie: "frankie-evidence", patty: "patty-interface", rosie: "rosie-document" }
+  for (const [id, root] of Object.entries(roots)) {
+    for (const other of Object.values(roots)) expect(effect(id, "skill", other)).toBe(root === other ? "allow" : "deny")
+    expect(effect(id, "read", "src/a.ts")).toBe("allow")
+    expect(effect(id, "read", "src/.env")).toBe("deny")
+    for (const tool of ["task", "maestro_record_review", "maestro_record_approval", "review_probe", "board_move", "atlas_memory_emit"])
+      expect(effect(id, tool)).toBe("deny")
+    const execution = id === "patty" || id === "rosie"
+    expect(effect(id, "edit", "docs/a.md")).toBe(execution ? "allow" : "deny")
+    expect(effect(id, "bash", "echo check")).toBe(execution ? "allow" : "deny")
+    expect(effect(id, "bash", "git push origin HEAD")).toBe("deny")
+  }
+})
+
 test("the backend seat keeps HuGR Composer's tools over a configured deny, and no other server's", () => {
   const denied = [...configured, { action: "hugr-composer_*", resource: "*", effect: "deny" as const }]
   const tool = "hugr-composer_fastapi_meta_compose"

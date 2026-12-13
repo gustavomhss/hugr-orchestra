@@ -105,6 +105,31 @@
 .home-range button:active:where(:not(:disabled, [aria-disabled="true"])) {
   background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
 }
+.home-start-session,
+.home-start-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.home-start-session {
+  margin-block-start: 24px;
+  padding: 14px 18px;
+  gap: 12px 24px;
+  font-size: var(--orchestra-font-size-md);
+}
+.home-start-session [role="status"] {
+  flex: 1 1 34ch;
+  overflow-wrap: anywhere;
+  color: var(--mx-dim);
+  line-height: 1.5;
+}
+.home-start-actions .mx-btn {
+  min-block-size: 36px;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .home-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -475,12 +500,6 @@ button.home-row:active:where(:not(:disabled, [aria-disabled="true"])) {
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.5;
-}
-.home-first .mx-btn {
-  margin-top: 10px;
-  min-block-size: 32px;
-  padding: 0 14px;
-  font-size: var(--orchestra-font-size-md);
 }
 .home-foot {
   display: flex;

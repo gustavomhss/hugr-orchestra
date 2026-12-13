@@ -2,7 +2,8 @@ import fs from "node:fs/promises"
 import path from "node:path"
 import { describe, expect } from "bun:test"
 import { Effect, Layer, Schema } from "effect"
-import { call, nativeText, receipt, RetainedPage, withTools } from "./fixture/read-tool"
+import { call, nativeText, receipt, RetainedPage, sessionID, withTools } from "./fixture/read-tool"
+import { tmpdir } from "./fixture/tmpdir"
 import { testEffect } from "./lib/effect"
 import { settleTool } from "./lib/tool"
 
@@ -76,6 +77,52 @@ describe("read source authorization and acquisition", () => {
       expect(nativeText(result)).toContain("canonical fixture")
       expect(requests.at(-1)).toMatchObject({ action: "read", resources: ["physical/fixture.txt"] })
     })),
+  )
+
+  it.live("keeps external and source consent distinct for a directory alias and a prepared page", () =>
+    withTools(({ root, registry, requests, controls, reads }) =>
+      Effect.acquireUseRelease(Effect.promise(() => tmpdir()), (external) => Effect.gen(function* () {
+        const file = path.join(external.path, "pages.txt")
+        yield* Effect.promise(async () => {
+          await fs.writeFile(file, "first fixture\nsecond fixture")
+          await fs.symlink(external.path, path.join(root, "alias"), process.platform === "win32" ? "junction" : "dir")
+        })
+        const canonical = yield* Effect.promise(() => fs.realpath(file))
+        const aliased = yield* settleTool(registry, call({ path: "alias/pages.txt" }, "unapproved-alias"))
+        expect(aliased.result.type).toBe("error")
+        expect(aliased.output).toBeUndefined()
+        expect(requests).toHaveLength(0)
+
+        controls.denyExternal = /.*/
+        const blocked = yield* settleTool(registry, call({ path: file }, "external-refused"))
+        expect(blocked.result.type).toBe("error")
+        expect(blocked.output).toBeUndefined()
+        expect(requests.map((request) => request.action)).toEqual(["external_directory"])
+        expect(yield* reads.unchanged(sessionID, canonical)).toBeUndefined()
+
+        controls.denyExternal = undefined
+        controls.denyRead = true
+        const denied = yield* settleTool(registry, call({ path: file }, "file-refused"))
+        expect(denied.result.type).toBe("error")
+        expect(denied.output).toBeUndefined()
+        expect(requests.slice(-2).map((request) => request.action)).toEqual(["external_directory", "read"])
+        expect(yield* reads.unchanged(sessionID, canonical)).toBeUndefined()
+
+        controls.denyRead = false
+        const first = yield* settleTool(registry, call({ path: file, limit: 1 }, "external-page"))
+        expect(nativeText(first)).toContain("first fixture")
+        expect(yield* reads.unchanged(sessionID, canonical)).toBeDefined()
+        const ref = receipt(first).next!.ref
+        controls.denyExternal = /.*/
+        const refused = yield* settleTool(registry, call({ ref }, "external-page-refused"))
+        expect(refused.result.type).toBe("error")
+        expect(refused.output).toBeUndefined()
+        expect(String(refused.result.value)).not.toContain("second fixture")
+        expect(requests.at(-1)?.action).toBe("external_directory")
+        controls.denyExternal = undefined
+        const second = yield* settleTool(registry, call({ ref }, "external-page-allowed"))
+        expect(nativeText(second)).toContain("second fixture")
+      }), (external) => Effect.promise(() => external[Symbol.asyncDispose]()))),
   )
 
   it.live("rechecks retained recovery across consent while preserving the acquired bytes", () =>

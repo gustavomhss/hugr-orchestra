@@ -384,24 +384,28 @@ test("v2: the tab bar's New session from a draft in a copy starts in the selecte
   expect(writes(mock.requests)).toEqual([])
 })
 
-// Workspaces is a WIP screen that still needs a spec; the owner parked its open failures (2026-10-05).
-test.fixme("Escape closes the dialog while a navigation tooltip still shows behind it", { tag: "@development-channel" }, async ({ page }) => {
+test("Escape closes the dialog while a navigation tooltip still shows behind it", async ({ page }, info) => {
   const mock = await setup(page)
   await openChapter(page)
-  // The WIP row's tooltip is a Kobalte layer that also listens for Escape on the document.
-  await expandAdvanced(page)
+  // A navigation click cancels the hover. Re-enter after leaving the sidebar. Production hides WIP
+  // tooltips, so exercise the same document-level Escape listener on the sidebar toggle there.
+  const opener = card(page, sandboxes[0]).getByRole("button", { name: "Configure", exact: true })
+  await opener.hover()
+  const built = info.config.metadata.bundle === "production"
   await page
     .locator('[data-component="orchestra-sidebar"]')
-    .getByRole("button", { name: "Workspaces", exact: true })
+    .getByRole("button", { name: built ? "Collapse sidebar" : "Workspaces", exact: true })
     .hover()
-  await expect(page.getByRole("tooltip")).toHaveText("Work in progress, revisit before production")
-  await card(page, sandboxes[0]).getByRole("button", { name: "Configure", exact: true }).focus()
+  await expect(page.getByRole("tooltip")).toHaveText(built ? "Collapse sidebar" : "Work in progress, revisit before production")
+  await opener.focus()
   await page.keyboard.press("Enter")
   const dialog = page.getByRole("dialog", { name: "Configure one", exact: true })
   await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole("button", { name: "Close dialog", exact: true })).toBeFocused()
   await expect(page.getByRole("tooltip")).toHaveCount(1)
   await page.keyboard.press("Escape")
   await expect(dialog).toBeHidden()
+  await expect(opener).toBeFocused()
   expect(writes(mock.requests)).toEqual([])
 })
 

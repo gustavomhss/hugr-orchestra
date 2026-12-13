@@ -35,6 +35,9 @@ and screens to App. The lead owns shared catalogs. The Python authoring launch p
 - `RelayDocuments` uses native graph/hook/store and Location-scoped `SkillV2`, with SQLite under
   `<Global.data>/relay/<projectID>/authoring.sqlite3`.
 - Native updates require a version/checksum guard or explicit force; publishing compiles first.
+- A native `human` step waits for PermissionV2.askExplicit in the authority Session. Inspect
+  `RelayWorkflowTransition`, Maestro's V2 workflow host and `v2-workflow-transfer.test.ts` together.
+  Only signed settlement repair bypasses a fresh request. Standalone ARM refuses this kind.
 - Public document checks return 403 `maestro-execution-required`. Maestro owns executable checks.
 - Native hook installs pin the published snapshot through `RelayHookInstall`; export alone does not install.
 - Missing native profile tools remain unavailable; standalone Python tools are separately owned.

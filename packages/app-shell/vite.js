@@ -16,9 +16,9 @@ const channel = (() => {
 })()
 
 /**
- * @type {import("vite").PluginOption}
+ * @type {import("vite").PluginOption[]}
  */
-export default [
+const shared = [
   {
     name: "orchestra-desktop:config",
     config() {
@@ -49,15 +49,31 @@ export default [
       }
     },
   },
-  {
+  tailwindcss(),
+  solidPlugin(),
+]
+
+/**
+ * @param {"desktop" | "web"} target
+ * @returns {import("vite").Plugin}
+ */
+function themePreload(target) {
+  return {
     name: "orchestra-desktop:theme-preload",
     transformIndexHtml(html) {
       return html.replace(
         /<script id="oc-theme-preload-script" src="(?:\/|\.\/)oc-theme-preload\.js"><\/script>/,
-        `<style id="oc-orchestra-background">${readFileSync(background, "utf8")}</style><style id="oc-orchestra-palettes">${readFileSync(palettes, "utf8")}</style><script id="oc-theme-preload-script">${readFileSync(theme, "utf8")}</script>`,
+        (tag) => {
+          // The web server hashes the inline script. Packaged Desktop permits only same-origin scripts.
+          const script = target === "desktop"
+            ? tag
+            : `<script id="oc-theme-preload-script">${readFileSync(theme, "utf8")}</script>`
+          return `<style id="oc-orchestra-background">${readFileSync(background, "utf8")}</style><style id="oc-orchestra-palettes">${readFileSync(palettes, "utf8")}</style>${script}`
+        },
       )
     },
-  },
-  tailwindcss(),
-  solidPlugin(),
-]
+  }
+}
+
+export const desktopPlugins = [...shared, themePreload("desktop")]
+export default [...shared, themePreload("web")]

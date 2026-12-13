@@ -33,18 +33,18 @@ day to day: `maestro-usage`. User guide: `docs/guides/maestro.md`.
 
 ## Seats
 
-`seats/index.ts` lists nine. A seat with `skills: []` is not built yet: it has a charter only, and nobody authors its tree ahead.
+`seats/index.ts` lists eight delegated seats and one direct seat. Every delegated seat carries its own skill tree.
 
 | id | Role | State |
 |---|---|---|
 | `backend` | backend execution | built (8 skills) |
 | `archie` | product, architecture, spec, plan, briefs; profile `upstream` | built |
 | `jimmy` | discovery and research, `effort` tier per dispatch | built |
-| `patty` | frontend execution | charter only |
+| `patty` | frontend execution | scoped writer, `patty-interface` |
 | `lucy` | cold review and audit, host-routed, `maestro_record_review`; skills `lucy-ownership`, `lucy-maintenance` | built (phase 1: `lucy-review`, `lucy-lens`, `team-stack`) |
-| `billy` | security review | charter only |
-| `rosie` | documentation | charter only |
-| `frankie` | process audit | charter only |
+| `billy` | security review | read-only advisory, `billy-controls` |
+| `rosie` | documentation | scoped writer, `rosie-document` |
+| `frankie` | process audit | read-only advisory, `frankie-evidence` |
 | `live` | meeting copilot, primary agent, never dispatched; skill `live-seat-ownership` | own campaign |
 
 ## Invariants

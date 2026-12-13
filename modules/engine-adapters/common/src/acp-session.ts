@@ -1,15 +1,11 @@
 export * as AcpSession from "./acp-session"
 
-import {
-  ClientSideConnection,
-  PROTOCOL_VERSION,
-  RequestError,
-  ndJsonStream,
-  type McpServer,
-  type RequestPermissionRequest,
-  type RequestPermissionResponse,
-  type SessionNotification,
-  type SessionConfigOption,
+import type {
+  McpServer,
+  RequestPermissionRequest,
+  RequestPermissionResponse,
+  SessionNotification,
+  SessionConfigOption,
 } from "@agentclientprotocol/sdk"
 import { AcpPermissions } from "./acp-permissions"
 
@@ -46,10 +42,13 @@ export function refusePermission(request: RequestPermissionRequest): RequestPerm
  * One connection owns one conversation. Resume by its durable identity only, with no implicit history replay.
  * Opening or prompting failures invalidate the connection; callers must not retry an ambiguous prompt.
  */
-export async function open(options: Options) {
+export async function open(options: Options, signal?: AbortSignal) {
   const label = options.diagnosticName ?? "ACP"
   if (options.resumeID !== undefined && !options.resumeID.trim()) throw new Error(`${label} conversation ID is empty`)
   let sessionID = options.resumeID
+  const { ClientSideConnection, PROTOCOL_VERSION, RequestError, ndJsonStream } = await import("@agentclientprotocol/sdk")
+  // The owning transport can time out or be interrupted while the SDK initializes.
+  signal?.throwIfAborted()
   type ActivePrompt = {
     readonly fault: Promise<Error>
     readonly fail: (error: Error) => void

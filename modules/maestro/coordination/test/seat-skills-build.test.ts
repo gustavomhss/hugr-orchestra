@@ -138,7 +138,9 @@ describe("seat skill packaging", () => {
     expect(() => SeatSkillContent.validate("cold", { [entry]: "\ud800" })).toThrow("Nonlossless UTF-8 seat skill content")
   })
 
-  test.each((["bun", "node"] as const).flatMap((target) => (["backend", "archie", "jimmy", "lucy"] as const).map((seat) => ({ target, seat }))))(
+  test.each((["bun", "node"] as const).flatMap((target) => Object.values(Seats.all)
+    .filter((seat) => seat.skills.length > 0)
+    .map((seat) => ({ target, seat: seat.id }))))(
     "$target compiled bundle extracts the $seat production files map without authored source", async ({ target, seat }) => {
     await using tmp = await tmpdir()
     const result = await bundle(tmp.path, target, await seatSkillsFiles(), seat)

@@ -7,7 +7,7 @@
 
 ## Public entry points and consumers
 
-- Entry `apps/desktop/src/main/index.ts`; preload `apps/desktop/src/preload`; renderer `apps/desktop/src/renderer`.
+- Entry `apps/desktop/src/main/index.ts` loads `desktop-main.ts`. On packaged macOS, the entry gives the verified owned child a bounded chance to spawn before native startup. Its handoff never grants renderer readiness. Preload `apps/desktop/src/preload` and renderer `apps/desktop/src/renderer`.
 
 ## Dependencies and boundaries
 

@@ -4,7 +4,7 @@ export type { Boundary } from "./settlement"
 
 import path from "node:path"
 import { createHash } from "node:crypto"
-import { appendFileSync, copyFileSync, readFileSync, statSync } from "node:fs"
+import { appendFileSync, copyFileSync, readFileSync } from "node:fs"
 import { Clock, Effect, Exit, Option, Redacted, Result, Schema } from "effect"
 import { RelayArm } from "@orchestra/schema/relay-arm"
 import type { RelayLedger } from "@orchestra/schema/relay-ledger"
@@ -44,7 +44,7 @@ export function evaluate<E>(input: RelayArm.EvaluateInput, boundary?: Boundary<E
     const store = yield* ArmState.Store
     const arm = path.join(store.armsDir, input.token)
     const ledger = path.join(arm, RelayArm.Files.ledger)
-    if (!isFile(path.join(arm, RelayArm.Files.sprint)))
+    if (!ArmState.isFile(path.join(arm, RelayArm.Files.sprint)))
       return { outcome: "defect" as const, defect: "arm-missing" as const, failing: [], ledgerSeq: ArmSettlement.lastSeq(ledger) }
     const failed = () => Effect.succeed<Step>({ outcome: "defect", failing: [] })
     return yield* ArmState.withRunLock(
@@ -77,7 +77,7 @@ export const release = (
     const arm = yield* ArmState.dir(token)
     if (Option.isNone(ArmState.normalizeRelease(reason)))
       return yield* new ArmState.StateError({ path: arm, reason: "a release must say who and why" })
-    if (!isDirectory(arm)) return yield* new ArmState.StateError({ path: arm, reason: "arm missing" })
+    if (!ArmState.isDirectory(arm)) return yield* new ArmState.StateError({ path: arm, reason: "arm missing" })
     yield* ArmState.withRunLock(
       arm,
       Effect.gen(function* () {
@@ -190,7 +190,7 @@ const locked = (
       if (bound === "") yield* ArmState.write(arm, RelayArm.Files.agentID, input.agentID)
     }
     const plan = yield* load(arm)
-    if (!isDirectory(plan.meta.workdir))
+    if (!ArmState.isDirectory(plan.meta.workdir))
       return yield* new Invalid({ reason: `workdir is not a directory: ${plan.meta.workdir}` })
     const context: Context = {
       input,
@@ -279,7 +279,8 @@ const step = (context: Context) =>
     // An unknown kind is refused rather than run as execute: the agent would be judged against rules never handed over.
     const declared = substitution(raw(field(wp, "kind")))
     const kind = declared === "execute" ? "" : declared
-    if (!["", "gate", "review", "inject"].includes(kind)) {
+    const approved = kind === "human" && context.boundary?.human && plan.meta.workflow && input.mode !== "all-gates"
+    if (!approved && !["", "gate", "review", "inject"].includes(kind)) {
       yield* note(context, { wp: id, event: "unknown-kind", kind: declared })
       log(context, `UNKNOWN KIND ${declared} at ${id}`)
       return { outcome: "defect" as const, defect: "unknown-kind" as const, wp: id, failing: [] }
@@ -290,8 +291,8 @@ const step = (context: Context) =>
       onNone: () => substitution(plan.meta.base_ref ?? ""),
     })
     // A legacy index-keyed retry follows the WP once, as `retry_<id>`.
-    if (!isFile(path.join(arm, `retry_${safe}`)) && isFile(path.join(arm, `retry_${i}`)))
-      yield* io(arm, () => copyFileSync(path.join(arm, `retry_${i}`), path.join(arm, `retry_${safe}`)))
+    if (!ArmState.isFile(path.join(arm, `retry_${safe}`)) && ArmState.isFile(path.join(arm, `retry_${i}`)))
+      yield* ArmState.io(arm, () => copyFileSync(path.join(arm, `retry_${i}`), path.join(arm, `retry_${safe}`)))
     const owner = { i, wp: id, macro: current.macro, kind }
 
     const injection = kind === "inject" ? yield* inject(context, owner) : undefined
@@ -333,7 +334,7 @@ const settle = (context: Context, gate: Gate) =>
     // A host check this evaluation already ran at its revision is not re-run as a regression of a later gate.
     const ran = new Set([...context.results, ...graded.results].map((result) => result.name))
     const regressed =
-      i > 0 && isFile(context.ledger)
+      i > 0 && ArmState.isFile(context.ledger)
         ? yield* ArmRound.regressions(round, owner, context.ledger, plan.wps.slice(0, i), ran)
         : { lines: [], failing: [], evidence: [], results: [], unbound: [] }
     const results = [...graded.results, ...regressed.results]
@@ -504,7 +505,7 @@ const reveal = (context: Context, ni: number, next: { readonly id: string; reado
     const wp = context.plan.wps[ni]
     const own = substitution(raw(field(wp, "instructions")))
     const marker = next.macro ? `macro_${ArmState.safe(next.macro)}` : undefined
-    const entering = marker !== undefined && !isFile(path.join(context.arm, marker))
+    const entering = marker !== undefined && !ArmState.isFile(path.join(context.arm, marker))
     const protocol = entering ? macroInstructions(context.plan.plan, next.macro) : ""
     if (protocol === undefined) return yield* new Invalid({ reason: "macros must be an array of objects" })
     const self = selfCheck(field(wp, "self_check"))
@@ -550,12 +551,12 @@ const inject = (context: Context, owner: ArmRound.Owner) =>
       yield* note(context, { wp: owner.wp, event: "inject", file: "(inline)", sha })
       return { file: "(inline)", sha, text: `${text}\n\n` }
     }
-    if (file === "" || !isFile(target)) {
+    if (file === "" || !ArmState.isFile(target)) {
       yield* note(context, { wp: owner.wp, event: "inject-missing", file })
       log(context, `INJECT MISSING ${file} at ${owner.wp}`)
       return { missing: file }
     }
-    const bytes = yield* io(target, () => readFileSync(target))
+    const bytes = yield* ArmState.io(target, () => readFileSync(target))
     const sha = sha256(bytes)
     yield* note(context, { wp: owner.wp, event: "inject", file, sha })
     return { file, sha, text: `--- ${file} ---\n${substitution(RelayJson.argText(bytes))}\n--- end ${file} ---\n\n` }
@@ -770,24 +771,6 @@ function retries(value: Option.Option<string>) {
 }
 
 const seconds = Effect.map(Clock.currentTimeMillis, (millis) => Math.floor(millis / 1000))
-
-function io<A>(file: string, run: () => A) {
-  return Effect.try({
-    try: run,
-    catch: (error) =>
-      new ArmState.StateError({ path: file, reason: (error as NodeJS.ErrnoException).code ?? String(error) }),
-  })
-}
-
-function isFile(file: string) {
-  const info = Result.try(() => statSync(file, { throwIfNoEntry: false }))
-  return Result.isSuccess(info) && info.success?.isFile() === true
-}
-
-function isDirectory(file: string) {
-  const info = Result.try(() => statSync(file, { throwIfNoEntry: false }))
-  return Result.isSuccess(info) && info.success?.isDirectory() === true
-}
 
 function field(value: unknown, key: string): unknown {
   if (!isObject(value)) return undefined

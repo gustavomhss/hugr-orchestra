@@ -91,6 +91,8 @@ export function withTools<A, E, R>(
     registry: ToolRegistry.Interface
     reads: FileReads.Interface
     references: ReadReferences.Interface
+    sessions: SessionStore.Interface
+    location: Location.Interface
     requests: PermissionV2.AssertInput[]
     git: GitCli.Interface
     gitCalls: string[][]
@@ -173,7 +175,7 @@ export function withTools<A, E, R>(
           ...real,
           get: (id) => id === sessionID || id === SessionV2.ID.make("ses_read_format_recipient")
             ? Effect.succeed({
-                id, projectID: Project.ID.global, cost: 0, title: id,
+                id, parentID: id === sessionID ? undefined : sessionID, projectID: Project.ID.global, cost: 0, title: id,
                 tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
                 time: { created: DateTime.makeUnsafe(0), updated: DateTime.makeUnsafe(0) },
                 location: { directory: AbsolutePath.make(tmp.path) },
@@ -187,6 +189,8 @@ export function withTools<A, E, R>(
           registry: yield* ToolRegistry.Service,
           reads: yield* FileReads.Service,
           references: yield* ReadReferences.Service,
+          sessions: yield* SessionStore.Service,
+          location: yield* Location.Service,
           requests,
           git: yield* GitCli.Service,
           gitCalls,
@@ -199,6 +203,8 @@ export function withTools<A, E, R>(
           ToolOutputStore.node,
           FileReads.node,
           ReadReferences.node,
+          SessionStore.node,
+          Location.node,
           LocationMutation.node,
           ReadTool.node,
           GitCli.node,

@@ -52,7 +52,7 @@ Builds are unsigned. The limits guide lists the rest.
 
 ## Not matching the guide
 
-The limits guide lists code review among "not built"; in code that seat is staffed (see team).
+The team guide lists native seats and their routing. Model availability is checked separately.
 
 ## `packages/llm`
 

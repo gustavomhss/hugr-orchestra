@@ -1,3 +1,9 @@
+import { existsSync, readdirSync } from "node:fs"
+
+export function existingAppState(userDataPath: string) {
+  return existsSync(userDataPath) && hasExistingAppState(readdirSync(userDataPath, { withFileTypes: true }))
+}
+
 export function hasExistingAppState(entries: Array<{ name: string; isDirectory: () => boolean }>) {
   return entries.some((entry) => {
     if (entry.name === "orchestra.settings") return true

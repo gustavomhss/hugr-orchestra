@@ -1,4 +1,39 @@
+import { basename, dirname } from "node:path"
+import timers from "node:timers"
 import { setTimeout } from "node:timers/promises"
+import { fileURLToPath } from "node:url"
+
+// Dev and native integration fixtures can load the module directly or from Rollup's out/main/chunks.
+export function mainOutputDirectory(url: string) {
+  const directory = dirname(fileURLToPath(url))
+  return basename(directory) === "chunks" ? dirname(directory) : directory
+}
+
+/** The desktop-owned child is the default; only "shared" selects the shared daemon. */
+export function sidecarMode(value: string | undefined) {
+  if (value === "shared") return "shared" as const
+  return "owned" as const
+}
+
+export const custodyKeys = { socket: "ORCHESTRA_ACTIVITY_CUSTODY_SOCKET", fd: "ORCHESTRA_ACTIVITY_CUSTODY_FD" } as const
+
+/** Even an empty inherited value must be consumed before a child can inherit it. */
+export function hasActivityCustody(env: NodeJS.ProcessEnv) {
+  return env[custodyKeys.socket] !== undefined || env[custodyKeys.fd] !== undefined
+}
+
+// An ESM main entry can drain Node callbacks before Electron takes the main thread for native startup.
+// Never wait for app.ready or server health here. A blocked shell or slow signature check must still
+// let Electron initialize. The acquisition fence and authenticated health check keep their own owners.
+export function createMacLaunchHandoff(maxMs = 1_250) {
+  const pending = Promise.withResolvers<void>()
+  const deadline = timers.setTimeout(() => pending.resolve(), maxMs)
+  function release() {
+    clearTimeout(deadline)
+    pending.resolve()
+  }
+  return { released: pending.promise, release }
+}
 
 /** Give acquisition priority while allowing a slow launch to show the window. */
 export async function prioritizeOwnedStartup(owned: Promise<unknown>, nativeReady: Promise<unknown>, graceMs = 2_000) {
@@ -10,6 +45,36 @@ export async function prioritizeOwnedStartup(owned: Promise<unknown>, nativeRead
     ])
   } finally {
     timer.abort()
+  }
+}
+
+// Fatal startup and user Quit can race. Publish the single join before cleanup can re-enter,
+// and let a failure upgrade a normal quit until all acquired resources have been released.
+export function createShutdownRequest(
+  state: { promise?: Promise<void>; done: boolean },
+  cleanup: () => Promise<void>,
+  exit: (code: 0 | 1) => void,
+  report: (error: unknown) => void,
+) {
+  let failed = false
+  return (code: 0 | 1) => {
+    failed ||= code === 1
+    if (state.promise) return state.promise
+    const completed = Promise.withResolvers<void>()
+    state.promise = completed.promise
+    async function stop() {
+      try {
+        await cleanup()
+      } catch (error) {
+        report(error)
+      } finally {
+        state.done = true
+        exit(failed ? 1 : 0)
+      }
+    }
+    void stop().then(completed.resolve, completed.reject)
+    void completed.promise.catch(report)
+    return completed.promise
   }
 }
 
@@ -64,4 +129,24 @@ export function createStartupFence(): StartupFence {
       return state.closing
     },
   }
+}
+
+export function ensureLoopbackNoProxy() {
+  const loopback = ["127.0.0.1", "localhost", "::1"]
+  const upsert = (key: string) => {
+    const items = (process.env[key] ?? "")
+      .split(",")
+      .map((value: string) => value.trim())
+      .filter((value: string) => Boolean(value))
+
+    for (const host of loopback) {
+      if (items.some((value: string) => value.toLowerCase() === host)) continue
+      items.push(host)
+    }
+
+    process.env[key] = items.join(",")
+  }
+
+  upsert("NO_PROXY")
+  upsert("no_proxy")
 }

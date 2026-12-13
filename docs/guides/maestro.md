@@ -14,9 +14,13 @@ Each teammate has a role. You can rename any of them with the setting `agent.<id
 | `archie`    | Product, architecture, specs, plans and briefs                         |
 | `jimmy`     | Discovery and research, at the depth Maestro asks for                  |
 | `lucy`      | Cold review of finished work before it ships; records governed reviews |
+| `patty`     | Implements scoped interface changes                                    |
+| `rosie`     | Updates documentation for established behavior                         |
+| `billy`     | Checks security controls against project evidence, read-only           |
+| `frankie`   | Checks process records and decisions, read-only                        |
 | `live`      | Live meeting copilot you talk to directly                              |
 
-The other seats (frontend, security, docs, process audit) are not available yet.
+Ask Maestro for a separate assessment when you want a security or process check. Only `lucy` records governed reviews.
 
 Maestro reads its team from a list Orchestra builds on every turn: each teammate's id, the name you gave it, the work
 that goes to it and the parts of the project it owns. A new teammate, a rename or an area change reaches Maestro on its
@@ -46,7 +50,8 @@ Orchestra holds Maestro to the team when it sends work out, in Claude mode too:
   card first when there is none. A card that shipped or was cut takes no new work.
 - An agent outside the teammates that can change files gets an explicit list of the files or folders it may change, or
   none for read-only work. It cannot write anywhere else.
-- Files in a teammate's areas cannot be handed to anyone else: Maestro is told to send that teammate.
+- Files in a teammate's areas can only go to that teammate. When Maestro resumes a writing specialist, Orchestra
+  checks the new paths against current team ownership. Omitting the paths makes the resumed task read-only.
 
 Orchestra also keeps Maestro conducting rather than doing the work itself, in Claude mode too:
 

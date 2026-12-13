@@ -3,7 +3,7 @@ import electron from "electron"
 import { rmSync } from "node:fs"
 import { join } from "node:path"
 
-import { SETTINGS_STORE } from "./store-keys"
+import { DEFAULT_SERVER_URL_KEY, SETTINGS_STORE } from "./store-keys"
 import { deleteStoreFileIfEmpty } from "./store-cleanup"
 import { createStoreWriteBuffer } from "./store-writes"
 
@@ -16,7 +16,7 @@ export const flushStoreWrites = writes.flush
 
 // We cannot instantiate the electron-store at module load time because
 // module import hoisting causes this to run before app.setPath("userData", ...)
-// in index.ts has executed, which would result in files being written to the default directory
+// in desktop-main.ts has executed, which would result in files being written to the default directory
 // (e.g. bad: %APPDATA%\@orchestra\desktop\orchestra.settings vs good: %APPDATA%\ai.hugr.orchestra.dev\orchestra.settings).
 export function getStore(name = SETTINGS_STORE) {
   // Readers see buffered renderer writes: apply them before handing the store out.
@@ -46,4 +46,18 @@ export function removeStoreFile(name: string) {
   writes.flush(name)
   rmSync(join(electron.app.getPath("userData"), name), { force: true })
   cache.delete(name)
+}
+
+export function getDefaultServerUrl(): string | null {
+  const value = getStore().get(DEFAULT_SERVER_URL_KEY)
+  return typeof value === "string" ? value : null
+}
+
+export function setDefaultServerUrl(url: string | null) {
+  if (url) {
+    getStore().set(DEFAULT_SERVER_URL_KEY, url)
+    return
+  }
+
+  getStore().delete(DEFAULT_SERVER_URL_KEY)
 }

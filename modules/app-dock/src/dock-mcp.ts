@@ -4,14 +4,6 @@ export * as DockMcp from "./dock-mcp"
 // interface as an outline (hierarchy, roles, names, states) and acts on it by ref, with no screenshot and no model call
 // anywhere in the path: every answer is computed from the accessibility tree the dock already reads.
 
-import { Server } from "@modelcontextprotocol/sdk/server/index.js"
-import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js"
-import {
-  CallToolRequestSchema,
-  ListResourcesRequestSchema,
-  ListToolsRequestSchema,
-  ReadResourceRequestSchema,
-} from "@modelcontextprotocol/sdk/types.js"
 import type { ToolContext } from "@orchestra/plugin"
 import { makeGlobalNode } from "@orchestra/core/effect/app-node"
 import { McpProvided } from "@orchestra/core/mcp/provided"
@@ -43,11 +35,14 @@ export function layer(port: Transport) {
   return Layer.succeed(McpProvided.Service, McpProvided.Service.of({
     servers: () => Effect.tryPromise(async () => {
       const tabs = await request(port, "list", {}, AbortSignal.timeout(3000), 3000)
-      return named(Array.isArray(tabs) ? tabs.filter(isTab) : []).map(([name, tab]) => {
+      const visible = named(Array.isArray(tabs) ? tabs.filter(isTab) : [])
+      if (!visible.length) return []
+      const sdk = await loadSdk()
+      return visible.map(([name, tab]) => {
         const key = `${tab.tabID}:${tab.generation ?? 0}`
         const known = servers.get(name)
         if (known?.key === key) return known.server
-        const server = { name, key, connect: () => serve(port, name, tab) }
+        const server = { name, key, connect: () => serve(sdk, port, name, tab) }
         servers.set(name, { key, server })
         return server
       })
@@ -75,24 +70,33 @@ function host(url?: string) {
   return name.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 32) || "page"
 }
 
-function serve(port: Transport, name: string, tab: Tab) {
-  const [client, side] = InMemoryTransport.createLinkedPair()
+// Provided servers expose synchronous connect(), so resolve the SDK when discovering the first tab.
+async function loadSdk() {
+  const { Server } = await import("@modelcontextprotocol/sdk/server/index.js")
+  const { InMemoryTransport } = await import("@modelcontextprotocol/sdk/inMemory.js")
+  const { CallToolRequestSchema, ListResourcesRequestSchema, ListToolsRequestSchema, ReadResourceRequestSchema } =
+    await import("@modelcontextprotocol/sdk/types.js")
+  return { Server, InMemoryTransport, CallToolRequestSchema, ListResourcesRequestSchema, ListToolsRequestSchema, ReadResourceRequestSchema }
+}
+
+function serve(sdk: Awaited<ReturnType<typeof loadSdk>>, port: Transport, name: string, tab: Tab) {
+  const [client, side] = sdk.InMemoryTransport.createLinkedPair()
   const app = linux(tab) ? linuxApp(port) : browserApp(port, tab)
-  const server = new Server({ name, version: "1.0.0" }, { capabilities: { tools: {}, resources: {} } })
+  const server = new sdk.Server({ name, version: "1.0.0" }, { capabilities: { tools: {}, resources: {} } })
   // The last snapshot this server showed; refs in find/act answers point into it.
   const state: { last?: Snapshot } = {}
   const snap = async (fields = false) => (state.last = await app.snapshot(fields))
   const where = linux(tab) ? "the Linux workspace" : `the browser tab ${tab.title ? `"${tab.title}"` : ""} (${tab.url ?? ""})`
 
-  server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: tools(where, linux(tab)) }))
-  server.setRequestHandler(ListResourcesRequestSchema, async () => ({
+  server.setRequestHandler(sdk.ListToolsRequestSchema, async () => ({ tools: tools(where, linux(tab)) }))
+  server.setRequestHandler(sdk.ListResourcesRequestSchema, async () => ({
     resources: [{ uri: `dock://${name}/outline`, name: `${name} outline`, mimeType: "text/plain",
       description: `The whole outline of ${where}, as look returns it.` }],
   }))
-  server.setRequestHandler(ReadResourceRequestSchema, async (call) => ({
+  server.setRequestHandler(sdk.ReadResourceRequestSchema, async (call) => ({
     contents: [{ uri: call.params.uri, mimeType: "text/plain", text: look(await snap()) }],
   }))
-  server.setRequestHandler(CallToolRequestSchema, async (call) => {
+  server.setRequestHandler(sdk.CallToolRequestSchema, async (call) => {
     const args = (call.params.arguments ?? {}) as Record<string, unknown>
     const text = await run(call.params.name, args).catch(failure)
     return { content: [{ type: "text", text }], isError: text.startsWith("Error:") }

@@ -7,17 +7,10 @@ export * as Mcp from "./mcp"
 // exist; a configured server of the same name wins.
 
 import path from "node:path"
-import { UnauthorizedError } from "@modelcontextprotocol/sdk/client/auth.js"
 import type { Client } from "@modelcontextprotocol/sdk/client/index.js"
-import { SSEClientTransport } from "@modelcontextprotocol/sdk/client/sse.js"
-import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js"
+import type { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js"
 import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js"
-import {
-  CallToolResultSchema, ErrorCode, McpError,
-  ToolListChangedNotificationSchema,
-  type ListToolsResult,
-  type ReadResourceResult,
-} from "@modelcontextprotocol/sdk/types.js"
+import type { ListToolsResult, ReadResourceResult } from "@modelcontextprotocol/sdk/types.js"
 import { ToolFailure } from "@orchestra/llm"
 import { ConfigMCP } from "@orchestra/schema/config-mcp"
 import { Mcp } from "@orchestra/schema/mcp"
@@ -31,20 +24,10 @@ import { Location } from "./location"
 import { McpAuth } from "./mcp/auth"
 import type { McpIdentity } from "./mcp/identity"
 import { McpCatalog } from "./mcp/catalog"
-import { inspect } from "./mcp/debug"
-import { McpClient } from "./mcp/client"
 import { McpOAuthCallback } from "./mcp/oauth-callback"
-import {
-  authStatus,
-  McpOAuthPendingProvider,
-  McpOAuthProvider,
-  OAUTH_CALLBACK_PATH,
-  oauthConfig,
-  unauthorized,
-} from "./mcp/oauth-provider"
+import type { McpOAuthPendingProvider } from "./mcp/oauth-provider"
 import { McpProjectConfig } from "./mcp/project-config"
 import { McpProvided } from "./mcp/provided"
-import { McpStdio } from "./mcp/stdio"
 import { PermissionV2 } from "./permission"
 import { ToolRegistry } from "./tool/registry"
 import { Tool } from "./tool/tool"
@@ -145,6 +128,13 @@ type Provided = { type: "provided"; server: McpProvided.Server; disabled?: undef
 const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
+    // The listener can serve authenticated requests before a Location needs the SDK and its transports.
+    const {
+      UnauthorizedError, SSEClientTransport, StreamableHTTPClientTransport,
+      CallToolResultSchema, ErrorCode, McpError, ToolListChangedNotificationSchema,
+      inspect, McpClient, McpStdio, authStatus, McpOAuthPendingProvider, McpOAuthProvider,
+      OAUTH_CALLBACK_PATH, oauthConfig,
+    } = yield* Effect.promise(() => import("./mcp/runtime"))
     const config = yield* Config.Service
     const location = yield* Location.Service
     const tools = yield* Tools.Service

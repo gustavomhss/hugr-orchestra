@@ -144,7 +144,9 @@ An explanatory path describes how the implementation fits together. An observed 
 
 ## Read Memory and choose a continuation
 
-Choose an agent, then **Project memory** or **Task memory**. Project memory separates rules, proposals and pull request history. Task memory pairs a searchable list with the selected checkpoint's reader when space permits. In a narrow window, opening a task gives the reader the available width; **Back** restores the filtered list and focuses its task, or the search field if that task is no longer an available result.
+Choose an agent, then **Project memory** or **Task memory**. Project memory separates rules, proposals and pull request history. The record count covers the entries selected for the preview. One record can contain several numbered instructions. The recorded scope appears below each entry, including the literal `*` when shown. The preview does not confirm delivery to a session.
+
+Task memory pairs a searchable list with the selected checkpoint's reader when space permits. In a narrow window, opening a task gives the reader the available width; **Back** restores the filtered list and focuses its task, or the search field if that task is no longer an available result.
 
 Read the selected agent, task, checkpoint and **Stopped at** first. The continuation actions sit beside this historical summary. Attempted work, failures and the lesson follow. Expand **Checkpoint history** to change the selected record and **Recorded origin** to inspect its exact identity. Search can open a matching older checkpoint; it does not always select the task's latest record.
 

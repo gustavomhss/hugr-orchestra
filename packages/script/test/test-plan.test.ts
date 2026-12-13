@@ -303,6 +303,9 @@ describe("test shard planner", () => {
     expect(bins[0]?.names).toEqual([currency])
     const evidence = "test/lucy-fix-review-evidence.test.ts"
     expect(bins.find((bin) => bin.names.includes(evidence))?.names).toEqual([evidence])
+    // Run 49146533925, job 151184050685 spent 237.818 s on F6 alone. Keep all 125 native operations.
+    const quota = "test/lucy-fix-review-quota.test.ts"
+    expect(bins.find((bin) => bin.names.includes(quota))?.names).toEqual([quota])
     expect(bins.slice(1).every((bin) => bin.names.length > 0)).toBe(true)
     expect(bins.flatMap((bin) => bin.names).toSorted()).toEqual(files)
     expect(new Set(bins.flatMap((bin) => bin.names)).size).toBe(files.length)
@@ -341,9 +344,14 @@ describe("test shard planner", () => {
       ["test/lucy-history-public.test.ts", 95.1],
       ["test/lucy-history-quota.test.ts", 107.3],
       ["test/lucy-fix-review-evidence.test.ts", 310.9],
+      ["test/lucy-fix-review-quota.test.ts", 237.8],
       ["test/lucy-pr-entry.test.ts", 6.2],
     ] as const) expect(weights.find((entry) => entry.name === file)?.weight).toBeGreaterThanOrEqual(seconds)
     const bins = plannedBins(timings, directory, "windows")
+    // The 125.3 s interrupted history interval in 151184050756 is a lower bound.
+    const variants = bins.find((bin) => bin.names.includes("test/lucy-audit-variants.test.ts"))
+    expect(variants?.names).toBeDefined()
+    expect(variants?.names).not.toContain("test/lucy-history-scopes.test.ts")
     expect(bins.length).toBeGreaterThan(8)
     expect(fitsWindowsTarget(timings, bins.slice(1))).toBe(true)
     const remaining = weights.filter((entry) => entry.name !== "test/v2-reservation-currency.test.ts")
@@ -435,6 +443,14 @@ describe("test shard planner", () => {
     const actual = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
     const timings = { ...actual, target: { ...actual.target, linux: 1 }, margin: 1, files: { "packages/core:linux": { "test/behavior.test.ts": 1 } }, totals: { "packages/core": { linux: 1, windows: 1 } } }
     expect(packageShards(timings, "packages/core", "linux")).toBeGreaterThan(1)
+  })
+
+  test("Windows Core distributes the two long discovery and readback cases from shard 10", () => {
+    const timings = JSON.parse(readFileSync(new URL("../src/test-timings.json", import.meta.url), "utf8")) as Timings
+    const bins = plannedBins(timings, "packages/core", "windows")
+    const selected = ["test/skill-discovery-bounds.test.ts", "test/actions/readback.test.ts"]
+    for (const file of selected) expect(bins.flatMap((bin) => bin.names).filter((name) => name === file)).toEqual([file])
+    expect(bins.filter((bin) => bin.names.some((name) => selected.includes(name)))).toHaveLength(2)
   })
 
   test("a network proof reserves its declared budget without rewriting its measured time", () => {
