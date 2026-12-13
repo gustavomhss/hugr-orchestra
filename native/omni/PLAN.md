@@ -1,5 +1,24 @@
 # hugr-omni — Plano de execução
 
+## Retomada de 13/12/2026 · Preparação e entrega do PID
+
+O [candidato 1858b64e](https://github.com/gustavomhss/hugr-orchestra/commit/1858b64eac301a7e485f14934d1c8fc1bf33ddd9)
+teve 614 testes nativos aprovados na [comparação pareada](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49063235652).
+PID em 12/12 blocos, ida e volta em 11/12. O primeiro bloco no macOS 26 ARM64 excedeu o limite de
+ida e volta em 114,041 µs. O Intel teve apenas 5,604 µs de margem mínima no PID. Windows x64 ficou
+dentro dos dois limites em EPYC 9V74 e 7763. Macs repetiram M1 e i7-8700B. Ainda faltam dois modelos
+nativos alternativos e isolar o custo após o PID no ARM64. O modelo de CI privado está no recibo.
+
+A [evidência do candidato](docs/evidence/qualification-2026-12-03/runs/1858b64e/README.md) inclui a comparação nativa e os recibos.
+A [falha oficial anterior](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49055625098)
+continua registrada. Exceções de PID anteriores não se aplicam. Sem K4 oficial até demonstrar margem
+em CPUs distintas. Sem merge com gates pendentes, sem tag e sem publicação.
+
+**Preparação e entrega.** Limite de uma preparação antecipada por geração nos pipes sem
+entrada no macOS e Windows. O prazo conta desde o envio. Preservar a prioridade da recusa, a
+limpeza das árvores e a identidade de cada observador. Não mudar o gate nem repetir o candidato
+para escolher um resultado. O modelo de CI privado no recibo é inativo e requer hardware nativo.
+
 > Status: **G0 assinado (B)** · contrato congelado (D5) · primeira onda (W00, W01, W03–W06) na `main` (PR #4) · segunda onda (W02, W07, W09, W10, W12, W12w) na `main` (GitLab, `c2e745b`): contrato 36/36 · 2026-10-02
 > Repo: `github.com/gustavomhss/hugr-omni` (público) · CI: GitHub Actions (`scripts/ci.mjs`) · Licença: MIT OR Apache-2.0
 > Lead/orquestrador: Claude (sessão principal). Execução: sub-agentes Claude. Revisão: Codex CLI.

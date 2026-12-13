@@ -1,0 +1,592 @@
+{
+  "candidate": "1858b64eac301a7e485f14934d1c8fc1bf33ddd9",
+  "base": "1c8d1c4ba08975fe2cb5ac40d955f807f71c9641",
+  "official": false,
+  "files": {
+    "darwin-arm64": {
+      "proofs": {
+        "candidate": {
+          "headSHA": "1858b64eac301a7e485f14934d1c8fc1bf33ddd9",
+          "treeHash": "ab059a0ff1a74ecd68019ad78d2dbf511112db70",
+          "omniTreeHash": "5808533d71c6ff5928f2aa0ae6958f737c212e40"
+        },
+        "base": {
+          "headSHA": "1c8d1c4ba08975fe2cb5ac40d955f807f71c9641",
+          "treeHash": "9e8278cffd46e9e16e03106117d1d6b5171b9697",
+          "omniTreeHash": "bee6e4bd4a39fc25864dd83087f0a7e978df6671"
+        }
+      },
+      "tarSha256": "4e37fe6a5dae8261173a9e922ac0a12035b8399ceb172b76776d903afbdf8149",
+      "manifestSha256": "d6b7305fc9b70abeabad2aef0897f40c740685bb31b1d92058cdfc97e302c2f2",
+      "files": {
+        "fixture/omni-fixture": "8f72423088988a68b954cb2030eaca322d822862ac6fe9eb7829074c61055873",
+        "candidate/hugr-omni-supervisor": "58f8ca3371bab2c1f0b895f0fd1ee30cc17e5aab7cd2eac18b40cb8515fdc3d8",
+        "candidate/proof.json": "afb79e3072c3d428bb427cd3bf712d5cfd5af5f2d7bc98fba4ccbf4c0a9fc940",
+        "candidate/rust_spawn_diagnostic": "756313a66a682cb3d72ef266920acdec6b80ed5d1a87cf321f105b6faefec904",
+        "base/hugr-omni-supervisor": "58f8ca3371bab2c1f0b895f0fd1ee30cc17e5aab7cd2eac18b40cb8515fdc3d8",
+        "base/proof.json": "b3b8e8505e8b1da9226e114333fa4f287522a8eba73ce6c2311c10eace0f332a",
+        "base/rust_spawn_diagnostic": "53d26bbc86e489e991a7a70f0a71b5936a178feb057f10f3e5f97adddc1e2412",
+        "harness.rs": "2412960f50f6387dad4a5d3be0a8dbfbbb18e9a78b23ce4fdbf6da31e876c13d",
+        "source.txt": "44634ff3c1357895ff539b53740947b22e72d1edc882fdc302f219f5916c06f6"
+      }
+    },
+    "darwin-x64": {
+      "proofs": {
+        "candidate": {
+          "headSHA": "1858b64eac301a7e485f14934d1c8fc1bf33ddd9",
+          "treeHash": "ab059a0ff1a74ecd68019ad78d2dbf511112db70",
+          "omniTreeHash": "5808533d71c6ff5928f2aa0ae6958f737c212e40"
+        },
+        "base": {
+          "headSHA": "1c8d1c4ba08975fe2cb5ac40d955f807f71c9641",
+          "treeHash": "9e8278cffd46e9e16e03106117d1d6b5171b9697",
+          "omniTreeHash": "bee6e4bd4a39fc25864dd83087f0a7e978df6671"
+        }
+      },
+      "tarSha256": "51c795e84c55df123250ec91d85e8da2967ae4bf80bd6c40d979f3842293427d",
+      "manifestSha256": "7be533168cca24631225ac7dbaf7848f1081d85b471d86605c14f6a72437877b",
+      "files": {
+        "fixture/omni-fixture": "55c101820051ed0f255b89b200655b6052cf5a94e6d90f2ebe4d4383e34f04e4",
+        "candidate/hugr-omni-supervisor": "dafc04e394c268bbf28f17d68c4d76daed6f439013a89aba30c1bb15807dc520",
+        "candidate/proof.json": "d055bdada59b68d0127714505936dbe79457b51581d17172502d8e3215875d23",
+        "candidate/rust_spawn_diagnostic": "da566c60ba3bfa16d567c5e839193318483afa18787102c5e254f5271a6e66a3",
+        "base/hugr-omni-supervisor": "dafc04e394c268bbf28f17d68c4d76daed6f439013a89aba30c1bb15807dc520",
+        "base/proof.json": "d190a7821f11fc4f69e8b0ef96309cccbf1949d1eddbfba750c465edba2c8817",
+        "base/rust_spawn_diagnostic": "b1b22eae960724d0c7346a88e1fbb8f7986725d1089e042a23f2fbd45acfc541",
+        "harness.rs": "2412960f50f6387dad4a5d3be0a8dbfbbb18e9a78b23ce4fdbf6da31e876c13d",
+        "source.txt": "276f23167cbb031a72c79079658ace306df7cb4d1df42e68ad1e27786efa9dca"
+      }
+    },
+    "win32-x64-msvc": {
+      "proofs": {
+        "candidate": {
+          "headSHA": "1858b64eac301a7e485f14934d1c8fc1bf33ddd9",
+          "treeHash": "ab059a0ff1a74ecd68019ad78d2dbf511112db70",
+          "omniTreeHash": "5808533d71c6ff5928f2aa0ae6958f737c212e40"
+        },
+        "base": {
+          "headSHA": "1c8d1c4ba08975fe2cb5ac40d955f807f71c9641",
+          "treeHash": "9e8278cffd46e9e16e03106117d1d6b5171b9697",
+          "omniTreeHash": "bee6e4bd4a39fc25864dd83087f0a7e978df6671"
+        }
+      },
+      "tarSha256": "f5d54a09c2ac711737fb03d5767da13a36d76858230a14bcd1cbc23d672c148a",
+      "manifestSha256": "b289a80d6e026daa8be6bb223b5d74dfd2c6ed181eab20fb8f206477783daca0",
+      "files": {
+        "fixture/omni-fixture.exe": "f67973de126447e0da84ecab92fa473bf0991cab03e62d8d59008cb6dee72243",
+        "candidate/OpenConsole.exe": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775",
+        "candidate/conpty.dll": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492",
+        "candidate/hugr-omni-supervisor.exe": "9b17519dc7a1be3186d1589de362d609cb65e48550c1c029f1f4b05fa71403a8",
+        "candidate/proof.json": "a784c9e56bae9195810455fa2f6ae5d09b231dac2a383fabef2fb3cda48d1c9b",
+        "candidate/rust_spawn_diagnostic.exe": "2939d9133a1b6d147c157e531d62148bba6f029a33280440b9e46323f4f176e5",
+        "base/OpenConsole.exe": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775",
+        "base/conpty.dll": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492",
+        "base/hugr-omni-supervisor.exe": "6da4e613000f9fce0fbf2e01ccb816de5a29708aea3a876ffb23a40545d6cccd",
+        "base/proof.json": "b5e3f388516a1e7d10675e61bd9d43453fe71f6c64be197fbf4dbf4f5a7d371b",
+        "base/rust_spawn_diagnostic.exe": "937c64fd8d5414cd5ee213bfbb22d9fe616ca26cf74310ca9f8aa14c12a6ba85",
+        "harness.rs": "2412960f50f6387dad4a5d3be0a8dbfbbb18e9a78b23ce4fdbf6da31e876c13d",
+        "source.txt": "11d61eb397aa13798eb5bbf4e81887ee22133476a87bcf19c48d7fb0cadbdc06"
+      }
+    }
+  },
+  "machines": {
+    "darwin-arm64-a": {
+      "cpu": "Apple M1 (Virtual)",
+      "label": "macos-15",
+      "blocks": [
+        {
+          "block": 1,
+          "version": "base",
+          "rawSha256": "82741ce3b66df2367afe41f63e210048abb8ccc008b4251f3544ed3135c6b9e0",
+          "pid": {
+            "omniNs": 401291,
+            "stdNs": 170708,
+            "limitNs": 470708,
+            "marginNs": 69417,
+            "passThreshold": true
+          },
+          "rt": {
+            "omniNs": 2063667,
+            "stdNs": 1824709,
+            "limitNs": 2280886.25,
+            "marginNs": 217219.25,
+            "passThreshold": true
+          }
+        },
+        {
+          "block": 2,
+          "version": "candidate",
+          "rawSha256": "eb52832a216c233205794f4d5ac0b391483b249928a8c342ea04d694d75f4520",
+          "pid": {
+            "omniNs": 340792,
+            "stdNs": 190333,
+            "limitNs": 490333,
+            "marginNs": 149541,
+            "passThreshold": true
+          },
+          "rt": {
+            "omniNs": 2263125,
+            "stdNs": 2046791,
+            "limitNs": 2558488.75,
+            "marginNs": 295363.75,
+            "passThreshold": true
+          }
+        },
+        {
+          "block": 3,
+          "version": "candidate",
+          "rawSha256": "64969aeb6ccc89bc1c8264a0cfb9af4fb4b993dcb91838e6d809f0a4d1063349",
+          "pid": {
+            "omniNs": 381125,
+            "stdNs": 200250,
+            "limitNs": 500250,
+            "marginNs": 119125,
+            "passThreshold": true
+          },
+          "rt": {
+            "omniNs": 2448791,
+            "stdNs": 2037000,
+            "limitNs": 2546250.0,
+            "marginNs": 97459.0,
+            "passThreshold": true
+          }
+        },
+        {
+          "block": 4,
+          "version": "base",
+          "rawSha256": "e2130c5184e239576971813c19330817a0d70bc5637a8c2224fbebec201e172f",
+          "pid": {
+            "omniNs": 292625,
+            "stdNs": 140000,
+            "limitNs": 440000,
+            "marginNs": 147375,
+            "passThreshold": true
+          },
+          "rt": {
+            "omniNs": 1862166,
+            "stdNs": 1705167,
+            "limitNs": 2131458.75,
+            "marginNs": 269292.75,
+            "passThreshold": true
+          }
+        }
+      ],
+      "meanPidMarginGainUs": 25.936999999999998
+    },
+    "darwin-arm64-b": {
+      "cpu": "Apple M1 (Virtual)",
+      "label": "macos-26",
+      "blocks": [
+        {
+          "block": 1,
+          "version": "candidate",
+          "rawSha256": "62ce644e4b4a1a2454b0ffb8df5edafd959e24f99a55065993b4a3ca1d33556d",
+          "pid": {
+            "omniNs": 732875,
+            "stdNs": 584542,
+            "limitNs": 884542,
+            "marginNs": 151667,
+            "passThreshold": true
+          },
+          "rt": {
+            "omniNs": 4450291,
+            "stdNs": 3469000,
+            "limitNs": 4336250.0,
+            "marginNs": -114041.0,
+            "passThreshold": false
+          }
+        },
+        {
+          "block": 2,
+          "version": "base",
+          "rawSha256": "1adec303c381a67377e758b13011ba11909ade19a18aa173b021399c7aa748ac",
+          "pid": {
+            "omniNs": 542334,
+            "stdNs": 316000,
+            "limitNs": 616000,
+            "marginNs": 73666,
+            "passThreshold": true
+          },
+          "rt": {
+            "omniNs": 3392292,
+            "stdNs": 2858834,
+            "limitNs": 3573542.5,
+            "marginNs": 181250.5,
+            "passThreshold": true
+          }
+        },
+        {
+          "block": 3,
+          "version": "base",
+          "rawSha256": "e8bf4f253dc8edbd72023bb375fdec89b4b7254b94d981c395749ea7d1f57073",
+          "pid": {
+            "omniNs": 720000,
+            "stdNs": 387458,
+            "limitNs": 687458,
+            "marginNs": -32542,
+            "passThreshold": false
+          },
+          "rt": {
+            "omniNs": 3921708,
+            "stdNs": 3521500,
+            "limitNs": 4401875.0,
+            "marginNs": 480167.0,
+            "passThreshold": true
+          }
+        },
+        {
+          "block": 4,
+          "version": "candidate",
+          "rawSha256": "da38f607f237d46325733467937ffe85eef0366a6e84f1f03c07abeb1e302589",
+          "pid": {
+            "omniNs": 630916,
+            "stdNs": 347875,
+            "limitNs": 647875,
+            "marginNs": 16959,
+            "passThreshold": true
+          },
+          "rt": {
+            "omniNs": 3278250,
+            "stdNs": 3094417,
+            "limitNs": 3868021.25,
+            "marginNs": 589771.25,
+            "passThreshold": true
+          }
+        }
+      ],
+      "meanPidMarginGainUs": 63.751000000000005
+    },
+    "darwin-x64-a": {
+      "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+      "label": "macos-15-intel",
+      "blocks": [
+        {
+          "block": 1,
+          "version": "base",
+          "rawSha256": "710c2a9a164b58464e40f886fe6ee180ccdfedbe13ee25b2934b948232cc5779",
+          "pid": {
+            "omniNs": 1247365,
+            "stdNs": 909474,
+            "limitNs": 1209474,
+            "marginNs": -37891,
+            "passThreshold": false
+          },
+          "rt": {
+            "omniNs": 4362294,
+            "stdNs": 3920928,
+            "limitNs": 4901160.0,
+            "marginNs": 538866.0,
+            "passThreshold": true
+          }
+        },
+        {
+          "block": 2,
+          "version": "candidate",
+          "rawSha256": "e310c2d958b0ead98323660d6b0bed9104cae59a39fcc51ab221bf7f2b679b61",
+          "pid": {
+            "omniNs": 1156428,
+            "stdNs": 862032,
+            "limitNs": 1162032,
+            "marginNs": 5604,
+            "passThreshold": true
+          },
+          "rt": {
+            "omniNs": 4225719,
+            "stdNs": 3787388,
+            "limitNs": 4734235.0,
+            "marginNs": 508516.0,
+            "passThreshold": true
+          }
+        },
+        {
+          "block": 3,
+          "version": "candidate",
+          "rawSha256": "c0037e0f948c399735b3156e59feeb9d3c1f301db72e0674cb01dc43383c2e5e",
+          "pid": {
+            "omniNs": 1196918,
+            "stdNs": 905805,
+            "limitNs": 1205805,
+            "marginNs": 8887,
+            "passThreshold": true
+          },
+          "rt": {
+            "omniNs": 4468004,
+            "stdNs": 3993199,
+            "limitNs": 4991498.75,
+            "marginNs": 523494.75,
+            "passThreshold": true
+          }
+        },
+        {
+          "block": 4,
+          "version": "base",
+          "rawSha256": "bc98455c687831f22139cf3a48abcfbd490c8f3a8c1c806435dbaea586863bf0",
+          "pid": {
+            "omniNs": 1261249,
+            "stdNs": 910612,
+            "limitNs": 1210612,
+            "marginNs": -50637,
+            "passThreshold": false
+          },
+          "rt": {
+            "omniNs": 4548138,
+            "stdNs": 4137637,
+            "limitNs": 5172046.25,
+            "marginNs": 623908.25,
+            "passThreshold": true
+          }
+        }
+      ],
+      "meanPidMarginGainUs": 51.509499999999996
+    },
+    "darwin-x64-b": {
+      "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+      "label": "macos-26-intel",
+      "blocks": [
+        {
+          "block": 1,
+          "version": "candidate",
+          "rawSha256": "67d69cafa8523e631ed67ef3fa41eddecd3b01fab2c5313ff66bf7bb9dafedac",
+          "pid": {
+            "omniNs": 1085742,
+            "stdNs": 835498,
+            "limitNs": 1135498,
+            "marginNs": 49756,
+            "passThreshold": true
+          },
+          "rt": {
+            "omniNs": 4348798,
+            "stdNs": 3998996,
+            "limitNs": 4998745.0,
+            "marginNs": 649947.0,
+            "passThreshold": true
+          }
+        },
+        {
+          "block": 2,
+          "version": "base",
+          "rawSha256": "092740f356b21e098e98c8d07f721336e457be074ba9b1588a5f899f18115488",
+          "pid": {
+            "omniNs": 1133435,
+            "stdNs": 847013,
+            "limitNs": 1147013,
+            "marginNs": 13578,
+            "passThreshold": true
+          },
+          "rt": {
+            "omniNs": 4241257,
+            "stdNs": 3882484,
+            "limitNs": 4853105.0,
+            "marginNs": 611848.0,
+            "passThreshold": true
+          }
+        },
+        {
+          "block": 3,
+          "version": "base",
+          "rawSha256": "732476f333315acaa946adc21970e1c68716b4b5b2dcfe0f1251f772d8a3bcbe",
+          "pid": {
+            "omniNs": 1054476,
+            "stdNs": 766632,
+            "limitNs": 1066632,
+            "marginNs": 12156,
+            "passThreshold": true
+          },
+          "rt": {
+            "omniNs": 3951483,
+            "stdNs": 3649151,
+            "limitNs": 4561438.75,
+            "marginNs": 609955.75,
+            "passThreshold": true
+          }
+        },
+        {
+          "block": 4,
+          "version": "candidate",
+          "rawSha256": "e0a56317910dfd255c86acdbe80c491e64fdc733eccd88136959bf90c7d45cce",
+          "pid": {
+            "omniNs": 1115152,
+            "stdNs": 861616,
+            "limitNs": 1161616,
+            "marginNs": 46464,
+            "passThreshold": true
+          },
+          "rt": {
+            "omniNs": 4155000,
+            "stdNs": 3782562,
+            "limitNs": 4728202.5,
+            "marginNs": 573202.5,
+            "passThreshold": true
+          }
+        }
+      ],
+      "meanPidMarginGainUs": 35.242999999999995
+    },
+    "win32-x64-msvc-a": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "label": "windows-2022",
+      "blocks": [
+        {
+          "block": 1,
+          "version": "base",
+          "rawSha256": "6f2dd70a4d729ba3f6f1344047cae1f273615f9bc846b7aadd534cb25e183f1c",
+          "pid": {
+            "omniNs": 820000,
+            "stdNs": 583900,
+            "limitNs": 883900,
+            "marginNs": 63900,
+            "passThreshold": true
+          },
+          "rt": {
+            "omniNs": 2618800,
+            "stdNs": 2332700,
+            "limitNs": 2915875.0,
+            "marginNs": 297075.0,
+            "passThreshold": true
+          }
+        },
+        {
+          "block": 2,
+          "version": "candidate",
+          "rawSha256": "da038cb511bf170bc381644e41068b7a53cf7f432d7026bbcdb576a918910d0a",
+          "pid": {
+            "omniNs": 815500,
+            "stdNs": 579300,
+            "limitNs": 879300,
+            "marginNs": 63800,
+            "passThreshold": true
+          },
+          "rt": {
+            "omniNs": 2589800,
+            "stdNs": 2303700,
+            "limitNs": 2879625.0,
+            "marginNs": 289825.0,
+            "passThreshold": true
+          }
+        },
+        {
+          "block": 3,
+          "version": "candidate",
+          "rawSha256": "57e3b935f4d4fcc9abf415238e75bc081d6dd59909a4625c6868c6a4feadc9fd",
+          "pid": {
+            "omniNs": 797400,
+            "stdNs": 578500,
+            "limitNs": 878500,
+            "marginNs": 81100,
+            "passThreshold": true
+          },
+          "rt": {
+            "omniNs": 2570500,
+            "stdNs": 2305700,
+            "limitNs": 2882125.0,
+            "marginNs": 311625.0,
+            "passThreshold": true
+          }
+        },
+        {
+          "block": 4,
+          "version": "base",
+          "rawSha256": "19c2c0f577a388df4f315265b68d438fdaf2eb7cf9faab7c32aa71fe1d29b2ca",
+          "pid": {
+            "omniNs": 818500,
+            "stdNs": 582600,
+            "limitNs": 882600,
+            "marginNs": 64100,
+            "passThreshold": true
+          },
+          "rt": {
+            "omniNs": 2607800,
+            "stdNs": 2309500,
+            "limitNs": 2886875.0,
+            "marginNs": 279075.0,
+            "passThreshold": true
+          }
+        }
+      ],
+      "meanPidMarginGainUs": 8.449999999999989
+    },
+    "win32-x64-msvc-b": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "label": "windows-2025",
+      "blocks": [
+        {
+          "block": 1,
+          "version": "candidate",
+          "rawSha256": "ee3dd1bd6a2ba57686b638cac4e3ff2ee2a296b470df6e72a3d182a00359cf5d",
+          "pid": {
+            "omniNs": 1877900,
+            "stdNs": 1538600,
+            "limitNs": 1923250.0,
+            "marginNs": 45350.0,
+            "passThreshold": true
+          },
+          "rt": {
+            "omniNs": 4899500,
+            "stdNs": 4449400,
+            "limitNs": 5561750.0,
+            "marginNs": 662250.0,
+            "passThreshold": true
+          }
+        },
+        {
+          "block": 2,
+          "version": "base",
+          "rawSha256": "768c40e90b8e94ac464a9ab67e81425f6bc174202c85a133baf897492f0134a0",
+          "pid": {
+            "omniNs": 1871900,
+            "stdNs": 1463100,
+            "limitNs": 1828875.0,
+            "marginNs": -43025.0,
+            "passThreshold": false
+          },
+          "rt": {
+            "omniNs": 4832800,
+            "stdNs": 4347200,
+            "limitNs": 5434000.0,
+            "marginNs": 601200.0,
+            "passThreshold": true
+          }
+        },
+        {
+          "block": 3,
+          "version": "base",
+          "rawSha256": "105cd914b245faff7e4847a7d21b77a24023e87958c7aa8798041db5b7d56238",
+          "pid": {
+            "omniNs": 1818500,
+            "stdNs": 1437700,
+            "limitNs": 1797125.0,
+            "marginNs": -21375.0,
+            "passThreshold": false
+          },
+          "rt": {
+            "omniNs": 4719500,
+            "stdNs": 4248700,
+            "limitNs": 5310875.0,
+            "marginNs": 591375.0,
+            "passThreshold": true
+          }
+        },
+        {
+          "block": 4,
+          "version": "candidate",
+          "rawSha256": "e150038b26501cb56cdc4b91ce93f938697df63f90958be0263f893c354c1f47",
+          "pid": {
+            "omniNs": 1768200,
+            "stdNs": 1435900,
+            "limitNs": 1794875.0,
+            "marginNs": 26675.0,
+            "passThreshold": true
+          },
+          "rt": {
+            "omniNs": 4672100,
+            "stdNs": 4253600,
+            "limitNs": 5317000.0,
+            "marginNs": 644900.0,
+            "passThreshold": true
+          }
+        }
+      ],
+      "meanPidMarginGainUs": 68.2125
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "baselineRun": 49060513790,
+  "candidateRun": 49063235652,
+  "product": "1858b64eac301a7e485f14934d1c8fc1bf33ddd9",
+  "base": "1c8d1c4ba08975fe2cb5ac40d955f807f71c9641",
+  "inputs": {
+    "darwin-arm64": {
+      "previousTarSha256": "c0e0a6a2b4bdd345beccca6d3163d54d7970d9c98ddb2e0c9fea2d65fd2bffdb",
+      "reusedFiles": {
+        "fixture/omni-fixture": "8f72423088988a68b954cb2030eaca322d822862ac6fe9eb7829074c61055873",
+        "base/hugr-omni-supervisor": "58f8ca3371bab2c1f0b895f0fd1ee30cc17e5aab7cd2eac18b40cb8515fdc3d8",
+        "base/proof.json": "b3b8e8505e8b1da9226e114333fa4f287522a8eba73ce6c2311c10eace0f332a",
+        "base/rust_spawn_diagnostic": "53d26bbc86e489e991a7a70f0a71b5936a178feb057f10f3e5f97adddc1e2412",
+        "harness.rs": "2412960f50f6387dad4a5d3be0a8dbfbbb18e9a78b23ce4fdbf6da31e876c13d"
+      }
+    },
+    "darwin-x64": {
+      "previousTarSha256": "493d73b84b8295486ac096f8d35f7d60151abe32bfbb2b17db18e553634126b5",
+      "reusedFiles": {
+        "fixture/omni-fixture": "55c101820051ed0f255b89b200655b6052cf5a94e6d90f2ebe4d4383e34f04e4",
+        "base/hugr-omni-supervisor": "dafc04e394c268bbf28f17d68c4d76daed6f439013a89aba30c1bb15807dc520",
+        "base/proof.json": "d190a7821f11fc4f69e8b0ef96309cccbf1949d1eddbfba750c465edba2c8817",
+        "base/rust_spawn_diagnostic": "b1b22eae960724d0c7346a88e1fbb8f7986725d1089e042a23f2fbd45acfc541",
+        "harness.rs": "2412960f50f6387dad4a5d3be0a8dbfbbb18e9a78b23ce4fdbf6da31e876c13d"
+      }
+    },
+    "win32-x64-msvc": {
+      "previousTarSha256": "a3fe0e3de6b67623fddae8ad8d43b33dbed66d20edaa71e07f41d356bb55944d",
+      "reusedFiles": {
+        "fixture/omni-fixture.exe": "f67973de126447e0da84ecab92fa473bf0991cab03e62d8d59008cb6dee72243",
+        "base/OpenConsole.exe": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775",
+        "base/conpty.dll": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492",
+        "base/hugr-omni-supervisor.exe": "6da4e613000f9fce0fbf2e01ccb816de5a29708aea3a876ffb23a40545d6cccd",
+        "base/proof.json": "b5e3f388516a1e7d10675e61bd9d43453fe71f6c64be197fbf4dbf4f5a7d371b",
+        "base/rust_spawn_diagnostic.exe": "937c64fd8d5414cd5ee213bfbb22d9fe616ca26cf74310ca9f8aa14c12a6ba85",
+        "harness.rs": "2412960f50f6387dad4a5d3be0a8dbfbbb18e9a78b23ce4fdbf6da31e876c13d"
+      }
+    }
+  }
+}

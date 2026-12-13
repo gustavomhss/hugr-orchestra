@@ -1,8 +1,22 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## Retomada de 13/12/2026 · Preparação e entrega do PID
+
+O [candidato 1858b64e](https://github.com/gustavomhss/hugr-orchestra/commit/1858b64eac301a7e485f14934d1c8fc1bf33ddd9)
+teve 614 testes nativos aprovados na [comparação pareada](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49063235652).
+PID em 12/12 blocos, ida e volta em 11/12. O primeiro bloco no macOS 26 ARM64 excedeu o limite de
+ida e volta em 114,041 µs. O Intel teve apenas 5,604 µs de margem mínima no PID. Windows x64 ficou
+dentro dos dois limites em EPYC 9V74 e 7763. Macs repetiram M1 e i7-8700B. Ainda faltam dois modelos
+nativos alternativos e isolar o custo após o PID no ARM64. O modelo de CI privado está no recibo.
+
+A [evidência do candidato](docs/evidence/qualification-2026-12-03/runs/1858b64e/README.md) inclui a comparação nativa e os recibos.
+A [falha oficial anterior](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49055625098)
+continua registrada. Exceções de PID anteriores não se aplicam. Sem K4 oficial até demonstrar margem
+em CPUs distintas. Sem merge com gates pendentes, sem tag e sem publicação.
+
 ## Qualificação do candidato standalone
 
-Esta seção é o ponto de retomada atual; os relatos abaixo são históricos. A fonte canônica é
+Esta seção preserva o histórico de qualificação do candidato anterior. A fonte canônica é
 `gustavomhss/hugr-orchestra`, branch `dev`, diretório `native/omni`. `gustavomhss/hugr-omni` é o mirror read-only,
 atualizado exclusivamente pelo workflow canônico existente.
 
