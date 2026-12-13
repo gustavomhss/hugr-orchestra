@@ -1,0 +1,326 @@
+# Template for a private, trusted CI repository. Manual diagnostics only.
+# Use isolated ephemeral Apple hardware with Python 3 and Xcode command line tools.
+# Custom runner label omni-alternate-mac plus the standard macOS and ARM64/X64 labels.
+# OMNI_PUBLIC_ACTIONS_READ is a read-only token for gustavomhss/hugr-orchestra
+# (Actions and Contents read). It is used only on the hosted Ubuntu runner.
+# Pin the reviewed build run and artifact from its GitHub and tar receipts.
+name: Omni alternate Mac native A/B
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [darwin-arm64, darwin-x64]
+        required: true
+      candidate_sha:
+        description: Candidate product commit
+        type: string
+        required: true
+      base_sha:
+        description: Reference product commit
+        type: string
+        required: true
+      workflow_sha:
+        description: Reviewed public build workflow commit
+        type: string
+        required: true
+      run_id:
+        description: Original public A/B run ID
+        type: string
+        required: true
+      artifact_id:
+        description: omni-rust-binaries artifact ID for this target
+        type: string
+        required: true
+      zip_sha256:
+        description: GitHub artifact digest without the sha256 prefix
+        type: string
+        required: true
+      tar_sha256:
+        description: benchmark.tar SHA-256 from the verified build receipt
+        type: string
+        required: true
+permissions: {}
+concurrency:
+  group: omni-alt-${{ inputs.target }}-${{ inputs.candidate_sha }}
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+env:
+  TARGET: ${{ inputs.target }}
+  BUILD_SHA: ${{ inputs.candidate_sha }}
+  BASE_SHA: ${{ inputs.base_sha }}
+  WORKFLOW_SHA: ${{ inputs.workflow_sha }}
+  SOURCE_RUN: ${{ inputs.run_id }}
+  SOURCE_ARTIFACT: ${{ inputs.artifact_id }}
+  ZIP_HASH: ${{ inputs.zip_sha256 }}
+  TAR_HASH: ${{ inputs.tar_sha256 }}
+jobs:
+  verify:
+    if: >-
+      github.event.repository.private == true && github.run_attempt == '1' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+    outputs:
+      artifact: ${{ steps.transfer.outputs.artifact-id }}
+    steps:
+      - name: Validate pins and reject a previous measurement for this candidate and architecture
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Immutable public inputs reviewed for this candidate.
+          case "$TARGET" in
+            darwin-arm64)
+              [[ "$SOURCE_ARTIFACT" == "16677233419" ]]
+              [[ "$ZIP_HASH" == "74ecb6df508162f8f0d0a6e496c41221a93f3bcb09e906741986094f5e7f6912" ]]
+              [[ "$TAR_HASH" == "53e5dfa9a04dfc86d6fe9223113018c48ecd7799c8ce0c10eb53f62abfe419b2" ]]
+              ;;
+            darwin-x64)
+              [[ "$SOURCE_ARTIFACT" == "16676914804" ]]
+              [[ "$ZIP_HASH" == "05929364c03d31ef48fa6b0abf8a79aa277d358a46bf7d6238a1a42f78b0e43d" ]]
+              [[ "$TAR_HASH" == "ab5943048b6ff808a2578a29431a987cbda40bf1198b1f4f3436d9af348a4cc5" ]]
+              ;;
+            *) exit 1 ;;
+          esac
+          [[ "$SOURCE_RUN" == "49117212747" && "$WORKFLOW_SHA" == "82b2daa595d89f5aa17390d1ce0daaad30842b67" ]]
+          [[ "$BUILD_SHA" == "eb7a6883415d1936df9c294d96260722a267e264" && "$BASE_SHA" == "1858b64eac301a7e485f14934d1c8fc1bf33ddd9" ]]
+          for sha in "$BUILD_SHA" "$BASE_SHA" "$WORKFLOW_SHA"; do
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          done
+          [[ "$BUILD_SHA" != "$BASE_SHA" ]]
+          [[ "$SOURCE_RUN" =~ ^[1-9][0-9]*$ && "$SOURCE_ARTIFACT" =~ ^[1-9][0-9]*$ ]]
+          [[ "$ZIP_HASH" =~ ^[0-9a-f]{64}$ && "$TAR_HASH" =~ ^[0-9a-f]{64}$ ]]
+          prior="omni-alt-$TARGET-$BUILD_SHA"
+          count=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$prior" --jq .total_count)
+          test "$count" = 0
+      - name: Fetch and authenticate the original public build before transferring any bytes
+        env:
+          GH_TOKEN: ${{ secrets.OMNI_PUBLIC_ACTIONS_READ }}
+        run: |
+          test -n "$GH_TOKEN"
+          python3 -I - <<'PY'
+          import hashlib, io, json, os, pathlib, subprocess, zipfile
+          env = os.environ
+          repo = "gustavomhss/hugr-orchestra"
+          def get(endpoint):
+              return subprocess.check_output(["gh", "api", "repos/" + repo + "/" + endpoint])
+          def meta(endpoint):
+              return json.loads(get(endpoint))
+          def check(condition, reason):
+              if not condition:
+                  raise SystemExit(reason)
+          run = meta("actions/runs/" + env["SOURCE_RUN"])
+          check(str(run["id"]) == env["SOURCE_RUN"] and run["event"] == "workflow_dispatch" and run["run_attempt"] == 1 and
+                run["status"] == "completed" and run["conclusion"] == "success" and
+                run["head_repository"]["full_name"] == repo and
+                run["path"] == ".github/workflows/omni-artifacts.yml" and
+                run["head_sha"] == env["WORKFLOW_SHA"], "Unexpected workflow or run identity")
+          route = "actions/artifacts/" + env["SOURCE_ARTIFACT"]
+          art = meta(route)
+          check(str(art["id"]) == env["SOURCE_ARTIFACT"] and not art["expired"] and
+                art["name"] == "omni-rust-binaries-" + env["TARGET"] and
+                art["workflow_run"]["id"] == run["id"] and
+                art["workflow_run"]["head_sha"] == run["head_sha"] and
+                art["digest"] == "sha256:" + env["ZIP_HASH"] and
+                0 < art["size_in_bytes"] <= 64*1024*1024, "Unexpected build artifact")
+          raw = get(route + "/zip")
+          check(hashlib.sha256(raw).hexdigest() == env["ZIP_HASH"], "ZIP digest mismatch")
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              check(z.namelist() == ["benchmark.tar"] and
+                    z.infolist()[0].file_size <= 128*1024*1024, "Unexpected ZIP contents")
+              tar = z.read("benchmark.tar")
+          check(hashlib.sha256(tar).hexdigest() == env["TAR_HASH"], "Tar digest mismatch")
+          def tree_at(sha):
+              commit = meta("git/commits/" + sha)
+              check(commit["sha"] == sha, "Source commit mismatch")
+              top = current = commit["tree"]["sha"]
+              for part in ["native", "omni"]:
+                  tree = meta("git/trees/" + current)
+                  check(not tree["truncated"], "Incomplete source tree")
+                  current, = [v["sha"] for v in tree["tree"] if v["path"] == part and v["type"] == "tree"]
+              return {"headSHA": sha, "treeHash": top, "omniTreeHash": current}
+          src = {"candidate": tree_at(env["BUILD_SHA"]), "base": tree_at(env["BASE_SHA"])}
+          check(tree_at(run["head_sha"])["omniTreeHash"] == src["candidate"]["omniTreeHash"],
+                "Workflow and product have different Omni sources")
+          pins = {"sources": src, "workflow": run["head_sha"], "run": run["id"], "artifact": art["id"],
+                  "zip": env["ZIP_HASH"], "tar": env["TAR_HASH"], "target": env["TARGET"]}
+          pathlib.Path("pins.json").write_text(json.dumps(pins, indent=2) + "\n")
+          pathlib.Path("benchmark.tar").write_bytes(tar)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        id: transfer
+        with:
+          name: verified-${{ inputs.target }}-${{ github.run_id }}
+          path: |
+            benchmark.tar
+            pins.json
+          if-no-files-found: error
+          retention-days: 1
+  alternate:
+    needs: verify
+    if: github.run_attempt == '1' && github.event.repository.private == true
+    runs-on: [self-hosted, macOS, omni-alternate-mac, "${{ inputs.target == 'darwin-arm64' && 'ARM64' || 'X64' }}"]
+    timeout-minutes: 20
+    steps:
+      - name: Require a native CPU other than the original fleet
+        run: |
+          mkdir evidence
+          brand=$(sysctl -n machdep.cpu.brand_string)
+          machine=$(uname -m)
+          vendor=$(sysctl -n machdep.cpu.vendor 2>/dev/null || true)
+          translated=$(sysctl -n sysctl.proc_translated 2>/dev/null || true)
+          apple_model='^Apple[[:space:]]M([2-9]|[1-9][0-9]+)([[:space:]]|$)'
+          intel_model='(i[3579]|[WE][0-9]?)-[0-9]{4,5}'
+          {
+            printf 'target %s\nrunner omni-alternate-mac\nslot c\ninstance run-%s\n%s\n' "$TARGET" "$GITHUB_RUN_ID" "$brand"
+            printf 'machine %s\ntranslated %s\n' "$machine" "${translated:-not-reported}"
+            sw_vers
+          } | tee evidence/host.txt
+          [[ -z "$translated" || "$translated" == 0 ]]
+          case "$TARGET/$RUNNER_OS/$RUNNER_ARCH/$machine" in
+            darwin-arm64/macOS/ARM64/arm64)
+              [[ "$(sysctl -n hw.optional.arm64)" == 1 ]]
+              [[ "$brand" =~ $apple_model ]]
+              ;;
+            darwin-x64/macOS/X64/x86_64)
+              [[ "$vendor" == GenuineIntel && "$brand" == *Intel* && "$brand" != *8700* ]]
+              [[ "$brand" =~ $intel_model ]]
+              [[ "$(sysctl -in hw.optional.arm64)" != 1 ]]
+              ;;
+            *) echo "Wrong platform or translated process" >&2; exit 1 ;;
+          esac
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.verify.outputs.artifact }}
+          merge-multiple: true
+          path: download
+      - name: Verify source, archive, native binaries and original harness
+        run: |
+          mkdir bundle work
+          python3 -I - <<'PY'
+          import hashlib, json, os, pathlib, tarfile
+          env = os.environ
+          def check(condition, reason):
+              if not condition:
+                  raise SystemExit(reason)
+          tar = pathlib.Path("download/benchmark.tar")
+          check(hashlib.sha256(tar.read_bytes()).hexdigest() == env["TAR_HASH"], "Changed tar")
+          pins = json.loads(pathlib.Path("download/pins.json").read_text())
+          check(pins["target"] == env["TARGET"] and pins["workflow"] == env["WORKFLOW_SHA"] and
+                pins["zip"] == env["ZIP_HASH"] and pins["tar"] == env["TAR_HASH"] and
+                str(pins["run"]) == env["SOURCE_RUN"] and str(pins["artifact"]) == env["SOURCE_ARTIFACT"],
+                "Wrong pins")
+          files = {"SHA256SUMS", "source.txt", "harness.rs", "fixture/omni-fixture"}
+          for arm in ["candidate", "base"]:
+              files.update(arm + "/" + n for n in ["proof.json", "hugr-omni-supervisor", "rust_spawn_diagnostic"])
+          with tarfile.open(tar, "r:") as tf:
+              for member in tf:
+                  check(member.name in files and member.isfile() and not member.issparse(), "Unexpected tar entry")
+                  files.remove(member.name)
+                  path = pathlib.Path("bundle") / member.name
+                  path.parent.mkdir(exist_ok=True)
+                  with path.open("xb") as out:
+                      out.write(tf.extractfile(member).read())
+                  path.chmod(0o700 if member.mode & 0o111 else 0o600)
+              check(not files, "Incomplete tar")
+          bundle = pathlib.Path("bundle")
+          check((bundle / "source.txt").read_text().splitlines() == [
+              "target " + env["TARGET"], "candidate " + env["BUILD_SHA"], "base " + env["BASE_SHA"]],
+              "Unexpected source manifest")
+          def digest(path):
+              return hashlib.sha256((bundle / path).read_bytes()).hexdigest()
+          check(digest("harness.rs") == "2412960f50f6387dad4a5d3be0a8dbfbbb18e9a78b23ce4fdbf6da31e876c13d",
+                "Changed diagnostic harness")
+          for arm, sha in [("candidate", env["BUILD_SHA"]), ("base", env["BASE_SHA"])]:
+              proof = json.loads((bundle / arm / "proof.json").read_text())
+              name = "hugr-omni-supervisor"
+              check(proof["id"] == env["TARGET"] and proof["source"]["headSHA"] == sha and
+                    proof["binaries"]["supervisor"]["cpu"] == env["TARGET"].split("-")[1] and
+                    proof["source"] == pins["sources"][arm] and proof["sha256"][name] == digest(arm + "/" + name),
+                    "Source or supervisor mismatch")
+          PY
+          cp download/pins.json evidence/
+          for binary in bundle/fixture/omni-fixture bundle/*/hugr-omni-supervisor bundle/*/rust_spawn_diagnostic; do
+            test -x "$binary"
+            test "$(lipo -archs "$binary")" = "$(uname -m)"
+          done
+      - name: Measure the original Rust A/B pair once in fixed order
+        run: |
+          root="$PWD"
+          bundle="$root/bundle"
+          evidence="$root/evidence"
+          cd "$bundle"
+          record_hashes() {
+            files=(fixture/* candidate/* base/* harness.rs source.txt)
+            shasum -a 256 "${files[@]}" > "$evidence/$1.sha256" || return
+            cmp SHA256SUMS "$evidence/$1.sha256"
+          }
+          fixture="$bundle/fixture/omni-fixture"
+          run_block() {
+            local variant="$1" block="$2"
+            local probe="$bundle/base/rust_spawn_diagnostic"
+            local supervisor="$bundle/$variant/hugr-omni-supervisor"
+            export HUGR_OMNI_SUPERVISOR="$supervisor"
+            (cd "$root/work" && "$probe" "$fixture") \
+              2> "$evidence/$block.log" | tee "$evidence/$block.json"
+          }
+          cp SHA256SUMS source.txt "$evidence/"
+          grep -Fx "target $TARGET" source.txt
+          grep -Fx "candidate $BUILD_SHA" source.txt
+          grep -Fx "base $BASE_SHA" source.txt
+          cmp base/rust_spawn_diagnostic candidate/rust_spawn_diagnostic
+          record_hashes before
+          finish() {
+            local status=$?
+            trap - EXIT
+            record_hashes after || exit 1
+            exit "$status"
+          }
+          trap finish EXIT
+          order=(base candidate candidate base)
+          printf '%s\n' "${order[@]}" > "$evidence/order.txt"
+          for i in 0 1 2 3; do
+            run_block "${order[$i]}" "$((i+1))-${order[$i]}"
+          done
+      - name: Report every margin without granting release qualification
+        run: |
+          python3 -I - <<'PY'
+          import hashlib, json, pathlib
+          folder = pathlib.Path("evidence")
+          report = {"qualifying": False, "blocks": []}
+          for i, version in enumerate(["base","candidate","candidate","base"], 1):
+              raw = (folder / f"{i}-{version}.json").read_bytes()
+              data = json.loads(raw)
+              rows = data["samples"]
+              if data["qualifying"] is not False or data["language"] != "rust" or data["warmupPairs"] != 16 or len(rows) != 96:
+                  raise SystemExit("Unexpected sample count or harness")
+              if any(row[arm+"PidNs"] > row[arm+"RoundTripNs"] for row in rows for arm in ("omni", "std")):
+                  raise SystemExit("PID latency exceeds completed round trip")
+              block = {"version": version, "block": i, "rawSha256": hashlib.sha256(raw).hexdigest()}
+              for metric in ["Pid", "RoundTrip"]:
+                  def p50(arm):
+                      ns = [row[arm+metric+"Ns"] for row in rows]
+                      if not all(type(n) is int and n > 0 for n in ns):
+                          raise SystemExit("Invalid timing")
+                      return sorted(ns)[len(ns)//2]
+                  omni, std = p50("omni"), p50("std")
+                  limit = max(1.25 * std, std + 300000)
+                  block[metric] = dict(omniNs=omni, stdNs=std, limitNs=limit,
+                                       marginNs=limit-omni, passThreshold=omni<=limit)
+              report["blocks"].append(block)
+          report["positiveCandidateMargin"] = all(
+              b[m]["marginNs"] > 0 for b in report["blocks"] if b["version"] == "candidate" for m in ["Pid","RoundTrip"])
+          (folder / "margins.json").write_text(json.dumps(report, indent=2) + "\n")
+          print(json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: omni-alt-${{ inputs.target }}-${{ inputs.candidate_sha }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30

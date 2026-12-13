@@ -1,0 +1,22 @@
+{
+  "darwin-arm64": {
+    "target": "darwin-arm64",
+    "candidate_sha": "eb7a6883415d1936df9c294d96260722a267e264",
+    "base_sha": "1858b64eac301a7e485f14934d1c8fc1bf33ddd9",
+    "workflow_sha": "82b2daa595d89f5aa17390d1ce0daaad30842b67",
+    "run_id": "49117212747",
+    "artifact_id": "16677233419",
+    "zip_sha256": "74ecb6df508162f8f0d0a6e496c41221a93f3bcb09e906741986094f5e7f6912",
+    "tar_sha256": "53e5dfa9a04dfc86d6fe9223113018c48ecd7799c8ce0c10eb53f62abfe419b2"
+  },
+  "darwin-x64": {
+    "target": "darwin-x64",
+    "candidate_sha": "eb7a6883415d1936df9c294d96260722a267e264",
+    "base_sha": "1858b64eac301a7e485f14934d1c8fc1bf33ddd9",
+    "workflow_sha": "82b2daa595d89f5aa17390d1ce0daaad30842b67",
+    "run_id": "49117212747",
+    "artifact_id": "16676914804",
+    "zip_sha256": "05929364c03d31ef48fa6b0abf8a79aa277d358a46bf7d6238a1a42f78b0e43d",
+    "tar_sha256": "ab5943048b6ff808a2578a29431a987cbda40bf1198b1f4f3436d9af348a4cc5"
+  }
+}

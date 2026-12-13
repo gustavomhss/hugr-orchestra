@@ -1,0 +1,41 @@
+{
+  "id": 49116635217,
+  "run_attempt": 1,
+  "head_sha": "e25aa25cc5d6f0c7ecac187854f6097f5fe27b25",
+  "created_at": "2026-12-13T13:39:53Z",
+  "updated_at": "2026-12-13T13:41:02Z",
+  "status": "completed",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "name": "trace (macos-26)",
+      "id": 151088302414,
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-13T13:39:58Z",
+      "completed_at": "2026-12-13T13:41:01Z"
+    },
+    {
+      "name": "trace (macos-15)",
+      "id": 151088302780,
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-13T13:39:57Z",
+      "completed_at": "2026-12-13T13:41:02Z"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16676619332,
+      "name": "exit-macos-26",
+      "digest": "sha256:401bc798e264bd964b8577ec6f556b4d2dae42286b45a20ce6532e74a54b2d2d",
+      "size_in_bytes": 292
+    },
+    {
+      "id": 16676324668,
+      "name": "exit-macos-15",
+      "digest": "sha256:921471af2e56b10f7151d29693f5c1871667f5f657252bef6d87cf28222a42f8",
+      "size_in_bytes": 292
+    }
+  ]
+}

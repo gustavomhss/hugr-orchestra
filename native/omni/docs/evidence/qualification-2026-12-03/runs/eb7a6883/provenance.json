@@ -1,0 +1,28 @@
+{
+  "baselineRun": 49063235652,
+  "candidateRun": 49117212747,
+  "product": "eb7a6883415d1936df9c294d96260722a267e264",
+  "base": "1858b64eac301a7e485f14934d1c8fc1bf33ddd9",
+  "inputs": {
+    "darwin-arm64": {
+      "previousTarSha256": "4e37fe6a5dae8261173a9e922ac0a12035b8399ceb172b76776d903afbdf8149",
+      "reusedFiles": {
+        "fixture/omni-fixture": "8f72423088988a68b954cb2030eaca322d822862ac6fe9eb7829074c61055873",
+        "base/hugr-omni-supervisor": "58f8ca3371bab2c1f0b895f0fd1ee30cc17e5aab7cd2eac18b40cb8515fdc3d8",
+        "base/proof.json": "afb79e3072c3d428bb427cd3bf712d5cfd5af5f2d7bc98fba4ccbf4c0a9fc940",
+        "base/rust_spawn_diagnostic": "756313a66a682cb3d72ef266920acdec6b80ed5d1a87cf321f105b6faefec904",
+        "harness.rs": "2412960f50f6387dad4a5d3be0a8dbfbbb18e9a78b23ce4fdbf6da31e876c13d"
+      }
+    },
+    "darwin-x64": {
+      "previousTarSha256": "51c795e84c55df123250ec91d85e8da2967ae4bf80bd6c40d979f3842293427d",
+      "reusedFiles": {
+        "fixture/omni-fixture": "55c101820051ed0f255b89b200655b6052cf5a94e6d90f2ebe4d4383e34f04e4",
+        "base/hugr-omni-supervisor": "dafc04e394c268bbf28f17d68c4d76daed6f439013a89aba30c1bb15807dc520",
+        "base/proof.json": "d055bdada59b68d0127714505936dbe79457b51581d17172502d8e3215875d23",
+        "base/rust_spawn_diagnostic": "da566c60ba3bfa16d567c5e839193318483afa18787102c5e254f5271a6e66a3",
+        "harness.rs": "2412960f50f6387dad4a5d3be0a8dbfbbb18e9a78b23ce4fdbf6da31e876c13d"
+      }
+    }
+  }
+}

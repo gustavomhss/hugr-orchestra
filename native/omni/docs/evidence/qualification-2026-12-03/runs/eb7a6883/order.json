@@ -1,0 +1,458 @@
+{
+  "darwin-arm64-a": [
+    {
+      "block": 1,
+      "version": "base",
+      "full": {
+        "pidOmniNs": 1415250,
+        "pidStdNs": 1236208,
+        "pidDifferenceNs": 179042,
+        "postPidOmniNs": 2176417,
+        "postPidStdNs": 2146625,
+        "postPidDifferenceNs": 29792
+      },
+      "omniFirst": {
+        "pidOmniNs": 1414625,
+        "pidStdNs": 1248334,
+        "pidDifferenceNs": 166291,
+        "postPidOmniNs": 2131583,
+        "postPidStdNs": 2182709,
+        "postPidDifferenceNs": -51126
+      },
+      "stdFirst": {
+        "pidOmniNs": 1417750,
+        "pidStdNs": 1234875,
+        "pidDifferenceNs": 182875,
+        "postPidOmniNs": 2208708,
+        "postPidStdNs": 2119791,
+        "postPidDifferenceNs": 88917
+      }
+    },
+    {
+      "block": 2,
+      "version": "candidate",
+      "full": {
+        "pidOmniNs": 1482917,
+        "pidStdNs": 1250208,
+        "pidDifferenceNs": 232709,
+        "postPidOmniNs": 2255708,
+        "postPidStdNs": 2300375,
+        "postPidDifferenceNs": -44667
+      },
+      "omniFirst": {
+        "pidOmniNs": 1477333,
+        "pidStdNs": 1250208,
+        "pidDifferenceNs": 227125,
+        "postPidOmniNs": 2261875,
+        "postPidStdNs": 2253708,
+        "postPidDifferenceNs": 8167
+      },
+      "stdFirst": {
+        "pidOmniNs": 1525250,
+        "pidStdNs": 1256583,
+        "pidDifferenceNs": 268667,
+        "postPidOmniNs": 2255708,
+        "postPidStdNs": 2378375,
+        "postPidDifferenceNs": -122667
+      }
+    },
+    {
+      "block": 3,
+      "version": "candidate",
+      "full": {
+        "pidOmniNs": 533791,
+        "pidStdNs": 294083,
+        "pidDifferenceNs": 239708,
+        "postPidOmniNs": 2235833,
+        "postPidStdNs": 2159750,
+        "postPidDifferenceNs": 76083
+      },
+      "omniFirst": {
+        "pidOmniNs": 544625,
+        "pidStdNs": 315667,
+        "pidDifferenceNs": 228958,
+        "postPidOmniNs": 2256792,
+        "postPidStdNs": 2156542,
+        "postPidDifferenceNs": 100250
+      },
+      "stdFirst": {
+        "pidOmniNs": 494833,
+        "pidStdNs": 232916,
+        "pidDifferenceNs": 261917,
+        "postPidOmniNs": 2209125,
+        "postPidStdNs": 2191709,
+        "postPidDifferenceNs": 17416
+      }
+    },
+    {
+      "block": 4,
+      "version": "base",
+      "full": {
+        "pidOmniNs": 1552709,
+        "pidStdNs": 1281958,
+        "pidDifferenceNs": 270751,
+        "postPidOmniNs": 2767292,
+        "postPidStdNs": 2693750,
+        "postPidDifferenceNs": 73542
+      },
+      "omniFirst": {
+        "pidOmniNs": 1508000,
+        "pidStdNs": 1320500,
+        "pidDifferenceNs": 187500,
+        "postPidOmniNs": 2741208,
+        "postPidStdNs": 2831875,
+        "postPidDifferenceNs": -90667
+      },
+      "stdFirst": {
+        "pidOmniNs": 1579958,
+        "pidStdNs": 1256541,
+        "pidDifferenceNs": 323417,
+        "postPidOmniNs": 2872500,
+        "postPidStdNs": 2599334,
+        "postPidDifferenceNs": 273166
+      }
+    }
+  ],
+  "darwin-arm64-b": [
+    {
+      "block": 1,
+      "version": "candidate",
+      "full": {
+        "pidOmniNs": 314125,
+        "pidStdNs": 175500,
+        "pidDifferenceNs": 138625,
+        "postPidOmniNs": 1726292,
+        "postPidStdNs": 1720333,
+        "postPidDifferenceNs": 5959
+      },
+      "omniFirst": {
+        "pidOmniNs": 322500,
+        "pidStdNs": 197000,
+        "pidDifferenceNs": 125500,
+        "postPidOmniNs": 1726042,
+        "postPidStdNs": 1747084,
+        "postPidDifferenceNs": -21042
+      },
+      "stdFirst": {
+        "pidOmniNs": 313792,
+        "pidStdNs": 166167,
+        "pidDifferenceNs": 147625,
+        "postPidOmniNs": 1731958,
+        "postPidStdNs": 1708375,
+        "postPidDifferenceNs": 23583
+      }
+    },
+    {
+      "block": 2,
+      "version": "base",
+      "full": {
+        "pidOmniNs": 273166,
+        "pidStdNs": 148292,
+        "pidDifferenceNs": 124874,
+        "postPidOmniNs": 1600333,
+        "postPidStdNs": 1601208,
+        "postPidDifferenceNs": -875
+      },
+      "omniFirst": {
+        "pidOmniNs": 273166,
+        "pidStdNs": 168958,
+        "pidDifferenceNs": 104208,
+        "postPidOmniNs": 1613250,
+        "postPidStdNs": 1610916,
+        "postPidDifferenceNs": 2334
+      },
+      "stdFirst": {
+        "pidOmniNs": 273208,
+        "pidStdNs": 138791,
+        "pidDifferenceNs": 134417,
+        "postPidOmniNs": 1590833,
+        "postPidStdNs": 1589750,
+        "postPidDifferenceNs": 1083
+      }
+    },
+    {
+      "block": 3,
+      "version": "base",
+      "full": {
+        "pidOmniNs": 326833,
+        "pidStdNs": 187583,
+        "pidDifferenceNs": 139250,
+        "postPidOmniNs": 1799875,
+        "postPidStdNs": 1798917,
+        "postPidDifferenceNs": 958
+      },
+      "omniFirst": {
+        "pidOmniNs": 339166,
+        "pidStdNs": 237708,
+        "pidDifferenceNs": 101458,
+        "postPidOmniNs": 1805250,
+        "postPidStdNs": 1798541,
+        "postPidDifferenceNs": 6709
+      },
+      "stdFirst": {
+        "pidOmniNs": 319958,
+        "pidStdNs": 173541,
+        "pidDifferenceNs": 146417,
+        "postPidOmniNs": 1799875,
+        "postPidStdNs": 1821875,
+        "postPidDifferenceNs": -22000
+      }
+    },
+    {
+      "block": 4,
+      "version": "candidate",
+      "full": {
+        "pidOmniNs": 297166,
+        "pidStdNs": 160750,
+        "pidDifferenceNs": 136416,
+        "postPidOmniNs": 1700667,
+        "postPidStdNs": 1704334,
+        "postPidDifferenceNs": -3667
+      },
+      "omniFirst": {
+        "pidOmniNs": 296833,
+        "pidStdNs": 174291,
+        "pidDifferenceNs": 122542,
+        "postPidOmniNs": 1691583,
+        "postPidStdNs": 1704334,
+        "postPidDifferenceNs": -12751
+      },
+      "stdFirst": {
+        "pidOmniNs": 302250,
+        "pidStdNs": 148291,
+        "pidDifferenceNs": 153959,
+        "postPidOmniNs": 1714917,
+        "postPidStdNs": 1763459,
+        "postPidDifferenceNs": -48542
+      }
+    }
+  ],
+  "darwin-x64-a": [
+    {
+      "block": 1,
+      "version": "base",
+      "full": {
+        "pidOmniNs": 1759414,
+        "pidStdNs": 1348715,
+        "pidDifferenceNs": 410699,
+        "postPidOmniNs": 4316698,
+        "postPidStdNs": 4034652,
+        "postPidDifferenceNs": 282046
+      },
+      "omniFirst": {
+        "pidOmniNs": 1739098,
+        "pidStdNs": 1495352,
+        "pidDifferenceNs": 243746,
+        "postPidOmniNs": 4331116,
+        "postPidStdNs": 4216976,
+        "postPidDifferenceNs": 114140
+      },
+      "stdFirst": {
+        "pidOmniNs": 1810888,
+        "pidStdNs": 1269556,
+        "pidDifferenceNs": 541332,
+        "postPidOmniNs": 4316698,
+        "postPidStdNs": 4018082,
+        "postPidDifferenceNs": 298616
+      }
+    },
+    {
+      "block": 2,
+      "version": "candidate",
+      "full": {
+        "pidOmniNs": 1780824,
+        "pidStdNs": 1307686,
+        "pidDifferenceNs": 473138,
+        "postPidOmniNs": 4402844,
+        "postPidStdNs": 4176669,
+        "postPidDifferenceNs": 226175
+      },
+      "omniFirst": {
+        "pidOmniNs": 1784660,
+        "pidStdNs": 1349484,
+        "pidDifferenceNs": 435176,
+        "postPidOmniNs": 4276234,
+        "postPidStdNs": 3963902,
+        "postPidDifferenceNs": 312332
+      },
+      "stdFirst": {
+        "pidOmniNs": 1780824,
+        "pidStdNs": 1228232,
+        "pidDifferenceNs": 552592,
+        "postPidOmniNs": 4561654,
+        "postPidStdNs": 4271096,
+        "postPidDifferenceNs": 290558
+      }
+    },
+    {
+      "block": 3,
+      "version": "candidate",
+      "full": {
+        "pidOmniNs": 1646289,
+        "pidStdNs": 1176552,
+        "pidDifferenceNs": 469737,
+        "postPidOmniNs": 4162880,
+        "postPidStdNs": 4047575,
+        "postPidDifferenceNs": 115305
+      },
+      "omniFirst": {
+        "pidOmniNs": 1707578,
+        "pidStdNs": 1247711,
+        "pidDifferenceNs": 459867,
+        "postPidOmniNs": 4256185,
+        "postPidStdNs": 4047575,
+        "postPidDifferenceNs": 208610
+      },
+      "stdFirst": {
+        "pidOmniNs": 1640198,
+        "pidStdNs": 1099804,
+        "pidDifferenceNs": 540394,
+        "postPidOmniNs": 4154397,
+        "postPidStdNs": 4057245,
+        "postPidDifferenceNs": 97152
+      }
+    },
+    {
+      "block": 4,
+      "version": "base",
+      "full": {
+        "pidOmniNs": 1814999,
+        "pidStdNs": 1412010,
+        "pidDifferenceNs": 402989,
+        "postPidOmniNs": 4560665,
+        "postPidStdNs": 4277415,
+        "postPidDifferenceNs": 283250
+      },
+      "omniFirst": {
+        "pidOmniNs": 1853209,
+        "pidStdNs": 1525701,
+        "pidDifferenceNs": 327508,
+        "postPidOmniNs": 4585034,
+        "postPidStdNs": 4277415,
+        "postPidDifferenceNs": 307619
+      },
+      "stdFirst": {
+        "pidOmniNs": 1777941,
+        "pidStdNs": 1293316,
+        "pidDifferenceNs": 484625,
+        "postPidOmniNs": 4559624,
+        "postPidStdNs": 4305648,
+        "postPidDifferenceNs": 253976
+      }
+    }
+  ],
+  "darwin-x64-b": [
+    {
+      "block": 1,
+      "version": "candidate",
+      "full": {
+        "pidOmniNs": 1697312,
+        "pidStdNs": 1181743,
+        "pidDifferenceNs": 515569,
+        "postPidOmniNs": 6122089,
+        "postPidStdNs": 5988512,
+        "postPidDifferenceNs": 133577
+      },
+      "omniFirst": {
+        "pidOmniNs": 1818479,
+        "pidStdNs": 1265740,
+        "pidDifferenceNs": 552739,
+        "postPidOmniNs": 6313475,
+        "postPidStdNs": 5907342,
+        "postPidDifferenceNs": 406133
+      },
+      "stdFirst": {
+        "pidOmniNs": 1586761,
+        "pidStdNs": 1118194,
+        "pidDifferenceNs": 468567,
+        "postPidOmniNs": 5851533,
+        "postPidStdNs": 6062819,
+        "postPidDifferenceNs": -211286
+      }
+    },
+    {
+      "block": 2,
+      "version": "base",
+      "full": {
+        "pidOmniNs": 1717596,
+        "pidStdNs": 1352536,
+        "pidDifferenceNs": 365060,
+        "postPidOmniNs": 6644909,
+        "postPidStdNs": 6434492,
+        "postPidDifferenceNs": 210417
+      },
+      "omniFirst": {
+        "pidOmniNs": 1735227,
+        "pidStdNs": 1461138,
+        "pidDifferenceNs": 274089,
+        "postPidOmniNs": 6645365,
+        "postPidStdNs": 6522946,
+        "postPidDifferenceNs": 122419
+      },
+      "stdFirst": {
+        "pidOmniNs": 1708015,
+        "pidStdNs": 1236974,
+        "pidDifferenceNs": 471041,
+        "postPidOmniNs": 6588852,
+        "postPidStdNs": 6434492,
+        "postPidDifferenceNs": 154360
+      }
+    },
+    {
+      "block": 3,
+      "version": "base",
+      "full": {
+        "pidOmniNs": 1961871,
+        "pidStdNs": 1588176,
+        "pidDifferenceNs": 373695,
+        "postPidOmniNs": 7242154,
+        "postPidStdNs": 7116823,
+        "postPidDifferenceNs": 125331
+      },
+      "omniFirst": {
+        "pidOmniNs": 2019800,
+        "pidStdNs": 1605640,
+        "pidDifferenceNs": 414160,
+        "postPidOmniNs": 7271813,
+        "postPidStdNs": 7102776,
+        "postPidDifferenceNs": 169037
+      },
+      "stdFirst": {
+        "pidOmniNs": 1917780,
+        "pidStdNs": 1470120,
+        "pidDifferenceNs": 447660,
+        "postPidOmniNs": 7242154,
+        "postPidStdNs": 7127305,
+        "postPidDifferenceNs": 114849
+      }
+    },
+    {
+      "block": 4,
+      "version": "candidate",
+      "full": {
+        "pidOmniNs": 2057714,
+        "pidStdNs": 1496055,
+        "pidDifferenceNs": 561659,
+        "postPidOmniNs": 7034886,
+        "postPidStdNs": 6694279,
+        "postPidDifferenceNs": 340607
+      },
+      "omniFirst": {
+        "pidOmniNs": 2091519,
+        "pidStdNs": 1591481,
+        "pidDifferenceNs": 500038,
+        "postPidOmniNs": 6691514,
+        "postPidStdNs": 6680297,
+        "postPidDifferenceNs": 11217
+      },
+      "stdFirst": {
+        "pidOmniNs": 1906360,
+        "pidStdNs": 1385851,
+        "pidDifferenceNs": 520509,
+        "postPidOmniNs": 7324733,
+        "postPidStdNs": 6705360,
+        "postPidDifferenceNs": 619373
+      }
+    }
+  ]
+}

@@ -1,8 +1,24 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## Retomada de 13/12/2026 · Saída da raiz nos Macs
+
+**Não integrar o [experimento eb7a6883](https://github.com/gustavomhss/hugr-orchestra/commit/eb7a6883415d1936df9c294d96260722a267e264).**
+Na [comparação do supervisor](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49117212747)
+passaram 432 testes nativos e 8/8 blocos de ida e volta, mas somente 4/8 de PID. O ARM64
+passou nos dois braços. O Intel falhou em 4/4 blocos do candidato, com maior perda de margem
+nas chamadas consecutivas. O [trace ARM64](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49116810396)
+demonstrou trabalho redundante de inventário, sem comprovar que esse trabalho causou a falha
+anterior. Preservar [1858b64e e seus resultados](https://github.com/gustavomhss/hugr-orchestra/blob/be622a4e44ff75620f6f9028aea3d3eb114b8fa0/native/omni/docs/evidence/qualification-2026-12-03/runs/1858b64e/README.md)
+como referência. Ainda faltam modelos diferentes do M1 e do i7-8700B em CI nativo controlado.
+
+A [evidência do candidato](docs/evidence/qualification-2026-12-03/runs/eb7a6883/README.md) inclui a comparação nativa e os recibos.
+A [falha oficial anterior](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49055625098)
+continua registrada. Exceções de PID anteriores não se aplicam. Sem K4 oficial até demonstrar margem
+em CPUs distintas. Sem merge com gates pendentes, sem tag e sem publicação.
+
 ## Qualificação do candidato standalone
 
-Esta seção é o ponto de retomada atual; os relatos abaixo são históricos. A fonte canônica é
+Esta seção preserva o histórico de qualificação do candidato anterior. A fonte canônica é
 `gustavomhss/hugr-orchestra`, branch `dev`, diretório `native/omni`. `gustavomhss/hugr-omni` é o mirror read-only,
 atualizado exclusivamente pelo workflow canônico existente.
 
