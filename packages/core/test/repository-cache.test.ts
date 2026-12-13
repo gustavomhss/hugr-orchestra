@@ -211,7 +211,7 @@ describe("RepositoryCache", () => {
               if (removeWhilePending) yield* registration.dispose
               yield* Deferred.succeed(proceed, undefined)
               expect((yield* Fiber.await(observer))._tag).toBe("Success")
-              expect((yield* references.list()).map((reference) => reference.path)).toEqual(
+              expect((yield* references.list()).map<string>((reference) => reference.path)).toEqual(
                 visible ? [initial.localPath] : [],
               )
             }).pipe(
