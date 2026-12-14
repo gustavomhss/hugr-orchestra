@@ -151,7 +151,7 @@ try {
     }
     const interrupt = async () => {
       assert.equal(process.env.GITHUB_WORKFLOW, "installed-linux-rehearsal")
-      assert.equal(process.env.ORCHESTRA_INSTALLED_RELAY, undefined)
+      assert.ok(!process.env.ORCHESTRA_INSTALLED_RELAY, "No live relay during interruption qualification")
       assert.equal(generation, 3)
       await observe(known, observedMain)
       const backend = [...known.values()].find((item) => item.pid === health.body.pid)
