@@ -1,0 +1,41 @@
+name: Genesis guide and governance verification
+on:
+  push:
+    branches: [genesis-incremental-final-preflight-20261213]
+    paths:
+      - '.github/workflows/genesis-guide-governance.yml'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/verify-guide-governance.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve immutable predecessor packets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16708394899/zip" > "$RUNNER_TEMP/base.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16710606247/zip" > "$RUNNER_TEMP/supplement.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16709863438/zip" > "$RUNNER_TEMP/contracts.zip"
+      - name: Verify four deltas and reconcile remaining routes
+        run: python3 docs/atlas-genesis-requalification/merge-maintenance/20261213/verify-guide-governance.py "$RUNNER_TEMP/base.zip" "$RUNNER_TEMP/supplement.zip" "$RUNNER_TEMP/contracts.zip" "$RUNNER_TEMP/guide-governance"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-guide-governance-review-${{ github.sha }}
+          path: ${{ runner.temp }}/guide-governance/review/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-guide-governance-operator-${{ github.sha }}
+          path: ${{ runner.temp }}/guide-governance/operator/
+          if-no-files-found: error
+          retention-days: 30
