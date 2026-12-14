@@ -286,13 +286,13 @@ export function makeHandlers<C extends Invocation>(resolve: (context: C) => Effe
           return JSON.stringify(response)
         }
         const serialized = JSON.stringify(pending.success)
-        if (input.name === "plan-wind-tunnel" || input.name === "plan-proof-map" || input.name === "plan-revision-diff") {
+        if (input.name === "plan-wind-tunnel" || input.name === "plan-proof-map" || input.name === "plan-revision-diff" || input.name === "plan-handoff") {
           const budget = yield* host.outputBudget()
           const lines = serialized.split("\n").length
           if (!Number.isSafeInteger(budget.maxLines) || !Number.isSafeInteger(budget.maxBytes) || budget.maxLines < lines || budget.maxBytes < Buffer.byteLength(serialized, "utf8"))
             return yield* new Tool.Failure({ message: input.name === "plan-wind-tunnel"
               ? "WIND_TUNNEL_RESULT_OVER_BUDGET: retry with fewer scenarios against the same declared graph; no partial result was admitted."
-              : "PLANNING_RESULT_OVER_BUDGET: narrow the declared comparison without claiming complete coverage; no partial result was admitted." })
+              : "PLANNING_RESULT_OVER_BUDGET: narrow the proposed planning scope without claiming complete coverage; no partial result was admitted." })
         }
         if (host.afterExecute) yield* host.afterExecute(input.name, args, pending.success)
         return serialized

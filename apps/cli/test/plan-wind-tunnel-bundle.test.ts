@@ -68,7 +68,32 @@ it.live("the planning bundle extracts the shipped skill and executes its lazy ha
             scenarios: [{ id: "change", seeds: ["rate"] }],
           })
           if (result.isError) throw new Error(result.content[0].text)
-          console.log(JSON.stringify({ content, effects: descriptor.effects, report: JSON.parse(result.content[0].text) }))
+          const step = { id: "plan", depends_on: [], fingerprint: "a".repeat(64) }
+          const item = { id: "AC-1", source: "spec:1", instruction: "Retain exact cents.", test: "node smoke.mjs" }
+          const native = async (operation, arguments_) => {
+            const meta = await Arsenal.describe(operation)
+            if (meta.effects.length) throw new Error(operation + " is not pure")
+            const receipt = await Arsenal.execute(operation, arguments_)
+            if (receipt.isError) throw new Error(operation + ": " + receipt.content[0].text)
+            return JSON.parse(receipt.content[0].text)
+          }
+          const diff = await native("plan-revision-diff", {
+            baseline: { revision: "before", coverage: "complete", nodes: [step] },
+            candidate: { revision: "after", coverage: "complete", nodes: [{ ...step, fingerprint: "b".repeat(64) }] },
+          })
+          const handoff = await native("plan-handoff", {
+            target: "task", coverage: "complete", baselineSha: "a".repeat(40),
+            goal: "Retain cents.", exclusions: "No API changes.", reads: ["smoke.mjs"], writes: ["ledger.mjs"],
+            items: [item],
+            slices: [{ id: "plan", title: "Fix rounding", reads: ["smoke.mjs"], writes: ["ledger.mjs"],
+              covers: ["AC-1"], inputs: [], output: { id: "rows", description: "Corrected rows" }, stop: "Report evidence." }],
+          })
+          const proof = await native("plan-proof-map", {
+            target: "task", coverage: "complete", artifact: handoff.artifact,
+            expectedSha256: handoff.sha256, items: [{ id: item.id, test: item.test }], links: handoff.links,
+          })
+          console.log(JSON.stringify({ content, effects: descriptor.effects, report: JSON.parse(result.content[0].text),
+            companion: { direct: diff.direct, proposed: handoff.scope, identity: proof.identity, evidence: proof.rows } }))
         `,
       },
     }
@@ -97,6 +122,11 @@ it.live("the planning bundle extracts the shipped skill and executes its lazy ha
     expect(Schema.decodeUnknownSync(Schema.UnknownFromJsonString)(result.stdout.toString())).toEqual({
       content,
       effects: [],
+      companion: {
+        direct: [{ id: "plan", reasons: ["fingerprint"] }],
+        proposed: "proposal-only", identity: "matched",
+        evidence: [{ id: "AC-1", instruction: "quoted", oracle: "quoted" }],
+      },
       report: {
         scope: "declared-graph",
         coverage: "partial",

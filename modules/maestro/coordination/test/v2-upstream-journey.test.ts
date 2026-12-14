@@ -102,7 +102,7 @@ function observed(request: LLMRequest, id: string) {
 
 // The provider is scripted. Each continuation must receive the actual preceding tool result;
 // this proves a traversable route, not spontaneous model selection or a rendered UI.
-function turn(request: LLMRequest, index: number) {
+function turn(request: LLMRequest, index: number): Stream.Stream<LLMEvent> {
   const advertised = request.tools.map((tool) => tool.name)
   const prompt = request.messages.filter((message) => message.role === "user").at(-1)?.content
     .flatMap((part) => part.type === "text" ? [part.text] : []).join("\n")

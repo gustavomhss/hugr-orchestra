@@ -98,6 +98,7 @@ describe("Upstream Arsenal authoring access", () => {
         "enrich-plan",
         "plan-check",
         "plan-compiler",
+        "plan-handoff",
         "plan-proof-map",
         "plan-revision-diff",
         "plan-to-briefs",
@@ -133,13 +134,13 @@ describe("Upstream Arsenal authoring access", () => {
       yield* Effect.forEach([1, 5, 10], (limit) =>
         Effect.gen(function* () {
           const pages = yield* Effect.forEach(
-            Array.from({ length: Math.ceil(16 / limit) }, (_, page) => page * limit),
+            Array.from({ length: Math.ceil(17 / limit) }, (_, page) => page * limit),
             (offset) =>
               Effect.gen(function* () {
                 const page = catalog(yield* handlers.catalog({ offset, limit }, context))
-                expect(page.total).toBe(16)
+                expect(page.total).toBe(17)
                 expect(page.offset).toBe(offset)
-                expect(page.next).toBe(offset + limit < 16 ? offset + limit : null)
+                expect(page.next).toBe(offset + limit < 17 ? offset + limit : null)
                 expect(page.capabilities).toEqual(
                   UPSTREAM_AUTHORING_OPERATIONS.slice(offset, offset + limit).map((name) => ({ name, effects: [] })),
                 )
@@ -152,7 +153,7 @@ describe("Upstream Arsenal authoring access", () => {
         }),
       )
       expect(catalog(yield* handlers.catalog({ group: "pure", offset: 10, limit: 10 }, context))).toMatchObject({
-        total: 16,
+        total: 17,
         next: null,
         capabilities: UPSTREAM_AUTHORING_OPERATIONS.slice(10).map((name) => ({ name, effects: [] })),
       })
@@ -166,10 +167,10 @@ describe("Upstream Arsenal authoring access", () => {
           })
         }),
       )
-      expect(catalog(yield* handlers.catalog({ offset: 16 }, context))).toEqual({
+      expect(catalog(yield* handlers.catalog({ offset: 17 }, context))).toEqual({
         capabilities: [],
-        total: 16,
-        offset: 16,
+        total: 17,
+        offset: 17,
         next: null,
       })
       expect(yield* handlers.catalog({}, context)).not.toContain("inputSchema")
@@ -423,7 +424,7 @@ describe("Upstream Arsenal authoring access", () => {
       attested.add(archie)
       expect(
         catalog((yield* settleTool(registry, call(MaestroArsenal.names.catalog, { limit: 10 }))).output?.structured),
-      ).toMatchObject({ total: 16 })
+      ).toMatchObject({ total: 17 })
       expect(
         decode(
           (yield* settleTool(registry, call(MaestroArsenal.names.describe, { name: "conflict-map" }))).output

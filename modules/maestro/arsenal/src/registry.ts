@@ -13,6 +13,7 @@ import { governanceToolDescriptors } from "./governance/descriptors"
 import { captureContext } from "./context"
 import { windTunnelSchema } from "./wind-tunnel"
 import { proofMapSchema } from "./proof-map"
+import { handoffSchema } from "./handoff"
 import { revisionDiffSchema } from "./revision-diff"
 
 const exactSites = { ...stringsSchema, description: "Exact POSIX paths or inclusive :Lstart-end ranges. Unescaped * or ? yields PATTERN_SCOPE_UNRESOLVED/HOLD until expanded via repo-mapper. Escape literal *, ? and backslash with a backslash; brackets are literal filename characters." }
@@ -29,6 +30,7 @@ const definitions: [string, string, JsonSchema, Effect[]][] = [
   ["enrich-plan", "Attach accountable dispatch metadata without changing frozen Plan structure or drift hash.", objectSchema({ plan: planSchema, dispatch: objectSchema({ wave: objectSchema(waveDispatchProperties), perModule: { type: "object", additionalProperties: objectSchema(moduleDispatchProperties), maxProperties: 4096 } }) }, ["plan", "dispatch"]), []],
   ["plan-check", "Validate acceptance ownership, dangling/orphan work, atomicity and write partition; does not run tests.", objectSchema({ items: arraySchema(objectSchema({ id: stringSchema, test: stringSchema, judged: booleanSchema }, ["id", "test"]), 1), wps: arraySchema(objectSchema({ ...paths, covers: arraySchema(stringSchema, 1) }, ["id", "covers"]), 1), maxItemsPerWp: positiveCount }, ["items", "wps"]), []],
   ["plan-compiler", "Assemble symbol conservation, helper relocation, imports, cycles and drift hash from supplied edges; no acquisition.", partitionSchema, []],
+  ["plan-handoff", "Compose a bounded proposed Task prompt or Relay sprint and an exact acceptance-to-evidence map. Does not execute checks or authorize work.", handoffSchema, []],
   ["plan-proof-map", "Trace declared acceptance to exact Task or work-package instruction and oracle references, without validating or running them.", proofMapSchema, []],
   ["plan-revision-diff", "Compare two declared dependency revisions and report separate reachability witnesses without adopting or executing either.", revisionDiffSchema, []],
   ["plan-to-barrel", "Generate re-export source proposal and report declared frozen-surface parity; does not write or merge.", planInput, []],
@@ -87,7 +89,9 @@ export async function execute(name: string, args: unknown, context?: ArsenalCont
         ? await import("./tools/plan-proof-map")
         : name === "plan-revision-diff"
           ? await import("./tools/plan-revision-diff")
-          : await import(entry.modulePath)
+          : name === "plan-handoff"
+            ? await import("./tools/plan-handoff")
+            : await import(entry.modulePath)
     return module.default as Tool
   }
   return load().then(async (tool) => {
