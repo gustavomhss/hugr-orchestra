@@ -19,6 +19,7 @@ Read the bounded assignment, supplied baseline/scope and evidence before authori
 | A missing input or a late change could cascade | [Plan Wind Tunnel](wind-tunnel/SKILL.md) | What depends on the change, why, and what remains unknown |
 | Two designs could satisfy the same demand | [Alternatives](alternatives/SKILL.md) | Recommendation and the observation that would reverse it |
 | New evidence invalidates part of an existing proposal | [Replan](replan/SKILL.md) | Complete successor, preserved obligations and targeted rechecks |
+| Need to show where an obligation is checked or what changed between versions | [Evidence ledger](evidence-ledger/SKILL.md) | Trace a criterion to its check or isolate the evidence a reviewer should revisit |
 | A producer/consumer seam would force coordinated changes | [Load-bearing contracts](load-bearing-contracts/SKILL.md) | Minimal exact interface sketch, behavior/errors, source identity and seam evidence |
 | Prepare bounded executor context or reduce context pressure | [Brief authoring](briefs/SKILL.md) | Proposed briefs with anchors, criteria deltas, host-supplied checks and compact returns |
 | Coordinated work needs progressive validated checkpoints | [archie-work-package](../archie-work-package/SKILL.md) | One complete native linear WP proposal; host owns reveal and execution |
@@ -39,7 +40,7 @@ Use native `atlas_memory_recall`/`atlas_memory_emit` only for your own bound tas
 
 Use only actually installed and authorized pure operations through existing IDs `maestro_arsenal_catalog`, `maestro_arsenal_describe`, `maestro_arsenal_execute`. Catalog is narrow discovery when needed; describe each selected operation's exact input schema/effects before execute, with observed schema-valid inputs and current bounded receipt. Receipts cannot override current access. Host attests actual native identity and binds project/directory/Session/agent, placement and permissions; no worker argument creates that authority.
 
-Frozen authoring subset (14): `anchor-gen`, `conflict-map`, `context-packer`, `contract-freezer`, `enrich-plan`, `plan-check`, `plan-compiler`, `plan-to-briefs`, `plan-to-dag`, `plan-to-gates`, `plan-to-policy`, `plan-wind-tunnel`, `seam-checker`, `sliceability`. A listed operation is not a promise it is installed. Missing listed operations or non-pure descriptor drift are named failures; unavailable acquisition/oracles remain blockers/`UNKNOWN`.
+Frozen authoring subset (16): `anchor-gen`, `conflict-map`, `context-packer`, `contract-freezer`, `enrich-plan`, `plan-check`, `plan-compiler`, `plan-proof-map`, `plan-revision-diff`, `plan-to-briefs`, `plan-to-dag`, `plan-to-gates`, `plan-to-policy`, `plan-wind-tunnel`, `seam-checker`, `sliceability`. A listed operation is not a promise it is installed. Missing listed operations or non-pure descriptor drift are named failures; unavailable acquisition/oracles remain blockers/`UNKNOWN`.
 
 `move-in`, `repo-mapper`, `decompose`, `symbol-flow-check`, `stub-gen` and `brief-usage-check` are not granted by these skills. Request necessary acquisition/compiler/oracle evidence from the host. Pure generated gates, policies, interfaces and metadata remain proposals; `enrich-plan` cannot choose actual model/budget/placement or schedule work. Use supplied provider/usage facts, never fixed model-brand budgets or invented charges.
 

@@ -203,7 +203,7 @@ describe("Maestro Arsenal host boundary", () => {
       yield* Effect.forEach([0, 10], (offset) => Effect.gen(function* () {
         const page = yield* materialized.settle(call(MaestroArsenal.names.catalog, { offset, limit: 10 }))
         expect(Schema.decodeUnknownSync(Schema.UnknownFromJsonString)(page.output?.structured)).toMatchObject({
-          total: 14,
+          total: 16,
           offset,
           next: offset === 0 ? 10 : null,
           capabilities: MaestroArsenal.UPSTREAM_AUTHORING_OPERATIONS.slice(offset, offset + 10)
