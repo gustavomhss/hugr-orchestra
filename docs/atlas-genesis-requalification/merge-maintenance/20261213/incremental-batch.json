@@ -1,0 +1,47 @@
+{
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "prior_events": 132,
+  "prior_remaining": 325,
+  "documents": 70,
+  "new_events": 4,
+  "new_source_pins": 135,
+  "new_routes": 131,
+  "segregated_paths": 474,
+  "ledger": {
+    "commit": "719976a0892b345f6f81ada58fe4f488ae4860dc",
+    "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-desktop-renderer-05/delta-ledger.json",
+    "git_blob": "9b01b1821e22d1b3d4ceb309306dc8732ff574d2"
+  },
+  "operator": {
+    "id": 16710817541,
+    "sha256": "057681e0cc4a00bbcf1d543e170604f5a431c07ffde4a1a3ce4351f8fc32f09e",
+    "index_member": "successor-index-132.json",
+    "remaining_member": "remaining-route-groups.json"
+  },
+  "review_predecessors_latest_first": [
+    {
+      "id": 16711306152,
+      "sha256": "bec6873ae3e16f4c653cefeb1f6e5e9c3545a9c83ed423b1d16aac4b9501bec7",
+      "manifest_sha256": "8e01288ea0b20dadf74bf1f13ecc9c3fde1ba277aa186b5ae397a525e8ccba7b",
+      "files": 68
+    },
+    {
+      "id": 16709863438,
+      "sha256": "2d80bd8ecbb1f84949c3dc370cb3bd48c11a16280d16974cef5e3f4b6e151b00",
+      "manifest_sha256": "9d938b12a33ef99ea8993490f0cbfe47a499539eae6b5f61ae0d7bba2a346574",
+      "files": 58
+    },
+    {
+      "id": 16710606247,
+      "sha256": "b189e925b62d4cc69eb14c7e2975d92c445d6d94b8da80c4736be7ddb373719e",
+      "manifest_sha256": "34e90e01469dab04ea03cc2ce65a56c9d58d8706ceee7289d05b3eea6d672985",
+      "files": 73
+    },
+    {
+      "id": 16708394899,
+      "sha256": "3bc0516a00e201684dba63fa8f5e3d67d755270ca5d399f20cee6a48343e4e9f",
+      "manifest_sha256": "47d11bc3df467940675f32246499d318683c8f1469bd32a2e20f75ba05aad634",
+      "files": 414
+    }
+  ]
+}
