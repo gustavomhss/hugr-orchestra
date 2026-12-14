@@ -167,6 +167,8 @@ export async function dailyTask(input: {
         await page.screenshot({ path: join(input.evidence, "maestro-denial.png"), animations: "disabled" })
       }
       const settled = await history()
+      const ipcBoundary = !relay && rehearsal
+        ? await verifyInstalledBoundary(page, request, input.origin, route, peer.browserProbe) : undefined
       const isolation = !relay && rehearsal ? await verifySessions(request, project, route, peer.state.result, peer.sample) : undefined
       if (isolation) {
         assert.equal(peer.state.isolationTurns, 2)
@@ -190,6 +192,7 @@ export async function dailyTask(input: {
         output: { file: filename, sha256: createHash("sha256").update(content).digest("hex") },
         denial: peer.state.denialTurns ? { file: blockedFile, providerTurns: peer.state.denialTurns, outcome: "policy-denied-file-absent" } : undefined,
         isolation: isolation?.receipt,
+        ipcBoundary,
         rendererReload: "same-backend-same-history", backendPID: input.backendPID,
       }
       return {
@@ -201,6 +204,7 @@ export async function dailyTask(input: {
           assert.deepEqual(recovered, settled)
           assert.ok(isolation)
           await isolation.verify(reopened)
+          const backendBoundary = await verifyBackendBoundary(reopened, origin, route)
           assert.equal(await realpath(path), path)
           assert.equal(await readFile(path, "utf8"), content)
           assert.ok(!(await readdir(project)).includes(blockedFile))
@@ -208,7 +212,7 @@ export async function dailyTask(input: {
           assert.equal((await git(["diff", "--name-only", "HEAD"])).stdout, "")
           return { sessionID: admission.sessionID, messages: recovered.length, trust: "still-revoked",
             isolatedSessionID: isolation.receipt.sessionID, sessionRules: "unchanged", isolatedHistory: "unchanged",
-            probeSessions: isolation.receipt.probes.map((item) => item.sessionID), markerLines: 1,
+            probeSessions: isolation.receipt.probes.map((item) => item.sessionID), markerLines: 1, backendBoundary,
             outputSha256: receipt.output.sha256, denial: "file-still-absent" }
         },
       }
@@ -224,6 +228,53 @@ export async function dailyTask(input: {
       refused: peer.state.refused, tool: peer.state.tool, live: relay ? peer.live : undefined,
     }), { flag: "wx" })
   }
+}
+
+// Use the packaged renderer's real frame preferences and the actual authenticated backend.
+// The probe serves only static synthetic content from a disposable loopback peer.
+async function verifyInstalledBoundary(page: Page, request: Request, origin: string, route: string, probeURL: string | undefined) {
+  assert.ok(probeURL)
+  const id = "installed-ipc-boundary-probe"
+  await page.evaluate(({ id, url }) => {
+    const frame = document.createElement("iframe")
+    frame.id = id
+    frame.title = "Synthetic isolated frame"
+    frame.src = url
+    frame.style.cssText = "position:fixed;top:0;left:0;width:300px;height:100px;z-index:2147483647"
+    document.body.append(frame)
+  }, { id, url: probeURL })
+  try {
+    await expect(page.frameLocator("#" + id).getByText("Synthetic isolated frame", { exact: true })).toBeVisible()
+    const frame = page.frames().find((frame) => frame.url() === probeURL)
+    assert.ok(frame)
+    const isolated = await frame.evaluate(() => ({
+      bridge: "api" in window, nodeRequire: "require" in window, nodeProcess: "process" in window,
+    }))
+    assert.deepEqual(isolated, { bridge: false, nodeRequire: false, nodeProcess: false })
+    // The trusted main renderer still obtains its backend through the preload API inside request().
+    const backend = await verifyBackendBoundary(request, origin, route)
+    return { foreignFrame: isolated, trustedRenderer: "authenticated", backend }
+  } finally {
+    await page.evaluate((id) => document.getElementById(id)?.remove(), id)
+  }
+}
+
+async function verifyBackendBoundary(request: Request, origin: string, route: string) {
+  const path = route + "/permission-rules"
+  const initial = await request(path)
+  const url = new URL(path, origin)
+  const read = await fetch(url, { redirect: "error", credentials: "omit", signal: AbortSignal.timeout(10_000) })
+  assert.equal(read.status, 401)
+  await read.arrayBuffer()
+  const write = await fetch(url, {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ permission: [{ permission: "bash", pattern: "*", action: "deny" }] }),
+    redirect: "error", credentials: "omit", signal: AbortSignal.timeout(10_000),
+  })
+  assert.equal(write.status, 401)
+  await write.arrayBuffer()
+  assert.deepEqual(await request(path), initial)
+  return { unauthenticatedRead: 401, unauthenticatedWrite: 401, rules: "unchanged" }
 }
 
 // The renderer obtains its installed backend through preload IPC. Session operations use the public HTTP API.

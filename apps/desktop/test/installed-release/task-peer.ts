@@ -37,6 +37,11 @@ export async function taskPeer(relay?: string, rehearsal = false) {
   const sample = { file: "source-" + randomUUID() + ".txt", text: "PROBE-" + randomUUID() }
   const state = { probeTurns: 0, denialTurns: 0, isolationTurns: 0, listed: 0, calls: 0, result: "", tool: "", turns: 0, refused: 0 }
   const server = createServer({ requestTimeout: 15_000 }, (request, response) => {
+    if (!relay && rehearsal && request.method === "GET" && request.url === "/untrusted-renderer") {
+      return response.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store",
+        "Content-Security-Policy": "default-src 'none'" })
+        .end("<!doctype html><title>Untrusted fixture</title><p>Synthetic isolated frame</p>")
+    }
     if (request.method !== "POST") return response.writeHead(405).end()
     void handle(request, response).catch(() => {
       state.refused++
@@ -72,7 +77,8 @@ export async function taskPeer(relay?: string, rehearsal = false) {
     formatter: false, lsp: false,
     mcp: { servers: { delivery: { type: "remote", url: origin + "/mcp", oauth: false } } },
   }
-  return { config, state, live, task, label, sample, close: async () => {
+  return { config, state, live, task, label, sample,
+    browserProbe: !relay && rehearsal ? origin + "/untrusted-renderer" : undefined, close: async () => {
     const closed = once(server, "close")
     server.close()
     server.closeAllConnections()
