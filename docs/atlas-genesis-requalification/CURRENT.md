@@ -13,6 +13,12 @@ Fluxo mínimo:
 
 Escalação somente para mudança material ambígua (autoridade, contrato, comportamento ou evidência insuficiente). Os pareceres e recibos da qualificação histórica permanecem intactos. A diretriz de hoje prevalece sobre a logística formal de revisão descrita nos checkpoints anteriores, sem alterar o protocolo de admissão nativa.
 
+## Entrega de manutenção Git — 14/12/2026
+
+A [PR #2015](https://github.com/gustavomhss/hugr-orchestra/pull/2015) foi integrada em dev no merge `b06270ce6fdeb4231785575c5564d49ef1433a97`, com [Guards 49373497817](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49373497817) e [Atlas Guard 49373497937](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49373497937) verdes. A entrega materializa os 70 sucessores, três retenções e overlay em `modules/atlas/docs/genesis-maintenance/` (76 arquivos), por identidades Git exatas. O índice fixa o produto até #2013 (`bb503fc413e8356a83b57f2595d553df0b8a9ebf`), sem afirmar ativação nativa.
+
+A dev recebeu entretanto o merge #2012 (`6f21a77a5039e73900bd5bca8b802cd7351b5008`). O delta de 17 paths foi tratado diretamente: sete corpos receberam os fatos delimitados de autorização de busca, captura completa do índice Git e recuperação instalada Linux; o índice e README avançam a 152 eventos autorais. Os hashes dos sete corpos foram conferidos remotamente. [PR #2016](https://github.com/gustavomhss/hugr-orchestra/pull/2016), head `ab800443d64aacbfee3b3aaf532ee6b7007657fb`, aberta; CI ainda não observado nesta gravação. Reutilizados recibos existentes; nenhuma requalificação integral, mudança de código ou nova admissão de geração. Não confundir o cursor documental com o cursor ativo do runtime.
+
 ## Checkpoint único dos deltas — 13/12/2026
 
 Alvo observado em dev: `660a1003649585d6c3130fc50d417b66b62de807` (#2009). O [intake consolidado](merge-maintenance/20261213/delta-intake.json) é a referência atual para as quatro rodadas: **32 patches, 26 sucessores textuais distintos e um overlay de três locadores históricos do Platform200**, com duas fontes adicionais explicitamente fora do inventário original. As 25 primeiras reversões foram verificadas no [CI 49163073809](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49163073809); as sete seguintes foram conferidas contra bytes e pins originais. Aprovado aqui significa apenas a integridade mecânica, não a admissão de conhecimento.
