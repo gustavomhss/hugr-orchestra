@@ -1,0 +1,31 @@
+name: Genesis residual supplement verification
+on:
+  push:
+    branches: [genesis-incremental-final-preflight-20261213]
+    paths:
+      - '.github/workflows/genesis-residual-supplement.yml'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/verify-residual-supplement.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve immutable original review packet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16708394899/zip" > "$RUNNER_TEMP/prior-review.zip"
+      - name: Verify eight new deltas and preserve selected read budget
+        run: python3 docs/atlas-genesis-requalification/merge-maintenance/20261213/verify-residual-supplement.py "$RUNNER_TEMP/prior-review.zip" "$RUNNER_TEMP/supplement"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-residual-supplement-${{ github.sha }}
+          path: ${{ runner.temp }}/supplement/
+          if-no-files-found: error
+          retention-days: 30
