@@ -1,0 +1,397 @@
+{
+  "schema": "genesis.merge-maintenance.dependency-materiality/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "baseline_campaign": "d364b8244c1cb7c6fd2d87eed360fcab9b1b0839",
+  "scope": "Seven remaining S1 prepared bodies with material changes. Four previously documentary-approved exact R1 bodies deferred for public archive recovery instead of regressing to older candidates.",
+  "patches": [
+    {
+      "key": "s1.subslice05.intent-authority.l2",
+      "base": {
+        "commit": "d364b8244c1cb7c6fd2d87eed360fcab9b1b0839",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-104.json",
+        "git_blob": "b7799daece33016cafa90ab0d1ab0ef430c51fc8",
+        "json_pointer": "/documents/1/candidate/body",
+        "body_sha256": "3a944306cc03d7db35ce7b62dc521e487e085ade64281a0d58d530b5cba43583",
+        "bytes": 12186
+      },
+      "output": "bodies/s1.subslice05.intent-authority.l2.md",
+      "output_bytes": 12650,
+      "anchor": "## Sequência de manutenção e decisão",
+      "patch": "**Delta de materialidade por merge (#2008).** Os guias #2008 distinguem staffing de autoridade, aprovação humana explícita do owner de grants salvos, preservação de checkout Git editado/incompleto e ensaio Linux unsigned de qualificação/promoção assinada. Correlacionar a intenção com host/cache e recibos exatos; o guia isolado não comprova efeito, instalação, assinatura nem rollout. Evidência: pins e ledgers das rodadas 05/06. Sem novo aceite.\n\n",
+      "prs": [
+        2008
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/workflows.md",
+          "git_blob": "4fb432a003539893849d74323a8ccf8485722679"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/agents.md",
+          "git_blob": "fb7a61284b6d272dc516e97ba2c4b21c00918c2f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/git-references.md",
+          "git_blob": "bf52ded808cbc7bcd5e913238a85417e533c1109"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/releases.md",
+          "git_blob": "2bf7ea5905c6979f4a0a1355ebc22706fb49dc6d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+          "git_blob": "203544185425ccb780f06d60fd40eb7df82e2d88"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/repository-cache.ts",
+          "git_blob": "967673afc802ca2d84b57cbd09423d308cef2685"
+        }
+      ],
+      "reversal_exact": true,
+      "materiality": "PREPARED_TEXT_DELTA_NOT_NATIVE_VERDICT"
+    },
+    {
+      "key": "s1.subslice02.integration.l3",
+      "base": {
+        "commit": "d364b8244c1cb7c6fd2d87eed360fcab9b1b0839",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-108.json",
+        "git_blob": "ead5eb13da8687b50355aa76ad79bbe53a460687",
+        "json_pointer": "/documents/1/candidate/body",
+        "body_sha256": "5d1c048ce0d99dd0790409a361074e43bce65501694a4e949864fea0e417a05f",
+        "bytes": 4186
+      },
+      "output": "bodies/s1.subslice02.integration.l3.md",
+      "output_bytes": 4741,
+      "anchor": "## Propagação de uma mudança",
+      "patch": "**Delta de materialidade por merge (#2008).** No host atual, shared read após consentimento readquire placement original e recipiente e revalida referência/baseline. ID derivado não transfere ownership ou expiry; move conflitante fica busy. `workflow_approval` vinculado a Task/plan/step não é tool grant nem provider turn: runner pode retornar após reconciliação antes de selecionar agente. O escopo process-local não prova isolamento distribuído nem efeito de extensão externa. Evidência: pins e ledgers das rodadas 05/06. Sem novo aceite.\n\n",
+      "prs": [
+        2008
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read.ts",
+          "git_blob": "f933fbe76ececf59a278a857fa68e41f39e60d08"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read-references.ts",
+          "git_blob": "f9265e90e56f4bb2a46cc81b1c264811e37a144b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/store.ts",
+          "git_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+          "git_blob": "203544185425ccb780f06d60fd40eb7df82e2d88"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-transition.ts",
+          "git_blob": "052e9f990d7b8f37f206f43439b3170f5a811e2a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/runner/llm.ts",
+          "git_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/audits/launch-isolation-1933.md",
+          "git_blob": "d5fcba501f7e3495f492e91f72330a670471f251"
+        }
+      ],
+      "reversal_exact": true,
+      "materiality": "PREPARED_TEXT_DELTA_NOT_NATIVE_VERDICT"
+    },
+    {
+      "key": "s1.subslice02.ownership.l4",
+      "base": {
+        "commit": "d364b8244c1cb7c6fd2d87eed360fcab9b1b0839",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-111.json",
+        "git_blob": "5372aaee88a77f8f92126653bb153633e72af6e9",
+        "json_pointer": "/documents/0/candidate/body",
+        "body_sha256": "65a77d452f38b726b7018d3ebc46c0d9a9deb55643235acb6970297ea83326ce",
+        "bytes": 7395
+      },
+      "output": "bodies/s1.subslice02.ownership.l4.md",
+      "output_bytes": 7967,
+      "anchor": "## Manutenção isolada",
+      "patch": "**Delta de materialidade por merge (#2008).** Para shared read/move, conferir os dois placements após consentimento, revalidação referência/baseline inclusive após aprovação Git storage e release scoped em falha/recusa/interrupção; não atribuir posse ao ID derivado. Para human WP, verificar decisão explícita vinculada do owner, prazo 15 min, recusa/expiração e revalidação após resposta, separadas de grants/settlement de tool. Reutilizar recibos aplicáveis; lock local não fecha #1933. Evidência: pins e ledgers das rodadas 05/06. Sem novo aceite.\n\n",
+      "prs": [
+        2008
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read.ts",
+          "git_blob": "f933fbe76ececf59a278a857fa68e41f39e60d08"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read-references.ts",
+          "git_blob": "f9265e90e56f4bb2a46cc81b1c264811e37a144b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/store.ts",
+          "git_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+          "git_blob": "203544185425ccb780f06d60fd40eb7df82e2d88"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-transition.ts",
+          "git_blob": "052e9f990d7b8f37f206f43439b3170f5a811e2a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/audits/launch-isolation-1933.md",
+          "git_blob": "d5fcba501f7e3495f492e91f72330a670471f251"
+        }
+      ],
+      "reversal_exact": true,
+      "materiality": "PREPARED_TEXT_DELTA_NOT_NATIVE_VERDICT"
+    },
+    {
+      "key": "s1.subslice05.integration.l3",
+      "base": {
+        "commit": "d364b8244c1cb7c6fd2d87eed360fcab9b1b0839",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-111.json",
+        "git_blob": "5372aaee88a77f8f92126653bb153633e72af6e9",
+        "json_pointer": "/documents/1/candidate/body",
+        "body_sha256": "ae94fdf757df6bbe6490fe0f67ed8285b66e11bdefeaeebad5465ea2c2bf1a37",
+        "bytes": 8139
+      },
+      "output": "bodies/s1.subslice05.integration.l3.md",
+      "output_bytes": 8709,
+      "anchor": "## Diagnosticar pela fronteira",
+      "patch": "**Delta de materialidade por merge (#2008).** A composição atual distingue a reconciliação pendente ou human WP antes da seleção de agente do turno de provider e da execução local CodeMode. O passo human exige decisão vinculada do owner; ausência de provider turn não implica erro de transporte. Shared read reobtém placements e referência; a folha não herda autoridade de outra biblioteca. Intenção de guia não prova adoção, e recibo anterior não cobre automaticamente esse ramo novo. Evidência: pins e ledgers das rodadas 05/06. Sem novo aceite.\n\n",
+      "prs": [
+        2008
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/runner/llm.ts",
+          "git_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+          "git_blob": "203544185425ccb780f06d60fd40eb7df82e2d88"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-transition.ts",
+          "git_blob": "052e9f990d7b8f37f206f43439b3170f5a811e2a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/workflows.md",
+          "git_blob": "4fb432a003539893849d74323a8ccf8485722679"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read.ts",
+          "git_blob": "f933fbe76ececf59a278a857fa68e41f39e60d08"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read-references.ts",
+          "git_blob": "f9265e90e56f4bb2a46cc81b1c264811e37a144b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/store.ts",
+          "git_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2"
+        }
+      ],
+      "reversal_exact": true,
+      "materiality": "PREPARED_TEXT_DELTA_NOT_NATIVE_VERDICT"
+    },
+    {
+      "key": "s1.subslice03.entry",
+      "base": {
+        "commit": "d364b8244c1cb7c6fd2d87eed360fcab9b1b0839",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-112.json",
+        "git_blob": "b094a744dfe45e7c6628d1ff3da4927ba65bc823",
+        "json_pointer": "/documents/0/candidate/body",
+        "body_sha256": "ac2a5cd80d27169ffad95ed684691389d4faa8d1dc878594245b2e533dcecb17",
+        "bytes": 19848
+      },
+      "output": "bodies/s1.subslice03.entry.md",
+      "output_bytes": 20379,
+      "anchor": "## 3. Distinções que permitem parar na leitura rasa",
+      "patch": "**Delta de materialidade por merge (#2008).** Na rota Relay/Atlas/Core, para WP human ativo ou settlement pendente, consulte boundary-flow e a distinção de aprovação explícita `workflow_approval` (15 min) de hook/arm standalone, grant salvo e provider turn. O sprint nativo exige ao menos um WP não human/inject; decisão recusada ou expirada não autoriza avanço. Roteiro histórico e limites de consulta permanecem; não ampliar escopo nem assumir readback. Evidência: pins e ledgers das rodadas 05/06. Sem novo aceite.\n\n",
+      "prs": [
+        2008
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+          "git_blob": "203544185425ccb780f06d60fd40eb7df82e2d88"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-transition.ts",
+          "git_blob": "052e9f990d7b8f37f206f43439b3170f5a811e2a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-binding.ts",
+          "git_blob": "e985e92b9e51173565ffc27f16816a055ec79a8c"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/runner/llm.ts",
+          "git_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/workflows.md",
+          "git_blob": "4fb432a003539893849d74323a8ccf8485722679"
+        }
+      ],
+      "reversal_exact": true,
+      "materiality": "PREPARED_TEXT_DELTA_NOT_NATIVE_VERDICT"
+    },
+    {
+      "key": "s1.subslice05.ownership.l4",
+      "base": {
+        "commit": "d364b8244c1cb7c6fd2d87eed360fcab9b1b0839",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-114.json",
+        "git_blob": "33b9a4e3c06dd3de689e993fd1ac97ad6ae038b4",
+        "json_pointer": "/documents/0/candidate/body",
+        "body_sha256": "1d4d7c583f0369ff73077a8a77807f81b0795aaf22ce8468c1b2bff20dc5af37",
+        "bytes": 5702
+      },
+      "output": "bodies/s1.subslice05.ownership.l4.md",
+      "output_bytes": 6209,
+      "anchor": "## Manter a síntese reutilizável",
+      "patch": "**Delta de materialidade por merge (#2008).** Se a execução parou em WP human/pending, o primeiro dono é o host workflow/runner, não o adapter do provider nem o recorder. Confira `workflow_approval` explícito vinculado e a reconciliação antes da seleção de agente. Não repetir chamada externa para resolver uma decisão humana; falta de turno/usage não comprova erro da biblioteca. Reuse prova exata e teste apenas lacuna material. Evidência: pins e ledgers das rodadas 05/06. Sem novo aceite.\n\n",
+      "prs": [
+        2008
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/runner/llm.ts",
+          "git_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+          "git_blob": "203544185425ccb780f06d60fd40eb7df82e2d88"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-transition.ts",
+          "git_blob": "052e9f990d7b8f37f206f43439b3170f5a811e2a"
+        }
+      ],
+      "reversal_exact": true,
+      "materiality": "PREPARED_TEXT_DELTA_NOT_NATIVE_VERDICT"
+    },
+    {
+      "key": "s1.l4.ownership-entry",
+      "base": {
+        "commit": "d364b8244c1cb7c6fd2d87eed360fcab9b1b0839",
+        "path": "docs/atlas-genesis-requalification/s1-scoped-body-candidates-116.json",
+        "git_blob": "3ed88a914bdc904b3d9ea19bfb3038a292df4030",
+        "json_pointer": "/documents/1/candidate/body",
+        "body_sha256": "6f4dc5f79f90220120de92085faefbb10ef91ee3080759072fc033c67c9049cd",
+        "bytes": 14492
+      },
+      "output": "bodies/s1.l4.ownership-entry.md",
+      "output_bytes": 15096,
+      "anchor": "## Passo 3: escolher leitura rasa ou aprofundamento",
+      "patch": "**Delta de materialidade por merge (#2008).** Acrescente à seleção de dono: WP human/pending → host workflow/Core, decisão explícita do owner separada de provider/tool grant; shared read/move → owner original e recipiente com ambas placements reobtidas após consentimento e referência revalidada; refresh Git → cache e preservação do checkout anterior. Diagnose último fato e receipt, não repita efeito nem infira isolamento distribuído. As rotas F/A/E/M/R e os limites históricos permanecem; consulte só o necessário. Evidência: pins e ledgers das rodadas 05/06. Sem novo aceite.\n\n",
+      "prs": [
+        2008
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read.ts",
+          "git_blob": "f933fbe76ececf59a278a857fa68e41f39e60d08"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read-references.ts",
+          "git_blob": "f9265e90e56f4bb2a46cc81b1c264811e37a144b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/store.ts",
+          "git_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+          "git_blob": "203544185425ccb780f06d60fd40eb7df82e2d88"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-transition.ts",
+          "git_blob": "052e9f990d7b8f37f206f43439b3170f5a811e2a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/runner/llm.ts",
+          "git_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/repository-cache.ts",
+          "git_blob": "967673afc802ca2d84b57cbd09423d308cef2685"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/audits/launch-isolation-1933.md",
+          "git_blob": "d5fcba501f7e3495f492e91f72330a670471f251"
+        }
+      ],
+      "reversal_exact": true,
+      "materiality": "PREPARED_TEXT_DELTA_NOT_NATIVE_VERDICT"
+    }
+  ],
+  "remaining_materiality_candidates": [
+    "s1.subslice04.local-contracts",
+    "s1.subslice04.integrated-impact",
+    "s1.subslice04.maintenance",
+    "s1.subslice05.llm-contracts.l2"
+  ],
+  "summary": {
+    "additional_patch_events": 7,
+    "additional_distinct_text_successors": 7,
+    "accumulated_patch_events": 92,
+    "distinct_text_successors": 66,
+    "initial_dependency_candidates": 45,
+    "prepared_delta_count": 38,
+    "scoped_retention_count": 3,
+    "remaining_initial_materiality_candidates": 4
+  },
+  "limits": [
+    "Source pins reused from previously verified merge ledgers. No new product tests.",
+    "No replacement of already accepted R1 bodies; their reviews retain exact scope.",
+    "No native binding, independent decision, publication, activation or cursor movement. Other source routes remain open."
+  ],
+  "semantic_review": "NOT_ISSUED",
+  "native_binding": "NOT_RUN",
+  "publication": false,
+  "cursor_advanced": false
+}
