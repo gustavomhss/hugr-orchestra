@@ -1,0 +1,218 @@
+{
+  "schema": "genesis.residual-api-author-supplement/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "predecessor_index": {
+    "campaign": "5d4a59032551d099ff99211f67faa308fcab3bd9",
+    "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/successor-index-115.json",
+    "git_blob": "e7e20a17c7c963f6b6b9c94f0e5a2c6186455081"
+  },
+  "predecessor_frozen_review_artifact": 16708394899,
+  "patches": [
+    {
+      "key": "s1.api.boundaries",
+      "id": "S1:s1.api.boundaries",
+      "base": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/bodies/s1.api.boundaries.md",
+        "git_blob": "34f1dfc52aad01cc8012ca402ebea6c2c5911a67",
+        "bytes": 7446
+      },
+      "output": {
+        "commit": "2476433288e25838f6abf6d183803cf7514710d6",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-api-01/bodies/s1.api.boundaries.md",
+        "git_blob": "41aff607a71d04733a630d8ece9de1ebca18a228",
+        "bytes": 9475
+      },
+      "anchor": "## Evidence and gaps",
+      "patch": "**Residual API delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** The current Provider HttpApi declares six Location-scoped execution-host operations: list status, single-engine status, login start, code submission, exact-attempt status and cancellation. The handwritten client contract maps all six to the generated Promise/Effect surfaces; the Server handler delegates to the registered ExecutionHost service, maps LoginError to ServiceUnavailableError, and maps absent legacy enumeration to null. Account observation and adapter-owned official login are separate from model readiness, credential return or execution. The inspected HTTP fixture asserts Location, both generated clients, unregistered status, invalid-engine refusal, and unchanged legacy account endpoint; fixture declarations are not a newly executed test or a live entitlement.\n\nPinned sources: [packages/protocol/src/groups/provider.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/protocol/src/groups/provider.ts); [packages/client/src/contract.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/client/src/contract.ts); [packages/client/src/generated/client.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/client/src/generated/client.ts); [packages/client/src/generated-effect/client.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/client/src/generated-effect/client.ts); [packages/server/src/handlers/provider.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/server/src/handlers/provider.ts); [packages/server/test/execution-host-http.test.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/server/test/execution-host-http.test.ts). Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/protocol/src/groups/provider.ts",
+          "git_blob": "b0d867046055a4968f0de7f53e15011efb93497f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/client/src/contract.ts",
+          "git_blob": "6641a8f6446de57b45bce0a5cd4d158caafd8394"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/client/src/generated/client.ts",
+          "git_blob": "7d0ba0b742c536bcd762d310ddbf742730745aa4"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/client/src/generated-effect/client.ts",
+          "git_blob": "3d4c2287c1dd2f22a55c7827b7f7b201c8c42a7c"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/server/src/handlers/provider.ts",
+          "git_blob": "d5646f48a7e9956daff4c7608d79dcd36ffa7d39"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/server/test/execution-host-http.test.ts",
+          "git_blob": "cbddc1e0bacc46e3026f56a35f8be63c6d22e885"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.api.schema-contracts",
+      "id": "S1:s1.api.schema-contracts",
+      "base": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/bodies/s1.api.schema-contracts.md",
+        "git_blob": "d75e28c91b6c44051e6d09534170d3265bda5e86",
+        "bytes": 11172
+      },
+      "output": {
+        "commit": "165fb93a6cfdfe5cb14978bb6bff9e471849bf09",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-api-01/bodies/s1.api.schema-contracts.md",
+        "git_blob": "8eb664d0dd154a07c83afcf646f13c09bcc77371",
+        "bytes": 13031
+      },
+      "anchor": "## Evidence and limits",
+      "patch": "**Residual API delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** ConfigPatch and ConfigSettings now share Agent.EngineID instead of the old orchestra/claude-code literal union; the generated config JSON schema references the same lowercase segmented ID grammar (maximum 64 characters). Registration is separate from syntactic validity. The model-execution wire DTO distinguishes registered/unregistered, qualification, installation/authentication observations and login support; null host list means legacy registry cannot enumerate, unlike an empty list. LoginStart is browser-code or browser-only with optional opaque UUIDv4 attempt ID; attempt states are pending/completed/failed/cancelled/expired. These declarations expose no provider credential or guarantee of model readiness. The configuration fixture declares fourth-engine round trip and invalid-ID/invalid-account-state controls; no new execution is claimed.\n\nPinned sources: [packages/protocol/src/groups/config.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/protocol/src/groups/config.ts); [packages/schema/src/agent.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/schema/src/agent.ts); [schema/config.json](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/schema/config.json); [packages/schema/src/model-execution.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/schema/src/model-execution.ts); [packages/protocol/test/plugin-host-config.test.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/protocol/test/plugin-host-config.test.ts). Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/protocol/src/groups/config.ts",
+          "git_blob": "df669adca11954a5b5f8a6ce64e44a44061ccae3"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/schema/src/agent.ts",
+          "git_blob": "38ea97bf510e4d82cac53fbf31c711a6f97b1efc"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "schema/config.json",
+          "git_blob": "0b72c5aa56e0f505114a375b31cfd0b5f19ec708"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/schema/src/model-execution.ts",
+          "git_blob": "90c1295e2bff808529607e192aa6be8c948bdb0d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/protocol/test/plugin-host-config.test.ts",
+          "git_blob": "f26b9fb21c6d8e2282ea30fb70e38141a438f004"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.models",
+      "id": "S1:s1.core.models",
+      "base": {
+        "commit": "ac142cbb7cfc75f6eaad114558984d505ffaa658",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/final-contract-deltas/bodies/s1.core.models.md",
+        "git_blob": "15081775cfae6e91ad3bf27b7201c0d63e2c54ed",
+        "bytes": 8323
+      },
+      "output": {
+        "commit": "2cc64f7d3e0fcd3472172a50d102aae4fa9a7d27",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-api-01/bodies/s1.core.models.md",
+        "git_blob": "27923e1a3f3c3b7d16fc7742e2722545eb32bab2",
+        "bytes": 9229
+      },
+      "anchor": "## Normative intent and limits",
+      "patch": "**Residual API delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** At the HTTP model.list boundary, CatalogAvailability.AdditionalModels may return an explicit hosted list. If defined (including empty), the handler appends only entries whose providerID/id pair is absent from catalog.model.available(), and does not fall through to the additional-provider branch. If undefined, the existing additional-provider path selects enabled catalog models and excludes providerID/id pairs already in available. This is a discovery projection, not a proof of entitlement, successful model admission or availability of an external account.\n\nPinned sources: [packages/server/src/handlers/model.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/server/src/handlers/model.ts). Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/server/src/handlers/model.ts",
+          "git_blob": "bb5853cbdbd0e9ecf355ca9d3ed9d17b117b5bb8"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.subslice04.local-contracts",
+      "id": "S1:s1.subslice04.local-contracts",
+      "base": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-reviewed/bodies/s1.subslice04.local-contracts.md",
+        "git_blob": "6ee6772502ea1716c171dee8b78d50c4313b6f0e",
+        "bytes": 11211
+      },
+      "output": {
+        "commit": "3f3ae06ef2635ed553daedddaa6c7460e417e6e0",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-api-01/bodies/s1.subslice04.local-contracts.md",
+        "git_blob": "1b81098d6aef9bfc39b1f968fb4ef36f84f99604",
+        "bytes": 13161
+      },
+      "anchor": "## Navegação e limites",
+      "patch": "**Residual API delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** O handler HTTP session.move com moveChanges agora mapeia Session.BusyError pela tabela operationErrors. O fixture declara 409 ConflictError com o resource da sessão em ambos os modos de move e 400 InvalidRequestError/field=location para projeto diferente, preservando localização e arquivo de origem, sem transferir o arquivo ao destino. São assertivas de fonte, não uma execução nova. O número anterior de 485.537 bytes do generated/types.ts e seu blob bb4c294bd85258ba116ee03a58cc7a704fd3f878 pertencem ao checkpoint C: no alvo atual o arquivo tem 489895 bytes UTF-8 no blob efa1d77ac6da1001007ca437db150ed903036b0b. A leitura Git não demonstra geração fresca nem resolve o limite histórico do observer. Os seis novos aliases executionHost estão declarados nos clients Promise/Effect; não presumir paridade operacional, binding ou resultado de login real.\n\nPinned sources: [packages/server/src/handlers/session.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/server/src/handlers/session.ts); [packages/server/test/session-move-http.test.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/server/test/session-move-http.test.ts); [packages/client/src/generated/types.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/client/src/generated/types.ts); [packages/client/src/generated/client.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/client/src/generated/client.ts); [packages/client/src/generated-effect/client.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/client/src/generated-effect/client.ts). Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/server/src/handlers/session.ts",
+          "git_blob": "50b2cc14de36487e81e2c71a1604770c0ed2dfc2"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/server/test/session-move-http.test.ts",
+          "git_blob": "a95ce2626ea387bc44c8d76cc49210875b7a3816"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/client/src/generated/types.ts",
+          "git_blob": "efa1d77ac6da1001007ca437db150ed903036b0b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/client/src/generated/client.ts",
+          "git_blob": "7d0ba0b742c536bcd762d310ddbf742730745aa4"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/client/src/generated-effect/client.ts",
+          "git_blob": "3d4c2287c1dd2f22a55c7827b7f7b201c8c42a7c"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "summary": {
+    "new_patch_events": 4,
+    "previous_events": 115,
+    "total_author_events": 119,
+    "distinct_successors": 70,
+    "residual_api_paths_examined": 14,
+    "residual_api_paths_remaining": 4
+  },
+  "uninspected_test_paths": [
+    "packages/server/test/httpapi-exercise/provider.ts",
+    "packages/server/test/model-execution-exerciser.test.ts",
+    "packages/server/test/model-execution-fixture.ts",
+    "packages/server/test/model-execution-http.test.ts"
+  ],
+  "candidate_predecessors_not_reconciled": [
+    "S1:s1.api.client-projection",
+    "S1:s1.api.codegen",
+    "S1:s1.api.server-edge",
+    "S1:s1.api.session-contract"
+  ],
+  "limits": [
+    "The new four successors are outside the immutable 115-event review packet. They require a bounded supplementary review and exact dependency applicability; neither packet is approved.",
+    "The fourteen API paths examined are not whole-file semantic approvals; four test paths are still pending and other route families remain open.",
+    "No new test execution, approval, native binding, activation, cursor advance or release."
+  ]
+}
