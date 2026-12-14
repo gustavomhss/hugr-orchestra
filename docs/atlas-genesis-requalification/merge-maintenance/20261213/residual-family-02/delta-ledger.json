@@ -1,0 +1,741 @@
+{
+  "schema": "genesis.residual-family-author-supplement/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "predecessor_index": {
+    "campaign": "5d4a59032551d099ff99211f67faa308fcab3bd9",
+    "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/successor-index-115.json",
+    "git_blob": "e7e20a17c7c963f6b6b9c94f0e5a2c6186455081"
+  },
+  "previous_supplement": {
+    "commit": "8566ea98d6d4a6455fd52ee234a68166a7c82405",
+    "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-api-01/delta-ledger.json",
+    "git_blob": "0ff24e9c6e0d10c0fb1d8ba911eadde4bfdeb182"
+  },
+  "patches": [
+    {
+      "key": "S4:L1:host-boundaries",
+      "id": "S4:S4:L1:host-boundaries",
+      "base": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/atlas-2009-route-correction/bodies/S4-L1-host-boundaries.md",
+        "git_blob": "e1853e7c7f8a55b0946473c07f46c343f1415633",
+        "bytes": 14774
+      },
+      "output": {
+        "commit": "7336300a3063be7687b96e5ce0112d5e7d2552c6",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-family-02/bodies/S4-L1-host-boundaries.md",
+        "git_blob": "2bbef4dffac55ecf08f89c510e59996b74d15ff2",
+        "bytes": 17523
+      },
+      "anchor": "## 3. Atlas host → pacote boundary → origens de domínio",
+      "patch": "\n**Residual family delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** A opção de leitura `structuralWhenAbsent` permite catálogo estrutural read-only quando falta o store; o manifesto registra a limitação `atlas-store-missing` no bootstrap. O host de operação recusa quando o estado anterior não é ok **ou** esse marcador está presente (`store-unavailable`), portanto preview estrutural não autoriza mutação nem substitui setup. `trackedStore` pode reutilizar a população rastreada fornecida, e o ramo sem arquivos pendentes evita uma leitura vazia; `gitOut` aceita opções explícitas de ambiente, timeout e buffer, sem implicar que todos os consumidores as usem. O adaptador de índice chama `deriveEdges` diretamente; `compileTerritoryIndex` compila regexes uma vez, ordenadas por prefixo literal com desempate estável na ordem de declaração. São contratos de fonte delimitados, não garantia de equivalência de todo bundle gerado, desempenho, serving nativo ou admissão de conhecimento.\n\nPinned sources: [modules/atlas/packages/adapter-io/src/run-git.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/atlas/packages/adapter-io/src/run-git.ts); [modules/atlas/packages/adapter-io/src/surface/read-catalog-index.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/atlas/packages/adapter-io/src/surface/read-catalog-index.ts); [modules/atlas/packages/adapter-io/src/surface/read-git.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/atlas/packages/adapter-io/src/surface/read-git.ts); [modules/atlas/packages/adapter-io/src/surface/read-manifest.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/atlas/packages/adapter-io/src/surface/read-manifest.ts); [modules/atlas/packages/adapter-io/src/surface/types-read.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/atlas/packages/adapter-io/src/surface/types-read.ts); [modules/atlas/packages/index/src/territory.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/atlas/packages/index/src/territory.ts); [packages/core/src/atlas-host.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/atlas-host.ts); [modules/atlas/boundary/src/generated/surface-read.d.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/atlas/boundary/src/generated/surface-read.d.ts). Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/atlas/packages/adapter-io/src/run-git.ts",
+          "git_blob": "0c67c715703f5bdbbc960ed69d57b2f7d0d0693a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog-index.ts",
+          "git_blob": "81fa87dde0347a3e22c33d681f60bb13b98bab08"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/atlas/packages/adapter-io/src/surface/read-git.ts",
+          "git_blob": "ea12d389e7721ae4d05dd194d45756ddd4958442"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/atlas/packages/adapter-io/src/surface/read-manifest.ts",
+          "git_blob": "2266572890c0dc09646c82997ef1c06ddae7ed70"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/atlas/packages/adapter-io/src/surface/types-read.ts",
+          "git_blob": "a8d8da1b7ce467f1caf453da9c4f11280b06b1bf"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/atlas/packages/index/src/territory.ts",
+          "git_blob": "cc0552e2589a87b3e76652eb32e4efc7edf86ae0"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/atlas-host.ts",
+          "git_blob": "82b95b263421bdb6a7bb433a9b621831655c7643"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/atlas/boundary/src/generated/surface-read.d.ts",
+          "git_blob": "b3118e60f7818f4ffb231ee73c69788af6250eb4"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l1.app-session",
+      "id": "S2:s2.l1.app-session",
+      "base": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/atlas-2009-residual/bodies/s2.l1.app-session.md",
+        "git_blob": "f335ab8fdb301db58b67b4c5f8967129c01c16ad",
+        "bytes": 65217
+      },
+      "output": {
+        "commit": "5fb0c6ee7578b6d7668a488cdbc24bea72b36121",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-family-02/bodies/s2.l1.app-session.md",
+        "git_blob": "d11935343b09168ccb23b6b04371dd358fcb3fa8",
+        "bytes": 68134
+      },
+      "anchor": "## Navigation, settings and feature-family disposition",
+      "patch": "**Residual family delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** The Atlas controller may expose a first nonempty structural snapshot as a provisional preview while its independent review read is unresolved. The preview is restricted to the current non-aborted selection and is neither cached nor paired with a previous review. After settlement the controller clears it; a missing review cannot create a warm entry. A structural snapshot with an empty review keeps `storeMissing` true rather than declaring the project empty. The operations workspace suppresses health acquisition while the store is missing and shows setup; status, busy and directionality markup are presentation contracts. The catalog map link reports tracked files, not complete semantic coverage. Memory styles preserve multiline text and display recorded scope; the synthetic production-channel fixture asserts one entry, literal text and scope, not live injection or an expanded grant. The controller fixture asserts provisional/cache separation. The assistive-reader fixture parses speech markup for normalized text while retaining raw evidence. None of these source assertions is a newly observed journey.\n\nPinned sources: [packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts); [packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.test.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.test.ts); [packages/app-shell/src/orchestra/chapters/atlas/v2/operations-workspace.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/orchestra/chapters/atlas/v2/operations-workspace.tsx); [packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts); [packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css); [packages/app-shell/e2e/orchestra/atlas-v2-memory-flow.spec.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/e2e/orchestra/atlas-v2-memory-flow.spec.ts); [packages/app-shell/e2e/orchestra/atlas-v2-assistive-reader.spec.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/e2e/orchestra/atlas-v2-assistive-reader.spec.ts). Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+          "git_blob": "13b279161eee9b048d5549acc3b65dcc1ac48c97"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.test.ts",
+          "git_blob": "8270d54282df3d10bbf04d43e7d73503e78dd20b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/operations-workspace.tsx",
+          "git_blob": "4f33ec6a3af721004ffe6b561b12c0e98177f4a2"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+          "git_blob": "928098258f9384c51eb27efb89e481a67fde402f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+          "git_blob": "a4ffccf8dd88cd5e2036d1d1564e49efb750980c"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+          "git_blob": "3e647d369896a6371557351c1da024007a2ccce6"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/orchestra/atlas-v2-assistive-reader.spec.ts",
+          "git_blob": "41f0fd2eff20632e1346bbf09562b12bc2c45659"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "platform200:a-03",
+      "id": "S5:platform200:a-03",
+      "base": {
+        "commit": "ac142cbb7cfc75f6eaad114558984d505ffaa658",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/final-contract-deltas/bodies/platform200-a-03.md",
+        "git_blob": "c6475786b62530ce0b832a4a9988eafaaa08142e",
+        "bytes": 17016
+      },
+      "output": {
+        "commit": "be6c3db5aaaa477c3b4cc8b38263245de035c467",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-family-02/bodies/platform200-a-03.md",
+        "git_blob": "c3a6f8159ea1a3089d8f2585ced643d99d7f444f",
+        "bytes": 20388
+      },
+      "anchor": "## P039 — .github/workflows/test.yml",
+      "patch": "**Residual family delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** A seleção de fonte do Omni mudou: no gate o checkout usa o SHA do evento, e o input opcional `ref` é apenas asserção da fonte selecionada; o cache Rust desse gate é somente leitura. O produtor Omni usa o head da PR para proof e o SHA do evento nas outras invocações; a qualificação native exige `pack=true` e SHA completo do dispatch. A smoke lane `mac_startup_only` é uma medição separada, com artefatos de build, par de timings frio/quente e Monitor; não certifica assinatura, promoção ou a matriz completa. A declaração de rehearsal Linux unsigned permanece explicitamente não produtora/não promotora, e o opt-in live fica separado da jornada scripted já documentada. Os novos tempos de shard são estimativas de planejamento, inclusive intervalos de job cancelado, não PASS de testes. As asserções de scheduling preservam os casos; timeout da fixture Atlas baseline passa a 15 s. A prova de guard para feature refs Atlas conserva aprovação vazia e a de merge depende do ref elegível de dev. O build tree-sitter Windows passa opção de desabilitar PGO no rebuild; isso não é novo resultado de build. Preservar a evidência anterior de full-suite RED e o status de trust limitado.\n\nPinned sources: [.github/workflows/omni.yml](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/.github/workflows/omni.yml); [.github/workflows/omni-artifacts.yml](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/.github/workflows/omni-artifacts.yml); [.github/workflows/omni-desktop-smoke.yml](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/.github/workflows/omni-desktop-smoke.yml); [.github/workflows/installed-linux-rehearsal.yml](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/.github/workflows/installed-linux-rehearsal.yml); [packages/script/test/omni-cache-scope.test.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/script/test/omni-cache-scope.test.ts); [packages/script/src/test-timings.json](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/script/src/test-timings.json); [packages/script/test/test-plan.test.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/script/test/test-plan.test.ts); [packages/script/test/atlas-baseline.test.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/script/test/atlas-baseline.test.ts); [packages/script/test/guard-merge-approvals.test.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/script/test/guard-merge-approvals.test.ts); [docs/specs/atlas-2/execution/NATIVE-DELIVERY.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/specs/atlas-2/execution/NATIVE-DELIVERY.md); [packages/script/src/tree-sitter-prebuilds.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/script/src/tree-sitter-prebuilds.ts). Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": ".github/workflows/omni.yml",
+          "git_blob": "b27207b458bc1d614eb354a6833e5630f571b0df"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": ".github/workflows/omni-artifacts.yml",
+          "git_blob": "db710f1908a6961df9d51ba52f645fb63384cceb"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": ".github/workflows/omni-desktop-smoke.yml",
+          "git_blob": "6a86e52de340ace5a9b976eacc2fcc1dfe7696b5"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": ".github/workflows/installed-linux-rehearsal.yml",
+          "git_blob": "70f9979adc5ec5ff529b991e1997d907c0d6f0ab"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/script/test/omni-cache-scope.test.ts",
+          "git_blob": "3607c26085d780976b5635f731a02f6499b9222f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/script/src/test-timings.json",
+          "git_blob": "cc1c7158a0d40f732680a72b0c4ee2447d07fa23"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/script/test/test-plan.test.ts",
+          "git_blob": "c37cf12932977535060712a972bd3bc3046df953"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/script/test/atlas-baseline.test.ts",
+          "git_blob": "7f3843f83fe3e01feb55b775cf2fbf94039e44b7"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/script/test/guard-merge-approvals.test.ts",
+          "git_blob": "2844d26196a3c0275a1ee7938921a63a10c8092e"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/specs/atlas-2/execution/NATIVE-DELIVERY.md",
+          "git_blob": "87331404021ddb090cae097fbacfeaa086b1e98f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/script/src/tree-sitter-prebuilds.ts",
+          "git_blob": "ed494c03fa5e3dffb2875e77fe88eaa34aa21e0d"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s3-l1-integrations",
+      "id": "S3:s3-l1-integrations",
+      "base": {
+        "commit": "ac142cbb7cfc75f6eaad114558984d505ffaa658",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/final-contract-deltas/bodies/s3-l1-integrations.md",
+        "git_blob": "61b0033551deaea22211c89ae049a1450ec2aa7b",
+        "bytes": 21002
+      },
+      "output": {
+        "commit": "af54ec2e587036a131427fd363cbc354f87e7f67",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-family-02/bodies/s3-l1-integrations.md",
+        "git_blob": "89a4e6902c2c033713bf567019743d0066373009",
+        "bytes": 22486
+      },
+      "anchor": "## 11. Alcance e gaps que acompanham o resultado",
+      "patch": "**Residual family delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** As declarações atuais de arquitetura e registro de módulos enumeram engine-common, engine-gemini e engine-glm como workspaces Bun; a arquitetura declara os três canônicos, owners específicos e política de exports demanded. Turbo declara seus testes com dependência `transit` e sem outputs. O registry de skills adiciona Billy, Frankie, Patty e Rosie como `shipped-seat`, com propósitos próprios de revisão de controles, rastreabilidade de evidências, interface/acessibilidade e documentação. Esses registros sustentam ownership declarado e membership de build/skills; não provam conta ativa, execução de modelo, carregamento de todos os assets, aprovação humana, nem autorização de ferramenta.\n\nPinned sources: [script/module-architecture.json](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/script/module-architecture.json); [script/module-registry.json](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/script/module-registry.json); [script/skill-source-registry.json](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/script/skill-source-registry.json); [turbo.json](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/turbo.json). Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "script/module-architecture.json",
+          "git_blob": "bdf5d0034d070126c66c6d44e636c227526740ce"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "script/module-registry.json",
+          "git_blob": "9e3df98a26233bfe7327669f00318b9df1c58994"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "script/skill-source-registry.json",
+          "git_blob": "f0b662f2d6b8d667210c0252ed2c795eed800328"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "turbo.json",
+          "git_blob": "de52c85720896286317a0bf33555a935b62f2f5c"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "screened_paths": [
+    {
+      "path": ".github/workflows/installed-linux-rehearsal.yml",
+      "family": "release-toolchain",
+      "before": null,
+      "current": "100644:blob:70f9979adc5ec5ff529b991e1997d907c0d6f0ab",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S5:platform200:a-03"
+      ]
+    },
+    {
+      "path": ".github/workflows/omni-artifacts.yml",
+      "family": "release-toolchain",
+      "before": "100644:blob:18a8ca1985d402490fdb1e0f0a09589dffc13e9b",
+      "current": "100644:blob:db710f1908a6961df9d51ba52f645fb63384cceb",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S5:platform200:a-03"
+      ]
+    },
+    {
+      "path": ".github/workflows/omni-desktop-smoke.yml",
+      "family": "release-toolchain",
+      "before": "100644:blob:fb6dbbca68f52b918cb70b51397e021ee650aa8d",
+      "current": "100644:blob:6a86e52de340ace5a9b976eacc2fcc1dfe7696b5",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S5:platform200:a-03"
+      ]
+    },
+    {
+      "path": ".github/workflows/omni.yml",
+      "family": "release-toolchain",
+      "before": "100644:blob:ff7eff3b088b8f3b2f962ad312744484e6600fba",
+      "current": "100644:blob:b27207b458bc1d614eb354a6833e5630f571b0df",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S5:platform200:a-03"
+      ]
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/NATIVE-DELIVERY.md",
+      "family": "atlas",
+      "before": "100644:blob:944c02a6be4fcf1a94ffe2a40dc6314269181fbc",
+      "current": "100644:blob:87331404021ddb090cae097fbacfeaa086b1e98f",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S5:platform200:a-03"
+      ]
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/mine.js",
+      "family": "atlas",
+      "before": "100644:blob:73883af353e3185af0ec4aef403e31b922451f9b",
+      "current": "100644:blob:5b6491d394a2fd273ce4da3ccc38798e104399bc",
+      "disposition": "GENERATED_IDENTITY_ONLY",
+      "note": "Minified output blob changed; author-side semantic equivalence not established. Keep current build/source binding open.",
+      "successors": []
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/native-header.js",
+      "family": "atlas",
+      "before": "100644:blob:8c504320b6f88fc401224f741bed8f7a896e0b43",
+      "current": "100644:blob:ee30644c6d04168ac9d66dfcf79710656c160447",
+      "disposition": "GENERATED_IDENTITY_ONLY",
+      "note": "Minified output blob changed; author-side semantic equivalence not established. Keep current build/source binding open.",
+      "successors": []
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-read.d.ts",
+      "family": "atlas",
+      "before": "100644:blob:53c4957c9dc41c34f3c8a6ba1ff871fbcd25f93c",
+      "current": "100644:blob:b3118e60f7818f4ffb231ee73c69788af6250eb4",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S4:S4:L1:host-boundaries"
+      ]
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface.js",
+      "family": "atlas",
+      "before": "100644:blob:b3ffa697ed1807521d1f3122cd087694a201292c",
+      "current": "100644:blob:8046f9278bcb43b5d9003e07cdabf9d098c67351",
+      "disposition": "GENERATED_IDENTITY_ONLY",
+      "note": "Minified output blob changed; declaration and handwritten source claims separate. Keep generated output equivalence open.",
+      "successors": []
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/run-git.ts",
+      "family": "atlas",
+      "before": "100644:blob:52fd4c4d83eefe1b9d24069869bbf92275eb3626",
+      "current": "100644:blob:0c67c715703f5bdbbc960ed69d57b2f7d0d0693a",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S4:S4:L1:host-boundaries"
+      ]
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog-index.ts",
+      "family": "atlas",
+      "before": "100644:blob:6cf4670219b526da74afc0055685138c5e00f09c",
+      "current": "100644:blob:81fa87dde0347a3e22c33d681f60bb13b98bab08",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S4:S4:L1:host-boundaries"
+      ]
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-git.ts",
+      "family": "atlas",
+      "before": "100644:blob:15e21c6da93aec2097c5fa1ee06f19149c34fb8b",
+      "current": "100644:blob:ea12d389e7721ae4d05dd194d45756ddd4958442",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S4:S4:L1:host-boundaries"
+      ]
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-manifest.ts",
+      "family": "atlas",
+      "before": "100644:blob:dc66ea70a8e25433192415ffdfd19435be208041",
+      "current": "100644:blob:2266572890c0dc09646c82997ef1c06ddae7ed70",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S4:S4:L1:host-boundaries"
+      ]
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/types-read.ts",
+      "family": "atlas",
+      "before": "100644:blob:45adca545e0b405b5f9a914cfb8e46dab63ce541",
+      "current": "100644:blob:a8d8da1b7ce467f1caf453da9c4f11280b06b1bf",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S4:S4:L1:host-boundaries"
+      ]
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/test/open-questions-source.test.ts",
+      "family": "atlas",
+      "before": "100644:blob:7979440fd923abd8090adb8025272cc6111ca473",
+      "current": "100644:blob:5842e1984b38cc0ae044ca29c7916a5a9bd77d7b",
+      "disposition": "FIXTURE_CORROBORATION",
+      "note": "Fixture removes tracked worktree file while recorded graph remains the interview source; no new run.",
+      "successors": []
+    },
+    {
+      "path": "modules/atlas/packages/index/src/territory.ts",
+      "family": "atlas",
+      "before": "100644:blob:2b7b925302b2ac7d4a4d48d6ab90220c16ed0b72",
+      "current": "100644:blob:cc0552e2589a87b3e76652eb32e4efc7edf86ae0",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S4:S4:L1:host-boundaries"
+      ]
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-assistive-reader.spec.ts",
+      "family": "atlas",
+      "before": "100644:blob:a95a28002f6d490ae838d7a2125cc08bbd8760d8",
+      "current": "100644:blob:41f0fd2eff20632e1346bbf09562b12bc2c45659",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+      "family": "atlas",
+      "before": "100644:blob:6eba0ec4aff4c214c9f1b3d4fa784594be8ed40a",
+      "current": "100644:blob:3e647d369896a6371557351c1da024007a2ccce6",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/package.json",
+      "family": "release-toolchain",
+      "before": "100644:blob:9887de101e55c95bee392ea98e6776a3b3bcfc0f",
+      "current": "100644:blob:b5266fb977d601b2b89615cb9023677be544ad6a",
+      "disposition": "RETAIN_SCOPE_WITH_SOURCE_IDENTITY",
+      "note": "Adds deep-link-admission export; prior #1959 deep-link claim remains bounded; export membership requires exact native input reconciliation.",
+      "successors": []
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+      "family": "atlas",
+      "before": "100644:blob:18754ba49e2ee8ebfab11dc9bc88bb56dfc86ddc",
+      "current": "100644:blob:928098258f9384c51eb27efb89e481a67fde402f",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.test.ts",
+      "family": "atlas",
+      "before": "100644:blob:1887e771f2c81fcf44b3289a6ec09cd2b04be9f9",
+      "current": "100644:blob:8270d54282df3d10bbf04d43e7d73503e78dd20b",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+      "family": "atlas",
+      "before": "100644:blob:1cba29fad81f2cba9d0ff1efe5bbfbd0d34bf290",
+      "current": "100644:blob:13b279161eee9b048d5549acc3b65dcc1ac48c97",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+      "family": "atlas",
+      "before": "100644:blob:1fcb757b0400b24ec35bc24417907095ff612782",
+      "current": "100644:blob:a4ffccf8dd88cd5e2036d1d1564e49efb750980c",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/operations-workspace.tsx",
+      "family": "atlas",
+      "before": "100644:blob:3755aa93e0a6fbe78579bfa14c0603ed233879a5",
+      "current": "100644:blob:4f33ec6a3af721004ffe6b561b12c0e98177f4a2",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "packages/core/package.json",
+      "family": "release-toolchain",
+      "before": "100644:blob:51bad8ed2c5c3d5e159752132600a1ab4e5ab4d9",
+      "current": "100644:blob:57516816b32d409d2fa5cc2bd0cd99d182fc7e2a",
+      "disposition": "RETAIN_SCOPE_WITH_SOURCE_IDENTITY",
+      "note": "Dependency versions changed; prior supplement already covers updated npm install behavior. Version declaration alone is not behavior, exploitability or qualification evidence.",
+      "successors": []
+    },
+    {
+      "path": "packages/core/src/atlas-host.ts",
+      "family": "atlas",
+      "before": "100644:blob:ca56623a02b4ce851a7ece3e867f2550514f6e05",
+      "current": "100644:blob:82b95b263421bdb6a7bb433a9b621831655c7643",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S4:S4:L1:host-boundaries"
+      ]
+    },
+    {
+      "path": "packages/core/test/pinned-artifact.test.ts",
+      "family": "atlas",
+      "before": "100644:blob:c7eee4f2408e355edd7ab9bdaa1d0b1ac4e2c5dc",
+      "current": "100644:blob:a47ccb89c928267a99e1822c46b0540703495e3c",
+      "disposition": "FIXTURE_CORROBORATION",
+      "note": "Adds declared atomicity of notice install and bounded download retry controls; does not prove executed install; implementation/ownership route remains distinct.",
+      "successors": []
+    },
+    {
+      "path": "packages/script/src/test-timings.json",
+      "family": "release-toolchain",
+      "before": "100644:blob:f93912c79aacda72f1d0d9d7d75daacb52967725",
+      "current": "100644:blob:cc1c7158a0d40f732680a72b0c4ee2447d07fa23",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S5:platform200:a-03"
+      ]
+    },
+    {
+      "path": "packages/script/src/tree-sitter-prebuilds.ts",
+      "family": "release-toolchain",
+      "before": "100644:blob:2255d11d67fa10d05088ac4061436de6e0b42138",
+      "current": "100644:blob:ed494c03fa5e3dffb2875e77fe88eaa34aa21e0d",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S5:platform200:a-03"
+      ]
+    },
+    {
+      "path": "packages/script/test/atlas-baseline.test.ts",
+      "family": "release-toolchain",
+      "before": "100644:blob:558d0ec0a5bf71a187b23e81063f84af274e3edf",
+      "current": "100644:blob:7f3843f83fe3e01feb55b775cf2fbf94039e44b7",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S5:platform200:a-03"
+      ]
+    },
+    {
+      "path": "packages/script/test/guard-merge-approvals.test.ts",
+      "family": "release-toolchain",
+      "before": "100644:blob:a4525f6cc3fb4b7033ba0090c0bdcebaf2c01db7",
+      "current": "100644:blob:2844d26196a3c0275a1ee7938921a63a10c8092e",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S5:platform200:a-03"
+      ]
+    },
+    {
+      "path": "packages/script/test/omni-cache-scope.test.ts",
+      "family": "release-toolchain",
+      "before": "100644:blob:2198e1102115fe67b96ea8960ca7896b6f3b1abc",
+      "current": "100644:blob:3607c26085d780976b5635f731a02f6499b9222f",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S5:platform200:a-03"
+      ]
+    },
+    {
+      "path": "packages/script/test/test-plan.test.ts",
+      "family": "release-toolchain",
+      "before": "100644:blob:3a02e3696fbdb3b0a43ed1260b3d765f43e20126",
+      "current": "100644:blob:c37cf12932977535060712a972bd3bc3046df953",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S5:platform200:a-03"
+      ]
+    },
+    {
+      "path": "packages/server/test/httpapi-exercise/provider.ts",
+      "family": "api-contracts",
+      "before": "100644:blob:7846449ca466e30c8358a8e5332295eba731627c",
+      "current": "100644:blob:1c7bf8be8a6e5885cbb338eb14483e46111382a9",
+      "disposition": "FIXTURE_CORROBORATION",
+      "note": "Six provider operations and unregistered/absent responses are exercised by declared fixture assertions; no test was run.",
+      "successors": []
+    },
+    {
+      "path": "packages/server/test/model-execution-exerciser.test.ts",
+      "family": "api-contracts",
+      "before": "100644:blob:6fd7fadb4190c0c0d638ed391ada9ddca93a7fed",
+      "current": "100644:blob:c14dde9e302f027c62c8facfb1d540f3460590d7",
+      "disposition": "FIXTURE_CORROBORATION",
+      "note": "Adds the provider.executionHosts scenario to existing exerciser; no new behavior or execution result inferred.",
+      "successors": []
+    },
+    {
+      "path": "packages/server/test/model-execution-fixture.ts",
+      "family": "api-contracts",
+      "before": "100644:blob:394c9211133e9a00646b031d615ddcb634d39362",
+      "current": "100644:blob:d4705de5d63085ca604695256be9215da5010853",
+      "disposition": "FIXTURE_CORROBORATION",
+      "note": "Adds isolated host account/browser fixtures, Provider group and helper counters; explicitly synthetic and not actual external account evidence.",
+      "successors": []
+    },
+    {
+      "path": "packages/server/test/model-execution-http.test.ts",
+      "family": "api-contracts",
+      "before": "100644:blob:4ea94c650b0a8d637056300f882b258c9a1c25d7",
+      "current": "100644:blob:de83d94c9804ec10ca7e66d081494ab76ce0b8d6",
+      "disposition": "FIXTURE_CORROBORATION",
+      "note": "Shared helper refactor and declared Google/Vertex ready-versus-unsupported fixture; no provider execution inferred. Exact applicability of predecessor model-execution contract remains open.",
+      "successors": []
+    },
+    {
+      "path": "packages/session-ui/package.json",
+      "family": "release-toolchain",
+      "before": "100644:blob:98202e33cd32e7468b1da60dfb7085c696f49cb3",
+      "current": "100644:blob:dc611664018c80d39589c7055dc33ee00b6dc4d6",
+      "disposition": "RETAIN_SCOPE_WITH_SOURCE_IDENTITY",
+      "note": "DOMPurify declared version changed 3.4.17 to 3.5.1; no sanitization equivalence inferred.",
+      "successors": []
+    },
+    {
+      "path": "packages/ui/package.json",
+      "family": "release-toolchain",
+      "before": "100644:blob:fa6ec1f80ac5f6781134cc268df1cf592182d34f",
+      "current": "100644:blob:685ed014b11d2552d79e8d9aa209a6454ab930ff",
+      "disposition": "RETAIN_SCOPE_WITH_SOURCE_IDENTITY",
+      "note": "DOMPurify declared version changed 3.4.17 to 3.5.1; no sanitization equivalence inferred.",
+      "successors": []
+    },
+    {
+      "path": "patches/pacote@21.5.0.patch",
+      "family": "release-toolchain",
+      "before": "100644:blob:a681e1c2a938452a5de0baffc9809d641fbf0e55",
+      "current": null,
+      "disposition": "RETAIN_SCOPE_WITH_SOURCE_IDENTITY",
+      "note": "Deletion already covered in final-contract-deltas; no equivalence of old fallback behavior inferred.",
+      "successors": []
+    },
+    {
+      "path": "script/module-architecture.json",
+      "family": "release-toolchain",
+      "before": "100644:blob:da3afb71903b5e667525d4c7cc351e9e45324609",
+      "current": "100644:blob:bdf5d0034d070126c66c6d44e636c227526740ce",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ]
+    },
+    {
+      "path": "script/module-registry.json",
+      "family": "release-toolchain",
+      "before": "100644:blob:3cb465a1c06f28181009602290ebcc4a53b0df58",
+      "current": "100644:blob:9e3df98a26233bfe7327669f00318b9df1c58994",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ]
+    },
+    {
+      "path": "script/skill-source-registry.json",
+      "family": "release-toolchain",
+      "before": "100644:blob:3f43a02a6399eb711423a4a28aa8c2261d929ff8",
+      "current": "100644:blob:f0b662f2d6b8d667210c0252ed2c795eed800328",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ]
+    },
+    {
+      "path": "turbo.json",
+      "family": "release-toolchain",
+      "before": "100644:blob:b9e56e9b6dc293c9c87f691d0ca956a6799c3039",
+      "current": "100644:blob:de52c85720896286317a0bf33555a935b62f2f5c",
+      "disposition": "BOUNDED_CLAIM_SUPPLEMENT",
+      "note": "Exact source change informs the bounded supplement only; no whole-file or native membership approval.",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ]
+    }
+  ],
+  "summary": {
+    "previous_events": 119,
+    "new_patch_events": 4,
+    "total_author_events": 123,
+    "distinct_successors": 70,
+    "paths_screened_this_batch": 44,
+    "by_disposition": {
+      "BOUNDED_CLAIM_SUPPLEMENT": 30,
+      "GENERATED_IDENTITY_ONLY": 3,
+      "FIXTURE_CORROBORATION": 6,
+      "RETAIN_SCOPE_WITH_SOURCE_IDENTITY": 5
+    },
+    "api_author_triage": "18/18 paths scoped, exact predecessor applicability still open",
+    "atlas_author_triage": "21/21 paths classified; three generated output equivalences open",
+    "release_toolchain_author_triage": "19/19 paths scoped; no native membership or release approval"
+  },
+  "limits": [
+    "All 44 paths have scoped author-side disposition; no blanket semantic closure or current native result identity. A generated output identity check is not equivalence.",
+    "The 115-event frozen packet and previous supplement remain immutable. Eight additional patches require a manifest-bound supplementary packet before independent review.",
+    "No tests or model/provider calls, no oracle access, no new verdict, no native admission, no cursor advance, no activation or publication."
+  ]
+}
