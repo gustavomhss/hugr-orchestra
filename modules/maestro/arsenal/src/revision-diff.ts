@@ -45,11 +45,15 @@ function impact(graph: Projection, side: Side, seeds: string[]) {
   const witnesses = new Map<string, Witness>()
   // Wind tunnel reports parents before children. Resolve roots independently
   // before choosing a side: a union of two DAGs could invent paths or cycles.
-  for (const step of result.scenarios[0]?.transitive ?? []) {
+  const steps = result.scenarios[0]?.transitive ?? []
+  for (const step of steps) {
     const seed = witnesses.get(step.via)?.seed ?? step.via
     witnesses.set(step.id, { ...step, seed, side })
   }
-  return { witnesses }
+  // Selection below can change sides at an intermediate node. Retain both
+  // predecessor forests so following one witness never requires that switch.
+  steps.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+  return { witnesses, tree: { seeds, steps } }
 }
 
 export function revisionDiff(input: RevisionDiffInput) {
@@ -90,6 +94,7 @@ export function revisionDiff(input: RevisionDiffInput) {
   return {
     scope: "declared-revisions", baseline: input.baseline.revision, candidate: input.candidate.revision,
     coverage: complete ? "complete" : "partial", direct, transitive, preserved, unknown,
+    witnessTrees: { baseline: old.tree, candidate: current.tree },
     next: !complete ? "complete-projections" : direct.length ? "review-impact" : "no-declared-impact",
   }
 }

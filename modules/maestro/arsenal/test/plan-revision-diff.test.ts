@@ -18,7 +18,11 @@ async function denied(input: unknown, error: string) {
   expect(result.isError).toBe(true)
   expect(JSON.parse(result.content[0].text)).toMatchObject({ error })
 }
-const base = { scope: "declared-revisions", baseline: "v1", candidate: "v2", coverage: "complete" }
+const empty = { seeds: [], steps: [] }
+const base = {
+  scope: "declared-revisions", baseline: "v1", candidate: "v2", coverage: "complete",
+  witnessTrees: { baseline: empty, candidate: empty },
+}
 
 test("dropped obligations propagate in the baseline, new ones in the candidate, not upstream", async () => {
   const stable = [task("lib"), task("test", "build"), task("ship", "test"), task("lint", "lib")]
@@ -27,12 +31,14 @@ test("dropped obligations propagate in the baseline, new ones in the candidate, 
   for (const drop of [true, false]) {
     const side = drop ? "baseline" : "candidate"
     const input = drop ? compare(withEdge, without) : compare(without, withEdge)
+    const tree = { seeds: ["build"], steps: [{ id: "ship", via: "test", depth: 2 }, { id: "test", via: "build", depth: 1 }] }
     expect(await receipt(input)).toEqual({
       ...base, direct: [{ id: "build", reasons: [drop ? "dependency_removed" : "dependency_added"] }],
       transitive: [
         { id: "ship", via: "test", depth: 2, seed: "build", side },
         { id: "test", via: "build", depth: 1, seed: "build", side },
       ],
+      witnessTrees: { baseline: drop ? tree : empty, candidate: drop ? empty : tree },
       preserved: ["lib", "lint"], unknown: [], next: "review-impact",
     })
   }
@@ -49,6 +55,10 @@ test("distinguish replacements, changed evidence and dependency rewiring without
       { id: "old", reasons: ["removed"] },
     ],
     transitive: [{ id: "ui", via: "app", depth: 1, side: "candidate", seed: "app" }],
+    witnessTrees: {
+      baseline: { seeds: ["api", "app", "old"], steps: [{ id: "ui", via: "app", depth: 1 }] },
+      candidate: { seeds: ["api", "app", "new"], steps: [{ id: "ui", via: "app", depth: 1 }] },
+    },
     preserved: [], unknown: [], next: "review-impact",
   })
 })
@@ -80,6 +90,7 @@ test("one-sided omissions are unknown unless the absent side is complete", async
   const partial = { ...input.candidate, coverage: "partial" }
   expect(await receipt({ ...input, candidate: partial })).toEqual({
     ...base, coverage: "partial", direct: [{ id: "new", reasons: ["added"] }],
+    witnessTrees: { baseline: empty, candidate: { seeds: ["new"], steps: [] } },
     transitive: [], preserved: [], unknown: ["a", "old", "z"], next: "complete-projections",
   })
   expect(await receipt({ baseline: { ...input.baseline, coverage: "partial" }, candidate: partial })).toEqual({
@@ -99,6 +110,10 @@ test("two partial projections cannot be spliced into an invented witness", async
   })).toEqual({
     ...base, coverage: "partial", direct: [{ id: "a", reasons: ["fingerprint"] }],
     transitive: [{ id: "b", via: "a", depth: 1, seed: "a", side: "baseline" }],
+    witnessTrees: {
+      baseline: { seeds: ["a"], steps: [{ id: "b", via: "a", depth: 1 }] },
+      candidate: { seeds: ["a"], steps: [] },
+    },
     preserved: [], unknown: ["c"], next: "complete-projections",
   })
 })
@@ -123,4 +138,38 @@ test("validate both DAGs even without impact seeds and fail the entire compariso
   const dense = [...roots.map((key) => task(key)), ...roots.map((key) => task("child-" + key, ...roots))]
   await receipt(compare(dense))
   await denied(compare(dense, [...dense, task("extra", "r0")]), "edge_limit")
+})
+
+test("a baseline path remains reconstructible when its intermediate selects a different candidate root", async () => {
+  const input = compare(
+    [task("a"), task("b"), task("m", "a"), task("t", "m")],
+    [changed("a"), changed("b"), task("m", "b"), task("t")],
+  )
+  const result = await receipt({
+    baseline: { ...input.baseline, coverage: "partial" },
+    candidate: { ...input.candidate, coverage: "partial" },
+  })
+  expect(result).toEqual({
+    ...base, coverage: "partial",
+    direct: [{ id: "a", reasons: ["fingerprint"] }, { id: "b", reasons: ["fingerprint"] }],
+    transitive: [
+      { id: "m", side: "candidate", seed: "b", via: "b", depth: 1 },
+      { id: "t", side: "baseline", seed: "a", via: "m", depth: 2 },
+    ],
+    witnessTrees: {
+      baseline: { seeds: ["a", "b"], steps: [{ id: "m", via: "a", depth: 1 }, { id: "t", via: "m", depth: 2 }] },
+      candidate: { seeds: ["a", "b"], steps: [{ id: "m", via: "b", depth: 1 }] },
+    },
+    preserved: [], unknown: [], next: "complete-projections",
+  })
+})
+
+test("two maximum chains retain bounded linear predecessor forests", async () => {
+  const ids = Array.from({ length: 128 }, (_, i) => String(i).padStart(64, "0"))
+  const chain = ids.map((key, i) => i ? task(key, ids[i - 1]) : task(key))
+  const result = await run(compare(chain, [changed(ids[0]), ...chain.slice(1)]))
+  expect(result.isError).toBeUndefined()
+  expect(result.content[0].text.length).toBeLessThan(128 * 1024)
+  const tree = { seeds: [ids[0]], steps: ids.slice(1).map((key, i) => ({ id: key, via: ids[i], depth: i + 1 })) }
+  expect(JSON.parse(result.content[0].text).witnessTrees).toEqual({ baseline: tree, candidate: tree })
 })

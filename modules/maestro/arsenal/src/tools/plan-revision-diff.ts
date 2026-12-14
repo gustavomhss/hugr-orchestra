@@ -13,9 +13,9 @@ const tool: Tool<RevisionDiffInput> = {
       : "Supply distinct revision labels.")
     return text(result, {
       next: result.next === "complete-projections" ? "Complete both projections before excluding tasks from review."
-        : result.next === "review-impact" ? "Recheck direct changes and their downstream witnesses against the named revisions."
+        : result.next === "review-impact" ? "Recheck direct changes and downstream witnesses."
         : "Confirm revision freshness and fingerprint provenance before relying on this comparison.",
-      invariant: "Only declared projections are compared. Preserved means no declared impact, not verified freshness, reusable evidence, approval or dispatch.",
+      invariant: "Follow via only in witnessTrees[side] up to seed. Only declared projections are compared. Preserved means no declared impact, not verified freshness, reusable evidence, approval or dispatch.",
     })
   },
 }
