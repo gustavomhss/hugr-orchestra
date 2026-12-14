@@ -26,6 +26,7 @@ ledgers=[
 ("948f3864dd563f4abdc5db08640c0ca670170850",ROOT+"/residual-family-02/delta-ledger.json","545a686a7abc5a12ed2a45fb05272dc74472a4d2")]
 records=[]
 sources={}
+corrections=[]
 for c,path,oid in ledgers:
     need(blob(c,path)==oid,"ledger identity")
     l=json.loads(read(c,path))
@@ -43,7 +44,17 @@ for c,path,oid in ledgers:
         patch=p["patch"].encode()
         need(after.count(patch)==1 and after.replace(patch,b"",1)==before,"reversal failed")
         for ref in p["source_refs"]:
-            f=ref["path"];need(ref["commit"]==TARGET and blob(TARGET,f)==ref["git_blob"],"source pin")
+            f=ref["path"]
+            # Preserve the original failed ledger and admit exactly one evidenced metadata correction.
+            if (c,path,ref["commit"],f,ref["git_blob"])==(
+                "8566ea98d6d4a6455fd52ee234a68166a7c82405",
+                ROOT+"/residual-api-01/delta-ledger.json",TARGET,"schema/config.json",
+                "0b72c5aa56e0f505114a375b31cfd0b5f19ec708"):
+                actual=blob(TARGET,f)
+                need(actual=="0b72c5aa56e0f505114a375b31fcd0b5f19ec708","correction source identity")
+                ref["git_blob"]=actual
+                corrections.append({"path":f,"target":TARGET,"original_ledger":c,"original_blob":"0b72c5aa56e0f505114a375b31cfd0b5f19ec708","corrected_blob":actual,"failed_run":49194695503,"scope":"transposed Git blob characters only; body bytes and claim unchanged"})
+            need(ref["commit"]==TARGET and blob(TARGET,f)==ref["git_blob"],"source pin "+f)
             raw=read(TARGET,f)
             name="sources/"+sha(f.encode())+".txt"
             if f not in sources:put(name,raw)
@@ -54,6 +65,8 @@ for c,path,oid in ledgers:
         write(dest+"/lineage.json",record)
         records.append(record)
 need(len(records)==8 and len({x["id"] for x in records})==8,"supplement population")
+need(len(corrections)==1,"expected exact source metadata correction")
+write("source-pin-correction.json",corrections)
 family=json.loads(read(*ledgers[1][:2]))
 route=json.loads(read("5d4a59032551d099ff99211f67faa308fcab3bd9",ROOT+"/source-route-overlay-final.json"))
 by_path={x["path"]:x for x in route["rows"]}
