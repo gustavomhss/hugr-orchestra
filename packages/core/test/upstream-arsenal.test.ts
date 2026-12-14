@@ -339,7 +339,7 @@ describe("Upstream Arsenal authoring access", () => {
         scenarios: [{ id: "remove", seeds: ["base"] }],
       } }
       const scenarioBudget = host.outputBudget
-      host.outputBudget = () => Effect.succeed({ maxLines: 1, maxBytes: 1 })
+      host.outputBudget = () => Effect.succeed({ maxLines: 2_000, maxBytes: 1 })
       expect((yield* handlers.execute(scenario, context).pipe(Effect.flip)).message).toStartWith("WIND_TUNNEL_RESULT_OVER_BUDGET")
       host.outputBudget = scenarioBudget
       const report = textResult(yield* handlers.execute(scenario, context))

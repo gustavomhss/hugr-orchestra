@@ -45,3 +45,5 @@ Translate the most consequential path into an acceptance item, its closure owner
 **Decision example.** A precision change reaches three of four nodes: rate directly, quote at depth one, receipt via quote at depth two. Ask the receipt owner to recheck displayed totals against the quote (A2). Help is unaffected **in this model**. A receipt-only copy change does not propagate upstream. With partial coverage, help in the first scenario and all three non-seeds in the second are unknown.
 
 **Counterexample.** A disconnected help node can still share a translation file with receipt. Keep that collision visible. No path means neither permission to dispatch nor proof that previous checks are current. Only the host can establish actual execution, attribution, adoption and currentness.
+
+If the native output bound refuses the result, retry with one scenario at a time against the identical declared graph and baseline. Do not slice away dependencies to fit a budget. If a single scenario still does not fit, keep its impact UNKNOWN and preserve the next decision.

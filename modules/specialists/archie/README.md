@@ -1,7 +1,7 @@
 # Planning specialist assets
 
 Authored skill trees for the native `archie` seat (product, architecture, specification and planning): `archie-plan`,
-`archie-work-package` and `archie-workflow`, each a tree of `SKILL.md` nodes. This is an asset module, not a published
+`archie-work-package`, `archie-workflow`, and `archie-hook`, each a tree of `SKILL.md` nodes. This is an asset module, not a published
 package, and holds no code.
 
 ## Who uses it
