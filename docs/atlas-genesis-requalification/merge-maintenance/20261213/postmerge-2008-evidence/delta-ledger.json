@@ -1,0 +1,248 @@
+{
+  "schema": "genesis.merge-maintenance.postmerge-evidence/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "baseline_campaign": "e0197b38e7af95806bec742cdb5733000da01052",
+  "pr": 2008,
+  "scope": "Reconcile exact post-merge CI and installed trust evidence with prior unsigned pilot. Artifact custody and scoped review only.",
+  "evidence": {
+    "id": "postmerge-evidence",
+    "matrix": {
+      "run": 49171460478,
+      "attempt": 1,
+      "artifact": 16702210154,
+      "archive_sha256": "a35f69cd98f03b0c654b62cff7b284ae8797c9a224b03ff741e3e225ffc52c99",
+      "member": "NATIVE-MATRIX-RESULT.json",
+      "member_sha256": "9c9c22a3eeea922d1382a8fac291ac065af1090522e9c952949f2ffb0931144a",
+      "source": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "tree": "fb3165f6ce762a3d19e0fdecc56be6830ff336e8",
+      "version": "1.18.27",
+      "channel": "beta",
+      "functional": 9,
+      "macos_signed": 4,
+      "windows_unsigned": 2,
+      "linux_trust_not_applicable": 3,
+      "signing_policy": "pass",
+      "platform_trust": "incomplete-or-limited",
+      "independent_qualification": "pending-independent-review",
+      "published": false,
+      "automatic_journey_retries": 0,
+      "verified_macos_receipts": [
+        {
+          "cell": "darwin-x64-dmg",
+          "artifact": 16701492837,
+          "archive_sha256": "c8517069a65bb11d9607f1132276c2e03f7d704004bfe1057ea136d274d7e6ab",
+          "trust_sha256": "0cf657aa8eb461ae9285fb3c42c36f39d537b47ff0167ceb0e6b6ef49b345ac0",
+          "archive_digest_verified": true,
+          "install_and_journey_digest_match_matrix": true,
+          "trust_digest_matches_install_receipt": true,
+          "all_recorded_checks_exit_zero": true,
+          "required_checks_passed": true,
+          "scope": "artifact and installed payload; browser download/user prompt/reputation not qualified"
+        },
+        {
+          "cell": "darwin-x64-zip",
+          "artifact": 16701327447,
+          "archive_sha256": "55c0bfd4d875d0d94177c015faeab60323a75f298fba1cefd4a6cb0626048e0a",
+          "trust_sha256": "488190eeacbf456b7904f14ec4581ccf0f4b6ab1c2278d4ed115ccd6178a732a",
+          "archive_digest_verified": true,
+          "install_and_journey_digest_match_matrix": true,
+          "trust_digest_matches_install_receipt": true,
+          "all_recorded_checks_exit_zero": true,
+          "required_checks_passed": true,
+          "scope": "artifact and installed payload; browser download/user prompt/reputation not qualified"
+        },
+        {
+          "cell": "darwin-arm64-dmg",
+          "artifact": 16701495577,
+          "archive_sha256": "9eb6a6f670c827861987e26c331d4e21936b6339fc2b8356cafa97cd7f943066",
+          "trust_sha256": "fa3ea5fde690dd027378d8380b1fc6a0b8e507678233e91f760da2ceca43efd9",
+          "archive_digest_verified": true,
+          "install_and_journey_digest_match_matrix": true,
+          "trust_digest_matches_install_receipt": true,
+          "all_recorded_checks_exit_zero": true,
+          "required_checks_passed": true,
+          "scope": "artifact and installed payload; browser download/user prompt/reputation not qualified"
+        },
+        {
+          "cell": "darwin-arm64-zip",
+          "artifact": 16701325773,
+          "archive_sha256": "665210c442ff09ad598b1cb6d5b9b04499ed4ca8199cc4fbebd5ea721152199e",
+          "trust_sha256": "1c2927d82569edf10ff697b03c673e96be23eb7b3abc8fee00f0f2037fff3cc3",
+          "archive_digest_verified": true,
+          "install_and_journey_digest_match_matrix": true,
+          "trust_digest_matches_install_receipt": true,
+          "all_recorded_checks_exit_zero": true,
+          "required_checks_passed": true,
+          "scope": "artifact and installed payload; browser download/user prompt/reputation not qualified"
+        }
+      ]
+    },
+    "full_suite": {
+      "run": 49171500636,
+      "source": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+      "attempt": 1,
+      "total": 122,
+      "success": 120,
+      "failure": 2,
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 151263225205,
+          "name": "e2e (windows 9/13)",
+          "diagnostic_run": 49176661396
+        },
+        {
+          "id": 151263757730,
+          "name": "unit (windows maestro 7/16)",
+          "diagnostic_run": 49177922660
+        }
+      ],
+      "diagnostics": "both successful, no reproduction or root cause; original aggregate unchanged"
+    },
+    "other_green_runs": [
+      49171509369,
+      49171460488,
+      49171517892
+    ],
+    "pr_scope": "separate independent agent review in PR; original matrix marker not rewritten; public rollout remains held, public 0.3.13 prior SHA 5dc5cba213 per PR"
+  },
+  "patches": [
+    {
+      "key": "s2.l1.desktop-web",
+      "base": {
+        "commit": "e0197b38e7af95806bec742cdb5733000da01052",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/bodies/s2.l1.desktop-web.md",
+        "git_blob": "772090cb3cf2a4848b633e4583df658769d67802",
+        "bytes": 43106
+      },
+      "output": "bodies/s2.l1.desktop-web.md",
+      "output_bytes": 44383,
+      "anchor": "## Open evidence and maintenance consequences",
+      "patch": "**Post-merge evidence delta — #2008, exact dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** Separate the unsigned pre-merge Beta run 49164026939 from the exact post-merge Beta 1.18.27 run 49171460478 at dev 7a32f258: all nine installed Atlas cells passed without journey retries; four macOS DMG/ZIP cells have verified signing and notarization receipts, two Windows NSIS cells remain unsigned, and three Linux cells have trust not applicable. Trust checks do not reproduce download reputation or every user prompt; signed upgrades/rollback are not qualified. The matrix itself retains pending independent qualification and published=false. The PR records a separate independent agent review of the nine journeys. Full integrated run 49171500636 on the same dev SHA remains failure (120/122); later focused Windows diagnostics passed but did not establish either cause. No full-green or rollout claim. Evidence: [native matrix 49171460478](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49171460478), [full test 49171500636](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49171500636), [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008), exact artifact custody in this ledger. No new product execution, semantic vote or publication.\n\n",
+      "prs": [
+        2008
+      ],
+      "evidence_ref": "postmerge-evidence",
+      "source_refs": [],
+      "reversal_exact": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l2.desktop-web",
+      "base": {
+        "commit": "e0197b38e7af95806bec742cdb5733000da01052",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s2-s5/bodies/s2.l2.desktop-web.md",
+        "git_blob": "8542e8e8e58e28e56e369c05bd720673b778d22d",
+        "bytes": 24268
+      },
+      "output": "bodies/s2.l2.desktop-web.md",
+      "output_bytes": 25236,
+      "anchor": "## Maintenance evidence retains its original limits",
+      "patch": "**Post-merge evidence delta — #2008, exact dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** The later exact-dev Beta run 49171460478 is a separate installation/trust witness: 9/9 functional; 4 macOS verified signed/notarized, 2 Windows unsigned, 3 Linux trust N/A. Do not relabel run 49164026939 (unsigned pilot). Matrix signing-policy PASS is not platform-wide trust, download reputation, upgrade/rollback or promotion. The full test run 49171500636 is 120/122 FAIL despite successful focused diagnostics and other green gates. Startup/recovery evidence keeps its separate source and scope. Evidence: [native matrix 49171460478](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49171460478), [full test 49171500636](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49171500636), [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008), exact artifact custody in this ledger. No new product execution, semantic vote or publication.\n\n",
+      "prs": [
+        2008
+      ],
+      "evidence_ref": "postmerge-evidence",
+      "source_refs": [],
+      "reversal_exact": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l3.desktop-web",
+      "base": {
+        "commit": "e0197b38e7af95806bec742cdb5733000da01052",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s2-s5/bodies/s2.l3.desktop-web.md",
+        "git_blob": "7593f7e8319b8ad5e13b53ee1434b0868e09a12a",
+        "bytes": 20562
+      },
+      "output": "bodies/s2.l3.desktop-web.md",
+      "output_bytes": 21532,
+      "anchor": "## Verification status and remaining evidence",
+      "patch": "**Post-merge evidence delta — #2008, exact dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** After merge, use run 49171460478 as the exact-dev installed Beta matrix (9/9, four signed/notarized macOS, unsigned Windows, Linux trust N/A), not a promotion receipt. The artifact itself retains pending-independent-review/published=false; the PR separately records agent review. At the same source, full suite run 49171500636 failed two Windows jobs (120/122 passed). Focused non-reproducing diagnostics cannot rewrite that result; preserve both unresolved failure causes and the public rollout hold. Evidence: [native matrix 49171460478](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49171460478), [full test 49171500636](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49171500636), [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008), exact artifact custody in this ledger. No new product execution, semantic vote or publication.\n\n",
+      "prs": [
+        2008
+      ],
+      "evidence_ref": "postmerge-evidence",
+      "source_refs": [],
+      "reversal_exact": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l4.desktop-web",
+      "base": {
+        "commit": "e0197b38e7af95806bec742cdb5733000da01052",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s2-s5/bodies/s2.l4.desktop-web.md",
+        "git_blob": "17ea774c598f09343c3b112f9272934a30d2274d",
+        "bytes": 15610
+      },
+      "output": "bodies/s2.l4.desktop-web.md",
+      "output_bytes": 16584,
+      "anchor": "## Verification and boundaries",
+      "patch": "**Post-merge evidence delta — #2008, exact dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** For a shipping decision, distinguish the prior unsigned pilot and exact-dev signed macOS/unsigned Windows Beta evidence from public 0.3.13 at 5dc5cba213. Reuse the four macOS trust receipts and 9/9 installed results from 49171460478 in their scope. Preserve 49171500636 as failed (120/122), Windows browser 9/13 and Maestro 7/16; diagnostics 49176661396 and 49177922660 passed without reproducing the original failures. Treat the causes as unresolved; no full-suite rerun or rollout authorization follows. Evidence: [native matrix 49171460478](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49171460478), [full test 49171500636](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49171500636), [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008), exact artifact custody in this ledger. No new product execution, semantic vote or publication.\n\n",
+      "prs": [
+        2008
+      ],
+      "evidence_ref": "postmerge-evidence",
+      "source_refs": [],
+      "reversal_exact": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "platform200:a-03",
+      "base": {
+        "commit": "e0197b38e7af95806bec742cdb5733000da01052",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/bodies/platform200-a-03.md",
+        "git_blob": "7ea50ba2ada2e6b50253d20cda5b54835b57a5c6",
+        "bytes": 15094
+      },
+      "output": "bodies/platform200-a-03.md",
+      "output_bytes": 16214,
+      "anchor": "## P039 — .github/workflows/test.yml",
+      "patch": "**Post-merge evidence delta — #2008, exact dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** **P025/P037/P039 — recibos pós-merge, não mudança do inventário.** A execução 49171460478 em 7a32f2582a comprova 9/9 jornadas Beta: quatro macOS assinadas/notarizadas, duas NSIS Windows unsigned, três Linux sem requisito de trust. O agregado registra signing-policy PASS, platform trust incomplete-or-limited, independentQualification pending e published=false; a revisão de agente aparece separadamente no PR. O full test 49171500636 no mesmo SHA ficou FAILURE, 120/122; diagnósticos Windows posteriores não reproduziram nem fecharam as causas. Preservar os resultados unsigned anteriores e separar produção, trust, testes e promoção. Evidence: [native matrix 49171460478](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49171460478), [full test 49171500636](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49171500636), [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008), exact artifact custody in this ledger. No new product execution, semantic vote or publication.\n\n",
+      "prs": [
+        2008
+      ],
+      "evidence_ref": "postmerge-evidence",
+      "source_refs": [],
+      "reversal_exact": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "platform200:a-04",
+      "base": {
+        "commit": "e0197b38e7af95806bec742cdb5733000da01052",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/bodies/platform200-a-04.md",
+        "git_blob": "00371d0ae598f6b93a74eb378a2d86c948d3f9c4",
+        "bytes": 15305
+      },
+      "output": "bodies/platform200-a-04.md",
+      "output_bytes": 16395,
+      "anchor": "## P108 — nix/W5-readiness.md",
+      "patch": "**Post-merge evidence delta — #2008, exact dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** **P104/P105/P106 — evidência posterior delimitada.** O run 49171460478, fixado no dev 7a32f2582a, fornece 9/9 instalações Beta com quatro checks macOS de assinatura/notarização válidos, Windows unsigned e Linux trust N/A. Não é evidência de download público, reputação, upgrade assinado, rollback ou promoção. O full test 49171500636 continua FAILURE (120/122); os diagnósticos focalizados não estabelecem as causas. Os artefatos públicos 0.3.13 apontam à revisão anterior 5dc5cba213 conforme PR #2008. Não converter este recibo de distribuição em execução Nix ou alterar o manifesto histórico. Evidence: [native matrix 49171460478](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49171460478), [full test 49171500636](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49171500636), [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008), exact artifact custody in this ledger. No new product execution, semantic vote or publication.\n\n",
+      "prs": [
+        2008
+      ],
+      "evidence_ref": "postmerge-evidence",
+      "source_refs": [],
+      "reversal_exact": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "summary": {
+    "additional_patch_events": 6,
+    "additional_distinct_text_successors": 0,
+    "accumulated_patch_events": 104,
+    "distinct_text_successors": 70
+  },
+  "limits": [
+    "No new CI or product execution; receipt hashes verified, not installer binaries or fresh signature checks.",
+    "No admission, publication, activation, cursor advancement or global test pass.",
+    "Higher Platform200 relations/ownership/maintenance and plugin transport supplements remain to reconcile."
+  ]
+}

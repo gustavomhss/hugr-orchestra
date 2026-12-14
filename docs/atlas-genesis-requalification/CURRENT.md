@@ -66,6 +66,10 @@ A [rodada 06](merge-maintenance/20261213/round-06/delta-ledger.json) materializa
 
 [Ledger](merge-maintenance/20261213/atlas-2009-residual/delta-ledger.json): os 22 paths foram cruzados com os blobs do merge e de dev (21 iguais; o guia Atlas tem drift já tratado na rodada 06). Reaproveitadas as provas originais e os deltas existentes de Library, indexação e reader; dois suplementos delimitados registram os limites da enumeração no host e o timeout/cache da leitura especulativa. O picker macOS permanece evidência de qualificação, não autorização de produto. Total 98 eventos / 70 sucessores; os 580 recibos históricos seguem recuperados. Sem repetir testes, novo parecer, binding, publicação, ativação ou avanço de cursor. As demais rotas residuais continuam abertas.
 
+### #2008 — recibos pós-merge de instalação, assinatura e testes
+
+[Ledger](merge-maintenance/20261213/postmerge-2008-evidence/delta-ledger.json): matriz Beta 1.18.27 no SHA exato de dev, nove jornadas PASS; quatro células macOS com assinatura/notarização (ZIPs e receipts originais conferidos), Windows unsigned e Linux trust N/A. O full test 49171500636 permanece FAILURE (120/122); diagnósticos Windows verdes não resolveram as causas. Seis suplementos preservam o piloto anterior, sem nova execução. Total 104 patches / 70 sucessores. Ainda não há binding, avanço de cursor, publicação ou liberação de rollout.
+
 ## Diretriz do proprietário — manutenção incremental por merge (13/12/2026)
 
 **Esta diretriz substitui a fila de requalificação documental integral descrita nos checkpoints históricos abaixo.** O proprietário determinou que o Genesis seja mantido incrementalmente pelo Git: acompanhar os merges e atualizar o conhecimento afetado, não refazer sua qualificação a cada alteração do codebase. Os checkpoints, resultados, pareceres, artefatos e limitações anteriores permanecem preservados; não são uma lista automática de novas tarefas.
