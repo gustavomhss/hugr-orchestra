@@ -1,0 +1,285 @@
+{
+  "schema": "genesis.merge-maintenance.dependency-materiality/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "baseline_campaign": "996c87434f04b1ad5c3a2d25f987baef0b12fe20",
+  "scope": "Last four materiality candidates in initial 45. Exact previously documentary-approved bodies recovered from allowlisted public ZIP members, archive and body SHA-256 verified. Do not restart at older candidate ledgers.",
+  "patches": [
+    {
+      "key": "s1.subslice04.local-contracts",
+      "base": {
+        "commit": "996c87434f04b1ad5c3a2d25f987baef0b12fe20",
+        "archive_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/native16-preparation/native16-public-inputs.zip",
+        "archive_git_blob": "101e6b384828ddab64ff828f22c7ecc7ed1204b1",
+        "archive_sha256": "038b7c86c0203c296b5423025aa99836c363f3d9ed3127f62212e27205b7dc33",
+        "archive_member": "genesis-stage2/bodies/upper16/s1.subslice04.local-contracts.md",
+        "body_sha256": "2a22bc098b7c35d32e65ac4201af06877be273c2a092e71635e1526fe489a618",
+        "bytes": 10476,
+        "documentary_receipt": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/release.json"
+      },
+      "output": "bodies/s1.subslice04.local-contracts.md",
+      "output_bytes": 11211,
+      "output_sha256": "e2e4f1a3919fae90e2c4917f5904d2a702164425be13a6990362909e51e15b8d",
+      "anchor": "## Session, eventos e erros",
+      "patch": "**Delta de materialidade por merge — alvo `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** A sintaxe wire EngineID (segmentos alfanuméricos minúsculos separados por hífen) não prova registro, disponibilidade nem credencial. A composição CLI usa um ExecutionHost registry para ClaudeCodeHost, ZCodeHost e GeminiHost; Host.merge recusa duplicidade de contribuições/replacements. As capacidades exigem qualificação e, quando negociadas, pertencimento ao subset observado. Não inferir execução ou serviço real a partir de schema/export ou instalação. Mantêm-se os holds de API/geração e o escopo dos pareceres do corpo original. Evidência: ledgers 03/05/06, pins abaixo e recibo histórico preservado. Sem novo aceite.\n\n",
+      "prs": [
+        1976,
+        2003,
+        2004,
+        2005
+      ],
+      "source_refs": [
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "apps/cli/src/host.ts",
+          "git_blob": "60b87fefbccc7b13e400cab39c55f57e82f0e444"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/host.ts",
+          "git_blob": "1a21fa00863b3dbb4374d68d02cb2bc380cceefd"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/runner/execution-host.ts",
+          "git_blob": "571704ca9a7bac8ed476c49e033ffaecb9bc0147"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/schema/src/agent.ts",
+          "git_blob": "38ea97bf510e4d82cac53fbf31c711a6f97b1efc"
+        }
+      ],
+      "reversal_exact": true,
+      "prior_decision_scope": "EXACT_ORIGINAL_BODY_ONLY",
+      "materiality": "PREPARED_TEXT_DELTA_NOT_NATIVE_VERDICT"
+    },
+    {
+      "key": "s1.subslice04.integrated-impact",
+      "base": {
+        "commit": "996c87434f04b1ad5c3a2d25f987baef0b12fe20",
+        "archive_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/l3-reviewed-public.zip",
+        "archive_git_blob": "cd55bf105935f2463e222c20dc9fade3bdb9f127",
+        "archive_sha256": "84d019902734f7f4bdeca0dae03192a6084d3d691277ec94a50642907b23a990",
+        "archive_member": "s1-next/l3/body-integrated-impact-r1.md",
+        "body_sha256": "a2b26dedb72045d63640535da24ad71438b44fd475079e902c6ddb1a7ca7756d",
+        "bytes": 20908,
+        "documentary_receipt": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l3-release.json"
+      },
+      "output": "bodies/s1.subslice04.integrated-impact.md",
+      "output_bytes": 21736,
+      "output_sha256": "8dc6737a72180271018ea5691cc237e84e5a042dbcd52d4d7b2bc1c1b1061c85",
+      "anchor": "## Quando a mudança deve propagar",
+      "patch": "**Delta de materialidade por merge — alvo `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** O registro de engine e a sintaxe wire não autorizam turno; hosted input aguarda admissão do host qualificado. O fluxo ordinário histórico não cobre o retorno de reconciliação do workflow pendente/human antes de selecionar agente. A decisão vinculada do owner não é PromptAdmitted, autorização de tool ou resultado de provider. Shared read readquire as duas placements após consentimento e revalida referência/baseline; ID derivado não transfere ownership. Coordenação local não prova isolamento distribuído. A propagação material alcança as sínteses consumidoras, sem alterar retrospectivamente os recibos exatos de L2/L3. Evidência: ledgers 03/05/06, pins abaixo e recibo histórico preservado. Sem novo aceite.\n\n",
+      "prs": [
+        1976,
+        1990,
+        2003,
+        2004,
+        2008
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/runner/llm.ts",
+          "git_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+          "git_blob": "203544185425ccb780f06d60fd40eb7df82e2d88"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-transition.ts",
+          "git_blob": "052e9f990d7b8f37f206f43439b3170f5a811e2a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read.ts",
+          "git_blob": "f933fbe76ececf59a278a857fa68e41f39e60d08"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read-references.ts",
+          "git_blob": "f9265e90e56f4bb2a46cc81b1c264811e37a144b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/store.ts",
+          "git_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/audits/launch-isolation-1933.md",
+          "git_blob": "d5fcba501f7e3495f492e91f72330a670471f251"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/runner/execution-host.ts",
+          "git_blob": "571704ca9a7bac8ed476c49e033ffaecb9bc0147"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/schema/src/agent.ts",
+          "git_blob": "38ea97bf510e4d82cac53fbf31c711a6f97b1efc"
+        }
+      ],
+      "reversal_exact": true,
+      "prior_decision_scope": "EXACT_ORIGINAL_BODY_ONLY",
+      "materiality": "PREPARED_TEXT_DELTA_NOT_NATIVE_VERDICT"
+    },
+    {
+      "key": "s1.subslice04.maintenance",
+      "base": {
+        "commit": "996c87434f04b1ad5c3a2d25f987baef0b12fe20",
+        "archive_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/l4-reviewed-public.zip",
+        "archive_git_blob": "5f91689244069dfb42b661d554a2a2d81760e23c",
+        "archive_sha256": "f6ade0f2541536c07a21b7ee39cbb25751b8bd19c4a0e1a617cf7297d0be323b",
+        "archive_member": "s1-next/l4/r1/body-maintenance-r1.md",
+        "body_sha256": "05ea1ceb9843d7892c76255cb268728d5e042a18f5209b75a3796a9e01226537",
+        "bytes": 15964,
+        "documentary_receipt": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/l4-release.json"
+      },
+      "output": "bodies/s1.subslice04.maintenance.md",
+      "output_bytes": 16817,
+      "output_sha256": "8ef9d5e089168d60583fb012ee4490d0fa8d2a2984340e391cef772ed5729d3d",
+      "anchor": "## 5. Diagnosticar e encaminhar o que falta",
+      "patch": "**Delta de materialidade por merge — alvo `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** Na manutenção por merge, distinguir sintaxe EngineID de registro/qualificação do host, consentimento human WP de grant/prompt/turno de provider, e shared read de transferência de ownership. Para regressão material human/pending, verificar decisão explícita vinculada, expiração 15 min, revalidação e checks; não repetir turno para reconciliar disposição durável. Para read/move, conferir dupla placement, referência/baseline e release scoped; lock local não fecha #1933. Reutilizar provas já aplicáveis, executar somente lacunas reais em CI. Os tetos congelados de consulta e os recibos de manutenção anteriores não são readback do novo sucessor. Evidência: ledgers 03/05/06, pins abaixo e recibo histórico preservado. Sem novo aceite.\n\n",
+      "prs": [
+        1976,
+        1990,
+        2003,
+        2004,
+        2008
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/runner/llm.ts",
+          "git_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+          "git_blob": "203544185425ccb780f06d60fd40eb7df82e2d88"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-transition.ts",
+          "git_blob": "052e9f990d7b8f37f206f43439b3170f5a811e2a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-binding.ts",
+          "git_blob": "e985e92b9e51173565ffc27f16816a055ec79a8c"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read.ts",
+          "git_blob": "f933fbe76ececf59a278a857fa68e41f39e60d08"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read-references.ts",
+          "git_blob": "f9265e90e56f4bb2a46cc81b1c264811e37a144b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/store.ts",
+          "git_blob": "495c37cf15255db7a4be7ab71e6d41faa790aef2"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/runner/execution-host.ts",
+          "git_blob": "571704ca9a7bac8ed476c49e033ffaecb9bc0147"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/schema/src/agent.ts",
+          "git_blob": "38ea97bf510e4d82cac53fbf31c711a6f97b1efc"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/audits/launch-isolation-1933.md",
+          "git_blob": "d5fcba501f7e3495f492e91f72330a670471f251"
+        }
+      ],
+      "reversal_exact": true,
+      "prior_decision_scope": "EXACT_ORIGINAL_BODY_ONLY",
+      "materiality": "PREPARED_TEXT_DELTA_NOT_NATIVE_VERDICT"
+    },
+    {
+      "key": "s1.subslice05.llm-contracts.l2",
+      "base": {
+        "commit": "996c87434f04b1ad5c3a2d25f987baef0b12fe20",
+        "archive_path": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/s1-llm-l2-r1-public.zip",
+        "archive_git_blob": "808c07d2039beda31ccb509f1419fce45681aebc",
+        "archive_sha256": "896fa6dbaceb50059018056bbdfdfbd5a306b8354f9fbe6ac11d7211aaf01d30",
+        "archive_member": "bodies/s1.subslice05.llm-contracts.l2.md",
+        "body_sha256": "c83b2e2284538408374be422af5adac6fab61945d3d6d77b02ae3d3a57364ee6",
+        "bytes": 10335,
+        "documentary_receipt": "docs/atlas-genesis-requalification/parallel-maintenance-s1/resume-1324/reviews/llm-l2-release.json"
+      },
+      "output": "bodies/s1.subslice05.llm-contracts.l2.md",
+      "output_bytes": 11072,
+      "output_sha256": "d7410c9e3e061d130006f0490c04e847818b386f98246389490b8cd03a38cfba",
+      "anchor": "## Propósito e autoridade",
+      "patch": "**Delta de materialidade por merge — alvo `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** A admissão hosted depende do registro/ports qualificados; EngineID válido e fachada não comprovam credencial ou rota executada. No runner atual, depois de beforeTurn e antes de selecionar agente, tentativa não terminal pode reconciliar pending settlement ou human WP ativo e retornar sem provider turn. Workflow approval explícita do owner não é provider result nem tool settlement. Não aplicar a sequência ordinária de finish/usage/recorder ao ramo que não iniciou provider; preservar contratos de stream e os holds de integração e billing. Evidência: ledgers 03/05/06, pins abaixo e recibo histórico preservado. Sem novo aceite.\n\n",
+      "prs": [
+        1976,
+        2003,
+        2004,
+        2008
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/runner/llm.ts",
+          "git_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/workflow/host.ts",
+          "git_blob": "203544185425ccb780f06d60fd40eb7df82e2d88"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-transition.ts",
+          "git_blob": "052e9f990d7b8f37f206f43439b3170f5a811e2a"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/core/src/session/runner/execution-host.ts",
+          "git_blob": "571704ca9a7bac8ed476c49e033ffaecb9bc0147"
+        },
+        {
+          "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+          "path": "packages/schema/src/agent.ts",
+          "git_blob": "38ea97bf510e4d82cac53fbf31c711a6f97b1efc"
+        }
+      ],
+      "reversal_exact": true,
+      "prior_decision_scope": "EXACT_ORIGINAL_BODY_ONLY",
+      "materiality": "PREPARED_TEXT_DELTA_NOT_NATIVE_VERDICT"
+    }
+  ],
+  "summary": {
+    "additional_patch_events": 4,
+    "additional_distinct_text_successors": 4,
+    "accumulated_patch_events": 96,
+    "distinct_text_successors": 70,
+    "initial_dependency_candidates": 45,
+    "prepared_delta_count": 42,
+    "scoped_retention_count": 3,
+    "remaining_initial_materiality_candidates": 0
+  },
+  "limits": [
+    "Closes author-side initial dependency materiality only; other residual source paths and later dependencies remain unassessed.",
+    "No native readback, result/input identity reconciliation, model vote or test run inferred. Original accepted bodies and exact receipts remain unchanged.",
+    "Native preparation must read exact archive member bytes and derive literal reversal; do not treat Git blob of archive as a body identity."
+  ],
+  "semantic_review": "NOT_ISSUED",
+  "native_binding": "NOT_RUN",
+  "publication": false,
+  "cursor_advanced": false
+}
