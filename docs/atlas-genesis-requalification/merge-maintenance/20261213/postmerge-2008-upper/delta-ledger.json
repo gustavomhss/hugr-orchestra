@@ -1,0 +1,81 @@
+{
+  "schema": "genesis.merge-maintenance.postmerge-evidence-propagation/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "baseline_campaign": "a895ca4509663d0306d55fd9f25500858f956321",
+  "scope": "Only material changes in three existing Platform200 upper bodies; original membership remains 200, prior proofs kept.",
+  "patches": [
+    {
+      "key": "platform200:relations",
+      "base": {
+        "commit": "a895ca4509663d0306d55fd9f25500858f956321",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s2-s5/bodies/platform200-relations.md",
+        "git_blob": "32bf536e9317e85496df8cb1389d32faa9790f34",
+        "bytes": 17896
+      },
+      "output": "bodies/platform200-relations.md",
+      "output_bytes": 18661,
+      "anchor": "## R6 — Nix separa medição, proveniência e verificação de saídas",
+      "patch": "**Complemento de evidência pós-merge #2008.** A prova posterior 49171460478 no SHA exato de dev registra matriz Beta 1.18.27, 9/9 instalações, macOS 4/4 signed/notarized, Windows 2/2 unsigned, Linux 3/3 trust N/A. Preservar os recibos unsigned anteriores. Signing-policy PASS não implica platform trust completo, promoção, upgrade/rollback ou reputação. A matriz mantém published=false; a revisão posterior consta no PR. O full test 49171500636 ficou FAILURE (120/122); diagnósticos posteriores não fecharam as causas. Não transferir essa evidência ao Nix. Evidência original e custódia exata: [ledger pós-merge](../postmerge-2008-evidence/delta-ledger.json), [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). Sem novo aceite.\n\n",
+      "prs": [
+        2008
+      ],
+      "source_refs": [],
+      "evidence_ref": "docs/atlas-genesis-requalification/merge-maintenance/20261213/postmerge-2008-evidence/delta-ledger.json",
+      "reversal_exact": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "platform200:ownership",
+      "base": {
+        "commit": "a895ca4509663d0306d55fd9f25500858f956321",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s2-s5/bodies/platform200-ownership.md",
+        "git_blob": "1d9ccfcedbdeff7b170fa6ecb6e6c3732d14d829",
+        "bytes": 9985
+      },
+      "output": "bodies/platform200-ownership.md",
+      "output_bytes": 10663,
+      "anchor": "## Tratar divergência sem transferir autoridade",
+      "patch": "**Complemento de evidência pós-merge #2008.** A matriz 49171460478 verifica instalação e trust em quatro células macOS assinadas no dev exato; Windows permanece unsigned. O dono de qualificação instalada não herda autoridade de release-promote; o review do PR e a matriz original pending-independent-review/published=false são registros distintos. O gate integrado segue FAILURE por duas falhas Windows. Preservar a autoridade original de cada operação e o HOLD de rollout. Evidência original e custódia exata: [ledger pós-merge](../postmerge-2008-evidence/delta-ledger.json), [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). Sem novo aceite.\n\n",
+      "prs": [
+        2008
+      ],
+      "source_refs": [],
+      "evidence_ref": "docs/atlas-genesis-requalification/merge-maintenance/20261213/postmerge-2008-evidence/delta-ledger.json",
+      "reversal_exact": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "platform200:maintenance",
+      "base": {
+        "commit": "a895ca4509663d0306d55fd9f25500858f956321",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s2-s5/bodies/platform200-maintenance.md",
+        "git_blob": "d8a8d5607bf42d0416bdc5ee1a5dced9afd85116",
+        "bytes": 10685
+      },
+      "output": "bodies/platform200-maintenance.md",
+      "output_bytes": 11392,
+      "anchor": "## M4 — Há novo hash Nix, formato de recibo ou controle negativo?",
+      "patch": "**Complemento de evidência pós-merge #2008.** M3: consultar os recibos de trust das quatro células macOS assinadas do run 49171460478 (9/9 funcionais no dev exato) sem alterar a prova anterior unsigned. Windows unsigned, reputação, upgrade/rollback e publicação conservam seus gates. O full test 49171500636 é FAILURE (120/122); os dois diagnósticos Windows posteriores não reproduzem nem encerram as falhas. Não repetir suites já aplicáveis nem tratar o resultado focalizado como liberação global. Evidência original e custódia exata: [ledger pós-merge](../postmerge-2008-evidence/delta-ledger.json), [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). Sem novo aceite.\n\n",
+      "prs": [
+        2008
+      ],
+      "source_refs": [],
+      "evidence_ref": "docs/atlas-genesis-requalification/merge-maintenance/20261213/postmerge-2008-evidence/delta-ledger.json",
+      "reversal_exact": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "summary": {
+    "additional_patch_events": 3,
+    "additional_distinct_text_successors": 0,
+    "accumulated_patch_events": 107,
+    "distinct_text_successors": 70
+  },
+  "limits": [
+    "Reuses verified post-merge evidence ledger, no new CI/product execution or vote.",
+    "No native binding, admission, publication, activation or advancement of cursor."
+  ]
+}

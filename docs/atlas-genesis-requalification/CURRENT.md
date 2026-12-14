@@ -70,6 +70,10 @@ A [rodada 06](merge-maintenance/20261213/round-06/delta-ledger.json) materializa
 
 [Ledger](merge-maintenance/20261213/postmerge-2008-evidence/delta-ledger.json): matriz Beta 1.18.27 no SHA exato de dev, nove jornadas PASS; quatro células macOS com assinatura/notarização (ZIPs e receipts originais conferidos), Windows unsigned e Linux trust N/A. O full test 49171500636 permanece FAILURE (120/122); diagnósticos Windows verdes não resolveram as causas. Seis suplementos preservam o piloto anterior, sem nova execução. Total 104 patches / 70 sucessores. Ainda não há binding, avanço de cursor, publicação ou liberação de rollout.
 
+### Platform200 — propagação dos recibos pós-merge
+
+[Ledger](merge-maintenance/20261213/postmerge-2008-upper/delta-ledger.json): relations, ownership e maintenance preservam a população histórica e separam a prova macOS assinada, Windows unsigned, o full test vermelho e a autoridade de promoção. Total 107 patches / 70 sucessores. Nenhuma nova execução, publicação ou admissão.
+
 ## Diretriz do proprietário — manutenção incremental por merge (13/12/2026)
 
 **Esta diretriz substitui a fila de requalificação documental integral descrita nos checkpoints históricos abaixo.** O proprietário determinou que o Genesis seja mantido incrementalmente pelo Git: acompanhar os merges e atualizar o conhecimento afetado, não refazer sua qualificação a cada alteração do codebase. Os checkpoints, resultados, pareceres, artefatos e limitações anteriores permanecem preservados; não são uma lista automática de novas tarefas.
