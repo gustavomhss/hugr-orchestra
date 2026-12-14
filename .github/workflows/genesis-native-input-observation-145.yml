@@ -1,0 +1,41 @@
+name: Genesis native input observation 145
+on:
+  push:
+    branches: [genesis-incremental-final-preflight-20261213]
+    paths:
+      - '.github/workflows/genesis-native-input-observation-145.yml'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/observe-native-inputs-145.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve exact existing artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/genesis-native-observe-145"
+          mkdir "$work"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16577141058/zip" > "$work/runtime.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16709166953/zip" > "$work/operator.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16788904030/zip" > "$work/bridge.zip"
+      - name: Observe actual source keys and freeze dependency closure
+        run: |
+          set -euo pipefail
+          python3 docs/atlas-genesis-requalification/merge-maintenance/20261213/observe-native-inputs-145.py "$RUNNER_TEMP/genesis-native-observe-145" "$RUNNER_TEMP/genesis-native-observe-145-results"
+      - name: Retain operator observation only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-native-observation-145-${{ github.sha }}
+          path: ${{ runner.temp }}/genesis-native-observe-145-results/
+          if-no-files-found: error
+          retention-days: 30
