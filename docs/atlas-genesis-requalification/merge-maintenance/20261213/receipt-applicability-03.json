@@ -1,0 +1,192 @@
+{
+  "schema": "genesis.merge-maintenance.receipt-applicability-supplement/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "prior": {
+    "commit": "ad3fcc9cb893a7bf281c329d50284d89c461aa57",
+    "artifacts": [
+      {
+        "id": 16769415635,
+        "sha256": "391502e8a6baa3adfa1baa9fc172198406de2cb60dbbbb8b156abcac15a2ee0b"
+      },
+      {
+        "id": 16761200011,
+        "sha256": "85f06837b209ba35fde8f0d8161ed6938a9cc5fb572af9d5b9eeb11fc96169a3"
+      },
+      {
+        "id": 16709166953,
+        "sha256": "4c8583bba268b08535e4ad4c205bbf2d4581ac567b532f2afd5504a14082d4ae"
+      }
+    ],
+    "archive_digests_recomputed": true
+  },
+  "agent_picker": {
+    "run": 48820825377,
+    "job": 150108859776,
+    "attempt": 1,
+    "head_sha": "bf62c3ee518831eb1b75cebf36f71f76ecf925c6",
+    "source_tree": "813560fb4b5a800fc2f637b2f37d390e3d449fe3",
+    "status": "success",
+    "shard": {
+      "pass": 85,
+      "skip": 0,
+      "fail": 0,
+      "flaky": 0
+    },
+    "agent_picker_cases": 15,
+    "identical_test_fixture_config_blobs": [
+      [
+        "packages/app-shell/e2e/orchestra/agent-picker.browser.test.ts",
+        "36b0e77502f243f25330aec15e721ac5e3e80477"
+      ],
+      [
+        "packages/app-shell/e2e/orchestra/agent-picker.fixture.tsx",
+        "e29c4982a69de1a0a3283efeff511f5e0bf387bf"
+      ],
+      [
+        "packages/app-shell/e2e/orchestra/agent-picker.playwright.config.ts",
+        "94686711925babc172423e222ddd3eb12843494d"
+      ],
+      [
+        "packages/app-shell/playwright.config.ts",
+        "588ed489cca8ec4d55f97d27c8b24dd5bb0b56bd"
+      ]
+    ],
+    "limit": "Historical explicit file execution and case evidence recovered. Equal test/fixture/config blobs do not prove identity of every production input or full runtime applicability."
+  },
+  "additional_helper_locators": [
+    {
+      "helper": "apps/cli/test/release-live-mcp.ts",
+      "consumer": ".github/workflows/release-installed.yml",
+      "line": 244,
+      "kind": "explicit Bun invocation",
+      "state": "SOURCE_LOCATOR_CONFIRMED_NOT_EXECUTION_RECEIPT"
+    },
+    {
+      "helper": "apps/cli/test/release-live-provider.ts",
+      "consumer": ".github/workflows/release-installed.yml",
+      "line": 236,
+      "kind": "explicit Bun invocation",
+      "state": "SOURCE_LOCATOR_CONFIRMED_NOT_EXECUTION_RECEIPT"
+    },
+    {
+      "helper": "apps/desktop/test/atlas-delivery/build-installed-driver.ts",
+      "consumer": ".github/actions/installed-linux-journey/action.yml",
+      "line": 38,
+      "kind": "explicit build command",
+      "state": "SOURCE_LOCATOR_CONFIRMED_NOT_EXECUTION_RECEIPT"
+    },
+    {
+      "helper": "apps/desktop/test/atlas-delivery/installed-release-picker.ps1",
+      "consumer": "apps/desktop/test/atlas-delivery/installed-release.ts",
+      "line": 236,
+      "kind": "joined script path",
+      "state": "SOURCE_LOCATOR_CONFIRMED_NOT_EXECUTION_RECEIPT"
+    },
+    {
+      "helper": "apps/desktop/test/atlas-delivery/tsconfig.json",
+      "consumer": "apps/desktop/test/atlas-delivery/package.json",
+      "line": 5,
+      "kind": "typecheck project",
+      "state": "SOURCE_LOCATOR_CONFIRMED_NOT_EXECUTION_RECEIPT"
+    },
+    {
+      "helper": "apps/desktop/test/installed-release/prepare-windows.ps1",
+      "consumer": "apps/desktop/test/installed-release/prepare.ts",
+      "line": 131,
+      "kind": "joined script path",
+      "state": "SOURCE_LOCATOR_CONFIRMED_NOT_EXECUTION_RECEIPT"
+    },
+    {
+      "helper": "apps/desktop/test/installed-release/prepare.ts",
+      "consumer": ".github/workflows/release-installed.yml",
+      "line": 134,
+      "kind": "explicit Bun invocation",
+      "state": "SOURCE_LOCATOR_CONFIRMED_NOT_EXECUTION_RECEIPT"
+    },
+    {
+      "helper": "apps/desktop/test/installed-release/windows-acl.ts",
+      "consumer": "apps/desktop/test/atlas-delivery/installed-release.ts",
+      "line": 10,
+      "kind": "relative import",
+      "state": "SOURCE_LOCATOR_CONFIRMED_NOT_EXECUTION_RECEIPT"
+    },
+    {
+      "helper": "apps/desktop/test/omni-smoke/build-mac-startup.ts",
+      "consumer": ".github/workflows/omni-desktop-smoke.yml",
+      "line": 284,
+      "kind": "explicit build command",
+      "state": "SOURCE_LOCATOR_CONFIRMED_NOT_EXECUTION_RECEIPT"
+    },
+    {
+      "helper": "apps/desktop/test/omni-smoke/mac-startup.ts",
+      "consumer": "apps/desktop/test/omni-smoke/build-mac-startup.ts",
+      "line": 10,
+      "kind": "computed build entrypoint",
+      "state": "SOURCE_LOCATOR_CONFIRMED_NOT_EXECUTION_RECEIPT"
+    },
+    {
+      "helper": "apps/desktop/test/omni-smoke/tsconfig.json",
+      "consumer": "apps/desktop/test/omni-smoke/package.json",
+      "line": 5,
+      "kind": "typecheck project",
+      "state": "SOURCE_LOCATOR_CONFIRMED_NOT_EXECUTION_RECEIPT"
+    },
+    {
+      "helper": "modules/engine-adapters/gemini/test/fixture/account.ts",
+      "consumer": "modules/engine-adapters/gemini/test/account.test.ts",
+      "line": 26,
+      "kind": "joined fixture entrypoint",
+      "state": "SOURCE_LOCATOR_CONFIRMED_NOT_EXECUTION_RECEIPT"
+    },
+    {
+      "helper": "modules/engine-adapters/glm/test/fixture/account.ts",
+      "consumer": "modules/engine-adapters/glm/test/account.test.ts",
+      "line": 24,
+      "kind": "joined fixture entrypoint",
+      "state": "SOURCE_LOCATOR_CONFIRMED_NOT_EXECUTION_RECEIPT"
+    },
+    {
+      "helper": "packages/core/test/fixture/mac-startup-profile.ts",
+      "consumer": "apps/desktop/test/omni-smoke/mac-startup.ts",
+      "line": 22,
+      "kind": "joined fixture locator",
+      "state": "SOURCE_LOCATOR_CONFIRMED_NOT_EXECUTION_RECEIPT"
+    }
+  ],
+  "remaining_helper": {
+    "path": "apps/desktop/test/omni-smoke/genesis.ts",
+    "state": "STANDALONE_DRIVER_OBSERVED_NO_EXECUTION_LOCATOR_ESTABLISHED",
+    "blob": "8f14622c6ffa7b2a6e7598df75466e9425d6c15f"
+  },
+  "helper_summary": {
+    "previously_located": 44,
+    "additional_locators": 14,
+    "total_located": 58,
+    "unlocated": 1
+  },
+  "incoming_predecessor_partition": {
+    "total": 50,
+    "drift_and_net_paths": 35,
+    "drift_without_net_paths": 8,
+    "neither_direct_drift_nor_net_paths": 7,
+    "unchanged_pinned_current_sources": 4,
+    "historical_custody_only": 3,
+    "with_membership_selectors": 8,
+    "native_identities_assigned": 0,
+    "limit": "Recomputed from original operator artifact; not native input equality or approval applicability."
+  },
+  "qualified_native_runtime": {
+    "ref": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+    "policy": "ownership-evaluation-policy.ts line 64-66 reads per-consumer limits from the plan",
+    "file_default_max_bytes": 8388608,
+    "input_observer_max_bytes": 2097152,
+    "query_limit": "explicit positive integer maxBytes",
+    "target_has_five_missing_historical_module_paths": true,
+    "limit": "Historical R2 native prepare/evaluation policy is distinct from target dev; do not infer current native admission from read cap."
+  },
+  "product_tests_repeated": 0,
+  "semantic_votes": 0,
+  "native_binding": false,
+  "cursor_advanced": false,
+  "publication": false
+}
