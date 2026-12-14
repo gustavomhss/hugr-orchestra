@@ -1,0 +1,60 @@
+{
+  "diagnosticOnly": true,
+  "head": "2912018c34af6ef88ca603362af381cd9d0a7790",
+  "run": "49420488522",
+  "kernel": "10.0.26100",
+  "image": "20261207.335.1",
+  "git": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+  "commits": {
+    "semver": "3e64fdbfce78bfbd2eb97bdbdc50ce4d62c9831b",
+    "commander": "bd4ae263f6966183f3c9e8b105fb5ae3c568c047"
+  },
+  "gitHash": "e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0",
+  "bin": "93d1c3cda38effa1bb80200a02b12551b1d68bb021bc1aa74814c49ad36aabef",
+  "tool": "17418cf44655ec12bbfd1accd706d8720a0aacd85e36b3b27f5721d0bdb47f79",
+  "input": "ba1348db4351457eaba43611b441c58bf93e080931c94b39f20cddf89d2246a1",
+  "cpus": [
+    "AMD EPYC 9V74 80-Core Processor                ",
+    "AMD EPYC 9V74 80-Core Processor                ",
+    "AMD EPYC 9V74 80-Core Processor                ",
+    "AMD EPYC 9V74 80-Core Processor                "
+  ],
+  "setup": [
+    {
+      "ms": 1712.9346,
+      "idle": [
+        96625,
+        109453,
+        98250,
+        104375
+      ]
+    },
+    {
+      "ms": 6713.3846,
+      "idle": [
+        101375,
+        114312,
+        103140,
+        109250
+      ]
+    },
+    {
+      "ms": 11728.8539,
+      "idle": [
+        105828,
+        119078,
+        107796,
+        113734
+      ]
+    },
+    {
+      "ms": 16730.288,
+      "idle": [
+        109984,
+        123437,
+        111906,
+        117843
+      ]
+    }
+  ]
+}

@@ -1,5 +1,14 @@
 # hugr-omni — Plano de execução
 
+## 14/12/2026 · Concorrência entre comandos Git no K4 v2
+
+[Diagnóstico parcial do escalonador](docs/evidence/qualification-2026-12-03/runs/2912018c/README.md).
+Na VM Server 2022, o próprio Git do lote ficou escalonado por 524,0556 dos 531,2877 ms de
+preempção pareados nas chamadas acima de 3 ms. O padrão não se repetiu no Server 2025.
+Os dois jobs de 49421513743 reprovaram por transições sem par. Preservar os eventos sem par
+antes de nova investigação, sem repetir a coleta para obter êxito. Não integrar as branches
+temporárias. Calibração pendente. Sem medição do Omni, alteração do critério ou publicação.
+
 ## 14/12/2026 · K4 v2 no Windows x64 padrão do GitHub Actions
 
 [Diagnósticos 49417345944 e 49418328592](docs/evidence/qualification-2026-12-03/runs/b167f1fb/README.md).

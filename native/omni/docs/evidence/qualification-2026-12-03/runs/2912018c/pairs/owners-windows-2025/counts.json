@@ -1,0 +1,865 @@
+{
+  "all": {
+    "slow": {
+      "calls": 15,
+      "profileBit": 6,
+      "ready": 12,
+      "preempted": 6,
+      "events": 111,
+      "byFirst": {
+        "external/System": 19,
+        "external/WindowsAzureGuestAgent.exe": 3,
+        "external/svchost.exe": 2
+      },
+      "byCpu": {
+        "0": 13,
+        "2": 4,
+        "3": 5,
+        "1": 2
+      },
+      "priorities": {
+        "7->13": 2,
+        "7->8": 12,
+        "8->8": 1,
+        "7->14": 6,
+        "7->10": 1,
+        "7->12": 1,
+        "7->15": 1
+      },
+      "totalNs": 70456200,
+      "longestState": {
+        "31/1": 4,
+        "17/5": 2,
+        "28/5": 5,
+        "34/1": 1,
+        "0/7": 1,
+        "32/1": 1,
+        "0/5": 1
+      },
+      "longestFirst": {
+        "external/WindowsTerminal.exe": 4,
+        "external/csrss.exe": 2,
+        "git-1": 4,
+        "git-6": 1,
+        "external/conhost.exe": 1,
+        "external/svchost.exe": 1,
+        "qa": 1,
+        "git-3": 1
+      },
+      "preemptions": 24,
+      "preemptedMs": 1.6255,
+      "medianPreemptedMs": 0.03485,
+      "onOriginalCpuMs": {
+        "external/System": 0.5202,
+        "git": 0.209,
+        "external/WindowsAzureGuestAgent.exe": 0.1908,
+        "external/csrss.exe": 0.0146,
+        "external/svchost.exe": 0.6909
+      }
+    },
+    "other": {
+      "calls": 5105,
+      "profileBit": 309,
+      "ready": 463,
+      "preempted": 309,
+      "events": 6161,
+      "byFirst": {
+        "external/System": 296,
+        "external/WindowsTerminal.exe": 11,
+        "external/csrss.exe": 6,
+        "external/WindowsAzureGuestAgent.exe": 9,
+        "external/wslservice.exe": 1,
+        "external/StartMenuExperienceHost.exe": 1,
+        "external/svchost.exe": 5,
+        "external/WaAppAgent.exe": 1,
+        "unresolved": 8,
+        "external/dockerd.exe": 1,
+        "external/dwm.exe": 5,
+        "external/lsass.exe": 1,
+        "external/DefenderAiPlatformHost.exe": 1
+      },
+      "byCpu": {
+        "0": 238,
+        "1": 81,
+        "2": 22,
+        "3": 5
+      },
+      "priorities": {
+        "7->8": 263,
+        "8->8": 35,
+        "7->14": 9,
+        "7->13": 5,
+        "7->9": 8,
+        "7->12": 1,
+        "7->30": 1,
+        "7->15": 14,
+        "7->10": 1,
+        "7->31": 1,
+        "7->16": 8
+      },
+      "totalNs": 8535784100,
+      "longestState": {
+        "17/5": 5097,
+        "34/1": 4,
+        "0/5": 2,
+        "32/1": 1,
+        "0/1": 1
+      },
+      "longestFirst": {
+        "external/csrss.exe": 5096,
+        "git-4": 4,
+        "external/System": 2,
+        "git-2": 2,
+        "git-5": 1
+      },
+      "preemptions": 346,
+      "preemptedMs": 12.507,
+      "medianPreemptedMs": 0.0408,
+      "onOriginalCpuMs": {
+        "external/System": 9.0089,
+        "external/conhost.exe": 0.2667,
+        "git": 1.1616,
+        "external/WindowsTerminal.exe": 0.8499,
+        "qa": 0.2461,
+        "external/csrss.exe": 0.1286,
+        "external/WindowsAzureGuestAgent.exe": 0.1394,
+        "external/wslservice.exe": 0.0271,
+        "external/StartMenuExperienceHost.exe": 0.0074,
+        "external/svchost.exe": 0.2439,
+        "external/WaAppAgent.exe": 0.0094,
+        "unresolved": 0.1711,
+        "external/dockerd.exe": 0.0203,
+        "external/dwm.exe": 0.0641,
+        "idle": 0.0202,
+        "external/lsass.exe": 0.0763,
+        "unknown": 0.058,
+        "external/DefenderAiPlatformHost.exe": 0.008
+      }
+    }
+  },
+  "1": {
+    "slow": {
+      "calls": 0,
+      "profileBit": 0,
+      "ready": 0,
+      "preempted": 0,
+      "events": 0,
+      "byFirst": {},
+      "byCpu": {},
+      "priorities": {},
+      "totalNs": 0,
+      "longestState": {},
+      "longestFirst": {},
+      "preemptions": 0,
+      "preemptedMs": 0,
+      "medianPreemptedMs": null,
+      "onOriginalCpuMs": {}
+    },
+    "other": {
+      "calls": 512,
+      "profileBit": 2,
+      "ready": 3,
+      "preempted": 2,
+      "events": 528,
+      "byFirst": {
+        "external/dwm.exe": 2
+      },
+      "byCpu": {
+        "2": 1,
+        "1": 1
+      },
+      "priorities": {
+        "7->15": 2
+      },
+      "totalNs": 741611800,
+      "longestState": {
+        "17/5": 512
+      },
+      "longestFirst": {
+        "external/csrss.exe": 512
+      },
+      "preemptions": 2,
+      "preemptedMs": 0.026099999999999998,
+      "medianPreemptedMs": 0.013049999999999999,
+      "onOriginalCpuMs": {
+        "external/dwm.exe": 0.0261
+      }
+    }
+  },
+  "2": {
+    "slow": {
+      "calls": 0,
+      "profileBit": 0,
+      "ready": 0,
+      "preempted": 0,
+      "events": 0,
+      "byFirst": {},
+      "byCpu": {},
+      "priorities": {},
+      "totalNs": 0,
+      "longestState": {},
+      "longestFirst": {},
+      "preemptions": 0,
+      "preemptedMs": 0,
+      "medianPreemptedMs": null,
+      "onOriginalCpuMs": {}
+    },
+    "other": {
+      "calls": 512,
+      "profileBit": 8,
+      "ready": 14,
+      "preempted": 8,
+      "events": 548,
+      "byFirst": {
+        "external/WindowsTerminal.exe": 2,
+        "external/System": 4,
+        "external/dwm.exe": 1,
+        "external/svchost.exe": 1,
+        "unresolved": 1
+      },
+      "byCpu": {
+        "1": 3,
+        "0": 4,
+        "3": 1,
+        "2": 1
+      },
+      "priorities": {
+        "7->8": 4,
+        "7->30": 1,
+        "8->8": 1,
+        "7->15": 2,
+        "7->16": 1
+      },
+      "totalNs": 664282700,
+      "longestState": {
+        "17/5": 512
+      },
+      "longestFirst": {
+        "external/csrss.exe": 512
+      },
+      "preemptions": 9,
+      "preemptedMs": 0.1136,
+      "medianPreemptedMs": 0.0131,
+      "onOriginalCpuMs": {
+        "external/WindowsTerminal.exe": 0.0258,
+        "external/System": 0.046,
+        "external/dwm.exe": 0.0049,
+        "external/svchost.exe": 0.0276,
+        "unresolved": 0.0093
+      }
+    }
+  },
+  "3": {
+    "slow": {
+      "calls": 0,
+      "profileBit": 0,
+      "ready": 0,
+      "preempted": 0,
+      "events": 0,
+      "byFirst": {},
+      "byCpu": {},
+      "priorities": {},
+      "totalNs": 0,
+      "longestState": {},
+      "longestFirst": {},
+      "preemptions": 0,
+      "preemptedMs": 0,
+      "medianPreemptedMs": null,
+      "onOriginalCpuMs": {}
+    },
+    "other": {
+      "calls": 512,
+      "profileBit": 5,
+      "ready": 10,
+      "preempted": 5,
+      "events": 572,
+      "byFirst": {
+        "external/System": 6,
+        "external/dwm.exe": 1
+      },
+      "byCpu": {
+        "2": 4,
+        "0": 2,
+        "3": 1
+      },
+      "priorities": {
+        "7->8": 2,
+        "8->8": 1,
+        "7->16": 2,
+        "7->14": 1,
+        "7->15": 1
+      },
+      "totalNs": 850656800,
+      "longestState": {
+        "17/5": 512
+      },
+      "longestFirst": {
+        "external/csrss.exe": 512
+      },
+      "preemptions": 7,
+      "preemptedMs": 0.1274,
+      "medianPreemptedMs": 0.0159,
+      "onOriginalCpuMs": {
+        "external/System": 0.0873,
+        "external/dwm.exe": 0.0225,
+        "idle": 0.0176
+      }
+    }
+  },
+  "4": {
+    "slow": {
+      "calls": 0,
+      "profileBit": 0,
+      "ready": 0,
+      "preempted": 0,
+      "events": 0,
+      "byFirst": {},
+      "byCpu": {},
+      "priorities": {},
+      "totalNs": 0,
+      "longestState": {},
+      "longestFirst": {},
+      "preemptions": 0,
+      "preemptedMs": 0,
+      "medianPreemptedMs": null,
+      "onOriginalCpuMs": {}
+    },
+    "other": {
+      "calls": 512,
+      "profileBit": 17,
+      "ready": 32,
+      "preempted": 17,
+      "events": 587,
+      "byFirst": {
+        "external/System": 19,
+        "external/svchost.exe": 1,
+        "external/DefenderAiPlatformHost.exe": 1
+      },
+      "byCpu": {
+        "0": 12,
+        "1": 7,
+        "2": 2
+      },
+      "priorities": {
+        "7->8": 16,
+        "7->14": 1,
+        "7->15": 2,
+        "8->8": 1,
+        "7->16": 1
+      },
+      "totalNs": 919397400,
+      "longestState": {
+        "17/5": 512
+      },
+      "longestFirst": {
+        "external/csrss.exe": 512
+      },
+      "preemptions": 21,
+      "preemptedMs": 0.6318,
+      "medianPreemptedMs": 0.0403,
+      "onOriginalCpuMs": {
+        "external/System": 0.5026,
+        "qa": 0.0103,
+        "external/conhost.exe": 0.0492,
+        "git": 0.0376,
+        "external/svchost.exe": 0.0238,
+        "external/DefenderAiPlatformHost.exe": 0.008,
+        "external/WindowsAzureGuestAgent.exe": 0.0003
+      }
+    }
+  },
+  "5": {
+    "slow": {
+      "calls": 0,
+      "profileBit": 0,
+      "ready": 0,
+      "preempted": 0,
+      "events": 0,
+      "byFirst": {},
+      "byCpu": {},
+      "priorities": {},
+      "totalNs": 0,
+      "longestState": {},
+      "longestFirst": {},
+      "preemptions": 0,
+      "preemptedMs": 0,
+      "medianPreemptedMs": null,
+      "onOriginalCpuMs": {}
+    },
+    "other": {
+      "calls": 512,
+      "profileBit": 65,
+      "ready": 86,
+      "preempted": 65,
+      "events": 686,
+      "byFirst": {
+        "external/System": 63,
+        "external/WindowsTerminal.exe": 1,
+        "external/csrss.exe": 1,
+        "external/dwm.exe": 1,
+        "unresolved": 1
+      },
+      "byCpu": {
+        "0": 60,
+        "1": 6,
+        "2": 1
+      },
+      "priorities": {
+        "7->8": 59,
+        "8->8": 6,
+        "7->14": 1,
+        "7->15": 1
+      },
+      "totalNs": 916898000,
+      "longestState": {
+        "17/5": 511,
+        "0/5": 1
+      },
+      "longestFirst": {
+        "external/csrss.exe": 511,
+        "git-2": 1
+      },
+      "preemptions": 67,
+      "preemptedMs": 2.3675,
+      "medianPreemptedMs": 0.043,
+      "onOriginalCpuMs": {
+        "external/System": 2.0631,
+        "git": 0.1505,
+        "external/WindowsTerminal.exe": 0.0007,
+        "external/conhost.exe": 0.0531,
+        "qa": 0.0384,
+        "external/csrss.exe": 0.0225,
+        "idle": 0.0026,
+        "external/dwm.exe": 0.0106,
+        "unresolved": 0.026
+      }
+    }
+  },
+  "6": {
+    "slow": {
+      "calls": 1,
+      "profileBit": 0,
+      "ready": 1,
+      "preempted": 0,
+      "events": 2,
+      "byFirst": {},
+      "byCpu": {},
+      "priorities": {},
+      "totalNs": 7818100,
+      "longestState": {
+        "31/1": 1
+      },
+      "longestFirst": {
+        "external/WindowsTerminal.exe": 1
+      },
+      "preemptions": 0,
+      "preemptedMs": 0,
+      "medianPreemptedMs": null,
+      "onOriginalCpuMs": {}
+    },
+    "other": {
+      "calls": 511,
+      "profileBit": 68,
+      "ready": 91,
+      "preempted": 68,
+      "events": 715,
+      "byFirst": {
+        "external/System": 69,
+        "external/csrss.exe": 2,
+        "external/WindowsTerminal.exe": 4,
+        "external/WindowsAzureGuestAgent.exe": 2,
+        "external/WaAppAgent.exe": 1,
+        "unresolved": 1,
+        "external/dockerd.exe": 1,
+        "external/lsass.exe": 1
+      },
+      "byCpu": {
+        "0": 56,
+        "1": 18,
+        "2": 5,
+        "3": 2
+      },
+      "priorities": {
+        "7->8": 59,
+        "7->13": 2,
+        "7->14": 3,
+        "8->8": 9,
+        "7->9": 3,
+        "7->12": 1,
+        "7->15": 2,
+        "7->16": 2
+      },
+      "totalNs": 914780000,
+      "longestState": {
+        "17/5": 510,
+        "32/1": 1
+      },
+      "longestFirst": {
+        "external/csrss.exe": 510,
+        "external/System": 1
+      },
+      "preemptions": 81,
+      "preemptedMs": 3.8925,
+      "medianPreemptedMs": 0.0405,
+      "onOriginalCpuMs": {
+        "external/System": 2.0979,
+        "external/conhost.exe": 0.0717,
+        "external/csrss.exe": 0.0621,
+        "git": 0.541,
+        "external/WindowsTerminal.exe": 0.7523,
+        "external/WindowsAzureGuestAgent.exe": 0.0414,
+        "qa": 0.0379,
+        "external/WaAppAgent.exe": 0.0094,
+        "unresolved": 0.0321,
+        "external/dockerd.exe": 0.0203,
+        "external/lsass.exe": 0.0763,
+        "external/svchost.exe": 0.0921,
+        "unknown": 0.058
+      }
+    }
+  },
+  "7": {
+    "slow": {
+      "calls": 3,
+      "profileBit": 1,
+      "ready": 3,
+      "preempted": 1,
+      "events": 18,
+      "byFirst": {
+        "external/System": 3,
+        "external/svchost.exe": 2
+      },
+      "byCpu": {
+        "3": 3,
+        "2": 1,
+        "0": 1
+      },
+      "priorities": {
+        "7->8": 5
+      },
+      "totalNs": 13680600,
+      "longestState": {
+        "31/1": 1,
+        "34/1": 1,
+        "32/1": 1
+      },
+      "longestFirst": {
+        "external/WindowsTerminal.exe": 1,
+        "external/conhost.exe": 1,
+        "external/svchost.exe": 1
+      },
+      "preemptions": 5,
+      "preemptedMs": 0.9455,
+      "medianPreemptedMs": 0.0246,
+      "onOriginalCpuMs": {
+        "external/System": 0.0477,
+        "git": 0.1923,
+        "external/csrss.exe": 0.0146,
+        "external/svchost.exe": 0.6909
+      }
+    },
+    "other": {
+      "calls": 509,
+      "profileBit": 55,
+      "ready": 80,
+      "preempted": 55,
+      "events": 692,
+      "byFirst": {
+        "external/System": 52,
+        "external/WindowsAzureGuestAgent.exe": 3,
+        "external/WindowsTerminal.exe": 2,
+        "unresolved": 1
+      },
+      "byCpu": {
+        "0": 41,
+        "1": 11,
+        "2": 5,
+        "3": 1
+      },
+      "priorities": {
+        "7->8": 48,
+        "7->9": 3,
+        "8->8": 6,
+        "7->15": 1
+      },
+      "totalNs": 902618400,
+      "longestState": {
+        "17/5": 509
+      },
+      "longestFirst": {
+        "external/csrss.exe": 509
+      },
+      "preemptions": 58,
+      "preemptedMs": 2.0547,
+      "medianPreemptedMs": 0.0422,
+      "onOriginalCpuMs": {
+        "external/System": 1.6802,
+        "external/conhost.exe": 0.0462,
+        "qa": 0.1012,
+        "git": 0.1486,
+        "external/WindowsAzureGuestAgent.exe": 0.0395,
+        "external/WindowsTerminal.exe": 0.0207,
+        "unresolved": 0.0183
+      }
+    }
+  },
+  "8": {
+    "slow": {
+      "calls": 6,
+      "profileBit": 4,
+      "ready": 5,
+      "preempted": 4,
+      "events": 76,
+      "byFirst": {
+        "external/System": 14,
+        "external/WindowsAzureGuestAgent.exe": 3
+      },
+      "byCpu": {
+        "0": 10,
+        "2": 3,
+        "3": 2,
+        "1": 2
+      },
+      "priorities": {
+        "7->13": 2,
+        "7->8": 6,
+        "8->8": 1,
+        "7->14": 6,
+        "7->10": 1,
+        "7->12": 1
+      },
+      "totalNs": 28321100,
+      "longestState": {
+        "31/1": 1,
+        "17/5": 2,
+        "28/5": 3
+      },
+      "longestFirst": {
+        "external/WindowsTerminal.exe": 1,
+        "external/csrss.exe": 2,
+        "git-1": 1,
+        "git-6": 1,
+        "qa": 1
+      },
+      "preemptions": 17,
+      "preemptedMs": 0.5815,
+      "medianPreemptedMs": 0.03,
+      "onOriginalCpuMs": {
+        "external/System": 0.3798,
+        "git": 0.0109,
+        "external/WindowsAzureGuestAgent.exe": 0.1908
+      }
+    },
+    "other": {
+      "calls": 506,
+      "profileBit": 35,
+      "ready": 51,
+      "preempted": 35,
+      "events": 613,
+      "byFirst": {
+        "external/System": 37,
+        "external/WindowsTerminal.exe": 1,
+        "unresolved": 1,
+        "external/csrss.exe": 1,
+        "external/WindowsAzureGuestAgent.exe": 2
+      },
+      "byCpu": {
+        "0": 29,
+        "1": 13
+      },
+      "priorities": {
+        "7->8": 30,
+        "8->8": 6,
+        "7->31": 1,
+        "7->13": 2,
+        "7->9": 1,
+        "7->14": 1,
+        "7->15": 1
+      },
+      "totalNs": 874554400,
+      "longestState": {
+        "17/5": 506
+      },
+      "longestFirst": {
+        "external/csrss.exe": 506
+      },
+      "preemptions": 42,
+      "preemptedMs": 1.3912,
+      "medianPreemptedMs": 0.04035,
+      "onOriginalCpuMs": {
+        "external/System": 1.1101,
+        "git": 0.0865,
+        "external/conhost.exe": 0.0414,
+        "qa": 0.0384,
+        "external/WindowsTerminal.exe": 0.0482,
+        "unresolved": 0.0289,
+        "external/csrss.exe": 0.0158,
+        "external/WindowsAzureGuestAgent.exe": 0.0219
+      }
+    }
+  },
+  "9": {
+    "slow": {
+      "calls": 4,
+      "profileBit": 1,
+      "ready": 3,
+      "preempted": 1,
+      "events": 12,
+      "byFirst": {
+        "external/System": 2
+      },
+      "byCpu": {
+        "0": 2
+      },
+      "priorities": {
+        "7->15": 1,
+        "7->8": 1
+      },
+      "totalNs": 16597500,
+      "longestState": {
+        "28/5": 2,
+        "0/7": 1,
+        "31/1": 1
+      },
+      "longestFirst": {
+        "git-1": 3,
+        "external/WindowsTerminal.exe": 1
+      },
+      "preemptions": 2,
+      "preemptedMs": 0.0985,
+      "medianPreemptedMs": 0.04925,
+      "onOriginalCpuMs": {
+        "external/System": 0.0927,
+        "git": 0.0058
+      }
+    },
+    "other": {
+      "calls": 508,
+      "profileBit": 25,
+      "ready": 44,
+      "preempted": 25,
+      "events": 603,
+      "byFirst": {
+        "external/System": 21,
+        "external/wslservice.exe": 1,
+        "external/csrss.exe": 2,
+        "external/svchost.exe": 1,
+        "unresolved": 2,
+        "external/WindowsTerminal.exe": 1,
+        "external/WindowsAzureGuestAgent.exe": 1
+      },
+      "byCpu": {
+        "0": 17,
+        "1": 11,
+        "2": 1
+      },
+      "priorities": {
+        "7->8": 20,
+        "8->8": 3,
+        "7->13": 1,
+        "7->10": 1,
+        "7->14": 2,
+        "7->15": 1,
+        "7->9": 1
+      },
+      "totalNs": 873667400,
+      "longestState": {
+        "17/5": 504,
+        "34/1": 3,
+        "0/1": 1
+      },
+      "longestFirst": {
+        "external/csrss.exe": 504,
+        "git-4": 3,
+        "git-2": 1
+      },
+      "preemptions": 29,
+      "preemptedMs": 0.9021,
+      "medianPreemptedMs": 0.0349,
+      "onOriginalCpuMs": {
+        "external/System": 0.6342,
+        "git": 0.0856,
+        "external/wslservice.exe": 0.0271,
+        "external/csrss.exe": 0.0282,
+        "external/svchost.exe": 0.0553,
+        "unresolved": 0.0415,
+        "qa": 0.0083,
+        "external/WindowsTerminal.exe": 0.0022,
+        "external/conhost.exe": 0.0051,
+        "external/WindowsAzureGuestAgent.exe": 0.0146
+      }
+    }
+  },
+  "10": {
+    "slow": {
+      "calls": 1,
+      "profileBit": 0,
+      "ready": 0,
+      "preempted": 0,
+      "events": 3,
+      "byFirst": {},
+      "byCpu": {},
+      "priorities": {},
+      "totalNs": 4038900,
+      "longestState": {
+        "0/5": 1
+      },
+      "longestFirst": {
+        "git-3": 1
+      },
+      "preemptions": 0,
+      "preemptedMs": 0,
+      "medianPreemptedMs": null,
+      "onOriginalCpuMs": {}
+    },
+    "other": {
+      "calls": 511,
+      "profileBit": 29,
+      "ready": 52,
+      "preempted": 29,
+      "events": 617,
+      "byFirst": {
+        "external/System": 25,
+        "external/StartMenuExperienceHost.exe": 1,
+        "external/svchost.exe": 2,
+        "unresolved": 1,
+        "external/WindowsAzureGuestAgent.exe": 1
+      },
+      "byCpu": {
+        "1": 11,
+        "0": 17,
+        "2": 2
+      },
+      "priorities": {
+        "8->8": 2,
+        "7->8": 25,
+        "7->15": 1,
+        "7->16": 2
+      },
+      "totalNs": 877317200,
+      "longestState": {
+        "17/5": 509,
+        "34/1": 1,
+        "0/5": 1
+      },
+      "longestFirst": {
+        "external/csrss.exe": 508,
+        "git-4": 1,
+        "external/System": 1,
+        "git-5": 1
+      },
+      "preemptions": 30,
+      "preemptedMs": 1.0001,
+      "medianPreemptedMs": 0.04235,
+      "onOriginalCpuMs": {
+        "external/System": 0.7875,
+        "git": 0.1118,
+        "external/StartMenuExperienceHost.exe": 0.0074,
+        "external/svchost.exe": 0.0451,
+        "unresolved": 0.015,
+        "qa": 0.0116,
+        "external/WindowsAzureGuestAgent.exe": 0.0217
+      }
+    }
+  }
+}

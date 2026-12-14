@@ -1,0 +1,42 @@
+[
+  {
+    "id": 16825091609,
+    "node_id": "MDg6QXJ0aWZhY3QxNjgyNTA5MTYwOQ==",
+    "name": "owners-windows-2025",
+    "size_in_bytes": 121527,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16825091609",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16825091609/zip",
+    "expired": false,
+    "digest": "sha256:bf1f15fb369863935dd56f0ae46477401fd3f8f2dbc646a8ac126e244e9dd616",
+    "created_at": "2026-12-14T23:38:53Z",
+    "updated_at": "2026-12-14T23:38:53Z",
+    "expires_at": "2027-01-13T23:38:52Z",
+    "workflow_run": {
+      "id": 49420488522,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-k4-owners",
+      "head_sha": "2912018c34af6ef88ca603362af381cd9d0a7790"
+    }
+  },
+  {
+    "id": 16823462360,
+    "node_id": "MDg6QXJ0aWZhY3QxNjgyMzQ2MjM2MA==",
+    "name": "owners-windows-2022",
+    "size_in_bytes": 117532,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16823462360",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16823462360/zip",
+    "expired": false,
+    "digest": "sha256:277a3138e3539de9bf563c1f95ac3b33691c5d051925f57f2c785e58802b060f",
+    "created_at": "2026-12-14T23:38:14Z",
+    "updated_at": "2026-12-14T23:38:14Z",
+    "expires_at": "2027-01-13T23:38:14Z",
+    "workflow_run": {
+      "id": 49420488522,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-k4-owners",
+      "head_sha": "2912018c34af6ef88ca603362af381cd9d0a7790"
+    }
+  }
+]

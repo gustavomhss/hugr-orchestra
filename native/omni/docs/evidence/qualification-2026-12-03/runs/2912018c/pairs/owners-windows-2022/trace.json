@@ -1,0 +1,74 @@
+{
+  "diagnosticOnly": true,
+  "head": "2a0897a0c2b3f73a5aef5a67cd4145433fade2e5",
+  "run": "49421513743",
+  "kernel": "10.0.20348",
+  "image": "20261207.389.1",
+  "git": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+  "commits": {
+    "semver": "3e64fdbfce78bfbd2eb97bdbdc50ce4d62c9831b",
+    "commander": "bd4ae263f6966183f3c9e8b105fb5ae3c568c047"
+  },
+  "gitHash": "e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0",
+  "bin": "93d1c3cda38effa1bb80200a02b12551b1d68bb021bc1aa74814c49ad36aabef",
+  "tool": "17418cf44655ec12bbfd1accd706d8720a0aacd85e36b3b27f5721d0bdb47f79",
+  "input": "c96e4f369d70d77fc1c388f76869cd08bca20e405e6922876c1fafc8d5003431",
+  "cpus": [
+    "AMD EPYC 7763 64-Core Processor                ",
+    "AMD EPYC 7763 64-Core Processor                ",
+    "AMD EPYC 7763 64-Core Processor                ",
+    "AMD EPYC 7763 64-Core Processor                "
+  ],
+  "setup": [
+    {
+      "ms": 2092.6752,
+      "idle": [
+        207859,
+        216093,
+        208125,
+        215265
+      ]
+    },
+    {
+      "ms": 7094.9742,
+      "idle": [
+        212859,
+        221078,
+        213109,
+        220250
+      ]
+    },
+    {
+      "ms": 12107.279,
+      "idle": [
+        217859,
+        226109,
+        218109,
+        225281
+      ]
+    },
+    {
+      "ms": 17114.5251,
+      "idle": [
+        222812,
+        231046,
+        223093,
+        230281
+      ]
+    }
+  ],
+  "check": {
+    "hz": 10000000,
+    "switches": 436
+  },
+  "raw": "a821883d4dde1fa15cad0ecf7f7114c91fa38987e93a31e725663d13b180fa53",
+  "hz": 10000000,
+  "totals": {
+    "matched": 6120,
+    "preempted": 485,
+    "unpaired": 2,
+    "calls": 5120,
+    "switches": 587945
+  },
+  "events": "4bb3144b0d4d5905b577d2bbb3f82dcb0319eb51e0cadc6fc146b3592de8ccd6"
+}
