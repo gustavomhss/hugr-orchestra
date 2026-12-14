@@ -1,0 +1,51 @@
+name: Genesis resolve import inputs
+on:
+  push:
+    branches: [genesis-incremental-final-preflight-20261213]
+    paths:
+      - '.github/workflows/genesis-resolve-import-inputs.yml'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/resolve-import-inputs.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve exact staged inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16807909004/zip" > "$RUNNER_TEMP/genesis-drafts.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16816090345/zip" > "$RUNNER_TEMP/genesis-custody.zip"
+      - name: Apply exact relocations and recover pinned historical input material
+        run: |
+          set -euo pipefail
+          python3 docs/atlas-genesis-requalification/merge-maintenance/20261213/resolve-import-inputs.py "$RUNNER_TEMP/genesis-drafts.zip" "$RUNNER_TEMP/genesis-custody.zip" "$RUNNER_TEMP/genesis-input-resolution"
+      - name: Retain updated transport drafts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-import-transports-relocated
+          path: ${{ runner.temp }}/genesis-input-resolution/transports/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain operator-only input material
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-historical-input-material
+          path: ${{ runner.temp }}/genesis-input-resolution/operator-input-material/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain aggregate result
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-import-input-resolution-summary
+          path: ${{ runner.temp }}/genesis-input-resolution/summary/
+          if-no-files-found: error
+          retention-days: 30
