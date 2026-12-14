@@ -396,7 +396,14 @@ async function verifySessions(
   await writeFile(source, sample.text, { flag: "wx", mode: 0o600 })
   const marker = join(project, "marker.txt")
   assert.ok(!(await readdir(project)).includes("marker.txt"))
-  const sessions = []
+  const sessions: {
+    verify: Awaited<ReturnType<typeof runSession>>["verify"]
+    record: Awaited<ReturnType<typeof runSession>>["record"] & {
+      markerLines: number
+      tools: { name?: string; status: string; input: object; exit?: number; error?: string }[]
+      search: string
+    }
+  }[] = []
   for (const [index, prompt] of probePrompts.entries()) {
     const denied = index === 1
     const rules = denied ? resources.map((rule) => ({ ...rule, action: "deny" })) : []
