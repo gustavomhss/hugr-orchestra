@@ -1,51 +1,16 @@
-name: K4 Windows scheduler ownership only
+name: K4 scheduler reader path correction
 on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 defaults:
   run:
     working-directory: native/omni
     shell: bash
 jobs:
-  instrument:
-    if: github.repository == 'gustavomhss/hugr-orchestra' && github.run_attempt == 1
-    runs-on: windows-2022
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-        with:
-          persist-credentials: false
-          sparse-checkout: native/omni
-      - name: Compile disposable diagnostic, no qualification
-        run: |
-          rustup toolchain install --no-self-update
-          cargo build --release --locked --manifest-path qa/Cargo.toml --target-dir target
-      - name: Compile scheduler reader with the installed Windows SDK
-        shell: cmd
-        run: |
-          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSHOME=%%i"
-          if not defined VSHOME exit /b 1
-          call "%VSHOME%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64
-          if errorlevel 1 exit /b 1
-          cl /nologo /std:c++17 /EHsc /O2 /Fetarget\release\switches.exe scripts\switches.cpp
-          if errorlevel 1 exit /b 1
-      - name: Lock both executables
-        run: |
-          cd target/release
-          sha256sum omni-qa.exe switches.exe > SHA256SUMS
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: owner-probe
-          path: |
-            native/omni/target/release/omni-qa.exe
-            native/omni/target/release/switches.exe
-            native/omni/target/release/SHA256SUMS
-          if-no-files-found: error
-          retention-days: 7
   attribute:
-    needs: instrument
-    if: github.run_attempt == 1
+    if: github.repository == 'gustavomhss/hugr-orchestra' && github.run_attempt == 1
     strategy:
       fail-fast: false
       matrix:
@@ -70,6 +35,8 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: owner-probe
+          github-token: ${{ github.token }}
+          run-id: 49420488522
           path: native/omni/target/release
       - name: Correlate direct thread replacements on the original CPU
         run: |

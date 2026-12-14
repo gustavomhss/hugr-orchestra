@@ -25,6 +25,9 @@ const hash=path=>createHash("sha256").update(readFileSync(path)).digest("hex");
 const info={diagnosticOnly:true,head:env.GITHUB_SHA,run:env.GITHUB_RUN_ID,kernel:release(),
   image:env.ImageVersion,git,commits,gitHash:hash(git),bin:hash(binary),tool:hash(tool),
   input:hash(config),cpus:cpus().map(c=>c.model),setup:[]};
+assert.equal(info.bin,"93d1c3cda38effa1bb80200a02b12551b1d68bb021bc1aa74814c49ad36aabef");
+assert.equal(info.tool,"17418cf44655ec12bbfd1accd706d8720a0aacd85e36b3b27f5721d0bdb47f79");
+assert.equal(info.gitHash,"e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0");
 const save=()=>writeFileSync(resolve(out,"trace.json"),JSON.stringify(info,null,2));
 const call=(...args)=>execFileSync(tool,args,{encoding:"utf8",timeout:120000,stdio:["ignore","pipe","inherit"]});
 const names=()=>new Map(call("names").trim().split(/\r?\n/).map(line=>line.split(" ")));
@@ -35,6 +38,20 @@ const raw=resolve(out,"batches.jsonl");
 const events=resolve(out,"slices.jsonl");
 save();
 try {
+  // Verify the full writer -> reader path before the workload. Separate short trace, no Git.
+  const consume=(src,dest)=>Number(call("consume",src,dest).trim());
+  const sample=resolve(temp,"check.etl");
+  const sampleTable=resolve(temp,"check.txt");
+  call("start",sample);
+  let child;
+  try { child=spawnSync(tool,["names"],{stdio:"ignore",timeout:10000}); }
+  finally { call("stop",sample); }
+  assert(child.status===0 && child.pid>0);
+  const hz=consume(sample,sampleTable);
+  assert(Number.isSafeInteger(hz) && hz>0);
+  const lines=readFileSync(sampleTable,"utf8").trim().split("\n");
+  assert(lines.some(s=>s.split(" ").length===10 && Number(s.split(" ")[5])===child.pid),"missing known PID");
+  info.check={hz,switches:lines.length};
   const before=names();
   await settle(info.setup);
   save();
@@ -66,7 +83,8 @@ try {
       launches.push({i,j,start,end,pid,ns:row.pidNs[j]});
     }
   }
-  info.hz=Number(call("consume",log).trim());
+  info.hz=consume(log,table);
+  assert.equal(info.hz,hz);
   assert(Number.isSafeInteger(info.hz) && info.hz>0);
   const switches=[];
   for await (const line of createInterface({input:createReadStream(table)})) {
