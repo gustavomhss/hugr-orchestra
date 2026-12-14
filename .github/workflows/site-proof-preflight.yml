@@ -71,8 +71,9 @@ jobs:
         working-directory: packages/core
         run: |
           set -euo pipefail
-          bun test --timeout 30000 ./test/board-tools.test.ts 2>&1 | tee ../../site-task-evidence/board.log
+          bun test --timeout 30000 ./test/board-tools.test.ts ./test/omni-control-isolate.test.ts 2>&1 | tee ../../site-task-evidence/board.log
           grep -F 'reads the exact issue number returned by board_issue' ../../site-task-evidence/board.log
+          grep -F 'omni positive control: pass (suite:' ../../site-task-evidence/board.log
       - name: Typecheck the owning package
         id: types
         working-directory: packages/core

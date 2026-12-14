@@ -11,6 +11,14 @@ issue number. Maestro supplied a string to board_read 27 times. It did not
 dispatch an implementation. Four tests still failed, the diff was empty and
 no independent review was established. Preserve this outcome.
 
+## Preserved preparation failure
+
+Run 49332432853 on fc207c85a8df28ac358a4ede16cf69d3736f6f82 passed all
+eight board cases but the suite-level Omni control required a native process.
+The board-only selection made zero spawns. Typecheck and sandbox were skipped.
+Add the existing isolated Omni pair to that same command and require its suite
+verdict. Keep the original eight tests and suite control enabled.
+
 ## Inputs and limits
 
 - Task hugr-site-debit-06. Runtime base 7a32f2582a509f6507bf48c402d1bfb9f09e4410.
