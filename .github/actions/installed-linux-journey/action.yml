@@ -63,3 +63,21 @@ runs:
             .mcp.calls == 1 and .mcp.name == "issue_receipt" and
             .rendererReload == "same-backend-same-history" and
             .output.file == "delivery.txt" and (.output.sha256 | test("^[0-9a-f]{64}$")))' journey.json
+        if [[ "$GITHUB_WORKFLOW" == installed-linux-rehearsal && "$LIVE" == false ]]; then
+          test -s interrupted-profile-recovered.png
+          jq -e '
+            .observations as $o |
+            $o.recovery.exit.code == 0 and
+            $o.recovery.sessionRules == "unchanged" and $o.recovery.isolatedHistory == "unchanged" and
+            $o.recovery.backendBoundary.unauthenticatedRead == 401 and
+            $o.recovery.backendBoundary.unauthenticatedWrite == 401 and
+            ($o.interruption |
+              .crash.mainExit.signal == "SIGKILL" and .crash.allObservedIdentitiesTerminated == true and
+              .reopenedMainPID != .crash.mainPID and .reopenedBackendPID != .crash.backendPID and
+              .durable.pendingInput == "unchanged-unpromoted" and
+              .durable.repeatedAdmission == "same-receipt-no-new-event" and .durable.sessionRules == "unchanged" and
+              .durable.contextMessages == 1 and
+              .original.sessionRules == "unchanged" and .original.isolatedHistory == "unchanged" and
+              .profilePreference == "dark" and .databaseQuickCheck == "ok" and .exit.code == 0)
+          ' journey.json
+        fi

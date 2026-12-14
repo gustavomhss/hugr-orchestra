@@ -1,5 +1,6 @@
 import assert from "node:assert/strict"
 import { spawn } from "node:child_process"
+import { DatabaseSync } from "node:sqlite"
 import { mkdir, readFile, realpath, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { setTimeout } from "node:timers/promises"
@@ -64,7 +65,7 @@ try {
   const revision = (await git(["rev-parse", "HEAD"])).stdout.trim()
   const projectPath = await realpath(project)
 
-  const launch = async (generation: 1 | 2) => {
+  const launch = async (generation: 1 | 2 | 3 | 4) => {
     const native = await prepareProfile({ profile: join(temp, "linux-release-profile"), appId: receipt.appId,
       cellId: "release-linux-x64-deb", packageSha256: receipt.installer.sha256, generation })
     for (const name of ["ORCHESTRA_TEST_HOME", "SHELL", "ENV", "BASH_ENV"]) delete native.environment[name]
@@ -148,7 +149,31 @@ try {
       await verifyFile(receipt.executable)
       return { ...exit, closeRequest: await closeRequest }
     }
-    return { renderer, health, pid, native, policy, quit }
+    const interrupt = async () => {
+      assert.equal(process.env.GITHUB_WORKFLOW, "installed-linux-rehearsal")
+      assert.equal(process.env.ORCHESTRA_INSTALLED_RELAY, undefined)
+      assert.equal(generation, 3)
+      await observe(known, observedMain)
+      const backend = [...known.values()].find((item) => item.pid === health.body.pid)
+      assert.ok(backend && backend.pid !== observedMain.pid)
+      const currentMain = await identity(observedMain.pid)
+      const currentBackend = await identity(backend.pid)
+      assert.equal(currentMain?.startTicks, observedMain.startTicks)
+      assert.equal(currentBackend?.startTicks, backend.startTicks)
+      assert.equal(lifecycle.exit, undefined)
+      // Only the exact two observed children of this disposable installed rehearsal are interrupted.
+      process.kill(backend.pid, "SIGKILL")
+      assert.equal(child.kill("SIGKILL"), true)
+      const mainExit = await waitFor("interrupted Desktop exit", async () => lifecycle.exit, 15_000)
+      assert.deepEqual(mainExit, { code: null, signal: "SIGKILL" })
+      const cleanup = await emergency(known)
+      const ended = await remaining(known)
+      assert.ok(ended.every((item) => item.terminated))
+      await verifyFile(receipt.executable)
+      return { mainPID: observedMain.pid, backendPID: backend.pid, mainExit, allObservedIdentitiesTerminated: true,
+        cleanupScope: cleanup.qualification }
+    }
+    return { renderer, health, pid, native, policy, quit, interrupt }
   }
   const first = await launch(1)
   const { renderer, health, pid, native, policy } = first
@@ -230,6 +255,42 @@ try {
     result.step = "reopened-normal-quit"
     result.observations.recovery = { ...recovery, mainPID: reopened.pid, backendPID: reopened.health.body.pid,
       exit: await reopened.quit() }
+
+    // The normal restart evidence remains separate. A third launch admits only local, unscheduled data.
+    known.clear()
+    const interrupted = await launch(3)
+    result.step = "admit-durable-interruption-witness"
+    const witness = await task.prepareInterruption(interrupted.renderer, interrupted.health.origin)
+    result.step = "interrupt-owned-installed-processes"
+    const crash = await interrupted.interrupt()
+    result.observations.interruption = { crash, witness: { sessionID: witness.sessionID, messageID: witness.messageID,
+      admittedSeq: witness.admittedSeq } }
+
+    known.clear()
+    const recovered = await launch(4)
+    assert.notEqual(recovered.pid, interrupted.pid)
+    assert.notEqual(recovered.health.body.pid, interrupted.health.body.pid)
+    assert.equal(recovered.native.userData, interrupted.native.userData)
+    assert.equal(recovered.native.database, interrupted.native.database)
+    result.step = "verify-interrupted-installed-profile"
+    const durable = await witness.verify(recovered.renderer, recovered.health.origin)
+    const original = await task.recover(recovered.renderer, recovered.health.origin)
+    await expect(recovered.renderer.locator("html")).toHaveAttribute("data-color-scheme", "dark")
+    const profile = await recovered.renderer.evaluate(() => localStorage.getItem("orchestra-color-scheme"))
+    assert.equal(profile, "dark")
+    await recovered.renderer.screenshot({ path: join(evidence, "interrupted-profile-recovered.png"), animations: "disabled" })
+    const exit = await recovered.quit()
+    // Inspect only the isolated rehearsal database after all owned processes have stopped.
+    const db = new DatabaseSync(recovered.native.database, { readOnly: true })
+    try {
+      const check = db.prepare("PRAGMA quick_check").all().map((row) => row.quick_check)
+      assert.deepEqual(check, ["ok"])
+    } finally {
+      db.close()
+    }
+    result.observations.interruption = { crash, durable, original,
+      reopenedMainPID: recovered.pid, reopenedBackendPID: recovered.health.body.pid,
+      profilePreference: profile, databaseQuickCheck: "ok", exit }
   }
   result.status = "passed"
   result.step = "completed"

@@ -197,6 +197,58 @@ export async function dailyTask(input: {
       }
       return {
         receipt,
+        async prepareInterruption(page: Page, origin: string) {
+          assert.ok(!relay && rehearsal, "Interruption witness is restricted to the scripted rehearsal")
+          const read = connect(page, origin)
+          const created = await read<{ data: { id: string; location: { directory: string } } }>("/api/session", {
+            location: { directory: project }, agent: "maestro", model: { providerID: "fixture", id: "delivery" },
+          })
+          const sessionID = created.data.id
+          assert.match(sessionID, /^ses_[\w-]+$/)
+          assert.equal(created.data.location.directory, project)
+          const route = "/api/session/" + sessionID
+          const permission = [{ permission: "edit", pattern: "*", action: "deny" }]
+          assert.deepEqual(await read(route + "/permission-rules", { permission }), { data: permission })
+          const synthetic = "Synthetic durable context for installed interruption qualification."
+          const contextID = (await read<{ data: { id: string } }>(route + "/synthetic", { text: synthetic, resume: false })).data.id
+          const payload = { prompt: { text: "Unscheduled durable input for installed interruption qualification." },
+            delivery: "steer", resume: false }
+          type Admission = { data: { id: string; sessionID: string; prompt: { text: string }; admittedSeq: number; promotedSeq?: number } }
+          const admission = await read<Admission>(route + "/prompt", payload)
+          assert.equal(admission.data.sessionID, sessionID)
+          assert.equal(admission.data.prompt.text, payload.prompt.text)
+          assert.ok(Number.isSafeInteger(admission.data.admittedSeq) && admission.data.admittedSeq > 0)
+          assert.equal(admission.data.promotedSeq, undefined)
+          const snapshot = async (read: Request) => {
+            const context = await read<{ data: Message[] }>(route + "/context")
+            const history = await read<{ data: unknown[]; hasMore: boolean }>(route + "/history")
+            const recovery = await read<{ data: { state: string; wakePending: boolean } }>(route + "/recovery")
+            const rules = await read(route + "/permission-rules")
+            assert.equal(history.hasMore, false)
+            assert.ok(history.data.length >= 3)
+            assert.equal(context.data.length, 1)
+            assert.deepEqual(context.data.map((message) => [message.id, message.type, message.text]), [[contextID, "synthetic", synthetic]])
+            assert.deepEqual(rules, { data: permission })
+            assert.equal(recovery.data.state, "idle")
+            assert.equal(recovery.data.wakePending, false)
+            return { context, history, recovery, rules }
+          }
+          const before = await snapshot(read)
+          return {
+            sessionID, messageID: admission.data.id, admittedSeq: admission.data.admittedSeq,
+            async verify(page: Page, origin: string) {
+              const reopened = connect(page, origin)
+              // Compare the durable state before an exact idempotent re-admission can change anything.
+              assert.deepEqual(await snapshot(reopened), before)
+              const duplicate = await reopened<Admission>(route + "/prompt", { ...payload, id: admission.data.id })
+              assert.deepEqual(duplicate, admission)
+              assert.deepEqual(await snapshot(reopened), before)
+              return { sessionID, messageID: admission.data.id, admittedSeq: admission.data.admittedSeq,
+                contextMessages: before.context.data.length, historyEvents: before.history.data.length,
+                pendingInput: "unchanged-unpromoted", repeatedAdmission: "same-receipt-no-new-event", sessionRules: "unchanged" }
+            },
+          }
+        },
         async recover(page: Page, origin: string) {
           const reopened = connect(page, origin)
           assert.deepEqual(await reopened<string[]>("/api/trust"), trusted)
