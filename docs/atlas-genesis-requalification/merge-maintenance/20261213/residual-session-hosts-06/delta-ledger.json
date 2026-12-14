@@ -1,0 +1,3704 @@
+{
+  "schema": "genesis.residual-session-hosts-author-supplement/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "previous_operator_artifact": 16712874088,
+  "previous_review_artifact": 16713930213,
+  "patches": [
+    {
+      "id": "S1:s1.subslice01.config-project-supplement",
+      "key": "s1.subslice01.config-project-supplement",
+      "group": "config-project",
+      "base": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-02/bodies/s1.subslice01.config-project-supplement.md",
+        "git_blob": "c18da3f7487ddf50daca96c04a300a76f72fbfe4",
+        "bytes": 25515
+      },
+      "output": {
+        "commit": "f74b915e220c2bb2461f436dd13a856ef5a76288",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-session-hosts-06/bodies/s1.subslice01.config-project-supplement.md",
+        "git_blob": "7a7f9888bb676a3065dec0ce398b32d397ba6c7e",
+        "bytes": 26471
+      },
+      "anchor": "## C. Historical coverage, supporting leaves and remaining evidence limits",
+      "patch": "**Residual Session/Host delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** The current strict-input and legacy fixture declarations corroborate the prior bounded decoder correction: current and legacy unknown settings, duplicate properties, explicit retired compatibility, extensible fields, legacy permission checks and trusted_projects retention are distinct cases. Live-policy fixtures declare same-metadata edits as a refresh case. Placement, move, rename and repository-cache tests are routed here as targeted source/receipt obligations, not passed results. Preserve the original accepted pin and the unresolved current configuration predecessor identity; these fixture titles do not themselves prove current runtime enforcement, successful migration or rollback.\n\nSource identities, fixture scope and unresolved applicability: residual-session-hosts-06 ledger. Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/config/config-global.test.ts",
+          "git_blob": "69d882aeab231bb1b3573fa4305b3b21dfeeb3fb"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/config/config-legacy-strict-input.test.ts",
+          "git_blob": "099249ec3e7f64de5c925ffa2d95a38f1404ab2e"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/config/config-live-policy.test.ts",
+          "git_blob": "626239d8db2cf3dd313cc4bd399a5fc1c7263e51"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/config/config-strict-input.test.ts",
+          "git_blob": "1f72eeb950a18075f88dabb17b6b11219dfc3d9b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/location-mutation.test.ts",
+          "git_blob": "a33500f0e9074a77a53f5b033030dfb43608b091"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/move-session.test.ts",
+          "git_blob": "4d1e31224db73d86a41970f7ef15ad75c64d1735"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/rename-guard.test.ts",
+          "git_blob": "a2b05b73d18fa5f183a381c4f3b802e5c42fdeef"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/repository-cache.test.ts",
+          "git_blob": "d7b4696fbe4ab4693f5c4c80b93ab51664db6e7f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/session-parent-placement.test.ts",
+          "git_blob": "d5530dbcd75d9eb04efc9b2f17e8743567a5b59a"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "id": "S1:s1.core.security",
+      "key": "s1.core.security",
+      "group": "security",
+      "base": {
+        "commit": "ac142cbb7cfc75f6eaad114558984d505ffaa658",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/final-contract-deltas/bodies/s1.core.security.md",
+        "git_blob": "602230dc9cf7af54f0c37c0386f79870a51fb9a9",
+        "bytes": 11738
+      },
+      "output": {
+        "commit": "f74b915e220c2bb2461f436dd13a856ef5a76288",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-session-hosts-06/bodies/s1.core.security.md",
+        "git_blob": "711be04e68ebae7d471395b04283826f748c3aae",
+        "bytes": 12875
+      },
+      "anchor": "## Historical source anchors",
+      "patch": "**Residual Session/Host delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** The axe image-observation source now separates the verified runner/bundle from captured document data and confines the generated fixture under a nonce-based policy; the result remains scoped to the image-alt observation, not an audit of arbitrary live pages. The WebSearch tool description explicitly identifies third-party disclosure and warns against sending private material without owner authorization. The launch-readiness ledger is historical and separates the non-sandbox campaign from deferred sandbox work. Credential, permission, capability admission, guarded-client and MCP fixtures are retained as source evidence for their own controls. The deadline/cancellation fixture declarations distinguish an aborted or bounded request from provider success; no actual external effect, system security guarantee, new sandbox proof or current execution result is inferred.\n\nSource identities, fixture scope and unresolved applicability: residual-session-hosts-06 ledger. Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/audits/launch-readiness-2026-12-07.md",
+          "git_blob": "6bd6ab445cf0c0f066934349af486898db84ad81"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/review-toolkit/axe-browser.ts",
+          "git_blob": "e8935a4cb180cad309d4925942883dc923c0522a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/websearch.txt",
+          "git_blob": "6d02eaab19d22f726a176ced39e1ebb2eb135277"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/capability-mcp-admission.test.ts",
+          "git_blob": "196310b3ba52e1f012cfb892d083da4fa733a700"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/credential-file-key.test.ts",
+          "git_blob": "f37910911b062748487befd41836d2b1d056c13f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/credential-windows-acl.test.ts",
+          "git_blob": "dd6024a421ccda01e2c0ba1437739a1b6bebe326"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/http-guarded-client.test.ts",
+          "git_blob": "9784b73b802768351760f69219f4916a4770a2ce"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/mcp/request-cancellation-fixture.ts",
+          "git_blob": "faa62deb0781413fa7d4996ef10a1f0d96a8a65b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/mcp/request-cancellation.test.ts",
+          "git_blob": "b23b6cae7b4084070bb17f949ea28d02e3f0ece9"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/mcp/request-deadline.test.ts",
+          "git_blob": "6e309ac9c904ba72a4e02829831baec6159584d4"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/mcp/stdio-overflow.test.ts",
+          "git_blob": "cd50f32483ac7601282ca94e1899bf1b0b8ab5c8"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/permission-audit.test.ts",
+          "git_blob": "558ac14a9d8b4fe4d8809ec013ba263927a29026"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/review-toolkit/lucy-c03-axe-runtime.test.ts",
+          "git_blob": "6d9af471d5ceda459bebf24ab039029cdeac5da4"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/tool-websearch.test.ts",
+          "git_blob": "9edd1584813cf4ad91703e6bde5e6560e4d56b5f"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "id": "S1:s1.subslice02.tools-security-completion",
+      "key": "s1.subslice02.tools-security-completion",
+      "group": "tools",
+      "base": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-02/bodies/s1.subslice02.tools-security-completion.md",
+        "git_blob": "1336ab4724696c04032ea1d45777ebf80108b57c",
+        "bytes": 20419
+      },
+      "output": {
+        "commit": "f74b915e220c2bb2461f436dd13a856ef5a76288",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-session-hosts-06/bodies/s1.subslice02.tools-security-completion.md",
+        "git_blob": "2135460cc64b03a3d62fe0ab1097ee9d41a2afad",
+        "bytes": 21549
+      },
+      "anchor": "## Índice exato das fontes usadas",
+      "patch": "**Residual Session/Host delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** ReadFormats now carries an AuthorizedSource, opens through the source-bound filesystem helper and revalidates the captured file identity; the Git placement path accepts the same source context. Distinguish authority at acquisition from output formatting and retained reference retrieval. Backend toolkit supplies executable artifacts and notices separately to the pinned install port; the cargo-machete notice source changes mirror while preserving its declared archive and member digest. That does not prove a successful download or installed toolkit. Read acquisition, format, reference, sharing, npm and cache fixtures are routed to the applicable source contract and historical receipts. The sampled read fixtures declare source revalidation and both owner/recipient placement obligations. No test rerun, runtime equivalence or unconditional permission guarantee.\n\nSource identities, fixture scope and unresolved applicability: residual-session-hosts-06 ledger. Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/backend-toolkit/index.ts",
+          "git_blob": "4902f09245edefdd95e523d600e34156bcbe6566"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/backend-toolkit/packs/cargo-machete.notices.json",
+          "git_blob": "ae29a58b16e680442ebcf715014bd920d95c7cbf"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read-formats.ts",
+          "git_blob": "54f26a4552853f538ddf452945c0d8c65684161b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/fixture/read-tool.ts",
+          "git_blob": "39a5947a79f3dc93276549803531048ebe7caba5"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/fixture/sdk-registry.ts",
+          "git_blob": "0fb0560a79e8f6aaf6af04558e1633ab99c1797d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/npm-config.test.ts",
+          "git_blob": "7727af9ad8b037b3c01c7ce7c916df1884a061b4"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/npm-sdk.test.ts",
+          "git_blob": "716a41388649c2748ca53938224bf52e448fc735"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/reference.test.ts",
+          "git_blob": "6254ed94aaff8aea63dbddb661a78c0e18106e23"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/tool-read-acquisition.test.ts",
+          "git_blob": "35028cb9f7a158005b8d9c8dc78a939af03179f7"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/tool-read-format-output.test.ts",
+          "git_blob": "c88a85147849a17ea53be6fb8333cead7e5eb80c"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/tool-read-observation.test.ts",
+          "git_blob": "a778d1e8b91d852b5b4dfaa544a2a7a72eb09829"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/tool-read-reference-store.test.ts",
+          "git_blob": "f8e100638427e2cbc451c1487a8cd0f2d73a7c82"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/tool-read-sharing.test.ts",
+          "git_blob": "5b3575e0e3b4d98333c117d9b3d7024033223465"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/tool-read-source.test.ts",
+          "git_blob": "93aa2f9bc9e5ee042b93ee00c44573554ebc0bef"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "id": "S1:s1.core.models",
+      "key": "s1.core.models",
+      "group": "models",
+      "base": {
+        "commit": "2cc64f7d3e0fcd3472172a50d102aae4fa9a7d27",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-api-01/bodies/s1.core.models.md",
+        "git_blob": "27923e1a3f3c3b7d16fc7742e2722545eb32bab2",
+        "bytes": 9229
+      },
+      "output": {
+        "commit": "f74b915e220c2bb2461f436dd13a856ef5a76288",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-session-hosts-06/bodies/s1.core.models.md",
+        "git_blob": "6dc78226d7c55e5e983e1278a5cf20dec515dd0b",
+        "bytes": 10249
+      },
+      "anchor": "## Historical source anchors",
+      "patch": "**Residual Session/Host delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** ModelExecution now delegates option resolution to ModelExecutionOptions and explicitly refuses an unqualified registered host. Core's provider ownership index names embedded models and the provider/models-dev/variant plugin surfaces. Plugin wire uses the shared Agent.EngineID rather than a closed two-engine union; that is syntax, not registration. Direct Gemini native provider routing and external Gemini Plugin Mode remain separate. The sampled native Gemini and normalized-stream fixtures distinguish valid terminal evidence from usage-only or truncated streams and retain the declared interruption/error boundaries. Model/SDK fixture scope and live-provider claims require exact receipts; registration and model readiness are not a successful request.\n\nSource identities, fixture scope and unresolved applicability: residual-session-hosts-06 ledger. Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/README.md",
+          "git_blob": "1a6e172a496160d180ff50e81177e7d6750ae837"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/model-execution-options.ts",
+          "git_blob": "4d9dab03238df15c60e10805a1012b361751011b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/model-execution.ts",
+          "git_blob": "bd6841cb08537af9668fc619a72e1b45c16a78ba"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/plugin/models-dev.test.ts",
+          "git_blob": "d448ae7bc20014b0fda3d85887f893053395b491"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/session-runner-model.test.ts",
+          "git_blob": "1a56861104d4bea8514672bc79b26c5daf368537"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/llm/test/provider/gemini.test.ts",
+          "git_blob": "14dcb39bba181ffd0430e1c55b8679a305515df1"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/llm/test/terminal-stream.test.ts",
+          "git_blob": "bbbc98dc765f4805c98a58c2d80c15843908c334"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/plugin/src/wire.ts",
+          "git_blob": "fc18173aada42cd4b419052388645855374842ef"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "id": "S1:s1.core.runtime",
+      "key": "s1.core.runtime",
+      "group": "runtime",
+      "base": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/bodies/s1.core.runtime.md",
+        "git_blob": "32338673684451bedad09885f071e7b9bdfd6e57",
+        "bytes": 10423
+      },
+      "output": {
+        "commit": "f74b915e220c2bb2461f436dd13a856ef5a76288",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-session-hosts-06/bodies/s1.core.runtime.md",
+        "git_blob": "fa0471636f613d6b18c8270756a919a13e6d889b",
+        "bytes": 11193
+      },
+      "anchor": "## Historical source anchors",
+      "patch": "**Residual Session/Host delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** The version module declares an advisory listener marker for the Desktop-owned server; it is not health or readiness. Activity/installation/distribution/cache/Omni and startup-profile fixture declarations are routed to the existing native lifecycle and packaging receipts without changing their source, architecture, signature or applicability. Preserve the exact prior installed matrix and the separately unresolved full-suite failures. No new installation, native process observation or performance result.\n\nSource identities, fixture scope and unresolved applicability: residual-session-hosts-06 ledger. Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/installation/version.ts",
+          "git_blob": "1013f1aa3b23e368d1f26a5b98a4e245c3ba094d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/activity-cpu.test.ts",
+          "git_blob": "f3145ebffeaea2dbba3ddb743456daee09b8e3c0"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/distribution-bundle-boundaries.test.ts",
+          "git_blob": "11e1546f9fa54f84df038d9e5a481e1753e0dd9d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/effect/activity-spawner.test.ts",
+          "git_blob": "9710e2a411d1adb50bf08fb9906bba0db536c022"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/fixture/distribution-bundle.ts",
+          "git_blob": "47f861be4da96180e1984dfc7d583f315c2f1421"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/fixture/mac-startup-profile.ts",
+          "git_blob": "bb9777363c2fd6f5b485eb463337a7aebaaae254"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/preload.ts",
+          "git_blob": "380204a84af2b3179001bc94af7215762340754d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/setup-bun-cache.test.ts",
+          "git_blob": "ccc2ecaa32e05ccc256461d9419a0925b4dcbd6c"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/tcp-proxy-startup.test.ts",
+          "git_blob": "3591007b1965a03fdb3a3d6f20aefd7a39e73925"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/test-omni-control.test.ts",
+          "git_blob": "314aee6c21c2ce9c2b6153922a2ec76ff8526031"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "id": "S1:s1.core.session-execution",
+      "key": "s1.core.session-execution",
+      "group": "execution",
+      "base": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/bodies/s1.core.session-execution.md",
+        "git_blob": "dc42ae287158d3e17a68d4bcdfa69fcb37a7ca3a",
+        "bytes": 9131
+      },
+      "output": {
+        "commit": "f74b915e220c2bb2461f436dd13a856ef5a76288",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-session-hosts-06/bodies/s1.core.session-execution.md",
+        "git_blob": "8e6b3708e61c3fb55ea0c0d68986be4de82a4802",
+        "bytes": 10731
+      },
+      "anchor": "## Historical source anchors",
+      "patch": "**Residual Session/Host delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** Core Location service composition now includes ExecutionHost, and the runner export surface exposes shared HostedDelivery and HostedToolSettlement. Session error declares PromptBlockedError for installed hook refusal. System-context ownership refers to the selected host, not only Claude. Process.wait distinguishes a wait timeout from an execution deadline and reports executionTimedOut/stopConfirmed separately. AgentTerminal completes the output inspection on timeout, preserving denial and truncation rather than claiming success. Task routing uses the selected registered host's provider, re-resolves the parent and engine/model after admission waits, refuses wrong-provider explicit-host fallback and verifies child/parent placement. HostedStream validates host event lifecycle separately from Core-owned execution events; failure cannot become success through later frames. HostedToolSettlement permits one matching authorized post-effect callback and does not re-run a claimed callback after uncertainty. The sampled conformance, delivery, settlement and recovery fixtures assert their corresponding conditions only. Preserve the durable prompt and workflow-owner boundaries, the local coordination limit, and external-effect uncertainty. No new provider call, restored database, distributed lock or executed fixture is inferred.\n\nSource identities, fixture scope and unresolved applicability: residual-session-hosts-06 ledger. Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/location-services.ts",
+          "git_blob": "6f4b3a7e7c5168f5f5a5e7772c76a2c0c60c631e"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/error.ts",
+          "git_blob": "1ee72e9e23fa0404d2d2c9cd4a65d6d69ab257fe"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/runner/hosted-stream.ts",
+          "git_blob": "33bdcac1396549c27157dad79d6d24b75f47f087"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/runner/hosted-tool-settlement.ts",
+          "git_blob": "449ba291c8ae08f50fc69059c561ac2c3b223afa"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/runner/index.ts",
+          "git_blob": "8faffa8d54691ce3103acca80ba49bae9466ddb3"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/system-context/registry.ts",
+          "git_blob": "46596dde4d30bc402377f19bac233e26c81003c1"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/agent-terminal.ts",
+          "git_blob": "566ebe3da1d3e120aa3e48f16dffa380ca0d2712"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/process.ts",
+          "git_blob": "cd9e5a6d680ab8f383e86b8ceb101bd2d8bc5a3f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/task.ts",
+          "git_blob": "18387f1f55bdef6cb0d26b8fb7c75c9f22151ea9"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/agent-terminal.test.ts",
+          "git_blob": "6fe93b7494e8059cd06e64d740ab7dddc389d1bf"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/fixture/plugin-host-conformance.ts",
+          "git_blob": "fda8feb7c9117ba3c67272b378c793b9f9ba40fd"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/fixture/plugin-reference-adapter.ts",
+          "git_blob": "ed45fccf9de4a861c69e09a8e5d86e1d2aaedbe0"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/fixture/tool-task.ts",
+          "git_blob": "b5e7052c763c7c9f5fcd3b88aa14ddb2d34c6de7"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/host.test.ts",
+          "git_blob": "23df6d84cb08773a8e45c650b032bfbd93036b2b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/plugin-host-boundaries.test.ts",
+          "git_blob": "cd7134114d1160c35348336665a842579b56ca64"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/plugin-host-conformance.test.ts",
+          "git_blob": "3e20464b943cf368ee8072fa3af0ed34cafefceb"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/plugin-host-delivery.test.ts",
+          "git_blob": "729357cbacc1ef1da834ee4ea8d319128dc45fe9"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/plugin-host-settlement.test.ts",
+          "git_blob": "92f09cea8197b681f0f07a901954bc71bc88497b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/plugin-host-v1-acceptance.test.ts",
+          "git_blob": "70ee8baeb3444b997da26cda32f5231e70711042"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/plugin-reference-adapter.test.ts",
+          "git_blob": "0b1360dc23f37e37361a51cfc418cb9808df72bb"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/session-backup-recovery.test.ts",
+          "git_blob": "2f7262187893bacb3ee1065be360aaff645cc6e7"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/session-process.test.ts",
+          "git_blob": "36aff9ae708202b898decd5de4a817154aac0590"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/session-revert-concurrency.test.ts",
+          "git_blob": "db635be67d5c48708d20f0cedb1d2c86b41ef5e5"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/session-run-coordinator-exclusive.test.ts",
+          "git_blob": "8f28a1c7f67e7512d0144653269d951741430ad4"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/session-runner-execution-host-ports.test.ts",
+          "git_blob": "f388774ae1df908b474b4ecda22059f777fc6a96"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/session-runner-execution-host.test.ts",
+          "git_blob": "e65c1af5323e6d71307390fec7c33d4a33416960"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/session-runner-gemini.test.ts",
+          "git_blob": "5185bc42338fa078fa444eb0636881e6e30caa0f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/session-runner-harness.ts",
+          "git_blob": "66a6e115ecf50849f767485bfc28dd09a15bf5d1"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/tool-bash.test.ts",
+          "git_blob": "c01b8e0c74cef76d400e8fa7f1adfd03d12135e0"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/tool-task-cold.test.ts",
+          "git_blob": "b1787f4ca4996c23ae6d21623941de8faef022cf"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/tool-task-plugin-routing.test.ts",
+          "git_blob": "c4a05bf2d2e9ebd7f7b2d3a473530f02ea4d3eef"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "id": "S3:s3-l1-integrations",
+      "key": "s3-l1-integrations",
+      "group": "hosts",
+      "base": {
+        "commit": "278f032b12b974aef48d2dcf5453ba23140b4db8",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-desktop-renderer-05/bodies/s3-l1-integrations.md",
+        "git_blob": "dffc6fb1c627310cad14ded0f1fab600b4f5ff69",
+        "bytes": 27065
+      },
+      "output": {
+        "commit": "f74b915e220c2bb2461f436dd13a856ef5a76288",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-session-hosts-06/bodies/s3-l1-integrations.md",
+        "git_blob": "8c1e8607320e39629e17cdfcff01f22cf476291a",
+        "bytes": 29337
+      },
+      "anchor": "## 11. Alcance e gaps que acompanham o resultado",
+      "patch": "**Residual Session/Host delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** The source packages Common, Gemini and GLM declare their own workspace, test and typecheck contracts, not executed builds. Claude's account service keeps a shared serialized observation/cache with distinct legacy metadata and fresh unknown; catalog availability, delivery selection and tool-settlement paths delegate to their shared owners. The current Plugin Mode screen scopes registered-host inventory and managed sign-in attempt identity; completion of browser authorization is not authenticated account or entitlement. Common's ACP output validates Session identity and terminal evidence, preserves bounded raw permission observations for correlation, and keeps browser-attempt lifetime owned until process cleanup joins. Installation observation uses explicit owner overrides and bounded read-only adapter commands. Gemini's managed version-bound profile refreshes the native rule without claiming native credential ownership; configuration and model selection checks precede handoff, and uncertain delivery or a mismatched conversation refuses replay. Core owns MCP execution and settlement; passive vendor observations do not authorize effects. GLM source-build policy pins ZCode 0.18.4 and its source, preserves native registry/transport and bounded non-secret observations; command acknowledgement, independent receipt, projection and native request attribution are distinct. It refuses unresolved delivery and incomplete frames, and native account, model and instruction profile identity remain adapter-owned. The historical WP01 inventory/design and WP02 conformance/execution-plan records are not current live subscription evidence; the production delivery record supersedes historical ordering only in its stated scope. Fixture paths are mechanically routed by adapter and contract and need original-run/applicability reconciliation. Do not mistake package registration, a native receipt, or controlled test peers for current authenticated service acceptance or complete native-tool enforcement.\n\nSource identities, fixture scope and unresolved applicability: residual-session-hosts-06 ledger. Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/specs/plugin-mode/conformance-wp02.md",
+          "git_blob": "cbf86c2f278ecdfec608e0a06fd8f8c3f77e94b1"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/specs/plugin-mode/execution-plan.md",
+          "git_blob": "1f03764bd2d5373aeaab56231de87019c4b07173"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/specs/plugin-mode/inventory-wp01.md",
+          "git_blob": "193b2f65509d78d27e9136651b2311e90c485fd1"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/specs/plugin-mode/review-wp01.md",
+          "git_blob": "5e4b4f7b9a87062128e87b065495a3cbc59d114f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/claude-code/src/v2/account.ts",
+          "git_blob": "373aeeada99d9940f50ec8bcffd34a7f66442e62"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/claude-code/src/v2/catalog.ts",
+          "git_blob": "0541473e934bb6c5e8eb6eea53ce71511c13e23b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/claude-code/src/v2/delivery.ts",
+          "git_blob": "6a9a2ebc5ee64f0ea03dbdddd063f1d52ff2401e"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/claude-code/src/v2/tool-hooks.ts",
+          "git_blob": "2bb5c019778fd34baa747d7a7755444990f6aa5a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/claude-code/test/credential-access.test.ts",
+          "git_blob": "f207a10106dd92bd79cd44f909964970e119b30d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/claude-code/test/fixture/model-eligibility.ts",
+          "git_blob": "6d064f27a8ea755035247b70f176de11b38ab760"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/claude-code/test/v2-account.test.ts",
+          "git_blob": "85f137b4857e50faceba046a0ef11a99e2dbc213"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/claude-code/test/v2-catalog.test.ts",
+          "git_blob": "8e217c132bd8e4c7f5aff5bd0ecbd66dff9d5299"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/claude-code/test/v2-delivery.test.ts",
+          "git_blob": "26bc354b03fa8622999ac615e6b69fff7b4cee92"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/claude-code/test/v2-model-eligibility.test.ts",
+          "git_blob": "3cc7c0be32fcf2261b4d425cd7699d498cbe7c25"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/claude-code/test/v2-model-execution.test.ts",
+          "git_blob": "994610dd93248b944f8e1a040d57c6c35215f3dd"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/claude-code/test/v2-runner-model-eligibility.test.ts",
+          "git_blob": "376385bb1bc6f41ec67cdb3cbfca5273541509f6"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/common/bunfig.toml",
+          "git_blob": "d79dc6e54b6d043bd05b0064f921062696bd6b80"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/common/package.json",
+          "git_blob": "2cd2b1cde88891a1c940755d620af07780e89bca"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/common/src/acp-output.ts",
+          "git_blob": "3942ff61329178f21f77e46afcc974c33b901cb4"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/common/src/acp-permissions.ts",
+          "git_blob": "2b8bb65552e260ae12647528899a6d31cbcc0163"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/common/src/browser-authorization.ts",
+          "git_blob": "9436f76a7126a49520ec3fb8c63befed51f79b83"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/common/src/cli-observation.ts",
+          "git_blob": "e6d6c0d30d6e48efc2f6ed3efc915f54036f6eec"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/common/src/hosted-text.ts",
+          "git_blob": "c3336ab67af1c368d7bcf4b70946ae94338d38bb"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/common/src/installed-runtime.ts",
+          "git_blob": "eca666da1125d66b368fe4c1b25afffca2f8723f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/common/test/acp-output.test.ts",
+          "git_blob": "9ee3285d7b3cc0b9d9807e74e0fea80d0bdb4f49"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/common/test/acp-permissions.test.ts",
+          "git_blob": "0f80cfbe3f724ae38473a151c592857118d56c18"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/common/test/fixture/peer.ts",
+          "git_blob": "79b6c1ce5bf637d61b982a7f0564fa7e5238451b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/common/test/installed-runtime.test.ts",
+          "git_blob": "2d2b2844ca885231de4aafd1ccb41f851cfeff01"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/common/test/process.test.ts",
+          "git_blob": "88a027b073081056470939650f9f40d4e8ce3546"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/common/tsconfig.json",
+          "git_blob": "ebf498e9a70943d703288d28a71e1a4e59643498"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/bunfig.toml",
+          "git_blob": "d79dc6e54b6d043bd05b0064f921062696bd6b80"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/package.json",
+          "git_blob": "e911b69c2b719aaccc5f41e17685ada3506dc9ab"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/src/instruction-profile.ts",
+          "git_blob": "9a36ffd0ef3c33fb6982e220dee6bbc182bf86cb"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/src/mcp.ts",
+          "git_blob": "2e472c687eb1e29295bebd1b02553827251dd653"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/src/native-configuration.ts",
+          "git_blob": "1a522d0abdc85a13acadf52b799dfcb85e82ae06"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/src/permission.ts",
+          "git_blob": "969fb2e6e272764a54ac3c2827633f1c331273f3"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/src/process.ts",
+          "git_blob": "77197356570cb244931285dd36453293965c9b62"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/src/product-runtime.ts",
+          "git_blob": "43b148ca39f0c3b47617951223e3dd489a3e3350"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/src/runtime.ts",
+          "git_blob": "85c0dda002ecb23a566ce2ae355af64c26d6d336"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/src/session.ts",
+          "git_blob": "13b4be7c8606a13c9720419d6f83a05f78cbc266"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/src/turn.ts",
+          "git_blob": "70a233db478369af8b8e54a5eaaed9b8e07b7f4a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/test/account.test.ts",
+          "git_blob": "bd698fb8cbd9a7fa355b8edba7d42a021396a3d3"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/test/fixture/account.ts",
+          "git_blob": "604abef6d1b16cad8f45cc84fa27924cd730b35a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/test/fixture/peer.ts",
+          "git_blob": "cb0458610c03a58454c21770518e108ea402d650"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/test/fixture/process.ts",
+          "git_blob": "efb1a5889163fb9c992af09d6d9af7d333d2692d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/test/fixture/selection.ts",
+          "git_blob": "2a3c4f90595df20977f7dd79c576d5cde7f109e5"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/test/host-stream.test.ts",
+          "git_blob": "2595cf505f279ce7bf9019eacb82ddb5edf379d3"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/test/host.test.ts",
+          "git_blob": "1e517285f20d687b82c8db6f60e7ac06048c37ac"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/test/instruction-profile.test.ts",
+          "git_blob": "fcb594876cbc6096a2a0673c99f3e8d300c5571a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/test/mcp.test.ts",
+          "git_blob": "9630b747d0ed3c9302539b59be867dd3fae1937b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/test/native-configuration.test.ts",
+          "git_blob": "53e261a7b5f6ed3af3c43c80412081cc0d89c54a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/test/permission.test.ts",
+          "git_blob": "9bccacdc08240cec469b7ddf990389c02c6021d5"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/test/process.test.ts",
+          "git_blob": "bc3ce7d434f65abe8e3d43a66705c430676fb252"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/test/runner.test.ts",
+          "git_blob": "9531fa3f614e64ed0a7ecba29edcbff67ecff264"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/test/runtime.test.ts",
+          "git_blob": "64552e5fca43ca96abf17ec965e548109be1be61"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/test/session.test.ts",
+          "git_blob": "e7b00f788240b2bb2f7d9473368bea9b15c87dbe"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/test/stream.test.ts",
+          "git_blob": "167a8e4a24f03a28915d50b36dab1073ea41dfff"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/tsconfig.json",
+          "git_blob": "ebf498e9a70943d703288d28a71e1a4e59643498"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/bunfig.toml",
+          "git_blob": "d79dc6e54b6d043bd05b0064f921062696bd6b80"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/native/NOTICE",
+          "git_blob": "126b22eca7ab2e9254a985b521ce0a09a6a6be4f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/native/build.mjs",
+          "git_blob": "b0b931d341aeae6335d7adc930692560a06c2c40"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/native/entry.mjs",
+          "git_blob": "34363b0b8693692a11da6689b212e8d91b878f48"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/native/policy.mjs",
+          "git_blob": "16cb1864a5e673d821a80f4621bc8a44a8ae0975"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/package.json",
+          "git_blob": "f86869a2017603790e61f5ee0edc2258cd69c9d7"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/src/account.ts",
+          "git_blob": "c2cb30129f5cbed249a01eb0a916c8cac28fb4e6"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/src/command-evidence.ts",
+          "git_blob": "67392df2120ff5277b3e1a35b5f52c22096bf911"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/src/command.ts",
+          "git_blob": "bc9f7fb3548beebe86fab41a1404d053749e787e"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/src/delivery.ts",
+          "git_blob": "aa19f52ab57bd6fc1a270e48825d7607d8f2e62d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/src/instruction-profile.ts",
+          "git_blob": "569f7944ae85dc1542b925ff8c605c20104f30e4"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/src/login.ts",
+          "git_blob": "f4e6e12595abd48277fafaa1c75f8449a6936c43"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/src/model-selection.ts",
+          "git_blob": "b5ab327e694e777d70a0a54ddd084b0a77372714"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/src/probe.ts",
+          "git_blob": "c44f10b4a29714c71960124727a61121f2c608f5"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/src/process.ts",
+          "git_blob": "cd457869d233fb04dbabe93a5622a4c285e44af7"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/src/projection-state.ts",
+          "git_blob": "63878f22cdc1f5b602d1762d2c4ae0f699708f72"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/src/request-attribution.ts",
+          "git_blob": "4b4feabbb81b07f82737a5b975935a72588d50fc"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/src/runtime.ts",
+          "git_blob": "589c4bf4a140bb08ee773640ea01a224910767b5"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/src/text-projection.ts",
+          "git_blob": "b48d1cd88b6c5881e2ffe34b4fa8538fb2078da9"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/src/turn.ts",
+          "git_blob": "9cc12e80928ee3310048ebcbbf88940544a31367"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/src/wire-assembly.ts",
+          "git_blob": "90cfa1d09392e2070b8c44e2b97005735600693e"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/account.test.ts",
+          "git_blob": "b7ea1f9089e71dcb46ea273423f48dc637c20abb"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/command-projection.test.ts",
+          "git_blob": "2552d7d3ef47bae0cabf211b07fdeba3ae60c10e"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/delivery.test.ts",
+          "git_blob": "fc917b5305a4d39346ae9df85cb46046cb04f3fe"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/fixture/account.ts",
+          "git_blob": "3571e3036189dbde530a9e011525a4622e58abd9"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/fixture/delivery.ts",
+          "git_blob": "598dcced554120a80ef31a6cb88fef92b0d7046a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/fixture/login-peer.ts",
+          "git_blob": "f9fa4bb6b2b7261eb680e76b7ffee5bb1517a0ed"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/fixture/peer.ts",
+          "git_blob": "086844d2b55576aafa0928090a72d5c55bd66c87"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/fixture/runtime.ts",
+          "git_blob": "33a78b88569a1e11a22116d203d9c9719c649e74"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/fixture/transport-peer.ts",
+          "git_blob": "29039a3dd9aaa9518db03800d94773269b01a157"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/fixture/transport.ts",
+          "git_blob": "e705769554337cfc9e468b793d4c5765b5e5740d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/host-stream.test.ts",
+          "git_blob": "0b70f2e87331788ef2655ae6f07d03813c70d1bd"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/host.test.ts",
+          "git_blob": "73dd149f867ad0f824548019fe880efafea89651"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/instruction-profile.standalone.test.ts",
+          "git_blob": "5e7e50fe9fc5a6ac6af316763f9cbed382d9a760"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/instruction-profile.test.ts",
+          "git_blob": "b4287ce7c22e1b429fc337f06f2e1dffd1dc90c2"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/login.test.ts",
+          "git_blob": "f528e0ca96f822a19a89d551297f28c5308a378f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/native-policy.test.mjs",
+          "git_blob": "d825d5ccf8574b98eb8a2b35194ee2f69fc942ab"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/probe.test.ts",
+          "git_blob": "b6ce47c7cd1aa935599825652b4d771e6267d73b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/request-attribution.test.ts",
+          "git_blob": "b9d183eb370c1be616a940e97639553ed69797ca"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/runner.test.ts",
+          "git_blob": "d3e4e3c3c68d0d4d4fb1a252d6788388fbbb0146"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/runtime.test.ts",
+          "git_blob": "ebcd1cdf53bbc628ac211a4421a9e7b36cdf5cae"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/state-projection.test.ts",
+          "git_blob": "eebdb0f2e3e30ca60357af6a36f6d3eddd4b0a88"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/tool-projection.test.ts",
+          "git_blob": "55f3dd4f81f61e1967bb9b1e9fd42e1d8fa9238d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/test/transport-runner.test.ts",
+          "git_blob": "aca844d1b5d5164207009d4e3ae53c9d0c493e50"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/tsconfig.json",
+          "git_blob": "ebf498e9a70943d703288d28a71e1a4e59643498"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/playbooks/maestro-orchestra/engines/claude-mode/SKILL.md",
+          "git_blob": "b619a2b2d51cd175c6fbec4ba42121a37d153b70"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/claude-mode.test.ts",
+          "git_blob": "9f506497d69ff3d004dac294a8ad78b0eb67cb94"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/claude-mode.tsx",
+          "git_blob": "da3a746cc8d52f92309165ac890a6c71e9b45259"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/claude-mode-entry.ts",
+          "git_blob": "e3bd5d196af1569ec08f6831d0670cfcf95afe8c"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/claude-code-account.ts",
+          "git_blob": "0e9da2726c8974a2e36fe13387256496fbef4fda"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "dispositions": [
+    {
+      "path": "docs/audits/launch-readiness-2026-12-07.md",
+      "family": "session-tools",
+      "role": "intent-or-evidence",
+      "before": null,
+      "current": "100644:blob:6bd6ab445cf0c0f066934349af486898db84ad81",
+      "disposition": "HISTORICAL_OR_NORMATIVE_SOURCE_SCOPE",
+      "scope": "security",
+      "successors": [
+        "S1:s1.core.security"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "docs/specs/plugin-mode/conformance-wp02.md",
+      "family": "native-hosts",
+      "role": "intent-or-evidence",
+      "before": null,
+      "current": "100644:blob:cbf86c2f278ecdfec608e0a06fd8f8c3f77e94b1",
+      "disposition": "HISTORICAL_OR_NORMATIVE_SOURCE_SCOPE",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "docs/specs/plugin-mode/execution-plan.md",
+      "family": "native-hosts",
+      "role": "intent-or-evidence",
+      "before": null,
+      "current": "100644:blob:1f03764bd2d5373aeaab56231de87019c4b07173",
+      "disposition": "HISTORICAL_OR_NORMATIVE_SOURCE_SCOPE",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "docs/specs/plugin-mode/inventory-wp01.md",
+      "family": "native-hosts",
+      "role": "intent-or-evidence",
+      "before": null,
+      "current": "100644:blob:193b2f65509d78d27e9136651b2311e90c485fd1",
+      "disposition": "HISTORICAL_OR_NORMATIVE_SOURCE_SCOPE",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "docs/specs/plugin-mode/review-wp01.md",
+      "family": "native-hosts",
+      "role": "intent-or-evidence",
+      "before": null,
+      "current": "100644:blob:5e4b4f7b9a87062128e87b065495a3cbc59d114f",
+      "disposition": "HISTORICAL_OR_NORMATIVE_SOURCE_SCOPE",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/src/v2/account.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": "100644:blob:20d3c6862385686ff73a04e84ebd69b02bc805a9",
+      "current": "100644:blob:373aeeada99d9940f50ec8bcffd34a7f66442e62",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/src/v2/catalog.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": "100644:blob:568ff7f8d67f79af324ac3dd0377c7485ec8498f",
+      "current": "100644:blob:0541473e934bb6c5e8eb6eea53ce71511c13e23b",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/src/v2/delivery.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": "100644:blob:54037604ed8e392912bb452cc5103b64e263bb56",
+      "current": "100644:blob:6a9a2ebc5ee64f0ea03dbdddd063f1d52ff2401e",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/src/v2/tool-hooks.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": "100644:blob:3520a54283a478488b1fe453336b9dbada492104",
+      "current": "100644:blob:2bb5c019778fd34baa747d7a7755444990f6aa5a",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/test/credential-access.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": "100644:blob:3bfd323b5d228372f13f6cdc8fc8da53cac02c29",
+      "current": "100644:blob:f207a10106dd92bd79cd44f909964970e119b30d",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/test/fixture/model-eligibility.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": "100644:blob:fea1fe8825cef9c7f9dd8499c27fe84434058e3d",
+      "current": "100644:blob:6d064f27a8ea755035247b70f176de11b38ab760",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/test/v2-account.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": "100644:blob:74527c11e004a57a87201f92a537e74eab3bad57",
+      "current": "100644:blob:85f137b4857e50faceba046a0ef11a99e2dbc213",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/test/v2-catalog.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": "100644:blob:7aebda2fa65bcf6c6430ba267e0d0204c025467a",
+      "current": "100644:blob:8e217c132bd8e4c7f5aff5bd0ecbd66dff9d5299",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/test/v2-delivery.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": "100644:blob:5c720e8c31da843c137ba7411328d1f864eb4239",
+      "current": "100644:blob:26bc354b03fa8622999ac615e6b69fff7b4cee92",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/test/v2-model-eligibility.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": "100644:blob:c9c5a5b4701145d814a5d5bf283ac948244bdacf",
+      "current": "100644:blob:3cc7c0be32fcf2261b4d425cd7699d498cbe7c25",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/test/v2-model-execution.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": "100644:blob:bf134cd07807ba02acd97942f5c205ab15fc212c",
+      "current": "100644:blob:994610dd93248b944f8e1a040d57c6c35215f3dd",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/test/v2-runner-model-eligibility.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": "100644:blob:ac3b447033b5f7fb900ac16d8654dccb909c4166",
+      "current": "100644:blob:376385bb1bc6f41ec67cdb3cbfca5273541509f6",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/common/bunfig.toml",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:d79dc6e54b6d043bd05b0064f921062696bd6b80",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/common/package.json",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:2cd2b1cde88891a1c940755d620af07780e89bca",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/common/src/acp-output.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:3942ff61329178f21f77e46afcc974c33b901cb4",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/common/src/acp-permissions.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:2b8bb65552e260ae12647528899a6d31cbcc0163",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/common/src/browser-authorization.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:9436f76a7126a49520ec3fb8c63befed51f79b83",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/common/src/cli-observation.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:e6d6c0d30d6e48efc2f6ed3efc915f54036f6eec",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/common/src/hosted-text.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:c3336ab67af1c368d7bcf4b70946ae94338d38bb",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/common/src/installed-runtime.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:eca666da1125d66b368fe4c1b25afffca2f8723f",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/common/test/acp-output.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:9ee3285d7b3cc0b9d9807e74e0fea80d0bdb4f49",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/common/test/acp-permissions.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:0f80cfbe3f724ae38473a151c592857118d56c18",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/common/test/fixture/peer.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:79b6c1ce5bf637d61b982a7f0564fa7e5238451b",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/common/test/installed-runtime.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:2d2b2844ca885231de4aafd1ccb41f851cfeff01",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/common/test/process.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:88a027b073081056470939650f9f40d4e8ce3546",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/common/tsconfig.json",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:ebf498e9a70943d703288d28a71e1a4e59643498",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/bunfig.toml",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:d79dc6e54b6d043bd05b0064f921062696bd6b80",
+      "disposition": "BUILD_IDENTITY_SHARED_CONFIG",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/package.json",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:e911b69c2b719aaccc5f41e17685ada3506dc9ab",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/src/instruction-profile.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:9a36ffd0ef3c33fb6982e220dee6bbc182bf86cb",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/src/mcp.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:2e472c687eb1e29295bebd1b02553827251dd653",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/src/native-configuration.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:1a522d0abdc85a13acadf52b799dfcb85e82ae06",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/src/permission.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:969fb2e6e272764a54ac3c2827633f1c331273f3",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/src/process.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:77197356570cb244931285dd36453293965c9b62",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/src/product-runtime.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:43b148ca39f0c3b47617951223e3dd489a3e3350",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/src/runtime.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:85c0dda002ecb23a566ce2ae355af64c26d6d336",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/src/session.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:13b4be7c8606a13c9720419d6f83a05f78cbc266",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/src/turn.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:70a233db478369af8b8e54a5eaaed9b8e07b7f4a",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/account.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:bd698fb8cbd9a7fa355b8edba7d42a021396a3d3",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/fixture/account.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:604abef6d1b16cad8f45cc84fa27924cd730b35a",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/fixture/peer.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:cb0458610c03a58454c21770518e108ea402d650",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/fixture/process.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:efb1a5889163fb9c992af09d6d9af7d333d2692d",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/fixture/selection.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:2a3c4f90595df20977f7dd79c576d5cde7f109e5",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/host-stream.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:2595cf505f279ce7bf9019eacb82ddb5edf379d3",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/host.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:1e517285f20d687b82c8db6f60e7ac06048c37ac",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/instruction-profile.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:fcb594876cbc6096a2a0673c99f3e8d300c5571a",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/mcp.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:9630b747d0ed3c9302539b59be867dd3fae1937b",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/native-configuration.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:53e261a7b5f6ed3af3c43c80412081cc0d89c54a",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/permission.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:9bccacdc08240cec469b7ddf990389c02c6021d5",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/process.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:bc3ce7d434f65abe8e3d43a66705c430676fb252",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/runner.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:9531fa3f614e64ed0a7ecba29edcbff67ecff264",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/runtime.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:64552e5fca43ca96abf17ec965e548109be1be61",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/session.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:e7b00f788240b2bb2f7d9473368bea9b15c87dbe",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/stream.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:167a8e4a24f03a28915d50b36dab1073ea41dfff",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/gemini/tsconfig.json",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:ebf498e9a70943d703288d28a71e1a4e59643498",
+      "disposition": "BUILD_IDENTITY_SHARED_CONFIG",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/bunfig.toml",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:d79dc6e54b6d043bd05b0064f921062696bd6b80",
+      "disposition": "BUILD_IDENTITY_SHARED_CONFIG",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/native/NOTICE",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:126b22eca7ab2e9254a985b521ce0a09a6a6be4f",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/native/build.mjs",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:b0b931d341aeae6335d7adc930692560a06c2c40",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/native/entry.mjs",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:34363b0b8693692a11da6689b212e8d91b878f48",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/native/policy.mjs",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:16cb1864a5e673d821a80f4621bc8a44a8ae0975",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/package.json",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:f86869a2017603790e61f5ee0edc2258cd69c9d7",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/src/account.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:c2cb30129f5cbed249a01eb0a916c8cac28fb4e6",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/src/command-evidence.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:67392df2120ff5277b3e1a35b5f52c22096bf911",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/src/command.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:bc9f7fb3548beebe86fab41a1404d053749e787e",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/src/delivery.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:aa19f52ab57bd6fc1a270e48825d7607d8f2e62d",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/src/instruction-profile.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:569f7944ae85dc1542b925ff8c605c20104f30e4",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/src/login.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:f4e6e12595abd48277fafaa1c75f8449a6936c43",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/src/model-selection.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:b5ab327e694e777d70a0a54ddd084b0a77372714",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/src/probe.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:c44f10b4a29714c71960124727a61121f2c608f5",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/src/process.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:cd457869d233fb04dbabe93a5622a4c285e44af7",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/src/projection-state.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:63878f22cdc1f5b602d1762d2c4ae0f699708f72",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/src/request-attribution.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:4b4feabbb81b07f82737a5b975935a72588d50fc",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/src/runtime.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:589c4bf4a140bb08ee773640ea01a224910767b5",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/src/text-projection.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:b48d1cd88b6c5881e2ffe34b4fa8538fb2078da9",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/src/turn.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:9cc12e80928ee3310048ebcbbf88940544a31367",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/src/wire-assembly.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:90cfa1d09392e2070b8c44e2b97005735600693e",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/account.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:b7ea1f9089e71dcb46ea273423f48dc637c20abb",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/command-projection.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:2552d7d3ef47bae0cabf211b07fdeba3ae60c10e",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/delivery.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:fc917b5305a4d39346ae9df85cb46046cb04f3fe",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/fixture/account.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:3571e3036189dbde530a9e011525a4622e58abd9",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/fixture/delivery.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:598dcced554120a80ef31a6cb88fef92b0d7046a",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/fixture/login-peer.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:f9fa4bb6b2b7261eb680e76b7ffee5bb1517a0ed",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/fixture/peer.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:086844d2b55576aafa0928090a72d5c55bd66c87",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/fixture/runtime.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:33a78b88569a1e11a22116d203d9c9719c649e74",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/fixture/transport-peer.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:29039a3dd9aaa9518db03800d94773269b01a157",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/fixture/transport.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:e705769554337cfc9e468b793d4c5765b5e5740d",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/host-stream.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:0b70f2e87331788ef2655ae6f07d03813c70d1bd",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/host.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:73dd149f867ad0f824548019fe880efafea89651",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/instruction-profile.standalone.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:5e7e50fe9fc5a6ac6af316763f9cbed382d9a760",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/instruction-profile.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:b4287ce7c22e1b429fc337f06f2e1dffd1dc90c2",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/login.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:f528e0ca96f822a19a89d551297f28c5308a378f",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/native-policy.test.mjs",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:d825d5ccf8574b98eb8a2b35194ee2f69fc942ab",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/probe.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:b6ce47c7cd1aa935599825652b4d771e6267d73b",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/request-attribution.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:b9d183eb370c1be616a940e97639553ed69797ca",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/runner.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:d3e4e3c3c68d0d4d4fb1a252d6788388fbbb0146",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/runtime.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:ebcd1cdf53bbc628ac211a4421a9e7b36cdf5cae",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/state-projection.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:eebdb0f2e3e30ca60357af6a36f6d3eddd4b0a88",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/tool-projection.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:55f3dd4f81f61e1967bb9b1e9fd42e1d8fa9238d",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/transport-runner.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:aca844d1b5d5164207009d4e3ae53c9d0c493e50",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "modules/engine-adapters/glm/tsconfig.json",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:ebf498e9a70943d703288d28a71e1a4e59643498",
+      "disposition": "BUILD_IDENTITY_SHARED_CONFIG",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/engines/claude-mode/SKILL.md",
+      "family": "native-hosts",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:050deb63cdde2686e21491d4e7520ace59cf84d8",
+      "current": "100644:blob:b619a2b2d51cd175c6fbec4ba42121a37d153b70",
+      "disposition": "HISTORICAL_OR_NORMATIVE_SOURCE_SCOPE",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/claude-mode.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": "100644:blob:20e7c5c0f7d6fef3c0d43669fecdc12fc47137ec",
+      "current": "100644:blob:9f506497d69ff3d004dac294a8ad78b0eb67cb94",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/claude-mode.tsx",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": "100644:blob:b364961dc6f126c20b0e1d6bb9e9d8375c9bdd2a",
+      "current": "100644:blob:da3a746cc8d52f92309165ac890a6c71e9b45259",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/claude-mode-entry.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": "100644:blob:b506caa823725765a83245fa320c64409f65c258",
+      "current": "100644:blob:e3bd5d196af1569ec08f6831d0670cfcf95afe8c",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/README.md",
+      "family": "session-tools",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:d7b90e5b149ca6808b30ea2d7bb671dc9bfb11a9",
+      "current": "100644:blob:1a6e172a496160d180ff50e81177e7d6750ae837",
+      "disposition": "HISTORICAL_OR_NORMATIVE_SOURCE_SCOPE",
+      "scope": "models",
+      "successors": [
+        "S1:s1.core.models"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/index.ts",
+      "family": "session-tools",
+      "role": "implementation-or-build",
+      "before": "100644:blob:d306e93b5cce001f3cb0b81aedf101bb2c07f2bd",
+      "current": "100644:blob:4902f09245edefdd95e523d600e34156bcbe6566",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "tools",
+      "successors": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/packs/cargo-machete.notices.json",
+      "family": "session-tools",
+      "role": "implementation-or-build",
+      "before": "100644:blob:2286757677b40fe70b844a093f043e2dd2631057",
+      "current": "100644:blob:ae29a58b16e680442ebcf715014bd920d95c7cbf",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "tools",
+      "successors": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/src/claude-code-account.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": "100644:blob:5df62945818bb1a626d4401cb577e6cccdb9a30d",
+      "current": "100644:blob:0e9da2726c8974a2e36fe13387256496fbef4fda",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "hosts",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/src/installation/version.ts",
+      "family": "session-tools",
+      "role": "implementation-or-build",
+      "before": "100644:blob:1156468417e2e34a69eedcc28c853c49fd53c77d",
+      "current": "100644:blob:1013f1aa3b23e368d1f26a5b98a4e245c3ba094d",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "runtime",
+      "successors": [
+        "S1:s1.core.runtime"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/src/location-services.ts",
+      "family": "session-tools",
+      "role": "implementation-or-build",
+      "before": "100644:blob:9afd78a62598b3ae38b557fbcc0e023b54f01e82",
+      "current": "100644:blob:6f4b3a7e7c5168f5f5a5e7772c76a2c0c60c631e",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/src/model-execution-options.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": "100644:blob:c84bb39da88778adc5b88174fc3219e8dcc917b6",
+      "current": "100644:blob:4d9dab03238df15c60e10805a1012b361751011b",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "models",
+      "successors": [
+        "S1:s1.core.models"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/src/model-execution.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": "100644:blob:682a8925426c829d0825ab878d0d9f8453a53c5d",
+      "current": "100644:blob:bd6841cb08537af9668fc619a72e1b45c16a78ba",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "models",
+      "successors": [
+        "S1:s1.core.models"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/src/review-toolkit/axe-browser.ts",
+      "family": "session-tools",
+      "role": "implementation-or-build",
+      "before": "100644:blob:6e4f34907891c0adec7208a3b8bb9427ddb6c7e8",
+      "current": "100644:blob:e8935a4cb180cad309d4925942883dc923c0522a",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "security",
+      "successors": [
+        "S1:s1.core.security"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/src/session/error.ts",
+      "family": "session-tools",
+      "role": "implementation-or-build",
+      "before": "100644:blob:158e46dd073e3f7624ed78a84e5f256e7c0c4d8b",
+      "current": "100644:blob:1ee72e9e23fa0404d2d2c9cd4a65d6d69ab257fe",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/src/session/runner/hosted-stream.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:33bdcac1396549c27157dad79d6d24b75f47f087",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/src/session/runner/hosted-tool-settlement.ts",
+      "family": "native-hosts",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:449ba291c8ae08f50fc69059c561ac2c3b223afa",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/src/session/runner/index.ts",
+      "family": "session-tools",
+      "role": "implementation-or-build",
+      "before": "100644:blob:6fb9bc7431c8f166a5ee52d2d0ddca1dcb6efd6a",
+      "current": "100644:blob:8faffa8d54691ce3103acca80ba49bae9466ddb3",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/src/system-context/registry.ts",
+      "family": "session-tools",
+      "role": "implementation-or-build",
+      "before": "100644:blob:db472d0a07cb24583ebf1224da992a6b29b38ecb",
+      "current": "100644:blob:46596dde4d30bc402377f19bac233e26c81003c1",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/src/tool/agent-terminal.ts",
+      "family": "session-tools",
+      "role": "implementation-or-build",
+      "before": "100644:blob:00518053b0cb174c71cc9f7a1053e0cfecd2ab55",
+      "current": "100644:blob:566ebe3da1d3e120aa3e48f16dffa380ca0d2712",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/src/tool/process.ts",
+      "family": "session-tools",
+      "role": "implementation-or-build",
+      "before": "100644:blob:24d4402bedde410eca9665a78a14031e1a6a108d",
+      "current": "100644:blob:cd9e5a6d680ab8f383e86b8ceb101bd2d8bc5a3f",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/src/tool/read-formats.ts",
+      "family": "session-tools",
+      "role": "implementation-or-build",
+      "before": "100644:blob:1a7e9800913bb3e7d75f11bf59052ba62bef59be",
+      "current": "100644:blob:54f26a4552853f538ddf452945c0d8c65684161b",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "tools",
+      "successors": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/src/tool/task.ts",
+      "family": "session-tools",
+      "role": "implementation-or-build",
+      "before": "100644:blob:54cab69ec686320182af29ab7052d1552649f07c",
+      "current": "100644:blob:18387f1f55bdef6cb0d26b8fb7c75c9f22151ea9",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/src/tool/websearch.txt",
+      "family": "session-tools",
+      "role": "implementation-or-build",
+      "before": "100644:blob:7b1e227ff05be6eccdd0f7e70a5e09432a3057f0",
+      "current": "100644:blob:6d02eaab19d22f726a176ced39e1ebb2eb135277",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "security",
+      "successors": [
+        "S1:s1.core.security"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    },
+    {
+      "path": "packages/core/test/activity-cpu.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:18ba0aa1565671b0e3362de98bac15cae6b6fddc",
+      "current": "100644:blob:f3145ebffeaea2dbba3ddb743456daee09b8e3c0",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "runtime",
+      "successors": [
+        "S1:s1.core.runtime"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/agent-terminal.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:d2c8d07558036625f15fd06a1b20ac0472af1371",
+      "current": "100644:blob:6fe93b7494e8059cd06e64d740ab7dddc389d1bf",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/capability-mcp-admission.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:196310b3ba52e1f012cfb892d083da4fa733a700",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "security",
+      "successors": [
+        "S1:s1.core.security"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/config/config-global.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:1dd6bf2a77317d3a88ef17be64519d32d6740657",
+      "current": "100644:blob:69d882aeab231bb1b3573fa4305b3b21dfeeb3fb",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "config-project",
+      "successors": [
+        "S1:s1.subslice01.config-project-supplement"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/config/config-legacy-strict-input.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:099249ec3e7f64de5c925ffa2d95a38f1404ab2e",
+      "disposition": "SAMPLED_TEST_DECLARATION_AND_RECEIPT_ROUTE",
+      "scope": "config-project",
+      "successors": [
+        "S1:s1.subslice01.config-project-supplement"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/config/config-live-policy.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:626239d8db2cf3dd313cc4bd399a5fc1c7263e51",
+      "disposition": "SAMPLED_TEST_DECLARATION_AND_RECEIPT_ROUTE",
+      "scope": "config-project",
+      "successors": [
+        "S1:s1.subslice01.config-project-supplement"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/config/config-strict-input.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:1f72eeb950a18075f88dabb17b6b11219dfc3d9b",
+      "disposition": "SAMPLED_TEST_DECLARATION_AND_RECEIPT_ROUTE",
+      "scope": "config-project",
+      "successors": [
+        "S1:s1.subslice01.config-project-supplement"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/credential-file-key.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:f37910911b062748487befd41836d2b1d056c13f",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "security",
+      "successors": [
+        "S1:s1.core.security"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/credential-windows-acl.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:dd6024a421ccda01e2c0ba1437739a1b6bebe326",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "security",
+      "successors": [
+        "S1:s1.core.security"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/distribution-bundle-boundaries.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:77584b66723a615e0ce9a81cdec431dcca647673",
+      "current": "100644:blob:11e1546f9fa54f84df038d9e5a481e1753e0dd9d",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "runtime",
+      "successors": [
+        "S1:s1.core.runtime"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/effect/activity-spawner.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:c45d9ac6807905252de93bee94b7927ffc779ae6",
+      "current": "100644:blob:9710e2a411d1adb50bf08fb9906bba0db536c022",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "runtime",
+      "successors": [
+        "S1:s1.core.runtime"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/fixture/distribution-bundle.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:feb63c08e5d27abf53a4341ee007aa7430c0d2cb",
+      "current": "100644:blob:47f861be4da96180e1984dfc7d583f315c2f1421",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "runtime",
+      "successors": [
+        "S1:s1.core.runtime"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/fixture/mac-startup-profile.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:bb9777363c2fd6f5b485eb463337a7aebaaae254",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "runtime",
+      "successors": [
+        "S1:s1.core.runtime"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/fixture/plugin-host-conformance.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:fda8feb7c9117ba3c67272b378c793b9f9ba40fd",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/fixture/plugin-reference-adapter.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:ed45fccf9de4a861c69e09a8e5d86e1d2aaedbe0",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/fixture/read-tool.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:39a5947a79f3dc93276549803531048ebe7caba5",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "tools",
+      "successors": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/fixture/sdk-registry.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:eea47709c034f7ee8517d3e05a6a22861a72b60f",
+      "current": "100644:blob:0fb0560a79e8f6aaf6af04558e1633ab99c1797d",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "tools",
+      "successors": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/fixture/tool-task.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:fcf7a8fbccfe1e11bbda8ddfd4936b5ac39ab143",
+      "current": "100644:blob:b5e7052c763c7c9f5fcd3b88aa14ddb2d34c6de7",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/host.test.ts",
+      "family": "native-hosts",
+      "role": "test-or-fixture",
+      "before": "100644:blob:fdaf28e4e4c64ad69f0b2a0af547f15e1eef4b00",
+      "current": "100644:blob:23df6d84cb08773a8e45c650b032bfbd93036b2b",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/http-guarded-client.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:808240825458e6e870a103f975b437ff8d77e7c4",
+      "current": "100644:blob:9784b73b802768351760f69219f4916a4770a2ce",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "security",
+      "successors": [
+        "S1:s1.core.security"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/location-mutation.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:ec244de79481be8132034cd3d6272e3376db34c3",
+      "current": "100644:blob:a33500f0e9074a77a53f5b033030dfb43608b091",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "config-project",
+      "successors": [
+        "S1:s1.subslice01.config-project-supplement"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/mcp/request-cancellation-fixture.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:faa62deb0781413fa7d4996ef10a1f0d96a8a65b",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "security",
+      "successors": [
+        "S1:s1.core.security"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/mcp/request-cancellation.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:b23b6cae7b4084070bb17f949ea28d02e3f0ece9",
+      "disposition": "SAMPLED_TEST_DECLARATION_AND_RECEIPT_ROUTE",
+      "scope": "security",
+      "successors": [
+        "S1:s1.core.security"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/mcp/request-deadline.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:6e309ac9c904ba72a4e02829831baec6159584d4",
+      "disposition": "SAMPLED_TEST_DECLARATION_AND_RECEIPT_ROUTE",
+      "scope": "security",
+      "successors": [
+        "S1:s1.core.security"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/mcp/stdio-overflow.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:cd50f32483ac7601282ca94e1899bf1b0b8ab5c8",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "security",
+      "successors": [
+        "S1:s1.core.security"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/move-session.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:59d05028493588381b9046c3e7e771456095fd17",
+      "current": "100644:blob:4d1e31224db73d86a41970f7ef15ad75c64d1735",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "config-project",
+      "successors": [
+        "S1:s1.subslice01.config-project-supplement"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/npm-config.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:ef834f082bf313138c0fa34c1f2af83ee21965ec",
+      "current": "100644:blob:7727af9ad8b037b3c01c7ce7c916df1884a061b4",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "tools",
+      "successors": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/npm-sdk.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:251aa64a711afbe702fcb764a0e7a5b41bb5203a",
+      "current": "100644:blob:716a41388649c2748ca53938224bf52e448fc735",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "tools",
+      "successors": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/permission-audit.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:b9cd7321e667d99e694028888978f0b8a354285b",
+      "current": "100644:blob:558ac14a9d8b4fe4d8809ec013ba263927a29026",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "security",
+      "successors": [
+        "S1:s1.core.security"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/plugin-host-boundaries.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:cd7134114d1160c35348336665a842579b56ca64",
+      "disposition": "SAMPLED_TEST_DECLARATION_AND_RECEIPT_ROUTE",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/plugin-host-conformance.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:3e20464b943cf368ee8072fa3af0ed34cafefceb",
+      "disposition": "SAMPLED_TEST_DECLARATION_AND_RECEIPT_ROUTE",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/plugin-host-delivery.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:729357cbacc1ef1da834ee4ea8d319128dc45fe9",
+      "disposition": "SAMPLED_TEST_DECLARATION_AND_RECEIPT_ROUTE",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/plugin-host-settlement.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:92f09cea8197b681f0f07a901954bc71bc88497b",
+      "disposition": "SAMPLED_TEST_DECLARATION_AND_RECEIPT_ROUTE",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/plugin-host-v1-acceptance.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:70ee8baeb3444b997da26cda32f5231e70711042",
+      "disposition": "SAMPLED_TEST_DECLARATION_AND_RECEIPT_ROUTE",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/plugin-reference-adapter.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:0b1360dc23f37e37361a51cfc418cb9808df72bb",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/plugin/models-dev.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:ba7cddcb5c201d006c610e8cc87a2b4db886a3b4",
+      "current": "100644:blob:d448ae7bc20014b0fda3d85887f893053395b491",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "models",
+      "successors": [
+        "S1:s1.core.models"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/preload.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:d23f2798fbbcf7fec5d91544e99907907f91f566",
+      "current": "100644:blob:380204a84af2b3179001bc94af7215762340754d",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "runtime",
+      "successors": [
+        "S1:s1.core.runtime"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/reference.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:673280d19b023c1aca203df77316327e3c20b43c",
+      "current": "100644:blob:6254ed94aaff8aea63dbddb661a78c0e18106e23",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "tools",
+      "successors": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/rename-guard.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:d2d2ede32071bb0137cc60e3a832959dbb7fc04f",
+      "current": "100644:blob:a2b05b73d18fa5f183a381c4f3b802e5c42fdeef",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "config-project",
+      "successors": [
+        "S1:s1.subslice01.config-project-supplement"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/repository-cache.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:fb2ee60780cb11a47ad2b76b4120f413f16087f9",
+      "current": "100644:blob:d7b4696fbe4ab4693f5c4c80b93ab51664db6e7f",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "config-project",
+      "successors": [
+        "S1:s1.subslice01.config-project-supplement"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/review-toolkit/lucy-c03-axe-runtime.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:f10bf860288eb545d34e8bbb96d692310528bebe",
+      "current": "100644:blob:6d9af471d5ceda459bebf24ab039029cdeac5da4",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "security",
+      "successors": [
+        "S1:s1.core.security"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/session-backup-recovery.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:2f7262187893bacb3ee1065be360aaff645cc6e7",
+      "disposition": "SAMPLED_TEST_DECLARATION_AND_RECEIPT_ROUTE",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/session-parent-placement.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:920fb4addb241e1b6a42a416320858b489ec4b3a",
+      "current": "100644:blob:d5530dbcd75d9eb04efc9b2f17e8743567a5b59a",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "config-project",
+      "successors": [
+        "S1:s1.subslice01.config-project-supplement"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/session-process.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:1d1370874765d82a676dd9ee6ba181846365e7a0",
+      "current": "100644:blob:36aff9ae708202b898decd5de4a817154aac0590",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/session-revert-concurrency.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:b66327184df4f683b07835360228a38cbf8f2dd3",
+      "current": "100644:blob:db635be67d5c48708d20f0cedb1d2c86b41ef5e5",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/session-run-coordinator-exclusive.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:86c864eaf132614ec245ee1d5f9020bc44424edf",
+      "current": "100644:blob:8f28a1c7f67e7512d0144653269d951741430ad4",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/session-runner-execution-host-ports.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:242d3c65051755fc324b73d61f04468b730d220f",
+      "current": "100644:blob:f388774ae1df908b474b4ecda22059f777fc6a96",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/session-runner-execution-host.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:9153850637be57e006416d85dc0d83ef561a4504",
+      "current": "100644:blob:e65c1af5323e6d71307390fec7c33d4a33416960",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/session-runner-gemini.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:5185bc42338fa078fa444eb0636881e6e30caa0f",
+      "disposition": "SAMPLED_TEST_DECLARATION_AND_RECEIPT_ROUTE",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/session-runner-harness.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:91a42c197d85e3540f082c130b9ddc58ba5b8315",
+      "current": "100644:blob:66a6e115ecf50849f767485bfc28dd09a15bf5d1",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/session-runner-model.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:330edc1fd2300be1dcb51d980a5e9138f25e09c6",
+      "current": "100644:blob:1a56861104d4bea8514672bc79b26c5daf368537",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "models",
+      "successors": [
+        "S1:s1.core.models"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/setup-bun-cache.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:b7274cdb528b7e24dd4dc7080abdae9984d8b793",
+      "current": "100644:blob:ccc2ecaa32e05ccc256461d9419a0925b4dcbd6c",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "runtime",
+      "successors": [
+        "S1:s1.core.runtime"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/tcp-proxy-startup.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:7663b82d11569a765b4556f1193e4799a2c2e2bb",
+      "current": "100644:blob:3591007b1965a03fdb3a3d6f20aefd7a39e73925",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "runtime",
+      "successors": [
+        "S1:s1.core.runtime"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/test-omni-control.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:b44850cf49931bf805ffc82d32d9a405aae88beb",
+      "current": "100644:blob:314aee6c21c2ce9c2b6153922a2ec76ff8526031",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "runtime",
+      "successors": [
+        "S1:s1.core.runtime"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/tool-bash.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:db32d2e779765a23e39b3549dcd981b1d002a786",
+      "current": "100644:blob:c01b8e0c74cef76d400e8fa7f1adfd03d12135e0",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/tool-read-acquisition.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:f931250d866ea9bb4de2b8b94e4debe9f8c0ca58",
+      "current": "100644:blob:35028cb9f7a158005b8d9c8dc78a939af03179f7",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "tools",
+      "successors": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/tool-read-format-output.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:22d13eb6f41560753763f6a3147016401d8b3d75",
+      "current": "100644:blob:c88a85147849a17ea53be6fb8333cead7e5eb80c",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "tools",
+      "successors": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/tool-read-observation.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:b98469c641662fea840fd435d900d4dd21757cf3",
+      "current": "100644:blob:a778d1e8b91d852b5b4dfaa544a2a7a72eb09829",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "tools",
+      "successors": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/tool-read-reference-store.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:1827087fcfc2acad9acc6208a2107ad884004193",
+      "current": "100644:blob:f8e100638427e2cbc451c1487a8cd0f2d73a7c82",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "tools",
+      "successors": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/tool-read-sharing.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:2a3aadc0ab63739983981614523d34e886c7b72a",
+      "current": "100644:blob:5b3575e0e3b4d98333c117d9b3d7024033223465",
+      "disposition": "SAMPLED_TEST_DECLARATION_AND_RECEIPT_ROUTE",
+      "scope": "tools",
+      "successors": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/tool-read-source.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:93aa2f9bc9e5ee042b93ee00c44573554ebc0bef",
+      "disposition": "SAMPLED_TEST_DECLARATION_AND_RECEIPT_ROUTE",
+      "scope": "tools",
+      "successors": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/tool-task-cold.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:174c3afdd53e429f055d6b3f6fad466b3ceb1896",
+      "current": "100644:blob:b1787f4ca4996c23ae6d21623941de8faef022cf",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/tool-task-plugin-routing.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:c4a05bf2d2e9ebd7f7b2d3a473530f02ea4d3eef",
+      "disposition": "SAMPLED_TEST_DECLARATION_AND_RECEIPT_ROUTE",
+      "scope": "execution",
+      "successors": [
+        "S1:s1.core.session-execution"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/core/test/tool-websearch.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:82e2839a7979daba7c96b8f7fdbad232f2a4877b",
+      "current": "100644:blob:9edd1584813cf4ad91703e6bde5e6560e4d56b5f",
+      "disposition": "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION",
+      "scope": "security",
+      "successors": [
+        "S1:s1.core.security"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/llm/test/provider/gemini.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:1dc253c0ea88c7cf3ae1a17ad048d07be7fc2f2c",
+      "current": "100644:blob:14dcb39bba181ffd0430e1c55b8679a305515df1",
+      "disposition": "SAMPLED_TEST_DECLARATION_AND_RECEIPT_ROUTE",
+      "scope": "models",
+      "successors": [
+        "S1:s1.core.models"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/llm/test/terminal-stream.test.ts",
+      "family": "session-tools",
+      "role": "test-or-fixture",
+      "before": "100644:blob:03f4b8e6928523757695076f36d358e086eee8be",
+      "current": "100644:blob:bbbc98dc765f4805c98a58c2d80c15843908c334",
+      "disposition": "SAMPLED_TEST_DECLARATION_AND_RECEIPT_ROUTE",
+      "scope": "models",
+      "successors": [
+        "S1:s1.core.models"
+      ],
+      "limit": "No executed result or whole-test semantic verdict. Exact assertion delta and historical run applicability must be reconciled."
+    },
+    {
+      "path": "packages/plugin/src/wire.ts",
+      "family": "session-tools",
+      "role": "implementation-or-build",
+      "before": "100644:blob:a049bf4b1cd294a9da15b0735d178e40faa0fe94",
+      "current": "100644:blob:fc18173aada42cd4b419052388645855374842ef",
+      "disposition": "BOUNDED_IMPLEMENTATION_SOURCE_DELTA",
+      "scope": "models",
+      "successors": [
+        "S1:s1.core.models"
+      ],
+      "limit": "Targeted source/identity observation; not native qualification or whole-file approval."
+    }
+  ],
+  "summary": {
+    "prior_events": 136,
+    "new_events": 7,
+    "total_author_events": 143,
+    "distinct_successors": 70,
+    "scoped_routes_this_batch": 194,
+    "by_family": {
+      "session-tools": 81,
+      "native-hosts": 113
+    },
+    "by_disposition": {
+      "HISTORICAL_OR_NORMATIVE_SOURCE_SCOPE": 7,
+      "BOUNDED_IMPLEMENTATION_SOURCE_DELTA": 64,
+      "MECHANICAL_FIXTURE_ROUTE_PENDING_ASSERTION_RECONCILIATION": 102,
+      "BUILD_IDENTITY_SHARED_CONFIG": 4,
+      "SAMPLED_TEST_DECLARATION_AND_RECEIPT_ROUTE": 17
+    },
+    "cumulative_scoped_routes": 474,
+    "remaining_unassigned_author_routes": 0,
+    "fixture_receipt_applicability": "OPEN",
+    "native_identity": "OPEN"
+  },
+  "limits": [
+    "Routing completed, not semantic or receipt closure. For 102 fixture paths only machine routing by owner was prepared; 17 sampled fixture declarations were examined. All 119 remain exact-source/receipt applicability work, not new executed tests.",
+    "Source review was targeted and not exhaustive; prior retained materiality, generated equivalence, predecessor native identities, body-size constraints, same-pair review, binding, admission and publication remain open.",
+    "No product or external service execution; no native approval, no cursor advance."
+  ]
+}
