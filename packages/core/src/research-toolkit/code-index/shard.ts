@@ -110,7 +110,10 @@ const immutable = (root: string) => Effect.gen(function* () {
         return Effect.fail(new Research.Error({ code: "source_unavailable", message: `git ${command ?? ""} is not allowed` }))
       if (command === "status") return Effect.succeed(Buffer.alloc(0))
       return proc.run(ChildProcess.make("git", [...args], { cwd: root, env, extendEnv: false }), {
+        // Captured object IDs and raw tree/blob data must not come from a partial stream.
+        // Equal hard caps allow AppProcess to use Omni's complete native collection path.
         stdin, timeout: "60 seconds", maxOutputBytes: CAPTURED_OUTPUT_CAP, maxErrorBytes: CAPTURED_OUTPUT_CAP,
+        requireCompleteOutput: true,
       }).pipe(
         Effect.mapError(() => new Research.Error({ code: "source_unavailable", message: `git ${command} could not run` })),
         Effect.flatMap((result) => result.exitCode !== 0 || result.stdoutTruncated || result.outputTruncated
