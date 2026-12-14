@@ -1,5 +1,6 @@
 import { expect } from "bun:test"
 import path from "path"
+import { symlink, unlink } from "node:fs/promises"
 import { eq } from "drizzle-orm"
 import { Deferred, Effect, Fiber, Schema } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
@@ -15,14 +16,19 @@ import { ProjectTable } from "@orchestra/core/project/sql"
 import { SessionV2 } from "@orchestra/core/session"
 import { SessionTable } from "@orchestra/core/session/sql"
 import { SessionStore } from "@orchestra/core/session/store"
+import { BashTool } from "@orchestra/core/tool/bash"
+import { GlobTool } from "@orchestra/core/tool/glob"
+import { GrepTool } from "@orchestra/core/tool/grep"
 import { ReadTool } from "@orchestra/core/tool/read"
 import { WriteTool } from "@orchestra/core/tool/write"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { ToolOutputStore } from "@orchestra/core/tool-output-store"
+import { Omni } from "../src/omni"
 import { ReadReferences } from "../src/tool/read-references"
 import { ReadSharing } from "../src/tool/read-sharing"
 import { tmpdir } from "./fixture/tmpdir"
 import { tempLocationLayer } from "./fixture/location"
+import { expectSpawn } from "./fixture/omni-expect"
 import { toolIdentity } from "./lib/tool"
 import { testEffect } from "./lib/effect"
 
@@ -40,6 +46,9 @@ const it = testEffect(
       PermissionV2.node,
       ToolRegistry.node,
       ToolRegistry.toolsNode,
+      BashTool.node,
+      GlobTool.node,
+      GrepTool.node,
       ReadTool.node,
       ReadReferences.node,
       WriteTool.node,
@@ -52,7 +61,7 @@ const it = testEffect(
   ),
 )
 
-function sessionRules(rules: PermissionV2.Ruleset) {
+function sessionRules(rules: PermissionV2.Ruleset, id = sessionID) {
   return Effect.gen(function* () {
     const database = yield* Database.Service
     yield* database.db
@@ -64,7 +73,7 @@ function sessionRules(rules: PermissionV2.Ruleset) {
           action: rule.effect,
         })),
       })
-      .where(eq(SessionTable.id, sessionID))
+      .where(eq(SessionTable.id, id))
       .run()
       .pipe(Effect.orDie)
   })
@@ -211,6 +220,184 @@ it.live("a real Session handoff does not transfer read or external-directory app
     expect(String(allowed.result.value)).toContain("recipient page")
   }),
 )
+
+for (const name of ["write", "bash", "grep", "glob"] as const) {
+  it.live(`concurrent ${name} calls honor the current Session deny despite a shared project grant`, () =>
+    Effect.gen(function* () {
+      if (name !== "write") expectSpawn(import.meta.path)
+      const action = name === "write" ? "edit" : name
+      yield* setup([{ action, resource: "*", effect: "ask" }])
+      const database = yield* Database.Service
+      const location = yield* Location.Service
+      const saved = yield* PermissionSaved.Service
+      const registry = yield* ToolRegistry.Service
+      const fs = yield* FSUtil.Service
+      const permission = yield* PermissionV2.Service
+      const child = SessionV2.ID.make("ses_permission_child")
+      yield* database.db.insert(SessionTable).values({
+        id: child, parent_id: sessionID, project_id: location.project.id, directory: location.directory,
+        slug: "child", title: "child", version: "test", agent: agentID,
+      }).run().pipe(Effect.orDie)
+      const resource = (file: string) => {
+        if (name === "write") return file
+        if (name === "bash") return `echo granted > ${file}`
+        return name === "grep" ? "PRIVATE" : "*.txt"
+      }
+      const decision = (id: typeof sessionID, file: string) => permission.evaluate({
+        sessionID: id, agent: agentID, action, resources: [resource(file)],
+      })
+      expect(yield* decision(child, "blocked-" + child + ".txt")).toBe("ask")
+      yield* saved.add({ projectID: location.project.id, action, resources: ["*"] })
+
+      // Hold the materialization fixed while swapping the Session rules.
+      const tools = yield* registry.materialize()
+      const invoke = (id: typeof sessionID, file: string) => tools.settle({
+        ...toolIdentity, sessionID: id, agent: agentID,
+        call: {
+          type: "tool-call", id: name + "-" + file, name,
+          input: name === "write" ? { path: file, content: "granted" }
+            : name === "bash" ? { command: resource(file) }
+            : { path: "private", pattern: resource(file) },
+        },
+      })
+      for (const denied of [child, sessionID]) {
+        const allowed = denied === child ? sessionID : child
+        yield* sessionRules([{ action, resource: "*", effect: "deny" }], denied)
+        yield* sessionRules([], allowed)
+        const target = "allowed-" + allowed + ".txt"
+        const blocked = "blocked-" + denied + ".txt"
+        expect(yield* decision(allowed, target)).toBe("allow")
+        expect(yield* decision(denied, blocked)).toBe("deny")
+        const before = Omni.snapshot()
+        const pair = yield* Effect.all({
+          accepted: invoke(allowed, target),
+          refused: invoke(denied, blocked),
+        }, { concurrency: 2 })
+        expect(pair.accepted.result.type).not.toBe("error")
+        expect(pair.refused.result.type).toBe("error")
+        if (name === "grep" || name === "glob") {
+          const sentinel = name === "grep" ? "PRIVATE_SENTINEL" : "secret.txt"
+          expect(String(pair.accepted.result.value)).toContain(sentinel)
+          expect(JSON.stringify(pair.refused)).not.toContain(sentinel)
+          // Search errors are generic. Measure a separate refusal without a concurrent allowed spawn.
+          const after = Omni.snapshot()
+          expect(after.spawns).toBeGreaterThan(before.spawns)
+          const isolated = yield* invoke(denied, "isolated-" + blocked)
+          expect(isolated.result.type).toBe("error")
+          expect(JSON.stringify(isolated)).not.toContain(sentinel)
+          expect(Omni.snapshot()).toEqual(after)
+          continue
+        }
+        expect(String(pair.refused.result.value)).toContain("deny rules: " + action)
+        if (name === "bash") expect(pair.accepted.output?.structured).toMatchObject({ exit: 0 })
+        expect((yield* fs.readFileString(path.join(location.directory, target))).trim()).toBe("granted")
+        expect(yield* fs.exists(path.join(location.directory, blocked))).toBe(false)
+      }
+    }),
+  )
+}
+
+// Real native searches, not the missing-ripgrep fixture. Use only disposable Linux paths.
+for (const name of ["grep", "glob"] as const) {
+  it.live.skipIf(process.platform !== "linux")(`native ${name} honors external-directory denial despite a project grant`, () =>
+    Effect.gen(function* () {
+      expectSpawn(import.meta.path)
+      yield* setup([
+        { action: "external_directory", resource: "*", effect: "ask" },
+        { action: name, resource: "*", effect: "allow" },
+      ])
+      const location = yield* Location.Service
+      const saved = yield* PermissionSaved.Service
+      const registry = yield* ToolRegistry.Service
+      const fs = yield* FSUtil.Service
+      const external = yield* Effect.acquireRelease(
+        Effect.promise(() => tmpdir()),
+        (dir) => Effect.promise(() => dir[Symbol.asyncDispose]()),
+      )
+      const directory = yield* fs.realPath(external.path)
+      const file = "external-only.txt"
+      const sentinel = "BOUNDARY-external"
+      yield* fs.writeFileString(path.join(directory, file), sentinel)
+      yield* saved.add({ projectID: location.project.id, action: "external_directory", resources: [path.join(directory, "*")] })
+      const tools = yield* registry.materialize()
+      const invoke = (id: string) => tools.settle({
+        ...toolIdentity, sessionID, agent: agentID,
+        call: { type: "tool-call", name, id, input: { path: directory, pattern: name === "grep" ? "BOUNDARY" : "*.txt" } },
+      })
+      const accepted = yield* invoke("external-allowed")
+      expect(accepted.result.type).toBe("text")
+      expect(String(accepted.result.value)).toContain(name === "grep" ? sentinel : file)
+      yield* sessionRules([{ action: "external_directory", resource: "*", effect: "deny" }])
+      const before = Omni.snapshot()
+      const refused = yield* invoke("external-denied")
+      expect(refused.result.type).toBe("error")
+      expect(JSON.stringify(refused)).not.toContain(sentinel)
+      expect(JSON.stringify(refused)).not.toContain(file)
+      expect(Omni.snapshot()).toEqual(before)
+    }),
+  )
+
+  it.live.skipIf(process.platform !== "linux")(`native ${name} refuses a search root changed during consent`, () =>
+    Effect.gen(function* () {
+      expectSpawn(import.meta.path)
+      yield* setup([
+        { action: "external_directory", resource: "*", effect: "deny" },
+        { action: name, resource: "*", effect: "ask" },
+      ])
+      const location = yield* Location.Service
+      const registry = yield* ToolRegistry.Service
+      const fs = yield* FSUtil.Service
+      const permission = yield* PermissionV2.Service
+      const events = yield* EventV2.Service
+      const external = yield* Effect.acquireRelease(
+        Effect.promise(() => tmpdir()),
+        (dir) => Effect.promise(() => dir[Symbol.asyncDispose]()),
+      )
+      const link = path.join(location.directory, "search-root")
+      yield* fs.writeFileString(path.join(location.directory, "private", "internal-only.txt"), "BOUNDARY-internal")
+      yield* fs.writeFileString(path.join(external.path, "external-only.txt"), "BOUNDARY-external")
+      yield* Effect.promise(() => symlink(path.join(location.directory, "private"), link))
+      const tools = yield* registry.materialize()
+      const invoke = (id: string, changed: boolean) => Effect.scoped(Effect.gen(function* () {
+        const asked = yield* Deferred.make<PermissionV2.Request>()
+        const unsubscribe = yield* events.listen((event) =>
+          event.type === PermissionV2.Event.Asked.type
+            ? Deferred.succeed(asked, Schema.decodeUnknownSync(PermissionV2.Request)(event.data)).pipe(Effect.asVoid)
+            : Effect.void,
+        )
+        yield* Effect.addFinalizer(() => unsubscribe)
+        const waiting = yield* tools.settle({
+          ...toolIdentity, sessionID, agent: agentID,
+          call: { type: "tool-call", name, id, input: { path: "search-root", pattern: name === "grep" ? "BOUNDARY" : "*.txt" } },
+        }).pipe(Effect.forkChild)
+        const request = yield* Effect.raceFirst(
+          Deferred.await(asked),
+          Fiber.join(waiting).pipe(Effect.andThen(Effect.fail(new Error("search did not wait for consent")))),
+        )
+        expect(request.action).toBe(name)
+        if (changed) yield* Effect.promise(async () => {
+          await unlink(link)
+          await symlink(external.path, link)
+        })
+        const before = Omni.snapshot()
+        yield* permission.reply({ requestID: request.id, reply: "once" })
+        const result = yield* Fiber.join(waiting)
+        if (!changed) {
+          expect(result.result.type).toBe("text")
+          expect(String(result.result.value)).toContain(name === "grep" ? "BOUNDARY-internal" : "internal-only.txt")
+          expect(Omni.snapshot().spawns).toBeGreaterThan(before.spawns)
+        } else {
+          expect(result.result.type).toBe("error")
+          expect(JSON.stringify(result)).not.toContain("BOUNDARY-external")
+          expect(JSON.stringify(result)).not.toContain("external-only.txt")
+          expect(Omni.snapshot()).toEqual(before)
+        }
+      }))
+      yield* invoke("stable-consent", false)
+      yield* invoke("changed-consent", true)
+    }),
+  )
+}
 
 it.effect("Session allow overrides agent ask while missing-agent deny remains closed", () =>
   Effect.gen(function* () {

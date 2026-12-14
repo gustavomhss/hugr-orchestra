@@ -28,7 +28,7 @@ import { tmpdir } from "@orchestra/core/test/fixture/tmpdir"
 import { testEffect } from "@orchestra/core/test/lib/effect"
 import { ServerAuth } from "../src/auth"
 import { SessionHandler } from "../src/handlers/session"
-import { authorizationLayer } from "../src/middleware/authorization"
+import { Authorization, authorizationLayer } from "../src/middleware/authorization"
 import { bootLocation } from "../src/location"
 import { SessionLocationMiddleware, sessionLocationLayer } from "../src/middleware/session-location"
 import { schemaErrorLayer } from "../src/middleware/schema-error"
@@ -49,22 +49,24 @@ const services = AppNodeBuilder.build(
   [[SessionExecution.node, SessionExecution.noopLayer]],
 )
 // Serve the actual Session group, handler and middleware over TCP; other API groups are outside this fixture.
-const routes = HttpApiBuilder.layer(
-  HttpApi.make("server").add(makeSessionGroup(SessionLocationMiddleware)).middleware(SchemaErrorMiddleware),
-).pipe(
-  Layer.provide(SessionHandler),
-  Layer.provide(sessionLocationLayer),
-  Layer.provide(schemaErrorLayer),
-  Layer.provide(authorizationLayer),
-  Layer.provide(ServerAuth.Config.configLayer({ username: "orchestra", password: Option.none() })),
-)
-const it = testEffect(
-  HttpRouter.serve(routes, { disableListenLog: true, disableLogger: true }).pipe(
+const sessionIt = (password: Option.Option<string>) => testEffect(
+  HttpRouter.serve(HttpApiBuilder.layer(
+    HttpApi.make("server").add(makeSessionGroup(SessionLocationMiddleware))
+      .middleware(Authorization).middleware(SchemaErrorMiddleware),
+  ).pipe(
+    Layer.provide(SessionHandler),
+    Layer.provide(sessionLocationLayer),
+    Layer.provide(schemaErrorLayer),
+    Layer.provide(authorizationLayer),
+    Layer.provide(ServerAuth.Config.configLayer({ username: "orchestra", password })),
+  ), { disableListenLog: true, disableLogger: true }).pipe(
     Layer.provideMerge(NodeHttpServer.layerTest),
     Layer.provideMerge(NodeServices.layer),
     Layer.provideMerge(services),
   ),
 )
+const it = sessionIt(Option.none())
+const authenticated = sessionIt(Option.some("synthetic-session-password"))
 const Info = Schema.Struct({ data: Session.Info })
 const request = (path: string, init?: RequestInit) => {
   const url = new URL(path, "http://localhost")
@@ -111,6 +113,71 @@ it.live("real HTTP background releases the foreground subagent the Session waits
     const missing = yield* post("/api/session/ses_missing/background")
     expect(missing.status).toBe(404)
     expect(yield* missing.json).toMatchObject({ _tag: "SessionNotFoundError", sessionID: "ses_missing" })
+  }),
+)
+
+
+authenticated.live("authenticated HTTP changes only the named Session's rules and background waiters", () =>
+  Effect.gen(function* () {
+    const tmp = yield* Effect.acquireRelease(
+      Effect.promise(() => tmpdir()),
+      (tmp) => Effect.promise(() => tmp[Symbol.asyncDispose]()),
+    )
+    const directory = yield* Effect.promise(() => fs.realpath(tmp.path))
+    const authorization = ServerAuth.header({ username: "orchestra", password: "synthetic-session-password" })!
+    const create = () => request("/api/session", {
+      method: "POST", headers: { authorization, "content-type": "application/json" },
+      body: JSON.stringify({ location: { directory } }),
+    }).pipe(Effect.flatMap(HttpClientResponse.schemaBodyJson(Info)))
+    const first = yield* create()
+    const second = yield* create()
+    expect(first.data.id).not.toBe(second.data.id)
+    expect(first.data.location).toEqual(second.data.location)
+
+    const firstRoute = `/api/session/${first.data.id}`
+    const secondRoute = `/api/session/${second.data.id}`
+    const rules = [{ permission: "bash", pattern: "*", action: "deny" }]
+    const setRules = (route: string, credential?: string) => request(route + "/permission-rules", {
+      method: "POST",
+      headers: { "content-type": "application/json", ...(credential ? { authorization: credential } : {}) },
+      body: JSON.stringify({ permission: rules }),
+    })
+    const readRules = (route: string) => request(route + "/permission-rules", { headers: { authorization } })
+
+    const unauthorized = yield* setRules(firstRoute)
+    expect(unauthorized.status).toBe(401)
+    expect(yield* unauthorized.json).toMatchObject({ _tag: "UnauthorizedError" })
+    const initial = yield* readRules(firstRoute)
+    expect(initial.status).toBe(200)
+    expect(yield* initial.json).toEqual({ data: [] })
+    const changed = yield* setRules(firstRoute, authorization)
+    expect(changed.status).toBe(200)
+    expect(yield* changed.json).toEqual({ data: rules })
+    const unchanged = yield* readRules(secondRoute)
+    expect(unchanged.status).toBe(200)
+    expect(yield* unchanged.json).toEqual({ data: [] })
+
+    const background = yield* TaskBackground.Service
+    // Immediate fork reaches the synchronous registration before its first Deferred wait.
+    const firstWaiting = yield* background.requested(first.data.id).pipe(Effect.forkChild({ startImmediately: true }))
+    const secondWaiting = yield* background.requested(second.data.id).pipe(Effect.forkChild({ startImmediately: true }))
+    const denied = yield* request(firstRoute + "/background", { method: "POST" })
+    expect(denied.status).toBe(401)
+    yield* denied.text
+    const release = (route: string) => request(route + "/background", {
+      method: "POST", headers: { authorization },
+    }).pipe(Effect.flatMap(HttpClientResponse.schemaBodyJson(Count)))
+
+    expect((yield* release(firstRoute)).data).toBe(1)
+    yield* Fiber.join(firstWaiting)
+    expect((yield* release(firstRoute)).data).toBe(0)
+    // The positive peer control also proves the earlier release did not signal the other Session.
+    expect((yield* release(secondRoute)).data).toBe(1)
+    yield* Fiber.join(secondWaiting)
+    expect((yield* release(secondRoute)).data).toBe(0)
+    const final = yield* readRules(firstRoute)
+    expect(final.status).toBe(200)
+    expect(yield* final.json).toEqual({ data: rules })
   }),
 )
 

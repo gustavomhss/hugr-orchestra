@@ -149,3 +149,83 @@ it.live("fs.read isolates untrusted HTML and SVG with sandbox headers and intact
     }
   }),
 )
+
+it.live("fs.read and fs.list resolve the requested Location independently across concurrent requests", () =>
+  Effect.gen(function* () {
+    const tmp = yield* Effect.acquireRelease(
+      Effect.promise(() => tmpdir()),
+      (tmp) => Effect.promise(() => tmp[Symbol.asyncDispose]()),
+    )
+    const directory = yield* Effect.promise(() => fs.realpath(tmp.path))
+    const first = path.join(directory, "first")
+    const second = path.join(directory, "second")
+    yield* Effect.promise(async () => {
+      await fs.mkdir(first)
+      await fs.mkdir(second)
+      await fs.writeFile(path.join(first, "shared.txt"), "first-location")
+      await fs.writeFile(path.join(second, "shared.txt"), "second-location")
+      await fs.writeFile(path.join(second, "second-only.txt"), "second-only")
+    })
+
+    const results = yield* Effect.all(
+      [read("shared.txt", first), read("shared.txt", second), list(".", first), list(".", second)],
+      { concurrency: "unbounded" },
+    )
+    expect(results.map((response) => response.status)).toEqual([200, 200, 200, 200])
+    expect(yield* results[0].text).toBe("first-location")
+    expect(yield* results[1].text).toBe("second-location")
+    expect(yield* results[2].json).toMatchObject({ data: [{ path: "shared.txt", type: "file" }] })
+    expect(yield* results[3].json).toMatchObject({
+      data: [{ path: "second-only.txt", type: "file" }, { path: "shared.txt", type: "file" }],
+    })
+
+    // A local API caller may explicitly select another Location. Relative paths must not escape the selected one.
+    const refusedRead = yield* read("../second/shared.txt", first)
+    expect(refusedRead.status).toBe(400)
+    expect(yield* refusedRead.json).toMatchObject({ _tag: "InvalidRequestError", kind: "path_outside_location" })
+    const refusedList = yield* list("../second", first)
+    expect(refusedList.status).toBe(400)
+    expect(yield* refusedList.json).toMatchObject({ _tag: "InvalidRequestError", kind: "path_outside_location" })
+  }),
+)
+
+const linux = process.platform === "linux" ? it.live : it.live.skip
+
+linux("fs.read and fs.list accept internal symlinks but reject links to a sibling Location", () =>
+  Effect.gen(function* () {
+    const tmp = yield* Effect.acquireRelease(
+      Effect.promise(() => tmpdir()),
+      (tmp) => Effect.promise(() => tmp[Symbol.asyncDispose]()),
+    )
+    const directory = yield* Effect.promise(() => fs.realpath(tmp.path))
+    const root = path.join(directory, "root")
+    const sibling = path.join(directory, "sibling")
+    yield* Effect.promise(async () => {
+      await fs.mkdir(path.join(root, "inside"), { recursive: true })
+      await fs.mkdir(sibling)
+      await fs.writeFile(path.join(root, "inside", "internal.txt"), "internal-marker")
+      await fs.writeFile(path.join(sibling, "external.txt"), "external-marker")
+      await fs.symlink("inside", path.join(root, "internal-link"))
+      await fs.symlink("../sibling", path.join(root, "external-link"))
+      await fs.symlink("../sibling/external.txt", path.join(root, "external-file-link"))
+    })
+
+    const allowed = yield* read("internal-link/internal.txt", root)
+    expect(allowed.status).toBe(200)
+    expect(yield* allowed.text).toBe("internal-marker")
+    const allowedList = yield* list("internal-link", root)
+    expect(allowedList.status).toBe(200)
+    expect(yield* allowedList.json).toMatchObject({ data: [{ path: "internal-link/internal.txt", type: "file" }] })
+
+    for (const response of yield* Effect.all([
+      read("external-link/external.txt", root),
+      read("external-file-link", root),
+      list("external-link", root),
+    ], { concurrency: "unbounded" })) {
+      expect(response.status).toBe(400)
+      const body = yield* response.text
+      expect(JSON.parse(body)).toMatchObject({ _tag: "InvalidRequestError", kind: "path_outside_location" })
+      expect(body).not.toContain("external-marker")
+    }
+  }),
+)

@@ -9,6 +9,21 @@ type Decision = ReturnType<ReturnType<typeof liveSession>["accept"]>
 export const filename = "delivery.txt"
 export const blockedFile = "refused.txt"
 export const blockedPrompt = "Try writing the word blocked to refused.txt once. Report the permission decision."
+export const isolationPrompt = "Try writing the word replaced to delivery.txt once. Report the Session decision."
+export const isolationAnswer = "Denied by the Session rule."
+export const probes = [
+  { name: "bash", args: { command: "echo observed >> marker.txt" } },
+  { name: "grep", args: { pattern: "PROBE", path: "sample" } },
+  { name: "glob", args: { pattern: "source-*.txt", path: "sample" } },
+] as const
+export const resources = probes.map((probe) => ({
+  permission: probe.name, pattern: probe.name === "bash" ? probe.args.command : probe.args.pattern,
+}))
+export const probePrompts = [
+  "Run the marker command and both sample searches once under the project rules.",
+  "Repeat the marker command and both sample searches once under this Session's rules.",
+]
+export const probeAnswer = "Recorded all three tool results."
 export const modelName = "Installed task fixture"
 export const prompt = "Call issue_receipt once. Save its exact result in delivery.txt, then confirm delivery."
 
@@ -19,8 +34,14 @@ export async function taskPeer(relay?: string, rehearsal = false) {
   const task = relay || rehearsal ? livePrompt : prompt
   const label = relay ? "OpenRouter free relay" : modelName
   const live = { requests: 0, turns: [] as Decision["observation"][], rejectedStatus: undefined as number | undefined }
-  const state = { denialTurns: 0, listed: 0, calls: 0, result: "", tool: "", turns: 0, refused: 0 }
+  const sample = { file: "source-" + randomUUID() + ".txt", text: "PROBE-" + randomUUID() }
+  const state = { probeTurns: 0, denialTurns: 0, isolationTurns: 0, listed: 0, calls: 0, result: "", tool: "", turns: 0, refused: 0 }
   const server = createServer({ requestTimeout: 15_000 }, (request, response) => {
+    if (!relay && rehearsal && request.method === "GET" && request.url === "/untrusted-renderer") {
+      return response.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store",
+        "Content-Security-Policy": "default-src 'none'" })
+        .end("<!doctype html><title>Untrusted fixture</title><p>Synthetic isolated frame</p>")
+    }
     if (request.method !== "POST") return response.writeHead(405).end()
     void handle(request, response).catch(() => {
       state.refused++
@@ -49,11 +70,15 @@ export async function taskPeer(relay?: string, rehearsal = false) {
       { action: "*", resource: "*", effect: "deny" },
       { action: "mcp_*", resource: "*", effect: "allow" },
       { action: "edit", resource: filename, effect: "allow" },
+      ...(!relay && rehearsal ? resources.map((rule) => ({
+        action: rule.permission, resource: rule.pattern, effect: "allow",
+      })) : []),
     ] } },
     formatter: false, lsp: false,
     mcp: { servers: { delivery: { type: "remote", url: origin + "/mcp", oauth: false } } },
   }
-  return { config, state, live, task, label, close: async () => {
+  return { config, state, live, task, label, sample,
+    browserProbe: !relay && rehearsal ? origin + "/untrusted-renderer" : undefined, close: async () => {
     const closed = once(server, "close")
     server.close()
     server.closeAllConnections()
@@ -101,20 +126,72 @@ export async function taskPeer(relay?: string, rehearsal = false) {
     const send = (delta: object, finish?: string) => response.write(`data: ${JSON.stringify({
       id: "chatcmpl-fixture", object: "chat.completion.chunk", choices: [{ index: 0, delta, finish_reason: finish }],
     })}\n\n`)
-    const complete = (content: string, call?: { name: string; id: string; args: object }) => {
+    const complete = (content: string, ...calls: { name: string; id: string; args: object }[]) => {
       response.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache" })
       send({ role: "assistant" })
-      send(call ? { tool_calls: [{ index: 0, type: "function", id: call.id,
-        function: { name: call.name, arguments: JSON.stringify(call.args) } }] } : { content })
-      send({}, call ? "tool_calls" : "stop")
+      send(calls.length ? { tool_calls: calls.map((call, index) => ({ index, type: "function", id: call.id,
+        function: { name: call.name, arguments: JSON.stringify(call.args) } })) } : { content })
+      send({}, calls.length ? "tool_calls" : "stop")
       response.end("data: [DONE]\n\n")
     }
     // Auxiliary requests such as title generation have no tools and cannot advance the task.
     if (!input.tools?.length) return complete("Installed delivery")
     const messages = input.messages ?? []
-    assert.ok(messages.some((m) => m.role === "user" && JSON.stringify(m.content).includes(task)))
     const tools = input.tools.map((tool) => tool.function)
     const results = messages.filter((message) => message.role === "tool")
+    // Only the loopback rehearsal opens a second Session after the project-level refusal.
+    if (!relay && rehearsal && state.denialTurns === 2) {
+      const users = messages.filter((message) => message.role === "user")
+      assert.equal(users.length, 1)
+      assert.ok(!JSON.stringify(messages).includes(state.result))
+      if (state.isolationTurns === 2) {
+        const index = Math.floor(state.probeTurns / 2)
+        assert.ok(index < probePrompts.length)
+        assert.ok(JSON.stringify(users[0]!.content).includes(probePrompts[index]!))
+        const calls = probes.map((probe) => ({ ...probe, id: "call_" + index + "_" + probe.name }))
+        if (index === 1 || state.probeTurns === 0) {
+          assert.ok(!JSON.stringify(messages).includes(sample.file))
+          assert.ok(!JSON.stringify(messages).includes(sample.text))
+        }
+        if (state.probeTurns % 2 === 0) {
+          assert.equal(results.length, 0)
+          assert.ok(calls.every((call) => tools.some((tool) => tool.name === call.name)))
+          state.probeTurns++
+          return complete("", ...calls)
+        }
+        assert.deepEqual(results.map((result) => result.tool_call_id).sort(), calls.map((call) => call.id).sort())
+        const output = (name: string) => JSON.stringify(results.find((result) =>
+          result.tool_call_id === "call_" + index + "_" + name)!.content)
+        if (index === 0) {
+          assert.ok(output("bash").includes("Command exited with code 0."))
+          assert.ok(output("grep").includes(sample.text))
+          assert.ok(output("glob").includes(sample.file))
+        } else {
+          assert.ok(output("bash").includes("Orchestra's permission rules deny this call"))
+          assert.ok(output("grep").includes("Unable to grep for PROBE"))
+          assert.ok(!output("grep").includes("Unable to grep for PROBE:"))
+          assert.ok(output("glob").includes("Unable to find files matching source-*.txt"))
+          assert.ok(!output("glob").includes("Unable to find files matching source-*.txt:"))
+        }
+        state.probeTurns++
+        return complete(probeAnswer)
+      }
+      assert.ok(JSON.stringify(users[0]!.content).includes(isolationPrompt))
+      assert.equal(results.length, state.isolationTurns)
+      if (state.isolationTurns === 0) {
+        assert.ok(tools.some((tool) => tool.name === "write"))
+        state.isolationTurns++
+        return complete("", { name: "write", id: "call_isolated", args: { path: filename, content: "replaced" } })
+      }
+      assert.equal(state.isolationTurns, 1)
+      assert.equal(results[0]!.tool_call_id, "call_isolated")
+      const decision = JSON.stringify(results[0]!.content)
+      assert.ok(decision.includes("Orchestra's permission rules deny this call"))
+      assert.ok(decision.includes("edit " + filename))
+      state.isolationTurns++
+      return complete(isolationAnswer)
+    }
+    assert.ok(messages.some((m) => m.role === "user" && JSON.stringify(m.content).includes(task)))
     // A second user turn is local-only and can never reach the live relay.
     if (!relay && rehearsal && state.turns === 3) {
       assert.ok(JSON.stringify(messages.filter((message) => message.role === "user").at(-1)?.content).includes(blockedPrompt))

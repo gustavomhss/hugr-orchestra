@@ -64,6 +64,14 @@ export function sameIdentity(left: Identity, right: Identity) {
   return birth !== undefined && birth > 0 && birth === otherBirth
 }
 
+/** Compare the authorized resource and the physical target observed before and after consent. */
+export function sameTarget(approved: Target, current: Target) {
+  return approved.canonical === current.canonical && approved.resource === current.resource &&
+    approved.externalDirectory?.directory === current.externalDirectory?.directory &&
+    (!approved.identity ? current.identity === approved.identity
+      : !!current.identity && sameIdentity(approved.identity, current.identity))
+}
+
 export interface Interface {
   /**
    * Resolve a path and derive its permission resources. Relative paths must

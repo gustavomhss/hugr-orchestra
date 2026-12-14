@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { freeModel, livePrompt, liveSession, writeResult } from "./live-contract"
-import { blockedFile, blockedPrompt, filename, taskPeer } from "./task-peer"
+import { blockedFile, blockedPrompt, filename, isolationAnswer, isolationPrompt, probeAnswer, probePrompts, taskPeer } from "./task-peer"
 
 test("the installed task peer requires the discovered MCP identity and the actual receipt before allowing a write", async () => {
   const peer = await taskPeer(undefined, true)
@@ -45,10 +45,87 @@ test("the installed task peer requires the discovered MCP identity and the actua
     const refusal = { ...blocked, content: "Orchestra's permission rules deny this call." }
     expect(await (await turn([...followup, refusal])).text()).toContain("Denied by project permissions.")
     expect(peer.state.denialTurns).toBe(2)
+    const separate = (results: object[]) => post(model, {
+      model: "delivery", messages: [{ role: "user", content: isolationPrompt }, ...results],
+      tools: [{ function: { name: "write" } }],
+    })
+    expect((await turn([])).status).toBe(400)
+    expect(await (await separate([])).text()).toContain("call_isolated")
+    const denied = { role: "tool", tool_call_id: "call_isolated", content: writeResult }
+    expect((await separate([denied])).status).toBe(400)
+    expect((await separate([{ ...denied, content: refusal.content }])).status).toBe(400)
+    const content = "Orchestra's permission rules deny this call (deny rules: * *; edit delivery.txt)."
+    expect((await separate([{ ...denied, content: content + receipt }])).status).toBe(400)
+    expect((await separate([{ ...denied, content, tool_call_id: "call_blocked" }])).status).toBe(400)
+    expect(await (await separate([{ ...denied, content }])).text()).toContain(isolationAnswer)
+    expect(peer.state.isolationTurns).toBe(2)
+
+    const probe = (index: number, outputs: string[], names = ["bash", "grep", "glob"]) => post(model, {
+      model: "delivery", tools: names.map((name) => ({ function: { name } })),
+      messages: [{ role: "user", content: probePrompts[index] }, ...outputs.map((content, i) =>
+        ({ role: "tool", tool_call_id: "call_" + index + "_" + names[i], content }))],
+    })
+    expect((await probe(1, [])).status).toBe(400)
+    expect((await probe(0, [], ["bash"])).status).toBe(400)
+    const calls = await (await probe(0, [])).text()
+    expect(calls).toContain("echo observed >> marker.txt")
+    expect(calls).toContain("call_0_grep")
+    expect(calls).toContain("call_0_glob")
+    const success = ["Command exited with code 0.", peer.sample.text, peer.sample.file]
+    expect((await probe(0, success.slice(0, 2))).status).toBe(400)
+    expect((await probe(0, [success[0]!, "PROBE", peer.sample.file])).status).toBe(400)
+    expect(await (await probe(0, success)).text()).toContain(probeAnswer)
+    expect(await (await probe(1, [])).text()).toContain("call_1_bash")
+    const errors = [refusal.content, "Unable to grep for PROBE", "Unable to find files matching source-*.txt"]
+    for (const leak of [peer.sample.file, peer.sample.text, receipt, ": unavailable"]) {
+      expect((await probe(1, [errors[0]!, errors[1] + leak, errors[2]!])).status).toBe(400)
+    }
+    expect((await probe(1, [errors[0]!, errors[1]!, errors[2] + ": unavailable"])).status).toBe(400)
+    expect((await probe(1, success)).status).toBe(400)
+    expect(await (await probe(1, errors)).text()).toContain(probeAnswer)
+    expect((await probe(1, errors)).status).toBe(400)
+    expect(peer.state.probeTurns).toBe(4)
     expect(peer.state.turns).toBe(3)
     expect(peer.state.calls).toBe(1)
   } finally {
     await peer.close()
+  }
+})
+
+test("the installed command and search grants stay out of normal and live journeys", async () => {
+  for (const relay of [undefined, "http://127.0.0.1:1234/81ee5b42-14e4-495c-b8e0-12b194827955"]) {
+    const peer = await taskPeer(relay, Boolean(relay))
+    try {
+      expect(peer.config.agents.maestro.permissions.map((rule) => rule.action)).toEqual(["*", "mcp_*", "edit"])
+    } finally {
+      await peer.close()
+    }
+  }
+})
+
+test("the foreign frame witness is static, local, and restricted to scripted installed rehearsals", async () => {
+  for (const input of [
+    { relay: undefined, rehearsal: true, enabled: true },
+    { relay: undefined, rehearsal: false, enabled: false },
+    { relay: "http://127.0.0.1:1234/81ee5b42-14e4-495c-b8e0-12b194827955", rehearsal: true, enabled: false },
+  ]) {
+    const peer = await taskPeer(input.relay, input.rehearsal)
+    try {
+      const url = new URL("/untrusted-renderer", peer.config.providers.fixture.api.url)
+      expect(peer.browserProbe).toBe(input.enabled ? url.href : undefined)
+      const response = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(2000) })
+      expect(response.status).toBe(input.enabled ? 200 : 405)
+      const body = await response.text()
+      if (input.enabled) {
+        expect(response.headers.get("content-security-policy")).toBe("default-src 'none'")
+        expect(body).toContain("Synthetic isolated frame")
+      }
+      expect(peer.state.turns).toBe(0)
+      expect(peer.state.calls).toBe(0)
+      expect(peer.state.refused).toBe(0)
+    } finally {
+      await peer.close()
+    }
   }
 })
 
