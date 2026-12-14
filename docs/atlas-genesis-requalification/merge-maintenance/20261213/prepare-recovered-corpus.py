@@ -3,7 +3,8 @@
 
 Archived evidence is rehomed by exact bytes into a local Git capture commit, never
 restored over a current source path. A removed live input is represented explicitly
-as historical material plus a current tracked-parent membership and absence witness.
+as historical material plus an absence witness and a current membership. The S3
+research skill uses its verified current owner and its changed live file.
 This is a proposed transport representation, not an acceptance of its applicability.
 """
 import collections, gzip, hashlib, json, os, pathlib, re, subprocess, sys, tarfile, zipfile
@@ -264,6 +265,7 @@ def main():
         capture_commit=gitroot(work,"rev-parse","HEAD").decode().strip()
         changed=gitroot(work,"diff","--name-only","-z",SOURCE,capture_commit).decode().split("\0")
         need(all(not x or x.startswith(P+"/") for x in changed),"product tree modified")
+        need(gitroot(work,"rev-parse","HEAD^").decode().strip()==SOURCE,"unexpected capture parent")
         need(capture_commit==PREVIOUS_CAPTURE,"original evidence capture drift")
         relocation=scope_relocated_skill(packmap,transformations,json.loads(z.read("S3/native-package.draft.json")),current_ref,work)
         # Source refs to capture objects point to the actual local Git commit, not invented locators.
