@@ -32,8 +32,8 @@ function result(value: unknown) {
   ] })
 }
 
-async function show(page: Page, name: string, output: string, tool = "maestro_arsenal_execute") {
-  const part = toolPart("prt_planning", tool, "completed", { name, arguments: {} }, { output })
+async function show(page: Page, name: string, output: string, tool = "maestro_arsenal_execute", args = {}) {
+  const part = toolPart("prt_planning", tool, "completed", { name, arguments: args }, { output })
   await setupTimeline(page, {
     locale: "en", reducedMotion: true, messages: [userMessage(), assistantMessage([part])],
   })
@@ -44,7 +44,7 @@ test("partial scenario separates unknown tasks and keeps the exact raw result", 
   const output = result(wind)
   const card = await show(page, "plan-wind-tunnel", output)
   await expect(card).toHaveCount(1)
-  await expect(card.getByText("Scenario contract · 1 / 1", { exact: true })).toBeVisible()
+  await expect(card.getByText("Scenario contract", { exact: true })).toBeVisible()
   await expect(card.getByText("Partial projection · Direct: 1 · Downstream: 1 · Unknown: 1")).toBeVisible()
   await expect(card.getByText("api → checkout", { exact: true })).toBeVisible()
   const disclosure = card.getByRole("button", { name: /Raw result/ })
@@ -54,6 +54,41 @@ test("partial scenario separates unknown tasks and keeps the exact raw result", 
   await expect(disclosure).toHaveAttribute("aria-expanded", "true")
   await expect(card.locator("pre")).toHaveText(output)
 })
+
+test("keyboard selection switches projected impact without changing the raw comparison", async ({ page }, info) => {
+  const graph = {
+    coverage: "partial",
+    nodes: [{ id: "api", depends_on: [] }, { id: "billing", depends_on: [] }, { id: "checkout", depends_on: ["api"] }],
+  }
+  const scenarios = [{ id: "contract", seeds: ["api"] }, { id: "invoice", seeds: ["billing"] }]
+  const output = result({ ...wind, scenarios: [...wind.scenarios, {
+    id: "invoice", direct: ["billing"], transitive: [], unaffected: [], unknown: ["api", "checkout"],
+  }] })
+  const card = await show(page, "plan-wind-tunnel", output, "maestro_arsenal_execute", { graph, scenarios })
+  const choice = card.getByRole("combobox", { name: "Compare scenarios" })
+  await expect(choice).toHaveValue("Scenario contract")
+  await expect(card.getByText("api → checkout", { exact: true })).toBeVisible()
+  await choice.press("End")
+  await expect(choice).toHaveValue("Scenario invoice")
+  await expect(card.getByText("Partial projection · Direct: 1 · Downstream: 0 · Unknown: 2")).toBeVisible()
+  await expect(card.getByText("billing", { exact: true })).toBeVisible()
+  await expect(card.getByText("api → checkout", { exact: true })).toHaveCount(0)
+  await info.attach("selected scenario", { body: await card.screenshot(), contentType: "image/png" })
+  await card.getByRole("button", { name: /Raw result/ }).press("Enter")
+  await expect(card.locator("pre")).toHaveText(output)
+})
+
+for (const oracle of ["scope-drift", "invalid-scope", "scope-unpinned"]) {
+  test("prioritizes " + oracle + " over a scoped quote", async ({ page }) => {
+    const rows = [
+      { id: "a", instruction: "quoted", oracle: "blocking-scoped-judge-quoted", step: "build", control: "first" },
+      { id: "b", instruction: "quoted", oracle, step: "build", control: "second" },
+    ]
+    const card = await show(page, "plan-proof-map", result({ ...proof, identity: "matched", rows }))
+    await expect(card.getByText("Criterion b · Instruction: quoted · Check: " + oracle)).toBeVisible()
+    await expect(card).toContainText("No execution evidence")
+  })
+}
 
 test("revision witness stays on the reported side", async ({ page }) => {
   const card = await show(page, "plan-revision-diff", result(revision))

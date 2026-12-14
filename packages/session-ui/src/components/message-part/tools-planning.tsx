@@ -1,4 +1,4 @@
-import { createMemo, Show } from "solid-js"
+import { createMemo, createSignal, For, Show } from "solid-js"
 import { Option, Schema } from "effect"
 import { useI18n, type UiI18n } from "@orchestra/ui/context/i18n"
 import { BasicTool, GenericTool } from "../basic-tool"
@@ -29,7 +29,8 @@ const row = Schema.Struct({
   id, step: Schema.optionalKey(id), control: Schema.optionalKey(id),
   instruction: Schema.Literals([...common, "quoted", "ambiguous", "outside-step", "brief-only"]),
   oracle: Schema.Literals([...common, "quoted", "ambiguous", "conflicting", "host-unattested", "assert-drift",
-    "kind-drift", "oracle-drift", "advisory", "command-quoted", "blocking-judge-quoted"]),
+    "kind-drift", "oracle-drift", "advisory", "command-quoted", "blocking-judge-quoted",
+    "scope-drift", "invalid-scope", "scope-unpinned", "blocking-scoped-judge-quoted"]),
 })
 const proof = Schema.Struct({
   scope: Schema.Literal("declaration-only"), target: Schema.Literals(["task", "relay"]), coverage,
@@ -123,15 +124,18 @@ function summarize(props: ToolProps, t: UiI18n["t"]) {
   })
   if (name === "plan-wind-tunnel") {
     const value = Option.getOrUndefined(readWind(report))
-    const first = value?.scenarios[0]
-    if (!value || !first || !validScenario(value)) return
-    const step = first.transitive[0]
+    if (!value || !validScenario(value)) return
     return {
       name, scope: scope(value.coverage),
-      title: t("ui.planning.scenario", { id: first.id, total: value.scenarios.length }),
-      counts: impact(first),
-      label: t(step ? "ui.planning.edge" : "ui.planning.source"),
-      witness: step ? step.via + " → " + step.id : first.direct[0],
+      views: value.scenarios.map((item) => {
+        const step = item.transitive[0]
+        return {
+          title: t("ui.planning.scenario", { id: item.id }),
+          counts: impact(item),
+          label: t(step ? "ui.planning.edge" : "ui.planning.source"),
+          witness: step ? step.via + " → " + step.id : item.direct[0],
+        }
+      }),
     }
   }
   if (name === "plan-revision-diff") {
@@ -140,27 +144,31 @@ function summarize(props: ToolProps, t: UiI18n["t"]) {
     const step = value.transitive[0]
     return {
       name, scope: scope(value.coverage),
-      title: t("ui.planning.revision") + " · " + value.baseline + " → " + value.candidate,
-      counts: impact(value),
-      label: t(step ? "ui.planning.edge" : "ui.planning.source"),
-      witness: step ? value[step.side] + " · " + step.via + " → " + step.id : value.direct[0]?.id,
+      views: [{
+        title: t("ui.planning.revision") + " · " + value.baseline + " → " + value.candidate,
+        counts: impact(value),
+        label: t(step ? "ui.planning.edge" : "ui.planning.source"),
+        witness: step ? value[step.side] + " · " + step.via + " → " + step.id : value.direct[0]?.id,
+      }],
     }
   }
   const value = Option.getOrUndefined(readProof(report))
   if (!value || !unique(value.rows.map((item) => item.id), 32) || !value.rows.every((item) => validRow(item, value.target))) return
   const first = value.rows.find((item) =>
-    item.instruction !== "quoted" || !["quoted", "command-quoted", "blocking-judge-quoted"].includes(item.oracle),
+    item.instruction !== "quoted" || !["quoted", "command-quoted", "blocking-judge-quoted", "blocking-scoped-judge-quoted"].includes(item.oracle),
   ) ?? value.rows[0]
   if (!first) return
   return {
     name, scope: scope(value.coverage),
-    title: t(value.identity === "matched" ? "ui.planning.matched"
-      : value.identity === "stale" ? "ui.planning.stale" : "ui.planning.unknown"),
-    counts: t("ui.planning.proof", { count: value.rows.length }),
-    label: "",
-    witness: value.identity === "matched"
-      ? t("ui.planning.criterion", { id: first.id, instruction: first.instruction, oracle: first.oracle })
-      : undefined,
+    views: [{
+      title: t(value.identity === "matched" ? "ui.planning.matched"
+        : value.identity === "stale" ? "ui.planning.stale" : "ui.planning.unknown"),
+      counts: t("ui.planning.proof", { count: value.rows.length }),
+      label: "",
+      witness: value.identity === "matched"
+        ? t("ui.planning.criterion", { id: first.id, instruction: first.instruction, oracle: first.oracle })
+        : undefined,
+    }],
   }
 }
 
@@ -170,22 +178,37 @@ ToolRegistry.register({
     const i18n = useI18n()
     const card = createMemo(() => summarize(props, i18n.t))
     return (
-      <Show when={card()} fallback={<GenericTool {...props} />}>
-        {(result) => (
-          <section data-component="planning-result" style={{ "min-width": "0", "overflow-wrap": "anywhere" }}>
-            <div style={{ "border-inline-start": "2px solid var(--border-weak-base)", "padding-inline-start": "12px" }}>
-              <strong>{result().title}</strong>
-              <div>{result().scope} · {result().counts}</div>
-              <Show when={result().witness}>
-                <div>{result().label} <bdi dir="ltr">{result().witness}</bdi></div>
-              </Show>
-            </div>
-            <BasicTool {...props} icon="mcp" hasContent defer={props.deferContent}
-              trigger={{ title: i18n.t("ui.planning.raw"), subtitle: result().name }}>
-              <pre dir="ltr" style={{ "white-space": "pre-wrap", "overflow-wrap": "anywhere" }}>{props.output}</pre>
-            </BasicTool>
-          </section>
-        )}
+      <Show keyed when={card()} fallback={<GenericTool {...props} />}>
+        {(result) => {
+          // Reset the preview on a different receipt. Selection never reparses the payload.
+          const [index, select] = createSignal(0)
+          const current = () => result.views[index()]
+          return (
+            <section data-component="planning-result" style={{ "min-width": "0", "overflow-wrap": "anywhere" }}>
+              <div style={{ "border-inline-start": "2px solid var(--border-weak-base)", "padding-inline-start": "12px" }}>
+                <Show when={result.views.length > 1} fallback={<strong>{current()?.title}</strong>}>
+                  <select
+                    aria-label={i18n.t("ui.planning.choose")}
+                    style={{ "max-width": "100%", color: "var(--text-strong)", background: "var(--surface-base)" }}
+                    onChange={(event) => select(event.currentTarget.selectedIndex)}
+                  >
+                    <For each={result.views}>{(view) => <option>{view.title}</option>}</For>
+                  </select>
+                </Show>
+                <div aria-live="polite" aria-atomic="true">
+                  <div>{result.scope} · {current()?.counts}</div>
+                  <Show when={current()?.witness}>
+                    <div>{current()?.label} <bdi dir="ltr">{current()?.witness}</bdi></div>
+                  </Show>
+                </div>
+              </div>
+              <BasicTool {...props} icon="mcp" hasContent defer={props.deferContent}
+                trigger={{ title: i18n.t("ui.planning.raw"), subtitle: result.name }}>
+                <pre dir="ltr" style={{ "white-space": "pre-wrap", "overflow-wrap": "anywhere" }}>{props.output}</pre>
+              </BasicTool>
+            </section>
+          )
+        }}
       </Show>
     )
   },

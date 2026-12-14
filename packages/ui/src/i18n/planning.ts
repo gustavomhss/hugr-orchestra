@@ -1,7 +1,8 @@
 // Shared fallback, outside the parity-checked locale files like read-inspection.
 export const PLANNING_COPY = {
   "ui.planning.raw": "Raw result",
-  "ui.planning.scenario": "Scenario {{id}} · 1 / {{total}}",
+  "ui.planning.scenario": "Scenario {{id}}",
+  "ui.planning.choose": "Compare scenarios",
   "ui.planning.revision": "Revision comparison",
   "ui.planning.partial": "Partial projection",
   "ui.planning.complete": "Declared projection",
