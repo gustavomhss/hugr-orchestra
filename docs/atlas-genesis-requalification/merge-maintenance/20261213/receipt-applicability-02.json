@@ -1,0 +1,358 @@
+{
+  "schema": "genesis.merge-maintenance.receipt-applicability-supplement/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "previous": {
+    "commit": "1e0243d2c8681e3af16eaaea148f78d509ebb9ce",
+    "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/receipt-applicability-01.json",
+    "blob": "e6a67541930b72bbef0314c58ecc1868f404cc53",
+    "fixtures": 215,
+    "inspected_jobs": 47
+  },
+  "source_run": 49171500636,
+  "source_run_conclusion": "failure",
+  "summary": {
+    "remaining_10_classified": 10,
+    "counts": {
+      "DECLARED_LITERAL_CASE_TITLE_PASS_OBSERVED_BOUNDED": 3,
+      "SEPARATE_PLAYWRIGHT_LANE_CURRENT_RECEIPT_UNLOCATED": 1,
+      "EXACT_SOURCE_PACKAGE_SELECTION_AGGREGATE_ONLY": 6
+    },
+    "literal_case_title_pass_observations": 37,
+    "new_test_runs": 0,
+    "semantic_votes": 0
+  },
+  "rows": [
+    {
+      "path": "apps/desktop/src/main/live-delivery-manager.node.test.ts",
+      "git_blob": "00e845bf9170ecdfb12f7ee956707300ca63e4be",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "state": "DECLARED_LITERAL_CASE_TITLE_PASS_OBSERVED_BOUNDED",
+      "job_id": 151263753176,
+      "exact_literal_titles": 2,
+      "unique_log_title_matches": 2,
+      "observations": [
+        {
+          "declared_title": "REAL10s deadline includes streamed body after received headers; injected backoff cannot shorten it",
+          "log": "2026-12-13T22:50:22.9793763Z @orchestra/desktop:test:node: ✔ REAL10s deadline includes streamed body after received headers; injected backoff cannot shorten it (10015.476954ms)"
+        },
+        {
+          "declared_title": "REAL10s deadline also covers a peer that receives the request but never sends headers",
+          "log": "2026-12-13T22:50:32.9922396Z @orchestra/desktop:test:node: ✔ REAL10s deadline also covers a peer that receives the request but never sends headers (10013.557065ms)"
+        }
+      ],
+      "limit": "Exact declared literal titles matched to passing log lines within the proper runner package and job; dynamic/table cases and claim-to-assertion applicability not inferred."
+    },
+    {
+      "path": "apps/desktop/src/main/live-outbox.node.test.ts",
+      "git_blob": "94b3a398b6036107854eb49ace3e42b160e0b7e2",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "state": "DECLARED_LITERAL_CASE_TITLE_PASS_OBSERVED_BOUNDED",
+      "job_id": 151263753176,
+      "exact_literal_titles": 29,
+      "unique_log_title_matches": 29,
+      "observations": [
+        {
+          "declared_title": "initializes one stable lowercase profile with versioned schema, WAL, FULL and private paths",
+          "log": "2026-12-13T22:50:33.4885257Z @orchestra/desktop:test:node: ✔ initializes one stable lowercase profile with versioned schema, WAL, FULL and private paths (10.469346ms)"
+        },
+        {
+          "declared_title": "commits append synchronously, reopens exact Unicode content and exports immutable digest evidence",
+          "log": "2026-12-13T22:50:33.4886044Z @orchestra/desktop:test:node: ✔ commits append synchronously, reopens exact Unicode content and exports immutable digest evidence (7.766042ms)"
+        },
+        {
+          "declared_title": "new records are interrupted, open, unsealed and keep exact historical target and remote tuple",
+          "log": "2026-12-13T22:50:33.4886860Z @orchestra/desktop:test:node: ✔ new records are interrupted, open, unsealed and keep exact historical target and remote tuple (5.92665ms)"
+        },
+        {
+          "declared_title": "same ID and exact digest before ACK is an uncharged duplicate",
+          "log": "2026-12-13T22:50:33.4887540Z @orchestra/desktop:test:node: ✔ same ID and exact digest before ACK is an uncharged duplicate (4.018119ms)"
+        },
+        {
+          "declared_title": "digest and quota use schema-projected fields independent of input key order or extra properties",
+          "log": "2026-12-13T22:50:33.4888257Z @orchestra/desktop:test:node: ✔ digest and quota use schema-projected fields independent of input key order or extra properties (3.830216ms)"
+        },
+        {
+          "declared_title": "ACK retains ID/digest and exact duplicate cannot requeue already acknowledged text",
+          "log": "2026-12-13T22:50:33.4889011Z @orchestra/desktop:test:node: ✔ ACK retains ID/digest and exact duplicate cannot requeue already acknowledged text (4.387643ms)"
+        },
+        {
+          "declared_title": "changed content, including Unicode normalization, conflicts after ACK",
+          "log": "2026-12-13T22:50:33.4889685Z @orchestra/desktop:test:node: ✔ changed content, including Unicode normalization, conflicts after ACK (6.409271ms)"
+        },
+        {
+          "declared_title": "an acknowledged ID remains owned by its retained record",
+          "log": "2026-12-13T22:50:33.4890277Z @orchestra/desktop:test:node: ✔ an acknowledged ID remains owned by its retained record (5.545607ms)"
+        },
+        {
+          "declared_title": "close intent accepts final segments until a separate durable seal; exact sealed duplicate is idempotent",
+          "log": "2026-12-13T22:50:33.4890996Z @orchestra/desktop:test:node: ✔ close intent accepts final segments until a separate durable seal; exact sealed duplicate is idempotent (5.543038ms)"
+        },
+        {
+          "declared_title": "ACK deletes exact captured prefix while preserving a later append and committed progress resets failures",
+          "log": "2026-12-13T22:50:33.4891822Z @orchestra/desktop:test:node: ✔ ACK deletes exact captured prefix while preserving a later append and committed progress resets failures (6.246449ms)"
+        },
+        {
+          "declared_title": "wrong order, non-prefix and partial absent/pending ACKs refuse without mutation",
+          "log": "2026-12-13T22:50:33.4892884Z @orchestra/desktop:test:node: ✔ wrong order, non-prefix and partial absent/pending ACKs refuse without mutation (5.041537ms)"
+        },
+        {
+          "declared_title": "empty or fully repeated ACK is not progress and never resets failures or metadata",
+          "log": "2026-12-13T22:50:33.4893617Z @orchestra/desktop:test:node: ✔ empty or fully repeated ACK is not progress and never resets failures or metadata (4.470186ms)"
+        },
+        {
+          "declared_title": "complete needs both producer flags and an empty queue",
+          "log": "2026-12-13T22:50:33.4894460Z @orchestra/desktop:test:node: ✔ complete needs both producer flags and an empty queue (4.830582ms)"
+        },
+        {
+          "declared_title": "complete checks every immutable historical target/tuple field and finite ended, then frees all quota",
+          "log": "2026-12-13T22:50:33.4895433Z @orchestra/desktop:test:node: ✔ complete checks every immutable historical target/tuple field and finite ended, then frees all quota (11.890644ms)"
+        },
+        {
+          "declared_title": "discard transactionally removes pending text and retained receipts without remote proof",
+          "log": "2026-12-13T22:50:33.4896495Z @orchestra/desktop:test:node: ✔ discard transactionally removes pending text and retained receipts without remote proof (5.206178ms)"
+        },
+        {
+          "declared_title": "128 retained records is inclusive and discarding frees a slot",
+          "log": "2026-12-13T22:50:33.4897438Z @orchestra/desktop:test:node: ✔ 128 retained records is inclusive and discarding frees a slot (21.197442ms)"
+        },
+        {
+          "declared_title": "100000 remembered IDs includes ACKed receipts; one-transaction near-limit fixture exercises real final admission",
+          "log": "2026-12-13T22:50:33.4898653Z @orchestra/desktop:test:node: ✔ 100000 remembered IDs includes ACKed receipts; one-transaction near-limit fixture exercises real final admission (1058.986681ms)"
+        },
+        {
+          "declared_title": "64MiB includes receipt bytes and preflight's 16KiB floor is not a reservation",
+          "log": "2026-12-13T22:50:33.4899827Z @orchestra/desktop:test:node: ✔ 64MiB includes receipt bytes and preflight's 16KiB floor is not a reservation (1626.881652ms)"
+        },
+        {
+          "declared_title": "metadata16KiB and title4KiB use UTF8 bytes with inclusive boundaries",
+          "log": "2026-12-13T22:50:33.4900760Z @orchestra/desktop:test:node: ✔ metadata16KiB and title4KiB use UTF8 bytes with inclusive boundaries (4.595314ms)"
+        },
+        {
+          "declared_title": "256KiB serialized Unicode segment is accepted intact; one more UTF8 byte refuses",
+          "log": "2026-12-13T22:50:33.4901667Z @orchestra/desktop:test:node: ✔ 256KiB serialized Unicode segment is accepted intact; one more UTF8 byte refuses (6.853323ms)"
+        },
+        {
+          "declared_title": "batch keeps sequence and at most128 IDs, and ACK cannot exceed128",
+          "log": "2026-12-13T22:50:33.4902775Z @orchestra/desktop:test:node: ✔ batch keeps sequence and at most128 IDs, and ACK cannot exceed128 (10.763606ms)"
+        },
+        {
+          "declared_title": "batch1MiB wire budget includes envelope and commas, not only segment bodies",
+          "log": "2026-12-13T22:50:33.4903634Z @orchestra/desktop:test:node: ✔ batch1MiB wire budget includes envelope and commas, not only segment bodies (17.657175ms)"
+        },
+        {
+          "declared_title": "external IMMEDIATE writer causes typed refusal without losing admission, and retry works after rollback",
+          "log": "2026-12-13T22:50:33.4907951Z @orchestra/desktop:test:node: ✔ external IMMEDIATE writer causes typed refusal without losing admission, and retry works after rollback (3.011226ms)"
+        },
+        {
+          "declared_title": "undercounted segment bytes globally refuse another record's new ID and reopen without rewriting evidence",
+          "log": "2026-12-13T22:50:33.4909099Z @orchestra/desktop:test:node: ✔ undercounted segment bytes globally refuse another record's new ID and reopen without rewriting evidence (4.04466ms)"
+        },
+        {
+          "declared_title": "undercounted retained receipt bytes globally refuse another record's new ID and reopen without rewriting evidence",
+          "log": "2026-12-13T22:50:33.4910203Z @orchestra/desktop:test:node: ✔ undercounted retained receipt bytes globally refuse another record's new ID and reopen without rewriting evidence (4.298401ms)"
+        },
+        {
+          "declared_title": "invalid UUID, segment fields/times and mismatched target are typed refusals without mutation",
+          "log": "2026-12-13T22:50:33.4915951Z @orchestra/desktop:test:node: ✔ invalid UUID, segment fields/times and mismatched target are typed refusals without mutation (3.176143ms)"
+        },
+        {
+          "declared_title": "unknown records refuse and closed handles refuse every operation while close itself is idempotent",
+          "log": "2026-12-13T22:50:33.4917059Z @orchestra/desktop:test:node: ✔ unknown records refuse and closed handles refuse every operation while close itself is idempotent (2.548758ms)"
+        },
+        {
+          "declared_title": "corrupt, foreign schema and unexpected directory/database/WAL types are refused without deletion",
+          "log": "2026-12-13T22:50:33.4920058Z @orchestra/desktop:test:node: ✔ corrupt, foreign schema and unexpected directory/database/WAL types are refused without deletion (3.571754ms)"
+        },
+        {
+          "declared_title": "unreadable record metadata is a storage refusal, never an apparently empty list",
+          "log": "2026-12-13T22:50:33.4920802Z @orchestra/desktop:test:node: ✔ unreadable record metadata is a storage refusal, never an apparently empty list (2.806058ms)"
+        }
+      ],
+      "limit": "Exact declared literal titles matched to passing log lines within the proper runner package and job; dynamic/table cases and claim-to-assertion applicability not inferred."
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/unit/persistent-event-stream.test.ts",
+      "git_blob": "dc5f24be096da99d768ae493d01782a08a35cb98",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "state": "DECLARED_LITERAL_CASE_TITLE_PASS_OBSERVED_BOUNDED",
+      "job_id": 151263751894,
+      "exact_literal_titles": 6,
+      "unique_log_title_matches": 6,
+      "observations": [
+        {
+          "declared_title": "benchmark SSE keeps a real HTTP body open across heartbeats and closes every owned handle",
+          "log": "2026-12-13T22:46:23.0461108Z (pass) benchmark SSE keeps a real HTTP body open across heartbeats and closes every owned handle [10.94ms]"
+        },
+        {
+          "declared_title": "benchmark SSE rejects unrelated browser origins before opening a stream",
+          "log": "2026-12-13T22:46:23.0510404Z (pass) benchmark SSE rejects unrelated browser origins before opening a stream [5.01ms]"
+        },
+        {
+          "declared_title": "benchmark SSE detects duplicate connections instead of silently accepting a reconnect storm",
+          "log": "2026-12-13T22:46:23.0543587Z (pass) benchmark SSE detects duplicate connections instead of silently accepting a reconnect storm [3.35ms]"
+        },
+        {
+          "declared_title": "benchmark SSE delivers queued V2 events in order and retains one connection between batches",
+          "log": "2026-12-13T22:46:23.1082914Z (pass) benchmark SSE delivers queued V2 events in order and retains one connection between batches [53.88ms]"
+        },
+        {
+          "declared_title": "closing benchmark SSE cancels a queued producer before a connection exists",
+          "log": "2026-12-13T22:46:23.1110059Z (pass) closing benchmark SSE cancels a queued producer before a connection exists [2.78ms]"
+        },
+        {
+          "declared_title": "releasing queued events after close starts cannot publish into a cancelled connection",
+          "log": "2026-12-13T22:46:23.1147887Z (pass) releasing queued events after close starts cannot publish into a cancelled connection [3.76ms]"
+        }
+      ],
+      "limit": "Exact declared literal titles matched to passing log lines within the proper runner package and job; dynamic/table cases and claim-to-assertion applicability not inferred."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/agent-picker.browser.test.ts",
+      "git_blob": "36b0e77502f243f25330aec15e721ac5e3e80477",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "state": "SEPARATE_PLAYWRIGHT_LANE_CURRENT_RECEIPT_UNLOCATED",
+      "evidence": {
+        "current_test_blob": "36b0e77502f243f25330aec15e721ac5e3e80477",
+        "old_test_blob": "19a5993796bd1d6c506d8598202b3e8f7e0b797a",
+        "old_run": 48239404389,
+        "old_source": "11129e26d6952649ceecc2c458cf7d6885ec9abe",
+        "old_job": 148082463171,
+        "dedicated_config": "packages/app-shell/e2e/orchestra/agent-picker.playwright.config.ts",
+        "dedicated_config_blob": "94686711925babc172423e222ddd3eb12843494d",
+        "ordinary_config_blob": "98c130d1fc5ecf5d75e95e311b64fa96c18e916f",
+        "ordinary_config_test_ignore": "**/*.test.ts"
+      },
+      "limit": "Historical integrated job is not an exact receipt for the changed test; separate configuration needed. Determine whether changed claims require a focused run; no automatic rerun."
+    },
+    {
+      "path": "packages/app-shell/src/context/server-session-reconnect.test.ts",
+      "git_blob": "cb11be5fe59b3b2e4936728852da4ca79256e704",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "state": "EXACT_SOURCE_PACKAGE_SELECTION_AGGREGATE_ONLY",
+      "job_id": 151263751894,
+      "evidence": {
+        "package": "@orchestra/app",
+        "package_manifest_blob": "b5266fb977d601b2b89615cb9023677be544ad6a",
+        "command": "bun test --conditions=solid --only-failures --preload ./happydom.ts ./src",
+        "aggregate": {
+          "pass": 2669,
+          "fail": 0
+        }
+      },
+      "limit": "File is in the selected package/path, but --only-failures suppresses passing file/case lines. Aggregate is not a file or assertion receipt; LLM includes 30 declared skips. No individual PASS inferred."
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/claude-mode.test.ts",
+      "git_blob": "9f506497d69ff3d004dac294a8ad78b0eb67cb94",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "state": "EXACT_SOURCE_PACKAGE_SELECTION_AGGREGATE_ONLY",
+      "job_id": 151263751894,
+      "evidence": {
+        "package": "@orchestra/app",
+        "package_manifest_blob": "b5266fb977d601b2b89615cb9023677be544ad6a",
+        "command": "bun test --conditions=solid --only-failures --preload ./happydom.ts ./src",
+        "aggregate": {
+          "pass": 2669,
+          "fail": 0
+        }
+      },
+      "limit": "File is in the selected package/path, but --only-failures suppresses passing file/case lines. Aggregate is not a file or assertion receipt; LLM includes 30 declared skips. No individual PASS inferred."
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/relay/graph.test.ts",
+      "git_blob": "47a7c5bdf85bfb687d62add6fdf06e4be27dcf44",
+      "routes": [
+        "S3:s3-l1-relay"
+      ],
+      "state": "EXACT_SOURCE_PACKAGE_SELECTION_AGGREGATE_ONLY",
+      "job_id": 151263751894,
+      "evidence": {
+        "package": "@orchestra/app",
+        "package_manifest_blob": "b5266fb977d601b2b89615cb9023677be544ad6a",
+        "command": "bun test --conditions=solid --only-failures --preload ./happydom.ts ./src",
+        "aggregate": {
+          "pass": 2669,
+          "fail": 0
+        }
+      },
+      "limit": "File is in the selected package/path, but --only-failures suppresses passing file/case lines. Aggregate is not a file or assertion receipt; LLM includes 30 declared skips. No individual PASS inferred."
+    },
+    {
+      "path": "packages/app-shell/src/utils/path-key.test.ts",
+      "git_blob": "6a0e15c07650da8740da7b48bbfc6f0806f4a7cc",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "state": "EXACT_SOURCE_PACKAGE_SELECTION_AGGREGATE_ONLY",
+      "job_id": 151263751894,
+      "evidence": {
+        "package": "@orchestra/app",
+        "package_manifest_blob": "b5266fb977d601b2b89615cb9023677be544ad6a",
+        "command": "bun test --conditions=solid --only-failures --preload ./happydom.ts ./src",
+        "aggregate": {
+          "pass": 2669,
+          "fail": 0
+        }
+      },
+      "limit": "File is in the selected package/path, but --only-failures suppresses passing file/case lines. Aggregate is not a file or assertion receipt; LLM includes 30 declared skips. No individual PASS inferred."
+    },
+    {
+      "path": "packages/llm/test/provider/gemini.test.ts",
+      "git_blob": "14dcb39bba181ffd0430e1c55b8679a305515df1",
+      "routes": [
+        "S1:s1.core.models"
+      ],
+      "state": "EXACT_SOURCE_PACKAGE_SELECTION_AGGREGATE_ONLY",
+      "job_id": 151263754555,
+      "evidence": {
+        "package": "@orchestra/llm",
+        "package_manifest_blob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+        "command": "bun test --timeout 30000 --only-failures",
+        "aggregate": {
+          "pass": 383,
+          "skip": 30,
+          "fail": 0,
+          "files": 38
+        }
+      },
+      "limit": "File is in the selected package/path, but --only-failures suppresses passing file/case lines. Aggregate is not a file or assertion receipt; LLM includes 30 declared skips. No individual PASS inferred."
+    },
+    {
+      "path": "packages/llm/test/terminal-stream.test.ts",
+      "git_blob": "bbbc98dc765f4805c98a58c2d80c15843908c334",
+      "routes": [
+        "S1:s1.core.models"
+      ],
+      "state": "EXACT_SOURCE_PACKAGE_SELECTION_AGGREGATE_ONLY",
+      "job_id": 151263754555,
+      "evidence": {
+        "package": "@orchestra/llm",
+        "package_manifest_blob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+        "command": "bun test --timeout 30000 --only-failures",
+        "aggregate": {
+          "pass": 383,
+          "skip": 30,
+          "fail": 0,
+          "files": 38
+        }
+      },
+      "limit": "File is in the selected package/path, but --only-failures suppresses passing file/case lines. Aggregate is not a file or assertion receipt; LLM includes 30 declared skips. No individual PASS inferred."
+    }
+  ],
+  "limits": [
+    "Preserve original 215-row ledger and original failed suite; this is a supplemental disposition of missing log evidence, not a new approval.",
+    "Six selected package files have aggregate coverage only; one dedicated changed test has no located exact receipt. Material claim applicability and native binding remain open."
+  ]
+}
