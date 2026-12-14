@@ -1,0 +1,155 @@
+{
+  "schema": "genesis.incremental-merge-overlay/v1",
+  "pr": 2013,
+  "first_parent": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "target": "bb503fc413e8356a83b57f2595d553df0b8a9ebf",
+  "prior_index": {
+    "artifact": 16761200011,
+    "sha256": "85f06837b209ba35fde8f0d8161ed6938a9cc5fb572af9d5b9eeb11fc96169a3",
+    "events": 143,
+    "successors": 70,
+    "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410"
+  },
+  "preflight": {
+    "run": 49333069122,
+    "job": 151807271025,
+    "capture": "3fa0d8b35037d26d1214837f288e48cad1520abb",
+    "artifact": 16778867244,
+    "archive_sha256": "66ff7e93cba9cc1b032bc2c988b1eed6946a430c7ba26179c4cd26a661686792",
+    "status": "ready",
+    "archive_recomputed": true,
+    "provider_calls": 0,
+    "board_and_isolate_pass": 10,
+    "fail": 0,
+    "scope": "credential-free preparation only"
+  },
+  "paths": [
+    {
+      "path": ".github/workflows/site-proof-preflight.yml",
+      "git_blob": "6e7f31b8d9b029589b9066c4668913bac266452d",
+      "disposition": "SCOPED_PROOF_HARNESS_EVIDENCE",
+      "routes": [
+        "S3:s3-l1-maestro",
+        "S3:s3-l4-operational"
+      ],
+      "limit": "No changed production implementation; source and receipt only"
+    },
+    {
+      "path": ".github/workflows/site-task-proof.yml",
+      "git_blob": "0218a9f727b839ab58771f943add8a7ecec7f574",
+      "disposition": "LAUNCHER_PIN_AND_EXPLICIT_ATTEMPT_BOUNDARY",
+      "routes": [
+        "S3:s3-l1-maestro",
+        "S3:s3-l4-operational"
+      ],
+      "limit": "No changed production implementation; source and receipt only"
+    },
+    {
+      "path": "packages/core/test/board-tools.test.ts",
+      "git_blob": "6bbc2fe7222b2d195862068a5c0e9604826b6b0a",
+      "disposition": "EXISTING_BOARD_CONTRACT_NEW_TEST_RECEIPT",
+      "routes": [
+        "S3:s3-l1-maestro",
+        "S3:s3-l4-operational"
+      ],
+      "limit": "No changed production implementation; source and receipt only"
+    },
+    {
+      "path": "script/site-proof-06-preflight.py",
+      "git_blob": "56e9ea4f2d4583d265e87c88461a14212e32a9dd",
+      "disposition": "SCOPED_PROOF_HARNESS_EVIDENCE",
+      "routes": [
+        "S3:s3-l1-maestro",
+        "S3:s3-l4-operational"
+      ],
+      "limit": "No changed production implementation; source and receipt only"
+    },
+    {
+      "path": "script/site-task-proof-06.md",
+      "git_blob": "9e1f97809fce1d3f9c91d3abb7f658f709c36b5b",
+      "disposition": "SCOPED_PROOF_HARNESS_EVIDENCE",
+      "routes": [
+        "S3:s3-l1-maestro",
+        "S3:s3-l4-operational"
+      ],
+      "limit": "No changed production implementation; source and receipt only"
+    },
+    {
+      "path": "script/site-task-proof-06.py",
+      "git_blob": "a4d3b8d8b9c5ccacab6dfadf6479b013e914a870",
+      "disposition": "SCOPED_PROOF_HARNESS_EVIDENCE",
+      "routes": [
+        "S3:s3-l1-maestro",
+        "S3:s3-l4-operational"
+      ],
+      "limit": "No changed production implementation; source and receipt only"
+    },
+    {
+      "path": "script/site_proof_watch.py",
+      "git_blob": "0f83e3c51df6875c5b87ee8279c2acc77e7556ad",
+      "disposition": "SCOPED_PROOF_HARNESS_EVIDENCE",
+      "routes": [
+        "S3:s3-l1-maestro",
+        "S3:s3-l4-operational"
+      ],
+      "limit": "No changed production implementation; source and receipt only"
+    },
+    {
+      "path": "script/test_site_proof_watch.py",
+      "git_blob": "8e4afb87a913118d97b8a97252ba8607d100cede",
+      "disposition": "SCOPED_PROOF_HARNESS_EVIDENCE",
+      "routes": [
+        "S3:s3-l1-maestro",
+        "S3:s3-l4-operational"
+      ],
+      "limit": "No changed production implementation; source and receipt only"
+    }
+  ],
+  "patches": [
+    {
+      "id": "S3:s3-l1-maestro",
+      "base": {
+        "commit": "12dcd95e9cfadfe5b5c56247ad54688489a16dd3",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-governance-guides-04/bodies/s3-l1-maestro.md",
+        "git_blob": "a4204f576b6145ab1302c2eab9c3f9ae529125b6",
+        "bytes": 23695
+      },
+      "output_path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/merge-2013/bodies/s3-l1-maestro.md",
+      "output_bytes": 24773,
+      "append_exact": "\n\n## Evidência incremental — merge #2013\n\nNo alvo `bb503fc413e8356a83b57f2595d553df0b8a9ebf`, a implementação do Board e do registro de ferramentas não mudou neste merge. O novo teste de `board-tools.test.ts` exercita o registro real: cria duas issues, usa o `number` retornado por `board_issue` como número em `board_read`, confere id, number, ref, título e seat, e exige recusa do valor string. A prova em Linux no run 49333069122 (snapshot `3fa0d8b35037d26d1214837f288e48cad1520abb`) registra esse caso PASS, no conjunto de 10 PASS/0 fail, e o controle Omni isolado PASS. O teste qualifica o contrato no escopo sintético, não demonstra que Maestro realizará o handoff corretamente em um turno real. O histórico 47809572332 registra entradas inválidas repetidas, sem implementação ou review; não reinterpretá-lo como sucesso. O novo launcher separa o preflight sem modelo da tentativa futura, que não é evidenciada por este merge. Autoridade e guardas anteriormente descritos permanecem no alcance original; não há novo aceite semântico ou publicação.\n",
+      "decision": "NOT_ISSUED",
+      "binding": "NOT_RUN"
+    },
+    {
+      "id": "S3:s3-l4-operational",
+      "base": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s3-2008/bodies/s3-l4-operational.md",
+        "git_blob": "b05e771aa5ca142fe524307b52d65059eea64215",
+        "bytes": 13085
+      },
+      "output_path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/merge-2013/bodies/s3-l4-operational.md",
+      "output_bytes": 14217,
+      "append_exact": "\n\n## Evidência incremental — merge #2013, prova 06\n\nQuando o protocolo sintético da prova 06 é analisado, diferencie a identidade numérica devolvida pela criação de issue de seu rótulo textual. O teste do registry no preflight comprova a leitura com o número exato e a recusa da string, não uma implementação pelo agente. O monitor acrescentado à prova observa a sequência de eventos e encerra a tentativa ao detectar a primeira recusa/retry inesperada; o resultado anterior (run 47809572332) continua falha de execução, sem diff nem review. O preflight 49333069122, congelado em `3fa0d8b35037d26d1214837f288e48cad1520abb`, terminou verde sem credencial ou chamada de provider, com controles de fixture, monitor, Board, tipos e probe confinado. O launcher de dev fixa essa captura e mantém autorização explícita para a execução separada. Não afirmar resultado do turno, melhoria de produtividade, aceite humano, autorização geral de ferramentas ou efeito de produção a partir dessa preparação. Este delta é evidência operacional delimitada, não altera o contrato Relay nem amplia sua autorização.\n",
+      "decision": "NOT_ISSUED",
+      "binding": "NOT_RUN"
+    }
+  ],
+  "summary": {
+    "new_paths": 8,
+    "new_text_patches": 2,
+    "accumulated_author_events": 145,
+    "distinct_successors": 70,
+    "production_implementation_paths_changed": 0,
+    "product_tests_repeated": 0,
+    "semantic_votes": 0,
+    "native_binding": false,
+    "publication": false,
+    "cursor_advanced": false
+  },
+  "limits": [
+    "Previous 143-event index remains frozen on its original target; these two bodies are a successor overlay, not a relabeling of the previous artifact.",
+    "The 7 capture paths must be verified byte-identical to the qualified capture; launcher change is separate.",
+    "No prior receipt or result is reclassified by this supplement."
+  ]
+}
