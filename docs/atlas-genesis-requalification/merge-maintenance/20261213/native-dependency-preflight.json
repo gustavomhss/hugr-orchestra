@@ -1,0 +1,2741 @@
+{
+  "schema": "genesis.merge-maintenance.native-dependency-preflight/v1",
+  "state": "HISTORICAL_BUILD_GRAPH_CLOSURE_RECONCILED_NOT_NATIVE_BINDING",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "source": {
+    "campaign_commit": "aa5f10d75696b2d0273b30cea9299c1061256c3b",
+    "successor_index": {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/successor-index-115.json",
+      "git_blob": "e7e20a17c7c963f6b6b9c94f0e5a2c6186455081"
+    },
+    "review_intake": {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/final-review-intake.json",
+      "git_blob": "b5bac6ea4d92c69f0ac36fc903ded42324ffd130"
+    },
+    "historical_graph": {
+      "artifact_id": 16691150707,
+      "archive_sha256": "38574e63452eea0bdb474853f3336a42b3561b5af6db5a36d63981294ba91d8b",
+      "member": "document-impact.json",
+      "verified_archive_sha256": true,
+      "documents": 190,
+      "build_edges": 268,
+      "external_edges": 0,
+      "acyclic": true,
+      "dangling_edges": 0
+    }
+  },
+  "summary": {
+    "text_successors": 70,
+    "structured_overlay": 1,
+    "retained_dependency_nodes": 3,
+    "historical_reachable_nodes": 74,
+    "other_historical_nodes": 116,
+    "other_nodes_with_historical_direct_delta_candidate": 88,
+    "new_text_successors_required_by_this_graph_closure": 0,
+    "build_edges_of_affected_nodes": 248,
+    "internal_edges": 146,
+    "incoming_edges_from_other_nodes": 102,
+    "distinct_incoming_predecessors": 50,
+    "outgoing_edges_from_affected_nodes_to_other_nodes": 0,
+    "topological_wave_sizes": [
+      27,
+      16,
+      11,
+      16,
+      2,
+      2
+    ]
+  },
+  "nodes": [
+    {
+      "id": "S1:s1.api.boundaries",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/bodies/s1.api.boundaries.md",
+        "git_blob": "34f1dfc52aad01cc8012ca402ebea6c2c5911a67",
+        "bytes": 7446
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.api.schema-contracts",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/bodies/s1.api.schema-contracts.md",
+        "git_blob": "d75e28c91b6c44051e6d09534170d3265bda5e86",
+        "bytes": 11172
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.core.boundaries",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/bodies/s1.core.boundaries.md",
+        "git_blob": "b0668c41a04a7c6bfecea920eadd9c862aa23d6d",
+        "bytes": 30634
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.core.extensions",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "ac142cbb7cfc75f6eaad114558984d505ffaa658",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/final-contract-deltas/bodies/s1.core.extensions.md",
+        "git_blob": "3a9a0c772d2655d1563617a9cb6bbbcb81b5b086",
+        "bytes": 10352
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.core.models",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "ac142cbb7cfc75f6eaad114558984d505ffaa658",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/final-contract-deltas/bodies/s1.core.models.md",
+        "git_blob": "15081775cfae6e91ad3bf27b7201c0d63e2c54ed",
+        "bytes": 8323
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.core.project",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-05/bodies/s1.core.project.md",
+        "git_blob": "97789b0964604a4c72ee2aabfdb4567da635d636",
+        "bytes": 10101
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.core.runtime",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/bodies/s1.core.runtime.md",
+        "git_blob": "32338673684451bedad09885f071e7b9bdfd6e57",
+        "bytes": 10423
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.core.security",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "ac142cbb7cfc75f6eaad114558984d505ffaa658",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/final-contract-deltas/bodies/s1.core.security.md",
+        "git_blob": "602230dc9cf7af54f0c37c0386f79870a51fb9a9",
+        "bytes": 11738
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.core.session-admission",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/bodies/s1.core.session-admission.md",
+        "git_blob": "2c531e11b33d9753b200cfbca276bca9a5901875",
+        "bytes": 8222
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.core.session-execution",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/bodies/s1.core.session-execution.md",
+        "git_blob": "dc42ae287158d3e17a68d4bcdfa69fcb37a7ca3a",
+        "bytes": 9131
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.l2.runtime-ownership",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-s4/bodies/s1.l2.runtime-ownership.md",
+        "git_blob": "12969a87e64fa3f897a309da0749b46c25088bf9",
+        "bytes": 13291
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S1:s1.core.boundaries",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.core.economy",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.core.runtime",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice01.runtime-models-economy-completion",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        }
+      ],
+      "wave": 2,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.l3.ownership-impact-map",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-s4/bodies/s1.l3.ownership-impact-map.md",
+        "git_blob": "d29a34b43051cf63264b4ea025993da99d714271",
+        "bytes": 14996
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S1:s1.api.codegen",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.api.stream-contract",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.l2.runtime-ownership",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice01.config-project-supplement",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice01.session-lifecycle.l2",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice02.authority.l2",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice03.automation-flow",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice03.research-flow",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice04.integrated-impact",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice04.local-contracts",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice05.integration.l3",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice05.llm-contracts.l2",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice05.storage-evidence.l2",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        }
+      ],
+      "wave": 5,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.l3.session-provider-flow",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-s4/bodies/s1.l3.session-provider-flow.md",
+        "git_blob": "5e51c44bcd773b94f062d573275c91a9011f8ca8",
+        "bytes": 11801
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S1:s1.core.session-execution",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.core.tools",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.l2.runtime-ownership",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice01.session-lifecycle.l2",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice02.authority.l2",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice05.llm-contracts.l2",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 3,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.l4.ownership-entry",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-residual/bodies/s1.l4.ownership-entry.md",
+        "git_blob": "2129042cdce0e226e9d873bac1c6988ade44ab46",
+        "bytes": 15096
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S1:s1.l2.runtime-ownership",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.l3.ownership-impact-map",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.l3.session-provider-flow",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice01.session-lifecycle.l2",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice03.automation-flow",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice03.research-flow",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice04.integrated-impact",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice05.integration.l3",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 6,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.l4.safe-change",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-s4/bodies/s1.l4.safe-change.md",
+        "git_blob": "b8d9b017c16810c490b477110dec1af5409cb78d",
+        "bytes": 17989
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S1:s1.api.codegen",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.core.persistence",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.l2.runtime-ownership",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.l3.ownership-impact-map",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.l3.session-provider-flow",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice01.session-lifecycle.l2",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice01.session-state-completion",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice04.integrated-impact",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice05.integration.l3",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice05.storage-evidence.l2",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        }
+      ],
+      "wave": 6,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.runtime.guides_intent.l1",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/bodies/s1.runtime.guides_intent.l1.md",
+        "git_blob": "d61d7b698dae2c509e700afc949d905520190042",
+        "bytes": 10139
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.runtime.llm_providers.l1",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-02/bodies/s1.runtime.llm_providers.l1.md",
+        "git_blob": "72ace8a9a6a4b195221b54fe67e01a960490570c",
+        "bytes": 6886
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.subslice01.config-project-supplement",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-02/bodies/s1.subslice01.config-project-supplement.md",
+        "git_blob": "c18da3f7487ddf50daca96c04a300a76f72fbfe4",
+        "bytes": 25515
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.subslice01.session-lifecycle.l2",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-05/bodies/s1.subslice01.session-lifecycle.l2.md",
+        "git_blob": "b78b293728c41a1959a53d9057f322923580b8e9",
+        "bytes": 8291
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S1:s1.api.session-contract",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.core.configuration",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.core.context",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.core.persistence",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.core.session-admission",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.core.session-execution",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice01.session-state-completion",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 2,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.subslice01.session-state-completion",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/bodies/s1.subslice01.session-state-completion.md",
+        "git_blob": "3a10397186b187d882941ddeab25ae7d933c09ca",
+        "bytes": 33176
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.subslice02.authority.l2",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-05/bodies/s1.subslice02.authority.l2.md",
+        "git_blob": "06e6262449f017af46338a5402d01b358dfd6836",
+        "bytes": 7218
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S1:s1.core.capability",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.core.extensions",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.core.security",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.core.tools",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice02.capability-completion",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice02.extensions-completion",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice02.tools-security-completion",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 2,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.subslice02.integration.l3",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-residual/bodies/s1.subslice02.integration.l3.md",
+        "git_blob": "a15187f8e5c2594f95096ed903d5d19e42b40502",
+        "bytes": 4741
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S1:s1.subslice02.authority.l2",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice05.extension-contracts.l2",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        }
+      ],
+      "wave": 3,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.subslice02.ownership.l4",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-residual/bodies/s1.subslice02.ownership.l4.md",
+        "git_blob": "c6022040af6813eda3d14afdf08b647d16c12e7d",
+        "bytes": 7967
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S1:s1.subslice02.authority.l2",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice02.integration.l3",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice02.tools-security-completion",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 4,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.subslice02.tools-security-completion",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-02/bodies/s1.subslice02.tools-security-completion.md",
+        "git_blob": "1336ab4724696c04032ea1d45777ebf80108b57c",
+        "bytes": 20419
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.subslice03.boundary-flow",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-s4/bodies/s1.subslice03.boundary-flow.md",
+        "git_blob": "ebaa81317f53eb223153e7344ccf0d99c140ecb9",
+        "bytes": 20896
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S1:s1.core.boundaries",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 2,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.subslice03.entry",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-residual/bodies/s1.subslice03.entry.md",
+        "git_blob": "adac4df3a2ea0bc02d8b3762ea7688fe51757deb",
+        "bytes": 20379
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S1:s1.subslice03.automation-maintenance",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice03.boundary-flow",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice03.research-maintenance",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice03.support",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        }
+      ],
+      "wave": 3,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.subslice04.integrated-impact",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-reviewed/bodies/s1.subslice04.integrated-impact.md",
+        "git_blob": "c795040ac77e133bc3b9a20b8fd3aa28361fde5a",
+        "bytes": 21736
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S1:s1.api.boundaries",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.api.client-projection",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.api.codegen",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.api.schema-contracts",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.api.session-contract",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.core.persistence",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.core.session-admission",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.core.session-execution",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice04.local-contracts",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 3,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.subslice04.local-contracts",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-reviewed/bodies/s1.subslice04.local-contracts.md",
+        "git_blob": "6ee6772502ea1716c171dee8b78d50c4313b6f0e",
+        "bytes": 11211
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S1:s1.api.boundaries",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.api.client-projection",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.api.codegen",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.api.schema-contracts",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.api.sdk-composition",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.api.server-edge",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.api.session-contract",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.api.stream-contract",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.api.surface-disposition",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice04.domains",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        }
+      ],
+      "wave": 2,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.subslice04.maintenance",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-reviewed/bodies/s1.subslice04.maintenance.md",
+        "git_blob": "c9b08bb6f24762af382c5c43150d63e6be19d9c1",
+        "bytes": 16817
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S1:s1.api.boundaries",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.api.codegen",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.core.persistence",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.core.session-admission",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.core.session-execution",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice04.integrated-impact",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice04.local-contracts",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 4,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.subslice05.integration.l3",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-residual/bodies/s1.subslice05.integration.l3.md",
+        "git_blob": "46818b8969820f68004c52be62f0c1ed55fd7d4b",
+        "bytes": 8709
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S1:s1.subslice02.integration.l3",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice05.extension-contracts.l2",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice05.intent-authority.l2",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice05.llm-contracts.l2",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice05.storage-evidence.l2",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        }
+      ],
+      "wave": 4,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.subslice05.intent-authority.l2",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-residual/bodies/s1.subslice05.intent-authority.l2.md",
+        "git_blob": "1ecaa924466daa9e4636946b2305eabaa9f912f2",
+        "bytes": 12650
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S1:s1.core.configuration",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.runtime.guides_intent.l1",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.runtime.maintenance_intent.l1",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice01.config-project-supplement",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 2,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.subslice05.llm-contracts.l2",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-reviewed/bodies/s1.subslice05.llm-contracts.l2.md",
+        "git_blob": "f7cadc85627bad302891b4e87b3ed6a85862115a",
+        "bytes": 11072
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S1:s1.core.session-execution",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.runtime.llm_providers.l1",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.runtime.llm_turns.l1",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        }
+      ],
+      "wave": 2,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S1:s1.subslice05.ownership.l4",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-residual/bodies/s1.subslice05.ownership.l4.md",
+        "git_blob": "d17b54fd1ed016a7a8bb45d1ea44fb710f34123e",
+        "bytes": 6209
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S1:s1.subslice05.integration.l3",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S1:s1.subslice05.storage-evidence.l2",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        }
+      ],
+      "wave": 5,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S2:s2.l1.app-session",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/atlas-2009-residual/bodies/s2.l1.app-session.md",
+        "git_blob": "f335ab8fdb301db58b67b4c5f8967129c01c16ad",
+        "bytes": 65217
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S2:s2.l1.design-tui",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/ui-craft-1977/residual-02/bodies/s2.l1.design-tui.md",
+        "git_blob": "912e809e2ffcbc69356ba0dcf499dec3427f8dc0",
+        "bytes": 47866
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S2:s2.l1.desktop-web",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "ac142cbb7cfc75f6eaad114558984d505ffaa658",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/final-contract-deltas/bodies/s2.l1.desktop-web.md",
+        "git_blob": "30a2fd97ae9045b803dcf5e940e8531095c0da76",
+        "bytes": 45325
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S2:s2.l2.app-session",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s2-s5/bodies/s2.l2.app-session.md",
+        "git_blob": "70c9a00b45af289f1d1220276b272e8a0c426fa0",
+        "bytes": 31370
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S2:s2.l1.app-session",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 2,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S2:s2.l2.design-tui",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s2-s5/bodies/s2.l2.design-tui.md",
+        "git_blob": "e2ef669c3448b941d4c72846c2190dcf8c314f35",
+        "bytes": 26244
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S2:s2.l1.design-tui",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 2,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S2:s2.l2.desktop-web",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/postmerge-2008-evidence/bodies/s2.l2.desktop-web.md",
+        "git_blob": "9cbdfb895edaf1a8582a2cd1dc5dbac45f3e8fb6",
+        "bytes": 25236
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S2:s2.l1.desktop-web",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 2,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S2:s2.l3.app-session",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s2-s5/bodies/s2.l3.app-session.md",
+        "git_blob": "bb33ad15a4bbb609cc99469b6726f1a020c793df",
+        "bytes": 20913
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S2:s2.l1.app-session",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l2.app-session",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l2.design-tui",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l2.desktop-web",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 3,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S2:s2.l3.design-tui",
+      "kind": "SCOPED_RETENTION_NOT_NATIVE_REUSE",
+      "retention": {
+        "key": "s2.l3.design-tui",
+        "base": {
+          "commit": "27027581bfdaa502071eabc7d388c048647c8d37",
+          "path": "docs/atlas-genesis-requalification/review-intake-s2-49/l3-design-tui.md",
+          "git_blob": "fa1b5a5caa3d8f0cd9e3a8f2a2df395985062dd2"
+        },
+        "disposition": "Existing caller/resource lifetime and verification boundary remain applicable in inspected #1977 scope; detailed browser deltas reside in L2/L4. Native predecessor identities still require reconciliation.",
+        "ledger": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s2-s5/delta-ledger.json"
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S2:s2.l2.app-session",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l2.design-tui",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l2.desktop-web",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 3,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S2:s2.l3.desktop-web",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/postmerge-2008-evidence/bodies/s2.l3.desktop-web.md",
+        "git_blob": "58930e343ae3c85c88855bfe5dee09a9deff0694",
+        "bytes": 21532
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S2:s2.l2.app-session",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l2.design-tui",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l2.desktop-web",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 3,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S2:s2.l4.app-session",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s2-s5/bodies/s2.l4.app-session.md",
+        "git_blob": "06858754e1f31f58f2ec6727ff8ec5cb5cb28698",
+        "bytes": 16448
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S2:s2.l1.app-session",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l2.app-session",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l3.app-session",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l3.design-tui",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l3.desktop-web",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 4,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S2:s2.l4.design-tui",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s2-s5/bodies/s2.l4.design-tui.md",
+        "git_blob": "9ef221293b7be13f07587babe33015e298bc4c0e",
+        "bytes": 16447
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S2:s2.l3.app-session",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l3.design-tui",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l3.desktop-web",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 4,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S2:s2.l4.desktop-web",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/postmerge-2008-evidence/bodies/s2.l4.desktop-web.md",
+        "git_blob": "0c44258a61fa69aa107d3aad03f58c4cc9804a04",
+        "bytes": 16584
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S2:s2.l1.desktop-web",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l3.desktop-web",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 4,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S2:s2.l4.entry",
+      "kind": "SCOPED_RETENTION_NOT_NATIVE_REUSE",
+      "retention": {
+        "key": "s2.l4.entry",
+        "base": {
+          "commit": "27027581bfdaa502071eabc7d388c048647c8d37",
+          "path": "docs/atlas-genesis-requalification/review-intake-s2-50/l4-entry.md",
+          "git_blob": "89a55a7eec066348f61724c05403905de4d0952f"
+        },
+        "disposition": "Stable navigation routes and H2 headings unchanged; no new text successor for the inspected scope. Rebind actual dependency identities before admission.",
+        "ledger": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s2-s5/delta-ledger.json"
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S2:s2.l1.app-session",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l1.design-tui",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l1.desktop-web",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l2.app-session",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l2.design-tui",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l2.desktop-web",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l3.app-session",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l3.design-tui",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S2:s2.l3.desktop-web",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 4,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S3:s3-l1-integrations",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "ac142cbb7cfc75f6eaad114558984d505ffaa658",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/final-contract-deltas/bodies/s3-l1-integrations.md",
+        "git_blob": "61b0033551deaea22211c89ae049a1450ec2aa7b",
+        "bytes": 21002
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S3:s3-l1-maestro",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-05/bodies/s3-l1-maestro.md",
+        "git_blob": "76a21d14cf5ce43c5f540dc583ad2cf843b31a6b",
+        "bytes": 19620
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S3:s3-l1-relay",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/ui-craft-1977/bodies/s3-l1-relay.md",
+        "git_blob": "d0710d703c3e0bc602a53c044eac573bf2e0ebee",
+        "bytes": 26533
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S3:s3-l2-integrations",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/bodies/s3-l2-integrations.md",
+        "git_blob": "cbb13b2d2fd346abe3558cfb95f61469c3ef7da3",
+        "bytes": 9257
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S3:s3-l1-integrations",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S3:s3-l1-maestro",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 2,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S3:s3-l2-maestro",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-05/bodies/s3-l2-maestro.md",
+        "git_blob": "3f74f53895e753632296cadcc6b10cbec18aa3b2",
+        "bytes": 9938
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S3:s3-l1-integrations",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S3:s3-l1-maestro",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 2,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S3:s3-l2-relay",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-05/bodies/s3-l2-relay.md",
+        "git_blob": "bdc5f6074f99eb90faa91c8a15d72218762ed37d",
+        "bytes": 10190
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S3:s3-l1-relay",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 2,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S3:s3-l3-flows",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s3-2008/bodies/s3-l3-flows.md",
+        "git_blob": "9ded6eec4a0a18f4b0502a1b34be89ec59737f38",
+        "bytes": 17534
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S3:s3-l2-integrations",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S3:s3-l2-maestro",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S3:s3-l2-relay",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 3,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S3:s3-l4-entry",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s3-2008/bodies/s3-l4-entry.md",
+        "git_blob": "3878d3c2e2e9b500e84a2a724fc5e3f911ee539d",
+        "bytes": 10697
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S3:s3-l1-integrations",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S3:s3-l1-maestro",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S3:s3-l1-relay",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S3:s3-l3-flows",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 4,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S3:s3-l4-maintenance",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s3-2008/bodies/s3-l4-maintenance.md",
+        "git_blob": "9556869844a747fa6c5d583bb2f89f2b027399db",
+        "bytes": 13586
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S3:s3-l1-integrations",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S3:s3-l1-maestro",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S3:s3-l1-relay",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S3:s3-l3-flows",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 4,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S3:s3-l4-operational",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s3-2008/bodies/s3-l4-operational.md",
+        "git_blob": "b05e771aa5ca142fe524307b52d65059eea64215",
+        "bytes": 13085
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S3:s3-l1-integrations",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S3:s3-l1-maestro",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S3:s3-l1-relay",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S3:s3-l3-flows",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 4,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S3:s3-l4-ownership",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s3-2008/bodies/s3-l4-ownership.md",
+        "git_blob": "5a290e4217bdc10e9ff3db308ac89849a0546ed0",
+        "bytes": 10255
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S3:s3-l1-integrations",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S3:s3-l1-maestro",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S3:s3-l3-flows",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 4,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S4:S4:L1:atlas-engine",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-04/bodies/S4-L1-atlas-engine.md",
+        "git_blob": "d15bc396f459fa92a5c669b777097e0f82f1d871",
+        "bytes": 21239
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S4:S4:L1:host-boundaries",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/atlas-2009-route-correction/bodies/S4-L1-host-boundaries.md",
+        "git_blob": "e1853e7c7f8a55b0946473c07f46c343f1415633",
+        "bytes": 14774
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S4:S4:L2:atlas-system",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-s4/bodies/S4-L2-atlas-system.md",
+        "git_blob": "d24bc9c199d71b6916952aea8a90cb42d201fa36",
+        "bytes": 7730
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S4:S4:L1:atlas-engine",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L1:atlas-host-genesis",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L1:host-boundaries",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L1:native-runtime-delta",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L1:ownership-boundaries",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        }
+      ],
+      "wave": 2,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S4:S4:L2:continuity-rag-operations",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s4-final/bodies/S4-L2-continuity-rag-operations.md",
+        "git_blob": "9c9108d6a8314e8cb95c332ee64958a30e1d8b71",
+        "bytes": 6887
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S4:S4:L1:continuity-rag",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L1:host-boundaries",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 2,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S4:S4:L3:system-flows",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-s4/bodies/S4-L3-system-flows.md",
+        "git_blob": "4e7a3bff986c78f9e1b5dad0d8145f0ddca8b65e",
+        "bytes": 8829
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S4:S4:L1:atlas-host-genesis",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L1:host-boundaries",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L1:native-runtime-delta",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L2:atlas-system",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L2:continuity-rag-operations",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L2:genesis-governance",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        }
+      ],
+      "wave": 3,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S4:S4:L4:entry",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s4-final/bodies/S4-L4-entry.md",
+        "git_blob": "5b4b27cb3d9c8b478fa577a086b1e79859c542a1",
+        "bytes": 4893
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S4:S4:L1:native-runtime-delta",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L2:atlas-system",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L3:system-flows",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 4,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S4:S4:L4:maintenance",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-s4/bodies/S4-L4-maintenance.md",
+        "git_blob": "c774a6dc5c7f85a43faa72e052adbfd11d5c507c",
+        "bytes": 8523
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S4:S4:L1:atlas-host-genesis",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L1:native-runtime-delta",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L2:atlas-system",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L2:continuity-rag-operations",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L2:genesis-governance",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L3:system-flows",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 4,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S4:S4:L4:operational",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "ac142cbb7cfc75f6eaad114558984d505ffaa658",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/final-contract-deltas/bodies/S4-L4-operational.md",
+        "git_blob": "c2fe54e8cf9810cd7eddae709222426672263b45",
+        "bytes": 8883
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S4:S4:L1:atlas-host-genesis",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L1:native-runtime-delta",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L1:ownership-boundaries",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L2:atlas-system",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L2:genesis-governance",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L3:system-flows",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 4,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S4:S4:L4:ownership",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-s4/bodies/S4-L4-ownership.md",
+        "git_blob": "300441ba4f47bff34941f26c8c59b5e909934862",
+        "bytes": 8833
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S4:S4:L1:host-boundaries",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L1:native-runtime-delta",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L2:atlas-system",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L2:continuity-rag-operations",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S4:S4:L3:system-flows",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 4,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S5:platform200:a-03",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "ac142cbb7cfc75f6eaad114558984d505ffaa658",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/final-contract-deltas/bodies/platform200-a-03.md",
+        "git_blob": "c6475786b62530ce0b832a4a9988eafaaa08142e",
+        "bytes": 17016
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S5:platform200:a-04",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/postmerge-2008-evidence/bodies/platform200-a-04.md",
+        "git_blob": "91afa7bbbfa0428a0d61fc6c9ce2e067eb34739b",
+        "bytes": 16395
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S5:platform200:entry",
+      "kind": "SCOPED_RETENTION_NOT_NATIVE_REUSE",
+      "retention": {
+        "key": "platform200:entry",
+        "base": {
+          "commit": "0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3",
+          "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261113-external-platform-200/README.md",
+          "git_blob": "d63b19e30bdae5047b1a9d05d2195402ac3ba8b6"
+        },
+        "disposition": "Historical inventory, route to L3 R4–R6 and authority limits remain applicable. New release details live in existing related bodies; do not modify the original inventory or imply native binding.",
+        "ledger": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s2-s5/delta-ledger.json"
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S5:platform200:a-01",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:a-02",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:a-03",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:a-04",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:a-05",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:a-06",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:b-01",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:b-02",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:b-03",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:b-04",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:b-05",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:b-06",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:b-07",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:c-01",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:c-02",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:c-03",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:c-04",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:c-05",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:c-06",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:c-07",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:c-08",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:maintenance",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:manifest",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:ownership",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:relations",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 4,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S5:platform200:maintenance",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/postmerge-2008-upper/bodies/platform200-maintenance.md",
+        "git_blob": "97780cd51395a38559b69574396cd189dd6bb263",
+        "bytes": 11392
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S5:platform200:manifest",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:relations",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 3,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S5:platform200:manifest",
+      "kind": "STRUCTURED_OVERLAY_NOT_MUTATION",
+      "overlay": {
+        "key": "S5:platform200:manifest",
+        "commit": "2b4304c43eb5eea89abdde4a745f71e05043014a",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-04/platform200-source-overlay.json",
+        "git_blob": "99004bccdc9f83d82ac76881e835b1804ca4278a",
+        "original_sha256": "293392e28b20da40124af6ed710f3fb29fc6f208446ff966448617562c4e8c1d",
+        "historical_inventory_count": 200,
+        "pointer_updates": 3,
+        "additional_evidence": 2,
+        "state": "PRESERVE_ORIGINAL_HISTORICAL_INVENTORY_AND_OVERLAY"
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S5:platform200:ownership",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/postmerge-2008-upper/bodies/platform200-ownership.md",
+        "git_blob": "a85ea51571c8cb4f2066d550f53b7a45d7916cdb",
+        "bytes": 10663
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S5:platform200:a-01",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:a-03",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:b-02",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:c-01",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:manifest",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:relations",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 3,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S5:platform200:relations",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/postmerge-2008-upper/bodies/platform200-relations.md",
+        "git_blob": "f6291b7813318b6f3ee20eef6aa51c8a3378549f",
+        "bytes": 18661
+      },
+      "historical_build_predecessors": [
+        {
+          "id": "S5:platform200:a-01",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:a-02",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:a-03",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:a-04",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:a-05",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:a-06",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:b-01",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:b-02",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:b-03",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:b-04",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:b-05",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:b-06",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:b-07",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:c-01",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:c-02",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:c-03",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:c-04",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:c-05",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:c-06",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:c-07",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:c-08",
+          "route": "VERIFY_REUSABLE_HISTORICAL_NATIVE_IDENTITY"
+        },
+        {
+          "id": "S5:platform200:manifest",
+          "route": "RECONCILE_AFFECTED_PREDECESSOR_IDENTITY"
+        }
+      ],
+      "wave": 2,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    },
+    {
+      "id": "S5:s5.cli.source-l1.adopted",
+      "kind": "PREPARED_TEXT_SUCCESSOR",
+      "prepared_body": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-04/bodies/s5.cli.source-l1.adopted.md",
+        "git_blob": "6b29001f403154db36f7092c97957f50b48a68d9",
+        "bytes": 15973
+      },
+      "historical_build_predecessors": [],
+      "wave": 1,
+      "native_result_identity": null,
+      "native_binding": "NOT_RUN",
+      "decision": "NOT_ISSUED_FOR_THIS_PREFLIGHT"
+    }
+  ],
+  "incoming_predecessors": [
+    {
+      "id": "S1:s1.api.client-projection",
+      "required_by": [
+        "S1:s1.subslice04.integrated-impact",
+        "S1:s1.subslice04.local-contracts"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.api.codegen",
+      "required_by": [
+        "S1:s1.l3.ownership-impact-map",
+        "S1:s1.l4.safe-change",
+        "S1:s1.subslice04.integrated-impact",
+        "S1:s1.subslice04.local-contracts",
+        "S1:s1.subslice04.maintenance"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.api.sdk-composition",
+      "required_by": [
+        "S1:s1.subslice04.local-contracts"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.api.server-edge",
+      "required_by": [
+        "S1:s1.subslice04.local-contracts"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.api.session-contract",
+      "required_by": [
+        "S1:s1.subslice01.session-lifecycle.l2",
+        "S1:s1.subslice04.integrated-impact",
+        "S1:s1.subslice04.local-contracts"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.api.stream-contract",
+      "required_by": [
+        "S1:s1.l3.ownership-impact-map",
+        "S1:s1.subslice04.local-contracts"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.api.surface-disposition",
+      "required_by": [
+        "S1:s1.subslice04.local-contracts"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.core.capability",
+      "required_by": [
+        "S1:s1.subslice02.authority.l2"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.core.configuration",
+      "required_by": [
+        "S1:s1.subslice01.session-lifecycle.l2",
+        "S1:s1.subslice05.intent-authority.l2"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.core.context",
+      "required_by": [
+        "S1:s1.subslice01.session-lifecycle.l2"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.core.economy",
+      "required_by": [
+        "S1:s1.l2.runtime-ownership"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.core.persistence",
+      "required_by": [
+        "S1:s1.l4.safe-change",
+        "S1:s1.subslice01.session-lifecycle.l2",
+        "S1:s1.subslice04.integrated-impact",
+        "S1:s1.subslice04.maintenance"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.core.tools",
+      "required_by": [
+        "S1:s1.l3.session-provider-flow",
+        "S1:s1.subslice02.authority.l2"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.runtime.llm_turns.l1",
+      "required_by": [
+        "S1:s1.subslice05.llm-contracts.l2"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.runtime.maintenance_intent.l1",
+      "required_by": [
+        "S1:s1.subslice05.intent-authority.l2"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.subslice01.runtime-models-economy-completion",
+      "required_by": [
+        "S1:s1.l2.runtime-ownership"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.subslice02.capability-completion",
+      "required_by": [
+        "S1:s1.subslice02.authority.l2"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.subslice02.extensions-completion",
+      "required_by": [
+        "S1:s1.subslice02.authority.l2"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.subslice03.automation-flow",
+      "required_by": [
+        "S1:s1.l3.ownership-impact-map",
+        "S1:s1.l4.ownership-entry"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.subslice03.automation-maintenance",
+      "required_by": [
+        "S1:s1.subslice03.entry"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.subslice03.research-flow",
+      "required_by": [
+        "S1:s1.l3.ownership-impact-map",
+        "S1:s1.l4.ownership-entry"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.subslice03.research-maintenance",
+      "required_by": [
+        "S1:s1.subslice03.entry"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.subslice03.support",
+      "required_by": [
+        "S1:s1.subslice03.entry"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.subslice04.domains",
+      "required_by": [
+        "S1:s1.subslice04.local-contracts"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.subslice05.extension-contracts.l2",
+      "required_by": [
+        "S1:s1.subslice02.integration.l3",
+        "S1:s1.subslice05.integration.l3"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S1:s1.subslice05.storage-evidence.l2",
+      "required_by": [
+        "S1:s1.l3.ownership-impact-map",
+        "S1:s1.l4.safe-change",
+        "S1:s1.subslice05.integration.l3",
+        "S1:s1.subslice05.ownership.l4"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S4:S4:L1:atlas-host-genesis",
+      "required_by": [
+        "S4:S4:L2:atlas-system",
+        "S4:S4:L3:system-flows",
+        "S4:S4:L4:maintenance",
+        "S4:S4:L4:operational"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S4:S4:L1:continuity-rag",
+      "required_by": [
+        "S4:S4:L2:continuity-rag-operations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S4:S4:L1:native-runtime-delta",
+      "required_by": [
+        "S4:S4:L2:atlas-system",
+        "S4:S4:L3:system-flows",
+        "S4:S4:L4:entry",
+        "S4:S4:L4:maintenance",
+        "S4:S4:L4:operational",
+        "S4:S4:L4:ownership"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S4:S4:L1:ownership-boundaries",
+      "required_by": [
+        "S4:S4:L2:atlas-system",
+        "S4:S4:L4:operational"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S4:S4:L2:genesis-governance",
+      "required_by": [
+        "S4:S4:L3:system-flows",
+        "S4:S4:L4:maintenance",
+        "S4:S4:L4:operational"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S5:platform200:a-01",
+      "required_by": [
+        "S5:platform200:entry",
+        "S5:platform200:ownership",
+        "S5:platform200:relations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S5:platform200:a-02",
+      "required_by": [
+        "S5:platform200:entry",
+        "S5:platform200:relations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S5:platform200:a-05",
+      "required_by": [
+        "S5:platform200:entry",
+        "S5:platform200:relations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S5:platform200:a-06",
+      "required_by": [
+        "S5:platform200:entry",
+        "S5:platform200:relations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S5:platform200:b-01",
+      "required_by": [
+        "S5:platform200:entry",
+        "S5:platform200:relations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S5:platform200:b-02",
+      "required_by": [
+        "S5:platform200:entry",
+        "S5:platform200:ownership",
+        "S5:platform200:relations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S5:platform200:b-03",
+      "required_by": [
+        "S5:platform200:entry",
+        "S5:platform200:relations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S5:platform200:b-04",
+      "required_by": [
+        "S5:platform200:entry",
+        "S5:platform200:relations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S5:platform200:b-05",
+      "required_by": [
+        "S5:platform200:entry",
+        "S5:platform200:relations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S5:platform200:b-06",
+      "required_by": [
+        "S5:platform200:entry",
+        "S5:platform200:relations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S5:platform200:b-07",
+      "required_by": [
+        "S5:platform200:entry",
+        "S5:platform200:relations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S5:platform200:c-01",
+      "required_by": [
+        "S5:platform200:entry",
+        "S5:platform200:ownership",
+        "S5:platform200:relations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S5:platform200:c-02",
+      "required_by": [
+        "S5:platform200:entry",
+        "S5:platform200:relations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S5:platform200:c-03",
+      "required_by": [
+        "S5:platform200:entry",
+        "S5:platform200:relations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S5:platform200:c-04",
+      "required_by": [
+        "S5:platform200:entry",
+        "S5:platform200:relations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S5:platform200:c-05",
+      "required_by": [
+        "S5:platform200:entry",
+        "S5:platform200:relations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S5:platform200:c-06",
+      "required_by": [
+        "S5:platform200:entry",
+        "S5:platform200:relations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S5:platform200:c-07",
+      "required_by": [
+        "S5:platform200:entry",
+        "S5:platform200:relations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    },
+    {
+      "id": "S5:platform200:c-08",
+      "required_by": [
+        "S5:platform200:entry",
+        "S5:platform200:relations"
+      ],
+      "state": "HISTORICAL_RESULT_INPUT_AND_APPROVAL_APPLICABILITY_NOT_YET_RECONCILED"
+    }
+  ],
+  "waves": [
+    {
+      "wave": 1,
+      "nodes": [
+        "S1:s1.api.boundaries",
+        "S1:s1.api.schema-contracts",
+        "S1:s1.core.boundaries",
+        "S1:s1.core.extensions",
+        "S1:s1.core.models",
+        "S1:s1.core.project",
+        "S1:s1.core.runtime",
+        "S1:s1.core.security",
+        "S1:s1.core.session-admission",
+        "S1:s1.core.session-execution",
+        "S1:s1.runtime.guides_intent.l1",
+        "S1:s1.runtime.llm_providers.l1",
+        "S1:s1.subslice01.config-project-supplement",
+        "S1:s1.subslice01.session-state-completion",
+        "S1:s1.subslice02.tools-security-completion",
+        "S2:s2.l1.app-session",
+        "S2:s2.l1.design-tui",
+        "S2:s2.l1.desktop-web",
+        "S3:s3-l1-integrations",
+        "S3:s3-l1-maestro",
+        "S3:s3-l1-relay",
+        "S4:S4:L1:atlas-engine",
+        "S4:S4:L1:host-boundaries",
+        "S5:platform200:a-03",
+        "S5:platform200:a-04",
+        "S5:platform200:manifest",
+        "S5:s5.cli.source-l1.adopted"
+      ]
+    },
+    {
+      "wave": 2,
+      "nodes": [
+        "S1:s1.l2.runtime-ownership",
+        "S1:s1.subslice01.session-lifecycle.l2",
+        "S1:s1.subslice02.authority.l2",
+        "S1:s1.subslice03.boundary-flow",
+        "S1:s1.subslice04.local-contracts",
+        "S1:s1.subslice05.intent-authority.l2",
+        "S1:s1.subslice05.llm-contracts.l2",
+        "S2:s2.l2.app-session",
+        "S2:s2.l2.design-tui",
+        "S2:s2.l2.desktop-web",
+        "S3:s3-l2-integrations",
+        "S3:s3-l2-maestro",
+        "S3:s3-l2-relay",
+        "S4:S4:L2:atlas-system",
+        "S4:S4:L2:continuity-rag-operations",
+        "S5:platform200:relations"
+      ]
+    },
+    {
+      "wave": 3,
+      "nodes": [
+        "S1:s1.l3.session-provider-flow",
+        "S1:s1.subslice02.integration.l3",
+        "S1:s1.subslice03.entry",
+        "S1:s1.subslice04.integrated-impact",
+        "S2:s2.l3.app-session",
+        "S2:s2.l3.design-tui",
+        "S2:s2.l3.desktop-web",
+        "S3:s3-l3-flows",
+        "S4:S4:L3:system-flows",
+        "S5:platform200:maintenance",
+        "S5:platform200:ownership"
+      ]
+    },
+    {
+      "wave": 4,
+      "nodes": [
+        "S1:s1.subslice02.ownership.l4",
+        "S1:s1.subslice04.maintenance",
+        "S1:s1.subslice05.integration.l3",
+        "S2:s2.l4.app-session",
+        "S2:s2.l4.design-tui",
+        "S2:s2.l4.desktop-web",
+        "S2:s2.l4.entry",
+        "S3:s3-l4-entry",
+        "S3:s3-l4-maintenance",
+        "S3:s3-l4-operational",
+        "S3:s3-l4-ownership",
+        "S4:S4:L4:entry",
+        "S4:S4:L4:maintenance",
+        "S4:S4:L4:operational",
+        "S4:S4:L4:ownership",
+        "S5:platform200:entry"
+      ]
+    },
+    {
+      "wave": 5,
+      "nodes": [
+        "S1:s1.l3.ownership-impact-map",
+        "S1:s1.subslice05.ownership.l4"
+      ]
+    },
+    {
+      "wave": 6,
+      "nodes": [
+        "S1:s1.l4.ownership-entry",
+        "S1:s1.l4.safe-change"
+      ]
+    }
+  ],
+  "limits": [
+    "Closure over the exact historical 190-document DAG; does not prove that current membership, dependencies, material claims or input identities are unchanged.",
+    "The 116 other nodes are not a blanket unchanged or approved population; 88 were historically direct delta candidates and residual source routes remain open.",
+    "Use original approved identity where valid and actual native preparation for changed identity. Do not invent result IDs, decisions, approvals, receipts or new oracle access.",
+    "These topological waves are identity-preparation order only, not a new semantic review queue or permission to admit. No consumer execution, product tests, generation, cursor advance or publication."
+  ],
+  "reviewers": [
+    "/root/resume_j1",
+    "/root/resume_j2"
+  ],
+  "native_package": "NOT_PREPARED",
+  "native_binding": "NOT_RUN",
+  "publication": false,
+  "cursor_advanced": false
+}
