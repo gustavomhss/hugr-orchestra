@@ -1,0 +1,730 @@
+{
+  "schema": "genesis.residual-contract-author-supplement/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "prior_immutable_packets": [
+    {
+      "artifact": 16708394899,
+      "events": 115
+    },
+    {
+      "artifact": 16710606247,
+      "events": 8
+    }
+  ],
+  "patches": [
+    {
+      "key": "s3-l1-maestro",
+      "id": "S3:s3-l1-maestro",
+      "base": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-05/bodies/s3-l1-maestro.md",
+        "git_blob": "76a21d14cf5ce43c5f540dc583ad2cf843b31a6b",
+        "bytes": 19620
+      },
+      "output": {
+        "commit": "fc591015cbaa59145fd4e8017cffbb7222b59b36",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-governance-session-03/bodies/s3-l1-maestro.md",
+        "git_blob": "3aa5ae6461dc6fa274ea6349d3d83c5ebfe97249",
+        "bytes": 22242
+      },
+      "anchor": "## 6. Limites e conflitos que o próximo nível deve preservar",
+      "patch": "**Residual contract delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** A regra de staffing/card fica em CallerGateV2.seatFailure: aplica-se a novo dispatch; continuações passam pelos próprios checks de reserva/workflow/resume. No dispatch manual do Maestro, sem reserva ou workflow, um writer retomado com writeRoots tem os novos paths confrontados com as áreas atuais e recebe novo binding de roots; o guia declara que omitir paths torna a retomada read-only. Fresh writer fora dos seats deve informar writePaths, inclusive lista vazia para leitura. Card shipped/cut não pode ser reatribuído a outro seat/Session por uma continuação se já tem atribuição; o caso legado sem atribuição pode ser vinculado, e backlog/ready move a building. Para resultado de advisory reader (review profile sem review próprio), uma alegação de changes/checks invalida o card parseado; acceptance permanece pending e verification not-host-verified. Review de audit/diligence prende placement do parent e o runner de lead à localização/repositório capturados, recusando mudança observada; a prova é fonte delimitada, não execução de review, garantia de exclusão distribuída nem novo aceite. Somente Lucy registra o review governado conforme o guia; o guia não concede permissões.\n\nPinned sources: [modules/maestro/coordination/src/v2/governance.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/v2/governance.ts); [modules/maestro/coordination/src/v2/governance/caller.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/v2/governance/caller.ts); [modules/maestro/coordination/src/v2/governance/work-result.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/v2/governance/work-result.ts); [modules/maestro/coordination/src/v2/tools/review-engagement-runtime.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/v2/tools/review-engagement-runtime.ts); [modules/maestro/coordination/src/v2/tools/review-engagement.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/maestro/coordination/src/v2/tools/review-engagement.ts); [docs/guides/maestro.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/maestro.md). Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/governance.ts",
+          "git_blob": "68d2280897a74a794b1e70c2503f39a24db8d414"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/governance/caller.ts",
+          "git_blob": "29401f297076d31ff5e1f2f0465fb52fea589ab7"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/governance/work-result.ts",
+          "git_blob": "27d94ff269e956003c04ef997d5da8a190062a23"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/tools/review-engagement-runtime.ts",
+          "git_blob": "0ea8de55376478a1f64a995e163e0c839f699eca"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/v2/tools/review-engagement.ts",
+          "git_blob": "302c378b8cf6d4e55de5fa12210e72e473f09d2d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/maestro.md",
+          "git_blob": "ecf8f2d249595dd44b4f273affe6a130d0ed6c4c"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s3-l1-relay",
+      "id": "S3:s3-l1-relay",
+      "base": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/ui-craft-1977/bodies/s3-l1-relay.md",
+        "git_blob": "d0710d703c3e0bc602a53c044eac573bf2e0ebee",
+        "bytes": 26533
+      },
+      "output": {
+        "commit": "ff4cbeabe33c6a9eb3a6868518ee235cd0fc3205",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-governance-session-03/bodies/s3-l1-relay.md",
+        "git_blob": "17ccc1ac23b1ecba1310ba6c91f564c00742c2cf",
+        "bytes": 30005
+      },
+      "anchor": "## 7. Integrações externas e evidência preservada",
+      "patch": "**Residual contract delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** A composição do editor oferece human no catálogo normal; o linter do grafo exige ao menos um step que não seja inject/human, preservando a topologia linear. Detalhes exibem status/alerta, conteúdo e saídas com rótulos e direção de leitura próprios, sem atribuir autoridade ao UI. A declaração de sprint mantém a exceção native: human não é avaliado pelo ARM standalone. Na porta Core currentstep, human carrega instructions (ou WP id quando ausente); WorkflowCheckpoint.settlement distingue WorkflowSettlement de WorkflowApproval (request de permissão e posição esperada) e RecordedKind inclui human. A avaliação native identifica o tipo de settlement, exige binding, exclui modo all-gates nessa transição e preserva as verificações de materialização/posição e a custódia de disposição; os helpers de estado tipam falhas de I/O e distinguem file/directory. A SPEC e os guias registram decisão one-time, recusa/interrupção/timeout sem avanço, checks restantes e reanudação explícita; são contrato, não execução. Cinco dos nove templates são declarados executáveis pelo guia atual; não confundir oferta do editor com disponibilidade de todos os templates.\n\nPinned sources: [modules/relay/SPEC.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/relay/SPEC.md); [modules/relay/docs/authoring-sprints.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/relay/docs/authoring-sprints.md); [docs/guides/relay.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/relay.md); [modules/relay/src/arm/state.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/relay/src/arm/state.ts); [packages/core/src/relay-workflow-currentstep.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/relay-workflow-currentstep.ts); [packages/core/src/relay-workflow-evaluator.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/relay-workflow-evaluator.ts); [packages/schema/src/relay-arm.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/schema/src/relay-arm.ts); [packages/schema/src/relay-ledger.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/schema/src/relay-ledger.ts); [packages/schema/src/relay-sprint.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/schema/src/relay-sprint.ts); [packages/app-shell/src/orchestra/relay/catalog.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/orchestra/relay/catalog.ts); [packages/app-shell/src/orchestra/relay/details-workflow.tsx](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/orchestra/relay/details-workflow.tsx); [packages/app-shell/src/orchestra/relay/graph.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/orchestra/relay/graph.ts). Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/relay/SPEC.md",
+          "git_blob": "d10b9036f0b93f158050b3e3da7fb17cd7388ad4"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/relay/docs/authoring-sprints.md",
+          "git_blob": "7c2e70bfa96660047c23bc725b7be2d9ff568bec"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/relay.md",
+          "git_blob": "55271317de7287b1ad1ef92599f4ae1ce7ec93ba"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/relay/src/arm/state.ts",
+          "git_blob": "104483dccc49e5a1bb7cf36240a0bc4f2cd67564"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-currentstep.ts",
+          "git_blob": "830facb1412dec7b8b6654f47baaf3cd7a42d742"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/relay-workflow-evaluator.ts",
+          "git_blob": "c7ca8c3bd74160805613723079ba192698e9a07a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/schema/src/relay-arm.ts",
+          "git_blob": "b2387b04e18415bdd3f31a31c3bf274b055ceee8"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/schema/src/relay-ledger.ts",
+          "git_blob": "b2cda1f161c6b815ce5d4c4c547b038bbab65ea0"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/schema/src/relay-sprint.ts",
+          "git_blob": "b0cf306808489f35f1140771b8cbfa511a392686"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/relay/catalog.ts",
+          "git_blob": "8e156f3c2eb6137072724000a23a848b8ebcd238"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/relay/details-workflow.tsx",
+          "git_blob": "836616f536c612a53898d6ad4ad7e10daeba8e7a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/relay/graph.ts",
+          "git_blob": "ae724984b2918053792cf5355777c4206af9cf9a"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.session-admission",
+      "id": "S1:s1.core.session-admission",
+      "base": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/bodies/s1.core.session-admission.md",
+        "git_blob": "2c531e11b33d9753b200cfbca276bca9a5901875",
+        "bytes": 8222
+      },
+      "output": {
+        "commit": "fc4dda729b4a6d0a5e58cd8821487fe43468157d",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-governance-session-03/bodies/s1.core.session-admission.md",
+        "git_blob": "e2214ffe87644dda87ba3639cdba022e3b13bf61",
+        "bytes": 9608
+      },
+      "anchor": "## Historical source anchors",
+      "patch": "**Residual contract delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** The current SessionHooks helper avoids acquiring Location services for a project without an installed hook profile. Existing message/input IDs reconcile before asking again; a new hook request is evaluated in the recorded Session placement and failure maps to PromptBlockedError. Session.prompt invokes the hook in the restored interruption scope, then retains notes as promptContext.reminders only if nonempty. Inside durable admission it reconciles an exact retry before staged history, rechecks the placement captured at hook evaluation and refuses if it changed. A staged revert requires exclusive ownership for its commit; a conflicting input becomes PromptConflictError and afterCommit/wake follow a successful equivalent admission. These are separate gates from provider completion and the native human workflow decision, not evidence of distributed locking or real hook execution.\n\nPinned sources: [packages/core/src/session/hooks.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session/hooks.ts); [packages/core/src/session.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session.ts). Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/hooks.ts",
+          "git_blob": "c8916be19f7ac1b5ec71674d16a305d89f8eb73f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session.ts",
+          "git_blob": "e820fcbb2badabab7332b40102c9d5b966194b52"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.project",
+      "id": "S1:s1.core.project",
+      "base": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-05/bodies/s1.core.project.md",
+        "git_blob": "97789b0964604a4c72ee2aabfdb4567da635d636",
+        "bytes": 10101
+      },
+      "output": {
+        "commit": "0030ce71f2fbbbd4d190f448af7eb693ffa3b6b5",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-governance-session-03/bodies/s1.core.project.md",
+        "git_blob": "a5b1b09bc258afed67dc336755d14cef1ee624ce",
+        "bytes": 12505
+      },
+      "anchor": "## Normative intent and limits",
+      "patch": "**Residual contract delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** MoveSession uses execution.exclusive together with SessionStore.withPlacement(move); contention returns Session.BusyError. It reloads the stored Session, preserves workspace when omitted and rejects another resolved project. The moveChanges branch captures/applies only where needed; same-directory and same-project-root cases do not copy a patch. The moved event is tied to the transaction after successful apply, and interruption is deferred across that receipt path. This source does not establish atomic rollback of filesystem effects across a process crash. SessionExecution's placement error union now includes LocationMismatchError. ReadSharing.transfer requires a deliberate parent/child handoff in the matching current Location for both unarchived Sessions, treats unavailable references separately and reports contextPresence unverified. Baseline resolution accepts owner validation. The read filesystem and Git source changes add source/directory identity revalidation; do not infer complete cross-platform isolation or an operational guarantee from static source. Exact live reference admission and current native proof remain separate.\n\nPinned sources: [packages/core/src/control-plane/move-session.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/control-plane/move-session.ts); [packages/core/src/session/execution.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session/execution.ts); [packages/core/src/tool/read-sharing.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/tool/read-sharing.ts); [packages/core/src/tool/read-baselines.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/tool/read-baselines.ts); [packages/core/src/tool/read-filesystem.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/tool/read-filesystem.ts); [packages/core/src/tool/read-format-git.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/tool/read-format-git.ts). Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/control-plane/move-session.ts",
+          "git_blob": "e53e11c540955f49f140a33251dfffd5d337d9b5"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/execution.ts",
+          "git_blob": "bcc72708183f7d957f44894c53059d776016945e"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read-sharing.ts",
+          "git_blob": "79aebb9918b64806382e643e5af594d66b35195c"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read-baselines.ts",
+          "git_blob": "e7699792222091df6201d4acdf206a02a190e2aa"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read-filesystem.ts",
+          "git_blob": "27635a09ade44ef7f374fbc1adafa22298b56d27"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/tool/read-format-git.ts",
+          "git_blob": "95154d39e2aebc65ec415a7459c13df1ad01008e"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s3-l1-integrations",
+      "id": "S3:s3-l1-integrations",
+      "base": {
+        "commit": "af54ec2e587036a131427fd363cbc354f87e7f67",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-family-02/bodies/s3-l1-integrations.md",
+        "git_blob": "89a4e6902c2c033713bf567019743d0066373009",
+        "bytes": 22486
+      },
+      "output": {
+        "commit": "d8055be43b728888fb9a94c1812c30156424cdf8",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-governance-session-03/bodies/s3-l1-integrations.md",
+        "git_blob": "f65200684a8907bf6a108a0c19f1016efab51a47",
+        "bytes": 26450
+      },
+      "anchor": "## 11. Alcance e gaps que acompanham o resultado",
+      "patch": "**Residual contract delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** O registro production-delivery de 12/12 supersede o ordenamento privado histórico, sem converter a checklist A–E em aceite de serviço real. GLM e Gemini têm registro de software por composição vinculada à fonte/versão, não prova de assinatura, quota ou request autenticado. Os relatórios qualification-wp08 e qualification-continuation permanecem históricos; separar suas provas e nunca somar suites sobrepostas. O common README declara transporte/entrega compartilhados sob autoridade do Core, não outro executor. No seletor de engine, inventory known, legacy e unavailable são diferentes: null/rota ausente compatível pode indicar legacy; erro de consulta ou inventário inválido não equivale a legacy. A escolha previamente configurada permanece visível e não é substituída automaticamente. Somente Gemini instalado e qualificado pode tentar setup com auth unknown/signed-out, preservando a observação; não estender a exceção a Claude/GLM. Config e upgrade Core reutilizam Agent.EngineID, sintaxe distinta de registro/entitlement. O HostedDelivery atual mantém cursor durável de sequência e exceções para acknowledgements fora de ordem; a entrega somente é aposentada pelo reconhecimento apropriado, não pelo simples envio de contexto. Os README registram os limites de perfil, identidade, conta e provas locais; não declarar paridade de vendor nem novo aceite operacional.\n\nPinned sources: [docs/specs/plugin-mode/contract.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/specs/plugin-mode/contract.md); [docs/specs/plugin-mode/production-delivery.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/specs/plugin-mode/production-delivery.md); [docs/specs/plugin-mode/qualification-continuation.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/specs/plugin-mode/qualification-continuation.md); [docs/specs/plugin-mode/qualification-wp08.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/specs/plugin-mode/qualification-wp08.md); [docs/guides/claude-mode.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/claude-mode.md); [modules/engine-adapters/common/README.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/engine-adapters/common/README.md); [modules/engine-adapters/gemini/README.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/engine-adapters/gemini/README.md); [modules/engine-adapters/glm/README.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/engine-adapters/glm/README.md); [modules/engine-adapters/glm/native/README.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/engine-adapters/glm/native/README.md); [packages/app-shell/src/orchestra/chapters/claude-mode-account.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/orchestra/chapters/claude-mode-account.ts); [packages/core/src/config/agent.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/config/agent.ts); [packages/core/src/config/upgrade/agent.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/config/upgrade/agent.ts); [packages/core/src/session/runner/hosted-delivery.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session/runner/hosted-delivery.ts). Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/specs/plugin-mode/contract.md",
+          "git_blob": "7609cfa7a2522977b4140a91100c51305c5391d6"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/specs/plugin-mode/production-delivery.md",
+          "git_blob": "b6a4def1552d6653b928d1d76f1ad7a010a64048"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/specs/plugin-mode/qualification-continuation.md",
+          "git_blob": "f624a14fc873861680442e57144cc849672964fd"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/specs/plugin-mode/qualification-wp08.md",
+          "git_blob": "e2435b6cdbf1d23c50b27790dd8191630f21e7e3"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/claude-mode.md",
+          "git_blob": "132daa6ae868f6ba7d3c89ddbdf70965ef29ab1b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/common/README.md",
+          "git_blob": "c8d1b021b867fd7573e960d0cdd15f319e4f8194"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/README.md",
+          "git_blob": "090de0dbc388d7bcbef5601c4050682cf8c532d0"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/README.md",
+          "git_blob": "bc175cf814afb5ea14ee6087a37219111a2d2d14"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/glm/native/README.md",
+          "git_blob": "3cccf3d40a3411ad4292b8e7257895f8b4b0f8c2"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/claude-mode-account.ts",
+          "git_blob": "94e7789d090e491363b0fcee02b9b04691cd54b6"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/config/agent.ts",
+          "git_blob": "9628ea05ad0b967281b9438735d8644cad118595"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/config/upgrade/agent.ts",
+          "git_blob": "564c4a75e135215dc72d64c40da3935fa70f913b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/runner/hosted-delivery.ts",
+          "git_blob": "5c0516a70a2736715cb05dcfe012ab82eacb514d"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "dispositions": [
+    {
+      "path": "modules/maestro/coordination/src/v2/governance.ts",
+      "family": "governance-relay",
+      "before": "100644:blob:78841580d6b70d124cdce19b41f9eeea05c4ef8e",
+      "current": "100644:blob:68d2280897a74a794b1e70c2503f39a24db8d414",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ]
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/governance/caller.ts",
+      "family": "governance-relay",
+      "before": "100644:blob:fa962883aab5ee982da671d5983bd84cb1306324",
+      "current": "100644:blob:29401f297076d31ff5e1f2f0465fb52fea589ab7",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ]
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/governance/work-result.ts",
+      "family": "governance-relay",
+      "before": "100644:blob:58113c41966c1b251a5d1850c3f3221623479ace",
+      "current": "100644:blob:27d94ff269e956003c04ef997d5da8a190062a23",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ]
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/tools/review-engagement-runtime.ts",
+      "family": "governance-relay",
+      "before": "100644:blob:d780015b4cfb8f3d935a4b5bab32bb764e2ee96c",
+      "current": "100644:blob:0ea8de55376478a1f64a995e163e0c839f699eca",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ]
+    },
+    {
+      "path": "modules/maestro/coordination/src/v2/tools/review-engagement.ts",
+      "family": "governance-relay",
+      "before": "100644:blob:bdb20073cdd00956e121eb2e569f60344c63c4fe",
+      "current": "100644:blob:302c378b8cf6d4e55de5fa12210e72e473f09d2d",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ]
+    },
+    {
+      "path": "docs/guides/maestro.md",
+      "family": "governance-relay",
+      "before": "100644:blob:04188ab62796be92c6b24b3b7288e23838cc221e",
+      "current": "100644:blob:ecf8f2d249595dd44b4f273affe6a130d0ed6c4c",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ]
+    },
+    {
+      "path": "modules/relay/SPEC.md",
+      "family": "governance-relay",
+      "before": "100644:blob:4c5d2715bd94a28222bb8a4637b60548dc623e5c",
+      "current": "100644:blob:d10b9036f0b93f158050b3e3da7fb17cd7388ad4",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ]
+    },
+    {
+      "path": "modules/relay/docs/authoring-sprints.md",
+      "family": "governance-relay",
+      "before": "100644:blob:98aa9864fd30d6e51750e9de0341f7541c46c962",
+      "current": "100644:blob:7c2e70bfa96660047c23bc725b7be2d9ff568bec",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ]
+    },
+    {
+      "path": "docs/guides/relay.md",
+      "family": "governance-relay",
+      "before": "100644:blob:a0bd93c626b1d3a5d0a9c282e95ecc0f003f2f72",
+      "current": "100644:blob:55271317de7287b1ad1ef92599f4ae1ce7ec93ba",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ]
+    },
+    {
+      "path": "modules/relay/src/arm/state.ts",
+      "family": "governance-relay",
+      "before": "100644:blob:fbd6be395cc87d0d81069154cd78caca90db95fc",
+      "current": "100644:blob:104483dccc49e5a1bb7cf36240a0bc4f2cd67564",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ]
+    },
+    {
+      "path": "packages/core/src/relay-workflow-currentstep.ts",
+      "family": "governance-relay",
+      "before": "100644:blob:c34249dde50c821e405128a148f015775095ac62",
+      "current": "100644:blob:830facb1412dec7b8b6654f47baaf3cd7a42d742",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ]
+    },
+    {
+      "path": "packages/core/src/relay-workflow-evaluator.ts",
+      "family": "governance-relay",
+      "before": "100644:blob:898d949b03a82453955e1100335c2150fa51a881",
+      "current": "100644:blob:c7ca8c3bd74160805613723079ba192698e9a07a",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ]
+    },
+    {
+      "path": "packages/schema/src/relay-arm.ts",
+      "family": "governance-relay",
+      "before": "100644:blob:9f08a74f49e3d1de47e5679a11c61482818360d6",
+      "current": "100644:blob:b2387b04e18415bdd3f31a31c3bf274b055ceee8",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ]
+    },
+    {
+      "path": "packages/schema/src/relay-ledger.ts",
+      "family": "governance-relay",
+      "before": "100644:blob:7f4d6dc91d39f3df30ff9f4ee097ec77d4e758f5",
+      "current": "100644:blob:b2cda1f161c6b815ce5d4c4c547b038bbab65ea0",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ]
+    },
+    {
+      "path": "packages/schema/src/relay-sprint.ts",
+      "family": "governance-relay",
+      "before": "100644:blob:ef5f26e66e7e45db4b018a98bd33107fe34cfeca",
+      "current": "100644:blob:b0cf306808489f35f1140771b8cbfa511a392686",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/relay/catalog.ts",
+      "family": "governance-relay",
+      "before": "100644:blob:6d6bb2120c6c689f4d511e70ce1b9b0fd4b9ade6",
+      "current": "100644:blob:8e156f3c2eb6137072724000a23a848b8ebcd238",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/relay/details-workflow.tsx",
+      "family": "governance-relay",
+      "before": "100644:blob:fd983c257d0da69c2a3299c978601355d0f362a5",
+      "current": "100644:blob:836616f536c612a53898d6ad4ad7e10daeba8e7a",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/relay/graph.ts",
+      "family": "governance-relay",
+      "before": "100644:blob:a46de5d50621cc5bb1a35a592a04bad3db8c1e60",
+      "current": "100644:blob:ae724984b2918053792cf5355777c4206af9cf9a",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ]
+    },
+    {
+      "path": "packages/core/src/session/hooks.ts",
+      "family": "session-tools",
+      "before": null,
+      "current": "100644:blob:c8916be19f7ac1b5ec71674d16a305d89f8eb73f",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S1:s1.core.session-admission"
+      ]
+    },
+    {
+      "path": "packages/core/src/session.ts",
+      "family": "session-tools",
+      "before": "100644:blob:db49906e278d66d48c4384994898f8bb36b1769f",
+      "current": "100644:blob:e820fcbb2badabab7332b40102c9d5b966194b52",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S1:s1.core.session-admission"
+      ]
+    },
+    {
+      "path": "packages/core/src/control-plane/move-session.ts",
+      "family": "session-tools",
+      "before": "100644:blob:d91adab93ade33f7defe90da2cf0625897ecd889",
+      "current": "100644:blob:e53e11c540955f49f140a33251dfffd5d337d9b5",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S1:s1.core.project"
+      ]
+    },
+    {
+      "path": "packages/core/src/session/execution.ts",
+      "family": "session-tools",
+      "before": "100644:blob:3ed950f9413ae75e7d4cacb0323a983097d37575",
+      "current": "100644:blob:bcc72708183f7d957f44894c53059d776016945e",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S1:s1.core.project"
+      ]
+    },
+    {
+      "path": "packages/core/src/tool/read-sharing.ts",
+      "family": "session-tools",
+      "before": "100644:blob:6ba8e4e511c42143af0f7d30bde9e66d7acc6958",
+      "current": "100644:blob:79aebb9918b64806382e643e5af594d66b35195c",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S1:s1.core.project"
+      ]
+    },
+    {
+      "path": "packages/core/src/tool/read-baselines.ts",
+      "family": "session-tools",
+      "before": "100644:blob:25dc8f2fd10d30cda8b71acf102a9a19fd75b82f",
+      "current": "100644:blob:e7699792222091df6201d4acdf206a02a190e2aa",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S1:s1.core.project"
+      ]
+    },
+    {
+      "path": "packages/core/src/tool/read-filesystem.ts",
+      "family": "session-tools",
+      "before": "100644:blob:e38e5958aa1eb3491dab6efa904318fc12a96334",
+      "current": "100644:blob:27635a09ade44ef7f374fbc1adafa22298b56d27",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S1:s1.core.project"
+      ]
+    },
+    {
+      "path": "packages/core/src/tool/read-format-git.ts",
+      "family": "session-tools",
+      "before": "100644:blob:20b43d0d6f87376e240995d7aa1ebdbb267f8609",
+      "current": "100644:blob:95154d39e2aebc65ec415a7459c13df1ad01008e",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S1:s1.core.project"
+      ]
+    },
+    {
+      "path": "docs/specs/plugin-mode/contract.md",
+      "family": "native-hosts",
+      "before": null,
+      "current": "100644:blob:7609cfa7a2522977b4140a91100c51305c5391d6",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ]
+    },
+    {
+      "path": "docs/specs/plugin-mode/qualification-continuation.md",
+      "family": "native-hosts",
+      "before": null,
+      "current": "100644:blob:f624a14fc873861680442e57144cc849672964fd",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ]
+    },
+    {
+      "path": "docs/specs/plugin-mode/qualification-wp08.md",
+      "family": "native-hosts",
+      "before": null,
+      "current": "100644:blob:e2435b6cdbf1d23c50b27790dd8191630f21e7e3",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ]
+    },
+    {
+      "path": "docs/guides/claude-mode.md",
+      "family": "native-hosts",
+      "before": "100644:blob:8ba8850e459071fed715bb61f80d36230cb2a241",
+      "current": "100644:blob:132daa6ae868f6ba7d3c89ddbdf70965ef29ab1b",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ]
+    },
+    {
+      "path": "modules/engine-adapters/common/README.md",
+      "family": "native-hosts",
+      "before": null,
+      "current": "100644:blob:c8d1b021b867fd7573e960d0cdd15f319e4f8194",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ]
+    },
+    {
+      "path": "modules/engine-adapters/gemini/README.md",
+      "family": "native-hosts",
+      "before": null,
+      "current": "100644:blob:090de0dbc388d7bcbef5601c4050682cf8c532d0",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ]
+    },
+    {
+      "path": "modules/engine-adapters/glm/README.md",
+      "family": "native-hosts",
+      "before": null,
+      "current": "100644:blob:bc175cf814afb5ea14ee6087a37219111a2d2d14",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ]
+    },
+    {
+      "path": "modules/engine-adapters/glm/native/README.md",
+      "family": "native-hosts",
+      "before": null,
+      "current": "100644:blob:3cccf3d40a3411ad4292b8e7257895f8b4b0f8c2",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/claude-mode-account.ts",
+      "family": "native-hosts",
+      "before": "100644:blob:a03bea61501b58151f1d83625f2b3a9d6465f90e",
+      "current": "100644:blob:94e7789d090e491363b0fcee02b9b04691cd54b6",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ]
+    },
+    {
+      "path": "packages/core/src/config/agent.ts",
+      "family": "session-tools",
+      "before": "100644:blob:43c40ed0ca24c5c8e9450b82c973d246756a7eeb",
+      "current": "100644:blob:9628ea05ad0b967281b9438735d8644cad118595",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ]
+    },
+    {
+      "path": "packages/core/src/config/upgrade/agent.ts",
+      "family": "session-tools",
+      "before": "100644:blob:8274dc4b186c9d18e9b86f3c88f760d6238e1cd8",
+      "current": "100644:blob:564c4a75e135215dc72d64c40da3935fa70f913b",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ]
+    },
+    {
+      "path": "packages/core/src/session/runner/hosted-delivery.ts",
+      "family": "native-hosts",
+      "before": null,
+      "current": "100644:blob:5c0516a70a2736715cb05dcfe012ab82eacb514d",
+      "scope": "BOUNDED_CONTRACT_OR_INTENT_CLAIM_ONLY",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ]
+    }
+  ],
+  "summary": {
+    "previous_events": 123,
+    "new_patch_events": 5,
+    "total_author_events": 128,
+    "distinct_successors": 70,
+    "source_pins": 39,
+    "segregated_paths_with_claim_dispositions": 38,
+    "by_family": {
+      "governance-relay": 18,
+      "session-tools": 10,
+      "native-hosts": 10
+    }
+  },
+  "limits": [
+    "Some source observations are deliberately targeted rather than full-file materiality verdicts; historical receipts and holds retain scope.",
+    "No whole-family closure, generated equivalence, native identity, binding, review or publication inferred. No model/provider calls or product tests."
+  ]
+}
