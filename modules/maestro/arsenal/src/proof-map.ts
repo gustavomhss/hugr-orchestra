@@ -43,7 +43,7 @@ function valid(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0 && !value.includes("\0") && value.isWellFormed()
 }
 
-function group(value: unknown): value is Group {
+function group(value: unknown): value is Group & Record<string, unknown> {
   return record(value) && valid(value.id) && (value.instructions === undefined || typeof value.instructions === "string")
 }
 
