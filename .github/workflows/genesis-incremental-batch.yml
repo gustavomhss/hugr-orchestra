@@ -1,0 +1,44 @@
+name: Genesis incremental batch verification
+on:
+  push:
+    branches: [genesis-incremental-final-preflight-20261213]
+    paths:
+      - '.github/workflows/genesis-incremental-batch.yml'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/verify-incremental-batch.py'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/incremental-batch.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve pinned predecessor evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/predecessors"
+          python3 -c 'import json,sys; c=json.load(open(sys.argv[1])); print(*[int(a["id"]) for a in [c["operator"]]+c["review_predecessors_latest_first"]],sep="\n")' 'docs/atlas-genesis-requalification/merge-maintenance/20261213/incremental-batch.json' > "$RUNNER_TEMP/predecessor-ids"
+          while IFS= read -r id; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/predecessors/$id.zip"
+          done < "$RUNNER_TEMP/predecessor-ids"
+      - name: Verify only new patches and reconcile exact routes
+        run: python3 docs/atlas-genesis-requalification/merge-maintenance/20261213/verify-incremental-batch.py docs/atlas-genesis-requalification/merge-maintenance/20261213/incremental-batch.json "$RUNNER_TEMP/predecessors" "$RUNNER_TEMP/genesis-batch"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-incremental-batch-review-${{ github.sha }}
+          path: ${{ runner.temp }}/genesis-batch/review/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-incremental-batch-operator-${{ github.sha }}
+          path: ${{ runner.temp }}/genesis-batch/operator/
+          if-no-files-found: error
+          retention-days: 30
