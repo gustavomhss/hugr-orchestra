@@ -1,0 +1,46 @@
+name: Genesis final incremental evidence preflight
+on:
+  push:
+    branches: [genesis-incremental-final-preflight-20261213]
+    paths:
+      - '.github/workflows/genesis-final-incremental-preflight.yml'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/final-incremental-preflight.py'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: genesis-final-incremental-preflight
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+      - name: Restore only existing bridge and historical custody artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16691150707/zip" > "$RUNNER_TEMP/bridge.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16240166539/zip" > "$RUNNER_TEMP/historical.zip"
+      - name: Freeze final author delta evidence and reconcile predecessor locators
+        run: |
+          set -euo pipefail
+          python3 docs/atlas-genesis-requalification/merge-maintenance/20261213/final-incremental-preflight.py "$RUNNER_TEMP/bridge.zip" "$RUNNER_TEMP/historical.zip" "$RUNNER_TEMP/genesis-final"
+      - name: Retain operator-only reconciliation
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-final-operator-preflight-${{ github.sha }}
+          path: ${{ runner.temp }}/genesis-final/operator/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain enumerated public review material separately
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-final-public-review-${{ github.sha }}
+          path: ${{ runner.temp }}/genesis-final/review/
+          if-no-files-found: error
+          retention-days: 30
