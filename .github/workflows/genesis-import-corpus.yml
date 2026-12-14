@@ -1,0 +1,38 @@
+name: Genesis import corpus
+on:
+  push:
+    branches: [genesis-incremental-final-preflight-20261213]
+    paths:
+      - '.github/workflows/genesis-import-corpus.yml'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/materialize-import-corpus.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  materialize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Restore pinned historical documentary artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/genesis-import-inputs"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16219673792/zip" > "$RUNNER_TEMP/genesis-import-inputs/historical.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16691150707/zip" > "$RUNNER_TEMP/genesis-import-inputs/bridge.zip"
+      - name: Assemble 190 current-or-historical bodies
+        run: |
+          set -euo pipefail
+          python3 docs/atlas-genesis-requalification/merge-maintenance/20261213/materialize-import-corpus.py "$RUNNER_TEMP/genesis-import-inputs" "$RUNNER_TEMP/genesis-import-corpus"
+      - name: Preserve complete import material
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-git-maintained-import-corpus
+          path: ${{ runner.temp }}/genesis-import-corpus/
+          if-no-files-found: error
+          retention-days: 30
