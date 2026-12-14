@@ -290,16 +290,87 @@
       "conclusion": "success",
       "headers": 46,
       "matched_fixture_paths": 0
+    },
+    {
+      "id": 151263223667,
+      "name": "e2e (linux 1/13)",
+      "conclusion": "success",
+      "case_progress_lines": 63,
+      "matched_fixture_paths": 1,
+      "runner_summary_lines": [
+        "2026-12-13T22:25:04.3460491Z   63 passed (5.5m)"
+      ]
+    },
+    {
+      "id": 151263223741,
+      "name": "e2e (linux 2/13)",
+      "conclusion": "success",
+      "case_progress_lines": 19,
+      "matched_fixture_paths": 1,
+      "runner_summary_lines": [
+        "2026-12-13T22:23:08.2953380Z   19 passed (3.1m)"
+      ]
+    },
+    {
+      "id": 151263223658,
+      "name": "e2e (linux 3/13)",
+      "conclusion": "success",
+      "case_progress_lines": 24,
+      "matched_fixture_paths": 0,
+      "runner_summary_lines": [
+        "2026-12-13T22:23:04.1004554Z   24 passed (3.5m)"
+      ]
+    },
+    {
+      "id": 151263223682,
+      "name": "e2e (linux 4/13)",
+      "conclusion": "success",
+      "case_progress_lines": 48,
+      "matched_fixture_paths": 2,
+      "runner_summary_lines": [
+        "2026-12-13T22:30:28.4999099Z   48 passed (3.3m)"
+      ]
+    },
+    {
+      "id": 151263223684,
+      "name": "e2e (linux 5/13)",
+      "conclusion": "success",
+      "case_progress_lines": 45,
+      "matched_fixture_paths": 0,
+      "runner_summary_lines": [
+        "2026-12-13T22:38:59.1084320Z   60 passed (4.4m)"
+      ]
+    },
+    {
+      "id": 151263223694,
+      "name": "e2e (linux 6/13)",
+      "conclusion": "success",
+      "case_progress_lines": 61,
+      "matched_fixture_paths": 1,
+      "runner_summary_lines": [
+        "2026-12-13T22:41:59.3858414Z   61 passed (3.1m)"
+      ]
+    },
+    {
+      "id": 151263223847,
+      "name": "e2e (linux 7/13)",
+      "conclusion": "success",
+      "case_progress_lines": 60,
+      "matched_fixture_paths": 2,
+      "runner_summary_lines": [
+        "2026-12-13T22:43:48.7983889Z   60 passed (3.2m)"
+      ]
     }
   ],
   "errors": [],
   "summary": {
     "distinct_fixture_routes": 215,
-    "checked_jobs": 33,
+    "checked_jobs": 40,
     "counts": {
       "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN": 70,
       "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION": 59,
-      "NO_EXACT_HEADER_IN_INSPECTED_JOBS": 29,
+      "NO_EXACT_HEADER_IN_INSPECTED_JOBS": 22,
+      "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN": 7,
       "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN": 57
     }
   },
@@ -2431,8 +2502,204 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263223847,
+          "job_name": "e2e (linux 7/13)",
+          "conclusion": "success",
+          "classification": "EXACT_SOURCE_PLAYWRIGHT_CASE_PROGRESS_OBSERVED",
+          "cases": [
+            {
+              "timestamp": "2026-12-13T22:40:42.8125404Z",
+              "position": 1,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:36:3",
+              "title": "dark: directory rows show returned roles and real configuration issues"
+            },
+            {
+              "timestamp": "2026-12-13T22:40:49.8024640Z",
+              "position": 2,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:36:3",
+              "title": "light: directory rows show returned roles and real configuration issues"
+            },
+            {
+              "timestamp": "2026-12-13T22:40:53.0086063Z",
+              "position": 3,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:70:1",
+              "title": "Open Chat opens a blank draft with no agent choice for the same profile and sends nothing"
+            },
+            {
+              "timestamp": "2026-12-13T22:40:57.5161318Z",
+              "position": 4,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:106:1",
+              "title": "agent and agent file requests target the selected profile"
+            },
+            {
+              "timestamp": "2026-12-13T22:41:00.0760792Z",
+              "position": 5,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:128:1",
+              "title": "ordinary drafts offer no agent choice"
+            },
+            {
+              "timestamp": "2026-12-13T22:41:02.5836231Z",
+              "position": 6,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:137:1",
+              "title": "Open Chat opens a draft on Maestro's configured model"
+            },
+            {
+              "timestamp": "2026-12-13T22:41:05.2257164Z",
+              "position": 7,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:148:1",
+              "title": "switching profiles during an agent request isolates servers and directories"
+            },
+            {
+              "timestamp": "2026-12-13T22:41:08.0283097Z",
+              "position": 8,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:209:3",
+              "title": "empty: explicit roster state and recovery with Refresh"
+            },
+            {
+              "timestamp": "2026-12-13T22:41:10.2864758Z",
+              "position": 9,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:209:3",
+              "title": "error: explicit roster state and recovery with Refresh"
+            },
+            {
+              "timestamp": "2026-12-13T22:41:19.4327982Z",
+              "position": 10,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:209:3",
+              "title": "unavailable: explicit roster state and recovery with Refresh"
+            },
+            {
+              "timestamp": "2026-12-13T22:41:28.5115635Z",
+              "position": 11,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:230:1",
+              "title": "an agent request retains its response state while a later refresh changes the fixture"
+            },
+            {
+              "timestamp": "2026-12-13T22:41:30.6314650Z",
+              "position": 12,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:258:1",
+              "title": "agents retain configured model, steps and permission rules"
+            },
+            {
+              "timestamp": "2026-12-13T22:41:33.2489816Z",
+              "position": 13,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:269:1",
+              "title": "create agent writes the project agent file and reloads the roster"
+            },
+            {
+              "timestamp": "2026-12-13T22:41:36.5810715Z",
+              "position": 14,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:323:1",
+              "title": "saving an agent without a file writes only what changed and shows resolved pattern rules as inherited"
+            },
+            {
+              "timestamp": "2026-12-13T22:41:39.2702373Z",
+              "position": 15,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:349:1",
+              "title": "an agent page seeds from the project file and keeps pattern rules it does not edit"
+            },
+            {
+              "timestamp": "2026-12-13T22:41:42.3510716Z",
+              "position": 16,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:398:1",
+              "title": "the skill tree tab lists a seat's roots and opens a root to the nodes below it"
+            },
+            {
+              "timestamp": "2026-12-13T22:41:45.1344244Z",
+              "position": 17,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:415:1",
+              "title": "Discard and confirmed Back drop the draft; remove keeps the definition and disables it"
+            },
+            {
+              "timestamp": "2026-12-13T22:41:48.4012447Z",
+              "position": 18,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:494:1",
+              "title": "Maestro cannot be removed or taken out of primary mode; its other fields stay editable"
+            },
+            {
+              "timestamp": "2026-12-13T22:41:51.3856989Z",
+              "position": 19,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:546:1",
+              "title": "Back while the file loads leaves the page and a late answer does not bring it back"
+            },
+            {
+              "timestamp": "2026-12-13T22:41:53.5224445Z",
+              "position": 20,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:569:1",
+              "title": "Escape closes the dialog while a navigation tooltip still shows behind it"
+            },
+            {
+              "timestamp": "2026-12-13T22:41:57.0843900Z",
+              "position": 21,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:590:1",
+              "title": "load failures offer a retry; save conflicts and unsupported servers stay explicit"
+            },
+            {
+              "timestamp": "2026-12-13T22:41:59.7370411Z",
+              "position": 22,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:614:3",
+              "title": "a server without the agent file API keeps the editor read-only (404)"
+            },
+            {
+              "timestamp": "2026-12-13T22:42:02.1546140Z",
+              "position": 23,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-agents.spec.ts:614:3",
+              "title": "a server without the agent file API keeps the editor read-only (html)"
+            }
+          ],
+          "runner_summary_lines": [
+            "2026-12-13T22:43:48.7983889Z   60 passed (3.2m)"
+          ]
+        }
+      ],
+      "status": "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/app-shell/e2e/orchestra/chapter-kpis.spec.ts",
@@ -2527,8 +2794,60 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263223682,
+          "job_name": "e2e (linux 4/13)",
+          "conclusion": "success",
+          "classification": "EXACT_SOURCE_PLAYWRIGHT_CASE_PROGRESS_OBSERVED",
+          "cases": [
+            {
+              "timestamp": "2026-12-13T22:28:19.2211411Z",
+              "position": 22,
+              "total": 48,
+              "project": "chromium",
+              "location": "e2e/orchestra/project-git-init.spec.ts:148:1",
+              "title": "an empty folder is initialized as a git repository when the person agrees"
+            },
+            {
+              "timestamp": "2026-12-13T22:28:21.3735483Z",
+              "position": 23,
+              "total": 48,
+              "project": "chromium",
+              "location": "e2e/orchestra/project-git-init.spec.ts:167:1",
+              "title": "an empty folder is added without git when the person skips"
+            },
+            {
+              "timestamp": "2026-12-13T22:28:23.5331698Z",
+              "position": 24,
+              "total": 48,
+              "project": "chromium",
+              "location": "e2e/orchestra/project-git-init.spec.ts:184:1",
+              "title": "a folder with files is added without asking about git"
+            },
+            {
+              "timestamp": "2026-12-13T22:28:25.5933331Z",
+              "position": 25,
+              "total": 48,
+              "project": "chromium",
+              "location": "e2e/orchestra/project-git-init.spec.ts:199:3",
+              "title": "an existing session confirms Git setup and opens a fresh draft on request"
+            },
+            {
+              "timestamp": "2026-12-13T22:28:31.3426062Z",
+              "position": 26,
+              "total": 48,
+              "project": "chromium",
+              "location": "e2e/orchestra/project-git-init.spec.ts:199:3",
+              "title": "keeps the existing transcript through Git setup and a reconnect"
+            }
+          ],
+          "runner_summary_lines": [
+            "2026-12-13T22:30:28.4999099Z   48 passed (3.3m)"
+          ]
+        }
+      ],
+      "status": "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/app-shell/e2e/orchestra/skills-catalog-design.spec.ts",
@@ -2539,8 +2858,132 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263223667,
+          "job_name": "e2e (linux 1/13)",
+          "conclusion": "success",
+          "classification": "EXACT_SOURCE_PLAYWRIGHT_CASE_PROGRESS_OBSERVED",
+          "cases": [
+            {
+              "timestamp": "2026-12-13T22:22:53.3791080Z",
+              "position": 31,
+              "total": 63,
+              "project": "chromium",
+              "location": "e2e/orchestra/skills-catalog-design.spec.ts:6:1",
+              "title": "source filters and search describe only the registered catalog"
+            },
+            {
+              "timestamp": "2026-12-13T22:22:56.4545377Z",
+              "position": 32,
+              "total": 63,
+              "project": "chromium",
+              "location": "e2e/orchestra/skills-catalog-design.spec.ts:75:1",
+              "title": "a failed skill read stays on its card and retries without losing the catalog"
+            },
+            {
+              "timestamp": "2026-12-13T22:23:00.0844906Z",
+              "position": 33,
+              "total": 63,
+              "project": "chromium",
+              "location": "e2e/orchestra/skills-catalog-design.spec.ts:104:1",
+              "title": "a changed skill source can reload without discarding the catalog or its read error"
+            },
+            {
+              "timestamp": "2026-12-13T22:23:03.9012621Z",
+              "position": 34,
+              "total": 63,
+              "project": "chromium",
+              "location": "e2e/orchestra/skills-catalog-design.spec.ts:198:1",
+              "title": "a successful save replaces the stale catalog and clears an earlier refresh failure"
+            },
+            {
+              "timestamp": "2026-12-13T22:23:07.8389929Z",
+              "position": 35,
+              "total": 63,
+              "project": "chromium",
+              "location": "e2e/orchestra/skills-catalog-design.spec.ts:291:1",
+              "title": "Markdown reading, exact source and read-only access never submit a skill"
+            },
+            {
+              "timestamp": "2026-12-13T22:23:12.8258963Z",
+              "position": 36,
+              "total": 63,
+              "project": "chromium",
+              "location": "e2e/orchestra/skills-catalog-design.spec.ts:362:1",
+              "title": "nested reference images stay in exact source without loading external content"
+            },
+            {
+              "timestamp": "2026-12-13T22:23:16.0123001Z",
+              "position": 37,
+              "total": 63,
+              "project": "chromium",
+              "location": "e2e/orchestra/skills-catalog-design.spec.ts:397:1",
+              "title": "ordinary links with a title remain available in the reading preview"
+            },
+            {
+              "timestamp": "2026-12-13T22:23:19.6263322Z",
+              "position": 38,
+              "total": 63,
+              "project": "chromium",
+              "location": "e2e/orchestra/skills-catalog-design.spec.ts:441:3",
+              "title": "markup in a link title cannot load external content"
+            },
+            {
+              "timestamp": "2026-12-13T22:23:22.9802961Z",
+              "position": 39,
+              "total": 63,
+              "project": "chromium",
+              "location": "e2e/orchestra/skills-catalog-design.spec.ts:441:3",
+              "title": "markup in a link destination cannot load external content"
+            },
+            {
+              "timestamp": "2026-12-13T22:23:25.8689708Z",
+              "position": 40,
+              "total": 63,
+              "project": "chromium",
+              "location": "e2e/orchestra/skills-catalog-design.spec.ts:441:3",
+              "title": "markup in a escaped link label cannot load external content"
+            },
+            {
+              "timestamp": "2026-12-13T22:23:28.8690853Z",
+              "position": 41,
+              "total": 63,
+              "project": "chromium",
+              "location": "e2e/orchestra/skills-catalog-design.spec.ts:480:5",
+              "title": "Skills library and reader · dark · desktop"
+            },
+            {
+              "timestamp": "2026-12-13T22:23:32.9638905Z",
+              "position": 42,
+              "total": 63,
+              "project": "chromium",
+              "location": "e2e/orchestra/skills-catalog-design.spec.ts:480:5",
+              "title": "Skills library and reader · dark · compact"
+            },
+            {
+              "timestamp": "2026-12-13T22:23:35.9064951Z",
+              "position": 43,
+              "total": 63,
+              "project": "chromium",
+              "location": "e2e/orchestra/skills-catalog-design.spec.ts:480:5",
+              "title": "Skills library and reader · light · desktop"
+            },
+            {
+              "timestamp": "2026-12-13T22:23:40.2434385Z",
+              "position": 44,
+              "total": 63,
+              "project": "chromium",
+              "location": "e2e/orchestra/skills-catalog-design.spec.ts:480:5",
+              "title": "Skills library and reader · light · compact"
+            }
+          ],
+          "runner_summary_lines": [
+            "2026-12-13T22:25:04.3460491Z   63 passed (5.5m)"
+          ]
+        }
+      ],
+      "status": "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/app-shell/e2e/orchestra/workflow-lifetime.spec.ts",
@@ -2599,8 +3042,52 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263223847,
+          "job_name": "e2e (linux 7/13)",
+          "conclusion": "success",
+          "classification": "EXACT_SOURCE_PLAYWRIGHT_CASE_PROGRESS_OBSERVED",
+          "cases": [
+            {
+              "timestamp": "2026-12-13T22:42:10.2445436Z",
+              "position": 28,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/regression/file-browser-sidebar-tab-switch.spec.ts:19:1",
+              "title": "keeps the file-browser sidebar mounted when switching file tabs"
+            },
+            {
+              "timestamp": "2026-12-13T22:42:15.5707956Z",
+              "position": 29,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/regression/file-browser-sidebar-tab-switch.spec.ts:71:1",
+              "title": "keyboard focus is not obscured by file tree scroll fades"
+            },
+            {
+              "timestamp": "2026-12-13T22:42:18.5450894Z",
+              "position": 30,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/regression/file-browser-sidebar-tab-switch.spec.ts:97:1",
+              "title": "keeps previous file search results visible while the next search loads"
+            },
+            {
+              "timestamp": "2026-12-13T22:42:21.6836928Z",
+              "position": 31,
+              "total": 60,
+              "project": "chromium",
+              "location": "e2e/regression/file-browser-sidebar-tab-switch.spec.ts:147:1",
+              "title": "keeps long search-result filenames within a narrow file sidebar"
+            }
+          ],
+          "runner_summary_lines": [
+            "2026-12-13T22:43:48.7983889Z   60 passed (3.2m)"
+          ]
+        }
+      ],
+      "status": "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/app-shell/e2e/regression/maestro-focus-ownership-repro.spec.ts",
@@ -2611,8 +3098,28 @@
       "ledger_refs": [
         "e20fdae370a8f1fadf704269d9ee36aa2b231064"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263223741,
+          "job_name": "e2e (linux 2/13)",
+          "conclusion": "success",
+          "classification": "EXACT_SOURCE_PLAYWRIGHT_CASE_PROGRESS_OBSERVED",
+          "cases": [
+            {
+              "timestamp": "2026-12-13T22:22:54.3467083Z",
+              "position": 13,
+              "total": 19,
+              "project": "chromium",
+              "location": "e2e/regression/maestro-focus-ownership-repro.spec.ts:10:1",
+              "title": "Back to chat restores focus only while no newer focus intent exists"
+            }
+          ],
+          "runner_summary_lines": [
+            "2026-12-13T22:23:08.2953380Z   19 passed (3.1m)"
+          ]
+        }
+      ],
+      "status": "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/app-shell/e2e/regression/model-picker-virtual-list.spec.ts",
@@ -2623,8 +3130,36 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263223694,
+          "job_name": "e2e (linux 6/13)",
+          "conclusion": "success",
+          "classification": "EXACT_SOURCE_PLAYWRIGHT_CASE_PROGRESS_OBSERVED",
+          "cases": [
+            {
+              "timestamp": "2026-12-13T22:41:23.7910316Z",
+              "position": 42,
+              "total": 61,
+              "project": "chromium",
+              "location": "e2e/regression/model-picker-virtual-list.spec.ts:95:1",
+              "title": "composer model popover renders a bounded window and keeps keyboard selection"
+            },
+            {
+              "timestamp": "2026-12-13T22:41:26.8132507Z",
+              "position": 43,
+              "total": 61,
+              "project": "chromium",
+              "location": "e2e/regression/model-picker-virtual-list.spec.ts:132:1",
+              "title": "model dialog renders a bounded window and keeps keyboard selection"
+            }
+          ],
+          "runner_summary_lines": [
+            "2026-12-13T22:41:59.3858414Z   61 passed (3.1m)"
+          ]
+        }
+      ],
+      "status": "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts",
@@ -2671,8 +3206,60 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263223682,
+          "job_name": "e2e (linux 4/13)",
+          "conclusion": "success",
+          "classification": "EXACT_SOURCE_PLAYWRIGHT_CASE_PROGRESS_OBSERVED",
+          "cases": [
+            {
+              "timestamp": "2026-12-13T22:29:18.0103484Z",
+              "position": 44,
+              "total": 48,
+              "project": "chromium",
+              "location": "e2e/smoke/session-timeline.spec.ts:34:3",
+              "title": "smoke: session timeline › keeps the visible message fixed while prepending history"
+            },
+            {
+              "timestamp": "2026-12-13T22:29:31.7231496Z",
+              "position": 45,
+              "total": 48,
+              "project": "chromium",
+              "location": "e2e/smoke/session-timeline.spec.ts:113:3",
+              "title": "smoke: session timeline › preserves the timeline gap above the composer"
+            },
+            {
+              "timestamp": "2026-12-13T22:29:34.2953698Z",
+              "position": 46,
+              "total": 48,
+              "project": "chromium",
+              "location": "e2e/smoke/session-timeline.spec.ts:139:3",
+              "title": "smoke: session timeline › paints cached session tabs at the latest message"
+            },
+            {
+              "timestamp": "2026-12-13T22:29:37.3115490Z",
+              "position": 47,
+              "total": 48,
+              "project": "chromium",
+              "location": "e2e/smoke/session-timeline.spec.ts:251:3",
+              "title": "smoke: session timeline › paints a cold session tab at the latest message"
+            },
+            {
+              "timestamp": "2026-12-13T22:29:40.0805762Z",
+              "position": 48,
+              "total": 48,
+              "project": "chromium",
+              "location": "e2e/smoke/session-timeline.spec.ts:314:3",
+              "title": "smoke: session timeline › renders seeded timeline in order while paging through history"
+            }
+          ],
+          "runner_summary_lines": [
+            "2026-12-13T22:30:28.4999099Z   48 passed (3.3m)"
+          ]
+        }
+      ],
+      "status": "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/app-shell/e2e/utils/a11y-label-in-name.fixture.ts",
@@ -4118,6 +4705,7 @@
     "Auxiliary fixtures require consumer applicability. Other shards, browser E2E, installed drivers and engine adapters remain open.",
     "Original full-suite failure remains unchanged; independent review, native identity, binding and publication remain open.",
     "Core shard-file-start lines are recorded separately from output headers; neither alone is per-assertion passing evidence.",
-    "Plain headers from multi-package jobs were accepted only inside the matching named runner package group; no basename-only match."
+    "Plain headers from multi-package jobs were accepted only inside the matching named runner package group; no basename-only match.",
+    "Playwright progress lines retain exact test title, location, index and aggregate report; individual assertion applicability remains open. No Windows or skipped-case result inferred."
   ]
 }
