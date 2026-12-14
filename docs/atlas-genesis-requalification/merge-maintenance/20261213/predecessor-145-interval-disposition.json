@@ -1,0 +1,95 @@
+{
+  "schema": "genesis.predecessor-interval-disposition/v1",
+  "source_checkpoint": "4950954fc6ba9ead763afe9d60643f8fcb5b2502",
+  "baseline_C": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "target": "bb503fc413e8356a83b57f2595d553df0b8a9ebf",
+  "source_receipts": {
+    "operator_115": {
+      "artifact": 16709166953,
+      "sha256": "4c8583bba268b08535e4ad4c205bbf2d4581ac567b532f2afd5504a14082d4ae",
+      "member": "source-impact-reconciliation.json",
+      "net_paths": 1032
+    },
+    "source_native_bridge_145": {
+      "artifact": 16788904030,
+      "sha256": "32afd5bcce0ca076f0cdf248f8dfa16a4d827597448d9c893bef61e1e333d4ba",
+      "member": "native-predecessor-bridge.json"
+    },
+    "route_join": {
+      "sha256": "d2a6ae7894d1c84a1decbfed22297f350425cfd6a2d47400c66bca8bf483b3c9",
+      "reproduction": "See review-145-consolidation-receipt.json; derive from the exact original incoming predecessor rows and original packet locators."
+    },
+    "merge_2013": {
+      "ledger_commit": "6c8c88ea45a138a17046f837ac2a70c44762e1e6",
+      "ledger_blob": "5824e25fca5f3b50211c9eaf281509b466cbd537",
+      "paths": 8,
+      "intersection_with_drift_paths": 0
+    }
+  },
+  "direct_source_tuples": {
+    "historical_drift_total": 354,
+    "outside_net_delta_C_to_target": 294,
+    "inside_net_delta_C_to_target": 60,
+    "inside_exact_packet_locator": 57,
+    "inside_previously_route_only_readback_now_verified": 2,
+    "inside_verified_removed_source": 1,
+    "unrouted_net_delta_tuples_in_this_population": 0,
+    "predecessors_with_direct_drift_inside_interval": 35,
+    "predecessors_with_only_older_direct_drift": 8,
+    "other_predecessors": 7,
+    "disposition_of_294": "SEGREGATED_PRE_C_IDENTITY_DRIFT; not a new net change since C. Historical applicability and native binding obligations remain open; C is not an admitted cursor."
+  },
+  "targeted_readbacks": [
+    {
+      "path": "docs/guides/environment.md",
+      "predecessor": "S5:platform200:c-04",
+      "baseline_blob": "4b36e395cfbde6371da1008e19bcafef8ebd0d5c",
+      "target_blob": "67d5b993a07ffb2d2f78e959ee7136c4c566883c",
+      "change": "One guide sentence adds hover to see the full truncated key name; existing masked values and explicit Show/Hide language retained.",
+      "disposition": "EXACT_SOURCE_READBACK_SCOPED_GUIDE_CHANGE; no UI execution asserted."
+    },
+    {
+      "path": "packages/core/package.json",
+      "predecessor": "S1:s1.subslice03.support",
+      "baseline_blob": "51bad8ed2c5c3d5e159752132600a1ab4e5ab4d9",
+      "target_blob": "57516816b32d409d2fa5cc2bd0cd99d182fc7e2a",
+      "change": "Direct dependency updates: @npmcli/arborist 9.4.0 -> 10.0.5, @npmcli/config 10.8.1 -> 11.2.1, glob 14.0.2 -> 14.0.9, minimatch 11.0.1 -> 11.0.12, undici-runtime alias 8.3.0 -> 8.14.1.",
+      "disposition": "EXACT_SOURCE_READBACK; version change is not proof of behavior or installed bytes; reuse existing scoped extension/release evidence where applicable."
+    },
+    {
+      "path": "patches/pacote@21.5.0.patch",
+      "predecessor": "S5:platform200:b-07",
+      "baseline_blob": "a681e1c2a938452a5de0baffc9809d641fbf0e55",
+      "target_blob": null,
+      "change": "404 on exact target read, consistent with frozen Git net removal. Root package.json changed from pacote@21.5.0 patch mapping to @npmcli/arborist@10.0.5 patch mapping; target root blob 5675b69d884bec39d1d33a3c0a066e99d64122c4; C root blob 2a2c0bb5f43da79f0043f218e677e1c167f35fb0.",
+      "disposition": "EXPLICIT_DELETION_AND_REPLACEMENT_MAPPING; not equivalence of patch behavior, not a missing artifact to fabricate."
+    }
+  ],
+  "tracked_membership": {
+    "selectors": 21,
+    "historical_name_set_drift": 17,
+    "no_historical_name_set_drift": 4,
+    "older_name_set_drift_without_incremental_membership_add_remove": 15,
+    "incremental_name_set_delta_selectors": 2,
+    "incremental_additions": [
+      {
+        "selector": "members:packages/protocol",
+        "path": "packages/protocol/test/plugin-host-config.test.ts",
+        "blob": "f26b9fb21c6d8e2282ea30fb70e38141a438f004"
+      },
+      {
+        "selector": "members:packages/server",
+        "path": "packages/server/test/execution-host-http.test.ts",
+        "blob": "cbddc1e0bacc46e3026f56a35f8be63c6d22e885"
+      }
+    ],
+    "incremental_removals": 0,
+    "scope": "Tracked Git names only; not complete native filesystem membership, content equality or binding."
+  },
+  "limitations": [
+    "Direct path/blob and membership comparisons are not native input vectors.",
+    "All 50 predecessor IDs retain their historical exact vectors and unresolved current applicability.",
+    "No new author patch is asserted necessary solely because a path is in the 294 group. The three direct readbacks require material claim disposition in the final review; they do not grant approval.",
+    "No new product tests, reviewer votes, native prepare, binding, publication or cursor advance."
+  ]
+}
