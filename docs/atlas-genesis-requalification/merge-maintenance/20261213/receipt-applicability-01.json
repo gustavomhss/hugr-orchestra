@@ -360,17 +360,88 @@
       "runner_summary_lines": [
         "2026-12-13T22:43:48.7983889Z   60 passed (3.2m)"
       ]
+    },
+    {
+      "id": 151263223736,
+      "name": "e2e (linux 8/13)",
+      "conclusion": "success",
+      "case_progress_lines": 71,
+      "matched_fixture_paths": 1,
+      "runner_summary_lines": [
+        "2026-12-13T22:49:53.5202602Z   71 passed (4.7m)"
+      ]
+    },
+    {
+      "id": 151263225136,
+      "name": "e2e (linux 9/13)",
+      "conclusion": "success",
+      "case_progress_lines": 73,
+      "matched_fixture_paths": 1,
+      "runner_summary_lines": [
+        "2026-12-13T22:49:25.2431229Z   73 passed (3.7m)"
+      ]
+    },
+    {
+      "id": 151263225225,
+      "name": "e2e (linux 10/13)",
+      "conclusion": "success",
+      "case_progress_lines": 53,
+      "matched_fixture_paths": 3,
+      "runner_summary_lines": [
+        "2026-12-13T22:55:41.6329139Z   53 passed (4.9m)"
+      ]
+    },
+    {
+      "id": 151263225379,
+      "name": "e2e (linux 11/13)",
+      "conclusion": "success",
+      "case_progress_lines": 50,
+      "matched_fixture_paths": 1,
+      "runner_summary_lines": [
+        "2026-12-13T22:54:55.8990209Z   1 skipped",
+        "2026-12-13T22:54:55.8990592Z   49 passed (3.6m)"
+      ]
+    },
+    {
+      "id": 151263225325,
+      "name": "e2e (linux 12/13)",
+      "conclusion": "success",
+      "case_progress_lines": 88,
+      "matched_fixture_paths": 3,
+      "runner_summary_lines": [
+        "2026-12-13T23:02:48.0600183Z   88 passed (6.1m)"
+      ]
+    },
+    {
+      "id": 151263225429,
+      "name": "e2e (linux 13/13)",
+      "conclusion": "success",
+      "case_progress_lines": 56,
+      "matched_fixture_paths": 2,
+      "runner_summary_lines": [
+        "2026-12-13T23:04:31.3306607Z   56 passed (4.5m)"
+      ]
+    },
+    {
+      "id": 151263751977,
+      "name": "unit (linux app browser 3/3)",
+      "conclusion": "success",
+      "case_progress_lines": 48,
+      "matched_fixture_paths": 1,
+      "runner_summary_lines": [
+        "2026-12-13T22:48:32.8509778Z   1 passed (53.8s)"
+      ]
     }
   ],
   "errors": [],
   "summary": {
     "distinct_fixture_routes": 215,
-    "checked_jobs": 40,
+    "checked_jobs": 47,
     "counts": {
-      "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN": 70,
+      "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN": 71,
       "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION": 59,
-      "NO_EXACT_HEADER_IN_INSPECTED_JOBS": 22,
-      "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN": 7,
+      "NO_EXACT_HEADER_IN_INSPECTED_JOBS": 10,
+      "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN": 18,
       "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN": 57
     }
   },
@@ -2478,8 +2549,92 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263225325,
+          "job_name": "e2e (linux 12/13)",
+          "conclusion": "success",
+          "classification": "EXACT_SOURCE_PLAYWRIGHT_CASE_PROGRESS_OBSERVED",
+          "cases": [
+            {
+              "timestamp": "2026-12-13T22:56:44.6606484Z",
+              "position": 1,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/agent-skill-tree-design.spec.ts:20:1",
+              "title": "skill groups retain roots, catalog identities and complete source information"
+            },
+            {
+              "timestamp": "2026-12-13T22:56:53.2916438Z",
+              "position": 2,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/agent-skill-tree-design.spec.ts:41:1",
+              "title": "deep search retains the ancestor path and clearing restores the person's expansion choices"
+            },
+            {
+              "timestamp": "2026-12-13T22:56:56.9081049Z",
+              "position": 3,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/agent-skill-tree-design.spec.ts:78:1",
+              "title": "matching a branch permits manual exploration and an empty search has one recovery action"
+            },
+            {
+              "timestamp": "2026-12-13T22:57:01.0634686Z",
+              "position": 4,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/agent-skill-tree-design.spec.ts:100:3",
+              "title": "capability searches do not save an agent with unchanged configuration"
+            },
+            {
+              "timestamp": "2026-12-13T22:57:05.2378879Z",
+              "position": 5,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/agent-skill-tree-design.spec.ts:100:3",
+              "title": "capability searches do not save an agent with pending configuration"
+            },
+            {
+              "timestamp": "2026-12-13T22:57:08.8413216Z",
+              "position": 6,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/agent-skill-tree-design.spec.ts:152:5",
+              "title": "dark desktop: skill hierarchy and deep-match reading remain usable"
+            },
+            {
+              "timestamp": "2026-12-13T22:57:12.5583013Z",
+              "position": 7,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/agent-skill-tree-design.spec.ts:152:5",
+              "title": "dark compact: skill hierarchy and deep-match reading remain usable"
+            },
+            {
+              "timestamp": "2026-12-13T22:57:15.2480720Z",
+              "position": 8,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/agent-skill-tree-design.spec.ts:152:5",
+              "title": "light desktop: skill hierarchy and deep-match reading remain usable"
+            },
+            {
+              "timestamp": "2026-12-13T22:57:18.8166656Z",
+              "position": 9,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/agent-skill-tree-design.spec.ts:152:5",
+              "title": "light compact: skill hierarchy and deep-match reading remain usable"
+            }
+          ],
+          "runner_summary_lines": [
+            "2026-12-13T23:02:48.0600183Z   88 passed (6.1m)"
+          ]
+        }
+      ],
+      "status": "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/app-shell/e2e/orchestra/chapter-agents.fixture.ts",
@@ -2710,8 +2865,124 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263225325,
+          "job_name": "e2e (linux 12/13)",
+          "conclusion": "success",
+          "classification": "EXACT_SOURCE_PLAYWRIGHT_CASE_PROGRESS_OBSERVED",
+          "cases": [
+            {
+              "timestamp": "2026-12-13T22:57:54.0154122Z",
+              "position": 18,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-kpis.spec.ts:64:3",
+              "title": "dark: Home paints before activity, then shows exact KPIs, ranks sessions and exports the displayed data"
+            },
+            {
+              "timestamp": "2026-12-13T22:57:59.0212557Z",
+              "position": 19,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-kpis.spec.ts:64:3",
+              "title": "light: Home paints before activity, then shows exact KPIs, ranks sessions and exports the displayed data"
+            },
+            {
+              "timestamp": "2026-12-13T22:58:04.0629604Z",
+              "position": 20,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-kpis.spec.ts:218:1",
+              "title": "period switch reads each period once while fresh, keeps the choice per profile and has no stale numbers"
+            },
+            {
+              "timestamp": "2026-12-13T22:58:09.5524705Z",
+              "position": 21,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-kpis.spec.ts:258:1",
+              "title": "app locale formats numbers while CSV keeps raw values"
+            },
+            {
+              "timestamp": "2026-12-13T22:58:12.5129089Z",
+              "position": 22,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-kpis.spec.ts:274:3",
+              "title": "server profile switch mid-load cancels the old profile read"
+            },
+            {
+              "timestamp": "2026-12-13T22:58:15.6945924Z",
+              "position": 23,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-kpis.spec.ts:274:3",
+              "title": "worktree profile switch mid-load cancels the old profile read"
+            },
+            {
+              "timestamp": "2026-12-13T22:58:18.9126113Z",
+              "position": 24,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-kpis.spec.ts:309:1",
+              "title": "failed activity hides totals and Retry reads the profile again"
+            },
+            {
+              "timestamp": "2026-12-13T22:58:21.9782281Z",
+              "position": 25,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-kpis.spec.ts:326:1",
+              "title": "empty, unavailable, partial, non-git and partial-git states are explicit"
+            },
+            {
+              "timestamp": "2026-12-13T22:58:32.5133431Z",
+              "position": 26,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-kpis.spec.ts:367:1",
+              "title": "the pull request tile shows the host's open count, or why it cannot know it, never a guess"
+            },
+            {
+              "timestamp": "2026-12-13T22:58:50.4526004Z",
+              "position": 27,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-kpis.spec.ts:399:1",
+              "title": "Configure tracking opens Providers and Manage opens the models settings"
+            },
+            {
+              "timestamp": "2026-12-13T22:58:55.5833735Z",
+              "position": 28,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-kpis.spec.ts:418:1",
+              "title": "at 700px Home keeps the project list and lays tiles in two columns without horizontal scroll"
+            },
+            {
+              "timestamp": "2026-12-13T22:58:57.7692661Z",
+              "position": 29,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-kpis.spec.ts:460:1",
+              "title": "no selected profile shows no KPIs and reads nothing"
+            },
+            {
+              "timestamp": "2026-12-13T22:59:00.1361275Z",
+              "position": 30,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-kpis.spec.ts:480:1",
+              "title": "opening a chapter right after choosing a profile replaces Home while activity loads"
+            }
+          ],
+          "runner_summary_lines": [
+            "2026-12-13T23:02:48.0600183Z   88 passed (6.1m)"
+          ]
+        }
+      ],
+      "status": "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/app-shell/e2e/orchestra/chapter-providers.spec.ts",
@@ -2722,8 +2993,92 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263225225,
+          "job_name": "e2e (linux 10/13)",
+          "conclusion": "success",
+          "classification": "EXACT_SOURCE_PLAYWRIGHT_CASE_PROGRESS_OBSERVED",
+          "cases": [
+            {
+              "timestamp": "2026-12-13T22:51:29.6372143Z",
+              "position": 8,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-providers.spec.ts:78:1",
+              "title": "v2: error and retry, server route, confirmed credential removal, key and picker"
+            },
+            {
+              "timestamp": "2026-12-13T22:51:35.3861415Z",
+              "position": 9,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-providers.spec.ts:163:1",
+              "title": "v2: a failed reload after a disconnect tells the user"
+            },
+            {
+              "timestamp": "2026-12-13T22:51:38.5467360Z",
+              "position": 10,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-providers.spec.ts:176:1",
+              "title": "v2: OAuth code, automatic, prompted and unsafe-link flows"
+            },
+            {
+              "timestamp": "2026-12-13T22:51:47.4631712Z",
+              "position": 11,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-providers.spec.ts:244:1",
+              "title": "v2: Claude mode engine write and sign-in states"
+            },
+            {
+              "timestamp": "2026-12-13T22:51:51.1707033Z",
+              "position": 12,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-providers.spec.ts:294:1",
+              "title": "v2: Claude mode shows the sign-in failure message"
+            },
+            {
+              "timestamp": "2026-12-13T22:51:54.1095883Z",
+              "position": 13,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-providers.spec.ts:306:1",
+              "title": "v2: plugin selector uses registered hosts and preserves an unavailable configured identity"
+            },
+            {
+              "timestamp": "2026-12-13T22:51:56.9222832Z",
+              "position": 14,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-providers.spec.ts:328:1",
+              "title": "v2: another registered harness signs in without selecting an unqualified engine or calling Claude"
+            },
+            {
+              "timestamp": "2026-12-13T22:52:00.1777490Z",
+              "position": 15,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-providers.spec.ts:355:1",
+              "title": "v2: browser-only harness authorization observes native completion without a code or engine switch"
+            },
+            {
+              "timestamp": "2026-12-13T22:52:05.9317535Z",
+              "position": 16,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-providers.spec.ts:393:1",
+              "title": "v2: managed browser authorization cancels exactly one attempt and separates terminal receipt from account readiness"
+            }
+          ],
+          "runner_summary_lines": [
+            "2026-12-13T22:55:41.6329139Z   53 passed (4.9m)"
+          ]
+        }
+      ],
+      "status": "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/app-shell/e2e/orchestra/chapter-workspaces.spec.ts",
@@ -2734,8 +3089,109 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263225379,
+          "job_name": "e2e (linux 11/13)",
+          "conclusion": "success",
+          "classification": "EXACT_SOURCE_PLAYWRIGHT_CASE_PROGRESS_OBSERVED",
+          "cases": [
+            {
+              "timestamp": "2026-12-13T22:52:45.6496164Z",
+              "position": 18,
+              "total": 50,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-workspaces.spec.ts:72:1",
+              "title": "placement: direct V2 copy profile resolves its owning repository"
+            },
+            {
+              "timestamp": "2026-12-13T22:52:48.1800561Z",
+              "position": 19,
+              "total": 50,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-workspaces.spec.ts:83:3",
+              "title": "dark: renders the mock page and selecting a workspace steers new sessions @development-channel"
+            },
+            {
+              "timestamp": "2026-12-13T22:52:54.3352019Z",
+              "position": 20,
+              "total": 50,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-workspaces.spec.ts:83:3",
+              "title": "light: renders the mock page and selecting a workspace steers new sessions @development-channel"
+            },
+            {
+              "timestamp": "2026-12-13T22:53:00.6149203Z",
+              "position": 21,
+              "total": 50,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-workspaces.spec.ts:180:1",
+              "title": "rename stays local to the profile, survives reload and resets to the folder name @development-channel"
+            },
+            {
+              "timestamp": "2026-12-13T22:53:05.3755121Z",
+              "position": 22,
+              "total": 50,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-workspaces.spec.ts:226:1",
+              "title": "creates and deletes a git worktree through the server, deletion behind a confirmation @development-channel"
+            },
+            {
+              "timestamp": "2026-12-13T22:53:10.4208094Z",
+              "position": 23,
+              "total": 50,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-workspaces.spec.ts:330:1",
+              "title": "v2: the active workspace never offers deletion until another workspace is active @development-channel"
+            },
+            {
+              "timestamp": "2026-12-13T22:53:13.9331912Z",
+              "position": 24,
+              "total": 50,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-workspaces.spec.ts:356:1",
+              "title": "v2: the tab bar's New session from a draft in a copy starts in the selected workspace @development-channel"
+            },
+            {
+              "timestamp": "2026-12-13T22:53:17.2348731Z",
+              "position": 25,
+              "total": 50,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-workspaces.spec.ts:387:1",
+              "title": "Escape closes the dialog while a navigation tooltip still shows behind it"
+            },
+            {
+              "timestamp": "2026-12-13T22:53:20.8355815Z",
+              "position": 26,
+              "total": 50,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-workspaces.spec.ts:412:1",
+              "title": "same paths on a second server remain isolated while a first-server response is pending @development-channel"
+            },
+            {
+              "timestamp": "2026-12-13T22:53:23.8854514Z",
+              "position": 27,
+              "total": 50,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-workspaces.spec.ts:445:1",
+              "title": "a project that is not a repository says why New workspace is unavailable @development-channel"
+            },
+            {
+              "timestamp": "2026-12-13T22:53:27.6915475Z",
+              "position": 28,
+              "total": 50,
+              "project": "chromium",
+              "location": "e2e/orchestra/chapter-workspaces.spec.ts:461:1",
+              "title": "reports error, unavailable and no-repository states and recovers @development-channel"
+            }
+          ],
+          "runner_summary_lines": [
+            "2026-12-13T22:54:55.8990209Z   1 skipped",
+            "2026-12-13T22:54:55.8990592Z   49 passed (3.6m)"
+          ]
+        }
+      ],
+      "status": "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/app-shell/e2e/orchestra/compact-navigation.fixture.ts",
@@ -2770,8 +3226,92 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263225429,
+          "job_name": "e2e (linux 13/13)",
+          "conclusion": "success",
+          "classification": "EXACT_SOURCE_PLAYWRIGHT_CASE_PROGRESS_OBSERVED",
+          "cases": [
+            {
+              "timestamp": "2026-12-13T23:03:45.0333299Z",
+              "position": 48,
+              "total": 56,
+              "project": "chromium",
+              "location": "e2e/orchestra/governance.spec.ts:44:3",
+              "title": "dark: shows the session's real Maestro records read-only and returns to Chat"
+            },
+            {
+              "timestamp": "2026-12-13T23:03:52.2056357Z",
+              "position": 49,
+              "total": 56,
+              "project": "chromium",
+              "location": "e2e/orchestra/governance.spec.ts:44:3",
+              "title": "light: shows the session's real Maestro records read-only and returns to Chat"
+            },
+            {
+              "timestamp": "2026-12-13T23:03:59.1816231Z",
+              "position": 50,
+              "total": 56,
+              "project": "chromium",
+              "location": "e2e/orchestra/governance.spec.ts:157:1",
+              "title": "Show in chat moves to the record's turn through the existing message hash"
+            },
+            {
+              "timestamp": "2026-12-13T23:04:03.7568014Z",
+              "position": 51,
+              "total": 56,
+              "project": "chromium",
+              "location": "e2e/orchestra/governance.spec.ts:223:1",
+              "title": "a server without Maestro is unavailable, and a pending question is not an approval"
+            },
+            {
+              "timestamp": "2026-12-13T23:04:07.9339849Z",
+              "position": 52,
+              "total": 56,
+              "project": "chromium",
+              "location": "e2e/orchestra/governance.spec.ts:256:3",
+              "title": "en: RTL preserves mixed IDs, scroll bounds, keyboard focus and ordinary draft"
+            },
+            {
+              "timestamp": "2026-12-13T23:04:12.8534169Z",
+              "position": 53,
+              "total": 56,
+              "project": "chromium",
+              "location": "e2e/orchestra/governance.spec.ts:256:3",
+              "title": "ar: RTL preserves mixed IDs, scroll bounds, keyboard focus and ordinary draft"
+            },
+            {
+              "timestamp": "2026-12-13T23:04:17.5144709Z",
+              "position": 54,
+              "total": 56,
+              "project": "chromium",
+              "location": "e2e/orchestra/governance.spec.ts:302:1",
+              "title": "without an open session Maestro lists real conversations in the application shell"
+            },
+            {
+              "timestamp": "2026-12-13T23:04:20.7949999Z",
+              "position": 55,
+              "total": 56,
+              "project": "chromium",
+              "location": "e2e/orchestra/governance.spec.ts:321:1",
+              "title": "route disposal closes governance when the session leaves for Home"
+            },
+            {
+              "timestamp": "2026-12-13T23:04:25.4721703Z",
+              "position": 56,
+              "total": 56,
+              "project": "chromium",
+              "location": "e2e/orchestra/governance.spec.ts:372:1",
+              "title": "cross-server remount closes old governance even when the session ID is reused"
+            }
+          ],
+          "runner_summary_lines": [
+            "2026-12-13T23:04:31.3306607Z   56 passed (4.5m)"
+          ]
+        }
+      ],
+      "status": "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/app-shell/e2e/orchestra/home-session-start.spec.ts",
@@ -2782,8 +3322,44 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263225225,
+          "job_name": "e2e (linux 10/13)",
+          "conclusion": "success",
+          "classification": "EXACT_SOURCE_PLAYWRIGHT_CASE_PROGRESS_OBSERVED",
+          "cases": [
+            {
+              "timestamp": "2026-12-13T22:53:38.2078117Z",
+              "position": 25,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/orchestra/home-session-start.spec.ts:12:1",
+              "title": "Home offers provider setup above the metrics for a project without models"
+            },
+            {
+              "timestamp": "2026-12-13T22:53:40.6136551Z",
+              "position": 26,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/orchestra/home-session-start.spec.ts:27:1",
+              "title": "Home checks Maestro in the selected folder and opens a draft there without sending a prompt"
+            },
+            {
+              "timestamp": "2026-12-13T22:53:43.3515455Z",
+              "position": 27,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/orchestra/home-session-start.spec.ts:53:1",
+              "title": "Home rejects another project's model assessment and retries in the selected project"
+            }
+          ],
+          "runner_summary_lines": [
+            "2026-12-13T22:55:41.6329139Z   53 passed (4.9m)"
+          ]
+        }
+      ],
+      "status": "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/app-shell/e2e/orchestra/project-git-init.spec.ts",
@@ -2994,8 +3570,164 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263223736,
+          "job_name": "e2e (linux 8/13)",
+          "conclusion": "success",
+          "classification": "EXACT_SOURCE_PLAYWRIGHT_CASE_PROGRESS_OBSERVED",
+          "cases": [
+            {
+              "timestamp": "2026-12-13T22:47:44.1967988Z",
+              "position": 43,
+              "total": 71,
+              "project": "chromium",
+              "location": "e2e/orchestra/workflow-lifetime.spec.ts:59:3",
+              "title": "lifetime: delete from workflow library pending disposes draft and rejects a late ACK"
+            },
+            {
+              "timestamp": "2026-12-13T22:47:51.6610050Z",
+              "position": 44,
+              "total": 71,
+              "project": "chromium",
+              "location": "e2e/orchestra/workflow-lifetime.spec.ts:59:3",
+              "title": "lifetime: delete from hook library failed disposes draft and rejects a late ACK"
+            },
+            {
+              "timestamp": "2026-12-13T22:47:56.5068618Z",
+              "position": 45,
+              "total": 71,
+              "project": "chromium",
+              "location": "e2e/orchestra/workflow-lifetime.spec.ts:59:3",
+              "title": "lifetime: delete from workflow editor pending disposes draft and rejects a late ACK"
+            },
+            {
+              "timestamp": "2026-12-13T22:48:01.3691849Z",
+              "position": 46,
+              "total": 71,
+              "project": "chromium",
+              "location": "e2e/orchestra/workflow-lifetime.spec.ts:131:3",
+              "title": "lifetime: clone completion respects retained library new"
+            },
+            {
+              "timestamp": "2026-12-13T22:48:05.0067955Z",
+              "position": 47,
+              "total": 71,
+              "project": "chromium",
+              "location": "e2e/orchestra/workflow-lifetime.spec.ts:131:3",
+              "title": "lifetime: clone completion respects retained library roundtrip"
+            },
+            {
+              "timestamp": "2026-12-13T22:48:08.1555144Z",
+              "position": 48,
+              "total": 71,
+              "project": "chromium",
+              "location": "e2e/orchestra/workflow-lifetime.spec.ts:131:3",
+              "title": "lifetime: clone completion respects normal clone"
+            },
+            {
+              "timestamp": "2026-12-13T22:48:11.4125385Z",
+              "position": 49,
+              "total": 71,
+              "project": "chromium",
+              "location": "e2e/orchestra/workflow-lifetime.spec.ts:178:3",
+              "title": "lifetime: Back during workflow create caches success without navigating a replacement dialog"
+            },
+            {
+              "timestamp": "2026-12-13T22:48:15.3308976Z",
+              "position": 50,
+              "total": 71,
+              "project": "chromium",
+              "location": "e2e/orchestra/workflow-lifetime.spec.ts:178:3",
+              "title": "lifetime: Back during hook create caches success without navigating a replacement dialog"
+            },
+            {
+              "timestamp": "2026-12-13T22:48:19.0395950Z",
+              "position": 51,
+              "total": 71,
+              "project": "chromium",
+              "location": "e2e/orchestra/workflow-lifetime.spec.ts:216:3",
+              "title": "lifetime: late clone from workflow library preserves the chosen route and caches its document"
+            },
+            {
+              "timestamp": "2026-12-13T22:48:22.4111477Z",
+              "position": 52,
+              "total": 71,
+              "project": "chromium",
+              "location": "e2e/orchestra/workflow-lifetime.spec.ts:216:3",
+              "title": "lifetime: late clone from workflow editor preserves the chosen route and caches its document"
+            },
+            {
+              "timestamp": "2026-12-13T22:48:26.1178114Z",
+              "position": 53,
+              "total": 71,
+              "project": "chromium",
+              "location": "e2e/orchestra/workflow-lifetime.spec.ts:216:3",
+              "title": "lifetime: late clone from hook editor preserves the chosen route and caches its document"
+            },
+            {
+              "timestamp": "2026-12-13T22:48:29.8153572Z",
+              "position": 54,
+              "total": 71,
+              "project": "chromium",
+              "location": "e2e/orchestra/workflow-lifetime.spec.ts:253:1",
+              "title": "lifetime: shortcut popup blocks editor and command keys from button focus and restores them on close"
+            },
+            {
+              "timestamp": "2026-12-13T22:48:32.9578338Z",
+              "position": 55,
+              "total": 71,
+              "project": "chromium",
+              "location": "e2e/orchestra/workflow-lifetime.spec.ts:278:1",
+              "title": "lifetime: node Test dialog supports pointer, typing, submit and Escape restores parent"
+            },
+            {
+              "timestamp": "2026-12-13T22:48:37.4360898Z",
+              "position": 56,
+              "total": 71,
+              "project": "chromium",
+              "location": "e2e/orchestra/workflow-lifetime.spec.ts:307:3",
+              "title": "lifetime: query-known v3 wins delayed v2 ACK with queued edits false"
+            },
+            {
+              "timestamp": "2026-12-13T22:48:43.4297904Z",
+              "position": 57,
+              "total": 71,
+              "project": "chromium",
+              "location": "e2e/orchestra/workflow-lifetime.spec.ts:307:3",
+              "title": "lifetime: query-known v3 wins delayed v2 ACK with queued edits true"
+            },
+            {
+              "timestamp": "2026-12-13T22:48:49.6650757Z",
+              "position": 58,
+              "total": 71,
+              "project": "chromium",
+              "location": "e2e/orchestra/workflow-lifetime.spec.ts:363:1",
+              "title": "lifetime: conflict reload updates shared cache before clean editor is released"
+            },
+            {
+              "timestamp": "2026-12-13T22:48:55.9270817Z",
+              "position": 59,
+              "total": 71,
+              "project": "chromium",
+              "location": "e2e/orchestra/workflow-lifetime.spec.ts:378:1",
+              "title": "lifetime: conflict reload keeps focus inside modal and next Escape closes it"
+            },
+            {
+              "timestamp": "2026-12-13T22:49:00.6348015Z",
+              "position": 60,
+              "total": 71,
+              "project": "chromium",
+              "location": "e2e/orchestra/workflow-lifetime.spec.ts:388:1",
+              "title": "lifetime: hook node observations distinguish pending, failure and successful empty decisions"
+            }
+          ],
+          "runner_summary_lines": [
+            "2026-12-13T22:49:53.5202602Z   71 passed (4.7m)"
+          ]
+        }
+      ],
+      "status": "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/app-shell/e2e/performance/timeline/persistent-event-stream.ts",
@@ -3030,8 +3762,76 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263225429,
+          "job_name": "e2e (linux 13/13)",
+          "conclusion": "success",
+          "classification": "EXACT_SOURCE_PLAYWRIGHT_CASE_PROGRESS_OBSERVED",
+          "cases": [
+            {
+              "timestamp": "2026-12-13T23:02:31.5740018Z",
+              "position": 32,
+              "total": 56,
+              "project": "chromium",
+              "location": "e2e/regression/cross-server-tab-close.spec.ts:12:1",
+              "title": "review summaries stay server scoped when projects share a directory"
+            },
+            {
+              "timestamp": "2026-12-13T23:02:36.1933662Z",
+              "position": 33,
+              "total": 56,
+              "project": "chromium",
+              "location": "e2e/regression/cross-server-tab-close.spec.ts:39:1",
+              "title": "a failed review summary offers retry instead of a clean-worktree claim"
+            },
+            {
+              "timestamp": "2026-12-13T23:02:46.5254244Z",
+              "position": 34,
+              "total": 56,
+              "project": "chromium",
+              "location": "e2e/regression/cross-server-tab-close.spec.ts:88:1",
+              "title": "detail failures keep the parent list and retry scoped/root loading locally"
+            },
+            {
+              "timestamp": "2026-12-13T23:02:55.9525232Z",
+              "position": 35,
+              "total": 56,
+              "project": "chromium",
+              "location": "e2e/regression/cross-server-tab-close.spec.ts:125:1",
+              "title": "V2 archive sends the supported request and disables unsupported servers without removing their tabs"
+            },
+            {
+              "timestamp": "2026-12-13T23:03:01.0667106Z",
+              "position": 36,
+              "total": 56,
+              "project": "chromium",
+              "location": "e2e/regression/cross-server-tab-close.spec.ts:239:3",
+              "title": "legacy tab strip › closing the active server's last tab opens the remaining server tab"
+            },
+            {
+              "timestamp": "2026-12-13T23:03:03.3840952Z",
+              "position": 37,
+              "total": 56,
+              "project": "chromium",
+              "location": "e2e/regression/cross-server-tab-close.spec.ts:279:1",
+              "title": "desktop closing the last profile tab goes Home and preserves the other server tab"
+            },
+            {
+              "timestamp": "2026-12-13T23:03:06.6854695Z",
+              "position": 38,
+              "total": 56,
+              "project": "chromium",
+              "location": "e2e/regression/cross-server-tab-close.spec.ts:352:1",
+              "title": "legacy session routes preserve an existing tab's server"
+            }
+          ],
+          "runner_summary_lines": [
+            "2026-12-13T23:04:31.3306607Z   56 passed (4.5m)"
+          ]
+        }
+      ],
+      "status": "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/app-shell/e2e/regression/file-browser-sidebar-tab-switch.spec.ts",
@@ -3170,8 +3970,124 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263225225,
+          "job_name": "e2e (linux 10/13)",
+          "conclusion": "success",
+          "classification": "EXACT_SOURCE_PLAYWRIGHT_CASE_PROGRESS_OBSERVED",
+          "cases": [
+            {
+              "timestamp": "2026-12-13T22:53:58.7058150Z",
+              "position": 38,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/regression/orchestra-accessibility.spec.ts:41:3",
+              "title": "dark: sidebar and profile menu are named, keyboard-ordered, return focus and meet contrast"
+            },
+            {
+              "timestamp": "2026-12-13T22:54:11.5881100Z",
+              "position": 39,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/regression/orchestra-accessibility.spec.ts:41:3",
+              "title": "light: sidebar and profile menu are named, keyboard-ordered, return focus and meet contrast"
+            },
+            {
+              "timestamp": "2026-12-13T22:54:24.1606815Z",
+              "position": 40,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/regression/orchestra-accessibility.spec.ts:135:1",
+              "title": "Arabic RTL: sidebar keyboard order and profile focus return"
+            },
+            {
+              "timestamp": "2026-12-13T22:54:28.6520863Z",
+              "position": 41,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/regression/orchestra-accessibility.spec.ts:161:3",
+              "title": "dark: cockpit Dock, Tasks and Activity are named, keyboard-reachable and meet contrast"
+            },
+            {
+              "timestamp": "2026-12-13T22:54:41.2199981Z",
+              "position": 42,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/regression/orchestra-accessibility.spec.ts:161:3",
+              "title": "light: cockpit Dock, Tasks and Activity are named, keyboard-reachable and meet contrast"
+            },
+            {
+              "timestamp": "2026-12-13T22:54:48.4627593Z",
+              "position": 43,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/regression/orchestra-accessibility.spec.ts:220:3",
+              "title": "dark: Maestro workspace, tabs and records are keyboard-reachable and meet contrast"
+            },
+            {
+              "timestamp": "2026-12-13T22:54:55.5888037Z",
+              "position": 44,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/regression/orchestra-accessibility.spec.ts:220:3",
+              "title": "light: Maestro workspace, tabs and records are keyboard-reachable and meet contrast"
+            },
+            {
+              "timestamp": "2026-12-13T22:55:02.0470269Z",
+              "position": 45,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/regression/orchestra-accessibility.spec.ts:330:1",
+              "title": "Arabic RTL: Maestro tabs follow reading direction and workspace navigation stays reachable"
+            },
+            {
+              "timestamp": "2026-12-13T22:55:06.1738386Z",
+              "position": 46,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/regression/orchestra-accessibility.spec.ts:381:3",
+              "title": "dark: evidence card and its replay and prepare-PR dialogs return focus and meet contrast"
+            },
+            {
+              "timestamp": "2026-12-13T22:55:11.5183127Z",
+              "position": 47,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/regression/orchestra-accessibility.spec.ts:381:3",
+              "title": "light: evidence card and its replay and prepare-PR dialogs return focus and meet contrast"
+            },
+            {
+              "timestamp": "2026-12-13T22:55:16.4736903Z",
+              "position": 48,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/regression/orchestra-accessibility.spec.ts:431:1",
+              "title": "Arabic RTL: evidence card keyboard order and dialog focus return"
+            },
+            {
+              "timestamp": "2026-12-13T22:55:21.2972823Z",
+              "position": 49,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/regression/orchestra-accessibility.spec.ts:453:1",
+              "title": "reduced motion stills Orchestra transitions and animations"
+            },
+            {
+              "timestamp": "2026-12-13T22:55:26.5268778Z",
+              "position": 50,
+              "total": 53,
+              "project": "chromium",
+              "location": "e2e/regression/orchestra-accessibility.spec.ts:774:1",
+              "title": "label-in-name audit accepts decorative punctuation and retains semantic failures"
+            }
+          ],
+          "runner_summary_lines": [
+            "2026-12-13T22:55:41.6329139Z   53 passed (4.9m)"
+          ]
+        }
+      ],
+      "status": "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/app-shell/e2e/regression/review-terminal-stacked.spec.ts",
@@ -3182,8 +4098,28 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263225136,
+          "job_name": "e2e (linux 9/13)",
+          "conclusion": "success",
+          "classification": "EXACT_SOURCE_PLAYWRIGHT_CASE_PROGRESS_OBSERVED",
+          "cases": [
+            {
+              "timestamp": "2026-12-13T22:48:57.6246166Z",
+              "position": 68,
+              "total": 73,
+              "project": "chromium",
+              "location": "e2e/regression/review-terminal-stacked.spec.ts:21:1",
+              "title": "keeps the review tree and terminal sized when both panels are open"
+            }
+          ],
+          "runner_summary_lines": [
+            "2026-12-13T22:49:25.2431229Z   73 passed (3.7m)"
+          ]
+        }
+      ],
+      "status": "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/app-shell/e2e/regression/session-research-result.spec.ts",
@@ -3194,8 +4130,228 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263225325,
+          "job_name": "e2e (linux 12/13)",
+          "conclusion": "success",
+          "classification": "EXACT_SOURCE_PLAYWRIGHT_CASE_PROGRESS_OBSERVED",
+          "cases": [
+            {
+              "timestamp": "2026-12-13T23:01:05.6382371Z",
+              "position": 57,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:29:3",
+              "title": "keeps ended terminal independent from partial qualifier"
+            },
+            {
+              "timestamp": "2026-12-13T23:01:08.4010071Z",
+              "position": 58,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:29:3",
+              "title": "keeps blocked terminal independent from answered qualifier"
+            },
+            {
+              "timestamp": "2026-12-13T23:01:11.2095469Z",
+              "position": 59,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:29:3",
+              "title": "keeps failed terminal independent from answered qualifier"
+            },
+            {
+              "timestamp": "2026-12-13T23:01:13.8876784Z",
+              "position": 60,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:29:3",
+              "title": "keeps interrupted terminal independent from blocked qualifier"
+            },
+            {
+              "timestamp": "2026-12-13T23:01:16.9007383Z",
+              "position": 61,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:29:3",
+              "title": "keeps running terminal independent from partial qualifier"
+            },
+            {
+              "timestamp": "2026-12-13T23:01:19.6220979Z",
+              "position": 62,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:42:3",
+              "title": "withholds unverified card {\"checked\":false} but opens retained document"
+            },
+            {
+              "timestamp": "2026-12-13T23:01:22.3943161Z",
+              "position": 63,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:42:3",
+              "title": "withholds unverified card {\"parsed\":false} but opens retained document"
+            },
+            {
+              "timestamp": "2026-12-13T23:01:25.7490222Z",
+              "position": 64,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:65:1",
+              "title": "keyboard opens exact paged artifact and exposes busy, pressed and named region"
+            },
+            {
+              "timestamp": "2026-12-13T23:01:29.0360247Z",
+              "position": 65,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:104:3",
+              "title": "rejects digest artifact without exposing partial retained text"
+            },
+            {
+              "timestamp": "2026-12-13T23:01:31.9216056Z",
+              "position": 66,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:104:3",
+              "title": "rejects foreign artifact without exposing partial retained text"
+            },
+            {
+              "timestamp": "2026-12-13T23:01:34.8338688Z",
+              "position": 67,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:104:3",
+              "title": "rejects revision artifact without exposing partial retained text"
+            },
+            {
+              "timestamp": "2026-12-13T23:01:37.7248964Z",
+              "position": 68,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:104:3",
+              "title": "rejects truncated artifact without exposing partial retained text"
+            },
+            {
+              "timestamp": "2026-12-13T23:01:40.6024304Z",
+              "position": 69,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:104:3",
+              "title": "rejects cursor-loop artifact without exposing partial retained text"
+            },
+            {
+              "timestamp": "2026-12-13T23:01:43.2877067Z",
+              "position": 70,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:104:3",
+              "title": "rejects malformed artifact without exposing partial retained text"
+            },
+            {
+              "timestamp": "2026-12-13T23:01:46.5464358Z",
+              "position": 71,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:104:3",
+              "title": "rejects 404 artifact without exposing partial retained text"
+            },
+            {
+              "timestamp": "2026-12-13T23:01:49.0825166Z",
+              "position": 72,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:104:3",
+              "title": "rejects 503 artifact without exposing partial retained text"
+            },
+            {
+              "timestamp": "2026-12-13T23:01:51.6237286Z",
+              "position": 73,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:138:1",
+              "title": "foreign execution receipt remains disabled beside usable retained report"
+            },
+            {
+              "timestamp": "2026-12-13T23:01:54.5226455Z",
+              "position": 74,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:151:3",
+              "title": "artifact page boundary 16384 bytes keeps exact supported bound"
+            },
+            {
+              "timestamp": "2026-12-13T23:01:57.2471887Z",
+              "position": 75,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:151:3",
+              "title": "artifact page boundary 16385 bytes keeps exact supported bound"
+            },
+            {
+              "timestamp": "2026-12-13T23:01:59.8281896Z",
+              "position": 76,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:172:1",
+              "title": "V2 initial native structured result opens exact retained document"
+            },
+            {
+              "timestamp": "2026-12-13T23:02:05.2101750Z",
+              "position": 77,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:188:3",
+              "title": "pending selection replacement aborts native request and stops stale display"
+            },
+            {
+              "timestamp": "2026-12-13T23:02:10.2039167Z",
+              "position": 78,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:188:3",
+              "title": "pending envelope replacement aborts native request and stops stale display"
+            },
+            {
+              "timestamp": "2026-12-13T23:02:15.4012703Z",
+              "position": 79,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:242:1",
+              "title": "SPA navigation disposes pending document and return cannot restore stale display"
+            },
+            {
+              "timestamp": "2026-12-13T23:02:18.3178439Z",
+              "position": 80,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:303:3",
+              "title": "mixed Hebrew Arabic and code stay isolated in en/ltr with localized labels"
+            },
+            {
+              "timestamp": "2026-12-13T23:02:21.4040929Z",
+              "position": 81,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:303:3",
+              "title": "mixed Hebrew Arabic and code stay isolated in en/rtl with localized labels"
+            },
+            {
+              "timestamp": "2026-12-13T23:02:24.5005111Z",
+              "position": 82,
+              "total": 88,
+              "project": "chromium",
+              "location": "e2e/regression/session-research-result.spec.ts:303:3",
+              "title": "mixed Hebrew Arabic and code stay isolated in ar/rtl with localized labels"
+            }
+          ],
+          "runner_summary_lines": [
+            "2026-12-13T23:02:48.0600183Z   88 passed (6.1m)"
+          ]
+        }
+      ],
+      "status": "PLAYWRIGHT_CASE_PROGRESS_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/app-shell/e2e/smoke/session-timeline.spec.ts",
@@ -3354,8 +4510,17 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263751977,
+          "job_name": "unit (linux app browser 3/3)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:48:32.8360150Z",
+          "runner_header": "test-browser/deep-link-ingress.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/activity-cpu.test.ts",
