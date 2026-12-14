@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises"
-import { expect, type Page } from "@playwright/test"
+import { expect, test, type Page } from "@playwright/test"
 import type { ModelInfo } from "@/v2-wire"
 import type { WireSessionMessageInfo } from "@/v2-types"
 
@@ -163,12 +163,12 @@ export async function evidencePage(
     },
   )
   await page.setViewportSize({ width: 1400, height: 900 })
-  await page.goto(`/server/${Buffer.from(server).toString("base64url")}/session/${sessionID}`, {
+  await test.step("Navigate to the seeded session", () => page.goto(`/server/${Buffer.from(server).toString("base64url")}/session/${sessionID}`, {
     waitUntil: "domcontentloaded",
-  })
-  await transport.waitForConnection()
-  await expectSessionTitle(page, input.title ?? title)
-  await expect(editor(page)).toBeEditable()
+  }))
+  await test.step("Observe the synthetic event connection", () => transport.waitForConnection())
+  await test.step("Observe the expected session title", () => expectSessionTitle(page, input.title ?? title))
+  await test.step("Observe the editable session composer", () => expect(editor(page)).toBeEditable())
   // Reruns the evidence call in place with new input and output, as the server reports a tool call and its result.
   const revise = async (value: { command: string; output: string; metadata: Record<string, unknown> }) => {
     const call = { sessionID, assistantMessageID: "msg_1001_timeline_assistant", callID: "prt_evidence", executed: false }
