@@ -11,7 +11,7 @@ use serde::Deserialize;
 use serde_json::json;
 use tokio::task::JoinHandle;
 
-use hugr_omni::binding::dispatch_probe::{Profile, verify};
+use hugr_omni::binding::dispatch_probe::{Profile, verify, clock, launcher};
 
 const WIDTH: usize = 10;
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
@@ -93,9 +93,9 @@ fn run(args: &[String]) -> Result<()> {
         .build()?;
     let control = config.phase == "control";
     if !control || config.mode != "parallel" { return Err("diagnostic only".into()); }
-    let mask = std::env::var("TRACE_MASK")?.parse::<usize>()?;
+    let mask = 0;
     let profile = Profile::begin(mask)?;
-    let pairs = 32_u32;
+    let pairs = 256_u32;
     let mut out = stdout().lock();
     for pair in 0..pairs {
         let first_probe = pair % 2 == 0;
@@ -108,7 +108,7 @@ fn run(args: &[String]) -> Result<()> {
                 .map_err(|err| format!("pair {pair} {arm}: {err}"))?;
             let mut record = json!({
                 "phase": config.phase, "mode": config.mode, "pair": pair, "arm": arm,
-                "dispatch": data.dispatch, "totalNs": data.total_ns, "pidNs": data.pid_ns, "matched": true,
+                "tid": launcher(), "host": std::process::id(), "dispatch": data.dispatch, "events": data.events, "totalNs": data.total_ns, "pidNs": data.pid_ns, "matched": true,
             });
             if injected {
                 record["injectedNs"] = json!(data.injected_ns);
@@ -124,6 +124,7 @@ fn run(args: &[String]) -> Result<()> {
 #[derive(Default)]
 struct Batch {
     dispatch: [[u64; 5]; WIDTH],
+    events: [[i64; 3]; WIDTH],
     total_ns: u128,
     pid_ns: [u128; WIDTH],
     injected_ns: u128,
@@ -139,7 +140,7 @@ async fn batch(config: &Config, omni: bool, injected: bool, profile: &Profile) -
             start_omni(command, &mut data.pid_ns[index])
         } else {
             let fault = injected && index == 4;
-            start_std(command, &mut data.pid_ns[index], fault, &mut data.injected_ns, profile, &mut data.dispatch[index])
+            start_std(command, &mut data.pid_ns[index], fault, &mut data.injected_ns, profile, &mut data.dispatch[index], &mut data.events[index])
         };
         let child = match child {
             Ok(child) => child,
@@ -176,6 +177,7 @@ fn start_std(
     injected_ns: &mut u128,
     profile: &Profile,
     dispatch: &mut [u64; 5],
+    event: &mut [i64; 3],
 ) -> Result<JoinHandle<Result<Captured>>> {
     let mut command = Command::new(&invocation.program);
     command
@@ -185,6 +187,7 @@ fn start_std(
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
     let before = profile.read()?;
+    let qpc = clock();
     let start = Instant::now();
     let child = command.spawn()?;
     if inject {
@@ -197,6 +200,7 @@ fn start_std(
     }
     let pid = child.id();
     *pid_ns = start.elapsed().as_nanos();
+    *event = [qpc, clock(), i64::from(pid)];
     let sample = profile.read().and_then(|after| {
         let overflow = || std::io::Error::other("non-monotonic thread data");
         Ok([before[0], after[0], after[1].checked_sub(before[1]).ok_or_else(overflow)?,

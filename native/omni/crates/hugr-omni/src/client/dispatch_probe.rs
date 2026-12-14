@@ -89,3 +89,21 @@ impl Drop for Profile {
         }
     }
 }
+
+/// Raw ETW clock of the local VM, sampled outside the elapsed interval.
+pub fn clock() -> i64 {
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        fn QueryPerformanceCounter(value: *mut i64) -> i32;
+    }
+    let mut value = 0;
+    // SAFETY: writable counter on Windows x64, checked for monotonicity by the receiver.
+    unsafe { QueryPerformanceCounter(&mut value); }
+    value
+}
+
+/// Native ID of the calling thread for correlation with its switch events.
+pub fn launcher() -> u32 {
+    // SAFETY: no arguments or owned handles.
+    unsafe { windows_sys::Win32::System::Threading::GetCurrentThreadId() }
+}
