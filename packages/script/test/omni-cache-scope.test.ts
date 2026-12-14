@@ -27,6 +27,7 @@ type Workflow = {
     with?: Record<string, unknown>
     if?: unknown
     needs?: unknown
+    strategy?: { matrix?: { include?: string } }
     defaults?: { run?: { shell?: string } }
     env?: Record<string, unknown>
     "continue-on-error"?: unknown
@@ -81,10 +82,43 @@ test("artifact builds preserve revision inputs and limit cache mode to read", as
     expect(workflow.on?.[trigger]?.inputs?.ref?.default).toBe("")
     expect(workflow.on?.[trigger]?.inputs?.pack?.type).toBe("boolean")
     expect(workflow.on?.[trigger]?.inputs?.pack?.default).toBe(false)
+    expect(workflow.on?.[trigger]?.inputs?.desktop_guests?.type).toBe("boolean")
+    expect(workflow.on?.[trigger]?.inputs?.desktop_guests?.default).toBe(false)
   }
   expect(workflow.on?.workflow_dispatch?.inputs?.native_qualification?.type).toBe("boolean")
   expect(workflow.on?.workflow_dispatch?.inputs?.native_qualification?.default).toBe(false)
   artifactPins(workflow)
+})
+
+test("Desktop requests only the Omni artifacts downloaded by its Windows and WSL producer", async () => {
+  const desktop = YAML.parse(await Bun.file(path.join(workflows, "release-desktop.yml")).text()) as Workflow
+  const guests = desktop.jobs?.["guest-omni"]
+  expect(guests?.uses).toBe("./.github/workflows/omni-artifacts.yml")
+  expect(guests?.with).toEqual({ desktop_guests: true })
+  const consumer = desktop.jobs?.["windows-cli"]
+  expect(consumer?.needs).toContain("guest-omni")
+  const downloads = (consumer?.steps ?? []).flatMap((step) => {
+    const name = step.with?.name
+    return step.uses?.startsWith("actions/download-artifact@") && typeof name === "string" && name.startsWith("omni-")
+      ? [name.slice("omni-".length)]
+      : []
+  })
+
+  const workflow = YAML.parse(await Bun.file(path.join(workflows, "omni-artifacts.yml")).text()) as Workflow
+  const matrix = workflow.jobs?.build?.strategy?.matrix?.include ?? ""
+  expect(matrix.replace(/\s+/g, " ")).toContain(
+    "inputs.native_qualification && '[{0},{1}]' || inputs.desktop_guests && !inputs.pack && '[{1},{2}]' || '[{0},{1},{2},{3}]'",
+  )
+  const groups = Array.from(matrix.matchAll(/'(\{"id"[^']+)'/g), (group) =>
+    Array.from(group[1]!.matchAll(/"id":"([^"]+)"/g), (row) => row[1]!),
+  )
+  expect(groups).toEqual([
+    ["darwin-arm64", "darwin-x64"],
+    ["win32-x64-msvc", "win32-arm64-msvc"],
+    ["linux-x64-gnu", "linux-arm64-gnu"],
+    ["linux-x64-musl", "linux-arm64-musl"],
+  ])
+  expect(groups.slice(1, 3).flat().sort()).toEqual(downloads.sort())
 })
 
 test("PR artifact proof passes the event head to the reusable workflow", async () => {
