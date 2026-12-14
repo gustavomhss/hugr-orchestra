@@ -1,0 +1,42 @@
+name: Genesis recovered native prepare
+on:
+  push:
+    branches: [genesis-incremental-final-preflight-20261213]
+    paths:
+      - '.github/workflows/genesis-recovered-prepare.yml'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/prepare-recovered-corpus.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve exact input archives and qualified runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/genesis-prepare-inputs"
+          for pair in transports:16816708274 historical:16817571426 custody:16816090345 runtime:16577141058; do
+            name="${pair%%:*}"
+            id="${pair#*:}"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/genesis-prepare-inputs/$name.zip"
+          done
+      - name: Prepare proposed isolated carriers with unmodified native runtime
+        run: |
+          set -euo pipefail
+          python3 docs/atlas-genesis-requalification/merge-maintenance/20261213/prepare-recovered-corpus.py "$RUNNER_TEMP/genesis-prepare-inputs" "$RUNNER_TEMP/genesis-recovered-prepare"
+      - name: Preserve exact prepare artifacts and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-recovered-prepare-operator
+          path: ${{ runner.temp }}/genesis-recovered-prepare/
+          if-no-files-found: warn
+          retention-days: 30
