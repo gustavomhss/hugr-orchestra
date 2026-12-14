@@ -36,6 +36,63 @@ def is_history(path):
 def refpath(ref):return ref.get("path",ref.get("payload_path"))
 def keypath(key):return key.split(":",1)[1]
 
+# Reproduce the original evidence commit exactly. Only the S3 transport supersedes
+# its generated fallback selector, keeping the failed proposal auditable.
+PREVIOUS_CAPTURE="04b15c7f068e1aad760436288e1e6912228e000d"
+PREVIOUS_FILES={
+    "S1":"1fe746af9ef21b0848a760b68924cc2a8b701568476b677fe819d35122348292",
+    "S2":"78dad8cbf15dd03933dd14b3d0bd807d9f9e41e318d52c4ab02ef809ab2e6f0a",
+    "S4":"b7417504cdeb2f3ebcba6e7fad8af0e61a81b930193f6d9038702d16f92fde76",
+    "S5":"b92199899fe2dbe95abcd8e71149e73a6840579a6bcf028ae00edd111e07684e",
+}
+
+def scope_relocated_skill(packmap,records,original,current_ref,work):
+    old="packages/jimmy-specialist/skills/jimmy-web-research/SKILL.md"
+    current="modules/specialists/jimmy/skills/jimmy-web-research/SKILL.md"
+    mapping="docs/architecture/source-paths.md"
+    owner="members:modules/specialists/jimmy"
+    fallback="members:packages"
+    targets={"s3-l1-integrations","s3-l2-integrations","s3-l2-maestro","s3-l3-flows",
+             "s3-l4-entry","s3-l4-maintenance","s3-l4-operational","s3-l4-ownership"}
+    previous=h.read(h.OLD,old)
+    refs=[current_ref(current),current_ref(mapping)]
+    need(previous and h.blob(previous)=="250c39cf6a16f44713a37780aa9b21f7fd8682b3","prior skill")
+    need([r["git_blob_sha"] for r in refs]==["e54e5b48c551b4e26283337de5e48d3f94c7ce5a",
+         "741b975c81e27684404caca417c78862a5ea9304"],"skill or relocation map drift")
+    heading=b"## Read the actual object"
+    guidance=b"For .NET, C#, Azure and Microsoft SDKs, prefer Microsoft Learn reference pages for the exact framework/package version. Maestro can connect the optional `microsoft-learn` MCP preset and provide a narrow cited excerpt. Use that server only if its tools are actually advertised to you; otherwise keep the native research/capture path and search the official source. A connected server never expands this seat's tool or evidence-retention permissions. Keep source URL, applicable version and retrieval date with the evidence."
+    need(previous.replace(heading,guidance+b"\n\n"+heading,1)==(work/current).read_bytes(),"unexpected skill delta")
+    rows=[(r["id"],x) for r in records for x in r["absent_inputs"] if x["current_selector"]==fallback]
+    need(len(rows)==len(targets) and {k for k,x in rows}=={"S3:"+k for k in targets}
+         and all(x["old_key"]=="file:"+old for k,x in rows),"unrelated fallback selector")
+    draft={a["key"]:a for a in original["artifacts"]}
+    pack=packmap["S3"]
+    limitation=("The archived members:packages proposal for "+old+" is superseded by "+owner+
+                ". The old path's absence is pinned to the Git cut. Check later merges for its reintroduction outside this live selector.")
+    pack["known_limits"].append(limitation)
+    changed=set()
+    for art in pack["artifacts"]:
+        key=art["key"]
+        if key not in targets:continue
+        inputs=art["input_keys"]
+        need(fallback not in draft[key]["input_keys"] and inputs.count(fallback)==1,"original selector protected")
+        need(any(r["path"]==old and r["git_blob_sha"]==h.blob(previous) for r in draft[key]["source_refs"])
+             and "file:"+P+"/objects/"+sha(previous) in inputs,"archived skill missing")
+        inputs.remove(fallback)
+        if owner not in inputs:inputs.append(owner)
+        for ref in refs:
+            matches=[r for r in art["source_refs"] if r["path"]==ref["path"]]
+            need(not matches or matches==[ref],"source collision")
+            if not matches:art["source_refs"].append(ref)
+            live="file:"+ref["path"]
+            if live not in inputs:inputs.append(live)
+        art["evidence"].append(mapping+" maps the specialist directory to its current owner. "+current+
+                               " adds only conditional Microsoft Learn guidance to the captured prior skill.")
+        art["gaps"].append(limitation)
+        changed.add(key)
+    need(changed==targets and all(fallback not in a["input_keys"] for p in packmap.values() for a in p["artifacts"]),"relocation scope")
+    return {"prior_path":old,"live_path":current,"live_owner":owner,"entries":sorted(changed),"map":mapping}
+
 def main():
     src=pathlib.Path(sys.argv[1]).resolve();out=pathlib.Path(sys.argv[2]).resolve()
     out.mkdir(parents=True,exist_ok=False)
@@ -207,6 +264,8 @@ def main():
         capture_commit=gitroot(work,"rev-parse","HEAD").decode().strip()
         changed=gitroot(work,"diff","--name-only","-z",SOURCE,capture_commit).decode().split("\0")
         need(all(not x or x.startswith(P+"/") for x in changed),"product tree modified")
+        need(capture_commit==PREVIOUS_CAPTURE,"original evidence capture drift")
+        relocation=scope_relocated_skill(packmap,transformations,json.loads(z.read("S3/native-package.draft.json")),current_ref,work)
         # Source refs to capture objects point to the actual local Git commit, not invented locators.
         for lane,pack in packmap.items():
             for art in pack["artifacts"]:
@@ -218,7 +277,7 @@ def main():
         # All five transports are supplied as untracked prepared payloads in the isolated carrier.
         # They are not included in the capture commit to avoid self-referential source references.
         receipt={"schema":"genesis.recovered-prepare-receipt/v1","source_revision":SOURCE,"capture_commit":capture_commit,
-            "carrier_path":str(work),"documents":sum(len(x["artifacts"]) for x in packmap.values()),
+            "s3_relocation":relocation,"carrier_path":str(work),"documents":sum(len(x["artifacts"]) for x in packmap.values()),
             "removal_witness_keys":len(missing),"affected_removed_input_entries":sum(bool(r["absent_inputs"]) for r in transformations),
             "historical_material_transformations":sum(bool(r["historical_inputs"] or r["historical_source_refs"]) for r in transformations),
             "approvals":0,"publication":False,"activation":False}
@@ -247,6 +306,8 @@ def main():
         name="genesis-native"+("" if field=="adapter" else "-"+field)+".ts"
         p=atlas/"packages/adapter-io/src"/name
         need(sha(p.read_bytes())==pin["implementation"][field],"native implementation pin "+name)
+    guard_env=dict(os.environ,PATH=str(bun.parent)+os.pathsep+os.environ["PATH"])
+    subprocess.run([str(bun),"run","check:guards","--base","origin/dev"],env=guard_env,check=True)
     results=[]
     # Execute the original, unmodified prepareNativePackage function. It writes CAS only.
     code="""import { prepareNativePackage } from "./packages/adapter-io/src/genesis-native.ts";
@@ -260,6 +321,12 @@ console.log(JSON.stringify({candidate_id:p.candidate_id,entries:p.candidate.entr
         p=subprocess.run([str(bun),"-e",code],cwd=atlas,env=env,capture_output=True,text=True,timeout=600)
         if p.returncode==0:
             row=json.loads(p.stdout.strip().splitlines()[-1]);row.update({"lane":lane,"status":"PREPARED","candidate_sha256":sha(dest.read_bytes())})
+            prepared=json.loads(dest.read_bytes())
+            candidate=prepared["candidate"]
+            need(candidate["observed_head"]==capture_commit and candidate["source_revision"]==SOURCE
+                 and candidate["scope"]==packmap[lane]["scope"] and candidate["transport"]["sha256"]==sha(js(packmap[lane]))
+                 and [x["key"] for x in candidate["entries"]]==[x["key"] for x in packmap[lane]["artifacts"]],"native candidate mismatch "+lane)
+            if lane in PREVIOUS_FILES:need(row["candidate_sha256"]==PREVIOUS_FILES[lane],"previous candidate drift "+lane)
         else:
             row={"lane":lane,"status":"NATIVE_PREPARE_REFUSED","exit_code":p.returncode,"error":p.stderr[-3000:]}
         results.append(row)
@@ -272,5 +339,5 @@ console.log(JSON.stringify({candidate_id:p.candidate_id,entries:p.candidate.entr
     cas=work/".atlas/cas"
     if cas.is_dir():
         with tarfile.open(out/"isolated-cas.tar.gz","w:gz") as t:t.add(cas,arcname="cas",recursive=True)
-    if summary["prepared_scopes"]!=5:raise RuntimeError("one or more original native prepare operations refused")
+    if summary["prepared_scopes"]!=5 or summary["prepared_entries"]!=190:raise RuntimeError("one or more original native prepare operations refused")
 if __name__=="__main__":main()
