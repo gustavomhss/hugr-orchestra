@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { freeModel, livePrompt, liveSession, writeResult } from "./live-contract"
-import { blockedFile, blockedPrompt, filename, taskPeer } from "./task-peer"
+import { blockedFile, blockedPrompt, filename, isolationAnswer, isolationPrompt, taskPeer } from "./task-peer"
 
 test("the installed task peer requires the discovered MCP identity and the actual receipt before allowing a write", async () => {
   const peer = await taskPeer(undefined, true)
@@ -45,6 +45,20 @@ test("the installed task peer requires the discovered MCP identity and the actua
     const refusal = { ...blocked, content: "Orchestra's permission rules deny this call." }
     expect(await (await turn([...followup, refusal])).text()).toContain("Denied by project permissions.")
     expect(peer.state.denialTurns).toBe(2)
+    const separate = (results: object[]) => post(model, {
+      model: "delivery", messages: [{ role: "user", content: isolationPrompt }, ...results],
+      tools: [{ function: { name: "write" } }],
+    })
+    expect((await turn([])).status).toBe(400)
+    expect(await (await separate([])).text()).toContain("call_isolated")
+    const denied = { role: "tool", tool_call_id: "call_isolated", content: writeResult }
+    expect((await separate([denied])).status).toBe(400)
+    expect((await separate([{ ...denied, content: refusal.content }])).status).toBe(400)
+    const content = "Orchestra's permission rules deny this call (deny rules: * *; edit delivery.txt)."
+    expect((await separate([{ ...denied, content: content + receipt }])).status).toBe(400)
+    expect((await separate([{ ...denied, content, tool_call_id: "call_blocked" }])).status).toBe(400)
+    expect(await (await separate([{ ...denied, content }])).text()).toContain(isolationAnswer)
+    expect(peer.state.isolationTurns).toBe(2)
     expect(peer.state.turns).toBe(3)
     expect(peer.state.calls).toBe(1)
   } finally {

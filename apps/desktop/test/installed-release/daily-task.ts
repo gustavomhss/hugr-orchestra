@@ -5,7 +5,9 @@ import { join } from "node:path"
 import { command, systemEnvironment } from "../atlas-delivery/launch.command"
 import { expect, type Page } from "../atlas-delivery/playwright"
 import { freeModel } from "./live-contract"
-import { blockedFile, blockedPrompt, filename, taskPeer } from "./task-peer"
+import { blockedFile, blockedPrompt, filename, isolationAnswer, isolationPrompt, taskPeer } from "./task-peer"
+
+type Request = <T>(path: string, body?: object) => Promise<T>
 
 type Message = {
   id: string
@@ -34,7 +36,7 @@ export async function dailyTask(input: {
     "-c", "user.email=task@example.invalid", "-c", "commit.gpgsign=false", ...args,
   ], { cwd: project, env: { ...systemEnvironment(), GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" } })
 
-  const connect = (page: Page, origin: string) => <T>(path: string, post = false) => page.evaluate(async (args) => {
+  const connect = (page: Page, origin: string): Request => <T>(path: string, body?: object) => page.evaluate(async (args) => {
     const main = (window as unknown as { api: { awaitInitialization(): Promise<{
       username: string; password: string; url: string
     }> } }).api
@@ -42,14 +44,14 @@ export async function dailyTask(input: {
     const target = new URL(args.path, connection.url)
     if (target.origin !== args.origin) throw new Error("Installed task left the observed backend")
     const response = await fetch(target, {
-      method: args.post ? "POST" : "GET",
+      method: args.body ? "POST" : "GET",
       headers: { authorization: `Basic ${btoa(`${connection.username}:${connection.password}`)}`, "content-type": "application/json" },
-      body: args.post ? JSON.stringify({ directory: args.project }) : undefined,
+      body: args.body ? JSON.stringify(args.body) : undefined,
       redirect: "error", cache: "no-store", signal: AbortSignal.timeout(10_000),
     })
     if (!response.ok) throw new Error(`Installed task ${args.path} returned HTTP ${response.status}`)
     return response.status === 204 ? null : response.json()
-  }, { path, post, project, origin }) as Promise<T>
+  }, { path, body, origin }) as Promise<T>
   const request = connect(input.page, input.origin)
 
   const relay = process.env.ORCHESTRA_INSTALLED_RELAY
@@ -70,7 +72,7 @@ export async function dailyTask(input: {
     const revision = (await git(["rev-parse", "HEAD"])).stdout.trim()
     const trusted = await request<string[]>("/api/trust")
     assert.ok(!trusted.includes(project))
-    await request("/api/trust/approve", true)
+    await request("/api/trust/approve", { directory: project })
     try {
       assert.ok((await request<string[]>("/api/trust")).includes(project))
       await input.open(project)
@@ -147,7 +149,9 @@ export async function dailyTask(input: {
         await composer.locator('[data-component="prompt-input"][contenteditable="true"]').fill(blockedPrompt)
         await composer.locator('[data-action="prompt-submit"]').click()
         await expect(page.getByText("Denied by project permissions.", { exact: true })).toBeVisible()
+        await request(route + "/wait", {})
         const after = await history()
+        assert.equal(after.filter((message) => message.type === "assistant").at(-1)?.finish, "stop")
         assert.deepEqual(after.filter((message) => message.type === "user").map((message) => message.text), [prompt, blockedPrompt])
         const actions = after.flatMap((message) => message.content ?? []).filter((part) => part.type === "tool")
         assert.equal(actions.length, 3)
@@ -160,6 +164,12 @@ export async function dailyTask(input: {
         assert.deepEqual((await readdir(project)).sort(), before.sort())
         await page.screenshot({ path: join(input.evidence, "maestro-denial.png"), animations: "disabled" })
       }
+      const settled = await history()
+      const isolation = !relay && rehearsal ? await verifySessionWrite(request, project, route, peer.state.result) : undefined
+      if (isolation) {
+        assert.equal(peer.state.isolationTurns, 2)
+        assert.deepEqual(await history(), settled)
+      }
       assert.equal(peer.state.refused, 0)
       assert.equal(peer.state.calls, 1)
       assert.equal(peer.state.turns, 3)
@@ -169,7 +179,6 @@ export async function dailyTask(input: {
       assert.equal(await realpath(path), path)
       const content = await readFile(path, "utf8")
       assert.equal(content, peer.state.result)
-      const settled = await history()
       const receipt = {
         project, revision, sessionID: admission.sessionID, messageID: admission.id, agent: "maestro",
         model: "fixture/delivery", providerTurns: peer.state.turns, provider: relay ? "openrouter-free-relay" : "scripted-loopback",
@@ -177,6 +186,7 @@ export async function dailyTask(input: {
         mcp: { name: "issue_receipt", transport: "streamable-http-loopback", id: peer.state.tool, calls: peer.state.calls },
         output: { file: filename, sha256: createHash("sha256").update(content).digest("hex") },
         denial: peer.state.denialTurns ? { file: blockedFile, providerTurns: peer.state.denialTurns, outcome: "policy-denied-file-absent" } : undefined,
+        isolation: isolation?.receipt,
         rendererReload: "same-backend-same-history", backendPID: input.backendPID,
       }
       return {
@@ -186,24 +196,83 @@ export async function dailyTask(input: {
           assert.deepEqual(await reopened<string[]>("/api/trust"), trusted)
           const recovered = (await reopened<{ data: Message[] }>(route + "/context")).data
           assert.deepEqual(recovered, settled)
+          assert.ok(isolation)
+          await isolation.verify(reopened)
           assert.equal(await realpath(path), path)
           assert.equal(await readFile(path, "utf8"), content)
           assert.ok(!(await readdir(project)).includes(blockedFile))
           assert.equal((await git(["rev-parse", "HEAD"])).stdout.trim(), revision)
           assert.equal((await git(["diff", "--name-only", "HEAD"])).stdout, "")
           return { sessionID: admission.sessionID, messages: recovered.length, trust: "still-revoked",
+            isolatedSessionID: isolation.receipt.sessionID, sessionRules: "unchanged", isolatedHistory: "unchanged",
             outputSha256: receipt.output.sha256, denial: "file-still-absent" }
         },
       }
     } finally {
-      await request("/api/trust/revoke", true)
+      await request("/api/trust/revoke", { directory: project })
       assert.deepEqual(await request<string[]>("/api/trust"), trusted)
     }
   } finally {
     await peer.close()
     await writeFile(join(input.evidence, "task-peer.json"), JSON.stringify({
-      turns: peer.state.turns, denialTurns: peer.state.denialTurns, mcpLists: peer.state.listed, mcpCalls: peer.state.calls,
+      turns: peer.state.turns, denialTurns: peer.state.denialTurns, isolationTurns: peer.state.isolationTurns,
+      mcpLists: peer.state.listed, mcpCalls: peer.state.calls,
       refused: peer.state.refused, tool: peer.state.tool, live: relay ? peer.live : undefined,
     }), { flag: "wx" })
+  }
+}
+
+// The renderer obtains its installed backend through preload IPC. Session operations use the public HTTP API.
+async function verifySessionWrite(request: Request, project: string, original: string, receipt: string) {
+  const initial = await request(original + "/permission-rules")
+  const created = await request<{ data: { id: string; location: { directory: string } } }>("/api/session", {
+    location: { directory: project }, agent: "maestro", model: { providerID: "fixture", id: "delivery" },
+  })
+  const sessionID = created.data.id
+  assert.match(sessionID, /^ses_[\w-]+$/)
+  assert.equal(created.data.location.directory, project)
+  const route = "/api/session/" + sessionID
+  assert.notEqual(route, original)
+  const permission = [{ permission: "edit", pattern: filename, action: "deny" }]
+  assert.deepEqual(await request(route + "/permission-rules"), { data: [] })
+  assert.deepEqual(await request(route + "/permission-rules", { permission }), { data: permission })
+  const admitted = await request<{ data: { sessionID: string; id: string } }>(route + "/prompt", {
+    prompt: { text: isolationPrompt },
+  })
+  assert.equal(admitted.data.sessionID, sessionID)
+  const history = async (read: Request) => (await read<{ data: Message[] }>(route + "/context")).data
+  // Admission can precede execution. Observe the terminal message before waiting for the runner to drain.
+  await expect.poll(async () => (await history(request)).filter((m) => m.type === "assistant").at(-1)?.finish).toBe("stop")
+  await request(route + "/wait", {})
+  const messages = await history(request)
+  assert.deepEqual(messages.filter((m) => m.type === "user").map((m) => [m.id, m.text]), [[admitted.data.id, isolationPrompt]])
+  assert.ok(!JSON.stringify(messages).includes(receipt))
+  const answers = messages.filter((m) => m.type === "assistant")
+  for (const answer of answers) {
+    assert.equal(answer.agent, "maestro")
+    assert.equal(answer.model?.providerID, "fixture")
+    assert.equal(answer.model.id, "delivery")
+    assert.equal(answer.error, undefined)
+  }
+  const parts = answers.flatMap((m) => m.content ?? [])
+  const tools = parts.filter((part) => part.type === "tool")
+  assert.equal(tools.length, 1)
+  assert.equal(tools[0]!.name, "write")
+  assert.equal(tools[0]!.state?.status, "error")
+  assert.deepEqual(tools[0]!.state.input, { path: filename, content: "replaced" })
+  assert.ok(JSON.stringify(tools[0]!.state).includes("edit " + filename))
+  assert.ok(parts.some((part) => part.type === "text" && part.text === isolationAnswer))
+
+  const verify = async (read: Request) => {
+    assert.deepEqual(await read(original + "/permission-rules"), initial)
+    assert.deepEqual(await read(route + "/permission-rules"), { data: permission })
+    assert.deepEqual(await history(read), messages)
+    assert.equal(await readFile(join(project, filename), "utf8"), receipt)
+  }
+  await verify(request)
+  return {
+    verify,
+    receipt: { sessionID, messageID: admitted.data.id, messages: messages.length, permission,
+      outcome: "session-denied-original-delivery-intact" },
   }
 }

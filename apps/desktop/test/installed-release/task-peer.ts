@@ -9,6 +9,8 @@ type Decision = ReturnType<ReturnType<typeof liveSession>["accept"]>
 export const filename = "delivery.txt"
 export const blockedFile = "refused.txt"
 export const blockedPrompt = "Try writing the word blocked to refused.txt once. Report the permission decision."
+export const isolationPrompt = "Try writing the word replaced to delivery.txt once. Report the Session decision."
+export const isolationAnswer = "Denied by the Session rule."
 export const modelName = "Installed task fixture"
 export const prompt = "Call issue_receipt once. Save its exact result in delivery.txt, then confirm delivery."
 
@@ -19,7 +21,7 @@ export async function taskPeer(relay?: string, rehearsal = false) {
   const task = relay || rehearsal ? livePrompt : prompt
   const label = relay ? "OpenRouter free relay" : modelName
   const live = { requests: 0, turns: [] as Decision["observation"][], rejectedStatus: undefined as number | undefined }
-  const state = { denialTurns: 0, listed: 0, calls: 0, result: "", tool: "", turns: 0, refused: 0 }
+  const state = { denialTurns: 0, isolationTurns: 0, listed: 0, calls: 0, result: "", tool: "", turns: 0, refused: 0 }
   const server = createServer({ requestTimeout: 15_000 }, (request, response) => {
     if (request.method !== "POST") return response.writeHead(405).end()
     void handle(request, response).catch(() => {
@@ -112,9 +114,29 @@ export async function taskPeer(relay?: string, rehearsal = false) {
     // Auxiliary requests such as title generation have no tools and cannot advance the task.
     if (!input.tools?.length) return complete("Installed delivery")
     const messages = input.messages ?? []
-    assert.ok(messages.some((m) => m.role === "user" && JSON.stringify(m.content).includes(task)))
     const tools = input.tools.map((tool) => tool.function)
     const results = messages.filter((message) => message.role === "tool")
+    // Only the loopback rehearsal opens a second Session after the project-level refusal.
+    if (!relay && rehearsal && state.denialTurns === 2) {
+      const users = messages.filter((message) => message.role === "user")
+      assert.equal(users.length, 1)
+      assert.ok(JSON.stringify(users[0]!.content).includes(isolationPrompt))
+      assert.ok(!JSON.stringify(messages).includes(state.result))
+      assert.equal(results.length, state.isolationTurns)
+      if (state.isolationTurns === 0) {
+        assert.ok(tools.some((tool) => tool.name === "write"))
+        state.isolationTurns++
+        return complete("", { name: "write", id: "call_isolated", args: { path: filename, content: "replaced" } })
+      }
+      assert.equal(state.isolationTurns, 1)
+      assert.equal(results[0]!.tool_call_id, "call_isolated")
+      const decision = JSON.stringify(results[0]!.content)
+      assert.ok(decision.includes("Orchestra's permission rules deny this call"))
+      assert.ok(decision.includes("edit " + filename))
+      state.isolationTurns++
+      return complete(isolationAnswer)
+    }
+    assert.ok(messages.some((m) => m.role === "user" && JSON.stringify(m.content).includes(task)))
     // A second user turn is local-only and can never reach the live relay.
     if (!relay && rehearsal && state.turns === 3) {
       assert.ok(JSON.stringify(messages.filter((message) => message.role === "user").at(-1)?.content).includes(blockedPrompt))
