@@ -54,13 +54,13 @@ const slice = objectSchema({
   covers: { ...arraySchema(id, 1, 32), uniqueItems: true },
   inputs: {
     ...arraySchema(objectSchema({ from: id, output: id }, ["from", "output"]), 0, 15),
-    description: "Only declared dependencies: earlier step ID and exact output ID. Use [] for independent steps.",
+    description: "Only declared dependencies: earlier step ID and exact output ID. Reference the last writer of each file read. Use [] for independent steps.",
   },
   output: objectSchema({ id, description: line }, ["id", "description"]),
 }, ["id", "title", "reads", "writes", "covers", "inputs", "output", "stop"])
 
 export const handoffSchema = objectSchema({
-  target: { type: "string", enum: ["task", "relay"], description: "One Task slice or at least two ordered Relay steps. No dispatch." },
+  target: { type: "string", enum: ["task", "relay"], description: "One Task slice or at least two ordered Relay steps, each with a supplied script check. No dispatch." },
   coverage: { type: "string", enum: ["complete", "partial"], description: "Partial declarations cannot produce a handoff." },
   baselineSha: { type: "string", pattern: "^[a-f0-9]{40}$" },
   goal: line, exclusions: line, reads: paths, writes: paths,
@@ -96,6 +96,8 @@ function check(input: HandoffInput) {
   const kinds = new Map<string, boolean>()
   const producers = new Map<string, Slice["output"]>()
   const outputs = new Set<string>()
+  const stateKeys = new Set<string>()
+  const writers = new Map<string, string>()
   for (const step of input.slices) {
     if (producers.has(step.id) || outputs.has(step.output.id)) return "duplicate_identity"
     if ((!step.reads.length && !step.writes.length) ||
@@ -103,18 +105,39 @@ function check(input: HandoffInput) {
       step.writes.some((path) => !input.writes.includes(path))) return "invalid_scope"
     if (new Set(step.inputs.map((ref) => ref.from)).size !== step.inputs.length ||
       step.inputs.some((ref) => producers.get(ref.from)?.id !== ref.output)) return "invalid_input"
+    if (input.target === "relay") {
+      // Mirror ArmState.safe: each non-portable byte maps to one underscore.
+      const stateKey = Buffer.from(step.id, "utf8").toString("latin1").replace(/[^A-Za-z0-9._-]/g, "_")
+      if (stateKeys.has(stateKey)) return "state_key_collision"
+      stateKeys.add(stateKey)
+      const parents = new Set(step.inputs.map((ref) => ref.from))
+      for (const path of step.reads) {
+        const writer = writers.get(path)
+        if (writer && !parents.has(writer)) return "missing_input"
+      }
+      for (const path of step.writes) writers.set(path, step.id)
+    }
     producers.set(step.id, step.output)
     outputs.add(step.output.id)
+    let gated = false
     for (const key of step.covers) {
       const entry = outstanding.get(key)
       if (!entry) return "invalid_ownership"
       outstanding.delete(key)
       if (kinds.has(entry.test) && kinds.get(entry.test) !== !!entry.judged) return "invalid_check"
       kinds.set(entry.test, !!entry.judged)
-      if (entry.judged) continue
+      if (entry.judged) {
+        // A Task quotes the oracle verbatim on its own line. Never let it pose as a scope or role.
+        if (input.target === "task" && /^(?:\[|#|(?:goal|excluded|expected starting commit|read|write|step|on failure|system|developer|assistant|user|tool|role)\s*:|(?:source|require|produce|proposed check for)\s)/i.test(entry.test.trimStart()))
+          return "ambiguous_witness"
+        continue
+      }
       const script = /^node ([A-Za-z0-9_./-]+\.(?:mjs|cjs|js))$/.exec(entry.test)?.[1]
       if (!script || !step.reads.includes(script) || input.writes.includes(script)) return "invalid_check"
+      gated = true
     }
+    // Default Relay authoring lint requires a deterministic control even beside a blocking judge.
+    if (input.target === "relay" && !gated) return "ungated_step"
   }
   if (outstanding.size) return "invalid_ownership"
 }
@@ -135,9 +158,9 @@ function compose(input: HandoffInput) {
   const steps = input.slices.map((step) => {
     // Relay exposes the current instructions, not the sprint brief or future controls.
     const instructions = [
-      ...(input.target === "relay" ? brief : []),
-      "Read: " + (step.reads.join(", ") || "none"),
-      "Write: " + (step.writes.join(", ") || "none"),
+      ...(input.target === "relay" ? ["Step: " + step.id + " — " + step.title, ...brief] : []),
+      "Read: " + JSON.stringify(step.reads),
+      "Write: " + JSON.stringify(step.writes),
       ...step.inputs.map((ref) => {
         const producer = input.slices.find((other) => other.id === ref.from)!
         return "Require " + ref.from + "/" + ref.output + ": " + producer.output.description

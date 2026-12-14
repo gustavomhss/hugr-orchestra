@@ -2,6 +2,7 @@
 import "./message-part/part-maps"
 import "./message-part/tools-browse"
 import "./message-part/tools-edit"
+import "./message-part/tools-planning"
 
 export type {
   MessagePartProps,
