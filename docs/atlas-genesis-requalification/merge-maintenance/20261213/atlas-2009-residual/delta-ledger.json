@@ -1,0 +1,464 @@
+{
+  "schema": "genesis.merge-maintenance.atlas-2009-materiality/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "merge": "660a1003649585d6c3130fc50d417b66b62de807",
+  "baseline_campaign": "6e6774e5393f96b31d8ffb7ab85fee535616d75c",
+  "scope": "All 22 #2009 changed paths routed at the claim/evidence level; complete Git trees compared, existing round-04/06 and dependency ledgers reused. No full-file or independent semantic audit.",
+  "merge_tree": "79097f7ed4581db1a73e44ec42189685ae6bfc3a",
+  "target_tree": "fb3165f6ce762a3d19e0fdecc56be6830ff336e8",
+  "groups": [
+    {
+      "group": "installed-picker-witness",
+      "docs": [
+        "s2.l1.desktop-web"
+      ],
+      "state": "EVIDENCE_SCOPE_RETAINED_NO_NEW_PRODUCT_CLAIM",
+      "observation": "The witness binds receipt source/tree to release identity, proof run to the fixture suffix, checks launched macOS process start/executable identity, uses explicit PID/path/run argument and bounded foreground picker interaction. Trust POST/canonical fixture and timeout remain separate. This is a qualification helper, not a product permission change. Preserve the later nine-cell unsigned Beta scope.",
+      "path_count": 2
+    },
+    {
+      "group": "guide",
+      "docs": [
+        "s1.runtime.guides_intent.l1",
+        "S4:L1:atlas-engine",
+        "S4:L1:host-boundaries",
+        "s2.l1.app-session"
+      ],
+      "state": "PREPARED_CLAIM_REUSE_AND_POST_PIN_DISPOSITION",
+      "observation": "Independent approved Library, file-level index and evidence context already covered by round 04; subsequent guide drift covered in round 06 (recorded Memory scope and count).",
+      "path_count": 1
+    },
+    {
+      "group": "native-genesis-reader",
+      "docs": [
+        "S4:L1:atlas-engine",
+        "S4:L2:atlas-system"
+      ],
+      "state": "PREPARED_CLAIM_REUSE",
+      "observation": "Existing round-04 claims cover 32 open-file bound, entry/review batches of 4/8, manifest order, exact-byte verification and result/review/body bindings. Generated JS is retained as a shipped boundary identity; no independent source-to-bundle equivalence inferred from blob equality.",
+      "path_count": 2
+    },
+    {
+      "group": "native-reader-regression",
+      "docs": [
+        "S4:L1:atlas-engine"
+      ],
+      "state": "EVIDENCE_SCOPE_RETAINED",
+      "observation": "Pinned canonical fixture plus shipped boundary test asserts manifest order across batches and rejects mismatched artifact key; test declaration and original integrated run retained separately.",
+      "path_count": 2
+    },
+    {
+      "group": "renderer-library-regression",
+      "docs": [
+        "s2.l1.app-session",
+        "S4:L2:atlas-system"
+      ],
+      "state": "EVIDENCE_SCOPE_RETAINED",
+      "observation": "Fixtures assert Library can open without snapshot/review requests and later Facts preserves 501/503. This tests renderer routing and cannot establish native publication.",
+      "path_count": 2
+    },
+    {
+      "group": "renderer-library-composition",
+      "docs": [
+        "s2.l1.app-session",
+        "s2.l2.app-session",
+        "s2.l3.app-session",
+        "s2.l4.app-session"
+      ],
+      "state": "PREPARED_CLAIM_PLUS_TARGETED_SUPPLEMENT",
+      "observation": "Reuse independent Library, selected trusted built-in project, server SDK identity, 60-second success window and Refresh bypass claims. Speculative timeout and failed/non-knowledge read disposal are material distinctions; supplement L1. Lazy search/index and Tools opening retain current view scope, not authority.",
+      "path_count": 6
+    },
+    {
+      "group": "file-index-implementation",
+      "docs": [
+        "S4:L1:atlas-engine",
+        "S4:L1:host-boundaries",
+        "S4:L2:atlas-system"
+      ],
+      "state": "PREPARED_CLAIM_REUSE",
+      "observation": "Reuse exact byte identities, supported static resolution, explicit external evidence, missing targets, protected foreign SCIP and static file-coverage claims. No runtime subpath or language-semantic guarantee.",
+      "path_count": 3
+    },
+    {
+      "group": "file-index-host-entry",
+      "docs": [
+        "S4:L1:host-boundaries"
+      ],
+      "state": "TARGETED_SUPPLEMENT",
+      "observation": "Opt-in host branch bounds Git enumeration and distinguishes enumeration refusal, UTF-8/update failure and success instead of falling through to language tool selection; retain in host contract.",
+      "path_count": 1
+    },
+    {
+      "group": "file-index-regressions",
+      "docs": [
+        "S4:L1:atlas-engine",
+        "S4:L1:host-boundaries"
+      ],
+      "state": "EVIDENCE_SCOPE_RETAINED",
+      "observation": "Static tests of literal imports, tracked paths, config/CSS links and resolver evidence belong to file-index qualification; do not promote them into arbitrary language coverage.",
+      "path_count": 3
+    }
+  ],
+  "rows": [
+    {
+      "path": "apps/desktop/test/atlas-delivery/installed-release-picker.applescript",
+      "merge_blob": "f61ca96bbe9124e9bf415897ab3387b280cb306d",
+      "current_blob": "f61ca96bbe9124e9bf415897ab3387b280cb306d",
+      "group": "installed-picker-witness",
+      "disposition": "EVIDENCE_SCOPE_RETAINED_NO_NEW_PRODUCT_CLAIM",
+      "document_routes": [
+        "s2.l1.desktop-web"
+      ]
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/installed-release.ts",
+      "merge_blob": "4533af3c89b3e1ede15d3572469870e620c99f57",
+      "current_blob": "4533af3c89b3e1ede15d3572469870e620c99f57",
+      "group": "installed-picker-witness",
+      "disposition": "EVIDENCE_SCOPE_RETAINED_NO_NEW_PRODUCT_CLAIM",
+      "document_routes": [
+        "s2.l1.desktop-web"
+      ]
+    },
+    {
+      "path": "docs/guides/atlas-screen.md",
+      "merge_blob": "3ea932f3db9f34186e16bb21a66dfba5148c13c9",
+      "current_blob": "bae1218c9e08d8b2047601421ffb1cf1466b3d52",
+      "group": "guide",
+      "disposition": "PREPARED_CLAIM_REUSE_AND_POST_PIN_DISPOSITION",
+      "document_routes": [
+        "s1.runtime.guides_intent.l1",
+        "S4:L1:atlas-engine",
+        "S4:L1:host-boundaries",
+        "s2.l1.app-session"
+      ]
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/genesis-knowledge.js",
+      "merge_blob": "4b94ff9eaeadcef8864dfd926d824b25f51ea148",
+      "current_blob": "4b94ff9eaeadcef8864dfd926d824b25f51ea148",
+      "group": "native-genesis-reader",
+      "disposition": "PREPARED_CLAIM_REUSE",
+      "document_routes": [
+        "S4:L1:atlas-engine",
+        "S4:L2:atlas-system"
+      ]
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/genesis-knowledge.ts",
+      "merge_blob": "e8539d91ba4286e97ed6b8d01196d7be7b26453a",
+      "current_blob": "e8539d91ba4286e97ed6b8d01196d7be7b26453a",
+      "group": "native-genesis-reader",
+      "disposition": "PREPARED_CLAIM_REUSE",
+      "document_routes": [
+        "S4:L1:atlas-engine",
+        "S4:L2:atlas-system"
+      ]
+    },
+    {
+      "path": "modules/atlas/boundary/test/fixtures/genesis-batches.json",
+      "merge_blob": "a93d0e2a17a4e2fb6d09b6b8d52a97e5ce9b7646",
+      "current_blob": "a93d0e2a17a4e2fb6d09b6b8d52a97e5ce9b7646",
+      "group": "native-reader-regression",
+      "disposition": "EVIDENCE_SCOPE_RETAINED",
+      "document_routes": [
+        "S4:L1:atlas-engine"
+      ]
+    },
+    {
+      "path": "modules/atlas/boundary/test/genesis-knowledge.test.ts",
+      "merge_blob": "f10463ec3386caba6ae238b92e9cd24495df2063",
+      "current_blob": "f10463ec3386caba6ae238b92e9cd24495df2063",
+      "group": "native-reader-regression",
+      "disposition": "EVIDENCE_SCOPE_RETAINED",
+      "document_routes": [
+        "S4:L1:atlas-engine"
+      ]
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-genesis.spec.ts",
+      "merge_blob": "8bec927e40ce53fd500864182887de4e277b9fb3",
+      "current_blob": "8bec927e40ce53fd500864182887de4e277b9fb3",
+      "group": "renderer-library-regression",
+      "disposition": "EVIDENCE_SCOPE_RETAINED",
+      "document_routes": [
+        "s2.l1.app-session",
+        "S4:L2:atlas-system"
+      ]
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts",
+      "merge_blob": "06b08793303adf54f871316c294f07cde6e50e83",
+      "current_blob": "06b08793303adf54f871316c294f07cde6e50e83",
+      "group": "renderer-library-regression",
+      "disposition": "EVIDENCE_SCOPE_RETAINED",
+      "document_routes": [
+        "s2.l1.app-session",
+        "S4:L2:atlas-system"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+      "merge_blob": "3a1e0a8c14ec891b47175c7a0c6f78d068494a66",
+      "current_blob": "3a1e0a8c14ec891b47175c7a0c6f78d068494a66",
+      "group": "renderer-library-composition",
+      "disposition": "PREPARED_CLAIM_PLUS_TARGETED_SUPPLEMENT",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l2.app-session",
+        "s2.l3.app-session",
+        "s2.l4.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/genesis-read.ts",
+      "merge_blob": "ef6856ffa6eb8e7d62d313e1174925e8a4089882",
+      "current_blob": "ef6856ffa6eb8e7d62d313e1174925e8a4089882",
+      "group": "renderer-library-composition",
+      "disposition": "PREPARED_CLAIM_PLUS_TARGETED_SUPPLEMENT",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l2.app-session",
+        "s2.l3.app-session",
+        "s2.l4.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/reading/library.tsx",
+      "merge_blob": "db6ec45a8d7c837b6eeeaabe56b7f4ec143d2c4b",
+      "current_blob": "db6ec45a8d7c837b6eeeaabe56b7f4ec143d2c4b",
+      "group": "renderer-library-composition",
+      "disposition": "PREPARED_CLAIM_PLUS_TARGETED_SUPPLEMENT",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l2.app-session",
+        "s2.l3.app-session",
+        "s2.l4.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/navigation.tsx",
+      "merge_blob": "0154daaa60219daa3b3f4db59d363547bd6e166f",
+      "current_blob": "0154daaa60219daa3b3f4db59d363547bd6e166f",
+      "group": "renderer-library-composition",
+      "disposition": "PREPARED_CLAIM_PLUS_TARGETED_SUPPLEMENT",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l2.app-session",
+        "s2.l3.app-session",
+        "s2.l4.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/views/genesis-index.ts",
+      "merge_blob": "295885923ea01299a97889747aaf4e55924f2796",
+      "current_blob": "295885923ea01299a97889747aaf4e55924f2796",
+      "group": "renderer-library-composition",
+      "disposition": "PREPARED_CLAIM_PLUS_TARGETED_SUPPLEMENT",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l2.app-session",
+        "s2.l3.app-session",
+        "s2.l4.app-session"
+      ]
+    },
+    {
+      "path": "packages/app-shell/src/pages/home.tsx",
+      "merge_blob": "bb012e73ec1b98d6fb00aaff478d2d4c7ff2d579",
+      "current_blob": "bb012e73ec1b98d6fb00aaff478d2d4c7ff2d579",
+      "group": "renderer-library-composition",
+      "disposition": "PREPARED_CLAIM_PLUS_TARGETED_SUPPLEMENT",
+      "document_routes": [
+        "s2.l1.app-session",
+        "s2.l2.app-session",
+        "s2.l3.app-session",
+        "s2.l4.app-session"
+      ]
+    },
+    {
+      "path": "packages/core/src/atlas-file-index.ts",
+      "merge_blob": "a46ed6c124ca17f9df55b3897d1f8084c662f431",
+      "current_blob": "a46ed6c124ca17f9df55b3897d1f8084c662f431",
+      "group": "file-index-implementation",
+      "disposition": "PREPARED_CLAIM_REUSE",
+      "document_routes": [
+        "S4:L1:atlas-engine",
+        "S4:L1:host-boundaries",
+        "S4:L2:atlas-system"
+      ]
+    },
+    {
+      "path": "packages/core/src/atlas-module-resolver.ts",
+      "merge_blob": "982be7869d27a634b2de9f7cbc5da7498359fe37",
+      "current_blob": "982be7869d27a634b2de9f7cbc5da7498359fe37",
+      "group": "file-index-implementation",
+      "disposition": "PREPARED_CLAIM_REUSE",
+      "document_routes": [
+        "S4:L1:atlas-engine",
+        "S4:L1:host-boundaries",
+        "S4:L2:atlas-system"
+      ]
+    },
+    {
+      "path": "packages/core/src/atlas-resource-links.ts",
+      "merge_blob": "07ac2be30089c66bc0f1a03d9308902522113b4c",
+      "current_blob": "07ac2be30089c66bc0f1a03d9308902522113b4c",
+      "group": "file-index-implementation",
+      "disposition": "PREPARED_CLAIM_REUSE",
+      "document_routes": [
+        "S4:L1:atlas-engine",
+        "S4:L1:host-boundaries",
+        "S4:L2:atlas-system"
+      ]
+    },
+    {
+      "path": "packages/core/src/atlas.ts",
+      "merge_blob": "f4f2b7d52996146cad77e28b559e9c08a4a295fb",
+      "current_blob": "f4f2b7d52996146cad77e28b559e9c08a4a295fb",
+      "group": "file-index-host-entry",
+      "disposition": "TARGETED_SUPPLEMENT",
+      "document_routes": [
+        "S4:L1:host-boundaries"
+      ]
+    },
+    {
+      "path": "packages/core/test/atlas-file-index.test.ts",
+      "merge_blob": "e7b6f6a3f444342428d1e3fd5d75ddca0fe90bfe",
+      "current_blob": "e7b6f6a3f444342428d1e3fd5d75ddca0fe90bfe",
+      "group": "file-index-regressions",
+      "disposition": "EVIDENCE_SCOPE_RETAINED",
+      "document_routes": [
+        "S4:L1:atlas-engine",
+        "S4:L1:host-boundaries"
+      ]
+    },
+    {
+      "path": "packages/core/test/atlas-module-resolver.test.ts",
+      "merge_blob": "0d10cc9a8374145fa3a4de583e72de9fe62ac71a",
+      "current_blob": "0d10cc9a8374145fa3a4de583e72de9fe62ac71a",
+      "group": "file-index-regressions",
+      "disposition": "EVIDENCE_SCOPE_RETAINED",
+      "document_routes": [
+        "S4:L1:atlas-engine",
+        "S4:L1:host-boundaries"
+      ]
+    },
+    {
+      "path": "packages/core/test/atlas-resource-links.test.ts",
+      "merge_blob": "c69bd796dd77fded1230413cda12c231055b6207",
+      "current_blob": "c69bd796dd77fded1230413cda12c231055b6207",
+      "group": "file-index-regressions",
+      "disposition": "EVIDENCE_SCOPE_RETAINED",
+      "document_routes": [
+        "S4:L1:atlas-engine",
+        "S4:L1:host-boundaries"
+      ]
+    }
+  ],
+  "original_evidence": [
+    {
+      "run": 49147190118,
+      "head": "73566819a05ee01c3237ab65b8c94cab0cd336ca",
+      "conclusion": "success",
+      "scope": "Core/app typecheck"
+    },
+    {
+      "run": 49155717019,
+      "head": "5dc5cba213a0420dc125a19ef5d8fc8c03941ea9",
+      "attempt": 2,
+      "conclusion": "success",
+      "scope": "Original integrated suite, failed first-attempt shards retained"
+    },
+    {
+      "run": 49159139873,
+      "head": "5dc5cba213a0420dc125a19ef5d8fc8c03941ea9",
+      "conclusion": "success",
+      "scope": "distribution bundle"
+    },
+    {
+      "run": 49160471532,
+      "head": "5dc5cba213a0420dc125a19ef5d8fc8c03941ea9",
+      "conclusion": "success",
+      "scope": "CLI archive"
+    },
+    {
+      "run": 49164026939,
+      "head": "facdc916554fc90599c8327a3878e0ad8abf194f",
+      "conclusion": "success",
+      "scope": "later nine-cell installed Beta, unsigned macOS/Windows; no rollout authorization"
+    }
+  ],
+  "patches": [
+    {
+      "key": "S4:L1:host-boundaries",
+      "base": {
+        "commit": "6e6774e5393f96b31d8ffb7ab85fee535616d75c",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-04/bodies/S4-L1-host-boundaries.md",
+        "git_blob": "9702dee38938be6f2aa5b862ebf9f6832868449c",
+        "bytes": 14001
+      },
+      "output": "bodies/S4-L1-host-boundaries.md",
+      "output_bytes": 14773,
+      "anchor": "## 3. Atlas host → pacote boundary → origens de domínio",
+      "patch": "**Complemento de materialidade #2009 — host do file-index.** A presença de `.atlas/file-index.json` seleciona o ramo explícito após health não vazio. O host enumera `git ls-files --full-name -z` sem optional locks/fsmonitor, com timeout de 30 s, até 32 MiB de stdout e 64.000 bytes de stderr. Falha de processo, status não zero ou truncamento recusam a enumeração (`Cannot enumerate tracked files`); a decodificação UTF-8 é fatal e uma falha do update retorna o erro do ramo. A presença da configuração não autoriza fallback silencioso para o indexador de linguagem. Isso delimita a aquisição; não amplia a prova de cobertura, freshness ou autoridade. Evidência: #2009, `packages/core/src/atlas.ts` no pin atual e recibos originais. Sem novo aceite.\n\n",
+      "prs": [
+        2009
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/atlas.ts",
+          "git_blob": "f4f2b7d52996146cad77e28b559e9c08a4a295fb"
+        }
+      ],
+      "reversal_exact": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l1.app-session",
+      "base": {
+        "commit": "6e6774e5393f96b31d8ffb7ab85fee535616d75c",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/ui-craft-1977/residual-02/bodies/s2.l1.app-session.md",
+        "git_blob": "ad9f002f626fad025036d991b78122508f2598d4",
+        "bytes": 64449
+      },
+      "output": "bodies/s2.l1.app-session.md",
+      "output_bytes": 65217,
+      "anchor": "## Navigation, settings and feature-family disposition",
+      "patch": "**Claim-level maintenance — #2009 Library read lifetime.** The 60-second reuse window applies to a successful `knowledge` result in the built-in server SDK/directory scope; pending matching reads can also be shared. Speculative reads use a 15-second abort timeout, not a 15-second guarantee for every Library read. Abort, failure and non-knowledge results do not populate the success cache; changing project/server invalidates the retained read, and explicit Refresh bypasses reuse. A released unfinished non-speculative read is aborted; a speculative prefetch can outlive its initiating view. These are local request-lifetime rules, not native publication, approval or authorization changes. Evidence: #2009 source pins and original qualification; no new verdict.\n\n",
+      "prs": [
+        2009
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/genesis-read.ts",
+          "git_blob": "ef6856ffa6eb8e7d62d313e1174925e8a4089882"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/pages/home.tsx",
+          "git_blob": "bb012e73ec1b98d6fb00aaff478d2d4c7ff2d579"
+        }
+      ],
+      "reversal_exact": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "summary": {
+    "merge_paths": 22,
+    "unchanged_current_blobs": 21,
+    "post_merge_drift_already_dispositioned": 1,
+    "new_patch_events": 2,
+    "accumulated_patch_events": 98,
+    "distinct_text_successors": 70
+  },
+  "limits": [
+    "Author-side scoped materiality at existing claim granularity only. No blanket semantic closure of other source paths or dependencies.",
+    "Source blobs and original CI results are not independent approval or native admission.",
+    "No product tests repeated, no publication, activation or cursor advancement."
+  ]
+}

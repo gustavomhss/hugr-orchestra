@@ -62,6 +62,10 @@ A [rodada 06](merge-maintenance/20261213/round-06/delta-ledger.json) materializa
 
 [Recibo de recuperação](merge-maintenance/20261213/historical-receipt-recovery.json): as 18 referências pendentes do artefato 16240166539 eram summaries J1/J2 das nove unidades Omni C01–C09. Os bytes originais foram localizados no commit `bdfebdb9fe6b5f2a921aef207cebe33b65cd6d20`; todos os 18 SHA-256 correspondem aos hashes esperados no `custody-delta.json` original. 562 + 18 = 580/580 referências com custódia exata, zero faltantes nessa população. O artefato anterior permanece congelado. Custódia não é novo parecer, requalificação, binding ou ativação; o roteiro residual de fontes e a dupla original continuam pendentes.
 
+### #2009 — disposição dos 22 paths no nível de claims
+
+[Ledger](merge-maintenance/20261213/atlas-2009-residual/delta-ledger.json): os 22 paths foram cruzados com os blobs do merge e de dev (21 iguais; o guia Atlas tem drift já tratado na rodada 06). Reaproveitadas as provas originais e os deltas existentes de Library, indexação e reader; dois suplementos delimitados registram os limites da enumeração no host e o timeout/cache da leitura especulativa. O picker macOS permanece evidência de qualificação, não autorização de produto. Total 98 eventos / 70 sucessores; os 580 recibos históricos seguem recuperados. Sem repetir testes, novo parecer, binding, publicação, ativação ou avanço de cursor. As demais rotas residuais continuam abertas.
+
 ## Diretriz do proprietário — manutenção incremental por merge (13/12/2026)
 
 **Esta diretriz substitui a fila de requalificação documental integral descrita nos checkpoints históricos abaixo.** O proprietário determinou que o Genesis seja mantido incrementalmente pelo Git: acompanhar os merges e atualizar o conhecimento afetado, não refazer sua qualificação a cada alteração do codebase. Os checkpoints, resultados, pareceres, artefatos e limitações anteriores permanecem preservados; não são uma lista automática de novas tarefas.
