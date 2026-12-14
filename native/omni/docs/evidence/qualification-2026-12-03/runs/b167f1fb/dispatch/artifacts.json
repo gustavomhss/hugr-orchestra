@@ -1,0 +1,42 @@
+[
+  {
+    "id": 16821980767,
+    "node_id": "MDg6QXJ0aWZhY3QxNjgyMTk4MDc2Nw==",
+    "name": "dispatch-windows-2025",
+    "size_in_bytes": 113249,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16821980767",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16821980767/zip",
+    "expired": false,
+    "digest": "sha256:252484721ae535639694c7b0c198d02a2492a4b6176152fb49f90dda9fd447ac",
+    "created_at": "2026-12-14T23:18:22Z",
+    "updated_at": "2026-12-14T23:18:22Z",
+    "expires_at": "2027-01-13T23:18:21Z",
+    "workflow_run": {
+      "id": 49417345944,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-k4-dispatch",
+      "head_sha": "b167f1fbe5780b9c0f6e3d7fedf3afa180d897c0"
+    }
+  },
+  {
+    "id": 16821222631,
+    "node_id": "MDg6QXJ0aWZhY3QxNjgyMTIyMjYzMQ==",
+    "name": "dispatch-windows-2022",
+    "size_in_bytes": 109011,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16821222631",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16821222631/zip",
+    "expired": false,
+    "digest": "sha256:ca9949479d9f627b985242c3ae1ae11ea218d539f6d11fe1a8cb146ee08ab799",
+    "created_at": "2026-12-14T23:18:53Z",
+    "updated_at": "2026-12-14T23:18:53Z",
+    "expires_at": "2027-01-13T23:18:52Z",
+    "workflow_run": {
+      "id": 49417345944,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-k4-dispatch",
+      "head_sha": "b167f1fbe5780b9c0f6e3d7fedf3afa180d897c0"
+    }
+  }
+]

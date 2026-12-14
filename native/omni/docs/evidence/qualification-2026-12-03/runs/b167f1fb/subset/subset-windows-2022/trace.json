@@ -1,0 +1,315 @@
+{
+  "diagnosticOnly": true,
+  "head": "ac423e288a432ca24924630157e34323a0e21e8c",
+  "run": "49418328592",
+  "kernel": "10.0.20348",
+  "image": "20261207.389.1",
+  "git": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+  "commits": {
+    "semver": "3e64fdbfce78bfbd2eb97bdbdc50ce4d62c9831b",
+    "commander": "bd4ae263f6966183f3c9e8b105fb5ae3c568c047"
+  },
+  "gitHash": "e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0",
+  "bin": "e56207e2d305a1d1bcef6f93b7b8e07c1c3aa75ba25afb99ae50794d8e6d6684",
+  "input": "88be426bd27ada789e28759a14a7271349c077891ce039e00c99d194519f2b12",
+  "cpus": [
+    "AMD EPYC 7763 64-Core Processor                ",
+    "AMD EPYC 7763 64-Core Processor                ",
+    "AMD EPYC 7763 64-Core Processor                ",
+    "AMD EPYC 7763 64-Core Processor                "
+  ],
+  "order": [
+    0,
+    14,
+    7,
+    14,
+    7,
+    0,
+    7,
+    0,
+    14,
+    7,
+    14,
+    0,
+    0,
+    7,
+    14,
+    14,
+    0,
+    7
+  ],
+  "setup": [
+    {
+      "ms": 1585.9142,
+      "idle": [
+        127187,
+        132093,
+        124031,
+        127203
+      ]
+    },
+    {
+      "ms": 6599.9848,
+      "idle": [
+        132203,
+        137109,
+        129046,
+        132203
+      ]
+    },
+    {
+      "ms": 11609.1729,
+      "idle": [
+        137203,
+        142125,
+        134046,
+        137234
+      ]
+    },
+    {
+      "ms": 16611.0337,
+      "idle": [
+        142171,
+        147109,
+        139015,
+        142234
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "i": 0,
+      "mask": 0,
+      "before": 1797290471835,
+      "after": 1797290479681,
+      "cpu": {
+        "user": 6.25,
+        "system": 18.15625,
+        "faults": 1218750,
+        "processes": 642
+      },
+      "hash": "9f2d3de375ad749e99815a0ce2722b660f5effa14da0768cbd3faba288b309ea"
+    },
+    {
+      "i": 1,
+      "mask": 14,
+      "before": 1797290479684,
+      "after": 1797290486429,
+      "cpu": {
+        "user": 6.421875,
+        "system": 17.859375,
+        "faults": 1218978,
+        "processes": 642
+      },
+      "hash": "e0e2855d599dc28e4be91291d7aa4aca9301f8501cfdc3185be001dd1211fec7"
+    },
+    {
+      "i": 2,
+      "mask": 7,
+      "before": 1797290486431,
+      "after": 1797290493217,
+      "cpu": {
+        "user": 6.75,
+        "system": 17.59375,
+        "faults": 1218957,
+        "processes": 642
+      },
+      "hash": "f937700a71fd80d423705ea94336f38e2441f9bf0e01e5227e96a7e1af27b528"
+    },
+    {
+      "i": 3,
+      "mask": 14,
+      "before": 1797290493220,
+      "after": 1797290500036,
+      "cpu": {
+        "user": 6.203125,
+        "system": 18.21875,
+        "faults": 1219840,
+        "processes": 642
+      },
+      "hash": "81f9c59987d49789ed2b501318964522d4e9607de47381c790820bfb14a95a56"
+    },
+    {
+      "i": 4,
+      "mask": 7,
+      "before": 1797290500038,
+      "after": 1797290506833,
+      "cpu": {
+        "user": 6.171875,
+        "system": 18.25,
+        "faults": 1218907,
+        "processes": 642
+      },
+      "hash": "96fe9472182919ba352c0211184dba897d9c8fb626942455d8511523a4e24129"
+    },
+    {
+      "i": 5,
+      "mask": 0,
+      "before": 1797290506835,
+      "after": 1797290513613,
+      "cpu": {
+        "user": 6.65625,
+        "system": 17.5625,
+        "faults": 1218471,
+        "processes": 642
+      },
+      "hash": "3e8944d29354974853783e937a80be32399117f1dc90b202f09b6bb8ea8f263c"
+    },
+    {
+      "i": 6,
+      "mask": 7,
+      "before": 1797290513615,
+      "after": 1797290520382,
+      "cpu": {
+        "user": 6.546875,
+        "system": 17.828125,
+        "faults": 1218792,
+        "processes": 642
+      },
+      "hash": "fe7f1dff6f44c733a7bf60cf30eed6c67547236ac925d827444503d0811d21dc"
+    },
+    {
+      "i": 7,
+      "mask": 0,
+      "before": 1797290520383,
+      "after": 1797290527142,
+      "cpu": {
+        "user": 6.0625,
+        "system": 18.15625,
+        "faults": 1218212,
+        "processes": 642
+      },
+      "hash": "6087ccf26a55e1cda7acebd513515322f1ee3b5fa4d047fc3a4627875301bc41"
+    },
+    {
+      "i": 8,
+      "mask": 14,
+      "before": 1797290527144,
+      "after": 1797290533870,
+      "cpu": {
+        "user": 6.25,
+        "system": 17.953125,
+        "faults": 1219112,
+        "processes": 642
+      },
+      "hash": "df88cb67fc24b33021413a287178d361adcdb8909e8855fa7327391f108b54a0"
+    },
+    {
+      "i": 9,
+      "mask": 7,
+      "before": 1797290533871,
+      "after": 1797290540647,
+      "cpu": {
+        "user": 6.359375,
+        "system": 17.859375,
+        "faults": 1219548,
+        "processes": 642
+      },
+      "hash": "550b41d6970623f358bf55affc128eaa4da5654065585517c2a10a8b1cb4d4ad"
+    },
+    {
+      "i": 10,
+      "mask": 14,
+      "before": 1797290540648,
+      "after": 1797290547425,
+      "cpu": {
+        "user": 6.09375,
+        "system": 18.265625,
+        "faults": 1219750,
+        "processes": 642
+      },
+      "hash": "7ec3067b5b82b73e9d7d649ef4a2e7dde5fe6b6c1caa2b0643b3661b3100defd"
+    },
+    {
+      "i": 11,
+      "mask": 0,
+      "before": 1797290547426,
+      "after": 1797290554250,
+      "cpu": {
+        "user": 6.09375,
+        "system": 18.40625,
+        "faults": 1219341,
+        "processes": 642
+      },
+      "hash": "1462a8533fa6bbbd72bc96597c5da6acd450d45fb574a0c96752fe4c85198138"
+    },
+    {
+      "i": 12,
+      "mask": 0,
+      "before": 1797290554251,
+      "after": 1797290561008,
+      "cpu": {
+        "user": 5.890625,
+        "system": 18.15625,
+        "faults": 1218929,
+        "processes": 642
+      },
+      "hash": "8baa970cfc3c6df30f69d49ac28752545ada36856aafca2f9230bf8a3e67521d"
+    },
+    {
+      "i": 13,
+      "mask": 7,
+      "before": 1797290561010,
+      "after": 1797290567781,
+      "cpu": {
+        "user": 6.5,
+        "system": 17.84375,
+        "faults": 1219001,
+        "processes": 642
+      },
+      "hash": "ea54bb7ea34bd3f14b9e56c213661ead87dfaf3aa65c347f7c5ae40590e7ca42"
+    },
+    {
+      "i": 14,
+      "mask": 14,
+      "before": 1797290567783,
+      "after": 1797290574552,
+      "cpu": {
+        "user": 6.234375,
+        "system": 18.0625,
+        "faults": 1219593,
+        "processes": 642
+      },
+      "hash": "b1ebb4edb5c8fb2954c31acc1e6512221b2109b5c09c17f4dd7c5fd14b9678d8"
+    },
+    {
+      "i": 15,
+      "mask": 14,
+      "before": 1797290574554,
+      "after": 1797290581360,
+      "cpu": {
+        "user": 6.515625,
+        "system": 18.09375,
+        "faults": 1219816,
+        "processes": 642
+      },
+      "hash": "25ba55eae8ce112c6965ce356c537b300533092685b4daa27ee3bad5d025d5a5"
+    },
+    {
+      "i": 16,
+      "mask": 0,
+      "before": 1797290581361,
+      "after": 1797290588225,
+      "cpu": {
+        "user": 6.078125,
+        "system": 18.171875,
+        "faults": 1218854,
+        "processes": 642
+      },
+      "hash": "7f016cfa70ce62b5c4a5a02593baba460f1892cfb9260426cee09d5aec81c3ea"
+    },
+    {
+      "i": 17,
+      "mask": 7,
+      "before": 1797290588227,
+      "after": 1797290595010,
+      "cpu": {
+        "user": 6.390625,
+        "system": 18.078125,
+        "faults": 1219411,
+        "processes": 642
+      },
+      "hash": "786a66f5bc52dd3c521604a2094b6af97182f4359e84b937bccff288838010b3"
+    }
+  ]
+}

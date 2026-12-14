@@ -1,0 +1,152 @@
+{
+  "0": {
+    "batches": 384,
+    "totalP95Ns": 111514900,
+    "pidP95Ns": [
+      1005400,
+      937400,
+      998100,
+      1012200,
+      1182500,
+      1114600,
+      1070400,
+      1094400,
+      1056900,
+      1026600
+    ],
+    "slow": 72,
+    "preemptedSlow": 72,
+    "slowByPosition": [
+      0,
+      0,
+      0,
+      0,
+      10,
+      16,
+      10,
+      16,
+      12,
+      8
+    ],
+    "slowByStartingCpu": [
+      51,
+      15,
+      4,
+      2
+    ],
+    "sixthByStartingCpu": [
+      52,
+      162,
+      62,
+      108
+    ],
+    "slowSixthByStartingCpu": [
+      14,
+      1,
+      0,
+      1
+    ],
+    "slowSixthWithPreemption": 16,
+    "slowSixthWithMigration": 14
+  },
+  "14": {
+    "batches": 384,
+    "totalP95Ns": 110553400,
+    "pidP95Ns": [
+      1024000,
+      883900,
+      998800,
+      1020500,
+      1075300,
+      1022500,
+      1027400,
+      1021200,
+      1048400,
+      1023000
+    ],
+    "slow": 29,
+    "preemptedSlow": 15,
+    "slowByPosition": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      3,
+      7,
+      10,
+      7
+    ],
+    "slowByStartingCpu": [
+      0,
+      22,
+      3,
+      4
+    ],
+    "sixthByStartingCpu": [
+      0,
+      198,
+      104,
+      82
+    ],
+    "slowSixthByStartingCpu": [
+      0,
+      2,
+      0,
+      0
+    ],
+    "slowSixthWithPreemption": 2,
+    "slowSixthWithMigration": 2
+  },
+  "7": {
+    "batches": 384,
+    "totalP95Ns": 110508300,
+    "pidP95Ns": [
+      1033400,
+      876600,
+      986800,
+      1023700,
+      8230500,
+      7495100,
+      1070800,
+      7554000,
+      1043900,
+      1034100
+    ],
+    "slow": 115,
+    "preemptedSlow": 111,
+    "slowByPosition": [
+      0,
+      0,
+      0,
+      1,
+      39,
+      25,
+      12,
+      23,
+      10,
+      5
+    ],
+    "slowByStartingCpu": [
+      93,
+      19,
+      3,
+      0
+    ],
+    "sixthByStartingCpu": [
+      83,
+      200,
+      101,
+      0
+    ],
+    "slowSixthByStartingCpu": [
+      21,
+      3,
+      1,
+      0
+    ],
+    "slowSixthWithPreemption": 25,
+    "slowSixthWithMigration": 24
+  }
+}

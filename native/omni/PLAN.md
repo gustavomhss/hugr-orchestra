@@ -1,5 +1,15 @@
 # hugr-omni — Plano de execução
 
+## 14/12/2026 · K4 v2 no Windows x64 padrão do GitHub Actions
+
+[Diagnósticos 49417345944 e 49418328592](docs/evidence/qualification-2026-12-03/runs/b167f1fb/README.md).
+A preempção na CPU lógica 0 coincidiu com atrasos no Server 2022 em dois processadores.
+Excluir essa CPU diminuiu os eventos acima de 3 ms no 2022 e os aumentou no 2025.
+Rejeitar a mudança geral de afinidade. Os diagnósticos são descartáveis. Não integrar
+`omni-k4-dispatch` ou `omni-k4-subset`. Manter o critério e a reprovação de 49141137679.
+Usar somente GitHub Actions. Dezesseis CPUs não são pré-requisito do K4. Sem prova de
+margem, oficial, merge ou publicação.
+
 ## 13/12/2026 · Insumos de margem no Mac Intel
 
 [CI 49145876984](docs/evidence/qualification-2026-12-03/runs/6f3666a5/README.md) compilou e identificou
