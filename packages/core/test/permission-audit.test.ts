@@ -1,5 +1,6 @@
 import { expect } from "bun:test"
 import path from "path"
+import { symlink, unlink } from "node:fs/promises"
 import { eq } from "drizzle-orm"
 import { Deferred, Effect, Fiber, Schema } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
@@ -292,6 +293,108 @@ for (const name of ["write", "bash", "grep", "glob"] as const) {
         expect((yield* fs.readFileString(path.join(location.directory, target))).trim()).toBe("granted")
         expect(yield* fs.exists(path.join(location.directory, blocked))).toBe(false)
       }
+    }),
+  )
+}
+
+// Real native searches, not the missing-ripgrep fixture. Use only disposable Linux paths.
+for (const name of ["grep", "glob"] as const) {
+  it.live.skipIf(process.platform !== "linux")(`native ${name} honors external-directory denial despite a project grant`, () =>
+    Effect.gen(function* () {
+      expectSpawn(import.meta.path)
+      yield* setup([
+        { action: "external_directory", resource: "*", effect: "ask" },
+        { action: name, resource: "*", effect: "allow" },
+      ])
+      const location = yield* Location.Service
+      const saved = yield* PermissionSaved.Service
+      const registry = yield* ToolRegistry.Service
+      const fs = yield* FSUtil.Service
+      const external = yield* Effect.acquireRelease(
+        Effect.promise(() => tmpdir()),
+        (dir) => Effect.promise(() => dir[Symbol.asyncDispose]()),
+      )
+      const directory = yield* fs.realPath(external.path)
+      const file = "external-only.txt"
+      const sentinel = "BOUNDARY-external"
+      yield* fs.writeFileString(path.join(directory, file), sentinel)
+      yield* saved.add({ projectID: location.project.id, action: "external_directory", resources: [path.join(directory, "*")] })
+      const tools = yield* registry.materialize()
+      const invoke = (id: string) => tools.settle({
+        ...toolIdentity, sessionID, agent: agentID,
+        call: { type: "tool-call", name, id, input: { path: directory, pattern: name === "grep" ? "BOUNDARY" : "*.txt" } },
+      })
+      const accepted = yield* invoke("external-allowed")
+      expect(accepted.result.type).toBe("text")
+      expect(String(accepted.result.value)).toContain(name === "grep" ? sentinel : file)
+      yield* sessionRules([{ action: "external_directory", resource: "*", effect: "deny" }])
+      const before = Omni.snapshot()
+      const refused = yield* invoke("external-denied")
+      expect(refused.result.type).toBe("error")
+      expect(JSON.stringify(refused)).not.toContain(sentinel)
+      expect(JSON.stringify(refused)).not.toContain(file)
+      expect(Omni.snapshot()).toEqual(before)
+    }),
+  )
+
+  it.live.skipIf(process.platform !== "linux")(`native ${name} refuses a search root changed during consent`, () =>
+    Effect.gen(function* () {
+      expectSpawn(import.meta.path)
+      yield* setup([
+        { action: "external_directory", resource: "*", effect: "deny" },
+        { action: name, resource: "*", effect: "ask" },
+      ])
+      const location = yield* Location.Service
+      const registry = yield* ToolRegistry.Service
+      const fs = yield* FSUtil.Service
+      const permission = yield* PermissionV2.Service
+      const events = yield* EventV2.Service
+      const external = yield* Effect.acquireRelease(
+        Effect.promise(() => tmpdir()),
+        (dir) => Effect.promise(() => dir[Symbol.asyncDispose]()),
+      )
+      const link = path.join(location.directory, "search-root")
+      yield* fs.writeFileString(path.join(location.directory, "private", "internal-only.txt"), "BOUNDARY-internal")
+      yield* fs.writeFileString(path.join(external.path, "external-only.txt"), "BOUNDARY-external")
+      yield* Effect.promise(() => symlink(path.join(location.directory, "private"), link))
+      const tools = yield* registry.materialize()
+      const invoke = (id: string, changed: boolean) => Effect.scoped(Effect.gen(function* () {
+        const asked = yield* Deferred.make<PermissionV2.Request>()
+        const unsubscribe = yield* events.listen((event) =>
+          event.type === PermissionV2.Event.Asked.type
+            ? Deferred.succeed(asked, Schema.decodeUnknownSync(PermissionV2.Request)(event.data)).pipe(Effect.asVoid)
+            : Effect.void,
+        )
+        yield* Effect.addFinalizer(() => unsubscribe)
+        const waiting = yield* tools.settle({
+          ...toolIdentity, sessionID, agent: agentID,
+          call: { type: "tool-call", name, id, input: { path: "search-root", pattern: name === "grep" ? "BOUNDARY" : "*.txt" } },
+        }).pipe(Effect.forkChild)
+        const request = yield* Effect.raceFirst(
+          Deferred.await(asked),
+          Fiber.join(waiting).pipe(Effect.andThen(Effect.fail(new Error("search did not wait for consent")))),
+        )
+        expect(request.action).toBe(name)
+        if (changed) yield* Effect.promise(async () => {
+          await unlink(link)
+          await symlink(external.path, link)
+        })
+        const before = Omni.snapshot()
+        yield* permission.reply({ requestID: request.id, reply: "once" })
+        const result = yield* Fiber.join(waiting)
+        if (!changed) {
+          expect(result.result.type).toBe("text")
+          expect(String(result.result.value)).toContain(name === "grep" ? "BOUNDARY-internal" : "internal-only.txt")
+          expect(Omni.snapshot().spawns).toBeGreaterThan(before.spawns)
+        } else {
+          expect(result.result.type).toBe("error")
+          expect(JSON.stringify(result)).not.toContain("BOUNDARY-external")
+          expect(JSON.stringify(result)).not.toContain("external-only.txt")
+          expect(Omni.snapshot()).toEqual(before)
+        }
+      }))
+      yield* invoke("stable-consent", false)
+      yield* invoke("changed-consent", true)
     }),
   )
 }
