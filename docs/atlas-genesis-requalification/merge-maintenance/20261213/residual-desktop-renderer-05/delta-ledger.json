@@ -1,0 +1,2518 @@
+{
+  "schema": "genesis.residual-desktop-renderer-author-supplement/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "previous_immutable_review_artifacts": [
+    16708394899,
+    16710606247,
+    16709863438,
+    16711306152
+  ],
+  "previous_operator_index": 16710817541,
+  "patches": [
+    {
+      "key": "s2.l1.desktop-web",
+      "id": "S2:s2.l1.desktop-web",
+      "base": {
+        "commit": "ac142cbb7cfc75f6eaad114558984d505ffaa658",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/final-contract-deltas/bodies/s2.l1.desktop-web.md",
+        "git_blob": "30a2fd97ae9045b803dcf5e940e8531095c0da76",
+        "bytes": 45325
+      },
+      "output": {
+        "commit": "436c06218a1d8e4529052f42c71c735095ca9903",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-desktop-renderer-05/bodies/s2.l1.desktop-web.md",
+        "git_blob": "e4a7eefe2f99b43d4fdb17cef487bf1a3c35af26",
+        "bytes": 47306
+      },
+      "anchor": "## Open evidence and maintenance consequences",
+      "patch": "**Residual Desktop/Renderer delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** The packaged entry now dynamically loads desktop-main and waits only for its bounded macOS launch handoff, not renderer or authenticated-server readiness. The owned child remains default; only explicit shared mode selects the daemon. Output-directory resolution handles split main chunks; existing install state is captured before startup creates profile files. Resource and shell acquisition overlap, with failures preserved; lazy imports of Core Location/capability services and the daemon client defer work, rather than establish availability. Listener notification primes one CPU sample; startup tracing now includes process CPU counters. Shell selection honors a supplied SHELL, and settings access belongs to the lazy store. Deep-link IPC carries one bounded delivery ID; trusted live renderer send/ack and retained redelivery remain separate from successful navigation or an external effect. Cross-document navigation and renderer failure pause readiness; tray navigation uses the same admitted ingress. The build uses Desktop-specific theme preload, not the web inline script. Database backup guidance now separates restored transcript from filesystem/external effects and warns about pending admitted work; first-run guidance routes setup before a new prompt. The installed and smoke sources describe distinct exact-package, Atlas reader, startup, credential ACL, synthetic task, provider and MCP observation scopes; preserve their existing run identities. Startup, cache, custody, renderer-policy and outbox fixtures are source assertions only; bulk outbox seeding is fixture setup, not a production write route. No package signing, startup latency, restore, live account, tool execution or test pass is inferred here.\n\nSource identities and bounded fixture routes: residual-desktop-renderer-05 ledger. Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/cli/package.json",
+          "git_blob": "043cf791886fafcd1ca555b58f09d79553ae2c9a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/cli/src/commands/handlers/serve-runtime.ts",
+          "git_blob": "64d0e71aa77dc77c682e871763cfd4c7f920d045"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/cli/src/omni-entry.ts",
+          "git_blob": "a1824a606dc68f7eee5f5a00b35cab70c8d1e068"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/cli/src/services/daemon.ts",
+          "git_blob": "bc4cc52f0bef5d2792feab526cfc27dbb48026a1"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/cli/test/attach-genesis-artifacts.test.ts",
+          "git_blob": "544938d8623b430c33d5bec84b782399043b4e27"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/cli/test/build-runtime.test.ts",
+          "git_blob": "528257fc72ee53e43060e38b238b4f2eab864de0"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/cli/test/fixture/native-roster.ts",
+          "git_blob": "3f62747bee9e862d34d9b7f2b3fb14035b4072f7"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/cli/test/fixture/product-host.ts",
+          "git_blob": "9cabad3eeca7137ad7a5c5a4b14e408dfb2cc620"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/cli/test/product-host.test.ts",
+          "git_blob": "969d8425a5a14a718fbc9bdf252d200323cc63a3"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/cli/test/release-live-mcp.ts",
+          "git_blob": "4367750b518f3f29900b8bf19acc8bd488def38d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/cli/test/release-live-provider.ts",
+          "git_blob": "a823a2f111df04273ed0c8eb24f06d0a2ddc919c"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/electron.vite.config.ts",
+          "git_blob": "438e38b2d1f112ff39fe3175acd0032a436f4a23"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/scripts/cli-staging.test.ts",
+          "git_blob": "f15a2ba5d646f555caabed4c2f89182fe44830c3"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/README.md",
+          "git_blob": "6c3e19fb8f0d5260faa0249185d55225c6f3f823"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/activity-custody.ts",
+          "git_blob": "1ba982fd15c812a29fa56dc629b7b2f866ef4204"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/background-cli.ts",
+          "git_blob": "9c9a8f8e6bd6f05c1eec092abbf31c46e59e4a44"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/cli-cache.test.ts",
+          "git_blob": "503d28a24f53b4105aa81e40a7ac0eadc1f533af"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/deep-links.test.ts",
+          "git_blob": "bf6ca23738d0a392058d7cb1c996632e4d450958"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/desktop-main.ts",
+          "git_blob": "cae123c5068970bcc3409035d9e1b40effbd4eeb"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/desktop-startup.test.ts",
+          "git_blob": "e8ae7d64d757ffd798e2b8f808a1abf4db7e5178"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/disk-cache.test.ts",
+          "git_blob": "0a5fcf05bec36bef3c259df4233363837f71896b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/index.test.ts",
+          "git_blob": "995eb554cbaa75d9012f91c7178cc6564dccb303"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/index.ts",
+          "git_blob": "d7e8bd451b62a33ca7c48053344bff0e06e048d3"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/install-state.test.ts",
+          "git_blob": "fce9c31fb78010bf168587cddd891c0a76ec8540"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/install-state.ts",
+          "git_blob": "afedff5d6e1fd47c1df0e8937956cb3d1c89b38c"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/ipc.ts",
+          "git_blob": "4ba27e9d3fb5cdd982dacec5381d26817c116d6b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/live-delivery-manager.node.test.ts",
+          "git_blob": "00e845bf9170ecdfb12f7ee956707300ca63e4be"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/live-outbox-seed.fixture.ts",
+          "git_blob": "5b0943d5aa66f06628db476b22359c9da99bc62c"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/live-outbox.node.test.ts",
+          "git_blob": "94b3a398b6036107854eb49ace3e42b160e0b7e2"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/live-tray.ts",
+          "git_blob": "3da63047f2509d6ca8b1086186986390aef2a9fa"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/native-fixture-diagnostics.test.ts",
+          "git_blob": "e94c176f2e3b8246ac8b9b967eaeb13f28e8b24d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/onboarding.ts",
+          "git_blob": "e2e64a22c3f6dcfa01282f6c7fc03bf3e4b891b5"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/owned-serve-wakeup.test.ts",
+          "git_blob": "a8c801d3e701804d38f9efe1792ccb6db3028972"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/owned-serve.test.ts",
+          "git_blob": "bade1f672466024928c6c22066d7ad450d587e58"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/renderer-origin.test.ts",
+          "git_blob": "19a8b37287e09ccefe5eb1b8391005700fe7b2b3"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/ripgrep-env.ts",
+          "git_blob": "c6ab39cefc9bfb9d5f69bba4c3fe4883496c9717"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/server.ts",
+          "git_blob": "9946364a08792902f79c5613a0666a9c8d054332"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/shell-env.ts",
+          "git_blob": "22e1471195ef01f0bd0b8ca1bbdc57a22582e41b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/store.ts",
+          "git_blob": "f117e89fc57cd396c2e732166d119efda233512a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/windows.ts",
+          "git_blob": "aa52e5503d2c052dde61b746e9db4c10f02bd659"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/preload/index.ts",
+          "git_blob": "f6d7cceb462f613fdee19c6eb03321cd92121125"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/preload/types.ts",
+          "git_blob": "a19e49fbc97e15cb7313435844d603f22f69b365"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/renderer/deep-links.ts",
+          "git_blob": "9ca8d161a178422ff48a34bf2138d0827c49a00a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/renderer/html.test.ts",
+          "git_blob": "9208db7a6a8aee96fb26c42aa1fdaff7015fd3f9"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/atlas-delivery/build-installed-driver.ts",
+          "git_blob": "8996578afde98df30a113d0e652dfb1ee31f5e1c"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/atlas-delivery/installed-release-picker.ps1",
+          "git_blob": "716f991e861ca782ba771a969d4de8b44a6cbe41"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/atlas-delivery/journey.ts",
+          "git_blob": "a9625a832a3f2ebe4ddacbe6f6ef35c5331dbc82"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/atlas-delivery/tsconfig.json",
+          "git_blob": "73e874ad48703f2718cfee20ca96b9cc930639ca"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/atlas-platform-delivery/package.inputs.test.ts",
+          "git_blob": "9c3129e5f068b9ef2b3f7e2401ea5b8feb3b932f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/atlas-platform-delivery/package.inputs.ts",
+          "git_blob": "5289ed7c1744a3323ad2808b41812839cdaaf05d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/installed-release/appearance.ts",
+          "git_blob": "0576148fe76325de9145e9258549bf04a9103149"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/installed-release/daily-task.ts",
+          "git_blob": "06f898fdd8dc72ded878d984b7fd7cdbaa54b0be"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/installed-release/linux.ts",
+          "git_blob": "0a3163f14948fdbdb88f0f5dfbbaf59fb5364d67"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/installed-release/live-contract.ts",
+          "git_blob": "f3e2d790d1827f9eaac408630aac81955a9780c3"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/installed-release/live-relay.ts",
+          "git_blob": "ce9e85e69bfca6b08755ea7e1f57094ef5574311"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/installed-release/prepare-linux.ts",
+          "git_blob": "b7203a2b478be75176e38f4050eb1a6d42d16c90"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/installed-release/prepare-windows.ps1",
+          "git_blob": "3f040f4bb8f6f5f938add9bb152c68c6a520725f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/installed-release/prepare.ts",
+          "git_blob": "41e2b4bbeba8ec169d95a20f1c2f6d362dc605b4"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/installed-release/task-peer.test.ts",
+          "git_blob": "5fbff045223354ece86931f82ef892cffdcc45e6"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/installed-release/task-peer.ts",
+          "git_blob": "41b25a6976e9c8888fa0ab9542dc0b37598cb413"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/installed-release/windows-acl.ps1",
+          "git_blob": "8efdbbca256ed6f90b9ddf18a74a8b383b7b2578"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/installed-release/windows-acl.ts",
+          "git_blob": "d41b12f501f28a9d38dea0f442481a8c76e3dd4f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/omni-smoke/build-mac-startup.ts",
+          "git_blob": "a2a88aab49f0de0347c0887a216443b34a702988"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/omni-smoke/genesis-fixture.ts",
+          "git_blob": "a16fcb4e3e6acb7bd1bd64a631c4d43577b014a5"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/omni-smoke/genesis.ts",
+          "git_blob": "8f14622c6ffa7b2a6e7598df75466e9425d6c15f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/omni-smoke/mac-startup.ts",
+          "git_blob": "504fd3fb81222df4eb26f26f4604a1450a67caa5"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/test/omni-smoke/tsconfig.json",
+          "git_blob": "f8301b30e862ad5bd3dfbeef85113c84649c5452"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/database-backups.md",
+          "git_blob": "ed34b572d703b95eb0d175c4006f23dd181b9f8b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/first-run.md",
+          "git_blob": "79813e82d953d60ff85f799f60bbc8388b6f30d8"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/desktop-startup.ts",
+          "git_blob": "31ca0dfa832ee6b5eafc2e1b5748978e044c50a3"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l1.app-session",
+      "id": "S2:s2.l1.app-session",
+      "base": {
+        "commit": "5fb0c6ee7578b6d7668a488cdbc24bea72b36121",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-family-02/bodies/s2.l1.app-session.md",
+        "git_blob": "d11935343b09168ccb23b6b04371dd358fcb3fa8",
+        "bytes": 68134
+      },
+      "output": {
+        "commit": "d68be277e4e1ecc0490e3571278964187ae1c658",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-desktop-renderer-05/bodies/s2.l1.app-session.md",
+        "git_blob": "68cab21cd139a3b98797c14f2baf36052ebbbeac",
+        "bytes": 70197
+      },
+      "anchor": "## Assets, localization and verification evidence",
+      "patch": "**Residual Desktop/Renderer delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** Home's readiness action checks the selected directory, distinguishes setup/error/ready and does not send a prompt; an empty reporting period is not a new-project identity. Engine DTO/projection accepts Agent.EngineID and keeps unavailable configured hosts visible through their existing picker boundary. Provider search clears/restores focus and distinguishes an empty filtered result; human-workflow labels match the requirement for a real work step. Session Git initialization captures the selected server/directory and updates the captured project catalog and state together; existing sessions stay history and continuing in the Git project uses a new draft, not silent reassignment. Deferred focus restoration cannot replace a newer focus intent. The timeline projects settled server-scoped history through one membership snapshot for its visible turns and row index, avoids blocking warm tabs on a no-op refresh and guards delayed refresh by current session/server; message sort keys pad the timestamp before ID. File search reuses placeholders only in the same workspace, blocks pending/error selection and exposes retry, with accessible loading and directionality. Native workflow permission UI requires a fresh reply rather than a saved grant. Deep-link admission validates bounded delivery shape, drains stored deliveries and acknowledges accepted work, retaining unhandled pending entries on failure; this is not cross-process exactly-once. Targeted renderer fixture declarations cover model/agent/skill identity, Home, projects, workspaces, governance, workflows, timeline/reconnect, file tabs, controlled benchmark streams, mock transport and retained research artifacts. Their presence does not prove execution, real account access or native admission. Timing estimates are scheduling inputs only.\n\nSource identities and bounded fixture routes: residual-desktop-renderer-05 ledger. Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/orchestra/agent-picker.browser.test.ts",
+          "git_blob": "36b0e77502f243f25330aec15e721ac5e3e80477"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/orchestra/agent-picker.fixture.tsx",
+          "git_blob": "e29c4982a69de1a0a3283efeff511f5e0bf387bf"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/orchestra/agent-skill-tree-design.spec.ts",
+          "git_blob": "b7dca213dba93435cc9b0fbe3b25680fd4402523"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/orchestra/chapter-agents.fixture.ts",
+          "git_blob": "8a4ca97e81ddeb934a8aab8a2a39477275cf683a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/orchestra/chapter-agents.spec.ts",
+          "git_blob": "0cf9e7adef1fb8170e1c9d1e5b38099cf499e116"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/orchestra/chapter-kpis.spec.ts",
+          "git_blob": "270b4b21f0486adf0b7581d9bc3cef0772ea763a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/orchestra/chapter-providers.spec.ts",
+          "git_blob": "950f42a515f59064158fd72072679cabd6df1b06"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/orchestra/chapter-workspaces.spec.ts",
+          "git_blob": "56b05f53c6da482db69bc15695e373ed4f36f662"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/orchestra/compact-navigation.fixture.ts",
+          "git_blob": "1577037fe39ee15d0a7f77f4b2c6209730407e53"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/orchestra/governance.fixture.ts",
+          "git_blob": "2902da71e00efa6818c94d58a40686193e9d4ddd"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/orchestra/governance.spec.ts",
+          "git_blob": "c2c1fd2fe8d13b83c1149df8f0b16483fea37a68"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/orchestra/home-session-start.spec.ts",
+          "git_blob": "500bad0df0bb22a7eafa6a6bf20171f7eb2f749a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/orchestra/project-git-init.spec.ts",
+          "git_blob": "58ffb8f9e14700ad77148b41aeb1ac98c1ef9e48"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/orchestra/skills-catalog-design.spec.ts",
+          "git_blob": "0649848cb078302a842b16def8b334b7e0cbce05"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/orchestra/workflow-lifetime.spec.ts",
+          "git_blob": "b6bc8a8af2cca9217c12feb898e8ec384947e9a8"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/performance/timeline/persistent-event-stream.ts",
+          "git_blob": "9ec39bdeea473abb47e1ea10a42b4743ae9557ce"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/performance/unit/persistent-event-stream.test.ts",
+          "git_blob": "dc5f24be096da99d768ae493d01782a08a35cb98"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/regression/cross-server-tab-close.spec.ts",
+          "git_blob": "5ea627c5538882d6d7661e14847570925d81a3dd"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/regression/file-browser-sidebar-tab-switch.spec.ts",
+          "git_blob": "0985d24d000244bebd8ec2a21b796e68129bc25d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/regression/model-picker-virtual-list.spec.ts",
+          "git_blob": "8547065ccdb9d5167b1f92690d7c142d68936e1a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/regression/review-terminal-stacked.spec.ts",
+          "git_blob": "aa5507c0685ab4e2ea07fd7b5eb654c13b005f7a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/regression/session-research-result.spec.ts",
+          "git_blob": "64f7c3023460e0a551e09b45ebda810543464aba"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/smoke/session-timeline.spec.ts",
+          "git_blob": "82240d1c1da754fcee8ace9d10bc67316dc6219f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/utils/mock-server.ts",
+          "git_blob": "5c16800faa090800d1d2df57924af6ac75b980bb"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/script/e2e-timings.json",
+          "git_blob": "1407486e10c1b5e76b1026f8f4d94534dd2f0278"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/app.tsx",
+          "git_blob": "d50f2949c2c9168b60177ad2a0274efc7e2584af"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/context/global-sync/utils.ts",
+          "git_blob": "e528ba14279932485f15e59bedfebb9fc56c050a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/context/server-session-reconnect.test.ts",
+          "git_blob": "cb11be5fe59b3b2e4936728852da4ca79256e704"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/i18n/orchestra-chapters/providers.ts",
+          "git_blob": "4932a81ade57c8b693366950af25f0d50f90b6a5"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/i18n/orchestra-chapters/workflows.ts",
+          "git_blob": "356570550e3afe2dbeb6d4b9d75f4a856a2091fc"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/i18n/session-recovery.ts",
+          "git_blob": "715d4d0e85f19bec8e59eb1c74082a70a9603432"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/agents-profile.tsx",
+          "git_blob": "b9a5cd5697c0f4bd195fe5e216bb664f0d057947"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/kpis.tsx",
+          "git_blob": "12a62a4b20542186f1c5e72463b9451432ebef8b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/providers-list.tsx",
+          "git_blob": "737d11dd3866a3f336a5c216fc097c614cc79061"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/pages/layout/deep-links.ts",
+          "git_blob": "e89abafeea29e46490cf4e3891e85972a506089a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/pages/session.tsx",
+          "git_blob": "05b37247e500075f29a38038335ff89c89202023"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/pages/session/composer/session-permission-dock.tsx",
+          "git_blob": "4308613d88613c19050ebe8773f06b510307d1a2"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/pages/session/timeline/message-timeline-contract.ts",
+          "git_blob": "666f95a57a935c753d7a7655623d8567408377b8"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/pages/session/timeline/message-timeline.tsx",
+          "git_blob": "4b16414b97b11e1b2e76ca3cbbd2de6b0f0ff1d1"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/pages/session/timeline/model.ts",
+          "git_blob": "3ddd5be939e4833ba6cffae6ae7cd5b652b03812"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/pages/session/v2/session-file-browser-tab.tsx",
+          "git_blob": "1b25cca55326851a97a519cd08ce3dc64c1b8ab4"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/pages/session/v2/session-file-list-v2.tsx",
+          "git_blob": "f2f328efcc82de8d61646062ab828297e68939d3"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/utils/deep-link-admission.ts",
+          "git_blob": "2b33ca722f8dbb8d7217e696168f0b9379c02f37"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/utils/path-key.test.ts",
+          "git_blob": "6a0e15c07650da8740da7b48bbfc6f0806f4a7cc"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/utils/path-key.ts",
+          "git_blob": "7ebb52fb65086ac88aaf2c49e66c798b9587c6ff"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/utils/session-message.ts",
+          "git_blob": "84b0d0e9dfddb32808e4ea2c8302505ea3302d26"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/v2-wire/config.ts",
+          "git_blob": "f98d489d298bd88c8bf193eacd449e148ec7750e"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/test-browser/deep-link-ingress.test.ts",
+          "git_blob": "2dc12d788ab63076d3e4cec190c2b5db2c8886b7"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/vite.js",
+          "git_blob": "3df3bbcc614312f15f593d0a0259678c54c6b173"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/home-start.tsx",
+          "git_blob": "9cec9a138cbb1c3cc283688a77ecb03bbbc3b280"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/pages/session/use-session-git-initialization.tsx",
+          "git_blob": "d2f74aab8ca5545d1ceb07810d9d3cfedce47b12"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/pages/session/session-focus.ts",
+          "git_blob": "ad1a2a05935dc3e5212df75b21976252eff4017a"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l1.design-tui",
+      "id": "S2:s2.l1.design-tui",
+      "base": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/ui-craft-1977/residual-02/bodies/s2.l1.design-tui.md",
+        "git_blob": "912e809e2ffcbc69356ba0dcf499dec3427f8dc0",
+        "bytes": 47866
+      },
+      "output": {
+        "commit": "0c990f5c9b42f7a7df6e86ed912507e19bb82c40",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-desktop-renderer-05/bodies/s2.l1.design-tui.md",
+        "git_blob": "a1d1d5a9dae810b5ebf08b2e37847826ff4ce7b8",
+        "bytes": 48821
+      },
+      "anchor": "## Remaining gaps and safe use of this evidence",
+      "patch": "**Residual Desktop/Renderer delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** Home and Lean styling add bounded scroll/focus visibility, wrapping, logical direction, labeled status and responsive content. The five generated palettes contain corresponding focus/disabled-control presentation changes; their exact target blobs are recorded without claiming generator equivalence, measured contrast or complete cross-theme coverage. Diff comment affordances preserve focus/hover across a redraw of the same target only when the retained row and actual pointer context still correspond; a replacement file is not the same selection. Accessibility and stacked-pane fixtures remain bounded browser-source assertions, not fresh visual, assistive-technology or installed-app observations.\n\nSource identities and bounded fixture routes: residual-desktop-renderer-05 ledger. Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts",
+          "git_blob": "ef263e494906ec83222b44f17a620a752c701f71"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/utils/a11y-label-in-name.fixture.ts",
+          "git_blob": "af64f12278927708b51d99d571cd17f3940722af"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/utils/a11y.ts",
+          "git_blob": "8e2578d05e87eb9170021372efcf9e50cf403571"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/kpis.css",
+          "git_blob": "3548cf67699a1abc4d74f338e6b84609924fc4eb"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/chapters/lean.css",
+          "git_blob": "4a0c9ed6e43feb8fb80c69e713a907316edee275"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/palette/generated/palette-amoled.css",
+          "git_blob": "1a51f5c8bfd65c6d2eef6bc8e53ef72df2d57bd1"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/palette/generated/palette-github.css",
+          "git_blob": "0f85f7e430fd35baedc2ca4bfc7c8ada94d3a014"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/palette/generated/palette-graphite.css",
+          "git_blob": "df195445c429b153e2c6eac16c52367895ccdecf"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/palette/generated/palette-gruvbox.css",
+          "git_blob": "f37c8a922a5e95bc937acd2a3e8d6cfc2cf56e7f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/palette/generated/palette-nord.css",
+          "git_blob": "e3af3f2ca79022bfc85dcf63ec27fa40a0898a06"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/session-ui/src/components/file/diff.tsx",
+          "git_blob": "4f3313f71f3afca6433f05fc93b2a114a3658bcb"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/session-ui/src/pierre/comment-hover.ts",
+          "git_blob": "a4da1e13928344837d64331ea3c2c292d47535c7"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s3-l1-integrations",
+      "id": "S3:s3-l1-integrations",
+      "base": {
+        "commit": "d8055be43b728888fb9a94c1812c30156424cdf8",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-governance-session-03/bodies/s3-l1-integrations.md",
+        "git_blob": "f65200684a8907bf6a108a0c19f1016efab51a47",
+        "bytes": 26450
+      },
+      "output": {
+        "commit": "278f032b12b974aef48d2dcf5453ba23140b4db8",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-desktop-renderer-05/bodies/s3-l1-integrations.md",
+        "git_blob": "dffc6fb1c627310cad14ded0f1fab600b4f5ff69",
+        "bytes": 27065
+      },
+      "anchor": "## 11. Alcance e gaps que acompanham o resultado",
+      "patch": "**Residual Desktop/Renderer delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** Dock MCP agora resolve o SDK de servidor/transporte e schemas quando há tabs visíveis na discovery; lista vazia retorna sem carregar o SDK. O connect fornecido continua síncrono após aquisição. A mudança delimita inicialização e a descoberta de tabs, não amplia a autoridade das ferramentas, não certifica disponibilidade de browser ou efeito externo.\n\nSource identities and bounded fixture routes: residual-desktop-renderer-05 ledger. Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/app-dock/src/dock-mcp.ts",
+          "git_blob": "25d33c53f9d2bd22b3dd99f50b16a9ade118a5b8"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "dispositions": [
+    {
+      "path": "apps/cli/package.json",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:2f99bdf2e7be3b9b1d3d387f1d1278a2b56f27dd",
+      "current": "100644:blob:043cf791886fafcd1ca555b58f09d79553ae2c9a",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/cli/src/commands/handlers/serve-runtime.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:b739a1310c33b387d7d7e04925eb9d2cdaffe237",
+      "current": "100644:blob:64d0e71aa77dc77c682e871763cfd4c7f920d045",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/cli/src/omni-entry.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:cdeb65f2db5d43315164c4134bedc964ef4b0b5a",
+      "current": "100644:blob:a1824a606dc68f7eee5f5a00b35cab70c8d1e068",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/cli/src/services/daemon.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:7d66031d7d727dc2e35ccdae6d99786679512f35",
+      "current": "100644:blob:bc4cc52f0bef5d2792feab526cfc27dbb48026a1",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/cli/test/attach-genesis-artifacts.test.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:c753d1a731047bf7fd8170835e8dcb4e1b4fd397",
+      "current": "100644:blob:544938d8623b430c33d5bec84b782399043b4e27",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "standalone export and Desktop companion identities",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/cli/test/build-runtime.test.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:b8a93e0b6b13ef589ab4b6dd71d141eebc277bc1",
+      "current": "100644:blob:528257fc72ee53e43060e38b238b4f2eab864de0",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "CLI targets, executable architecture and owned service lifecycle",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/cli/test/fixture/native-roster.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:3f62747bee9e862d34d9b7f2b3fb14035b4072f7",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Desktop or CLI fixture declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/cli/test/fixture/product-host.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:029ac8b0919345588610a54d909f499d8504b232",
+      "current": "100644:blob:9cabad3eeca7137ad7a5c5a4b14e408dfb2cc620",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Desktop or CLI fixture declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/cli/test/product-host.test.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:523d702fe18536622706427190c9611e567bad83",
+      "current": "100644:blob:969d8425a5a14a718fbc9bdf252d200323cc63a3",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Desktop or CLI fixture declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/cli/test/release-live-mcp.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:4367750b518f3f29900b8bf19acc8bd488def38d",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Desktop or CLI fixture declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/cli/test/release-live-provider.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:a823a2f111df04273ed0c8eb24f06d0a2ddc919c",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Desktop or CLI fixture declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/electron.vite.config.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:b2657119bc53cd19dbcb1dea139045d37adc433d",
+      "current": "100644:blob:438e38b2d1f112ff39fe3175acd0032a436f4a23",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/scripts/cli-staging.test.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:a40dbb15730125fb417179cf425e1b7a0807d256",
+      "current": "100644:blob:f15a2ba5d646f555caabed4c2f89182fe44830c3",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Desktop or CLI fixture declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/README.md",
+      "family": "desktop",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:c8bec1560f6a6b3ea35ce85beadbcdad101ebffa",
+      "current": "100644:blob:6c3e19fb8f0d5260faa0249185d55225c6f3f823",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/activity-custody.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:911a933c6d1b538ea732c01cc2d3331dae635110",
+      "current": "100644:blob:1ba982fd15c812a29fa56dc629b7b2f866ef4204",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/background-cli.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:a5ada87af5f54e330d9b810aab1b47e327a394a8",
+      "current": "100644:blob:9c9a8f8e6bd6f05c1eec092abbf31c46e59e4a44",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/cli-cache.test.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:80d8f822f7770516c85221833799979f60f172b1",
+      "current": "100644:blob:503d28a24f53b4105aa81e40a7ac0eadc1f533af",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Desktop or CLI fixture declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/deep-links.test.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:5057ff17b6f2efbb10561394d0af1454907280a4",
+      "current": "100644:blob:bf6ca23738d0a392058d7cb1c996632e4d450958",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "bounded exact delivery, owner acknowledgement and redelivery",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/desktop-main.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:cae123c5068970bcc3409035d9e1b40effbd4eeb",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/desktop-startup.test.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:d66533129f7dd042d1f44d166c330166e3b4ad76",
+      "current": "100644:blob:e8ae7d64d757ffd798e2b8f808a1abf4db7e5178",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "startup handoff, cancellation, late resource cleanup and shutdown",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/disk-cache.test.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:2f52fbb29048e89935305c7f9b6823fed344c181",
+      "current": "100644:blob:0a5fcf05bec36bef3c259df4233363837f71896b",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Desktop or CLI fixture declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/index.test.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:87c7951c35a4cc513036c77435f4af2703bf49af",
+      "current": "100644:blob:995eb554cbaa75d9012f91c7178cc6564dccb303",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Desktop or CLI fixture declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/index.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:85901db2847da47c3b517b4f30682e3d3eab7ff2",
+      "current": "100644:blob:d7e8bd451b62a33ca7c48053344bff0e06e048d3",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/install-state.test.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:c9a59dfc1ff2bccc7d33983355929a856cf9823d",
+      "current": "100644:blob:fce9c31fb78010bf168587cddd891c0a76ec8540",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Desktop or CLI fixture declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/install-state.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:484a7b9c1df09678588cb72c8af7fdad074f71d0",
+      "current": "100644:blob:afedff5d6e1fd47c1df0e8937956cb3d1c89b38c",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/ipc.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:a99c3704299507d8138cfe2b7d55c11076af7921",
+      "current": "100644:blob:4ba27e9d3fb5cdd982dacec5381d26817c116d6b",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/live-delivery-manager.node.test.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:516a74837dead2e86763ee888486b3f9c0a82d3c",
+      "current": "100644:blob:00e845bf9170ecdfb12f7ee956707300ca63e4be",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "deadline observations and fixture bulk setup",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/live-outbox-seed.fixture.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:5b0943d5aa66f06628db476b22359c9da99bc62c",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Desktop or CLI fixture declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/live-outbox.node.test.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:be02c89ff7cdca56a0d3aef44f3850b646e76763",
+      "current": "100644:blob:94b3a398b6036107854eb49ace3e42b160e0b7e2",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "outbox exact identity, retention, ACK and quota",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/live-tray.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:2bbe5c6ec4d2158d9ce439be73da6697012cc8ca",
+      "current": "100644:blob:3da63047f2509d6ca8b1086186986390aef2a9fa",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/native-fixture-diagnostics.test.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:55d4ea57b3b05528bc5dd3251100413052baee14",
+      "current": "100644:blob:e94c176f2e3b8246ac8b9b967eaeb13f28e8b24d",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Desktop or CLI fixture declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/onboarding.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:6f8fd478f1fdb26eb9aeaf9d06bb0211fc93e2eb",
+      "current": "100644:blob:e2e64a22c3f6dcfa01282f6c7fc03bf3e4b891b5",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/owned-serve-wakeup.test.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:a8c801d3e701804d38f9efe1792ccb6db3028972",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "listener hint versus authenticated version/readiness",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/owned-serve.test.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:73e3767c1b999f6176621c3bc279a1a5211b2e74",
+      "current": "100644:blob:bade1f672466024928c6c22066d7ad450d587e58",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Desktop or CLI fixture declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/renderer-origin.test.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:9fa6a42d457107bdc9c0e5d7745026d9f0cd3021",
+      "current": "100644:blob:19a8b37287e09ccefe5eb1b8391005700fe7b2b3",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Desktop or CLI fixture declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/ripgrep-env.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:af6a563fc43fd5f702fa0c5e7e80feb661769e44",
+      "current": "100644:blob:c6ab39cefc9bfb9d5f69bba4c3fe4883496c9717",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/server.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:b45ff962a4c21893c5cda441a0bffc5a53e64117",
+      "current": "100644:blob:9946364a08792902f79c5613a0666a9c8d054332",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/shell-env.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:88ad9f42db4ddedb49a531d3cb7f5cb8994cea8b",
+      "current": "100644:blob:22e1471195ef01f0bd0b8ca1bbdc57a22582e41b",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/store.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:55cf6a4b1690fa6d5df976fe8868762d6ed29090",
+      "current": "100644:blob:f117e89fc57cd396c2e732166d119efda233512a",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/main/windows.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:d18cea7eabfd14cb4d3c8087b2523767c7efe276",
+      "current": "100644:blob:aa52e5503d2c052dde61b746e9db4c10f02bd659",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/preload/index.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:53abf5e4d2b1bd1c5186cf213f34c7701c2ce19e",
+      "current": "100644:blob:f6d7cceb462f613fdee19c6eb03321cd92121125",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/preload/types.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:25065fb628c674fa23b38e24f15db8770a3be864",
+      "current": "100644:blob:a19e49fbc97e15cb7313435844d603f22f69b365",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/renderer/deep-links.ts",
+      "family": "desktop",
+      "role": "implementation-or-build",
+      "before": "100644:blob:8808e127bbdc4dd20a955eb490f2d8341975e83b",
+      "current": "100644:blob:9ca8d161a178422ff48a34bf2138d0827c49a00a",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/src/renderer/html.test.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:a39eea9e4ff604ba8196a5bed706b97875d2061d",
+      "current": "100644:blob:9208db7a6a8aee96fb26c42aa1fdaff7015fd3f9",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Desktop or CLI fixture declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/build-installed-driver.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:8996578afde98df30a113d0e652dfb1ee31f5e1c",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Atlas delivery or package evidence source; preserve original receipt",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/installed-release-picker.ps1",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:716f991e861ca782ba771a969d4de8b44a6cbe41",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Atlas delivery or package evidence source; preserve original receipt",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/journey.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:ae3889858f5e8e89e4dd3193415890f956a0e72a",
+      "current": "100644:blob:a9625a832a3f2ebe4ddacbe6f6ef35c5331dbc82",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Atlas delivery or package evidence source; preserve original receipt",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/tsconfig.json",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:c2ef579088a1746dc141f456c23509d5b27f9ec0",
+      "current": "100644:blob:73e874ad48703f2718cfee20ca96b9cc930639ca",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Atlas delivery or package evidence source; preserve original receipt",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/atlas-platform-delivery/package.inputs.test.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:9c3129e5f068b9ef2b3f7e2401ea5b8feb3b932f",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Atlas delivery or package evidence source; preserve original receipt",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/atlas-platform-delivery/package.inputs.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:5f82412b2a026da46994590d65d1e203ec82225f",
+      "current": "100644:blob:5289ed7c1744a3323ad2808b41812839cdaaf05d",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Atlas delivery or package evidence source; preserve original receipt",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/installed-release/appearance.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:0576148fe76325de9145e9258549bf04a9103149",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Installed release driver/setup or synthetic evidence; keep exact existing run scope",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/installed-release/daily-task.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:06f898fdd8dc72ded878d984b7fd7cdbaa54b0be",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Installed release driver/setup or synthetic evidence; keep exact existing run scope",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/installed-release/linux.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:0a3163f14948fdbdb88f0f5dfbbaf59fb5364d67",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Installed release driver/setup or synthetic evidence; keep exact existing run scope",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/installed-release/live-contract.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:f3e2d790d1827f9eaac408630aac81955a9780c3",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Installed release driver/setup or synthetic evidence; keep exact existing run scope",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/installed-release/live-relay.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:ce9e85e69bfca6b08755ea7e1f57094ef5574311",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Installed release driver/setup or synthetic evidence; keep exact existing run scope",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/installed-release/prepare-linux.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:b7203a2b478be75176e38f4050eb1a6d42d16c90",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Installed release driver/setup or synthetic evidence; keep exact existing run scope",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/installed-release/prepare-windows.ps1",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:3f040f4bb8f6f5f938add9bb152c68c6a520725f",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Installed release driver/setup or synthetic evidence; keep exact existing run scope",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/installed-release/prepare.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:41e2b4bbeba8ec169d95a20f1c2f6d362dc605b4",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Installed release driver/setup or synthetic evidence; keep exact existing run scope",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/installed-release/task-peer.test.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:5fbff045223354ece86931f82ef892cffdcc45e6",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Installed release driver/setup or synthetic evidence; keep exact existing run scope",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/installed-release/task-peer.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:41b25a6976e9c8888fa0ab9542dc0b37598cb413",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Installed release driver/setup or synthetic evidence; keep exact existing run scope",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/installed-release/windows-acl.ps1",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:8efdbbca256ed6f90b9ddf18a74a8b383b7b2578",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Installed release driver/setup or synthetic evidence; keep exact existing run scope",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/installed-release/windows-acl.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:d41b12f501f28a9d38dea0f442481a8c76e3dd4f",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Installed release driver/setup or synthetic evidence; keep exact existing run scope",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/omni-smoke/build-mac-startup.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:a2a88aab49f0de0347c0887a216443b34a702988",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Packaged Omni/Genesis/startup observation source; preserve original receipt",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/omni-smoke/genesis-fixture.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:fd74f823f73a26406bda0b4becd45874d77ae2a8",
+      "current": "100644:blob:a16fcb4e3e6acb7bd1bd64a631c4d43577b014a5",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Packaged Omni/Genesis/startup observation source; preserve original receipt",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/omni-smoke/genesis.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:960c2adc6489544e6b4e8cc37d0a7418ac5705e9",
+      "current": "100644:blob:8f14622c6ffa7b2a6e7598df75466e9425d6c15f",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Packaged Omni/Genesis/startup observation source; preserve original receipt",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/omni-smoke/mac-startup.ts",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:504fd3fb81222df4eb26f26f4604a1450a67caa5",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Packaged Omni/Genesis/startup observation source; preserve original receipt",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "apps/desktop/test/omni-smoke/tsconfig.json",
+      "family": "desktop",
+      "role": "test-or-fixture",
+      "before": "100644:blob:04c7a67c3903d741e2a95a904a357ca76944b5c0",
+      "current": "100644:blob:f8301b30e862ad5bd3dfbeef85113c84649c5452",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Packaged Omni/Genesis/startup observation source; preserve original receipt",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "docs/guides/database-backups.md",
+      "family": "desktop",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:b1d2bcab6c09dad8fda9126db6eb721a0493fd85",
+      "current": "100644:blob:ed34b572d703b95eb0d175c4006f23dd181b9f8b",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "docs/guides/first-run.md",
+      "family": "desktop",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:2faa9516480cf28ea6645ab1d82174fd1e8409cc",
+      "current": "100644:blob:79813e82d953d60ff85f799f60bbc8388b6f30d8",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "modules/app-dock/src/dock-mcp.ts",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:f775e4234a59d56218b5dd50c0e716bdcb8a2a72",
+      "current": "100644:blob:25d33c53f9d2bd22b3dd99f50b16a9ade118a5b8",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S3:s3-l1-integrations"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/agent-picker.browser.test.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:19a5993796bd1d6c506d8598202b3e8f7e0b797a",
+      "current": "100644:blob:36b0e77502f243f25330aec15e721ac5e3e80477",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/agent-picker.fixture.tsx",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:5ccec8477e88e063da906d68f580c576fe697cc9",
+      "current": "100644:blob:e29c4982a69de1a0a3283efeff511f5e0bf387bf",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/agent-skill-tree-design.spec.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:ecace201b5d1bcaf9f534ed408c4d2f1e326fb98",
+      "current": "100644:blob:b7dca213dba93435cc9b0fbe3b25680fd4402523",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/chapter-agents.fixture.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:d5ada11dde7fdc1e87e1e6526eb09580b3daa24a",
+      "current": "100644:blob:8a4ca97e81ddeb934a8aab8a2a39477275cf683a",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/chapter-agents.spec.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:6a8bfe98b0d5e46755d0c7726dc82397a3588aef",
+      "current": "100644:blob:0cf9e7adef1fb8170e1c9d1e5b38099cf499e116",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/chapter-kpis.spec.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:36f51f5c23f67fe39c3b09b32a73bbf84d361315",
+      "current": "100644:blob:270b4b21f0486adf0b7581d9bc3cef0772ea763a",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/chapter-providers.spec.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:c2c9aebcb58621686fe290157e8ce0b24e34c5ba",
+      "current": "100644:blob:950f42a515f59064158fd72072679cabd6df1b06",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/chapter-workspaces.spec.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:5d8a495b2479896f9144d941811540ac17801905",
+      "current": "100644:blob:56b05f53c6da482db69bc15695e373ed4f36f662",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/compact-navigation.fixture.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:9e6fb1e10439542be672c6dc804f28fd0ec9e438",
+      "current": "100644:blob:1577037fe39ee15d0a7f77f4b2c6209730407e53",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/governance.fixture.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:2e5c96f215871d037c3a8599c90aff1f0105598f",
+      "current": "100644:blob:2902da71e00efa6818c94d58a40686193e9d4ddd",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/governance.spec.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:39f822ffa47b83e8078770281d36b28d7b377fec",
+      "current": "100644:blob:c2c1fd2fe8d13b83c1149df8f0b16483fea37a68",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/home-session-start.spec.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:500bad0df0bb22a7eafa6a6bf20171f7eb2f749a",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "scoped readiness without prompt, mismatched project and retry",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/project-git-init.spec.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:d652838a700ad9627803ea9026e13bbf74245305",
+      "current": "100644:blob:58ffb8f9e14700ad77148b41aeb1ac98c1ef9e48",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "person-approved Git setup and historical sessions",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/skills-catalog-design.spec.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:9539448a12a79fd90872b4ed5285b3bd925cdd39",
+      "current": "100644:blob:0649848cb078302a842b16def8b334b7e0cbce05",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/workflow-lifetime.spec.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:167e8da09ca901bd294580bef8900c6f92eafa3b",
+      "current": "100644:blob:b6bc8a8af2cca9217c12feb898e8ec384947e9a8",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/timeline/persistent-event-stream.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:bbe3c4cd942731bcbb9e9d66047e751cb0355dcb",
+      "current": "100644:blob:9ec39bdeea473abb47e1ea10a42b4743ae9557ce",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/unit/persistent-event-stream.test.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:336e878c08d2f7c7fea829b7cfd52586bc5300c0",
+      "current": "100644:blob:dc5f24be096da99d768ae493d01782a08a35cb98",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "controlled benchmark stream lifetime and order",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/regression/cross-server-tab-close.spec.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:a6c5e2e062903d913a3dce928a1b605bfcb62096",
+      "current": "100644:blob:5ea627c5538882d6d7661e14847570925d81a3dd",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/regression/file-browser-sidebar-tab-switch.spec.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:7d0c42b2590448204b8d0f1eae4178ecda598b1c",
+      "current": "100644:blob:0985d24d000244bebd8ec2a21b796e68129bc25d",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "workspace file search, focus and pending results",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/regression/model-picker-virtual-list.spec.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:ff424a762fc0ac99091940b4dc5baadab5b31665",
+      "current": "100644:blob:8547065ccdb9d5167b1f92690d7c142d68936e1a",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:40b1bbcca0c292db54f002e0e5da804a831257d5",
+      "current": "100644:blob:ef263e494906ec83222b44f17a620a752c701f71",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.design-tui"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/regression/review-terminal-stacked.spec.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:460d6f1f585f40d7653c34822d01bb1c2a7c1940",
+      "current": "100644:blob:aa5507c0685ab4e2ea07fd7b5eb654c13b005f7a",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/regression/session-research-result.spec.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:7c3eec0b9fae9b28c89806bab2cf9940b19ae8ad",
+      "current": "100644:blob:64f7c3023460e0a551e09b45ebda810543464aba",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "exact retained artifact and unverified card separation",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/smoke/session-timeline.spec.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:f275e8675ef321a5d31397fe6b8c0b89f5131068",
+      "current": "100644:blob:82240d1c1da754fcee8ace9d10bc67316dc6219f",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "visible message anchoring and tab history",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/utils/a11y-label-in-name.fixture.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:af64f12278927708b51d99d571cd17f3940722af",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.design-tui"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/utils/a11y.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:3e4f43740b9704a895e6fea1394186380c9ce7bf",
+      "current": "100644:blob:8e2578d05e87eb9170021372efcf9e50cf403571",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.design-tui"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/e2e/utils/mock-server.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:655ef9413414afab45c141cae0840d90ba19e955",
+      "current": "100644:blob:5c16800faa090800d1d2df57924af6ac75b980bb",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/script/e2e-timings.json",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:a84f4575b2bdc65577f9dda581c8aa8f45b4d60b",
+      "current": "100644:blob:1407486e10c1b5e76b1026f8f4d94534dd2f0278",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/app.tsx",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:135a810ca9c885912a7dad3b53e8eacca6302692",
+      "current": "100644:blob:d50f2949c2c9168b60177ad2a0274efc7e2584af",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/context/global-sync/utils.ts",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:c5a992c86f5fb8b686f3d03c0228e4ee00eb4d18",
+      "current": "100644:blob:e528ba14279932485f15e59bedfebb9fc56c050a",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/context/server-session-reconnect.test.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:6959723d2938226a84f84778d6eb9355e0498a1b",
+      "current": "100644:blob:cb11be5fe59b3b2e4936728852da4ca79256e704",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "reconnect read, page history and in-flight refresh",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/providers.ts",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:190b72409ff6cfeca392e0d228c4dd8ae43efd62",
+      "current": "100644:blob:4932a81ade57c8b693366950af25f0d50f90b6a5",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/i18n/orchestra-chapters/workflows.ts",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:4aee8701ccca066b3a1f364dadece15a73315df3",
+      "current": "100644:blob:356570550e3afe2dbeb6d4b9d75f4a856a2091fc",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/i18n/session-recovery.ts",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:80953800d47ee0012fd236a45ee823b52426d469",
+      "current": "100644:blob:715d4d0e85f19bec8e59eb1c74082a70a9603432",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/agents-profile.tsx",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:a847ac57f5f6bf7e3f3e96f9f4ad83daeae78ffd",
+      "current": "100644:blob:b9a5cd5697c0f4bd195fe5e216bb664f0d057947",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/kpis.css",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:84929cbfbc0e62a74b90e1dac6fdc6b0a91c27d2",
+      "current": "100644:blob:3548cf67699a1abc4d74f338e6b84609924fc4eb",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.design-tui"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/kpis.tsx",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:30ae70662f5f69a0bc30b8143afeb0cd82f59f9c",
+      "current": "100644:blob:12a62a4b20542186f1c5e72463b9451432ebef8b",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/lean.css",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:23cbde255a6e67eee2cce66d2b1ca7523e9028c2",
+      "current": "100644:blob:4a0c9ed6e43feb8fb80c69e713a907316edee275",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.design-tui"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/providers-list.tsx",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:6a9ddadf64cec10538ad5bd6641843114e9ca3d9",
+      "current": "100644:blob:737d11dd3866a3f336a5c216fc097c614cc79061",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/palette/generated/palette-amoled.css",
+      "family": "renderer",
+      "role": "generated-or-lock",
+      "before": "100644:blob:f092c9426f778e8fc2860ce0c6456d1e63bcb1fa",
+      "current": "100644:blob:1a51f5c8bfd65c6d2eef6bc8e53ef72df2d57bd1",
+      "disposition": "GENERATED_IDENTITY_AND_SCOPED_PRESENTATION",
+      "scope": "Exact generated CSS identity and selected visible style contract; no generation equivalence",
+      "successors": [
+        "S2:s2.l1.design-tui"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/palette/generated/palette-github.css",
+      "family": "renderer",
+      "role": "generated-or-lock",
+      "before": "100644:blob:4d2c0d3304be009b73afdbb6a1f95172efbf741c",
+      "current": "100644:blob:0f85f7e430fd35baedc2ca4bfc7c8ada94d3a014",
+      "disposition": "GENERATED_IDENTITY_AND_SCOPED_PRESENTATION",
+      "scope": "Exact generated CSS identity and selected visible style contract; no generation equivalence",
+      "successors": [
+        "S2:s2.l1.design-tui"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/palette/generated/palette-graphite.css",
+      "family": "renderer",
+      "role": "generated-or-lock",
+      "before": "100644:blob:9257c56a00826b8003a5d5d1e94c89a99562f59c",
+      "current": "100644:blob:df195445c429b153e2c6eac16c52367895ccdecf",
+      "disposition": "GENERATED_IDENTITY_AND_SCOPED_PRESENTATION",
+      "scope": "Exact generated CSS identity and selected visible style contract; no generation equivalence",
+      "successors": [
+        "S2:s2.l1.design-tui"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/palette/generated/palette-gruvbox.css",
+      "family": "renderer",
+      "role": "generated-or-lock",
+      "before": "100644:blob:ec68539cb410581007bc3e88c8ab348d217e0ba6",
+      "current": "100644:blob:f37c8a922a5e95bc937acd2a3e8d6cfc2cf56e7f",
+      "disposition": "GENERATED_IDENTITY_AND_SCOPED_PRESENTATION",
+      "scope": "Exact generated CSS identity and selected visible style contract; no generation equivalence",
+      "successors": [
+        "S2:s2.l1.design-tui"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/palette/generated/palette-nord.css",
+      "family": "renderer",
+      "role": "generated-or-lock",
+      "before": "100644:blob:d2d783b90686fc57c29b865e0abee28336a6e6d0",
+      "current": "100644:blob:e3af3f2ca79022bfc85dcf63ec27fa40a0898a06",
+      "disposition": "GENERATED_IDENTITY_AND_SCOPED_PRESENTATION",
+      "scope": "Exact generated CSS identity and selected visible style contract; no generation equivalence",
+      "successors": [
+        "S2:s2.l1.design-tui"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/pages/layout/deep-links.ts",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:ebc8bc656dd7d96da2d932a0d2b56a5a9171e623",
+      "current": "100644:blob:e89abafeea29e46490cf4e3891e85972a506089a",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/pages/session.tsx",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:a5d3b8aabf0c73039460d6bf43d36a48308ef4e2",
+      "current": "100644:blob:05b37247e500075f29a38038335ff89c89202023",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/composer/session-permission-dock.tsx",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:008a85e1ace721fa8ed63d9cfc969e815fca95df",
+      "current": "100644:blob:4308613d88613c19050ebe8773f06b510307d1a2",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/timeline/message-timeline-contract.ts",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:8d4f6482d54f27bc0365af93f462ee4904875358",
+      "current": "100644:blob:666f95a57a935c753d7a7655623d8567408377b8",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/timeline/message-timeline.tsx",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:86b508d0ab69e52ab38603963af38d3b687b48d3",
+      "current": "100644:blob:4b16414b97b11e1b2e76ca3cbbd2de6b0f0ff1d1",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/timeline/model.ts",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:14a53414f7d1566b5a05823af94d114ba7e8302a",
+      "current": "100644:blob:3ddd5be939e4833ba6cffae6ae7cd5b652b03812",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/v2/session-file-browser-tab.tsx",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:b544798157d1e7b99d15b50438c2115ff04d9c0a",
+      "current": "100644:blob:1b25cca55326851a97a519cd08ce3dc64c1b8ab4",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/pages/session/v2/session-file-list-v2.tsx",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:6ee49a764c3e4323d422b5f440207223d6348a36",
+      "current": "100644:blob:f2f328efcc82de8d61646062ab828297e68939d3",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/utils/deep-link-admission.ts",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": null,
+      "current": "100644:blob:2b33ca722f8dbb8d7217e696168f0b9379c02f37",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/utils/path-key.test.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:6a0e15c07650da8740da7b48bbfc6f0806f4a7cc",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "Browser fixture/driver declaration for the named surface; actual result and changed-assertion applicability remain open",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/utils/path-key.ts",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:68d53e91d8639b3c8956c1d769e141c61a17ceb7",
+      "current": "100644:blob:7ebb52fb65086ac88aaf2c49e66c798b9587c6ff",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/utils/session-message.ts",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:43cf2149e8d1490a2bf1017ae860774c658a168a",
+      "current": "100644:blob:84b0d0e9dfddb32808e4ea2c8302505ea3302d26",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/src/v2-wire/config.ts",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:2a03e708c853bb4ad749f9d05490d123525e269f",
+      "current": "100644:blob:f98d489d298bd88c8bf193eacd449e148ec7750e",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/test-browser/deep-link-ingress.test.ts",
+      "family": "renderer",
+      "role": "test-or-fixture",
+      "before": "100644:blob:af1afe16637ff9d79173e8e03ae5ea1ec385c7bd",
+      "current": "100644:blob:2dc12d788ab63076d3e4cec190c2b5db2c8886b7",
+      "disposition": "TARGETED_FIXTURE_DECLARATION_ROUTE",
+      "scope": "acceptance, bounded storage and retry of lost ACK",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/app-shell/vite.js",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:ac66db691ad92751802a0cd5c0f4cf90084098df",
+      "current": "100644:blob:3df3bbcc614312f15f593d0a0259678c54c6b173",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.app-session"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/session-ui/src/components/file/diff.tsx",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:1b205bf4a8d4d61ecea994d7243fe9f357d46d41",
+      "current": "100644:blob:4f3313f71f3afca6433f05fc93b2a114a3658bcb",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.design-tui"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    },
+    {
+      "path": "packages/session-ui/src/pierre/comment-hover.ts",
+      "family": "renderer",
+      "role": "implementation-or-build",
+      "before": "100644:blob:0ff975b75d9e6b3003a29453ce876b02f2afce92",
+      "current": "100644:blob:a4da1e13928344837d64331ea3c2c292d47535c7",
+      "disposition": "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA",
+      "scope": "Targeted code/intent comparison scoped to associated body supplement",
+      "successors": [
+        "S2:s2.l1.design-tui"
+      ],
+      "limit": "Not an exhaustive file verdict or new execution; preserve prior applicable receipt, exact input membership and independent review gates."
+    }
+  ],
+  "summary": {
+    "previous_events": 132,
+    "new_events": 4,
+    "total_author_events": 136,
+    "distinct_successors": 70,
+    "scoped_routes_this_batch": 131,
+    "by_family": {
+      "desktop": 69,
+      "renderer": 62
+    },
+    "by_disposition": {
+      "TARGETED_IMPLEMENTATION_OR_INTENT_DELTA": 51,
+      "TARGETED_FIXTURE_DECLARATION_ROUTE": 75,
+      "GENERATED_IDENTITY_AND_SCOPED_PRESENTATION": 5
+    },
+    "cumulative_scoped_routes": 280,
+    "remaining_unassigned_author_routes": 194,
+    "remaining_by_family": {
+      "session-tools": 81,
+      "native-hosts": 113
+    },
+    "s2_app_session_current_bytes": 70197,
+    "s2_l1_native_limit": "NOT_ESTABLISHED"
+  },
+  "limits": [
+    "Fixture declarations were read at target and associated to evidence scope; not every changed assertion was independently reconciled to its previous version or run. Generated CSS has identity and selected style disposition, not generator equivalence.",
+    "The 194 count refers only to remaining unassigned paths in this 474-path subset; 280 routed paths still carry their explicitly recorded materiality/receipt/native obligations. No claim of complete semantic closure.",
+    "No product test rerun, model/provider execution, new independent vote, native prepare/binding, publication, activation or cursor advance."
+  ]
+}
