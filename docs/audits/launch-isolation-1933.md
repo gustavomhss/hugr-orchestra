@@ -140,4 +140,3 @@ The first dedicated installed-driver compiler check [49196638656](https://github
 | Final integration and release decision | Campaign owner | No new full matrix or merge authorized. Current production decision remains NO-GO. |
 
 No additional runner was dispatched for an unchanged installed runtime after the type-only test correction. The Linux evidence within the executed scope is complete; further work must be linked to a distinct unqualified requirement, not repetition of these witnesses.
-
