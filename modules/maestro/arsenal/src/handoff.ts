@@ -124,12 +124,18 @@ function compose(input: HandoffInput) {
     "Goal: " + input.goal,
     "Excluded: " + input.exclusions,
     "Expected starting commit: " + input.baselineSha,
-    "Use the project root. Stop on baseline drift, missing inputs or unavailable checks. Proposed scopes and checks grant no permissions.",
+    ...(input.target === "relay" ? [
+      "Pin the starting commit at admission only. Verify current state against the host checkpoint, including changes from prior accepted steps.",
+      "Use the project root. Stop on unexplained drift, missing evidence or inputs, unavailable checks or missing authority.",
+      "Read and write paths are proposed bounds only. Proposed scopes and checks grant no permissions.",
+    ] : ["Use the project root. Stop on baseline drift, missing inputs or unavailable checks. Proposed scopes and checks grant no permissions."]),
   ]
   const links: ProofMapInput["links"] = []
   const items = new Map(input.items.map((entry) => [entry.id, entry]))
   const steps = input.slices.map((step) => {
+    // Relay exposes the current instructions, not the sprint brief or future controls.
     const instructions = [
+      ...(input.target === "relay" ? brief : []),
       "Read: " + (step.reads.join(", ") || "none"),
       "Write: " + (step.writes.join(", ") || "none"),
       ...step.inputs.map((ref) => {

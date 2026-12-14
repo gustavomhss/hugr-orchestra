@@ -63,7 +63,12 @@ test("native step-local controls and typed prior output survive direct proof-map
   expect(Object.keys(sprint).sort()).toEqual(["brief", "work_packages"])
   const [first, second] = sprint.work_packages
   expect(sprint.brief).not.toContain(csv.instruction)
-  expect(JSON.stringify(first)).not.toContain(csv.test)
+  for (const step of [first, second]) {
+    for (const text of [relay.goal, relay.exclusions, relay.baselineSha, "at admission only", "prior accepted steps",
+      "Stop on unexplained drift", "proposed bounds only", "grant no permissions"]) expect(step.instructions).toContain(text)
+  }
+  for (const future of [csv.instruction, csv.source, csv.test, verify.output.description, verify.stop])
+    expect(JSON.stringify(first)).not.toContain(future)
   expect(first.checklist).toEqual([{ id: cents.id, assert: cents.instruction, cmd: cents.test }])
   expect(second.checklist).toEqual([{ id: csv.id, assert: csv.instruction, judge: csv.test, blocking: true }])
   expect(second.instructions).toContain("Require fix/rows: " + fix.output.description)
