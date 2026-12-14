@@ -1,0 +1,35 @@
+name: Genesis incremental source and historical native bridge
+on:
+  push:
+    branches: [genesis-incremental-final-preflight-20261213]
+    paths:
+      - '.github/workflows/genesis-source-native-bridge.yml'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/verify-source-native-bridge.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Restore exact existing receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 16709166953 16761200011 16778867244; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$id.zip"
+          done
+      - name: Verify new merge and recover historical native vectors
+        run: python3 docs/atlas-genesis-requalification/merge-maintenance/20261213/verify-source-native-bridge.py "$RUNNER_TEMP/16709166953.zip" "$RUNNER_TEMP/16761200011.zip" "$RUNNER_TEMP/16778867244.zip" "$RUNNER_TEMP/genesis-source-native-bridge"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-source-native-bridge-${{ github.sha }}
+          path: ${{ runner.temp }}/genesis-source-native-bridge/
+          if-no-files-found: error
+          retention-days: 30
