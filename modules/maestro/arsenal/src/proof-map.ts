@@ -4,7 +4,7 @@ import { arraySchema, booleanSchema, objectSchema } from "./contract"
 import type { JsonSchema } from "./contract"
 import type { AcceptanceItem } from "./tools/plan-check"
 
-interface Link { item: string; instruction: string; step?: string; control?: string; assert?: string }
+interface Link { item: string; instruction: string; step?: string; control?: string; assert?: string; paths?: string[] }
 export interface ProofMapInput {
   coverage: "complete" | "partial"
   target: "task" | "relay"
@@ -27,11 +27,12 @@ export const proofMapSchema = objectSchema({
   links: arraySchema(objectSchema({
     item: id, instruction: { ...quote, description: "One complete instruction line. Relay also requires step, control and assert; Task omits them." },
     step: id, control: id, assert: quote,
+    paths: { ...arraySchema(quote, 1, 32), description: "Relay judged items only. Exact ordered raw judge paths; no expansion or authorization." },
   }, ["item", "instruction"]), 0, 32),
 }, ["coverage", "target", "artifact", "items", "links"])
 
 // Only fields observed here are checked. This projection never replaces native RelaySprint decoding or lint.
-type Check = Pick<RelaySprint.Control, "id" | "assert" | "cmd" | "judge" | "blocking" | "host_check">
+type Check = Pick<RelaySprint.Control, "id" | "assert" | "cmd" | "judge" | "blocking" | "host_check"> & { paths?: unknown }
 type Step = Pick<RelaySprint.WorkPackage, "id" | "macro" | "instructions" | "kind"> & { checklist?: Check[] | null }
 type Group = Pick<RelaySprint.Macro, "id" | "instructions">
 
@@ -143,6 +144,18 @@ function location(plan: Projection, wp: Step, quote: string) {
   return elsewhere ? "other-step" : "absent"
 }
 
+// Relay gate/control.ts hashes the criterion together with the raw space-joined scope.
+// Compare individual declarations instead: equal joined text must not erase path boundaries.
+// Only judges consume paths. The arm, not this projection, expands parameters and obtains artifacts.
+function judgeScope(raw: unknown, expected?: string[]) {
+  if (raw == null) return expected ? "scope-drift" : undefined
+  if (!Array.isArray(raw) || !raw.every(valid)) return "invalid-scope"
+  if (raw.some((path) => path.includes("${"))) return "parameterized"
+  if (!expected) return raw.length ? "scope-unpinned" : undefined
+  if (raw.length !== expected.length || raw.some((path, i) => path !== expected[i])) return "scope-drift"
+  return undefined
+}
+
 function oracle(plan: Projection, wp: Step, item: AcceptanceItem, link: Link) {
   const control = wp.checklist?.find((entry) => entry.id === link.control)
   if (!control)
@@ -153,9 +166,13 @@ function oracle(plan: Projection, wp: Step, item: AcceptanceItem, link: Link) {
   if (!control.cmd && !control.judge) return "absent"
   if (!!control.judge !== !!item.judged) return "kind-drift"
   if ((control.cmd || control.judge) !== item.test) return "oracle-drift"
+  const scope = control.judge ? judgeScope(control.paths, link.paths) : undefined
+  if (scope === "invalid-scope") return scope
   if (control.judge && !control.blocking) return "advisory"
+  if (scope) return scope
   if (item.test.includes("${") || link.assert?.includes("${")) return "parameterized"
-  return control.cmd ? "command-quoted" : "blocking-judge-quoted"
+  if (control.cmd) return "command-quoted"
+  return link.paths ? "blocking-scoped-judge-quoted" : "blocking-judge-quoted"
 }
 
 function relayRow(plan: Projection, item: AcceptanceItem, link: Link) {
@@ -169,10 +186,12 @@ function relayRow(plan: Projection, item: AcceptanceItem, link: Link) {
 export function proofMap(input: ProofMapInput) {
   if (!valid(input.artifact) || Buffer.byteLength(input.artifact) > 65536) return { error: "invalid_artifact" }
   if (duplicate(input.items) || input.items.some((item) => !valid(item.test))) return { error: "invalid_criteria" }
-  const ids = new Set(input.items.map((item) => item.id))
+  const items = new Map(input.items.map((item) => [item.id, item]))
   const links = new Map(input.links.map((link) => [link.item, link]))
   if (links.size !== input.links.length || input.links.some((link) =>
-    !ids.has(link.item) || !valid(link.instruction) || (input.target === "relay"
+    !items.has(link.item) || !valid(link.instruction) ||
+    (link.paths && (input.target !== "relay" || !items.get(link.item)?.judged || !link.paths.every(valid))) ||
+    (input.target === "relay"
       ? !link.step || !link.control || !valid(link.assert)
       : link.step !== undefined || link.control !== undefined || link.assert !== undefined)
   )) return { error: "invalid_links" }

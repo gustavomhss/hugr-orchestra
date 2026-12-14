@@ -92,6 +92,52 @@ test("explicit assertion and oracle survive independently; host checks and mixed
   }
 })
 
+test("only an exact ordered raw judge scope can witness a scoped declaration; paths stay private", async () => {
+  const paths = ["private-a.json", "private-b.json"]
+  const parameter = ["${spec_dir}/private-a.json"]
+  const judge = { id: cmd.id, assert: full.assert, judge: item.test, blocking: true }
+  const cases: [unknown, string[] | undefined, string][] = [
+    [paths, paths, "blocking-scoped-judge-quoted"],
+    [paths, undefined, "scope-unpinned"],
+    [paths, paths.toReversed(), "scope-drift"],
+    [paths, [paths.join(" ")], "scope-drift"],
+    [paths, [paths[0]], "scope-drift"],
+    [undefined, paths, "scope-drift"],
+    [[], paths, "scope-drift"],
+    [[], undefined, "blocking-judge-quoted"],
+    [parameter, parameter, "parameterized"],
+    [parameter, undefined, "parameterized"],
+    [["private-a.json\0other"], undefined, "invalid-scope"],
+    [[1], undefined, "invalid-scope"],
+    ["private-a.json", undefined, "invalid-scope"],
+  ]
+  for (const [actual, expected, oracle] of cases) {
+    const value = JSON.stringify({ work_packages: [{ ...first, checklist: [{ ...judge, paths: actual }] }] })
+    const result = await execute("plan-proof-map", {
+      ...relay, artifact: value, expectedSha256: digest(value), items: [{ ...item, judged: true }],
+      links: [expected ? { ...full, paths: expected } : full],
+    })
+    expect(result.isError).toBeUndefined()
+    expect(JSON.stringify(result)).not.toContain("private-a.json")
+    expect(JSON.parse(result.content[0].text)).toMatchObject({ rows: [{ oracle }] })
+  }
+})
+
+test("judge scope cannot upgrade advisory evidence, bind a Task or change command classification", async () => {
+  const paths = ["example.json"]
+  const advisory = { id: cmd.id, assert: full.assert, judge: item.test, paths }
+  const value = JSON.stringify({ work_packages: [{ ...first, checklist: [advisory] }] })
+  const judged = { ...relay, artifact: value, items: [{ ...item, judged: true }] }
+  expect(await read({ ...judged, links: [{ ...full, paths }] })).toMatchObject({ rows: [{ oracle: "advisory" }] })
+  expect(await sprint({ work_packages: [{ ...first, checklist: [{ ...cmd, paths: ["x\0y"] }] }] })).toMatchObject({
+    rows: [{ oracle: "command-quoted" }],
+  })
+  await denied({ ...task, items: judged.items, links: [{ ...link, paths }] }, "invalid_links")
+  await denied({ ...relay, links: [{ ...full, paths }] }, "invalid_links")
+  await denied({ ...judged, links: [{ ...full, paths: ["x\0y"] }] })
+  await denied({ ...judged, links: [{ ...full, paths: Array(33).fill("x") }] })
+})
+
 test("ambiguous reference targets, escaped duplicate JSON keys and malformed fields fail closed", async () => {
   for (const value of [
     { work_packages: [first, { id: first.id }] },
