@@ -1,0 +1,43 @@
+name: Genesis recover remaining Omni references
+on:
+  push:
+    branches: [genesis-incremental-final-preflight-20261213]
+    paths:
+      - '.github/workflows/genesis-recover-omni-custody.yml'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/recover-omni-custody.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve exact custody archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16809313927/zip" > "$RUNNER_TEMP/genesis-custody.zip"
+      - name: Recover outstanding Omni reference bytes
+        run: |
+          set -euo pipefail
+          python3 docs/atlas-genesis-requalification/merge-maintenance/20261213/recover-omni-custody.py "$RUNNER_TEMP/genesis-custody.zip" "$RUNNER_TEMP/genesis-omni-custody"
+      - name: Retain operator-only custody
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-omni-complete-operator-custody
+          path: ${{ runner.temp }}/genesis-omni-custody/operator/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain aggregate receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-omni-custody-summary
+          path: ${{ runner.temp }}/genesis-omni-custody/summary/
+          if-no-files-found: error
+          retention-days: 30
