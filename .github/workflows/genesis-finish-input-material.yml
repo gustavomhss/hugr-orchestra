@@ -1,0 +1,49 @@
+name: Genesis finish input material
+on:
+  push:
+    branches: [genesis-incremental-final-preflight-20261213]
+    paths:
+      - '.github/workflows/genesis-finish-input-material.yml'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/finish-input-material.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve pinned staging archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16815068437/zip" > "$RUNNER_TEMP/genesis-relocated.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16816075969/zip" > "$RUNNER_TEMP/genesis-material.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16808043127/zip" > "$RUNNER_TEMP/genesis-corpus.zip"
+      - name: Complete original material and verified relocations
+        run: |
+          set -euo pipefail
+          python3 docs/atlas-genesis-requalification/merge-maintenance/20261213/finish-input-material.py "$RUNNER_TEMP/genesis-relocated.zip" "$RUNNER_TEMP/genesis-material.zip" "$RUNNER_TEMP/genesis-corpus.zip" "$RUNNER_TEMP/genesis-finished-inputs"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-source-verified-relocations
+          path: ${{ runner.temp }}/genesis-finished-inputs/transports/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-complete-historical-input-material
+          path: ${{ runner.temp }}/genesis-finished-inputs/operator/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-finished-input-summary
+          path: ${{ runner.temp }}/genesis-finished-inputs/summary/
+          if-no-files-found: error
+          retention-days: 30
