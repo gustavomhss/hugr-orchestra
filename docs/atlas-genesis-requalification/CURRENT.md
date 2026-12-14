@@ -78,6 +78,10 @@ A [rodada 06](merge-maintenance/20261213/round-06/delta-ledger.json) materializa
 
 [Ledger](merge-maintenance/20261213/atlas-2009-route-correction/delta-ledger.json): o suplemento do host file-index foi deslocado literalmente para dentro da seção Atlas, evitando contaminar a seleção HTTP RAG. Reversão exata verificada, seleção RAG volta a 2748 B; orçamento estático anterior 56879 B preservado. Total 108 eventos / 70 sucessores; sem novo claim, execução ou readback nativo.
 
+### Índice único atualizado — 108 eventos e 70 sucessores
+
+[Índice consolidado](merge-maintenance/20261213/successor-index-108.json): 18 ledgers, 108 eventos, 70 sucessores finais (S1 33, S2 11, S3 11, S4 9, S5 6). Conferidos blobs e tamanhos dos outputs e encadeamentos sucessivos. As 45 materialidades iniciais estão dispostas (42 com delta, três retenções) e os 580 recibos históricos recuperados. O recorte de 853 paths líquidos dos 31 merges do bridge e os 228 paths de #2008 não são uma fila automática de requalificação: a reconciliação residual exata ainda precisa distinguir cobertura de claims e membership. O índice não é package nativo, nem aceite semântico. Nenhuma nova execução de produto, publicação, ativação ou avanço do cursor.
+
 ## Diretriz do proprietário — manutenção incremental por merge (13/12/2026)
 
 **Esta diretriz substitui a fila de requalificação documental integral descrita nos checkpoints históricos abaixo.** O proprietário determinou que o Genesis seja mantido incrementalmente pelo Git: acompanhar os merges e atualizar o conhecimento afetado, não refazer sua qualificação a cada alteração do codebase. Os checkpoints, resultados, pareceres, artefatos e limitações anteriores permanecem preservados; não são uma lista automática de novas tarefas.
