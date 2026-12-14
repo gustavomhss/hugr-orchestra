@@ -125,12 +125,12 @@ authenticated.live("authenticated HTTP changes only the named Session's rules an
     )
     const directory = yield* Effect.promise(() => fs.realpath(tmp.path))
     const authorization = ServerAuth.header({ username: "orchestra", password: "synthetic-session-password" })!
-    const create = request("/api/session", {
+    const create = () => request("/api/session", {
       method: "POST", headers: { authorization, "content-type": "application/json" },
       body: JSON.stringify({ location: { directory } }),
     }).pipe(Effect.flatMap(HttpClientResponse.schemaBodyJson(Info)))
-    const first = yield* create
-    const second = yield* create
+    const first = yield* create()
+    const second = yield* create()
     expect(first.data.id).not.toBe(second.data.id)
     expect(first.data.location).toEqual(second.data.location)
 
