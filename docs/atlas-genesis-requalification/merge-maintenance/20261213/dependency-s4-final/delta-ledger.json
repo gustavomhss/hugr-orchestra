@@ -1,0 +1,191 @@
+{
+  "schema": "genesis.merge-maintenance.dependency-materiality/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "baseline_campaign": "41b8b7e2bcab501cb5a4316198dc70cc1ff0a707",
+  "scope": "Final two S4 materiality candidates from successor-index-83.json; retain original receipts, no corpus requalification.",
+  "patches": [
+    {
+      "key": "S4:L2:continuity-rag-operations",
+      "base": {
+        "commit": "41b8b7e2bcab501cb5a4316198dc70cc1ff0a707",
+        "path": "docs/atlas-genesis-requalification/review-intake-s4-15/continuity-rag-operations.md",
+        "git_blob": "a78ed9ced91d68e22409707321cfe2679c194083",
+        "bytes": 6510
+      },
+      "output": "bodies/S4-L2-continuity-rag-operations.md",
+      "output_git_blob": "9c9108d6a8314e8cb95c332ee64958a30e1d8b71",
+      "output_bytes": 6887,
+      "patch": "**Delta #2008 (runner).** Após `beforeTurn`, a tentativa não terminal pode reconciliar settlement pendente ou WP human ativo antes de selecionar agente; pode retornar sem turno de provider. Não generalize o percurso normal de compactação/stream/afterStep a esse retorno; ele não prova instalação de hook, recall ou uso de RAG. Claims históricos e limites permanecem.\n\n",
+      "anchor": "## Mascaramento preserva uma cauda recuperável",
+      "prs": [
+        2008
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/session/runner/llm.ts",
+          "git_blob": "b7c90d51841295587dfc1d8933ddd789e09e914d"
+        }
+      ],
+      "reversal_exact": true
+    },
+    {
+      "key": "S4:L4:entry",
+      "base": {
+        "commit": "41b8b7e2bcab501cb5a4316198dc70cc1ff0a707",
+        "path": "docs/atlas-genesis-requalification/review-intake-s4-16/entry.md",
+        "git_blob": "22b13ffd658a78bf0ef97ea6d7be67835b78216f",
+        "bytes": 4509
+      },
+      "output": "bodies/S4-L4-entry.md",
+      "output_git_blob": "5b4b27cb3d9c8b478fa577a086b1e79859c542a1",
+      "output_bytes": 4893,
+      "patch": "**Delta de orçamento (#2008/#2009):** a tabela acima conserva a estimativa anterior. Nos sucessores preparados, flows = 8829 B, atlas-system = 7730 B e continuity-rag-operations = 6887 B; demais seleções iguais. Total estático: 51879 B + entrada <=5000 B = <=56879 B. Não é readback nativo; reconfirme no index aprovado. Library e mapa são independentes; cache não ratifica.\n\n",
+      "anchor": "Os quatro needs L4 têm funções diferentes.",
+      "prs": [
+        2006,
+        2007,
+        2008,
+        2009
+      ],
+      "source_refs": [],
+      "reversal_exact": true
+    }
+  ],
+  "entry_route": {
+    "basis": "H2 with title, trimEnd + LF; full body exact UTF-8. Prepared text only.",
+    "rows": [
+      {
+        "key": "S4:L3:system-flows",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-s4/bodies/S4-L3-system-flows.md",
+        "commit": "41b8b7e2bcab501cb5a4316198dc70cc1ff0a707",
+        "git_blob": "4e7a3bff986c78f9e1b5dad0f4ddca8b65e",
+        "selection": "full body",
+        "previous_static_bytes": 8829,
+        "static_bytes": 8829
+      },
+      {
+        "key": "S4:L2:atlas-system",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-s4/bodies/S4-L2-atlas-system.md",
+        "commit": "41b8b7e2bcab501cb5a4316198dc70cc1ff0a707",
+        "git_blob": "d24bc9c199d71b6916952aea8a90cb42d201fa36",
+        "selection": "full body",
+        "previous_static_bytes": 7730,
+        "static_bytes": 7730
+      },
+      {
+        "key": "S4:L2:genesis-governance",
+        "path": "docs/atlas-genesis-requalification/review-intake-s4-15/genesis-governance.md",
+        "commit": "41b8b7e2bcab501cb5a4316198dc70cc1ff0a707",
+        "git_blob": "5c56e5ba2c5742f9edcf867aa4b89e22d68291ef",
+        "selection": "full body",
+        "previous_static_bytes": 7528,
+        "static_bytes": 7528
+      },
+      {
+        "key": "S4:L2:continuity-rag-operations",
+        "path": "docs/atlas-genesis-requalification/review-intake-s4-15/continuity-rag-operations.md",
+        "commit": "41b8b7e2bcab501cb5a4316198dc70cc1ff0a707",
+        "git_blob": "a78ed9ced91d68e22409707321cfe2679c194083",
+        "selection": "full body",
+        "previous_static_bytes": 6510,
+        "static_bytes": 6887,
+        "successor": {
+          "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s4-final/bodies/S4-L2-continuity-rag-operations.md",
+          "git_blob": "9c9108d6a8314e8cb95c332ee64958a30e1d8b71"
+        }
+      },
+      {
+        "key": "S4:L1:ownership-boundaries",
+        "path": "docs/atlas-genesis-requalification/review-intake-s4-07/ownership-boundaries.md",
+        "commit": "41b8b7e2bcab501cb5a4316198dc70cc1ff0a707",
+        "git_blob": "cab16a8f9025fc204b6d8766a754599e84132a0a",
+        "selection": "What each identity means",
+        "previous_static_bytes": 2532,
+        "static_bytes": 2532
+      },
+      {
+        "key": "S4:L1:atlas-engine",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-04/bodies/S4-L1-atlas-engine.md",
+        "commit": "41b8b7e2bcab501cb5a4316198dc70cc1ff0a707",
+        "git_blob": "d15bc396f459fa92a5c669b777097e0f82f1d871",
+        "selection": "Knowledge: shape, routing, human ratification, and ownership results",
+        "previous_static_bytes": 2996,
+        "static_bytes": 2996
+      },
+      {
+        "key": "S4:L1:atlas-host-genesis",
+        "path": "docs/atlas-genesis-requalification/review-intake-s4-07/atlas-host-genesis.md",
+        "commit": "41b8b7e2bcab501cb5a4316198dc70cc1ff0a707",
+        "git_blob": "31a90054039d8b69776de3a8e6ba33cd4de55f3d",
+        "selection": "Ownership publication, observation and rebuild",
+        "previous_static_bytes": 2275,
+        "static_bytes": 2275
+      },
+      {
+        "key": "S4:L1:continuity-rag",
+        "path": "docs/atlas-genesis-requalification/review-intake-s4-14/continuity-rag.md",
+        "commit": "41b8b7e2bcab501cb5a4316198dc70cc1ff0a707",
+        "git_blob": "78dc9017b4d55933f80642c5b363500f197e8ef2",
+        "selection": "Continuity: recoverable request reduction around the Session core",
+        "previous_static_bytes": 7081,
+        "static_bytes": 7081
+      },
+      {
+        "key": "S4:L1:coverage-governance",
+        "path": "docs/atlas-genesis-requalification/review-intake-s4-07/coverage-governance.md",
+        "commit": "41b8b7e2bcab501cb5a4316198dc70cc1ff0a707",
+        "git_blob": "d14459f3280e2b0cb9f2974d8b9512f3b84fbdb8",
+        "selection": "Observer limits are not scope limits",
+        "previous_static_bytes": 1913,
+        "static_bytes": 1913
+      },
+      {
+        "key": "S4:L1:host-boundaries",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-04/bodies/S4-L1-host-boundaries.md",
+        "commit": "41b8b7e2bcab501cb5a4316198dc70cc1ff0a707",
+        "git_blob": "9702dee38938be6f2aa5b862ebf9f6832868449c",
+        "selection": "2. HTTP RAG → Store por requisição → SQLite",
+        "previous_static_bytes": 2748,
+        "static_bytes": 2748
+      },
+      {
+        "key": "S4:L1:native-runtime-delta",
+        "path": "docs/atlas-genesis-requalification/review-intake-s4-07/native-runtime-delta.md",
+        "commit": "41b8b7e2bcab501cb5a4316198dc70cc1ff0a707",
+        "git_blob": "f8dfe254a64e4a0767aaaad5b0adbcf8c5e79b80",
+        "selection": "Consumo e manutenção pela porta real",
+        "previous_static_bytes": 1360,
+        "static_bytes": 1360
+      }
+    ],
+    "previous_historical_table_without_entry": 50528,
+    "prior_successors_without_entry": 51502,
+    "new_successors_without_entry": 51879,
+    "entry_actual_static_bytes": 4893,
+    "entry_limit": 5000,
+    "read_count_including_entry": 12,
+    "index_limit": 2,
+    "read_limit": 12,
+    "max_per_read": 18000,
+    "body_budget": 62000,
+    "max_total_with_entry": 56879,
+    "remaining_budget": 5121,
+    "native_readback": false
+  },
+  "retention_scope": "RAG revision/pipeline/compare and historical Continuity masking claims not rewritten: inspected host deltas concern Atlas catalog/file index, independent Library and runner early-return; no claim that unrelated residual source routes are closed.",
+  "summary": {
+    "additional_patch_events": 2,
+    "additional_distinct_text_successors": 2,
+    "accumulated_patch_events": 85,
+    "distinct_text_successors": 59,
+    "initial_dependency_candidates": 45,
+    "prepared_delta_count": 31,
+    "scoped_retention_count": 3,
+    "remaining_initial_materiality_candidates": 11
+  },
+  "semantic_review": "NOT_ISSUED",
+  "native_binding": "NOT_RUN",
+  "publication": false,
+  "cursor_advanced": false
+}
