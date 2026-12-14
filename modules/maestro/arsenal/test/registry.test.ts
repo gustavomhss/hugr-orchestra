@@ -8,10 +8,11 @@ import { rethrow } from "./rejection"
 // Frozen live source registry at a68e7af92c7ed5aaf8b6574b7ad2f705fb38eeb5, not historical README count.
 const sourceNames = ["anchor-gen", "brief-usage-check", "conflict-map", "context-packer", "contract-freezer", "decompose", "enrich-plan", "governance", "move-in", "plan-check", "plan-compiler", "plan-to-barrel", "plan-to-briefs", "plan-to-dag", "plan-to-gates", "plan-to-policy", "profile", "relay-arm", "repo-hygiene-check", "repo-mapper", "seam-checker", "sliceability", "stub-gen", "symbol-flow-check", "wave-ledger", "wave-scheduler"]
 
-test("catalog matches frozen live source register and survives descriptor mutation", async () => {
+test("catalog preserves frozen source capabilities, includes explicit extensions and survives descriptor mutation", async () => {
   const tools = await Arsenal.list()
-  expect(tools.map((tool) => tool.name)).toEqual(sourceNames)
-  expect(new Set(tools.map((tool) => tool.name)).size).toBe(sourceNames.length)
+  const currentNames = [...sourceNames, "plan-wind-tunnel"].toSorted()
+  expect(tools.map((tool) => tool.name)).toEqual(currentNames)
+  expect(new Set(tools.map((tool) => tool.name)).size).toBe(currentNames.length)
   for (const tool of tools) {
     expect(tool.description.length).toBeGreaterThan(10)
     expect(tool.inputSchema.type).toBe("object")

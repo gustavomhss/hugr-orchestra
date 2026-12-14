@@ -16,6 +16,7 @@ export const UPSTREAM_AUTHORING_OPERATIONS = Object.freeze([
   "plan-to-dag",
   "plan-to-gates",
   "plan-to-policy",
+  "plan-wind-tunnel",
   "seam-checker",
   "sliceability",
 ] as const)

@@ -285,8 +285,15 @@ export function makeHandlers<C extends Invocation>(resolve: (context: C) => Effe
           if (host.afterExecute) yield* host.afterExecute(input.name, args, response)
           return JSON.stringify(response)
         }
+        const serialized = JSON.stringify(pending.success)
+        if (input.name === "plan-wind-tunnel") {
+          const budget = yield* host.outputBudget()
+          const lines = pending.success.content.reduce((sum, item) => sum + item.text.split("\n").length, 0)
+          if (!Number.isSafeInteger(budget.maxLines) || !Number.isSafeInteger(budget.maxBytes) || budget.maxLines < lines || budget.maxBytes < Buffer.byteLength(serialized, "utf8"))
+            return yield* new Tool.Failure({ message: "WIND_TUNNEL_RESULT_OVER_BUDGET: narrow the scenario projection; no partial result was admitted." })
+        }
         if (host.afterExecute) yield* host.afterExecute(input.name, args, pending.success)
-        return JSON.stringify(pending.success)
+        return serialized
       }),
   }
 }

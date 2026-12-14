@@ -11,6 +11,7 @@ import type { WpWrites } from "./tools/conflict-semantics"
 import { acquisitionDescriptors } from "./engine/descriptors"
 import { governanceToolDescriptors } from "./governance/descriptors"
 import { captureContext } from "./context"
+import { windTunnelSchema } from "./wind-tunnel"
 
 const exactSites = { ...stringsSchema, description: "Exact POSIX paths or inclusive :Lstart-end ranges. Unescaped * or ? yields PATTERN_SCOPE_UNRESOLVED/HOLD until expanded via repo-mapper. Escape literal *, ? and backslash with a backslash; brackets are literal filename characters." }
 const paths = { id: stringSchema, writes: exactSites, reads: exactSites, appendOnly: exactSites }
@@ -31,6 +32,7 @@ const definitions: [string, string, JsonSchema, Effect[]][] = [
   ["plan-to-dag", "Compute provider-first dependency layers with actual cycle diagnostics; scheduling advice only.", planInput, []],
   ["plan-to-gates", "Propose declarative scope, contract and completion checks for host binding; never executes or certifies checks.", objectSchema({ plan: planSchema, scopeDir: stringSchema, workdir: stringSchema, worktreeRoot: stringSchema, typecheckCmd: stringSchema, testCmd: stringSchema }, ["plan", "scopeDir", "workdir"]), []],
   ["plan-to-policy", "Propose scoped write resources from Plan; host permissions remain sole authority.", objectSchema({ plan: planSchema, scopeDir: stringSchema, barrelFile: stringSchema }, ["plan", "scopeDir", "barrelFile"]), []],
+  ["plan-wind-tunnel", "Compare bounded hypothetical changes over declared task dependencies. Returns direct and transitive impact with witnesses, never execution or authority.", windTunnelSchema, []],
   ["seam-checker", "Compare supplied signatures/kinds with frozen Contract; no AST acquisition or execution receipt.", objectSchema({ contract: contractSchema, impl: arraySchema(surfaceSchema), parity: booleanSchema }, ["contract", "impl"]), []],
   ["sliceability", "Measure connected-component collapse under hub lifting; graph-based decomposition advice.", objectSchema({ symbols: arraySchema(stringSchema, 1), edges: arraySchema({ type: "array", items: [stringSchema, stringSchema], minItems: 2, maxItems: 2, additionalItems: false }), k: positiveCount, maxHubs: { ...countSchema, maximum: 4096 } }, ["symbols", "edges", "k"]), []],
   ["stub-gen", "Return TypeScript scaffold text for declared Contract; never silently writes files.", objectSchema({ contract: contractSchema }, ["contract"]), []],
@@ -75,7 +77,7 @@ export async function execute(name: string, args: unknown, context?: ArsenalCont
   }
   // Modules request exact path/command permission at their root-bound I/O boundary, before every side effect.
   const load = async (): Promise<Tool> => {
-    const module = await import(entry.modulePath)
+    const module = name === "plan-wind-tunnel" ? await import("./tools/plan-wind-tunnel") : await import(entry.modulePath)
     return module.default as Tool
   }
   return load().then(async (tool) => {

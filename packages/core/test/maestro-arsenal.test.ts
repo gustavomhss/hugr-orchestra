@@ -203,7 +203,7 @@ describe("Maestro Arsenal host boundary", () => {
       yield* Effect.forEach([0, 10], (offset) => Effect.gen(function* () {
         const page = yield* materialized.settle(call(MaestroArsenal.names.catalog, { offset, limit: 10 }))
         expect(Schema.decodeUnknownSync(Schema.UnknownFromJsonString)(page.output?.structured)).toMatchObject({
-          total: 13,
+          total: 14,
           offset,
           next: offset === 0 ? 10 : null,
           capabilities: MaestroArsenal.UPSTREAM_AUTHORING_OPERATIONS.slice(offset, offset + 10)
@@ -250,6 +250,87 @@ describe("Maestro Arsenal host boundary", () => {
         type: "error",
         value: "Maestro Arsenal requires native Maestro identity.",
       })
+    }),
+  )
+
+  it.live("wind tunnel keeps the host hold and reports only declared impact under narrow upstream grants", () =>
+    Effect.gen(function* () {
+      const agents = yield* setup([])
+      const registry = yield* ToolRegistry.Service
+      const archie = AgentV2.ID.make("archie")
+      const name = "plan-wind-tunnel"
+      yield* agents.transform((editor) => editor.update(archie, (agent) => {
+        agent.permissions = [
+          { action: MaestroArsenal.names.describe, resource: name, effect: "allow" },
+          { action: MaestroArsenal.names.execute, resource: name, effect: "allow" },
+        ]
+      }))
+      const state = { attested: true, held: true }
+      const completed: string[] = []
+      yield* MaestroArsenal.registerScoped({
+        nativeMaestro: () => Effect.succeed(false),
+        nativeUpstream: (id) => Effect.succeed(state.attested && id === archie),
+        beforeExecute: () => state.held ? Effect.fail(new Tool.Failure({ message: "Fixture planning HOLD" })) : Effect.void,
+        afterExecute: (_, operation) => Effect.sync(() => {
+          completed.push(operation)
+        }),
+      })
+      const tools = yield* registry.materialize()
+      const settle = (id: string, tool: string, input: unknown) => tools.settle({
+        sessionID,
+        ...toolIdentity,
+        agent: archie,
+        call: { type: "tool-call", id, name: tool, input },
+      })
+      const run = (id: string) => settle(id, MaestroArsenal.names.execute, {
+        name,
+        arguments: {
+          graph: {
+            coverage: "complete",
+            nodes: [
+              { id: "build", depends_on: [] },
+              { id: "publish", depends_on: ["build"] },
+              { id: "billing", depends_on: [] },
+            ],
+          },
+          scenarios: [{ id: "delay", seeds: ["build"] }],
+        },
+      })
+      const decode = Schema.decodeUnknownSync(Schema.UnknownFromJsonString)
+      const descriptor = yield* settle("describe", MaestroArsenal.names.describe, { name })
+      expect(decode(descriptor.output?.structured)).toMatchObject({ name, effects: [] })
+      expect((yield* run("held")).result).toEqual({ type: "error", value: "Fixture planning HOLD" })
+      expect(completed).toEqual([])
+      state.held = false
+      const read = Schema.decodeUnknownSync(
+        Schema.fromJsonString(Schema.Struct({ content: Schema.Array(Schema.Struct({ text: Schema.String })) })),
+      )
+      const expected = {
+        scope: "declared-graph",
+        coverage: "complete",
+        scenarios: [{
+          id: "delay",
+          direct: ["build"],
+          transitive: [{ id: "publish", via: "build", depth: 1 }],
+          unaffected: ["billing"],
+          unknown: [],
+        }],
+      }
+      for (const id of ["first", "repeat"]) {
+        const response = yield* run(id)
+        expect(response.result.type).toBe("text")
+        expect(decode(read(response.output?.structured).content[0].text)).toEqual(expected)
+      }
+      state.attested = false
+      expect((yield* run("revoked")).result).toEqual({
+        type: "error", value: "Maestro Arsenal requires native Maestro identity.",
+      })
+      state.attested = true
+      yield* agents.transform((editor) => editor.update(archie, (agent) => {
+        agent.permissions = [{ action: MaestroArsenal.names.execute, resource: name, effect: "deny" }]
+      }))
+      expect((yield* run("denied")).result).toEqual({ type: "error", value: "Arsenal permission denied." })
+      expect(completed).toEqual([name, name])
     }),
   )
 
