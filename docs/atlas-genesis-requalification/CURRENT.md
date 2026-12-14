@@ -1,5 +1,18 @@
 # Genesis — estado atual da campanha
 
+## Diretriz vigente do proprietário — atualização Git direta (14/12/2026)
+
+A manutenção incremental não é uma nova execução do Genesis. O proprietário determinou: "nesse processo de update via git, nao precisa da mesma formalidade que no genesis, e muio mais objetivo e direto ao ponto, e muito mais dificil de errar".
+
+Fluxo mínimo:
+1. Ler o diff real do merge em relação ao primeiro pai e localizar as afirmações afetadas.
+2. Atualizar somente o conhecimento contradito, acrescentado ou removido pelo diff; preservar o restante, suas reservas e evidências.
+3. Conferir os fatos contra os blobs correntes, executar somente verificações focais necessárias e reutilizar os recibos válidos de CI.
+4. Registrar o merge, os documentos alterados e qualquer exceção material; não multiplicar pacotes, etapas de revisão ou auditorias sem ganho verificável. A revisão formal da dupla original não é o gate documental padrão de manutenção.
+5. Aplicar a atualização pelo caminho incremental suportado. Distinguir checkpoint documental de geração nativa efetivamente admitida. Se o caminho técnico ainda exigir binding ou outro controle obrigatório, cumpri-lo ou registrar a limitação específica; não inventar aprovações, reaproveitar votos fora de seu alcance, modificar guardas ou declarar publicação não executada.
+
+Escalação somente para mudança material ambígua (autoridade, contrato, comportamento ou evidência insuficiente). Os pareceres e recibos da qualificação histórica permanecem intactos. A diretriz de hoje prevalece sobre a logística formal de revisão descrita nos checkpoints anteriores, sem alterar o protocolo de admissão nativa.
+
 ## Checkpoint único dos deltas — 13/12/2026
 
 Alvo observado em dev: `660a1003649585d6c3130fc50d417b66b62de807` (#2009). O [intake consolidado](merge-maintenance/20261213/delta-intake.json) é a referência atual para as quatro rodadas: **32 patches, 26 sucessores textuais distintos e um overlay de três locadores históricos do Platform200**, com duas fontes adicionais explicitamente fora do inventário original. As 25 primeiras reversões foram verificadas no [CI 49163073809](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49163073809); as sete seguintes foram conferidas contra bytes e pins originais. Aprovado aqui significa apenas a integridade mecânica, não a admissão de conhecimento.
@@ -188,11 +201,7 @@ O contrato efetivo de `prepareNativePackage` em R2 (`34da8aa2aa2685324894aa3f8c5
 
 O [CI 49359980403](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49359980403), job 151904067500, head `15f5882dea204aac61a576f5ef37f710d37b9923`, concluiu SUCCESS. [Artefato operacional 16795545781](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49359980403/artifacts/16795545781), 87.900 B, SHA-256 `33ed4bd4693b4ca7d3a94a8e37f495f9d33e097e1d050d387685254fb2e30e55` recalculado após download; os quatro membros tiveram hashes conferidos e registrados. O [recibo final e handoff da dupla](merge-maintenance/20261213/native-observation-145-final-gate.json), commit `3d63f97c9a78ac113263500ebbb87a8616fceab1`, fixa a população exata e a autorização anterior. Observados 1.063 inputs distintos em C e dev pelo runtime R2 original: 1.001 versões iguais, 61 versões alteradas, uma remoção confirmada, zero indisponíveis; 19/21 seletores de membership iguais. Dos 50 predecessores, 35 têm alteração observada (S1 22, S4 3, S5 10), dez não têm alterações nas chaves observadas nem exclusões listadas e cinco têm igualdade observada com referências históricas/non-public excluídas. Dos 74 nós já pertencentes à closure de 248 arestas, 21 são alcançados diretamente pelos 35 e 28 são alcançados inclusive transitivamente; nenhum novo nó foi aberto por essa análise. Os demais 46 continuam no escopo existente, não aprovados automaticamente. As 279 ocorrências de referência excluídas preservam a custódia histórica; não são uma nova fila de trabalho. A observação de C→dev não é identidade completa de resultado/input do candidato histórico ou atual. Não transformar a prova nativa de inputs em aprovação ou publicação.
 
-**Próximo gate real:** despachar o pacote público 145 à mesma dupla persistente já autorizada, com manifesto congelado e acesso estritamente delimitado. O artefato operacional não deve ser aberto pelos revisores. Resolver HOLDs materiais, preparar os cinco transports nativos no runtime pinado, obter os bindings verdadeiros e cumprir a admissão/promoção. A dupla original não está acessível nesta sessão; não houve despacho, votos ou prepare. Não iniciar nova varredura de fontes ou produto por contagem. Zero testes de produto repetidos, provider calls, publicação, avanço de cursor ou alteração em dev.
-
-### Gate seguinte — não reabrir a triagem por contagem
-
-Manter as 145 alterações e o índice de 70 sucessores como proposta autoral, sujeita às limitações acima. Próxima reconciliação deve ser por materialidade de claims/recibos e input nativo exato, não uma nova fila automática de todos os paths ou testes. O preflight histórico delimitou 74 nós afetados e 50 predecessores externos; a composição com os suplementos ainda requer identidade de input/result, aplicabilidade de recibos e limites nativos (inclusive App/Session L1). A equivalência de outputs gerados continua separada. Os dois revisores originais continuam exigidos conforme a autorização; não houve acesso a eles por este conector nem emissão de pareceres substitutos. Não promover a geração, cursor ou publicação antes dos gates de revisão e admissão. Nenhum teste histórico repetido, código de produção alterado ou novo voto.
+**Disposição atual:** o pacote público 145 e o handoff da dupla permanecem preservados como evidência da preparação anterior, sem votos emitidos. Pela diretriz de 14/12, não condicionar a conclusão documental de manutenção à repetição da revisão formal do Genesis. A observação nativa e os diffs sustentam a análise incremental; uma mudança ambígua ou um gate técnico obrigatório deve ser tratado pontualmente. Próximo passo: verificar o caminho incremental suportado para aplicar os 70 sucessores, três retenções e overlay, com as identidades de entrada/dependência pertinentes. Somente declarar admissão, publicação e avanço do cursor ativo após prova real. Nenhum teste de produto repetido, provider call, novo voto ou alteração em dev.
 
 ## Diretriz do proprietário — manutenção incremental por merge (13/12/2026)
 
@@ -217,7 +226,7 @@ Manter as 145 alterações e o índice de 70 sucessores como proposta autoral, s
 
 - Suspender o envio automático dos 42 corpos da fila S1, bem como a admissão/execução Native16 e demais casos apenas por constarem da campanha anterior. Manter os pacotes intactos. Decidir cada caso remanescente com base em um delta de merge relevante, regressão nova ou obrigação já aberta e não satisfeita pelo aceite anterior; não dispensar automaticamente obrigações reais.
 - Reaproveitar `incremental-review.py`, `delta_batch.py`, `incremental-reuse-01.json`, os roteamentos por fonte e o DAG antes de criar qualquer nova infraestrutura. Não reprocessar o corpus completo a cada merge.
-- Não substituir os juízes persistentes da execução encerrada/suspensa nem simular votos. Revisões novas genuinamente necessárias seguem a autoridade aplicável; preservar decisões e impedimentos anteriores, sem atribuir aprovação a material que não foi julgado.
+- Preservar os pareceres originais sem substituição ou simulação de votos. Na manutenção, aplicar revisão proporcional ao delta conforme a diretriz de 14/12; controles nativos obrigatórios permanecem separados.
 - O fechamento da campanha passa a significar **ponte inicial de merges reconciliada + fila de deltas reais resolvida ou explicitamente segregada + manutenção incremental**, não aprovação novamente de todo o conhecimento. Nenhum merge em dev, ativação de produção, nova execução nativa ou aceite semântico decorre deste registro.
 
 ## Retomada de g1 — 13 de dezembro de 2026
