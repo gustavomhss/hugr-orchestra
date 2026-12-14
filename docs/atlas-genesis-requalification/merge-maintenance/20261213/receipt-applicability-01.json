@@ -241,16 +241,65 @@
       "headers": 25,
       "starts": 0,
       "matched_fixture_paths": 1
+    },
+    {
+      "id": 151263753523,
+      "name": "unit (linux maestro 4/6)",
+      "conclusion": "success",
+      "headers": 25,
+      "matched_fixture_paths": 0
+    },
+    {
+      "id": 151263754041,
+      "name": "unit (linux maestro 5/6)",
+      "conclusion": "success",
+      "headers": 25,
+      "matched_fixture_paths": 2
+    },
+    {
+      "id": 151263754300,
+      "name": "unit (linux maestro 6/6)",
+      "conclusion": "success",
+      "headers": 24,
+      "matched_fixture_paths": 5
+    },
+    {
+      "id": 151263754555,
+      "name": "unit (linux other packages)",
+      "conclusion": "success",
+      "headers": 54,
+      "matched_fixture_paths": 39
+    },
+    {
+      "id": 151263752170,
+      "name": "unit (linux cli, server, clients)",
+      "conclusion": "success",
+      "headers": 59,
+      "matched_fixture_paths": 3
+    },
+    {
+      "id": 151263751949,
+      "name": "unit (linux app browser 1/3)",
+      "conclusion": "success",
+      "headers": 43,
+      "matched_fixture_paths": 0
+    },
+    {
+      "id": 151263752040,
+      "name": "unit (linux app browser 2/3)",
+      "conclusion": "success",
+      "headers": 46,
+      "matched_fixture_paths": 0
     }
   ],
   "errors": [],
   "summary": {
     "distinct_fixture_routes": 215,
-    "checked_jobs": 26,
+    "checked_jobs": 33,
     "counts": {
-      "NO_EXACT_HEADER_IN_INSPECTED_JOBS": 78,
+      "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN": 70,
       "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION": 59,
-      "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN": 21,
+      "NO_EXACT_HEADER_IN_INSPECTED_JOBS": 29,
       "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN": 57
     }
   },
@@ -264,8 +313,19 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263752170,
+          "job_name": "unit (linux cli, server, clients)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:53:50.6786467Z",
+          "runner_header": "test/attach-genesis-artifacts.test.ts",
+          "package_group": "@orchestra/cli:test",
+          "group_timestamp": "2026-12-13T22:53:50.6749951Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "apps/cli/test/build-runtime.test.ts",
@@ -276,8 +336,19 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263752170,
+          "job_name": "unit (linux cli, server, clients)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:53:50.6949676Z",
+          "runner_header": "test/build-runtime.test.ts",
+          "package_group": "@orchestra/cli:test",
+          "group_timestamp": "2026-12-13T22:53:50.6749951Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "apps/cli/test/fixture/native-roster.ts",
@@ -312,8 +383,19 @@
       "ledger_refs": [
         "719976a0892b345f6f81ada58fe4f488ae4860dc"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263752170,
+          "job_name": "unit (linux cli, server, clients)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:53:50.6917872Z",
+          "runner_header": "test/product-host.test.ts",
+          "package_group": "@orchestra/cli:test",
+          "group_timestamp": "2026-12-13T22:53:50.6749951Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "apps/cli/test/release-live-mcp.ts",
@@ -930,8 +1012,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:54:41.1258094Z",
+          "runner_header": "test/credential-access.test.ts",
+          "package_group": "@orchestra/engine-claude-code:test",
+          "group_timestamp": "2026-12-13T22:54:41.1095236Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/claude-code/test/fixture/model-eligibility.ts",
@@ -954,8 +1047,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:54:41.1365068Z",
+          "runner_header": "test/v2-account.test.ts",
+          "package_group": "@orchestra/engine-claude-code:test",
+          "group_timestamp": "2026-12-13T22:54:41.1095236Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/claude-code/test/v2-catalog.test.ts",
@@ -966,8 +1070,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:54:41.1207529Z",
+          "runner_header": "test/v2-catalog.test.ts",
+          "package_group": "@orchestra/engine-claude-code:test",
+          "group_timestamp": "2026-12-13T22:54:41.1095236Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/claude-code/test/v2-delivery.test.ts",
@@ -978,8 +1093,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:54:41.1317659Z",
+          "runner_header": "test/v2-delivery.test.ts",
+          "package_group": "@orchestra/engine-claude-code:test",
+          "group_timestamp": "2026-12-13T22:54:41.1095236Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/claude-code/test/v2-model-eligibility.test.ts",
@@ -990,8 +1116,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:54:41.1121968Z",
+          "runner_header": "test/v2-model-eligibility.test.ts",
+          "package_group": "@orchestra/engine-claude-code:test",
+          "group_timestamp": "2026-12-13T22:54:41.1095236Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/claude-code/test/v2-model-execution.test.ts",
@@ -1002,8 +1139,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:54:41.1142536Z",
+          "runner_header": "test/v2-model-execution.test.ts",
+          "package_group": "@orchestra/engine-claude-code:test",
+          "group_timestamp": "2026-12-13T22:54:41.1095236Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/claude-code/test/v2-runner-model-eligibility.test.ts",
@@ -1014,8 +1162,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:54:41.1324736Z",
+          "runner_header": "test/v2-runner-model-eligibility.test.ts",
+          "package_group": "@orchestra/engine-claude-code:test",
+          "group_timestamp": "2026-12-13T22:54:41.1095236Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/common/test/acp-output.test.ts",
@@ -1026,8 +1185,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:54:45.5160206Z",
+          "runner_header": "test/acp-output.test.ts",
+          "package_group": "@orchestra/engine-common:test",
+          "group_timestamp": "2026-12-13T22:54:45.5157327Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/common/test/acp-permissions.test.ts",
@@ -1038,8 +1208,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:54:45.5169121Z",
+          "runner_header": "test/acp-permissions.test.ts",
+          "package_group": "@orchestra/engine-common:test",
+          "group_timestamp": "2026-12-13T22:54:45.5157327Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/common/test/fixture/peer.ts",
@@ -1062,8 +1243,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:54:45.5186948Z",
+          "runner_header": "test/installed-runtime.test.ts",
+          "package_group": "@orchestra/engine-common:test",
+          "group_timestamp": "2026-12-13T22:54:45.5157327Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/common/test/process.test.ts",
@@ -1074,8 +1266,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:54:45.5172975Z",
+          "runner_header": "test/process.test.ts",
+          "package_group": "@orchestra/engine-common:test",
+          "group_timestamp": "2026-12-13T22:54:45.5157327Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/gemini/test/account.test.ts",
@@ -1086,8 +1289,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:28.1731314Z",
+          "runner_header": "test/account.test.ts",
+          "package_group": "@orchestra/engine-gemini:test",
+          "group_timestamp": "2026-12-13T22:55:28.1707822Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/gemini/test/fixture/account.ts",
@@ -1146,8 +1360,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:28.1710239Z",
+          "runner_header": "test/host-stream.test.ts",
+          "package_group": "@orchestra/engine-gemini:test",
+          "group_timestamp": "2026-12-13T22:55:28.1707822Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/gemini/test/host.test.ts",
@@ -1158,8 +1383,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:28.1767428Z",
+          "runner_header": "test/host.test.ts",
+          "package_group": "@orchestra/engine-gemini:test",
+          "group_timestamp": "2026-12-13T22:55:28.1707822Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/gemini/test/instruction-profile.test.ts",
@@ -1170,8 +1406,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:28.1830019Z",
+          "runner_header": "test/instruction-profile.test.ts",
+          "package_group": "@orchestra/engine-gemini:test",
+          "group_timestamp": "2026-12-13T22:55:28.1707822Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/gemini/test/mcp.test.ts",
@@ -1182,8 +1429,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:28.1772320Z",
+          "runner_header": "test/mcp.test.ts",
+          "package_group": "@orchestra/engine-gemini:test",
+          "group_timestamp": "2026-12-13T22:55:28.1707822Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/gemini/test/native-configuration.test.ts",
@@ -1194,8 +1452,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:28.1780430Z",
+          "runner_header": "test/native-configuration.test.ts",
+          "package_group": "@orchestra/engine-gemini:test",
+          "group_timestamp": "2026-12-13T22:55:28.1707822Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/gemini/test/permission.test.ts",
@@ -1206,8 +1475,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:28.1838415Z",
+          "runner_header": "test/permission.test.ts",
+          "package_group": "@orchestra/engine-gemini:test",
+          "group_timestamp": "2026-12-13T22:55:28.1707822Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/gemini/test/process.test.ts",
@@ -1218,8 +1498,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:28.1802067Z",
+          "runner_header": "test/process.test.ts",
+          "package_group": "@orchestra/engine-gemini:test",
+          "group_timestamp": "2026-12-13T22:55:28.1707822Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/gemini/test/runner.test.ts",
@@ -1230,8 +1521,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:28.1712918Z",
+          "runner_header": "test/runner.test.ts",
+          "package_group": "@orchestra/engine-gemini:test",
+          "group_timestamp": "2026-12-13T22:55:28.1707822Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/gemini/test/runtime.test.ts",
@@ -1242,8 +1544,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:28.1824137Z",
+          "runner_header": "test/runtime.test.ts",
+          "package_group": "@orchestra/engine-gemini:test",
+          "group_timestamp": "2026-12-13T22:55:28.1707822Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/gemini/test/session.test.ts",
@@ -1254,8 +1567,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:28.1736440Z",
+          "runner_header": "test/session.test.ts",
+          "package_group": "@orchestra/engine-gemini:test",
+          "group_timestamp": "2026-12-13T22:55:28.1707822Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/gemini/test/stream.test.ts",
@@ -1266,8 +1590,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:28.1727977Z",
+          "runner_header": "test/stream.test.ts",
+          "package_group": "@orchestra/engine-gemini:test",
+          "group_timestamp": "2026-12-13T22:55:28.1707822Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/glm/test/account.test.ts",
@@ -1278,8 +1613,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:12.8369736Z",
+          "runner_header": "test/account.test.ts",
+          "package_group": "@orchestra/engine-glm:test",
+          "group_timestamp": "2026-12-13T22:55:12.8316231Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/glm/test/command-projection.test.ts",
@@ -1290,8 +1636,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:12.8396099Z",
+          "runner_header": "test/command-projection.test.ts",
+          "package_group": "@orchestra/engine-glm:test",
+          "group_timestamp": "2026-12-13T22:55:12.8316231Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/glm/test/delivery.test.ts",
@@ -1302,8 +1659,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:12.8422878Z",
+          "runner_header": "test/delivery.test.ts",
+          "package_group": "@orchestra/engine-glm:test",
+          "group_timestamp": "2026-12-13T22:55:12.8316231Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/glm/test/fixture/account.ts",
@@ -1398,8 +1766,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:12.8319083Z",
+          "runner_header": "test/host-stream.test.ts",
+          "package_group": "@orchestra/engine-glm:test",
+          "group_timestamp": "2026-12-13T22:55:12.8316231Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/glm/test/host.test.ts",
@@ -1410,8 +1789,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:12.8416600Z",
+          "runner_header": "test/host.test.ts",
+          "package_group": "@orchestra/engine-glm:test",
+          "group_timestamp": "2026-12-13T22:55:12.8316231Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/glm/test/instruction-profile.standalone.test.ts",
@@ -1422,8 +1812,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:12.8479452Z",
+          "runner_header": "test/instruction-profile.standalone.test.ts",
+          "package_group": "@orchestra/engine-glm:test",
+          "group_timestamp": "2026-12-13T22:55:12.8316231Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/glm/test/instruction-profile.test.ts",
@@ -1434,8 +1835,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:12.8489746Z",
+          "runner_header": "test/instruction-profile.test.ts",
+          "package_group": "@orchestra/engine-glm:test",
+          "group_timestamp": "2026-12-13T22:55:12.8316231Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/glm/test/login.test.ts",
@@ -1446,8 +1858,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:12.8339052Z",
+          "runner_header": "test/login.test.ts",
+          "package_group": "@orchestra/engine-glm:test",
+          "group_timestamp": "2026-12-13T22:55:12.8316231Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/glm/test/native-policy.test.mjs",
@@ -1458,8 +1881,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:12.8412760Z",
+          "runner_header": "test/native-policy.test.mjs",
+          "package_group": "@orchestra/engine-glm:test",
+          "group_timestamp": "2026-12-13T22:55:12.8316231Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/glm/test/probe.test.ts",
@@ -1470,8 +1904,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:12.8492027Z",
+          "runner_header": "test/probe.test.ts",
+          "package_group": "@orchestra/engine-glm:test",
+          "group_timestamp": "2026-12-13T22:55:12.8316231Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/glm/test/request-attribution.test.ts",
@@ -1482,8 +1927,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:12.8389621Z",
+          "runner_header": "test/request-attribution.test.ts",
+          "package_group": "@orchestra/engine-glm:test",
+          "group_timestamp": "2026-12-13T22:55:12.8316231Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/glm/test/runner.test.ts",
@@ -1494,8 +1950,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:12.8335914Z",
+          "runner_header": "test/runner.test.ts",
+          "package_group": "@orchestra/engine-glm:test",
+          "group_timestamp": "2026-12-13T22:55:12.8316231Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/glm/test/runtime.test.ts",
@@ -1506,8 +1973,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:12.8482723Z",
+          "runner_header": "test/runtime.test.ts",
+          "package_group": "@orchestra/engine-glm:test",
+          "group_timestamp": "2026-12-13T22:55:12.8316231Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/glm/test/state-projection.test.ts",
@@ -1518,8 +1996,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:12.8325597Z",
+          "runner_header": "test/state-projection.test.ts",
+          "package_group": "@orchestra/engine-glm:test",
+          "group_timestamp": "2026-12-13T22:55:12.8316231Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/glm/test/tool-projection.test.ts",
@@ -1530,8 +2019,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:12.8375275Z",
+          "runner_header": "test/tool-projection.test.ts",
+          "package_group": "@orchestra/engine-glm:test",
+          "group_timestamp": "2026-12-13T22:55:12.8316231Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/engine-adapters/glm/test/transport-runner.test.ts",
@@ -1542,8 +2042,19 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754555,
+          "job_name": "unit (linux other packages)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:55:12.8455093Z",
+          "runner_header": "test/transport-runner.test.ts",
+          "package_group": "@orchestra/engine-glm:test",
+          "group_timestamp": "2026-12-13T22:55:12.8316231Z",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/maestro/coordination/test/fixture/workflow-proposal.ts",
@@ -1599,8 +2110,17 @@
       "ledger_refs": [
         "e20fdae370a8f1fadf704269d9ee36aa2b231064"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754300,
+          "job_name": "unit (linux maestro 6/6)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:51:37.9480139Z",
+          "runner_header": "test/lucy-fix-review-quota.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/maestro/coordination/test/roster.test.ts",
@@ -1611,8 +2131,17 @@
       "ledger_refs": [
         "e20fdae370a8f1fadf704269d9ee36aa2b231064"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754041,
+          "job_name": "unit (linux maestro 5/6)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:54:20.5710690Z",
+          "runner_header": "test/roster.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/maestro/coordination/test/seat-framework.test.ts",
@@ -1644,8 +2173,17 @@
       "ledger_refs": [
         "e20fdae370a8f1fadf704269d9ee36aa2b231064"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754300,
+          "job_name": "unit (linux maestro 6/6)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:53:41.0444577Z",
+          "runner_header": "test/seat-runtime-catalog.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/maestro/coordination/test/seat-skills-build.test.ts",
@@ -1740,8 +2278,17 @@
       "ledger_refs": [
         "e20fdae370a8f1fadf704269d9ee36aa2b231064"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754300,
+          "job_name": "unit (linux maestro 6/6)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:54:07.7546021Z",
+          "runner_header": "test/v2-task-governance.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/maestro/coordination/test/v2-team.test.ts",
@@ -1752,8 +2299,17 @@
       "ledger_refs": [
         "e20fdae370a8f1fadf704269d9ee36aa2b231064"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754041,
+          "job_name": "unit (linux maestro 5/6)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:54:33.9912987Z",
+          "runner_header": "test/v2-team.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/maestro/coordination/test/v2-workflow-plan-e2e.test.ts",
@@ -1764,8 +2320,17 @@
       "ledger_refs": [
         "e20fdae370a8f1fadf704269d9ee36aa2b231064"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754300,
+          "job_name": "unit (linux maestro 6/6)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:54:18.6904147Z",
+          "runner_header": "test/v2-workflow-plan-e2e.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/maestro/coordination/test/v2-workflow-transfer.test.ts",
@@ -1776,8 +2341,17 @@
       "ledger_refs": [
         "e20fdae370a8f1fadf704269d9ee36aa2b231064"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263754300,
+          "job_name": "unit (linux maestro 6/6)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:54:18.8855517Z",
+          "runner_header": "test/v2-workflow-transfer.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "modules/relay/test/arm-guarantees.test.ts",
@@ -3543,6 +4117,7 @@
     "Only explicitly matched runner headers on exact target are recorded; unobserved does not mean unexecuted.",
     "Auxiliary fixtures require consumer applicability. Other shards, browser E2E, installed drivers and engine adapters remain open.",
     "Original full-suite failure remains unchanged; independent review, native identity, binding and publication remain open.",
-    "Core shard-file-start lines are recorded separately from output headers; neither alone is per-assertion passing evidence."
+    "Core shard-file-start lines are recorded separately from output headers; neither alone is per-assertion passing evidence.",
+    "Plain headers from multi-package jobs were accepted only inside the matching named runner package group; no basename-only match."
   ]
 }
