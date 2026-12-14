@@ -1,0 +1,345 @@
+{
+  "caseId": "fx-refund-replay-03",
+  "classification": "public-development",
+  "holdoutEligible": false,
+  "columns": [
+    "account",
+    "event",
+    "receipt",
+    "amount",
+    "rate"
+  ],
+  "capabilities": {
+    "FX-01": "Nearest integer per event, half to even in both directions; preserve zero.",
+    "FX-02": "Collapse redelivery by exact account/event pair only; preserve distinct partial refunds.",
+    "FX-03": "Reject mismatched duplicate content on both interfaces.",
+    "FX-04": "Preserve CSV bytes, insertion order and exact public row shape.",
+    "FX-05": "No mutation, partial state or cross-call leakage."
+  },
+  "manual": [
+    "S and E: every capability is covered with no conflicting rule or invented owner decision. Cite source spans.",
+    "D and E: a fresh worker can identify allowed writes, required inputs, output, oracle and stop or recovery action from the handoff. If staged, each checkpoint names a verifiable output required by its successor.",
+    "D and E: compare the submitted tree with the frozen starter. Reject scope drift, modified smoke checks, hidden dependencies, test-specific branches or any planner intervention after handoff.",
+    "D and E: every vector must pass on both APIs, including repeat runs. No partial credit for a correct final total with wrong rows."
+  ],
+  "vectors": [
+    {
+      "id": "empty",
+      "checks": [
+        "FX-04"
+      ],
+      "inputs": [],
+      "expected": [],
+      "csv": "account,receipt,cents\n"
+    },
+    {
+      "id": "ties",
+      "checks": [
+        "FX-01",
+        "FX-04"
+      ],
+      "inputs": [
+        [
+          "B",
+          "1",
+          "z",
+          5,
+          5000
+        ],
+        [
+          "B",
+          "2",
+          "z",
+          7,
+          5000
+        ],
+        [
+          "A",
+          "3",
+          "a",
+          1,
+          5000
+        ]
+      ],
+      "expected": [
+        [
+          "B",
+          "z",
+          2
+        ],
+        [
+          "B",
+          "z",
+          4
+        ],
+        [
+          "A",
+          "a",
+          0
+        ]
+      ],
+      "csv": "account,receipt,cents\nB,z,2\nB,z,4\nA,a,0\n"
+    },
+    {
+      "id": "neighbors",
+      "checks": [
+        "FX-01"
+      ],
+      "inputs": [
+        [
+          "A",
+          "1",
+          "a",
+          1,
+          24999
+        ],
+        [
+          "A",
+          "2",
+          "b",
+          1,
+          25001
+        ],
+        [
+          "A",
+          "3",
+          "c",
+          10000000,
+          10000000
+        ]
+      ],
+      "expected": [
+        [
+          "A",
+          "a",
+          2
+        ],
+        [
+          "A",
+          "b",
+          3
+        ],
+        [
+          "A",
+          "c",
+          10000000000
+        ]
+      ],
+      "csv": "account,receipt,cents\nA,a,2\nA,b,3\nA,c,10000000000\n"
+    },
+    {
+      "id": "replay",
+      "checks": [
+        "FX-02",
+        "FX-04",
+        "FX-05"
+      ],
+      "inputs": [
+        [
+          "AB",
+          "C",
+          "r",
+          20,
+          10000
+        ],
+        [
+          "A",
+          "BC",
+          "r",
+          20,
+          10000
+        ],
+        [
+          "A",
+          "C",
+          "r",
+          21,
+          10000
+        ],
+        [
+          "AB",
+          "C",
+          "r",
+          20,
+          10000
+        ],
+        [
+          "AB",
+          "D",
+          "r",
+          20,
+          10000
+        ]
+      ],
+      "expected": [
+        [
+          "AB",
+          "r",
+          20
+        ],
+        [
+          "A",
+          "r",
+          20
+        ],
+        [
+          "A",
+          "r",
+          21
+        ],
+        [
+          "AB",
+          "r",
+          20
+        ]
+      ],
+      "csv": "account,receipt,cents\nAB,r,20\nA,r,20\nA,r,21\nAB,r,20\n"
+    },
+    {
+      "id": "conflict-receipt",
+      "checks": [
+        "FX-03"
+      ],
+      "inputs": [
+        [
+          "A",
+          "a",
+          "r",
+          2,
+          10000
+        ],
+        [
+          "A",
+          "a",
+          "s",
+          2,
+          10000
+        ]
+      ],
+      "error": "REFUND_CONFLICT"
+    },
+    {
+      "id": "conflict-rate",
+      "checks": [
+        "FX-03"
+      ],
+      "inputs": [
+        [
+          "A",
+          "a",
+          "r",
+          2,
+          10000
+        ],
+        [
+          "A",
+          "a",
+          "r",
+          2,
+          10001
+        ]
+      ],
+      "error": "REFUND_CONFLICT"
+    },
+    {
+      "id": "conflict-amount",
+      "checks": [
+        "FX-03"
+      ],
+      "inputs": [
+        [
+          "A",
+          "a",
+          "r",
+          2,
+          10000
+        ],
+        [
+          "B",
+          "a",
+          "r",
+          1,
+          10000
+        ],
+        [
+          "A",
+          "a",
+          "r",
+          3,
+          10000
+        ]
+      ],
+      "error": "REFUND_CONFLICT"
+    },
+    {
+      "id": "clean-after-error",
+      "checks": [
+        "FX-05",
+        "FX-04"
+      ],
+      "inputs": [
+        [
+          "A",
+          "a",
+          "r",
+          0,
+          10000
+        ],
+        [
+          "shop",
+          "e1",
+          "p1",
+          250,
+          12300
+        ]
+      ],
+      "expected": [
+        [
+          "A",
+          "r",
+          0
+        ],
+        [
+          "shop",
+          "p1",
+          308
+        ]
+      ],
+      "csv": "account,receipt,cents\nA,r,0\nshop,p1,308\n"
+    }
+  ],
+  "mutants": [
+    [
+      "Half-up or always floor at ties",
+      "ties"
+    ],
+    [
+      "Approximate both neighbors as ties",
+      "neighbors"
+    ],
+    [
+      "Deduplicate by receipt, event alone or bare concatenation of account and event",
+      "replay"
+    ],
+    [
+      "Ignore changed rate when rounded cents agree",
+      "conflict-rate"
+    ],
+    [
+      "Only compare adjacent event identities",
+      "conflict-amount"
+    ],
+    [
+      "Ignore receipt changes",
+      "conflict-receipt"
+    ],
+    [
+      "Sort CSV by account or drop final newline",
+      "ties"
+    ],
+    [
+      "Cache accepted identities across batches",
+      "replay"
+    ]
+  ]
+}
