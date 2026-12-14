@@ -1,0 +1,31 @@
+name: Genesis fixture consumer and native size preflight
+on:
+  push:
+    branches: [genesis-incremental-final-preflight-20261213]
+    paths:
+      - '.github/workflows/genesis-fixture-native-preflight.yml'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/verify-fixture-native-preflight.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Restore frozen public operator index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api 'repos/${{ github.repository }}/actions/artifacts/16761200011/zip' > "$RUNNER_TEMP/genesis-143.zip"
+      - name: Reconcile literal consumer locators and frozen body sizes
+        run: python3 docs/atlas-genesis-requalification/merge-maintenance/20261213/verify-fixture-native-preflight.py "$RUNNER_TEMP/genesis-143.zip" "$RUNNER_TEMP/genesis-fixture-native"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-fixture-native-preflight-${{ github.sha }}
+          path: ${{ runner.temp }}/genesis-fixture-native/
+          if-no-files-found: error
+          retention-days: 30
