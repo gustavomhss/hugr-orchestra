@@ -73,16 +73,73 @@
       "conclusion": "success",
       "headers": 1,
       "matched_fixture_paths": 0
+    },
+    {
+      "id": 151263749337,
+      "name": "unit (linux core 2/17)",
+      "conclusion": "success",
+      "headers": 1,
+      "starts": 1,
+      "matched_fixture_paths": 0
+    },
+    {
+      "id": 151263749303,
+      "name": "unit (linux core 3/17)",
+      "conclusion": "success",
+      "headers": 1,
+      "starts": 46,
+      "matched_fixture_paths": 1
+    },
+    {
+      "id": 151263749281,
+      "name": "unit (linux core 4/17)",
+      "conclusion": "success",
+      "headers": 3,
+      "starts": 55,
+      "matched_fixture_paths": 4
+    },
+    {
+      "id": 151263749286,
+      "name": "unit (linux core 5/17)",
+      "conclusion": "success",
+      "headers": 2,
+      "starts": 55,
+      "matched_fixture_paths": 5
+    },
+    {
+      "id": 151263749361,
+      "name": "unit (linux core 6/17)",
+      "conclusion": "success",
+      "headers": 1,
+      "starts": 56,
+      "matched_fixture_paths": 5
+    },
+    {
+      "id": 151263749336,
+      "name": "unit (linux core 7/17)",
+      "conclusion": "success",
+      "headers": 3,
+      "starts": 56,
+      "matched_fixture_paths": 2
+    },
+    {
+      "id": 151263749323,
+      "name": "unit (linux core 8/17)",
+      "conclusion": "success",
+      "headers": 2,
+      "starts": 56,
+      "matched_fixture_paths": 4
     }
   ],
   "errors": [],
   "summary": {
     "distinct_fixture_routes": 215,
-    "checked_jobs": 5,
+    "checked_jobs": 12,
     "counts": {
-      "NO_EXACT_HEADER_IN_INSPECTED_JOBS": 144,
+      "NO_EXACT_HEADER_IN_INSPECTED_JOBS": 123,
       "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION": 59,
-      "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN": 12
+      "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN": 12,
+      "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN": 21
     }
   },
   "rows": [
@@ -1967,8 +2024,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749281,
+          "job_name": "unit (linux core 4/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:21:44.1132924Z",
+          "runner_header": "test/agent-terminal.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/capability-mcp-admission.test.ts",
@@ -1979,8 +2045,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749281,
+          "job_name": "unit (linux core 4/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:21:44.0669922Z",
+          "runner_header": "test/capability-mcp-admission.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/config/config-global.test.ts",
@@ -2003,8 +2078,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749286,
+          "job_name": "unit (linux core 5/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:22:13.9397159Z",
+          "runner_header": "test/config/config-legacy-strict-input.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/config/config-live-policy.test.ts",
@@ -2075,8 +2159,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749286,
+          "job_name": "unit (linux core 5/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:22:15.7376783Z",
+          "runner_header": "test/effect/activity-spawner.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/fixture/distribution-bundle.ts",
@@ -2231,8 +2324,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749286,
+          "job_name": "unit (linux core 5/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:22:14.4061729Z",
+          "runner_header": "test/mcp/request-deadline.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/mcp/stdio-overflow.test.ts",
@@ -2303,8 +2405,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749361,
+          "job_name": "unit (linux core 6/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:24:27.8997008Z",
+          "runner_header": "test/plugin-host-boundaries.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/plugin-host-conformance.test.ts",
@@ -2399,8 +2510,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749336,
+          "job_name": "unit (linux core 7/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:24:14.1961226Z",
+          "runner_header": "test/reference.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/relay-hook-session.test.ts",
@@ -2423,8 +2543,17 @@
       "ledger_refs": [
         "e20fdae370a8f1fadf704269d9ee36aa2b231064"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749281,
+          "job_name": "unit (linux core 4/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:22:43.4348303Z",
+          "runner_header": "test/relay-workflow-binding.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/relay-workflow-evaluator.test.ts",
@@ -2447,8 +2576,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749361,
+          "job_name": "unit (linux core 6/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:24:30.3121427Z",
+          "runner_header": "test/rename-guard.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/repository-cache.test.ts",
@@ -2459,8 +2597,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749281,
+          "job_name": "unit (linux core 4/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:21:41.0142806Z",
+          "runner_header": "test/repository-cache.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/review-toolkit/lucy-c03-axe-runtime.test.ts",
@@ -2471,8 +2618,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749323,
+          "job_name": "unit (linux core 8/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:25:14.2044609Z",
+          "runner_header": "test/review-toolkit/lucy-c03-axe-runtime.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/session-backup-recovery.test.ts",
@@ -2483,8 +2639,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749361,
+          "job_name": "unit (linux core 6/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:24:53.9805942Z",
+          "runner_header": "test/session-backup-recovery.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/session-parent-placement.test.ts",
@@ -2495,8 +2660,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749336,
+          "job_name": "unit (linux core 7/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:24:11.0807637Z",
+          "runner_header": "test/session-parent-placement.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/session-process.test.ts",
@@ -2507,8 +2681,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749286,
+          "job_name": "unit (linux core 5/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:22:05.5437064Z",
+          "runner_header": "test/session-process.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/session-revert-concurrency.test.ts",
@@ -2543,8 +2726,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749361,
+          "job_name": "unit (linux core 6/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:24:47.5599685Z",
+          "runner_header": "test/session-runner-execution-host-ports.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/session-runner-execution-host.test.ts",
@@ -2567,8 +2759,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749323,
+          "job_name": "unit (linux core 8/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:24:26.1827465Z",
+          "runner_header": "test/session-runner-gemini.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/session-runner-harness.ts",
@@ -2627,8 +2828,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749361,
+          "job_name": "unit (linux core 6/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:24:58.7778353Z",
+          "runner_header": "test/test-omni-control.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/tool-bash.test.ts",
@@ -2651,8 +2861,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749303,
+          "job_name": "unit (linux core 3/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:22:58.1624631Z",
+          "runner_header": "test/tool-read-acquisition.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/tool-read-format-output.test.ts",
@@ -2663,8 +2882,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749323,
+          "job_name": "unit (linux core 8/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:24:29.6666768Z",
+          "runner_header": "test/tool-read-format-output.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/tool-read-observation.test.ts",
@@ -2675,8 +2903,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749323,
+          "job_name": "unit (linux core 8/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:24:01.1191096Z",
+          "runner_header": "test/tool-read-observation.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/tool-read-reference-store.test.ts",
@@ -2723,8 +2960,17 @@
       "ledger_refs": [
         "395f2bee01ad6b7189532233ef1f164579551c1d"
       ],
-      "observations": [],
-      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+      "observations": [
+        {
+          "job_id": 151263749286,
+          "job_name": "unit (linux core 5/17)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:22:09.6095588Z",
+          "runner_header": "test/tool-task-cold.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_START_OBSERVED_NOT_COMPLETION"
+        }
+      ],
+      "status": "FILE_START_OBSERVED_COMPLETION_AND_ASSERTION_APPLICABILITY_OPEN"
     },
     {
       "path": "packages/core/test/tool-task-plugin-routing.test.ts",
@@ -2779,6 +3025,7 @@
     "Header observation is weaker than a case-level passing receipt; successful jobs do not establish that every case passed or was not skipped.",
     "Only explicitly matched runner headers on exact target are recorded; unobserved does not mean unexecuted.",
     "Auxiliary fixtures require consumer applicability. Other shards, browser E2E, installed drivers and engine adapters remain open.",
-    "Original full-suite failure remains unchanged; independent review, native identity, binding and publication remain open."
+    "Original full-suite failure remains unchanged; independent review, native identity, binding and publication remain open.",
+    "Core shard-file-start lines are recorded separately from output headers; neither alone is per-assertion passing evidence."
   ]
 }
