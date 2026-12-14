@@ -1,0 +1,36 @@
+name: Genesis stage import transports
+on:
+  push:
+    branches: [genesis-incremental-final-preflight-20261213]
+    paths:
+      - '.github/workflows/genesis-stage-import-transports.yml'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/stage-import-transports.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve merged corpus
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16808043127/zip" > "$RUNNER_TEMP/genesis-corpus.zip"
+      - name: Assemble five non-admitted transports
+        run: |
+          set -euo pipefail
+          python3 docs/atlas-genesis-requalification/merge-maintenance/20261213/stage-import-transports.py "$RUNNER_TEMP/genesis-corpus.zip" "$RUNNER_TEMP/genesis-import-transports"
+      - name: Preserve drafts and unresolved inputs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-import-transports-draft
+          path: ${{ runner.temp }}/genesis-import-transports/
+          if-no-files-found: error
+          retention-days: 30
