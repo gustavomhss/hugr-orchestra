@@ -1,0 +1,1040 @@
+{
+  "schema": "genesis.residual-governance-guides-author-supplement/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "previous_immutable_artifacts": [
+    16708394899,
+    16710606247,
+    16709863438
+  ],
+  "patches": [
+    {
+      "key": "s1.runtime.guides_intent.l1",
+      "id": "S1:s1.runtime.guides_intent.l1",
+      "base": {
+        "commit": "5cd727f89e889f98c37e11de1677eae2337d7175",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/bodies/s1.runtime.guides_intent.l1.md",
+        "git_blob": "d61d7b698dae2c509e700afc949d905520190042",
+        "bytes": 10139
+      },
+      "output": {
+        "commit": "9a674d893d468903f3538e961d42a66336712243",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-governance-guides-04/bodies/s1.runtime.guides_intent.l1.md",
+        "git_blob": "dab4fee10c7099119209d5d819bf4334337bdb4b",
+        "bytes": 12035
+      },
+      "anchor": "**Historical boundary and gaps.**",
+      "patch": "**Residual guide/governance delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** The current maintenance skill now declares strict current and legacy excess-property decoding, duplicate-key rejection, named retired-key compatibility, preservation of trusted-project state and strict permissions before merge. This supersedes the older maintenance instruction to ignore unknown keys; the earlier config-error-guide comparison remains historical and the actual current decoder and publisher still need their exact authority. Claude account guidance differentiates cached successful sign-in, failed/unknown observations and the legacy metadata route; an unknown observation does not admit a modern hosted turn. The README describes three Plugin Mode engines with Linux source/server setup for Gemini/GLM, and dated macOS 0.3.9 signing versus unsigned Windows; it is not evidence of the current release. The skills inventory declares 400 tracked SKILL.md files across 20 groups, not runtime availability. Monitor guidance describes the bounded startup sample, Appearance describes focus/reduced-motion and contrast controls, and Home describes provider-readiness discovery without a prompt, with recheck at submission. The CI guide distinguishes Windows test-only dependency reuse from result reuse or signing/publishing authority. Credential guide distinguishes the protected fallback key path from OS storage; the tool guide retains current source/placement checks, scoped handoff and the distinction between dispatch and delivery. Review guidance permits a separate advisory assessment without changing governed coverage or approval. All are dated intent/maintenance statements, not new operating observations.\n\nPinned source identities are enumerated in the accompanying residual-governance-guides-04 ledger. Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": ".orchestra/skills/claude-code-maintenance/SKILL.md",
+          "git_blob": "e9b1d5b90a05342060ed6e431cebf3820379be52"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": ".orchestra/skills/config-maintenance/SKILL.md",
+          "git_blob": "4d06355bd4cc4448b133d5eaa464b8c2f2e34db7"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "README.md",
+          "git_blob": "b894bf71283c2b44696c2946d9d01e1e67d0aae6"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/architecture/skills.md",
+          "git_blob": "875818d7ecf518a385431af8b01402d7597ddfb1"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/activity-monitor.md",
+          "git_blob": "2730b300cc33b0c72886090e9ac61fbc72d4ca77"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/appearance.md",
+          "git_blob": "f9a9cea9ff760d77bbc5ba8bb6235947567a7ed3"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/ci-evidence.md",
+          "git_blob": "be29bdb0531a72a6faa7fa62928c9be27ff98230"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/credentials.md",
+          "git_blob": "239179e547a7f5364e791e3639776e8a071aca90"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/home.md",
+          "git_blob": "7a7761fed98fc45b6923209cf8ccc8154972e4e7"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/review.md",
+          "git_blob": "03c98bca5d97ed030eb4318376860210d345adda"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/guides/tools.md",
+          "git_blob": "17401078de68c08b38e07dd92ea930bf775cb5b7"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.subslice05.intent-authority.l2",
+      "id": "S1:s1.subslice05.intent-authority.l2",
+      "base": {
+        "commit": "69d507c102393f636dddcfe7f5456fbdf7b90929",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-residual/bodies/s1.subslice05.intent-authority.l2.md",
+        "git_blob": "1ecaa924466daa9e4636946b2305eabaa9f912f2",
+        "bytes": 12650
+      },
+      "output": {
+        "commit": "e05d6d66ca7e1edf1dbc20485a36029a947176a1",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-governance-guides-04/bodies/s1.subslice05.intent-authority.l2.md",
+        "git_blob": "74ed908946cbbe0597d8752fcb5995dbba33ece8",
+        "bytes": 13566
+      },
+      "anchor": "## Sequência de manutenção e decisão",
+      "patch": "**Residual guide/governance delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** A skill atual de manutenção da configuração deixa de orientar ignore para propriedades desconhecidas: declara decode estrito nos formatos atual e legado, com exceções de migração nomeadas, preservação de trusted_projects e permissões decodificadas antes do merge. O L1 de guias mantém o relato antigo de config-error como histórico. Não alterar retroativamente a conclusão aceita de C1/C2: ela era do loader no pin anterior, não da revisão corrente. A declaração normativa atual é uma razão concreta para reconciliar o fornecedor Core e o schema gerado, não uma prova de execução do parser nem uma dispensa do hold targeted.\n\nPinned source identities are enumerated in the accompanying residual-governance-guides-04 ledger. Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": ".orchestra/skills/config-maintenance/SKILL.md",
+          "git_blob": "4d06355bd4cc4448b133d5eaa464b8c2f2e34db7"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s3-l1-maestro",
+      "id": "S3:s3-l1-maestro",
+      "base": {
+        "commit": "fc591015cbaa59145fd4e8017cffbb7222b59b36",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-governance-session-03/bodies/s3-l1-maestro.md",
+        "git_blob": "3aa5ae6461dc6fa274ea6349d3d83c5ebfe97249",
+        "bytes": 22242
+      },
+      "output": {
+        "commit": "12dcd95e9cfadfe5b5c56247ad54688489a16dd3",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-governance-guides-04/bodies/s3-l1-maestro.md",
+        "git_blob": "a4204f576b6145ab1302c2eab9c3f9ae529125b6",
+        "bytes": 23695
+      },
+      "anchor": "## 7. Cobertura e ponto de partida para L2",
+      "patch": "**Residual guide/governance delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** Os prompts e skills dos quatro especialistas exigem o próprio pacote de orientação e distinguem trabalho concluído de bloqueio. Patty e Rosie declaram mudanças e checks somente dentro dos paths atribuídos; Rosie não decide comportamento. Billy e Frankie emitem avaliação consultiva fundamentada, sem alegar execução, edição ou aprovação, mantendo changes/checks vazios. O playbook exige cards para os dois writers, escopo explícito e retomada da child correspondente. O inventário de skills conta paths rastreados; packaging e loading têm provas próprias. Os fixtures atuais acrescentam asserções de roster, exclusividade de skills, validação de frontmatter e nomes, dispatch com card/roots, retomada e resultado sem verificação de host; a fixture de quota Lucy registra o compartilhamento do limite de descritores ao importar evidência anterior, não um novo orçamento. A alteração declarada da versão de fast-xml-parser é identidade de dependência, não equivalência comportamental. O teste de foco preserva a distinção entre retorno ao chat e intenção posterior. Estes são contratos/asserções de fonte, sem execução ou aprovação inferida.\n\nPinned source identities are enumerated in the accompanying residual-governance-guides-04 ledger. Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": ".orchestra/skills/maestro-ownership/SKILL.md",
+          "git_blob": "4d066b874f73a7cc31973439514e71b0afb838e3"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": ".orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+          "git_blob": "277099b7bb9440899dc912626a0f395814b8f55d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/package.json",
+          "git_blob": "d694791971ce0d0be02d2cfe441c28395b7e644a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/playbooks/maestro-orchestra/agents/team/SKILL.md",
+          "git_blob": "15544d84be1a134033e871be3e85af77d8256e93"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/playbooks/maestro-orchestra/engines/SKILL.md",
+          "git_blob": "fa1ff8161841cfb6b08811e4b4976c19eadab48c"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/playbooks/maestro-orchestra/engines/models/SKILL.md",
+          "git_blob": "810e1d890d813cf2ebb204924842d1e493dc56f7"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/seats/prompt/billy.txt",
+          "git_blob": "2e9af3856c20a4cc7a6e0558a61c4dcf701e6bb3"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/seats/prompt/frankie.txt",
+          "git_blob": "90a3c46e86817421ae954e5d8c760cabb27f1b2f"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/seats/prompt/patty.txt",
+          "git_blob": "375d97ff5776967c5000d4f6bd1cb4704c4baba1"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/src/seats/prompt/rosie.txt",
+          "git_blob": "10d5b399cc992cb2d0d17899958e1cb1dbd3738c"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/test/lucy-fix-review-evidence.test.ts",
+          "git_blob": "561d7d2a8718ff69bfca5b00187435d3b02e3703"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/test/lucy-fix-review-quota.test.ts",
+          "git_blob": "b4e19d42652654fc6be7d8d79e05bf377bbc028d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/test/roster.test.ts",
+          "git_blob": "783581caf212db59ee9469788d286bb452380090"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/test/seat-framework.test.ts",
+          "git_blob": "a81e2ad0e266d122bf4646c16d36c71724c41b96"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/test/seat-runtime-catalog.test.ts",
+          "git_blob": "aa07aa6d4ed9fe1ad13c9f0188be8a84933fb3a5"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/test/seat-skills-build.test.ts",
+          "git_blob": "ef2e9eb45370b53ab87924dbc74665bb4314efda"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/test/v2-seats.test.ts",
+          "git_blob": "18b11e4d928dac18d055494aa7b204e1e23ac9ff"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/test/v2-settle.test.ts",
+          "git_blob": "f8ee7ed33595dd10cc2eb244ef89b983d2ba4ed6"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/test/v2-skills.test.ts",
+          "git_blob": "11fda3fc85f7b9ceef11cd9c96e8211b8cbd9d09"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/test/v2-task-governance.test.ts",
+          "git_blob": "b6b0b4aae45a0de4c73ad5c6ad7008fc843ca7d8"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/test/v2-team.test.ts",
+          "git_blob": "12fde249a0e2e9605835c211c9fae075d72982bb"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/specialists/billy/skills/billy-controls/SKILL.md",
+          "git_blob": "1e3844cbbd68815c2c7778ab714a4a0cb8328389"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/specialists/frankie/skills/frankie-evidence/SKILL.md",
+          "git_blob": "6e776c4d26b98ef0750e49b45a17c20b300edeba"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/specialists/patty/skills/patty-interface/SKILL.md",
+          "git_blob": "7ed392996d4ac3a4a64396db800dffb5c81f711a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/specialists/rosie/skills/rosie-document/SKILL.md",
+          "git_blob": "a1617622ac2436b04e95fbccf128e2c733b6fec7"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/e2e/regression/maestro-focus-ownership-repro.spec.ts",
+          "git_blob": "6d3619712483b9927c3a00db23eadddd3e10f50b"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s3-l1-relay",
+      "id": "S3:s3-l1-relay",
+      "base": {
+        "commit": "ff4cbeabe33c6a9eb3a6868518ee235cd0fc3205",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-governance-session-03/bodies/s3-l1-relay.md",
+        "git_blob": "17ccc1ac23b1ecba1310ba6c91f564c00742c2cf",
+        "bytes": 30005
+      },
+      "output": {
+        "commit": "39a2fff0b9071bc81798df71fc0ae2c3f733535e",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-governance-guides-04/bodies/s3-l1-relay.md",
+        "git_blob": "5f70c50b9f3f46af0e10b11e35c4c35d4434c74d",
+        "bytes": 31341
+      },
+      "anchor": "### Cobertura e profundidade",
+      "patch": "**Residual guide/governance delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** Os playbooks Relay/workflows e as skills arm-hook, authoring, blast-radius e design agora registram a separação entre decisão explícita em workflow native e recusa de human no standalone. A orientação mantém pacote-verificação/cold-review no último passo e relata cinco templates executáveis entre nove; o design continua limitado por ferramentas ausentes. O índice docs atualizado é uma declaração de hashes da documentação, não execução. Os fixtures acrescentam proposta/transfer, aprovação explícita mesmo sob policy allow, preservação de bytes na recusa e nova solicitação, ausência de avanço standalone, publicação de human junto a trabalho, identidade dos controles finais e rejeição de identidade de aprovação sem vínculo. A fixture de hook declara recusa antes de admissão/wake se a identidade do projeto mudar. As provas são descrições de código de teste, não resultado executado nesta manutenção. Nem o guia, nem uma fixture, nem o índice de documentação conferem autoridade de owner ou aceitação de workflow.\n\nPinned source identities are enumerated in the accompanying residual-governance-guides-04 ledger. Author-side supplement; no independent verdict, native binding or publication.\n\n",
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/playbooks/maestro-orchestra/engines/relay/SKILL.md",
+          "git_blob": "72b968379d2b8fa654372ccc84b1a9b32d900c76"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/playbooks/maestro-orchestra/work/workflows/SKILL.md",
+          "git_blob": "84b71f51e625a6844b25c2e30bff502ac075d199"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/test/fixture/workflow-proposal.ts",
+          "git_blob": "ee1768d09c6e3c9cf18d5475ffaaaed69a108159"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/test/fixture/workflow-transfer.ts",
+          "git_blob": "4710923ec112f5208a4a4f8adf5edf48fb003fb1"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/test/v2-workflow-plan-e2e.test.ts",
+          "git_blob": "e4b7f6624865e6d0ca7e4b313b528e0aa7addb7e"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/maestro/coordination/test/v2-workflow-transfer.test.ts",
+          "git_blob": "be538c09a166bb6581081a0c9058b1c322e577b2"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/relay/docs/INDEX.md",
+          "git_blob": "5c83fc9d058279a83533f6846c5f998137e1054c"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/relay/docs/skills/relay-arm-hook/SKILL.md",
+          "git_blob": "f1edd65dea03855c336e497e0ef4f7aef7eb6f21"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/relay/docs/skills/relay-authoring/SKILL.md",
+          "git_blob": "34eb8fe054bf420c43f179a84e4f790969ddb3e9"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/relay/docs/skills/relay-blast-radius/SKILL.md",
+          "git_blob": "45e6f5f112398f209496dc8ffc968fc3455d2529"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/relay/docs/skills/relay-design/SKILL.md",
+          "git_blob": "c644b2f23a0a0ea881bcffbffcfbbafc8ee5e517"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/relay/test/arm-guarantees.test.ts",
+          "git_blob": "15d9be90cb42329d4c9d3cd2987c628ed39e255d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/app-shell/src/orchestra/relay/graph.test.ts",
+          "git_blob": "47a7c5bdf85bfb687d62add6fdf06e4be27dcf44"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/relay-hook-session.test.ts",
+          "git_blob": "ce0894f803042f35c1e430274e0b841297e8a7f9"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/relay-workflow-binding.test.ts",
+          "git_blob": "6ce87978df9a9dfaeffea54fdea42d3c509a1bf5"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/test/relay-workflow-evaluator.test.ts",
+          "git_blob": "93c75dab6b902d8b42140d3a45466962795c682f"
+        }
+      ],
+      "reversal_exact": true,
+      "remote_readback_exact": true,
+      "decision": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "dispositions": [
+    {
+      "path": ".orchestra/skills/claude-code-maintenance/SKILL.md",
+      "family": "guides-intent",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:766270410e127094393010cd1c68c92f092b46b6",
+      "current": "100644:blob:e9b1d5b90a05342060ed6e431cebf3820379be52",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S1:s1.runtime.guides_intent.l1"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": ".orchestra/skills/config-maintenance/SKILL.md",
+      "family": "guides-intent",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:70df95676c54385ae5806ddee13255805b6e08da",
+      "current": "100644:blob:4d06355bd4cc4448b133d5eaa464b8c2f2e34db7",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S1:s1.runtime.guides_intent.l1",
+        "S1:s1.subslice05.intent-authority.l2"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": ".orchestra/skills/maestro-ownership/SKILL.md",
+      "family": "governance-relay",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:9315bd655b389ed506aacda26d07ba148730c417",
+      "current": "100644:blob:4d066b874f73a7cc31973439514e71b0afb838e3",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": ".orchestra/skills/seat-skill-tree-maintenance/SKILL.md",
+      "family": "governance-relay",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:2ba5702b253e2c3d33d790bfbfc43cba815ca11d",
+      "current": "100644:blob:277099b7bb9440899dc912626a0f395814b8f55d",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "README.md",
+      "family": "guides-intent",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:d803ab2b07aa57af5fe7f8fb1ffa3020c4a2d6d7",
+      "current": "100644:blob:b894bf71283c2b44696c2946d9d01e1e67d0aae6",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S1:s1.runtime.guides_intent.l1"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "docs/architecture/skills.md",
+      "family": "guides-intent",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:002670685723edead6a9dd6ad1f0923a085c34e2",
+      "current": "100644:blob:875818d7ecf518a385431af8b01402d7597ddfb1",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S1:s1.runtime.guides_intent.l1"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "docs/guides/activity-monitor.md",
+      "family": "guides-intent",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:9b277d6699a7567c4a4614e63a646b7e46ba3739",
+      "current": "100644:blob:2730b300cc33b0c72886090e9ac61fbc72d4ca77",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S1:s1.runtime.guides_intent.l1"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "docs/guides/appearance.md",
+      "family": "guides-intent",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:e0848aaca5818c0304e09b00651273098735d281",
+      "current": "100644:blob:f9a9cea9ff760d77bbc5ba8bb6235947567a7ed3",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S1:s1.runtime.guides_intent.l1"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "docs/guides/ci-evidence.md",
+      "family": "guides-intent",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:fc5a47bb40c234b1a7d8d632600aa55eaecca8ac",
+      "current": "100644:blob:be29bdb0531a72a6faa7fa62928c9be27ff98230",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S1:s1.runtime.guides_intent.l1"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "docs/guides/credentials.md",
+      "family": "guides-intent",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:0ee11a1e4eb7d3b9de285bf54e2531b9357c4a50",
+      "current": "100644:blob:239179e547a7f5364e791e3639776e8a071aca90",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S1:s1.runtime.guides_intent.l1"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "docs/guides/home.md",
+      "family": "guides-intent",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:fec3a5cb90dae8d46f56d2f15a221cdb31dddbab",
+      "current": "100644:blob:7a7761fed98fc45b6923209cf8ccc8154972e4e7",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S1:s1.runtime.guides_intent.l1"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "docs/guides/review.md",
+      "family": "guides-intent",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:adba0c1d7293ede09c633252e9f029835b54fde0",
+      "current": "100644:blob:03c98bca5d97ed030eb4318376860210d345adda",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S1:s1.runtime.guides_intent.l1"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "docs/guides/tools.md",
+      "family": "guides-intent",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:da76296044c8a10ae88481a90be9133ce20f44e0",
+      "current": "100644:blob:17401078de68c08b38e07dd92ea930bf775cb5b7",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S1:s1.runtime.guides_intent.l1"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/package.json",
+      "family": "governance-relay",
+      "role": "implementation-or-build",
+      "before": "100644:blob:32ed3832ad4fa45f62b065f30ef3b7eb61bc65f1",
+      "current": "100644:blob:d694791971ce0d0be02d2cfe441c28395b7e644a",
+      "disposition": "DEPENDENCY_IDENTITY_ONLY",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/agents/team/SKILL.md",
+      "family": "governance-relay",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:20566e9e841f04ea72c8eb616dd7778ba1f7b4f7",
+      "current": "100644:blob:15544d84be1a134033e871be3e85af77d8256e93",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/engines/SKILL.md",
+      "family": "governance-relay",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:eff674443b350594fe5296bc583c586af8e6b3eb",
+      "current": "100644:blob:fa1ff8161841cfb6b08811e4b4976c19eadab48c",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/engines/models/SKILL.md",
+      "family": "governance-relay",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:338190916518997ab0fcedbaaddba8ff68255ad1",
+      "current": "100644:blob:810e1d890d813cf2ebb204924842d1e493dc56f7",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/engines/relay/SKILL.md",
+      "family": "governance-relay",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:89828d827beb5e6c2d0c3182587e4a85df0a9f94",
+      "current": "100644:blob:72b968379d2b8fa654372ccc84b1a9b32d900c76",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S3:s3-l1-relay"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/playbooks/maestro-orchestra/work/workflows/SKILL.md",
+      "family": "governance-relay",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:65d82ecf275372705734f561afc49d32a114e05b",
+      "current": "100644:blob:84b71f51e625a6844b25c2e30bff502ac075d199",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S3:s3-l1-relay"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/prompt/billy.txt",
+      "family": "governance-relay",
+      "role": "implementation-or-build",
+      "before": "100644:blob:c96ae0f05bc36feef32f8f6d51498338f353ed64",
+      "current": "100644:blob:2e9af3856c20a4cc7a6e0558a61c4dcf701e6bb3",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/prompt/frankie.txt",
+      "family": "governance-relay",
+      "role": "implementation-or-build",
+      "before": "100644:blob:181188903cfe7bdad39249dec67488598294fd38",
+      "current": "100644:blob:90a3c46e86817421ae954e5d8c760cabb27f1b2f",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/prompt/patty.txt",
+      "family": "governance-relay",
+      "role": "implementation-or-build",
+      "before": "100644:blob:41dd9fb94c739adec9c03816ef1d2f9728ac86ca",
+      "current": "100644:blob:375d97ff5776967c5000d4f6bd1cb4704c4baba1",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/src/seats/prompt/rosie.txt",
+      "family": "governance-relay",
+      "role": "implementation-or-build",
+      "before": "100644:blob:5608c0d2b9a46859548ed47d3c35485efa1b3a8c",
+      "current": "100644:blob:10d5b399cc992cb2d0d17899958e1cb1dbd3738c",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/test/fixture/workflow-proposal.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:ee1768d09c6e3c9cf18d5475ffaaaed69a108159",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/test/fixture/workflow-transfer.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": "100644:blob:f06fcb49bdb91222414175cab2d03017024ff66e",
+      "current": "100644:blob:4710923ec112f5208a4a4f8adf5edf48fb003fb1",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/test/lucy-fix-review-evidence.test.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": "100644:blob:47a051a8d5bd6d424f353ca3a489ff67a8d744ec",
+      "current": "100644:blob:561d7d2a8718ff69bfca5b00187435d3b02e3703",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/test/lucy-fix-review-quota.test.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:b4e19d42652654fc6be7d8d79e05bf377bbc028d",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/test/roster.test.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": "100644:blob:b962bf175f49e272236d3602822f65ded89fd628",
+      "current": "100644:blob:783581caf212db59ee9469788d286bb452380090",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/test/seat-framework.test.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": "100644:blob:c3d921aa9d0307840845eeeb58f142fb73d5899e",
+      "current": "100644:blob:a81e2ad0e266d122bf4646c16d36c71724c41b96",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/test/seat-runtime-catalog.test.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:aa07aa6d4ed9fe1ad13c9f0188be8a84933fb3a5",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/test/seat-skills-build.test.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": "100644:blob:fba5b0340cde3d5e72baff6ce5719b420abf029a",
+      "current": "100644:blob:ef2e9eb45370b53ab87924dbc74665bb4314efda",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-seats.test.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": "100644:blob:77bed4093915120df2efee1a80759ef954d35860",
+      "current": "100644:blob:18b11e4d928dac18d055494aa7b204e1e23ac9ff",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-settle.test.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": "100644:blob:716d309283a98b8a0c8be6573125cedaaa4b1c69",
+      "current": "100644:blob:f8ee7ed33595dd10cc2eb244ef89b983d2ba4ed6",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-skills.test.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": "100644:blob:ea291ad760294f510fbd48441af27250c16f4ec0",
+      "current": "100644:blob:11fda3fc85f7b9ceef11cd9c96e8211b8cbd9d09",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-task-governance.test.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": "100644:blob:ae0cf94ad43e4428b030306b257ca4175426e151",
+      "current": "100644:blob:b6b0b4aae45a0de4c73ad5c6ad7008fc843ca7d8",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-team.test.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": "100644:blob:81dff0c528f7a5e927c88de5316bdab95d1e7b8f",
+      "current": "100644:blob:12fde249a0e2e9605835c211c9fae075d72982bb",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-workflow-plan-e2e.test.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": "100644:blob:397eac67a04aaf882a1b67636a5e575daf388cb1",
+      "current": "100644:blob:e4b7f6624865e6d0ca7e4b313b528e0aa7addb7e",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-workflow-transfer.test.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": "100644:blob:4a1589d1d0b1c147f2527f5696cfe2a6c1b50bfd",
+      "current": "100644:blob:be538c09a166bb6581081a0c9058b1c322e577b2",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/relay/docs/INDEX.md",
+      "family": "governance-relay",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:a1637858201150bb16f633e5c6a1f0cf74f641cd",
+      "current": "100644:blob:5c83fc9d058279a83533f6846c5f998137e1054c",
+      "disposition": "GENERATED_DOCUMENTATION_IDENTITY_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/relay/docs/skills/relay-arm-hook/SKILL.md",
+      "family": "governance-relay",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:747e48045703ff33a27205f60371cb0e3486c27a",
+      "current": "100644:blob:f1edd65dea03855c336e497e0ef4f7aef7eb6f21",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S3:s3-l1-relay"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/relay/docs/skills/relay-authoring/SKILL.md",
+      "family": "governance-relay",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:0a6bd766f550f8bcd9855b07c1900aeb3a8ac25d",
+      "current": "100644:blob:34eb8fe054bf420c43f179a84e4f790969ddb3e9",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S3:s3-l1-relay"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/relay/docs/skills/relay-blast-radius/SKILL.md",
+      "family": "governance-relay",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:6f5ab43cb27aba20dc025fb1097ac09907f447b2",
+      "current": "100644:blob:45e6f5f112398f209496dc8ffc968fc3455d2529",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S3:s3-l1-relay"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/relay/docs/skills/relay-design/SKILL.md",
+      "family": "governance-relay",
+      "role": "intent-or-evidence",
+      "before": "100644:blob:528a54121ea370238529942ad268f08bdc912fc4",
+      "current": "100644:blob:c644b2f23a0a0ea881bcffbffcfbbafc8ee5e517",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S3:s3-l1-relay"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/relay/test/arm-guarantees.test.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": "100644:blob:703d3d9c5dc392a6d50808915bd7ddf60583c28d",
+      "current": "100644:blob:15d9be90cb42329d4c9d3cd2987c628ed39e255d",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/specialists/billy/skills/billy-controls/SKILL.md",
+      "family": "governance-relay",
+      "role": "intent-or-evidence",
+      "before": null,
+      "current": "100644:blob:1e3844cbbd68815c2c7778ab714a4a0cb8328389",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/specialists/frankie/skills/frankie-evidence/SKILL.md",
+      "family": "governance-relay",
+      "role": "intent-or-evidence",
+      "before": null,
+      "current": "100644:blob:6e776c4d26b98ef0750e49b45a17c20b300edeba",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/specialists/patty/skills/patty-interface/SKILL.md",
+      "family": "governance-relay",
+      "role": "intent-or-evidence",
+      "before": null,
+      "current": "100644:blob:7ed392996d4ac3a4a64396db800dffb5c81f711a",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "modules/specialists/rosie/skills/rosie-document/SKILL.md",
+      "family": "governance-relay",
+      "role": "intent-or-evidence",
+      "before": null,
+      "current": "100644:blob:a1617622ac2436b04e95fbccf128e2c733b6fec7",
+      "disposition": "BOUNDED_GUIDE_OR_SOURCE_CONTRACT",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "packages/app-shell/e2e/regression/maestro-focus-ownership-repro.spec.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": null,
+      "current": "100644:blob:6d3619712483b9927c3a00db23eadddd3e10f50b",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-maestro"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/relay/graph.test.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": "100644:blob:fac519f7775a984a2344c511f3977ecdc48befed",
+      "current": "100644:blob:47a7c5bdf85bfb687d62add6fdf06e4be27dcf44",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "packages/core/test/relay-hook-session.test.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": "100644:blob:eb7a7f9bb545b1a3a1e5c54972544d277f72eb9a",
+      "current": "100644:blob:ce0894f803042f35c1e430274e0b841297e8a7f9",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "packages/core/test/relay-workflow-binding.test.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": "100644:blob:82447c047306f6b7672058ef3c94c2176660a629",
+      "current": "100644:blob:6ce87978df9a9dfaeffea54fdea42d3c509a1bf5",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    },
+    {
+      "path": "packages/core/test/relay-workflow-evaluator.test.ts",
+      "family": "governance-relay",
+      "role": "test-or-fixture",
+      "before": "100644:blob:c535afce201bbd1c6204f88aa21900881778eefb",
+      "current": "100644:blob:93c75dab6b902d8b42140d3a45466962795c682f",
+      "disposition": "TARGETED_FIXTURE_SOURCE_ONLY",
+      "successors": [
+        "S3:s3-l1-relay"
+      ],
+      "limit": "No full-file semantic approval, executed test or native binding inferred."
+    }
+  ],
+  "summary": {
+    "previous_events": 128,
+    "new_events": 4,
+    "total_author_events": 132,
+    "distinct_successors": 70,
+    "new_scoped_paths": 53,
+    "segregated_paths": 474,
+    "cumulative_scoped_paths": 149,
+    "remaining_paths": 325,
+    "by_family": {
+      "guides-intent": 11,
+      "governance-relay": 42
+    },
+    "by_disposition": {
+      "BOUNDED_GUIDE_OR_SOURCE_CONTRACT": 30,
+      "DEPENDENCY_IDENTITY_ONLY": 1,
+      "TARGETED_FIXTURE_SOURCE_ONLY": 21,
+      "GENERATED_DOCUMENTATION_IDENTITY_ONLY": 1
+    }
+  },
+  "limits": [
+    "Targeted static differences and fixture assertions; no whole-file semantic closure. Review exact affected claims and preserve historical decisions, gaps and holds.",
+    "No historical test rerun, model/provider call, review decision, native preparation/binding, publication or cursor advance."
+  ]
+}
