@@ -255,3 +255,6 @@ pub mod quarantine_protected_linux;
 /// Internal host acquisition for bounded, captured Git history.
 #[cfg(any(target_os = "linux", target_os = "macos", windows))]
 pub mod review_history;
+
+#[cfg(windows)]
+pub use crate::client::dispatch_probe;
