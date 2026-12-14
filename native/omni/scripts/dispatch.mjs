@@ -1,5 +1,6 @@
-// Diagnostic only. Alternate adjacent A/B and B/A blocks on the same four-vCPU guest.
-// Reject pinning if it shifts the tail to other positions or increases batch p95.
+// Diagnostic only. All six permutations of normal, excluding CPU 0 and excluding CPU 3.
+// Only investigate further if excluding 0 beats both alternatives on sixth PID >3ms counts,
+// all-position >3ms counts and does not raise batch p95 vs normal on either host. No K4 verdict.
 import { prepareInputs } from "./k4-agent-inputs.mjs";
 import { settle } from "./k4-isolation.mjs";
 import assert from "node:assert/strict";
@@ -20,11 +21,13 @@ const config = resolve(out,"inputs.json");
 writeFileSync(config,JSON.stringify({phase:"control",mode:"parallel",commands,expected}),{flag:"wx"});
 const binary = resolve("target/release/omni-qa.exe");
 const hash = path=>createHash("sha256").update(readFileSync(path)).digest("hex");
-const order = [0,1,2,0,4,0,0,8,8,0,0,4,0,2,1,0];
+const order = [0,14,7, 14,7,0, 7,0,14, 7,14,0, 0,7,14, 14,0,7];
 const info = { diagnosticOnly:true,head:env.GITHUB_SHA,run:env.GITHUB_RUN_ID,kernel:release(),image:env.ImageVersion,
   git,commits,gitHash:hash(git),bin:hash(binary),input:hash(config),
   cpus:cpus().map(c=>c.model),order,setup:[],blocks:[] };
 const save=()=>writeFileSync(resolve(out,"trace.json"),JSON.stringify(info,null,2));
+assert.equal(info.bin,"e56207e2d305a1d1bcef6f93b7b8e07c1c3aa75ba25afb99ae50794d8e6d6684");
+assert.equal(info.gitHash,"e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0");
 save();
 await settle(info.setup);
 for (const [i,mask] of order.entries()) {
@@ -45,7 +48,7 @@ for (const [i,mask] of order.entries()) {
     assert(row.pidNs.every(ns=>ns>0) && row.totalNs>=row.pidNs.reduce((a,b)=>a+b));
     for (const [a,b,count,cycles] of row.dispatch) {
       assert(a>=0 && b>=0 && a<4 && b<4 && count>=0 && cycles>0);
-      if(mask) assert((1<<a)===mask && a===b);
+      if(mask) assert((mask & (1<<a)) && (mask & (1<<b)));
     }
   }
   const cpu=JSON.parse(readFileSync(prefix+".cpu","utf8"));

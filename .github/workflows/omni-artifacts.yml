@@ -1,39 +1,16 @@
-name: K4 Windows dispatch attribution only
+name: K4 Windows CPU zero hypothesis only
 on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 defaults:
   run:
     working-directory: native/omni
     shell: bash
 jobs:
-  instrument:
-    if: github.repository == 'gustavomhss/hugr-orchestra' && github.run_attempt == 1
-    runs-on: windows-2022
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-        with:
-          persist-credentials: false
-          sparse-checkout: native/omni
-      - name: Compile disposable diagnostic, no qualification
-        run: |
-          rustup toolchain install --no-self-update
-          cargo build --release --locked --manifest-path qa/Cargo.toml --target-dir target
-          cd target/release
-          sha256sum omni-qa.exe > SHA256SUMS
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: dispatch-probe
-          path: |
-            native/omni/target/release/omni-qa.exe
-            native/omni/target/release/SHA256SUMS
-          if-no-files-found: error
-          retention-days: 7
   attribute:
-    needs: instrument
-    if: github.run_attempt == 1
+    if: github.repository == 'gustavomhss/hugr-orchestra' && github.run_attempt == 1
     strategy:
       fail-fast: false
       matrix:
@@ -59,6 +36,8 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: dispatch-probe
+          github-token: ${{ github.token }}
+          run-id: 49417345944
           path: native/omni/target/release
       - name: Measure thread switches and migrations in balanced blocks
         run: |
@@ -67,7 +46,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: dispatch-${{ matrix.os }}
+          name: subset-${{ matrix.os }}
           path: native/omni/qa/out/dispatch/
           if-no-files-found: error
           retention-days: 30
