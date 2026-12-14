@@ -58,6 +58,10 @@ A [rodada 06](merge-maintenance/20261213/round-06/delta-ledger.json) materializa
 
 [Ledger e sucessores](merge-maintenance/20261213/dependency-s1-reviewed/delta-ledger.json): LocalContracts, IntegratedImpact, Maintenance e LLM Contracts foram recuperados dos quatro arquivos públicos de custódia, com SHA-256 dos ZIPs e dos corpos correspondentes aos pareceres originais, e receberam somente suplementos de claims materiais. Reversão e SHA-256 dos quatro sucessores conferidos. Total acumulado 96 eventos / 70 sucessores; **recorte inicial de 45 dependentes: 42 com delta preparado, três retenções delimitadas, zero sem disposição autoral**. O índice de 83 eventos permanece predecessor; três ledgers posteriores acrescentam 13 eventos. Não se encerra o roteamento residual de fontes, nem se declara uma requalificação integral, voto independente ou binding nativo. O cursor, a geração ativa e a produção permanecem inalterados.
 
+### Custódia histórica — 580/580 referências recuperadas
+
+[Recibo de recuperação](merge-maintenance/20261213/historical-receipt-recovery.json): as 18 referências pendentes do artefato 16240166539 eram summaries J1/J2 das nove unidades Omni C01–C09. Os bytes originais foram localizados no commit `bdfebdb9fe6b5f2a921aef207cebe33b65cd6d20`; todos os 18 SHA-256 correspondem aos hashes esperados no `custody-delta.json` original. 562 + 18 = 580/580 referências com custódia exata, zero faltantes nessa população. O artefato anterior permanece congelado. Custódia não é novo parecer, requalificação, binding ou ativação; o roteiro residual de fontes e a dupla original continuam pendentes.
+
 ## Diretriz do proprietário — manutenção incremental por merge (13/12/2026)
 
 **Esta diretriz substitui a fila de requalificação documental integral descrita nos checkpoints históricos abaixo.** O proprietário determinou que o Genesis seja mantido incrementalmente pelo Git: acompanhar os merges e atualizar o conhecimento afetado, não refazer sua qualificação a cada alteração do codebase. Os checkpoints, resultados, pareceres, artefatos e limitações anteriores permanecem preservados; não são uma lista automática de novas tarefas.
