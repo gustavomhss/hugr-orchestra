@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto"
 import { expect, test, type Page } from "@playwright/test"
 import { assistantMessage, setupTimeline, toolPart, userMessage } from "../performance/timeline-stability/fixture"
 
@@ -120,6 +121,81 @@ for (const sample of [
   test("keeps generic fallback: " + sample.label, async ({ page }) => {
     const card = await show(page, "plan-wind-tunnel", sample.output, sample.tool)
     await expect(page.locator('[data-slot="basic-tool-tool-subtitle"]')).toHaveText("plan-wind-tunnel")
+    await expect(card).toHaveCount(0)
+  })
+}
+
+const taskPrompt = [
+  "report: Summarize the café",
+  "Goal: Summarize the café",
+  "Excluded: Code changes",
+  "Expected starting commit: " + "a".repeat(40),
+  "Use the project root. Stop on baseline drift, missing inputs or unavailable checks. Proposed scopes and checks grant no permissions.",
+  'Read: ["menu.md"]',
+  "Write: []",
+  "Source menu: User brief",
+  "[menu] Describe menu",
+  "Proposed check for menu (independent judgment):",
+  "Include daily specials",
+  "Produce draft: A summary",
+  "On failure: Ask the owner",
+  "Return changed paths, output and evidence by criterion. Separate observed results from checks not run.",
+].join("\n")
+
+const taskProposal = {
+  scope: "proposal-only", target: "task", artifact: taskPrompt,
+  sha256: createHash("sha256").update(taskPrompt).digest("hex"), identity: "unknown",
+  links: [{ item: "menu", instruction: "[menu] Describe menu" }],
+  rows: [{ id: "menu", instruction: "quoted", oracle: "quoted" }],
+}
+
+test("Task handoff previews byte counts without displaying the proposed prompt", async ({ page }) => {
+  const output = result(taskProposal)
+  const card = await show(page, "plan-handoff", output)
+  await expect(card.getByText("Proposed Task handoff", { exact: true })).toBeVisible()
+  await expect(card).toContainText("Unpinned · Source unverified")
+  await expect(card).toContainText("Steps: 1 · Criteria: 1 · " + Buffer.byteLength(taskPrompt) + " bytes")
+  await expect(card).toContainText(taskProposal.sha256.slice(0, 12))
+  await expect(card).not.toContainText("Include daily specials")
+  await card.getByRole("button", { name: /Raw result/ }).press("Enter")
+  await expect(card.locator("pre")).toHaveText(output)
+})
+
+test("Relay handoff matches sorted rows to step-ordered links without previewing future controls", async ({ page }) => {
+  const links = ["draft", "audit"].map((item) => ({
+    item, instruction: "[" + item + "] Check menu", step: item, control: item, assert: "Check menu",
+  }))
+  const artifact = JSON.stringify({
+    brief: "Summarize the menu",
+    work_packages: links.map((entry) => ({
+      id: entry.step, title: entry.item, kind: "execute", instructions: entry.instruction,
+      checklist: [{ id: entry.item, assert: entry.assert, cmd: "node verify.mjs" }],
+    })),
+  })
+  const digest = createHash("sha256").update(artifact).digest("hex")
+  const output = result({
+    scope: "proposal-only", target: "relay", artifact, identity: "matched", sha256: digest, links,
+    rows: [...links].reverse().map((entry) => ({
+      id: entry.item, step: entry.step, control: entry.control, instruction: "quoted", oracle: "command-quoted",
+    })),
+  })
+  const card = await show(page, "plan-handoff", output)
+  await expect(card.getByText("Proposed Relay handoff", { exact: true })).toBeVisible()
+  await expect(card).toContainText("Reported digest match · Source unverified")
+  await expect(card).toContainText("Steps: 2 · Criteria: 2")
+  await expect(card).not.toContainText("node verify.mjs")
+})
+
+for (const [label, output] of [
+  ["truncated", result(taskProposal).slice(0, -1)],
+  ["unlinked", result({ ...taskProposal, links: [] })],
+  ["stale", result({ ...taskProposal, identity: "stale" })],
+  ["unexpected field", result({ ...taskProposal, adopted: true })],
+  ["invalid target", result({ ...taskProposal, target: "relay" })],
+] as const) {
+  test("does not summarize an invalid handoff: " + label, async ({ page }) => {
+    const card = await show(page, "plan-handoff", output)
+    await expect(page.locator('[data-slot="basic-tool-tool-subtitle"]')).toHaveText("plan-handoff")
     await expect(card).toHaveCount(0)
   })
 }
