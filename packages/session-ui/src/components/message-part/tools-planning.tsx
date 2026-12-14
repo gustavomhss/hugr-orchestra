@@ -38,10 +38,22 @@ const proof = Schema.Struct({
   sha256: Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/)), rows: Schema.Array(row),
 })
 
+const handoffId = Schema.String.check(Schema.isPattern(/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,47}$/))
+const link = Schema.Struct({
+  item: handoffId, instruction: Schema.NonEmptyString, step: Schema.optionalKey(handoffId),
+  control: Schema.optionalKey(handoffId), assert: Schema.optionalKey(Schema.NonEmptyString),
+})
+const handoff = Schema.Struct({
+  scope: Schema.Literal("proposal-only"), target: proof.fields.target,
+  artifact: Schema.NonEmptyString, sha256: proof.fields.sha256, identity: Schema.Literals(["matched", "unknown"]),
+  links: Schema.Array(link), rows: proof.fields.rows,
+})
+
 const strict = { onExcessProperty: "error" } as const
 const readEnvelope = Schema.decodeUnknownOption(Schema.fromJsonString(envelope), strict)
 const readWind = Schema.decodeUnknownOption(Schema.fromJsonString(wind), strict)
 const readRevision = Schema.decodeUnknownOption(Schema.fromJsonString(revision), strict)
+const readHandoff = Schema.decodeUnknownOption(Schema.fromJsonString(handoff), strict)
 const readProof = Schema.decodeUnknownOption(Schema.fromJsonString(proof), strict)
 
 function unique(values: readonly string[], max: number) {
@@ -111,13 +123,56 @@ function validRow(item: typeof row.Type, target: "task" | "relay") {
   return (!missing.includes(item.instruction) && !missing.includes(item.oracle)) || item.instruction === item.oracle
 }
 
+// Count only the author's successful proposal. Match by ID: proof rows are
+// sorted independently of link order. The artifact remains opaque and collapsed.
+function proposal(value: typeof handoff.Type, t: UiI18n["t"]) {
+  if (value.links.length !== value.rows.length || !unique(value.rows.map((item) => item.id), 32)) return
+  const links = new Map(value.links.map((entry) => [entry.item, entry]))
+  if (links.size !== value.rows.length) return
+  const packages = new Set<string>()
+  const scripted = new Set<string>()
+  for (const item of value.rows) {
+    const entry = links.get(item.id)
+    if (!entry || item.instruction !== "quoted" || !validRow(item, value.target)) return
+    const prefix = "[" + item.id + "] "
+    if (!entry.instruction.startsWith(prefix) || !entry.instruction.slice(prefix.length).trim()) return
+    if (value.target === "task") {
+      if (entry.step || entry.control || entry.assert || item.oracle !== "quoted") return
+      continue
+    }
+    if (!entry.step || entry.step !== item.step || entry.control !== item.id || item.control !== item.id ||
+      !entry.assert || entry.instruction !== prefix + entry.assert) return
+    if (item.oracle !== "command-quoted" && item.oracle !== "blocking-judge-quoted") return
+    packages.add(entry.step)
+    if (item.oracle === "command-quoted") scripted.add(entry.step)
+  }
+  const task = value.target === "task"
+  if (!task && (packages.size < 2 || packages.size > 16 || scripted.size !== packages.size)) return
+  const bytes = new TextEncoder().encode(value.artifact).byteLength
+  if (bytes > 65536 || !value.artifact.trim() || value.artifact.includes("\u0000")) return
+  return {
+    name: "plan-handoff",
+    scope: t(value.identity === "matched" ? "ui.planning.pin" : "ui.planning.unpinned"),
+    views: [{
+      title: t(task ? "ui.planning.task" : "ui.planning.relay"),
+      counts: t("ui.planning.proposal", { steps: task ? 1 : packages.size, count: value.rows.length, bytes }),
+      label: t("ui.planning.digest"),
+      witness: value.sha256.slice(0, 12) + "…",
+    }],
+  }
+}
+
 function summarize(props: ToolProps, t: UiI18n["t"]) {
   if (props.status !== "completed" || props.hideDetails || props.metadata.truncated) return
   const name = props.input.name
-  if (name !== "plan-wind-tunnel" && name !== "plan-revision-diff" && name !== "plan-proof-map") return
+  if (name !== "plan-wind-tunnel" && name !== "plan-revision-diff" && name !== "plan-proof-map" && name !== "plan-handoff") return
   if (typeof props.output !== "string" || props.output.length > 65536) return
   const report = Option.getOrUndefined(readEnvelope(props.output))?.content[0].text
   if (!report) return
+  if (name === "plan-handoff") {
+    const value = Option.getOrUndefined(readHandoff(report))
+    return value && proposal(value, t)
+  }
   const scope = (mode: typeof coverage.Type) => t(mode === "partial" ? "ui.planning.partial" : "ui.planning.complete")
   const impact = (value: typeof scenario.Type | typeof revision.Type) => t("ui.planning.impact", {
     direct: value.direct.length, downstream: value.transitive.length, unknown: value.unknown.length,
