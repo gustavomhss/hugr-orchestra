@@ -1,0 +1,106 @@
+{
+  "schema": "genesis.incremental-review-145-consolidation-receipt/v1",
+  "target": "bb503fc413e8356a83b57f2595d553df0b8a9ebf",
+  "previous_checkpoint": "a3490834544cbb214aa6482c00c1e3bb3a94523d",
+  "scope": "Consolidação documental local dos pacotes públicos imutáveis e junção estática de localizadores; não é CI novo, pacote nativo, julgamento, admissão ou publicação.",
+  "public_packets": [
+    {
+      "events": 115,
+      "artifact": 16708394899,
+      "zip_sha256": "3bc0516a00e201684dba63fa8f5e3d67d755270ca5d399f20cee6a48343e4e9f",
+      "manifest_sha256": "47d11bc3df467940675f32246499d318683c8f1469bd32a2e20f75ba05aad634",
+      "files_including_manifest": 415
+    },
+    {
+      "events": 123,
+      "artifact": 16710606247,
+      "zip_sha256": "b189e925b62d4cc69eb14c7e2975d92c445d6d94b8da80c4736be7ddb373719e",
+      "manifest_sha256": "34e90e01469dab04ea03cc2ce65a56c9d58d8706ceee7289d05b3eea6d672985",
+      "files_including_manifest": 74
+    },
+    {
+      "events": 128,
+      "artifact": 16709863438,
+      "zip_sha256": "2d80bd8ecbb1f84949c3dc370cb3bd48c11a16280d16974cef5e3f4b6e151b00",
+      "manifest_sha256": "9d938b12a33ef99ea8993490f0cbfe47a499539eae6b5f61ae0d7bba2a346574",
+      "files_including_manifest": 59
+    },
+    {
+      "events": 132,
+      "artifact": 16711306152,
+      "zip_sha256": "bec6873ae3e16f4c653cefeb1f6e5e9c3545a9c83ed423b1d16aac4b9501bec7",
+      "manifest_sha256": "8e01288ea0b20dadf74bf1f13ecc9c3fde1ba277aa186b5ae397a525e8ccba7b",
+      "files_including_manifest": 69
+    },
+    {
+      "events": 136,
+      "artifact": 16713930213,
+      "zip_sha256": "2f2b42d8338694a429928c04a1913ab5da57261f261bfed4d6982e80e7eabe4d",
+      "manifest_sha256": "0a5fdbc1c9a6effeca8464bbeac751aea900063c73a9c6168a6958e972e22a4f",
+      "files_including_manifest": 151
+    },
+    {
+      "events": 143,
+      "artifact": 16759218198,
+      "zip_sha256": "e64d3b6878b849ec0c8ea1b85c8812d4b89d38d1268a5fa0e4064f1ef054c4f3",
+      "manifest_sha256": "00575c628bb466b00e1a53a001327a168a4fb0dc4130eb351f4c2f17422036cd",
+      "files_including_manifest": 219
+    }
+  ],
+  "bridge": {
+    "artifact": 16788904030,
+    "sha256": "32afd5bcce0ca076f0cdf248f8dfa16a4d827597448d9c893bef61e1e333d4ba"
+  },
+  "operator": {
+    "artifact": 16709166953,
+    "sha256": "4c8583bba268b08535e4ad4c205bbf2d4581ac567b532f2afd5504a14082d4ae",
+    "excluded_from_review": true
+  },
+  "merge_2013": {
+    "ledger_commit": "6c8c88ea45a138a17046f837ac2a70c44762e1e6",
+    "ledger_blob": "5824e25fca5f3b50211c9eaf281509b466cbd537",
+    "preflight_artifact": 16778867244,
+    "preflight_sha256": "66ff7e93cba9cc1b032bc2c988b1eed6946a430c7ba26179c4cd26a661686792"
+  },
+  "local_output": {
+    "name": "genesis-review-145.zip",
+    "sha256": "a721890c9395fcb782eb938c27d5fa8e1b48abffdeff879c83df5c13be29f995",
+    "manifest_sha256": "1ac20a65e5dec00e48c23d0fb9e8af7f9e27bc3a0ae040c57b0d87cedd269867",
+    "bytes": 5313859,
+    "files_including_manifest": 1065,
+    "git_blob_verified_bodies": 70,
+    "author_events": 145,
+    "storage": "Generated and read back in the session; ZIP itself is not stored in GitHub. Original packet artifacts and merge ledger remain pinned."
+  },
+  "source_locator_comparison": {
+    "predecessors": 50,
+    "public_source_tuples": 607,
+    "unique_drift_tuples": 354,
+    "drift_with_exact_packet_locator": 57,
+    "drift_without_exact_packet_locator_but_with_exact_route": 2,
+    "drift_without_exact_packet_or_route": 294,
+    "drift_missing_current_blob": 1,
+    "exact_historical_direct_matches": 694,
+    "historical_custody_only": 158,
+    "predecessors_with_at_least_one_exact_drift_locator": 35,
+    "missing_path": "patches/pacote@21.5.0.patch",
+    "local_route_join_sha256": "d2a6ae7894d1c84a1decbfed22297f350425cfd6a2d47400c66bca8bf483b3c9",
+    "local_route_join_bytes": 141427,
+    "limits": "Path/blob comparisons are locator evidence only; counts are unique tuples per class, not native input vectors, regressions or a new review queue. A missing route may predate C or be out of the net-diff interval."
+  },
+  "reproduction": [
+    "Verify each original ZIP digest, manifest digest, complete member enumeration and each member's bytes/SHA-256.",
+    "Join body lineages in order 115,123,128,132,136,143. Verify each successor preimage equals the prior body; initial 115 lineage events plus 28 supplemental events.",
+    "Apply the two literal merge #2013 suffixes from the exact ledger; verify all 70 final lengths and Git blob SHA-1 against successor-index-145.json.",
+    "Preserve original public packet members under separate prefixes; enumerate final exact bodies and lineages separately. Include only preflight-after.json, board.log and fixture-qualification.json from the merge proof; no operator archive or reserved payload in review package.",
+    "Join the 50 original predecessor rows with bridge identities and public source locators by exact path/current blob. Cross the 354 drift tuples with existing exact routes, retaining open materiality and native identity."
+  ],
+  "native_prepared": false,
+  "current_native_bindings": 0,
+  "semantic_votes": 0,
+  "product_tests_repeated": 0,
+  "provider_calls": 0,
+  "cursor_advanced": false,
+  "publication": false,
+  "remaining_gate": "Resolve material applicability rather than reopen paths by count; prepare native package only when input/result vectors and relevant evidence are exact, then obtain genuine decisions from the original authorized pair. No current reviewer access established."
+}
