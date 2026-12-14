@@ -1,0 +1,479 @@
+{
+  "schema": "orchestra.genesis.git-maintenance/v1",
+  "source_revision": "bb503fc413e8356a83b57f2595d553df0b8a9ebf",
+  "comparison_baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
+  "historical_generation": "efbd46f321ca0b5775186383c919070011b2a9ca8768a07af12211effc933cbf",
+  "historical_acceptance_commit": "4e56212ab38f875baa59a628cceccc870bdf85c4",
+  "historical_documents": 190,
+  "author_events": 145,
+  "updated_bodies": 70,
+  "retained_bodies": 3,
+  "structured_overlays": 1,
+  "other_historical_nodes": 116,
+  "scope": "Git-maintained documents only; not a native ownership manifest, complete corpus or active-generation cursor.",
+  "native_activation": "NOT_PERFORMED",
+  "source_evidence": {
+    "campaign_checkpoint": "ac707b4efaedb6ced153e5a5a0c8a7dc67f0705c",
+    "successor_index": {
+      "run": 49348173766,
+      "artifact": 16788904030,
+      "sha256": "32afd5bcce0ca076f0cdf248f8dfa16a4d827597448d9c893bef61e1e333d4ba"
+    },
+    "native_input_observation": {
+      "run": 49359980403,
+      "artifact": 16795545781,
+      "sha256": "33ed4bd4693b4ca7d3a94a8e37f495f9d33e097e1d050d387685254fb2e30e55",
+      "distinct_keys": 1063,
+      "same": 1001,
+      "changed": 61,
+      "removed": 1,
+      "unavailable": 0
+    }
+  },
+  "documents": [
+    {
+      "id": "S1:s1.api.boundaries",
+      "path": "documents/s1/s1.api.boundaries.md",
+      "git_blob": "41aff607a71d04733a630d8ece9de1ebca18a228",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.api.schema-contracts",
+      "path": "documents/s1/s1.api.schema-contracts.md",
+      "git_blob": "8eb664d0dd154a07c83afcf646f13c09bcc77371",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.core.boundaries",
+      "path": "documents/s1/s1.core.boundaries.md",
+      "git_blob": "b0668c41a04a7c6bfecea920eadd9c862aa23d6d",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.core.extensions",
+      "path": "documents/s1/s1.core.extensions.md",
+      "git_blob": "3a9a0c772d2655d1563617a9cb6bbbcb81b5b086",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.core.models",
+      "path": "documents/s1/s1.core.models.md",
+      "git_blob": "6dc78226d7c55e5e983e1278a5cf20dec515dd0b",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.core.project",
+      "path": "documents/s1/s1.core.project.md",
+      "git_blob": "a5b1b09bc258afed67dc336755d14cef1ee624ce",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.core.runtime",
+      "path": "documents/s1/s1.core.runtime.md",
+      "git_blob": "fa0471636f613d6b18c8270756a919a13e6d889b",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.core.security",
+      "path": "documents/s1/s1.core.security.md",
+      "git_blob": "711be04e68ebae7d471395b04283826f748c3aae",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.core.session-admission",
+      "path": "documents/s1/s1.core.session-admission.md",
+      "git_blob": "e2214ffe87644dda87ba3639cdba022e3b13bf61",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.core.session-execution",
+      "path": "documents/s1/s1.core.session-execution.md",
+      "git_blob": "8e6b3708e61c3fb55ea0c0d68986be4de82a4802",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.l2.runtime-ownership",
+      "path": "documents/s1/s1.l2.runtime-ownership.md",
+      "git_blob": "12969a87e64fa3f897a309da0749b46c25088bf9",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.l3.ownership-impact-map",
+      "path": "documents/s1/s1.l3.ownership-impact-map.md",
+      "git_blob": "d29a34b43051cf63264b4ea025993da99d714271",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.l3.session-provider-flow",
+      "path": "documents/s1/s1.l3.session-provider-flow.md",
+      "git_blob": "5e51c44bcd773b94f062d573275c91a9011f8ca8",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.l4.ownership-entry",
+      "path": "documents/s1/s1.l4.ownership-entry.md",
+      "git_blob": "2129042cdce0e226e9d873bac1c6988ade44ab46",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.l4.safe-change",
+      "path": "documents/s1/s1.l4.safe-change.md",
+      "git_blob": "b8d9b017c16810c490b477110dec1af5409cb78d",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.runtime.guides_intent.l1",
+      "path": "documents/s1/s1.runtime.guides_intent.l1.md",
+      "git_blob": "dab4fee10c7099119209d5d819bf4334337bdb4b",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.runtime.llm_providers.l1",
+      "path": "documents/s1/s1.runtime.llm_providers.l1.md",
+      "git_blob": "72ace8a9a6a4b195221b54fe67e01a960490570c",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.subslice01.config-project-supplement",
+      "path": "documents/s1/s1.subslice01.config-project-supplement.md",
+      "git_blob": "7a7f9888bb676a3065dec0ce398b32d397ba6c7e",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.subslice01.session-lifecycle.l2",
+      "path": "documents/s1/s1.subslice01.session-lifecycle.l2.md",
+      "git_blob": "b78b293728c41a1959a53d9057f322923580b8e9",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.subslice01.session-state-completion",
+      "path": "documents/s1/s1.subslice01.session-state-completion.md",
+      "git_blob": "3a10397186b187d882941ddeab25ae7d933c09ca",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.subslice02.authority.l2",
+      "path": "documents/s1/s1.subslice02.authority.l2.md",
+      "git_blob": "06e6262449f017af46338a5402d01b358dfd6836",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.subslice02.integration.l3",
+      "path": "documents/s1/s1.subslice02.integration.l3.md",
+      "git_blob": "a15187f8e5c2594f95096ed903d5d19e42b40502",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.subslice02.ownership.l4",
+      "path": "documents/s1/s1.subslice02.ownership.l4.md",
+      "git_blob": "c6022040af6813eda3d14afdf08b647d16c12e7d",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.subslice02.tools-security-completion",
+      "path": "documents/s1/s1.subslice02.tools-security-completion.md",
+      "git_blob": "2135460cc64b03a3d62fe0ab1097ee9d41a2afad",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.subslice03.boundary-flow",
+      "path": "documents/s1/s1.subslice03.boundary-flow.md",
+      "git_blob": "ebaa81317f53eb223153e7344ccf0d99c140ecb9",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.subslice03.entry",
+      "path": "documents/s1/s1.subslice03.entry.md",
+      "git_blob": "adac4df3a2ea0bc02d8b3762ea7688fe51757deb",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.subslice04.integrated-impact",
+      "path": "documents/s1/s1.subslice04.integrated-impact.md",
+      "git_blob": "c795040ac77e133bc3b9a20b8fd3aa28361fde5a",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.subslice04.local-contracts",
+      "path": "documents/s1/s1.subslice04.local-contracts.md",
+      "git_blob": "1b81098d6aef9bfc39b1f968fb4ef36f84f99604",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.subslice04.maintenance",
+      "path": "documents/s1/s1.subslice04.maintenance.md",
+      "git_blob": "c9b08bb6f24762af382c5c43150d63e6be19d9c1",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.subslice05.integration.l3",
+      "path": "documents/s1/s1.subslice05.integration.l3.md",
+      "git_blob": "46818b8969820f68004c52be62f0c1ed55fd7d4b",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.subslice05.intent-authority.l2",
+      "path": "documents/s1/s1.subslice05.intent-authority.l2.md",
+      "git_blob": "74ed908946cbbe0597d8752fcb5995dbba33ece8",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.subslice05.llm-contracts.l2",
+      "path": "documents/s1/s1.subslice05.llm-contracts.l2.md",
+      "git_blob": "f7cadc85627bad302891b4e87b3ed6a85862115a",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S1:s1.subslice05.ownership.l4",
+      "path": "documents/s1/s1.subslice05.ownership.l4.md",
+      "git_blob": "d17b54fd1ed016a7a8bb45d1ea44fb710f34123e",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S2:s2.l1.app-session",
+      "path": "documents/s2/s2.l1.app-session.md",
+      "git_blob": "68cab21cd139a3b98797c14f2baf36052ebbbeac",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S2:s2.l1.design-tui",
+      "path": "documents/s2/s2.l1.design-tui.md",
+      "git_blob": "a1d1d5a9dae810b5ebf08b2e37847826ff4ce7b8",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S2:s2.l1.desktop-web",
+      "path": "documents/s2/s2.l1.desktop-web.md",
+      "git_blob": "e4a7eefe2f99b43d4fdb17cef487bf1a3c35af26",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S2:s2.l2.app-session",
+      "path": "documents/s2/s2.l2.app-session.md",
+      "git_blob": "70c9a00b45af289f1d1220276b272e8a0c426fa0",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S2:s2.l2.design-tui",
+      "path": "documents/s2/s2.l2.design-tui.md",
+      "git_blob": "e2ef669c3448b941d4c72846c2190dcf8c314f35",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S2:s2.l2.desktop-web",
+      "path": "documents/s2/s2.l2.desktop-web.md",
+      "git_blob": "9cbdfb895edaf1a8582a2cd1dc5dbac45f3e8fb6",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S2:s2.l3.app-session",
+      "path": "documents/s2/s2.l3.app-session.md",
+      "git_blob": "bb33ad15a4bbb609cc99469b6726f1a020c793df",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S2:s2.l3.design-tui",
+      "path": "documents/s2/s2.l3.design-tui.md",
+      "git_blob": "fa1b5a5caa3d8f0cd9e3a8f2a2df395985062dd2",
+      "disposition": "retained_body"
+    },
+    {
+      "id": "S2:s2.l3.desktop-web",
+      "path": "documents/s2/s2.l3.desktop-web.md",
+      "git_blob": "58930e343ae3c85c88855bfe5dee09a9deff0694",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S2:s2.l4.app-session",
+      "path": "documents/s2/s2.l4.app-session.md",
+      "git_blob": "06858754e1f31f58f2ec6727ff8ec5cb5cb28698",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S2:s2.l4.design-tui",
+      "path": "documents/s2/s2.l4.design-tui.md",
+      "git_blob": "9ef221293b7be13f07587babe33015e298bc4c0e",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S2:s2.l4.desktop-web",
+      "path": "documents/s2/s2.l4.desktop-web.md",
+      "git_blob": "0c44258a61fa69aa107d3aad03f58c4cc9804a04",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S2:s2.l4.entry",
+      "path": "documents/s2/s2.l4.entry.md",
+      "git_blob": "89a55a7eec066348f61724c05403905de4d0952f",
+      "disposition": "retained_body"
+    },
+    {
+      "id": "S3:s3-l1-integrations",
+      "path": "documents/s3/s3-l1-integrations.md",
+      "git_blob": "8c1e8607320e39629e17cdfcff01f22cf476291a",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S3:s3-l1-maestro",
+      "path": "documents/s3/s3-l1-maestro.md",
+      "git_blob": "4bbd43507987950e14f462374139f592e5457e6e",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S3:s3-l1-relay",
+      "path": "documents/s3/s3-l1-relay.md",
+      "git_blob": "5f70c50b9f3f46af0e10b11e35c4c35d4434c74d",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S3:s3-l2-integrations",
+      "path": "documents/s3/s3-l2-integrations.md",
+      "git_blob": "cbb13b2d2fd346abe3558cfb95f61469c3ef7da3",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S3:s3-l2-maestro",
+      "path": "documents/s3/s3-l2-maestro.md",
+      "git_blob": "3f74f53895e753632296cadcc6b10cbec18aa3b2",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S3:s3-l2-relay",
+      "path": "documents/s3/s3-l2-relay.md",
+      "git_blob": "bdc5f6074f99eb90faa91c8a15d72218762ed37d",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S3:s3-l3-flows",
+      "path": "documents/s3/s3-l3-flows.md",
+      "git_blob": "9ded6eec4a0a18f4b0502a1b34be89ec59737f38",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S3:s3-l4-entry",
+      "path": "documents/s3/s3-l4-entry.md",
+      "git_blob": "3878d3c2e2e9b500e84a2a724fc5e3f911ee539d",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S3:s3-l4-maintenance",
+      "path": "documents/s3/s3-l4-maintenance.md",
+      "git_blob": "9556869844a747fa6c5d583bb2f89f2b027399db",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S3:s3-l4-operational",
+      "path": "documents/s3/s3-l4-operational.md",
+      "git_blob": "2c5bde16a4309b2da9d2666d26c521349e944c83",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S3:s3-l4-ownership",
+      "path": "documents/s3/s3-l4-ownership.md",
+      "git_blob": "5a290e4217bdc10e9ff3db308ac89849a0546ed0",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S4:S4:L1:atlas-engine",
+      "path": "documents/s4/S4-L1-atlas-engine.md",
+      "git_blob": "d15bc396f459fa92a5c669b777097e0f82f1d871",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S4:S4:L1:host-boundaries",
+      "path": "documents/s4/S4-L1-host-boundaries.md",
+      "git_blob": "2bbef4dffac55ecf08f89c510e59996b74d15ff2",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S4:S4:L2:atlas-system",
+      "path": "documents/s4/S4-L2-atlas-system.md",
+      "git_blob": "d24bc9c199d71b6916952aea8a90cb42d201fa36",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S4:S4:L2:continuity-rag-operations",
+      "path": "documents/s4/S4-L2-continuity-rag-operations.md",
+      "git_blob": "9c9108d6a8314e8cb95c332ee64958a30e1d8b71",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S4:S4:L3:system-flows",
+      "path": "documents/s4/S4-L3-system-flows.md",
+      "git_blob": "4e7a3bff986c78f9e1b5dad0d8145f0ddca8b65e",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S4:S4:L4:entry",
+      "path": "documents/s4/S4-L4-entry.md",
+      "git_blob": "5b4b27cb3d9c8b478fa577a086b1e79859c542a1",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S4:S4:L4:maintenance",
+      "path": "documents/s4/S4-L4-maintenance.md",
+      "git_blob": "c774a6dc5c7f85a43faa72e052adbfd11d5c507c",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S4:S4:L4:operational",
+      "path": "documents/s4/S4-L4-operational.md",
+      "git_blob": "c2fe54e8cf9810cd7eddae709222426672263b45",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S4:S4:L4:ownership",
+      "path": "documents/s4/S4-L4-ownership.md",
+      "git_blob": "300441ba4f47bff34941f26c8c59b5e909934862",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S5:platform200:a-03",
+      "path": "documents/s5/platform200-a-03.md",
+      "git_blob": "c3a6f8159ea1a3089d8f2585ced643d99d7f444f",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S5:platform200:a-04",
+      "path": "documents/s5/platform200-a-04.md",
+      "git_blob": "91afa7bbbfa0428a0d61fc6c9ce2e067eb34739b",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S5:platform200:entry",
+      "path": "documents/s5/platform200-entry.md",
+      "git_blob": "d63b19e30bdae5047b1a9d05d2195402ac3ba8b6",
+      "disposition": "retained_body"
+    },
+    {
+      "id": "S5:platform200:maintenance",
+      "path": "documents/s5/platform200-maintenance.md",
+      "git_blob": "97780cd51395a38559b69574396cd189dd6bb263",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S5:platform200:manifest",
+      "path": "documents/s5/platform200-manifest.json",
+      "git_blob": "99004bccdc9f83d82ac76881e835b1804ca4278a",
+      "disposition": "structured_overlay"
+    },
+    {
+      "id": "S5:platform200:ownership",
+      "path": "documents/s5/platform200-ownership.md",
+      "git_blob": "a85ea51571c8cb4f2066d550f53b7a45d7916cdb",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S5:platform200:relations",
+      "path": "documents/s5/platform200-relations.md",
+      "git_blob": "f6291b7813318b6f3ee20eef6aa51c8a3378549f",
+      "disposition": "updated_body"
+    },
+    {
+      "id": "S5:s5.cli.source-l1.adopted",
+      "path": "documents/s5/s5.cli.source-l1.adopted.md",
+      "git_blob": "6b29001f403154db36f7092c97957f50b48a68d9",
+      "disposition": "updated_body"
+    }
+  ]
+}
