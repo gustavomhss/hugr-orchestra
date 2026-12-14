@@ -47,6 +47,18 @@ Test filenames below are relative to `packages/core/test` except where indicated
 
 The focused Core selection also includes `tool-read-format-output.test.ts` for linked Git storage and `move-session.test.ts` for the patch and durable receipt boundary. The broader regression set includes `permission-audit.test.ts`, `tool-write.test.ts`, `tool-edit.test.ts`, `tool-apply-patch.test.ts` and `tool-bash.test.ts`. Search authorization in `tool-search-ripgrep.test.ts` runs without a search binary and cannot establish native traversal behavior. Restart checks in `session-recovery-crash.test.ts` and `session-backup-recovery.test.ts` cover specific isolated recovery cases. Installed IPC, OS-specific filesystem behavior and native provider execution still require platform receipts.
 
+### Session rules for writes, commands and native search
+
+At base `7a32f2582a`, the additional cases in `packages/core/test/permission-audit.test.ts` use a temporary Location and two SQL-backed Sessions with the same project and agent. Each case starts with an ask rule and saves a project grant. The test schedules two calls concurrently through one registry materialization, then swaps which Session has a deny rule and exercises both again.
+
+| Operation in `packages/core/src/tool` | Authorized Session | Denied Session |
+| --- | --- | --- |
+| `write.ts` with `edit` permission | Creates a file with the expected contents | Reports the edit rule and leaves its target absent |
+| `bash.ts` in the foreground | Writes a marker and exits successfully | Reports the bash rule and leaves its marker absent |
+| `grep.ts` and `glob.ts` via ripgrep | Returns the fixture content or filename | Returns an error without the sentinel. A separate denied call leaves both Omni process counters unchanged. |
+
+This exercises tool authorization within one trusted local account. The concurrent calls have no enforced interleaving. The process counters cover the isolated search refusal only. Installed IPC, OS confinement, external search roots and background execution need separate evidence.
+
 ## Sandbox and evidence
 
 `ToolSafetySandbox.wrap` prepares bash under the active profile. OS confinement depends on the requested profile and available backend; ordinary execution may be unconfined, and an eligible profile can allow unconfined fallback. Exact network capabilities have stricter fallback rules. This is the existing policy seam, not a second universal sandbox; permission checks, path handling and OS confinement are distinct controls. See [Session API](../specs/v2/session.md) and `packages/core/src/tool-safety-sandbox.ts`. Platform/backend behavior must be stated for the actual run.

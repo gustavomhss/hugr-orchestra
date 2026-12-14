@@ -15,14 +15,19 @@ import { ProjectTable } from "@orchestra/core/project/sql"
 import { SessionV2 } from "@orchestra/core/session"
 import { SessionTable } from "@orchestra/core/session/sql"
 import { SessionStore } from "@orchestra/core/session/store"
+import { BashTool } from "@orchestra/core/tool/bash"
+import { GlobTool } from "@orchestra/core/tool/glob"
+import { GrepTool } from "@orchestra/core/tool/grep"
 import { ReadTool } from "@orchestra/core/tool/read"
 import { WriteTool } from "@orchestra/core/tool/write"
 import { ToolRegistry } from "@orchestra/core/tool/registry"
 import { ToolOutputStore } from "@orchestra/core/tool-output-store"
+import { Omni } from "../src/omni"
 import { ReadReferences } from "../src/tool/read-references"
 import { ReadSharing } from "../src/tool/read-sharing"
 import { tmpdir } from "./fixture/tmpdir"
 import { tempLocationLayer } from "./fixture/location"
+import { expectSpawn } from "./fixture/omni-expect"
 import { toolIdentity } from "./lib/tool"
 import { testEffect } from "./lib/effect"
 
@@ -40,6 +45,9 @@ const it = testEffect(
       PermissionV2.node,
       ToolRegistry.node,
       ToolRegistry.toolsNode,
+      BashTool.node,
+      GlobTool.node,
+      GrepTool.node,
       ReadTool.node,
       ReadReferences.node,
       WriteTool.node,
@@ -52,7 +60,7 @@ const it = testEffect(
   ),
 )
 
-function sessionRules(rules: PermissionV2.Ruleset) {
+function sessionRules(rules: PermissionV2.Ruleset, id = sessionID) {
   return Effect.gen(function* () {
     const database = yield* Database.Service
     yield* database.db
@@ -64,7 +72,7 @@ function sessionRules(rules: PermissionV2.Ruleset) {
           action: rule.effect,
         })),
       })
-      .where(eq(SessionTable.id, sessionID))
+      .where(eq(SessionTable.id, id))
       .run()
       .pipe(Effect.orDie)
   })
@@ -211,6 +219,82 @@ it.live("a real Session handoff does not transfer read or external-directory app
     expect(String(allowed.result.value)).toContain("recipient page")
   }),
 )
+
+for (const name of ["write", "bash", "grep", "glob"] as const) {
+  it.live(`concurrent ${name} calls honor the current Session deny despite a shared project grant`, () =>
+    Effect.gen(function* () {
+      if (name !== "write") expectSpawn(import.meta.path)
+      const action = name === "write" ? "edit" : name
+      yield* setup([{ action, resource: "*", effect: "ask" }])
+      const database = yield* Database.Service
+      const location = yield* Location.Service
+      const saved = yield* PermissionSaved.Service
+      const registry = yield* ToolRegistry.Service
+      const fs = yield* FSUtil.Service
+      const permission = yield* PermissionV2.Service
+      const child = SessionV2.ID.make("ses_permission_child")
+      yield* database.db.insert(SessionTable).values({
+        id: child, parent_id: sessionID, project_id: location.project.id, directory: location.directory,
+        slug: "child", title: "child", version: "test", agent: agentID,
+      }).run().pipe(Effect.orDie)
+      const resource = (file: string) => {
+        if (name === "write") return file
+        if (name === "bash") return `echo granted > ${file}`
+        return name === "grep" ? "PRIVATE" : "*.txt"
+      }
+      const decision = (id: typeof sessionID, file: string) => permission.evaluate({
+        sessionID: id, agent: agentID, action, resources: [resource(file)],
+      })
+      expect(yield* decision(child, "blocked-" + child + ".txt")).toBe("ask")
+      yield* saved.add({ projectID: location.project.id, action, resources: ["*"] })
+
+      // Hold the materialization fixed while swapping the Session rules.
+      const tools = yield* registry.materialize()
+      const invoke = (id: typeof sessionID, file: string) => tools.settle({
+        ...toolIdentity, sessionID: id, agent: agentID,
+        call: {
+          type: "tool-call", id: name + "-" + file, name,
+          input: name === "write" ? { path: file, content: "granted" }
+            : name === "bash" ? { command: resource(file) }
+            : { path: "private", pattern: resource(file) },
+        },
+      })
+      for (const denied of [child, sessionID]) {
+        const allowed = denied === child ? sessionID : child
+        yield* sessionRules([{ action, resource: "*", effect: "deny" }], denied)
+        yield* sessionRules([], allowed)
+        const target = "allowed-" + allowed + ".txt"
+        const blocked = "blocked-" + denied + ".txt"
+        expect(yield* decision(allowed, target)).toBe("allow")
+        expect(yield* decision(denied, blocked)).toBe("deny")
+        const before = Omni.snapshot()
+        const pair = yield* Effect.all({
+          accepted: invoke(allowed, target),
+          refused: invoke(denied, blocked),
+        }, { concurrency: 2 })
+        expect(pair.accepted.result.type).not.toBe("error")
+        expect(pair.refused.result.type).toBe("error")
+        if (name === "grep" || name === "glob") {
+          const sentinel = name === "grep" ? "PRIVATE_SENTINEL" : "secret.txt"
+          expect(String(pair.accepted.result.value)).toContain(sentinel)
+          expect(JSON.stringify(pair.refused)).not.toContain(sentinel)
+          // Search errors are generic. Measure a separate refusal without a concurrent allowed spawn.
+          const after = Omni.snapshot()
+          expect(after.spawns).toBeGreaterThan(before.spawns)
+          const isolated = yield* invoke(denied, "isolated-" + blocked)
+          expect(isolated.result.type).toBe("error")
+          expect(JSON.stringify(isolated)).not.toContain(sentinel)
+          expect(Omni.snapshot()).toEqual(after)
+          continue
+        }
+        expect(String(pair.refused.result.value)).toContain("deny rules: " + action)
+        if (name === "bash") expect(pair.accepted.output?.structured).toMatchObject({ exit: 0 })
+        expect((yield* fs.readFileString(path.join(location.directory, target))).trim()).toBe("granted")
+        expect(yield* fs.exists(path.join(location.directory, blocked))).toBe(false)
+      }
+    }),
+  )
+}
 
 it.effect("Session allow overrides agent ask while missing-agent deny remains closed", () =>
   Effect.gen(function* () {
