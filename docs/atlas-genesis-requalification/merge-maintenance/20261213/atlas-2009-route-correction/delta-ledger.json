@@ -1,0 +1,52 @@
+{
+  "schema": "genesis.merge-maintenance.literal-relocation/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "baseline_campaign": "72bd2eeed8b3f308f870d31df975fe54ab2f2dd5",
+  "scope": "Correct location of already authored #2009 host file-index supplement: it belongs inside Atlas host H2, not preceding HTTP RAG H2. No new source claim.",
+  "patches": [
+    {
+      "key": "S4:L1:host-boundaries",
+      "base": {
+        "commit": "72bd2eeed8b3f308f870d31df975fe54ab2f2dd5",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/atlas-2009-residual/bodies/S4-L1-host-boundaries.md",
+        "git_blob": "d61bbb082a52026a532da633f0dc084afd44e85f",
+        "bytes": 14773
+      },
+      "output": "bodies/S4-L1-host-boundaries.md",
+      "output_bytes": 14774,
+      "operation": "RELOCATE_EXACT_TEXT",
+      "remove_exact": "**Complemento de materialidade #2009 — host do file-index.** A presença de `.atlas/file-index.json` seleciona o ramo explícito após health não vazio. O host enumera `git ls-files --full-name -z` sem optional locks/fsmonitor, com timeout de 30 s, até 32 MiB de stdout e 64.000 bytes de stderr. Falha de processo, status não zero ou truncamento recusam a enumeração (`Cannot enumerate tracked files`); a decodificação UTF-8 é fatal e uma falha do update retorna o erro do ramo. A presença da configuração não autoriza fallback silencioso para o indexador de linguagem. Isso delimita a aquisição; não amplia a prova de cobertura, freshness ou autoridade. Evidência: #2009, `packages/core/src/atlas.ts` no pin atual e recibos originais. Sem novo aceite.\n\n## 3. Atlas host → pacote boundary → origens de domínio",
+      "replace_with": "## 3. Atlas host → pacote boundary → origens de domínio",
+      "insert_after": "## 3. Atlas host → pacote boundary → origens de domínio\n",
+      "insert_text": "\n**Complemento de materialidade #2009 — host do file-index.** A presença de `.atlas/file-index.json` seleciona o ramo explícito após health não vazio. O host enumera `git ls-files --full-name -z` sem optional locks/fsmonitor, com timeout de 30 s, até 32 MiB de stdout e 64.000 bytes de stderr. Falha de processo, status não zero ou truncamento recusam a enumeração (`Cannot enumerate tracked files`); a decodificação UTF-8 é fatal e uma falha do update retorna o erro do ramo. A presença da configuração não autoriza fallback silencioso para o indexador de linguagem. Isso delimita a aquisição; não amplia a prova de cobertura, freshness ou autoridade. Evidência: #2009, `packages/core/src/atlas.ts` no pin atual e recibos originais. Sem novo aceite.\n\n",
+      "reversal_exact": true,
+      "prs": [
+        2009
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/atlas.ts",
+          "git_blob": "f4f2b7d52996146cad77e28b559e9c08a4a295fb"
+        }
+      ],
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "entry_route": {
+    "selection": "2. HTTP RAG → Store por requisição → SQLite",
+    "previous_selected_bytes": 3520,
+    "corrected_selected_bytes": 2748,
+    "static_total_excluding_entry": 51879,
+    "static_total_with_entry_cap": 56879,
+    "body_budget": 62000,
+    "native_readback": false
+  },
+  "summary": {
+    "additional_patch_events": 1,
+    "additional_distinct_text_successors": 0,
+    "accumulated_patch_events": 108,
+    "distinct_text_successors": 70
+  }
+}

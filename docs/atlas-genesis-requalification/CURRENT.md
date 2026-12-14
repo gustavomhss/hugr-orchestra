@@ -74,6 +74,10 @@ A [rodada 06](merge-maintenance/20261213/round-06/delta-ledger.json) materializa
 
 [Ledger](merge-maintenance/20261213/postmerge-2008-upper/delta-ledger.json): relations, ownership e maintenance preservam a população histórica e separam a prova macOS assinada, Windows unsigned, o full test vermelho e a autoridade de promoção. Total 107 patches / 70 sucessores. Nenhuma nova execução, publicação ou admissão.
 
+### S4 — correção de localização do complemento Atlas
+
+[Ledger](merge-maintenance/20261213/atlas-2009-route-correction/delta-ledger.json): o suplemento do host file-index foi deslocado literalmente para dentro da seção Atlas, evitando contaminar a seleção HTTP RAG. Reversão exata verificada, seleção RAG volta a 2748 B; orçamento estático anterior 56879 B preservado. Total 108 eventos / 70 sucessores; sem novo claim, execução ou readback nativo.
+
 ## Diretriz do proprietário — manutenção incremental por merge (13/12/2026)
 
 **Esta diretriz substitui a fila de requalificação documental integral descrita nos checkpoints históricos abaixo.** O proprietário determinou que o Genesis seja mantido incrementalmente pelo Git: acompanhar os merges e atualizar o conhecimento afetado, não refazer sua qualificação a cada alteração do codebase. Os checkpoints, resultados, pareceres, artefatos e limitações anteriores permanecem preservados; não são uma lista automática de novas tarefas.
