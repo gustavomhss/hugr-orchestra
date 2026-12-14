@@ -1,0 +1,329 @@
+{
+  "schema": "genesis.merge-maintenance.final-contract-deltas/v1",
+  "baseline_campaign": "d548dfa1965cf8805a2637af798556132221abf8",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "scope": "Last targeted author-side contract supplements, grouped by actual material claims, not one review per path. Reuse existing qualified predecessor scope.",
+  "patches": [
+    {
+      "key": "s1.core.models",
+      "base": {
+        "commit": "d548dfa1965cf8805a2637af798556132221abf8",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-03/bodies/s1.core.models.md",
+        "git_blob": "851c2cbb2cc576f0b4714dceb9cadc7e6f46cb26",
+        "bytes": 7764
+      },
+      "output": "bodies/s1.core.models.md",
+      "output_bytes": 8323,
+      "anchor": "## Observed implementation",
+      "patch": "**Final bounded merge supplement — #2008.** Model catalog population checks disk first, then lazily loads the packaged snapshot; disabled fetch and remote-fetch paths remain distinct. The packaged snapshot is a build input, not a native account observation, provider entitlement, or actual model execution. Keep the existing exact host/model admission claims and historical source limits. Evidence: exact target source pins in this ledger and [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). No new semantic vote or runtime admission.\n\n",
+      "insert_after": "## Observed implementation\n",
+      "insert_text": "\n**Final bounded merge supplement — #2008.** Model catalog population checks disk first, then lazily loads the packaged snapshot; disabled fetch and remote-fetch paths remain distinct. The packaged snapshot is a build input, not a native account observation, provider entitlement, or actual model execution. Keep the existing exact host/model admission claims and historical source limits. Evidence: exact target source pins in this ledger and [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). No new semantic vote or runtime admission.\n\n",
+      "prs": [
+        2008
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/models-dev.ts",
+          "git_blob": "7bd21e6af65b9cc10e96f54e05aba3b606d83222"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/models-dev-embedded.ts",
+          "git_blob": "3fcf98ad02c80bdf8d5cdef4c2a0b383ab8eb2f8"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/cli/script/build.ts",
+          "git_blob": "fd1715f21ee6dad8dc76f1db506c2d389e15f54f"
+        }
+      ],
+      "reversal_exact": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.extensions",
+      "base": {
+        "commit": "d548dfa1965cf8805a2637af798556132221abf8",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-06/bodies/s1.core.extensions.md",
+        "git_blob": "5d1282e7f595b0240e7c23759dfcb71773ca4d17",
+        "bytes": 9506
+      },
+      "output": "bodies/s1.core.extensions.md",
+      "output_bytes": 10352,
+      "anchor": "## Observed implementation",
+      "patch": "**Final bounded merge supplement — #2008.** The install path lazily acquires NpmConfig/Arborist inside its existing acquired critical section. Arborist 10 private cache/shrinkwrap requirements remain checked, not silently skipped. For an alias under a different name, the target scope selects its registry only when incoming edges exist and every edge is valid, of alias type and names the same target; origin/path checks remain. The Pacote 21 patch is removed on the newer dependency line; do not infer arbitrary registry or Git-fallback equivalence from a version. The scoped alias and denied cross-registry tests belong to original run 49166664761, not new execution here. Evidence: exact target source pins in this ledger and [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). No new semantic vote or runtime admission.\n\n",
+      "insert_after": "## Observed implementation\n",
+      "insert_text": "\n**Final bounded merge supplement — #2008.** The install path lazily acquires NpmConfig/Arborist inside its existing acquired critical section. Arborist 10 private cache/shrinkwrap requirements remain checked, not silently skipped. For an alias under a different name, the target scope selects its registry only when incoming edges exist and every edge is valid, of alias type and names the same target; origin/path checks remain. The Pacote 21 patch is removed on the newer dependency line; do not infer arbitrary registry or Git-fallback equivalence from a version. The scoped alias and denied cross-registry tests belong to original run 49166664761, not new execution here. Evidence: exact target source pins in this ledger and [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). No new semantic vote or runtime admission.\n\n",
+      "prs": [
+        2008
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/npm.ts",
+          "git_blob": "e69af6ea87e927a4efeb8034b16800ab2544fdbb"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/plugin/sdk-reconcile.ts",
+          "git_blob": "113efb6d78a1a615cba06d24e20cc90dfe690e61"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/plugin/sdk-registry.ts",
+          "git_blob": "3f1a5eafdb321b7b7fd24631fb10cc3c131717b2"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "patches/@npmcli%2Farborist@10.0.5.patch",
+          "git_blob": "97fc2b4e852234f46b33ce1828bb4e348c6da69a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "package.json",
+          "git_blob": "5675b69d884bec39d1d33a3c0a066e99d64122c4"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "bun.lock",
+          "git_blob": "022213e2def5401fc2a0f4858b9370db937e4d43"
+        }
+      ],
+      "reversal_exact": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s1.core.security",
+      "base": {
+        "commit": "d548dfa1965cf8805a2637af798556132221abf8",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/round-02/bodies/s1.core.security.md",
+        "git_blob": "4337df411e3811a16bb5720086eac9bdc46ecf9a",
+        "bytes": 10980
+      },
+      "output": "bodies/s1.core.security.md",
+      "output_bytes": 11738,
+      "anchor": "## Bounded current-baseline observations",
+      "patch": "**Final bounded merge supplement — #2008.** PR #2008 reports closure of the 41 original Dependabot alerts after merge; CodeQL analysis completed, but alerts 98/99 remain open. The reviewed one-wildcard grammar rejects multi-star/NUL patterns before export emission, with negative R17 controls. The assessment is an explicitly scoped invariant, not dismissal or universal sanitization proof. Reassess if grammar, callers or map lifetime change. #1933 remains open; process-local placement, hosted allowlists and pilot evidence do not constitute general isolation or sandbox qualification. Evidence: exact target source pins in this ledger and [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). No new semantic vote or runtime admission.\n\n",
+      "insert_after": "## Bounded current-baseline observations\n",
+      "insert_text": "\n**Final bounded merge supplement — #2008.** PR #2008 reports closure of the 41 original Dependabot alerts after merge; CodeQL analysis completed, but alerts 98/99 remain open. The reviewed one-wildcard grammar rejects multi-star/NUL patterns before export emission, with negative R17 controls. The assessment is an explicitly scoped invariant, not dismissal or universal sanitization proof. Reassess if grammar, callers or map lifetime change. #1933 remains open; process-local placement, hosted allowlists and pilot evidence do not constitute general isolation or sandbox qualification. Evidence: exact target source pins in this ledger and [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). No new semantic vote or runtime admission.\n\n",
+      "prs": [
+        2008
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/audits/codeql-exports.md",
+          "git_blob": "2cd77cebcb81a56e362cabaa90074d1e386ce292"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "docs/audits/launch-isolation-1933.md",
+          "git_blob": "d5fcba501f7e3495f492e91f72330a670471f251"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/script/test/module-boundaries.test.ts",
+          "git_blob": "a40ee07eb40af1c7e27f3e661f7c18fb828473bd"
+        }
+      ],
+      "reversal_exact": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s3-l1-integrations",
+      "base": {
+        "commit": "d548dfa1965cf8805a2637af798556132221abf8",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/bodies/s3-l1-integrations.md",
+        "git_blob": "e5a7347b476a1223d83629c7eb07c0cac77e484a",
+        "bytes": 20137
+      },
+      "output": "bodies/s3-l1-integrations.md",
+      "output_bytes": 21002,
+      "anchor": "## 6. Claude: identidade, lifetime, conta e distribuição",
+      "patch": "**Final bounded merge supplement — #2008.** O Common ACP passa o sinal de setup ao open (prazo 15 s) e verifica interrupção após inicialização lazy do SDK. O buffering opcional de frames ocorre depois do limite de bytes: encaminha frames completos, conserva tail fragmentado e só o entrega no EOF normal, não em interrupção/falha do orçamento; o SDK mantém validação UTF-8/protocolo. Imports de MCP/SDK são lazy; a observação Gemini verifica novamente identidade do executável antes de handoff. Isto não muda autoridade Core/turn.execute, settlement, identidade nativa ou recusa de replay ambíguo. Não promover evidência local a assinatura de conta, quota ou serviço real. Evidence: exact target source pins in this ledger and [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). No new semantic vote or runtime admission.\n\n",
+      "insert_after": "## 6. Claude: identidade, lifetime, conta e distribuição\n",
+      "insert_text": "\n**Final bounded merge supplement — #2008.** O Common ACP passa o sinal de setup ao open (prazo 15 s) e verifica interrupção após inicialização lazy do SDK. O buffering opcional de frames ocorre depois do limite de bytes: encaminha frames completos, conserva tail fragmentado e só o entrega no EOF normal, não em interrupção/falha do orçamento; o SDK mantém validação UTF-8/protocolo. Imports de MCP/SDK são lazy; a observação Gemini verifica novamente identidade do executável antes de handoff. Isto não muda autoridade Core/turn.execute, settlement, identidade nativa ou recusa de replay ambíguo. Não promover evidência local a assinatura de conta, quota ou serviço real. Evidence: exact target source pins in this ledger and [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). No new semantic vote or runtime admission.\n\n",
+      "prs": [
+        2008
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/common/src/acp-process.ts",
+          "git_blob": "f5b8bb8896380aef2cc3c609354e87568484749d"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/common/src/acp-session.ts",
+          "git_blob": "00b63c335ff50f930e0e18cadfa914b36ac68af7"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/common/src/ndjson-process.ts",
+          "git_blob": "cca80934880c36c486a62e193870464c971ec0c1"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/common/src/hosted-mcp.ts",
+          "git_blob": "30ac558c10928c3b011788e110c5c808136a94ec"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/claude-code/src/v2/host.ts",
+          "git_blob": "48bd6eae9f55e62667ed505e047c6f00e6655e23"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "modules/engine-adapters/gemini/src/account.ts",
+          "git_blob": "0b1bc0d6a5796197d9e8308218f6b87ef1c0189f"
+        }
+      ],
+      "reversal_exact": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "s2.l1.desktop-web",
+      "base": {
+        "commit": "d548dfa1965cf8805a2637af798556132221abf8",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/postmerge-2008-evidence/bodies/s2.l1.desktop-web.md",
+        "git_blob": "7ddf8c4b520ac528b6bd4fef896748b7b3363c9d",
+        "bytes": 44383
+      },
+      "output": "bodies/s2.l1.desktop-web.md",
+      "output_bytes": 45325,
+      "anchor": "## 1. Startup, readiness and shutdown",
+      "patch": "**Final bounded merge supplement — #2008.** Desktop-owned sidecar is the default; only explicit shared selects the shared daemon. The bounded macOS launch handoff (default 1,250 ms) does not wait for authenticated server health or native readiness. The owned listener hint only wakes the eligible macOS/current-child/version-bound path; it is not readiness. Shutdown joins one cleanup and can upgrade normal exit to failure; parallel resource checks retain rejection. Activity CPU can prime one startup sample only before normal sampling, uses it only within five seconds and preserves the minimum sample window. No universal startup latency, readiness, trust or distributed custody proof follows. The owner's startup-performance acceptance and pilot scope stay separate. Evidence: exact target source pins in this ledger and [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). No new semantic vote or runtime admission.\n\n",
+      "insert_after": "## 1. Startup, readiness and shutdown\n",
+      "insert_text": "\n**Final bounded merge supplement — #2008.** Desktop-owned sidecar is the default; only explicit shared selects the shared daemon. The bounded macOS launch handoff (default 1,250 ms) does not wait for authenticated server health or native readiness. The owned listener hint only wakes the eligible macOS/current-child/version-bound path; it is not readiness. Shutdown joins one cleanup and can upgrade normal exit to failure; parallel resource checks retain rejection. Activity CPU can prime one startup sample only before normal sampling, uses it only within five seconds and preserves the minimum sample window. No universal startup latency, readiness, trust or distributed custody proof follows. The owner's startup-performance acceptance and pilot scope stay separate. Evidence: exact target source pins in this ledger and [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). No new semantic vote or runtime admission.\n\n",
+      "prs": [
+        2008
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/desktop-startup.ts",
+          "git_blob": "31ca0dfa832ee6b5eafc2e1b5748978e044c50a3"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/owned-serve.ts",
+          "git_blob": "f71a38b5757fb9413f1943b01f4a8375741cc182"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "apps/desktop/src/main/cli-artifacts.ts",
+          "git_blob": "07cbd803f66915ce6b9f3f6ad3b34caaec0a56dd"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/activity-cpu.ts",
+          "git_blob": "0d04cabf2ec40699f53f2b16997bfdd0c0d2251b"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/core/src/activity-monitor.ts",
+          "git_blob": "d4657f20945ed6c81736c1ab0ae7b2a5f734ccc2"
+        }
+      ],
+      "reversal_exact": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "platform200:a-03",
+      "base": {
+        "commit": "d548dfa1965cf8805a2637af798556132221abf8",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/postmerge-2008-evidence/bodies/platform200-a-03.md",
+        "git_blob": "87ff5ae5bb87681d2c6c70ec10ecab0552e50b21",
+        "bytes": 16214
+      },
+      "output": "bodies/platform200-a-03.md",
+      "output_bytes": 17016,
+      "anchor": "## P039 — .github/workflows/test.yml",
+      "patch": "**Final bounded merge supplement — #2008.** A escrita de cache compartilhado de dev exige o workflow_ref exato do cache-warm e evento autorizado; ref dev isolada não concede publicação. A árvore Windows de testes de release usa chave test-only e workflow_ref correspondente à release, não dependências de assinatura/publicação. O resolver de aprovação aceita os dois refs feature explicitados com decisão vazia, sem transformar o ramo em merge aprovado; demais refs fora da lista recusam. Os recibos originais permanecem separados do resultado full test 120/122 FAILURE. Não alterar população histórica Platform200. Evidence: exact target source pins in this ledger and [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). No new semantic vote or runtime admission.\n\n",
+      "insert_after": "## P039 — .github/workflows/test.yml\n",
+      "insert_text": "\n**Final bounded merge supplement — #2008.** A escrita de cache compartilhado de dev exige o workflow_ref exato do cache-warm e evento autorizado; ref dev isolada não concede publicação. A árvore Windows de testes de release usa chave test-only e workflow_ref correspondente à release, não dependências de assinatura/publicação. O resolver de aprovação aceita os dois refs feature explicitados com decisão vazia, sem transformar o ramo em merge aprovado; demais refs fora da lista recusam. Os recibos originais permanecem separados do resultado full test 120/122 FAILURE. Não alterar população histórica Platform200. Evidence: exact target source pins in this ledger and [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). No new semantic vote or runtime admission.\n\n",
+      "prs": [
+        2008
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": ".github/actions/setup-bun/action.yml",
+          "git_blob": "c97938398ad9c725220a1990f303783a17a46388"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "packages/script/src/guard-merge-approvals.ts",
+          "git_blob": "b95a674614b280a92dd5dce2cee045da0fcb4c7a"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": ".github/workflows/test.yml",
+          "git_blob": "ff7846977b6907005faac8329bff8bd39df9a163"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": ".github/workflows/test-ci.yml",
+          "git_blob": "2f3380462c34d44787e3e15591d92c488b32d505"
+        }
+      ],
+      "reversal_exact": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    },
+    {
+      "key": "S4:L4:operational",
+      "base": {
+        "commit": "d548dfa1965cf8805a2637af798556132221abf8",
+        "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/dependency-s1-s4/bodies/S4-L4-operational.md",
+        "git_blob": "c2768ec7887dba189d218362c5ae043c675d9afe",
+        "bytes": 8341
+      },
+      "output": "bodies/S4-L4-operational.md",
+      "output_bytes": 8883,
+      "anchor": "## Registrar o alcance da prova",
+      "patch": "**Final bounded merge supplement — #2008.** O resumo textual de arm agora escapa barras invertidas e pipes e converte CR/LF em espaços em todas as células. É uma fronteira de apresentação do relatório; não altera recibos, candidatos, budget, semântica do exit 1 parcial, seed ou prova de leitura. Preservar o ledger original, não interpretar tabela como binding. Evidence: exact target source pins in this ledger and [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). No new semantic vote or runtime admission.\n\n",
+      "insert_after": "## Registrar o alcance da prova\n",
+      "insert_text": "\n**Final bounded merge supplement — #2008.** O resumo textual de arm agora escapa barras invertidas e pipes e converte CR/LF em espaços em todas as células. É uma fronteira de apresentação do relatório; não altera recibos, candidatos, budget, semântica do exit 1 parcial, seed ou prova de leitura. Preservar o ledger original, não interpretar tabela como binding. Evidence: exact target source pins in this ledger and [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). No new semantic vote or runtime admission.\n\n",
+      "prs": [
+        2008
+      ],
+      "source_refs": [
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "script/atlas-genesis/summary.mjs",
+          "git_blob": "4ae29b5f117f8fb408bbe97a746f25ae54ccdfbf"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "script/atlas-genesis/summary-table.mjs",
+          "git_blob": "b4ae2d14ad3e341657fa47d2e9dffc1ac6a28610"
+        },
+        {
+          "commit": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+          "path": "script/atlas-genesis/summary-table.test.mjs",
+          "git_blob": "c5a9e84dff8e86af35a4eb425f640c62ee50d0ee"
+        }
+      ],
+      "reversal_exact": true,
+      "semantic_review": "NOT_ISSUED",
+      "native_binding": "NOT_RUN"
+    }
+  ],
+  "summary": {
+    "additional_patch_events": 7,
+    "additional_distinct_text_successors": 0,
+    "accumulated_patch_events": 115,
+    "distinct_text_successors": 70
+  },
+  "limits": [
+    "No blanket closure of uninspected source routes; record exact remaining exceptions in one finite overlay.",
+    "No new product tests or judgments. No binding, publication or activation."
+  ]
+}
