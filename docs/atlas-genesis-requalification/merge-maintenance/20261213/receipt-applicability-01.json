@@ -1,0 +1,2784 @@
+{
+  "schema": "genesis.merge-maintenance.fixture-receipt-join/v1",
+  "target": "7a32f2582a509f6507bf48c402d1bfb9f09e4410",
+  "source_run": {
+    "id": 49171500636,
+    "attempt": 1,
+    "conclusion": "failure",
+    "jobs": 122,
+    "success": 120,
+    "failure": 2,
+    "failed": [
+      {
+        "id": 151263225205,
+        "name": "e2e (windows 9/13)"
+      },
+      {
+        "id": 151263757730,
+        "name": "unit (windows maestro 7/16)"
+      }
+    ],
+    "source_identity": "Both job-list pages inspected at the exact target; no aggregate relabeling."
+  },
+  "frozen_ledgers": [
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-session-hosts-06/delta-ledger.json",
+      "commit": "395f2bee01ad6b7189532233ef1f164579551c1d",
+      "blob": "d7ad1da5390f07603f7023c385ecd423a8e7feed"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-desktop-renderer-05/delta-ledger.json",
+      "commit": "719976a0892b345f6f81ada58fe4f488ae4860dc",
+      "blob": "9b01b1821e22d1b3d4ceb309306dc8732ff574d2"
+    },
+    {
+      "path": "docs/atlas-genesis-requalification/merge-maintenance/20261213/residual-governance-guides-04/delta-ledger.json",
+      "commit": "e20fdae370a8f1fadf704269d9ee36aa2b231064",
+      "blob": "8487efe44054b803127a60c533b5234f0c35407b"
+    }
+  ],
+  "scope": "First bounded exact-source log-header join for the last three residual ledgers; no test run, semantic verdict, native admission or per-assertion result inferred.",
+  "inspected_jobs": [
+    {
+      "id": 151263753037,
+      "name": "unit (linux desktop Bun 1/3)",
+      "conclusion": "success",
+      "headers": 61,
+      "matched_fixture_paths": 8
+    },
+    {
+      "id": 151263751894,
+      "name": "unit (linux app unit)",
+      "conclusion": "success",
+      "headers": 4,
+      "matched_fixture_paths": 0
+    },
+    {
+      "id": 151263753196,
+      "name": "unit (linux maestro 1/6)",
+      "conclusion": "success",
+      "headers": 21,
+      "matched_fixture_paths": 3
+    },
+    {
+      "id": 151263752859,
+      "name": "unit (linux relay)",
+      "conclusion": "success",
+      "headers": 15,
+      "matched_fixture_paths": 1
+    },
+    {
+      "id": 151263749363,
+      "name": "unit (linux core 1/17)",
+      "conclusion": "success",
+      "headers": 1,
+      "matched_fixture_paths": 0
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "distinct_fixture_routes": 215,
+    "checked_jobs": 5,
+    "counts": {
+      "NO_EXACT_HEADER_IN_INSPECTED_JOBS": 144,
+      "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION": 59,
+      "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN": 12
+    }
+  },
+  "rows": [
+    {
+      "path": "apps/cli/test/attach-genesis-artifacts.test.ts",
+      "source_identity": "100644:blob:544938d8623b430c33d5bec84b782399043b4e27",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "apps/cli/test/build-runtime.test.ts",
+      "source_identity": "100644:blob:528257fc72ee53e43060e38b238b4f2eab864de0",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "apps/cli/test/fixture/native-roster.ts",
+      "source_identity": "100644:blob:3f62747bee9e862d34d9b7f2b3fb14035b4072f7",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/cli/test/fixture/product-host.ts",
+      "source_identity": "100644:blob:9cabad3eeca7137ad7a5c5a4b14e408dfb2cc620",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/cli/test/product-host.test.ts",
+      "source_identity": "100644:blob:969d8425a5a14a718fbc9bdf252d200323cc63a3",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "apps/cli/test/release-live-mcp.ts",
+      "source_identity": "100644:blob:4367750b518f3f29900b8bf19acc8bd488def38d",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/cli/test/release-live-provider.ts",
+      "source_identity": "100644:blob:a823a2f111df04273ed0c8eb24f06d0a2ddc919c",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/scripts/cli-staging.test.ts",
+      "source_identity": "100644:blob:f15a2ba5d646f555caabed4c2f89182fe44830c3",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [
+        {
+          "job_id": 151263753037,
+          "job_name": "unit (linux desktop Bun 1/3)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:49:17.8603880Z",
+          "runner_header": "scripts/cli-staging.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/cli-cache.test.ts",
+      "source_identity": "100644:blob:503d28a24f53b4105aa81e40a7ac0eadc1f533af",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [
+        {
+          "job_id": 151263753037,
+          "job_name": "unit (linux desktop Bun 1/3)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:49:28.9355531Z",
+          "runner_header": "src/main/cli-cache.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/deep-links.test.ts",
+      "source_identity": "100644:blob:bf6ca23738d0a392058d7cb1c996632e4d450958",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "apps/desktop/src/main/desktop-startup.test.ts",
+      "source_identity": "100644:blob:e8ae7d64d757ffd798e2b8f808a1abf4db7e5178",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [
+        {
+          "job_id": 151263753037,
+          "job_name": "unit (linux desktop Bun 1/3)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:49:31.0651672Z",
+          "runner_header": "src/main/desktop-startup.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/disk-cache.test.ts",
+      "source_identity": "100644:blob:0a5fcf05bec36bef3c259df4233363837f71896b",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "apps/desktop/src/main/index.test.ts",
+      "source_identity": "100644:blob:995eb554cbaa75d9012f91c7178cc6564dccb303",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "apps/desktop/src/main/install-state.test.ts",
+      "source_identity": "100644:blob:fce9c31fb78010bf168587cddd891c0a76ec8540",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [
+        {
+          "job_id": 151263753037,
+          "job_name": "unit (linux desktop Bun 1/3)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:49:38.8494951Z",
+          "runner_header": "src/main/install-state.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/live-delivery-manager.node.test.ts",
+      "source_identity": "100644:blob:00e845bf9170ecdfb12f7ee956707300ca63e4be",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "apps/desktop/src/main/live-outbox-seed.fixture.ts",
+      "source_identity": "100644:blob:5b0943d5aa66f06628db476b22359c9da99bc62c",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/src/main/live-outbox.node.test.ts",
+      "source_identity": "100644:blob:94b3a398b6036107854eb49ace3e42b160e0b7e2",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "apps/desktop/src/main/native-fixture-diagnostics.test.ts",
+      "source_identity": "100644:blob:e94c176f2e3b8246ac8b9b967eaeb13f28e8b24d",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [
+        {
+          "job_id": 151263753037,
+          "job_name": "unit (linux desktop Bun 1/3)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:49:39.2247650Z",
+          "runner_header": "src/main/native-fixture-diagnostics.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/owned-serve-wakeup.test.ts",
+      "source_identity": "100644:blob:a8c801d3e701804d38f9efe1792ccb6db3028972",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [
+        {
+          "job_id": 151263753037,
+          "job_name": "unit (linux desktop Bun 1/3)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:49:52.4486909Z",
+          "runner_header": "src/main/owned-serve-wakeup.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
+    },
+    {
+      "path": "apps/desktop/src/main/owned-serve.test.ts",
+      "source_identity": "100644:blob:bade1f672466024928c6c22066d7ad450d587e58",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "apps/desktop/src/main/renderer-origin.test.ts",
+      "source_identity": "100644:blob:19a8b37287e09ccefe5eb1b8391005700fe7b2b3",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "apps/desktop/src/renderer/html.test.ts",
+      "source_identity": "100644:blob:9208db7a6a8aee96fb26c42aa1fdaff7015fd3f9",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [
+        {
+          "job_id": 151263753037,
+          "job_name": "unit (linux desktop Bun 1/3)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:49:53.4933812Z",
+          "runner_header": "src/renderer/html.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/build-installed-driver.ts",
+      "source_identity": "100644:blob:8996578afde98df30a113d0e652dfb1ee31f5e1c",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/installed-release-picker.ps1",
+      "source_identity": "100644:blob:716f991e861ca782ba771a969d4de8b44a6cbe41",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/journey.ts",
+      "source_identity": "100644:blob:a9625a832a3f2ebe4ddacbe6f6ef35c5331dbc82",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/atlas-delivery/tsconfig.json",
+      "source_identity": "100644:blob:73e874ad48703f2718cfee20ca96b9cc930639ca",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/atlas-platform-delivery/package.inputs.test.ts",
+      "source_identity": "100644:blob:9c3129e5f068b9ef2b3f7e2401ea5b8feb3b932f",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [
+        {
+          "job_id": 151263753037,
+          "job_name": "unit (linux desktop Bun 1/3)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:49:54.2508075Z",
+          "runner_header": "test/atlas-platform-delivery/package.inputs.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
+    },
+    {
+      "path": "apps/desktop/test/atlas-platform-delivery/package.inputs.ts",
+      "source_identity": "100644:blob:5289ed7c1744a3323ad2808b41812839cdaaf05d",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/installed-release/appearance.ts",
+      "source_identity": "100644:blob:0576148fe76325de9145e9258549bf04a9103149",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/installed-release/daily-task.ts",
+      "source_identity": "100644:blob:06f898fdd8dc72ded878d984b7fd7cdbaa54b0be",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/installed-release/linux.ts",
+      "source_identity": "100644:blob:0a3163f14948fdbdb88f0f5dfbbaf59fb5364d67",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/installed-release/live-contract.ts",
+      "source_identity": "100644:blob:f3e2d790d1827f9eaac408630aac81955a9780c3",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/installed-release/live-relay.ts",
+      "source_identity": "100644:blob:ce9e85e69bfca6b08755ea7e1f57094ef5574311",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/installed-release/prepare-linux.ts",
+      "source_identity": "100644:blob:b7203a2b478be75176e38f4050eb1a6d42d16c90",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/installed-release/prepare-windows.ps1",
+      "source_identity": "100644:blob:3f040f4bb8f6f5f938add9bb152c68c6a520725f",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/installed-release/prepare.ts",
+      "source_identity": "100644:blob:41e2b4bbeba8ec169d95a20f1c2f6d362dc605b4",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/installed-release/task-peer.test.ts",
+      "source_identity": "100644:blob:5fbff045223354ece86931f82ef892cffdcc45e6",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "apps/desktop/test/installed-release/task-peer.ts",
+      "source_identity": "100644:blob:41b25a6976e9c8888fa0ab9542dc0b37598cb413",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/installed-release/windows-acl.ps1",
+      "source_identity": "100644:blob:8efdbbca256ed6f90b9ddf18a74a8b383b7b2578",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/installed-release/windows-acl.ts",
+      "source_identity": "100644:blob:d41b12f501f28a9d38dea0f442481a8c76e3dd4f",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/omni-smoke/build-mac-startup.ts",
+      "source_identity": "100644:blob:a2a88aab49f0de0347c0887a216443b34a702988",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/omni-smoke/genesis-fixture.ts",
+      "source_identity": "100644:blob:a16fcb4e3e6acb7bd1bd64a631c4d43577b014a5",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/omni-smoke/genesis.ts",
+      "source_identity": "100644:blob:8f14622c6ffa7b2a6e7598df75466e9425d6c15f",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/omni-smoke/mac-startup.ts",
+      "source_identity": "100644:blob:504fd3fb81222df4eb26f26f4604a1450a67caa5",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "apps/desktop/test/omni-smoke/tsconfig.json",
+      "source_identity": "100644:blob:f8301b30e862ad5bd3dfbeef85113c84649c5452",
+      "routes": [
+        "S2:s2.l1.desktop-web"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/test/credential-access.test.ts",
+      "source_identity": "100644:blob:f207a10106dd92bd79cd44f909964970e119b30d",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/test/fixture/model-eligibility.ts",
+      "source_identity": "100644:blob:6d064f27a8ea755035247b70f176de11b38ab760",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/test/v2-account.test.ts",
+      "source_identity": "100644:blob:85f137b4857e50faceba046a0ef11a99e2dbc213",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/test/v2-catalog.test.ts",
+      "source_identity": "100644:blob:8e217c132bd8e4c7f5aff5bd0ecbd66dff9d5299",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/test/v2-delivery.test.ts",
+      "source_identity": "100644:blob:26bc354b03fa8622999ac615e6b69fff7b4cee92",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/test/v2-model-eligibility.test.ts",
+      "source_identity": "100644:blob:3cc7c0be32fcf2261b4d425cd7699d498cbe7c25",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/test/v2-model-execution.test.ts",
+      "source_identity": "100644:blob:994610dd93248b944f8e1a040d57c6c35215f3dd",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/claude-code/test/v2-runner-model-eligibility.test.ts",
+      "source_identity": "100644:blob:376385bb1bc6f41ec67cdb3cbfca5273541509f6",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/common/test/acp-output.test.ts",
+      "source_identity": "100644:blob:9ee3285d7b3cc0b9d9807e74e0fea80d0bdb4f49",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/common/test/acp-permissions.test.ts",
+      "source_identity": "100644:blob:0f80cfbe3f724ae38473a151c592857118d56c18",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/common/test/fixture/peer.ts",
+      "source_identity": "100644:blob:79b6c1ce5bf637d61b982a7f0564fa7e5238451b",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "modules/engine-adapters/common/test/installed-runtime.test.ts",
+      "source_identity": "100644:blob:2d2b2844ca885231de4aafd1ccb41f851cfeff01",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/common/test/process.test.ts",
+      "source_identity": "100644:blob:88a027b073081056470939650f9f40d4e8ce3546",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/account.test.ts",
+      "source_identity": "100644:blob:bd698fb8cbd9a7fa355b8edba7d42a021396a3d3",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/fixture/account.ts",
+      "source_identity": "100644:blob:604abef6d1b16cad8f45cc84fa27924cd730b35a",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/fixture/peer.ts",
+      "source_identity": "100644:blob:cb0458610c03a58454c21770518e108ea402d650",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/fixture/process.ts",
+      "source_identity": "100644:blob:efb1a5889163fb9c992af09d6d9af7d333d2692d",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/fixture/selection.ts",
+      "source_identity": "100644:blob:2a3c4f90595df20977f7dd79c576d5cde7f109e5",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/host-stream.test.ts",
+      "source_identity": "100644:blob:2595cf505f279ce7bf9019eacb82ddb5edf379d3",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/host.test.ts",
+      "source_identity": "100644:blob:1e517285f20d687b82c8db6f60e7ac06048c37ac",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/instruction-profile.test.ts",
+      "source_identity": "100644:blob:fcb594876cbc6096a2a0673c99f3e8d300c5571a",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/mcp.test.ts",
+      "source_identity": "100644:blob:9630b747d0ed3c9302539b59be867dd3fae1937b",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/native-configuration.test.ts",
+      "source_identity": "100644:blob:53e261a7b5f6ed3af3c43c80412081cc0d89c54a",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/permission.test.ts",
+      "source_identity": "100644:blob:9bccacdc08240cec469b7ddf990389c02c6021d5",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/process.test.ts",
+      "source_identity": "100644:blob:bc3ce7d434f65abe8e3d43a66705c430676fb252",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/runner.test.ts",
+      "source_identity": "100644:blob:9531fa3f614e64ed0a7ecba29edcbff67ecff264",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/runtime.test.ts",
+      "source_identity": "100644:blob:64552e5fca43ca96abf17ec965e548109be1be61",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/session.test.ts",
+      "source_identity": "100644:blob:e7b00f788240b2bb2f7d9473368bea9b15c87dbe",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/gemini/test/stream.test.ts",
+      "source_identity": "100644:blob:167a8e4a24f03a28915d50b36dab1073ea41dfff",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/account.test.ts",
+      "source_identity": "100644:blob:b7ea1f9089e71dcb46ea273423f48dc637c20abb",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/command-projection.test.ts",
+      "source_identity": "100644:blob:2552d7d3ef47bae0cabf211b07fdeba3ae60c10e",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/delivery.test.ts",
+      "source_identity": "100644:blob:fc917b5305a4d39346ae9df85cb46046cb04f3fe",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/fixture/account.ts",
+      "source_identity": "100644:blob:3571e3036189dbde530a9e011525a4622e58abd9",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/fixture/delivery.ts",
+      "source_identity": "100644:blob:598dcced554120a80ef31a6cb88fef92b0d7046a",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/fixture/login-peer.ts",
+      "source_identity": "100644:blob:f9fa4bb6b2b7261eb680e76b7ffee5bb1517a0ed",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/fixture/peer.ts",
+      "source_identity": "100644:blob:086844d2b55576aafa0928090a72d5c55bd66c87",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/fixture/runtime.ts",
+      "source_identity": "100644:blob:33a78b88569a1e11a22116d203d9c9719c649e74",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/fixture/transport-peer.ts",
+      "source_identity": "100644:blob:29039a3dd9aaa9518db03800d94773269b01a157",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/fixture/transport.ts",
+      "source_identity": "100644:blob:e705769554337cfc9e468b793d4c5765b5e5740d",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/host-stream.test.ts",
+      "source_identity": "100644:blob:0b70f2e87331788ef2655ae6f07d03813c70d1bd",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/host.test.ts",
+      "source_identity": "100644:blob:73dd149f867ad0f824548019fe880efafea89651",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/instruction-profile.standalone.test.ts",
+      "source_identity": "100644:blob:5e7e50fe9fc5a6ac6af316763f9cbed382d9a760",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/instruction-profile.test.ts",
+      "source_identity": "100644:blob:b4287ce7c22e1b429fc337f06f2e1dffd1dc90c2",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/login.test.ts",
+      "source_identity": "100644:blob:f528e0ca96f822a19a89d551297f28c5308a378f",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/native-policy.test.mjs",
+      "source_identity": "100644:blob:d825d5ccf8574b98eb8a2b35194ee2f69fc942ab",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/probe.test.ts",
+      "source_identity": "100644:blob:b6ce47c7cd1aa935599825652b4d771e6267d73b",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/request-attribution.test.ts",
+      "source_identity": "100644:blob:b9d183eb370c1be616a940e97639553ed69797ca",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/runner.test.ts",
+      "source_identity": "100644:blob:d3e4e3c3c68d0d4d4fb1a252d6788388fbbb0146",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/runtime.test.ts",
+      "source_identity": "100644:blob:ebcd1cdf53bbc628ac211a4421a9e7b36cdf5cae",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/state-projection.test.ts",
+      "source_identity": "100644:blob:eebdb0f2e3e30ca60357af6a36f6d3eddd4b0a88",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/tool-projection.test.ts",
+      "source_identity": "100644:blob:55f3dd4f81f61e1967bb9b1e9fd42e1d8fa9238d",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/engine-adapters/glm/test/transport-runner.test.ts",
+      "source_identity": "100644:blob:aca844d1b5d5164207009d4e3ae53c9d0c493e50",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/maestro/coordination/test/fixture/workflow-proposal.ts",
+      "source_identity": "100644:blob:ee1768d09c6e3c9cf18d5475ffaaaed69a108159",
+      "routes": [
+        "S3:s3-l1-relay"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "modules/maestro/coordination/test/fixture/workflow-transfer.ts",
+      "source_identity": "100644:blob:4710923ec112f5208a4a4f8adf5edf48fb003fb1",
+      "routes": [
+        "S3:s3-l1-relay"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "modules/maestro/coordination/test/lucy-fix-review-evidence.test.ts",
+      "source_identity": "100644:blob:561d7d2a8718ff69bfca5b00187435d3b02e3703",
+      "routes": [
+        "S3:s3-l1-maestro"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [
+        {
+          "job_id": 151263753196,
+          "job_name": "unit (linux maestro 1/6)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:50:26.1486972Z",
+          "runner_header": "test/lucy-fix-review-evidence.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/test/lucy-fix-review-quota.test.ts",
+      "source_identity": "100644:blob:b4e19d42652654fc6be7d8d79e05bf377bbc028d",
+      "routes": [
+        "S3:s3-l1-maestro"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/maestro/coordination/test/roster.test.ts",
+      "source_identity": "100644:blob:783581caf212db59ee9469788d286bb452380090",
+      "routes": [
+        "S3:s3-l1-maestro"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/maestro/coordination/test/seat-framework.test.ts",
+      "source_identity": "100644:blob:a81e2ad0e266d122bf4646c16d36c71724c41b96",
+      "routes": [
+        "S3:s3-l1-maestro"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [
+        {
+          "job_id": 151263753196,
+          "job_name": "unit (linux maestro 1/6)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:52:22.4115341Z",
+          "runner_header": "test/seat-framework.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/test/seat-runtime-catalog.test.ts",
+      "source_identity": "100644:blob:aa07aa6d4ed9fe1ad13c9f0188be8a84933fb3a5",
+      "routes": [
+        "S3:s3-l1-maestro"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/maestro/coordination/test/seat-skills-build.test.ts",
+      "source_identity": "100644:blob:ef2e9eb45370b53ab87924dbc74665bb4314efda",
+      "routes": [
+        "S3:s3-l1-maestro"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-seats.test.ts",
+      "source_identity": "100644:blob:18b11e4d928dac18d055494aa7b204e1e23ac9ff",
+      "routes": [
+        "S3:s3-l1-maestro"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [
+        {
+          "job_id": 151263753196,
+          "job_name": "unit (linux maestro 1/6)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:52:22.6335446Z",
+          "runner_header": "test/v2-seats.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-settle.test.ts",
+      "source_identity": "100644:blob:f8ee7ed33595dd10cc2eb244ef89b983d2ba4ed6",
+      "routes": [
+        "S3:s3-l1-maestro"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-skills.test.ts",
+      "source_identity": "100644:blob:11fda3fc85f7b9ceef11cd9c96e8211b8cbd9d09",
+      "routes": [
+        "S3:s3-l1-maestro"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-task-governance.test.ts",
+      "source_identity": "100644:blob:b6b0b4aae45a0de4c73ad5c6ad7008fc843ca7d8",
+      "routes": [
+        "S3:s3-l1-maestro"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-team.test.ts",
+      "source_identity": "100644:blob:12fde249a0e2e9605835c211c9fae075d72982bb",
+      "routes": [
+        "S3:s3-l1-maestro"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-workflow-plan-e2e.test.ts",
+      "source_identity": "100644:blob:e4b7f6624865e6d0ca7e4b313b528e0aa7addb7e",
+      "routes": [
+        "S3:s3-l1-relay"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/maestro/coordination/test/v2-workflow-transfer.test.ts",
+      "source_identity": "100644:blob:be538c09a166bb6581081a0c9058b1c322e577b2",
+      "routes": [
+        "S3:s3-l1-relay"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "modules/relay/test/arm-guarantees.test.ts",
+      "source_identity": "100644:blob:15d9be90cb42329d4c9d3cd2987c628ed39e255d",
+      "routes": [
+        "S3:s3-l1-relay"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [
+        {
+          "job_id": 151263752859,
+          "job_name": "unit (linux relay)",
+          "conclusion": "success",
+          "log_timestamp": "2026-12-13T22:49:27.0897488Z",
+          "runner_header": "test/arm-guarantees.test.ts",
+          "classification": "EXACT_SOURCE_TEST_FILE_HEADER_OBSERVED_NOT_PER_ASSERTION_PASS"
+        }
+      ],
+      "status": "FILE_EXECUTION_HEADER_OBSERVED_ASSERTION_APPLICABILITY_OPEN"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/agent-picker.browser.test.ts",
+      "source_identity": "100644:blob:36b0e77502f243f25330aec15e721ac5e3e80477",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/agent-picker.fixture.tsx",
+      "source_identity": "100644:blob:e29c4982a69de1a0a3283efeff511f5e0bf387bf",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/agent-skill-tree-design.spec.ts",
+      "source_identity": "100644:blob:b7dca213dba93435cc9b0fbe3b25680fd4402523",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/chapter-agents.fixture.ts",
+      "source_identity": "100644:blob:8a4ca97e81ddeb934a8aab8a2a39477275cf683a",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/chapter-agents.spec.ts",
+      "source_identity": "100644:blob:0cf9e7adef1fb8170e1c9d1e5b38099cf499e116",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/chapter-kpis.spec.ts",
+      "source_identity": "100644:blob:270b4b21f0486adf0b7581d9bc3cef0772ea763a",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/chapter-providers.spec.ts",
+      "source_identity": "100644:blob:950f42a515f59064158fd72072679cabd6df1b06",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/chapter-workspaces.spec.ts",
+      "source_identity": "100644:blob:56b05f53c6da482db69bc15695e373ed4f36f662",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/compact-navigation.fixture.ts",
+      "source_identity": "100644:blob:1577037fe39ee15d0a7f77f4b2c6209730407e53",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/governance.fixture.ts",
+      "source_identity": "100644:blob:2902da71e00efa6818c94d58a40686193e9d4ddd",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/governance.spec.ts",
+      "source_identity": "100644:blob:c2c1fd2fe8d13b83c1149df8f0b16483fea37a68",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/home-session-start.spec.ts",
+      "source_identity": "100644:blob:500bad0df0bb22a7eafa6a6bf20171f7eb2f749a",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/project-git-init.spec.ts",
+      "source_identity": "100644:blob:58ffb8f9e14700ad77148b41aeb1ac98c1ef9e48",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/skills-catalog-design.spec.ts",
+      "source_identity": "100644:blob:0649848cb078302a842b16def8b334b7e0cbce05",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/workflow-lifetime.spec.ts",
+      "source_identity": "100644:blob:b6bc8a8af2cca9217c12feb898e8ec384947e9a8",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/timeline/persistent-event-stream.ts",
+      "source_identity": "100644:blob:9ec39bdeea473abb47e1ea10a42b4743ae9557ce",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/unit/persistent-event-stream.test.ts",
+      "source_identity": "100644:blob:dc5f24be096da99d768ae493d01782a08a35cb98",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/regression/cross-server-tab-close.spec.ts",
+      "source_identity": "100644:blob:5ea627c5538882d6d7661e14847570925d81a3dd",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/regression/file-browser-sidebar-tab-switch.spec.ts",
+      "source_identity": "100644:blob:0985d24d000244bebd8ec2a21b796e68129bc25d",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/regression/maestro-focus-ownership-repro.spec.ts",
+      "source_identity": "100644:blob:6d3619712483b9927c3a00db23eadddd3e10f50b",
+      "routes": [
+        "S3:s3-l1-maestro"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/regression/model-picker-virtual-list.spec.ts",
+      "source_identity": "100644:blob:8547065ccdb9d5167b1f92690d7c142d68936e1a",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/regression/orchestra-accessibility.spec.ts",
+      "source_identity": "100644:blob:ef263e494906ec83222b44f17a620a752c701f71",
+      "routes": [
+        "S2:s2.l1.design-tui"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/regression/review-terminal-stacked.spec.ts",
+      "source_identity": "100644:blob:aa5507c0685ab4e2ea07fd7b5eb654c13b005f7a",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/regression/session-research-result.spec.ts",
+      "source_identity": "100644:blob:64f7c3023460e0a551e09b45ebda810543464aba",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/smoke/session-timeline.spec.ts",
+      "source_identity": "100644:blob:82240d1c1da754fcee8ace9d10bc67316dc6219f",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/e2e/utils/a11y-label-in-name.fixture.ts",
+      "source_identity": "100644:blob:af64f12278927708b51d99d571cd17f3940722af",
+      "routes": [
+        "S2:s2.l1.design-tui"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "packages/app-shell/e2e/utils/a11y.ts",
+      "source_identity": "100644:blob:8e2578d05e87eb9170021372efcf9e50cf403571",
+      "routes": [
+        "S2:s2.l1.design-tui"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "packages/app-shell/e2e/utils/mock-server.ts",
+      "source_identity": "100644:blob:5c16800faa090800d1d2df57924af6ac75b980bb",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "packages/app-shell/src/context/server-session-reconnect.test.ts",
+      "source_identity": "100644:blob:cb11be5fe59b3b2e4936728852da4ca79256e704",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/claude-mode.test.ts",
+      "source_identity": "100644:blob:9f506497d69ff3d004dac294a8ad78b0eb67cb94",
+      "routes": [
+        "S3:s3-l1-integrations"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/relay/graph.test.ts",
+      "source_identity": "100644:blob:47a7c5bdf85bfb687d62add6fdf06e4be27dcf44",
+      "routes": [
+        "S3:s3-l1-relay"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/src/utils/path-key.test.ts",
+      "source_identity": "100644:blob:6a0e15c07650da8740da7b48bbfc6f0806f4a7cc",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/app-shell/test-browser/deep-link-ingress.test.ts",
+      "source_identity": "100644:blob:2dc12d788ab63076d3e4cec190c2b5db2c8886b7",
+      "routes": [
+        "S2:s2.l1.app-session"
+      ],
+      "ledger_refs": [
+        "719976a0892b345f6f81ada58fe4f488ae4860dc"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/activity-cpu.test.ts",
+      "source_identity": "100644:blob:f3145ebffeaea2dbba3ddb743456daee09b8e3c0",
+      "routes": [
+        "S1:s1.core.runtime"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/agent-terminal.test.ts",
+      "source_identity": "100644:blob:6fe93b7494e8059cd06e64d740ab7dddc389d1bf",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/capability-mcp-admission.test.ts",
+      "source_identity": "100644:blob:196310b3ba52e1f012cfb892d083da4fa733a700",
+      "routes": [
+        "S1:s1.core.security"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/config/config-global.test.ts",
+      "source_identity": "100644:blob:69d882aeab231bb1b3573fa4305b3b21dfeeb3fb",
+      "routes": [
+        "S1:s1.subslice01.config-project-supplement"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/config/config-legacy-strict-input.test.ts",
+      "source_identity": "100644:blob:099249ec3e7f64de5c925ffa2d95a38f1404ab2e",
+      "routes": [
+        "S1:s1.subslice01.config-project-supplement"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/config/config-live-policy.test.ts",
+      "source_identity": "100644:blob:626239d8db2cf3dd313cc4bd399a5fc1c7263e51",
+      "routes": [
+        "S1:s1.subslice01.config-project-supplement"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/config/config-strict-input.test.ts",
+      "source_identity": "100644:blob:1f72eeb950a18075f88dabb17b6b11219dfc3d9b",
+      "routes": [
+        "S1:s1.subslice01.config-project-supplement"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/credential-file-key.test.ts",
+      "source_identity": "100644:blob:f37910911b062748487befd41836d2b1d056c13f",
+      "routes": [
+        "S1:s1.core.security"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/credential-windows-acl.test.ts",
+      "source_identity": "100644:blob:dd6024a421ccda01e2c0ba1437739a1b6bebe326",
+      "routes": [
+        "S1:s1.core.security"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/distribution-bundle-boundaries.test.ts",
+      "source_identity": "100644:blob:11e1546f9fa54f84df038d9e5a481e1753e0dd9d",
+      "routes": [
+        "S1:s1.core.runtime"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/effect/activity-spawner.test.ts",
+      "source_identity": "100644:blob:9710e2a411d1adb50bf08fb9906bba0db536c022",
+      "routes": [
+        "S1:s1.core.runtime"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/fixture/distribution-bundle.ts",
+      "source_identity": "100644:blob:47f861be4da96180e1984dfc7d583f315c2f1421",
+      "routes": [
+        "S1:s1.core.runtime"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "packages/core/test/fixture/mac-startup-profile.ts",
+      "source_identity": "100644:blob:bb9777363c2fd6f5b485eb463337a7aebaaae254",
+      "routes": [
+        "S1:s1.core.runtime"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "packages/core/test/fixture/plugin-host-conformance.ts",
+      "source_identity": "100644:blob:fda8feb7c9117ba3c67272b378c793b9f9ba40fd",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "packages/core/test/fixture/plugin-reference-adapter.ts",
+      "source_identity": "100644:blob:ed45fccf9de4a861c69e09a8e5d86e1d2aaedbe0",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "packages/core/test/fixture/read-tool.ts",
+      "source_identity": "100644:blob:39a5947a79f3dc93276549803531048ebe7caba5",
+      "routes": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "packages/core/test/fixture/sdk-registry.ts",
+      "source_identity": "100644:blob:0fb0560a79e8f6aaf6af04558e1633ab99c1797d",
+      "routes": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "packages/core/test/fixture/tool-task.ts",
+      "source_identity": "100644:blob:b5e7052c763c7c9f5fcd3b88aa14ddb2d34c6de7",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "packages/core/test/host.test.ts",
+      "source_identity": "100644:blob:23df6d84cb08773a8e45c650b032bfbd93036b2b",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/http-guarded-client.test.ts",
+      "source_identity": "100644:blob:9784b73b802768351760f69219f4916a4770a2ce",
+      "routes": [
+        "S1:s1.core.security"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/location-mutation.test.ts",
+      "source_identity": "100644:blob:a33500f0e9074a77a53f5b033030dfb43608b091",
+      "routes": [
+        "S1:s1.subslice01.config-project-supplement"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/mcp/request-cancellation-fixture.ts",
+      "source_identity": "100644:blob:faa62deb0781413fa7d4996ef10a1f0d96a8a65b",
+      "routes": [
+        "S1:s1.core.security"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "packages/core/test/mcp/request-cancellation.test.ts",
+      "source_identity": "100644:blob:b23b6cae7b4084070bb17f949ea28d02e3f0ece9",
+      "routes": [
+        "S1:s1.core.security"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/mcp/request-deadline.test.ts",
+      "source_identity": "100644:blob:6e309ac9c904ba72a4e02829831baec6159584d4",
+      "routes": [
+        "S1:s1.core.security"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/mcp/stdio-overflow.test.ts",
+      "source_identity": "100644:blob:cd50f32483ac7601282ca94e1899bf1b0b8ab5c8",
+      "routes": [
+        "S1:s1.core.security"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/move-session.test.ts",
+      "source_identity": "100644:blob:4d1e31224db73d86a41970f7ef15ad75c64d1735",
+      "routes": [
+        "S1:s1.subslice01.config-project-supplement"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/npm-config.test.ts",
+      "source_identity": "100644:blob:7727af9ad8b037b3c01c7ce7c916df1884a061b4",
+      "routes": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/npm-sdk.test.ts",
+      "source_identity": "100644:blob:716a41388649c2748ca53938224bf52e448fc735",
+      "routes": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/permission-audit.test.ts",
+      "source_identity": "100644:blob:558ac14a9d8b4fe4d8809ec013ba263927a29026",
+      "routes": [
+        "S1:s1.core.security"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/plugin-host-boundaries.test.ts",
+      "source_identity": "100644:blob:cd7134114d1160c35348336665a842579b56ca64",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/plugin-host-conformance.test.ts",
+      "source_identity": "100644:blob:3e20464b943cf368ee8072fa3af0ed34cafefceb",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/plugin-host-delivery.test.ts",
+      "source_identity": "100644:blob:729357cbacc1ef1da834ee4ea8d319128dc45fe9",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/plugin-host-settlement.test.ts",
+      "source_identity": "100644:blob:92f09cea8197b681f0f07a901954bc71bc88497b",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/plugin-host-v1-acceptance.test.ts",
+      "source_identity": "100644:blob:70ee8baeb3444b997da26cda32f5231e70711042",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/plugin-reference-adapter.test.ts",
+      "source_identity": "100644:blob:0b1360dc23f37e37361a51cfc418cb9808df72bb",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/plugin/models-dev.test.ts",
+      "source_identity": "100644:blob:d448ae7bc20014b0fda3d85887f893053395b491",
+      "routes": [
+        "S1:s1.core.models"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/preload.ts",
+      "source_identity": "100644:blob:380204a84af2b3179001bc94af7215762340754d",
+      "routes": [
+        "S1:s1.core.runtime"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "packages/core/test/reference.test.ts",
+      "source_identity": "100644:blob:6254ed94aaff8aea63dbddb661a78c0e18106e23",
+      "routes": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/relay-hook-session.test.ts",
+      "source_identity": "100644:blob:ce0894f803042f35c1e430274e0b841297e8a7f9",
+      "routes": [
+        "S3:s3-l1-relay"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/relay-workflow-binding.test.ts",
+      "source_identity": "100644:blob:6ce87978df9a9dfaeffea54fdea42d3c509a1bf5",
+      "routes": [
+        "S3:s3-l1-relay"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/relay-workflow-evaluator.test.ts",
+      "source_identity": "100644:blob:93c75dab6b902d8b42140d3a45466962795c682f",
+      "routes": [
+        "S3:s3-l1-relay"
+      ],
+      "ledger_refs": [
+        "e20fdae370a8f1fadf704269d9ee36aa2b231064"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/rename-guard.test.ts",
+      "source_identity": "100644:blob:a2b05b73d18fa5f183a381c4f3b802e5c42fdeef",
+      "routes": [
+        "S1:s1.subslice01.config-project-supplement"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/repository-cache.test.ts",
+      "source_identity": "100644:blob:d7b4696fbe4ab4693f5c4c80b93ab51664db6e7f",
+      "routes": [
+        "S1:s1.subslice01.config-project-supplement"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/review-toolkit/lucy-c03-axe-runtime.test.ts",
+      "source_identity": "100644:blob:6d9af471d5ceda459bebf24ab039029cdeac5da4",
+      "routes": [
+        "S1:s1.core.security"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/session-backup-recovery.test.ts",
+      "source_identity": "100644:blob:2f7262187893bacb3ee1065be360aaff645cc6e7",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/session-parent-placement.test.ts",
+      "source_identity": "100644:blob:d5530dbcd75d9eb04efc9b2f17e8743567a5b59a",
+      "routes": [
+        "S1:s1.subslice01.config-project-supplement"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/session-process.test.ts",
+      "source_identity": "100644:blob:36aff9ae708202b898decd5de4a817154aac0590",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/session-revert-concurrency.test.ts",
+      "source_identity": "100644:blob:db635be67d5c48708d20f0cedb1d2c86b41ef5e5",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/session-run-coordinator-exclusive.test.ts",
+      "source_identity": "100644:blob:8f28a1c7f67e7512d0144653269d951741430ad4",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/session-runner-execution-host-ports.test.ts",
+      "source_identity": "100644:blob:f388774ae1df908b474b4ecda22059f777fc6a96",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/session-runner-execution-host.test.ts",
+      "source_identity": "100644:blob:e65c1af5323e6d71307390fec7c33d4a33416960",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/session-runner-gemini.test.ts",
+      "source_identity": "100644:blob:5185bc42338fa078fa444eb0636881e6e30caa0f",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/session-runner-harness.ts",
+      "source_identity": "100644:blob:66a6e115ecf50849f767485bfc28dd09a15bf5d1",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "SUPPORT_FIXTURE_DEPENDENCY_NOT_STANDALONE_EXECUTION"
+    },
+    {
+      "path": "packages/core/test/session-runner-model.test.ts",
+      "source_identity": "100644:blob:1a56861104d4bea8514672bc79b26c5daf368537",
+      "routes": [
+        "S1:s1.core.models"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/setup-bun-cache.test.ts",
+      "source_identity": "100644:blob:ccc2ecaa32e05ccc256461d9419a0925b4dcbd6c",
+      "routes": [
+        "S1:s1.core.runtime"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/tcp-proxy-startup.test.ts",
+      "source_identity": "100644:blob:3591007b1965a03fdb3a3d6f20aefd7a39e73925",
+      "routes": [
+        "S1:s1.core.runtime"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/test-omni-control.test.ts",
+      "source_identity": "100644:blob:314aee6c21c2ce9c2b6153922a2ec76ff8526031",
+      "routes": [
+        "S1:s1.core.runtime"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/tool-bash.test.ts",
+      "source_identity": "100644:blob:c01b8e0c74cef76d400e8fa7f1adfd03d12135e0",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/tool-read-acquisition.test.ts",
+      "source_identity": "100644:blob:35028cb9f7a158005b8d9c8dc78a939af03179f7",
+      "routes": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/tool-read-format-output.test.ts",
+      "source_identity": "100644:blob:c88a85147849a17ea53be6fb8333cead7e5eb80c",
+      "routes": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/tool-read-observation.test.ts",
+      "source_identity": "100644:blob:a778d1e8b91d852b5b4dfaa544a2a7a72eb09829",
+      "routes": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/tool-read-reference-store.test.ts",
+      "source_identity": "100644:blob:f8e100638427e2cbc451c1487a8cd0f2d73a7c82",
+      "routes": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/tool-read-sharing.test.ts",
+      "source_identity": "100644:blob:5b3575e0e3b4d98333c117d9b3d7024033223465",
+      "routes": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/tool-read-source.test.ts",
+      "source_identity": "100644:blob:93aa2f9bc9e5ee042b93ee00c44573554ebc0bef",
+      "routes": [
+        "S1:s1.subslice02.tools-security-completion"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/tool-task-cold.test.ts",
+      "source_identity": "100644:blob:b1787f4ca4996c23ae6d21623941de8faef022cf",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/tool-task-plugin-routing.test.ts",
+      "source_identity": "100644:blob:c4a05bf2d2e9ebd7f7b2d3a473530f02ea4d3eef",
+      "routes": [
+        "S1:s1.core.session-execution"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/core/test/tool-websearch.test.ts",
+      "source_identity": "100644:blob:9edd1584813cf4ad91703e6bde5e6560e4d56b5f",
+      "routes": [
+        "S1:s1.core.security"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/llm/test/provider/gemini.test.ts",
+      "source_identity": "100644:blob:14dcb39bba181ffd0430e1c55b8679a305515df1",
+      "routes": [
+        "S1:s1.core.models"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    },
+    {
+      "path": "packages/llm/test/terminal-stream.test.ts",
+      "source_identity": "100644:blob:bbbc98dc765f4805c98a58c2d80c15843908c334",
+      "routes": [
+        "S1:s1.core.models"
+      ],
+      "ledger_refs": [
+        "395f2bee01ad6b7189532233ef1f164579551c1d"
+      ],
+      "observations": [],
+      "status": "NO_EXACT_HEADER_IN_INSPECTED_JOBS"
+    }
+  ],
+  "limits": [
+    "Header observation is weaker than a case-level passing receipt; successful jobs do not establish that every case passed or was not skipped.",
+    "Only explicitly matched runner headers on exact target are recorded; unobserved does not mean unexecuted.",
+    "Auxiliary fixtures require consumer applicability. Other shards, browser E2E, installed drivers and engine adapters remain open.",
+    "Original full-suite failure remains unchanged; independent review, native identity, binding and publication remain open."
+  ]
+}
