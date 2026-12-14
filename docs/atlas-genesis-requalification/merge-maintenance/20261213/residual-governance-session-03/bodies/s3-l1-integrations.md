@@ -1,0 +1,140 @@
+# L1-C — Especialistas e integrações: base verificável
+
+H: `1cde2ff7a71bcf7aecb5d030917b577165135d38`; protocolo `ee2521a5b966bd505cc95bd1c733e09e12f33531`. L1-C/S3. P: comparação estática `96f273df8a5896e6aef0343b60d5a424ba5e2f66`.
+
+Escopo: consumidores, identidade, autoridade, packaging/lifetime. Citações E01–E12, sources e coverage são H, salvo P explícito. IDs S3-R remetem a notas 18–24. Observação = estática; intenção = docs; lacuna = não comprovado. Sem novo aceite.
+
+## 1. População e necessidades
+
+H reconciliou **429 entradas Git** por família/necessidade, não censo P nem leitura integral.
+
+| Família | Entradas | Necessidade compartilhada e profundidade L1 |
+| --- | ---: | --- |
+| `modules/specialists/{backend,archie,team}` | 92 | Entender papel, consumo e embarque das árvores; leitura dos READMEs, raízes representativas e código de consumo; demais nós classificados por árvore. |
+| `modules/engine-adapters/claude-code` | 23 | Contrato de execução, portas de autorização, identidade, conta e processo; leitura do host/SDK/resolver e superfícies auxiliares. |
+| `modules/capability-assets` | 75 | Separar proveniência, presets e texto adaptado de ferramentas disponíveis; catálogo e manifestos lidos, assets classificados por skill/companheiro. |
+| `modules/app-dock` | 21 | Distinguir hooks, MCP por interface, canais, permissões e resultados incertos; leitura dos pontos de registro/RPC e consumidores. |
+| `modules/janitor` | 13 | Distinguir scanner implementado de integração ativada e de limpeza; leitura do scanner, scheduler, bootstrap e estado. |
+| Jimmy (`packages/jimmy-specialist` em H) | 21 | Pesquisa/skills e docs históricos; P fontes sob `modules/specialists/jimmy`. |
+| Specs, guia, manutenção e brief associados | 184 | Reter intenção, evidência datada e conflitos; leitura seletiva dos índices/handoffs e classificação explícita dos demais documentos. |
+
+Entradas não lidas individualmente têm **classificação por família** e fonte representativa. Membership completo não significa leitura completa. Nenhum teste presente comprova PASS. Sem L2–L4 ou skill instalada.
+
+## 2. Identidade e autoridade dos especialistas
+
+**Observação.** `Seat.id` é identidade de roster, agente e chave `agent.<id>`. `backend`, `archie` e `jimmy` são endereços estáveis. `upstream` é a projeção de perfil de `archie`, não outro agente nem base nova de permissão. O resolver V2 seleciona a variável de label do seat, depois `agent.<id>.name`, depois o fallback; o id continua o endereço. `AGENTS.md` mantém Maestro fixo. O antigo id do backend é derivado do único literal central e normalizado por `canonicalMemberId`; isso é compatibilidade de leitura, não autorização para escrever aliases novos. [E01; `roster.ts`, `seats/seat.ts`, `v2/seats.ts`]
+
+| Seat | Contrato observado | Separação de autoridade |
+| --- | --- | --- |
+| `backend` | Implementação backend dentro de packet completo; `backend-result`, `backend-work-result-v1`; `writeRoots`, `strictResume`, `atlasMemory` e `toolkit` habilitados na definição. | Não recebe investigação, diagnóstico, arquitetura, delegação, autorrevisão/aceite, publicação nem instalação como atribuições. O packet fornece `writePaths`; sem eles a descrição exige leitura somente. |
+| `archie` | Planejamento, upstream result, planner, write roots/resume/Atlas. | P inclui drafts de workflow/hook para owner; não concede implementação, execução, aprovação ou dispatch. |
+| `jimmy` | Exploração e pesquisa; perfil `discovery`, `discovery-work-result-v1`; `strictResume`, `atlasMemory` e `research`; sem write roots nem toolkit backend. | Produto é somente leitura. Acesso para escrever corpus/documentos nativos e memória vinculada não é permissão de editar produto nem de ratificar sozinho. |
+
+H aplica profile/visibilidade de seats; P amplia review de Lucy com descriptor próprio, leitura de código compartilhada e grants específicos. Lucy possui quatro raízes declaradas e review-result; scopes de filhos são descritos na spec, não provados em execução. Charter orienta, não substitui gate/runner. [E02; S3-R-032/083/095/099/117/246]
+
+## 3. Árvores de skills, geração e instalação
+
+Specialists são assets; P resolve todos os roots em `modules/specialists/<id>/skills`, team compartilhado. H backend sete próprias+team-stack; P Archie acrescenta hook; Jimmy duas raízes, Lucy declara review/lens/audit/team-stack. Team-stack acrescenta navegação SQL/compiladas, não grants. [E02–E03; S3-R-077/088/095/099/237]
+
+H valida árvores e gera virtual `orchestra-seat-skills.gen.ts` Bun/Node, compartilhando team/playbooks; fonte lê no lugar, compilado exige embed/cache por versão e digest com validação/reconstrução. P adiciona ReviewCatalog.check para Lucy, digest de packaging e casos de teste Bun/Node. Não atesta build ou grants instalados. [E03; S3-R-010/087/134]
+
+**Disposição de gerados:** o módulo virtual é gerado fora destas 429 entradas; quatro READMEs de módulos contêm bloco de contrato gerado. Os nós `backend-codegen` são receitas: o scaffold `packages/core/script/toolkit-pack.ts` cria/atualiza pack, receita e índice gerado de entry skills. A receita não contém a implementação do engine. Documentação ao lado de `skills/` é repo-only; cada companion dentro da árvore entra no payload. A classificação preserva a diferença entre texto autoral, receita mantida pelo scaffold e produto gerado. [E03–E04; `AGENTS.md`, `toolkit-pack.ts:8–15,26–35,64–70`]
+
+Toolkit adquire engines pinados e declara readiness absent/fetching/ready/failed/unsupported; recipe não é ready. P acrescenta notices pinados e checks de prontidão, pisos macOS com versão de produto e tipo de target ampliado; suporte real não inferido. H limites Linux musl/Windows ARM64 não são transferidos para P ou Claude. Recipe ast-grep não é rename semântico. Nenhuma instalação observada. [E04; S3-R-239/240/241]
+
+## 4. Discovery: pacote documental versus host efetivo
+
+Jimmy H: 19 docs e duas skills; P seis fontes realocadas idênticas e web-research alterada com orientação Microsoft Learn opcional quando ferramenta anunciada, sem novo grant. ResearchSeatTools declara captura, inquiry, code e Atlas; prompt H delega resultado ao host. Não inferir nova população nem conexão. [E02/E11; S3-R-252–258]
+
+O vínculo não vem de um argumento autodeclarado: `ResearchBinding.require` compara CapabilityInvocation, owner/agent, Session de execução e placement retido; `resolve` valida Project, `Task.Bound`, Session de autoridade e relação pai/filho. Também exige a parte de ferramenta do assistente correspondente. `ResearchInquiry.fold` recompõe registros/eventos do ledger; um write posterior invalida o check anterior; o check usa corpus vinculado, bytes retidos, verificadores e liveness. **Interpretação:** identidade persistida e referências são pré-condições para evidência; nem um card parseável nem uma URL citada estabelecem suficiência semântica. [E11; `research/binding.ts:21–103`; `v2/tools/inquiry.ts:45–80,133–178`]
+
+Conflito H: DELIVERY cita jimmy-reference, definição/prompt/teste indicam duas; HANDOFF preserva plugin/subagent anterior. Qualificação falha de outubro e encerramento posterior têm datas/limites distintos. P locadores novos não alteram esses pareceres nem comprovam tool grant. [E12; S3-R-252–258]
+
+## 5. Claude: integração, execução e recusas
+
+H CLI compõe ClaudeCodeHost e serviços de conta; Core runner mantém Session. P ExecutionHost expande escopo, history/instructions, terminal, settlement e describeModel; seleção trata ancestralidade inválida, metadata atualiza chave isolada. P Claude host adota elegibilidade, mas provider/conta seguem próprios. [E05–E06; S3-R-050/057/250]
+
+H SDK preset claude_code e append curto; contexto pelo host. P options centraliza settings de projeto, instruções/dedup e orientação de runtime; spec descreve Context Epoch. Host reorganiza context/delivery/events em helpers, com comparação direcionada. Não inferir aceitação do fornecedor ou dedup integral. [E05; S3-R-028/052/057]
+
+H Claude built-ins separados de extensões Orchestra e Task durável; P options centraliza mapa e declara escopo do filho. ToolSafety, grants e autorização efetiva continuam portas distintas. [E05; S3-R-052/057/250]
+
+H gate autoriza chamadas do engine e registry assenta ferramentas Orchestra. P interface expande autorização/settlement hosted e revalida política efetiva de Session no reply. Spec declara Relay hooks e resultados delimitados. Comparação do host foi direcionada; não prova enforcement de todos os caminhos. [E05; S3-R-028/057/246/250]
+
+H playbook governado precede ferramentas pertinentes; não é aprovação nem grant. P host limita tracking por Session; preparação de checks separada de admissão. Não transplantar exceções, sequência ou execução integral sem ler helpers. [E05; S3-R-075/057]
+
+## 6. Claude: identidade, lifetime, conta e distribuição
+
+**Final bounded merge supplement — #2008.** O Common ACP passa o sinal de setup ao open (prazo 15 s) e verifica interrupção após inicialização lazy do SDK. O buffering opcional de frames ocorre depois do limite de bytes: encaminha frames completos, conserva tail fragmentado e só o entrega no EOF normal, não em interrupção/falha do orçamento; o SDK mantém validação UTF-8/protocolo. Imports de MCP/SDK são lazy; a observação Gemini verifica novamente identidade do executável antes de handoff. Isto não muda autoridade Core/turn.execute, settlement, identidade nativa ou recusa de replay ambíguo. Não promover evidência local a assinatura de conta, quota ou serviço real. Evidence: exact target source pins in this ledger and [PR #2008](https://github.com/gustavomhss/hugr-orchestra/pull/2008). No new semantic vote or runtime admission.
+
+
+H metadata claudeCode preserva identidade/resume, entrega e tail de background. P host reorganiza delivery e aguarda notificações duráveis, e ExecutionHost altera metadata por chave. Comparação direcionada; não prova restauração, ordenação ou vida útil universal. [E06; S3-R-057/250]
+
+H processLifetime/join observa saída real; abort não é recibo de exit. P SDK query lazy e assíncrona, conta ajusta aquisição/cleanup. Credencial permanece do dono; não autoriza login ou retry invisível. [E06; S3-R-053/055]
+
+P account serializa status/cache, distingue falha de observação e invalidação de login; describeModel considera conta, identidade e opções. Ready estrutural não é autenticação/provedor funcionando. H catálogo secundário não autoriza picker principal. [E06; S3-R-050/055/057]
+
+H SDK 0.3.289/Code 2.1.289 e recursos pinados por target/digest; P manifest adiciona drizzle-orm, build CLI acrescenta worker/companion Genesis/custody Linux e guard de lock. Nenhum binário, login, modelo ou instalação foi executado. [E06; S3-R-009/049]
+
+**Delta integrado — Plugin Mode, dev @ `d373b3b5c59b17fafa49c4cc55e25a967c633052` (PRs #1976, #2003, #2004, #2005).** As afirmações H/P acima continuam históricas e específicas de Claude. O registro CLI agora compõe `ClaudeCodeHost`, `ZCodeHost` e `GeminiHost` em um único `ExecutionHost.Service` (IDs registrados `claude-code`, `glm`, `gemini`). Cada provider turn hospedado preserva uma única chamada `ExecutionHost.stream(turn)`; tools Orchestra assentam via `turn.execute` no runner. Projeção de eventos nativos provider-executed e preset `claude_code` continuam específicos de Claude, não regras universais de adapters.
+
+- GLM: composição standalone source-pinned de ZCode 0.18.4, upstream `82a618d43999f50b22115cfba5d602ec2c6b9e8b`. O runtime nativo mantém credenciais/model requests; exige instalação suportada, conta Coding Plan autenticada observada, escolha única do modelo exato e opções suportadas. Não há fallback de billing API. As provas Linux controladas de lifecycle e transporte não atestam quota, assinatura ou inference real.
+- Gemini: standalone Antigravity CLI `agy` 1.5.29 via ACP, sem IDE. Runtime/conta nativos; workspace e perfil nativos vinculados à Session, configuração e identidade do executável rechecadas antes de handoff. Seleção exata de modelo Google/nativo sem alias/variant não traduzida. Setup pode começar com observação desconhecida/signed-out, sem afirmar autenticação; autorização, execução e settlement permanecem Core. A prova A/B usa respostas localhost controladas, não serviço autenticado.
+- Escopo de entrega: integração source/server Linux com configuração nativa por usuário. A auditoria histórica A–E de serviço real continua incompleta. Nenhuma publicação de binário ou sucesso de conta real inferido. Preservar todos os limites históricos das outras integrações.
+
+Fontes D: [registro CLI](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/apps/cli/src/host.ts), [GLM host](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/modules/engine-adapters/glm/src/host.ts), [Gemini host](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/modules/engine-adapters/gemini/src/host.ts), [contrato de autoridade](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/AGENTS.md), [recibos delimitados de entrega](https://github.com/gustavomhss/hugr-orchestra/blob/d373b3b5c59b17fafa49c4cc55e25a967c633052/docs/specs/plugin-mode/production-delivery.md).
+
+## 7. Capability assets: proveniência não é runtime
+
+**Observação.** O catálogo possui A01–A32: 12 skills, 12 provider packs e oito fontes native. `nativeNames` é correspondência semântica; `packID` é id de plataforma; `destination` não registra tool. A população materializada só possui `assets/skills` (63 arquivos, incluindo 14 raízes, as do catálogo mais platform-cli e vault-operations). Os 20 destinos provider/native são reservados, não arquivos implementados. [E07; catálogo e população]
+
+`providers.ts` declara endpoint/transporte/auth/filtros; não abre conexão nem fornece schema aprovado, conta ou receipt. A proveniência registra pins de Hermes/OpenClaw e licenças MIT com blob SHA-1 de licença. O SHA-256 calculado nesta execução é identidade dos bytes capturados, não validação da licença, dependências ou operação. [E07; `sources.ts`, `providers.ts`, `NOTICES`]
+
+H README separa assets de runtime; Core contém transcrições. P PROVENANCE corrige locadores de packages para modules sem nova verificação de licença. Pendências de source qualification e conformance permanecem; catálogo não é instalação. [E07; S3-R-242]
+
+## 8. Dock: duas superfícies e um receptor desktop
+
+H AppDockTools compõe hooks e McpProvided, desktop transport por lançamento; P serve vira wrapper de serve-runtime (comparação direcionada), e documentação distingue dispatch browser/native. Não inferir composição ativa atual a partir do wrapper. [E08; S3-R-006/011/039]
+
+**Hooks diretos.** V2 resolve Session/Location para `PermissionV2.authorize`. `scope()` prioriza `linux` por default para `linux_*`, `ui_*`, `dock_find` e `dock_action`; nos outros agentes, regras próprias posteriores podem sobrepor os denials inseridos. O perfil `linux` preserva regras configuradas de `linux`/`dock`. `linux-workspace` autoriza cada operação e envia `sessionID`; paths são internos. Terminal tem UUID e dono Session; ACK de escrita não prova conclusão. [E08; `application-tools.ts:82–102,146–179`; `linux-workspace.ts:43–86,137–174`]
+
+H servidores efêmeros por interface, identidade de tab e geração; browser/workspace oferecem famílias próprias. P MCP altera identidade/registro efetivo e lifecycle; análise direcionada, sem garantia de conectividade, concessão ou OAuth. Skill distingue inventário de RPC e grants. [E08; S3-R-006/244]
+
+**Lifetime e efeitos incertos.** Servidores são efêmeros, não escritos em config. Reaper observa Session deletada e envia `linux.session.close`; o código comentado atribui ao desktop o cancelamento de calls/processos/terminais do dono. Ler uma interface não prova que ela existe após churn: refs e completeness importam. A ação nativa localiza de novo, exige cobertura/uniquidade e faz no máximo um retry de stale-ref comprovadamente `not-dispatched`; resultado `unknown` não é repetido. Há limite de 32 RPCs pendentes; timeout/cancelamento preservam incerteza de efeito. [E09; `app-dock.ts:65–129,348–390`; `application-tools.ts:124–143`]
+
+H ferramentas por interface leem acessibilidade, com limites de output/wait e cobertura parcial; ACK não prova sucesso. P Dock produz texto e anexos tipados, guia descreve screenshot separado, sujeito a autorização/media/engine. Sem captura, history replay ou compatibilidade verificada. [E09; S3-R-019/039]
+
+## 9. Janitor: observação e notificação, sem limpeza automática
+
+**Observação.** `scan()` executa exatamente três grupos: disco, processos e portas. `Finding` contém kind/severity/summary/evidence/suggestion; `Report` tem timestamp e findings ordenados. Há allowlist de comandos, timeout de cinco segundos, saída máxima de 256 KiB e erro para exit não zero/truncamento. Allowlist e thresholds não provam scanners adicionais: POSIX resolve df, ps e lsof; Windows usa scripts PowerShell fixos. Falha de scanner retorna finding de indisponibilidade, não sistema limpo. Não há rm, kill ou prune no scan. [E10; `scan.ts:7–45,162–208,347–350`]
+
+O scheduler começa com intervalo de 15 minutos e dedupe de 24 horas, limita intervalos e guarda no máximo 1024 chaves; decide emissão por relatório alterado/finding fresco. Bootstrap recebe sink externo e compartilha uma única fiber por processo entre scopes. Quando o último scope sai, interrompe a fiber e apaga o relatório em memória. `ORCHESTRA_JANITOR=0` desabilita; a variável de intervalo muda config. [E10; `bootstrap.ts`; `scheduler.ts:20–34,59–122`]
+
+**Fronteira importante.** O módulo não grava relatório em disco nem importa bus. O desktop tem seus próprios handlers/estado: persiste report/snooze/dismiss no store `orchestra.janitor`, valida sender da janela principal e compara source em dismiss/snooze. Esse store não é persistência do módulo scanner. O README registra ausência de consumidores do pacote; `ProductHost.contributions` lido não o inclui. **Gap delimitado:** não há nesta base demonstração de ligação ativa scanner→sink→UI; não chamar a feature de “rodando” porque o módulo e a UI existem. [E10; `apps/desktop/src/main/janitor-ipc.ts:49–69,99–133`; host]
+
+## 10. Intenção, histórico e evidência de testes
+
+Specs backend são propostas datadas; P corrige locadores antigos (monólito) sem migrar evidência ou contagens. Confirme grants e implementação no pin efetivo. [E02/E12; S3-R-021/023/024/025]
+
+Specs upstream: oito docs H, id archie/projeção upstream, estudos datados sem prova remota aqui. P path notes preservam história e skill hook amplia draft, não execução. [E02/E12; S3-R-034/035/036/088]
+
+**Pesquisa de review:** os 34 pares pergunta/resposta sob `docs/specs/lucy/research` são corpus de pesquisa, não ferramentas ou skills instaladas nem um novo parecer desta campanha. As respostas examinadas identificam limitações próprias; disposições das outras perguntas/respostas preservam membership e profundidade não lida. O brief RD-JANITOR descreve migração antiga de `removed-v1`, não instrução ativa para este produtor. [fontes de pesquisa selecionadas; `coverage.json`]
+
+Testes declarados cobrem catálogo, SDK/host, seats, Dock e scanner; nenhum foi executado. H cobertura e hashing não provam PASS P. CI autorizada permanece separada.
+
+**Residual family delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** As declarações atuais de arquitetura e registro de módulos enumeram engine-common, engine-gemini e engine-glm como workspaces Bun; a arquitetura declara os três canônicos, owners específicos e política de exports demanded. Turbo declara seus testes com dependência `transit` e sem outputs. O registry de skills adiciona Billy, Frankie, Patty e Rosie como `shipped-seat`, com propósitos próprios de revisão de controles, rastreabilidade de evidências, interface/acessibilidade e documentação. Esses registros sustentam ownership declarado e membership de build/skills; não provam conta ativa, execução de modelo, carregamento de todos os assets, aprovação humana, nem autorização de ferramenta.
+
+Pinned sources: [script/module-architecture.json](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/script/module-architecture.json); [script/module-registry.json](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/script/module-registry.json); [script/skill-source-registry.json](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/script/skill-source-registry.json); [turbo.json](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/turbo.json). Author-side supplement; no independent verdict, native binding or publication.
+
+**Residual contract delta — dev `7a32f2582a509f6507bf48c402d1bfb9f09e4410`.** O registro production-delivery de 12/12 supersede o ordenamento privado histórico, sem converter a checklist A–E em aceite de serviço real. GLM e Gemini têm registro de software por composição vinculada à fonte/versão, não prova de assinatura, quota ou request autenticado. Os relatórios qualification-wp08 e qualification-continuation permanecem históricos; separar suas provas e nunca somar suites sobrepostas. O common README declara transporte/entrega compartilhados sob autoridade do Core, não outro executor. No seletor de engine, inventory known, legacy e unavailable são diferentes: null/rota ausente compatível pode indicar legacy; erro de consulta ou inventário inválido não equivale a legacy. A escolha previamente configurada permanece visível e não é substituída automaticamente. Somente Gemini instalado e qualificado pode tentar setup com auth unknown/signed-out, preservando a observação; não estender a exceção a Claude/GLM. Config e upgrade Core reutilizam Agent.EngineID, sintaxe distinta de registro/entitlement. O HostedDelivery atual mantém cursor durável de sequência e exceções para acknowledgements fora de ordem; a entrega somente é aposentada pelo reconhecimento apropriado, não pelo simples envio de contexto. Os README registram os limites de perfil, identidade, conta e provas locais; não declarar paridade de vendor nem novo aceite operacional.
+
+Pinned sources: [docs/specs/plugin-mode/contract.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/specs/plugin-mode/contract.md); [docs/specs/plugin-mode/production-delivery.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/specs/plugin-mode/production-delivery.md); [docs/specs/plugin-mode/qualification-continuation.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/specs/plugin-mode/qualification-continuation.md); [docs/specs/plugin-mode/qualification-wp08.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/specs/plugin-mode/qualification-wp08.md); [docs/guides/claude-mode.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/docs/guides/claude-mode.md); [modules/engine-adapters/common/README.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/engine-adapters/common/README.md); [modules/engine-adapters/gemini/README.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/engine-adapters/gemini/README.md); [modules/engine-adapters/glm/README.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/engine-adapters/glm/README.md); [modules/engine-adapters/glm/native/README.md](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/modules/engine-adapters/glm/native/README.md); [packages/app-shell/src/orchestra/chapters/claude-mode-account.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/app-shell/src/orchestra/chapters/claude-mode-account.ts); [packages/core/src/config/agent.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/config/agent.ts); [packages/core/src/config/upgrade/agent.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/config/upgrade/agent.ts); [packages/core/src/session/runner/hosted-delivery.ts](https://github.com/gustavomhss/hugr-orchestra/blob/7a32f2582a509f6507bf48c402d1bfb9f09e4410/packages/core/src/session/runner/hosted-delivery.ts). Author-side supplement; no independent verdict, native binding or publication.
+
+## 11. Alcance e gaps que acompanham o resultado
+
+1. **Suficiência:** novo corpo exige revisão independente; parecer H não é novo PASS.
+2. **Runtime:** serve-runtime, Claude host, MCP e fronteiras de execução têm comparação direcionada ou prova ausente. Toolkit/Dock/Janitor/Atlas não exercitados.
+3. **Assets pendentes:** capability source qualification conserva as pendências do próprio manifesto; presets/scripts não autorizam conectividade ou uso.
+4. **Histórico preservado:** conflitos identificados não foram editados nem silenciosamente resolvidos; provas antigas continuam atribuídas às revisões/origens declaradas, inclusive material externo indisponível citado pelos handoffs.
+5. **Profundidade explícita:** cobertura integral de membership não pretende leitura integral de todos os research reports e leaves. Os pontos de consumo/autoridade foram lidos; cada entrada restante conserva família, necessidade, profundidade e fonte representante.
+
+Candidato L1 preparado; sem binding, publicação, ativação ou consumo real.
