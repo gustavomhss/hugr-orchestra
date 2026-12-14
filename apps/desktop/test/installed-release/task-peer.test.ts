@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { freeModel, livePrompt, liveSession, writeResult } from "./live-contract"
-import { blockedFile, blockedPrompt, filename, isolationAnswer, isolationPrompt, taskPeer } from "./task-peer"
+import { blockedFile, blockedPrompt, filename, isolationAnswer, isolationPrompt, probeAnswer, probePrompts, taskPeer } from "./task-peer"
 
 test("the installed task peer requires the discovered MCP identity and the actual receipt before allowing a write", async () => {
   const peer = await taskPeer(undefined, true)
@@ -59,10 +59,47 @@ test("the installed task peer requires the discovered MCP identity and the actua
     expect((await separate([{ ...denied, content, tool_call_id: "call_blocked" }])).status).toBe(400)
     expect(await (await separate([{ ...denied, content }])).text()).toContain(isolationAnswer)
     expect(peer.state.isolationTurns).toBe(2)
+
+    const probe = (index: number, outputs: string[], names = ["bash", "grep", "glob"]) => post(model, {
+      model: "delivery", tools: names.map((name) => ({ function: { name } })),
+      messages: [{ role: "user", content: probePrompts[index] }, ...outputs.map((content, i) =>
+        ({ role: "tool", tool_call_id: "call_" + index + "_" + names[i], content }))],
+    })
+    expect((await probe(1, [])).status).toBe(400)
+    expect((await probe(0, [], ["bash"])).status).toBe(400)
+    const calls = await (await probe(0, [])).text()
+    expect(calls).toContain("echo observed >> marker.txt")
+    expect(calls).toContain("call_0_grep")
+    expect(calls).toContain("call_0_glob")
+    const success = ["Command exited with code 0.", peer.sample.text, peer.sample.file]
+    expect((await probe(0, success.slice(0, 2))).status).toBe(400)
+    expect((await probe(0, [success[0]!, "PROBE", peer.sample.file])).status).toBe(400)
+    expect(await (await probe(0, success)).text()).toContain(probeAnswer)
+    expect(await (await probe(1, [])).text()).toContain("call_1_bash")
+    const errors = [refusal.content, "Unable to grep for PROBE", "Unable to find files matching source-*.txt"]
+    for (const leak of [peer.sample.file, peer.sample.text, receipt, ": unavailable"]) {
+      expect((await probe(1, [errors[0]!, errors[1] + leak, errors[2]!])).status).toBe(400)
+    }
+    expect((await probe(1, [errors[0]!, errors[1]!, errors[2] + ": unavailable"])).status).toBe(400)
+    expect((await probe(1, success)).status).toBe(400)
+    expect(await (await probe(1, errors)).text()).toContain(probeAnswer)
+    expect((await probe(1, errors)).status).toBe(400)
+    expect(peer.state.probeTurns).toBe(4)
     expect(peer.state.turns).toBe(3)
     expect(peer.state.calls).toBe(1)
   } finally {
     await peer.close()
+  }
+})
+
+test("the installed command and search grants stay out of normal and live journeys", async () => {
+  for (const relay of [undefined, "http://127.0.0.1:1234/81ee5b42-14e4-495c-b8e0-12b194827955"]) {
+    const peer = await taskPeer(relay, Boolean(relay))
+    try {
+      expect(peer.config.agents.maestro.permissions.map((rule) => rule.action)).toEqual(["*", "mcp_*", "edit"])
+    } finally {
+      await peer.close()
+    }
   }
 })
 

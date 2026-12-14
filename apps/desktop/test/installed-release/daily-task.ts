@@ -5,7 +5,7 @@ import { join } from "node:path"
 import { command, systemEnvironment } from "../atlas-delivery/launch.command"
 import { expect, type Page } from "../atlas-delivery/playwright"
 import { freeModel } from "./live-contract"
-import { blockedFile, blockedPrompt, filename, isolationAnswer, isolationPrompt, taskPeer } from "./task-peer"
+import { blockedFile, blockedPrompt, filename, isolationAnswer, isolationPrompt, probeAnswer, probePrompts, probes, resources, taskPeer } from "./task-peer"
 
 type Request = <T>(path: string, body?: object) => Promise<T>
 
@@ -17,7 +17,9 @@ type Message = {
   model?: { id: string; providerID: string }
   error?: unknown
   finish?: string
-  content?: { type: string; name?: string; text?: string; state?: { status: string; input: object; content: unknown[] } }[]
+  content?: { type: string; name?: string; text?: string; state?: {
+    status: string; input: object; content: unknown[]; error?: { message: string }; structured?: { exit?: number }
+  } }[]
 }
 
 export async function dailyTask(input: {
@@ -165,9 +167,10 @@ export async function dailyTask(input: {
         await page.screenshot({ path: join(input.evidence, "maestro-denial.png"), animations: "disabled" })
       }
       const settled = await history()
-      const isolation = !relay && rehearsal ? await verifySessionWrite(request, project, route, peer.state.result) : undefined
+      const isolation = !relay && rehearsal ? await verifySessions(request, project, route, peer.state.result, peer.sample) : undefined
       if (isolation) {
         assert.equal(peer.state.isolationTurns, 2)
+        assert.equal(peer.state.probeTurns, 4)
         assert.deepEqual(await history(), settled)
       }
       assert.equal(peer.state.refused, 0)
@@ -205,6 +208,7 @@ export async function dailyTask(input: {
           assert.equal((await git(["diff", "--name-only", "HEAD"])).stdout, "")
           return { sessionID: admission.sessionID, messages: recovered.length, trust: "still-revoked",
             isolatedSessionID: isolation.receipt.sessionID, sessionRules: "unchanged", isolatedHistory: "unchanged",
+            probeSessions: isolation.receipt.probes.map((item) => item.sessionID), markerLines: 1,
             outputSha256: receipt.output.sha256, denial: "file-still-absent" }
         },
       }
@@ -216,15 +220,17 @@ export async function dailyTask(input: {
     await peer.close()
     await writeFile(join(input.evidence, "task-peer.json"), JSON.stringify({
       turns: peer.state.turns, denialTurns: peer.state.denialTurns, isolationTurns: peer.state.isolationTurns,
-      mcpLists: peer.state.listed, mcpCalls: peer.state.calls,
+      probeTurns: peer.state.probeTurns, mcpLists: peer.state.listed, mcpCalls: peer.state.calls,
       refused: peer.state.refused, tool: peer.state.tool, live: relay ? peer.live : undefined,
     }), { flag: "wx" })
   }
 }
 
 // The renderer obtains its installed backend through preload IPC. Session operations use the public HTTP API.
-async function verifySessionWrite(request: Request, project: string, original: string, receipt: string) {
-  const initial = await request(original + "/permission-rules")
+async function runSession(
+  request: Request, project: string, routes: Set<string>, receipt: string, text: string,
+  permission: { permission: string; pattern: string; action: string }[],
+) {
   const created = await request<{ data: { id: string; location: { directory: string } } }>("/api/session", {
     location: { directory: project }, agent: "maestro", model: { providerID: "fixture", id: "delivery" },
   })
@@ -232,12 +238,12 @@ async function verifySessionWrite(request: Request, project: string, original: s
   assert.match(sessionID, /^ses_[\w-]+$/)
   assert.equal(created.data.location.directory, project)
   const route = "/api/session/" + sessionID
-  assert.notEqual(route, original)
-  const permission = [{ permission: "edit", pattern: filename, action: "deny" }]
+  assert.ok(!routes.has(route))
+  routes.add(route)
   assert.deepEqual(await request(route + "/permission-rules"), { data: [] })
-  assert.deepEqual(await request(route + "/permission-rules", { permission }), { data: permission })
+  if (permission.length) assert.deepEqual(await request(route + "/permission-rules", { permission }), { data: permission })
   const admitted = await request<{ data: { sessionID: string; id: string } }>(route + "/prompt", {
-    prompt: { text: isolationPrompt },
+    prompt: { text },
   })
   assert.equal(admitted.data.sessionID, sessionID)
   const history = async (read: Request) => (await read<{ data: Message[] }>(route + "/context")).data
@@ -245,7 +251,7 @@ async function verifySessionWrite(request: Request, project: string, original: s
   await expect.poll(async () => (await history(request)).filter((m) => m.type === "assistant").at(-1)?.finish).toBe("stop")
   await request(route + "/wait", {})
   const messages = await history(request)
-  assert.deepEqual(messages.filter((m) => m.type === "user").map((m) => [m.id, m.text]), [[admitted.data.id, isolationPrompt]])
+  assert.deepEqual(messages.filter((m) => m.type === "user").map((m) => [m.id, m.text]), [[admitted.data.id, text]])
   assert.ok(!JSON.stringify(messages).includes(receipt))
   const answers = messages.filter((m) => m.type === "assistant")
   for (const answer of answers) {
@@ -255,24 +261,84 @@ async function verifySessionWrite(request: Request, project: string, original: s
     assert.equal(answer.error, undefined)
   }
   const parts = answers.flatMap((m) => m.content ?? [])
-  const tools = parts.filter((part) => part.type === "tool")
+  const verify = async (read: Request) => {
+    assert.deepEqual(await read(route + "/permission-rules"), { data: permission })
+    assert.deepEqual(await history(read), messages)
+  }
+  return {
+    verify, parts, messages,
+    record: { sessionID, messageID: admitted.data.id, messages: messages.length, permission },
+  }
+}
+
+async function verifySessions(
+  request: Request, project: string, original: string, receipt: string, sample: { file: string; text: string },
+) {
+  const initial = await request(original + "/permission-rules")
+  const routes = new Set([original])
+  const write = await runSession(request, project, routes, receipt, isolationPrompt, [
+    { permission: "edit", pattern: filename, action: "deny" },
+  ])
+  const tools = write.parts.filter((part) => part.type === "tool")
   assert.equal(tools.length, 1)
   assert.equal(tools[0]!.name, "write")
   assert.equal(tools[0]!.state?.status, "error")
   assert.deepEqual(tools[0]!.state.input, { path: filename, content: "replaced" })
   assert.ok(JSON.stringify(tools[0]!.state).includes("edit " + filename))
-  assert.ok(parts.some((part) => part.type === "text" && part.text === isolationAnswer))
+  assert.ok(write.parts.some((part) => part.type === "text" && part.text === isolationAnswer))
+
+  assert.equal(await readFile(join(project, filename), "utf8"), receipt)
+  const source = join(project, "sample", sample.file)
+  await mkdir(join(project, "sample"), { mode: 0o700 })
+  await writeFile(source, sample.text, { flag: "wx", mode: 0o600 })
+  const marker = join(project, "marker.txt")
+  assert.ok(!(await readdir(project)).includes("marker.txt"))
+  const sessions = []
+  for (const [index, prompt] of probePrompts.entries()) {
+    const denied = index === 1
+    const rules = denied ? resources.map((rule) => ({ ...rule, action: "deny" })) : []
+    const session = await runSession(request, project, routes, receipt, prompt, rules)
+    const calls = session.parts.filter((part) => part.type === "tool")
+    assert.equal(calls.length, probes.length)
+    assert.ok(session.parts.some((part) => part.type === "text" && part.text === probeAnswer))
+    for (const probe of probes) {
+      const state = calls.find((call) => call.name === probe.name)?.state
+      assert.ok(state)
+      assert.deepEqual(state.input, probe.args)
+      assert.equal(state.status, denied ? "error" : "completed")
+      const output = JSON.stringify(state.content)
+      if (!denied && probe.name === "bash") assert.equal(state.structured?.exit, 0)
+      if (!denied && probe.name === "grep") assert.ok(output.includes(sample.text))
+      if (!denied && probe.name === "glob") assert.ok(output.includes(sample.file))
+      if (denied && probe.name === "bash") assert.ok(state.error?.message.includes("bash " + probe.args.command))
+      if (denied && probe.name === "grep") assert.equal(state.error?.message, "Unable to grep for PROBE")
+      if (denied && probe.name === "glob") assert.equal(state.error?.message, "Unable to find files matching source-*.txt")
+    }
+    if (denied) {
+      assert.ok(!JSON.stringify(session.messages).includes(sample.file))
+      assert.ok(!JSON.stringify(session.messages).includes(sample.text))
+    }
+    // The exact same append command would leave a second line if the Session deny were ignored.
+    assert.equal(await readFile(marker, "utf8"), "observed\n")
+    assert.equal(await readFile(source, "utf8"), sample.text)
+    sessions.push({ verify: session.verify, record: { ...session.record, markerLines: 1,
+      tools: calls.map((call) => ({ name: call.name, status: call.state!.status, input: call.state!.input,
+        exit: call.state!.structured?.exit, error: call.state!.error?.message })),
+      search: denied ? "no-sample-returned" : "matched-fresh-content-and-name" } })
+  }
 
   const verify = async (read: Request) => {
     assert.deepEqual(await read(original + "/permission-rules"), initial)
-    assert.deepEqual(await read(route + "/permission-rules"), { data: permission })
-    assert.deepEqual(await history(read), messages)
+    await write.verify(read)
+    for (const session of sessions) await session.verify(read)
     assert.equal(await readFile(join(project, filename), "utf8"), receipt)
+    assert.equal(await readFile(marker, "utf8"), "observed\n")
+    assert.equal(await readFile(source, "utf8"), sample.text)
   }
   await verify(request)
   return {
     verify,
-    receipt: { sessionID, messageID: admitted.data.id, messages: messages.length, permission,
-      outcome: "session-denied-original-delivery-intact" },
+    receipt: { ...write.record, outcome: "session-denied-original-delivery-intact",
+      probes: sessions.map((session) => session.record) },
   }
 }
