@@ -1,5 +1,6 @@
 import { describe, expect } from "bun:test"
-import { Effect } from "effect"
+import { Effect, Schema } from "effect"
+import { WriteResult } from "@orchestra/schema/board"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Board } from "@orchestra/core/board/board"
 import { BoardTools } from "@orchestra/core/board/tools"
@@ -58,6 +59,29 @@ describe("BoardTools", () => {
         yield* call(registry, maestro, "board_move", { project: "BTL", number: 1, stage: "review", reason: "Done." }),
       ).toEqual({ type: "error", value: "BTL-1 has no PR; link one with board_issue before Review." })
       expect(JSON.stringify(yield* call(registry, maestro, "board_read", { project: "BTL" }))).toContain("BTL-1")
+    }),
+  )
+
+  it.live("reads the exact issue number returned by board_issue and rejects a quoted number", () =>
+    Effect.gen(function* () {
+      const registry = yield* ToolRegistry.Service
+      const project = "DEBIT"
+      const created = yield* call(registry, maestro, "board_project", { key: project, name: "Debit", reason: "Start." })
+      expect(created.type).toBe("json")
+      for (const title of ["Previous work", "Atomic debit"]) {
+        const result = yield* call(registry, maestro, "board_issue", { project, title, seat: "backend", reason: "Plan." })
+        expect(result.type).toBe("json")
+        const issue = Schema.decodeUnknownSync(WriteResult)(result.value).issue
+        if (!issue) throw new Error("Missing created issue")
+        expect(issue.number).toBe(title === "Previous work" ? 1 : 2)
+        const read = yield* call(registry, maestro, "board_read", { project, issue: issue.number })
+        expect(read).toMatchObject({
+          type: "json",
+          value: { issue: { issue: { id: issue.id, number: issue.number, ref: issue.ref, title, seat: "backend" } } },
+        })
+        const rejected = yield* call(registry, maestro, "board_read", { project, issue: String(issue.number) })
+        expect(rejected).toMatchObject({ type: "error", value: expect.stringContaining("Expected number") })
+      }
     }),
   )
 
