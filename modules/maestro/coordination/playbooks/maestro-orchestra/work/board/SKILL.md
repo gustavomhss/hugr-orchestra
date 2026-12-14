@@ -24,6 +24,10 @@ The board tracks projects, epics and cards (issues). Card ids look like `KEY-N` 
 
 ## Tools
 
+When `board_issue` returns a card, pass the returned `board_read` object unchanged to `board_read`.
+The issue number is a JSON integer. Check the returned page against the card before dispatch.
+The suggested input does not count as a read.
+
 | Tool | Does |
 |---|---|
 | `board_read` | No `project`: lists projects (key, name, goal, status, repo). With `since`: a cursor and what the owner did. With `issue`: that card's page with its git trail. |

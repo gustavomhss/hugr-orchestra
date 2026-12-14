@@ -1,6 +1,6 @@
 export * as BoardTools from "./tools"
 
-import { Effect, Layer } from "effect"
+import { Effect, Layer, Schema } from "effect"
 import {
   BundleInput,
   BundleResult,
@@ -10,7 +10,9 @@ import {
   DequeueInput,
   DequeueResult,
   EpicInput,
+  Issue,
   IssueInput,
+  Key,
   MoveInput,
   ProjectInput,
   QueueInput,
@@ -41,7 +43,7 @@ export const node = makeGlobalNode({
         .register({
           board_read: Tool.make({
             description:
-              "Read a board project: epics, issues with steps, open questions, what the owner did since `since` (notes, answers, undos, pauses, holds), attachment names and, with `issue`, that issue's page with its live git trail. Pass the returned `cursor` as `since` next time. Without `project`, list the projects and their keys.",
+              "Read a board project: epics, issues with steps, open questions, what the owner did since `since` (notes, answers, undos, pauses, holds), attachment names and, with `issue`, that issue's page with its live git trail. For a card returned by board_issue, copy its board_read object as input. Keep issue a JSON integer. Pass the returned `cursor` as `since` next time. Without `project`, list the projects and their keys.",
             input: ReadToolInput,
             output: ReadToolOutput,
             execute: (input, context) => {
@@ -81,8 +83,16 @@ export const node = makeGlobalNode({
             description:
               "Any seat may create an issue in Backlog (omit `number`; needs `title` and `reason`). Only Maestro may update one by `number` or assign execution fields: branch, PR, session, seat, `attempts`, `crash_reason`, `guardrail_rule`. Authorship is captured automatically. `depends_on` replaces the list. `area` (workspace packages, as turbo names them) and `order` (landing order among cards sharing an area) come from archie's plan; null clears.",
             input: IssueInput,
-            output: WriteResult,
-            execute: (input, context) => result(board.issue(input, writer(context))),
+            output: Schema.Struct({
+              board_read: Schema.optionalKey(Schema.Struct({ project: Key, issue: Issue.fields.number })),
+              ...WriteResult.fields,
+            }),
+            execute: (input, context) =>
+              result(board.issue(input, writer(context))).pipe(
+                Effect.map((output) =>
+                  output.issue ? { board_read: { project: input.project, issue: output.issue.number }, ...output } : output,
+                ),
+              ),
           }),
           board_move: Tool.make({
             description:
