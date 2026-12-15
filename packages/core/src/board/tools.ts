@@ -43,11 +43,23 @@ export const node = makeGlobalNode({
         .register({
           board_read: Tool.make({
             description:
-              "Read a board project: epics, issues with steps, open questions, what the owner did since `since` (notes, answers, undos, pauses, holds), attachment names and, with `issue`, that issue's page with its live git trail. For a card returned by board_issue, copy its board_read object as input. Keep issue a JSON integer. Pass the returned `cursor` as `since` next time. Without `project`, list the projects and their keys.",
-            input: ReadToolInput,
+              "Read one card by passing its full issue.ref as card (KEY-N), the same value used by task. Alternatively use project with an integer issue. A project alone returns its board, including epics, issues, questions and attachments. Pass the previous cursor as since for recent activity. Empty input lists projects.",
+            // Keep the fields directly in parameters.properties for chat providers that only inspect the root.
+            input: Schema.Struct(ReadToolInput.fields),
             output: ReadToolOutput,
             execute: (input, context) => {
+              if (input.card !== undefined) {
+                if (input.project !== undefined || input.issue !== undefined)
+                  return Effect.fail(new Tool.Failure({ message: "Pass card alone or use project with issue." }))
+                const [project, suffix] = input.card.split("-")
+                const issue = Number(suffix)
+                if (!Number.isSafeInteger(issue))
+                  return Effect.fail(new Tool.Failure({ message: "Card number exceeds the safe integer range." }))
+                return guard(context, board.read({ project, issue, since: input.since }))
+              }
               const project = input.project
+              if (project === undefined && input.issue !== undefined)
+                return Effect.fail(new Tool.Failure({ message: "A numeric issue requires its project." }))
               if (project === undefined)
                 return guard(
                   context,

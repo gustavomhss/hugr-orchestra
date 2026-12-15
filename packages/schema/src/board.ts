@@ -561,10 +561,13 @@ export const ReadInput = Schema.Struct({
 }).annotate({ identifier: "Board.ReadInput" })
 export type ReadInput = typeof ReadInput.Type
 
-// `board_read` without `project` lists the board's projects, so Maestro finds a key instead of guessing one.
+// The tool can also read by the exact card reference used in task dispatch.
 export const ReadToolInput = Schema.Struct({
   ...ReadInput.fields,
-  project: Key.pipe(optional).annotate({ description: "Omit to list the board's projects and their keys." }),
+  project: Key.pipe(optional).annotate({ description: "Project key for a project or numeric issue read." }),
+  card: Schema.String.check(Schema.isPattern(/^[A-Z]{2,6}-[1-9][0-9]*$/)).pipe(optional).annotate({
+    description: "Copy issue.ref from board_issue verbatim, e.g. APP-12. Omit project and issue.",
+  }),
 }).annotate({ identifier: "Board.ReadToolInput" })
 
 export const ProjectList = Schema.Struct({

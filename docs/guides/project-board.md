@@ -4,8 +4,9 @@
 
 With no projects, the screen says **No projects yet**: ask Maestro to plan a project and it shows up as soon as it has a board.
 
-When Maestro creates or updates a card, the result includes the project and numeric issue number
-for the next read. Maestro still has to read that card before assigning its work.
+When Maestro creates a card, the Board returns its full reference, such as `APP-12`.
+Maestro uses that same reference to read the card before assigning it and to tell the
+teammate which card to work on. A project key and numeric issue number also work for reads.
 
 ## The projects list
 

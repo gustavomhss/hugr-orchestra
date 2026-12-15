@@ -127,4 +127,8 @@ No alvo `bb503fc413e8356a83b57f2595d553df0b8a9ebf`, a implementação do Board e
 
 ## Board issue handoff after [#2017](https://github.com/gustavomhss/hugr-orchestra/pull/2017)
 
-When `board_issue` returns an issue, its output includes `board_read` with the project key and integer issue number. Pass that object unchanged to `board_read` and verify the card before dispatch. Creating or updating the issue still leaves the read outstanding. The handoff grants no dispatch authority.
+When `board_issue` returns an issue, its output includes `board_read` with the project key and integer issue number. The numeric form requires an integer, including on the subsequent read. Creating or updating the issue still leaves the read outstanding. The handoff grants no dispatch authority.
+
+[Run 49438248322](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49438248322) recorded an integer on issue creation and a quoted number in the following read. The refusal ended the attempt before delegation. The session export does not retain the provider response bytes.
+
+With [#2024](https://github.com/gustavomhss/hugr-orchestra/pull/2024), Maestro can reuse `issue.ref` as `board_read.card` and later as `task.card`. The Board tool resolves the key and number internally. Verify the returned card identity before dispatch. The numeric read remains available separately.
