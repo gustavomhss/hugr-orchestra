@@ -2,6 +2,7 @@ import { createMemo, createSignal, For, Show } from "solid-js"
 import { Option, Schema } from "effect"
 import { useI18n, type UiI18n } from "@orchestra/ui/context/i18n"
 import { BasicTool, GenericTool } from "../basic-tool"
+import { planningOptionView } from "./planning-option-view"
 import { ToolRegistry, type ToolProps } from "./registry"
 
 // Only the native two-text-part result is understood here. These are display
@@ -74,43 +75,161 @@ function forest(input: typeof tree.Type) {
   return paths
 }
 
-function validRevision(value: typeof revision.Type) {
+function revisionForests(value: typeof revision.Type) {
   const direct = value.direct.map((item) => item.id)
   const keys = [...direct, ...value.transitive.map((item) => item.id), ...value.preserved, ...value.unknown]
-  if (value.baseline === value.candidate || !unique(keys, 256)) return false
+  if (value.baseline === value.candidate || !unique(keys, 256)) return
   const complete = value.coverage === "complete"
-  if (complete ? value.unknown.length : value.preserved.length) return false
-  if (value.next !== (!complete ? "complete-projections" : direct.length ? "review-impact" : "no-declared-impact")) return false
+  if (complete ? value.unknown.length : value.preserved.length) return
+  if (value.next !== (!complete ? "complete-projections" : direct.length ? "review-impact" : "no-declared-impact")) return
   if (value.direct.some(({ reasons }) => !unique(reasons, 3)
-    || (reasons.length > 1 && (reasons.includes("added") || reasons.includes("removed"))))) return false
+    || (reasons.length > 1 && (reasons.includes("added") || reasons.includes("removed"))))) return
   const trees = value.witnessTrees
   const baseline = forest(trees.baseline)
   const candidate = forest(trees.candidate)
-  if (!baseline || !candidate) return false
+  if (!baseline || !candidate) return
   for (const side of [trees.baseline, trees.candidate]) {
-    if (side.seeds.some((key) => !direct.includes(key)) || side.steps.some((step) => !keys.includes(step.id))) return false
+    if (side.seeds.some((key) => !direct.includes(key)) || side.steps.some((step) => !keys.includes(step.id))) return
   }
   for (const item of value.direct) {
     const before = item.reasons.some((reason) => reason !== "added" && reason !== "dependency_added")
     const after = item.reasons.some((reason) => reason !== "removed" && reason !== "dependency_removed")
-    if (trees.baseline.seeds.includes(item.id) !== before || trees.candidate.seeds.includes(item.id) !== after) return false
+    if (trees.baseline.seeds.includes(item.id) !== before || trees.candidate.seeds.includes(item.id) !== after) return
   }
-  if (value.preserved.some((key) => baseline.has(key) || candidate.has(key))) return false
-  return value.transitive.every((item) => {
+  if (value.preserved.some((key) => baseline.has(key) || candidate.has(key))) return
+  const valid = value.transitive.every((item) => {
     const path = (item.side === "baseline" ? baseline : candidate).get(item.id)
     return path?.seed === item.seed && path.via === item.via && path.depth === item.depth
   })
+  if (valid) return { baseline, candidate }
 }
 
-function validScenario(value: typeof wind.Type) {
-  if (!unique(value.scenarios.map((item) => item.id), 8)) return false
-  const sets = value.scenarios.map((item) => {
-    if (!item.direct.length || !forest({ seeds: item.direct, steps: item.transitive })) return
-    if (value.coverage === "complete" ? item.unknown.length : item.unaffected.length) return
+function scenarioForests(value: typeof wind.Type) {
+  if (!unique(value.scenarios.map((item) => item.id), 8)) return
+  const result: { item: typeof scenario.Type; paths: Paths; signature: string }[] = []
+  for (const item of value.scenarios) {
+    if (!item.direct.length || (value.coverage === "complete" ? item.unknown.length : item.unaffected.length)) return
+    const paths = forest({ seeds: item.direct, steps: item.transitive })
     const nodes = [...item.direct, ...item.transitive.map((step) => step.id), ...item.unknown, ...item.unaffected]
-    if (unique(nodes, 128)) return nodes.sort().join(" ")
-  })
-  return sets.every((set) => set && set === sets[0])
+    if (!paths || !unique(nodes, 128)) return
+    const signature = nodes.sort().join(" ")
+    if (result.length && result[0]?.signature !== signature) return
+    result.push({ item, paths, signature })
+  }
+  return result
+}
+
+type Paths = NonNullable<ReturnType<typeof forest>>
+type Translator = UiI18n["t"]
+
+// One path to a farthest reported dependent, never a splice of two revisions.
+// The validated forest contains at most 128 nodes and depth falls on every hop.
+function trail<T extends { id: string; depth: number }>(steps: readonly T[], side: (step: T) => Paths) {
+  const end = steps.reduce<T | undefined>((best, step) =>
+    !best || step.depth > best.depth || (step.depth === best.depth && step.id < best.id) ? step : best, undefined)
+  if (!end) return
+  const paths = side(end)
+  const nodes = [end.id]
+  let node = paths.get(end.id)
+  while (node && node.depth > 0) {
+    nodes.push(node.via)
+    node = paths.get(node.via)
+  }
+  return { end, nodes: nodes.reverse() }
+}
+
+const changeKeys = {
+  added: "ui.planning.added",
+  removed: "ui.planning.removed",
+  fingerprint: "ui.planning.fingerprint",
+  dependency_added: "ui.planning.dependencyAdded",
+  dependency_removed: "ui.planning.dependencyRemoved",
+} as const
+
+function workList(item: typeof scenario.Type | typeof revision.Type, partial: boolean, t: Translator) {
+  const comparison = "preserved" in item
+  const direct = comparison
+    ? item.direct.map((entry) => entry.id + " · " + entry.reasons.map((key) => t(changeKeys[key])).join(", "))
+    : item.direct
+  const downstream = item.transitive.map((entry) => entry.id)
+  const outside = partial ? item.unknown : comparison ? item.preserved : item.unaffected
+  return {
+    observed: direct.length + downstream.length,
+    total: direct.length + downstream.length + outside.length,
+    groups: [
+      { title: t(comparison ? "ui.planning.changes" : "ui.planning.origins"), entries: direct },
+      { title: t("ui.planning.dependents"), entries: downstream },
+      { title: t(partial ? "ui.planning.unknownWork" : "ui.planning.outside"), entries: outside },
+    ],
+    note: partial ? t("ui.planning.incomplete") : outside.length
+      ? t(direct.length ? "ui.planning.noPath" : "ui.planning.freshness") : "",
+    empty: t(direct.length ? "ui.planning.noDownstream" : "ui.planning.noChanges"),
+  }
+}
+
+type Impact = ReturnType<typeof workList> & { path: readonly string[] | undefined; caption: string }
+
+function ImpactPreview(props: { value: Impact }) {
+  const t = useI18n().t
+  const [expanded, expand] = createSignal(false)
+  const path = props.value.path ?? []
+  const groups = props.value.groups
+  const more = path.length > 5 || groups.some((group) => group.entries.length > 2)
+  const route = () => {
+    if (expanded() || path.length <= 5) return path.join(" → ")
+    return [path.slice(0, 2).join(" → "), t("ui.planning.middle", { count: path.length - 4 }),
+      path.slice(-2).join(" → ")].join(" ")
+  }
+  return (
+    <div data-component="planning-impact" style={{
+      display: "grid", "grid-template-columns": "minmax(0, 1fr)", gap: "8px", "margin-block": "8px",
+    }}>
+      <div>
+        <Show when={path.length > 0} fallback={<strong>{props.value.empty}</strong>}>
+          <div style={{ color: "var(--v2-text-text-muted)" }}>{props.value.caption}</div>
+          <bdi dir="ltr" style={{ "font-weight": "var(--font-weight-medium)", color: "var(--v2-text-text-base)" }}>
+            {route()}
+          </bdi>
+        </Show>
+      </div>
+      <dl style={{
+        display: "grid", gap: "8px", margin: "0",
+        "grid-template-columns": "repeat(auto-fit, minmax(min(100%, 10rem), 1fr))",
+      }}>
+        <For each={groups}>
+          {(group) => (
+            <div style={{
+              "min-width": "0", padding: "8px", "border-radius": "6px",
+              background: "var(--v2-background-bg-layer-02)",
+            }}>
+              <dt style={{ "font-weight": "var(--font-weight-medium)" }}>{group.title} · {group.entries.length}</dt>
+              <dd style={{ margin: "0" }}>
+                <For each={expanded() ? group.entries : group.entries.slice(0, 2)}>
+                  {(entry) => <div><bdi dir="ltr">{entry}</bdi></div>}
+                </For>
+                <Show when={!expanded() && group.entries.length > 2}>
+                  <span>{t("ui.planning.more", { count: group.entries.length - 2 })}</span>
+                </Show>
+              </dd>
+            </div>
+          )}
+        </For>
+      </dl>
+      <Show when={props.value.note}>
+        <div style={{ color: "var(--v2-text-text-muted)" }}>{props.value.note}</div>
+      </Show>
+      <Show when={more}>
+        <button
+          type="button"
+          aria-expanded={expanded()}
+          style={{ "justify-self": "start", cursor: "pointer", color: "var(--v2-text-text-accent)", "min-height": "28px" }}
+          onClick={() => expand((open) => !open)}
+        >
+          {t(expanded() ? "ui.planning.hide" : "ui.planning.show")}
+        </button>
+      </Show>
+    </div>
+  )
 }
 
 function validRow(item: typeof row.Type, target: "task" | "relay") {
@@ -173,45 +292,53 @@ function proposal(value: typeof handoff.Type, t: UiI18n["t"]) {
 function summarize(props: ToolProps, t: UiI18n["t"]) {
   if (props.status !== "completed" || props.hideDetails || props.metadata.truncated) return
   const name = props.input.name
-  if (name !== "plan-wind-tunnel" && name !== "plan-revision-diff" && name !== "plan-proof-map" && name !== "plan-handoff") return
+  if (name !== "plan-wind-tunnel" && name !== "plan-revision-diff" && name !== "plan-proof-map" &&
+    name !== "plan-handoff" && name !== "plan-option-core") return
   if (typeof props.output !== "string" || props.output.length > 65536) return
   const report = Option.getOrUndefined(readEnvelope(props.output))?.content[0].text
   if (!report) return
+  if (name === "plan-option-core") return planningOptionView(report, t)
   if (name === "plan-handoff") {
     const value = Option.getOrUndefined(readHandoff(report))
     return value && proposal(value, t)
   }
   const scope = (mode: typeof coverage.Type) => t(mode === "partial" ? "ui.planning.partial" : "ui.planning.complete")
-  const impact = (value: typeof scenario.Type | typeof revision.Type) => t("ui.planning.impact", {
-    direct: value.direct.length, downstream: value.transitive.length, unknown: value.unknown.length,
-  })
   if (name === "plan-wind-tunnel") {
     const value = Option.getOrUndefined(readWind(report))
-    if (!value || !validScenario(value)) return
+    if (!value) return
+    const scenarios = scenarioForests(value)
+    if (!scenarios) return
     return {
       name, scope: scope(value.coverage),
-      views: value.scenarios.map((item) => {
-        const step = item.transitive[0]
-        return {
-          title: t("ui.planning.scenario", { id: item.id }),
-          counts: impact(item),
-          label: t(step ? "ui.planning.edge" : "ui.planning.source"),
-          witness: step ? step.via + " → " + step.id : item.direct[0],
-        }
-      }),
+      views: scenarios.map(({ item, paths }) => ({
+        title: t("ui.planning.scenario", { id: item.id }),
+        impact: () => ({
+          ...workList(item, value.coverage === "partial", t),
+          path: trail(item.transitive, () => paths)?.nodes,
+          caption: t("ui.planning.route"),
+        }),
+      })),
     }
   }
   if (name === "plan-revision-diff") {
     const value = Option.getOrUndefined(readRevision(report))
-    if (!value || !validRevision(value)) return
-    const step = value.transitive[0]
+    if (!value) return
+    const trees = revisionForests(value)
+    if (!trees) return
     return {
       name, scope: scope(value.coverage),
       views: [{
         title: t("ui.planning.revision") + " · " + value.baseline + " → " + value.candidate,
-        counts: impact(value),
-        label: t(step ? "ui.planning.edge" : "ui.planning.source"),
-        witness: step ? value[step.side] + " · " + step.via + " → " + step.id : value.direct[0]?.id,
+        impact: () => {
+          const route = trail(value.transitive, (step) => trees[step.side])
+          const side = route?.end.side
+          return {
+            ...workList(value, value.coverage === "partial", t),
+            path: route?.nodes,
+            caption: side ? t(side === "baseline" ? "ui.planning.before" : "ui.planning.after",
+              { revision: value[side] }) : "",
+          }
+        },
       }],
     }
   }
@@ -247,12 +374,20 @@ ToolRegistry.register({
           // Reset the preview on a different receipt. Selection never reparses the payload.
           const [index, select] = createSignal(0)
           const current = () => result.views[index()]
+          const preview = createMemo(() => {
+            const view = current()
+            return view && "impact" in view ? view.impact() : undefined
+          })
+          const summary = () => {
+            const view = current()
+            return view && "counts" in view ? view : undefined
+          }
           return (
             <section data-component="planning-result" style={{ "min-width": "0", "overflow-wrap": "anywhere" }}>
               <div style={{ "border-inline-start": "2px solid var(--border-weak-base)", "padding-inline-start": "12px" }}>
                 <Show when={result.views.length > 1} fallback={<strong>{current()?.title}</strong>}>
                   <select
-                    aria-label={i18n.t("ui.planning.choose")}
+                    aria-label={i18n.t(result.name === "plan-option-core" ? "ui.planning.optionChoose" : "ui.planning.choose")}
                     style={{ "max-width": "100%", color: "var(--text-strong)", background: "var(--surface-base)" }}
                     onChange={(event) => select(event.currentTarget.selectedIndex)}
                   >
@@ -260,11 +395,28 @@ ToolRegistry.register({
                   </select>
                 </Show>
                 <div aria-live="polite" aria-atomic="true">
-                  <div>{result.scope} · {current()?.counts}</div>
-                  <Show when={current()?.witness}>
-                    <div>{current()?.label} <bdi dir="ltr">{current()?.witness}</bdi></div>
+                  <Show when={summary()}>
+                    {(detail) => (
+                      <>
+                        <div>{result.scope} · {detail().counts}</div>
+                        <Show when={detail().witness}>
+                          <div>{detail().label} <bdi dir="ltr">{detail().witness}</bdi></div>
+                        </Show>
+                      </>
+                    )}
+                  </Show>
+                  <Show when={preview()}>
+                    {(detail) => (
+                      <span style={{ color: "var(--v2-text-text-muted)" }}>
+                        {result.scope} · {i18n.t("ui.planning.reached", {
+                          count: detail().observed,
+                          total: detail().total,
+                        })}
+                      </span>
+                    )}
                   </Show>
                 </div>
+                <Show keyed when={preview()}>{(value) => <ImpactPreview value={value} />}</Show>
               </div>
               <BasicTool {...props} icon="mcp" hasContent defer={props.deferContent}
                 trigger={{ title: i18n.t("ui.planning.raw"), subtitle: result.name }}>

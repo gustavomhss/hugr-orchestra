@@ -25,6 +25,27 @@ const proof = {
   rows: [{ id: "contract", instruction: "quoted", oracle: "advisory", step: "build", control: "review" }],
 }
 
+const optionCase = {
+  scope: "declared-options-only", revision: "r17", coverage: "complete", status: "all-blocked",
+  items: ["A", "B", "C", "D"].map((id) => ({ id, source: "evidence not shown by default" })),
+  byOption: [
+    { id: "cache", artifactSha256: "a".repeat(64), violations: ["A", "B"], missing: ["D"] },
+    { id: "remote", artifactSha256: "b".repeat(64), violations: ["A", "C"], missing: [] },
+    { id: "combined", artifactSha256: "c".repeat(64), violations: ["A", "B", "C"], missing: [] },
+  ].toSorted((a, b) => a.id.localeCompare(b.id)).map(({ id, artifactSha256, violations, missing }) => ({
+    id, artifactSha256, cells: ["A", "B", "C", "D"].map((item) => ({
+      item, state: violations.includes(item) ? "violates" : missing.includes(item) ? "unknown" : "meets",
+      ref: "evidence not shown by default",
+    })),
+  })),
+  core: ["A"],
+  necessity: [{ item: "A", optionId: "cache" }],
+  minimalReopenings: [
+    { items: ["A", "B"], options: [{ id: "cache", missing: ["D"] }] },
+    { items: ["A", "C"], options: [{ id: "remote", missing: [] }] },
+  ],
+}
+
 // Wire fixtures exercise presentation, not whether a live planner produced the declaration.
 function result(value: unknown) {
   return JSON.stringify({ content: [
@@ -41,12 +62,57 @@ async function show(page: Page, name: string, output: string, tool = "maestro_ar
   return page.locator('[data-component="planning-result"]')
 }
 
+test("option diagnosis separates the reported core from each option's full violations", async ({ page }, info) => {
+  const output = result(optionCase)
+  const card = await show(page, "plan-option-core", output)
+  const selector = card.getByRole("combobox", { name: "Inspect declared alternatives" })
+  await expect(card).toContainText("Reported blocking core: A")
+  await expect(selector.locator("option")).toHaveCount(3)
+  await selector.selectOption({ label: "All declared options blocked · cache" })
+  await expect(card).toContainText("Full violations for cache: A, B")
+  await expect(card).toContainText("Missing evidence: D")
+  await expect(card).not.toContainText("evidence not shown by default")
+  await info.attach("minimal-changes-with-evidence-gap", { body: await card.screenshot(), contentType: "image/png" })
+  await selector.selectOption({ label: "All declared options blocked · remote" })
+  await expect(card).toContainText("Full violations for remote: A, C")
+  await expect(card).toContainText("Feasibility unverified")
+  await selector.selectOption({ label: "Broader change set · combined" })
+  await expect(card).toContainText("Full violations for combined: A, B, C")
+  await expect(card).toContainText("Feasibility unverified")
+  await expect(card).not.toContainText("Missing evidence: D")
+  await info.attach("broader-change-set-still-visible", { body: await card.screenshot(), contentType: "image/png" })
+  await card.getByRole("button", { name: /Raw result/ }).press("Enter")
+  expect(await card.locator("pre").textContent()).toBe(output)
+})
+
+test("option diagnosis rejects a reopening set which omits a declared blocker", async ({ page }) => {
+  const card = await show(page, "plan-option-core", result({
+    ...optionCase, minimalReopenings: [{ ...optionCase.minimalReopenings[0], items: ["A"] }, optionCase.minimalReopenings[1]],
+  }))
+  await expect(page.locator('[data-slot="basic-tool-tool-subtitle"]')).toHaveText("plan-option-core")
+  await expect(card).toHaveCount(0)
+})
+
+test("a partial comparison does not show a blocking core or recommend loosening constraints", async ({ page }) => {
+  const { core, necessity, minimalReopenings, ...partial } = optionCase
+  const card = await show(page, "plan-option-core", result({
+    ...partial, coverage: "partial", status: "UNKNOWN",
+    byOption: partial.byOption.map((row) => ({ ...row, cells: row.cells.filter((cell) => cell.item !== "C") })),
+  }))
+  await expect(card).toContainText("Partial comparison · No blocking core")
+  await expect(card).toContainText("Omitted cells: 3 · Unknown cells: 1")
+  await expect(card).not.toContainText("Reported blocking core")
+})
+
 test("partial scenario separates unknown tasks and keeps the exact raw result", async ({ page }, info) => {
   const output = result(wind)
   const card = await show(page, "plan-wind-tunnel", output)
   await expect(card).toHaveCount(1)
   await expect(card.getByText("Scenario contract", { exact: true })).toBeVisible()
-  await expect(card.getByText("Partial projection · Direct: 1 · Downstream: 1 · Unknown: 1")).toBeVisible()
+  await expect(card.getByText("Partial projection · Within declared impact: 2 of 3")).toBeVisible()
+  await expect(card.getByText("Undetermined · 1").locator("..")).toContainText("billing")
+  await expect(card.getByText("Missing links can hide further impact.")).toBeVisible()
+  await expect(card).not.toContainText("Outside declared impact")
   await expect(card.getByText("api → checkout", { exact: true })).toBeVisible()
   const disclosure = card.getByRole("button", { name: /Raw result/ })
   await expect(disclosure).toHaveAttribute("aria-expanded", "false")
@@ -71,7 +137,10 @@ test("keyboard selection switches projected impact without changing the raw comp
   await expect(card.getByText("api → checkout", { exact: true })).toBeVisible()
   await choice.press("End")
   await expect(choice).toHaveValue("Scenario invoice")
-  await expect(card.getByText("Partial projection · Direct: 1 · Downstream: 0 · Unknown: 2")).toBeVisible()
+  await expect(card.getByText("Partial projection · Within declared impact: 1 of 3")).toBeVisible()
+  await expect(card.getByText("No downstream impact observed in this projection.")).toBeVisible()
+  await expect(card.getByText("Undetermined · 2").locator("..")).toContainText("checkout")
+  await expect(choice).toBeFocused()
   await expect(card.getByText("billing", { exact: true })).toBeVisible()
   await expect(card.getByText("api → checkout", { exact: true })).toHaveCount(0)
   await info.attach("selected scenario", { body: await card.screenshot(), contentType: "image/png" })
@@ -93,7 +162,94 @@ for (const oracle of ["scope-drift", "invalid-scope", "scope-unpinned"]) {
 
 test("revision witness stays on the reported side", async ({ page }) => {
   const card = await show(page, "plan-revision-diff", result(revision))
-  await expect(card.getByText("before · checkout → summary", { exact: true })).toBeVisible()
+  await expect(card.getByText("Before · before", { exact: true })).toBeVisible()
+  await expect(card.getByText("checkout → summary", { exact: true })).toBeVisible()
+  await expect(card.getByText("checkout · dependency removed", { exact: true })).toBeVisible()
+})
+
+// Partial projections can pick different versions at adjacent nodes. Pricing
+// chooses the candidate, but receipt is reachable only in the baseline.
+const split = {
+  scope: "declared-revisions", baseline: "r17", candidate: "r18", coverage: "partial",
+  direct: [{ id: "api", reasons: ["fingerprint"] }, { id: "currency", reasons: ["fingerprint"] }],
+  transitive: [
+    { id: "pricing", via: "currency", depth: 1, side: "candidate", seed: "currency" },
+    { id: "receipt", via: "pricing", depth: 2, side: "baseline", seed: "api" },
+  ],
+  preserved: [], unknown: ["billing"], next: "complete-projections",
+  witnessTrees: {
+    baseline: { seeds: ["api", "currency"], steps: [
+      { id: "pricing", via: "api", depth: 1 }, { id: "receipt", via: "pricing", depth: 2 },
+    ] },
+    candidate: { seeds: ["api", "currency"], steps: [{ id: "pricing", via: "currency", depth: 1 }] },
+  },
+}
+
+test("the path uses one forest even when an intermediate witness changed sides", async ({ page }, info) => {
+  const card = await show(page, "plan-revision-diff", result(split))
+  await expect(card.getByText("Before · r17", { exact: true })).toBeVisible()
+  await expect(card.getByText("api → pricing → receipt", { exact: true })).toBeVisible()
+  await expect(card).not.toContainText("currency → pricing → receipt")
+  await expect(card.getByText("api · fingerprint changed", { exact: true })).toBeVisible()
+  await expect(card.getByText("billing", { exact: true })).toBeVisible()
+  await expect(card).not.toContainText("Outside declared impact")
+  await info.attach("baseline path", { body: await card.screenshot(), contentType: "image/png" })
+})
+
+test("an impossible cross-revision path stays generic", async ({ page }) => {
+  const output = result({ ...split, transitive: split.transitive.map((step) => ({ ...step, seed: "currency" })) })
+  const card = await show(page, "plan-revision-diff", output)
+  await expect(page.locator('[data-slot="basic-tool-tool-subtitle"]')).toHaveText("plan-revision-diff")
+  await expect(card).toHaveCount(0)
+})
+
+test("complete comparison separates preserved work from execution evidence", async ({ page }) => {
+  const card = await show(page, "plan-revision-diff", result({ ...revision, preserved: ["billing"] }))
+  await expect(card.getByText("Outside declared impact · 1", { exact: true })).toBeVisible()
+  await expect(card.getByText("billing", { exact: true })).toBeVisible()
+  await expect(card).toContainText("Independence is not verified.")
+  await expect(card).not.toContainText("Undetermined")
+})
+
+test("narrow path preview names skipped work and resets when switching scenarios", async ({ page }, info) => {
+  const stages = ["api", "contract", "pricing", "quote", "checkout", "receipt"]
+  const sibling = "billing-" + "x".repeat(56)
+  const output = result({
+    scope: "declared-graph", coverage: "complete",
+    scenarios: [
+      {
+        id: "contract", direct: ["api"], unknown: [], unaffected: [sibling],
+        transitive: stages.slice(1).map((id, i) => ({ id, via: stages[i], depth: i + 1 })),
+      },
+      { id: "invoice", direct: [sibling], unknown: [], unaffected: [...stages].sort(), transitive: [] },
+    ],
+  })
+  const card = await show(page, "plan-wind-tunnel", output)
+  await page.setViewportSize({ width: 360, height: 840 })
+  const trail = card.getByText("api → contract … 2 in between … checkout → receipt", { exact: true })
+  await expect(trail).toBeVisible()
+  await expect(card.getByText("Outside declared impact · 1", { exact: true })).toBeVisible()
+  await expect(card.getByText(sibling, { exact: true })).toBeVisible()
+  await expect(card.getByText("+3 more", { exact: true })).toBeVisible()
+  await expect(card.getByText("quote", { exact: true })).toHaveCount(0)
+  await expect.poll(() => card.evaluate((node) =>
+    node.scrollWidth <= node.clientWidth && node.getBoundingClientRect().width <= 360,
+  )).toBe(true)
+  await info.attach("narrow impact", { body: await card.screenshot(), contentType: "image/png" })
+  const details = card.getByRole("button", { name: "Show full path and work list" })
+  await expect(details).toHaveAttribute("aria-expanded", "false")
+  await details.press("Enter")
+  await expect(card.getByText(stages.join(" → "), { exact: true })).toBeVisible()
+  await expect(card.getByText("quote", { exact: true })).toBeVisible()
+  await expect(card.getByRole("button", { name: "Show less" })).toHaveAttribute("aria-expanded", "true")
+  const choice = card.getByRole("combobox", { name: "Compare scenarios" })
+  await choice.press("End")
+  await expect(choice).toHaveValue("Scenario invoice")
+  await expect(details).toHaveAttribute("aria-expanded", "false")
+  await expect(card.getByText("Outside declared impact · 6", { exact: true })).toBeVisible()
+  await expect(card.getByText(stages.join(" → "), { exact: true })).toHaveCount(0)
+  await card.getByRole("button", { name: /Raw result/ }).press("Enter")
+  await expect(card.locator("pre")).toHaveJSProperty("textContent", output)
 })
 
 test("stale digest supersedes an apparent criterion match", async ({ page }) => {

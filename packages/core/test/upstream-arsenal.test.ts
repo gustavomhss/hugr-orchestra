@@ -407,8 +407,7 @@ describe("Upstream Arsenal authoring access", () => {
         ],
       } }
       expect((yield* handlers.execute(request, context).pipe(Effect.flip)).message).toStartWith("Describe this Arsenal capability")
-      const described = textResult(yield* handlers.describe({ name }, context))
-      expect(decode(described.content[0].text)).toMatchObject({ name, effects: [] })
+      expect(decode(yield* handlers.describe({ name }, context))).toMatchObject({ name, effects: [] })
       const rendered = yield* handlers.execute(request, context)
       const report = textResult(rendered)
       expect(decode(report.content[0].text)).toMatchObject({
