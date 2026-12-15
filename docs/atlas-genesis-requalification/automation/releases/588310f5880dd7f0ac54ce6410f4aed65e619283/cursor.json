@@ -1,0 +1,172 @@
+{
+  "policies": {
+    "orchestra.s1": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "orchestra.s1": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "orchestra.interfaces": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "orchestra.interfaces": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "orchestra.s3.agents": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "orchestra.s3.agents": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "atlas-continuity-rag-genesis": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "atlas-continuity-rag-genesis": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "s5-isolated-20261129": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "s5-isolated-20261129": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "genesis-root": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "genesis-root": [
+            "/root"
+          ]
+        }
+      }
+    }
+  },
+  "runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "capture": "c48b2807247707222e9e9854f43a08d7655b12fe",
+  "archive_sha256": "626cf549fe05d445e4d17523f65a8bd0a4f6f81fa089fe1ca9b559a7b787f7b1",
+  "scopes": [
+    {
+      "lane": "S1",
+      "scope": "orchestra.s1",
+      "candidate_id": "35b6b91da8ff342c443c2777e4125a0b2a206bb0329b0442e23e0365a62691ca",
+      "candidate_sha256": "5e5231a130a17bc5038c5cf0917fceb7aa7c5974ebebde734ec5446f1e8abae5",
+      "request_sha256": "88a98564f3e5867f404e99b7e54b3e27465955596d8b66291b20e508dd975eb4",
+      "approval_sha256": "3ac9bc1edcb10f0eb6012ee9c2da63aa66a1a14fb9f0fe346ca01d8ab51fee0b",
+      "prior_manifest": "778c78cd9ebfcddc24e806d608f990da7c432d6c3a27fbfe252d3ef71444525b",
+      "source": "588310f5880dd7f0ac54ce6410f4aed65e619283",
+      "head": "588310f5880dd7f0ac54ce6410f4aed65e619283",
+      "incremental": true,
+      "reviewers": [
+        "delta38a",
+        "delta38b"
+      ],
+      "manifest": "0ca1ef369fd4062113112ecad7a3f504d1a42ddcaa84692fd4b5e0fedecaf478"
+    },
+    {
+      "lane": "S2",
+      "scope": "orchestra.interfaces",
+      "candidate_id": "dbb1347d40f9aa4e9c0668ccaee1f933fd48eb8731d1b21975958ba603b783a9",
+      "candidate_sha256": "420e81395205e304e4e9fd1d19c9c9427f4043c3106ce7322b2e98c48b01e9fb",
+      "request_sha256": "f008d03881f9b9d545db158e31ccc0380897053da9d00d8abaabc0d073d8761c",
+      "approval_sha256": "5b56101b5c1ab43e598218cc547479b4db31d0fd3f7e9ef6b8208ec6621cce70",
+      "prior_manifest": "a744d971229ebd2141046408498b8ba2b7c00337c3a44e1cfd7167b7553977ca",
+      "source": "d1c269cc8d3e5964234405d1b0a431d94a9fb171",
+      "head": "d1c269cc8d3e5964234405d1b0a431d94a9fb171",
+      "incremental": true,
+      "reviewers": [
+        "s3a",
+        "s3b"
+      ],
+      "manifest": "a744d971229ebd2141046408498b8ba2b7c00337c3a44e1cfd7167b7553977ca"
+    },
+    {
+      "lane": "S3",
+      "scope": "orchestra.s3.agents",
+      "candidate_id": "0153d89e235402d3c7fc9b37e17dcd9064c4b7098216c334ec595e6062ed5233",
+      "candidate_sha256": "115cf1cb377a15c2a954132a1479f514431fac4d27b23fb294f23096d47066ca",
+      "request_sha256": "b56312e535f4498449e4c4dffa18672653cc61287c41adf375307ceb9aecfa8c",
+      "approval_sha256": "942dd117a4ead893fff7f94d2109f2f3a7d1d25bc72d9684d815b2e2f739191f",
+      "prior_manifest": "f6051fecbf70d43ee3b7cb0520eb903c1a06ded767cdecd7f43d0bec17166e03",
+      "source": "5d65bc602d086c5e08649cdcf529df06e4a74802",
+      "head": "5d65bc602d086c5e08649cdcf529df06e4a74802",
+      "incremental": true,
+      "reviewers": [
+        "parecer37a",
+        "parecer37b"
+      ],
+      "manifest": "f6051fecbf70d43ee3b7cb0520eb903c1a06ded767cdecd7f43d0bec17166e03"
+    },
+    {
+      "lane": "S4",
+      "scope": "atlas-continuity-rag-genesis",
+      "candidate_id": "58038f76374582fdc32e0f82e8c761b637e5a32fba850519eda3b14431c84832",
+      "candidate_sha256": "faac2a21d79c97d32f27c31031e6eb9454e27acb791edf333ea28bfa6d0d5327",
+      "request_sha256": "8044f16546d90bb16bc7c05cfee140cb054a334df95a89a14a32a376bf3535cc",
+      "approval_sha256": "b2ee04928ac5d48de186f47ed9c5a79783d010ab9761809b475c608e8a4a9544",
+      "prior_manifest": "30ae42b27198ca8d25a877e5c9d8294c7618972055a98cfd207dadfd1a2fcda3",
+      "source": "5d65bc602d086c5e08649cdcf529df06e4a74802",
+      "head": "5d65bc602d086c5e08649cdcf529df06e4a74802",
+      "incremental": true,
+      "reviewers": [
+        "parecer37a",
+        "parecer37b"
+      ],
+      "manifest": "30ae42b27198ca8d25a877e5c9d8294c7618972055a98cfd207dadfd1a2fcda3"
+    },
+    {
+      "lane": "S5",
+      "scope": "s5-isolated-20261129",
+      "candidate_id": "aeaa6257c23ddd01cca76177e58f26fe7a2aba2097a5e886593dfeec2f9f9efb",
+      "candidate_sha256": "7fb086a37f9218a2b29dc6dfe0bbd9688e19fb12e60fc83b917ce80e1a173611",
+      "request_sha256": "a29a9cd958188f2066a0997924afe5a1f189a14c153322c1d3fe8f1de7a1efa1",
+      "approval_sha256": "6ad58bd00886ac54a87e1817927fbc76bc20e06f759e97e2e6c817d2f94dd0d6",
+      "prior_manifest": "e2c885587f45ffd3235eb7e84a628f7ceb750616eeeef708e706a46b62cdb992",
+      "source": "588310f5880dd7f0ac54ce6410f4aed65e619283",
+      "head": "588310f5880dd7f0ac54ce6410f4aed65e619283",
+      "incremental": true,
+      "reviewers": [
+        "delta38a",
+        "delta38b"
+      ],
+      "manifest": "9a5840d7932c40c3c6e9e044e102c5835345180529268445d22fa3d58b5d6043"
+    }
+  ],
+  "baseline": "e9daeb27191678757a94a1a4ae026ef81b4e22e4",
+  "product": "588310f5880dd7f0ac54ce6410f4aed65e619283",
+  "archive": "54ce4463bdc41008201b710b66bf947d92adca98882eef7e80e57d90794f7555",
+  "filename": "atlas-genesis-588310f5880d.zip",
+  "run": 49588177985,
+  "generation": "f5c99834eeab6a662eb2357c159dbcb0b0381c6057bd13e8ef4ac1fc1430626c"
+}
