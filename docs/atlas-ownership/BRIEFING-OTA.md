@@ -6,7 +6,7 @@
 | --- | --- |
 | Repositório | `gustavomhss/hugr-orchestra` |
 | Branch de trabalho | `atlas-ownership-rollout` |
-| Base observada | `dev` em `e4187f20fb7b62261844508c83727fb27e811331` (#2040) |
+| Base observada | `dev` em `8816183efa6e3c2fafa908f624fd5fedb9f8d5df` (#2042) |
 | Entrega pedida ao próximo executor | Implementação, cobertura medida, testes Linux e PR para `dev` |
 | Material de apoio | [Critérios de aceite](ACEITE.md) e [prompt de retomada](PROMPT.md) |
 
@@ -17,6 +17,12 @@ O Genesis entrega 190 documentos em cinco escopos. Os 380 vínculos verificam re
 Na base acima, [OWN-COVERAGE.json](../../modules/atlas/.orchestra/skills/own/OWN-COVERAGE.json) enumera uma unidade, `packages/genesis`, relativa a `modules/atlas`. O caminho no monorepo é `modules/atlas/packages/genesis`. O [snapshot](../../modules/atlas/OWN-SNAPSHOT.json) ancora três arquivos. A [skill gerada](../../modules/atlas/.orchestra/skills/own/cGFja2FnZXMvZ2VuZXNpcw/SKILL.md) é um controle de partida. O snapshot do host na raiz e o catálogo de territórios na raiz ou em `modules/atlas` não foram encontrados nessa base. Verifique também a configuração efetiva de cada provedor antes de diagnosticar ausência em execução.
 
 As sete skills manuais de manutenção terminadas em `-ownership` na raiz orientam contribuidores. Preserve-as separadas das geradas. Siga [AGENTS.md](../../AGENTS.md), inclusive a proibição de incluir essas skills em `seat.skills`. O consumo em execução passa pela interface governada.
+
+## Ponto de partida verificado em 15/12/2026
+
+O [recibo do #2042](https://github.com/gustavomhss/hugr-orchestra/blob/d297b63609efed8548e74f1a51779feae916aec9/docs/atlas-genesis-requalification/automation/releases/8816183efa6e3c2fafa908f624fd5fedb9f8d5df/cursor.json) e a [CI Linux](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49630476756) identificam a geração `b96c846bb3c2d8aae7f7e56eb5d72312adf42d466cf55863fa9c3e247dd8a9fa`. O ZIP privado `atlas-genesis-8816183efa6e.zip` tem SHA-256 `3a0b1d11557aaf72645cc2569b4d780de28016a44048db3ce23c34748aa5b154`. Os hashes servem para reproduzir este corte. Consulte o cursor vigente se a base avançar. Registre separadamente a revisão das fontes do produto e a revisão do snapshot Own.
+
+Use o #2042 como caso de regressão entre pacotes. Compare `apps/desktop/src/main/desktop-main.ts`, `apps/desktop/src/main/background-cli.ts`, `apps/cli/src/services/daemon.ts` e o [guia de inicialização](../guides/desktop-startup.md). Peça ao agente que explique quem mantém o ciclo de vida do serviço quando o Desktop instalado no macOS encontra `owner-live`. A resposta deve separar a tentativa inicial com processo próprio da recuperação condicional por meio do serviço da CLI, registrar os limites de custódia e apontar as fontes. Isso testa uma decisão operacional atual. O nome do serviço ou do diretório não determina o seat responsável.
 
 ## Ordem de trabalho
 

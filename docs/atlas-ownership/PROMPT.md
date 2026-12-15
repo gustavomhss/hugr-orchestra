@@ -1,7 +1,9 @@
 # Prompt para o Codex
 
-Assuma a implementação do Ownership do Atlas no repositório gustavomhss/hugr-orchestra. Trabalhe na branch existente atlas-ownership-rollout, base dev. Leia AGENTS.md e docs/atlas-ownership/BRIEFING-OTA.md integralmente. Confira o estado atual e preserve o trabalho existente.
+Assuma o Ownership do Atlas em gustavomhss/hugr-orchestra na branch existente atlas-ownership-rollout, baseada na dev do #2042. Leia AGENTS.md, docs/atlas-ownership/BRIEFING-OTA.md e docs/atlas-ownership/ACEITE.md por inteiro. Confira a dev atual e preserve o trabalho existente.
 
-Execute o briefing até a entrega em código. Comece provando o fluxo completo em uma unidade real fora de modules/atlas, com fatos atuais, skill gerada e leitura nativa por atlas_context. Depois cubra o inventário elegível do Orchestra e automatize a manutenção incremental por merge. Teste também recusa, cobertura incompleta e reparo. Use GitHub e Actions Linux, sem testes no meu computador ou IA paga externa. Não invente fatos, donos ou ratificações. Preserve o Genesis e sua automação.
+Implemente a geração das skills de Ownership. Inventarie as unidades elegíveis antes de medir cobertura. Prove em uma unidade real fora de modules/atlas o fluxo de fonte e fato vigente até a skill gerada e a leitura pelo Maestro via atlas_context. Teste o caso CLI/Desktop do #2042, a recusa de conteúdo obsoleto e o reparo. Amplie para todo o inventário e automatize a atualização incremental por merge, incluindo arquivos novos, renomeados e removidos.
 
-Abra PR para dev, acompanhe a CI, corrija as falhas e conclua com merge verde quando autorizado e todos os critérios estiverem comprovados. Se faltar autoridade ou evidência, registre o bloqueio exato e avance nas frentes independentes. Entregue a cobertura com denominador, exclusões, provas de consumo, links de CI e pendências reais. Não pare no diagnóstico.
+Use GitHub e Actions Linux. Preserve o Genesis e a automação. Não use meu computador ou IA paga externa. Não invente fatos, donos ou ratificações. Registre bloqueios com a evidência que falta e avance nas frentes independentes.
+
+Abra PR para dev, acompanhe a CI e corrija falhas. Faça o merge somente com autorização, critérios comprovados e CI verde. Entregue cobertura de unidades e arquivos com denominadores, exclusões, provas de consumo e recusa, links de CI e pendências reais.

@@ -20,6 +20,7 @@ Exija igualdade de conjuntos por ID. Comparar somente as contagens esconde uma u
 | --- | --- |
 | Bootstrap e host | A unidade do módulo continua operando. Uma unidade de produto fora do módulo é lida pela raiz correta. |
 | Proveniência | Escolha uma afirmação por unidade piloto e trace fonte, revisão, fato, skill, recibo e decisão do agente. |
+| Caso #2042 | O agente distingue seleção inicial e recuperação do serviço local e cita fontes atuais da CLI e do Desktop. A leitura obsoleta é recusada após mudar uma âncora na cópia de teste. |
 | Determinismo | Duas gerações com as mesmas entradas produzem os mesmos arquivos, hashes e cobertura. |
 | Qualidade | Recuse como cobertura útil um artefato só com cabeçalhos, texto genérico ou alegações sem fonte. Não confunda ausência comprovada de relações com grafo incompleto. |
 | Escopo e acesso | O catálogo retorna metadados. A unidade exata retorna o conteúdo autorizado. ID aproximado, projeto alheio e papel sem permissão não ganham acesso. |

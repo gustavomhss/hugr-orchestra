@@ -2,6 +2,12 @@
 
 When the desktop app cannot start, it now says why instead of showing an empty window or nothing at all.
 
+## The CLI already has a session server
+
+On macOS, opening the installed app while the CLI is running can produce an `owner-live` message. In the default startup mode, Orchestra checks whether the registered local server is healthy and uses the same version and database. If those checks pass, the app connects to that server. Quitting the app leaves the CLI server running. Features that require a Desktop-owned process, including private activity approvals, remain unavailable in shared mode.
+
+Explicit server choices and launches that require activity custody never switch automatically. If the server belongs to another version or the registration cannot be verified, finish any active CLI work before closing the server and reopening the app. Keep the database and its execution lock in place.
+
 ## The local server does not come up
 
 Orchestra starts its own local server when it opens. If that server exits, the start screen shows the reason at once, followed by the last lines the server printed (for example a database or permission error). A server that is still running but has not answered yet gets up to two minutes before the app gives up on it. Before, you only saw that the server could not be reached. A database written by a newer Orchestra is not retried: the message says to update the app, and the server is not started again.
