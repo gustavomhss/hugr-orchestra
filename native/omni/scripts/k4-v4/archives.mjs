@@ -129,8 +129,9 @@ export function archives() {
   for (const [run, source, prefix, cells] of sets) {
     for (const cell of cells) expected.set(prefix + cell, { run, source, cell });
   }
-  const text = readFileSync(new URL("../k4-agent-judge.mjs", import.meta.url), "utf8");
-  const judge = { exact: digest(text), "restored-crlf": digest(text.replaceAll("\n", "\r\n")) };
+  // Compare the archived v2 receipts to the exact v2 source, including Windows checkout bytes.
+  const judge = { exact: "c6e60b0994c3adc738f54ec107d5b5de06a1f2bd18af25d411df1965daa9c4e9",
+    "restored-crlf": "eee9580ac62f62f1e131038cbb9917e378fa25656c79bd7dab4876486f4d1cff" };
   const seen = new Set();
   const data = history.cases.map((entry) => {
     const { run, source, target, language, mode, path } = entry;

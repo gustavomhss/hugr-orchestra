@@ -2,14 +2,15 @@
 import assert from "node:assert/strict";
 
 const WARM = 30;
-const PAIRS = WARM + 1000;
+// Never infer N from the wire: a truncated large run cannot qualify as a smaller one.
+const COUNTS = [1_000, 2_000, 4_000, 10_000, 12_000, 16_000, 24_000, 48_000, 64_000];
 const POSITION = 4;
 const DELAY_NS = 20_000_000;
 const FIELDS = ["arm", "matched", "mode", "pair", "phase", "pidNs", "totalNs"];
 const INJECTED_FIELDS = [...FIELDS, "injectedNs"].sort();
 
-function validate(record, phase, mode, pair, arm) {
-  const injected = pair === PAIRS && arm === "probe";
+function validate(record, phase, mode, pair, arm, end) {
+  const injected = pair === end && arm === "probe";
   assert.deepEqual(Object.keys(record).sort(), injected ? INJECTED_FIELDS : FIELDS, "unexpected K4 fields");
   assert.equal(record.phase, phase);
   assert.equal(record.mode, mode);
@@ -37,8 +38,9 @@ function score(std, probe) {
   function compare(label, read, limit) {
     const reference = std.map(read).sort((a, b) => a - b);
     const candidate = probe.map(read).sort((a, b) => a - b);
-    // Nearest ranks 500 and 950 of 1000, independently for each arm.
-    for (const [suffix, index] of [["p50", 499], ["p95", 949]]) {
+    // All approved counts are multiples of 20. The nearest ranks are exact in either arm.
+    const n = reference.length;
+    for (const [suffix, index] of [["p50", n / 2 - 1], ["p95", 19 * n / 20 - 1]]) {
       const standardNs = reference[index];
       const probeNs = candidate[index];
       const limitNs = limit(standardNs);
@@ -69,10 +71,12 @@ function negativeControl(std, probe, metrics, injectedNs) {
 }
 
 /** Fail closed on incomplete or ambiguous wire data. Keep the A/A verdict separate from the negative replay. */
-export function judgeAgent(records, phase, mode) {
+export function judgeAgent(records, phase, mode, samples = 1000) {
+  assert(COUNTS.includes(samples), "invalid K4 sample count");
   assert(["control", "margin", "official"].includes(phase), "invalid K4 phase");
   assert(["series", "parallel"].includes(mode), "invalid K4 mode");
-  const pairs = phase === "control" ? PAIRS + 1 : PAIRS;
+  const end = WARM + samples;
+  const pairs = phase === "control" ? end + 1 : end;
   assert(Array.isArray(records) && records.length === pairs * 2 + 1, "incorrect K4 record count");
   assert.deepEqual(records.at(-1), { end: true }, "missing final K4 marker");
   const measured = { std: [], probe: [] };
@@ -80,13 +84,13 @@ export function judgeAgent(records, phase, mode) {
     const order = pair % 2 === 0 ? ["probe", "std"] : ["std", "probe"];
     for (const [offset, arm] of order.entries()) {
       const record = records[pair * 2 + offset];
-      validate(record, phase, mode, pair, arm);
-      if (pair >= WARM && pair < PAIRS) measured[arm].push(record);
+      validate(record, phase, mode, pair, arm, end);
+      if (pair >= WARM && pair < end) measured[arm].push(record);
     }
   }
   const metrics = score(measured.std, measured.probe);
   const pass = metrics.every((metric) => metric.pass);
   if (phase !== "control") return { pass, metrics };
-  const negative = negativeControl(measured.std, measured.probe, metrics, records[PAIRS * 2].injectedNs);
+  const negative = negativeControl(measured.std, measured.probe, metrics, records[end * 2].injectedNs);
   return { pass: pass && negative.pass, metrics, baselinePass: pass, negative };
 }

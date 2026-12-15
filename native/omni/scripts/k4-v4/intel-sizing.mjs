@@ -6,6 +6,7 @@ import {basename} from "node:path";
 import {sources} from "../k4-agent.mjs";
 import {judgeAgent} from "../k4-agent-judge.mjs";
 import {settled} from "../k4-isolation.mjs";
+import {projection} from "./capacity.mjs";
 import {grid,sample,sizes} from "./precision.mjs";
 
 const env=process.env;
@@ -17,7 +18,7 @@ const previous="docs/evidence/qualification-2026-12-03/runs/509bab99/design.json
 const original=digest(previous);
 assert.equal(original,"cd800c84b9656e63ac5f2dcc7cc7a434427cb836bf6156d1632490d3411fd01b");
 const protocol=digest("docs/k4-v4.md");
-assert.equal(protocol,"6d15c5e0afac64cabddcf1ba9361defc7b440183c5336209334cfb1a639218c3");
+assert.equal(protocol,"41ed8ebb30679d097dd27003dec56a84c751b44d1dd6b0b0991d9860591bebb5");
 const jobs=json("jobs.json");
 const files=Object.fromEntries(sources.map(path=>[path,digest(path)]));
 const inputs=[];
@@ -82,7 +83,9 @@ function series(language){
   inputs.push({job:job.id,language,receipt:digest(path+"receipt.json"),raw:r.rawHash,git:r.gitHash,
     milliseconds,aa:verdict.baselinePass,negative:verdict.negative.pass,
     failures:verdict.metrics.filter(m=>!m.pass)});
-  return {cell:"darwin-x64-"+language+"-series",run:receipt.run,columns,milliseconds,
+  const setupMs=Date.parse(r.before.time)-Date.parse(r.started);
+  const seriesMs=milliseconds-setupMs;
+  return {setupMs,seriesMs,cell:"darwin-x64-"+language+"-series",run:receipt.run,columns,milliseconds,
     workload:{commands,expected:config.expected}};
 }
 
@@ -99,10 +102,12 @@ const report={kind:"Intel prospective sizing only",protocol,original,inputs,sour
 for (const [cell,items] of groups) {
   const ms=Math.max(...items.map(r=>r.milliseconds));
   assert(Number.isFinite(ms) && ms>0);
+  const budget=n=>items.map(i=>projection(i.setupMs,i.seriesMs,n)).reduce((a,b)=>a.vmMs>=b.vmMs?a:b);
   const trials=[];
   for(const n of grid) {
-    const rawMinutes=ms*(n+30)/1030/60000;
-    const plannedMinutes=30+1.3*rawMinutes;
+    const timing=budget(n);
+    const rawMinutes=timing.rawMinutes;
+    const plannedMinutes=timing.vmMs/60000;
     const limiting=[];
     for(const r of items) {
       for(const size of sizes) {
@@ -113,13 +118,13 @@ for (const [cell,items] of groups) {
       }
     }
     const worst=limiting.reduce((a,b)=>a.ratio>=b.ratio?a:b);
-    trials.push({n,rawMinutes,plannedMinutes,worst,limiting});
+    trials.push({n,timing,rawMinutes,plannedMinutes,worst,limiting});
     if (worst.ratio<1) break;
   }
   const last=trials.at(-1);
   const required=last.worst.ratio<1 ? last.n : null;
   const fits=required!==null && last.plannedMinutes<=360;
-  const feasiblePairs=grid.filter(n=>30+1.3*ms*(n+30)/1030/60000<=360).at(-1)??0;
+  const feasiblePairs=grid.filter(n=>budget(n).fits).at(-1)??0;
   console.log(cell,required,feasiblePairs,fits,last.worst);
   report.cells.push({cell,ms,required,feasiblePairs,fits,trials});
 }

@@ -14,10 +14,18 @@ use tokio::task::JoinHandle;
 use crate::setup::{K4_WARM, Mode};
 
 const WIDTH: usize = 10;
+// The parent binds each cell to its exact count in the frozen sizing reports.
+const COUNTS: [u32; 9] = [1_000, 2_000, 4_000, 10_000, 12_000, 16_000, 24_000, 48_000, 64_000];
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
+
+fn default_samples() -> u32 {
+    Mode::Full.samples()
+}
 
 #[derive(Deserialize)]
 struct Config {
+    #[serde(default = "default_samples")]
+    samples: u32,
     phase: String,
     mode: String,
     commands: [Invocation; WIDTH],
@@ -54,6 +62,9 @@ fn validate(config: &Config) -> Result<()> {
         commands: Vec<Invocation>,
     }
 
+    if !COUNTS.contains(&config.samples) {
+        return Err("invalid K4 sample count".into());
+    }
     let workload: Workload = serde_json::from_str(include_str!("../workloads/agent.json"))?;
     let git: Vec<_> = workload
         .commands
@@ -92,7 +103,7 @@ fn run(args: &[String]) -> Result<()> {
         .enable_all()
         .build()?;
     let control = config.phase == "control";
-    let pairs = K4_WARM + Mode::Full.samples();
+    let pairs = K4_WARM + config.samples;
     let mut out = stdout().lock();
     for pair in 0..pairs + u32::from(control) {
         let first_probe = pair % 2 == 0;

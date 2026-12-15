@@ -1,0 +1,144 @@
+name: K4 v4 external preparation and replay
+on:
+  workflow_call:
+    inputs:
+      target: { required: true, type: string }
+      runner: { required: true, type: string }
+      arch: { required: true, type: string }
+      language: { required: true, type: string }
+      mode: { required: true, type: string }
+      kind: { required: true, type: string }
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: native/omni
+env:
+  HUGR_PROOF_ID: ${{ inputs.target }}
+  LANGUAGE_ID: ${{ inputs.language }}
+  MODE_ID: ${{ inputs.mode }}
+  K4_KIND: ${{ inputs.kind }}
+jobs:
+  prepare:
+    if: github.repository == 'gustavomhss/hugr-orchestra' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      manifest: ${{ steps.prepare.outputs.manifest }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            native/omni/scripts
+            native/omni/qa
+            native/omni/docs/evidence/qualification-2026-12-03/runs/509bab99
+            native/omni/docs/evidence/qualification-2026-12-03/runs/ae10bdb3
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: qa-${{ inputs.target }}-${{ github.sha }}
+          path: native/omni/target/release
+      - id: prepare
+        env:
+          HOST_KIND: ${{ runner.environment }}
+        run: node scripts/k4-v4/lane.mjs prepare
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: k4-plan-${{ inputs.kind }}-${{ inputs.target }}-${{ inputs.language }}-${{ inputs.mode }}
+          path: native/omni/plan/
+          if-no-files-found: error
+          retention-days: 30
+  measure:
+    needs: prepare
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 360
+    outputs:
+      identity: ${{ steps.collect.outputs.identity }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /native/omni/docs/k4-agent.md
+            /native/omni/qa/src/main.rs
+            /native/omni/qa/src/k4_agent.rs
+            /native/omni/qa/src/fetch.rs
+            /native/omni/qa/node/k4-agent.mjs
+            /native/omni/qa/workloads/agent.json
+            /native/omni/scripts/k4-agent.mjs
+            /native/omni/scripts/k4-agent-inputs.mjs
+            /native/omni/scripts/k4-agent-judge.mjs
+            /native/omni/scripts/k4-isolation.mjs
+            /native/omni/scripts/k4-v4/lane.mjs
+            ${{ inputs.kind == 'volume' && '/native/omni/scripts/k4-v4/fixture.mjs' || '' }}
+            ${{ inputs.kind == 'volume' && '/native/omni/scripts/k4-v4/volume.mjs' || '' }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+          architecture: ${{ inputs.arch }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: qa-${{ inputs.target }}-${{ github.sha }}
+          path: native/omni/target/release
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: k4-plan-${{ inputs.kind }}-${{ inputs.target }}-${{ inputs.language }}-${{ inputs.mode }}
+          path: native/omni/plan/
+      - id: collect
+        env:
+          HOST_KIND: ${{ runner.environment }}
+          MANIFEST_HASH: ${{ needs.prepare.outputs.manifest }}
+        run: |
+          set -euo pipefail
+          if [[ "$RUNNER_OS" != Windows ]]; then chmod +x target/release/omni-qa; fi
+          node scripts/k4-v4/lane.mjs collect
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: k4-wire-${{ inputs.kind }}-${{ inputs.target }}-${{ inputs.language }}-${{ inputs.mode }}
+          path: native/omni/qa/out/${{ inputs.kind }}/
+          if-no-files-found: error
+          retention-days: 30
+  audit:
+    needs: [prepare, measure]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            native/omni/scripts
+            native/omni/qa
+            native/omni/docs/evidence/qualification-2026-12-03/runs/509bab99
+            native/omni/docs/evidence/qualification-2026-12-03/runs/ae10bdb3
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: k4-plan-${{ inputs.kind }}-${{ inputs.target }}-${{ inputs.language }}-${{ inputs.mode }}
+          path: native/omni/plan/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: k4-wire-${{ inputs.kind }}-${{ inputs.target }}-${{ inputs.language }}-${{ inputs.mode }}
+          path: native/omni/qa/out/${{ inputs.kind }}/
+      - name: Verify all pairs and replay all intervals
+        env:
+          HOST_KIND: ${{ runner.environment }}
+          MANIFEST_HASH: ${{ needs.prepare.outputs.manifest }}
+          IDENTITY_HASH: ${{ needs.measure.outputs.identity }}
+        run: node scripts/k4-v4/lane.mjs audit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: k4-audit-${{ inputs.kind }}-${{ inputs.target }}-${{ inputs.language }}-${{ inputs.mode }}
+          path: native/omni/plan/
+          if-no-files-found: error
+          retention-days: 30

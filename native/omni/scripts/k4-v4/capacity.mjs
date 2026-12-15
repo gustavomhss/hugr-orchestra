@@ -1,0 +1,97 @@
+// Fixed v4 quantities are immutable. Recalculate only the scheduling envelope.
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {readFileSync, writeFileSync} from "node:fs";
+import {fileURLToPath} from "node:url";
+import {resolve} from "node:path";
+import {settled} from "../k4-isolation.mjs";
+
+const root = new URL("../../docs/evidence/qualification-2026-12-03/runs/",import.meta.url);
+const intel = "ae10bdb3/";
+const sha = bytes => createHash("sha256").update(bytes).digest("hex");
+const design = "89afd9c4c24daaaeb858b2c0a16792bb7cfdccf5324e2d1f3cc531369164ed8b";
+const original = "cd800c84b9656e63ac5f2dcc7cc7a434427cb836bf6156d1632490d3411fd01b";
+const read = (file,hash) => {
+  const bytes=readFileSync(new URL(file,root));
+  assert.equal(sha(bytes),hash,file);
+  return JSON.parse(bytes);
+};
+export const minutes=Object.freeze({prepare:5,transfer:15,audit:10,job:360,settle:5});
+const minute=60_000;
+const referencePairs=1030;
+const samples=48_000;
+export function projection(setupMs, seriesMs, count) {
+  assert(Number.isSafeInteger(count) && count>0);
+  assert(Number.isSafeInteger(setupMs) && setupMs>=15_000);
+  assert(Number.isSafeInteger(seriesMs) && seriesMs>0);
+  // Retain any measured overrun above the nominal five-minute ceiling.
+  const onceMs=Math.max(minutes.settle*minute,setupMs);
+  const scaled=seriesMs*(count+30);
+  const numerator=scaled+onceMs*referencePairs;
+  assert(Number.isSafeInteger(numerator*13));
+  const observedMinutes=(setupMs+scaled/referencePairs)/minute;
+  const rawMinutes=numerator/(referencePairs*minute);
+  const reservedMs=Math.ceil(13*numerator/(10*referencePairs));
+  const vmMs=reservedMs+minutes.transfer*minute;
+  const externalMs=(minutes.prepare+minutes.audit)*minute;
+  const fits=vmMs<=minutes.job*minute;
+  return {setupMs,seriesMs,onceMs,observedMinutes,rawMinutes,reservedMs,vmMs,externalMs,
+    totalMs:vmMs+externalMs,spareMs:minutes.job*minute-vmMs,fits};
+}
+
+export function estimate(setupMs, seriesMs, count=samples) {
+  assert.equal(count,samples);
+  return projection(setupMs,seriesMs,count);
+}
+
+export function capacity() {
+  const plan=read(intel+"sizing-intel-report/intel-design.json",design);
+  assert.equal(plan.original,original);
+  const base=read("509bab99/design.json",original);
+  const jobs=read(intel+"sizing-intel-report/jobs.json","fbf19a0c46742005cb673615d7ae0178edeaf5cb8b6ce49e078e6e0e9d11a9e2");
+  assert.equal(plan.run,"49460472222");
+  const cells=plan.plan.map(({cell,pairs,retained})=>{
+    assert(Number.isSafeInteger(pairs) && pairs>0);
+    if(retained){
+      const entry=base.cells.find(c=>c.cell===cell);
+      assert(entry.fits && entry.required===pairs);
+      return {cell,pairs,retained,fits:true,minutes:entry.trials.at(-1).plannedMinutes};
+    }
+    const [,language]=/^darwin-x64-(node|rust)-series$/.exec(cell);
+    const input=plan.inputs.find(r=>r.language===language);
+    const job=jobs.find(j=>j.id===input.job);
+    assert.equal(job.head_sha,plan.source);
+    assert.equal(job.name,"Intel sizing "+language);
+    const path=intel+"sizing-intel-"+language+"/out/k4-control/";
+    const r=read(path+"receipt.json",input.receipt);
+    assert.equal(r.attempt,"1");
+    assert.equal(r.run,plan.run);
+    assert.equal(r.source,plan.source);
+    assert.equal(r.runs.length,1);
+    const [run]=r.runs;
+    assert(settled(run.setup));
+    assert.equal(run.rawHash,input.raw);
+    const raw=readFileSync(new URL(path+run.name+".jsonl",root));
+    assert.equal(sha(raw),input.raw);
+    assert.equal(raw.toString().trimEnd().split("\n").length,2063);
+    const fixed=Date.parse(run.before.time)-Date.parse(run.started);
+    const work=Date.parse(run.finished)-Date.parse(run.before.time);
+    assert.equal(fixed+work,input.milliseconds);
+    assert(Math.abs(fixed-(run.setup.at(-1).ms-run.setup[0].ms))<1000);
+    const measuredTransferMs=Date.parse(job.completed_at)-Date.parse(job.started_at)-input.milliseconds;
+    assert(measuredTransferMs>=0 && measuredTransferMs<=minutes.transfer*minute);
+    const budget=estimate(fixed,work,pairs);
+    return {cell,pairs,retained,job:input.job,rawHash:input.raw,measuredTransferMs,...budget};
+  });
+  assert.equal(cells.length,25);
+  assert.equal(new Set(cells.map(c=>c.cell)).size,25);
+  assert.equal(cells.filter(c=>c.retained).length,23);
+  return {kind:"capacity only",original,design,minutes,cells,allFit:cells.every(c=>c.fits)};
+}
+
+if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
+  const report=capacity();
+  writeFileSync("capacity.json",JSON.stringify(report,null,2)+"\n",{flag:"wx"});
+  console.log(report.cells.filter(c=>!c.retained));
+  assert(report.allFit,"K4 capacity unresolved");
+}
