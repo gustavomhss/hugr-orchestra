@@ -1,0 +1,22 @@
+[
+  {
+    "id": 16831973493,
+    "node_id": "MDg6QXJ0aWZhY3QxNjgzMTk3MzQ5Mw==",
+    "name": "schedule-audit",
+    "size_in_bytes": 1314,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16831973493",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16831973493/zip",
+    "expired": false,
+    "digest": "sha256:ab5f57f8f989301a842712827b0f3e6ac44732f58a2209a0f01b56ad22480219",
+    "created_at": "2026-12-15T01:21:33Z",
+    "updated_at": "2026-12-15T01:21:33Z",
+    "expires_at": "2027-01-14T01:21:33Z",
+    "workflow_run": {
+      "id": 49437362684,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-k4-replay",
+      "head_sha": "856fab8ad224b9c84118d52654da3efee6e51f86"
+    }
+  }
+]

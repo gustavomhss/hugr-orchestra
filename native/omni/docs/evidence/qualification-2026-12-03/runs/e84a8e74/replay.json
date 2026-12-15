@@ -1,0 +1,370 @@
+{
+  "kind": "diagnostic replay only",
+  "run": "49436164540",
+  "source": "e84a8e74ce5bafbd51f0c798019d494fb5ebceb4",
+  "hosts": {
+    "2022": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "blocks": [
+        {
+          "n": 0,
+          "name": "original",
+          "calls": 5120,
+          "pairs": 6314,
+          "events": 12633,
+          "self": [
+            {
+              "index": 1373,
+              "at": 7538089829,
+              "core": 0,
+              "reason": 27
+            },
+            {
+              "index": 1669,
+              "at": 7569779810,
+              "core": 3,
+              "reason": 34
+            },
+            {
+              "index": 3372,
+              "at": 7756088813,
+              "core": 2,
+              "reason": 0
+            },
+            {
+              "index": 3462,
+              "at": 7765894012,
+              "core": 1,
+              "reason": 0
+            },
+            {
+              "index": 4401,
+              "at": 7868253731,
+              "core": 2,
+              "reason": 34
+            }
+          ],
+          "outside": []
+        },
+        {
+          "n": 1,
+          "name": "clean",
+          "calls": 5120,
+          "pairs": 6405,
+          "events": 12818,
+          "self": [
+            {
+              "index": 193,
+              "at": 8138692020,
+              "core": 3,
+              "reason": 34
+            },
+            {
+              "index": 281,
+              "at": 8148428796,
+              "core": 1,
+              "reason": 34
+            },
+            {
+              "index": 414,
+              "at": 8162246622,
+              "core": 0,
+              "reason": 27
+            },
+            {
+              "index": 2353,
+              "at": 8371769692,
+              "core": 1,
+              "reason": 0
+            },
+            {
+              "index": 3078,
+              "at": 8451124482,
+              "core": 2,
+              "reason": 34
+            },
+            {
+              "index": 4143,
+              "at": 8567516937,
+              "core": 1,
+              "reason": 34
+            },
+            {
+              "index": 4393,
+              "at": 8594634180,
+              "core": 0,
+              "reason": 34
+            },
+            {
+              "index": 4551,
+              "at": 8611997246,
+              "core": 0,
+              "reason": 34
+            }
+          ],
+          "outside": []
+        },
+        {
+          "n": 2,
+          "name": "clean",
+          "calls": 5120,
+          "pairs": 6462,
+          "events": 12926,
+          "self": [
+            {
+              "index": 1571,
+              "at": 9015569079,
+              "core": 0,
+              "reason": 34
+            },
+            {
+              "index": 1642,
+              "at": 9023044468,
+              "core": 0,
+              "reason": 0
+            }
+          ],
+          "outside": [
+            {
+              "index": 2756,
+              "k": 8877,
+              "left": false,
+              "at": 9143090009,
+              "resume": 9143090911,
+              "from": 1,
+              "to": 1,
+              "reason": 31
+            },
+            {
+              "index": 3966,
+              "k": 12977,
+              "left": false,
+              "at": 9274506718,
+              "resume": 9274507252,
+              "from": 1,
+              "to": 0,
+              "reason": 31
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "name": "original",
+          "calls": 5120,
+          "pairs": 6589,
+          "events": 13184,
+          "self": [
+            {
+              "index": 298,
+              "at": 9603667224,
+              "core": 3,
+              "reason": 28
+            },
+            {
+              "index": 473,
+              "at": 9623905879,
+              "core": 1,
+              "reason": 28
+            },
+            {
+              "index": 2718,
+              "at": 9875776761,
+              "core": 3,
+              "reason": 34
+            },
+            {
+              "index": 3207,
+              "at": 9930514211,
+              "core": 1,
+              "reason": 34
+            },
+            {
+              "index": 4265,
+              "at": 10048022721,
+              "core": 1,
+              "reason": 34
+            },
+            {
+              "index": 4672,
+              "at": 10093396969,
+              "core": 2,
+              "reason": 0
+            }
+          ],
+          "outside": []
+        }
+      ]
+    },
+    "2025": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor                ",
+      "blocks": [
+        {
+          "n": 0,
+          "name": "original",
+          "calls": 5120,
+          "pairs": 6692,
+          "events": 13390,
+          "self": [
+            {
+              "index": 658,
+              "at": 1460065766,
+              "core": 2,
+              "reason": 34
+            },
+            {
+              "index": 1318,
+              "at": 1508483375,
+              "core": 2,
+              "reason": 34
+            },
+            {
+              "index": 1519,
+              "at": 1523852350,
+              "core": 3,
+              "reason": 34
+            },
+            {
+              "index": 1703,
+              "at": 1537615545,
+              "core": 0,
+              "reason": 34
+            },
+            {
+              "index": 3199,
+              "at": 1645408019,
+              "core": 3,
+              "reason": 34
+            },
+            {
+              "index": 4887,
+              "at": 1766999373,
+              "core": 0,
+              "reason": 28
+            }
+          ],
+          "outside": []
+        },
+        {
+          "n": 1,
+          "name": "clean",
+          "calls": 5120,
+          "pairs": 6179,
+          "events": 12362,
+          "self": [
+            {
+              "index": 78,
+              "at": 1951322501,
+              "core": 1,
+              "reason": 34
+            },
+            {
+              "index": 1093,
+              "at": 2024566789,
+              "core": 3,
+              "reason": 0
+            },
+            {
+              "index": 2269,
+              "at": 2105821941,
+              "core": 2,
+              "reason": 34
+            },
+            {
+              "index": 2657,
+              "at": 2132794707,
+              "core": 3,
+              "reason": 34
+            }
+          ],
+          "outside": []
+        },
+        {
+          "n": 2,
+          "name": "clean",
+          "calls": 5120,
+          "pairs": 6252,
+          "events": 12509,
+          "self": [
+            {
+              "index": 1194,
+              "at": 2549594368,
+              "core": 0,
+              "reason": 34
+            },
+            {
+              "index": 2764,
+              "at": 2660204818,
+              "core": 1,
+              "reason": 34
+            },
+            {
+              "index": 3707,
+              "at": 2726222199,
+              "core": 2,
+              "reason": 34
+            },
+            {
+              "index": 4338,
+              "at": 2770911993,
+              "core": 1,
+              "reason": 34
+            },
+            {
+              "index": 4939,
+              "at": 2813815865,
+              "core": 2,
+              "reason": 28
+            }
+          ],
+          "outside": []
+        },
+        {
+          "n": 3,
+          "name": "original",
+          "calls": 5120,
+          "pairs": 7391,
+          "events": 14788,
+          "self": [
+            {
+              "index": 392,
+              "at": 3019466864,
+              "core": 3,
+              "reason": 0
+            },
+            {
+              "index": 1159,
+              "at": 3078332386,
+              "core": 3,
+              "reason": 34
+            },
+            {
+              "index": 2617,
+              "at": 3198458575,
+              "core": 3,
+              "reason": 34
+            },
+            {
+              "index": 2913,
+              "at": 3220027328,
+              "core": 3,
+              "reason": 34
+            },
+            {
+              "index": 3838,
+              "at": 3286243612,
+              "core": 3,
+              "reason": 34
+            },
+            {
+              "index": 4209,
+              "at": 3313098975,
+              "core": 1,
+              "reason": 34
+            }
+          ],
+          "outside": []
+        }
+      ]
+    }
+  }
+}

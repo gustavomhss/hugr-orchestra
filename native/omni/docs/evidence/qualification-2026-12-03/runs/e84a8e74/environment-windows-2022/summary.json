@@ -1,0 +1,214 @@
+{
+  "blocks": [
+    {
+      "block": 0,
+      "name": "original",
+      "errors": {
+        "same thread on both sides": 5
+      },
+      "n": 512,
+      "batchP95Ns": 115225400,
+      "slow": [
+        0,
+        0,
+        0,
+        0,
+        13,
+        23,
+        12,
+        15,
+        8,
+        15
+      ],
+      "pidP95Ns": [
+        1028200,
+        916600,
+        948400,
+        1026200,
+        1154000,
+        1155300,
+        1043700,
+        1039800,
+        1023700,
+        1084200
+      ],
+      "slowCount": 86,
+      "slowWithPreemption": 86,
+      "callsWithPreemption": 206
+    },
+    {
+      "block": 1,
+      "name": "clean",
+      "errors": {
+        "same thread on both sides": 8
+      },
+      "n": 512,
+      "batchP95Ns": 114479100,
+      "slow": [
+        1,
+        0,
+        0,
+        0,
+        14,
+        33,
+        27,
+        21,
+        16,
+        13
+      ],
+      "pidP95Ns": [
+        1026000,
+        883800,
+        894100,
+        946200,
+        2293200,
+        3614200,
+        3529300,
+        1043900,
+        1041500,
+        1011400
+      ],
+      "slowCount": 125,
+      "slowWithPreemption": 122,
+      "callsWithPreemption": 248
+    },
+    {
+      "block": 2,
+      "name": "clean",
+      "errors": {
+        "same thread on both sides": 2,
+        "switch count mismatch": 2,
+        "end CPU mismatch": 1
+      },
+      "n": 512,
+      "batchP95Ns": 114829100,
+      "slow": [
+        0,
+        0,
+        0,
+        0,
+        15,
+        33,
+        26,
+        13,
+        17,
+        9
+      ],
+      "pidP95Ns": [
+        1039000,
+        874700,
+        917700,
+        961000,
+        2461200,
+        3677400,
+        3075100,
+        1003400,
+        1067900,
+        998300
+      ],
+      "slowCount": 113,
+      "slowWithPreemption": 112,
+      "callsWithPreemption": 245
+    },
+    {
+      "block": 3,
+      "name": "original",
+      "errors": {
+        "same thread on both sides": 6
+      },
+      "n": 512,
+      "batchP95Ns": 118573400,
+      "slow": [
+        1,
+        0,
+        0,
+        0,
+        12,
+        48,
+        28,
+        11,
+        16,
+        14
+      ],
+      "pidP95Ns": [
+        1128800,
+        957100,
+        990500,
+        1064400,
+        1127800,
+        8317900,
+        4308200,
+        1064000,
+        1090400,
+        1126900
+      ],
+      "slowCount": 130,
+      "slowWithPreemption": 129,
+      "callsWithPreemption": 256
+    }
+  ],
+  "original": {
+    "n": 1024,
+    "batchP95Ns": 117411000,
+    "slow": [
+      1,
+      0,
+      0,
+      0,
+      25,
+      71,
+      40,
+      26,
+      24,
+      29
+    ],
+    "pidP95Ns": [
+      1098000,
+      940600,
+      973300,
+      1045800,
+      1138000,
+      4170900,
+      1201400,
+      1060300,
+      1069900,
+      1105500
+    ],
+    "slowCount": 216,
+    "slowWithPreemption": 215,
+    "callsWithPreemption": 462
+  },
+  "clean": {
+    "n": 1024,
+    "batchP95Ns": 114525900,
+    "slow": [
+      1,
+      0,
+      0,
+      0,
+      29,
+      66,
+      53,
+      34,
+      33,
+      22
+    ],
+    "pidP95Ns": [
+      1027600,
+      878900,
+      903900,
+      956100,
+      2445800,
+      3635900,
+      3312700,
+      1025500,
+      1042800,
+      1008900
+    ],
+    "slowCount": 238,
+    "slowWithPreemption": 234,
+    "callsWithPreemption": 493
+  },
+  "complete": false,
+  "direction": false
+}

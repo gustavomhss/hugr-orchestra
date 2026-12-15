@@ -1,0 +1,2710 @@
+{
+  "diagnosticOnly": true,
+  "head": "e84a8e74ce5bafbd51f0c798019d494fb5ebceb4",
+  "run": "49436164540",
+  "kernel": "10.0.20348",
+  "image": "20261207.389.1",
+  "git": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+  "commits": {
+    "semver": "3e64fdbfce78bfbd2eb97bdbdc50ce4d62c9831b",
+    "commander": "bd4ae263f6966183f3c9e8b105fb5ae3c568c047"
+  },
+  "gitHash": "e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0",
+  "bin": "93d1c3cda38effa1bb80200a02b12551b1d68bb021bc1aa74814c49ad36aabef",
+  "tool": "17418cf44655ec12bbfd1accd706d8720a0aacd85e36b3b27f5721d0bdb47f79",
+  "input": "f93c3cc41dfefe196b1ceb0f27bd3da6e53226bf5846872cacb7a5247b900b85",
+  "cpus": [
+    "INTEL(R) XEON(R) PLATINUM 8573C",
+    "INTEL(R) XEON(R) PLATINUM 8573C",
+    "INTEL(R) XEON(R) PLATINUM 8573C",
+    "INTEL(R) XEON(R) PLATINUM 8573C"
+  ],
+  "blocks": [
+    {
+      "n": 0,
+      "name": "original",
+      "setup": [
+        {
+          "ms": 2611.8502,
+          "idle": [
+            686562,
+            691875,
+            684062,
+            691093
+          ]
+        },
+        {
+          "ms": 7614.4967,
+          "idle": [
+            691546,
+            696890,
+            689062,
+            696062
+          ]
+        },
+        {
+          "ms": 12616.3869,
+          "idle": [
+            696546,
+            701890,
+            694031,
+            701078
+          ]
+        },
+        {
+          "ms": 17618.0364,
+          "idle": [
+            701546,
+            706890,
+            699031,
+            706078
+          ]
+        }
+      ],
+      "raw": "40c0264cc5a0155aa310786a119629e94c450e010436e50b52fb2ba160c05c3f",
+      "after": {
+        "gitHash": "e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0",
+        "bin": "93d1c3cda38effa1bb80200a02b12551b1d68bb021bc1aa74814c49ad36aabef",
+        "tool": "17418cf44655ec12bbfd1accd706d8720a0aacd85e36b3b27f5721d0bdb47f79",
+        "input": "f93c3cc41dfefe196b1ceb0f27bd3da6e53226bf5846872cacb7a5247b900b85"
+      },
+      "audit": "b739b8d2682f103f06f8b84898f4c46ad2a0746c337dc1ecb0c4f28ee3e3f7e8",
+      "totals": {
+        "calls": 5120,
+        "matched": 6314,
+        "unpaired": 0,
+        "preempted": 477,
+        "switched": 6314,
+        "self": 5,
+        "errors": 5,
+        "hz": 10000000,
+        "switches": 567177
+      },
+      "slices": "a2facca0714b0f95fbca9ae52d5a73589d0c28c2d4bc716a881398cd6955336d",
+      "transitions": "025d016a100952ba55814253e24ef7a944ecd0d68a20c80402dbd67630517ac0",
+      "faults": [
+        {
+          "i": 137,
+          "j": 3,
+          "reason": "same thread on both sides",
+          "index": 153793,
+          "start": 7538085807,
+          "end": 7538095280,
+          "neighbors": [
+            [
+              7538088585,
+              2,
+              false,
+              false,
+              "git-2",
+              "other",
+              17,
+              5
+            ],
+            [
+              7538088808,
+              2,
+              false,
+              false,
+              "other",
+              "idle",
+              16,
+              5
+            ],
+            [
+              7538088977,
+              3,
+              false,
+              false,
+              "git-3",
+              "git-2",
+              31,
+              3
+            ],
+            [
+              7538089036,
+              2,
+              false,
+              false,
+              "idle",
+              "git-3",
+              0,
+              2
+            ],
+            [
+              7538089829,
+              0,
+              true,
+              true,
+              "qa",
+              "qa",
+              27,
+              2
+            ],
+            [
+              7538089839,
+              2,
+              false,
+              false,
+              "git-3",
+              "other",
+              31,
+              1
+            ],
+            [
+              7538089848,
+              3,
+              false,
+              false,
+              "git-2",
+              "other",
+              0,
+              5
+            ],
+            [
+              7538089952,
+              2,
+              false,
+              false,
+              "other",
+              "git-3",
+              15,
+              5
+            ],
+            [
+              7538091249,
+              0,
+              true,
+              false,
+              "qa",
+              "other",
+              32,
+              3
+            ]
+          ]
+        },
+        {
+          "i": 166,
+          "j": 9,
+          "reason": "same thread on both sides",
+          "index": 186615,
+          "start": 7569774113,
+          "end": 7569782985,
+          "neighbors": [
+            [
+              7569778376,
+              2,
+              false,
+              false,
+              "git-2",
+              "other",
+              17,
+              5
+            ],
+            [
+              7569778541,
+              2,
+              false,
+              false,
+              "other",
+              "git-2",
+              16,
+              5
+            ],
+            [
+              7569779418,
+              0,
+              false,
+              false,
+              "git-3",
+              "other",
+              31,
+              1
+            ],
+            [
+              7569779450,
+              0,
+              false,
+              false,
+              "other",
+              "git-3",
+              0,
+              5
+            ],
+            [
+              7569779810,
+              3,
+              true,
+              true,
+              "qa",
+              "qa",
+              34,
+              2
+            ],
+            [
+              7569781426,
+              3,
+              true,
+              false,
+              "qa",
+              "other",
+              17,
+              5
+            ],
+            [
+              7569782645,
+              3,
+              false,
+              true,
+              "other",
+              "qa",
+              16,
+              5
+            ],
+            [
+              7569783269,
+              0,
+              false,
+              false,
+              "git-3",
+              "qa",
+              31,
+              1
+            ],
+            [
+              7569783285,
+              3,
+              true,
+              false,
+              "qa",
+              "git-3",
+              37,
+              5
+            ]
+          ]
+        },
+        {
+          "i": 337,
+          "j": 2,
+          "reason": "same thread on both sides",
+          "index": 376420,
+          "start": 7756081966,
+          "end": 7756091967,
+          "neighbors": [
+            [
+              7756087414,
+              1,
+              false,
+              false,
+              "git-3",
+              "other",
+              5,
+              5
+            ],
+            [
+              7756088038,
+              0,
+              false,
+              false,
+              "git-1",
+              "idle",
+              0,
+              5
+            ],
+            [
+              7756088135,
+              1,
+              false,
+              false,
+              "other",
+              "other",
+              31,
+              1
+            ],
+            [
+              7756088759,
+              1,
+              false,
+              false,
+              "other",
+              "idle",
+              0,
+              5
+            ],
+            [
+              7756088813,
+              2,
+              true,
+              true,
+              "qa",
+              "qa",
+              0,
+              2
+            ],
+            [
+              7756088897,
+              0,
+              false,
+              false,
+              "idle",
+              "other",
+              0,
+              2
+            ],
+            [
+              7756089086,
+              2,
+              true,
+              false,
+              "qa",
+              "idle",
+              0,
+              5
+            ],
+            [
+              7756089145,
+              1,
+              false,
+              false,
+              "idle",
+              "other",
+              0,
+              2
+            ],
+            [
+              7756089512,
+              2,
+              false,
+              true,
+              "idle",
+              "qa",
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "i": 346,
+          "j": 2,
+          "reason": "same thread on both sides",
+          "index": 385983,
+          "start": 7765887054,
+          "end": 7765897247,
+          "neighbors": [
+            [
+              7765892354,
+              3,
+              false,
+              false,
+              "idle",
+              "git-3",
+              0,
+              2
+            ],
+            [
+              7765892564,
+              3,
+              false,
+              false,
+              "git-3",
+              "other",
+              5,
+              5
+            ],
+            [
+              7765893268,
+              2,
+              false,
+              false,
+              "git-1",
+              "idle",
+              0,
+              5
+            ],
+            [
+              7765893358,
+              3,
+              false,
+              false,
+              "other",
+              "other",
+              31,
+              1
+            ],
+            [
+              7765894012,
+              1,
+              true,
+              true,
+              "qa",
+              "qa",
+              0,
+              2
+            ],
+            [
+              7765894026,
+              3,
+              false,
+              false,
+              "other",
+              "idle",
+              0,
+              5
+            ],
+            [
+              7765894091,
+              2,
+              false,
+              false,
+              "idle",
+              "other",
+              0,
+              2
+            ],
+            [
+              7765894293,
+              1,
+              true,
+              false,
+              "qa",
+              "idle",
+              0,
+              5
+            ],
+            [
+              7765894353,
+              3,
+              false,
+              false,
+              "idle",
+              "other",
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "i": 440,
+          "j": 1,
+          "reason": "same thread on both sides",
+          "index": 488495,
+          "start": 7868253001,
+          "end": 7868260482,
+          "neighbors": [
+            [
+              7868252303,
+              2,
+              false,
+              true,
+              "other",
+              "qa",
+              16,
+              5
+            ],
+            [
+              7868252723,
+              0,
+              false,
+              false,
+              "idle",
+              "git-1",
+              0,
+              2
+            ],
+            [
+              7868253073,
+              3,
+              false,
+              false,
+              "idle",
+              "qa",
+              0,
+              2
+            ],
+            [
+              7868253302,
+              3,
+              false,
+              false,
+              "qa",
+              "idle",
+              6,
+              5
+            ],
+            [
+              7868253731,
+              2,
+              true,
+              true,
+              "qa",
+              "qa",
+              34,
+              2
+            ],
+            [
+              7868256366,
+              1,
+              false,
+              false,
+              "idle",
+              "other",
+              0,
+              2
+            ],
+            [
+              7868256475,
+              1,
+              false,
+              false,
+              "other",
+              "idle",
+              15,
+              5
+            ],
+            [
+              7868257556,
+              3,
+              false,
+              false,
+              "idle",
+              "other",
+              0,
+              2
+            ],
+            [
+              7868257593,
+              3,
+              false,
+              false,
+              "other",
+              "idle",
+              0,
+              5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 1,
+      "name": "clean",
+      "setup": [
+        {
+          "ms": 75615.6358,
+          "idle": [
+            707468,
+            713703,
+            704437,
+            711812
+          ]
+        },
+        {
+          "ms": 80616.0755,
+          "idle": [
+            712484,
+            718734,
+            709453,
+            716828
+          ]
+        },
+        {
+          "ms": 85625.6239,
+          "idle": [
+            717468,
+            723718,
+            714453,
+            721796
+          ]
+        },
+        {
+          "ms": 90629.0722,
+          "idle": [
+            722453,
+            728703,
+            719437,
+            726781
+          ]
+        }
+      ],
+      "raw": "86a9f3288947a22ae35079f6c3899b35b15d0fbb27666013aa0919d3da1b5541",
+      "after": {
+        "gitHash": "e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0",
+        "bin": "93d1c3cda38effa1bb80200a02b12551b1d68bb021bc1aa74814c49ad36aabef",
+        "tool": "17418cf44655ec12bbfd1accd706d8720a0aacd85e36b3b27f5721d0bdb47f79",
+        "input": "f93c3cc41dfefe196b1ceb0f27bd3da6e53226bf5846872cacb7a5247b900b85"
+      },
+      "audit": "b1b0a30471167815d16204196daaaf0926bbaf4e434c96c38a2af34470267949",
+      "totals": {
+        "calls": 5120,
+        "matched": 6405,
+        "unpaired": 0,
+        "preempted": 614,
+        "switched": 6405,
+        "self": 8,
+        "errors": 8,
+        "hz": 10000000,
+        "switches": 564607
+      },
+      "slices": "f5886e35b149cf26ff164207598f4a3a7691277e4cf5a0ab1bcbab38acf9a1fc",
+      "transitions": "2d9a928df19aca779c7d6503a8bc5b50ca98d878d9ec5bc1c4b9d7e2b6a2dec3",
+      "faults": [
+        {
+          "i": 19,
+          "j": 3,
+          "reason": "same thread on both sides",
+          "index": 21267,
+          "start": 8138691286,
+          "end": 8138700031,
+          "neighbors": [
+            [
+              8138690519,
+              3,
+              false,
+              true,
+              "other",
+              "qa",
+              16,
+              5
+            ],
+            [
+              8138691018,
+              1,
+              false,
+              false,
+              "idle",
+              "git-3",
+              0,
+              2
+            ],
+            [
+              8138691352,
+              1,
+              false,
+              false,
+              "git-3",
+              "qa",
+              31,
+              1
+            ],
+            [
+              8138691564,
+              1,
+              false,
+              false,
+              "qa",
+              "git-3",
+              6,
+              5
+            ],
+            [
+              8138692020,
+              3,
+              true,
+              true,
+              "qa",
+              "qa",
+              34,
+              2
+            ],
+            [
+              8138693388,
+              2,
+              false,
+              false,
+              "git-2",
+              "other",
+              17,
+              5
+            ],
+            [
+              8138693679,
+              2,
+              false,
+              false,
+              "other",
+              "idle",
+              16,
+              5
+            ],
+            [
+              8138693828,
+              1,
+              false,
+              false,
+              "git-3",
+              "git-2",
+              31,
+              3
+            ],
+            [
+              8138693898,
+              2,
+              false,
+              false,
+              "idle",
+              "git-3",
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "i": 28,
+          "j": 1,
+          "reason": "same thread on both sides",
+          "index": 31934,
+          "start": 8148428064,
+          "end": 8148435389,
+          "neighbors": [
+            [
+              8148427328,
+              1,
+              false,
+              true,
+              "other",
+              "qa",
+              16,
+              5
+            ],
+            [
+              8148427786,
+              2,
+              false,
+              false,
+              "idle",
+              "git-1",
+              0,
+              2
+            ],
+            [
+              8148428163,
+              0,
+              false,
+              false,
+              "idle",
+              "qa",
+              0,
+              2
+            ],
+            [
+              8148428399,
+              0,
+              false,
+              false,
+              "qa",
+              "idle",
+              6,
+              5
+            ],
+            [
+              8148428796,
+              1,
+              true,
+              true,
+              "qa",
+              "qa",
+              34,
+              2
+            ],
+            [
+              8148431220,
+              0,
+              false,
+              false,
+              "idle",
+              "other",
+              0,
+              2
+            ],
+            [
+              8148431326,
+              0,
+              false,
+              false,
+              "other",
+              "idle",
+              15,
+              5
+            ],
+            [
+              8148432466,
+              0,
+              false,
+              false,
+              "idle",
+              "other",
+              0,
+              2
+            ],
+            [
+              8148432498,
+              0,
+              false,
+              false,
+              "other",
+              "idle",
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "i": 41,
+          "j": 4,
+          "reason": "same thread on both sides",
+          "index": 46512,
+          "start": 8162242765,
+          "end": 8162252084,
+          "neighbors": [
+            [
+              8162240785,
+              0,
+              true,
+              false,
+              "qa",
+              "other",
+              17,
+              5
+            ],
+            [
+              8162242049,
+              0,
+              false,
+              true,
+              "other",
+              "qa",
+              16,
+              5
+            ],
+            [
+              8162242800,
+              3,
+              false,
+              false,
+              "git-3",
+              "qa",
+              31,
+              1
+            ],
+            [
+              8162243013,
+              3,
+              false,
+              false,
+              "qa",
+              "git-3",
+              6,
+              5
+            ],
+            [
+              8162246622,
+              0,
+              true,
+              true,
+              "qa",
+              "qa",
+              27,
+              2
+            ],
+            [
+              8162246693,
+              3,
+              false,
+              false,
+              "git-3",
+              "other",
+              31,
+              1
+            ],
+            [
+              8162246796,
+              3,
+              false,
+              false,
+              "other",
+              "git-3",
+              15,
+              5
+            ],
+            [
+              8162247056,
+              3,
+              false,
+              false,
+              "git-3",
+              "other",
+              17,
+              5
+            ],
+            [
+              8162247149,
+              3,
+              false,
+              false,
+              "other",
+              "git-3",
+              16,
+              5
+            ]
+          ]
+        },
+        {
+          "i": 235,
+          "j": 3,
+          "reason": "same thread on both sides",
+          "index": 259140,
+          "start": 8371763398,
+          "end": 8371772933,
+          "neighbors": [
+            [
+              8371768275,
+              2,
+              false,
+              false,
+              "git-3",
+              "other",
+              32,
+              1
+            ],
+            [
+              8371768436,
+              2,
+              false,
+              false,
+              "other",
+              "git-3",
+              0,
+              5
+            ],
+            [
+              8371768847,
+              3,
+              false,
+              false,
+              "git-2",
+              "git-4",
+              0,
+              5
+            ],
+            [
+              8371769051,
+              3,
+              false,
+              false,
+              "git-4",
+              "other",
+              5,
+              5
+            ],
+            [
+              8371769692,
+              1,
+              true,
+              true,
+              "qa",
+              "qa",
+              0,
+              2
+            ],
+            [
+              8371769713,
+              3,
+              false,
+              false,
+              "other",
+              "idle",
+              0,
+              5
+            ],
+            [
+              8371770001,
+              1,
+              true,
+              false,
+              "qa",
+              "idle",
+              0,
+              5
+            ],
+            [
+              8371770090,
+              3,
+              false,
+              false,
+              "idle",
+              "other",
+              0,
+              2
+            ],
+            [
+              8371770488,
+              1,
+              false,
+              true,
+              "idle",
+              "qa",
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "i": 307,
+          "j": 8,
+          "reason": "same thread on both sides",
+          "index": 340887,
+          "start": 8451065616,
+          "end": 8451128117,
+          "neighbors": [
+            [
+              8451120478,
+              3,
+              false,
+              false,
+              "other",
+              "git-1",
+              16,
+              5
+            ],
+            [
+              8451121348,
+              1,
+              false,
+              false,
+              "git-8",
+              "git-7",
+              0,
+              5
+            ],
+            [
+              8451123850,
+              2,
+              false,
+              true,
+              "git-2",
+              "qa",
+              34,
+              7
+            ],
+            [
+              8451124165,
+              1,
+              false,
+              false,
+              "git-7",
+              "git-2",
+              31,
+              1
+            ],
+            [
+              8451124482,
+              2,
+              true,
+              true,
+              "qa",
+              "qa",
+              34,
+              2
+            ],
+            [
+              8451125430,
+              1,
+              false,
+              false,
+              "git-2",
+              "git-7",
+              34,
+              7
+            ],
+            [
+              8451125578,
+              1,
+              false,
+              false,
+              "git-7",
+              "git-2",
+              31,
+              1
+            ],
+            [
+              8451126399,
+              2,
+              true,
+              false,
+              "qa",
+              "other",
+              17,
+              5
+            ],
+            [
+              8451126521,
+              1,
+              false,
+              false,
+              "git-2",
+              "git-7",
+              34,
+              7
+            ]
+          ]
+        },
+        {
+          "i": 414,
+          "j": 3,
+          "reason": "same thread on both sides",
+          "index": 457091,
+          "start": 8567512288,
+          "end": 8567520566,
+          "neighbors": [
+            [
+              8567515598,
+              2,
+              false,
+              false,
+              "other",
+              "idle",
+              16,
+              5
+            ],
+            [
+              8567515840,
+              0,
+              false,
+              false,
+              "git-3",
+              "git-2",
+              31,
+              1
+            ],
+            [
+              8567515924,
+              2,
+              false,
+              false,
+              "idle",
+              "other",
+              0,
+              2
+            ],
+            [
+              8567516040,
+              2,
+              false,
+              false,
+              "other",
+              "git-3",
+              15,
+              5
+            ],
+            [
+              8567516937,
+              1,
+              true,
+              true,
+              "qa",
+              "qa",
+              34,
+              2
+            ],
+            [
+              8567516963,
+              0,
+              false,
+              false,
+              "git-2",
+              "other",
+              0,
+              5
+            ],
+            [
+              8567517369,
+              0,
+              false,
+              false,
+              "other",
+              "other",
+              31,
+              1
+            ],
+            [
+              8567517402,
+              0,
+              false,
+              false,
+              "other",
+              "other",
+              0,
+              5
+            ],
+            [
+              8567518281,
+              0,
+              false,
+              false,
+              "other",
+              "git-2",
+              32,
+              1
+            ]
+          ]
+        },
+        {
+          "i": 439,
+          "j": 3,
+          "reason": "same thread on both sides",
+          "index": 485470,
+          "start": 8594630044,
+          "end": 8594639179,
+          "neighbors": [
+            [
+              8594632397,
+              3,
+              false,
+              false,
+              "idle",
+              "git-3",
+              0,
+              2
+            ],
+            [
+              8594633216,
+              2,
+              false,
+              false,
+              "git-2",
+              "other",
+              0,
+              5
+            ],
+            [
+              8594633685,
+              2,
+              false,
+              false,
+              "other",
+              "other",
+              32,
+              1
+            ],
+            [
+              8594633917,
+              2,
+              false,
+              false,
+              "other",
+              "other",
+              15,
+              5
+            ],
+            [
+              8594634180,
+              0,
+              true,
+              true,
+              "qa",
+              "qa",
+              34,
+              2
+            ],
+            [
+              8594634185,
+              2,
+              false,
+              false,
+              "other",
+              "idle",
+              0,
+              5
+            ],
+            [
+              8594634364,
+              2,
+              false,
+              false,
+              "idle",
+              "other",
+              0,
+              2
+            ],
+            [
+              8594634863,
+              2,
+              false,
+              false,
+              "other",
+              "idle",
+              6,
+              5
+            ],
+            [
+              8594635029,
+              3,
+              false,
+              false,
+              "git-3",
+              "git-2",
+              31,
+              3
+            ]
+          ]
+        },
+        {
+          "i": 455,
+          "j": 1,
+          "reason": "same thread on both sides",
+          "index": 504741,
+          "start": 8611996550,
+          "end": 8612003823,
+          "neighbors": [
+            [
+              8611995837,
+              0,
+              false,
+              true,
+              "other",
+              "qa",
+              16,
+              5
+            ],
+            [
+              8611996250,
+              2,
+              false,
+              false,
+              "idle",
+              "git-1",
+              0,
+              2
+            ],
+            [
+              8611996604,
+              1,
+              false,
+              false,
+              "idle",
+              "qa",
+              0,
+              2
+            ],
+            [
+              8611996836,
+              1,
+              false,
+              false,
+              "qa",
+              "idle",
+              6,
+              5
+            ],
+            [
+              8611997246,
+              0,
+              true,
+              true,
+              "qa",
+              "qa",
+              34,
+              2
+            ],
+            [
+              8611999690,
+              3,
+              false,
+              false,
+              "idle",
+              "other",
+              0,
+              2
+            ],
+            [
+              8611999765,
+              3,
+              false,
+              false,
+              "other",
+              "idle",
+              15,
+              5
+            ],
+            [
+              8612000913,
+              1,
+              false,
+              false,
+              "idle",
+              "other",
+              0,
+              2
+            ],
+            [
+              8612000953,
+              1,
+              false,
+              false,
+              "other",
+              "idle",
+              0,
+              5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "name": "clean",
+      "setup": [
+        {
+          "ms": 148260.8912,
+          "idle": [
+            728578,
+            735390,
+            724718,
+            732343
+          ]
+        },
+        {
+          "ms": 153265.8449,
+          "idle": [
+            733562,
+            740406,
+            729734,
+            737343
+          ]
+        },
+        {
+          "ms": 158272.3508,
+          "idle": [
+            738578,
+            745421,
+            734734,
+            742328
+          ]
+        },
+        {
+          "ms": 163274.6733,
+          "idle": [
+            743546,
+            750406,
+            739718,
+            747312
+          ]
+        }
+      ],
+      "raw": "077e357b4375fa824309fe87c34fb420cd22139be8a0373c158fd6c58de5f286",
+      "after": {
+        "gitHash": "e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0",
+        "bin": "93d1c3cda38effa1bb80200a02b12551b1d68bb021bc1aa74814c49ad36aabef",
+        "tool": "17418cf44655ec12bbfd1accd706d8720a0aacd85e36b3b27f5721d0bdb47f79",
+        "input": "f93c3cc41dfefe196b1ceb0f27bd3da6e53226bf5846872cacb7a5247b900b85"
+      },
+      "audit": "b0a1c637ecab594f28bd54a4835aa0893f80e7a5d1920473d1518da694fd6e6e",
+      "totals": {
+        "calls": 5120,
+        "matched": 6462,
+        "unpaired": 0,
+        "preempted": 615,
+        "switched": 6464,
+        "self": 2,
+        "errors": 5,
+        "hz": 10000000,
+        "switches": 569512
+      },
+      "slices": "5601ca133d6b9fa2eb8d1fa1713698475ea11e2f2880c3025df1920abb857ec1",
+      "transitions": "14dc531e7b8fca405c4d511807cd3294bed3a0885a8b9a71fb444b787aac58b9",
+      "faults": [
+        {
+          "i": 157,
+          "j": 1,
+          "reason": "same thread on both sides",
+          "index": 173871,
+          "start": 9015568357,
+          "end": 9015575600,
+          "neighbors": [
+            [
+              9015567656,
+              0,
+              false,
+              true,
+              "other",
+              "qa",
+              16,
+              5
+            ],
+            [
+              9015568059,
+              2,
+              false,
+              false,
+              "idle",
+              "git-1",
+              0,
+              2
+            ],
+            [
+              9015568397,
+              1,
+              false,
+              false,
+              "idle",
+              "qa",
+              0,
+              2
+            ],
+            [
+              9015568637,
+              1,
+              false,
+              false,
+              "qa",
+              "idle",
+              6,
+              5
+            ],
+            [
+              9015569079,
+              0,
+              true,
+              true,
+              "qa",
+              "qa",
+              34,
+              2
+            ],
+            [
+              9015571426,
+              3,
+              false,
+              false,
+              "idle",
+              "other",
+              0,
+              2
+            ],
+            [
+              9015571505,
+              3,
+              false,
+              false,
+              "other",
+              "idle",
+              15,
+              5
+            ],
+            [
+              9015572655,
+              1,
+              false,
+              false,
+              "idle",
+              "other",
+              0,
+              2
+            ],
+            [
+              9015572701,
+              1,
+              false,
+              false,
+              "other",
+              "idle",
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "i": 164,
+          "j": 2,
+          "reason": "same thread on both sides",
+          "index": 181329,
+          "start": 9023037983,
+          "end": 9023046961,
+          "neighbors": [
+            [
+              9023043021,
+              3,
+              false,
+              false,
+              "other",
+              "git-3",
+              0,
+              5
+            ],
+            [
+              9023043239,
+              3,
+              false,
+              false,
+              "git-3",
+              "other",
+              5,
+              5
+            ],
+            [
+              9023043574,
+              2,
+              false,
+              false,
+              "git-1",
+              "idle",
+              0,
+              5
+            ],
+            [
+              9023043663,
+              3,
+              false,
+              false,
+              "other",
+              "other",
+              31,
+              1
+            ],
+            [
+              9023044468,
+              0,
+              true,
+              true,
+              "qa",
+              "qa",
+              0,
+              2
+            ],
+            [
+              9023044533,
+              2,
+              false,
+              false,
+              "idle",
+              "other",
+              0,
+              2
+            ],
+            [
+              9023044992,
+              3,
+              false,
+              false,
+              "other",
+              "idle",
+              6,
+              5
+            ],
+            [
+              9023045044,
+              2,
+              false,
+              false,
+              "other",
+              "git-1",
+              31,
+              1
+            ],
+            [
+              9023045060,
+              0,
+              true,
+              false,
+              "qa",
+              "other",
+              17,
+              5
+            ]
+          ]
+        },
+        {
+          "i": 275,
+          "j": 6,
+          "reason": "switch count mismatch",
+          "index": 303028,
+          "start": 9143080985,
+          "end": 9143089438,
+          "neighbors": [
+            [
+              9143086077,
+              0,
+              false,
+              false,
+              "git-1",
+              "other",
+              31,
+              1
+            ],
+            [
+              9143086110,
+              0,
+              false,
+              false,
+              "other",
+              "git-1",
+              0,
+              5
+            ],
+            [
+              9143087732,
+              1,
+              true,
+              false,
+              "qa",
+              "other",
+              17,
+              5
+            ],
+            [
+              9143089070,
+              1,
+              false,
+              true,
+              "other",
+              "qa",
+              16,
+              5
+            ],
+            [
+              9143090009,
+              1,
+              true,
+              false,
+              "qa",
+              "other",
+              31,
+              1
+            ],
+            [
+              9143090104,
+              0,
+              false,
+              false,
+              "git-1",
+              "other",
+              31,
+              1
+            ],
+            [
+              9143090227,
+              0,
+              false,
+              false,
+              "other",
+              "git-1",
+              0,
+              5
+            ],
+            [
+              9143090911,
+              1,
+              false,
+              true,
+              "other",
+              "qa",
+              15,
+              5
+            ],
+            [
+              9143094873,
+              0,
+              false,
+              false,
+              "git-1",
+              "other",
+              31,
+              1
+            ]
+          ]
+        },
+        {
+          "i": 396,
+          "j": 6,
+          "reason": "end CPU mismatch",
+          "index": 438902,
+          "start": 9274497711,
+          "end": 9274506635,
+          "neighbors": [
+            [
+              9274506345,
+              1,
+              false,
+              false,
+              "git-2",
+              "other",
+              31,
+              1
+            ],
+            [
+              9274506456,
+              3,
+              true,
+              false,
+              "qa",
+              "other",
+              32,
+              1
+            ],
+            [
+              9274506480,
+              1,
+              false,
+              true,
+              "other",
+              "qa",
+              0,
+              5
+            ],
+            [
+              9274506506,
+              0,
+              false,
+              false,
+              "git-3",
+              "other",
+              31,
+              1
+            ],
+            [
+              9274506676,
+              3,
+              false,
+              false,
+              "other",
+              "git-3",
+              0,
+              5
+            ],
+            [
+              9274506718,
+              1,
+              true,
+              false,
+              "qa",
+              "other",
+              31,
+              1
+            ],
+            [
+              9274506923,
+              3,
+              false,
+              false,
+              "git-3",
+              "other",
+              31,
+              1
+            ],
+            [
+              9274506989,
+              0,
+              false,
+              false,
+              "other",
+              "other",
+              31,
+              1
+            ],
+            [
+              9274506993,
+              1,
+              false,
+              false,
+              "other",
+              "other",
+              32,
+              1
+            ]
+          ]
+        },
+        {
+          "i": 396,
+          "j": 6,
+          "reason": "switch count mismatch",
+          "index": 438902,
+          "start": 9274497711,
+          "end": 9274506635,
+          "neighbors": [
+            [
+              9274506345,
+              1,
+              false,
+              false,
+              "git-2",
+              "other",
+              31,
+              1
+            ],
+            [
+              9274506456,
+              3,
+              true,
+              false,
+              "qa",
+              "other",
+              32,
+              1
+            ],
+            [
+              9274506480,
+              1,
+              false,
+              true,
+              "other",
+              "qa",
+              0,
+              5
+            ],
+            [
+              9274506506,
+              0,
+              false,
+              false,
+              "git-3",
+              "other",
+              31,
+              1
+            ],
+            [
+              9274506676,
+              3,
+              false,
+              false,
+              "other",
+              "git-3",
+              0,
+              5
+            ],
+            [
+              9274506718,
+              1,
+              true,
+              false,
+              "qa",
+              "other",
+              31,
+              1
+            ],
+            [
+              9274506923,
+              3,
+              false,
+              false,
+              "git-3",
+              "other",
+              31,
+              1
+            ],
+            [
+              9274506989,
+              0,
+              false,
+              false,
+              "other",
+              "other",
+              31,
+              1
+            ],
+            [
+              9274506993,
+              1,
+              false,
+              false,
+              "other",
+              "other",
+              32,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "name": "original",
+      "setup": [
+        {
+          "ms": 220914.2395,
+          "idle": [
+            749234,
+            757046,
+            744640,
+            752687
+          ]
+        },
+        {
+          "ms": 225926.1867,
+          "idle": [
+            754250,
+            762046,
+            749656,
+            757671
+          ]
+        },
+        {
+          "ms": 230930.9055,
+          "idle": [
+            759265,
+            767062,
+            754656,
+            762703
+          ]
+        },
+        {
+          "ms": 235935.3387,
+          "idle": [
+            764265,
+            772062,
+            759656,
+            767703
+          ]
+        }
+      ],
+      "raw": "84bc5b177faf97b6166a86286288a507aff8cabdbd3d2593fc9ccc53cdc33b4c",
+      "after": {
+        "gitHash": "e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0",
+        "bin": "93d1c3cda38effa1bb80200a02b12551b1d68bb021bc1aa74814c49ad36aabef",
+        "tool": "17418cf44655ec12bbfd1accd706d8720a0aacd85e36b3b27f5721d0bdb47f79",
+        "input": "f93c3cc41dfefe196b1ceb0f27bd3da6e53226bf5846872cacb7a5247b900b85"
+      },
+      "audit": "4c9f3daa7ce51a3dceeee47bacdfbe960f5142a887edb2b498d67249a410cdec",
+      "totals": {
+        "calls": 5120,
+        "matched": 6589,
+        "unpaired": 0,
+        "preempted": 599,
+        "switched": 6589,
+        "self": 6,
+        "errors": 6,
+        "hz": 10000000,
+        "switches": 561193
+      },
+      "slices": "94a67e8c24b738e5baf160134bee673156fbfdf0d6a6c694f983fcb590411bbb",
+      "transitions": "94d76ff68ea8eed44498e64602b13c17f73e0dd671ef3a1fa86345d68103de5c",
+      "faults": [
+        {
+          "i": 29,
+          "j": 8,
+          "reason": "same thread on both sides",
+          "index": 33515,
+          "start": 9603661581,
+          "end": 9603780205,
+          "neighbors": [
+            [
+              9603665904,
+              0,
+              false,
+              false,
+              "other",
+              "git-2",
+              15,
+              5
+            ],
+            [
+              9603666921,
+              0,
+              false,
+              false,
+              "git-2",
+              "other",
+              34,
+              7
+            ],
+            [
+              9603667091,
+              0,
+              false,
+              false,
+              "other",
+              "git-2",
+              32,
+              1
+            ],
+            [
+              9603667212,
+              1,
+              false,
+              false,
+              "git-1",
+              "git-1",
+              28,
+              2
+            ],
+            [
+              9603667224,
+              3,
+              true,
+              true,
+              "qa",
+              "qa",
+              28,
+              2
+            ],
+            [
+              9603667225,
+              2,
+              false,
+              false,
+              "git-3",
+              "git-3",
+              28,
+              2
+            ],
+            [
+              9603667417,
+              3,
+              true,
+              false,
+              "qa",
+              "other",
+              34,
+              3
+            ],
+            [
+              9603667436,
+              0,
+              false,
+              true,
+              "git-2",
+              "qa",
+              31,
+              1
+            ],
+            [
+              9603667474,
+              0,
+              true,
+              false,
+              "qa",
+              "git-2",
+              34,
+              3
+            ]
+          ]
+        },
+        {
+          "i": 47,
+          "j": 3,
+          "reason": "same thread on both sides",
+          "index": 52753,
+          "start": 9623900768,
+          "end": 9623910080,
+          "neighbors": [
+            [
+              9623905111,
+              2,
+              false,
+              false,
+              "git-3",
+              "git-2",
+              31,
+              2
+            ],
+            [
+              9623905116,
+              3,
+              false,
+              false,
+              "idle",
+              "git-3",
+              0,
+              2
+            ],
+            [
+              9623905400,
+              3,
+              false,
+              false,
+              "git-3",
+              "idle",
+              34,
+              7
+            ],
+            [
+              9623905812,
+              3,
+              false,
+              false,
+              "idle",
+              "git-3",
+              0,
+              2
+            ],
+            [
+              9623905879,
+              1,
+              true,
+              true,
+              "qa",
+              "qa",
+              28,
+              2
+            ],
+            [
+              9623906014,
+              2,
+              false,
+              false,
+              "git-2",
+              "other",
+              0,
+              5
+            ],
+            [
+              9623906246,
+              2,
+              false,
+              false,
+              "other",
+              "other",
+              31,
+              1
+            ],
+            [
+              9623906296,
+              2,
+              false,
+              false,
+              "other",
+              "other",
+              0,
+              5
+            ],
+            [
+              9623907295,
+              2,
+              false,
+              false,
+              "other",
+              "git-2",
+              32,
+              1
+            ]
+          ]
+        },
+        {
+          "i": 271,
+          "j": 8,
+          "reason": "same thread on both sides",
+          "index": 298607,
+          "start": 9875770909,
+          "end": 9875780280,
+          "neighbors": [
+            [
+              9875774799,
+              0,
+              false,
+              false,
+              "git-3",
+              "other",
+              32,
+              1
+            ],
+            [
+              9875775097,
+              0,
+              false,
+              false,
+              "other",
+              "git-3",
+              15,
+              5
+            ],
+            [
+              9875776449,
+              0,
+              false,
+              false,
+              "git-3",
+              "other",
+              31,
+              1
+            ],
+            [
+              9875776483,
+              0,
+              false,
+              false,
+              "other",
+              "git-3",
+              0,
+              5
+            ],
+            [
+              9875776761,
+              3,
+              true,
+              true,
+              "qa",
+              "qa",
+              34,
+              2
+            ],
+            [
+              9875778544,
+              3,
+              true,
+              false,
+              "qa",
+              "other",
+              17,
+              5
+            ],
+            [
+              9875779905,
+              3,
+              false,
+              true,
+              "other",
+              "qa",
+              16,
+              5
+            ],
+            [
+              9875780584,
+              0,
+              false,
+              false,
+              "git-3",
+              "qa",
+              31,
+              1
+            ],
+            [
+              9875780779,
+              0,
+              false,
+              false,
+              "qa",
+              "git-3",
+              6,
+              5
+            ]
+          ]
+        },
+        {
+          "i": 320,
+          "j": 7,
+          "reason": "same thread on both sides",
+          "index": 352582,
+          "start": 9930508396,
+          "end": 9930517728,
+          "neighbors": [
+            [
+              9930512435,
+              0,
+              false,
+              false,
+              "git-1",
+              "other",
+              31,
+              1
+            ],
+            [
+              9930512531,
+              0,
+              false,
+              false,
+              "other",
+              "git-1",
+              15,
+              5
+            ],
+            [
+              9930513726,
+              0,
+              false,
+              false,
+              "git-1",
+              "other",
+              32,
+              1
+            ],
+            [
+              9930513917,
+              0,
+              false,
+              false,
+              "other",
+              "git-1",
+              0,
+              5
+            ],
+            [
+              9930514211,
+              1,
+              true,
+              true,
+              "qa",
+              "qa",
+              34,
+              2
+            ],
+            [
+              9930515958,
+              1,
+              true,
+              false,
+              "qa",
+              "other",
+              17,
+              5
+            ],
+            [
+              9930516131,
+              2,
+              false,
+              false,
+              "git-3",
+              "git-1",
+              28,
+              5
+            ],
+            [
+              9930516523,
+              2,
+              false,
+              false,
+              "git-1",
+              "git-3",
+              31,
+              1
+            ],
+            [
+              9930517347,
+              1,
+              false,
+              true,
+              "other",
+              "qa",
+              16,
+              5
+            ]
+          ]
+        },
+        {
+          "i": 426,
+          "j": 5,
+          "reason": "same thread on both sides",
+          "index": 466636,
+          "start": 10048015380,
+          "end": 10048028799,
+          "neighbors": [
+            [
+              10048022000,
+              0,
+              false,
+              false,
+              "other",
+              "git-1",
+              28,
+              5
+            ],
+            [
+              10048022103,
+              1,
+              false,
+              true,
+              "git-3",
+              "qa",
+              31,
+              1
+            ],
+            [
+              10048022122,
+              0,
+              false,
+              false,
+              "git-1",
+              "other",
+              31,
+              1
+            ],
+            [
+              10048022151,
+              0,
+              false,
+              false,
+              "other",
+              "git-3",
+              0,
+              5
+            ],
+            [
+              10048022721,
+              1,
+              true,
+              true,
+              "qa",
+              "qa",
+              34,
+              2
+            ],
+            [
+              10048023082,
+              3,
+              false,
+              false,
+              "git-4",
+              "git-1",
+              34,
+              3
+            ],
+            [
+              10048023095,
+              1,
+              true,
+              false,
+              "qa",
+              "git-4",
+              32,
+              1
+            ],
+            [
+              10048023707,
+              1,
+              false,
+              true,
+              "git-4",
+              "qa",
+              34,
+              7
+            ],
+            [
+              10048023843,
+              1,
+              true,
+              false,
+              "qa",
+              "git-4",
+              31,
+              1
+            ]
+          ]
+        },
+        {
+          "i": 467,
+          "j": 2,
+          "reason": "same thread on both sides",
+          "index": 512893,
+          "start": 10093389889,
+          "end": 10093400161,
+          "neighbors": [
+            [
+              10093395426,
+              1,
+              false,
+              false,
+              "git-3",
+              "other",
+              5,
+              5
+            ],
+            [
+              10093396196,
+              0,
+              false,
+              false,
+              "git-1",
+              "idle",
+              0,
+              5
+            ],
+            [
+              10093396245,
+              1,
+              false,
+              false,
+              "other",
+              "other",
+              31,
+              1
+            ],
+            [
+              10093396885,
+              1,
+              false,
+              false,
+              "other",
+              "idle",
+              0,
+              5
+            ],
+            [
+              10093396969,
+              2,
+              true,
+              true,
+              "qa",
+              "qa",
+              0,
+              2
+            ],
+            [
+              10093397064,
+              0,
+              false,
+              false,
+              "idle",
+              "other",
+              0,
+              2
+            ],
+            [
+              10093397244,
+              2,
+              true,
+              false,
+              "qa",
+              "idle",
+              0,
+              5
+            ],
+            [
+              10093397295,
+              1,
+              false,
+              false,
+              "idle",
+              "other",
+              0,
+              2
+            ],
+            [
+              10093397675,
+              2,
+              false,
+              true,
+              "idle",
+              "qa",
+              0,
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "environments": {
+    "original": {
+      "variables": 155,
+      "utf16": 9420
+    },
+    "clean": {
+      "variables": 35,
+      "utf16": 1183
+    }
+  },
+  "order": [
+    "original",
+    "clean",
+    "clean",
+    "original"
+  ],
+  "check": {
+    "hz": 10000000,
+    "switches": 660
+  },
+  "final": {
+    "gitHash": "e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0",
+    "bin": "93d1c3cda38effa1bb80200a02b12551b1d68bb021bc1aa74814c49ad36aabef",
+    "tool": "17418cf44655ec12bbfd1accd706d8720a0aacd85e36b3b27f5721d0bdb47f79",
+    "input": "f93c3cc41dfefe196b1ceb0f27bd3da6e53226bf5846872cacb7a5247b900b85"
+  }
+}
