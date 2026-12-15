@@ -343,3 +343,30 @@ test("PR check binding preserves the scope, verdict and blocker gates", () => {
     checks: "host", outcome: "done", verdict: "APPROVE",
   })), bound(requiredRoute, failed))).toThrow("checks-blocked")
 })
+
+test("a host-limited quick PR can never turn a summary or apparent approval into a verdict", () => {
+  const limited = { ...pr, budgetLimited: true }
+  for (const text of ["Maximum steps reached. Review pending.", reply(draft)]) {
+    const result = ReviewCardV2.validatePRDraft(text, limited)
+    expect(result.outcome).toBe("blocked")
+    expect(result).not.toHaveProperty("verdict")
+    expect(result.blockers).toContainEqual(expect.objectContaining({ kind: "review-budget" }))
+    expect(result.coverage.notExamined).toContainEqual(expect.objectContaining({ reason: "budget" }))
+    expect(result.checks).toEqual([scan])
+    expect(ReviewCardV2.validate(reply(result), pr)).toEqual(result)
+  }
+  expect(() => ReviewCardV2.validatePRDraft("Maximum steps reached.", pr)).toThrow("malformed-card")
+  expect(() => ReviewCardV2.validatePRDraft(reply({ ...draft, checks: [] }), limited)).toThrow("checks-mismatch")
+  expect(() => ReviewCardV2.validatePRDraft(reply({ ...draft, budgetLimited: true }), pr)).toThrow("malformed-card")
+})
+
+test("budget closure preserves the actual blockers and coverage of a valid blocked draft", () => {
+  const text = reply({ ...draft, outcome: "blocked", verdict: undefined,
+    blockers: [{ kind: "evidence", reason: "Missing evidence" }],
+    coverage: { examined: ["one"], notExamined: [{ item: "two", reason: "budget" }] } })
+  const result = ReviewCardV2.validatePRDraft(text, { ...pr, budgetLimited: true })
+  expect(result.blockers.map((item) => item.kind)).toEqual(["evidence", "review-budget"])
+  expect(result.coverage.examined).toEqual(["one"])
+  expect(result.coverage.notExamined[0]).toEqual({ item: "two", reason: "budget" })
+  expect(result).not.toHaveProperty("verdict")
+})

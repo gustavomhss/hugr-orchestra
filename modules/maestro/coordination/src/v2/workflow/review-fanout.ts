@@ -296,7 +296,12 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
     cap: routedTier.probeAttempts,
     observeItems: observeFor(lead),
   })
+  // Quick PR intake shares the lead with the hunt. Reserve at least two thirds
+  // for review and carry unused entry calls forward on the same counter.
+  const quickPR = quick && cardOnly && routed.record.profile.id === "pr"
+    ? { entryTools: Math.floor(routedTier.budget.toolCallsPerSession / 3) } : undefined
   const leadScope: SessionScope.Scope = {
+    ...(quickPR ? { quickPR } : {}),
     skills: {
       entry: ENTRY_NODE,
       // At Quick the lead also hunts, so the leaves below its lens nodes are on its route from the start.
@@ -310,6 +315,7 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
   const profileNode = catalog.route.profiles.find((profile) => profile.id === routed.record.profile.id)?.node
   const entryBrief = [
     "Stage: entry. Return the entry record only; do not hunt.",
+    ...(quickPR ? [`Use the supplied work card, diff and rules first. Entry permits at most ${quickPR.entryTools} tool calls. Save history, searches and analysis for the hunt. Return review-entry as soon as the context is known.`] : []),
     ...(report ? ["This is an independent engagement. The final report omits a verdict and cannot record a governed receipt."] : []),
     `Profile: ${routed.record.profile.id}. Tier: ${ReviewRouting.tier(routed.record)}.`,
     yield* ReviewFanoutSupportV2.deliver(input, leadScope, ENTRY_NODE),
@@ -424,8 +430,12 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
         },
         seal,
       }
+      const active = quickPR ? yield* input.store.advancePR(lead, "finish").pipe(
+        Effect.mapError((error) => new Tool.Failure({ message: `Review finish transition refused: ${error.reason}` })),
+      ) : undefined
       const reply = yield* runStage(lead, [
         ...body,
+        ...(active ? [`Remaining tool calls: ${active.scope.budgets.toolCalls - active.toolCalls}. Finish before the last call. Use the supplied diff and analyzer evidence. If the review is incomplete return outcome "blocked", a blocker and coverage.notExamined without a verdict. Never substitute a summary.`] : []),
         ...(report && sessionRecord.profile.id === "compliance" ? [
           "Report captured evidence and confirmed findings with confidence. Do not issue certifications, legal determinations, developer scores, or merge verdicts.",
           "Include humanDecisions, an array of at most 16 unresolved decisions. Each entry has status: pending, question (up to 240 characters) and reason (up to 480 characters). Use findingID only for an exact confirmed finding in this report. Use an empty array if there are no decisions. Keep unverified observations in questions.",

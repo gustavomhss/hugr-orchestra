@@ -136,6 +136,9 @@ describe("lucy durable fanout", () => {
       expect(card?.scope).toEqual(scope(ctx.base, ctx.head))
       expect(ctx.requests.map((request) => stage(request.text))).toEqual(["entry", "finish"])
       expect(ctx.requests[1]?.text).toContain("Stage: hunt and finish")
+      expect(ctx.requests[0]?.text).toContain("Entry permits at most 5 tool calls")
+      expect(ctx.requests[1]?.text).toContain("Remaining tool calls: 15")
+      expect(ctx.requests[1]?.text).toContain('return outcome "blocked"')
       expect(new Set(ctx.requests.map((request) => request.sessionID)).size).toBe(1)
 
       const sessions = yield* database.db.select().from(SessionTable).all().pipe(Effect.orDie)

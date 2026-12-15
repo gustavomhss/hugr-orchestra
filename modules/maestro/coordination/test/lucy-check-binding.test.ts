@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { Effect } from "effect"
+import { SessionSchema, SessionStore } from "@orchestra/core/session"
 import { ReviewResultV2 } from "../src/v2/governance/review-result"
 import { MaestroReviewTools } from "../src/v2/tools/review"
 import { ReviewPRFactsV2 } from "../src/v2/tools/review-pr-facts"
@@ -62,4 +63,26 @@ describe("lucy check binding", () => {
         ...(stored.confirmed.length ? { confirmed: stored.confirmed } : {}),
       })).toThrow("checks-mismatch")
     }))))
+})
+
+test.skipIf(process.platform === "win32")("a native PR budget stop stays blocked on replay without another prompt", () => {
+  let store: SessionStore.Interface
+  return Effect.runPromise(run(skills, {
+    beforeResume: (id, brief) => brief.includes("Stage: hunt and finish")
+      ? store.advancePR(SessionSchema.ID.make(id), "limited").pipe(Effect.orDie, Effect.asVoid)
+      : Effect.void,
+    finishCard: () => "Maximum steps reached. Review incomplete.",
+  }, (ctx) => Effect.gen(function* () {
+    store = yield* SessionStore.Service
+    const input = request(ctx.base, ctx.head)
+    const first = yield* ctx.invoke("maestro", input)
+    const card = ReviewResultV2.parse(first.text)
+    expect(card?.outcome).toBe("blocked")
+    expect(card?.verdict).toBeUndefined()
+    expect(card?.blockers.some((item) => item.kind === "review-budget")).toBe(true)
+    const calls = ctx.touches.resumes
+    const second = yield* ctx.invoke("maestro", input)
+    expect(second.text).toBe(first.text)
+    expect(ctx.touches.resumes).toBe(calls)
+  })))
 })

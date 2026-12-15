@@ -2,6 +2,34 @@
   {
     "decision": "updated",
     "documents": [
+      "S1:s1.api.session-contract",
+      "S1:s1.api.surface-disposition",
+      "S1:s1.core.context",
+      "S1:s1.core.persistence",
+      "S1:s1.core.project",
+      "S1:s1.core.security",
+      "S1:s1.core.session-admission",
+      "S1:s1.core.session-execution",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-lifecycle.l2",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.subslice02.authority.l2",
+      "S1:s1.subslice02.tools-security-completion",
+      "S3:s3-l1-maestro",
+      "S4:S4:L1:host-boundaries"
+    ],
+    "sources": {
+      "modules/maestro/coordination/test/v2-atlas.test.ts": "100644:5318a2a76b24428da5aa6ba8f798c757efe73846",
+      "packages/core/src/session/runner/llm.ts": "100644:64035767824776ef4efaa1129512a359c4a92d11",
+      "packages/core/src/session/runner/max-steps.ts": "100644:de5f73cf0d95a0aaf3c48cc585ab6179ffcf5a78",
+      "packages/core/src/session/store.ts": "100644:ac3c63f1fdb25852d335c50245cdecabcee82295",
+      "packages/core/test/session-runner-review-budget.test.ts": "100644:e0971e51426936e24a85fa8b7c6a7f5435d89510"
+    },
+    "note": "A native quick PR lead uses a bounded entry stage and the original cumulative tool counter. The Session store records entry, finish and terminal limit without granting tools or changing public APIs. The runner retains structured output when the last turn disables tools. A limited review cannot authorize a verdict on delivery or replay. Generic limits, recovery, model settings, public admission, placement, permission checks and Atlas ownership stay unchanged. The Atlas fixture implements the extended store interface."
+  },
+  {
+    "decision": "updated",
+    "documents": [
       "S2:s2.l1.design-tui",
       "S3:s3-l1-integrations",
       "S3:s3-l1-maestro",
