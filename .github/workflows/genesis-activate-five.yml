@@ -1,4 +1,4 @@
-name: Genesis candidate encoding verification
+name: Genesis incremental Desktop activation
 on:
   push:
     branches: [genesis-incremental-final-preflight-20261213]
@@ -25,7 +25,7 @@ jobs:
           set -euo pipefail
           mkdir "$RUNNER_TEMP/atlas-controls"
           cp docs/atlas-genesis-requalification/merge-maintenance/20261215/8dc675a/release/{activate.py,ratification.json,recipient.pem,predecessor.json} "$RUNNER_TEMP/atlas-controls/"
-          echo "b2a87ad08e9b5e267b3bcd9e2ec7fe62a049885153da0c0387f14d23e7716253  $RUNNER_TEMP/atlas-controls/ratification.json" | sha256sum -c -
+          echo "a7dacd84ad34bb42e728b66d696da32b2adabd406fa3b7f7197bdac351cce8ba  $RUNNER_TEMP/atlas-controls/ratification.json" | sha256sum -c -
           git archive 0bf0dec031243e8f50048d60df45d31460096c15:docs/atlas-genesis-requalification/merge-maintenance/20261215/8dc675a genesis-bindings | tar -xf - -C "$RUNNER_TEMP/atlas-controls"
           cp docs/atlas-genesis-requalification/merge-maintenance/20261213/installed-five-stores.ts "$RUNNER_TEMP/atlas-controls/install.ts"
           git checkout --detach "$DESKTOP_PR_HEAD"
@@ -45,24 +45,77 @@ jobs:
           cp -r "$RUNNER_TEMP/atlas-controls/." "$RUNNER_TEMP/atlas-five/"
           for lane in S1 S3 S4; do cmp "$RUNNER_TEMP/atlas-five/review/$lane.json" "$RUNNER_TEMP/atlas-five/genesis-bindings/requests/$lane.json"; done
           cd "$RUNNER_TEMP/atlas-five"
-          python3 - <<'PY'
-          import json, hashlib, pathlib
-          def digest(b): return hashlib.sha256(b).hexdigest()
-          for item in json.load(open('ratification.json'))['scopes']:
-              if not item['incremental']: continue
-              lane=item['lane']
-              raw=pathlib.Path(lane+'.candidate.json').read_bytes()
-              req=pathlib.Path('review/'+lane+'.json').read_bytes()
-              c=json.loads(raw)
-              assert c['candidate_id']==item['candidate_id']==json.loads(req)['candidate_id']
-              assert digest(req)==item['request_sha256']
-              assert raw==pathlib.Path(lane+'.repeat.json').read_bytes()
-              print(lane,digest(raw),len(raw),list(c.keys()),'original pin',item['candidate_sha256'])
-              for obj in (c,c['candidate']):
-                  for order in (True,False):
-                      for indent in (None,2):
-                          for newline in ('','\n'):
-                              data=json.dumps(obj,ensure_ascii=False,sort_keys=order,indent=indent,separators=(',',':') if indent is None else (',',': '))+newline
-                              if digest(data.encode())==item['candidate_sha256']:
-                                  print('matched original',obj is c,order,indent,repr(newline))
-          PY
+          python3 -c 'import json; print("".join(i["candidate_sha256"]+"  "+i["lane"]+".candidate.json\n" for i in json.load(open("ratification.json"))["scopes"] if i["incremental"]),end="")' | sha256sum -c -
+      - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/omni-binaries
+      - name: Build and verify the packaged Linux Desktop
+        working-directory: apps/desktop
+        run: |
+          set -euo pipefail
+          bun test/omni-smoke/build.ts
+          cp "$RUNNER_TEMP/atlas-five/install.ts" test/omni-smoke/installed-five-stores.ts
+          bun test/omni-smoke/installed-five-stores.ts
+      - name: Publish approved manifests, activate and read back from the installed Desktop
+        run: python3 -B "$RUNNER_TEMP/atlas-five/activate.py"
+      - name: Seal the verified portable installation for the requesting operator
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/atlas-five"
+          echo "159e34e18318b154320b6db55ce13ca56a734ae5077d967938fac0133d382efb  recipient.pem" | sha256sum -c -
+          test -s receipts/readback.json
+          test -s unmounted/bundle.json
+          (cd unmounted && zip -q -r ../atlas-genesis.zip bundle.json carrier stores)
+          sha256sum atlas-genesis.zip > receipts/archive.sha256
+          openssl cms -encrypt -binary -aes-256-gcm -outform DER -in atlas-genesis.zip -out atlas-genesis.cms recipient.pem
+          sha256sum atlas-genesis.cms > receipts/transport.sha256
+          split -b 24M -d -a 3 atlas-genesis.cms part-
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-sealed-operator-copy
+          path: ${{ runner.temp }}/atlas-five/part-*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - name: Save only identities, digests and operation receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-isolated-receipts
+          path: ${{ runner.temp }}/atlas-five/receipts/
+          if-no-files-found: warn
+          retention-days: 30
+
+  next-s3:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      DESKTOP_PR_HEAD: '88f990ba4f336297ad181013ab58c98a93d1c59c'
+      ORCHESTRA_OMNI_CONTROL: declared
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin the approved build inputs
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/atlas-controls"
+          git checkout --detach "$DESKTOP_PR_HEAD"
+          python3 -B modules/atlas/harness/gates/genesis_freshness.py
+      - name: Restore exact operator input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16836757322/zip" > "$RUNNER_TEMP/atlas-controls/five.zip"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.22.3
+          package-manager-cache: false
+      - name: Reproduce the exact post-merge requests
+        run: |
+          set -euo pipefail
+          python3 -B modules/atlas/harness/gates/genesis_prepare.py --previous 8dc675a17d721741b5394ef2e1e53834179eeea1 --archive "$RUNNER_TEMP/atlas-controls/five.zip" --work "$RUNNER_TEMP/atlas-five"
+          cd "$RUNNER_TEMP/atlas-five"
+          echo "a3207bf5e35b005c26a359c280d56b1999650e8826d13799c54f3bd8f5e988ba  review/S3.json" | sha256sum -c -
+          cmp S3.candidate.json S3.repeat.json
+          sha256sum S3.candidate.json review/S3.json review/report.json

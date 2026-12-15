@@ -12,7 +12,7 @@
       "lane": "S1",
       "scope": "orchestra.s1",
       "candidate_id": "09dd06a0bc4d90d91551181b7cbfeea412ebfaac3979928be3bc0ac3ecdf2151",
-      "candidate_sha256": "1e7bf255387d828a0d38ff76acf64b222c1d5cea020933d67eff5f528ca7bf90",
+      "candidate_sha256": "5c5ec9858e341982994125828d42dde49ac6ae5d48bed8cee2ca7ba4f38d5485",
       "request_sha256": "e2f3d99375ceec03ebffccb27abdb905adb56ca7b9480098c976a1396f11a474",
       "approval_sha256": "a0814ba7604cecba7aee3a1255d410efdbde4c5d4757ae360de081ae43d32354",
       "prior_manifest": "e942f9c362c06a2a0bc5ce40122866ff17d56abd6aca59aab37e1a5d047e2229",
@@ -44,7 +44,7 @@
       "lane": "S3",
       "scope": "orchestra.s3.agents",
       "candidate_id": "36e02e82f34a04fbb70a551797f250873e8fcef1afbc256ff84bfb46ae4f9d84",
-      "candidate_sha256": "91353aabd8bcffe84124298d5603e256c54d3795a808e3e73950b4e97aef12c7",
+      "candidate_sha256": "fd97e86c475c8c18759fc626dc0628bec172ad8b6e3a9f37fb8e296eb93b5352",
       "request_sha256": "7f8534526abb4e570b04c2400da5de7a47f445c3dee7540d575b38bd6f813cd9",
       "approval_sha256": "b46b1fa38cd52052333e251671e482ad1bfb065553383f311ecdebcfcb6c9df5",
       "prior_manifest": "0c4aba8edd348e7269afc31fede65acd7dbe305bed18cf6f4b946964abd44955",
@@ -60,7 +60,7 @@
       "lane": "S4",
       "scope": "atlas-continuity-rag-genesis",
       "candidate_id": "2ffdbbcc7816daba0e67446c97fef23f8ff0aedc46424d5f491df6e558734ad9",
-      "candidate_sha256": "31de5501671c098eefcd05b3db2d85acfdca14eef63625cb89f02cd50a62bcb0",
+      "candidate_sha256": "d93950d78130e4115203a84a5e47c198021c82260dfefefb7ac8b9317d540178",
       "request_sha256": "215eddcd0ffa6e89e0eb26c4747224c9ce562e7450e9f63d56fc38cbd358dde6",
       "approval_sha256": "b213dab4102c81a548f0c55a0224ed930729711ee3d4a4857535465dd7e48cc2",
       "prior_manifest": "5c181e6c01eafc84e4b8eef6cbf62171ecea195da05b219ac3170c1b164f8b2e",
@@ -165,5 +165,10 @@
   },
   "statement": "I, /root, as coordinating agent ratify the exact isolated T2 publications and one governed transition from the verified predecessor to the resulting five manifests. I have checked all six new incremental decisions on S1, S3, S4, and the exact unchanged bindings and manifests on S2 and S5. This excludes any other source, policy, review, elevated or contested operation, and changes to any user installation.",
   "baseline": "e9daeb27191678757a94a1a4ae026ef81b4e22e4",
-  "predecessor_sha256": "23b420e88b22e9bca7daedb4c88cd3a1535bb86a16137af47a8b8dbfa513a7ba"
+  "predecessor_sha256": "23b420e88b22e9bca7daedb4c88cd3a1535bb86a16137af47a8b8dbfa513a7ba",
+  "encoding_receipt": {
+    "run": 49463410875,
+    "original": "b131137558c3e67d2bc01c4eb47dc9809bceb7a5",
+    "basis": "Exact SHA-256 over the native prepared files reproduced twice with the approved request bytes and candidate identities. No change to the bindings, product or allowed operations."
+  }
 }
