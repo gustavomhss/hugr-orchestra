@@ -1,10 +1,11 @@
 import { expect, test } from "bun:test"
-import { chmod, mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
+import { chmod, mkdtemp, readFile, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
 import { AppProcess } from "@orchestra/core/process"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
+import { removeExecuted } from "@orchestra/core/test/fixture/tmpdir"
 import { Effect } from "effect"
 import { ZCodeAccount } from "../src/account"
 
@@ -39,7 +40,7 @@ async function fixture(output: string, exit = 0) {
   const options = { executable, cwd, env: { FIXTURE_LOG: log, FIXTURE_OUTPUT: output, FIXTURE_EXIT: String(exit) } }
   return {
     options, calls: async () => (await readFile(log, "utf8")).trim().split("\n"),
-    [Symbol.asyncDispose]: () => rm(cwd, { recursive: true, force: true }),
+    [Symbol.asyncDispose]: () => removeExecuted(cwd),
   }
 }
 
