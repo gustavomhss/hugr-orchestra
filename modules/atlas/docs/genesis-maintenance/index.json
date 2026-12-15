@@ -1,15 +1,15 @@
 {
   "schema": "orchestra.genesis.git-maintenance/v1",
-  "source_revision": "6f21a77a5039e73900bd5bca8b802cd7351b5008",
+  "source_revision": "a312e9b420305f52d4d2b3a55aec734091214a78",
   "comparison_baseline": "96f273df8a5896e6aef0343b60d5a424ba5e2f66",
   "historical_generation": "efbd46f321ca0b5775186383c919070011b2a9ca8768a07af12211effc933cbf",
   "historical_acceptance_commit": "4e56212ab38f875baa59a628cceccc870bdf85c4",
   "historical_documents": 190,
-  "author_events": 152,
-  "updated_bodies": 70,
+  "author_events": 154,
+  "updated_bodies": 71,
   "retained_bodies": 3,
   "structured_overlays": 1,
-  "other_historical_nodes": 116,
+  "other_historical_nodes": 115,
   "scope": "Git-maintained documents only; not a native ownership manifest, complete corpus or active-generation cursor.",
   "native_activation": "NOT_PERFORMED",
   "source_evidence": {
@@ -49,6 +49,29 @@
         49355519245
       ],
       "qualification": "Existing scoped evidence only; no new native binding or activation."
+    },
+    "incremental_2018": {
+      "previous_source": "6f21a77a5039e73900bd5bca8b802cd7351b5008",
+      "first_parent": "ea3e3d732a793d7fa0662f59844a4b0996c57851",
+      "source_revision": "a312e9b420305f52d4d2b3a55aec734091214a78",
+      "pr": 2018,
+      "product_changes": 3,
+      "updated_documents": [
+        "documents/s5/platform200-a-02.md",
+        "documents/s5/platform200-a-03.md"
+      ],
+      "overlay": "documents/s5/platform200-manifest.json",
+      "source_blobs": {
+        ".github/workflows/omni-artifacts.yml": "6fb6ae03f9d44d10d9b85e77f303399c84dd24d3",
+        ".github/workflows/release-desktop.yml": "e18facd245a2f5d05546d4ac8c44b4a2b7831a5e",
+        "packages/script/test/omni-cache-scope.test.ts": "3d76c4fbcb4f04860475e789941dac119b7c8e5e"
+      },
+      "existing_evidence": [
+        49418940009,
+        49418939986,
+        49418939999
+      ],
+      "qualification": "Static workflow scope only. CI receipts cover Atlas and repository guards. No installer or native publication claim."
     }
   },
   "documents": [
@@ -449,9 +472,15 @@
       "disposition": "updated_body"
     },
     {
+      "id": "S5:platform200:a-02",
+      "path": "documents/s5/platform200-a-02.md",
+      "disposition": "updated_body",
+      "git_blob": "5b96fe901e9192436632a4ffd0a0f89a28e5eaa1"
+    },
+    {
       "id": "S5:platform200:a-03",
       "path": "documents/s5/platform200-a-03.md",
-      "git_blob": "b79cce193bbabab9761dc322050d18a070cda247",
+      "git_blob": "805ce263b5cf555b517ed2428bae108226b4abb7",
       "disposition": "updated_body"
     },
     {
@@ -475,7 +504,7 @@
     {
       "id": "S5:platform200:manifest",
       "path": "documents/s5/platform200-manifest.json",
-      "git_blob": "99004bccdc9f83d82ac76881e835b1804ca4278a",
+      "git_blob": "4770c57325da101ef8c7b4c071def3c4e277b17b",
       "disposition": "structured_overlay"
     },
     {
