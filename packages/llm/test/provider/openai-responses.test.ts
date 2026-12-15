@@ -1524,16 +1524,27 @@ describe("OpenAI Responses route", () => {
 
   it.effect("keeps concurrent response headers isolated on the same route", () =>
     Effect.gen(function* () {
-      const results = yield* Effect.all(["req_A", "req_B"].map((id) =>
-        LLMClient.generate(request).pipe(Effect.provide(fixedResponse(
-          sseEvents({ type: "error", error: { code: "unavailable" } }),
-          { headers: { "request-id": id, "content-type": "text/event-stream" } },
-        ))),
-      ), { concurrency: "unbounded" })
-      expect(results.map((result) => result.events[0])).toMatchObject([
-        { message: "unavailable [request_id=req_A, http=200]" },
-        { message: "unavailable [request_id=req_B, http=200]" },
-      ])
+      // Share one HTTP client. Independent fixed-response layers can reuse the
+      // first memoized executor and never put two distinct IDs on the wire.
+      const seen = new Set<string>()
+      const results = yield* Effect.all(
+        ["req_A", "req_B"].map((id) => LLMClient.generate(LLM.request({ model, prompt: id }))),
+        { concurrency: "unbounded" },
+      ).pipe(Effect.provide(dynamicResponse((input) => Effect.sync(() => {
+        const id = input.text.includes("req_A") ? "req_A" : input.text.includes("req_B") ? "req_B" : "unexpected"
+        seen.add(id)
+        return input.respond(sseEvents({ type: "error", error: { code: "unavailable" } }), {
+          headers: { "request-id": id, "content-type": "text/event-stream" },
+        })
+      }))))
+      expect(seen).toEqual(new Set(["req_A", "req_B"]))
+      for (const [index, id] of ["req_A", "req_B"].entries()) {
+        expect(results[index]!.events).toEqual([{
+          type: "provider-error",
+          message: `unavailable [request_id=${id}, http=200]`,
+          providerMetadata: { openai: { httpStatus: 200, requestId: id, code: "unavailable" } },
+        }])
+      }
     }),
   )
 
