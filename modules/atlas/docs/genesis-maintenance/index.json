@@ -474,7 +474,8 @@
     {
       "id": "S5:platform200:a-02",
       "path": "documents/s5/platform200-a-02.md",
-      "disposition": "updated_body"
+      "disposition": "updated_body",
+      "git_blob": "5b96fe901e9192436632a4ffd0a0f89a28e5eaa1"
     },
     {
       "id": "S5:platform200:a-03",
