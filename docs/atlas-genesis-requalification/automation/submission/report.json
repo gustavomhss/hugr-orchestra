@@ -1,0 +1,238 @@
+{
+  "active_generation": "6bd63d878f21d8e27c9ba04826eeb3e95b5300039a7ed22ae0380bd0d5a6ca5d",
+  "active_source": "e9daeb27191678757a94a1a4ae026ef81b4e22e4",
+  "bootstrap": false,
+  "candidates": {
+    "S2": {
+      "candidate": "dbb1347d40f9aa4e9c0668ccaee1f933fd48eb8731d1b21975958ba603b783a9",
+      "changes": {
+        "dependency": [
+          "s2.l2.design-tui",
+          "s2.l4.entry"
+        ],
+        "input": [],
+        "result": [
+          "s2.l1.design-tui"
+        ]
+      },
+      "previous": "1637a4d6f30cf0af0a8af2a0d04b59b3a9ec6dba8d04486a40f0c090581e61ed",
+      "unchanged": 10
+    },
+    "S3": {
+      "candidate": "9c977d40a5b0f8d4640da5f527cb82c882c0d533f33857d6a2409f42d6fcf69d",
+      "changes": {
+        "dependency": [
+          "s3-l2-relay"
+        ],
+        "input": [],
+        "result": [
+          "s3-l1-maestro",
+          "s3-l1-relay",
+          "s3-l1-integrations",
+          "s3-l2-maestro",
+          "s3-l2-integrations",
+          "s3-l3-flows",
+          "s3-l4-entry",
+          "s3-l4-ownership",
+          "s3-l4-maintenance",
+          "s3-l4-operational"
+        ]
+      },
+      "previous": "d10547baeceea308fcfc847e65a27acce981937606074c5608c63cc04a5d35d0",
+      "unchanged": 0
+    },
+    "S5": {
+      "candidate": "9a7acbe9765d79bee676baf04a75307e6efa65a00b3d1a91545a05789a1c8131",
+      "changes": {
+        "dependency": [],
+        "input": [],
+        "result": [
+          "s5.cli.source-l1.adopted",
+          "s5.operational.l3-cli-omni-impact",
+          "s5.operational.l4-cli-omni-maintenance"
+        ]
+      },
+      "previous": "abeed35ffbc0472ad0e7f5d267fbf7809b21f8738bb08b7d4c95f2e9e9182399",
+      "unchanged": 79
+    }
+  },
+  "outstanding": {
+    "bodies": [
+      "S1:s1.api.schema-contracts",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S5:s5.cli.source-l1.adopted"
+    ],
+    "direct": [
+      "S1:s1.api.schema-contracts",
+      "S1:s1.api.surface-disposition",
+      "S1:s1.core.automation",
+      "S1:s1.core.economy",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice03.support",
+      "S1:s1.subslice04.domains",
+      "S2:s2.l1.design-tui",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership",
+      "S4:S4:L1:coverage-governance",
+      "S4:S4:L1:host-boundaries",
+      "S5:s5.cli.source-l1.adopted",
+      "S5:s5.operational.l3-cli-omni-impact",
+      "S5:s5.operational.l4-cli-omni-maintenance"
+    ],
+    "downstream": [
+      "S1:s1.l2.runtime-ownership",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.subslice03.automation-flow",
+      "S1:s1.subslice03.automation-impact",
+      "S1:s1.subslice03.automation-maintenance",
+      "S1:s1.subslice03.entry",
+      "S1:s1.subslice04.integrated-impact",
+      "S1:s1.subslice04.local-contracts",
+      "S1:s1.subslice04.maintenance",
+      "S2:s2.l2.design-tui",
+      "S2:s2.l3.app-session",
+      "S2:s2.l3.design-tui",
+      "S2:s2.l3.desktop-web",
+      "S2:s2.l4.app-session",
+      "S2:s2.l4.design-tui",
+      "S2:s2.l4.desktop-web",
+      "S2:s2.l4.entry",
+      "S3:s3-l2-relay",
+      "S4:S4:L2:atlas-system",
+      "S4:S4:L2:continuity-rag-operations",
+      "S4:S4:L2:genesis-governance",
+      "S4:S4:L3:system-flows",
+      "S4:S4:L4:entry",
+      "S4:S4:L4:maintenance",
+      "S4:S4:L4:operational",
+      "S4:S4:L4:ownership"
+    ],
+    "notes": [
+      ".github/workflows/atlas-freshness.yml",
+      "apps/cli/src/commands/handlers/run.ts",
+      "apps/cli/src/services/daemon.ts",
+      "apps/cli/src/turn-transport.test.ts",
+      "apps/cli/src/turn-transport.ts",
+      "apps/cli/src/turn.ts",
+      "modules/atlas/harness/gates/genesis_delta.py",
+      "modules/atlas/harness/gates/genesis_freshness.py",
+      "modules/atlas/harness/gates/genesis_prepare.py",
+      "modules/atlas/harness/gates/test_genesis_delta.py",
+      "modules/atlas/harness/gates/test_genesis_freshness.py",
+      "modules/maestro/coordination/playbooks/maestro-orchestra/work/board/SKILL.md",
+      "modules/maestro/coordination/src/v2/conductor.ts",
+      "modules/maestro/coordination/test/lucy-stage-contract.test.ts",
+      "modules/maestro/coordination/test/v2-conductor.test.ts",
+      "packages/core/package.json",
+      "packages/core/script/site-proof-review.ts",
+      "packages/core/src/board/selector.ts",
+      "packages/core/src/board/tools.ts",
+      "packages/core/test/board-tools.test.ts",
+      "packages/core/test/rename-guard.test.ts",
+      "packages/core/test/test-omni-control.test.ts",
+      "packages/schema/src/board.ts"
+    ],
+    "scopes": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+    ],
+    "sources": [
+      ".github/workflows/atlas-freshness.yml",
+      "apps/cli/src/commands/handlers/run.ts",
+      "apps/cli/src/services/daemon.ts",
+      "apps/cli/src/turn-transport.test.ts",
+      "apps/cli/src/turn-transport.ts",
+      "apps/cli/src/turn.ts",
+      "modules/atlas/harness/gates/genesis_delta.py",
+      "modules/atlas/harness/gates/genesis_freshness.py",
+      "modules/atlas/harness/gates/genesis_prepare.py",
+      "modules/atlas/harness/gates/test_genesis_delta.py",
+      "modules/maestro/coordination/playbooks/maestro-orchestra/work/board/SKILL.md",
+      "modules/maestro/coordination/src/v2/conductor.ts",
+      "modules/maestro/coordination/test/lucy-stage-contract.test.ts",
+      "modules/maestro/coordination/test/v2-conductor.test.ts",
+      "packages/core/package.json",
+      "packages/core/script/site-proof-review.ts",
+      "packages/core/src/board/selector.ts",
+      "packages/core/src/board/tools.ts",
+      "packages/core/test/board-tools.test.ts",
+      "packages/core/test/rename-guard.test.ts",
+      "packages/core/test/test-omni-control.test.ts",
+      "packages/schema/src/board.ts"
+    ]
+  },
+  "prepare": [
+    "S2",
+    "S3",
+    "S5"
+  ],
+  "previous": "88f990ba4f336297ad181013ab58c98a93d1c59c",
+  "publication": "not-requested",
+  "push": {
+    "bodies": [
+      "S5:s5.cli.source-l1.adopted"
+    ],
+    "direct": [
+      "S2:s2.l1.design-tui",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S5:s5.cli.source-l1.adopted",
+      "S5:s5.operational.l3-cli-omni-impact",
+      "S5:s5.operational.l4-cli-omni-maintenance"
+    ],
+    "downstream": [
+      "S2:s2.l2.design-tui",
+      "S2:s2.l3.app-session",
+      "S2:s2.l3.design-tui",
+      "S2:s2.l3.desktop-web",
+      "S2:s2.l4.app-session",
+      "S2:s2.l4.design-tui",
+      "S2:s2.l4.desktop-web",
+      "S2:s2.l4.entry",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "notes": [
+      "apps/cli/src/commands/handlers/run.ts",
+      "apps/cli/src/services/daemon.ts",
+      "apps/cli/src/turn-transport.test.ts",
+      "apps/cli/src/turn-transport.ts",
+      "apps/cli/src/turn.ts"
+    ],
+    "scopes": [
+      "S2",
+      "S3",
+      "S5"
+    ],
+    "sources": [
+      "apps/cli/src/commands/handlers/run.ts",
+      "apps/cli/src/services/daemon.ts",
+      "apps/cli/src/turn-transport.test.ts",
+      "apps/cli/src/turn-transport.ts",
+      "apps/cli/src/turn.ts"
+    ]
+  },
+  "reverted": [],
+  "schema": "genesis-incremental-plan/v1",
+  "target": "d1c269cc8d3e5964234405d1b0a431d94a9fb171"
+}

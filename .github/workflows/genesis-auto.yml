@@ -1,0 +1,93 @@
+name: Genesis reviewed Desktop delivery
+on:
+  push:
+    branches: [genesis-incremental-final-preflight-20261213]
+    paths:
+      - 'docs/atlas-genesis-requalification/automation/submission/job.json'
+concurrency:
+  group: atlas-genesis-delivery
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      ORCHESTRA_OMNI_CONTROL: declared
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate the proposal against the last verified delivery
+        run: |
+          set -euo pipefail
+          controls="$RUNNER_TEMP/atlas-controls"
+          mkdir "$controls"
+          cp -r docs/atlas-genesis-requalification/automation/submission/. "$controls/"
+          cp docs/atlas-genesis-requalification/automation/{activate.py,prepare.py,install.ts} "$controls/"
+          git show origin/genesis-requalification:docs/atlas-genesis-requalification/automation/current.json > "$controls/current.json"
+          python3 -B docs/atlas-genesis-requalification/automation/test_binding.py
+          target=$(jq -er .target "$controls/job.json")
+          [[ "$target" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$target" origin/dev
+          git checkout --detach "$target"
+          echo "DESKTOP_PR_HEAD=$target" >> "$GITHUB_ENV"
+          python3 -B modules/atlas/harness/gates/genesis_freshness.py
+      - name: Restore exact operator input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16836757322/zip" > "$RUNNER_TEMP/atlas-controls/five.zip"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.22.3
+          package-manager-cache: false
+      - name: Reproduce the exact post-merge requests
+        run: |
+          set -euo pipefail
+          python3 -B "$RUNNER_TEMP/atlas-controls/prepare.py"
+          cp -r "$RUNNER_TEMP/atlas-controls/." "$RUNNER_TEMP/atlas-five/"
+      - uses: ./.github/actions/setup-bun
+      - name: Check repository guards on the pinned product
+        run: bun run check:guards --base origin/dev
+      - uses: ./.github/actions/omni-binaries
+      - name: Build and verify the packaged Linux Desktop
+        working-directory: apps/desktop
+        run: |
+          set -euo pipefail
+          bun test/omni-smoke/build.ts
+          cp "$RUNNER_TEMP/atlas-five/install.ts" test/omni-smoke/installed-five-stores.ts
+          bun test/omni-smoke/installed-five-stores.ts
+      - name: Publish approved manifests, activate and read back from the installed Desktop
+        run: python3 -B "$RUNNER_TEMP/atlas-five/activate.py"
+      - name: Seal the verified portable installation for the requesting operator
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/atlas-five"
+          echo "$(jq -er .recipient ratification.json)  recipient.pem" | sha256sum -c -
+          test -s receipts/readback.json
+          test -s unmounted/bundle.json
+          (cd unmounted && zip -q -r ../atlas-genesis.zip bundle.json carrier stores)
+          sha256sum atlas-genesis.zip > receipts/archive.sha256
+          openssl cms -encrypt -binary -aes-256-gcm -outform DER -in atlas-genesis.zip -out atlas-genesis.cms recipient.pem
+          sha256sum atlas-genesis.cms > receipts/transport.sha256
+          split -b 24M -d -a 3 atlas-genesis.cms part-
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-sealed-operator-copy
+          path: ${{ runner.temp }}/atlas-five/part-*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
+      - name: Save only identities, digests and operation receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-isolated-receipts
+          path: ${{ runner.temp }}/atlas-five/receipts/
+          if-no-files-found: warn
+          retention-days: 30
+

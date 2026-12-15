@@ -1,0 +1,203 @@
+{
+  "reviewer": "s3a",
+  "purpose": "runtime-import-binding",
+  "scope": "orchestra.s3.agents",
+  "candidate_id": "9c977d40a5b0f8d4640da5f527cb82c882c0d533f33857d6a2409f42d6fcf69d",
+  "contract": "9a242408e5f01bb3690036219a5d48f99416f84ff049383dd3b399376416f3f0",
+  "request_sha256": "c93be0cc1ef1409b77c18d62bdaeb52ef584070518effeaef6e1b3e0a8085146",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "id": "purpose and installed behavior",
+      "verdict": "PASS"
+    },
+    {
+      "id": "explicit contracts and authority",
+      "verdict": "PASS"
+    },
+    {
+      "id": "decisions and current/historical distinction",
+      "verdict": "PASS"
+    },
+    {
+      "id": "dependency and navigation distinction",
+      "verdict": "PASS"
+    },
+    {
+      "id": "concrete safe maintenance and failure handling",
+      "verdict": "PASS"
+    },
+    {
+      "id": "source provenance and honest execution limits",
+      "verdict": "PASS"
+    },
+    {
+      "id": "QS-1",
+      "verdict": "PASS"
+    },
+    {
+      "id": "QS-2",
+      "verdict": "PASS"
+    },
+    {
+      "id": "QS-3",
+      "verdict": "PASS"
+    },
+    {
+      "id": "QS-4",
+      "verdict": "PASS"
+    },
+    {
+      "id": "QS-5",
+      "verdict": "PASS"
+    },
+    {
+      "id": "QS-6",
+      "verdict": "PASS"
+    },
+    {
+      "id": "CC-1",
+      "verdict": "PASS"
+    },
+    {
+      "id": "CC-2",
+      "verdict": "PASS"
+    },
+    {
+      "id": "CC-3",
+      "verdict": "PASS"
+    },
+    {
+      "id": "CC-7",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A1",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A2",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A3",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A4",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A5",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A6",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A7",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I1",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I2",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I3",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I4",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I5",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I6",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I7",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I8",
+      "verdict": "PASS"
+    },
+    {
+      "id": "runtime-import-binding",
+      "verdict": "PASS"
+    }
+  ],
+  "entries": [
+    {
+      "inputs": "4eaef3396397956e5fbe128ca7f6d85a2ff5f1ba9ba2a2936642eb2c03b31883",
+      "key": "s3-l1-maestro",
+      "result": "98b0bd0a7253d06d47819e69668af2396f43db2e092c5a6b9cc5962055cc3a33"
+    },
+    {
+      "inputs": "7e537f41ebbe1c0262ae57f794ec6686f6be94d3dbdb49564724b8701bad717d",
+      "key": "s3-l1-relay",
+      "result": "b5e9d3126f43935ab789481639d115245ebd48226d6aedd4b93bf94380ae793f"
+    },
+    {
+      "inputs": "500c744544c01f0c6deb6af7051642e874115906c5889d22236f6f5f6870e708",
+      "key": "s3-l1-integrations",
+      "result": "246ced72f1cb9d8e59300f739ddc20e88d27a7ffd4e389fa778c676d42366e69"
+    },
+    {
+      "inputs": "658a0b6e9739c19a673f6e1e3d2bb47ab0de20ecdd8a042e92e0b75bfc8097db",
+      "key": "s3-l2-maestro",
+      "result": "31e29003fcd5106a21b2ab1bbfdb325c38a450bb9a13dc42d501b5a3f88138ec"
+    },
+    {
+      "inputs": "b717441ad6b9bb03eeee202f5b29caf75aa201844c4b60bed7f573adbde3e2d7",
+      "key": "s3-l2-relay",
+      "result": "1d01771a6d4481fe9494c0aaa0cd0aa4376e7e43e512b8e04fd26388c557d1c7"
+    },
+    {
+      "inputs": "b3162fc97605e4e04076a97ecb112b60abf2ab257532b9edbe90894a73beabbc",
+      "key": "s3-l2-integrations",
+      "result": "96486711c9ce345983118748276fafbdfcc57058095b5124c419704cd0fe7f55"
+    },
+    {
+      "inputs": "4b7e6129a5b86789ac76d9b3d2e641f52edb7ff5239e6a7f0cdd160097060c40",
+      "key": "s3-l3-flows",
+      "result": "2ab1f4a428c1e928ea42996d048d744f8e26953d9be4b2ce41c892f7d967257e"
+    },
+    {
+      "inputs": "0590cb6846daec73eff4d03758d48353ca72d11ca5ea08a9fe7460a6ca3aeea7",
+      "key": "s3-l4-entry",
+      "result": "6ba614b68c65404603a2db79fbfaf189bfb82568ffd2f90c10bc22f1dd7b4665"
+    },
+    {
+      "inputs": "8af7511ac4f44c6e9b253d4e8e4621436b6a1513be46dc87a8677feee66a7df2",
+      "key": "s3-l4-ownership",
+      "result": "d81aa9cc26a8bacf16221feb45eec246c392d5651c94576edd990543b242f131"
+    },
+    {
+      "inputs": "063f5ef2457b239362d2a4d4ad448bc3b2603bdadf30f6089e440d8a6eaf01c1",
+      "key": "s3-l4-maintenance",
+      "result": "34f15a004ed33d28aeb1000eedc9f6bfbb13c25e602d5725c4f71f573909d6f3"
+    },
+    {
+      "inputs": "5bfb18c686299a6358ad557f26576a8a1daeedb17492735221aed1834ba62732",
+      "key": "s3-l4-operational",
+      "result": "b0f6ea8b0b28ed895aba7ec2b2472c61b2e0f4f3a1b92d43944e53abe167574f"
+    }
+  ],
+  "reasoning": "Conferi o primeiro pai 88f990ba4f336297ad181013ab58c98a93d1c59c do merge #2032, o delta e as regras de AGENTS.md. Verifiquei os cinco blobs registrados em updates.json e a correspondência entre pedido, critério, tuplas e escopo. O pedido e o relatório coincidem byte a byte com o artefato 16845022223 da execução dev 49466183133. No job 152275951396, o preparo duplo com runtime fixado confirmou o candidato, as alterações e a estabilidade do contrato e referências. O vínculo vale exclusivamente para a revisão d1c269cc8d3e5964234405d1b0a431d94a9fb171.\n\nComparei as 11 tuplas com o pedido neutro de 88f990ba. O mapa registra as adições em apps/cli/src para Maestro e integrações L1. Os dois recebem a nova nota e os cinco blobs. Os respectivos L2, L3 de fluxos e os quatro L4 conservam os papéis de coordenação, integração, manutenção e orientação. O código ainda admite uma única submissão e trata a leitura de eventos e a confirmação por histórico separadamente. O ajuste do cliente não altera o dispatch de Maestro, o resultado de Lucy ou a autoridade dos especialistas.\n\nHá dez resultados novos no acumulado. genesis_prepare.maintain registra novamente a revisão alvo na evidência da nota anterior de Board para as dez entradas diretas acumuladas, inclusive L1 Relay, que conserva inputs. L2 Relay depende desse resultado e mantém o próprio result, com mudança de inputs. O padrão explica as duas tuplas de Relay sem atribuir mudança funcional de Relay a #2032. Verifiquei as questões de conteúdo e a preservação de QS, CC e GO no delta, incluindo competência dos componentes, limites do diagnóstico e reutilização dos corpos.\n\nA execução de loopback 49464149488 em Bun 1.3.14 mostrou TimeoutError aos 300,003 s na espera padrão, HTTP 204 aos 320,005 s na espera adaptada e HTTP 200 no fluxo com eventos periódicos. No preflight 49465152117, os testes com o cliente gerado cobriram espera silenciosa, cancelamento, entrega única, submissão única e diagnóstico de falhas. A comparação entre a captura 63eb2de6 e o merge revelou mudanças apenas no lançador e na documentação. A tentativa 11 falhou e o canal exato permanece desconhecido.\n\nO parecer cobre o vínculo incremental do transporte 68ac8c21623d38dd9ddc547b413903b9ed8a4a9b547b3312abc94d1951ded561 ao candidato indicado.",
+  "limits": [
+    "A prova de transporte não confirma a conclusão de um turno em produção, o resultado de uma revisão com modelo ou qualquer permissão de agente.",
+    "Julguei a compatibilidade incremental dos critérios. Não requalifiquei o corpus histórico nem reconstruí o armazenamento nativo.",
+    "Sem testes locais, execução ao vivo da prova 12, publicação, ativação ou verificação de leitura instalada."
+  ],
+  "blockers": []
+}

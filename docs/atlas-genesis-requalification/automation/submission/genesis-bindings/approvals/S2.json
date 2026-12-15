@@ -1,0 +1,272 @@
+{
+  "schema": "genesis-native-binding-approval/v1",
+  "purpose": "runtime-import-binding",
+  "contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
+  "candidate_id": "dbb1347d40f9aa4e9c0668ccaee1f933fd48eb8731d1b21975958ba603b783a9",
+  "reviewers": [
+    "s3a",
+    "s3b"
+  ],
+  "decisions": [
+    {
+      "reviewer": "s3a",
+      "purpose": "runtime-import-binding",
+      "candidate_id": "dbb1347d40f9aa4e9c0668ccaee1f933fd48eb8731d1b21975958ba603b783a9",
+      "contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "AC-01",
+          "verdict": "PASS"
+        },
+        {
+          "id": "AC-02",
+          "verdict": "PASS"
+        },
+        {
+          "id": "AC-03",
+          "verdict": "PASS"
+        },
+        {
+          "id": "AC-04",
+          "verdict": "PASS"
+        },
+        {
+          "id": "AC-05",
+          "verdict": "PASS"
+        },
+        {
+          "id": "AC-06",
+          "verdict": "PASS"
+        },
+        {
+          "id": "AC-07",
+          "verdict": "PASS"
+        },
+        {
+          "id": "AC-08",
+          "verdict": "PASS"
+        },
+        {
+          "id": "AC-09",
+          "verdict": "PASS"
+        },
+        {
+          "id": "AC-10",
+          "verdict": "PASS"
+        },
+        {
+          "id": "runtime-import-binding",
+          "verdict": "PASS"
+        }
+      ],
+      "entries": [
+        {
+          "inputs": "ff2ab46af892ef35bea576f26db0ad9fc064b992261d442fedefdda693743890",
+          "key": "s2.l1.desktop-web",
+          "result": "40b369a06c58cbd0b561154c719fb8b3345acebe28498f4a0c413d5a7f8bd579"
+        },
+        {
+          "inputs": "144fd68ce012ba002ba0f7d24c3d210915fb6313f9c8f840573f1ee34dc232b3",
+          "key": "s2.l1.app-session",
+          "result": "3d4e23d197d19c8ebdfab50d0929e9af4fe3b6e916e1194244a011a10dc13ffa"
+        },
+        {
+          "inputs": "1791ad7b2f27fea0fca9a17bcfdbc517312c1f4950fd7edc7659513fc4f70fed",
+          "key": "s2.l1.design-tui",
+          "result": "ed15a2e406420a5d45b1dddb394e29aa5119d3db2792eabbc4abd930199356d1"
+        },
+        {
+          "inputs": "9f938bf4e0aeb0c1f70db89c5e32c07f3688bdc8d9e3fe75907ab4f3f391fed7",
+          "key": "s2.l2.desktop-web",
+          "result": "36a50972cac90ee3991c810b908f877b3eaed96ed6d24ec0b20c68a0b529fe31"
+        },
+        {
+          "inputs": "3abacf1c27f48e32bb7060d2f9b7f3ec96de3d803b1591ef7c02f9d51c417465",
+          "key": "s2.l2.app-session",
+          "result": "849f005c158df260016031ae8307d051cb67601572644d0101c6603844ea498c"
+        },
+        {
+          "inputs": "325e12a577db9761acca771e9a9f36c03525aabd34cee215277fbecca7fa2874",
+          "key": "s2.l2.design-tui",
+          "result": "f24112eebf71c9fa41f4e88c37f185be390c5fbce345180ec51a4484543cff3f"
+        },
+        {
+          "inputs": "9a4d58f603b0f531f4179f0fb7538bc45ed50cd85a4587fb09fa9db7c41a2b2c",
+          "key": "s2.l3.desktop-web",
+          "result": "f669212219579c28e9743a98f5d1e4eb7edcde702f95f341d4265c460f52262e"
+        },
+        {
+          "inputs": "d886fe8fe715e109f6217f435817056ddfb1661722a1995557aaacac775dd0a5",
+          "key": "s2.l3.app-session",
+          "result": "1cd1eca484439544b272d05170a4c6a2da13c8367f4f4f63461498c69c4f488f"
+        },
+        {
+          "inputs": "ced4ea75b21ce916d9d2b93d4840f2d1e33d727d6aed2a5fdea7013ccb067135",
+          "key": "s2.l3.design-tui",
+          "result": "812cb87d03fe5627e6902dc9e44c12bf86666191c8fb869c85aeac7c77901cc3"
+        },
+        {
+          "inputs": "0d8918d6859a16461702bccef1cfffc7c6b4d47777b4dd646dab522029b6f005",
+          "key": "s2.l4.desktop-web",
+          "result": "a8ad0b860b0515f1a2bb46bd9cbfa095d6386651ad664affa571bcacadd73253"
+        },
+        {
+          "inputs": "cdbd22f4f842867ea22282279fbaab3dce0a943d352a3368de8eb7487fc2cacb",
+          "key": "s2.l4.design-tui",
+          "result": "3486b3f6be85f55882124e8a64cc0db4d16c4c6dc9a97366cce9b35c7176faea"
+        },
+        {
+          "inputs": "cff5ea118f56bf07f49bc4667a92e329f2d6fd4c7e9716230046bfa8451f77fd",
+          "key": "s2.l4.app-session",
+          "result": "f0687ea1dbb6b3c75563048b246615a61f50e84d0dfad91c8add1694d7213607"
+        },
+        {
+          "inputs": "65128bc71833bd6fb0ca0a3c39ac30c76e9bef960785778faa00d14fdffb53eb",
+          "key": "s2.l4.entry",
+          "result": "f16c160958c7f85f68c66a6690ab38f14bf6263315c819e56093df955d6011a0"
+        }
+      ],
+      "decision_id_kind": "response-sha256",
+      "decision_id": "sha256:4a91269402ec86ffcf35b017bef4c6b3cc9996c5c4c067bb786e1e1e26b89851",
+      "request_ref": {
+        "payload_path": "genesis-bindings/requests/S2.json",
+        "sha256": "f008d03881f9b9d545db158e31ccc0380897053da9d00d8abaabc0d073d8761c"
+      },
+      "response_ref": {
+        "payload_path": "genesis-bindings/responses/A/S2.json",
+        "sha256": "4a91269402ec86ffcf35b017bef4c6b3cc9996c5c4c067bb786e1e1e26b89851"
+      }
+    },
+    {
+      "reviewer": "s3b",
+      "purpose": "runtime-import-binding",
+      "candidate_id": "dbb1347d40f9aa4e9c0668ccaee1f933fd48eb8731d1b21975958ba603b783a9",
+      "contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "AC-01",
+          "verdict": "PASS"
+        },
+        {
+          "id": "AC-02",
+          "verdict": "PASS"
+        },
+        {
+          "id": "AC-03",
+          "verdict": "PASS"
+        },
+        {
+          "id": "AC-04",
+          "verdict": "PASS"
+        },
+        {
+          "id": "AC-05",
+          "verdict": "PASS"
+        },
+        {
+          "id": "AC-06",
+          "verdict": "PASS"
+        },
+        {
+          "id": "AC-07",
+          "verdict": "PASS"
+        },
+        {
+          "id": "AC-08",
+          "verdict": "PASS"
+        },
+        {
+          "id": "AC-09",
+          "verdict": "PASS"
+        },
+        {
+          "id": "AC-10",
+          "verdict": "PASS"
+        },
+        {
+          "id": "runtime-import-binding",
+          "verdict": "PASS"
+        }
+      ],
+      "entries": [
+        {
+          "inputs": "ff2ab46af892ef35bea576f26db0ad9fc064b992261d442fedefdda693743890",
+          "key": "s2.l1.desktop-web",
+          "result": "40b369a06c58cbd0b561154c719fb8b3345acebe28498f4a0c413d5a7f8bd579"
+        },
+        {
+          "inputs": "144fd68ce012ba002ba0f7d24c3d210915fb6313f9c8f840573f1ee34dc232b3",
+          "key": "s2.l1.app-session",
+          "result": "3d4e23d197d19c8ebdfab50d0929e9af4fe3b6e916e1194244a011a10dc13ffa"
+        },
+        {
+          "inputs": "1791ad7b2f27fea0fca9a17bcfdbc517312c1f4950fd7edc7659513fc4f70fed",
+          "key": "s2.l1.design-tui",
+          "result": "ed15a2e406420a5d45b1dddb394e29aa5119d3db2792eabbc4abd930199356d1"
+        },
+        {
+          "inputs": "9f938bf4e0aeb0c1f70db89c5e32c07f3688bdc8d9e3fe75907ab4f3f391fed7",
+          "key": "s2.l2.desktop-web",
+          "result": "36a50972cac90ee3991c810b908f877b3eaed96ed6d24ec0b20c68a0b529fe31"
+        },
+        {
+          "inputs": "3abacf1c27f48e32bb7060d2f9b7f3ec96de3d803b1591ef7c02f9d51c417465",
+          "key": "s2.l2.app-session",
+          "result": "849f005c158df260016031ae8307d051cb67601572644d0101c6603844ea498c"
+        },
+        {
+          "inputs": "325e12a577db9761acca771e9a9f36c03525aabd34cee215277fbecca7fa2874",
+          "key": "s2.l2.design-tui",
+          "result": "f24112eebf71c9fa41f4e88c37f185be390c5fbce345180ec51a4484543cff3f"
+        },
+        {
+          "inputs": "9a4d58f603b0f531f4179f0fb7538bc45ed50cd85a4587fb09fa9db7c41a2b2c",
+          "key": "s2.l3.desktop-web",
+          "result": "f669212219579c28e9743a98f5d1e4eb7edcde702f95f341d4265c460f52262e"
+        },
+        {
+          "inputs": "d886fe8fe715e109f6217f435817056ddfb1661722a1995557aaacac775dd0a5",
+          "key": "s2.l3.app-session",
+          "result": "1cd1eca484439544b272d05170a4c6a2da13c8367f4f4f63461498c69c4f488f"
+        },
+        {
+          "inputs": "ced4ea75b21ce916d9d2b93d4840f2d1e33d727d6aed2a5fdea7013ccb067135",
+          "key": "s2.l3.design-tui",
+          "result": "812cb87d03fe5627e6902dc9e44c12bf86666191c8fb869c85aeac7c77901cc3"
+        },
+        {
+          "inputs": "0d8918d6859a16461702bccef1cfffc7c6b4d47777b4dd646dab522029b6f005",
+          "key": "s2.l4.desktop-web",
+          "result": "a8ad0b860b0515f1a2bb46bd9cbfa095d6386651ad664affa571bcacadd73253"
+        },
+        {
+          "inputs": "cdbd22f4f842867ea22282279fbaab3dce0a943d352a3368de8eb7487fc2cacb",
+          "key": "s2.l4.design-tui",
+          "result": "3486b3f6be85f55882124e8a64cc0db4d16c4c6dc9a97366cce9b35c7176faea"
+        },
+        {
+          "inputs": "cff5ea118f56bf07f49bc4667a92e329f2d6fd4c7e9716230046bfa8451f77fd",
+          "key": "s2.l4.app-session",
+          "result": "f0687ea1dbb6b3c75563048b246615a61f50e84d0dfad91c8add1694d7213607"
+        },
+        {
+          "inputs": "65128bc71833bd6fb0ca0a3c39ac30c76e9bef960785778faa00d14fdffb53eb",
+          "key": "s2.l4.entry",
+          "result": "f16c160958c7f85f68c66a6690ab38f14bf6263315c819e56093df955d6011a0"
+        }
+      ],
+      "decision_id_kind": "response-sha256",
+      "decision_id": "sha256:cea3b430444edc36dbb2f609b6cede4bd94910c49c80269bd74a520fdd0e07eb",
+      "request_ref": {
+        "payload_path": "genesis-bindings/requests/S2.json",
+        "sha256": "f008d03881f9b9d545db158e31ccc0380897053da9d00d8abaabc0d073d8761c"
+      },
+      "response_ref": {
+        "payload_path": "genesis-bindings/responses/B/S2.json",
+        "sha256": "cea3b430444edc36dbb2f609b6cede4bd94910c49c80269bd74a520fdd0e07eb"
+      }
+    }
+  ]
+}
