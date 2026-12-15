@@ -1,0 +1,11 @@
+{
+  "at": "d52fc7d3d711e5b8ff41c2b79f9684e39e7ede4fb73eb49710823f3b4466a12f",
+  "emitted": true,
+  "mount": {
+    "candidate": "2c2140b9312b543f5f9346cf5b2d86534bc0e489418d199930a4bba8bc5e86bb",
+    "manifest": "5d9c74654248e80059276b4d3c7390ad00d3ec259321f27c5ea4c1ea7abce799",
+    "root": "/home/runner/work/_temp/atlas-five/stores/s5-isolated-20261129",
+    "scope": "s5-isolated-20261129"
+  },
+  "publication_sha256": "f69e6256cbdce72fe5012270c7164fe6ebc51c82fa7dc67377a1ab5caaf68e3b"
+}
