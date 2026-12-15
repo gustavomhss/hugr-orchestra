@@ -1,0 +1,23 @@
+{
+  "origin": {
+    "kind": "control",
+    "cell": "win32-x64-msvc-node-parallel",
+    "target": "win32-x64-msvc",
+    "language": "node",
+    "mode": "parallel",
+    "head": "a01f428613ff723700882f682bb8f5ee3bb29b79",
+    "run": "49621513285",
+    "attempt": "1"
+  },
+  "host": {
+    "cpu": [
+      "INTEL(R) XEON(R) PLATINUM 8573C"
+    ],
+    "kernel": "10.0.20348",
+    "image": "win22",
+    "version": "20261207.389.1",
+    "node": "247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a"
+  },
+  "result": "41c263e3a6cb8f8657023b871235c9a774f6cc0d07a818292864bf952e692b28",
+  "manifest": "234c2ba91435ba9674f32239a90f9650c89ed0ed9f3f124b1828c86591d27078"
+}

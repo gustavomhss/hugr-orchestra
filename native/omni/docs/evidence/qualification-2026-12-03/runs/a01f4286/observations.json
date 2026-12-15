@@ -1,0 +1,103 @@
+[
+  {
+    "cell": "linux-x64-gnu-node-parallel",
+    "samples": 1000,
+    "status": "pass",
+    "negative": true,
+    "raw": "2cb7e068fe9e4228663a8e196de66a2606cbcdb317dfc030ce81c63d63baa041",
+    "audit": "76ce069fbc0c1f54c09523b634232bebc9d0486c1852739c9a15b36ed38c1d54",
+    "refNs": 23177033,
+    "testNs": 23142807,
+    "deltaNs": -34226,
+    "upperDeltaNs": 119652.0,
+    "lowerDeltaNs": -152322.0
+  },
+  {
+    "cell": "linux-x64-gnu-node-series",
+    "samples": 1000,
+    "status": "pass",
+    "negative": true,
+    "raw": "0aa1dc16265a42b35ff6de3227750bdd80dce76a0a8bd1bf6ed1d0c0dc616f65",
+    "audit": "00053ff40f7e893bf506af69ed55be8bee4273bdad3570b790d5bfc2f655c19e",
+    "refNs": 33603476,
+    "testNs": 33590176,
+    "deltaNs": -13300,
+    "upperDeltaNs": 47237.0,
+    "lowerDeltaNs": -86972.0
+  },
+  {
+    "cell": "linux-x64-gnu-rust-series",
+    "samples": 1000,
+    "status": "pass",
+    "negative": true,
+    "raw": "35535dcef1bfc23dd4effad7e6df24be0b70e4ba3b435fabd8aa6264f83ee5d0",
+    "audit": "d8fb90534969aa88bd3fa45faf094642795252eb5fdccd690a645626d107e378",
+    "refNs": 23898444,
+    "testNs": 23888932,
+    "deltaNs": -9512,
+    "upperDeltaNs": 53005.0,
+    "lowerDeltaNs": -67225.0
+  },
+  {
+    "cell": "win32-x64-msvc-node-parallel",
+    "samples": 1000,
+    "status": "inconclusive",
+    "negative": true,
+    "raw": "c8a5b39d521589fb9a69f2bd5e86aea480a0c8735da974877a3af2c2866d0606",
+    "audit": "5ea97d5a34adb20c8f1ab423a904c7572b7ebb0a5d3238d79c54bdcefaea0386",
+    "refNs": 165234600,
+    "testNs": 166701200,
+    "deltaNs": 1466600,
+    "upperDeltaNs": 3121200.0,
+    "lowerDeltaNs": -6810000.0,
+    "pooledP95Ns": 166246500,
+    "totalSlow": 100,
+    "slowFirst40Percent": 66,
+    "slowByDecile": [
+      3,
+      59,
+      3,
+      1,
+      3,
+      11,
+      12,
+      3,
+      1,
+      4
+    ],
+    "bothAbovePooledP95": 22,
+    "pidSumDeltaP95Ns": -31800,
+    "logicalCpus": 4,
+    "idleCpus": 0.15861935471977534,
+    "firstStatusMedianNs": 2229350.0,
+    "secondStatusMedianNs": 2433300.0,
+    "secondSlower": 1280,
+    "batches": 2000,
+    "byArmAboveCeiling": {
+      "std": [
+        2,
+        27,
+        1,
+        0,
+        0,
+        5,
+        2,
+        0,
+        0,
+        1
+      ],
+      "probe": [
+        1,
+        24,
+        2,
+        0,
+        0,
+        6,
+        5,
+        2,
+        0,
+        0
+      ]
+    }
+  }
+]

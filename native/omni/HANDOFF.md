@@ -1,5 +1,39 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## 15/12/2026 · calibração ARM64 e admissão condicional no Actions
+
+Acompanhar os dois workflows existentes. Consultar tentativa 1, SHA e resultados de
+cada execução antes de qualquer ação. Não redisparar, mesmo em falha de infraestrutura.
+
+- [Calibração 49621513285](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49621513285),
+  iniciada às 15h58min52s de Brasília, branch omni-arm-calibration,
+  SHA a01f428613ff723700882f682bb8f5ee3bb29b79. São 71 jobs, cinco builds,
+  vinte células técnicas com três etapas por célula, cinco jobs Lean e consolidação.
+  Os [testes de dimensionamento](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49621513285/job/152817830922)
+  passaram. O Mac ARM64 recebeu o runner de compilação após 603 s de fila.
+- [Admissão condicional 49623717573](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49623717573),
+  iniciada às 16h09min30s de Brasília, branch omni-arm-margin,
+  SHA 92859fda6c88d43b86303968ceaa99698b9fe3a9, filho direto da calibração.
+  O [preflight](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49623717573/job/152825706363)
+  passou, inclusive com rejeição dos tamanhos anteriores. A revisão aguarda o grupo
+  de concorrência da calibração. Exige 71 jobs verdes, versão, tentativa, ZIPs e hashes
+  originais, os 20 controles técnicos, 15 fluxos Lean e negativos reproduzidos.
+  Cada job A e B exige a revisão verde e o hash de admissão. Nunca contar o preflight
+  ou a revisão como medição. A margem requer 40 medições técnicas e 10 jobs Lean
+  em VMs distintas por célula, 130 IDs distintos entre preparo, coleta e auditoria,
+  com todos os intervalos estritamente abaixo do limite.
+- Preservar arquivos e resultados negativos. A execução oficial, o merge, o staging,
+  qualquer tag e a publicação ficam fora desta rodada.
+
+### Bloqueio confirmado durante a tentativa
+
+[Recibos parciais](docs/evidence/qualification-2026-12-03/runs/a01f4286/README.md).
+O Node paralelo no Windows x64 teve apenas total.p95 inconclusivo. A diferença de
+1,4666 ms teve extremo superior de 3,1212 ms para teto de 3 ms. O negativo passou.
+O GitHub cancelou o Node paralelo Mac ARM64 antes de alocar VM após 933 s.
+São bloqueios independentes. Preservar a execução em curso até o fim e os demais
+recibos. A admissão da margem ficará bloqueada. Não iniciar outra tentativa.
+
 ## 15/12/2026 · revisão ARM64 congelada antes da calibração
 
 O titular aprovou os [25 tamanhos](docs/evidence/qualification-2026-12-03/runs/661ca4bf/frozen.json)
