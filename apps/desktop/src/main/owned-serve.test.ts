@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { expectSpawn } from "@orchestra/core/test/fixture/omni-expect"
 import { createMacLaunchHandoff } from "./desktop-startup"
-import { probeOwnedServeHealth, sidecarMode, startOwnedServe } from "./owned-serve"
+import { probeOwnedServeHealth, SessionOwnerLiveError, sidecarMode, startOwnedServe } from "./owned-serve"
 
 test("the desktop runs its owned serve child unless the shared daemon is asked for", () => {
   expect(sidecarMode(undefined)).toBe("owned")
@@ -53,6 +53,30 @@ test("the version-pinned health probe requires a complete authenticated loopback
   }
 })
 
+
+test("an active session owner stops restarts even when its diagnostic falls outside the tail", async () => {
+  expectSpawn(import.meta.path)
+  const restarts: string[] = []
+  const serve = await startOwnedServe({
+    logger: {
+      log(message) { if (message === "owned serve restarting") restarts.push(message) },
+      error() {},
+    },
+    command: [process.execPath, "-e", `
+      console.error("SessionExecution.OwnershipError: Session execution ownership is unavailable (owner-live)")
+      for (let index = 0; index < 24; index++) console.error("frame " + index)
+      process.exitCode = 1
+    `],
+    cwd: process.cwd(), env: { ...process.env }, write: () => {},
+  })
+  try {
+    await expect(serve.health.wait).rejects.toBeInstanceOf(SessionOwnerLiveError)
+    expect(restarts).toEqual([])
+    expect(serve.health.initialChildCurrent()).toBe(false)
+  } finally {
+    await serve.listener.stop()
+  }
+}, 15_000)
 
 const serveScript = `
 const server = Bun.serve({

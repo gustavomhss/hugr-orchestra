@@ -39,12 +39,12 @@
     ],
     "sources": {
       "apps/cli/src/commands/handlers/run.ts": "100644:3484e41d6e33e4538ae5145d29cb676f4d1de64f",
-      "apps/cli/src/services/daemon.ts": "100644:bd1cd153ba541e12ca722e11b9d0cdfd12817a7c",
+      "apps/cli/src/services/daemon.ts": "100644:26c254f193256403ce42394ec6bceba5e0bfc969",
       "apps/cli/src/turn-transport.test.ts": "100644:43004466142c6a84c33756887573065f30789988",
       "apps/cli/src/turn-transport.ts": "100644:fc669f26ec1506cf749508e91f5de7d3311cf068",
       "apps/cli/src/turn.ts": "100644:499be6eb8b7db0f3e785ea2119195899af7a0d73"
     },
-    "note": "CLI run and daemon clients preserve the caller signal during silent POST session waits and GET session event streams under Bun. Other routes keep their default transport policy. Stage-specific transport errors preserve the client cause. Loopback and generated-client coverage includes the default idle cutoff, cancellation, event delivery and single submission. The daemon interface, TUI launch, Maestro dispatch, Omni custody and prompt admission contracts are unchanged."
+    "note": "CLI run and daemon clients preserve the caller signal during silent POST session waits and GET session event streams under Bun. Other routes keep their default transport policy. Stage-specific transport errors preserve the client cause. Loopback and generated-client coverage includes the default idle cutoff, cancellation, event delivery and single submission. The daemon interface, TUI launch, Maestro dispatch, Omni custody and prompt admission contracts are unchanged. The optional same-database status check filters registered local services by database and version before reporting health. The CLI service still owns registration and listener lifetime."
   },
   {
     "decision": "updated",
@@ -111,13 +111,13 @@
       "S5:s5.operational.l2-cli"
     ],
     "sources": {
-      "apps/cli/src/commands/commands.ts": "100644:489b49e911ce8475f74741905576980a94bfc7dc",
+      "apps/cli/src/commands/commands.ts": "100644:c09ed237ba7a5b96cd86e4df31ea71ddd75c2ea0",
       "apps/cli/src/commands/handlers/genesis.ts": "100644:2276d6c8520ae7f9b12a5dbee13d11df4488cb1d",
       "apps/cli/src/commands/handlers/genesis-refresh.ts": "100644:fbf7de7433864023f071b261445fe936c21a96f7",
       "apps/cli/test/genesis-refresh.test.ts": "100644:2427448387ba7fcb52877bef235aa08efd20efea",
       ".github/workflows/atlas-genesis-bundle.yml": "100644:130f9d2d8014fa824e4906a199141dc127c80037"
     },
-    "note": "The CLI adds genesis refresh for a previously prepared scope. It reuses the verified companion to prepare a new file, classifies result and dependency changes by key and leaves publication and activation separate. The new handler does not alter seat permissions. The bundle job checks the comparison."
+    "note": "The CLI adds genesis refresh for a previously prepared scope. It reuses the verified companion to prepare a new file, classifies result and dependency changes by key and leaves publication and activation separate. The new handler does not alter seat permissions. The bundle job checks the comparison. The optional same-database status check filters registered local services by database and version before reporting health. The CLI service still owns registration and listener lifetime."
   },
   {
     "decision": "updated",
@@ -188,5 +188,43 @@
       "packages/llm/src/protocols/openai-responses.ts": "100644:50d4b842bb6a27b50c6e48fd410736f26c00716f"
     },
     "note": "ChatGPT plan authorization uses per-host registration, validated identity and explicit inference consent. The active account narrows available models and uses the streaming, non-stored plan contract. API keys retain their own limits and cost handling. The provider boundary changes without transferring execution ownership from Maestro or changing Relay decisions."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S5:platform200:a-03",
+      "S5:platform200:manifest"
+    ],
+    "sources": {
+      ".github/workflows/test.yml": "100644:7c1c26f51ba4cab8b0e20f37502b6a9508a434c9"
+    },
+    "note": "The Windows dependency producer and unit jobs pin the same Node release and share frozen dependency files during cold qualification. Test result reuse, time limits and platform ownership remain unchanged."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S5:s5.cli.source-l1.adopted"
+    ],
+    "sources": {
+      "apps/cli/src/commands/handlers/service/status.ts": "100644:f0f6659dacff66c93fa29001185e1ae56d5e6af6",
+      "apps/cli/test/daemon-port.test.ts": "100644:6f86da31e55d95ea8cc7e4796f5ad6901f35be72"
+    },
+    "note": "The optional same-database status check filters registered local services by database and version before reporting health. The CLI service still owns registration and listener lifetime."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S2:s2.l1.desktop-web",
+      "S2:s2.l2.desktop-web",
+      "S1:s1.runtime.guides_intent.l1"
+    ],
+    "sources": {
+      "apps/desktop/README.md": "100644:e924f35cebc03a3733f7a0ee495cc3c7f59bdd41",
+      "apps/desktop/src/main/background-cli.ts": "100644:6e61a88e0662f8347d6e069b48dc58d5fda04ecc",
+      "apps/desktop/src/main/owned-serve.test.ts": "100644:8ecb184ae5c3c933f4005fcdafe056843c4f1eef",
+      "apps/desktop/src/main/owned-serve.ts": "100644:756eff857796032fc1899d8364fb1914af278899",
+      "docs/guides/desktop-startup.md": "100644:4913425ce65ca24ff0c08b44d5204b661c38aa89"
+    },
+    "note": "Default packaged macOS startup can connect to a verified CLI owner after an exclusive database refusal. Explicit sidecar modes and activity custody remain separate. The existing Desktop startup and troubleshooting entries still apply."
   }
 ]
