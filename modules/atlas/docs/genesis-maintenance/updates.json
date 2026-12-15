@@ -2,6 +2,18 @@
   {
     "decision": "updated",
     "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro"
+    ],
+    "sources": {
+      "modules/maestro/coordination/test/lucy-stage-contract.test.ts": "100644:315178a1ebd044f76467c3eb75d1e4baee50a0b3",
+      "packages/core/script/site-proof-review.ts": "100644:0d061e528ec1dbc86b8b14a175727247d2bb7685"
+    },
+    "note": "The Lucy entry brief shows both typed record shapes. Every finish carries the reviewed scope, and a blocked result omits the verdict key. Stage regressions parse the supplied examples and exercise an invalid entry. For the isolated debit exercise the host prepares the pinned Gitleaks pack in a fresh private cache and verifies it from a second process. Lucy retains read-only lookup and the existing strict review gates."
+  },
+  {
+    "decision": "updated",
+    "documents": [
       "S1:s1.core.automation",
       "S1:s1.core.economy",
       "S1:s1.subslice01.runtime-models-economy-completion",
