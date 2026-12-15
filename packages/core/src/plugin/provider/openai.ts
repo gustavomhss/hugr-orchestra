@@ -5,85 +5,74 @@ import { define } from "@orchestra/plugin/v2/effect/plugin"
 import { Deferred, Effect } from "effect"
 import type { Scope } from "effect"
 import { Credential } from "../../credential"
-import { InstallationVersion } from "../../installation/version"
+import { Global } from "../../global"
+import * as Plan from "./chatgpt-plan"
 import { Integration } from "../../integration"
 import { ModelV2 } from "../../model"
 import { OauthCallbackPage } from "../../oauth/page"
 import { ProviderV2 } from "../../provider"
 import type { PluginInternal } from "../internal"
 
-const clientID = "app_EMoamEEZ73f0CkXaXp7hrann"
-const issuer = "https://auth.openai.com"
 const callbackPort = 1455
-const pollingSafetyMargin = 3000
 const browserMethodID = Integration.MethodID.make("chatgpt-browser")
 const headlessMethodID = Integration.MethodID.make("chatgpt-headless")
 
-type Pkce = {
-  verifier: string
-  challenge: string
+function method(id: Integration.MethodID, label: string): IntegrationOAuthMethodRegistration {
+  return {
+    integrationID: Integration.ID.make("openai"),
+    method: { id, type: "oauth", label },
+    authorize: () => authorizeBrowser(id === browserMethodID ? 0 : callbackPort, id),
+    refresh: (value) => Effect.tryPromise({
+      try: (signal) => Plan.renew(value, signal),
+      catch: (cause) => cause,
+    }).pipe(Effect.map((next) => Credential.OAuth.make({ ...next, type: "oauth", methodID: id }))),
+  }
 }
 
-type TokenResponse = {
-  id_token: string
-  access_token: string
-  refresh_token: string
-  expires_in?: number
-}
+const browser = method(browserMethodID, "Continue with ChatGPT")
+const headless = method(headlessMethodID, "Continue with ChatGPT (forward port 1455)")
 
-type Claims = {
-  chatgpt_account_id?: string
-  organizations?: Array<{ id: string }>
-  "https://api.openai.com/auth"?: { chatgpt_account_id?: string }
-}
-
-const browser = {
-  integrationID: Integration.ID.make("openai"),
-  method: {
-    id: browserMethodID,
-    type: "oauth",
-    label: "ChatGPT Pro/Plus (browser)",
-  },
-  authorize: () => authorizeBrowser(),
-  refresh: (value) => refresh(browserMethodID, value),
-} satisfies IntegrationOAuthMethodRegistration
-
-// Internal port injection keeps isolated callback tests off the browser sign-in port.
-export function authorizeBrowser(port = callbackPort) {
+export function authorizeBrowser(port = 0, methodID = browserMethodID) {
   return Effect.gen(function* () {
+    const host = yield* Effect.tryPromise(() => Plan.hostID(Global.Path.data))
     const pkce = yield* Effect.promise(generatePKCE)
     const state = base64UrlEncode(crypto.getRandomValues(new Uint8Array(32)).buffer)
-    const code = yield* Deferred.make<string, Error>()
-    const server = createServer((request, response) => {
-      const url = new URL(request.url ?? "/", `http://localhost:${port}`)
-      if (url.pathname !== "/auth/callback") {
+    const nonce = base64UrlEncode(crypto.getRandomValues(new Uint8Array(32)).buffer)
+    const code = yield* Deferred.make<Credential.OAuth, Error>()
+    const controller = new AbortController()
+    let pending = true
+    const server = createServer(async (request, response) => {
+      const url = new URL(request.url ?? "/", "http://127.0.0.1")
+      response.setHeader("Cache-Control", "no-store")
+      response.setHeader("Referrer-Policy", "no-referrer")
+      if (request.method !== "GET" || url.pathname !== "/auth/callback") {
         response.writeHead(404).end("Not found")
         return
       }
-      // Ignore unsolicited callbacks without consuming the pending authorization.
-      if (url.searchParams.get("state") !== state) {
-        response
-          .writeHead(400, { "Content-Type": "text/html" })
-          .end(OauthCallbackPage.error("Invalid OAuth state", { provider: "ChatGPT" }))
-        return
+      function fail(message: string) {
+        response.writeHead(400, { "Content-Type": "text/html" }).end(OauthCallbackPage.error(message, { provider: "ChatGPT" }))
       }
-      const error = url.searchParams.get("error_description") ?? url.searchParams.get("error")
+      if (!pending || url.searchParams.get("state") !== state || url.searchParams.getAll("state").length !== 1)
+        return fail("Invalid or expired OAuth state")
       const value = url.searchParams.get("code")
-      if (error) {
-        Effect.runFork(Deferred.fail(code, new Error(error)))
-        response
-          .writeHead(400, { "Content-Type": "text/html" })
-          .end(OauthCallbackPage.error(error, { provider: "ChatGPT" }))
-        return
+      if (!value && !url.searchParams.has("error") && !url.searchParams.has("error_description"))
+        return fail("Missing authorization code")
+      pending = false
+      try {
+        if (!value || url.searchParams.has("error") || url.searchParams.has("error_description"))
+          throw new Error("access_denied")
+        const result = await Plan.exchange({
+          code: value, clientID: url.searchParams.get("client_id") ?? undefined,
+          redirect, verifier: pkce.verifier, nonce,
+        }, controller.signal)
+        const credential = Credential.OAuth.make({ type: "oauth", methodID, ...result })
+        response.writeHead(200, { "Content-Type": "text/html" }).end(OauthCallbackPage.success({ provider: "ChatGPT" }))
+        Effect.runFork(Deferred.succeed(code, credential))
+      } catch (error) {
+        const message = error instanceof Error && error.message === "access_denied" ? "access_denied" : Plan.reconnect
+        fail(message)
+        Effect.runFork(Deferred.fail(code, new Error(message)))
       }
-      if (!value) {
-        response
-          .writeHead(400, { "Content-Type": "text/html" })
-          .end(OauthCallbackPage.error("Missing authorization code", { provider: "ChatGPT" }))
-        return
-      }
-      Effect.runFork(Deferred.succeed(code, value))
-      response.writeHead(200, { "Content-Type": "text/html" }).end(OauthCallbackPage.success({ provider: "ChatGPT" }))
     })
     const sockets = new Set<Socket>()
     server.on("connection", (socket) => {
@@ -91,6 +80,7 @@ export function authorizeBrowser(port = callbackPort) {
       socket.once("close", () => sockets.delete(socket))
     })
     const close = Effect.promise(() => new Promise<void>((resolve) => {
+      controller.abort()
       // Stop accepting immediately; bound drainage so unrelated partial requests
       // cannot withhold credentials or scope closure. Give callback HTML a flush turn.
       const timer = setTimeout(() => {
@@ -115,84 +105,22 @@ export function authorizeBrowser(port = callbackPort) {
           ),
         ),
       )
-      server.listen(port, "localhost", () => resume(Effect.void))
+      server.listen(port, "127.0.0.1", () => resume(Effect.void))
     })
     const address = server.address()
     if (!address || typeof address === "string") return yield* Effect.die("Missing OAuth listener address")
-    const redirect = `http://localhost:${address.port}/auth/callback`
-    const callback = yield* Effect.cached(
-      Deferred.await(code).pipe(
-        Effect.flatMap((value) => exchange(value, redirect, pkce)),
-        Effect.map((tokens) => credential(browserMethodID, tokens)),
-        Effect.ensuring(close),
-      ),
-    )
+    const redirect = `http://127.0.0.1:${address.port}/auth/callback`
+    const callback = yield* Effect.cached(Deferred.await(code).pipe(Effect.ensuring(close)))
     return {
       mode: "auto" as const,
-      url: authorizeURL(redirect, pkce, state),
-      instructions: "Complete authorization in your browser. This window will close automatically.",
+      url: Plan.authorization(redirect, state, nonce, pkce.challenge, host),
+      instructions: methodID === headlessMethodID
+        ? "Forward 127.0.0.1:1455 to port 1455 on this host before opening the sign-in link."
+        : "Approve ChatGPT plan usage for HuGR Orchestra in your browser.",
       callback,
     }
   })
 }
-
-const headless = {
-  integrationID: Integration.ID.make("openai"),
-  method: {
-    id: headlessMethodID,
-    type: "oauth",
-    label: "ChatGPT Pro/Plus (headless)",
-  },
-  authorize: () =>
-    Effect.gen(function* () {
-      const device = yield* request<{ device_auth_id: string; user_code: string; interval: string }>(
-        `${issuer}/api/accounts/deviceauth/usercode`,
-        {
-          method: "POST",
-          headers: headers("application/json"),
-          body: JSON.stringify({ client_id: clientID }),
-        },
-      )
-      const interval = Math.max(Number.parseInt(device.interval) || 5, 1) * 1000
-      return {
-        mode: "auto" as const,
-        url: `${issuer}/codex/device`,
-        instructions: `Enter code: ${device.user_code}`,
-        callback: Effect.gen(function* () {
-          while (true) {
-            const response = yield* Effect.tryPromise({
-              try: (signal) =>
-                fetch(`${issuer}/api/accounts/deviceauth/token`, {
-                  method: "POST",
-                  headers: headers("application/json"),
-                  body: JSON.stringify({ device_auth_id: device.device_auth_id, user_code: device.user_code }),
-                  signal,
-                }),
-              catch: (cause) => cause,
-            })
-            if (response.ok) {
-              const data = (yield* Effect.promise(() => response.json())) as {
-                authorization_code: string
-                code_verifier: string
-              }
-              return credential(
-                headlessMethodID,
-                yield* exchange(data.authorization_code, `${issuer}/deviceauth/callback`, {
-                  verifier: data.code_verifier,
-                  challenge: "",
-                }),
-              )
-            }
-            if (response.status !== 403 && response.status !== 404) {
-              return yield* Effect.fail(new Error(`Device authorization failed: ${response.status}`))
-            }
-            yield* Effect.sleep(interval + pollingSafetyMargin)
-          }
-        }),
-      }
-    }),
-  refresh: (value) => refresh(headlessMethodID, value),
-} satisfies IntegrationOAuthMethodRegistration
 
 export const OpenAIPlugin = define({
   id: "openai",
@@ -231,65 +159,7 @@ export const OpenAIPlugin = define({
   }),
 } satisfies PluginInternal.Plugin<PluginInternal.Requirements | Scope.Scope>)
 
-function headers(contentType: string) {
-  return { "Content-Type": contentType, "User-Agent": `orchestra/${InstallationVersion}` }
-}
-
-function exchange(code: string, redirect: string, pkce: Pkce) {
-  return request<TokenResponse>(`${issuer}/oauth/token`, {
-    method: "POST",
-    headers: headers("application/x-www-form-urlencoded"),
-    body: new URLSearchParams({
-      grant_type: "authorization_code",
-      code,
-      redirect_uri: redirect,
-      client_id: clientID,
-      code_verifier: pkce.verifier,
-    }).toString(),
-  })
-}
-
-function refresh(methodID: Integration.MethodID, value: Pick<Credential.OAuth, "refresh" | "metadata">) {
-  return request<TokenResponse>(`${issuer}/oauth/token`, {
-    method: "POST",
-    headers: headers("application/x-www-form-urlencoded"),
-    body: new URLSearchParams({
-      grant_type: "refresh_token",
-      refresh_token: value.refresh,
-      client_id: clientID,
-    }).toString(),
-  }).pipe(
-    Effect.map((tokens) => {
-      const next = credential(methodID, tokens)
-      return Credential.OAuth.make({ ...next, metadata: next.metadata ?? value.metadata })
-    }),
-  )
-}
-
-function request<A>(url: string, init: RequestInit) {
-  return Effect.tryPromise({
-    try: async (signal) => {
-      const response = await fetch(url, { ...init, signal })
-      if (!response.ok) throw new Error(`Request failed: ${response.status}`)
-      return response.json() as Promise<A>
-    },
-    catch: (cause) => cause,
-  })
-}
-
-function credential(methodID: Integration.MethodID, tokens: TokenResponse) {
-  const accountID = extractAccountID(tokens)
-  return Credential.OAuth.make({
-    type: "oauth",
-    methodID,
-    refresh: tokens.refresh_token,
-    access: tokens.access_token,
-    expires: Date.now() + (tokens.expires_in ?? 3600) * 1000,
-    metadata: accountID ? { accountID } : undefined,
-  })
-}
-
-async function generatePKCE(): Promise<Pkce> {
+async function generatePKCE(): Promise<{ verifier: string; challenge: string }> {
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~"
   const verifier = Array.from(crypto.getRandomValues(new Uint8Array(43)), (byte) => chars[byte % chars.length]).join("")
   const challenge = base64UrlEncode(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)))
@@ -298,38 +168,4 @@ async function generatePKCE(): Promise<Pkce> {
 
 function base64UrlEncode(buffer: ArrayBuffer) {
   return Buffer.from(buffer).toString("base64url")
-}
-
-function authorizeURL(redirect: string, pkce: Pkce, state: string) {
-  return `${issuer}/oauth/authorize?${new URLSearchParams({
-    response_type: "code",
-    client_id: clientID,
-    redirect_uri: redirect,
-    scope: "openid profile email offline_access",
-    code_challenge: pkce.challenge,
-    code_challenge_method: "S256",
-    id_token_add_organizations: "true",
-    codex_cli_simplified_flow: "true",
-    state,
-    originator: "orchestra",
-  })}`
-}
-
-function extractAccountID(tokens: TokenResponse) {
-  return claim(tokens.id_token) ?? claim(tokens.access_token)
-}
-
-function claim(token: string) {
-  const part = token.split(".")[1]
-  if (!part) return
-  try {
-    const claims = JSON.parse(Buffer.from(part, "base64url").toString()) as Claims
-    return (
-      claims.chatgpt_account_id ??
-      claims["https://api.openai.com/auth"]?.chatgpt_account_id ??
-      claims.organizations?.[0]?.id
-    )
-  } catch {
-    return
-  }
 }
