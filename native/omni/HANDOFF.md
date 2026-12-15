@@ -1,5 +1,45 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## 15/12/2026 · passagem automática da calibração para a margem
+
+O titular autorizou a prova de margem A e B somente após a aprovação integral da
+[calibração 49464405182](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49464405182).
+O [workflow condicional 49467583664](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49467583664)
+foi solicitado às 02h01m09s de Brasília. Tentativa 1, revisão de CI
+[aafab233](https://github.com/gustavomhss/hugr-orchestra/blob/aafab233ce22609b794120496fea705b9e6b0952/.github/workflows/omni-artifacts.yml).
+O [código de margem](https://github.com/gustavomhss/hugr-orchestra/tree/be65ad3dc601511b7dbdb6d9f721683d25be9417/native/omni/scripts/k4-v4)
+mantém o produto e os limites da calibração. A preparação inicial confere sintaxe,
+escopo e rejeição de entradas inválidas. A revisão usa o mesmo grupo de concorrência
+da calibração para aguardar seu encerramento. Não enfileirar outro job nesse grupo.
+
+Antes de medir, exigir sucesso da tentativa original, 71 jobs completos, 65 identidades
+distintas de preparo, medição e análise, hashes dos ZIPs e reprodução dos 20 controles
+técnicos e dos 15 fluxos Lean com os negativos. Se alguma condição falhar, nenhuma
+coleta de margem é liberada. A revisão usa os arquivos originais, sem repetir as cargas.
+As duas réplicas usam os mesmos executáveis de QA e os pacotes do lock 0.1.0, em 50
+jobs de medição independentes. Cada limite superior deve ficar estritamente abaixo
+de zero na escala de excesso. Nenhum resultado compensa outro. Uma aprovação exige
+revisão dos recibos antes do oficial. Este workflow termina na margem.
+
+Seguir pelos IDs acima, tentativa 1. Nunca disparar outra execução para buscar aprovação.
+Preservar resultados negativos e inconclusivos. Sem oficial, merge, staging, tag ou publicação.
+
+## 15/12/2026 · calibração v4 iniciada, sem segundo disparo
+
+Acompanhar exclusivamente [49464405182](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49464405182),
+tentativa 1, disparada às 01h36m41s de Brasília. A fonte
+[9ba3aab7](https://github.com/gustavomhss/hugr-orchestra/tree/9ba3aab71b1fd54798d47fbbb36ae20e17055607/native/omni)
+e a [revisão de CI](https://github.com/gustavomhss/hugr-orchestra/blob/5c6c4eca4170d2bf00f192894f9f638e55d402fd/.github/workflows/omni-artifacts.yml)
+diferem só no workflow manual. Preservar a revisão de CI como origem dos recibos.
+O workflow tem cinco builds, vinte grupos de preparo, coleta e replay, cinco jobs Lean
+e uma conferência final. A conclusão da calibração requer o resultado do conjunto,
+os 65 IDs distintos dos controles, os hashes dos ZIPs e a auditoria dos dados originais.
+
+Conferir run, SHA e tentativa antes de qualquer ação. Guardar também os resultados com
+falha. A etapa seguinte depende de revisão dos recibos e admissão v4 por célula com os
+mesmos binários. O executor v3 presume 1.000 pares e não deve ser usado para essa margem.
+O workflow executa somente calibração. Sem novo disparo, oficial ou publicação.
+
 ## 15/12/2026 · capacidade K4 v4 no Intel
 
 [Correção e ensaio 49463704191](docs/evidence/qualification-2026-12-03/runs/37572d24/README.md).
