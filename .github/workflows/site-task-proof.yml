@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       execute_native_attempt:
-        description: Run native recovery 07 once after lead review and separate launch approval
+        description: Run native recovery 08 once with the returned canonical card after review
         type: boolean
         required: true
         default: false
@@ -22,16 +22,16 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 25
     env:
-      # Qualified in run 49436835804. This must remain the exact checkout, independent of dev drift.
-      PROOF_TASK_ID: hugr-site-debit-07
-      PROOF_CAPTURE_SHA: 99b2c95cfe18f07238215f222336baf55f512e84
+      # Qualified in run 49451103083. This must remain the exact checkout, independent of dev drift.
+      PROOF_TASK_ID: hugr-site-debit-08
+      PROOF_CAPTURE_SHA: 2e100b4728af83e45d25b3bf9df66ff786853e60
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
       ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
       ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: "1"
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 99b2c95cfe18f07238215f222336baf55f512e84
+          ref: 2e100b4728af83e45d25b3bf9df66ff786853e60
           fetch-depth: 0
           persist-credentials: false
       - name: Verify immutable capture checkout
@@ -72,7 +72,7 @@ jobs:
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PROOF_EXECUTION_AUTHORIZED: "true"
-        run: python script/site-task-proof-07.py
+        run: python script/site-task-proof-08.py
       - name: Retain evidence including blockers and failed attempts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
