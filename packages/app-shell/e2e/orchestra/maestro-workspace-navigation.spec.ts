@@ -165,14 +165,43 @@ test("Maestro preserves the chat DOM, draft caret, reading position and unrelate
     .poll(() => scroller.evaluate((element) => element.scrollHeight - element.clientHeight))
     .toBeGreaterThan(1_500)
   await scroller.hover()
+  // A partial wheel movement can already clear the distance threshold while the timeline is still moving.
+  const gesture = await scroller.evaluateHandle((element) => {
+    const initial = element.scrollTop
+    const state = { finished: false }
+    const finish = () => {
+      if (element.scrollTop >= initial || element.scrollHeight - element.clientHeight - element.scrollTop <= 400) return
+      element.removeEventListener("scrollend", finish)
+      state.finished = true
+    }
+    element.addEventListener("wheel", () => element.addEventListener("scrollend", finish), {
+      once: true,
+      passive: true,
+    })
+    return state
+  })
   await page.mouse.wheel(0, -700)
-  await expect
-    .poll(() => scroller.evaluate((element) => element.scrollHeight - element.clientHeight - element.scrollTop))
-    .toBeGreaterThan(400)
+  await expect.poll(() => gesture.evaluate((state) => state.finished)).toBe(true)
+  await gesture.dispose()
   const editorNode = await editor.elementHandle()
   const scrollerNode = await scroller.elementHandle()
-  const position = await scroller.evaluate((element) => element.scrollTop)
-  const height = await scroller.evaluate((element) => element.clientHeight)
+  const reading = (element: Element) => {
+    const viewport = element.getBoundingClientRect()
+    const message = Array.from(element.querySelectorAll<HTMLElement>('[data-timeline-row="UserMessage"]')).find((row) => {
+      const rect = row.getBoundingClientRect()
+      return rect.top >= viewport.top && rect.bottom <= viewport.bottom
+    })
+    if (!message?.dataset.messageId) throw new Error("No complete user message in the reading viewport")
+    return {
+      height: element.clientHeight,
+      scrollTop: element.scrollTop,
+      fromBottom: element.scrollHeight - element.clientHeight - element.scrollTop,
+      message: message.dataset.messageId,
+      offset: message.getBoundingClientRect().top - viewport.top,
+    }
+  }
+  const position = await scroller.evaluate(reading)
+  expect(position.fromBottom).toBeGreaterThan(400)
 
   const workspace = await openMaestro(page)
   await expect(workspace.getByRole("heading", { name: title, exact: true })).toBeVisible()
@@ -180,7 +209,7 @@ test("Maestro preserves the chat DOM, draft caret, reading position and unrelate
   await expect(chat).toHaveAttribute("inert", "")
   await expect(chat).toHaveAttribute("aria-hidden", "true")
   await expect(editor).toBeHidden()
-  expect(await scroller.evaluate((element) => element.clientHeight)).toBe(height)
+  expect(await scroller.evaluate((element) => element.clientHeight)).toBe(position.height)
   await workspace.getByRole("tab", { name: "Work", exact: true }).focus()
   await page.keyboard.press("q")
   await expect(workspace.getByRole("tab", { name: "Work", exact: true })).toBeFocused()
@@ -192,7 +221,10 @@ test("Maestro preserves the chat DOM, draft caret, reading position and unrelate
   await expect(editor).toHaveText(draft)
   expect(await editor.evaluate((element, original) => element === original, editorNode)).toBe(true)
   expect(await scroller.evaluate((element, original) => element === original, scrollerNode)).toBe(true)
-  expect(Math.abs((await scroller.evaluate((element) => element.scrollTop)) - position)).toBeLessThan(2)
+  const restored = await scroller.evaluate(reading)
+  expect(Math.abs(restored.scrollTop - position.scrollTop)).toBeLessThan(2)
+  expect(restored.message).toBe(position.message)
+  expect(Math.abs(restored.offset - position.offset)).toBeLessThan(2)
   await page.keyboard.insertText("!")
   await expect(editor).toHaveText(`${draft.slice(0, cursor)}!${draft.slice(cursor)}`)
 })
