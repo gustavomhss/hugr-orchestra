@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { Orchestra } from "@orchestra/client"
+import { ClientError, Orchestra } from "@orchestra/client"
 import { runTurn } from "./turn"
 import { turnFetch } from "./turn-transport"
 
@@ -53,7 +53,7 @@ test.skipIf(process.env.BUN_CONFIG_HTTP_IDLE_TIMEOUT !== "2")(
         onPermission: async () => "reject",
       })
       expect(await turn).toBe(true)
-      expect(await control).toMatchObject({ reason: "Transport" })
+      expect(await control).toMatchObject({ reason: "Transport", cause: { name: "TimeoutError", code: 23 } })
       expect(await unowned).toMatchObject({ reason: "Transport" })
       expect(counts).toEqual({ submit: 1, wait: 1, events: 1, delivered: 1 })
     } finally {
@@ -106,4 +106,25 @@ test.each(["wait", "event"] as const)("reports the failing %s channel without le
   }).catch((error) => error)
   expect(failure.message).toBe("Transport during session " + (stage === "wait" ? "wait" : "events") + " (ECONNRESET)")
   expect(failure.cause.cause.message).toBe("private detail")
+})
+
+test("a Bun timeout retains the channel and numeric cause without exposing request details", async () => {
+  const client = Orchestra.make({
+    baseUrl: "http://127.0.0.1",
+    fetch: Object.assign(async (request: string | Request | URL) => {
+      const path = new URL(String(request)).pathname
+      if (path.endsWith("/history")) return Response.json({ data: [], hasMore: false })
+      if (path.endsWith("/event")) return new Response("", { headers: { "content-type": "text/event-stream" } })
+      return Response.json({ location: {}, data: [] })
+    }, { preconnect: fetch.preconnect }),
+  })
+  const cause = new DOMException("private detail", "TimeoutError")
+  const failure = await runTurn(client, {
+    sessionID,
+    submit: async () => { throw new ClientError("Transport", { cause }) },
+    onEvent: () => {},
+    onPermission: async () => "reject",
+  }).catch((error) => error)
+  expect(failure.message).toBe("Transport during turn submission (TimeoutError)")
+  expect(failure.cause.cause).toBe(cause)
 })

@@ -9,6 +9,9 @@ export type Reply = "once" | "always" | "reject"
 function transportFailure(stage: string, error: unknown) {
   if (!(error instanceof ClientError) || error.reason !== "Transport") return error
   const cause = error.cause
+  // Bun reports its idle timeout as a DOMException with numeric code 23.
+  if (cause instanceof DOMException && cause.name === "TimeoutError")
+    return new Error(`Transport during ${stage} (TimeoutError)`, { cause: error })
   const code = cause && typeof cause === "object" && "code" in cause ? cause.code : undefined
   const detail = typeof code === "string" && /^(?:ETIMEDOUT|ECONNRESET|ECONNREFUSED|EPIPE|ENOTFOUND|ECONNABORTED)$/.test(code)
     ? ` (${code})` : ""
