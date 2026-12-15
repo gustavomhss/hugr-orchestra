@@ -1,11 +1,7 @@
 {
-  "reviewer": "s3b",
-  "purpose": "runtime-import-binding",
-  "scope": "orchestra.interfaces",
-  "candidate_id": "dbb1347d40f9aa4e9c0668ccaee1f933fd48eb8731d1b21975958ba603b783a9",
+  "blockers": [],
+  "candidate_id": "d4e9dc069b0976dcfa7fda0f4c8a081fbfe16628e08e1600ad4d5497a47a9d70",
   "contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
-  "request_sha256": "f008d03881f9b9d545db158e31ccc0380897053da9d00d8abaabc0d073d8761c",
-  "verdict": "PASS",
   "criteria": [
     {
       "id": "AC-01",
@@ -54,9 +50,9 @@
   ],
   "entries": [
     {
-      "inputs": "ff2ab46af892ef35bea576f26db0ad9fc064b992261d442fedefdda693743890",
+      "inputs": "49cc99d7232a0e60f0f2f94e7775fc5b53dd10c8ba4465e5069b55e273101e91",
       "key": "s2.l1.desktop-web",
-      "result": "40b369a06c58cbd0b561154c719fb8b3345acebe28498f4a0c413d5a7f8bd579"
+      "result": "2fd03b3a5556e109e7733453d66a2af64b922d08785a47741299c521418ac38f"
     },
     {
       "inputs": "144fd68ce012ba002ba0f7d24c3d210915fb6313f9c8f840573f1ee34dc232b3",
@@ -64,14 +60,14 @@
       "result": "3d4e23d197d19c8ebdfab50d0929e9af4fe3b6e916e1194244a011a10dc13ffa"
     },
     {
-      "inputs": "1791ad7b2f27fea0fca9a17bcfdbc517312c1f4950fd7edc7659513fc4f70fed",
+      "inputs": "27ed2786e44eba1049fe0186e8ec9586f35562b390fe39ada1ecf601881733c0",
       "key": "s2.l1.design-tui",
-      "result": "ed15a2e406420a5d45b1dddb394e29aa5119d3db2792eabbc4abd930199356d1"
+      "result": "10950ed7479ab922973e1249927dbbca04349cab8d6a36999474d39e98d1f10e"
     },
     {
-      "inputs": "9f938bf4e0aeb0c1f70db89c5e32c07f3688bdc8d9e3fe75907ab4f3f391fed7",
+      "inputs": "12b7e52cd141ddb55f72fedddd0a01cabc6e31c1372092311bba82ceebda6928",
       "key": "s2.l2.desktop-web",
-      "result": "36a50972cac90ee3991c810b908f877b3eaed96ed6d24ec0b20c68a0b529fe31"
+      "result": "a77a8d50408bb11f47e1fd3997165733862878d3209851e2236ca4bdf54b3680"
     },
     {
       "inputs": "3abacf1c27f48e32bb7060d2f9b7f3ec96de3d803b1591ef7c02f9d51c417465",
@@ -79,27 +75,27 @@
       "result": "849f005c158df260016031ae8307d051cb67601572644d0101c6603844ea498c"
     },
     {
-      "inputs": "325e12a577db9761acca771e9a9f36c03525aabd34cee215277fbecca7fa2874",
+      "inputs": "56f0ddb98e2a29971cd4699af4bf9d219dde7e78f342587e0ee33562e677dbdf",
       "key": "s2.l2.design-tui",
       "result": "f24112eebf71c9fa41f4e88c37f185be390c5fbce345180ec51a4484543cff3f"
     },
     {
-      "inputs": "9a4d58f603b0f531f4179f0fb7538bc45ed50cd85a4587fb09fa9db7c41a2b2c",
+      "inputs": "dc62fabfe0e7cbfd0de7367720a3f8ebeca25453eb2774de5562b018afee47b7",
       "key": "s2.l3.desktop-web",
       "result": "f669212219579c28e9743a98f5d1e4eb7edcde702f95f341d4265c460f52262e"
     },
     {
-      "inputs": "d886fe8fe715e109f6217f435817056ddfb1661722a1995557aaacac775dd0a5",
+      "inputs": "4ca886299bbffc3630e9c0255619dfe29a87bca42f2523b4ee5aa0ee17189806",
       "key": "s2.l3.app-session",
       "result": "1cd1eca484439544b272d05170a4c6a2da13c8367f4f4f63461498c69c4f488f"
     },
     {
-      "inputs": "ced4ea75b21ce916d9d2b93d4840f2d1e33d727d6aed2a5fdea7013ccb067135",
+      "inputs": "934541f7a465414c6e6593c8ff1c74a25b2ba7400a3f704f1e75dbc538b0fab7",
       "key": "s2.l3.design-tui",
       "result": "812cb87d03fe5627e6902dc9e44c12bf86666191c8fb869c85aeac7c77901cc3"
     },
     {
-      "inputs": "0d8918d6859a16461702bccef1cfffc7c6b4d47777b4dd646dab522029b6f005",
+      "inputs": "9250fcf5da89710e4306357f66b0a740b05e9744102be441a4c03fae301df1eb",
       "key": "s2.l4.desktop-web",
       "result": "a8ad0b860b0515f1a2bb46bd9cbfa095d6386651ad664affa571bcacadd73253"
     },
@@ -114,15 +110,19 @@
       "result": "f0687ea1dbb6b3c75563048b246615a61f50e84d0dfad91c8add1694d7213607"
     },
     {
-      "inputs": "65128bc71833bd6fb0ca0a3c39ac30c76e9bef960785778faa00d14fdffb53eb",
+      "inputs": "114406c776cbd86494a11fbd2327cae9b8eca5fd7f80d94fb55ee34d2ea25af5",
       "key": "s2.l4.entry",
       "result": "f16c160958c7f85f68c66a6690ab38f14bf6263315c819e56093df955d6011a0"
     }
   ],
-  "reasoning": "Conferi o pedido neutro de S2, os 11 critérios, o contrato e as 13 chaves na ordem do mapa. No merge d1c269cc8d3e5964234405d1b0a431d94a9fb171 sobre 88f990ba4f336297ad181013ab58c98a93d1c59c, a execução 49466183133 concluiu a preparação dupla. O job 152275951396 registra o mesmo candidato e a mesma distribuição de mudanças do relatório. O pedido identifica o transporte abb1a865cfb5f7aebd2e98dc429957f3a2b916a292e53fe39c78ec027e38b46b.\n\nO seletor de S2 corresponde a apps/cli/src/commands/handlers/run.ts. A nota em updates.json liga os cinco blobs da mudança à entrada L1 de design e TUI. O corpo permanece íntegro. Comparei a descrição do adaptador em L1 com o handler. A escolha entre attach, porta e daemon continua a fornecer o mesmo transporte. O ramo --mini ainda valida comando, JSON e TTY e entrega o transporte a runTui. A mudança injeta turnFetch no cliente de execução. A interface pública do daemon, o arranque da TUI e o ciclo próprio de sincronização não foram alterados.\n\nO adaptador exige URL, sinal e rota de sessão exata para retirar o limite de inatividade do Bun em POST wait e GET event. Preserva o sinal e os padrões das demais chamadas. A execução 49465152117 no pin 63eb2de6 registrou os testes do cliente gerado para silêncio, cancelamento, envio único e diagnóstico por etapa. O código exercitado coincide com o do merge.\n\nO grafo admite oito consumidores transitivos do L1. Entre as 13 tuplas, s2.l1.design-tui muda inputs e result pela nova evidência. s2.l2.design-tui e s2.l4.entry dependem diretamente desse resultado e mudam apenas inputs. As outras dez tuplas permanecem idênticas, inclusive os seis demais consumidores alcançáveis, pois os resultados intermediários são estáveis. O conjunto de impacto potencial e o de mudanças de identidade são compatíveis.",
   "limits": [
-    "Parecer restrito à vinculação incremental de S2 neste candidato. Não requalifica semanticamente o acervo, não substitui a autoria anterior e não autoriza publicação ou ativação.",
-    "Usei a comparação dos fontes, os pedidos neutros e as execuções hospedadas. Não reconstruí o transporte privado nem executei testes locais. Não atesto execução com modelo, instalação ou lançamento."
+    "A exclusividade de shared descrita em #2008 vale no respectivo corte. A continuidade da interface indicada na nota de transporte vale para os consumidores anteriores. status e register ganharam argumentos opcionais. Não executei Electron ou os testes de interface.",
+    "Juízo restrito ao vínculo incremental documental. Os identificadores dos critérios preservam o contrato anterior. Não refiz a qualificação histórica, o replay nativo ou a verificação dos arquivos nativos pelos pins. Esta decisão não autoriza publicação nem ativação."
   ],
-  "blockers": []
+  "purpose": "runtime-import-binding",
+  "reasoning": "Nas 13 tuplas, os resultados alterados são desktop-web L1 e L2 e design-tui L1. Seis outras entradas mudam por dependência e quatro ficam idênticas. A nota atual delimita a exceção posterior ao suplemento histórico de #2008. A seleção inicial continua própria por padrão. Após owner-live do primeiro filho, desktop-main.ts restringe a recuperação ao macOS empacotado, sem modo explícito nem custódia exigida. A descoberta consulta o serviço existente com --same-database e o host verifica a saúde e a versão antes de oferecer a conexão compartilhada. Esse ramo não inicia o daemon nem arma aprovações privadas. Os testes especificam o tratamento da recusa e a ordem dos diretórios. A nota de transporte atinge design-tui pelo agrupamento com daemon.ts e preserva a chamada da TUI. O diff do seletor de projetos altera a preparação e o diagnóstico de teste. O pedido coincide byte a byte com o artefato integrado para 8816183efa6e3c2fafa908f624fd5fedb9f8d5df. Comparei as chaves, resultados e entradas com o pedido neutro de d1c269cc8d3e5964234405d1b0a431d94a9fb171, preservando contrato, escopo e ordem dos critérios. As diferenças de entradas coincidem com os impactos diretos e as dependências imediatas de resultados alterados.",
+  "request_sha256": "b24cb3005972bb3af9f043f642ef92ccd9c5b4585ee92e32a16ac5777a9a8f35",
+  "reviewer": "review42b",
+  "scope": "orchestra.interfaces",
+  "verdict": "PASS"
 }

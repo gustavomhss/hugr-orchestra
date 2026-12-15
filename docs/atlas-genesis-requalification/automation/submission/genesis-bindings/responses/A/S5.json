@@ -1,6 +1,6 @@
 {
   "blockers": [],
-  "candidate_id": "aeaa6257c23ddd01cca76177e58f26fe7a2aba2097a5e886593dfeec2f9f9efb",
+  "candidate_id": "2c2140b9312b543f5f9346cf5b2d86534bc0e489418d199930a4bba8bc5e86bb",
   "contract": "ef277f21bb3d897774223cf2735ed6d90b3eb1b10ca3019aa7fb2e2a330284c9",
   "criteria": [
     {
@@ -630,9 +630,9 @@
       "result": "21dc5717f7515dd05941972e2425431209f13365a74150ad823164e660429eca"
     },
     {
-      "inputs": "be4f9267c573c55aabdfb31b7c339bb9fa7b7dbaf99729d63456f591f9fc72b0",
+      "inputs": "939d4deb363cbfdb6aef291d3824f7ee1e12b77425c85acb7b85528686381e0e",
       "key": "s5.cli.source-l1.adopted",
-      "result": "2982d1ebd9920d522a01378b0160d22f6c117be38c9334eb2404329100ebe4ed"
+      "result": "f4ad103883b066f60454e6bcb28c5de8a5db609c2cf730a0b776f0c857e24089"
     },
     {
       "inputs": "31247fb5073f27280e699fb2dc356e200a9695551c40ae8f6e67d5764c10bff9",
@@ -655,9 +655,9 @@
       "result": "537ae3b866c119c90b2a08345dd271c4325addbdebabfff23abdd101e7eb7ad7"
     },
     {
-      "inputs": "c9fbd1c625bf71ac3c6b7fc436263b777409d0644018fcb2d3427bf72df67ef3",
+      "inputs": "63281ac07f895cd15205c407d7ffe206dee7a9bf0ea23280fe547b596270e4d9",
       "key": "platform200:manifest",
-      "result": "04e6c0f55866cad894b2e9594ff856e415260305967e3e8eaec28aaf8bb2d5ef"
+      "result": "30e2b2210cc6502245eaf9d3b60deccbdaa1b324bfad78e86dbf2091d71dd34d"
     },
     {
       "inputs": "f5ed26c7d6f26b21e6bde967f2a1ab3559d76f51550e9f061ae560a3c211054a",
@@ -670,9 +670,9 @@
       "result": "d8ecee08b635d542ce87b571641d3eafe9ae6436ba32124ac30b755bef291b19"
     },
     {
-      "inputs": "1a94d63b7c0d7cda571a8e805034d99b3a312569d00d79fed6d2b86c6b7abb0d",
+      "inputs": "efe45421fa223c145bbb4f31da6e61078163e43027381035266ba3a61d37846e",
       "key": "platform200:a-03",
-      "result": "7a655be6d102a4b56523f1b26bf59dd1ab456c7097ea0bf8bf22b4abb4e0fe66"
+      "result": "e08268fd8c045fb080d622b1ef7678676e7f31156e2ada6f5eed962802e03d2b"
     },
     {
       "inputs": "8663c7d5a8691f49c1b9abe13f0fe700f5bf93fde09099dd40f6a897950d2ec6",
@@ -697,7 +697,7 @@
     {
       "inputs": "6fd155a4ddd2f30d36faa226f768c6773d728339cc001e6e61f183fe2c99ea40",
       "key": "platform200:b-02",
-      "result": "dcaa8ce2d2bc67765b04ce7f76f44f1eb891f4a91fa5aa455cd01bb26d2cdb23"
+      "result": "f2890f151c6fb69a62ecb2c8616adb56c6f9aaf2984e74cbb64ff6bd98af71dc"
     },
     {
       "inputs": "e8503d8855d633709fce72546f15d3ad3dc08a9abe0c3f8a1b941e4be6926c30",
@@ -765,22 +765,22 @@
       "result": "bea9cebf874388afeeeb69b27d4788664b335444330d3d8493805de3981a2b17"
     },
     {
-      "inputs": "38ecc3a217d7564fc730f8ed15846e9e8ef9b5f3e66c7dabbf4c3e56649de542",
+      "inputs": "765cea80735d2395cddbc040405389348f3801bd67e175010f4a120e96a8eb8f",
       "key": "platform200:relations",
       "result": "850b26fc3e20032e322443b0a3434ec0f6b9d8d7d3247314a16e96c1e0eea3c6"
     },
     {
-      "inputs": "e5529c9a70e28342a8af7d63539b2b9e3cb5beb6de51424c617480710c969b9d",
+      "inputs": "5a05f59c2bb8cb505b55b4f2d95dafff3cd62717e72ec193ba8f13a514e74505",
       "key": "platform200:ownership",
       "result": "0e47d30ff1ddf7ddad3d76866b62b88537f46b4bf0c76a334e23056582e01ad0"
     },
     {
-      "inputs": "e733590e65588c8e24694ac7c52baf4ca8965898aec1142b8bf1903c744a237a",
+      "inputs": "ef24e697032f2bcca9cb5a9e0a4ee3acd182f1761a6e0f64e62b3be6fe830e4f",
       "key": "platform200:maintenance",
       "result": "ca916ad7e83ea6eaf706400b82c84bf6acba6b21344891df719b67705a3ec29c"
     },
     {
-      "inputs": "2197ade02a872d7cf49e7057744771a47c1737e28a02ae2ea9be8f41e069cf87",
+      "inputs": "786e6f9d0885390ad063235d18d1cfe4bb01b62e63800e3d37e43d6c342e4462",
       "key": "platform200:entry",
       "result": "5373116a3e64a7a209c06b4d4548a582d673b0123dbec9520c1329dcc3835529"
     },
@@ -930,19 +930,19 @@
       "result": "49ba7f9da7c81b4341158aef0942fff89462cb5fe466b766d5c724e162e81601"
     },
     {
-      "inputs": "07fb148b153564c8baaeb0b80706f6bfd1a0d111a8c6041337c5b6c779fe53bd",
+      "inputs": "e80e36322090b967184298dfee39b9088f4325653426496401e5b511ba06a7bc",
       "key": "s5.operational.l2-cli",
-      "result": "1a67b6cc6362c26ad252512608e49d4f7fc025558383ff51200681108aa319c2"
+      "result": "7a846ac60023ca2205df4c6a41c21ed3c8c82020b15c5f4654ed45d632022ecb"
     },
     {
-      "inputs": "fb5aca4f5b5ecf9fa0e0993eaa7847a1ea99833aa52a0ddd3c0b5cdd0bfe2a8d",
+      "inputs": "b5694b99cbec85f01701ada2fde7ee817d8286b22cf197bd498bb5da857fe14f",
       "key": "s5.operational.l3-cli-omni-impact",
-      "result": "e599bc92d9f72c637a4d28d14d041c0be0d2f3e09d84476f16d42d58b9a15aa6"
+      "result": "ec934fef5c62e6f855737fbba5880e88fe67b44eba321583f316948d67e8e655"
     },
     {
-      "inputs": "f6dc0ceac6b85f08b387d7c1fa22fb66b10ba232d38838991109d1d2117e1f01",
+      "inputs": "cd39186ed37c6ca754358e0979a5933da5379a29bb669e8e2870abe91b6300e8",
       "key": "s5.operational.l4-cli-omni-maintenance",
-      "result": "299b12d56f252793685d8d12190cd18dfb9a5103604e568685674bbc88765841"
+      "result": "adf8064cee374660121efb5de53bf42a513d88fb2c816554ebb60985a0ee1fe8"
     },
     {
       "inputs": "b5fcda2558aee12a5261008f2dfa2a31730d99e728f91830d77f1ca53cce03c3",
@@ -981,14 +981,14 @@
     }
   ],
   "limits": [
-    "Parecer restrito ao vínculo incremental dos critérios e tuplas indicados. Sem requalificação de autoria, decisões ou corpos históricos, publicação ou ativação.",
-    "O replay 49586185372 e o pin nativo foram informados separadamente. O ZIP contém pedidos e relatório. O arquivo nativo não foi recalculado nesta revisão.",
-    "A leitura das fontes não comprova duração de cinco segundos, execução em Windows, instalação ou qualificação integral de S5."
+    "Parecer restrito ao vínculo incremental do pedido conferido no ZIP da CI Linux 49625092517. Critérios históricos considerados somente quanto à preservação no delta.",
+    "A repetição nativa e seus hashes são evidências fornecidas. Não reexecutei o runtime nem auditei o armazenamento nativo. O parecer não publica nem ativa uma geração.",
+    "A menção à interface preservada vale para chamadas preexistentes. As assinaturas de status e register foram ampliadas. Não atesto execução Windows, distribuição ou recuperação de recibos históricos."
   ],
   "purpose": "runtime-import-binding",
-  "reasoning": "Conferi os bytes do pedido e do relatório com a CI Linux 49585292671 e o alvo 588310f5880dd7f0ac54ce6410f4aed65e619283 com a revisão e o HEAD observado. O pedido neutro S5 de d1c269cc é anterior ao primeiro pai. Permanecem idênticos escopo, raiz, contrato, 141 critérios e ordem das 82 chaves. Comparei todas as tuplas. Das cinco mudanças de resultado, três são da evidência acumulada da CLI com entradas estáveis. O avanço de 5d65bc60 altera resultado e entradas de platform200:manifest e platform200:b-02. Apenas os identificadores de entradas mudam em relations, ownership, maintenance e entry de Platform200. As demais 73 tuplas são idênticas. O blob Git recalculado de module-boundaries.test.ts confere com a nota de retenção. O grupo prepara uma base Git uma vez, copia a árvore antes da escrita e verifica que o registro original segue vazio. Preserva as verificações de varredura insuficiente, referência inválida, crescimento de R1 e R3 e aceitação após commit. O diff não altera o verificador, as regras, a titularidade ou a configuração de tempo. A retenção sem troca de corpo no avanço é compatível com a mesma navegação e autoridade documental.",
-  "request_sha256": "a29a9cd958188f2066a0997924afe5a1f189a14c153322c1d3fe8f1de7a1efa1",
-  "reviewer": "delta38a",
+  "reasoning": "Conferi as 82 tuplas. Seis entradas recebem diretamente as notas de CLI e de P039. Há também renovação de resultado em b-02 sem mudança de insumos no comparativo acumulado. Quatro dependentes da Platform200 mudam só os insumos e 71 tuplas ficam estáveis. O status opcional em commands.ts, linha 499, e o registro em serve-runtime.ts, linha 286, ligam a consulta ao arquivo do banco. Em daemon.ts, linhas 43–46 e 115–132, o filtro precede a consulta de saúde. O contrato anterior continua utilizável e a CLI mantém o ciclo de vida do serviço. No workflow test.yml, linhas 286–291 e 322–337, produtor e unidades Windows usam Node 24.24.0 na qualificação manual completa de release, inclusive em cold. A reutilização de dependências fica separada dos resultados de testes, como mostram as condições nas linhas 415 e 815. A manutenção de P039 preserva a distinção entre definição, execução e publicação. A comparação não altera a autoridade dos inventários históricos nem as tuplas Omni.",
+  "request_sha256": "fea0b013dfc51a9884453e6a9dc1d637cae6e9cf7b8facbd1dd7c8a7935371c2",
+  "reviewer": "review42a",
   "scope": "s5-isolated-20261129",
   "verdict": "PASS"
 }

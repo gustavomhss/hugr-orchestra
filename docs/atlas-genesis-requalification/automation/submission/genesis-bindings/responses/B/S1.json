@@ -1,6 +1,6 @@
 {
   "blockers": [],
-  "candidate_id": "3352c27a28c4876d1fef419154e97daa487a60db67dfb3fb132c848561af542a",
+  "candidate_id": "80d818eb6277fa2531c654fccd28df96c74edff2660230e49c5e4d8f95374540",
   "contract": "3503d5acc84be88be7ec60ed768745bb7d75c9121c62597d9c51788df0af6bc3",
   "criteria": [
     {
@@ -227,7 +227,7 @@
     {
       "inputs": "8d5948d935b7726f4c881755022da71cdcd7016bd25ede2034ee5f25c20425ff",
       "key": "s1.api.schema-contracts",
-      "result": "cfcc8d262259b4beac8bf47120e8819141a83a1050e0238c580035a3c2b892e8"
+      "result": "ec6544480bb55a5f55cb9fac68bc3bab35bcae6a14ec4ebfa31e488e2ac33846"
     },
     {
       "inputs": "733854a3ced8ef33b54545fd61461bdaa69c4b07aaf2a226bd52ec7c1fa976dd",
@@ -242,7 +242,7 @@
     {
       "inputs": "3a8b7544cd0c6b8287d93695a3e56d54dc5d026bca2967fa8ab1dbd9a7f774a9",
       "key": "s1.api.session-contract",
-      "result": "ce899155110896718eaf680152a44e10a4cb508e0b97ad91e70011f489d65dc7"
+      "result": "6b2be48acde1048b6d891f0aedbfeca9e23360b20c543846173b9dc9f0fd6835"
     },
     {
       "inputs": "d4594e11ed99f9fecbac990935572668518be59e033f11cb565a928294170e22",
@@ -252,12 +252,12 @@
     {
       "inputs": "42a63912f21e4580f6d48c248a0a781719f9ed13174cbc6d79df93bec7ee7659",
       "key": "s1.api.surface-disposition",
-      "result": "ac187f410de2510945cb2b9df9f26eec1506fefc3dd12fb6bc1c330ce1105e93"
+      "result": "90505b64bd867e461209b88effe23866bbd5bb784e8a60151b4a048442b55a50"
     },
     {
       "inputs": "97cd04196cb7c05151ea4fac36b3404b15f5b91bd21df13c4eddc18d3b139b50",
       "key": "s1.core.automation",
-      "result": "576cdb35820375d515e6812bfb5722be81f7d4b95b82463b35a36ba6be554914"
+      "result": "e86ce5ed5856c38f870085490e26025f6d764a22b60de1b0170d02620c7d81ed"
     },
     {
       "inputs": "3132c2d1e9a4595a3af2c0f3ac5e59187c0d8849c125d58bfa3f5f701222e1f5",
@@ -277,12 +277,12 @@
     {
       "inputs": "bafcb0aaa7a5406d0cd41f93e10cbd1e9fcc4ca5cf61dc18726d927eb5753ae0",
       "key": "s1.core.context",
-      "result": "3e1fe8919d041444761e578ccc72f814d7ba630295dbe9d7f0e8d183f5bd8c03"
+      "result": "9660796f23936b08ee57b73c7bf0c424e0b83e126d4e65e62056a17330c20372"
     },
     {
       "inputs": "9b577ea3026482bac86af59da93124d5357c1b630531ed2b4ffa36a473b80e6d",
       "key": "s1.core.economy",
-      "result": "da60d369d2bfaf431b0c84d24c8c5f67be556af310f1d11c75cf65d03321869b"
+      "result": "9b59a77cacdabd22cb354a831144b3b5a8bd4505972d47aa23faf59245a88b9d"
     },
     {
       "inputs": "44471f6a54a608e09ca3de4f80d315e497026dba1234a20cc058b8f0d69c4883",
@@ -292,17 +292,17 @@
     {
       "inputs": "bd1f20e9f905b5dfe98f902d11b1ec024ceb34ac19ece90a5f18b1e53b501457",
       "key": "s1.core.models",
-      "result": "6e70baa1b35455eab2d79220207168e9d0edafb681ced909aef4f761b6962403"
+      "result": "e6101ffd30f62ae96fb47aab89b251fa8ba2bf3192e42d9c6ba75440019de9e5"
     },
     {
       "inputs": "08a63b8e16e41b3087f38ad2035f6ce22f9f2e57d5c2dffbbefc19b2f2b094c2",
       "key": "s1.core.persistence",
-      "result": "b3c1f1b594f5f185e1605360373a2dfa7c927700f30dabbe09bb8d435826dcc7"
+      "result": "4e953652d6bf77e8d60efc36ca7ee994357c6e850f73688b6783beb1bbc7927c"
     },
     {
       "inputs": "8f7167afd52d67fd201f5e9c289c65f6405124f137fda82706b2e458d841a921",
       "key": "s1.core.project",
-      "result": "333bb10d1c8aab40b8dea73b6393e6d4b1016c2198e67b2011035572f7fce079"
+      "result": "8fce909691ece83eb046aeeea47314c7a19d7b319ca82be0b2143dd06665f3d8"
     },
     {
       "inputs": "7b1232f4d28310318d790b9d4341aa85b80b854d63213f965cad7003435d9efb",
@@ -317,17 +317,17 @@
     {
       "inputs": "2dc44c631895be6e1d895c9f0806eccbc3bdfa593ed828120c42e19de043b218",
       "key": "s1.core.security",
-      "result": "8de7c027a8af0215991f301cdd2a54da975d5af25c42d14dd2ceec1e1c3421d3"
+      "result": "36873ccd82ced5e050cf2d2d0fd07cd6b779419a6a435154afbead654ebb293e"
     },
     {
       "inputs": "46c88802b078b916d0a298cb1500a02443c9c804faada94d0b72f9e9b4b2b87c",
       "key": "s1.core.session-admission",
-      "result": "0897cd07109591aec13815a381b6d5ba7a74f0060dd854b2fb819d7adef5f7a5"
+      "result": "fa434fa3d14999cf535faf28fbf64363b906ee78b4ef0dc6c13ca13075ea336d"
     },
     {
       "inputs": "6cce391c33d72b051580829af407afb519928e1724e5ee30bf886741d9637edb",
       "key": "s1.core.session-execution",
-      "result": "81e20400153571c0a31c6e3b1808f387ae79fbacaac1ccc207c13c2285aebac1"
+      "result": "9c9a2baf2757a3e6af11a1083325bc43f92f1cea6de6f126adc0b13c78dbf268"
     },
     {
       "inputs": "18629b425e5d9ab8b26341f5e13e716cc871a17a7313134f9996f8ee1437bff8",
@@ -350,9 +350,9 @@
       "result": "19def320ec6176b0eae582d89589b05c22e7b2bec12c98a6bcc6acf693fd5a9f"
     },
     {
-      "inputs": "0d752abb7e244a1552828388286db4df54849a7e0f5b3865af3f8e9bf7f07216",
+      "inputs": "b91c63fdcacee09d44bfa06b5a533afe11b291180a55de27955361bef011b61b",
       "key": "s1.runtime.guides_intent.l1",
-      "result": "4159d3ed348744de9e4bb473678c2c0c11c5f0bd10f6a8123d010b70376869d1"
+      "result": "a68ac0c122c255e642450c3aadcbb8ae6e5a695deccdf0d711b6bc6bc9f96783"
     },
     {
       "inputs": "8fd618a60b9110470980ee1a08ae6ea01222b1470c4e5b8880ff37eeb9d2d8dc",
@@ -362,7 +362,7 @@
     {
       "inputs": "e67681071105f5dec20d7b3a1fdc350aa858438541fc9134686c5efaa4025a31",
       "key": "s1.runtime.llm_providers.l1",
-      "result": "ebffba104a6059da7861a275ed1d4c5983dd0edae2644f194488cd697b3bf475"
+      "result": "d4634a3fd39a77bb082653a66a5c503f8f72c74d1b06e2e0e2c70ba5caeee301"
     },
     {
       "inputs": "f1cdc65dec4bf5c979218e99646446c3de07101b757e4100d055f05bd98cfd10",
@@ -392,22 +392,22 @@
     {
       "inputs": "8e23aeed449508389c9d444b73452c86d4a3773498331cff600471bbbd758045",
       "key": "s1.subslice01.runtime-models-economy-completion",
-      "result": "1aa0a59badcf9af42088aa0d4d3b2cfe843feea45b07c8cb34c49d31a280ef36"
+      "result": "46986cdfcb49dd1e47675b2f57d7ace4cce1ea929f1a12ab7548a95a6323a615"
     },
     {
       "inputs": "10bb9b12d8952ea4997e84a16b9fccc428da673f2ee5129f117a3482fc089b07",
       "key": "s1.subslice01.session-state-completion",
-      "result": "cea7183f86dc93c41c2e9e9656ca449ea27a4d7405c68d621a3ee5a3069b607d"
+      "result": "753f05c274fb8ace744e8e12b839a459b8c632d7ad487dbfde5456c3118b82dc"
     },
     {
       "inputs": "13394191509e6d66242f08115d7ff8560fb2b4bf8563dc8348b708aff6e1db1e",
       "key": "s1.subslice03.support",
-      "result": "af8e40618bfad9ce12765744beeb2c3306e629cde576e2840cd3f4eb2f8f3d3b"
+      "result": "4d972ff7d52570793383f437a086ff73a10a4aa9003eb1cdda403fdb74db089a"
     },
     {
       "inputs": "c764af1183f73d2c12926ad9b242577ba33e96d539ef4e4da378bcab32e1cac4",
       "key": "s1.subslice02.tools-security-completion",
-      "result": "345c92edea3d502b52152d2e9bda057229c15fb1236253e0a957df2a259908d0"
+      "result": "970ba9e167e6ebc305e51f9c7014c182c54932cbbb22d9bd2618d424e325ed0a"
     },
     {
       "inputs": "2f98d90c7746683694590ab4cbb44fcfef2254d74ef423b442b09fe7447336b1",
@@ -420,7 +420,7 @@
       "result": "1785bb6399ed4428583a70416b08318a34cb227847737fea316553956f7a64d9"
     },
     {
-      "inputs": "c9efc84293568d3e89cc3b672acaa47116086f978a39ec1a1b119b13e0e77fc5",
+      "inputs": "81b705798b344623cc29a502678c026652184d94fc28c0696451dcc9c4cb22ef",
       "key": "s1.subslice03.automation-flow",
       "result": "1d569c0448e7f729cfdd5a3316a9311653a8504a26c233306e2c86273039bf02"
     },
@@ -437,7 +437,7 @@
     {
       "inputs": "1c25f404bfec7314cf8067acc8ce3ff9275d81f1497f7f75663e8c314e897f3e",
       "key": "s1.subslice04.domains",
-      "result": "668a3aa7fd849fdb151f4242159d6e9da04f0b536fbacd4a1df70cc9af0a7fcc"
+      "result": "1f8c01d9916e28df01f9543b308c41111df229dddf22c8c3998945eba1ab5916"
     },
     {
       "inputs": "f494888ffe192637ffebe3342966a27b25feb93b370f56b2711408549b5fb94a",
@@ -445,34 +445,34 @@
       "result": "be47fcdc8240307d9dd01d19e535f0eea28bb83c87ddc09e6ce10d238394cafc"
     },
     {
-      "inputs": "6f07b893c227735890e94f35ab5180fd96a07ce4dd4a22cb2af94bef4f7ff25c",
+      "inputs": "d5aa134fd13b3cc18c1249aa7cd409a70ac299cff5b3b1c43c04a9c24beec4e0",
       "key": "s1.subslice05.intent-authority.l2",
       "result": "a3384e98ec8aae1f7a097ffdee215c4fda1d8dbefea99d207515a4c93c77a423"
     },
     {
-      "inputs": "739d21e899bf2ce38378e18be66e4d9f9c84d4b029f7b9f240311f2a0ef87192",
+      "inputs": "c60eed6a8ab8377509cc1803ba95d66d863b23914130913e8751267fadc498d1",
       "key": "s1.subslice05.llm-contracts.l2",
       "result": "f5d6dcc49eb9943b860dd889f829b05847fa94c670beff7d376fba02dc6e987a"
     },
     {
-      "inputs": "2aa19b7c710b408cd35e6c9a6c05ad9ca236e0ce27d4d5e165999ab4a769f1d4",
+      "inputs": "b11dcce90c023793fc9c4c43d9bf0201c684ef97d710e36e572cc669ab5763a4",
       "key": "s1.subslice05.storage-evidence.l2",
       "result": "1fb309c76ecd5151e29fa5c6094e176d3312663fc59257626f65c150a5356da4"
     },
     {
-      "inputs": "7e579f9ada148fb9d093d684ef578576fff12aa0d3089b1eb6a9fd6ed966130a",
+      "inputs": "f23d3ec2f970e98fb807db5d82bfc31da36d5588f3ceeb675214c7372576b6de",
       "key": "s1.l2.runtime-ownership",
       "result": "603b7a0d3f0ca5fa3977653084deb0ea765fa96f0a0e2b69aa0f279d610c17e2"
     },
     {
-      "inputs": "540cca3d6d7ae46b4e6308cdd83ed120f2342ece274acf34ee3d864ff9bb3bb6",
+      "inputs": "a4ba002829bfc99533e1f0e0f26b237a8d2204f6bd106585ebba49ed60ae9f37",
       "key": "s1.subslice01.session-lifecycle.l2",
-      "result": "523947b704ff5d2b49448b112fb20b485996de2148d2af938bcbda365ff546b0"
+      "result": "7f3613229d795088eeed2febdf2a6a3f783d5046e2a4b69b7f506d27d6af31fb"
     },
     {
-      "inputs": "3b4e7396ba9fbeddaba1a43d4eadab1ecde0ed77df05c09c14eb87dec3c77c92",
+      "inputs": "b813d7d61cd714029556dee7b7dd5a467b2e3679c24795a9365c30464119151a",
       "key": "s1.subslice02.authority.l2",
-      "result": "14d707fecbf4e299a30ef9a69e9f468ca5a6d539a01cef09cb1717db735bf9f7"
+      "result": "056d40e08d02a33b3670fe94037f231626c79c56d1bd36bcca001364f00a4e01"
     },
     {
       "inputs": "7d90cfeac018e395a1ca0b83d4489943daf8296da613f5f9292fc929a4545691",
@@ -485,17 +485,17 @@
       "result": "55d4473a0bfb044ed99ec595cfb6c144dddc5f308eee79d81ada4efae0dbd5c7"
     },
     {
-      "inputs": "2071aed9f01349d79a9f34ef9f58a7e0e111029f2f98346e7593af2f22cae652",
+      "inputs": "617122e8a0216d33ea61cbb8a8e6abe6303981cd95707c9ef592b55df59a604f",
       "key": "s1.subslice04.local-contracts",
       "result": "1dad0602060a1a89402d9d1706eb58af20eee8eb7f2be11e78c124d4d04e5f94"
     },
     {
-      "inputs": "2b533f4173ed42fe133d754f45e7ba81757712a68df91b1d2fb6424a037ccbd2",
+      "inputs": "8ae60dfa0631723602ce94a5c48d505b5417979ccf7b3559ff355027f4794f8a",
       "key": "s1.l3.session-provider-flow",
       "result": "9df00b64efccd193fc22cfadca258f54a0862a389d9b5531f0530c35bf13d695"
     },
     {
-      "inputs": "8db36f1aae8dce4d4220db50113c053c63122429d876a3569c9a562ecbd1066f",
+      "inputs": "935ac92d3e014ea93cb5755870f280f64cd55e425ff5ecc00b780e85b5e8e504",
       "key": "s1.subslice02.integration.l3",
       "result": "32c2df3da25bee2eebd60bff2e24c7b670e1fe7ea3f0bbd6b282ac6b36aa94db"
     },
@@ -510,12 +510,12 @@
       "result": "b7efa49cbd85015d60ceace296a7ea0fbe40b9727ce0354fccebb3d5666a99d9"
     },
     {
-      "inputs": "b1fdbd1e89bfda2b6cfe75e1efa85f953190e4b90e0049209739622ecd88674e",
+      "inputs": "5a98704c5e7abe81a373f2fb6fc418c83d1eaaeceb0e9a1c7dad7057b142fe0f",
       "key": "s1.subslice04.integrated-impact",
       "result": "3d6a6d451907b7f1fbc33d99f9e9e20af5cc0388b47ecf27fb27c3eb049b973f"
     },
     {
-      "inputs": "330a53cb09b6844b428c60d37f68c48e0fa347c05909b822bb7f1b28e054ebdd",
+      "inputs": "97c470f066ef77f3cc2999b7943d90521b8d29cda65f6e67629cb41bbd487542",
       "key": "s1.subslice02.ownership.l4",
       "result": "9f2c51466627873f307efbee1a70e9d9b2a9bbf7a2e048eb10c39c2c04007d04"
     },
@@ -525,12 +525,12 @@
       "result": "efa61040a82241ba08d06c1f764ed174a8511b953b1b7b8e94db3a9921cbd200"
     },
     {
-      "inputs": "18af583a770704559c4bab7f072e19c5fc1952a751e501190c76984f2bef5dc4",
+      "inputs": "49878f503bcf4b830748d5e23dc73ab1f96a154d4c54331adf7147ef05a5a463",
       "key": "s1.subslice03.entry",
       "result": "e2f3364e68b580ba43be7824f1269912fc9f6c4277c13bf0c25ff4ddd803b791"
     },
     {
-      "inputs": "f1e9cf79f0d4221d1c449fa2bc327a232b724d80f4f6fbe8f24663e8c7bf50da",
+      "inputs": "50ac272fe26a523dee08e31ed5ee00b6b40de26738013c8a5c0c60ceaae0c630",
       "key": "s1.subslice04.maintenance",
       "result": "f3029be85c2b7f7723bb4c0f8799fd105555494b9b0a739f4bff02ef3931e787"
     },
@@ -540,30 +540,29 @@
       "result": "4630d609748391884775b4eb463fc8098744b27871ec75ee403ab41c3ea946e5"
     },
     {
-      "inputs": "00a0d0d55623601a4921fc257537ef27d6e558cb1e31f91e5e93ee8ab5a74fb6",
+      "inputs": "cfe65073c9639dded86956011879f3396c48acd45e6a3158861dba3cc1b6bebe",
       "key": "s1.l3.ownership-impact-map",
       "result": "6195ed0653bdba0b8b3c7e13740bbbfbc9aba9008fa9f273aebd976ce3c7394e"
     },
     {
-      "inputs": "e03898b06e763c2f41f6269022dd1971ae08b94316df5c2ec903d913c3f1bc49",
+      "inputs": "a6708d2751f33a99841ed7709995f7347c5fcc6be4d7f6f17f6ef515b24820da",
       "key": "s1.l4.safe-change",
       "result": "268fbd24a0d0206753649bdef7cbf2a0b187ba72d8cfd15737840f5d0b3040a3"
     },
     {
-      "inputs": "93bec8cce461965f70f1a7a7ed9128c7f146a26ac1ae43f763acf51b19f042c4",
+      "inputs": "a072ae9b932ce6571bb6cbccc2c602ae041a79d02c94a2b1b42b3d40be4682cf",
       "key": "s1.l4.ownership-entry",
       "result": "f527d49503a75b6979b30950b0b609e0071d50829b8df869beb783c2e581f969"
     }
   ],
   "limits": [
-    "O neutro S1 é o primeiro pai. A comparação acumulada do preparo parte da geração instalada e não implica nova edição de todos os textos afetados.",
-    "Juízo restrito ao vínculo documental incremental. Sem requalificação histórica, execução local do produto, chamada ao provedor, publicação ou ativação.",
-    "A repetibilidade nativa se apoia no preparo e no replay informado 49603003457. O SHA-256 do pedido foi calculado sobre seus próprios bytes e os pins identificam os arquivos nativos."
+    "Não inferi execução no macOS, sucesso de recuperação, alteração de Core ou nova qualificação das fontes anteriores a partir das instruções do guia.",
+    "Juízo restrito ao vínculo incremental documental. Os identificadores dos critérios preservam o contrato anterior. Não refiz a qualificação histórica, o replay nativo ou a verificação dos arquivos nativos pelos pins. Esta decisão não autoriza publicação nem ativação."
   ],
   "purpose": "runtime-import-binding",
-  "reasoning": "Conferi as 69 tuplas ordenadas de S1 e os 51 critérios do contrato. O pedido coincide byte a byte com o do CI Linux 49602360196 para e4187f20fb7b62261844508c83727fb27e811331. Frente ao neutro 588310f5 há 21 resultados diferentes, 15 mudanças apenas de dependência e 33 tuplas iguais, de acordo com o relatório acumulado. O preparo atualiza as referências e notas acumuladas para o alvo, o que explica novos resultados mesmo com entradas iguais. No avanço #2040 há cinco vínculos diretos e dois textos alterados. A inclusão de integração e titularidade da subslice05 no alcance transitivo não muda suas tuplas. Verifiquei os blobs dos dois textos e das sete fontes da nota. O guia e o catálogo delimitam a seleção aos modelos visíveis da conta e às definições locais. O runner confere novamente o identificador da API e recusa teto explícito de geração no plano. O protocolo Responses separa a rota de fluxo contínuo sem armazenamento, instruções e ferramentas agrupadas da rota de chave de API com preços próprios. Os casos declarados em session-runner-model.test.ts sustentam essa separação e as recusas de modelo e destino incompatíveis. As referências históricas conservam seu alcance. O vínculo mantém a autoridade de seleção no núcleo e a de transporte no protocolo.",
-  "request_sha256": "cdb02cb982d8054acf0df304305be0ef270d5777aae330f011aaa408797b2849",
-  "reviewer": "review40b",
+  "reasoning": "Nas 69 tuplas, o único impacto direto deste push é s1.runtime.guides_intent.l1. Conferi os cinco blobs da nota com o guia, o README, a descoberta da CLI, o tratamento de owner-live e seu teste. O guia descreve uma possibilidade de recuperação no macOS empacotado. A inicialização tenta o filho próprio primeiro e exige uma recusa específica, modo implícito e ausência de custódia obrigatória antes de verificar o serviço registrado. A autoridade do guia continua documental. A dependência em intent-authority.l2 muda de entrada. Os caminhos de integração e titularidade de L3 e L4 permanecem navegáveis sem exigir mudança de resultado em cada salto. Os 21 resultados e as 15 mudanças exclusivas de dependência pertencem à comparação acumulada com a geração ativa. O preparador atualiza a revisão nas evidências acumuladas. O pedido coincide byte a byte com o artefato integrado para 8816183efa6e3c2fafa908f624fd5fedb9f8d5df. Comparei as chaves, resultados e entradas com o pedido neutro de e4187f20fb7b62261844508c83727fb27e811331, preservando contrato, escopo e ordem dos critérios. As diferenças de entradas coincidem com os impactos diretos e as dependências imediatas de resultados alterados.",
+  "request_sha256": "bf14f30ef1238be9db5a9f1d6f24cc6240a6a9c74f3904690e5e43a10cf0049e",
+  "reviewer": "review42b",
   "scope": "orchestra.s1",
   "verdict": "PASS"
 }

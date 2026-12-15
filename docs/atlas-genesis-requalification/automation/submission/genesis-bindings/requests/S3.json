@@ -1,5 +1,5 @@
 {
-  "candidate_id": "3ade4bd5800d1e4185922575018fab595e2b835b4cef80b0adb93c0a46a72eb8",
+  "candidate_id": "0e2eeee1dc4b4e5aabbe8af88eb448daf9e43bbb64e28cec85baa1fa58bc842e",
   "contract": "9a242408e5f01bb3690036219a5d48f99416f84ff049383dd3b399376416f3f0",
   "criteria": [
     "purpose and installed behavior",
@@ -37,65 +37,65 @@
   ],
   "entries": [
     {
-      "inputs": "3f40040a63695b3ed0def492fcf2be8fd7184b2e424a9bf933ebe48ee96a397e",
+      "inputs": "009b1659c2f2691f43a2a322c7b66966bbe8d28b8d678bdef897c3e1937a2a93",
       "key": "s3-l1-maestro",
-      "result": "950fef7392a29e4008b415e88282283e662d2a0cf473f6c69455d752cd7808e1"
+      "result": "71472d9bb779d71f76ff3bbe7637c9a9c6f30d84102edbf7364988fc477f67f4"
     },
     {
       "inputs": "a6141810fb0a2af0e375637738aa5e396012226919ae0084623e9102a6036826",
       "key": "s3-l1-relay",
-      "result": "3099db508f1cd066da91a8b2047ddfa6e1965e0eca318c0290119d1ac8d33222"
+      "result": "56a0f06fbb624c8194f7c4eaf1379e06f7f5da355fbdeb7305c6046c3abdb1d1"
     },
     {
-      "inputs": "b8083e88f1a4e14b8d5a73f6474262777d8960a8ef8e720e65cbbc660b34147e",
+      "inputs": "803f75d17c541fba226f08989d4c24630f3d908501be80561df985f30233315d",
       "key": "s3-l1-integrations",
-      "result": "9c66894141acbb1df353e5076892d77294d5f3f4bd36a158c1ae20f74edaeda3"
+      "result": "8b50edda02799c7dd05bd6c8e09358a2531762c0baa9ce3c222737134f31db6b"
     },
     {
-      "inputs": "79020a72ceaa82894d3e1a97c0151b60160c8bc7d2615ac117004ab551522255",
+      "inputs": "d2fa7ad8da9c2b56fd6bbb638e5043139622f9e3b0b2b52bc5993a2d5451a617",
       "key": "s3-l2-maestro",
-      "result": "2e39e344152cd80c36bd1310a825105061abdb19fa42528ef5e01253563fd984"
+      "result": "1156900801a04a4c955d5e04c0bd7f853e134502f4b085e8c3306a7c6dee1f2b"
     },
     {
-      "inputs": "e27c8d39f02dcf274e1d7e3419ca88ee64a533ec4e8c119c7646e5df8cb70002",
+      "inputs": "99c99e8725e828c277a4a8b5bc2d5896db663d8fb18db9106673ad0c39a02b81",
       "key": "s3-l2-relay",
       "result": "1d01771a6d4481fe9494c0aaa0cd0aa4376e7e43e512b8e04fd26388c557d1c7"
     },
     {
-      "inputs": "11defdd5089abfc623a870079512388c4dc5138f12e5fd00e20dfca0383e7ddf",
+      "inputs": "82d5704f781dabbc00b181a42bedd289373803417fbfd629a7792a374d7de4ab",
       "key": "s3-l2-integrations",
-      "result": "5d9854a639043cebd892a09b9f2979460ac81a5fbe5de5196cfec3c027df3331"
+      "result": "6b77893538d3b95f11b9136a78a9ba873e0b4e185007353c082af3bee46f21af"
     },
     {
-      "inputs": "1b05ecc8dc473e6c28cd74e5e96086623003390838f7b560200afb8098588258",
+      "inputs": "5a8364be8efee8d300e67ea7cced1caee9ce2b10d3fdd8eefbe60d4f93871f98",
       "key": "s3-l3-flows",
-      "result": "ccd371198968da4705b5dce8305f9425ead90015b06ba6eaf5729b2226e8f902"
+      "result": "710609f153f4a8302c520225101aae88d55539f5dc97e0279b2f5be0d48ed8aa"
     },
     {
-      "inputs": "001560806f25a7c5257f9fb30964b54c4343b5fb139bb80e4034758c98d32623",
+      "inputs": "c5ff5e4f544b538e924769d46e2dc5a887cefdf282ed0bd7a6a09079b770349b",
       "key": "s3-l4-entry",
-      "result": "52ce84a657a1e420e630bbbd11907f9b1fefb10c67946dd11487ecf6f74ca33f"
+      "result": "ccdd860df7ad64122b72642730f2f7ab9dbe6df5379a20493798c2ddbc7f9ef1"
     },
     {
-      "inputs": "84fdd69f5fa7c19ce16d96a7d5b765211c45a831cb26421fab86d5ee403b4e60",
+      "inputs": "f4147bff3ab4fe768ea0e1102c67f97f9e9978a5bdc8be1b4a67560fcd53d71c",
       "key": "s3-l4-ownership",
-      "result": "52fa41674772f0be615657a9bdcee9d0b8f640afcca3fbd317f508b9b50854c4"
+      "result": "2155993775294ef9a1e4f1f3b0e3f15a53533b24757901d7f86f7e389309fa1e"
     },
     {
-      "inputs": "b02c0ac1f75b0f378b0978e77b952a659ac7150f4a2fb76e963b148c19045834",
+      "inputs": "812c300732df208cd2562760a9de608ad7395df1d0ea62afcd2561585e44b0a8",
       "key": "s3-l4-maintenance",
-      "result": "3539e6e9c53906cd4f52f7d0a5c4221dc7c966f7d71d8e8202f43cc6669994b2"
+      "result": "818aee0c043435f4a762386406ca378760b2e7a9582d691f6f7b1c225f4a21c4"
     },
     {
-      "inputs": "cb38c7075db61769aa0372f51f2af377d76361b8616109c30978e75b97031544",
+      "inputs": "1270bd068fd2762ee188816ceffb2aa99d9fb1ad4cc9915b084d9a11187e747a",
       "key": "s3-l4-operational",
-      "result": "4b210c54c9b8c1df7a9c8dabc10f24755dd73aa563273bca34c445245018173c"
+      "result": "254151693a8ae6b41dd5adb4ffe32fa930ca853e3989e745223776bd8b62eb45"
     }
   ],
-  "observed_head": "e4187f20fb7b62261844508c83727fb27e811331",
+  "observed_head": "8816183efa6e3c2fafa908f624fd5fedb9f8d5df",
   "purpose": "runtime-import-binding",
   "root": "/home/runner/work/_temp/atlas-five/stores/orchestra.s3.agents",
   "scope": "orchestra.s3.agents",
-  "source_revision": "e4187f20fb7b62261844508c83727fb27e811331",
-  "transport_sha256": "c0442338bba493dad2b153cd0dca94a7b2509b26e1db0601b77c64647877ad18"
+  "source_revision": "8816183efa6e3c2fafa908f624fd5fedb9f8d5df",
+  "transport_sha256": "eba9feb5711c1af202d1dc70d840766c99d9c4fd83f6e0f447772cf299c8263f"
 }

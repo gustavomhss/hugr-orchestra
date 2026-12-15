@@ -4,7 +4,7 @@
   "bootstrap": false,
   "candidates": {
     "S1": {
-      "candidate": "3352c27a28c4876d1fef419154e97daa487a60db67dfb3fb132c848561af542a",
+      "candidate": "80d818eb6277fa2531c654fccd28df96c74edff2660230e49c5e4d8f95374540",
       "changes": {
         "dependency": [
           "s1.subslice03.automation-flow",
@@ -51,8 +51,29 @@
       "previous": "3a608899a106da1d49e45284994ba4e25bf61c3d9a4fc856e01c02579edbbd02",
       "unchanged": 33
     },
+    "S2": {
+      "candidate": "d4e9dc069b0976dcfa7fda0f4c8a081fbfe16628e08e1600ad4d5497a47a9d70",
+      "changes": {
+        "dependency": [
+          "s2.l2.design-tui",
+          "s2.l3.desktop-web",
+          "s2.l3.app-session",
+          "s2.l3.design-tui",
+          "s2.l4.desktop-web",
+          "s2.l4.entry"
+        ],
+        "input": [],
+        "result": [
+          "s2.l1.desktop-web",
+          "s2.l1.design-tui",
+          "s2.l2.desktop-web"
+        ]
+      },
+      "previous": "1637a4d6f30cf0af0a8af2a0d04b59b3a9ec6dba8d04486a40f0c090581e61ed",
+      "unchanged": 4
+    },
     "S3": {
-      "candidate": "3ade4bd5800d1e4185922575018fab595e2b835b4cef80b0adb93c0a46a72eb8",
+      "candidate": "0e2eeee1dc4b4e5aabbe8af88eb448daf9e43bbb64e28cec85baa1fa58bc842e",
       "changes": {
         "dependency": [
           "s3-l2-relay"
@@ -73,6 +94,29 @@
       },
       "previous": "d10547baeceea308fcfc847e65a27acce981937606074c5608c63cc04a5d35d0",
       "unchanged": 0
+    },
+    "S5": {
+      "candidate": "2c2140b9312b543f5f9346cf5b2d86534bc0e489418d199930a4bba8bc5e86bb",
+      "changes": {
+        "dependency": [
+          "platform200:relations",
+          "platform200:ownership",
+          "platform200:maintenance",
+          "platform200:entry"
+        ],
+        "input": [],
+        "result": [
+          "s5.cli.source-l1.adopted",
+          "platform200:manifest",
+          "platform200:a-03",
+          "platform200:b-02",
+          "s5.operational.l2-cli",
+          "s5.operational.l3-cli-omni-impact",
+          "s5.operational.l4-cli-omni-maintenance"
+        ]
+      },
+      "previous": "abeed35ffbc0472ad0e7f5d267fbf7809b21f8738bb08b7d4c95f2e9e9182399",
+      "unchanged": 71
     }
   },
   "outstanding": {
@@ -108,6 +152,8 @@
       "S1:s1.subslice03.support",
       "S1:s1.subslice04.domains",
       "S2:s2.l1.design-tui",
+      "S2:s2.l1.desktop-web",
+      "S2:s2.l2.desktop-web",
       "S3:s3-l1-integrations",
       "S3:s3-l1-maestro",
       "S3:s3-l1-relay",
@@ -120,9 +166,11 @@
       "S3:s3-l4-ownership",
       "S4:S4:L1:coverage-governance",
       "S4:S4:L1:host-boundaries",
+      "S5:platform200:a-03",
       "S5:platform200:b-02",
       "S5:platform200:manifest",
       "S5:s5.cli.source-l1.adopted",
+      "S5:s5.operational.l2-cli",
       "S5:s5.operational.l3-cli-omni-impact",
       "S5:s5.operational.l4-cli-omni-maintenance"
     ],
@@ -170,11 +218,24 @@
     ],
     "notes": [
       ".github/workflows/atlas-freshness.yml",
+      ".github/workflows/atlas-genesis-bundle.yml",
+      ".github/workflows/test.yml",
+      "apps/cli/src/commands/commands.ts",
+      "apps/cli/src/commands/handlers/genesis-refresh.ts",
+      "apps/cli/src/commands/handlers/genesis.ts",
       "apps/cli/src/commands/handlers/run.ts",
+      "apps/cli/src/commands/handlers/service/status.ts",
       "apps/cli/src/services/daemon.ts",
       "apps/cli/src/turn-transport.test.ts",
       "apps/cli/src/turn-transport.ts",
       "apps/cli/src/turn.ts",
+      "apps/cli/test/daemon-port.test.ts",
+      "apps/cli/test/genesis-refresh.test.ts",
+      "apps/desktop/README.md",
+      "apps/desktop/src/main/background-cli.ts",
+      "apps/desktop/src/main/owned-serve.test.ts",
+      "apps/desktop/src/main/owned-serve.ts",
+      "docs/guides/desktop-startup.md",
       "docs/guides/models.md",
       "modules/atlas/harness/gates/genesis_delta.py",
       "modules/atlas/harness/gates/genesis_freshness.py",
@@ -215,11 +276,20 @@
     ],
     "sources": [
       ".github/workflows/atlas-freshness.yml",
+      ".github/workflows/test.yml",
+      "apps/cli/src/commands/commands.ts",
       "apps/cli/src/commands/handlers/run.ts",
+      "apps/cli/src/commands/handlers/service/status.ts",
       "apps/cli/src/services/daemon.ts",
       "apps/cli/src/turn-transport.test.ts",
       "apps/cli/src/turn-transport.ts",
       "apps/cli/src/turn.ts",
+      "apps/cli/test/daemon-port.test.ts",
+      "apps/desktop/README.md",
+      "apps/desktop/src/main/background-cli.ts",
+      "apps/desktop/src/main/owned-serve.test.ts",
+      "apps/desktop/src/main/owned-serve.ts",
+      "docs/guides/desktop-startup.md",
       "docs/guides/models.md",
       "modules/atlas/harness/gates/genesis_delta.py",
       "modules/atlas/harness/gates/genesis_freshness.py",
@@ -253,69 +323,95 @@
   },
   "prepare": [
     "S1",
-    "S3"
+    "S2",
+    "S3",
+    "S5"
   ],
-  "previous": "588310f5880dd7f0ac54ce6410f4aed65e619283",
+  "previous": "e4187f20fb7b62261844508c83727fb27e811331",
   "publication": "not-requested",
   "push": {
-    "bodies": [
-      "S1:s1.core.models",
-      "S1:s1.runtime.llm_providers.l1",
-      "S3:s3-l1-integrations"
-    ],
+    "bodies": [],
     "direct": [
-      "S1:s1.core.economy",
-      "S1:s1.core.models",
       "S1:s1.runtime.guides_intent.l1",
-      "S1:s1.runtime.llm_providers.l1",
-      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S2:s2.l1.design-tui",
+      "S2:s2.l1.desktop-web",
+      "S2:s2.l2.desktop-web",
       "S3:s3-l1-integrations",
       "S3:s3-l1-maestro",
-      "S3:s3-l1-relay"
+      "S5:platform200:a-03",
+      "S5:platform200:manifest",
+      "S5:s5.cli.source-l1.adopted",
+      "S5:s5.operational.l2-cli",
+      "S5:s5.operational.l3-cli-omni-impact",
+      "S5:s5.operational.l4-cli-omni-maintenance"
     ],
     "downstream": [
-      "S1:s1.l2.runtime-ownership",
       "S1:s1.l3.ownership-impact-map",
-      "S1:s1.l3.session-provider-flow",
       "S1:s1.l4.ownership-entry",
       "S1:s1.l4.safe-change",
       "S1:s1.subslice05.integration.l3",
       "S1:s1.subslice05.intent-authority.l2",
-      "S1:s1.subslice05.llm-contracts.l2",
       "S1:s1.subslice05.ownership.l4",
+      "S2:s2.l2.design-tui",
+      "S2:s2.l3.app-session",
+      "S2:s2.l3.design-tui",
+      "S2:s2.l3.desktop-web",
+      "S2:s2.l4.app-session",
+      "S2:s2.l4.design-tui",
+      "S2:s2.l4.desktop-web",
+      "S2:s2.l4.entry",
       "S3:s3-l2-integrations",
       "S3:s3-l2-maestro",
-      "S3:s3-l2-relay",
       "S3:s3-l3-flows",
       "S3:s3-l4-entry",
       "S3:s3-l4-maintenance",
       "S3:s3-l4-operational",
-      "S3:s3-l4-ownership"
+      "S3:s3-l4-ownership",
+      "S5:platform200:entry",
+      "S5:platform200:maintenance",
+      "S5:platform200:ownership",
+      "S5:platform200:relations"
     ],
     "notes": [
-      "docs/guides/models.md",
-      "packages/core/src/catalog.ts",
-      "packages/core/src/plugin/provider/chatgpt-plan.ts",
-      "packages/core/src/plugin/provider/openai.ts",
-      "packages/core/src/session/runner/model.ts",
-      "packages/core/test/session-runner-model.test.ts",
-      "packages/llm/src/protocols/openai-responses.ts"
+      ".github/workflows/atlas-genesis-bundle.yml",
+      ".github/workflows/test.yml",
+      "apps/cli/src/commands/commands.ts",
+      "apps/cli/src/commands/handlers/genesis-refresh.ts",
+      "apps/cli/src/commands/handlers/genesis.ts",
+      "apps/cli/src/commands/handlers/run.ts",
+      "apps/cli/src/commands/handlers/service/status.ts",
+      "apps/cli/src/services/daemon.ts",
+      "apps/cli/src/turn-transport.test.ts",
+      "apps/cli/src/turn-transport.ts",
+      "apps/cli/src/turn.ts",
+      "apps/cli/test/daemon-port.test.ts",
+      "apps/cli/test/genesis-refresh.test.ts",
+      "apps/desktop/README.md",
+      "apps/desktop/src/main/background-cli.ts",
+      "apps/desktop/src/main/owned-serve.test.ts",
+      "apps/desktop/src/main/owned-serve.ts",
+      "docs/guides/desktop-startup.md"
     ],
     "scopes": [
       "S1",
-      "S3"
+      "S2",
+      "S3",
+      "S5"
     ],
     "sources": [
-      "docs/guides/models.md",
-      "packages/core/src/catalog.ts",
-      "packages/core/src/plugin/provider/chatgpt-plan.ts",
-      "packages/core/src/plugin/provider/openai.ts",
-      "packages/core/src/session/runner/model.ts",
-      "packages/core/test/session-runner-model.test.ts",
-      "packages/llm/src/protocols/openai-responses.ts"
+      ".github/workflows/test.yml",
+      "apps/cli/src/commands/commands.ts",
+      "apps/cli/src/commands/handlers/service/status.ts",
+      "apps/cli/src/services/daemon.ts",
+      "apps/cli/test/daemon-port.test.ts",
+      "apps/desktop/README.md",
+      "apps/desktop/src/main/background-cli.ts",
+      "apps/desktop/src/main/owned-serve.test.ts",
+      "apps/desktop/src/main/owned-serve.ts",
+      "docs/guides/desktop-startup.md"
     ]
   },
   "reverted": [],
   "schema": "genesis-incremental-plan/v1",
-  "target": "e4187f20fb7b62261844508c83727fb27e811331"
+  "target": "8816183efa6e3c2fafa908f624fd5fedb9f8d5df"
 }
