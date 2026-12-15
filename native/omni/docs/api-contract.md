@@ -1,4 +1,4 @@
-# hugr-omni — API contract (v0.1: TypeScript)
+# HuGR - Fabric — API contract (v0.1: TypeScript)
 
 Status: **FROZEN for v0.1** (2026-10-02, tech lead; Codex review: rework → rework → freeze_after_fixes, fixes applied;
 amended in W00: `processes()`, Rust mapping aligned with the core crate) · Owner of this document: the tech lead · v0.2
@@ -65,7 +65,7 @@ interface RunResult extends Exit {
   stdout: string | Uint8Array;                  // complete; pty output lands here
   stderr: string | Uint8Array;                  // complete; empty for pty and for mergeStderr
 }
-class OmniError extends Error {
+class FabricError extends Error {
   readonly code: "NOT_FOUND" | "NOT_EXECUTABLE" | "INVALID_CWD" | "INVALID_ARGUMENT"
                | "ABORTED" | "OUTPUT_LIMIT" | "CLOSED" | "IO";
   readonly result?: RunResult;                  // what was collected, on ABORTED / OUTPUT_LIMIT / IO from run()
@@ -77,7 +77,7 @@ class OmniError extends Error {
 run · spawn · cwd · environment (`env`, `inheritEnv`) · terminal (`pty`, `resize`) · timeout · grace ·
 cancellation · stdin (`input` for run; `stdin: "pipe"`, `write`, `closeStdin` for spawn) · output limit ·
 text vs bytes · output (`output`, `lines`, `mergeStderr`, `droppedBytes`) · Child (`pid`, `treeId`, `wait`, `stop`, `processes`) ·
-Exit / RunResult · OmniError.
+Exit / RunResult · FabricError.
 
 ## 3. Starting a process
 
@@ -97,7 +97,7 @@ Exit / RunResult · OmniError.
     or contain `=`.
 - On Windows a drive-relative path (`C:dir`, relative to a per-drive current directory) is rejected:
   `INVALID_ARGUMENT` for `command`, `INVALID_CWD` for `cwd`, each saying to write the full path.
-- `inheritEnv: false` passes only `env`. On Windows, Omni also passes `SystemRoot` from the host unless `env` sets
+- `inheritEnv: false` passes only `env`. On Windows, Fabric also passes `SystemRoot` from the host unless `env` sets
   or removes it. On native Windows ARM64, the OS may additionally supply `PROCESSOR_ARCHITECTURE=ARM64` during
   process creation. The owner-approved C-ENV-01 amendment is limited to that name and value on native Windows
   ARM64, as observed in the [direct Win32 control](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47224414629).
@@ -179,7 +179,7 @@ Exit / RunResult · OmniError.
 
 | Situation | `spawn()` / `Child` | `run()` |
 |---|---|---|
-| Invalid input, not found, not executable, bad cwd | throws `OmniError` synchronously | rejects with `OmniError` |
+| Invalid input, not found, not executable, bad cwd | throws `FabricError` synchronously | rejects with `FabricError` |
 | `signal` already aborted | throws `ABORTED`; nothing runs | rejects `ABORTED`; nothing runs |
 | Cancelled after launch | tree stopped; `wait()` resolves `reason: "aborted"` — or, if the root had already exited, keeps the root's recorded `Exit` (only descendants are stopped) | tree stopped, then rejects `ABORTED` with `error.result` |
 | Timeout | tree stopped; `wait()` resolves `reason: "timeout"` — or keeps the root's recorded `Exit` if it had already exited | resolves with `reason: "timeout"`, `success: false` and the output collected (root's native status kept, §6) |
@@ -216,8 +216,8 @@ Exit / RunResult · OmniError.
 - Codes: `NOT_FOUND · NOT_EXECUTABLE · INVALID_CWD · INVALID_ARGUMENT · ABORTED · OUTPUT_LIMIT · CLOSED · IO`
   (`SANDBOX_UNAVAILABLE` arrives with the sandbox). Messages say what failed, the value, and the fix.
 - **Python:** `run([cmd, *args], ...)`, `spawn(...)`, `aio.run` / `aio.spawn`; `timeout`/`grace` in seconds;
-  `text=True`; `stdin="pipe"`; `merge_stderr`; `with`/`async with` call `stop()`. Errors: `OmniError` with
-  `.code`, plus `CommandNotFoundError(OmniError, FileNotFoundError)`. Cancellation propagates natively
+  `text=True`; `stdin="pipe"`; `merge_stderr`; `with`/`async with` call `stop()`. Errors: `FabricError` with
+  `.code`, plus `CommandNotFoundError(FabricError, FileNotFoundError)`. Cancellation propagates natively
   (`CancelledError` / `KeyboardInterrupt`) after the tree is stopped.
 - **Rust:** `Command` builder with the same options (`text(bool)`, `pty(PtySize)`, durations as `Duration`);
   `spawn()` → `PipeChild`, `spawn_pty()` → `PtyChild` (both deref to `Child`), `run().await` → `Result<RunOutput, Error>`;
@@ -241,9 +241,9 @@ glossary keeps its 15 concepts: `configure` is placed under *spawn* and `backpre
     and a different `supervisor` once this process started a supervisor (one supervisor serves every JS environment of
     a process; the same path again is fine).
   - The addon loads lazily: at the first `configure()`, `run()` or `spawn()`, never at `require`. Its path, in order:
-    `configure({ addon })`; `HUGR_OMNI_ADDON` as `process.env` holds it; the installed platform package; this
+    `configure({ addon })`; `HUGR_FABRIC_ADDON` as `process.env` holds it; the installed platform package; this
     checkout's Cargo build, only when no path was given at all (no `configure()` path, no variable).
-  - The supervisor, in order: `configure({ supervisor })`; `HUGR_OMNI_SUPERVISOR` as `process.env` holds it; the
+  - The supervisor, in order: `configure({ supervisor })`; `HUGR_FABRIC_SUPERVISOR` as `process.env` holds it; the
     supervisor shipped beside the addon when the binding resolved an installed native platform package. That
     package path is a process-wide default: a later Worker cannot overwrite explicit configuration or replace
     a selection already used to start a supervisor. An
@@ -251,7 +251,7 @@ glossary keeps its 15 concepts: `configure` is placed under *spawn* and `backpre
     Unix considers the module directory only when it and the binary belong to the user or root and are writable
     by neither group nor others; Windows drops that implicit candidate. Next come the executable directory as
     started and then its canonical directory (a symlinked install).
-  - Rust: `HUGR_OMNI_SUPERVISOR` is read from the C environment, followed by the trusted Unix module and executable
+  - Rust: `HUGR_FABRIC_SUPERVISOR` is read from the C environment, followed by the trusted Unix module and executable
     candidates above. The Rust client does not resolve npm packages; the TS binding supplies that package path.
 - **`inheritEnv: true` inherits the environment the language sees.** In TS that is `process.env` at the call, on Node,
   Bun and Deno alike (Bun's `process.env` writes reach no C environment). `env` is merged over it; on Windows names

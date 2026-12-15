@@ -48,8 +48,8 @@ export function evidence(scratch: Fixture) {
   }
   const digest = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex")
   if (!/^[a-f0-9]{40}$/.test(built.sourceSHA) || digest(bin) !== built.cliSha256 ||
-    digest(path.join(path.dirname(bin), "hugr_omni.node")) !== built.addonSha256 ||
-    digest(path.join(path.dirname(bin), process.platform === "win32" ? "hugr-omni-supervisor.exe" : "hugr-omni-supervisor")) !== built.supervisorSha256 ||
+    digest(path.join(path.dirname(bin), "hugr_fabric.node")) !== built.addonSha256 ||
+    digest(path.join(path.dirname(bin), process.platform === "win32" ? "hugr-fabric-supervisor.exe" : "hugr-fabric-supervisor")) !== built.supervisorSha256 ||
     ["packages/core/src/lsp/client.ts", "packages/core/src/lsp/lsp.ts", "bun.lock"].some((file) => digest(path.join(ROOT, file)) !== built.sourceHashes?.[file]))
     throw new Error("CLI provenance mismatch: rebuild this worktree after product changes")
   return {

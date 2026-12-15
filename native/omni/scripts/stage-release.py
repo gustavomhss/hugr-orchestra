@@ -1,4 +1,4 @@
-"""Stage the exact locked Omni npm tarballs through GitHub Actions OIDC."""
+"""Stage the exact locked Fabric npm tarballs through GitHub Actions OIDC."""
 
 import argparse
 import hashlib
@@ -15,13 +15,13 @@ from zipfile import ZipFile
 
 REGISTRY = "https://registry.npmjs.org"
 SOURCE_REPOSITORY = "gustavomhss/hugr-orchestra"
-MIRROR_REPOSITORY = "gustavomhss/hugr-omni"
-MAIN = "hugr-omni"
+MIRROR_REPOSITORY = "gustavomhss/hugr-fabric"
+MAIN = "hugr-fabric"
 NATIVE = (
-    "hugr-omni-linux-x64-gnu", "hugr-omni-linux-arm64-gnu",
-    "hugr-omni-linux-x64-musl", "hugr-omni-linux-arm64-musl",
-    "hugr-omni-darwin-x64", "hugr-omni-darwin-arm64",
-    "@gmhs/hugr-omni-win32-x64-msvc", "hugr-omni-win32-arm64-msvc",
+    "hugr-fabric-linux-x64-gnu", "hugr-fabric-linux-arm64-gnu",
+    "hugr-fabric-linux-x64-musl", "hugr-fabric-linux-arm64-musl",
+    "hugr-fabric-darwin-x64", "hugr-fabric-darwin-arm64",
+    "@gmhs/hugr-fabric-win32-x64-msvc", "hugr-fabric-win32-arm64-msvc",
 )
 
 
@@ -36,6 +36,8 @@ def fail(message):
 def load_lock(path):
     data = path.read_bytes()
     record = json.loads(data)
+    if record.get("schema") != "hugr-fabric/npm-content-lock@1" or record.get("status") != "locked":
+        fail("A newly qualified, locked HuGR - Fabric content manifest is required")
     version = record["version"]
     entries = record["packages"]
     if record["source_repository"] != SOURCE_REPOSITORY:
@@ -98,7 +100,7 @@ def fetch(record, directory):
     if not os.environ.get("GH_TOKEN"):
         fail("Canonical artifact intake requires a GitHub credential with Actions read access")
     directory.mkdir(mode=0o700, parents=True, exist_ok=False)
-    with tempfile.TemporaryDirectory(prefix="omni-release-intake-") as workspace:
+    with tempfile.TemporaryDirectory(prefix="fabric-release-intake-") as workspace:
         workdir = Path(workspace)
         for entry in record["packages"]:
             if entry["origin"]["kind"] == "retained_unchanged":
@@ -133,13 +135,13 @@ def artifact_member(workdir, artifact_id, archive_sha, member):
 
 def reconstruct_windows_pair(record, workdir, directory):
     entries = [entry for entry in record["packages"] if entry["origin"]["kind"] == "reconstructed_exact_bytes"]
-    if {entry["name"] for entry in entries} != {MAIN, "@gmhs/hugr-omni-win32-x64-msvc"}:
+    if {entry["name"] for entry in entries} != {MAIN, "@gmhs/hugr-fabric-win32-x64-msvc"}:
         fail("The lock must identify the two reconstructed packages")
     origin = entries[0]["origin"]["reconstruction"]
     if any(entry["origin"]["reconstruction"] != origin for entry in entries):
         fail("The reconstructed packages must use the same verified recipe")
     root = Path(__file__).resolve().parent.parent
-    recipe_path = root / "docs/evidence/releases/0.1.0/windows-x64-reconstruction.json"
+    recipe_path = root / "docs/evidence/releases/hugr-fabric/0.1.0/windows-x64-reconstruction.json"
     recipe_bytes = recipe_path.read_bytes()
     if digest(recipe_bytes) != origin["recipe_sha256"]:
         fail("The Windows x64 reconstruction recipe differs from the release lock")

@@ -14,10 +14,10 @@ function loader(id = "win32-x64-msvc", { env = {}, installed = true, checkout = 
   const platform = PLATFORMS[id];
   const paths = platform.os === "win32" ? win32 : posix;
   const project = platform.os === "win32" ? "C:\\consumer with spaces" : "/consumer with spaces";
-  const nodeDir = paths.join(project, "node_modules", "hugr-omni");
-  const packageName = id === "win32-x64-msvc" ? "@gmhs/hugr-omni-win32-x64-msvc" : `hugr-omni-${id}`;
-  const addon = paths.join(project, "node_modules", packageName, "hugr-omni.node");
-  const supervisor = paths.join(paths.dirname(addon), `hugr-omni-supervisor${platform.os === "win32" ? ".exe" : ""}`);
+  const nodeDir = paths.join(project, "node_modules", "hugr-fabric");
+  const packageName = id === "win32-x64-msvc" ? "@gmhs/hugr-fabric-win32-x64-msvc" : `hugr-fabric-${id}`;
+  const addon = paths.join(project, "node_modules", packageName, "hugr-fabric.node");
+  const supervisor = paths.join(paths.dirname(addon), `hugr-fabric-supervisor${platform.os === "win32" ? ".exe" : ""}`);
   const built = paths.join(project, "target", "debug", platform.lib);
   const loaded = [];
   const configured = [];
@@ -62,7 +62,7 @@ for (const id of Object.keys(PLATFORMS)) {
 }
 
 test("H2 loader policy simulation: configured supervisor wins over environment and installed package", () => {
-  const host = loader("win32-x64-msvc", { env: { HUGR_OMNI_SUPERVISOR: "C:\\from-env\\supervisor.exe" } });
+  const host = loader("win32-x64-msvc", { env: { HUGR_FABRIC_SUPERVISOR: "C:\\from-env\\supervisor.exe" } });
   const wanted = "C:\\configured\\supervisor.exe";
   host.api.configure({ supervisor: wanted });
   assert.deepEqual(host.loaded, [host.addon]);
@@ -72,7 +72,7 @@ test("H2 loader policy simulation: configured supervisor wins over environment a
 
 test("H2 loader policy simulation: environment supervisor wins over installed package", () => {
   const wanted = "C:\\from-env\\supervisor.exe";
-  const host = loader("win32-x64-msvc", { env: { HUGR_OMNI_SUPERVISOR: wanted } });
+  const host = loader("win32-x64-msvc", { env: { HUGR_FABRIC_SUPERVISOR: wanted } });
   host.api.configure({});
   assert.deepEqual(host.configured, [wanted]);
   assert.deepEqual(host.defaults, []);
@@ -80,8 +80,8 @@ test("H2 loader policy simulation: environment supervisor wins over installed pa
 
 for (const from of ["configure", "environment"]) {
   test(`H2 loader policy simulation: ${from} addon grants no automatic sibling or installed-package trust`, () => {
-    const addon = "C:\\shared extraction\\hugr-omni.node";
-    const host = loader("win32-x64-msvc", { env: from === "environment" ? { HUGR_OMNI_ADDON: addon } : {} });
+    const addon = "C:\\shared extraction\\hugr-fabric.node";
+    const host = loader("win32-x64-msvc", { env: from === "environment" ? { HUGR_FABRIC_ADDON: addon } : {} });
     host.api.configure(from === "configure" ? { addon } : {});
     assert.deepEqual(host.loaded, [addon]);
     assert.deepEqual(host.lookups, []);

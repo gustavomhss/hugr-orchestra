@@ -1,5 +1,5 @@
 # CI: the same gate on Linux, macOS (arm64) and Windows, scripts/ci.mjs. This repository is a read-only mirror of
-# HuGR Orchestra's native/omni (skills/omni-release/references/mirror.md): day-to-day CI runs in Orchestra. The
+# HuGR Orchestra's native/omni (skills/fabric-release/references/mirror.md): day-to-day CI runs in Orchestra. The
 # mirror sync does not run a gate. Here it runs only on a v* tag, with the release checks, and by
 # hand (`release` adds them). A newer run of the same ref cancels the older one.
 name: ci

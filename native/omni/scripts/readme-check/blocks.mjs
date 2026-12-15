@@ -9,7 +9,7 @@
 // most three spaces of indentation; a fence never closed runs to the end of the document (and is a violation here).
 // `ts`, `rust` and `sh` blocks are run by run.mjs; `text` (sample output) is listed, not run; a `toml` block gives the
 // `[dependencies]` of the `rust` blocks after it (the nearest one before each), which run.mjs builds them with, swapping
-// the `git` URL of hugr-omni for the local checkout. A fence with no language, or another one, is a violation: a block
+// the `git` URL of hugr-fabric for the local checkout. A fence with no language, or another one, is a violation: a block
 // must say what it is, so none hides from the runner.
 //
 // A `sh` block holds simple commands, one per line (`program arg arg`, optional `# comment`): no shell is involved, so no
@@ -28,7 +28,7 @@ export const RUNNABLE = new Set(["ts", "rust"]);
 const LANGS = new Set(["ts", "rust", "sh", "toml", "text"]);
 export const QUICKSTART_LINES = 10;
 /** The only `sh` lines allowed not to run (README.md, under `## Install`) until the release publishes the package. */
-export const PRE_RELEASE_INSTALL = ["npm install hugr-omni", "bun add hugr-omni", "deno add npm:hugr-omni"];
+export const PRE_RELEASE_INSTALL = ["npm install hugr-fabric", "bun add hugr-fabric", "deno add npm:hugr-fabric"];
 
 /** The commands of a `sh` block: each non-blank line without its `# comment`, as `{ line, argv }`; `argv` is null when
  *  the line is not a simple command (it holds a character a shell would interpret). */
@@ -110,8 +110,8 @@ function dependencyProblems(toml, repository) {
   const out = [];
   if (lines[0] !== "[dependencies]") out.push("must start with `[dependencies]`");
   if (lines.some((l, i) => i > 0 && l.startsWith("["))) out.push("must hold only the `[dependencies]` table");
-  const dep = /^hugr-omni\s*=\s*\{[^}\n]*\bgit\s*=\s*"([^"\n]+)"[^}\n]*\}$/m.exec(toml.replace(/^[ \t]+/gm, ""));
-  if (!dep) out.push('must give hugr-omni as one inline table with a git URL: `hugr-omni = { git = "https://..." }`');
+  const dep = /^hugr-fabric\s*=\s*\{[^}\n]*\bgit\s*=\s*"([^"\n]+)"[^}\n]*\}$/m.exec(toml.replace(/^[ \t]+/gm, ""));
+  if (!dep) out.push('must give hugr-fabric as one inline table with a git URL: `hugr-fabric = { git = "https://..." }`');
   else if (dep[1] !== repository) out.push(`names the git URL ${dep[1]}, not the repository of Cargo.toml (${repository})`);
   return out;
 }

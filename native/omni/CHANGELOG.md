@@ -1,5 +1,7 @@
 # Changelog
 
+The new package is `hugr-fabric`. Existing Omni installations stay separate. See the [migration notes](docs/migration.md) for API and CLI name changes.
+
 ## 0.1.0 — candidate
 
 This entry describes the current source candidate. Preparation has not assigned a release tag or publication
@@ -19,13 +21,13 @@ receipts until registry publication is verified. See [RELEASING.md](RELEASING.md
 
 ### Standalone observer and Linux work sessions
 
-- The `omni` CLI can install a per-user observer and report current process inventory, health and actual coverage.
+- The `hugr-fabric` CLI can install a per-user observer and report current process inventory, health and actual coverage.
   Observed external processes retain their existing lifecycle; the observer does not capture their stdio.
 - Linux adds identity-checked signalling and systemd user installation. Removing the observer preserves unrelated
   processes and the private state directory.
-- One-time `omni sessions enable --shell bash` onboarding places new eligible interactive Bash terminals in
+- One-time `hugr-fabric sessions enable --shell bash` onboarding places new eligible interactive Bash terminals in
   systemd user services. Ordinary commands and unchanged agents inherit the session cgroup without a per-command
-  prefix or agent adapter. `omni sessions list` and `omni sessions stop <id>` expose those managed sessions.
+  prefix or agent adapter. `hugr-fabric sessions list` and `hugr-fabric sessions stop <id>` expose those managed sessions.
 - Root-shell exit or crash cleans the remaining session members. Observer restart preserves running sessions.
   Disabling onboarding preserves current sessions and unrelated shell-file edits.
 

@@ -1,7 +1,9 @@
-# hugr-omni — Plano de execução
+# HuGR - Fabric — Plano de execução
+
+A [migração](docs/migration.md) e as [campanhas de produto](docs/campaigns.md) registram a nova identidade. Decisões e resultados históricos preservam os nomes usados na época.
 
 > Status: **G0 assinado (B)** · contrato congelado (D5) · primeira onda (W00, W01, W03–W06) na `main` (PR #4) · segunda onda (W02, W07, W09, W10, W12, W12w) na `main` (GitLab, `c2e745b`): contrato 36/36 · 2026-10-02
-> Repo: `github.com/gustavomhss/hugr-omni` (público) · CI: GitHub Actions (`scripts/ci.mjs`) · Licença: MIT OR Apache-2.0
+> Repo: `github.com/gustavomhss/hugr-fabric` (público) · CI: GitHub Actions (`scripts/ci.mjs`) · Licença: MIT OR Apache-2.0
 > Lead/orquestrador: Claude (sessão principal). Execução: sub-agentes Claude. Revisão: Codex CLI.
 
 ---
@@ -24,9 +26,9 @@
 
 | # | Decisão | Estado |
 |---|---|---|
-| D1 | Nome | ✅ `hugr-omni` (livre em npm, PyPI e crates.io) |
-| D2 | Repo | ✅ `gitlab.com/gmhelmold/hugr-omni`, público (GitHub: HuGR-Labs → `gmhelmold` → `gusmhs`; Actions bloqueado na `gusmhs` em 2026-10-04 → GitLab) |
-| D3 | Pasta local | ✅ `~/Documents/HuGR/hugr-omni` |
+| D1 | Nome | ✅ `hugr-fabric` (livre em npm, PyPI e crates.io) |
+| D2 | Repo | ✅ `gitlab.com/gmhelmold/hugr-fabric`, público (GitHub: HuGR-Labs → `gmhelmold` → `gusmhs`; Actions bloqueado na `gusmhs` em 2026-10-04 → GitLab) |
+| D3 | Pasta local | ✅ `~/Documents/HuGR/hugr-fabric` |
 | D4 | Licença | ✅ MIT OR Apache-2.0 |
 | D5 | Contrato da API | ✅ aprovado e congelado pelo lead (2026-10-02): `docs/api-contract.md` |
 | D6 | Estratégia de testes: contrato enxuto + QA com KPIs | ✅ diretriz do Owner (2026-10-01) |
@@ -91,22 +93,22 @@ Um workspace, poucas crates, um módulo por responsabilidade. Cada módulo tem u
 
 | Crate / módulo | Responsabilidade | Pode depender de | Dono |
 |---|---|---|---|
-| `hugr-omni` · `api/` | superfície pública (`docs/api-contract.md`) | `process`, `io`, `spawn`, `pty`, `error` | W00 (congelado) |
-| `hugr-omni` · `process/` | estado do `Child`: `stop`, `wait`, `processes`, precedência de `reason`, timeout e cancelamento, `run` | `pty`, `client`, `io`, `spawn`, `error`, `types` | W07, W09 |
-| `hugr-omni` · `pty/` | lado host do PTY: leitura, `Go`, `resize` | `client`, `io`, `error`, `types` | W12 |
-| `hugr-omni` · `client/` | ciclo de vida do supervisor (início lazy, geração, reinício, checagem de pid criador), canal não bloqueante | `omni-proto`, `spawn` (tipo `Spec`), `error` | W04 |
-| `hugr-omni` · `io/` | bombas de saída com buffer limitado, decodificação, `lines`, stdin, coleta do `run` | `error`, `types` | W10 |
-| `hugr-omni` · `spawn/` | do pedido ao `Spawn`: `resolve` (PATH final + PATHEXT), `env`, `validate` | `error`, `types` | W03 |
-| `hugr-omni` · `error/` | `OmniError` e códigos (`mod.rs`, congelado) + textos (`messages`) | `types` | W00, W03 |
-| `hugr-omni` · `types` | tipos de valor públicos (`Exit`, `RunOutput`, `Chunk`, `ProcessInfo`, ...), sem dependências | — | W00 (congelado) |
-| `omni-proto` | frames e mensagens host↔supervisor (`docs/protocol.md`) | — | W00 (tipos), W04 (codec) |
-| `omni-supervisor` · `unix/` | loop de eventos, `posix_spawn`, sessões, inventário, pidfd/kqueue, colheita e pin, `Stop`, morte do host | `omni-proto` | W05 |
-| `omni-supervisor` · `windows/` | `CreateProcessW` + `JOB_LIST`, quoting do std, Jobs, CTRL_BREAK do próprio console, morte do host | `omni-proto` | W06 |
-| `omni-supervisor` · `pty_unix/`, `pty_windows/` | PTY no supervisor (fork + `TIOCSCTTY` + `Go`; ConPTY + worker de fechamento com prazo) | `unix/` ou `windows/` | W12, W12w |
+| `hugr-fabric` · `api/` | superfície pública (`docs/api-contract.md`) | `process`, `io`, `spawn`, `pty`, `error` | W00 (congelado) |
+| `hugr-fabric` · `process/` | estado do `Child`: `stop`, `wait`, `processes`, precedência de `reason`, timeout e cancelamento, `run` | `pty`, `client`, `io`, `spawn`, `error`, `types` | W07, W09 |
+| `hugr-fabric` · `pty/` | lado host do PTY: leitura, `Go`, `resize` | `client`, `io`, `error`, `types` | W12 |
+| `hugr-fabric` · `client/` | ciclo de vida do supervisor (início lazy, geração, reinício, checagem de pid criador), canal não bloqueante | `fabric-proto`, `spawn` (tipo `Spec`), `error` | W04 |
+| `hugr-fabric` · `io/` | bombas de saída com buffer limitado, decodificação, `lines`, stdin, coleta do `run` | `error`, `types` | W10 |
+| `hugr-fabric` · `spawn/` | do pedido ao `Spawn`: `resolve` (PATH final + PATHEXT), `env`, `validate` | `error`, `types` | W03 |
+| `hugr-fabric` · `error/` | `FabricError` e códigos (`mod.rs`, congelado) + textos (`messages`) | `types` | W00, W03 |
+| `hugr-fabric` · `types` | tipos de valor públicos (`Exit`, `RunOutput`, `Chunk`, `ProcessInfo`, ...), sem dependências | — | W00 (congelado) |
+| `fabric-proto` | frames e mensagens host↔supervisor (`docs/protocol.md`) | — | W00 (tipos), W04 (codec) |
+| `fabric-supervisor` · `unix/` | loop de eventos, `posix_spawn`, sessões, inventário, pidfd/kqueue, colheita e pin, `Stop`, morte do host | `fabric-proto` | W05 |
+| `fabric-supervisor` · `windows/` | `CreateProcessW` + `JOB_LIST`, quoting do std, Jobs, CTRL_BREAK do próprio console, morte do host | `fabric-proto` | W06 |
+| `fabric-supervisor` · `pty_unix/`, `pty_windows/` | PTY no supervisor (fork + `TIOCSCTTY` + `Go`; ConPTY + worker de fechamento com prazo) | `unix/` ou `windows/` | W12, W12w |
 | `omni-fixture` | programa de teste | — | W01 |
 
 Regras:
-- As dependências só apontam para baixo na tabela. O supervisor nunca depende de `hugr-omni`; os dois só compartilham `omni-proto`.
+- As dependências só apontam para baixo na tabela. O supervisor nunca depende de `hugr-fabric`; os dois só compartilham `fabric-proto`.
 - `lib.rs` só reexporta `api` e `error`; o resto é `pub(crate)`.
 - Os bindings são crates separadas e só enxergam a API pública (o compilador garante). Dentro de cada binding a divisão é por responsabilidade: `child`, `run`, `error`, `convert`.
 - Um arquivo que encosta em 600 linhas é dividido dentro do mesmo módulo antes de virar problema.
@@ -273,9 +275,9 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 
 #### SERVICE · Instalação única e descoberta automática
 - **Quem:** lead e três frentes independentes (runtime, instalação, empacotamento/QA). **Depende:** ADR-0006.
-- **Escreve:** `crates/omni-service/**`, `bindings/node/cli/**`, empacotamento e build dos binários, workflow Linux dedicado e documentação do serviço.
+- **Escreve:** `crates/fabric-service/**`, `bindings/node/cli/**`, empacotamento e build dos binários, workflow Linux dedicado e documentação do serviço.
 - **Completude:** daemon por usuário, inventário automático, IPC privado limitado, identidade nativa, sinal individual Linux, CLI e instalação reversível; prova de consumidor instalado no GitHub Actions.
-- **Sucesso:** depois de `omni install`, processos iniciados por qualquer launcher do usuário aparecem sem prefixo ou adapter. A CLI mostra `observed` e as capacidades reais; não afirma contenção universal.
+- **Sucesso:** depois de `hugr-fabric install`, processos iniciados por qualquer launcher do usuário aparecem sem prefixo ou adapter. A CLI mostra `observed` e as capacidades reais; não afirma contenção universal.
 - **Invariantes:** SDK e protocolo do supervisor preservados; nenhum processo externo se torna `managed` por heurística; sem coleta de argumentos/ambiente/stdio; parar/desinstalar o observador preserva workloads.
 - **Qualidade:** no máximo 400 linhas por arquivo de código; respostas e clientes limitados; identidades obsoletas recusadas; install idempotente sem sobrescrever arquivos estranhos; processos e service manager reais nos testes Linux.
 - **DoD:** gate Linux do SDK e prova de pacote/serviço verdes no GitHub Actions, revisão independente sem P0/P1, evidência por plataforma documentada. macOS/Windows não executados não recebem status de qualificação.
@@ -284,7 +286,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 
 #### SESSION · Ownership automático de sessões Linux
 - **Quem:** lead e três frentes independentes: backend, onboarding/revisão, prova/QA. **Depende:** SERVICE e ADR-0007.
-- **Escreve:** `crates/omni-service/**`, `bindings/node/cli/**`, `qa/session-proof/**`, harness/empacotamento de aceitação, workflow Linux e documentação de sessão.
+- **Escreve:** `crates/fabric-service/**`, `bindings/node/cli/**`, `qa/session-proof/**`, harness/empacotamento de aceitação, workflow Linux e documentação de sessão.
 - **Completude:** prova real antes da implementação; sessão criada em unit systemd com MainPID e herança de cgroup; onboarding Bash genérico ativado uma vez; atribuição verificada e parada de sessão; consumidor instalado e agente sem adaptação.
 - **Sucesso:** uma nova shell suportada inicia normalmente e seus comandos/agents pertencem à sessão sem prefixos; saída/crash da raiz limpa os descendentes mantendo processos externos vivos.
 - **Invariantes:** SDK/protocolo supervisor congelados; nenhum ownership inferido por nome/PPID/env; sem migração arbitrária; parada/restart do observer preserva sessões; desconexão de bridge não é confundida com morte da raiz; sem garantia de máquina inteira ou sandbox.
@@ -297,9 +299,9 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 
 #### RELEASE · Pacotes Linux, SDK instalado e requisitos de publicação
 - **Quem:** lead com frentes paralelas de distribuição, prova instalada e K4/WP-H. **Depende:** SERVICE e SESSION integrados.
-- **Escreve:** gate Linux de release, wrappers dos benchmarks existentes, QA de consumidor instalado, lookup interno do supervisor, cache privado de leitores em `crates/hugr-omni/src/io/queue/reader*`, documentação de distribuição e recibos.
+- **Escreve:** gate Linux de release, wrappers dos benchmarks existentes, QA de consumidor instalado, lookup interno do supervisor, cache privado de leitores em `crates/hugr-fabric/src/io/queue/reader*`, documentação de distribuição e recibos.
 - **Completude:** `ci.mjs --release` mede K4 real Rust/Node; quatro pacotes Linux instalados em CPU/libc nativos; Node/Bun/Deno conforme a matriz; comandos finitos, erros tipados, timeout, streaming/stop e PTY; exemplos literais do guia no Node; observação pública dos nove nomes npm; estado WP-H por requisito.
-- **Sucesso:** um consumidor externo usa `hugr-omni` sem fallback para o checkout, com resultado e cleanup conferidos pelo OS; fonte, binários, runtimes e tarballs têm identidade retida. As lacunas restantes do release são enumeradas sem transformar evidência histórica em nova.
+- **Sucesso:** um consumidor externo usa `hugr-fabric` sem fallback para o checkout, com resultado e cleanup conferidos pelo OS; fonte, binários, runtimes e tarballs têm identidade retida. As lacunas restantes do release são enumeradas sem transformar evidência histórica em nova.
 - **Invariantes:** API e protocolo congelados; oito opcionais e versão única `0.1.0`; K4 mantém 1,25× OU +300 µs, nas duas métricas; somente GitHub Actions Linux; sem execução local nem ativação do host; nenhum publish/tag nesta preparação.
 - **Qualidade:** arquivos de código até 400 linhas; processos resistentes e oráculos independentes; receipts de falha retidos; Windows perde o candidato de módulo implícito sem quebrar a resolução explícita do pacote npm; simulação Linux não qualifica Windows.
 - **DoD:** gates Linux aplicáveis verdes, revisão independente sem P0/P1, recibos do candidato arquivados, mirror igual ao subtree e lista concreta de pendências de publicação. O card não encerra o release completo W21 sem a matriz e autorização exigidas.
@@ -311,7 +313,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 
 #### QUALIFY · Contratos Linux e carga completa do candidato
 - **Quem:** lead com frentes paralelas de contratos, QA completo e reconciliação de publicação. **Depende:** RELEASE integrado pelo PR #1840.
-- **Escreve:** `.github/workflows/omni-release-linux.yml`, wrappers `scripts/contracts-ci*` e `scripts/qa-ci*`, diagnóstico finito `scripts/qa-pty-diagnose*`/`scripts/qa_pty_cursor.py`, seleção privada dos binários e terminal simulado privado em `qa/src/rust/arm*`/`qa/node/arm.mjs`/`qa/node/terminal*` com controles do harness, buffer privado de recepção em `crates/omni-supervisor/src/unix/chan.rs` e seus controles, preparação privada de spawn em `crates/omni-supervisor/src/unix/{mod,spawn,start_child}.rs` e `unix/spawn/signals*`, classificação de `.bin`/`.stderr` como dados em `scripts/file-size-guard.py`, documentação de aceitação/publicação e recibos desta rodada.
+- **Escreve:** `.github/workflows/omni-release-linux.yml`, wrappers `scripts/contracts-ci*` e `scripts/qa-ci*`, diagnóstico finito `scripts/qa-pty-diagnose*`/`scripts/qa_pty_cursor.py`, seleção privada dos binários e terminal simulado privado em `qa/src/rust/arm*`/`qa/node/arm.mjs`/`qa/node/terminal*` com controles do harness, buffer privado de recepção em `crates/fabric-supervisor/src/unix/chan.rs` e seus controles, preparação privada de spawn em `crates/fabric-supervisor/src/unix/{mod,spawn,start_child}.rs` e `unix/spawn/signals*`, classificação de `.bin`/`.stderr` como dados em `scripts/file-size-guard.py`, documentação de aceitação/publicação e recibos desta rodada.
 - **Completude:** executar os contratos e idiomas existentes em ARM64 glibc e x64/ARM64 musl, com Node 22/24, Bun e Deno onde aplicável, mais hardening Node/Bun; executar QA-A..E e K6 completos em Rust/TS no Linux x64 com supervisor/addon staged. Deno musl permanece N/A. K4 continua no gate separado, com seu critério original.
 - **Sucesso:** cobertura e contagens conferidas, K1/K2/K3/K5/K6/K7 julgados pelos limites existentes, controle real de órfão detectado, fonte/binários/runtimes identificados antes e depois; nenhuma execução parcial pode qualificar o candidato.
 - **Invariantes:** API/protocolo, cenários e critérios existentes preservados; oito opcionais na versão `0.1.0`; somente GitHub Actions Linux; nenhuma ativação do host, credencial coletada, publicação, staging npm ou tag de release.
@@ -319,11 +321,11 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **DoD:** suítes/contagens aplicáveis completas, controle negativo falha pelo órfão real, recibos originais retidos, revisão sem P0/P1, checks Linux verdes, merge e mirror idêntico. Esta rodada fecha a prova Linux descrita, sem promover macOS/Windows, publisher npm, conversas/design partners ou W21 completo.
 - **Decisão técnica do lead:** reutilizar harnesses e workloads existentes, sem criar workloads de produto. Dois overrides privados do QA selecionam addon/supervisor staged; o wrapper verifica os hashes do build receipt. Contratos usam os binários staged por aliases privados conferidos, sem alterar os cenários para aceitar o produto.
 - **Correção interna autorizada pelo lead:** r12 (`24dfdefa`) falhou K4 Rust com os mesmos binários que passaram r11 em outro host; nenhuma das medições é descartada. O trace diagnóstico revelou alocação de 64 KiB em cada `Chan::read`. Reutilizar um buffer privado por canal, mantendo capacidade, prefixo recebido, framing, SCM_RIGHTS, EOF, erros e backpressure; nenhum dado antigo pode entrar no frame. Custo fixo adicional: 64 KiB retidos por supervisor. A previsão é retirar as alocações recorrentes desse caminho, sem promessa de ganho suficiente. Revisão independente e controles do canal antecedem uma nova medição oficial sem tracer, com os critérios e amostras originais. Não modificar scans de containment nem disposições de sinais nesta correção.
-- **Correção de preparação autorizada pelo lead na retomada:** r15 (`fd3daddc`) chegou ao K4 original e falhou Rust (PID 578,077 µs contra limite 448,169; ida-e-volta 1.062,138 contra 963,590); Node passou. O diagnóstico separado confirma que o cache de leitores e o buffer retiraram seus trabalhos repetidos, mas o supervisor ainda faz alocações entre a recepção do spawn e a criação do filho. Ampliar somente o write-set interno para `crates/omni-proto/src/codec/mod.rs` e `crates/omni-supervisor/src/unix/{spawn,start_child}.rs`, com controles privados: reservar `argv`/`env` pelas contagens já validadas no decoder e transferir os vetores de `Spawn` para `Prepared`/`CString`, evitando cópias e concatenações temporárias. Nenhum cache de ambiente, mudança de mensagem, API, sinal ou scan de containment. Preservar validação NUL, nomes de ambiente, bytes não UTF-8, tratamento privilegiado, descritores e falhas antes de criar processo. Revisão independente e uma nova medição original sem tracer são necessárias; o trace não promete ganho suficiente nem requalifica r15.
-- **Preparação de ponteiros e sinais autorizada pelo lead após r17:** `f02d6689` passou RTT Rust e ambos os K4 Node, mas PID Rust excedeu o limite original em 16,551 µs (455,935 contra 439,384). O novo trace confirma menos alocações, mas ainda registra 66 `rt_sigaction` por filho Omni contra seis no std. Reservar o terminador em `Prepared::ptrs` e calcular uma vez, por instância do supervisor Linux e após `setup::signals`, o conjunto de disposições não default que precisam de restauração explícita no `posix_spawn`. Selecionar somente os bits permitidos pelo `sigfillset` da própria libc, consultados com `sigismember` e `sigaction`; qualquer erro rejeita o snapshot completo. Não usar lista fixa de sinais nem cache global. O snapshot não altera disposições ou máscaras do supervisor; cada filho mantém todos os sinais default, máscara vazia, sessão nova e os mesmos descritores/erros. Os caminhos PTY/isolated e scans de containment permanecem intactos; macOS conserva o conjunto cheio anterior. Revisão independente, controles de sinais ignorados herdados (incluindo realtime), máscara, filhos repetidos e as suítes existentes GNU/musl precedem uma nova medição K4 original. Nenhuma redução de amostra, critério ou orçamento; o trace não qualifica desempenho.
-- **Diagnóstico de terminal autorizado pelo lead:** comparar o `pwsh` do runner em PTY direto do OS e PTY do Omni, mesmos comandos de `shells.json` e dimensão 100×30, com bytes/versões identificados. Executar somente após a medição, com limites de tempo e de saída, cleanup e `qualifying:false`. Respostas a consultas de cursor, se observadas, são uma intervenção diagnóstica separada e registrada; não qualificam o workload nem alteram API, produto ou cenários. Trace não decodifica ambiente/IPC; somente descritores de terminal e metadados permitidos são retidos.
-- **Correção de montagem de frames autorizada pelo lead após r20:** o head documental `d9df4447` manteve todos os binários de r19, mas falhou K4 Rust PID no host AMD (505,642 µs contra limite 470,969); RTT Rust passou por 2,418 µs e Node passou. Preservar ambos os resultados e bloquear integração. O encoder atual constrói o corpo em um vetor crescente e o copia para outro vetor com prefixo, antes do envio do pedido e da resposta de spawn. Ampliar o write-set somente para `crates/omni-proto/src/codec/{mod,wire}.rs` e controles privados de frame: reservar prefixo e corpo no mesmo vetor, com capacidade inicial de 64 bytes ou hint de Spawn calculado por comprimentos com aritmética saturada e limitado a `MAX_FRAME + 4`; o hint não valida nem altera limites. Após as mesmas validações, gravar o prefixo little-endian de comprimento do corpo e transferir o vetor quando `out` estiver vazio; manter append em `out` não vazio e nenhuma alteração de seus bytes em qualquer erro. Preservar assinaturas, decoder, wire, ordem e conteúdo das mensagens, erros, deadline e semântica do canal; não alterar scans, sinais, readers, APIs, cenários ou benchmarks. Golden bytes independentes, append, atomicidade de erro e limites exatos antecedem uma nova medição original no Actions Linux. Redução de alocações/cópias é o mecanismo esperado; suficiência para K4 permanece não demonstrada.
-- **Correção visual autorizada pelo lead após r21:** `ebf67632`, run `47155910657`, parou no formatter, quarta das 51 etapas canônicas, antes de Clippy, dos cinco unitários novos, dos controles de sinais e de K4. Aplicar somente o hunk emitido pelo rustfmt do CI em `crates/omni-proto/src/codec/frame_tests.rs`: recolher a chamada `hex` do golden de append para a forma exigida, preservando literalmente os bytes da string, os valores esperados e todos os cenários. Nenhum código de produção, critério, workload ou limite será alterado. Reter o log e a falha original; revisão independente do delta visual e execução original do novo head permanecem obrigatórias. Não executar formatter ou produto localmente, nem interpretar esta falha como medição de desempenho.
+- **Correção de preparação autorizada pelo lead na retomada:** r15 (`fd3daddc`) chegou ao K4 original e falhou Rust (PID 578,077 µs contra limite 448,169; ida-e-volta 1.062,138 contra 963,590); Node passou. O diagnóstico separado confirma que o cache de leitores e o buffer retiraram seus trabalhos repetidos, mas o supervisor ainda faz alocações entre a recepção do spawn e a criação do filho. Ampliar somente o write-set interno para `crates/fabric-proto/src/codec/mod.rs` e `crates/fabric-supervisor/src/unix/{spawn,start_child}.rs`, com controles privados: reservar `argv`/`env` pelas contagens já validadas no decoder e transferir os vetores de `Spawn` para `Prepared`/`CString`, evitando cópias e concatenações temporárias. Nenhum cache de ambiente, mudança de mensagem, API, sinal ou scan de containment. Preservar validação NUL, nomes de ambiente, bytes não UTF-8, tratamento privilegiado, descritores e falhas antes de criar processo. Revisão independente e uma nova medição original sem tracer são necessárias; o trace não promete ganho suficiente nem requalifica r15.
+- **Preparação de ponteiros e sinais autorizada pelo lead após r17:** `f02d6689` passou RTT Rust e ambos os K4 Node, mas PID Rust excedeu o limite original em 16,551 µs (455,935 contra 439,384). O novo trace confirma menos alocações, mas ainda registra 66 `rt_sigaction` por filho Fabric contra seis no std. Reservar o terminador em `Prepared::ptrs` e calcular uma vez, por instância do supervisor Linux e após `setup::signals`, o conjunto de disposições não default que precisam de restauração explícita no `posix_spawn`. Selecionar somente os bits permitidos pelo `sigfillset` da própria libc, consultados com `sigismember` e `sigaction`; qualquer erro rejeita o snapshot completo. Não usar lista fixa de sinais nem cache global. O snapshot não altera disposições ou máscaras do supervisor; cada filho mantém todos os sinais default, máscara vazia, sessão nova e os mesmos descritores/erros. Os caminhos PTY/isolated e scans de containment permanecem intactos; macOS conserva o conjunto cheio anterior. Revisão independente, controles de sinais ignorados herdados (incluindo realtime), máscara, filhos repetidos e as suítes existentes GNU/musl precedem uma nova medição K4 original. Nenhuma redução de amostra, critério ou orçamento; o trace não qualifica desempenho.
+- **Diagnóstico de terminal autorizado pelo lead:** comparar o `pwsh` do runner em PTY direto do OS e PTY do Fabric, mesmos comandos de `shells.json` e dimensão 100×30, com bytes/versões identificados. Executar somente após a medição, com limites de tempo e de saída, cleanup e `qualifying:false`. Respostas a consultas de cursor, se observadas, são uma intervenção diagnóstica separada e registrada; não qualificam o workload nem alteram API, produto ou cenários. Trace não decodifica ambiente/IPC; somente descritores de terminal e metadados permitidos são retidos.
+- **Correção de montagem de frames autorizada pelo lead após r20:** o head documental `d9df4447` manteve todos os binários de r19, mas falhou K4 Rust PID no host AMD (505,642 µs contra limite 470,969); RTT Rust passou por 2,418 µs e Node passou. Preservar ambos os resultados e bloquear integração. O encoder atual constrói o corpo em um vetor crescente e o copia para outro vetor com prefixo, antes do envio do pedido e da resposta de spawn. Ampliar o write-set somente para `crates/fabric-proto/src/codec/{mod,wire}.rs` e controles privados de frame: reservar prefixo e corpo no mesmo vetor, com capacidade inicial de 64 bytes ou hint de Spawn calculado por comprimentos com aritmética saturada e limitado a `MAX_FRAME + 4`; o hint não valida nem altera limites. Após as mesmas validações, gravar o prefixo little-endian de comprimento do corpo e transferir o vetor quando `out` estiver vazio; manter append em `out` não vazio e nenhuma alteração de seus bytes em qualquer erro. Preservar assinaturas, decoder, wire, ordem e conteúdo das mensagens, erros, deadline e semântica do canal; não alterar scans, sinais, readers, APIs, cenários ou benchmarks. Golden bytes independentes, append, atomicidade de erro e limites exatos antecedem uma nova medição original no Actions Linux. Redução de alocações/cópias é o mecanismo esperado; suficiência para K4 permanece não demonstrada.
+- **Correção visual autorizada pelo lead após r21:** `ebf67632`, run `47155910657`, parou no formatter, quarta das 51 etapas canônicas, antes de Clippy, dos cinco unitários novos, dos controles de sinais e de K4. Aplicar somente o hunk emitido pelo rustfmt do CI em `crates/fabric-proto/src/codec/frame_tests.rs`: recolher a chamada `hex` do golden de append para a forma exigida, preservando literalmente os bytes da string, os valores esperados e todos os cenários. Nenhum código de produção, critério, workload ou limite será alterado. Reter o log e a falha original; revisão independente do delta visual e execução original do novo head permanecem obrigatórias. Não executar formatter ou produto localmente, nem interpretar esta falha como medição de desempenho.
 - **Correção do harness autorizada pelo lead:** r13 (`93e4c37`) reproduziu a falha de `pwsh` nos dois transportes sem resposta à consulta CSI 6 n; com resposta de cursor, ambos completaram os comandos congelados e produziram os mesmos 3210 bytes. Implementar no harness, por instância PTY 100×30, um modelo incremental e limitado de posição, ativado pelo transporte e independente do programa. Responder somente com posição conhecida; perda de saída explícita falha imediatamente, inclusive em chunk vazio; largura ou controle desconhecido impedem fabricar coordenadas. Processar consultas durante expect, write e wait, inclusive depois de enviar exit, com um único leitor e os prazos originais; consultas não renovam o prazo nem provocam retry de escrita. Preservar os marcadores Seen e todos os cenários, comandos, budgets, KPIs e caminhos pipe/soak; sem emulador de tela, dependência ou alteração no produto. Controles de fragmentação, coordenadas, controles desconhecidos e consulta durante wait antecedem a nova carga completa. O diagnóstico controlou o ambiente e não substitui a execução no ambiente herdado do QA.
 - **Correção de alocações autorizada após r23:** o cliente recebe `Spec` por valor na fronteira interna
   para transferir os buffers de argumentos, ambiente, cwd e verbatim ao frame. O display do programa fica
@@ -465,9 +467,9 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
   - `Cargo.toml` (`members = ["crates/*", "bindings/*"]`), `rust-toolchain.toml`;
   - `AGENTS.md` e `CLAUDE.md`;
   - `GUARANTEES.md`, `docs/protocol.md`, `conformance/SPEC.md`, `conformance/FIXTURE.md`;
-  - `crates/hugr-omni/src/{lib.rs, types.rs, api/**, error/mod.rs}` (API pública documentada, corpos stub) e a fachada `mod.rs` de `spawn`, `process`, `io`, `pty` e `client`;
-  - `crates/omni-proto/**` (tipos das mensagens congelados; o codec fica como stub);
-  - `crates/omni-supervisor/src/main.rs` + as fachadas `mod.rs` de `unix`, `windows`, `pty_unix` e `pty_windows`;
+  - `crates/hugr-fabric/src/{lib.rs, types.rs, api/**, error/mod.rs}` (API pública documentada, corpos stub) e a fachada `mod.rs` de `spawn`, `process`, `io`, `pty` e `client`;
+  - `crates/fabric-proto/**` (tipos das mensagens congelados; o codec fica como stub);
+  - `crates/fabric-supervisor/src/main.rs` + as fachadas `mod.rs` de `unix`, `windows`, `pty_unix` e `pty_windows`;
   - `bindings/node/{index.d.ts,package.json,tsconfig.json,examples/quickstart.ts}` e um `index.js` stub carregável (o W13 o substitui);
   - `.github/workflows/{core,windows}.yml` (com build musl estático do supervisor), `.github/review/schema.json`.
 - **Completude:** SCF-01 (compila nos 3 OS e no musl; os stubs retornam erro, nunca panic; `file-size-guard` e seus testes de dentes rodando no `core.yml`).
@@ -478,7 +480,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Não fazer:** implementar comportamento.
 
 #### W01 · Fixture + contrato (cenários + runner Rust)
-- **Agente:** Opus · **Revisor:** Codex (vacuidade) · **Depende:** W00 · **Escreve:** `crates/omni-fixture/**`, `conformance/scenarios/**`, `conformance/FIXTURE.md` (só acrescenta verbos), `crates/hugr-omni/tests/**`
+- **Agente:** Opus · **Revisor:** Codex (vacuidade) · **Depende:** W00 · **Escreve:** `crates/omni-fixture/**`, `conformance/scenarios/**`, `conformance/FIXTURE.md` (só acrescenta verbos), `crates/hugr-fabric/tests/**`
 - **Completude:** FIX-01 (os subcomandos do `FIXTURE.md`); ACC-01 (cada item do Apêndice A com um cenário vermelho, mais as suítes dos seams `sys`/`pty`).
 - **Sucesso:** a suíte mostra o produto inteiro "faltando", promessa por promessa, em ~35 cenários.
 - **Invariantes:** cada cenário falha pelo motivo certo; o fixture sincroniza por marcadores (`READY`); nenhum cenário além do Apêndice A.
@@ -496,7 +498,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Não fazer:** criar cenário.
 
 #### W03 · Resolução, ambiente e erros
-- **Agente:** Opus · **Depende:** W01 · **Escreve:** `crates/hugr-omni/src/spawn/**` (os itens SEAM do `mod.rs` ficam congelados), `crates/hugr-omni/src/error/messages.rs`
+- **Agente:** Opus · **Depende:** W01 · **Escreve:** `crates/hugr-fabric/src/spawn/**` (os itens SEAM do `mod.rs` ficam congelados), `crates/hugr-fabric/src/error/messages.rs`
 - **Completude:** C-SPAWN-01, C-SPAWN-03, C-ENV-01, C-ERR-01, C-ERR-02.
 - **Sucesso:** `run("npm", …)` funciona igual nos 3 OS, e cada erro diz como consertar.
 - **Invariantes:**
@@ -509,7 +511,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Não fazer:** cache de resolução; expansão de variáveis.
 
 #### W04 · Canal e cliente do supervisor (lado host)
-- **Agente:** Opus · **Depende:** W00 · **Escreve:** `crates/hugr-omni/src/client/**` (o codec já vem pronto e testado do W00)
+- **Agente:** Opus · **Depende:** W00 · **Escreve:** `crates/hugr-fabric/src/client/**` (o codec já vem pronto e testado do W00)
 - **Objetivo:** o host fala com o supervisor de forma segura sob concorrência, falha e reinício.
 - **Completude:** PROTO-01 (suíte do canal: frames parciais, enxurrada de pedidos, par travado, vários waiters de `Stop`, reinício por geração, cliente herdado por fork recusado, bootstrap do Windows sem handle herdável).
 - **Sucesso:** matar o supervisor no meio de 10 operações concorrentes faz todas falharem com `IO`, e o próximo spawn funciona.
@@ -519,7 +521,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Não fazer:** lógica de processo (isso fica no supervisor e no `process/`).
 
 #### W05 · Supervisor Unix
-- **Agente:** Opus · **Depende:** W00, W01 · **Escreve:** `crates/omni-supervisor/src/unix/**`, `crates/omni-supervisor/tests/unix*.rs` (+ helpers em `tests/common/`)
+- **Agente:** Opus · **Depende:** W00, W01 · **Escreve:** `crates/fabric-supervisor/src/unix/**`, `crates/fabric-supervisor/tests/unix*.rs` (+ helpers em `tests/common/`)
 - **Objetivo:** criar, conter, parar e colher processos no Linux e no macOS, sem nunca atingir um processo errado.
 - **Completude:** SUP-U (suíte do supervisor no Linux, macOS e Linux musl: spawn por `posix_spawn` com `SETSID` e só os fds de stdio; `Stop` com prazo único sobre a sessão; pin até a sessão esvaziar; inventário que distingue incompleto de vazio e responde `List` com o que o `Stop` alcançaria; fallback sem pidfd; morte do host de 7 formas, inclusive no meio do spawn; sentinela de reuso de PID; `Release` com descendentes resistentes em outros grupos, mais um controle só-grupo).
 - **Sucesso:** `stop()` nunca deixa sobrevivente na sessão e nunca toca em processo alheio.
@@ -529,7 +531,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Não fazer:** abrir e configurar o terminal (`pty_unix`, que é do W12; o fork, o hold até o `Go` e o exec da raiz PTY são deste WP); I/O de saída (fica no host).
 
 #### W06 · Supervisor Windows
-- **Agente:** Opus · **Depende:** W00, W01 · **Escreve:** `crates/omni-supervisor/src/windows/**`, `crates/omni-supervisor/tests/windows*.rs`
+- **Agente:** Opus · **Depende:** W00, W01 · **Escreve:** `crates/fabric-supervisor/src/windows/**`, `crates/fabric-supervisor/tests/windows*.rs`
 - **Objetivo:** o filho nasce dentro do Job, a linha de comando é segura, e o Ctrl-Break sai do console do supervisor, nunca do host.
 - **Completude:** SUP-W (suíte do supervisor no Windows 11 e no Server 2022: `CreateProcessW` + `JOB_LIST`; quoting igual ao do std, com testes diferenciais contra o `std::process`; `.cmd`/`.bat` seguros ou recusados; CTRL_BREAK gracioso e forçado via Job; `List` a partir dos membros do Job; morte do host; supervisor morto mata as árvores), C-SPAWN-02.
 - **Sucesso:** argumentos chegam idênticos, `.bat` nunca vira injeção, e o estado de console do host não muda.
@@ -539,7 +541,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Não fazer:** criar e fechar o ConPTY (`pty_windows`, que é do W12w; o `CreateProcessW` com o atributo `PSEUDOCONSOLE` é deste WP).
 
 #### W06b · Stop no Windows sob o runner do GitLab
-- **Agente:** Opus · **Depende:** W06, B3 · **Escreve:** `crates/omni-supervisor/src/windows/**`, `crates/omni-supervisor/tests/windows*.rs`
+- **Agente:** Opus · **Depende:** W06, B3 · **Escreve:** `crates/fabric-supervisor/src/windows/**`, `crates/fabric-supervisor/tests/windows*.rs`
 - **Objetivo:** o prazo único do stop vale no Windows também numa máquina lenta e sem console visível, e o teste da árvore que se reproduz entre as varreduras passa ali.
 - **Completude:** SUP-W no runner Windows do GitLab (Server 2022): `stopped_arrives_only_once_every_member_is_gone_even_ones_born_between_polls` verde em 3 pipelines seguidos.
 - **Sucesso:** a causa das duas falhas observadas é nomeada com evidência (CTRL_BREAK que não chega à raiz; stop de graça 2000 ms que levou 5230 ms) e corrigida no supervisor ou declarada no GUARANTEES com o limite medido.
@@ -558,7 +560,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Não fazer:** mudar a API em runtime.
 
 #### W07 · Child: kill de árvore e saída
-- **Agente:** Opus · **Depende:** W04, W05, W06 · **Escreve:** `crates/hugr-omni/src/process/**`, exceto `deadline.rs` e `run.rs` (do W09)
+- **Agente:** Opus · **Depende:** W04, W05, W06 · **Escreve:** `crates/hugr-fabric/src/process/**`, exceto `deadline.rs` e `run.rs` (do W09)
 - **Completude:** C-KILL-01, C-KILL-02, C-KILL-03, C-EXIT-01, C-PROC-01, C-SCOPE-01.
 - **Sucesso:** depois de `stop()` nada sobra, mesmo que a raiz já tenha morrido e só restem netos.
 - **Invariantes:** `kill` idempotente; `drop` não bloqueia; `wait` tem uma fonte única de verdade; `Exit` vem de uma função pura.
@@ -567,7 +569,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Não fazer:** timeout e cancelamento.
 
 #### W09 · Supervisão: timeout, cancelamento, host
-- **Agente:** Opus · **Depende:** W07 · **Escreve:** `crates/hugr-omni/src/process/{deadline,run}.rs` (seam `refuse_if_cancelled`/`arm` congelado pelo lead em `2899b13`, já chamado por `spawn_pipe` e `spawn_pty`)
+- **Agente:** Opus · **Depende:** W07 · **Escreve:** `crates/hugr-fabric/src/process/{deadline,run}.rs` (seam `refuse_if_cancelled`/`arm` congelado pelo lead em `2899b13`, já chamado por `spawn_pipe` e `spawn_pty`)
 - **Completude:** C-TMO-01, C-TMO-02, C-HOST-01 (host Rust), C-RS-01, C-RS-02 (todos os cenários via API Rust; a prova nos 5 alvos vem no CI completo do B2).
 - **Sucesso:** timeout e cancelamento nunca deixam nada para trás; o host sair limpa tudo, no tier declarado.
 - **Invariantes:** cada waiter resolve exatamente uma vez; a limpeza na morte do host é do supervisor (ADR-0005), não do host; nada bloqueia o executor.
@@ -576,7 +578,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Não fazer:** instalar handler de sinal ou hook de saída no host (ADR-0005 §9).
 
 #### W10 · IO + `run()`
-- **Agente:** Opus · **Depende:** W01 (o `run` integra com W07) · **Escreve:** `crates/hugr-omni/src/io/**`
+- **Agente:** Opus · **Depende:** W01 (o `run` integra com W07) · **Escreve:** `crates/hugr-fabric/src/io/**`
 - **Completude:** C-IO-01, C-IO-02, C-IO-03, C-IO-04, C-RUN-01.
 - **Sucesso:** ler só o começo da saída de um dev server não o congela; `run()` resolve o caso de 80% numa linha.
 - **Invariantes:**
@@ -590,7 +592,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Não fazer:** parsing de linhas; strip de ANSI.
 
 #### W12 · PTY no Unix + lado host
-- **Agente:** Opus · **Depende:** W04, W05, W10, ADR-0003/0005 · **Escreve:** `crates/omni-supervisor/src/pty_unix/**`, `crates/hugr-omni/src/pty/**` e, em `process/child.rs`, os corpos de `spawn_pty` (mantendo `refuse_if_cancelled` e chamando `deadline::arm` depois do start) e `PtyChild::resize`
+- **Agente:** Opus · **Depende:** W04, W05, W10, ADR-0003/0005 · **Escreve:** `crates/fabric-supervisor/src/pty_unix/**`, `crates/hugr-fabric/src/pty/**` e, em `process/child.rs`, os corpos de `spawn_pty` (mantendo `refuse_if_cancelled` e chamando `deadline::arm` depois do start) e `PtyChild::resize`
 - **Objetivo:** terminal interativo no Linux e no macOS, sem perder saída e sem travar.
 - **Completude:** PTYSYS-U, C-PTY-01, C-PTY-02, C-PTY-03, C-PTY-04.
 - **Sucesso:** um agente roda `bash` ou `python` interativo, redimensiona, manda Ctrl-C e encerra; um programa que imprime e sai na hora entrega 300/300 saídas no macOS.
@@ -600,7 +602,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Não fazer:** emulador de terminal.
 
 #### W12w · ConPTY no supervisor
-- **Agente:** Opus · **Depende:** W06, ADR-0003/0005 · **Escreve:** `crates/omni-supervisor/src/pty_windows/**`, `crates/omni-supervisor/tests/windows_pty*.rs` e o roteamento do PTY em `src/windows/spawn.rs`
+- **Agente:** Opus · **Depende:** W06, ADR-0003/0005 · **Escreve:** `crates/fabric-supervisor/src/pty_windows/**`, `crates/fabric-supervisor/tests/windows_pty*.rs` e o roteamento do PTY em `src/windows/spawn.rs`
 - **Completude:** PTYSYS-W.
 - **Sucesso:** um escritor teimoso com `graceMs` = 1000 termina dentro do prazo no Windows 11 e no Server 2022, e o host nunca muda o estado de console.
 - **Invariantes:** flags 0, ponta do PTY fechada, handles padrão nulos explícitos; `ClosePseudoConsole` num worker com prazo independente; o filho nasce no Job.
@@ -618,7 +620,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Não fazer:** mexer em `package.json` (é do W14).
 
 #### W15 · Binding Python (v0.2)
-- **Agente:** Opus · **Depende:** B2, B3 · **Escreve:** `bindings/python/src/**` (Rust dividido em `child`, `run`, `error`, `convert`), `bindings/python/python/hugr_omni/{__init__,aio}.py`
+- **Agente:** Opus · **Depende:** B2, B3 · **Escreve:** `bindings/python/src/**` (Rust dividido em `child`, `run`, `error`, `convert`), `bindings/python/python/hugr_fabric/{__init__,aio}.py`
 - **Completude:** C-PY-01 (idiomas e host Python), C-PY-02 (todos os cenários via Python sync e aio, em 3.10 e 3.14).
 - **Sucesso:** os quickstarts Python rodam como estão escritos.
 - **Invariantes:** o GIL é solto em toda espera; `KeyboardInterrupt` e cancelamento matam a árvore e propagam; `.pyi` intocados.
@@ -645,9 +647,9 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Não fazer:** site de docs.
 
 #### Q1 · Harness de QA + KPIs
-- **Agente:** Opus · **Depende:** W00 (o harness começa contra o stdlib e liga no omni quando o B2 entra) · **Escreve:** `qa/**` (CI: comandos entregues ao lead para o `.gitlab-ci.yml`)
-- **Completude:** QA-01: workloads QA-A..E rodando em Rust e TS no v0.1 (Python no v0.2), com omni e com o baseline stdlib (`std::process`, `child_process`); relatório K1–K8 por OS em JSON + Markdown.
-- **Sucesso:** um comando (`qa/run --quick` ou `--full`) devolve a tabela de KPIs, omni vs stdlib, em macOS (local), Linux (Docker local e CI) e Windows (CI do GitLab).
+- **Agente:** Opus · **Depende:** W00 (o harness começa contra o stdlib e liga no fabric quando o B2 entra) · **Escreve:** `qa/**` (CI: comandos entregues ao lead para o `.gitlab-ci.yml`)
+- **Completude:** QA-01: workloads QA-A..E rodando em Rust e TS no v0.1 (Python no v0.2), com fabric e com o baseline stdlib (`std::process`, `child_process`); relatório K1–K8 por OS em JSON + Markdown.
+- **Sucesso:** um comando (`qa/run --quick` ou `--full`) devolve a tabela de KPIs, fabric vs stdlib, em macOS (local), Linux (Docker local e CI) e Windows (CI do GitLab).
 - **Invariantes:** a contagem de órfãos é medida pelo OS (árvore de processos real), nunca inferida; os repos dos workloads são fixados por commit e rodam sem rede.
 - **Qualidade:** quick ≤ 5 min local; full ≤ 30 min por OS; um relatório legível por humano.
 - **DoD:** o lead roda o quick, injeta um órfão de propósito e vê K1 falhar (teste de dentes).
@@ -687,7 +689,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Não fazer:** Windows.
 
 #### SB1 · Política, plumbing e bindings
-- **Agente:** Sonnet · **Depende:** S4 · **Escreve:** `crates/hugr-omni/src/sandbox/{mod,policy}.rs` (fachada + política), `bindings/*/src/sandbox.rs`
+- **Agente:** Sonnet · **Depende:** S4 · **Escreve:** `crates/hugr-fabric/src/sandbox/{mod,policy}.rs` (fachada + política), `bindings/*/src/sandbox.rs`
 - **Completude:** C-SBX-01.
 - **Sucesso:** o dev escreve a política uma vez e ela vale igual com ou sem PTY, nas 3 linguagens.
 - **Invariantes:** fail-closed absoluto; política inválida nunca vira política mais fraca.
@@ -696,7 +698,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Não fazer:** regras por syscall ou por porta.
 
 #### SB2 · Backend macOS
-- **Agente:** Opus · **Depende:** SB1 · **Escreve:** `crates/hugr-omni/src/sandbox/macos.rs`
+- **Agente:** Opus · **Depende:** SB1 · **Escreve:** `crates/hugr-fabric/src/sandbox/macos.rs`
 - **Completude:** C-SBX-02.
 - **Sucesso:** um agente no macOS não escreve fora do repo nem acessa a rede quando a política proíbe, e o permitido funciona.
 - **Invariantes:** o perfil é gerado com escaping correto; nenhum caminho do usuário entra cru no perfil.
@@ -705,7 +707,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Não fazer:** expor Seatbelt cru na API.
 
 #### SB3 · Backend Linux
-- **Agente:** Opus · **Depende:** SB1 · **Escreve:** `crates/hugr-omni/src/sandbox/linux/**`
+- **Agente:** Opus · **Depende:** SB1 · **Escreve:** `crates/hugr-fabric/src/sandbox/linux/**`
 - **Completude:** C-SBX-03.
 - **Sucesso:** a mesma política dá o mesmo resultado que no macOS.
 - **Invariantes:** detecção de suporte antes do spawn; se faltar algo, `SANDBOX_UNAVAILABLE`.
@@ -714,7 +716,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Não fazer:** binário externo sem decisão no ADR.
 
 #### SB4 · Suíte de fuga independente
-- **Agente:** Opus, que **não** implementou backend nenhum, + Codex como red team · **Depende:** SB2, SB3 · **Escreve:** `crates/hugr-omni/tests/sandbox_escape/**`
+- **Agente:** Opus, que **não** implementou backend nenhum, + Codex como red team · **Depende:** SB2, SB3 · **Escreve:** `crates/hugr-fabric/tests/sandbox_escape/**`
 - **Completude:** C-SBX-04.
 - **Sucesso:** toda tentativa das categorias do threat model é bloqueada.
 - **Invariantes:** a suíte é escrita a partir do threat model, sem ler os backends.
@@ -723,7 +725,7 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 - **Não fazer:** corrigir backend.
 
 #### SB6 · Windows (spike S5 + backend)
-- **Agente:** Opus · **Depende:** SB1 · **Escreve:** `crates/hugr-omni/src/sandbox/windows/**`, `docs/adr/0007-sandbox-windows.md`
+- **Agente:** Opus · **Depende:** SB1 · **Escreve:** `crates/hugr-fabric/src/sandbox/windows/**`, `docs/adr/0007-sandbox-windows.md`
 - **Completude:** C-SBX-05.
 - **Sucesso:** o GUARANTEES mostra exatamente o que o Windows bloqueia, e cada linha tem teste.
 - **Invariantes:** o que não for garantido vira `SANDBOX_UNAVAILABLE`.

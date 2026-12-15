@@ -35,7 +35,7 @@ impl Mode {
         }
     }
 
-    /// QA-E commands per arm (PLAN §4.2: 200). Full runs 600, except on Windows, where omni's `run()` tasks are
+    /// QA-E commands per arm (PLAN §4.2: 200). Full runs 600, except on Windows, where fabric's `run()` tasks are
     /// checked one at a time and 600 would not fit in 30 minutes.
     pub fn commands(self) -> u32 {
         match self {
@@ -71,7 +71,7 @@ pub struct Setup {
     pub mode: Mode,
     /// This run's id: the prefix of every task marker.
     pub run: String,
-    /// `--inject-orphan`: the first omni task of each runner leaves a process behind (K1's teeth).
+    /// `--inject-orphan`: the first fabric task of each runner leaves a process behind (K1's teeth).
     pub inject: bool,
 }
 

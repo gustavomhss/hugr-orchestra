@@ -45,6 +45,29 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "914a755b7c2d4af2bdcff7ce1739e2db9a1b81a9b07123d8015786ae03c0980d"
 
 [[package]]
+name = "fabric-proto"
+version = "0.1.0"
+
+[[package]]
+name = "fabric-service"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "serde",
+ "serde_json",
+ "sysinfo",
+]
+
+[[package]]
+name = "fabric-supervisor"
+version = "0.1.0"
+dependencies = [
+ "fabric-proto",
+ "libc",
+ "windows-sys",
+]
+
+[[package]]
 name = "futures"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -133,11 +156,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "hugr-omni"
+name = "hugr-fabric"
 version = "0.1.0"
 dependencies = [
+ "fabric-proto",
  "libc",
- "omni-proto",
  "regex",
  "serde",
  "serde_json",
@@ -148,10 +171,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "hugr-omni-node"
+name = "hugr-fabric-node"
 version = "0.1.0"
 dependencies = [
- "hugr-omni",
+ "hugr-fabric",
  "libc",
  "napi",
  "napi-build",
@@ -294,29 +317,6 @@ name = "omni-fixture"
 version = "0.1.0"
 dependencies = [
  "libc",
- "windows-sys",
-]
-
-[[package]]
-name = "omni-proto"
-version = "0.1.0"
-
-[[package]]
-name = "omni-service"
-version = "0.1.0"
-dependencies = [
- "libc",
- "serde",
- "serde_json",
- "sysinfo",
-]
-
-[[package]]
-name = "omni-supervisor"
-version = "0.1.0"
-dependencies = [
- "libc",
- "omni-proto",
  "windows-sys",
 ]
 

@@ -1,11 +1,15 @@
-# Preparing a hugr-omni release
+# Preparing a hugr-fabric release
+
+**HuGR - Fabric is unqualified and unpublished.** The [migration notes](docs/migration.md) explain the package and binary changes.
+All historical Omni measurements, package archives, release locks and approvals apply only to their original sources.
+Build fresh Fabric artifacts and qualify them on every required target before considering a release.
 
 The current source version is **`0.1.0`, a candidate**. This runbook prepares a reviewable release; it does not
 publish packages, reserve npm names or create tags. All nine packages retain the same version and the main
 manifest retains its eight native optional dependencies.
 
-The canonical source is Orchestra `native/omni`. The public `gustavomhss/hugr-omni` repository is its read-only
-mirror. Follow [the mirror procedure](skills/omni-release/references/mirror.md); change and review source in
+The canonical source is Orchestra `native/omni`. The public `gustavomhss/hugr-fabric` repository is its read-only
+mirror. Follow [the mirror procedure](skills/fabric-release/references/mirror.md); change and review source in
 Orchestra, then use the existing mirror workflow. [HANDOFF.md](HANDOFF.md) records current state, while
 [CHANGELOG.md](CHANGELOG.md) describes candidate behavior for users.
 The [publisher procedure](docs/release-publisher.md) fixes the intended publishing repository and the evidence
@@ -24,15 +28,15 @@ The inventory is fixed:
 
 | Package | Target | Required installed runtimes |
 | --- | --- | --- |
-| `hugr-omni` | JavaScript SDK, declarations and CLI | With each matching native package |
-| `hugr-omni-linux-x64-gnu` | Linux x64, glibc | Node, Bun, Deno |
-| `hugr-omni-linux-arm64-gnu` | Linux arm64, glibc | Node, Bun, Deno |
-| `hugr-omni-linux-x64-musl` | Linux x64, musl | Node, Bun; Deno N/A |
-| `hugr-omni-linux-arm64-musl` | Linux arm64, musl | Node, Bun; Deno N/A |
-| `hugr-omni-darwin-arm64` | macOS arm64 | Node, Bun, Deno |
-| `hugr-omni-darwin-x64` | macOS x64 | Node, Bun, Deno |
-| `@gmhs/hugr-omni-win32-x64-msvc` | Windows x64 | Node, Bun, Deno |
-| `hugr-omni-win32-arm64-msvc` | Windows arm64 | Node, Bun, Deno |
+| `hugr-fabric` | JavaScript SDK, declarations and CLI | With each matching native package |
+| `hugr-fabric-linux-x64-gnu` | Linux x64, glibc | Node, Bun, Deno |
+| `hugr-fabric-linux-arm64-gnu` | Linux arm64, glibc | Node, Bun, Deno |
+| `hugr-fabric-linux-x64-musl` | Linux x64, musl | Node, Bun; Deno N/A |
+| `hugr-fabric-linux-arm64-musl` | Linux arm64, musl | Node, Bun; Deno N/A |
+| `hugr-fabric-darwin-arm64` | macOS arm64 | Node, Bun, Deno |
+| `hugr-fabric-darwin-x64` | macOS x64 | Node, Bun, Deno |
+| `@gmhs/hugr-fabric-win32-x64-msvc` | Windows x64 | Node, Bun, Deno |
+| `hugr-fabric-win32-arm64-msvc` | Windows arm64 | Node, Bun, Deno |
 
 This is the distribution contract, not a table of newly passing targets. Python and crates.io distribution remain
 outside the v0.1 release. The Python used by Linux acceptance fixtures is a QA dependency only.
@@ -53,12 +57,14 @@ even after unpublish. See the official [npm publish rules](https://docs.npmjs.co
 The candidate lane is Orchestra
 [`.github/workflows/omni-release-linux.yml`](https://github.com/gustavomhss/hugr-orchestra/blob/dev/.github/workflows/omni-release-linux.yml).
 Use its exact checkout SHA and record the run/job URLs. Its presence, dispatch or pending status does not qualify
-the candidate. Completed assertions and retained receipts establish what passed. The current
-[Linux contracts/full-workload report](docs/evidence/qualification-2026-12-03/README.md) tracks source suites,
+the candidate. Completed assertions and retained receipts establish what passed. The historical
+[Omni Linux contracts/full-workload report](docs/evidence/qualification-2026-12-03/README.md) tracks source suites,
 installed consumers, original K4 and full QA against exact candidate receipts. The
 [previous release report](docs/evidence/release-2026-12-03/README.md) retains its own baseline source and results.
 
-**Corrected Linux candidate ef927b0 PASS.** The [current report](docs/evidence/qualification-2026-12-03/runs/ef927b0/README.md)
+### Historical Omni results
+
+**Corrected Linux candidate ef927b0 PASS.** The [original report](docs/evidence/qualification-2026-12-03/runs/ef927b0/README.md)
 retains the six Linux gate results and the exact nine-tarball K9 matrix. Native product qualification and merge
 remain blocked. [Native recovery controls](docs/evidence/qualification-2026-12-03/runs/ef927b0/native-recovery.md)
 record the causes and scoped evidence. r23 below retains its historical verdict.
@@ -76,7 +82,9 @@ r20 Rust PID K4 FAIL and r21 rustfmt FAIL with K4 NOT_RUN, each on its original 
 A documentation/evidence head requires its own applicable Linux checks. [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843)
 records canonical integration and exact mirror identity separately from runtime receipts.
 
-The owner authorized GitHub Actions for Linux, macOS arm64/x64 and Windows arm64/x64. Keep gates and runtime
+### Fabric candidate
+
+Coordinate CI for Linux, macOS arm64/x64 and Windows arm64/x64 with the release owner. Keep gates and runtime
 receipts tied to the exact source and runner. The native `omni-artifacts.yml` qualification opt-in includes K9,
 the source contracts, WP-H checks and the original QA and K4 workloads. It uses one main tarball packed on POSIX
 and verifies those same bytes on all native runners. Product execution remains in hosted CI. Publication,
@@ -128,7 +136,7 @@ Full Linux x64 glibc workloads use the existing `scripts/qa-ci.mjs` wrapper. Qua
 full invocations and all 20 negative-control invocations, the five applicable interactive programs, QA-A..E
 and K6's 1,000-task soaks. Retain full and negative outputs separately and apply the unchanged judge,
 thresholds and coverage checks. The negative phase must fail specifically because it detected the ten
-deliberately injected Omni orphans; unrelated failures cannot satisfy it. Full QA does not replace original
+deliberately injected Fabric orphans; unrelated failures cannot satisfy it. Full QA does not replace original
 K4, K8 Windows parity, other CPU/libc workload evidence or native macOS/Windows qualification.
 
 The observer and automatic Bash sessions have separate installed acceptance:
@@ -148,7 +156,7 @@ artifact identity. The current SDK/release lane does not set `HUGR_SESSION_PROOF
 No Linux result qualifies macOS/Windows service activation or the rest of the eight-package release by implication.
 
 Update [GUARANTEES.md](GUARANTEES.md), the consumer README in `bindings/node/README.md` and user-facing guides to
-match the evidence. That consumer README is the one packed into `hugr-omni`. Keep the observer, Linux Bash session
+match the evidence. That consumer README is the one packed into `hugr-fabric`. Keep the observer, Linux Bash session
 boundary and SDK guarantees distinct: installing a tarball does not activate the service, and the Bash integration
 does not intercept every process on the machine.
 
@@ -162,7 +170,7 @@ At minimum the release record contains:
 - Results and raw evidence for required contract/release checks, installed SDK, applicable service/session claims,
   WP-H and product K4. Mark N/A with the contractual reason; missing or failed checks remain open.
 - Registry observations and separately established publisher authority, with no credentials recorded.
-- Canonical-to-mirror equality: canonical Omni tree, mirror commit/tree, `Orchestra-Commit` trailer and mirror run.
+- Canonical-to-mirror equality: canonical Fabric tree, mirror commit/tree, `Orchestra-Commit` trailer and mirror run.
 - User-facing changelog and the exact qualified support/limitations presented for approval.
 
 A candidate with only Linux evidence remains a partial release candidate for the current eight-platform
@@ -179,7 +187,7 @@ The publishing path must meet W21's trusted-publishing/no-long-lived-token requi
 publisher. The current qualification workflows establish neither that identity nor a publishing job. Keep that
 step open until its actual configuration and authority have been established.
 
-The manifests identify `gustavomhss/hugr-omni` as their repository. The prepared publisher route therefore runs
+The manifests identify `gustavomhss/hugr-fabric` as their repository. The prepared publisher route therefore runs
 from that mirror, through a future `publish.yml` written at the canonical path
 `native/omni/.github/workflows/publish.yml` and synchronized by the existing mirror workflow. The
 [publisher procedure](docs/release-publisher.md) records the exact identity, nine-package authority checklist,
@@ -190,7 +198,7 @@ preparation dry-run and requires the separately authorized publication step.
 After the exact release is approved:
 
 1. Publish the eight reviewed native tarballs first. Confirm every required native name/version is available.
-2. Publish the reviewed `hugr-omni` tarball last. Its optional-dependency contract still lists all eight packages;
+2. Publish the reviewed `hugr-fabric` tarball last. Its optional-dependency contract still lists all eight packages;
    Deno resolves their packuments even when only one platform's binaries will be used.
 3. Retain publication results and run the authorized clean post-publication smoke against the registry versions.
 4. Tag the approved canonical release source on Orchestra `dev` as `omni-v<version>` through the documented mirror

@@ -1,3 +1,9 @@
+# HuGR - Fabric — Estado atual e transição
+
+Este documento preserva o histórico do Omni. Veja a [migração](docs/migration.md), as [campanhas](docs/campaigns.md) e o [procedimento de qualificação](RELEASING.md). Os resultados anteriores pertencem aos artefatos originais.
+
+---
+
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
 ## Qualificação do candidato standalone

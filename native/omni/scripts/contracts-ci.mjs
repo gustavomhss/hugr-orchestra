@@ -18,7 +18,7 @@ const out = join(directory, mode);
 const destination = join(out, "receipt.json");
 assert(!existsSync(destination), "a contract receipt already exists; do not overwrite or retry a qualification");
 mkdirSync(out, { recursive: true });
-const receipt = { schema: "hugr-omni-linux-contracts-v1", status: "running", id, mode,
+const receipt = { schema: "hugr-fabric-linux-contracts-v1", status: "running", id, mode,
   started: new Date().toISOString(), scope: mode === "rust" ? "Native debug Rust core/contract/teeth with the shipped release supervisor"
     : mode === "verify" ? "Complete Linux target contract receipts; installed SDK and workload KPIs remain separate"
     : "Unchanged checkout JS harness and binding, with exact staged release addon/supervisor; not a clean installed consumer",
@@ -55,7 +55,7 @@ try {
 } finally {
   receipt.finished = new Date().toISOString();
   writeJson(destination, receipt);
-  console.log("OMNI_CONTRACT_RECEIPT=" + JSON.stringify(receipt));
+  console.log("FABRIC_CONTRACT_RECEIPT=" + JSON.stringify(receipt));
 }
 
 function captured(dir, record, channel) {

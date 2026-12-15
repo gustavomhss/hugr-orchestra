@@ -1,5 +1,5 @@
 // Runs one scenario of `conformance/scenarios` (DSL: conformance/SPEC.md) through the public TS API (`api`: `run`,
-// `spawn`, `OmniError`). `read` lives in `read.mjs`, the matchers in `expect.mjs`, the OS oracle in `os.mjs`.
+// `spawn`, `FabricError`). `read` lives in `read.mjs`, the matchers in `expect.mjs`, the OS oracle in `os.mjs`.
 
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -71,7 +71,7 @@ class Ctx {
     check(s.expect === undefined ? {} : this.resolve(s.expect), outcome, performance.now() - started);
   }
 
-  /** The step's outcome: `{ fields }`, or `{ error }` (an `OmniError`). */
+  /** The step's outcome: `{ fields }`, or `{ error }` (a `FabricError`). */
   async act(name, target, s) {
     switch (name) {
       case "run": case "spawn": return this.start(name, target, s);
@@ -116,7 +116,7 @@ class Ctx {
     }
   }
 
-  /** `fn` makes one library call: its fields, or the `OmniError` it threw (anything else is the library's failure). */
+  /** `fn` makes one library call: its fields, or the `FabricError` it threw (anything else is the library's failure). */
   async lib(fn) {
     try {
       return { fields: await fn() };

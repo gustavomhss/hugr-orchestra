@@ -1,3 +1,9 @@
+# HuGR - Fabric — Integration
+
+Orchestra loads `hugr-fabric` from `native/omni/bindings/node` and ships `hugr_fabric.node` with `hugr-fabric-supervisor`. The [migration notes](migration.md) describe the change. The original integration decision follows under its historical names.
+
+---
+
 # hugr-omni inside HuGR Orchestra — integration plan
 
 Status: **v3** (2026-10-06, lead). §10 (round-2 amendments) overrides anything above it that it contradicts.

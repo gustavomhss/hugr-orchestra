@@ -21,7 +21,7 @@
 // this repository) holds bindings/node, crates/ and target/, which the blocks run against.
 //
 // Needs for the run: Node 22+, npm and network once (TypeScript and @types/node are cached), cargo and the repository's toolchain, git,
-// and the repository built: `cargo build --workspace --bins` and `cargo build -p hugr-omni-node`.
+// and the repository built: `cargo build --workspace --bins` and `cargo build -p hugr-fabric-node`.
 // Only the two READMEs above and docs/guide are checked: the other READMEs (qa/, bindings/node/npm/) are maintainers' build notes whose
 // commands are the CI's own. An unknown flag, or a flag without its value, is refused.
 // Exit: 0 every applicable block ran · 1 a rule or a block failed (each names file:line) · 2 a missing input/tool or bad argument.
@@ -129,7 +129,7 @@ function main() {
     if (violations.length === 0) {
       executed = true;
       violations.push(...runBlocks(plan.portable,
-        { repo, timeoutMs, cache: process.env.HUGR_README_CHECK_CACHE ?? join(tmpdir(), "hugr-omni-readme-check-ts5") }));
+        { repo, timeoutMs, cache: process.env.HUGR_README_CHECK_CACHE ?? join(tmpdir(), "hugr-fabric-readme-check-ts5") }));
     }
   }
   const count = (lang) => toRun.filter((b) => b.lang === lang && !notApplicable.includes(b)).length;

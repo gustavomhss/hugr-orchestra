@@ -1,6 +1,6 @@
 # Per-user process service protocol v2
 
-This protocol belongs to `hugr-omni-service`, independently of the frozen SDK and
+This protocol belongs to `hugr-fabric-service`, independently of the frozen SDK and
 managed-child supervisor protocol. Version 2 adds verified Linux session attribution.
 Version 1 clients receive `UNSUPPORTED_VERSION`; install matching CLI and service artifacts.
 Discovery alone never acquires ownership of external processes, standard streams,
@@ -9,13 +9,13 @@ exit status or a process tree.
 ## Native entry points
 
 ```text
-hugr-omni-service serve --state-dir /absolute/private/directory
-hugr-omni-service snapshot --json
-hugr-omni-service snapshot --state-dir /absolute/private/directory --json
-hugr-omni-service session-probe --state-dir /absolute/private/directory --json
-hugr-omni-service session --state-dir /absolute/private/directory -- PROGRAM ARGS...
-hugr-omni-service sessions --state-dir /absolute/private/directory --json
-hugr-omni-service session-stop --state-dir /absolute/private/directory --id ID --json
+hugr-fabric-service serve --state-dir /absolute/private/directory
+hugr-fabric-service snapshot --json
+hugr-fabric-service snapshot --state-dir /absolute/private/directory --json
+hugr-fabric-service session-probe --state-dir /absolute/private/directory --json
+hugr-fabric-service session --state-dir /absolute/private/directory -- PROGRAM ARGS...
+hugr-fabric-service sessions --state-dir /absolute/private/directory --json
+hugr-fabric-service session-stop --state-dir /absolute/private/directory --id ID --json
 ```
 
 `serve` supports Linux and macOS. Other platforms return `UNSUPPORTED` and a
@@ -130,14 +130,14 @@ as opaque; split a compact `pid:birth` only at its first colon.
 
 | Exit | Meaning | Shell integration action |
 | --- | --- | --- |
-| 0 | Supported environment, outside an Omni candidate cgroup | May enter one managed session |
+| 0 | Supported environment, outside a Fabric candidate cgroup | May enter one managed session |
 | 10 | Current membership belongs to a verified running session | Continue the current shell |
 | 20 | Unsupported, unavailable or uncertain | Diagnose and continue the original shell |
 
 Probe never executes a target or opens a terminal. It checks native membership,
 the private receipt, the live root identity and effective manager properties.
-`OMNI_SESSION_ID` is informative only. A forged/stale environment marker outside a
-session does not bypass entry. A cgroup component beginning `hugr-omni-session-`
+`FABRIC_SESSION_ID` is informative only. A forged/stale environment marker outside a
+session does not bypass entry. A cgroup component beginning `hugr-fabric-session-`
 blocks re-entry when its receipt or manager cannot be verified; that prefix alone
 never establishes managed ownership. Existing unsafe state is rejected in preflight.
 No automatic shell restart is attempted if an error occurs after the final exec.
@@ -153,7 +153,7 @@ The transient `.service` has `Type=exec`, `ExitType=main`, `KillMode=control-gro
 `SendSIGKILL=yes`, `TimeoutStopSec=2s`, `Restart=no`, `RemainAfterExit=no`, `Delegate=no`,
 `KillSignal=SIGTERM` and `FinalKillSignal=SIGKILL`. Systemd creates the root inside the
 cgroup. Descendants inherit membership at creation, including through `setsid` and
-double-fork. Omni never adopts an arbitrary PID or writes manager-owned cgroup files.
+double-fork. Fabric never adopts an arbitrary PID or writes manager-owned cgroup files.
 
 An internal `session-root` verifies it is the effective `MainPID`, verifies the
 activation and policy, publishes the private receipt, and execs the requested
@@ -169,13 +169,13 @@ bounded manifest of names and clears its environment before constructing the tar
 environment from those names. Variables absent in the caller remain absent even if
 present in the manager. Activation metadata (`INVOCATION_ID`, `JOURNAL_STREAM`,
 `NOTIFY_SOCKET`, `SYSTEMD_EXEC_PID`, `LISTEN_*`, `WATCHDOG_*`) is excluded, and the helper
-sets an informational `OMNI_SESSION_ID` to the real session ID. No global import occurs.
+sets an informational `FABRIC_SESSION_ID` to the real session ID. No global import occurs.
 
 Systemd transport requires UTF-8 argv, cwd, environment names and values. Names must
 be POSIX variable names; Bash exported functions are incompatible. Preflight rejects
 these cases explicitly. The name manifest is bounded to 1024 names/32 KiB; the caller
 environment to 1 MiB and target argv to 128 KiB. Values are never put in receipts,
-inventory responses or Omni diagnostics. Receipt permissions remain private even with
+inventory responses or Fabric diagnostics. Receipt permissions remain private even with
 a restrictive caller umask; existing permissions are never repaired.
 
 The exit code of `session` is the result reported by systemd, which includes cleanup.
@@ -194,10 +194,10 @@ Receipt format version 1 is distinct from IPC version 2:
 ```json
 {
   "v":1,"id":"0123456789abcdef0123456789abcdef",
-  "unit":"hugr-omni-session-0123456789abcdef0123456789abcdef.service",
+  "unit":"hugr-fabric-session-0123456789abcdef0123456789abcdef.service",
   "invocationId":"abcdef0123456789abcdef0123456789",
   "root":{"pid":4567,"birth":"boot-uuid:123456"},
-  "cgroup":"/user.slice/user-1000.slice/user@1000.service/app.slice/hugr-omni-session-0123456789abcdef0123456789abcdef.service"
+  "cgroup":"/user.slice/user-1000.slice/user@1000.service/app.slice/hugr-fabric-session-0123456789abcdef0123456789abcdef.service"
 }
 ```
 

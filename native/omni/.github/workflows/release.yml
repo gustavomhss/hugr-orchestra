@@ -1,7 +1,7 @@
 # Release: builds the eight platform packages, each on its own OS and CPU (scripts/build-artifacts.mjs, which Orchestra's
 # omni-artifacts workflow also calls), packs each with the main package and proves a clean install with npm, Bun and
 # Deno (K9; on musl, npm and Bun under Alpine: Deno has no musl build). Tarballs and receipts are retained; publishing is
-# the lead's, by hand, with the owner's yes (platform packages first, hugr-omni last). Started by hand.
+# the lead's, by hand, with the owner's yes (platform packages first, hugr-fabric last). Started by hand.
 name: release
 on:
   workflow_dispatch:

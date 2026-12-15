@@ -1,4 +1,4 @@
-//! The `std` arm: `std::process` the way a caller without hugr-omni writes it. Output is drained by a thread per pipe
+//! The `std` arm: `std::process` the way a caller without hugr-fabric writes it. Output is drained by a thread per pipe
 //! (as `Command::output` does); a timeout or a cancellation kills the root (`Child::kill`, the only stop std has); the
 //! result waits for the pipes to close, as `output()` does. The only addition is that on Unix the root starts its own
 //! process group, which changes nothing about what `kill` reaches but lets the oracle find its descendants.

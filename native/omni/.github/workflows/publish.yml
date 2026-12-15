@@ -1,4 +1,4 @@
-name: Stage approved Omni npm packages
+name: Stage approved Fabric npm packages
 
 on:
   workflow_dispatch:
@@ -15,12 +15,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: omni-npm-release
+  group: fabric-npm-release
   cancel-in-progress: false
 
 jobs:
   stage:
-    if: github.repository == 'gustavomhss/hugr-omni' && github.ref == 'refs/heads/main'
+    if: github.repository == 'gustavomhss/hugr-fabric' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     environment: npm-release
     timeout-minutes: 20
@@ -29,7 +29,7 @@ jobs:
       contents: read
       id-token: write
     env:
-      RELEASE_LOCK: docs/evidence/releases/0.1.0/scoped-release-lock.json
+      RELEASE_LOCK: docs/evidence/releases/hugr-fabric/0.1.0/scoped-release-lock.json
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -39,8 +39,8 @@ jobs:
       - name: Verify approval and the qualified mirror commit
         env:
           GH_TOKEN: ${{ github.token }}
-          APPROVED_RELEASE_LOCK_SHA256: ${{ vars.OMNI_APPROVED_RELEASE_LOCK_SHA256 }}
-          RELEASE_SOURCE_BINDING: ${{ vars.OMNI_RELEASE_SOURCE_BINDING }}
+          APPROVED_RELEASE_LOCK_SHA256: ${{ vars.FABRIC_APPROVED_RELEASE_LOCK_SHA256 }}
+          RELEASE_SOURCE_BINDING: ${{ vars.FABRIC_RELEASE_SOURCE_BINDING }}
         run: |
           python3 scripts/stage-release.py authorize "$RELEASE_LOCK"
 
@@ -52,7 +52,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.OMNI_ARTIFACTS_READ_TOKEN }}
         run: |
-          python3 scripts/stage-release.py fetch "$RELEASE_LOCK" "$RUNNER_TEMP/omni-npm"
+          python3 scripts/stage-release.py fetch "$RELEASE_LOCK" "$RUNNER_TEMP/fabric-npm"
 
       - name: Install pinned npm staging client
         run: |
@@ -64,4 +64,4 @@ jobs:
         env:
           RELEASE_PHASE: ${{ inputs.phase }}
         run: |
-          python3 scripts/stage-release.py stage "$RELEASE_LOCK" "$RUNNER_TEMP/omni-npm" "$RELEASE_PHASE"
+          python3 scripts/stage-release.py stage "$RELEASE_LOCK" "$RUNNER_TEMP/fabric-npm" "$RELEASE_PHASE"

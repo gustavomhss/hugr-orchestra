@@ -1,4 +1,4 @@
-// The skills of hugr-omni (skills/<name>/SKILL.md) are loaded by Claude Code (.claude-plugin/plugin.json) and by
+// The skills of hugr-fabric (skills/<name>/SKILL.md) are loaded by Claude Code (.claude-plugin/plugin.json) and by
 // Orchestra (`skills.paths`). This check keeps them loadable and keeps what they say tied to the code and the docs.
 //
 // Scope: these checks catch honest drift by our own contributors (a renamed option, a moved heading, a skill a loader
@@ -16,15 +16,15 @@
 //   - every inline code span that is, or starts with (followed by `:`, `(` or `=`), an identifier of one of two shapes
 //     is checked against bindings/node/index.d.ts (read with surface-check/dts.mjs):
 //       option shape  lowerCamelCase with at least one hump (`timeoutMs`, `droppedBytes`): a name of the surface;
-//       code shape    upper case with two letters or more, `_` allowed (`NOT_FOUND`, `IO`): an `OmniError` code;
+//       code shape    upper case with two letters or more, `_` allowed (`NOT_FOUND`, `IO`): a `FabricError` code;
 //     anything else (a dotted path, a lower-case word, a sentence, fenced code) is not looked at. A shaped identifier
-//     that is not omni's (`PATH`, `killSignal`) must be listed in FOREIGN, one per line with a `# why`; an entry that
-//     omni does have, that no skill uses, or that is listed twice is a violation (the ledger cannot rot).
+//     that is not fabric's (`PATH`, `killSignal`) must be listed in FOREIGN, one per line with a `# why`; an entry that
+//     fabric does have, that no skill uses, or that is listed twice is a violation (the ledger cannot rot).
 // Plus .claude-plugin/plugin.json: valid JSON with a kebab-case `name`; any `skills` path it adds exists.
 //
 //   node scripts/skill-check/check.mjs [--root <package root>]
 // Exit: 0 holds · 1 violations (each names file:line) · 2 an input cannot be read (no skill at all, no index.d.ts,
-// no OmniError codes, no ledger), or an argument is unknown.
+// no FabricError codes, no ledger), or an argument is unknown.
 
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
@@ -64,13 +64,13 @@ const entries = (root, dir) => {
   }
 };
 
-/** What omni's TypeScript surface names: every segment of every item, and the `OmniError` codes. */
+/** What fabric's TypeScript surface names: every segment of every item, and the `FabricError` codes. */
 function surface(root) {
   const text = read(root, DTS);
   const names = new Set(tsSurface(text, DTS).flatMap((item) => item.split(".")));
-  const union = /class\s+OmniError\b[\s\S]*?\breadonly\s+code\s*:([^;]*);/.exec(text);
+  const union = /class\s+FabricError\b[\s\S]*?\breadonly\s+code\s*:([^;]*);/.exec(text);
   const codes = new Set(union ? [...union[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]) : []);
-  if (codes.size === 0) throw new Unreadable(`${DTS}: no \`OmniError\` code union found (the codes came back EMPTY)`);
+  if (codes.size === 0) throw new Unreadable(`${DTS}: no \`FabricError\` code union found (the codes came back EMPTY)`);
   return { names, codes };
 }
 
@@ -86,7 +86,7 @@ function ledger(root, known) {
     else if (!/#\s*\S/.test(raw)) out.push(`${where}: \`${line}\` says no reason; add \`# why\` (whose name it is)`);
     if (ids.has(line)) out.push(`${where}: \`${line}\` is listed twice (first on line ${ids.get(line)})`);
     else ids.set(line, i + 1);
-    if (known.names.has(line) || known.codes.has(line)) out.push(`${where}: \`${line}\` is omni's own (bindings/node/index.d.ts), not foreign; remove it`);
+    if (known.names.has(line) || known.codes.has(line)) out.push(`${where}: \`${line}\` is fabric's own (bindings/node/index.d.ts), not foreign; remove it`);
   });
   return { ids, out };
 }
@@ -134,7 +134,7 @@ function checkFile(root, path, lines, first, known, foreign, used) {
       continue;
     }
     if (option && !known.names.has(id)) out.push(`${path}:${line}: \`${id}\` is not a name of ${DTS} (a renamed or invented option?); if it is another library's, list it in ${FOREIGN}`);
-    if (code && !known.codes.has(id)) out.push(`${path}:${line}: \`${id}\` is not an \`OmniError\` code of ${DTS}; if it is another name (an env var, a signal), list it in ${FOREIGN}`);
+    if (code && !known.codes.has(id)) out.push(`${path}:${line}: \`${id}\` is not an \`FabricError\` code of ${DTS}; if it is another name (an env var, a signal), list it in ${FOREIGN}`);
   }
   return { out, linked, checked, links: found.links.length };
 }

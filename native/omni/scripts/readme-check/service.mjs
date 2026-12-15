@@ -9,11 +9,11 @@ import { commands, extract } from "./blocks.mjs";
 export const SERVICE_DOCS = ["README.md", "bindings/node/README.md", "docs/guide/service.md"];
 export const LINUX_SERVICE_REASON = "Linux/systemd Bash only; a release still requires the Linux execution receipt";
 const INSTALLED = [
-  ["omni install", "omni sessions enable --shell bash"],
-  ["omni sessions status", "omni sessions list", "omni status", "omni ps"],
+  ["hugr-fabric install", "hugr-fabric sessions enable --shell bash"],
+  ["hugr-fabric sessions status", "hugr-fabric sessions list", "hugr-fabric status", "hugr-fabric ps"],
 ];
 const SOURCE = [
-  "cargo build --locked --release -p omni-service -p omni-supervisor -p hugr-omni-node",
+  "cargo build --locked --release -p fabric-service -p fabric-supervisor -p hugr-fabric-node",
   "node bindings/node/cli/main.cjs install",
   "node bindings/node/cli/main.cjs sessions enable --shell bash",
 ];
@@ -33,7 +33,7 @@ export function executable(command, env) {
 export function serviceMode(block, root) {
   if (block.lang !== "sh") return null;
   const rows = commands(block.code);
-  if (!rows.some(({ line }) => /^omni(?:\s|$)|^node\s+bindings\/node\/cli\/main\.cjs(?:\s|$)/.test(line))) return null;
+  if (!rows.some(({ line }) => /^hugr-fabric(?:\s|$)|^node\s+bindings\/node\/cli\/main\.cjs(?:\s|$)/.test(line))) return null;
   const file = root ? relative(root, resolve(root, block.file)).replaceAll("\\", "/") : block.file;
   assert(SERVICE_DOCS.includes(file), `${block.file}:${block.line}: service commands require a recognized service document`);
   assert(rows.length && rows.every(({ argv }) => argv), `${block.file}:${block.line}: service commands must be simple commands`);
@@ -88,20 +88,20 @@ export function serviceContext(root, receiptPath) {
   assert.equal(k9.identity.os, "linux");
   assert.equal(k9.identity.cpu, "x64");
   assert.equal(k9.runtimeSha256, fileHash(process.execPath), "service-docs Node differs from the K9 runtime");
-  assert.deepEqual(k9.tarballs.map(({ name }) => name).sort(), ["hugr-omni", "hugr-omni-linux-x64-gnu"]);
+  assert.deepEqual(k9.tarballs.map(({ name }) => name).sort(), ["hugr-fabric", "hugr-fabric-linux-x64-gnu"]);
   for (const { sha256 } of k9.tarballs) assert.match(sha256, /^[0-9a-f]{64}$/);
   return { source: sourceIdentity(root), blocks: serviceBlocks(root),
     execution: { sourceCwd: realpathSync(root), nodeExecutable: realpathSync(process.execPath),
       cargoExecutable: executable("cargo", { PATH: dirname(realpathSync(process.execPath)) + ":" + process.env.PATH }) },
     documents: Object.fromEntries(SERVICE_DOCS.map((file) => [file, fileHash(join(root, file))])),
     package: { name: manifest.name, version: manifest.version, manifestSha256: fileHash(manifestPath),
-      k9ReceiptSha256: fileHash(k9Path), tarballs: k9.tarballs, serviceSha256: k9.sha256["hugr-omni-service"] },
+      k9ReceiptSha256: fileHash(k9Path), tarballs: k9.tarballs, serviceSha256: k9.sha256["hugr-fabric-service"] },
     cli: cliHashes(join(root, "bindings/node/cli")), loaderSha256: fileHash(join(root, "bindings/node/index.js")), nodeSha256: k9.runtimeSha256 };
 }
 
 /** Pure receipt controls; a passing command record must match every current file, block and argv. */
 export function validateServiceReceipt(receipt, expected) {
-  assert.equal(receipt.schema, "hugr-omni-service-docs-v1", "not a service-docs receipt");
+  assert.equal(receipt.schema, "hugr-fabric-service-docs-v1", "not a service-docs receipt");
   assert.equal(receipt.status, "pass", "service-docs execution did not pass");
   assert.deepEqual(receipt.source, expected.source, "service-docs source differs from this checkout");
   assert.deepEqual(receipt.documents, expected.documents, "a service document changed after execution");

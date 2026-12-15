@@ -12,7 +12,7 @@ if (-not $IsWindows -or
 
 $pin = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'vendor-conpty.json') | ConvertFrom-Json -AsHashtable
 $architecture = $pin.architectures[$Cpu]
-$scratch = Join-Path ([IO.Path]::GetTempPath()) ('omni-conpty-' + [Guid]::NewGuid().ToString('N'))
+$scratch = Join-Path ([IO.Path]::GetTempPath()) ('fabric-conpty-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $scratch | Out-Null
 
 function Assert-Hash([string]$File, [string]$Expected) {

@@ -1,28 +1,31 @@
-# hugr-omni
+# HuGR - Fabric
+
+Users of `hugr-omni` should disable the old Bash integration with `omni sessions disable` before enabling Fabric.
+Use separate state directories and [follow the migration notes](https://github.com/gustavomhss/hugr-fabric/blob/main/docs/migration.md).
 
 Run processes and terminals from TypeScript (Node, Bun, Deno), or enable automatic Linux Bash sessions for
 ordinary commands and agents. The SDK owns the processes it starts and stops their supervised tree on stop,
 timeout, cancel or scope exit, within the documented platform limits. The standalone service needs no Orchestra
 installation or agent adapter. This version is a pre-release candidate; current qualification is documented in
-https://github.com/gustavomhss/hugr-omni/blob/main/RELEASING.md.
+https://github.com/gustavomhss/hugr-fabric/blob/main/RELEASING.md.
 
 ## Standalone service and automatic sessions
 
-After installing the identified candidate, run `omni install` and `omni sessions enable --shell bash` once,
+After installing the identified candidate, run `hugr-fabric install` and `hugr-fabric sessions enable --shell bash` once,
 then open a new interactive Bash terminal. Commands and agents launched there inherit its managed session,
-without a per-command prefix or SDK import. `omni sessions list`, `omni ps` and `omni doctor` show the actual
+without a per-command prefix or SDK import. `hugr-fabric sessions list`, `hugr-fabric ps` and `hugr-fabric doctor` show the actual
 sessions, process coverage and capabilities. Installing the npm package itself activates neither feature.
 
 Automatic sessions require Linux, cgroup v2 and a systemd user manager version 254 or newer. Bash owns the
 session: its exit or crash cleans remaining members. Exiting a child agent while Bash stays open does not end
 that session. Observer restart preserves workloads. Existing processes and launches outside the enabled Bash
-boundary remain **observed**, with no tree containment or captured output. `omni sessions disable` removes
-onboarding for future terminals; `omni uninstall` removes the observer and preserves running workloads.
+boundary remain **observed**, with no tree containment or captured output. `hugr-fabric sessions disable` removes
+onboarding for future terminals; `hugr-fabric uninstall` removes the observer and preserves running workloads.
 
 Linux also supports explicit identity-checked pidfd signalling. macOS discovery/LaunchAgent support is
 experimental; Windows service activation is unavailable. The SDK below has its own supervisor and guarantees.
 
-Guide: https://github.com/gustavomhss/hugr-omni/blob/main/docs/guide/service.md
+Guide: https://github.com/gustavomhss/hugr-fabric/blob/main/docs/guide/service.md
 
 ## Install
 
@@ -30,9 +33,9 @@ Before publication, use the main and matching native tarballs identified in `REL
 commands below describe the intended published installation; they do not identify or qualify this candidate.
 
 ```sh
-npm install hugr-omni     # Node
-bun add hugr-omni         # Bun
-deno add npm:hugr-omni    # Deno
+npm install hugr-fabric     # Node
+bun add hugr-fabric         # Bun
+deno add npm:hugr-fabric    # Deno
 ```
 
 In a fresh Node project, run `npm pkg set type=module` (or use `.mts` files) for top-level `await`, and
@@ -48,7 +51,7 @@ downloads an executable outside the package manager.
 In a project that has an `npm run dev`:
 
 ```ts quickstart
-import { run, spawn } from "hugr-omni";
+import { run, spawn } from "hugr-fabric";
 
 const r = await run("git", ["status", "--short"], { timeoutMs: 10_000 });
 console.log(r.success, r.stdout);
@@ -59,26 +62,26 @@ console.log(await server.processes()); // every process the server started, with
 // leaving the scope stops the server and everything it started
 ```
 
-CommonJS works too: `const { run, spawn } = require("hugr-omni")`. `await using` needs Node 24+, Bun, Deno, or TypeScript
+CommonJS works too: `const { run, spawn } = require("hugr-fabric")`. `await using` needs Node 24+, Bun, Deno, or TypeScript
 5.2+ compiling for Node 22; elsewhere write `try { ... } finally { await server.stop(); }`.
 
 ## More
 
-- Source, issues and the Rust core: https://github.com/gustavomhss/hugr-omni
+- Source, issues and the Rust core: https://github.com/gustavomhss/hugr-fabric
 - Recipes for agents (dev server, tests with a timeout, interactive terminal, cleanup; `env`, `inheritEnv`, `cwd`,
-  `stdin`, `mergeStderr`, reading a result, a shell): https://github.com/gustavomhss/hugr-omni/blob/main/docs/guide/recipes.md
-- Every function, option and result field: https://github.com/gustavomhss/hugr-omni/blob/main/docs/api-contract.md
-- What holds on each OS, and the evidence: https://github.com/gustavomhss/hugr-omni/blob/main/GUARANTEES.md
+  `stdin`, `mergeStderr`, reading a result, a shell): https://github.com/gustavomhss/hugr-fabric/blob/main/docs/guide/recipes.md
+- Every function, option and result field: https://github.com/gustavomhss/hugr-fabric/blob/main/docs/api-contract.md
+- What holds on each OS, and the evidence: https://github.com/gustavomhss/hugr-fabric/blob/main/GUARANTEES.md
 
 Licensed under either of Apache License 2.0 or MIT, at your option.
 
 <!-- module-contract:start (generated by script/module-readme.ts from script/module-architecture.json; do not edit) -->
 ## Module contract
-- Package: `hugr-omni` at `native/omni/bindings/node` (alias `omni/bindings/node`)
+- Package: `hugr-fabric` at `native/omni/bindings/node` (alias `fabric/bindings/node`)
 - Summary: Node bindings that run processes and terminals with the same tested behavior on every platform.
 - Layer: `native`; may depend on: nothing (base layer)
 - Status: `canonical`
-- Owner: Omni maintainer
+- Owner: Fabric maintainer
 - Public entry: `main` field (`index.js`)
 - Legacy and compatibility: none
 - Enforced by `bun run check:boundaries`; exceptions in `script/boundary-ledger.json`.

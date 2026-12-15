@@ -1,33 +1,35 @@
 # npm publisher preparation
 
-Status: **PUBLISHER PREPARED; NPM TRUSTED CONFIGURATIONS NOT VERIFIED**.
+**Blocked pending Fabric qualification and npm authority verification.**
 
-This procedure prepares W21's publication step. The [scoped content lock](evidence/releases/0.1.0/scoped-release-lock.json)
-fixes all nine tarballs and records their applicable evidence. [RELEASING.md](../RELEASING.md) owns the
-qualification requirements and approval order.
+The [Omni content lock](evidence/releases/0.1.0/scoped-release-lock.json) only describes previously built Omni bytes.
+Use [RELEASING.md](../RELEASING.md) to qualify all nine Fabric packages. The manual publisher requires a new
+`hugr-fabric/npm-content-lock@1` manifest with status `locked` at
+`docs/evidence/releases/hugr-fabric/0.1.0/scoped-release-lock.json` and its own adjacent Windows reconstruction
+recipe. Neither exists yet. The workflow cannot reuse Omni approvals, recipes or release bindings.
 
 ## Publishing identity
 
-The main manifest names `git+https://github.com/gustavomhss/hugr-omni.git` in `repository.url`.
+The main manifest names `git+https://github.com/gustavomhss/hugr-fabric.git` in `repository.url`.
 `bindings/node/npm/pack.mjs` copies that repository metadata into each native package. Preserve that identity
 for the standalone distribution and prepare the following route:
 
 | Field | Prepared value | Current state |
 | --- | --- | --- |
 | Source of changes | `gustavomhss/hugr-orchestra`, `native/omni` | Canonical source |
-| Publishing repository | `gustavomhss/hugr-omni` | Matches package repository metadata |
+| Publishing repository | `gustavomhss/hugr-fabric` | Matches package repository metadata |
 | Source workflow | `native/omni/.github/workflows/publish.yml` | GitHub Actions manual dispatch |
 | Mirrored workflow | `.github/workflows/publish.yml` | Canonical mirror sync |
-| npm provider | GitHub Actions | NOT_CONFIGURED |
-| npm GitHub owner/repository fields | `gustavomhss` / `hugr-omni` | NOT_VERIFIED on npm |
+| npm provider | GitHub Actions | NOT_VERIFIED |
+| npm GitHub owner/repository fields | `gustavomhss` / `hugr-fabric` | NOT_VERIFIED on npm |
 | npm workflow filename field | `publish.yml` | NOT_VERIFIED on npm |
-| npm account and package authority | `gmhs` | Maintainer of the nine registered names |
-| GitHub environment | `npm-release` | Required reviewer and administrator bypass disabled |
+| npm account and package authority | `gmhs` | NOT_VERIFIED for the nine Fabric names |
+| GitHub environment | `npm-release` | Verify required reviewer and disabled administrator bypass |
 
 The mirror receives the publisher through the existing Orchestra sync. `publish.yml` reads
-`OMNI_RELEASE_SOURCE_BINDING` in the protected environment. Its JSON holds `content_lock_sha256`,
+`FABRIC_RELEASE_SOURCE_BINDING` in the protected environment. Its JSON holds `content_lock_sha256`,
 `canonical_commit`, `mirror_commit` and `mirror_tree`, verified after integration. Preserve the content lock
-byte for byte. Set the separate `OMNI_APPROVED_RELEASE_LOCK_SHA256` only after the exact release is approved.
+byte for byte. Set the separate `FABRIC_APPROVED_RELEASE_LOCK_SHA256` only after the exact release is approved.
 The canonical Actions ZIPs require an Actions-read credential in `OMNI_ARTIFACTS_READ_TOKEN`. The publisher
 retrieves seven archives unchanged and reproduces the two revised tarballs with the pinned recipe and Node
 22.17.1, verifying all nine hashes before staging. Refresh the evidence transport if the GitHub artifacts expire.
@@ -71,7 +73,7 @@ bootstrap route with the owner before configuring per-package trust.
 
 The final scoped inventory already has nine public placeholders. During the authorized release window, use
 the exact package names in `scoped-release-lock.json` and check each package with `npm trust list <name>`.
-For each missing configuration, run `npm trust github <name> --repo gustavomhss/hugr-omni --file publish.yml
+For each missing configuration, run `npm trust github <name> --repo gustavomhss/hugr-fabric --file publish.yml
 --env npm-release --allow-stage-publish --yes` using npm 11.21.3. A maintainer completes the npm 2FA prompt
 and reads back the saved configuration. The workflow is authorized to stage only. Keep the deployment
 environment's approval digest unset during npm configuration. [npm trust CLI](https://docs.npmjs.com/cli/v11/commands/npm-trust/)
@@ -91,7 +93,7 @@ After the complete candidate and its exact publication are approved:
    W21 requires trusted publishing without a long-lived npm token.
 4. Publish the eight native packages. Confirm all eight required name/version pairs and compare the downloaded
    registry tarballs with their approved hashes. Record registry integrity metadata separately.
-5. Publish `hugr-omni` only after all eight native packages are available. Retain its publication result and
+5. Publish `hugr-fabric` only after all eight native packages are available. Retain its publication result and
    verify its registry bytes against the approved main tarball.
 6. Run the authorized registry installation smoke. Retain per-target/runtime results and exact package
    versions, then follow the canonical tag procedure in RELEASING.md. Tagging and native multi-OS execution

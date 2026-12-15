@@ -1,8 +1,8 @@
-# Identifiers the skills name in `code` that are not hugr-omni's TypeScript surface (bindings/node/index.d.ts) but
-# have its option shape (lowerCamelCase) or its error-code shape (UPPER_CASE). check.mjs refuses an entry omni has,
+# Identifiers the skills name in `code` that are not hugr-fabric's TypeScript surface (bindings/node/index.d.ts) but
+# have its option shape (lowerCamelCase) or its error-code shape (UPPER_CASE). check.mjs refuses an entry fabric has,
 # an entry no skill uses, a duplicate, and an entry without a `# why`.
 
-# Node child_process, cross-spawn, execa, node-pty / bun-pty (omni-migrate, omni-lifecycle)
+# Node child_process, cross-spawn, execa, node-pty / bun-pty (fabric-migrate, fabric-lifecycle)
 crossSpawn                 # cross-spawn's default export
 execFile                   # node:child_process
 spawnSync                  # node:child_process
@@ -32,10 +32,10 @@ HUGR_SDK_PROOF             # installed SDK acceptance input to bindings/node/npm
 ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER  # Orchestra's switch (integration plan D-L1)
 OMNI_MIRROR_DEPLOY_KEY     # Orchestra CI secret (WP6)
 PRE_RELEASE_INSTALL        # scripts/readme-check/blocks.mjs constant
-VERSION                    # omni-proto protocol version constant
+VERSION                    # fabric-proto protocol version constant
 VCRUNTIME                  # the MSVC runtime DLL family
 
-# OS APIs (omni-os-traps)
+# OS APIs (fabric-os-traps)
 CREATE_NEW_PROCESS_GROUP   # Win32 process creation flag
 PROC_THREAD_ATTRIBUTE_HANDLE_LIST  # Win32 attribute
 POSIX_SPAWN_CLOEXEC_DEFAULT  # macOS posix_spawn flag

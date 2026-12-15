@@ -1,10 +1,10 @@
 # npm packaging (W14, ADR-0004)
 
-Nine packages, one version. `hugr-omni` carries `index.js`, `index.d.ts`, and the `omni` CLI, with no native file or
-lifecycle scripts. Its eight `optionalDependencies` carry `hugr-omni.node`, `hugr-omni-supervisor`, and
-`hugr-omni-service` (`.exe` on Windows). Both executables are static musl builds on Linux. The platform packages
+Nine packages, one version. `hugr-fabric` carries `index.js`, `index.d.ts`, and the `hugr-fabric` CLI, with no native file or
+lifecycle scripts. Its eight `optionalDependencies` carry `hugr-fabric.node`, `hugr-fabric-supervisor`, and
+`hugr-fabric-service` (`.exe` on Windows). Both executables are static musl builds on Linux. The platform packages
 declare `os`/`cpu`/`libc`. Installation resolves packaged files without compiling or starting a background service;
-`omni install` explicitly activates the service. The CLI tests remain in the repository. Nothing here publishes.
+`hugr-fabric install` explicitly activates the service. The CLI tests remain in the repository. Nothing here publishes.
 
 The checkout package at `bindings/node/package.json` is private and uses native binaries built from this source;
 installing its workspace does not download published platform packages. Its public distribution manifest is
@@ -47,7 +47,7 @@ lane at Orchestra `.github/workflows/omni-release-linux.yml` reuses the same bui
 for the authorized Linux targets. Per id the builder runs
 the build of the table's column with its check: zig with the glibc 2.17 floor read by `objdump -T`; Alpine with the
 addon's musl `DT_NEEDED` read by `readelf -d`; native, and on Windows no `vcruntime`/`msvcp` in any shipped import table.
-The script stages `hugr_omni.node`, `hugr-omni-supervisor[.exe]`, and `hugr-omni-service[.exe]` under `<out>/<id>/`.
+The script stages `hugr_fabric.node`, `hugr-fabric-supervisor[.exe]`, and `hugr-fabric-service[.exe]` under `<out>/<id>/`.
 On POSIX, restore the execute bit on both executables after downloading a GitHub artifact. The zig rows need `zig`
 and `cargo-zigbuild` on the PATH, and the Alpine rows need Docker on a host of the target's CPU.
 
@@ -59,7 +59,7 @@ target/ABI, runtime identity, binary and tarball hashes, manifests and completed
 The Windows distribution stage uses Microsoft.Windows.Console.ConPTY `1.25.261109001` by default. The builder
 checks the pinned NuGet archive hash and signature, the matching PE architecture, the binary hashes, the
 Authenticode signatures and pinned Microsoft signer, and the hash of the MIT license. Each Windows native package
-carries `conpty.dll`, `OpenConsole.exe`, and `LICENSE-Microsoft-ConPTY.txt` alongside `hugr-omni-supervisor.exe`.
+carries `conpty.dll`, `OpenConsole.exe`, and `LICENSE-Microsoft-ConPTY.txt` alongside `hugr-fabric-supervisor.exe`.
 The archive, package entries and license are pinned in the [ConPTY source manifest](../../../scripts/vendor-conpty.json).
 
 The builder enables the supervisor's `vendor-conpty` Cargo feature and writes `dist/omni/<id>/proof.json` with
@@ -67,8 +67,8 @@ source identity and file hashes, plus signature evidence in `checks.vendorConpty
 use that stage for the same checkout. Pack into `dist/npm` to keep the stage available throughout verification.
 Windows K9 checks the installed payload against the stage and runs the original quickstart.
 
-Run these commands from the Omni root, `native/omni` in Orchestra. Prepare the canonical main tarball once from the
-same checkout on POSIX and make it available as `hugr-omni-0.1.0.tgz` in `RUNNER_TEMP` on each Windows runner.
+Run these commands from the Fabric root, `native/omni` in Orchestra. Prepare the canonical main tarball once from the
+same checkout on POSIX and make it available as `hugr-fabric-0.1.0.tgz` in `RUNNER_TEMP` on each Windows runner.
 
 ```sh
 node bindings/node/npm/pack.mjs dist/npm-main --main-only
@@ -82,7 +82,7 @@ On Windows use the matching native Node, PowerShell (`pwsh`), Rust/MSVC, Bun and
 ```powershell
 node scripts/build-artifacts.mjs win32-x64-msvc
 node bindings/node/npm/pack.mjs dist/npm win32-x64-msvc
-Copy-Item -LiteralPath (Join-Path $env:RUNNER_TEMP 'hugr-omni-0.1.0.tgz') -Destination dist/npm/tarballs/ -Force
+Copy-Item -LiteralPath (Join-Path $env:RUNNER_TEMP 'hugr-fabric-0.1.0.tgz') -Destination dist/npm/tarballs/ -Force
 node bindings/node/npm/verify.mjs dist/npm/tarballs node
 node bindings/node/npm/verify.mjs dist/npm/tarballs bun
 node bindings/node/npm/verify.mjs dist/npm/tarballs deno
@@ -93,14 +93,14 @@ node bindings/node/npm/verify.mjs dist/npm/tarballs deno
 ```powershell
 node scripts/build-artifacts.mjs win32-arm64-msvc
 node bindings/node/npm/pack.mjs dist/npm win32-arm64-msvc
-Copy-Item -LiteralPath (Join-Path $env:RUNNER_TEMP 'hugr-omni-0.1.0.tgz') -Destination dist/npm/tarballs/ -Force
+Copy-Item -LiteralPath (Join-Path $env:RUNNER_TEMP 'hugr-fabric-0.1.0.tgz') -Destination dist/npm/tarballs/ -Force
 node bindings/node/npm/verify.mjs dist/npm/tarballs node
 node bindings/node/npm/verify.mjs dist/npm/tarballs bun
 node bindings/node/npm/verify.mjs dist/npm/tarballs deno
 ```
 
 Ordinary Windows Cargo builds use the in-box ConPTY. For a source-only experiment, opt into
-`--features omni-supervisor/vendor-conpty` and place the verified `conpty.dll` and `OpenConsole.exe` next to the
+`--features fabric-supervisor/vendor-conpty` and place the verified `conpty.dll` and `OpenConsole.exe` next to the
 supervisor executable. Create npm packages through the signed distribution stage above.
 
 ## Build (always with an explicit `--target`, so the files land in `target/<triple>/release/`)
@@ -108,31 +108,31 @@ supervisor executable. Create npm packages through the signed distribution stage
 ```sh
 # macOS (Intel builds both; arm64 cross-compiles, it only runs on an Apple-silicon Mac)
 rustup target add x86_64-apple-darwin aarch64-apple-darwin
-cargo build --release -p hugr-omni-node -p omni-supervisor -p omni-service --target x86_64-apple-darwin
-cargo build --release -p hugr-omni-node -p omni-supervisor -p omni-service --target aarch64-apple-darwin
+cargo build --release -p hugr-fabric-node -p fabric-supervisor -p fabric-service --target x86_64-apple-darwin
+cargo build --release -p hugr-fabric-node -p fabric-supervisor -p fabric-service --target aarch64-apple-darwin
 
 # Windows source builds, on the matching native toolchain
-cargo build --release -p hugr-omni-node -p omni-supervisor -p omni-service --target x86_64-pc-windows-msvc
-cargo build --release -p hugr-omni-node -p omni-supervisor -p omni-service --target aarch64-pc-windows-msvc
+cargo build --release -p hugr-fabric-node -p fabric-supervisor -p fabric-service --target x86_64-pc-windows-msvc
+cargo build --release -p hugr-fabric-node -p fabric-supervisor -p fabric-service --target aarch64-pc-windows-msvc
 
 # Linux musl, inside Alpine on a host of that CPU: the supervisor static (the default), then the addon with -crt-static
 # (only for it: it must never reach the supervisor, so it is not in .cargo/config.toml)
 docker run --rm -v "$PWD":/w -w /w rust:1-alpine sh -euc 'apk add --no-cache gcc musl-dev >/dev/null; rustup toolchain install
-cargo build --release -p omni-supervisor -p omni-service --target x86_64-unknown-linux-musl
-  RUSTFLAGS="-C target-feature=-crt-static" cargo build --release -p hugr-omni-node --target x86_64-unknown-linux-musl'
+cargo build --release -p fabric-supervisor -p fabric-service --target x86_64-unknown-linux-musl
+  RUSTFLAGS="-C target-feature=-crt-static" cargo build --release -p hugr-fabric-node --target x86_64-unknown-linux-musl'
 
 # Linux, from macOS or Linux with zig and cargo-zigbuild (the `.2.17` is the glibc floor; measured: GLIBC_2.17)
 rustup target add x86_64-unknown-linux-gnu aarch64-unknown-linux-gnu x86_64-unknown-linux-musl aarch64-unknown-linux-musl
-cargo zigbuild --release -p hugr-omni-node --target x86_64-unknown-linux-gnu.2.17
-cargo zigbuild --release -p omni-supervisor -p omni-service --target x86_64-unknown-linux-musl
+cargo zigbuild --release -p hugr-fabric-node --target x86_64-unknown-linux-gnu.2.17
+cargo zigbuild --release -p fabric-supervisor -p fabric-service --target x86_64-unknown-linux-musl
 # aarch64: zig 0.16 with cargo-zigbuild 0.19.8 rejects `-Wl,--fix-cortex-a53-843419`, which rustc passes. A linker
 # wrapper drops it (not needed once the tools accept the flag; then use `cargo zigbuild` as above):
 printf '%s\n' '#!/bin/bash' 'a=(); for x in "$@"; do [ "$x" = "-Wl,--fix-cortex-a53-843419" ] || a+=("$x"); done' \
   'exec cargo-zigbuild zig cc -- -g -target "$ZIGTARGET" "${a[@]}"' > /tmp/zigcc && chmod +x /tmp/zigcc
 ZIGTARGET=aarch64-linux-gnu.2.17 CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=/tmp/zigcc \
-  cargo build --release -p hugr-omni-node --target aarch64-unknown-linux-gnu
+  cargo build --release -p hugr-fabric-node --target aarch64-unknown-linux-gnu
 ZIGTARGET=aarch64-linux-musl CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER=/tmp/zigcc \
-  cargo build --release -p omni-supervisor -p omni-service --target aarch64-unknown-linux-musl
+  cargo build --release -p fabric-supervisor -p fabric-service --target aarch64-unknown-linux-musl
 ```
 
 ## Pack and prove
@@ -150,8 +150,8 @@ at `bindings/node/npm/package.json` lists all eight platform packages at its own
 public package versions together when the version changes; the packer rejects metadata drift. Building a
 subset qualifies those targets. Publication requires all eight platform packages.
 
-`verify.mjs` serves the tarballs from a localhost registry, installs `hugr-omni` into an empty project with npm,
-`bun install` or `deno install` (empty cache, no `HUGR_OMNI_*` variable), checks the matching native package and its
+`verify.mjs` serves the tarballs from a localhost registry, installs `hugr-fabric` into an empty project with npm,
+`bun install` or `deno install` (empty cache, no `HUGR_FABRIC_*` variable), checks the matching native package and its
 supervisor/service with no lifecycle scripts, and rejects incompatible OS/CPU packages. Bun and Deno may install
 the same-CPU Linux package for the other libc because they do not filter `libc`; the loader still selects the host's
 ABI. Registry-fixture metadata for other targets is not evidence for their binaries. The verifier runs
@@ -180,7 +180,7 @@ The consumer job builds the three binaries, rejects wrong CPU/empty mutations, p
 with `HUGR_SERVICE_PROOF=1`. This additionally calls `scripts/service-ci.mjs` in GitHub Actions.
 
 The service proof runs as the existing unprivileged Actions user on a disposable runner, with a private temporary
-consumer/state directory and the account's real home for service registration. It first requires the Omni unit and
+consumer/state directory and the account's real home for service registration. It first requires the Fabric unit and
 plist to be absent. From the installed package it checks independent process discovery, identity mismatch rejection, one identified signal, daemon
 restart, idempotent install, and uninstall that preserves an independent process and existing state data. Its
 consumer directory contains spaces and literal `$`/`%` characters. If the harness starts the user manager, it first
@@ -231,15 +231,15 @@ docker run --rm -v "$PWD":/w -w /w node:22-alpine sh -euc 'apk add --no-cache gi
 # Linux: the musl supervisor release is already built. The addon is the one that ships: built with zig at the
 # glibc 2.17 floor (never natively against the image's glibc 2.39), its floor checked, then installed and run.
 pip install --user ziglang && cargo install --locked cargo-zigbuild
-cargo zigbuild --release -p hugr-omni-node --target x86_64-unknown-linux-gnu.2.17
-F=$(objdump -T target/x86_64-unknown-linux-gnu/release/libhugr_omni_node.so | grep -o 'GLIBC_[0-9.]*' | sort -V | tail -1)
+cargo zigbuild --release -p hugr-fabric-node --target x86_64-unknown-linux-gnu.2.17
+F=$(objdump -T target/x86_64-unknown-linux-gnu/release/libhugr_fabric_node.so | grep -o 'GLIBC_[0-9.]*' | sort -V | tail -1)
 [ "$F" = GLIBC_2.17 ] || { echo "the addon needs $F, above the 2.17 floor"; exit 1; }
 node bindings/node/npm/pack.mjs dist linux-x64-gnu
 for rt in node bun deno; do HUGR_BUN="npx -y bun@1" HUGR_DENO="npx -y deno@2" node bindings/node/npm/verify.mjs dist/tarballs $rt; done
 
 # macOS (whatever its CPU is)
 T=$(rustc -vV | sed -n 's/^host: //p'); case "$T" in aarch64*) ID=darwin-arm64;; *) ID=darwin-x64;; esac
-cargo build --release -p hugr-omni-node -p omni-supervisor -p omni-service --target "$T"
+cargo build --release -p hugr-fabric-node -p fabric-supervisor -p fabric-service --target "$T"
 node bindings/node/npm/pack.mjs dist "$ID"
 for rt in node bun deno; do HUGR_BUN="npx -y bun@1" HUGR_DENO="npx -y deno@2" node bindings/node/npm/verify.mjs dist/tarballs $rt; done
 ```
@@ -252,6 +252,6 @@ Complete the [candidate runbook](../../../RELEASING.md), including public regist
 verified publisher authority, before the owner's publication step. A registry 404 does not reserve a name or
 identify its publisher. Keep the version and eight-package contract unchanged while preparation is incomplete.
 
-After approval for the exact release, publish the eight platform packages first and `hugr-omni` last: Deno reads
+After approval for the exact release, publish the eight platform packages first and `hugr-fabric` last: Deno reads
 the packument of every optional dependency and fails on one that does not exist yet. Retain the qualified tarballs
 and receipts; the candidate Linux workflow does not upload to npm or create release tags.

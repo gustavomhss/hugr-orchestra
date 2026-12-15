@@ -1,12 +1,12 @@
 # Host ↔ supervisor protocol (v2)
 
-Frozen in W00. v2 (amendment WP8b) appends `verbatim` and `tail` to `Spawn`; nothing else changed since v1. Why and how it was proven: ADR-0005. Types and codec: `crates/omni-proto` (W00). Host client: W04.
+Frozen in W00. v2 (amendment WP8b) appends `verbatim` and `tail` to `Spawn`; nothing else changed since v1. Why and how it was proven: ADR-0005. Types and codec: `crates/fabric-proto` (W00). Host client: W04.
 Supervisor: W05 (Unix), W06 (Windows).
 
-**Start.** On its first spawn the host execs `hugr-omni-supervisor --host-pid <pid> [--pipe <name>]`. The binary is
-found via `HUGR_OMNI_SUPERVISOR`, then next to the native module, then next to the current executable.
+**Start.** On its first spawn the host execs `hugr-fabric-supervisor --host-pid <pid> [--pipe <name>]`. The binary is
+found via `HUGR_FABRIC_SUPERVISOR`, then next to the native module, then next to the current executable.
 - **Unix:** a `socketpair(AF_UNIX, SOCK_STREAM)`; the supervisor's end is its fd 0, in its own process group.
-- **Windows:** the host creates `\\.\pipe\hugr-omni-<pid>-<128-bit random hex>` (first instance, remote clients
+- **Windows:** the host creates `\\.\pipe\hugr-fabric-<pid>-<128-bit random hex>` (first instance, remote clients
   rejected) and starts the supervisor with `bInheritHandles = FALSE`. It accepts only the client whose
   `GetNamedPipeClientProcessId` is the pid it created.
 
@@ -99,6 +99,6 @@ Selective control uses the native process birth identity alongside each PID so a
 
 ### Linux isolated supervisor channel
 
-The isolated channel is opt-in and separate from the local supervisor. A systemd `Accept=yes` socket owned by root accepts a stream at `/run/orchestra/omni/<desktop-uid>.sock` and invokes the root supervisor with exactly `--isolated-peer-uid <desktop-uid>`. The client verifies the listener peer has UID 0 using `SO_PEERCRED`; the supervisor checks the accepted socket peer against the configured non-root UID and obtains its pidfd with `SO_PEERPIDFD`. It watches that pidfd rather than its parent and refuses startup if it cannot pin the peer or validate the isolation provisioning. `SO_PEERPIDFD` requires Linux 6.5 or an equivalent backport. The workload UID and GID must differ from the peer effective UID and GID, and `SO_PEERGROUPS` must confirm that the peer has no supplementary membership in the workload group. Provisioning must ensure no unrelated principal shares the desktop UID.
+The isolated channel is opt-in and separate from the local supervisor. A systemd `Accept=yes` socket owned by root accepts a stream at `/run/orchestra/fabric/<desktop-uid>.sock` and invokes the root supervisor with exactly `--isolated-peer-uid <desktop-uid>`. The client verifies the listener peer has UID 0 using `SO_PEERCRED`; the supervisor checks the accepted socket peer against the configured non-root UID and obtains its pidfd with `SO_PEERPIDFD`. It watches that pidfd rather than its parent and refuses startup if it cannot pin the peer or validate the isolation provisioning. `SO_PEERPIDFD` requires Linux 6.5 or an equivalent backport. The workload UID and GID must differ from the peer effective UID and GID, and `SO_PEERGROUPS` must confirm that the peer has no supplementary membership in the workload group. Provisioning must ensure no unrelated principal shares the desktop UID.
 
 The normal Gen protocol and SCM_RIGHTS carry isolated pipe spawns; PTYs are refused. A client requires `INFO_MEMBER_FREEZE` before sending a spawn and never falls back to the local supervisor. Socket closure initiates the usual tree cleanup; the remote client cannot kill a stuck root supervisor, so service management must bound and clean up a failed service.

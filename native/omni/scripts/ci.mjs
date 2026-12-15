@@ -34,8 +34,8 @@ const npx = (...a) => ["npx", "-y", ...a];
 const bun = (...args) => npx(sourceOnly ? "bun@1.4.5" : "bun@1", ...args);
 const deno = (...args) => npx(sourceOnly ? "deno@2.9.6" : "deno@2", ...args);
 // The direct Bun suites do not call test/support.mjs. Windows checkout tests must explicitly select the built supervisor.
-const checkoutSupervisor = () => os === "windows" && !process.env.HUGR_OMNI_SUPERVISOR
-  ? { HUGR_OMNI_SUPERVISOR: resolve(target, "debug", "hugr-omni-supervisor.exe") }
+const checkoutSupervisor = () => os === "windows" && !process.env.HUGR_FABRIC_SUPERVISOR
+  ? { HUGR_FABRIC_SUPERVISOR: resolve(target, "debug", "hugr-fabric-supervisor.exe") }
   : {};
 const tsc = (p) => npx("-p", "typescript@5", "tsc", "-p", p);
 
@@ -71,7 +71,7 @@ const steps = [
 
   // The suite on this OS.
   { name: "build", cmd: ["cargo", "build", "--workspace", "--bins"] },
-  { name: "build addon", cmd: ["cargo", "build", "-p", "hugr-omni-node"] },
+  { name: "build addon", cmd: ["cargo", "build", "-p", "hugr-fabric-node"] },
   // The teeth of the docs-block checker. Its run cases need the workspace binaries and the addon built above, and network
   // once for TypeScript; the lint lane already fetches TypeScript, so Linux only.
   { name: "readme-check teeth", on: lint, cmd: ["node", "--test", "scripts/readme-check/check.test.mjs"] },
@@ -89,20 +89,20 @@ const steps = [
   { name: "selective stop (bun Windows)", on: ["windows"], cmd: bun("test", "bindings/node/test/selective-stop-windows.test.ts"), env: checkoutSupervisor },
 
   // Release only.
-  { name: "musl executables", on: ["linux"], release: true, cmd: ["cargo", "build", "--release", "-p", "omni-supervisor", "-p", "omni-service", "--target", "x86_64-unknown-linux-musl"] },
+  { name: "musl executables", on: ["linux"], release: true, cmd: ["cargo", "build", "--release", "-p", "fabric-supervisor", "-p", "fabric-service", "--target", "x86_64-unknown-linux-musl"] },
   { name: "musl supervisor is static", on: ["linux"], release: true, run: () => {
-    const elf = spawnSync("readelf", ["-l", join(target, "x86_64-unknown-linux-musl/release/hugr-omni-supervisor")], { encoding: "utf8" });
+    const elf = spawnSync("readelf", ["-l", join(target, "x86_64-unknown-linux-musl/release/hugr-fabric-supervisor")], { encoding: "utf8" });
     return elf.status === 0 && !elf.stdout.includes("INTERP") ? null : "the supervisor is dynamically linked (or readelf failed)";
   } },
-  { name: "supervisor suite (musl)", on: ["linux"], release: true, cmd: ["cargo", "test", "-p", "omni-supervisor", "--no-fail-fast"],
-    env: () => ({ HUGR_OMNI_SUPERVISOR: join(process.cwd(), target, "x86_64-unknown-linux-musl/release/hugr-omni-supervisor") }) },
+  { name: "supervisor suite (musl)", on: ["linux"], release: true, cmd: ["cargo", "test", "-p", "fabric-supervisor", "--no-fail-fast"],
+    env: () => ({ HUGR_FABRIC_SUPERVISOR: join(process.cwd(), target, "x86_64-unknown-linux-musl/release/hugr-fabric-supervisor") }) },
   ...["contract", "idioms"].flatMap((t) => [
     { name: `TS ${t} (node 24)`, release: true, cmd: npx("node@24", `bindings/node/test/${t}.mjs`) },
     ...(t === "contract" ? [] : [{ name: `TS ${t} (bun)`, release: true, cmd: bun(`bindings/node/test/${t}.mjs`) }]),
     { name: `TS ${t} (deno)`, release: true, cmd: deno("run", "-A", `bindings/node/test/${t}.mjs`) },
   ]),
   { name: "release workspace binaries", release: true, cmd: ["cargo", "build", "--release", "--workspace", "--bins"] },
-  { name: "transport latency regression (echo supervisor)", release: true, cmd: ["cargo", "test", "--release", "-p", "hugr-omni", "--no-fail-fast", "--", "k4"] },
+  { name: "transport latency regression (echo supervisor)", release: true, cmd: ["cargo", "test", "--release", "-p", "hugr-fabric", "--no-fail-fast", "--", "k4"] },
   ...(sourceOnly ? [] : packageSteps()),
   { name: "docs blocks (run, service commands require their exact receipt)", release: true, cmd: ["node", "scripts/readme-check/check.mjs"],
     env: () => os === "linux" ? { HUGR_SERVICE_DOCS_RECEIPT: resolve("dist/npm/proofs/linux-x64-gnu-docs.json") } : {} },
@@ -134,7 +134,7 @@ function packageSteps() {
     { name: "K4 real spawn and exit with shipped binaries (Rust and Node)", on: ["linux"], release: true, cmd: ["node", "scripts/k4-ci.mjs"] },
     { name: "K9 artifact mutation controls", on: ["linux"], release: true, cmd: ["node", "--test", "scripts/artifacts.node-smoke.mjs"], env: () => ({ HUGR_PROOF_REAL: "true" }) },
     { name: "K9 pack", on: ["linux"], release: true, cmd: ["node", "bindings/node/npm/pack.mjs", "dist/npm", "linux-x64-gnu"] },
-    { name: "K9 build", on: ["darwin"], release: true, cmd: () => ["cargo", "build", "--release", "-p", "hugr-omni-node", "-p", "omni-supervisor", "-p", "omni-service", "--target", host()] },
+    { name: "K9 build", on: ["darwin"], release: true, cmd: () => ["cargo", "build", "--release", "-p", "hugr-fabric-node", "-p", "fabric-supervisor", "-p", "fabric-service", "--target", host()] },
     { name: "K9 pack", on: ["darwin"], release: true, cmd: () => ["node", "bindings/node/npm/pack.mjs", "dist", macTarget()] },
     { name: "K9 build", on: ["windows"], release: true, cmd: () => ["node", "scripts/build-artifacts.mjs", windowsTarget()] },
     { name: "K9 pack", on: ["windows"], release: true, cmd: () => ["node", "bindings/node/npm/pack.mjs", "dist/npm", windowsTarget()] },

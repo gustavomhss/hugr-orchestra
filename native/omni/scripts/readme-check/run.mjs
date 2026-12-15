@@ -3,16 +3,16 @@
 // what it means to a reader.
 //
 // sh    simple commands (blocks.mjs), run without a shell in the repository root, as in a checkout, with CARGO_TARGET_DIR
-//       pointing into this run's scratch directory: `cargo build --release -p omni-supervisor` in the README builds the
+//       pointing into this run's scratch directory: `cargo build --release -p fabric-supervisor` in the README builds the
 //       supervisor there, and nothing already in target/ is relied on.
 // ts    type-checked against bindings/node/index.d.ts and the Node 22 types (`@types/node`, as in a reader's project) and
 //       compiled by TypeScript 5 (npm installs both once into a cache dir; `await using` does not parse on Node 22
 //       otherwise), then run by the `node` that runs this script, with
-//       HUGR_OMNI_SUPERVISOR pointing at this checkout's debug build. `hugr-omni` resolves to bindings/node/index.js
+//       HUGR_FABRIC_SUPERVISOR pointing at this checkout's debug build. `hugr-fabric` resolves to bindings/node/index.js
 //       through a shim package.
 // rust  a throwaway crate outside the workspace whose [dependencies] are the README's own `toml` block before the block
-//       (hugr-omni by git URL, tokio with its features), except that hugr-omni's git URL is swapped for crates/hugr-omni
-//       in this checkout; built with the repository's Cargo.lock and toolchain, so a feature the README forgot fails the build. It runs from its own directory with HUGR_OMNI_SUPERVISOR removed, and the supervisor the README's
+//       (hugr-fabric by git URL, tokio with its features), except that hugr-fabric's git URL is swapped for crates/hugr-fabric
+//       in this checkout; built with the repository's Cargo.lock and toolchain, so a feature the README forgot fails the build. It runs from its own directory with HUGR_FABRIC_SUPERVISOR removed, and the supervisor the README's
 //       `sh` block built placed next to the executable, the way the README tells a reader to: only the README's steps.
 // A block passes when it exits 0 within the deadline. A timeout is a failure, never a skip. A `ts` or `rust` block that
 // leaves a process behind also fails: fixture/dev.js writes `dev.pid`, and that pid must be gone, or only a zombie,
@@ -157,11 +157,11 @@ function typescript(cache) {
 
 /** Runs the TypeScript blocks; returns the violations. */
 function runTs(blocks, work, env, ms, repo, cache) {
-  const supervisor = env.HUGR_OMNI_SUPERVISOR ?? join(process.env.CARGO_TARGET_DIR ?? join(repo, "target"), "debug", `hugr-omni-supervisor${EXE}`);
+  const supervisor = env.HUGR_FABRIC_SUPERVISOR ?? join(process.env.CARGO_TARGET_DIR ?? join(repo, "target"), "debug", `hugr-fabric-supervisor${EXE}`);
   if (!existsSync(supervisor)) {
-    throw new Unrunnable(`${supervisor} is missing: run \`cargo build --workspace --bins\` and \`cargo build -p hugr-omni-node\` first`);
+    throw new Unrunnable(`${supervisor} is missing: run \`cargo build --workspace --bins\` and \`cargo build -p hugr-fabric-node\` first`);
   }
-  const tsEnv = { ...env, HUGR_OMNI_SUPERVISOR: supervisor };
+  const tsEnv = { ...env, HUGR_FABRIC_SUPERVISOR: supervisor };
   const out = [];
   const { tsc, typeRoot } = typescript(cache);
   const dirs = blocks.map((b, i) => {
@@ -170,16 +170,16 @@ function runTs(blocks, work, env, ms, repo, cache) {
     writeFileSync(join(dir, "block.mts"), b.code.endsWith("\n") ? b.code : `${b.code}\n`);
     return dir;
   });
-  const shim = join(work, "node_modules", "hugr-omni");
+  const shim = join(work, "node_modules", "hugr-fabric");
   mkdirSync(shim, { recursive: true });
-  writeFileSync(join(shim, "package.json"), JSON.stringify({ name: "hugr-omni", version: "0.0.0", main: "index.js" }));
+  writeFileSync(join(shim, "package.json"), JSON.stringify({ name: "hugr-fabric", version: "0.0.0", main: "index.js" }));
   writeFileSync(join(shim, "index.js"), `module.exports = require(${JSON.stringify(join(repo, "bindings", "node", "index.js"))});\n`);
   writeFileSync(
     join(work, "tsconfig.json"),
     JSON.stringify({
       compilerOptions: {
         strict: true, target: "es2022", module: "esnext", moduleResolution: "bundler", types: ["node"], typeRoots: [fwd(typeRoot)],
-        lib: ["es2022", "esnext.disposable", "dom"], paths: { "hugr-omni": [fwd(join(repo, "bindings", "node", "index.d.ts"))] },
+        lib: ["es2022", "esnext.disposable", "dom"], paths: { "hugr-fabric": [fwd(join(repo, "bindings", "node", "index.d.ts"))] },
       },
       include: ["p*/block.mts"],
     }),
@@ -203,18 +203,18 @@ function runTs(blocks, work, env, ms, repo, cache) {
 function runRust(blocks, work, env, ms, repo) {
   const out = [];
   const target = process.env.CARGO_TARGET_DIR ?? join(repo, "target");
-  const supervisor = join(work, "target", "release", `hugr-omni-supervisor${EXE}`); // built by the README's `sh` block
+  const supervisor = join(work, "target", "release", `hugr-fabric-supervisor${EXE}`); // built by the README's `sh` block
   const runEnv = { ...env };
-  delete runEnv.HUGR_OMNI_SUPERVISOR;
+  delete runEnv.HUGR_FABRIC_SUPERVISOR;
   blocks.forEach((b, i) => {
     const project = join(work, `r${i}`);
     cpSync(fixture, project, { recursive: true });
     const crate = join(work, `crate${i}`);
     mkdirSync(join(crate, "src"), { recursive: true });
     writeFileSync(join(crate, "src", "main.rs"), `${b.code}\n`);
-    // The dependencies are the README's own `toml` block; the only change is hugr-omni's git URL, swapped for this checkout.
-    const deps = b.deps.replace(/(^[ \t]*hugr-omni\s*=\s*\{[^}\n]*?)\bgit\s*=\s*"[^"\n]+"/m, `$1path = "${fwd(join(repo, "crates", "hugr-omni"))}"`);
-    if (deps === b.deps) throw new Unrunnable(`${b.file}:${b.line}: the toml block before the rust block has no hugr-omni git dependency to point at this checkout`);
+    // The dependencies are the README's own `toml` block; the only change is hugr-fabric's git URL, swapped for this checkout.
+    const deps = b.deps.replace(/(^[ \t]*hugr-fabric\s*=\s*\{[^}\n]*?)\bgit\s*=\s*"[^"\n]+"/m, `$1path = "${fwd(join(repo, "crates", "hugr-fabric"))}"`);
+    if (deps === b.deps) throw new Unrunnable(`${b.file}:${b.line}: the toml block before the rust block has no hugr-fabric git dependency to point at this checkout`);
     writeFileSync(
       join(crate, "Cargo.toml"),
       `[package]\nname = "readme-block-${i}"\nversion = "0.0.0"\nedition = "2024"\npublish = false\n\n${deps.trim()}\n\n[workspace]\n`,
@@ -234,8 +234,8 @@ function runRust(blocks, work, env, ms, repo) {
     const exe = join(bin, `readme-block-${i}${EXE}`);
     copyFileSync(join(target, "debug", `readme-block-${i}${EXE}`), exe);
     const placed = existsSync(supervisor);
-    if (placed) copyFileSync(supervisor, join(bin, `hugr-omni-supervisor${EXE}`));
-    const hint = placed ? "" : "\n(no sh block of the docs built target/release/hugr-omni-supervisor, which the Rust example needs: cargo build --release -p omni-supervisor)";
+    if (placed) copyFileSync(supervisor, join(bin, `hugr-fabric-supervisor${EXE}`));
+    const hint = placed ? "" : "\n(no sh block of the docs built target/release/hugr-fabric-supervisor, which the Rust example needs: cargo build --release -p fabric-supervisor)";
     const failure = execute(b, exe, [], project, runEnv, ms, hint);
     if (failure) out.push(failure);
   });
