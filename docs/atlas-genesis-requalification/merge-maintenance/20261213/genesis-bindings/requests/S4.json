@@ -1,0 +1,100 @@
+{
+  "candidate_id": "46f9b84f4f997da79f59813bb4206fef045c4d793eb9a10fd0408e181aa274dc",
+  "contract": "e4a13883dcfc3ca2e8eacef3d36ca69ac2c46e010ce886a4bf3df19ed54a07d2",
+  "criteria": [
+    "QS-1",
+    "QS-2",
+    "QS-3",
+    "QS-5",
+    "CC-3",
+    "GO-I2",
+    "GO-I3",
+    "GO-I5",
+    "GO-I7",
+    "GO-I8",
+    "runtime-import-binding"
+  ],
+  "entries": [
+    {
+      "inputs": "dcde3935df903c05e072d0606173d27b5326dff7e5d646bc023b509ce34d810e",
+      "key": "S4:L1:ownership-boundaries",
+      "result": "9fab290778236e3bd368514fdb5d16a81f09dae83ba6ec019d1e988b1a0f8156"
+    },
+    {
+      "inputs": "9f1048128fdb535b5979e05eb6243456211dcfb4667d91a02f74f86b4dff7097",
+      "key": "S4:L1:atlas-engine",
+      "result": "ad5fd4820b09cef4b3edb64190dc0f14bc40e0b3aa5d340e2df6d8768a0c8911"
+    },
+    {
+      "inputs": "690750727f240350f26cd41a1481f88d071d1fb8d4eeba19ba64610b4262d7d6",
+      "key": "S4:L1:atlas-host-genesis",
+      "result": "185feb9e4a1cc66e08cbf0cfd6c04d5d1492dd34e4df1448cca2e3f0d80b94ac"
+    },
+    {
+      "inputs": "b4e76df1f0cebaecad94853af483525f50bb482849749c2578b854e16d51fb43",
+      "key": "S4:L1:continuity-rag",
+      "result": "59e0c03f2d8cbd11f542ad7dd5df5b55edaa01b70b0bc4028222624642f7e762"
+    },
+    {
+      "inputs": "2a925337289b1d99c5b5e563e9ddb3931ec539f2f06a22f277968cd41c571166",
+      "key": "S4:L1:coverage-governance",
+      "result": "f0b8235b99692c955565671838cd25165ac6fab4b2a51e4bfff3aac98a8a7145"
+    },
+    {
+      "inputs": "42c65e9260a8237bc4f5db752d94b838b200e4dd4532aa724d5524eeb99372fd",
+      "key": "S4:L1:host-boundaries",
+      "result": "e9af97822dea04e64fe72d674be91a7b3e5a166751e45a9a0020d1e5ae824894"
+    },
+    {
+      "inputs": "bf9763ac77fd18cded5a37f1a58417f59bf88534195a0b24d4fecb78030ff7d2",
+      "key": "S4:L1:native-runtime-delta",
+      "result": "7531d737998a103d8c13fb079da46f9ed553b9a143cbc0bd03ef3b628996605f"
+    },
+    {
+      "inputs": "468e25299e5818b20079e0d9428eff7c8619e49cbc380b49d91882908720bd87",
+      "key": "S4:L2:atlas-system",
+      "result": "3e3691c23c8dfc71bae4048805339abe2697af0cd09f06c6fda5626e93c403e0"
+    },
+    {
+      "inputs": "160f532cafe23e87c3e3b34c104c3973afb643814a00e54f1d5ac753e64a46c6",
+      "key": "S4:L2:genesis-governance",
+      "result": "cac652089035a799b46b644428add937965c5deede40dd2f3a20c375d1c51029"
+    },
+    {
+      "inputs": "33ac74ad857aa331935963d1aacac980b2735ea564d8fc10470fb341bc699393",
+      "key": "S4:L2:continuity-rag-operations",
+      "result": "63f9df751430c57e2c45be43bdc5a099b3066f14c2bf64a412be4534b592db16"
+    },
+    {
+      "inputs": "6d2646cc17a963a06d03be258070f6de92561c4591c0934c1a55de7ee29257d4",
+      "key": "S4:L3:system-flows",
+      "result": "0d368994e012bed5d3c5a1efcd9f89083af134b81764a40575c9d0677e5d4aef"
+    },
+    {
+      "inputs": "49ce8fffeff0764dac92ea7719da3b969a3f54e74966f81493012999d4de9a3e",
+      "key": "S4:L4:entry",
+      "result": "616f215e2322a742e285ad52334a5c29144a5ec734b60d634ff9d114e4ac057c"
+    },
+    {
+      "inputs": "a60053bc34317580cef307baa72a51316e1ebebe69c4ca70083067ca23af2e17",
+      "key": "S4:L4:ownership",
+      "result": "645964aa1e6a3aaade1eae6412b8794c7313f095f241e772148b7c21ba648e82"
+    },
+    {
+      "inputs": "4803469d48d6bdffebc0d4ee28b986cc33c585d277752fa322c4b826312139cf",
+      "key": "S4:L4:maintenance",
+      "result": "d8fd50e2d73f76ac1e10e2571e391c5324c67134bef59efc24c558775b20f5dc"
+    },
+    {
+      "inputs": "dff553b201daab9317afb55841b1a35a5095f08eb4b3dc8fa2bdca4abb768ea7",
+      "key": "S4:L4:operational",
+      "result": "a85e6c75646a2e1da18831222a86f9eabb0ca0623592c943c699bdd8f793385f"
+    }
+  ],
+  "observed_head": "c48b2807247707222e9e9854f43a08d7655b12fe",
+  "purpose": "runtime-import-binding",
+  "root": "/home/runner/work/_temp/atlas-five/stores/atlas-continuity-rag-genesis",
+  "scope": "atlas-continuity-rag-genesis",
+  "source_revision": "e9daeb27191678757a94a1a4ae026ef81b4e22e4",
+  "transport_sha256": "1fb108ca1f427bffea7b1e7a509a50e921f1647593aaaabea9ad91c4adbf16fa"
+}

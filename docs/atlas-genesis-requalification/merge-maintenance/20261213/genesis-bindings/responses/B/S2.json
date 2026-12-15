@@ -1,0 +1,130 @@
+{
+  "purpose": "runtime-import-binding",
+  "candidate_id": "1637a4d6f30cf0af0a8af2a0d04b59b3a9ec6dba8d04486a40f0c090581e61ed",
+  "contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
+  "scope": "orchestra.interfaces",
+  "reviewer": "atlas-review-b",
+  "request_sha256": "99cea96b780dcebbefc21feace7f658c429034091d026785b29d94983c8463ab",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "id": "AC-01",
+      "verdict": "PASS"
+    },
+    {
+      "id": "AC-02",
+      "verdict": "PASS"
+    },
+    {
+      "id": "AC-03",
+      "verdict": "PASS"
+    },
+    {
+      "id": "AC-04",
+      "verdict": "PASS"
+    },
+    {
+      "id": "AC-05",
+      "verdict": "PASS"
+    },
+    {
+      "id": "AC-06",
+      "verdict": "PASS"
+    },
+    {
+      "id": "AC-07",
+      "verdict": "PASS"
+    },
+    {
+      "id": "AC-08",
+      "verdict": "PASS"
+    },
+    {
+      "id": "AC-09",
+      "verdict": "PASS"
+    },
+    {
+      "id": "AC-10",
+      "verdict": "PASS"
+    },
+    {
+      "id": "runtime-import-binding",
+      "verdict": "PASS"
+    }
+  ],
+  "entries": [
+    {
+      "inputs": "ff2ab46af892ef35bea576f26db0ad9fc064b992261d442fedefdda693743890",
+      "key": "s2.l1.desktop-web",
+      "result": "40b369a06c58cbd0b561154c719fb8b3345acebe28498f4a0c413d5a7f8bd579"
+    },
+    {
+      "inputs": "144fd68ce012ba002ba0f7d24c3d210915fb6313f9c8f840573f1ee34dc232b3",
+      "key": "s2.l1.app-session",
+      "result": "3d4e23d197d19c8ebdfab50d0929e9af4fe3b6e916e1194244a011a10dc13ffa"
+    },
+    {
+      "inputs": "65822012d8a391368b12140c77a671778eed4a1416ed82b9786fabe0aebf4875",
+      "key": "s2.l1.design-tui",
+      "result": "6cd844baa3e8706e3e6d50bad553e12f4a9e60d03be8fe234f238d24c1299f17"
+    },
+    {
+      "inputs": "9f938bf4e0aeb0c1f70db89c5e32c07f3688bdc8d9e3fe75907ab4f3f391fed7",
+      "key": "s2.l2.desktop-web",
+      "result": "36a50972cac90ee3991c810b908f877b3eaed96ed6d24ec0b20c68a0b529fe31"
+    },
+    {
+      "inputs": "3abacf1c27f48e32bb7060d2f9b7f3ec96de3d803b1591ef7c02f9d51c417465",
+      "key": "s2.l2.app-session",
+      "result": "849f005c158df260016031ae8307d051cb67601572644d0101c6603844ea498c"
+    },
+    {
+      "inputs": "5341406fc37168f97a837a10eb19b9a267ceca36351ed8b12ea72af8b8b43a8f",
+      "key": "s2.l2.design-tui",
+      "result": "f24112eebf71c9fa41f4e88c37f185be390c5fbce345180ec51a4484543cff3f"
+    },
+    {
+      "inputs": "9a4d58f603b0f531f4179f0fb7538bc45ed50cd85a4587fb09fa9db7c41a2b2c",
+      "key": "s2.l3.desktop-web",
+      "result": "f669212219579c28e9743a98f5d1e4eb7edcde702f95f341d4265c460f52262e"
+    },
+    {
+      "inputs": "d886fe8fe715e109f6217f435817056ddfb1661722a1995557aaacac775dd0a5",
+      "key": "s2.l3.app-session",
+      "result": "1cd1eca484439544b272d05170a4c6a2da13c8367f4f4f63461498c69c4f488f"
+    },
+    {
+      "inputs": "ced4ea75b21ce916d9d2b93d4840f2d1e33d727d6aed2a5fdea7013ccb067135",
+      "key": "s2.l3.design-tui",
+      "result": "812cb87d03fe5627e6902dc9e44c12bf86666191c8fb869c85aeac7c77901cc3"
+    },
+    {
+      "inputs": "0d8918d6859a16461702bccef1cfffc7c6b4d47777b4dd646dab522029b6f005",
+      "key": "s2.l4.desktop-web",
+      "result": "a8ad0b860b0515f1a2bb46bd9cbfa095d6386651ad664affa571bcacadd73253"
+    },
+    {
+      "inputs": "cdbd22f4f842867ea22282279fbaab3dce0a943d352a3368de8eb7487fc2cacb",
+      "key": "s2.l4.design-tui",
+      "result": "3486b3f6be85f55882124e8a64cc0db4d16c4c6dc9a97366cce9b35c7176faea"
+    },
+    {
+      "inputs": "cff5ea118f56bf07f49bc4667a92e329f2d6fd4c7e9716230046bfa8451f77fd",
+      "key": "s2.l4.app-session",
+      "result": "f0687ea1dbb6b3c75563048b246615a61f50e84d0dfad91c8add1694d7213607"
+    },
+    {
+      "inputs": "b340174f3bc6b02127272a043d944b62037f84450e3bc4d9314f08bc3aa23916",
+      "key": "s2.l4.entry",
+      "result": "f16c160958c7f85f68c66a6690ab38f14bf6263315c819e56093df955d6011a0"
+    }
+  ],
+  "basis": "Conferi as 13 tuplas e chaves obrigatórias, contrato e lista ordenada de critérios, candidato, transporte, revisão e captura. As 683 observações cobrem as versões dos inputs. As 795 referências de fonte coincidem por caminho e SHA-256 com as respectivas observações. As 32 dependências apontam para resultados exatos em ordem de construção, e os 30 vínculos de navegação são internos. Em conjunto, os dois tipos de ligação alcançam todas as chaves a partir das raízes. As 13 entradas mantêm corpo, identidade dos inputs e resultado em relação a #2020. A raiz s2.l4.entry navega pelas três áreas de desktop/web, app/session e design/TUI. A distinção entre navegação e dependências de construção preserva seus papéis separados. Nenhuma alteração do registro de manutenção é atribuída a este conjunto.",
+  "limits": [
+    "Cada PASS vale para vincular o resultado preparado ao respectivo input sob o contrato indicado. Nos critérios herdados, o voto abrange a preservação de escopo, evidência, autoridade e ressalvas neste incremento sobre #2020. Não revalida o mérito histórico de cada critério nem presume votos anteriores.",
+    "Conferi os hashes das vistas fornecidas. Para os originais ocultos, a verificação integral de CAS, transporte, blobs e a estabilidade dos metadados, apoio-me nas verificações relatadas para a execução 49446867888. Não recalculei IDs nativos a partir de dados privados.",
+    "migrate.ts, drawer.tsx e home-session-open.ts são referências históricas em lacunas de L1. Não avaliei equivalência com implementações sucessoras, inicialização do desktop ou comportamento de sessão.",
+    "Sem autorização para publicação ou ativação e sem comprovação de leitura por consumidor real."
+  ],
+  "blockers": []
+}

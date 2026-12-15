@@ -1,0 +1,90 @@
+{
+  "candidate_id": "1637a4d6f30cf0af0a8af2a0d04b59b3a9ec6dba8d04486a40f0c090581e61ed",
+  "contract": "9f3829c9ebdd70aa303b9eb1f167bda77adf2f3b1988e98a973205d712ddfce2",
+  "criteria": [
+    "AC-01",
+    "AC-02",
+    "AC-03",
+    "AC-04",
+    "AC-05",
+    "AC-06",
+    "AC-07",
+    "AC-08",
+    "AC-09",
+    "AC-10",
+    "runtime-import-binding"
+  ],
+  "entries": [
+    {
+      "inputs": "ff2ab46af892ef35bea576f26db0ad9fc064b992261d442fedefdda693743890",
+      "key": "s2.l1.desktop-web",
+      "result": "40b369a06c58cbd0b561154c719fb8b3345acebe28498f4a0c413d5a7f8bd579"
+    },
+    {
+      "inputs": "144fd68ce012ba002ba0f7d24c3d210915fb6313f9c8f840573f1ee34dc232b3",
+      "key": "s2.l1.app-session",
+      "result": "3d4e23d197d19c8ebdfab50d0929e9af4fe3b6e916e1194244a011a10dc13ffa"
+    },
+    {
+      "inputs": "65822012d8a391368b12140c77a671778eed4a1416ed82b9786fabe0aebf4875",
+      "key": "s2.l1.design-tui",
+      "result": "6cd844baa3e8706e3e6d50bad553e12f4a9e60d03be8fe234f238d24c1299f17"
+    },
+    {
+      "inputs": "9f938bf4e0aeb0c1f70db89c5e32c07f3688bdc8d9e3fe75907ab4f3f391fed7",
+      "key": "s2.l2.desktop-web",
+      "result": "36a50972cac90ee3991c810b908f877b3eaed96ed6d24ec0b20c68a0b529fe31"
+    },
+    {
+      "inputs": "3abacf1c27f48e32bb7060d2f9b7f3ec96de3d803b1591ef7c02f9d51c417465",
+      "key": "s2.l2.app-session",
+      "result": "849f005c158df260016031ae8307d051cb67601572644d0101c6603844ea498c"
+    },
+    {
+      "inputs": "5341406fc37168f97a837a10eb19b9a267ceca36351ed8b12ea72af8b8b43a8f",
+      "key": "s2.l2.design-tui",
+      "result": "f24112eebf71c9fa41f4e88c37f185be390c5fbce345180ec51a4484543cff3f"
+    },
+    {
+      "inputs": "9a4d58f603b0f531f4179f0fb7538bc45ed50cd85a4587fb09fa9db7c41a2b2c",
+      "key": "s2.l3.desktop-web",
+      "result": "f669212219579c28e9743a98f5d1e4eb7edcde702f95f341d4265c460f52262e"
+    },
+    {
+      "inputs": "d886fe8fe715e109f6217f435817056ddfb1661722a1995557aaacac775dd0a5",
+      "key": "s2.l3.app-session",
+      "result": "1cd1eca484439544b272d05170a4c6a2da13c8367f4f4f63461498c69c4f488f"
+    },
+    {
+      "inputs": "ced4ea75b21ce916d9d2b93d4840f2d1e33d727d6aed2a5fdea7013ccb067135",
+      "key": "s2.l3.design-tui",
+      "result": "812cb87d03fe5627e6902dc9e44c12bf86666191c8fb869c85aeac7c77901cc3"
+    },
+    {
+      "inputs": "0d8918d6859a16461702bccef1cfffc7c6b4d47777b4dd646dab522029b6f005",
+      "key": "s2.l4.desktop-web",
+      "result": "a8ad0b860b0515f1a2bb46bd9cbfa095d6386651ad664affa571bcacadd73253"
+    },
+    {
+      "inputs": "cdbd22f4f842867ea22282279fbaab3dce0a943d352a3368de8eb7487fc2cacb",
+      "key": "s2.l4.design-tui",
+      "result": "3486b3f6be85f55882124e8a64cc0db4d16c4c6dc9a97366cce9b35c7176faea"
+    },
+    {
+      "inputs": "cff5ea118f56bf07f49bc4667a92e329f2d6fd4c7e9716230046bfa8451f77fd",
+      "key": "s2.l4.app-session",
+      "result": "f0687ea1dbb6b3c75563048b246615a61f50e84d0dfad91c8add1694d7213607"
+    },
+    {
+      "inputs": "b340174f3bc6b02127272a043d944b62037f84450e3bc4d9314f08bc3aa23916",
+      "key": "s2.l4.entry",
+      "result": "f16c160958c7f85f68c66a6690ab38f14bf6263315c819e56093df955d6011a0"
+    }
+  ],
+  "observed_head": "c48b2807247707222e9e9854f43a08d7655b12fe",
+  "purpose": "runtime-import-binding",
+  "root": "/home/runner/work/_temp/atlas-five/stores/orchestra.interfaces",
+  "scope": "orchestra.interfaces",
+  "source_revision": "e9daeb27191678757a94a1a4ae026ef81b4e22e4",
+  "transport_sha256": "fb1dc2fae7b8442903fa052f6279913b052b6b4b866c01e1599adaa1a173d1da"
+}

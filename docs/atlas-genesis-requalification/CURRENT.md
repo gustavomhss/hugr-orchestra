@@ -13,6 +13,12 @@ Fluxo mínimo:
 
 Escalação somente para mudança material ambígua (autoridade, contrato, comportamento ou evidência insuficiente). Os pareceres e recibos da qualificação histórica permanecem intactos. A diretriz de hoje prevalece sobre a logística formal de revisão descrita nos checkpoints anteriores, sem alterar o protocolo de admissão nativa.
 
+## Duas revisões de binding por candidato — 14/12/2026 (São Paulo)
+
+Os dois revisores de IA independentes avaliaram os cinco pedidos em lotes separados. Os [dez pareceres e respectivos hashes](merge-maintenance/20261213/genesis-bindings/index.json) registram PASS para o vínculo incremental em S1 a S5. Cada revisor conferiu 190 tuplas e 246 critérios, com o alcance e as limitações registrados em cada resposta. Ambos receberam visões filtradas, sem os votos anteriores, e se apoiaram na conferência dos bytes originais pelo operador para os trechos omitidos. A revisão mantém o alcance das evidências históricas.
+
+Produto `e9daeb27191678757a94a1a4ae026ef81b4e22e4`, captura `c48b2807247707222e9e9854f43a08d7655b12fe`, [preparo instalado](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49446867888). Os [cinco arquivos de aprovação](merge-maintenance/20261213/genesis-bindings/approvals) passaram na função `validateNativeBinding` extraída do runtime fixado em `34da8aa2aa2685324894aa3f8c52cfcf6d525b12`. As referências de pedido e de resposta conferem byte a byte. A aprovação vale exclusivamente para essas identidades e raízes. A publicação, a ativação e a leitura real permanecem operações separadas.
+
 ## Guard obrigatório e cinco stores do Desktop — 14/12/2026 (São Paulo)
 
 A regra [dev-safety](https://github.com/gustavomhss/hugr-orchestra/settings/rules/25919324) está ativa exclusivamente em `dev` e exige `Atlas Genesis freshness` do GitHub Actions (integração 15368). Proteções contra exclusão e force push preservadas. [Último check no corte #2021](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49445319896) com 190 entradas, 12 fontes alteradas e zero pendências. O check não exige atualizar a base da branch a cada merge.
@@ -21,7 +27,7 @@ O [primeiro preparo no Desktop](https://github.com/gustavomhss/hugr-orchestra/ac
 
 Captura isolada `c48b2807247707222e9e9854f43a08d7655b12fe`. Artefato operacional `16836757322`, SHA-256 `626cf549fe05d445e4d17523f65a8bd0a4f6f81fa089fe1ca9b559a7b787f7b1`. Índices de decisão separados em `16835559176`, SHA-256 `d05ce8b0249d7c94beb3b65f44a600ccdb70d763e9e34d6c9752743dae5cff92`. Retenção prevista até 14/01/2027 02h32 UTC. Restaurar o bundle sobre a história de #2021 nas raízes do recibo, com o transporte de cada escopo. O pacote operacional contém histórico reservado e não deve ser enviado a revisores.
 
-O servidor instalado leu cinco documentos **sintéticos** pela rota de conhecimento. Não houve binding, publicação ou ativação da nova geração real. Para admiti-la, ainda faltam duas decisões independentes vinculadas a cada candidato exato. A consulta das 190 entradas pelos agentes continua sem comprovação.
+O servidor instalado leu cinco documentos **sintéticos** pela rota de conhecimento. Não houve binding, publicação ou ativação da nova geração real. As duas decisões por candidato foram registradas posteriormente na seção acima. A consulta das 190 entradas pelos agentes continua sem comprovação.
 
 ## Manutenção incremental e guard de fontes — 14/12/2026 (São Paulo)
 

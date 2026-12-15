@@ -1,0 +1,204 @@
+{
+  "purpose": "runtime-import-binding",
+  "candidate_id": "d10547baeceea308fcfc847e65a27acce981937606074c5608c63cc04a5d35d0",
+  "contract": "9a242408e5f01bb3690036219a5d48f99416f84ff049383dd3b399376416f3f0",
+  "scope": "orchestra.s3.agents",
+  "reviewer": "atlas-review-b",
+  "request_sha256": "4c3a587b69681ef6fe877c9ec0811692466f3c02568d8c4aa292dd6741f3827f",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "id": "purpose and installed behavior",
+      "verdict": "PASS"
+    },
+    {
+      "id": "explicit contracts and authority",
+      "verdict": "PASS"
+    },
+    {
+      "id": "decisions and current/historical distinction",
+      "verdict": "PASS"
+    },
+    {
+      "id": "dependency and navigation distinction",
+      "verdict": "PASS"
+    },
+    {
+      "id": "concrete safe maintenance and failure handling",
+      "verdict": "PASS"
+    },
+    {
+      "id": "source provenance and honest execution limits",
+      "verdict": "PASS"
+    },
+    {
+      "id": "QS-1",
+      "verdict": "PASS"
+    },
+    {
+      "id": "QS-2",
+      "verdict": "PASS"
+    },
+    {
+      "id": "QS-3",
+      "verdict": "PASS"
+    },
+    {
+      "id": "QS-4",
+      "verdict": "PASS"
+    },
+    {
+      "id": "QS-5",
+      "verdict": "PASS"
+    },
+    {
+      "id": "QS-6",
+      "verdict": "PASS"
+    },
+    {
+      "id": "CC-1",
+      "verdict": "PASS"
+    },
+    {
+      "id": "CC-2",
+      "verdict": "PASS"
+    },
+    {
+      "id": "CC-3",
+      "verdict": "PASS"
+    },
+    {
+      "id": "CC-7",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A1",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A2",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A3",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A4",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A5",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A6",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A7",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I1",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I2",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I3",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I4",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I5",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I6",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I7",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I8",
+      "verdict": "PASS"
+    },
+    {
+      "id": "runtime-import-binding",
+      "verdict": "PASS"
+    }
+  ],
+  "entries": [
+    {
+      "inputs": "0f1dd0e1a06c231a310a78aa05394fbbb0ad52aa175850a8b9343e5c11be94d5",
+      "key": "s3-l1-maestro",
+      "result": "9043445ca6f632c5c7890f33bb8b84360fcaa3f735026ccc3cc763efffce7da7"
+    },
+    {
+      "inputs": "e0d56e77f696fc7f7c19ca118954f0931157f27181adb90daf7ba653df3ba66c",
+      "key": "s3-l1-relay",
+      "result": "2c86978ed25e30c8690bafab0f27acf5ebc714933e7ad7548564a26cc0be5cbf"
+    },
+    {
+      "inputs": "80cf8e7f1c6e9344d269c8ad0b86f3e77ac4747aa5b9cf96dfda1f4a1319c8fd",
+      "key": "s3-l1-integrations",
+      "result": "ae50d2b9628ec22e5427d5c3d2e21ee73e823cf766acca56aa6fc67882f975c1"
+    },
+    {
+      "inputs": "a995d618a9f1c2932c2644ce9a296b66c88c537fb3e551e371dad48e19ea322a",
+      "key": "s3-l2-maestro",
+      "result": "e452d267044bb56ad4ad57c94567dcc145f181acc5c6fb4f133db6f7ae21eb25"
+    },
+    {
+      "inputs": "038bf9e1d7984c7baeef9419227fc478694e5956e8b47611574b1db68be13ed6",
+      "key": "s3-l2-relay",
+      "result": "1d01771a6d4481fe9494c0aaa0cd0aa4376e7e43e512b8e04fd26388c557d1c7"
+    },
+    {
+      "inputs": "f443cd958f33907aea8268c06fe21b47d34ec467abb0f3b2e1d0ee3229227067",
+      "key": "s3-l2-integrations",
+      "result": "671aa3601c75832e8e2dadcea845f3fd0b5532d8caa81eca193dfc7a2913ecf1"
+    },
+    {
+      "inputs": "6ecd6d3ca694587c836639710568ae0fd2ac34fafd4620876f87cfcfd44d89c1",
+      "key": "s3-l3-flows",
+      "result": "cc4e52166ec1e06c1b3e67368ddc857f7e53c4a90f79ef333d41861a97c28b3c"
+    },
+    {
+      "inputs": "cab2427a4c7bdd69e8cc499f7a114d2b4ca8c2a20aeb44efda3b6501556ebecf",
+      "key": "s3-l4-entry",
+      "result": "3cc55577f02d1e4adf0e8f57f0f433645e101a2175e73ee8105be26c31a51711"
+    },
+    {
+      "inputs": "16f159ed58f5bfc6668d70923423a212c54abab87c061afb91faf8dc94dee12e",
+      "key": "s3-l4-ownership",
+      "result": "a0eace0a7a86eca2d7a8e43596014eac8f97072c2f4e561bba739c9f8724e43f"
+    },
+    {
+      "inputs": "bf0cfa1194b7ddf8d3a60e3518f65221b015b093c0470496d4babf93d1e37357",
+      "key": "s3-l4-maintenance",
+      "result": "1099c913661f3591e9c0b5aac58c25f3df5f4049cccd3c2036793d321d5ae71e"
+    },
+    {
+      "inputs": "996bee7e4babc8db36fca49b0133aa4a81bd91331ee3a1d78f58617e5eca971a",
+      "key": "s3-l4-operational",
+      "result": "94cb50a76b1070f31413b57d8a104cab5479e05366b6c0d32e88402d445d200d"
+    }
+  ],
+  "basis": "Conferi as 11 tuplas e chaves obrigatórias, contrato e lista ordenada de critérios, candidato, transporte, revisão e captura. As 4714 observações cobrem as versões dos inputs. As 2036 referências de fonte coincidem por caminho e SHA-256 com as respectivas observações. As 23 dependências apontam para resultados exatos em ordem de construção, e os 27 vínculos de navegação são internos. Em conjunto, os dois tipos de ligação alcançam todas as chaves a partir das raízes. O novo corpo de s3-l1-maestro tem referência Git 6ce13f09. Os três vínculos de Board e os cinco da CLI correspondem ao registro. A leitura e conferência do card continuam precedendo o despacho. s3-l1-integrations preserva a narrativa e incorpora os cinco vínculos de refresh, sem conferir autorização de seat. L2 Maestro, L2 integrações e os quatro L4 dependem dos novos resultados e mudam apenas de identidade de entrada. Os textos de uso e manutenção distinguem procedimento, autorização e execução.",
+  "limits": [
+    "Cada PASS vale para vincular o resultado preparado ao respectivo input sob o contrato indicado. Nos critérios herdados, o voto abrange a preservação de escopo, evidência, autoridade e ressalvas neste incremento sobre #2020. Não revalida o mérito histórico de cada critério nem presume votos anteriores.",
+    "Conferi os hashes das vistas fornecidas. Para os originais ocultos, a verificação integral de CAS, transporte, blobs e a estabilidade dos metadados, apoio-me nas verificações relatadas para a execução 49446867888. Não recalculei IDs nativos a partir de dados privados.",
+    "O trecho do handoff após #2017 está oculto. Para esse detalhe usei a nota de manutenção e a correspondência de fontes, sem presumir o conteúdo oculto. Não atesto permissões instaladas, execução de agentes nem recuperação de históricos ausentes.",
+    "Sem autorização para publicação ou ativação e sem comprovação de leitura por consumidor real."
+  ],
+  "blockers": []
+}
