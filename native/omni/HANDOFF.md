@@ -1,5 +1,13 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## 14/12/2026 · Impacto observado com o Lean
+
+[Execução Linux 49445934450 e recibos](docs/evidence/qualification-2026-12-03/runs/2436dbe8/README.md).
+O consumidor público do Lean 0.11.0 preservou as saídas nos 300 pares com Node e Omni 0.1.0.
+Em processo aberto, a mediana dos quatro comandos caiu 3,51 ms em série e 0,47 ms em paralelo.
+Com chamador e CLI novos, a busca custou mais 2,72 ms na mediana. Encerrar este diagnóstico.
+Sem ativação ou alteração do Lean. O K4 continua bloqueado na calibração. Sem integração ou release.
+
 ## 14/12/2026 · Estudo da precisão do K4 v2
 
 [A auditoria 49439500225](docs/evidence/qualification-2026-12-03/runs/db78d773/README.md)
