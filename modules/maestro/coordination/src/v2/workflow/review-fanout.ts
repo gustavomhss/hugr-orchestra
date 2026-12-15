@@ -431,7 +431,9 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
           "Include humanDecisions, an array of at most 16 unresolved decisions. Each entry has status: pending, question (up to 240 characters) and reason (up to 480 characters). Use findingID only for an exact confirmed finding in this report. Use an empty array if there are no decisions. Keep unverified observations in questions.",
         ] : []),
         `Scope: ${JSON.stringify(input.facts.scope)}`,
-        "Copy the exact scope, routing, checks and blockers above or below. Keep every host field. Use profile and tier IDs and an array of overlay IDs. Omit absent optional fields instead of emitting null.",
+        cardOnly
+          ? 'In your review-result use exactly "checks":"host". The host attaches its checks for this PR. Copy scope, routing and blockers verbatim. Use profile and tier IDs and an array of overlay IDs. Omit absent optional fields instead of emitting null.'
+          : "Copy the exact scope, routing, checks and blockers above or below. Keep every host field. Use profile and tier IDs and an array of overlay IDs. Omit absent optional fields instead of emitting null.",
         ...(report ? ["The report must omit the verdict property. Return no governed receipt or record call."] : []),
         ...(checkFacts.blockers.length > 0 || entryBlocker
           ? ['Return "outcome":"blocked" with the host blockers. Omit the verdict key entirely, including any null placeholder.']
@@ -439,7 +441,9 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
         `reviewMethodVersion: ${method}`,
         `routingDigest: ${ReviewRouting.digest(sessionRecord)}`,
         `catalogDigest: ${sessionRecord.catalog}`,
-        `Host check facts (embed these checks and blockers verbatim; host authority, not model text):\n${JSON.stringify({ checks: checkFacts.checks, blockers: checkFacts.blockers })}`,
+        (cardOnly ? 'Host check facts (use "checks":"host" and copy blockers verbatim):\n'
+          : "Host check facts (embed these checks and blockers verbatim; host authority, not model text):\n") +
+          JSON.stringify({ checks: checkFacts.checks, blockers: checkFacts.blockers }),
         `Host outcomes (initial pack, rule, fingerprint and outcome; generation stays host-only):\n${JSON.stringify(initial.map((item) => ({ pack: item.pack, rule: item.rule, fingerprint: item.fingerprint, outcome: item.outcome })))}`,
         "Each successfully paged primary item is also required, not-pursued at Quick. Its pack, rule and fingerprint are on that page. Do not invent items, and do not treat this initial list as empty or closed after a page.",
       ].join("\n\n"), {

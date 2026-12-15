@@ -133,10 +133,24 @@ const decodeCard = Schema.decodeUnknownOption(Card)
 
 /** The one `review-result` block of a reply, strictly decoded; undefined when absent, repeated or invalid. */
 export function parse(text: string) {
+  return decodeReply(text)
+}
+
+/** Only native PR drafts may reference checks held by the host for this candidate.
+ * Explicit arrays go through unchanged so omissions and conflicts still fail validation. */
+export function parsePRDraft(text: string, checks: Card["checks"]) {
+  return decodeReply(text, checks)
+}
+
+function decodeReply(text: string, checks?: Card["checks"]) {
   if (text.split("```" + TAG).length !== 2) return
   const block = new RegExp("```" + TAG + "[ \\t]*\\r?\\n([\\s\\S]*?)\\r?\\n```").exec(text)?.[1]
   if (block === undefined) return
-  return Option.getOrUndefined(Option.flatMap(decodeJson(block), (json) => decodeCard(json, decodeOptions)))
+  const json = Option.getOrUndefined(decodeJson(block))
+  if (checks && json && typeof json === "object" && "checks" in json && json.checks === "host") {
+    return Option.getOrUndefined(decodeCard({ ...json, checks }, decodeOptions))
+  }
+  return Option.getOrUndefined(decodeCard(json, decodeOptions))
 }
 
 /**

@@ -36,7 +36,8 @@ def calls(prompt):
 
 class CommandTests(unittest.TestCase):
     def test_individual_commands_between_dispatch_and_review(self):
-        prompt, _ = contract(13)
+        self.assertEqual(contract(14), contract(13))
+        prompt, _ = contract(14)
         brief = prompt.split("After the backend task returns,", 1)[1].split("Then call maestro_request_review", 1)
         self.assertEqual(len(brief), 2)
         self.assertEqual(calls(brief[0]), [(str(i), cmd) for i, cmd in enumerate(COMMANDS, 1)])
@@ -48,7 +49,7 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(calls(contract(12)[0]), [])
 
     def test_native_permissions_allow_each_call_and_deny_the_observed_pair(self):
-        prompt, rules = contract(13)
+        prompt, rules = contract(14)
         self.assertEqual(rules, contract(12)[1])
         commands = [cmd for _, cmd in calls(prompt)]
         commands.append(" && ".join(COMMANDS[-2:]))
