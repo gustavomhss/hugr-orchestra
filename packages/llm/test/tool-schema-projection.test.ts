@@ -1,7 +1,9 @@
 import { describe, expect, test } from "bun:test"
-import { Effect } from "effect"
+import { Effect, Schema } from "effect"
+import { QuestionInput, ReadToolInput } from "@orchestra/schema/board"
 import { LLM } from "../src"
 import { OpenAIChat } from "../src/protocols"
+import { chatGPTRoute } from "../src/protocols/openai-responses"
 import { ToolSchemaProjection } from "../src/protocols/utils/tool-schema"
 import { Auth, LLMClient } from "../src/route"
 import { it } from "./lib/effect"
@@ -72,6 +74,74 @@ describe("tool schema projections", () => {
       },
       additionalProperties: false,
     })
+  })
+
+  it.effect("advertises both board_question actions alongside board_read on the plan route", () =>
+    Effect.gen(function* () {
+      const tools = Object.entries({ board_read: Schema.Struct(ReadToolInput.fields), board_question: QuestionInput }).map(([name, input]) => {
+        const doc = Schema.toJsonSchemaDocument(input)
+        return { name, description: name, inputSchema: { ...doc.schema, $defs: doc.definitions } }
+      })
+      const model = chatGPTRoute.model({ id: "gpt-5.6-luna" })
+      const prepared = yield* LLMClient.prepare(LLM.request({ model, prompt: "List projects", tools }))
+      const body = Schema.decodeUnknownSync(Schema.Struct({
+        tools: Schema.Array(Schema.Struct({
+          name: Schema.String,
+          tools: Schema.Array(Schema.Struct({ name: Schema.String, parameters: Schema.Record(Schema.String, Schema.Unknown) })),
+        })),
+      }))(prepared.body)
+      const group = body.tools[0]!
+      expect(group.name).toBe("orchestra")
+      expect(group.tools.map((tool) => tool.name)).toEqual(["board_read", "board_question"])
+      for (const { parameters } of group.tools) {
+        expect(parameters.type).toBe("object")
+        for (const keyword of ["$ref", "oneOf", "anyOf", "allOf", "enum", "const", "not"])
+          expect(parameters).not.toHaveProperty(keyword)
+      }
+      const question = group.tools[1]!.parameters
+      expect(question.properties).toMatchObject({
+        action: { type: "string", enum: ["ask", "withdraw"] },
+        options: { type: "array", minItems: 2, maxItems: 4 },
+        id: expect.anything(),
+        text: expect.anything(),
+      })
+      expect(question.required).toEqual(["action", "project", "reason"])
+      expect(question.$defs).toMatchObject({ "Board.Option": { type: "object" } })
+      expect(Schema.is(QuestionInput)({ action: "withdraw", project: "QA", reason: "No id" })).toBe(false)
+      expect(Schema.is(QuestionInput)({ action: "ask", project: "QA", reason: "No options" })).toBe(false)
+    }),
+  )
+
+  test("follows local root aliases, keeps property references and preserves all discriminators", () => {
+    const leaf = { $ref: "#/$defs/Choice" }
+    const definitions = {
+      "Named/Union": { oneOf: [{ $ref: "#/$defs/First" }, { $ref: "#/$defs/Last" }] },
+      First: { properties: { action: { const: "first" }, nested: leaf }, required: ["action", "nested"] },
+      Last: { properties: { action: { const: "last" }, id: { type: "number" } }, required: ["action", "id"] },
+      Choice: { type: "object", properties: { next: leaf } },
+    }
+    const input = { $ref: "#/$defs/Named~1Union", $defs: definitions }
+    expect(ToolSchemaProjection.openAI(input)).toEqual({
+      type: "object",
+      properties: { action: { type: "string", enum: ["first", "last"] }, nested: leaf, id: { type: "number" } },
+      required: ["action"],
+      additionalProperties: false,
+      $defs: definitions,
+    })
+    expect(input.$ref).toBe("#/$defs/Named~1Union")
+  })
+
+  test("retains shared fields and combines required keys of root intersections", () => {
+    const result = ToolSchemaProjection.openAI({
+      properties: { context: { type: "string" } },
+      allOf: [
+        { properties: { name: { type: "string" } }, required: ["name"] },
+        { properties: { amount: { type: "number" } }, required: ["amount"] },
+      ],
+    })
+    expect(result.required).toEqual(["name", "amount"])
+    expect(result.properties).toEqual({ name: { type: "string" }, amount: { type: "number" }, context: { type: "string" } })
+    expect(result).not.toHaveProperty("allOf")
   })
 
   it.effect("applies model compatibility before protocol projection", () =>

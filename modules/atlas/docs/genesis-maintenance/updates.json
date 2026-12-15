@@ -268,5 +268,17 @@
       "packages/llm/test/provider/openai-responses.test.ts": "100644:4f25edb28b32899752a2f226db1aa3072f1d0d27"
     },
     "note": "The provider guide describes per-stream HTTP correlation, redaction and error envelope precedence. The turn and recording contracts retain their existing failure and capture policies. No retries or raw recordings are added."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.runtime.llm_providers.l1",
+      "S1:s1.runtime.llm_recording.l1"
+    ],
+    "sources": {
+      "packages/llm/src/protocols/utils/tool-schema.ts": "100644:650148ef3046d74aab6a616749ec4b4b9d905b7c",
+      "packages/llm/test/tool-schema-projection.test.ts": "100644:f97ba84a5ec8f0fdb4442279c1a1896a92838d53"
+    },
+    "note": "The OpenAI provider guide now describes root reference resolution, preservation of board actions and native input validation. Projection tests use the actual board schemas without changing recording policy."
   }
 ]
