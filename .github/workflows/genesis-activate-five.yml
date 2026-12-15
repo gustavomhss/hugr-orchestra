@@ -4,7 +4,7 @@ on:
     branches: [genesis-incremental-final-preflight-20261213]
     paths:
       - '.github/workflows/genesis-activate-five.yml'
-      - 'docs/atlas-genesis-requalification/merge-maintenance/20261215/8dc675a/release/**'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261215/88f990b/release/**'
 permissions:
   contents: read
   actions: read
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      DESKTOP_PR_HEAD: '8dc675a17d721741b5394ef2e1e53834179eeea1'
+      DESKTOP_PR_HEAD: '88f990ba4f336297ad181013ab58c98a93d1c59c'
       ORCHESTRA_OMNI_CONTROL: declared
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
@@ -24,9 +24,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir "$RUNNER_TEMP/atlas-controls"
-          cp docs/atlas-genesis-requalification/merge-maintenance/20261215/8dc675a/release/{activate.py,ratification.json,recipient.pem,predecessor.json} "$RUNNER_TEMP/atlas-controls/"
-          echo "a7dacd84ad34bb42e728b66d696da32b2adabd406fa3b7f7197bdac351cce8ba  $RUNNER_TEMP/atlas-controls/ratification.json" | sha256sum -c -
+          cp docs/atlas-genesis-requalification/merge-maintenance/20261215/88f990b/release/{activate.py,prepare.py,ratification.json,recipient.pem,predecessor.json} "$RUNNER_TEMP/atlas-controls/"
+          echo "649ecafc13778fdee7da5160e2c8ce33f0b5ce58cedd97f1e8db4c3100e171fa  $RUNNER_TEMP/atlas-controls/ratification.json" | sha256sum -c -
           git archive 0bf0dec031243e8f50048d60df45d31460096c15:docs/atlas-genesis-requalification/merge-maintenance/20261215/8dc675a genesis-bindings | tar -xf - -C "$RUNNER_TEMP/atlas-controls"
+          git archive a5c76184e18bf27547b71fad3df8744f07f0d346:docs/atlas-genesis-requalification/merge-maintenance/20261215/88f990b genesis-bindings | tar -xf - -C "$RUNNER_TEMP/atlas-controls"
           cp docs/atlas-genesis-requalification/merge-maintenance/20261213/installed-five-stores.ts "$RUNNER_TEMP/atlas-controls/install.ts"
           git checkout --detach "$DESKTOP_PR_HEAD"
           python3 -B modules/atlas/harness/gates/genesis_freshness.py
@@ -41,12 +42,14 @@ jobs:
       - name: Reproduce the exact post-merge requests
         run: |
           set -euo pipefail
-          python3 -B modules/atlas/harness/gates/genesis_prepare.py --archive "$RUNNER_TEMP/atlas-controls/five.zip" --work "$RUNNER_TEMP/atlas-five"
+          python3 -B "$RUNNER_TEMP/atlas-controls/prepare.py"
           cp -r "$RUNNER_TEMP/atlas-controls/." "$RUNNER_TEMP/atlas-five/"
           for lane in S1 S3 S4; do cmp "$RUNNER_TEMP/atlas-five/review/$lane.json" "$RUNNER_TEMP/atlas-five/genesis-bindings/requests/$lane.json"; done
           cd "$RUNNER_TEMP/atlas-five"
           python3 -c 'import json; print("".join(i["candidate_sha256"]+"  "+i["lane"]+".candidate.json\n" for i in json.load(open("ratification.json"))["scopes"] if i["incremental"]),end="")' | sha256sum -c -
       - uses: ./.github/actions/setup-bun
+      - name: Check repository guards on the pinned product
+        run: bun run check:guards --base origin/dev
       - uses: ./.github/actions/omni-binaries
       - name: Build and verify the packaged Linux Desktop
         working-directory: apps/desktop
@@ -86,36 +89,3 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-  next-s3:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    env:
-      DESKTOP_PR_HEAD: '88f990ba4f336297ad181013ab58c98a93d1c59c'
-      ORCHESTRA_OMNI_CONTROL: declared
-    steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Pin the approved build inputs
-        run: |
-          set -euo pipefail
-          mkdir "$RUNNER_TEMP/atlas-controls"
-          git checkout --detach "$DESKTOP_PR_HEAD"
-          python3 -B modules/atlas/harness/gates/genesis_freshness.py
-      - name: Restore exact operator input
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16836757322/zip" > "$RUNNER_TEMP/atlas-controls/five.zip"
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: 24.22.3
-          package-manager-cache: false
-      - name: Reproduce the exact post-merge requests
-        run: |
-          set -euo pipefail
-          python3 -B modules/atlas/harness/gates/genesis_prepare.py --previous 8dc675a17d721741b5394ef2e1e53834179eeea1 --archive "$RUNNER_TEMP/atlas-controls/five.zip" --work "$RUNNER_TEMP/atlas-five"
-          cd "$RUNNER_TEMP/atlas-five"
-          echo "a3207bf5e35b005c26a359c280d56b1999650e8826d13799c54f3bd8f5e988ba  review/S3.json" | sha256sum -c -
-          cmp S3.candidate.json S3.repeat.json
-          sha256sum S3.candidate.json review/S3.json review/report.json
