@@ -473,6 +473,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
+      - name: Check Windows Core runtime before test preload
+        if: runner.os == 'Windows' && matrix.shard
+        shell: powershell
+        timeout-minutes: 1
+        run: ./script/windows-core-runtime.ps1
+
       # The job limit is 10 minutes with setup; a failed step still reaches the Turbo cache save. The Windows libs lane
       # ("other packages") carries its documented 12-minute step alongside its 15-minute job.
       - name: Run unit tests

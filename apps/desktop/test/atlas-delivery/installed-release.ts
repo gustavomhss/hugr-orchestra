@@ -2,10 +2,12 @@ import assert from "node:assert/strict"
 import { spawn } from "node:child_process"
 import { createHash } from "node:crypto"
 import { createReadStream } from "node:fs"
-import { mkdir, readFile, realpath, stat, writeFile } from "node:fs/promises"
+import { mkdir, readFile, readdir, realpath, stat, writeFile } from "node:fs/promises"
+import { homedir } from "node:os"
 import { basename, dirname, isAbsolute, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import timers from "node:timers/promises"
+import { nativeCliTarget, verifyCliArtifact } from "../../../../packages/script/src/cli-artifact-integrity"
 import { rendererCsp } from "../../src/main/renderer-origin"
 import { prepareWindowsFallbackAcl } from "../installed-release/windows-acl"
 import { command, systemEnvironment } from "./launch.command"
@@ -43,6 +45,60 @@ async function waitFor<T>(label: string, read: () => Promise<T | undefined>, tim
   throw new Error(`Timed out waiting for ${label}`)
 }
 
+async function startMacOwner(native: Awaited<ReturnType<typeof prepareProfile>>) {
+  assert.equal(process.platform, "darwin")
+  assert.equal(native.environment.ORCHESTRA_SIDECAR, undefined)
+  const cli = await verifyCliArtifact(join(resources, "cli"), nativeCliTarget(process.platform, process.arch))
+  assert.equal(cli.version, receipt.version)
+  const registrationFile = join(native.paths.coreState, "server.json")
+  const read = async () => JSON.parse(await readFile(registrationFile, "utf8")) as {
+    pid: number; database: string; version: string; id: string; url: string
+  }
+  const env = {
+    ...native.environment,
+    HUGR_OMNI_ADDON: join(resources, "omni", "hugr_omni.node"),
+    HUGR_OMNI_SUPERVISOR: join(resources, "omni", "hugr-omni-supervisor"),
+  }
+  const service = async (...args: string[]) =>
+    (await command(cli.path, ["service", ...args], { env, cwd: profile, timeout: 75_000 })).stdout.trim()
+  assert.equal(await service("status"), "stopped")
+  const url = await service("start")
+  const verify = async () => {
+    assert.equal(await service("status", "--same-database"), "running " + url)
+    const registration = await read()
+    assert.equal(registration.database, native.database)
+    assert.equal(registration.version, receipt.version)
+    assert.equal(registration.url, url)
+    assert.ok(registration.id)
+    const processInfo = await identity(registration.pid)
+    assert.ok(processInfo)
+    assert.equal(await realpath(processInfo.executable), await realpath(cli.path))
+    return { registration, startTicks: processInfo.startTicks }
+  }
+  const original = await verify().catch(async (error: unknown) => {
+    await service("stop")
+    throw error
+  })
+  return {
+    pid: original.registration.pid, url,
+    async afterQuit() {
+      assert.deepEqual(await verify(), original)
+      const logs = join(native.userData, "logs")
+      const files = await readdir(logs)
+      const main = await Promise.all(files.map((dir) => readFile(join(logs, dir, "main.log"), "utf8").catch(() => "")))
+      assert.ok(main.some((log) => log.includes("using the registered CLI server after session ownership conflict")),
+        "Expected automatic recovery from the initial ownership refusal")
+      result.observations.owner = { observer: process.env.GITHUB_SHA, pid: original.registration.pid,
+        startTicks: original.startTicks, automatic: true, sameRegistrationAfterQuit: true }
+    },
+    async stop() {
+      assert.deepEqual(await read(), original.registration)
+      await service("stop")
+      assert.equal(await service("status"), "stopped")
+    },
+  }
+}
+
 const receiptFile = required("ORCHESTRA_INSTALL_RECEIPT")
 const evidence = join(required("ORCHESTRA_DELIVERY_EVIDENCE"), "installed-journey")
 const profile = required("ORCHESTRA_DELIVERY_PROFILE")
@@ -63,6 +119,7 @@ await mkdir(evidence, { recursive: false })
 const state: { browser?: Browser; page?: Page; main?: Identity; exited?: { code: number | null; signal: string | null };
   error?: Error; cdp?: string; tail: string; cleanup: string[] } = { tail: "", cleanup: [] }
 const known = new Map<string, Identity>()
+let owner: Awaited<ReturnType<typeof startMacOwner>> | undefined
 let app: ReturnType<typeof spawn> | undefined
 let observer: ReturnType<typeof setInterval> | undefined
 let observing: Promise<void> | undefined
@@ -124,6 +181,11 @@ try {
   await git(["-c", "user.name=Atlas qualification", "-c", "user.email=atlas@example.invalid", "-c", "commit.gpgsign=false",
     "commit", "-m", "Create disposable qualification project"])
   const revision = (await git(["rev-parse", "HEAD"])).stdout.trim()
+  if (process.env.ORCHESTRA_PROVE_MAC_OWNER === "1") {
+    result.step = "start-registered-cli"
+    native.environment.HOME = homedir()
+    owner = await startMacOwner(native)
+  }
   result.step = "launch-installed-app"
   app = spawn(executable, ["--remote-debugging-address=127.0.0.1", "--remote-debugging-port=0", "--lang=en-US"], {
     cwd: receipt.installedRoot, env: native.environment, stdio: ["ignore", "pipe", "pipe"], windowsHide: false,
@@ -185,13 +247,19 @@ try {
   assert.equal(backend.protocol, "http:")
   assert.ok(["127.0.0.1", "localhost", "[::1]"].includes(backend.hostname))
   assert.equal(backend.userinfo, false)
-  assert.equal(backend.healthChecked, true)
+  assert.equal(backend.healthChecked, !owner)
   assert.equal(backend.status, 200)
   const healthBody = backend.health
   assert.equal(healthBody.healthy, true)
   assert.equal(healthBody.version, receipt.version)
   await sample()
-  assert.ok([...known.values()].some((item) => item.pid === healthBody.pid), "The healthy backend must belong to the launched process tree")
+  if (owner) {
+    assert.equal(backend.origin, owner.url)
+    assert.equal(healthBody.pid, owner.pid)
+    assert.ok(![...known.values()].some((item) => item.pid === owner.pid))
+  } else {
+    assert.ok([...known.values()].some((item) => item.pid === healthBody.pid), "The healthy backend must belong to the launched process tree")
+  }
   if (observeFallbackAcl) {
     result.step = "windows-fallback-file-acl"
     result.observations.windowsFallbackAcl = await observeFallbackAcl()
@@ -315,6 +383,7 @@ try {
   assert.deepEqual(state.exited, { code: 0, signal: null })
   if (state.error) throw state.error
   assert.equal(await hash(executable), receipt.executable.sha256)
+  await owner?.afterQuit()
   result.observations.exit = state.exited
   result.status = "passed"
   result.step = "completed"
@@ -333,6 +402,7 @@ try {
       state.cleanup.push("Observed processes needed emergency cleanup or could not be verified")
     } else result.cleanup = { qualification: "observed-processes-terminated", processes: alive }
   }
+  await owner?.stop().catch(() => { state.cleanup.push("CLI owner cleanup failed") })
   if (state.cleanup.length) { result.status = "failed"; result.observations.cleanupFailures = state.cleanup }
   await writeFile(join(evidence, "journey.json"), JSON.stringify({ ...result, installationReceipt: receiptFile,
     limits: ["This journey covers the named installed platform and artifact only", "Windows signing is not qualified",
