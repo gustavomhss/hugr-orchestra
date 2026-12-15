@@ -1,5 +1,12 @@
 # hugr-omni — Plano de execução
 
+## 15/12/2026 · última campanha em andamento
+
+[Identidades e primeira observação](docs/evidence/qualification-2026-12-03/runs/02fc3df5/README.md).
+Os 17 testes iniciais e os cinco builds passaram. A calibração 49667837698 segue em
+tentativa 1. Em 49667972295, a pré-verificação passou e a revisão aguarda a conclusão.
+Nenhuma medição de margem neste registro. Consultar ambos os IDs antes de qualquer ação.
+
 ## 15/12/2026 · última campanha autorizada
 
 [Dimensionamento](docs/evidence/qualification-2026-12-03/runs/7f8f3406/README.md) aprovado
