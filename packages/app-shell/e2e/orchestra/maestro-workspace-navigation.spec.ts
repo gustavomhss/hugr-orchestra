@@ -124,7 +124,6 @@ async function setup(
 }
 
 async function openMaestro(page: Page) {
-  await expandAdvanced(page)
   await page
     .locator('[data-component="orchestra-sidebar"]')
     .getByRole("button", { name: "Maestro", exact: true })
@@ -183,6 +182,7 @@ test("Maestro preserves the chat DOM, draft caret, reading position and unrelate
   await page.mouse.wheel(0, -700)
   await expect.poll(() => gesture.evaluate((state) => state.finished)).toBe(true)
   await gesture.dispose()
+  await expandAdvanced(page)
   const editorNode = await editor.elementHandle()
   const scrollerNode = await scroller.elementHandle()
   const reading = (element: Element) => {
@@ -191,7 +191,7 @@ test("Maestro preserves the chat DOM, draft caret, reading position and unrelate
       const rect = row.getBoundingClientRect()
       return rect.top >= viewport.top && rect.bottom <= viewport.bottom
     })
-    if (!message?.dataset.messageId) throw new Error("No complete user message in the reading viewport")
+    if (!message?.dataset.messageId) return
     return {
       height: element.clientHeight,
       scrollTop: element.scrollTop,
@@ -200,8 +200,26 @@ test("Maestro preserves the chat DOM, draft caret, reading position and unrelate
       offset: message.getBoundingClientRect().top - viewport.top,
     }
   }
+  // The virtualizer can measure newly mounted rows and adjust scrollTop after the first scrollend.
+  let previous: ReturnType<typeof reading>
+  await expect
+    .poll(async () => {
+      const current = await scroller.evaluate(reading)
+      const stable =
+        !!current &&
+        current.fromBottom > 400 &&
+        current.fromBottom === previous?.fromBottom &&
+        current.height === previous.height &&
+        current.scrollTop === previous.scrollTop &&
+        current.message === previous.message &&
+        current.offset === previous.offset
+      previous = current
+      return stable
+    })
+    .toBe(true)
   const position = await scroller.evaluate(reading)
-  expect(position.fromBottom).toBeGreaterThan(400)
+  if (!position) throw new Error("No complete user message before opening Maestro")
+  expect(position).toEqual(previous)
 
   const workspace = await openMaestro(page)
   await expect(workspace.getByRole("heading", { name: title, exact: true })).toBeVisible()
@@ -222,6 +240,7 @@ test("Maestro preserves the chat DOM, draft caret, reading position and unrelate
   expect(await editor.evaluate((element, original) => element === original, editorNode)).toBe(true)
   expect(await scroller.evaluate((element, original) => element === original, scrollerNode)).toBe(true)
   const restored = await scroller.evaluate(reading)
+  if (!restored) throw new Error("No complete user message after returning to chat")
   expect(Math.abs(restored.scrollTop - position.scrollTop)).toBeLessThan(2)
   expect(restored.message).toBe(position.message)
   expect(Math.abs(restored.offset - position.offset)).toBeLessThan(2)
@@ -309,6 +328,7 @@ test("a pending history response cannot retake a different conversation; Source 
   await loading
   await page.locator(`a[data-titlebar-tab-link][href="${href(otherID)}"]`).click()
   await expectSessionTitle(page, otherTitle)
+  await expandAdvanced(page)
   const current = await openMaestro(page)
   await expect(current.getByRole("heading", { name: otherTitle, exact: true })).toBeVisible()
   const response = page.waitForResponse(
