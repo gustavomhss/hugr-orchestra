@@ -50,7 +50,7 @@ function tokenExchange(auth: URL, fault = "") {
     expect(body.get("resource")).toBe("https://api.openai.com/v1")
     if (body.get("grant_type") === "refresh_token") {
       expect(body.get("refresh_token")).toBe("dummy-refresh")
-      return Response.json({ access_token: "dummy-access" })
+      return Response.json({ access_token: "dummy-access", ...(fault === "revoked" && { scope: "openid" }) })
     }
     expect(body.get("code")).toBe("dummy-code")
     expect(body.get("code_verifier")?.length).toBe(43)
@@ -103,6 +103,23 @@ describe("ChatGPT OAuth loopback callback", () => {
       const expected = { clientID: registration, subject: "subject", grant, models: ["test-model"] }
       expect(result.metadata).toEqual(expected)
       expect(next.metadata).toEqual(expected)
+    } finally {
+      await login.close()
+      exchange.mockRestore()
+    }
+  })
+
+  test("never refreshes a legacy registration or accepts a downgraded grant", async () => {
+    const login = await attempt()
+    const exchange = tokenExchange(login.auth, "revoked")
+    try {
+      const signal = new AbortController().signal
+      const legacy = { refresh: "dummy-refresh", metadata: { accountID: "old" } }
+      await expect(renew(legacy, signal)).rejects.toThrow("Reconnect OpenAI")
+      expect(exchange).not.toHaveBeenCalled()
+      const metadata = { clientID: registration, subject: "subject", grant }
+      await expect(renew({ ...legacy, metadata }, signal)).rejects.toThrow("Reconnect OpenAI")
+      expect(exchange).toHaveBeenCalledTimes(1)
     } finally {
       await login.close()
       exchange.mockRestore()
