@@ -1,0 +1,52 @@
+name: Genesis Desktop incremental prepare
+on:
+  push:
+    branches: [genesis-incremental-final-preflight-20261213]
+    paths:
+      - '.github/workflows/genesis-desktop-delta.yml'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/advance-desktop-guests.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Retrieve exact input archives and qualified runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/genesis-prepare-inputs"
+          for pair in previous:16823261429 runtime:16577141058; do
+            name="${pair%%:*}"
+            id="${pair#*:}"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/genesis-prepare-inputs/$name.zip"
+          done
+      - name: Apply the verified Desktop delta and compare exact result tuples
+        run: |
+          set -euo pipefail
+          python3 docs/atlas-genesis-requalification/merge-maintenance/20261213/advance-desktop-guests.py "$RUNNER_TEMP/genesis-prepare-inputs" "$RUNNER_TEMP/genesis-desktop-delta"
+      - name: Preserve exact prepare artifacts and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-desktop-delta-operator
+          path: |
+            ${{ runner.temp }}/genesis-desktop-delta/
+            !${{ runner.temp }}/genesis-desktop-delta/review/**
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Preserve decision-free tuple indexes
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-desktop-delta-review-index
+          path: ${{ runner.temp }}/genesis-desktop-delta/review/
+          if-no-files-found: error
+          retention-days: 30
