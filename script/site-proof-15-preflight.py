@@ -31,7 +31,6 @@ PRESERVED = {
     "modules/maestro/coordination/src/v2/governance/review-result.ts",
     "modules/maestro/coordination/test/fixture/lucy-durable.ts",
     "modules/maestro/coordination/test/fixture/lucy-pr-entry.ts",
-    "modules/maestro/coordination/test/lucy-check-binding.test.ts",
     "script/site-proof-13-preflight.py", "script/site-task-proof-13.py", "script/site-task-proof-13.md",
     "modules/maestro/coordination/src/v2/workflow/review-checks.ts",
     "modules/maestro/coordination/test/lucy-check-policy.test.ts",
@@ -82,6 +81,7 @@ MANIFEST_NAMES = {
 }
 CREDENTIAL = re.compile(r"API_?KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL", re.IGNORECASE)
 CAPTURE_FILES = {
+    "modules/maestro/coordination/test/lucy-check-binding.test.ts",
     "modules/maestro/coordination/src/v2/tools/review-pr-facts.ts",
     "modules/maestro/coordination/src/v2/tools/review-pr.ts",
     "modules/maestro/coordination/src/v2/workflow/review-card.ts",
