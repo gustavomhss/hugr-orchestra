@@ -2,6 +2,7 @@ export * as ConductorV2 from "./conductor"
 
 import { Effect, Exit } from "effect"
 import { AgentV2 } from "@orchestra/core/agent"
+import { BoardSelector } from "@orchestra/core/board/selector"
 import type { Snapshot } from "@orchestra/core/snapshot"
 import { ToolSafety } from "@orchestra/core/tool-safety"
 import { Seats } from "../seats"
@@ -66,7 +67,8 @@ export function make(snapshot: Snapshot.Interface) {
       const args = input.args && typeof input.args === "object" ? (input.args as Record<string, unknown>) : {}
       const written = BOARD_WRITES[input.tool]
       const project = written ? args[written] : undefined
-      const reading = input.tool === "board_read" && typeof args.project === "string" ? args.project : undefined
+      const target = input.tool === "board_read" ? BoardSelector.read(args) : undefined
+      const reading = target?.project
       const reservation = yield* Effect.suspend(() => {
         const denied = board(state, input.tool, args)
         if (denied) return Effect.fail(denied)
@@ -115,7 +117,7 @@ export function make(snapshot: Snapshot.Interface) {
         if (reading === undefined || reservation.concurrentWrite || state.writing.has(reading) ||
           reservation.revision !== (state.revisions.get(reading) ?? 0)) return
         const read = state.stamps.get(reading) ?? new Set<number>()
-        if (typeof args.issue === "number") read.add(args.issue)
+        if (target?.issue !== undefined) read.add(target.issue)
         state.stamps.set(reading, read)
       })))
     }))
@@ -128,11 +130,11 @@ export function make(snapshot: Snapshot.Interface) {
     const project = field ? args[field] : undefined
     if (typeof project === "string" && !state.stamps.has(project)) return unread(project)
     if (tool !== "task" || typeof args.card !== "string") return
-    const at = args.card.indexOf("-")
-    const key = args.card.slice(0, at)
-    const issue = Number(args.card.slice(at + 1))
-    if (state.stamps.get(key)?.has(issue)) return
-    return unread(key, issue)
+    const target = BoardSelector.read({ card: args.card })
+    if (target?.issue === undefined)
+      return new ToolSafety.Denied({ reason: "maestro-board-unread", detail: "Use the exact card reference returned by the board." })
+    if (state.stamps.get(target.project)?.has(target.issue)) return
+    return unread(target.project, target.issue)
   }
 
   const unread = (project: string, issue?: number) =>

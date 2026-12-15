@@ -29,6 +29,7 @@ import { makeGlobalNode } from "../effect/app-node"
 import { ApplicationTools } from "../tool/application-tools"
 import { Tool } from "../tool/tool"
 import { Board } from "./board"
+import { BoardSelector } from "./selector"
 
 // Planning and movement belong to Maestro. Any seat may create a proposal or request a move;
 // trusted authorship comes from the invocation, never from the tool payload.
@@ -48,34 +49,29 @@ export const node = makeGlobalNode({
             input: Schema.Struct(ReadToolInput.fields),
             output: ReadToolOutput,
             execute: (input, context) => {
+              const target = BoardSelector.read(input)
+              if (target) return guard(context, board.read({ ...target, since: input.since }))
               if (input.card !== undefined) {
                 if (input.project !== undefined || input.issue !== undefined)
                   return Effect.fail(new Tool.Failure({ message: "Pass card alone or use project with issue." }))
-                const [project, suffix] = input.card.split("-")
-                const issue = Number(suffix)
-                if (!Number.isSafeInteger(issue))
-                  return Effect.fail(new Tool.Failure({ message: "Card number exceeds the safe integer range." }))
-                return guard(context, board.read({ project, issue, since: input.since }))
+                return Effect.fail(new Tool.Failure({ message: "Card number exceeds the safe integer range." }))
               }
-              const project = input.project
-              if (project === undefined && input.issue !== undefined)
+              if (input.issue !== undefined)
                 return Effect.fail(new Tool.Failure({ message: "A numeric issue requires its project." }))
-              if (project === undefined)
-                return guard(
-                  context,
-                  board.summaries().pipe(
-                    Effect.map((summaries) => ({
-                      projects: summaries.map((summary) => ({
-                        key: summary.project.key,
-                        name: summary.project.name,
-                        goal: summary.project.goal,
-                        status: summary.project.status,
-                        githubRepo: summary.project.githubRepo,
-                      })),
+              return guard(
+                context,
+                board.summaries().pipe(
+                  Effect.map((summaries) => ({
+                    projects: summaries.map((summary) => ({
+                      key: summary.project.key,
+                      name: summary.project.name,
+                      goal: summary.project.goal,
+                      status: summary.project.status,
+                      githubRepo: summary.project.githubRepo,
                     })),
-                  ),
-                )
-              return guard(context, board.read({ ...input, project }))
+                  })),
+                ),
+              )
             },
           }),
           board_project: Tool.make({

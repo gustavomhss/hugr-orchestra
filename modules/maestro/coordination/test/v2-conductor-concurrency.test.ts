@@ -81,19 +81,35 @@ test("a board read stamp admits only one overlapping write and a cancellation re
   expect(Exit.isFailure(yield* conductor.call("board_move", Effect.void, { project: "ORC" }).pipe(Effect.exit))).toBe(true)
 }).pipe(Effect.scoped)))
 
-test("a board read that overlaps a mutation cannot restore stale authority", () => Effect.runPromise(Effect.gen(function* () {
+test.each([{ project: "ORC", issue: 4 }, { card: "ORC-4" }])("a board read overlapping a mutation cannot restore stale authority %o", (selector) => Effect.runPromise(Effect.gen(function* () {
   const conductor = fixture()
   yield* conductor.call("board_read", Effect.void, { project: "ORC" })
   const reading = yield* Deferred.make<void>()
   const release = yield* Deferred.make<void>()
-  const oldRead = yield* conductor.call("board_read", Deferred.succeed(reading, undefined).pipe(Effect.andThen(Deferred.await(release))), { project: "ORC", issue: 4 }).pipe(Effect.forkChild)
+  const oldRead = yield* conductor.call("board_read", Deferred.succeed(reading, undefined).pipe(Effect.andThen(Deferred.await(release))), selector).pipe(Effect.forkChild)
   yield* Deferred.await(reading)
   yield* conductor.call("board_move", Effect.void, { project: "ORC" })
   yield* Deferred.succeed(release, undefined)
   yield* Fiber.join(oldRead)
   expect(Exit.isFailure(yield* conductor.call("task", Effect.void, { card: "ORC-4" }).pipe(Effect.exit))).toBe(true)
-  yield* conductor.call("board_read", Effect.void, { project: "ORC", issue: 4 })
+  yield* conductor.call("board_read", Effect.void, selector)
   yield* conductor.call("task", Effect.void, { card: "ORC-4" })
+}).pipe(Effect.scoped)))
+
+test("a card read begun during a write cannot authorize a later dispatch", () => Effect.runPromise(Effect.gen(function* () {
+  const conductor = fixture()
+  const card = { card: "ORC-4" }
+  yield* conductor.call("board_read", Effect.void, { project: "ORC" })
+  const entered = yield* Deferred.make<void>()
+  const release = yield* Deferred.make<void>()
+  const write = yield* conductor.call("board_move", Deferred.succeed(entered, undefined).pipe(Effect.andThen(Deferred.await(release))), { project: "ORC" }).pipe(Effect.forkChild)
+  yield* Deferred.await(entered)
+  yield* conductor.call("board_read", Effect.void, card)
+  yield* Deferred.succeed(release, undefined)
+  yield* Fiber.join(write)
+  expect(Exit.isFailure(yield* conductor.call("task", Effect.void, card).pipe(Effect.exit))).toBe(true)
+  yield* conductor.call("board_read", Effect.void, card)
+  yield* conductor.call("task", Effect.void, card)
 }).pipe(Effect.scoped)))
 
 test("settling an old drain cannot stamp or charge its successor", () => Effect.runPromise(Effect.gen(function* () {
