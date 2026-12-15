@@ -1,0 +1,23 @@
+{
+  "origin": {
+    "kind": "control",
+    "cell": "win32-x64-msvc-node-parallel",
+    "target": "win32-x64-msvc",
+    "language": "node",
+    "mode": "parallel",
+    "head": "5c6c4eca4170d2bf00f192894f9f638e55d402fd",
+    "run": "49464405182",
+    "attempt": "1"
+  },
+  "host": {
+    "cpu": [
+      "AMD EPYC 9V45 96-Core Processor                "
+    ],
+    "kernel": "10.0.20348",
+    "image": "win22",
+    "version": "20261207.389.1",
+    "node": "247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a"
+  },
+  "result": "2e6caa63914ba34fc06e940911859ecc3bc1dd7df11c44a88d49cd66ff7d3dec",
+  "manifest": "9c99b887d2be56b4467c09f38c9a9eab2ac9fa4c7aa9d8e076511ea3d9ad0d3a"
+}
