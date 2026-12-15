@@ -60,6 +60,60 @@ test("one ordinary prompt carries exact evidence and one copy of a shared comman
   await denied({ ...input, goal: "Different.", expectedSha256: result.sha256 }, "stale_artifact")
 })
 
+for (const target of ["task", "relay"] as const) {
+  test(target + " review compares against the accepted criteria, not the submitted subset", async () => {
+    const accepted = Object.freeze({ id: "REFUND-02", source: "accepted-fixture:2",
+      instruction: "Reject conflicting redeliveries and preserve the original batch.", test: "node smoke.mjs" })
+    const preserved = target === "task" ? [cents] : [cents, scoped, gate]
+    const items = [...preserved, accepted].map(({ id, test }) =>
+      ({ id, test, ...(id === csv.id ? { judged: true } : {}) }))
+    const requirement = { item: accepted.id, instruction: "[" + accepted.id + "] " + accepted.instruction }
+    const link = target === "task" ? requirement : {
+      ...requirement, step: fix.id, control: accepted.id, assert: accepted.instruction,
+    }
+    const base = target === "task" ? task : relay
+    const changed = (entry: HandoffInput["items"][number]): HandoffInput => ({
+      ...base, items: [...preserved, entry],
+      slices: [{ ...fix, covers: [cents.id, entry.id] }, ...base.slices.slice(1)],
+    })
+    const review = async (report: Awaited<ReturnType<typeof compose>>, present: boolean) => {
+      // Map emitted IDs against an independently held citation. Never recover the accepted
+      // instruction from the artifact under review, even when its new digest matches.
+      const links = report.links.filter((row) => (row as { item: string }).item !== accepted.id)
+      const proof = await execute("plan-proof-map", {
+        target, coverage: "complete", artifact: report.artifact, expectedSha256: report.sha256,
+        items, links: present ? [...links, link] : links,
+      })
+      expect(proof.isError).toBeUndefined()
+      const result = JSON.parse(proof.content[0].text)
+      expect(result.identity).toBe("matched")
+      return result.rows.find((row: { id: string }) => row.id === accepted.id)
+    }
+    expect(await review(await compose(changed(accepted)), true)).toMatchObject({
+      instruction: "quoted", oracle: target === "task" ? "quoted" : "command-quoted",
+    })
+    expect(await review(await compose(base), false)).toMatchObject({ instruction: "unlinked", oracle: "unlinked" })
+    expect(await review(await compose(changed({ ...accepted, instruction: "Silently drop conflicting redeliveries." })), true))
+      .toMatchObject({ instruction: "absent", oracle: target === "task" ? "unassociated" : "assert-drift" })
+    const substitute = changed({ ...accepted, test: "node format-only.mjs" })
+    const weaker = await compose({
+      ...substitute, reads: [...substitute.reads, "format-only.mjs"],
+      slices: [
+        { ...substitute.slices[0], reads: [...substitute.slices[0].reads, "format-only.mjs"] },
+        ...substitute.slices.slice(1),
+      ],
+    })
+    expect(await review(weaker, true)).toMatchObject({
+      instruction: "quoted", oracle: target === "task" ? "unassociated" : "oracle-drift",
+    })
+    const wrongSource = await compose(changed({ ...accepted, source: "unreviewed-draft:2" }))
+    expect(await review(wrongSource, true)).toMatchObject({
+      instruction: "quoted", oracle: target === "task" ? "quoted" : "command-quoted",
+    })
+    expect(wrongSource.artifact).not.toContain("Source " + accepted.id + ": " + accepted.source)
+  })
+}
+
 test("native step-local controls and typed prior output survive direct proof-map consumption", async () => {
   const result = await compose(relay)
   const sprint: RelaySprint.Sprint = JSON.parse(result.artifact)
