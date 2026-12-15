@@ -1,0 +1,66 @@
+name: Genesis five installed stores
+on:
+  push:
+    branches: [genesis-incremental-final-preflight-20261213]
+    paths:
+      - '.github/workflows/genesis-five-stores.yml'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/prepare-five-stores.py'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/installed-five-stores.ts'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      DESKTOP_PR_HEAD: 'e9daeb27191678757a94a1a4ae026ef81b4e22e4'
+      ORCHESTRA_OMNI_CONTROL: declared
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin the approved build inputs
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/atlas-five"
+          cp docs/atlas-genesis-requalification/merge-maintenance/20261213/prepare-five-stores.py "$RUNNER_TEMP/atlas-five/refresh.py"
+          cp docs/atlas-genesis-requalification/merge-maintenance/20261213/installed-five-stores.ts "$RUNNER_TEMP/atlas-five/install.ts"
+          git checkout --detach "$DESKTOP_PR_HEAD"
+          python3 -B modules/atlas/harness/gates/genesis_freshness.py
+      - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/omni-binaries
+      - name: Build and verify the packaged Linux Desktop
+        working-directory: apps/desktop
+        run: |
+          set -euo pipefail
+          bun test/omni-smoke/build.ts
+          bun test/omni-smoke/genesis.ts
+          cp "$RUNNER_TEMP/atlas-five/install.ts" test/omni-smoke/installed-five-stores.ts
+          bun test/omni-smoke/installed-five-stores.ts
+      - name: Restore pinned operator evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16832200691/zip" > "$RUNNER_TEMP/atlas-five/previous.zip"
+      - name: Prepare and compare each scope through the installed CLI
+        run: python3 "$RUNNER_TEMP/atlas-five/refresh.py"
+      - name: Keep operator material separate
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-five-operator
+          path: |
+            ${{ runner.temp }}/atlas-five/result/
+            !${{ runner.temp }}/atlas-five/result/review/**
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Retain hashes and synthetic control receipt only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-five-index
+          path: |
+            ${{ runner.temp }}/atlas-five/result/review/
+            apps/desktop/.omni-desktop-evidence/genesis-companion.json
+          if-no-files-found: error
+          retention-days: 30
