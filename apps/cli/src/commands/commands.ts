@@ -494,7 +494,10 @@ export const Commands = Spec.make(typeof ORCHESTRA_CLI_NAME === "string" ? ORCHE
       commands: [
         Spec.make("start", { description: "Start the background server" }),
         Spec.make("restart", { description: "Restart the background server" }),
-        Spec.make("status", { description: "Show background server status" }),
+        Spec.make("status", {
+          description: "Show background server status",
+          params: { "same-database": Flag.boolean("same-database").pipe(Flag.withDefault(false)) },
+        }),
         Spec.make("stop", { description: "Stop the background server" }),
         Spec.make("password", {
           description: "Get or set the server password",

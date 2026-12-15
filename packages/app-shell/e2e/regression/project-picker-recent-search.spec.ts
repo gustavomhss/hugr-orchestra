@@ -4,6 +4,11 @@ import { fixture, pageMessages } from "../smoke/session-timeline.fixture"
 import { mockOrchestraServer } from "../utils/mock-server"
 import { expectAppVisible } from "../utils/waits"
 
+// Keep Vite module requests out of the mock. Save evidence even when the next attempt passes.
+if (process.platform === "win32") {
+  test.use({ trace: { mode: "retain-on-failure-and-retries", sources: false } })
+}
+
 const NAMES = ["alpha-service", "bravo-web", "cobalt-api", "delta-tools", "echo-infra", "foxtrot-docs"]
 const worktrees = NAMES.map((name) => `/orchestra-demo/${name}`)
 
@@ -18,6 +23,7 @@ const row = (page: Page, name: string) => page.locator(`[data-directory-path*="$
 
 async function openProjectDialog(page: Page, entry: "desktop" | "legacy") {
   await mockOrchestraServer(page, {
+    serverOrigins: [`http://${process.env.PLAYWRIGHT_SERVER_HOST ?? "127.0.0.1"}:${process.env.PLAYWRIGHT_SERVER_PORT ?? "4096"}`],
     sessions: fixture.sessions,
     provider: fixture.provider,
     directory: fixture.directory,
@@ -35,6 +41,12 @@ async function openProjectDialog(page: Page, entry: "desktop" | "legacy") {
       }),
     )
   }, worktrees)
+  const errors: string[] = []
+  page.on("pageerror", (error) => errors.push(error.name))
+  page.on("requestfailed", (request) => {
+    if (["document", "script"].includes(request.resourceType()))
+      errors.push(`${request.resourceType()} ${new URL(request.url()).pathname} ${request.failure()?.errorText}`)
+  })
   await page.goto("/")
   if (entry === "desktop") {
     const profile = page.locator('[data-slot="orchestra-profile"]')
@@ -45,7 +57,18 @@ async function openProjectDialog(page: Page, entry: "desktop" | "legacy") {
     entry === "desktop"
       ? page.locator('[data-component="orchestra-profile-picker"]').getByRole("menuitem", { name: "Add project" })
       : page.getByRole("button", { name: "Add project" }).first()
-  await expectAppVisible(add)
+  await expectAppVisible(add).catch(async (error) => {
+    const state = await page.evaluate(() => ({
+      readyState: document.readyState,
+      elements: document.body?.childElementCount,
+      buttons: document.querySelectorAll("button").length,
+    })).catch(() => undefined)
+    await test.info().attach("project-picker-startup.json", {
+      body: JSON.stringify({ entry, state, errors: errors.slice(0, 20) }),
+      contentType: "application/json",
+    })
+    throw error
+  })
   await add.click()
   await expect(rows(page)).toHaveCount(5)
   return page.getByRole("dialog").getByRole("combobox", { name: "Search folders", exact: true })

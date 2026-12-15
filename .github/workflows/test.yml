@@ -33,6 +33,8 @@ permissions:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  # Setup Bun includes the exact Node patch in the installed-tree identity.
+  WINDOWS_TEST_NODE: "24.24.0"
 
 jobs:
   # The account runs at most 20 hosted jobs at once across all workflows and PRs, and GitHub
@@ -280,12 +282,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-      # The unit matrix already waits for this producer. Share one frozen install across Windows jobs.
+      # Cold runs still execute every test. Only the frozen Windows dependencies are shared.
       - name: Seed Windows release test dependencies
-        if: runner.os == 'Windows' && github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/release-') && !inputs.cold && inputs.packages == ''
+        if: runner.os == 'Windows' && github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/release-') && inputs.packages == ''
         uses: ./.github/actions/setup-bun
         with:
           seed-release-tests: "true"
+          node-version: ${{ env.WINDOWS_TEST_NODE }}
       - name: Exact-source omni binaries
         uses: ./.github/actions/omni-binaries
       - name: Share binaries with consuming test jobs
@@ -330,6 +333,8 @@ jobs:
 
       - name: Setup Bun
         uses: ./.github/actions/setup-bun
+        with:
+          node-version: ${{ runner.os == 'Windows' && startsWith(github.ref, 'refs/heads/release-') && env.WINDOWS_TEST_NODE || '24' }}
 
       # The Arsenal source tests load through Bun, which needs prebuilds/win32-x64 even when
       # a lifecycle build left a valid binding only under build/Release.
