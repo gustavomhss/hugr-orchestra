@@ -10,7 +10,7 @@
     ],
     "sources": {
       "packages/core/src/board/tools.ts": "100644:c0b21c61c411dbd1002ae9c963694e006c398a3d",
-      "packages/core/test/board-tools.test.ts": "100644:8259ef8581f1b93712dd15f8e0d9f980bbfd7944",
+      "packages/core/test/board-tools.test.ts": "100644:a5d2621d6ff9ed870edd04f7016da6430491a8fe",
       "modules/maestro/coordination/playbooks/maestro-orchestra/work/board/SKILL.md": "100644:e6df771d069a67cb28210e0ec937625043cc47c7",
       "packages/schema/src/board.ts": "100644:f1eec43c7f0daec64ac877770a2bda8db312f47e"
     },

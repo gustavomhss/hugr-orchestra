@@ -203,8 +203,8 @@ describe("BoardTools", () => {
         function: {
           name: "board_read",
           parameters: { type: "object", properties: {
-            issue: { type: "integer", exclusiveMinimum: 0 },
-            card: { type: "string", pattern: "^[A-Z]{2,6}-[1-9][0-9]*$" },
+            issue: { type: "integer", allOf: [{ exclusiveMinimum: 0 }] },
+            card: { type: "string", allOf: [{ pattern: "^[A-Z]{2,6}-[1-9][0-9]*$" }] },
           } },
         },
       })
