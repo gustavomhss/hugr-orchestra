@@ -7,7 +7,7 @@ import { homedir } from "node:os"
 import { basename, dirname, isAbsolute, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import timers from "node:timers/promises"
-import { nativeCliTarget, verifyCliArtifact } from "../../../../packages/script/src/cli-artifact-integrity"
+import { nativeCliTarget, verifyCliArtifact } from "../../src/main/cli-artifact-integrity"
 import { rendererCsp } from "../../src/main/renderer-origin"
 import { prepareWindowsFallbackAcl } from "../installed-release/windows-acl"
 import { command, systemEnvironment } from "./launch.command"
@@ -256,7 +256,7 @@ try {
   if (owner) {
     assert.equal(backend.origin, owner.url)
     assert.equal(healthBody.pid, owner.pid)
-    assert.ok(![...known.values()].some((item) => item.pid === owner.pid))
+    assert.ok(![...known.values()].some((item) => item.pid === healthBody.pid))
   } else {
     assert.ok([...known.values()].some((item) => item.pid === healthBody.pid), "The healthy backend must belong to the launched process tree")
   }
