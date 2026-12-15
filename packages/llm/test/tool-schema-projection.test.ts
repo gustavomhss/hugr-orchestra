@@ -101,9 +101,13 @@ describe("tool schema projections", () => {
       const question = group.tools[1]!.parameters
       expect(question.properties).toMatchObject({
         action: { type: "string", enum: ["ask", "withdraw"] },
-        options: { type: "array", minItems: 2, maxItems: 4 },
-        id: expect.anything(),
-        text: expect.anything(),
+        options: {
+          type: "array",
+          items: { $ref: "#/$defs/Board.Option" },
+          allOf: [{ minItems: 2 }, { maxItems: 4 }],
+        },
+        id: { type: "string" },
+        text: { type: "string" },
       })
       expect(question.required).toEqual(["action", "project", "reason"])
       expect(question.$defs).toMatchObject({ "Board.Option": { type: "object" } })

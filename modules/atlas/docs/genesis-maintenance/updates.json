@@ -277,7 +277,7 @@
     ],
     "sources": {
       "packages/llm/src/protocols/utils/tool-schema.ts": "100644:650148ef3046d74aab6a616749ec4b4b9d905b7c",
-      "packages/llm/test/tool-schema-projection.test.ts": "100644:f97ba84a5ec8f0fdb4442279c1a1896a92838d53"
+      "packages/llm/test/tool-schema-projection.test.ts": "100644:694f6512c0ae7e08bef34484d4b4b1b0df3a9a92"
     },
     "note": "The OpenAI provider guide now describes root reference resolution, preservation of board actions and native input validation. Projection tests use the actual board schemas without changing recording policy."
   }
