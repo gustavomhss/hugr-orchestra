@@ -1,0 +1,157 @@
+name: One hosted v4 margin per job
+on:
+  workflow_call:
+    inputs:
+      target: { required: true, type: string }
+      runner: { required: true, type: string }
+      arch: { required: true, type: string }
+      language: { required: true, type: string }
+      mode: { required: true, type: string }
+      replica: { required: true, type: string }
+      proof: { required: true, type: string }
+permissions:
+  contents: read
+  actions: read
+defaults:
+  run:
+    shell: bash
+env:
+  HUGR_PROOF_HEAD: 5c6c4eca4170d2bf00f192894f9f638e55d402fd
+  HUGR_PROOF_ID: ${{ inputs.target }}
+  LANGUAGE_ID: ${{ inputs.language }}
+  MODE_ID: ${{ inputs.mode }}
+  K4_REPLICA: ${{ inputs.replica }}
+  ADMISSION_HASH: ${{ inputs.proof }}
+jobs:
+  prepare:
+    if: github.repository == 'gustavomhss/hugr-orchestra' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            native/omni/scripts
+            native/omni/qa
+            native/omni/bindings/node
+            native/omni/docs/evidence/releases/0.1.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: v4-admission
+          path: .
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: v4-verified-qa
+          path: qa-binaries
+      - name: Bind the exact sample size and calibrated binary before provisioning the VM
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import {readFileSync,mkdirSync,copyFileSync} from "node:fs";
+          import {digest} from "./native/omni/scripts/lean-impact/verify.mjs";
+          import {admit,gates,source,runners} from "./native/omni/scripts/k4-v4/admission.mjs";
+          const target=process.env.HUGR_PROOF_ID;
+          const proof=gates();
+          const lane=admit(target,proof.bindings[target]);
+          const file=target.startsWith("win32")?"omni-qa.exe":"omni-qa";
+          const path="qa-binaries/qa-"+target+"-"+source+"/"+file;
+          assert.equal(digest(readFileSync(path)),lane.bindings.qa);
+          mkdirSync("runner");
+          copyFileSync(path,"runner/"+file);
+          console.log(lane.cell,lane.samples);
+          JS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: margin-prepared-${{ inputs.replica }}-${{ inputs.target }}-${{ inputs.language }}-${{ inputs.mode }}
+          path: runner/
+          if-no-files-found: error
+          retention-days: 30
+  measure:
+    needs: prepare
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 360
+    outputs:
+      identity: ${{ steps.collect.outputs.identity }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            native/omni/scripts
+            native/omni/qa
+            native/omni/bindings/node
+            native/omni/docs/evidence/releases/0.1.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+          architecture: ${{ inputs.arch }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: v4-admission
+          path: .
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: margin-prepared-${{ inputs.replica }}-${{ inputs.target }}-${{ inputs.language }}-${{ inputs.mode }}
+          path: native/omni/target/release
+      - name: Restore original locked 0.1.0 package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEAN_TARGET: ${{ inputs.target }}
+        run: |
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            python native/omni/scripts/lean-impact/prepare.py
+          else
+            chmod +x native/omni/target/release/omni-qa
+            python3 native/omni/scripts/lean-impact/prepare.py
+          fi
+      - id: collect
+        env:
+          HOST_KIND: ${{ runner.environment }}
+        run: node native/omni/scripts/k4-v4/tech-margin.mjs collect
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: margin-wire-${{ inputs.replica }}-${{ inputs.target }}-${{ inputs.language }}-${{ inputs.mode }}
+          path: wire/
+          if-no-files-found: error
+          retention-days: 30
+  audit:
+    needs: measure
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            native/omni/scripts
+            native/omni/qa
+            native/omni/bindings/node
+            native/omni/docs/evidence/releases/0.1.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: v4-admission
+          path: .
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: margin-wire-${{ inputs.replica }}-${{ inputs.target }}-${{ inputs.language }}-${{ inputs.mode }}
+          path: wire
+      - name: Evaluate all 22 intervals on the raw series
+        env:
+          IDENTITY_HASH: ${{ needs.measure.outputs.identity }}
+        run: node native/omni/scripts/k4-v4/tech-margin.mjs audit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: margin-audit-${{ inputs.replica }}-${{ inputs.target }}-${{ inputs.language }}-${{ inputs.mode }}
+          path: audit.json
+          if-no-files-found: error
+          retention-days: 30
