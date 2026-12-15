@@ -10,7 +10,7 @@ import { hrtime } from "node:process";
 
 const now = hrtime.bigint;
 // The parent binds each cell to its exact count in the frozen sizing reports.
-const counts = [1_000, 2_000, 4_000, 10_000, 12_000, 16_000, 24_000, 48_000, 64_000];
+const counts = [1_000, 2_000, 4_000, 8_000, 10_000, 12_000, 16_000, 24_000, 48_000, 64_000];
 assert.equal(process.argv.length, 3, "usage: node qa/node/k4-agent.mjs <config.json>");
 const { phase, mode, commands, expected, samples = 1000 } = JSON.parse(readFileSync(process.argv[2], "utf8"));
 assert(counts.includes(samples), "invalid K4 sample count");

@@ -1,0 +1,19 @@
+Archive, controls and both differential traces agree win32-x64-msvc-node-parallel 49464405182 1000 pass
+Archive, controls and both differential traces agree win32-x64-msvc-node-parallel 49621513285 1000 inconclusive
+Starting both archived series at N = 1000
+{"source":"49621513285","n":1000,"elapsedMs":16283,"groups":[{"size":10,"count":295,"p":0.576171875,"wilsonMC95":[0.5329557641376339,0.6182534442705285]},{"size":20,"count":301,"p":0.587890625,"wilsonMC95":[0.5447541790785307,0.6297179844693491]},{"size":50,"count":266,"p":0.51953125,"wilsonMC95":[0.4762697652827672,0.5625018266167616]}],"meetsTarget":false}
+{"source":"49464405182","n":1000,"elapsedMs":23970,"groups":[{"size":10,"count":510,"p":0.99609375,"wilsonMC95":[0.9858703008860721,0.9989281333619606]},{"size":20,"count":504,"p":0.984375,"wilsonMC95":[0.9694736086675134,0.9920618704408021]},{"size":50,"count":511,"p":0.998046875,"wilsonMC95":[0.9890204423275675,0.9996551511104181]}],"meetsTarget":true}
+Starting both archived series at N = 2000
+{"source":"49621513285","n":2000,"elapsedMs":33608,"groups":[{"size":10,"count":409,"p":0.798828125,"wilsonMC95":[0.7619365805828728,0.8312687754799186]},{"size":20,"count":395,"p":0.771484375,"wilsonMC95":[0.7331719397437221,0.8057531876597289]},{"size":50,"count":368,"p":0.71875,"wilsonMC95":[0.6782866084242081,0.7559552208505151]}],"meetsTarget":false}
+{"source":"49464405182","n":2000,"elapsedMs":40663,"groups":[{"size":10,"count":512,"p":1,"wilsonMC95":[0.9925527526279385,1]},{"size":20,"count":512,"p":1,"wilsonMC95":[0.9925527526279385,1]},{"size":50,"count":512,"p":1,"wilsonMC95":[0.9925527526279385,1]}],"meetsTarget":true}
+Starting both archived series at N = 4000
+{"source":"49621513285","n":4000,"elapsedMs":69269,"groups":[{"size":10,"count":497,"p":0.970703125,"wilsonMC95":[0.9522284746762163,0.9821668901024291]},{"size":20,"count":484,"p":0.9453125,"wilsonMC95":[0.9220964772529379,0.96189581805632]},{"size":50,"count":482,"p":0.94140625,"wilsonMC95":[0.9175860845214834,0.9586518924078686]}],"meetsTarget":false}
+{"source":"49464405182","n":4000,"elapsedMs":74660,"groups":[{"size":10,"count":512,"p":1,"wilsonMC95":[0.9925527526279385,1]},{"size":20,"count":512,"p":1,"wilsonMC95":[0.9925527526279385,1]},{"size":50,"count":512,"p":1,"wilsonMC95":[0.9925527526279385,1]}],"meetsTarget":true}
+Starting both archived series at N = 8000
+{"source":"49621513285","n":8000,"elapsedMs":133853,"groups":[{"size":10,"count":512,"p":1,"wilsonMC95":[0.9925527526279385,1]},{"size":20,"count":512,"p":1,"wilsonMC95":[0.9925527526279385,1]},{"size":50,"count":510,"p":0.99609375,"wilsonMC95":[0.9858703008860721,0.9989281333619606]}],"meetsTarget":true}
+{"source":"49464405182","n":8000,"elapsedMs":136770,"groups":[{"size":10,"count":512,"p":1,"wilsonMC95":[0.9925527526279385,1]},{"size":20,"count":512,"p":1,"wilsonMC95":[0.9925527526279385,1]},{"size":50,"count":512,"p":1,"wilsonMC95":[0.9925527526279385,1]}],"meetsTarget":true}
+{
+  cell: 'win32-x64-msvc-node-parallel',
+  estimate: 8000,
+  planningOnly: true
+}

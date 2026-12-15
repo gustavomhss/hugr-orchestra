@@ -1,0 +1,122 @@
+name: K4 Mac build queue
+on:
+  workflow_call:
+    inputs:
+      lane: { required: true, type: string }
+      target: { required: true, type: string }
+      runner: { required: true, type: string }
+      triple: { required: true, type: string }
+    outputs:
+      built:
+        value: ${{ jobs.m1.outputs.built || jobs.m2.outputs.built || jobs.m3.outputs.built }}
+permissions:
+  contents: read
+  actions: read
+  checks: read
+jobs:
+  m1:
+    name: measure 1
+    if: github.repository == 'gustavomhss/hugr-orchestra' && github.run_attempt == 1
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 30
+    env:
+      TRIPLE: ${{ inputs.triple }}
+    outputs:
+      built: ${{ steps.ready.outputs.built }}
+    defaults:
+      run:
+        shell: bash
+    steps: &native
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: native/omni
+      - name: Compile and identify the runner outside the measurement VM
+        working-directory: native/omni
+        run: |
+          if [[ "$RUNNER_OS" = Linux ]]; then
+            node --check scripts/k4-v4/controls.mjs
+            node --check scripts/k4-v4/lane.mjs
+          fi
+          rustup set default-host "$TRIPLE"
+          rustup toolchain install --no-self-update
+          test "$(rustc -vV | sed -n 's/^host: //p')" = "$TRIPLE"
+          cargo build --release --locked --manifest-path qa/Cargo.toml --target-dir target
+          bin=omni-qa
+          if [[ "$RUNNER_OS" = Windows ]]; then bin=omni-qa.exe; fi
+          mkdir -p qa/out/builder
+          cp "target/release/$bin" qa/out/builder/
+          cd qa/out/builder
+          printf '%s\n' "$GITHUB_SHA" > head
+          if [[ "$RUNNER_OS" = macOS ]]; then shasum -a 256 "$bin" > SHA256SUMS; else sha256sum "$bin" > SHA256SUMS; fi
+          cat SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qa-${{ inputs.target }}-${{ github.sha }}
+          path: native/omni/qa/out/builder/
+          if-no-files-found: error
+          retention-days: 30
+      - id: ready
+        run: echo "built=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+  v1:
+    name: vacancy 1
+    needs: m1
+    if: always() && !cancelled() && github.run_attempt == 1 && needs.m1.result == 'cancelled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      SLOT: "1"
+      LANE: ${{ inputs.lane }}
+      LABEL: ${{ inputs.runner }}
+      ARTIFACT: qa-${{ inputs.target }}-${{ github.sha }}
+    steps: &vacancy
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: native/omni/scripts/k4-v4
+      - name: Authorize only a proved refusal before assignment
+        working-directory: native/omni/scripts/k4-v4
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 vacancy.py
+  m2:
+    name: measure 2
+    needs: [v1]
+    if: always() && !cancelled() && needs.v1.result == 'success' && github.repository == 'gustavomhss/hugr-orchestra' && github.run_attempt == 1
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 30
+    env:
+      TRIPLE: ${{ inputs.triple }}
+    outputs:
+      built: ${{ steps.ready.outputs.built }}
+    defaults:
+      run:
+        shell: bash
+    steps: *native
+  v2:
+    name: vacancy 2
+    needs: m2
+    if: always() && !cancelled() && github.run_attempt == 1 && needs.m2.result == 'cancelled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      SLOT: "2"
+      LANE: ${{ inputs.lane }}
+      LABEL: ${{ inputs.runner }}
+      ARTIFACT: qa-${{ inputs.target }}-${{ github.sha }}
+    steps: *vacancy
+  m3:
+    name: measure 3
+    needs: [v2]
+    if: always() && !cancelled() && needs.v2.result == 'success' && github.repository == 'gustavomhss/hugr-orchestra' && github.run_attempt == 1
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 30
+    env:
+      TRIPLE: ${{ inputs.triple }}
+    outputs:
+      built: ${{ steps.ready.outputs.built }}
+    defaults:
+      run:
+        shell: bash
+    steps: *native

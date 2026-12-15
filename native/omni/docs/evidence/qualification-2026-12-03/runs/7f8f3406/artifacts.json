@@ -1,0 +1,22 @@
+[
+  {
+    "id": 16938729946,
+    "node_id": "MDg6QXJ0aWZhY3QxNjkzODcyOTk0Ng==",
+    "name": "k4-estimate-win32-x64-msvc-node-parallel",
+    "size_in_bytes": 11724,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16938729946",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16938729946/zip",
+    "expired": false,
+    "digest": "sha256:c3cf09b0d4c041580b1f0241c20f17e4b5bdc151d6b7ed4daad89606aef204a1",
+    "created_at": "2026-12-15T22:49:59Z",
+    "updated_at": "2026-12-15T22:49:59Z",
+    "expires_at": "2027-01-14T22:49:59Z",
+    "workflow_run": {
+      "id": 49666500761,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-node-plan",
+      "head_sha": "7f8f34069df94ee50df841e8e038be16de0c5330"
+    }
+  }
+]

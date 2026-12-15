@@ -50,7 +50,7 @@ export function capacity() {
   const frozen=read("661ca4bf/frozen.json",design);
   assert.equal(frozen.prior,prior);
   assert.equal(frozen.forecast,"49617642503");
-  assert.equal(frozen.protocol,sha(readFileSync(new URL("../../docs/k4-v4.md",import.meta.url))));
+  assert.equal(frozen.protocol,"9c5c7e6e84fcac5183559c696fcad031c021245f95f268e440ff2fbb846d7f8d");
   assert.equal(plan.original,original);
   const base=read("509bab99/design.json",original);
   const jobs=read(intel+"sizing-intel-report/jobs.json","fbf19a0c46742005cb673615d7ae0178edeaf5cb8b6ce49e078e6e0e9d11a9e2");
@@ -105,7 +105,42 @@ export function capacity() {
       vmMs:budget.vmMs,spareMs:minutes.job*minute-budget.vmMs,fits:budget.fits});
   }
   assert.deepEqual(Object.fromEntries(cells.map(c=>[c.cell,c.pairs])),frozen.samples);
-  return {kind:"capacity only",original,prior,design,minutes,cells,allFit:cells.every(c=>c.fits)};
+  const next="7a4f2b35d049f5fa7c3718e8021e553f3c97dc5e97aa40b2cc1891a282b9ebaf";
+  const latest=read("7f8f3406/frozen.json",next);
+  assert.equal(latest.prior,design);
+  assert.equal(latest.protocol,sha(readFileSync(new URL("../../docs/k4-v4.md",import.meta.url))));
+  const cell="win32-x64-msvc-node-parallel";
+  const r=read("7f8f3406/k4-estimate-"+cell+"/plan.json",latest.receipts[cell]);
+  assert.equal(latest.forecast,"49666500761");
+  assert.equal(r.analysis,"7f8f34069df94ee50df841e8e038be16de0c5330");
+  assert.deepEqual([r.runId,r.attempt,r.cell,r.estimate,r.planningOnly],[latest.forecast,"1",cell,8000,true]);
+  assert.deepEqual([r.draws,r.reps,r.required],[4096,512,487]);
+  const ids=["49464405182","49621513285"];
+  assert.deepEqual(r.sources.map(x=>x.runId),ids);
+  assert.deepEqual(r.trials.map(t=>t.n),[1000,2000,4000,8000]);
+  for(const t of r.trials){
+    assert.deepEqual(t.results.map(x=>x.source),ids);
+    for(const result of t.results){
+      assert.equal(result.n,t.n);
+      assert.deepEqual(result.groups.map(x=>x.size),[10,20,50]);
+      assert(result.groups.every(g=>Number.isInteger(g.count) && g.count>=0 && g.count<=512));
+      assert.equal(result.meetsTarget,result.groups.every(g=>g.count>=487));
+    }
+    assert.equal(t.results.every(x=>x.meetsTarget),t.n===r.estimate);
+  }
+  const c=cells.find(x=>x.cell===cell);
+  assert.equal(c.pairs,1000);
+  const budget=r.capacity.find(x=>x.n===r.estimate);
+  assert(budget.fits && budget.childMs<=338*minute && budget.vmMs<=minutes.job*minute);
+  for(const h of r.sources){
+    const b=projection(h.setupMs,h.measuredMs,r.estimate);
+    assert(h.m===1000 && b.fits && b.vmMs<=budget.vmMs);
+    assert(Math.ceil(13*h.measuredMs*(r.estimate+30)/10300)<=budget.childMs);
+  }
+  Object.assign(c,{pairs:r.estimate,retained:false,forecast:r.runId,minutes:budget.vmMs/minute,
+    vmMs:budget.vmMs,spareMs:minutes.job*minute-budget.vmMs,fits:budget.fits});
+  assert.deepEqual(Object.fromEntries(cells.map(x=>[x.cell,x.pairs])),latest.samples);
+  return {kind:"capacity only",original,prior,design:next,minutes,cells,allFit:cells.every(x=>x.fits)};
 }
 
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {

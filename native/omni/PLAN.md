@@ -1,5 +1,15 @@
 # hugr-omni — Plano de execução
 
+## 15/12/2026 · última campanha autorizada
+
+[Dimensionamento](docs/evidence/qualification-2026-12-03/runs/7f8f3406/README.md) aprovado
+no Actions em 49666500761. Fixar 8.000 pares no Node Windows x64 paralelo e preservar
+os demais 24 tamanhos. Duas filas Mac, até três pedidos somente com recusa provada
+antes de qualquer etapa. Os testes sintéticos precedem a calibração única. A margem
+depende de aprovação integral e replay dos controles da nova tentativa. Ver IDs e
+estado na [issue 1828](https://github.com/gustavomhss/hugr-orchestra/issues/1828).
+Sem repetição, exceção, oficial, integração ou publicação.
+
 ## 15/12/2026 · rodada encerrada pelo titular, sem margem
 
 [Fechamento e proposta pendente](docs/evidence/qualification-2026-12-03/runs/a01f4286/closure/README.md).

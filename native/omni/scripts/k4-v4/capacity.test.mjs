@@ -17,7 +17,7 @@ test("full quiet window charged just once, thirty minutes of logistics intact",(
   assert.throws(()=>estimate(300000,NaN));
 });
 
-test("preserve both Intel receipts and apply only the three frozen ARM64 revisions",()=>{
+test("preserve both Intel receipts and apply three ARM64 and one Windows x64 revision",()=>{
   const result=capacity();
   const revised=result.cells.filter(row=>!row.retained);
   assert.equal(result.cells.length,25);
@@ -25,6 +25,7 @@ test("preserve both Intel receipts and apply only the three frozen ARM64 revisio
     ["darwin-arm64-rust-parallel",8000,1972843],
     ["win32-arm64-msvc-rust-series",16000,14937605],
     ["win32-arm64-msvc-rust-parallel",12000,6684509],
+    ["win32-x64-msvc-node-parallel",8000,4588633],
   ]);
   assert.deepEqual(revised.filter(r=>!r.forecast).map(r=>[r.cell,r.pairs,r.seriesMs]),[
     ["darwin-x64-node-series",48000,292959],["darwin-x64-rust-series",48000,333616],

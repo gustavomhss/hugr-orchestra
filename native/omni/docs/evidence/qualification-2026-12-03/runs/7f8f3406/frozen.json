@@ -1,0 +1,35 @@
+{
+  "prior": "02db444f2d3e39f1936520c9699629770e020248444d8b130db41a9739c158c0",
+  "protocol": "781e56dc21927676a9710048745ebe9f60fe70424eba3d1cc1a79a36fb2b5fa4",
+  "forecast": "49666500761",
+  "receipts": {
+    "win32-x64-msvc-node-parallel": "db5c63289f68dfe770e98495b43dc6f296bfb362e4858fa2686f160d46843f62"
+  },
+  "samples": {
+    "darwin-arm64-node-series": 24000,
+    "darwin-arm64-node-parallel": 4000,
+    "darwin-arm64-rust-series": 4000,
+    "darwin-arm64-rust-parallel": 8000,
+    "darwin-x64-node-series": 48000,
+    "darwin-x64-node-parallel": 48000,
+    "darwin-x64-rust-series": 48000,
+    "darwin-x64-rust-parallel": 10000,
+    "linux-x64-gnu-node-series": 1000,
+    "linux-x64-gnu-node-parallel": 1000,
+    "linux-x64-gnu-rust-series": 1000,
+    "linux-x64-gnu-rust-parallel": 16000,
+    "win32-arm64-msvc-node-series": 10000,
+    "win32-arm64-msvc-node-parallel": 12000,
+    "win32-arm64-msvc-rust-series": 16000,
+    "win32-arm64-msvc-rust-parallel": 12000,
+    "win32-x64-msvc-node-series": 1000,
+    "win32-x64-msvc-node-parallel": 8000,
+    "win32-x64-msvc-rust-series": 24000,
+    "win32-x64-msvc-rust-parallel": 64000,
+    "linux-x64-gnu-lean": 1000,
+    "darwin-x64-lean": 1000,
+    "darwin-arm64-lean": 1000,
+    "win32-x64-msvc-lean": 1000,
+    "win32-arm64-msvc-lean": 1000
+  }
+}
