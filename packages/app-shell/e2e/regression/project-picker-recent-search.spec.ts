@@ -4,7 +4,7 @@ import { fixture, pageMessages } from "../smoke/session-timeline.fixture"
 import { mockOrchestraServer } from "../utils/mock-server"
 import { expectAppVisible } from "../utils/waits"
 
-// Keep Vite module requests out of the mock. Save evidence even when the next attempt passes.
+// Save the first failure even when the next attempt passes.
 if (process.platform === "win32") {
   test.use({ trace: { mode: "retain-on-failure-and-retries", sources: false } })
 }
@@ -23,6 +23,7 @@ const row = (page: Page, name: string) => page.locator(`[data-directory-path*="$
 
 async function openProjectDialog(page: Page, entry: "desktop" | "legacy") {
   await mockOrchestraServer(page, {
+    // Keep the development server’s module requests out of the fixture.
     serverOrigins: [`http://${process.env.PLAYWRIGHT_SERVER_HOST ?? "127.0.0.1"}:${process.env.PLAYWRIGHT_SERVER_PORT ?? "4096"}`],
     sessions: fixture.sessions,
     provider: fixture.provider,
@@ -47,17 +48,20 @@ async function openProjectDialog(page: Page, entry: "desktop" | "legacy") {
     if (["document", "script"].includes(request.resourceType()))
       errors.push(`${request.resourceType()} ${new URL(request.url()).pathname} ${request.failure()?.errorText}`)
   })
-  await page.goto("/")
-  if (entry === "desktop") {
-    const profile = page.locator('[data-slot="orchestra-profile"]')
-    await expectAppVisible(profile)
-    await profile.click()
-  }
-  const add =
-    entry === "desktop"
-      ? page.locator('[data-component="orchestra-profile-picker"]').getByRole("menuitem", { name: "Add project" })
-      : page.getByRole("button", { name: "Add project" }).first()
-  await expectAppVisible(add).catch(async (error) => {
+  try {
+    await page.goto("/")
+    if (entry === "desktop") {
+      const profile = page.locator('[data-slot="orchestra-profile"]')
+      await expectAppVisible(profile)
+      await profile.click()
+    }
+    const add =
+      entry === "desktop"
+        ? page.locator('[data-component="orchestra-profile-picker"]').getByRole("menuitem", { name: "Add project" })
+        : page.getByRole("button", { name: "Add project" }).first()
+    await expectAppVisible(add)
+    await add.click()
+  } catch (error) {
     const state = await page.evaluate(() => ({
       readyState: document.readyState,
       elements: document.body?.childElementCount,
@@ -68,8 +72,7 @@ async function openProjectDialog(page: Page, entry: "desktop" | "legacy") {
       contentType: "application/json",
     })
     throw error
-  })
-  await add.click()
+  }
   await expect(rows(page)).toHaveCount(5)
   return page.getByRole("dialog").getByRole("combobox", { name: "Search folders", exact: true })
 }
