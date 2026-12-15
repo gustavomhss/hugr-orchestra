@@ -1,6 +1,6 @@
 import { describe, expect } from "bun:test"
 import { Effect, Schema } from "effect"
-import { WriteResult } from "@orchestra/schema/board"
+import { ReadToolInput, WriteResult } from "@orchestra/schema/board"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Board } from "@orchestra/core/board/board"
 import { BoardTools } from "@orchestra/core/board/tools"
@@ -74,13 +74,20 @@ describe("BoardTools", () => {
         const issue = Schema.decodeUnknownSync(WriteResult)(result.value).issue
         if (!issue) throw new Error("Missing created issue")
         expect(issue.number).toBe(title === "Previous work" ? 1 : 2)
-        const read = yield* call(registry, maestro, "board_read", { project, issue: issue.number })
+        const handoff = Schema.decodeUnknownSync(Schema.Struct({ board_read: ReadToolInput }))(result.value)
+        expect(handoff.board_read).toEqual({ project, issue: issue.number })
+        const read = yield* call(registry, maestro, "board_read", handoff.board_read)
         expect(read).toMatchObject({
           type: "json",
           value: { issue: { issue: { id: issue.id, number: issue.number, ref: issue.ref, title, seat: "backend" } } },
         })
         const rejected = yield* call(registry, maestro, "board_read", { project, issue: String(issue.number) })
         expect(rejected).toMatchObject({ type: "error", value: expect.stringContaining("Expected number") })
+        const update = yield* call(registry, maestro, "board_issue", {
+          project, number: issue.number, title: title + " updated", reason: "Clarify scope.",
+          board_read: { project: "OTHER", issue: 77 },
+        })
+        expect(update).toMatchObject({ type: "json", value: { board_read: { project, issue: issue.number } } })
       }
     }),
   )
