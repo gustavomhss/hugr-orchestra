@@ -77,32 +77,32 @@
   "baseline": "e9daeb27191678757a94a1a4ae026ef81b4e22e4",
   "capture": "c48b2807247707222e9e9854f43a08d7655b12fe",
   "archive_sha256": "626cf549fe05d445e4d17523f65a8bd0a4f6f81fa089fe1ca9b559a7b787f7b1",
-  "product": "588310f5880dd7f0ac54ce6410f4aed65e619283",
-  "parent": "e12a6c39c0fcbc4b2115d6fdc7c80661a3c86db3a353ed9f99a212749d33cdf6",
-  "previous": "5d65bc602d086c5e08649cdcf529df06e4a74802",
+  "product": "e4187f20fb7b62261844508c83727fb27e811331",
+  "parent": "f5c99834eeab6a662eb2357c159dbcb0b0381c6057bd13e8ef4ac1fc1430626c",
+  "previous": "588310f5880dd7f0ac54ce6410f4aed65e619283",
   "principal": "/root",
   "decision": "RATIFY_EXACT_ISOLATED_SET",
   "changed": [
     "S1",
-    "S5"
+    "S3"
   ],
   "statement": "Coordinator authorization limited to these five verified bindings and one isolated Linux transition. No user installation or override.",
-  "recipient": "3741eb4ff704fab624d58435a9fdc1989bdf0ac724c24173a8aaa7ec63fd12f7",
+  "recipient": "8c7b5f86e56b5e3ccc95bae3d064b950bf257d35120a91692638efb725f4a5d4",
   "scopes": [
     {
       "lane": "S1",
       "scope": "orchestra.s1",
-      "candidate_id": "35b6b91da8ff342c443c2777e4125a0b2a206bb0329b0442e23e0365a62691ca",
-      "candidate_sha256": "5e5231a130a17bc5038c5cf0917fceb7aa7c5974ebebde734ec5446f1e8abae5",
-      "request_sha256": "88a98564f3e5867f404e99b7e54b3e27465955596d8b66291b20e508dd975eb4",
-      "approval_sha256": "3ac9bc1edcb10f0eb6012ee9c2da63aa66a1a14fb9f0fe346ca01d8ab51fee0b",
-      "prior_manifest": "778c78cd9ebfcddc24e806d608f990da7c432d6c3a27fbfe252d3ef71444525b",
-      "source": "588310f5880dd7f0ac54ce6410f4aed65e619283",
-      "head": "588310f5880dd7f0ac54ce6410f4aed65e619283",
+      "candidate_id": "3352c27a28c4876d1fef419154e97daa487a60db67dfb3fb132c848561af542a",
+      "candidate_sha256": "3da160123f2ed8abce2b02d0391bb16c3b2095f0e74602f43c58beb3cdcc2ec0",
+      "request_sha256": "cdb02cb982d8054acf0df304305be0ef270d5777aae330f011aaa408797b2849",
+      "approval_sha256": "71c6cdf2a4ac6b0af8e2872b3df24258c614c7e9e3295df2a1df2450ec493e98",
+      "prior_manifest": "0ca1ef369fd4062113112ecad7a3f504d1a42ddcaa84692fd4b5e0fedecaf478",
+      "source": "e4187f20fb7b62261844508c83727fb27e811331",
+      "head": "e4187f20fb7b62261844508c83727fb27e811331",
       "incremental": true,
       "reviewers": [
-        "delta38a",
-        "delta38b"
+        "review40a",
+        "review40b"
       ]
     },
     {
@@ -124,17 +124,17 @@
     {
       "lane": "S3",
       "scope": "orchestra.s3.agents",
-      "candidate_id": "0153d89e235402d3c7fc9b37e17dcd9064c4b7098216c334ec595e6062ed5233",
-      "candidate_sha256": "115cf1cb377a15c2a954132a1479f514431fac4d27b23fb294f23096d47066ca",
-      "request_sha256": "b56312e535f4498449e4c4dffa18672653cc61287c41adf375307ceb9aecfa8c",
-      "approval_sha256": "942dd117a4ead893fff7f94d2109f2f3a7d1d25bc72d9684d815b2e2f739191f",
+      "candidate_id": "3ade4bd5800d1e4185922575018fab595e2b835b4cef80b0adb93c0a46a72eb8",
+      "candidate_sha256": "901bd21c761f96f6b6ba21a84864e5618ff0a7b5ca704960f582960b395b6ab7",
+      "request_sha256": "3f9d73e420685404485d60ffd20c5a32b1307f7d2113ba75e4301146f8b212c2",
+      "approval_sha256": "ebb91847bc877cd36520c4084b0b55ff29596545535366e0ca957800c05ff43c",
       "prior_manifest": "f6051fecbf70d43ee3b7cb0520eb903c1a06ded767cdecd7f43d0bec17166e03",
-      "source": "5d65bc602d086c5e08649cdcf529df06e4a74802",
-      "head": "5d65bc602d086c5e08649cdcf529df06e4a74802",
+      "source": "e4187f20fb7b62261844508c83727fb27e811331",
+      "head": "e4187f20fb7b62261844508c83727fb27e811331",
       "incremental": true,
       "reviewers": [
-        "parecer37a",
-        "parecer37b"
+        "review40a",
+        "review40b"
       ]
     },
     {
@@ -160,7 +160,7 @@
       "candidate_sha256": "7fb086a37f9218a2b29dc6dfe0bbd9688e19fb12e60fc83b917ce80e1a173611",
       "request_sha256": "a29a9cd958188f2066a0997924afe5a1f189a14c153322c1d3fe8f1de7a1efa1",
       "approval_sha256": "6ad58bd00886ac54a87e1817927fbc76bc20e06f759e97e2e6c817d2f94dd0d6",
-      "prior_manifest": "e2c885587f45ffd3235eb7e84a628f7ceb750616eeeef708e706a46b62cdb992",
+      "prior_manifest": "9a5840d7932c40c3c6e9e044e102c5835345180529268445d22fa3d58b5d6043",
       "source": "588310f5880dd7f0ac54ce6410f4aed65e619283",
       "head": "588310f5880dd7f0ac54ce6410f4aed65e619283",
       "incremental": true,
@@ -170,5 +170,5 @@
       ]
     }
   ],
-  "predecessor_sha256": "4b8d8439d3e4c94cfc95dd336086d19d9c8dfc13752d3dafc0076564ecfdc8b9"
+  "predecessor_sha256": "09c01878c6683b6b178302352428eb6ef2c831d51e0a42b672d1294f5995936d"
 }

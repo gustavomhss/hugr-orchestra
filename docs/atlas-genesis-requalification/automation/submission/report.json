@@ -4,10 +4,11 @@
   "bootstrap": false,
   "candidates": {
     "S1": {
-      "candidate": "35b6b91da8ff342c443c2777e4125a0b2a206bb0329b0442e23e0365a62691ca",
+      "candidate": "3352c27a28c4876d1fef419154e97daa487a60db67dfb3fb132c848561af542a",
       "changes": {
         "dependency": [
           "s1.subslice03.automation-flow",
+          "s1.subslice05.intent-authority.l2",
           "s1.subslice05.llm-contracts.l2",
           "s1.subslice05.storage-evidence.l2",
           "s1.l2.runtime-ownership",
@@ -30,11 +31,14 @@
           "s1.core.automation",
           "s1.core.context",
           "s1.core.economy",
+          "s1.core.models",
           "s1.core.persistence",
           "s1.core.project",
           "s1.core.security",
           "s1.core.session-admission",
           "s1.core.session-execution",
+          "s1.runtime.guides_intent.l1",
+          "s1.runtime.llm_providers.l1",
           "s1.subslice01.runtime-models-economy-completion",
           "s1.subslice01.session-state-completion",
           "s1.subslice03.support",
@@ -45,34 +49,38 @@
         ]
       },
       "previous": "3a608899a106da1d49e45284994ba4e25bf61c3d9a4fc856e01c02579edbbd02",
-      "unchanged": 37
+      "unchanged": 33
     },
-    "S5": {
-      "candidate": "aeaa6257c23ddd01cca76177e58f26fe7a2aba2097a5e886593dfeec2f9f9efb",
+    "S3": {
+      "candidate": "3ade4bd5800d1e4185922575018fab595e2b835b4cef80b0adb93c0a46a72eb8",
       "changes": {
         "dependency": [
-          "platform200:relations",
-          "platform200:ownership",
-          "platform200:maintenance",
-          "platform200:entry"
+          "s3-l2-relay"
         ],
         "input": [],
         "result": [
-          "s5.cli.source-l1.adopted",
-          "platform200:manifest",
-          "platform200:b-02",
-          "s5.operational.l3-cli-omni-impact",
-          "s5.operational.l4-cli-omni-maintenance"
+          "s3-l1-maestro",
+          "s3-l1-relay",
+          "s3-l1-integrations",
+          "s3-l2-maestro",
+          "s3-l2-integrations",
+          "s3-l3-flows",
+          "s3-l4-entry",
+          "s3-l4-ownership",
+          "s3-l4-maintenance",
+          "s3-l4-operational"
         ]
       },
-      "previous": "abeed35ffbc0472ad0e7f5d267fbf7809b21f8738bb08b7d4c95f2e9e9182399",
-      "unchanged": 73
+      "previous": "d10547baeceea308fcfc847e65a27acce981937606074c5608c63cc04a5d35d0",
+      "unchanged": 0
     }
   },
   "outstanding": {
     "bodies": [
       "S1:s1.api.schema-contracts",
+      "S1:s1.core.models",
       "S1:s1.core.session-execution",
+      "S1:s1.runtime.llm_providers.l1",
       "S3:s3-l1-integrations",
       "S3:s3-l1-maestro",
       "S5:s5.cli.source-l1.adopted"
@@ -84,11 +92,14 @@
       "S1:s1.core.automation",
       "S1:s1.core.context",
       "S1:s1.core.economy",
+      "S1:s1.core.models",
       "S1:s1.core.persistence",
       "S1:s1.core.project",
       "S1:s1.core.security",
       "S1:s1.core.session-admission",
       "S1:s1.core.session-execution",
+      "S1:s1.runtime.guides_intent.l1",
+      "S1:s1.runtime.llm_providers.l1",
       "S1:s1.subslice01.runtime-models-economy-completion",
       "S1:s1.subslice01.session-lifecycle.l2",
       "S1:s1.subslice01.session-state-completion",
@@ -131,6 +142,7 @@
       "S1:s1.subslice04.local-contracts",
       "S1:s1.subslice04.maintenance",
       "S1:s1.subslice05.integration.l3",
+      "S1:s1.subslice05.intent-authority.l2",
       "S1:s1.subslice05.llm-contracts.l2",
       "S1:s1.subslice05.ownership.l4",
       "S1:s1.subslice05.storage-evidence.l2",
@@ -163,6 +175,7 @@
       "apps/cli/src/turn-transport.test.ts",
       "apps/cli/src/turn-transport.ts",
       "apps/cli/src/turn.ts",
+      "docs/guides/models.md",
       "modules/atlas/harness/gates/genesis_delta.py",
       "modules/atlas/harness/gates/genesis_freshness.py",
       "modules/atlas/harness/gates/genesis_prepare.py",
@@ -177,13 +190,19 @@
       "packages/core/script/site-proof-review.ts",
       "packages/core/src/board/selector.ts",
       "packages/core/src/board/tools.ts",
+      "packages/core/src/catalog.ts",
+      "packages/core/src/plugin/provider/chatgpt-plan.ts",
+      "packages/core/src/plugin/provider/openai.ts",
       "packages/core/src/session/runner/llm.ts",
       "packages/core/src/session/runner/max-steps.ts",
+      "packages/core/src/session/runner/model.ts",
       "packages/core/src/session/store.ts",
       "packages/core/test/board-tools.test.ts",
       "packages/core/test/rename-guard.test.ts",
+      "packages/core/test/session-runner-model.test.ts",
       "packages/core/test/session-runner-review-budget.test.ts",
       "packages/core/test/test-omni-control.test.ts",
+      "packages/llm/src/protocols/openai-responses.ts",
       "packages/schema/src/board.ts",
       "packages/script/test/module-boundaries.test.ts"
     ],
@@ -201,6 +220,7 @@
       "apps/cli/src/turn-transport.test.ts",
       "apps/cli/src/turn-transport.ts",
       "apps/cli/src/turn.ts",
+      "docs/guides/models.md",
       "modules/atlas/harness/gates/genesis_delta.py",
       "modules/atlas/harness/gates/genesis_freshness.py",
       "modules/atlas/harness/gates/genesis_prepare.py",
@@ -214,52 +234,88 @@
       "packages/core/script/site-proof-review.ts",
       "packages/core/src/board/selector.ts",
       "packages/core/src/board/tools.ts",
+      "packages/core/src/catalog.ts",
+      "packages/core/src/plugin/provider/chatgpt-plan.ts",
+      "packages/core/src/plugin/provider/openai.ts",
       "packages/core/src/session/runner/llm.ts",
       "packages/core/src/session/runner/max-steps.ts",
+      "packages/core/src/session/runner/model.ts",
       "packages/core/src/session/store.ts",
       "packages/core/test/board-tools.test.ts",
       "packages/core/test/rename-guard.test.ts",
+      "packages/core/test/session-runner-model.test.ts",
       "packages/core/test/session-runner-review-budget.test.ts",
       "packages/core/test/test-omni-control.test.ts",
+      "packages/llm/src/protocols/openai-responses.ts",
       "packages/schema/src/board.ts",
       "packages/script/test/module-boundaries.test.ts"
     ]
   },
   "prepare": [
     "S1",
-    "S5"
+    "S3"
   ],
-  "previous": "5d65bc602d086c5e08649cdcf529df06e4a74802",
+  "previous": "588310f5880dd7f0ac54ce6410f4aed65e619283",
   "publication": "not-requested",
   "push": {
-    "bodies": [],
+    "bodies": [
+      "S1:s1.core.models",
+      "S1:s1.runtime.llm_providers.l1",
+      "S3:s3-l1-integrations"
+    ],
     "direct": [
-      "S1:s1.subslice03.support",
-      "S5:platform200:b-02",
-      "S5:platform200:manifest"
+      "S1:s1.core.economy",
+      "S1:s1.core.models",
+      "S1:s1.runtime.guides_intent.l1",
+      "S1:s1.runtime.llm_providers.l1",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay"
     ],
     "downstream": [
-      "S1:s1.subslice03.entry",
-      "S5:platform200:entry",
-      "S5:platform200:maintenance",
-      "S5:platform200:ownership",
-      "S5:platform200:relations"
+      "S1:s1.l2.runtime-ownership",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.subslice05.integration.l3",
+      "S1:s1.subslice05.intent-authority.l2",
+      "S1:s1.subslice05.llm-contracts.l2",
+      "S1:s1.subslice05.ownership.l4",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l2-relay",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
     ],
     "notes": [
-      "packages/core/test/rename-guard.test.ts",
-      "packages/core/test/test-omni-control.test.ts",
-      "packages/script/test/module-boundaries.test.ts"
+      "docs/guides/models.md",
+      "packages/core/src/catalog.ts",
+      "packages/core/src/plugin/provider/chatgpt-plan.ts",
+      "packages/core/src/plugin/provider/openai.ts",
+      "packages/core/src/session/runner/model.ts",
+      "packages/core/test/session-runner-model.test.ts",
+      "packages/llm/src/protocols/openai-responses.ts"
     ],
     "scopes": [
       "S1",
-      "S5"
+      "S3"
     ],
     "sources": [
-      "packages/core/test/test-omni-control.test.ts",
-      "packages/script/test/module-boundaries.test.ts"
+      "docs/guides/models.md",
+      "packages/core/src/catalog.ts",
+      "packages/core/src/plugin/provider/chatgpt-plan.ts",
+      "packages/core/src/plugin/provider/openai.ts",
+      "packages/core/src/session/runner/model.ts",
+      "packages/core/test/session-runner-model.test.ts",
+      "packages/llm/src/protocols/openai-responses.ts"
     ]
   },
   "reverted": [],
   "schema": "genesis-incremental-plan/v1",
-  "target": "588310f5880dd7f0ac54ce6410f4aed65e619283"
+  "target": "e4187f20fb7b62261844508c83727fb27e811331"
 }
