@@ -1,0 +1,3060 @@
+{
+  "target": "win32-x64-msvc",
+  "inputs": {
+    "target": "win32-x64-msvc",
+    "name": "@gmhs/hugr-omni-win32-x64-msvc",
+    "artifact": 15875863177,
+    "archive": "f122c04fa00086431072761949ebc7633671cd93f2e671200c5ea32e2d11e92a",
+    "tarball": "b9519590e63c0b22791d1a158fcae85c0453d7261ce2eee0f3678d01bf858b00",
+    "rg": {
+      "url": "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-pc-windows-msvc.zip",
+      "archive": "124510b94b6baa3380d051fdf4650eaa80a302c876d611e9dba0b2e18d87493a",
+      "binary": "decdd4992f3f1b9a5ef9898f1b40ab16886d579d6516b4efd3d5eaa19364e408"
+    },
+    "gitPath": "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+    "gitSha256": "e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0"
+  },
+  "diagnosticOnly": true,
+  "run": "49447987841",
+  "source": "8ba78a775763800f9d7199e44a5485aae4118347",
+  "attempt": "1",
+  "lean": "4c1558e93c9f50858676545c84636342a61fa7fa",
+  "leanVersion": "0.11.0",
+  "core": "e22b844192eb9a9972fec9a273b242aa1d58e7392bfba264fb23e625c57ce9da",
+  "cli": "3ea125cd043d509d9028b104b4d0c819eaae8f56d86f89f674a8e6b1cce8091f",
+  "lock": "38de83d447d52c5dd93d2a886ecc893ed9af4eea4e757d9b4c6bf0a568d82c75",
+  "hashes": {
+    "index.js": "b4637d8b5151b7de1363fc4a6ca87a6e2973a8c507b9d1ef4b766c8fb8074e3d",
+    "npm-names.cjs": "9691e63e9ad37a9d20408da70626156ac3673cf28798b26d7807136f4da8c164",
+    "hugr-omni.node": "c0a5891fb2b0fe056fa2d6092ac4a9017ef8784eff89910a3e6db38e04d5bc04",
+    "hugr-omni-supervisor.exe": "b05286cfe30f97272241d247f423dda0c675c460a7ff8c30362e402e1a9edea7"
+  },
+  "node": "v22.23.5",
+  "cpu": "AMD EPYC 7763 64-Core Processor                ",
+  "threads": 4,
+  "kernel": "10.0.20348",
+  "git": "git version 2.56.1.windows.2",
+  "rg": "ripgrep 15.1.0 (rev af60c2de9d)",
+  "reference": [
+    {
+      "argv": [
+        "git",
+        "status"
+      ],
+      "status": "reduced",
+      "profile": "git-status",
+      "output": {
+        "code": 0,
+        "stdout": "1d07ba2f985ed619c02d2d85c60c479029f1761bd8f9ea1989b5d1179b667660",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "a9afe4f1e36fa516f8e1dec154012ec3c1d8628086f37751b4b3aed705bbc77c",
+        "bytes": 279,
+        "errorBytes": 0,
+        "shownBytes": 146
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--",
+        "README.md"
+      ],
+      "status": "passthrough",
+      "profile": null,
+      "output": {
+        "code": 0,
+        "stdout": "a24fa11f393e723f143cf7dda193b2872253031caa4943e87a0c734389869150",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "a24fa11f393e723f143cf7dda193b2872253031caa4943e87a0c734389869150",
+        "bytes": 281,
+        "errorBytes": 0,
+        "shownBytes": 281
+      }
+    },
+    {
+      "argv": [
+        "rg",
+        "-n",
+        "-j",
+        "1",
+        "--no-heading",
+        "--color=never",
+        "readonly",
+        "src"
+      ],
+      "status": "reduced",
+      "profile": "rg",
+      "output": {
+        "code": 0,
+        "stdout": "8886bedcac6ce6818ddf6f33a52428366315f9bdd3633a71c410248df263b35a",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "b502f39136946915895ee529e2f7c249ecf2772a94b131cfe739efe2cea032e7",
+        "bytes": 41071,
+        "errorBytes": 0,
+        "shownBytes": 31445
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "log",
+        "-1",
+        "--oneline"
+      ],
+      "status": "passthrough",
+      "profile": null,
+      "output": {
+        "code": 0,
+        "stdout": "7482819ca41c71dce50a0d331341bd166c3fc3ea5a08b871a6b890811bc43948",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "7482819ca41c71dce50a0d331341bd166c3fc3ea5a08b871a6b890811bc43948",
+        "bytes": 66,
+        "errorBytes": 0,
+        "shownBytes": 66
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "missing-HuGR-real-host-ref"
+      ],
+      "status": "passthrough",
+      "profile": null,
+      "output": {
+        "code": 128,
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "e7c91bc4dbf3f5a51f91dd08d860f878dac026bfa7bb12880198e23ed2d6a47e",
+        "shown": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "errorBytes": 207,
+        "shownBytes": 0
+      }
+    }
+  ],
+  "results": {
+    "series": {
+      "warm": [
+        {
+          "pair": -6,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 101409000,
+          "omni": 110635400
+        },
+        {
+          "pair": -5,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 106031000,
+          "node": 106635800
+        },
+        {
+          "pair": -4,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 101364800,
+          "omni": 102037500
+        },
+        {
+          "pair": -3,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 102462700,
+          "node": 100649700
+        },
+        {
+          "pair": -2,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 99634600,
+          "omni": 101591800
+        },
+        {
+          "pair": -1,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 103867800,
+          "node": 100397800
+        }
+      ],
+      "pairs": [
+        {
+          "pair": 0,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 98656000,
+          "omni": 101743700
+        },
+        {
+          "pair": 1,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 102071000,
+          "node": 101374000
+        },
+        {
+          "pair": 2,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 101399800,
+          "omni": 103723100
+        },
+        {
+          "pair": 3,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 101021700,
+          "node": 98904400
+        },
+        {
+          "pair": 4,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 101760800,
+          "omni": 102722300
+        },
+        {
+          "pair": 5,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 101315100,
+          "node": 99934200
+        },
+        {
+          "pair": 6,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 99637000,
+          "omni": 102720200
+        },
+        {
+          "pair": 7,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 108476100,
+          "node": 101458400
+        },
+        {
+          "pair": 8,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 101627600,
+          "omni": 102106600
+        },
+        {
+          "pair": 9,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 102949300,
+          "node": 100950600
+        },
+        {
+          "pair": 10,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 101704900,
+          "omni": 104614100
+        },
+        {
+          "pair": 11,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 105287000,
+          "node": 100411700
+        },
+        {
+          "pair": 12,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 101526300,
+          "omni": 102631700
+        },
+        {
+          "pair": 13,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 103489100,
+          "node": 98975500
+        },
+        {
+          "pair": 14,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 99445700,
+          "omni": 100939300
+        },
+        {
+          "pair": 15,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 107196500,
+          "node": 100000100
+        },
+        {
+          "pair": 16,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 100249600,
+          "omni": 102098800
+        },
+        {
+          "pair": 17,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 105377500,
+          "node": 100420000
+        },
+        {
+          "pair": 18,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 98914500,
+          "omni": 100362200
+        },
+        {
+          "pair": 19,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 112479300,
+          "node": 114509800
+        },
+        {
+          "pair": 20,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 114453600,
+          "omni": 107362800
+        },
+        {
+          "pair": 21,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 117001300,
+          "node": 109458700
+        },
+        {
+          "pair": 22,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 112720000,
+          "omni": 109814900
+        },
+        {
+          "pair": 23,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 111802400,
+          "node": 105933600
+        },
+        {
+          "pair": 24,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 106713400,
+          "omni": 108056400
+        },
+        {
+          "pair": 25,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 118673700,
+          "node": 109428700
+        },
+        {
+          "pair": 26,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 118588100,
+          "omni": 114001400
+        },
+        {
+          "pair": 27,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 114843900,
+          "node": 111354100
+        },
+        {
+          "pair": 28,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 102330900,
+          "omni": 100066000
+        },
+        {
+          "pair": 29,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 106227700,
+          "node": 100540800
+        },
+        {
+          "pair": 30,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 99136200,
+          "omni": 100716200
+        },
+        {
+          "pair": 31,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 103219200,
+          "node": 98563600
+        },
+        {
+          "pair": 32,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 101298500,
+          "omni": 101058800
+        },
+        {
+          "pair": 33,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 102550300,
+          "node": 99295700
+        },
+        {
+          "pair": 34,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 102618100,
+          "omni": 101612000
+        },
+        {
+          "pair": 35,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 102929500,
+          "node": 98902200
+        },
+        {
+          "pair": 36,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 98292800,
+          "omni": 102649500
+        },
+        {
+          "pair": 37,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 103959500,
+          "node": 99601500
+        },
+        {
+          "pair": 38,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 100726000,
+          "omni": 103523900
+        },
+        {
+          "pair": 39,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 100565900,
+          "node": 98447100
+        },
+        {
+          "pair": 40,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 99996000,
+          "omni": 103558300
+        },
+        {
+          "pair": 41,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 103919100,
+          "node": 99405300
+        },
+        {
+          "pair": 42,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 98193000,
+          "omni": 101677300
+        },
+        {
+          "pair": 43,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 104805100,
+          "node": 98106600
+        },
+        {
+          "pair": 44,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 99667000,
+          "omni": 100010400
+        },
+        {
+          "pair": 45,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 102662800,
+          "node": 100309400
+        },
+        {
+          "pair": 46,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 105874400,
+          "omni": 115503200
+        },
+        {
+          "pair": 47,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 105746300,
+          "node": 103683100
+        },
+        {
+          "pair": 48,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 104651900,
+          "omni": 104722900
+        },
+        {
+          "pair": 49,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 104279600,
+          "node": 100643500
+        },
+        {
+          "pair": 50,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 101447000,
+          "omni": 105111100
+        },
+        {
+          "pair": 51,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 105670800,
+          "node": 103831300
+        },
+        {
+          "pair": 52,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 100362700,
+          "omni": 101793600
+        },
+        {
+          "pair": 53,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 105075200,
+          "node": 100344300
+        },
+        {
+          "pair": 54,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 98514400,
+          "omni": 102464400
+        },
+        {
+          "pair": 55,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 103805100,
+          "node": 97634500
+        },
+        {
+          "pair": 56,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 100055700,
+          "omni": 101004800
+        },
+        {
+          "pair": 57,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 102619200,
+          "node": 100948100
+        },
+        {
+          "pair": 58,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 102655500,
+          "omni": 100686500
+        },
+        {
+          "pair": 59,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 102077500,
+          "node": 99782400
+        },
+        {
+          "pair": 60,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 99343900,
+          "omni": 101954100
+        },
+        {
+          "pair": 61,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 104746400,
+          "node": 100907300
+        },
+        {
+          "pair": 62,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 100300100,
+          "omni": 101881200
+        },
+        {
+          "pair": 63,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 105322100,
+          "node": 99726600
+        },
+        {
+          "pair": 64,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 101702100,
+          "omni": 102739200
+        },
+        {
+          "pair": 65,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 105441700,
+          "node": 104183500
+        },
+        {
+          "pair": 66,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 102918100,
+          "omni": 104642400
+        },
+        {
+          "pair": 67,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 107865800,
+          "node": 106756300
+        },
+        {
+          "pair": 68,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 101317700,
+          "omni": 100765600
+        },
+        {
+          "pair": 69,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 102706400,
+          "node": 101082300
+        },
+        {
+          "pair": 70,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 99530200,
+          "omni": 101331300
+        },
+        {
+          "pair": 71,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 103948900,
+          "node": 98813600
+        },
+        {
+          "pair": 72,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 100385000,
+          "omni": 101205800
+        },
+        {
+          "pair": 73,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 102938500,
+          "node": 99292500
+        },
+        {
+          "pair": 74,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 101196900,
+          "omni": 100991200
+        },
+        {
+          "pair": 75,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 101427000,
+          "node": 99302800
+        },
+        {
+          "pair": 76,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 100836500,
+          "omni": 102273900
+        },
+        {
+          "pair": 77,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 105695500,
+          "node": 98843100
+        },
+        {
+          "pair": 78,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 99115600,
+          "omni": 103809600
+        },
+        {
+          "pair": 79,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 103835900,
+          "node": 98499300
+        },
+        {
+          "pair": 80,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 100026000,
+          "omni": 101698500
+        },
+        {
+          "pair": 81,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 101678700,
+          "node": 102682000
+        },
+        {
+          "pair": 82,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 99728500,
+          "omni": 100585200
+        },
+        {
+          "pair": 83,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 102026200,
+          "node": 100403700
+        },
+        {
+          "pair": 84,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 99986000,
+          "omni": 100990700
+        },
+        {
+          "pair": 85,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 104719000,
+          "node": 98485800
+        },
+        {
+          "pair": 86,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 100092800,
+          "omni": 101386000
+        },
+        {
+          "pair": 87,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 101033000,
+          "node": 99642300
+        },
+        {
+          "pair": 88,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 99765100,
+          "omni": 101415300
+        },
+        {
+          "pair": 89,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 110992000,
+          "node": 101366000
+        },
+        {
+          "pair": 90,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 100794500,
+          "omni": 100454400
+        },
+        {
+          "pair": 91,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 103391300,
+          "node": 103288600
+        },
+        {
+          "pair": 92,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 102771200,
+          "omni": 102170800
+        },
+        {
+          "pair": 93,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 102039900,
+          "node": 99470900
+        },
+        {
+          "pair": 94,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 98899700,
+          "omni": 101342700
+        },
+        {
+          "pair": 95,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 102296200,
+          "node": 99897000
+        },
+        {
+          "pair": 96,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 98618900,
+          "omni": 101846900
+        },
+        {
+          "pair": 97,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 102771800,
+          "node": 100504800
+        },
+        {
+          "pair": 98,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 101799000,
+          "omni": 101319900
+        },
+        {
+          "pair": 99,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 102678000,
+          "node": 100526800
+        }
+      ],
+      "summary": {
+        "p50": {
+          "nodeNs": 100385000,
+          "omniNs": 102706400,
+          "differenceNs": 2321400,
+          "pairedDeltaNs": 2117300
+        },
+        "p95": {
+          "nodeNs": 109458700,
+          "omniNs": 112479300,
+          "differenceNs": 3020600,
+          "pairedDeltaNs": 7017700
+        }
+      }
+    },
+    "parallel": {
+      "warm": [
+        {
+          "pair": -6,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 93462900,
+          "omni": 84903100
+        },
+        {
+          "pair": -5,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 74517900,
+          "node": 72560900
+        },
+        {
+          "pair": -4,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 73846500,
+          "omni": 74385000
+        },
+        {
+          "pair": -3,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 83411800,
+          "node": 74201800
+        },
+        {
+          "pair": -2,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 76294800,
+          "omni": 74363400
+        },
+        {
+          "pair": -1,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75902100,
+          "node": 73324800
+        }
+      ],
+      "pairs": [
+        {
+          "pair": 0,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 73256000,
+          "omni": 75824000
+        },
+        {
+          "pair": 1,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75037100,
+          "node": 79143100
+        },
+        {
+          "pair": 2,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 74085100,
+          "omni": 74307400
+        },
+        {
+          "pair": 3,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75203900,
+          "node": 72649300
+        },
+        {
+          "pair": 4,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 74106300,
+          "omni": 75230200
+        },
+        {
+          "pair": 5,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 77045500,
+          "node": 72623400
+        },
+        {
+          "pair": 6,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 71274700,
+          "omni": 74980200
+        },
+        {
+          "pair": 7,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 74870400,
+          "node": 72380000
+        },
+        {
+          "pair": 8,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 72237200,
+          "omni": 75755700
+        },
+        {
+          "pair": 9,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 74662800,
+          "node": 72521000
+        },
+        {
+          "pair": 10,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 73631900,
+          "omni": 73843600
+        },
+        {
+          "pair": 11,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 73949200,
+          "node": 73141000
+        },
+        {
+          "pair": 12,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 73832400,
+          "omni": 75514400
+        },
+        {
+          "pair": 13,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 76150400,
+          "node": 72175300
+        },
+        {
+          "pair": 14,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 73467000,
+          "omni": 73917200
+        },
+        {
+          "pair": 15,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 77866500,
+          "node": 71359700
+        },
+        {
+          "pair": 16,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 73176600,
+          "omni": 75931300
+        },
+        {
+          "pair": 17,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 73900800,
+          "node": 73029000
+        },
+        {
+          "pair": 18,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 74811800,
+          "omni": 74102900
+        },
+        {
+          "pair": 19,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75340400,
+          "node": 74406000
+        },
+        {
+          "pair": 20,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 77867900,
+          "omni": 81275400
+        },
+        {
+          "pair": 21,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 77555400,
+          "node": 82553100
+        },
+        {
+          "pair": 22,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 81034300,
+          "omni": 80652500
+        },
+        {
+          "pair": 23,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 78487700,
+          "node": 80517900
+        },
+        {
+          "pair": 24,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 82309500,
+          "omni": 85946200
+        },
+        {
+          "pair": 25,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 83264900,
+          "node": 83118300
+        },
+        {
+          "pair": 26,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 84757300,
+          "omni": 83118100
+        },
+        {
+          "pair": 27,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 87095500,
+          "node": 83380400
+        },
+        {
+          "pair": 28,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 73257200,
+          "omni": 74382300
+        },
+        {
+          "pair": 29,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 73582100,
+          "node": 72302300
+        },
+        {
+          "pair": 30,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 75040700,
+          "omni": 75671500
+        },
+        {
+          "pair": 31,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75938100,
+          "node": 73784100
+        },
+        {
+          "pair": 32,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 72661600,
+          "omni": 75190700
+        },
+        {
+          "pair": 33,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 74385800,
+          "node": 71134800
+        },
+        {
+          "pair": 34,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 73243700,
+          "omni": 77823800
+        },
+        {
+          "pair": 35,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 77771200,
+          "node": 71459100
+        },
+        {
+          "pair": 36,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 73386300,
+          "omni": 74978500
+        },
+        {
+          "pair": 37,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 73934800,
+          "node": 74632400
+        },
+        {
+          "pair": 38,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 70819100,
+          "omni": 74110400
+        },
+        {
+          "pair": 39,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 76150000,
+          "node": 73373400
+        },
+        {
+          "pair": 40,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 74737500,
+          "omni": 73539300
+        },
+        {
+          "pair": 41,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75886100,
+          "node": 74208600
+        },
+        {
+          "pair": 42,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 72288100,
+          "omni": 74412400
+        },
+        {
+          "pair": 43,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75949700,
+          "node": 74508100
+        },
+        {
+          "pair": 44,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 73281900,
+          "omni": 75148500
+        },
+        {
+          "pair": 45,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75839400,
+          "node": 73577600
+        },
+        {
+          "pair": 46,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 73437600,
+          "omni": 73611300
+        },
+        {
+          "pair": 47,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75758200,
+          "node": 72628300
+        },
+        {
+          "pair": 48,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 73724500,
+          "omni": 85471100
+        },
+        {
+          "pair": 49,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 76104500,
+          "node": 73226100
+        },
+        {
+          "pair": 50,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 74108100,
+          "omni": 75396100
+        },
+        {
+          "pair": 51,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 77007700,
+          "node": 72653800
+        },
+        {
+          "pair": 52,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 74178500,
+          "omni": 74572100
+        },
+        {
+          "pair": 53,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 74149500,
+          "node": 73077300
+        },
+        {
+          "pair": 54,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 73359200,
+          "omni": 75658200
+        },
+        {
+          "pair": 55,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 73428000,
+          "node": 71987900
+        },
+        {
+          "pair": 56,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 73177500,
+          "omni": 73456000
+        },
+        {
+          "pair": 57,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75737800,
+          "node": 72393800
+        },
+        {
+          "pair": 58,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 76221800,
+          "omni": 75591900
+        },
+        {
+          "pair": 59,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 76076200,
+          "node": 73601600
+        },
+        {
+          "pair": 60,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 73037000,
+          "omni": 74852700
+        },
+        {
+          "pair": 61,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75136900,
+          "node": 72962100
+        },
+        {
+          "pair": 62,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 72354100,
+          "omni": 75779200
+        },
+        {
+          "pair": 63,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 76849600,
+          "node": 73297800
+        },
+        {
+          "pair": 64,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 74549100,
+          "omni": 76162900
+        },
+        {
+          "pair": 65,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 74905100,
+          "node": 72957500
+        },
+        {
+          "pair": 66,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 75635900,
+          "omni": 73071000
+        },
+        {
+          "pair": 67,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 76247600,
+          "node": 72331000
+        },
+        {
+          "pair": 68,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 72115000,
+          "omni": 74377400
+        },
+        {
+          "pair": 69,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 78770200,
+          "node": 72502800
+        },
+        {
+          "pair": 70,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 72191700,
+          "omni": 76224600
+        },
+        {
+          "pair": 71,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75071400,
+          "node": 71791700
+        },
+        {
+          "pair": 72,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 72021800,
+          "omni": 75803200
+        },
+        {
+          "pair": 73,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75014600,
+          "node": 72865800
+        },
+        {
+          "pair": 74,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 72230500,
+          "omni": 74053500
+        },
+        {
+          "pair": 75,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 73812400,
+          "node": 73362900
+        },
+        {
+          "pair": 76,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 72500000,
+          "omni": 75942400
+        },
+        {
+          "pair": 77,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75277500,
+          "node": 71369900
+        },
+        {
+          "pair": 78,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 73133400,
+          "omni": 76444900
+        },
+        {
+          "pair": 79,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 74563100,
+          "node": 71439600
+        },
+        {
+          "pair": 80,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 73335100,
+          "omni": 73487400
+        },
+        {
+          "pair": 81,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 76174800,
+          "node": 72115100
+        },
+        {
+          "pair": 82,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 73016100,
+          "omni": 75905300
+        },
+        {
+          "pair": 83,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75669000,
+          "node": 72464800
+        },
+        {
+          "pair": 84,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 73093200,
+          "omni": 73843700
+        },
+        {
+          "pair": 85,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 74182800,
+          "node": 73012100
+        },
+        {
+          "pair": 86,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 72671600,
+          "omni": 73858700
+        },
+        {
+          "pair": 87,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75154700,
+          "node": 72678000
+        },
+        {
+          "pair": 88,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 72270900,
+          "omni": 73457200
+        },
+        {
+          "pair": 89,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 77916500,
+          "node": 71947300
+        },
+        {
+          "pair": 90,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 72659300,
+          "omni": 74173800
+        },
+        {
+          "pair": 91,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 76879700,
+          "node": 74670100
+        },
+        {
+          "pair": 92,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 72017600,
+          "omni": 74884800
+        },
+        {
+          "pair": 93,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75585300,
+          "node": 73769000
+        },
+        {
+          "pair": 94,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 72890800,
+          "omni": 76084000
+        },
+        {
+          "pair": 95,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75175800,
+          "node": 71573800
+        },
+        {
+          "pair": 96,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 70913300,
+          "omni": 75498600
+        },
+        {
+          "pair": 97,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75009000,
+          "node": 72488400
+        },
+        {
+          "pair": 98,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 72939300,
+          "omni": 74450500
+        },
+        {
+          "pair": 99,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 75274500,
+          "node": 70965300
+        }
+      ],
+      "summary": {
+        "p50": {
+          "nodeNs": 73037000,
+          "omniNs": 75277500,
+          "differenceNs": 2240500,
+          "pairedDeltaNs": 2174800
+        },
+        "p95": {
+          "nodeNs": 81034300,
+          "omniNs": 81275400,
+          "differenceNs": 241100,
+          "pairedDeltaNs": 4585300
+        }
+      }
+    },
+    "fresh-search-cli": {
+      "warm": [
+        {
+          "pair": -6,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 209283200,
+          "omni": 225661600
+        },
+        {
+          "pair": -5,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 246395300,
+          "node": 203803000
+        },
+        {
+          "pair": -4,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 208805300,
+          "omni": 229532300
+        },
+        {
+          "pair": -3,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 229537800,
+          "node": 208103400
+        },
+        {
+          "pair": -2,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 214348100,
+          "omni": 229166700
+        },
+        {
+          "pair": -1,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 231003400,
+          "node": 210372300
+        }
+      ],
+      "pairs": [
+        {
+          "pair": 0,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 206885400,
+          "omni": 231535400
+        },
+        {
+          "pair": 1,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 230811100,
+          "node": 205048800
+        },
+        {
+          "pair": 2,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 207428300,
+          "omni": 226793400
+        },
+        {
+          "pair": 3,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 230378300,
+          "node": 204904300
+        },
+        {
+          "pair": 4,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 206784200,
+          "omni": 232359100
+        },
+        {
+          "pair": 5,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 228987000,
+          "node": 210424500
+        },
+        {
+          "pair": 6,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 208011500,
+          "omni": 233763800
+        },
+        {
+          "pair": 7,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 229086200,
+          "node": 205417000
+        },
+        {
+          "pair": 8,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 205051100,
+          "omni": 232591300
+        },
+        {
+          "pair": 9,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 230615400,
+          "node": 216748700
+        },
+        {
+          "pair": 10,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 204778900,
+          "omni": 230975300
+        },
+        {
+          "pair": 11,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 234094800,
+          "node": 206224400
+        },
+        {
+          "pair": 12,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 204720200,
+          "omni": 231115300
+        },
+        {
+          "pair": 13,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 236627500,
+          "node": 206333600
+        },
+        {
+          "pair": 14,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 204082900,
+          "omni": 230505300
+        },
+        {
+          "pair": 15,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 232309400,
+          "node": 208783600
+        },
+        {
+          "pair": 16,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 203122500,
+          "omni": 229439500
+        },
+        {
+          "pair": 17,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 235928200,
+          "node": 207916000
+        },
+        {
+          "pair": 18,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 211245900,
+          "omni": 233981900
+        },
+        {
+          "pair": 19,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 233144400,
+          "node": 209713700
+        },
+        {
+          "pair": 20,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 229047800,
+          "omni": 266120300
+        },
+        {
+          "pair": 21,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 262741000,
+          "node": 232227400
+        },
+        {
+          "pair": 22,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 235903500,
+          "omni": 261755100
+        },
+        {
+          "pair": 23,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 263564100,
+          "node": 237085600
+        },
+        {
+          "pair": 24,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 239436400,
+          "omni": 255543800
+        },
+        {
+          "pair": 25,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 254643600,
+          "node": 230013900
+        },
+        {
+          "pair": 26,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 227471000,
+          "omni": 252769900
+        },
+        {
+          "pair": 27,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 245257800,
+          "node": 233763700
+        },
+        {
+          "pair": 28,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 207283900,
+          "omni": 233915000
+        },
+        {
+          "pair": 29,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 234235000,
+          "node": 211414500
+        },
+        {
+          "pair": 30,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 205168400,
+          "omni": 230488500
+        },
+        {
+          "pair": 31,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 229202000,
+          "node": 206333900
+        },
+        {
+          "pair": 32,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 201188500,
+          "omni": 240722700
+        },
+        {
+          "pair": 33,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 232601600,
+          "node": 206794300
+        },
+        {
+          "pair": 34,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 210896600,
+          "omni": 233314100
+        },
+        {
+          "pair": 35,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 231073600,
+          "node": 206159300
+        },
+        {
+          "pair": 36,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 207667100,
+          "omni": 231573700
+        },
+        {
+          "pair": 37,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 233006900,
+          "node": 205765100
+        },
+        {
+          "pair": 38,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 203308400,
+          "omni": 234063200
+        },
+        {
+          "pair": 39,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 231531900,
+          "node": 207826600
+        },
+        {
+          "pair": 40,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 205045000,
+          "omni": 230138500
+        },
+        {
+          "pair": 41,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 231585200,
+          "node": 208865400
+        },
+        {
+          "pair": 42,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 202678900,
+          "omni": 230152600
+        },
+        {
+          "pair": 43,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 228817100,
+          "node": 208526100
+        },
+        {
+          "pair": 44,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 204292200,
+          "omni": 228148000
+        },
+        {
+          "pair": 45,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 230721900,
+          "node": 204999600
+        },
+        {
+          "pair": 46,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 212798700,
+          "omni": 234518600
+        },
+        {
+          "pair": 47,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 232865300,
+          "node": 209940300
+        },
+        {
+          "pair": 48,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 211225400,
+          "omni": 234561300
+        },
+        {
+          "pair": 49,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 237330500,
+          "node": 206100000
+        },
+        {
+          "pair": 50,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 215068000,
+          "omni": 237925400
+        },
+        {
+          "pair": 51,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 230417000,
+          "node": 207764700
+        },
+        {
+          "pair": 52,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 207345800,
+          "omni": 229941300
+        },
+        {
+          "pair": 53,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 232089800,
+          "node": 205973100
+        },
+        {
+          "pair": 54,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 206076200,
+          "omni": 230536000
+        },
+        {
+          "pair": 55,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 235376000,
+          "node": 208897000
+        },
+        {
+          "pair": 56,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 206335500,
+          "omni": 237358100
+        },
+        {
+          "pair": 57,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 235118700,
+          "node": 206983400
+        },
+        {
+          "pair": 58,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 206611400,
+          "omni": 235594500
+        },
+        {
+          "pair": 59,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 230107900,
+          "node": 203626000
+        },
+        {
+          "pair": 60,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 209331900,
+          "omni": 233849400
+        },
+        {
+          "pair": 61,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 234864000,
+          "node": 206532700
+        },
+        {
+          "pair": 62,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 205492900,
+          "omni": 237395200
+        },
+        {
+          "pair": 63,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 234387700,
+          "node": 213104200
+        },
+        {
+          "pair": 64,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 210654500,
+          "omni": 234388700
+        },
+        {
+          "pair": 65,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 237814300,
+          "node": 205306700
+        },
+        {
+          "pair": 66,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 217888700,
+          "omni": 240183000
+        },
+        {
+          "pair": 67,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 229527700,
+          "node": 212021900
+        },
+        {
+          "pair": 68,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 207308100,
+          "omni": 232810700
+        },
+        {
+          "pair": 69,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 228778700,
+          "node": 204925000
+        },
+        {
+          "pair": 70,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 206600900,
+          "omni": 233396100
+        },
+        {
+          "pair": 71,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 233212900,
+          "node": 205022600
+        },
+        {
+          "pair": 72,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 202881200,
+          "omni": 234393700
+        },
+        {
+          "pair": 73,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 230939700,
+          "node": 205687800
+        },
+        {
+          "pair": 74,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 203848700,
+          "omni": 233475700
+        },
+        {
+          "pair": 75,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 231857600,
+          "node": 204261900
+        },
+        {
+          "pair": 76,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 207215800,
+          "omni": 233162000
+        },
+        {
+          "pair": 77,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 230802200,
+          "node": 215143300
+        },
+        {
+          "pair": 78,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 204169300,
+          "omni": 235019500
+        },
+        {
+          "pair": 79,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 234627200,
+          "node": 208041200
+        },
+        {
+          "pair": 80,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 212805500,
+          "omni": 235796600
+        },
+        {
+          "pair": 81,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 234074400,
+          "node": 207015300
+        },
+        {
+          "pair": 82,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 209890200,
+          "omni": 232684600
+        },
+        {
+          "pair": 83,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 230849300,
+          "node": 203954600
+        },
+        {
+          "pair": 84,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 209815000,
+          "omni": 236845700
+        },
+        {
+          "pair": 85,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 234310700,
+          "node": 207248700
+        },
+        {
+          "pair": 86,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 201213400,
+          "omni": 230148900
+        },
+        {
+          "pair": 87,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 228006800,
+          "node": 204736500
+        },
+        {
+          "pair": 88,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 207262300,
+          "omni": 229662500
+        },
+        {
+          "pair": 89,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 236231500,
+          "node": 206983400
+        },
+        {
+          "pair": 90,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 209562400,
+          "omni": 235003600
+        },
+        {
+          "pair": 91,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 228037000,
+          "node": 206539200
+        },
+        {
+          "pair": 92,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 209499100,
+          "omni": 232981400
+        },
+        {
+          "pair": 93,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 228713500,
+          "node": 208994100
+        },
+        {
+          "pair": 94,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 208139800,
+          "omni": 230381900
+        },
+        {
+          "pair": 95,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 230899500,
+          "node": 205665900
+        },
+        {
+          "pair": 96,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 207554600,
+          "omni": 232992400
+        },
+        {
+          "pair": 97,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 228935600,
+          "node": 203401900
+        },
+        {
+          "pair": 98,
+          "order": [
+            "node",
+            "omni"
+          ],
+          "node": 207356500,
+          "omni": 229766900
+        },
+        {
+          "pair": 99,
+          "order": [
+            "omni",
+            "node"
+          ],
+          "omni": 231841000,
+          "node": 205091400
+        }
+      ],
+      "summary": {
+        "p50": {
+          "nodeNs": 207015300,
+          "omniNs": 232865300,
+          "differenceNs": 25850000,
+          "pairedDeltaNs": 25441200
+        },
+        "p95": {
+          "nodeNs": 230013900,
+          "omniNs": 254643600,
+          "differenceNs": 24629700,
+          "pairedDeltaNs": 31230500
+        }
+      }
+    }
+  }
+}

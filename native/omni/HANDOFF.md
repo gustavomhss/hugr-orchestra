@@ -1,5 +1,15 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## 14/12/2026 · Comparação do Lean nos Macs e no Windows
+
+[CI 49447987841 e dados completos](docs/evidence/qualification-2026-12-03/runs/8ba78a77/README.md).
+Quatro jobs concluídos na tentativa 1, com paridade nas 1.200 comparações. O custo mais
+consistente ocorreu na busca com novo processo no Windows, com medianas +25,85 ms em x64
+e +35,06 ms em ARM64. No Mac Intel em série, mediana +23,17 ms e p95 −34,36 ms.
+Manter o ensaio Linux anterior e comparar apenas dentro de cada máquina.
+Diagnóstico encerrado nos cinco alvos. A calibração do K4 continua bloqueada, com melhor
+matriz completa em 18/20. Sem ativação, integração, tag, staging ou publicação.
+
 ## 14/12/2026 · Impacto observado com o Lean
 
 [Execução Linux 49445934450 e recibos](docs/evidence/qualification-2026-12-03/runs/2436dbe8/README.md).
