@@ -1,0 +1,86 @@
+name: Genesis incremental proof
+on:
+  push:
+    branches: [genesis-refresh-proof]
+    paths: ['.github/workflows/genesis-refresh-proof.yml']
+permissions:
+  contents: read
+
+concurrency:
+  group: genesis-freshness-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  freshness:
+    name: Atlas Genesis freshness
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      prepare: ${{ steps.delta.outputs.prepare }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 59e6d2f0b346ce5cef632ed9738e4d7a09944b72
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check stale and current fixtures
+        run: |
+          python3 -B modules/atlas/harness/gates/test_genesis_freshness.py
+          python3 -B modules/atlas/harness/gates/test_genesis_delta.py
+      - name: Compare the integrated tree against Genesis inputs
+        run: python3 -B modules/atlas/harness/gates/genesis_freshness.py --out "$RUNNER_TEMP/genesis-worklist.json"
+      - name: Compare against the installed generation
+        id: delta
+        env:
+          PREVIOUS: e9daeb27191678757a94a1a4ae026ef81b4e22e4
+        run: |
+          python3 -B modules/atlas/harness/gates/genesis_delta.py --previous "$PREVIOUS" \
+            --out "$RUNNER_TEMP/genesis-plan.json" --github-output "$GITHUB_OUTPUT"
+      - name: Preserve affected keys even on stale changes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-worklist
+          path: |
+            ${{ runner.temp }}/genesis-worklist.json
+            ${{ runner.temp }}/genesis-plan.json
+          if-no-files-found: error
+          retention-days: 30
+
+  prepare:
+    name: Prepare changed Genesis scopes
+    needs: freshness
+    if: github.ref == 'refs/heads/genesis-refresh-proof' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.freshness.outputs.prepare == 'yes'
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 59e6d2f0b346ce5cef632ed9738e4d7a09944b72
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.22.3
+          package-manager-cache: false
+      - name: Fetch the pinned operator baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16836757322/zip" > "$RUNNER_TEMP/baseline.zip"
+      - name: Prepare twice and compare every tuple without publishing
+        env:
+          PREVIOUS: e9daeb27191678757a94a1a4ae026ef81b4e22e4
+        run: |
+          python3 -B modules/atlas/harness/gates/genesis_prepare.py --previous "$PREVIOUS" \
+            --archive "$RUNNER_TEMP/baseline.zip" --work "$RUNNER_TEMP/atlas-five"
+      - name: Keep only neutral binding requests and the impact report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-binding-requests
+          path: ${{ runner.temp }}/atlas-five/review/*.json
+          if-no-files-found: error
+          retention-days: 30
+
