@@ -1,0 +1,23 @@
+{
+  "origin": {
+    "kind": "control",
+    "cell": "darwin-arm64-rust-series",
+    "target": "darwin-arm64",
+    "language": "rust",
+    "mode": "series",
+    "head": "5c6c4eca4170d2bf00f192894f9f638e55d402fd",
+    "run": "49464405182",
+    "attempt": "1"
+  },
+  "host": {
+    "cpu": [
+      "Apple M1 (Virtual)"
+    ],
+    "kernel": "24.6.0",
+    "image": "macos15",
+    "version": "20261207.0585.1",
+    "node": "ff9365ccf73e95b7ac69867418124973addde63043650c0db96bd6a722c53cd8"
+  },
+  "result": "9ac17e314466fd14953cdf97d52f35db1af5e5eabd224888fa2bd6de117f28b4",
+  "manifest": "7bb3afa6fb05e6d80a55e4e1b461cc017b003392f2d8688e7c334e7df94e635f"
+}

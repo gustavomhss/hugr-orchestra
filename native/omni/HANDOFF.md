@@ -1,5 +1,20 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## 15/12/2026 · calibração v4 encerrada, margem bloqueada
+
+[49464405182](docs/evidence/qualification-2026-12-03/runs/5c6c4eca/README.md)
+encerrou com 16/20 células técnicas e 15/15 fluxos Lean. O p95 total de Rust foi
+inconclusivo no Mac ARM64 paralelo e no Windows ARM64 em série e paralelo.
+O Node paralelo no Mac ARM64 não recebeu VM. A revisão de 49467583664 barrou
+a margem antes das medições. Ambos os workflows estão encerrados. Não redisparar.
+
+O [diagnóstico 49613679890](docs/evidence/qualification-2026-12-03/runs/789c56db/README.md)
+confirmou oferta de runner macos-15 ARM64 e separou entrega de PID, fila e espera
+pela saída. Reduzir concorrência piorou o p95 do lote em ambos os sistemas.
+Revisar o dimensionamento contra a decisão por intervalo, usando dados com isolamento
+compatível, antes de considerar nova coleta. Preservar limites, amostras e falhas.
+Sem oficial, exceção, merge, tag, staging ou publicação.
+
 ## 15/12/2026 · passagem automática da calibração para a margem
 
 O titular autorizou a prova de margem A e B somente após a aprovação integral da

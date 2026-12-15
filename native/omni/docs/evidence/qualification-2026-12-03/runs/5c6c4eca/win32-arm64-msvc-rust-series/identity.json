@@ -1,0 +1,23 @@
+{
+  "origin": {
+    "kind": "control",
+    "cell": "win32-arm64-msvc-rust-series",
+    "target": "win32-arm64-msvc",
+    "language": "rust",
+    "mode": "series",
+    "head": "5c6c4eca4170d2bf00f192894f9f638e55d402fd",
+    "run": "49464405182",
+    "attempt": "1"
+  },
+  "host": {
+    "cpu": [
+      "Cobalt 100"
+    ],
+    "kernel": "10.0.26200",
+    "image": "win11-vs2026-arm64",
+    "version": "20261207.238.1",
+    "node": "c2eaa48231229b966bfef21554df203221862a9fc94ec2a6908aad5eaa6c0ba0"
+  },
+  "result": "06eebf4058d40696a93b6cea918aecf590ffe5a81e3d66bef1c775f052b70ee3",
+  "manifest": "540608f004e2645e9ea0b2887cf14a354a8cccfa46b5dd179a27af40329e898f"
+}

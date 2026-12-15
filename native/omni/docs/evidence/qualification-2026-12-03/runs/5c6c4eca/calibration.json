@@ -1,0 +1,2076 @@
+{
+  "schema": "omni-k4-v4-calibration",
+  "run": "49464405182",
+  "head": "5c6c4eca4170d2bf00f192894f9f638e55d402fd",
+  "attempt": "1",
+  "design": "89afd9c4c24daaaeb858b2c0a16792bb7cfdccf5324e2d1f3cc531369164ed8b",
+  "protocol": "41ed8ebb30679d097dd27003dec56a84c751b44d1dd6b0b0991d9860591bebb5",
+  "technical": [
+    {
+      "cell": "linux-x64-gnu-rust-parallel",
+      "prepare": 152272179512,
+      "measure": 152273148968,
+      "audit": 152278275180,
+      "samples": 16000,
+      "hash": "f534bdadbb44b0fa85ceadce177b19342f0c070a068079dbb145b3be6d5e0e3c",
+      "host": {
+        "cpu": [
+          "AMD EPYC 7763 64-Core Processor"
+        ],
+        "kernel": "7.0.0-1020-azure",
+        "image": "ubuntu24",
+        "version": "20261129.29.1",
+        "node": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd"
+      },
+      "receipt": "5d7fdbcf5c41a2afb4daa44c1c66c7a5d32eb1799bff9ccbccd45f32415c3a89"
+    },
+    {
+      "cell": "linux-x64-gnu-rust-series",
+      "prepare": 152272179479,
+      "measure": 152272727076,
+      "audit": 152274016716,
+      "samples": 1000,
+      "hash": "4b803b186aa46f263134a6020fe0c2df0a0943e4eff37fb20e57436a14823118",
+      "host": {
+        "cpu": [
+          "AMD EPYC 7763 64-Core Processor"
+        ],
+        "kernel": "7.0.0-1020-azure",
+        "image": "ubuntu24",
+        "version": "20261129.29.1",
+        "node": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd"
+      },
+      "receipt": "ef096c07c4169d69d05dab8f0ea7414d065126797c32762e39cc1577d29784af"
+    },
+    {
+      "cell": "linux-x64-gnu-node-parallel",
+      "prepare": 152272179430,
+      "measure": 152272588722,
+      "audit": 152273785236,
+      "samples": 1000,
+      "hash": "f2fd9454f8936a8ad252f7e2c6fceb39c0b62e77b9e823f77e9f03648c8291d3",
+      "host": {
+        "cpu": [
+          "AMD EPYC 9V45 96-Core Processor"
+        ],
+        "kernel": "7.0.0-1020-azure",
+        "image": "ubuntu24",
+        "version": "20261129.29.1",
+        "node": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd"
+      },
+      "receipt": "de6b5af3af029469b512275de92108af13cd8d2637b63906a1d193fe63806989"
+    },
+    {
+      "cell": "linux-x64-gnu-node-series",
+      "prepare": 152272179414,
+      "measure": 152272905468,
+      "audit": 152274664853,
+      "samples": 1000,
+      "hash": "5ddedbaaed4ec10e72479d27fe52fa13cb1355ffead8baedb44eae135f2c8422",
+      "host": {
+        "cpu": [
+          "Intel(R) Xeon(R) 6975P-C"
+        ],
+        "kernel": "7.0.0-1018-aws",
+        "image": "ubuntu24",
+        "version": "20261129.29.1",
+        "node": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd"
+      },
+      "receipt": "e7c63cda1033680c9af609c5be9cbeba5756d2d0eb4b5ff3b76d077f3e78ae0c"
+    },
+    {
+      "cell": "darwin-x64-rust-parallel",
+      "prepare": 152315010660,
+      "measure": 152315401244,
+      "audit": 152325236889,
+      "samples": 10000,
+      "hash": "e094b653ba57aafdb26cebbd0a16b3eeb28b49ee25c14a385d2b7f07cec135b3",
+      "host": {
+        "cpu": [
+          "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz"
+        ],
+        "kernel": "24.6.0",
+        "image": "macos15",
+        "version": "20261207.0896.2",
+        "node": "25cc84c694014b6c97991915ce3916c331344d7f8f15f73544ae59c05b0778db"
+      },
+      "receipt": "a3a3d389812a0cd6c778427fbae2e8176ae99fb74552be6831ff6ca0e3287d2e"
+    },
+    {
+      "cell": "darwin-x64-rust-series",
+      "prepare": 152272179265,
+      "measure": 152273349415,
+      "audit": 152379728797,
+      "samples": 48000,
+      "hash": "e8b7dbbeff643f0d5a47898e7dd41e9ba453ec9fc540c1f2878650e39102d131",
+      "host": {
+        "cpu": [
+          "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz"
+        ],
+        "kernel": "24.6.0",
+        "image": "macos15",
+        "version": "20261207.0896.2",
+        "node": "25cc84c694014b6c97991915ce3916c331344d7f8f15f73544ae59c05b0778db"
+      },
+      "receipt": "9f8bb326f7de566f1cf154f967ff69259c3268103078208a5aab56f43ba3fbac"
+    },
+    {
+      "cell": "darwin-x64-node-parallel",
+      "prepare": 152328595770,
+      "measure": 152328695418,
+      "audit": 152383308423,
+      "samples": 48000,
+      "hash": "75e6eea70aa258a2314e8cdb132057ca577253e0e7c40590f8987e6e538de74e",
+      "host": {
+        "cpu": [
+          "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz"
+        ],
+        "kernel": "24.6.0",
+        "image": "macos15",
+        "version": "20261207.0896.2",
+        "node": "25cc84c694014b6c97991915ce3916c331344d7f8f15f73544ae59c05b0778db"
+      },
+      "receipt": "b676679e21101c6f8a9c8606b8cd3f8b660ffd854a31a726b9b76fabe59f7a1f"
+    },
+    {
+      "cell": "darwin-x64-node-series",
+      "prepare": 152272179282,
+      "measure": 152272564650,
+      "audit": 152395579558,
+      "samples": 48000,
+      "hash": "6441e3328f4f5b6e578cf2753404be362f44f12bcbc5d345b5e3d68ed17b0e51",
+      "host": {
+        "cpu": [
+          "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz"
+        ],
+        "kernel": "24.6.0",
+        "image": "macos15",
+        "version": "20261207.0896.2",
+        "node": "25cc84c694014b6c97991915ce3916c331344d7f8f15f73544ae59c05b0778db"
+      },
+      "receipt": "6d33c7892c3cffa980cb37a2199ab2f36d84a3b3a51d38a3b92bdfee41a3fcd0"
+    },
+    {
+      "cell": "darwin-arm64-rust-series",
+      "prepare": 152272179193,
+      "measure": 152272408133,
+      "audit": 152279567681,
+      "samples": 4000,
+      "hash": "c529260913740a81333248f98a5c4c4fd4f23bfc5686dce96425de4aa5d1c7c8",
+      "host": {
+        "cpu": [
+          "Apple M1 (Virtual)"
+        ],
+        "kernel": "24.6.0",
+        "image": "macos15",
+        "version": "20261207.0585.1",
+        "node": "ff9365ccf73e95b7ac69867418124973addde63043650c0db96bd6a722c53cd8"
+      },
+      "receipt": "3d9c4995c8b960edcb5ca26d3c6d233608c4a07d6552b12636566655d8609dfb"
+    },
+    {
+      "cell": "darwin-arm64-node-series",
+      "prepare": 152280708387,
+      "measure": 152280811499,
+      "audit": 152314044256,
+      "samples": 24000,
+      "hash": "d56e2a9fd34288a2d026e6d47f22686c0f6796c3cb010883d589949079cd2e8f",
+      "host": {
+        "cpu": [
+          "Apple M1 (Virtual)"
+        ],
+        "kernel": "24.6.0",
+        "image": "macos15",
+        "version": "20261207.0585.1",
+        "node": "ff9365ccf73e95b7ac69867418124973addde63043650c0db96bd6a722c53cd8"
+      },
+      "receipt": "0c3a1b6d02d001206c9518325dd1f22532c6b86f55a962615e4b610fd07da2e4"
+    },
+    {
+      "cell": "win32-x64-msvc-rust-parallel",
+      "prepare": 152272179394,
+      "measure": 152272496211,
+      "audit": 152383628597,
+      "samples": 64000,
+      "hash": "46a96e81ca5eced49bdc32812f94a5230234a1495588758e3b773fafa64097ed",
+      "host": {
+        "cpu": [
+          "INTEL(R) XEON(R) PLATINUM 8573C"
+        ],
+        "kernel": "10.0.20348",
+        "image": "win22",
+        "version": "20261207.389.1",
+        "node": "247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a"
+      },
+      "receipt": "e7f0f310241f6b6365d6cd8645fc9ab40b5a93bf49284e2f341e91351b27e669"
+    },
+    {
+      "cell": "win32-x64-msvc-rust-series",
+      "prepare": 152272179581,
+      "measure": 152273278521,
+      "audit": 152362017859,
+      "samples": 24000,
+      "hash": "5745a13d60b7b10280db60dd9b63ddb24eef6ff18e433b108c8f5ff3e287a16f",
+      "host": {
+        "cpu": [
+          "AMD EPYC 7763 64-Core Processor                "
+        ],
+        "kernel": "10.0.20348",
+        "image": "win22",
+        "version": "20261207.389.1",
+        "node": "247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a"
+      },
+      "receipt": "d6a42d1b26a3ae4acfd231bc3c8f6f3cf972dc7cf302dbc6b8773b618ef5fd7f"
+    },
+    {
+      "cell": "win32-x64-msvc-node-parallel",
+      "prepare": 152272179573,
+      "measure": 152273307090,
+      "audit": 152276605388,
+      "samples": 1000,
+      "hash": "3b120758a08148aaa5b10a8831f097d4f9db61286dad2e72c03cd26097dd11ac",
+      "host": {
+        "cpu": [
+          "AMD EPYC 9V45 96-Core Processor                "
+        ],
+        "kernel": "10.0.20348",
+        "image": "win22",
+        "version": "20261207.389.1",
+        "node": "247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a"
+      },
+      "receipt": "45fb1f6e192b107e1d4f63c0ebeaf617b5f08b3bd3a26adc99f0bc0427de843d"
+    },
+    {
+      "cell": "win32-x64-msvc-node-series",
+      "prepare": 152272179506,
+      "measure": 152273222725,
+      "audit": 152277794930,
+      "samples": 1000,
+      "hash": "ab537f49972f9c5c17233ac513c44193c8115a06f21eb330afea3748981c6265",
+      "host": {
+        "cpu": [
+          "AMD EPYC 9V45 96-Core Processor                "
+        ],
+        "kernel": "10.0.20348",
+        "image": "win22",
+        "version": "20261207.389.1",
+        "node": "247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a"
+      },
+      "receipt": "99d08f15f5cbfdd51cd639595bd56c53c9e06d0a1082b9c7d1e256745f639558"
+    },
+    {
+      "cell": "win32-arm64-msvc-node-parallel",
+      "prepare": 152272179563,
+      "measure": 152273143125,
+      "audit": 152321237874,
+      "samples": 12000,
+      "hash": "89b3956befb7c61eeed915f01bb3afe09ed9f38ccb62ecfa4477fc5af023d1fa",
+      "host": {
+        "cpu": [
+          "Cobalt 100"
+        ],
+        "kernel": "10.0.26200",
+        "image": "win11-vs2026-arm64",
+        "version": "20261207.238.1",
+        "node": "c2eaa48231229b966bfef21554df203221862a9fc94ec2a6908aad5eaa6c0ba0"
+      },
+      "receipt": "b142f177629a48dfd219029e90f4d72c4bd0e2bc7776a8995ed5d657d098c0a5"
+    },
+    {
+      "cell": "win32-arm64-msvc-node-series",
+      "prepare": 152272179377,
+      "measure": 152273080520,
+      "audit": 152349165713,
+      "samples": 10000,
+      "hash": "6c4ac15b5fc2b78f21147211a5cf2f13a55da91235aee551b75a4f4413321452",
+      "host": {
+        "cpu": [
+          "Cobalt 100"
+        ],
+        "kernel": "10.0.26200",
+        "image": "win11-vs2026-arm64",
+        "version": "20261207.238.1",
+        "node": "c2eaa48231229b966bfef21554df203221862a9fc94ec2a6908aad5eaa6c0ba0"
+      },
+      "receipt": "0167467683f72c0b4c10537d730a070dd03d2fe88119470d459a0fbee9dde0fe"
+    }
+  ],
+  "lean": [
+    {
+      "target": "linux-x64-gnu",
+      "measure": 152272178860,
+      "hash": "b8a6bf74d9c5ad3a2b4015b9a9dd3539a76a2e6482d7d9441b840d2028b17dfc",
+      "host": "AMD EPYC 7763 64-Core Processor",
+      "metrics": [
+        {
+          "name": "series.p50",
+          "ref": 36353472,
+          "test": 36368414,
+          "bands": [
+            {
+              "name": "series.p50",
+              "lo": -74623540,
+              "hi": -69694870
+            },
+            {
+              "name": "series.p50",
+              "lo": -74414878,
+              "hi": -70021272
+            },
+            {
+              "name": "series.p50",
+              "lo": -74282778,
+              "hi": -69895684
+            }
+          ],
+          "unit": "ns/20",
+          "point": -72408104,
+          "low": -74623540,
+          "high": -69694870,
+          "status": "pass"
+        },
+        {
+          "name": "series.p95",
+          "ref": 38780715,
+          "test": 38631527,
+          "bands": [
+            {
+              "name": "series.p95",
+              "lo": -86821494,
+              "hi": -74306364
+            },
+            {
+              "name": "series.p95",
+              "lo": -86293724,
+              "hi": -72864408
+            },
+            {
+              "name": "series.p95",
+              "lo": -86783864,
+              "hi": -72280098
+            }
+          ],
+          "unit": "ns/20",
+          "point": -80545190,
+          "low": -86821494,
+          "high": -72280098,
+          "status": "pass"
+        },
+        {
+          "name": "parallel.p50",
+          "ref": 25263719,
+          "test": 25339739,
+          "bands": [
+            {
+              "name": "parallel.p50",
+              "lo": -52132218,
+              "hi": -46361714
+            },
+            {
+              "name": "parallel.p50",
+              "lo": -52458044,
+              "hi": -46344466
+            },
+            {
+              "name": "parallel.p50",
+              "lo": -52556362,
+              "hi": -46041466
+            }
+          ],
+          "unit": "ns/20",
+          "point": -49007038,
+          "low": -52556362,
+          "high": -46041466,
+          "status": "pass"
+        },
+        {
+          "name": "parallel.p95",
+          "ref": 27647286,
+          "test": 27392748,
+          "bands": [
+            {
+              "name": "parallel.p95",
+              "lo": -66468990,
+              "hi": -52855352
+            },
+            {
+              "name": "parallel.p95",
+              "lo": -66063694,
+              "hi": -53448420
+            },
+            {
+              "name": "parallel.p95",
+              "lo": -66483726,
+              "hi": -54585598
+            }
+          ],
+          "unit": "ns/20",
+          "point": -60385332,
+          "low": -66483726,
+          "high": -52855352,
+          "status": "pass"
+        },
+        {
+          "name": "fresh-search-cli.p50",
+          "ref": 127561076,
+          "test": 127452674,
+          "bands": [
+            {
+              "name": "fresh-search-cli.p50",
+              "lo": -263049294,
+              "hi": -252812034
+            },
+            {
+              "name": "fresh-search-cli.p50",
+              "lo": -262005872,
+              "hi": -253270524
+            },
+            {
+              "name": "fresh-search-cli.p50",
+              "lo": -262357808,
+              "hi": -252452232
+            }
+          ],
+          "unit": "ns/20",
+          "point": -257290192,
+          "low": -263049294,
+          "high": -252452232,
+          "status": "pass"
+        },
+        {
+          "name": "fresh-search-cli.p95",
+          "ref": 132276025,
+          "test": 132313743,
+          "bands": [
+            {
+              "name": "fresh-search-cli.p95",
+              "lo": -277352438,
+              "hi": -250378258
+            },
+            {
+              "name": "fresh-search-cli.p95",
+              "lo": -278176766,
+              "hi": -248710120
+            },
+            {
+              "name": "fresh-search-cli.p95",
+              "lo": -280155318,
+              "hi": -248282912
+            }
+          ],
+          "unit": "ns/20",
+          "point": -263797690,
+          "low": -280155318,
+          "high": -248282912,
+          "status": "pass"
+        }
+      ],
+      "negative": {
+        "delayNs": {
+          "series": 7756143,
+          "parallel": 5529458,
+          "fresh-search-cli": 26455205
+        },
+        "metrics": [
+          {
+            "name": "series.p50",
+            "ref": 36353472,
+            "test": 44109615,
+            "bands": [
+              {
+                "name": "series.p50",
+                "lo": 82207540,
+                "hi": 82704024
+              },
+              {
+                "name": "series.p50",
+                "lo": 82138258,
+                "hi": 82718966
+              },
+              {
+                "name": "series.p50",
+                "lo": 82095156,
+                "hi": 82796656
+              }
+            ],
+            "unit": "ns/20",
+            "point": 82415916,
+            "low": 82095156,
+            "high": 82796656,
+            "status": "excess"
+          },
+          {
+            "name": "series.p95",
+            "ref": 38780715,
+            "test": 46536858,
+            "bands": [
+              {
+                "name": "series.p95",
+                "lo": 77023716,
+                "hi": 78176216
+              },
+              {
+                "name": "series.p95",
+                "lo": 77023716,
+                "hi": 78197444
+              },
+              {
+                "name": "series.p95",
+                "lo": 77162602,
+                "hi": 78197444
+              }
+            ],
+            "unit": "ns/20",
+            "point": 77561430,
+            "low": 77023716,
+            "high": 78197444,
+            "status": "excess"
+          },
+          {
+            "name": "parallel.p50",
+            "ref": 25263719,
+            "test": 30793177,
+            "bands": [
+              {
+                "name": "parallel.p50",
+                "lo": 59730124,
+                "hi": 60327400
+              },
+              {
+                "name": "parallel.p50",
+                "lo": 59689448,
+                "hi": 60352846
+              },
+              {
+                "name": "parallel.p50",
+                "lo": 59658368,
+                "hi": 60396942
+              }
+            ],
+            "unit": "ns/20",
+            "point": 60061722,
+            "low": 59658368,
+            "high": 60396942,
+            "status": "excess"
+          },
+          {
+            "name": "parallel.p95",
+            "ref": 27647286,
+            "test": 33176744,
+            "bands": [
+              {
+                "name": "parallel.p95",
+                "lo": 54903576,
+                "hi": 55833886
+              },
+              {
+                "name": "parallel.p95",
+                "lo": 54903576,
+                "hi": 55846104
+              },
+              {
+                "name": "parallel.p95",
+                "lo": 54862430,
+                "hi": 55801058
+              }
+            ],
+            "unit": "ns/20",
+            "point": 55294588,
+            "low": 54862430,
+            "high": 55846104,
+            "status": "excess"
+          },
+          {
+            "name": "fresh-search-cli.p50",
+            "ref": 127561076,
+            "test": 154016281,
+            "bands": [
+              {
+                "name": "fresh-search-cli.p50",
+                "lo": 273419078,
+                "hi": 274420510
+              },
+              {
+                "name": "fresh-search-cli.p50",
+                "lo": 273359472,
+                "hi": 274484840
+              },
+              {
+                "name": "fresh-search-cli.p50",
+                "lo": 273261622,
+                "hi": 274528208
+              }
+            ],
+            "unit": "ns/20",
+            "point": 273981948,
+            "low": 273261622,
+            "high": 274528208,
+            "status": "excess"
+          },
+          {
+            "name": "fresh-search-cli.p95",
+            "ref": 132276025,
+            "test": 158731230,
+            "bands": [
+              {
+                "name": "fresh-search-cli.p95",
+                "lo": 263012066,
+                "hi": 265405120
+              },
+              {
+                "name": "fresh-search-cli.p95",
+                "lo": 262588822,
+                "hi": 265507172
+              },
+              {
+                "name": "fresh-search-cli.p95",
+                "lo": 262797310,
+                "hi": 265545694
+              }
+            ],
+            "unit": "ns/20",
+            "point": 264552050,
+            "low": 262588822,
+            "high": 265545694,
+            "status": "excess"
+          }
+        ],
+        "pass": true
+      }
+    },
+    {
+      "target": "darwin-x64",
+      "measure": 152272178872,
+      "hash": "78c202aaf831f197b2a97b708f1db8b358d2d77183a6f9a638c70ba6a5217ffd",
+      "host": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+      "metrics": [
+        {
+          "name": "series.p50",
+          "ref": 108202532,
+          "test": 108585837,
+          "bands": [
+            {
+              "name": "series.p50",
+              "lo": -232347448,
+              "hi": -181755912
+            },
+            {
+              "name": "series.p50",
+              "lo": -231321728,
+              "hi": -183228606
+            },
+            {
+              "name": "series.p50",
+              "lo": -233387594,
+              "hi": -182120652
+            }
+          ],
+          "unit": "ns/20",
+          "point": -208738964,
+          "low": -233387594,
+          "high": -181755912,
+          "status": "pass"
+        },
+        {
+          "name": "series.p95",
+          "ref": 169682621,
+          "test": 174326353,
+          "bands": [
+            {
+              "name": "series.p95",
+              "lo": -605542576,
+              "hi": -74642584
+            },
+            {
+              "name": "series.p95",
+              "lo": -700538586,
+              "hi": -55584840
+            },
+            {
+              "name": "series.p95",
+              "lo": -782492412,
+              "hi": -77829578
+            }
+          ],
+          "unit": "ns/20",
+          "point": -246490602,
+          "low": -782492412,
+          "high": -55584840,
+          "status": "pass"
+        },
+        {
+          "name": "parallel.p50",
+          "ref": 63353683,
+          "test": 63325715,
+          "bands": [
+            {
+              "name": "parallel.p50",
+              "lo": -145045984,
+              "hi": -109343722
+            },
+            {
+              "name": "parallel.p50",
+              "lo": -145654004,
+              "hi": -107541250
+            },
+            {
+              "name": "parallel.p50",
+              "lo": -145702474,
+              "hi": -106855118
+            }
+          ],
+          "unit": "ns/20",
+          "point": -127266726,
+          "low": -145702474,
+          "high": -106855118,
+          "status": "pass"
+        },
+        {
+          "name": "parallel.p95",
+          "ref": 100487118,
+          "test": 99168909,
+          "bands": [
+            {
+              "name": "parallel.p95",
+              "lo": -391018084,
+              "hi": -78154374
+            },
+            {
+              "name": "parallel.p95",
+              "lo": -400460138,
+              "hi": -95638094
+            },
+            {
+              "name": "parallel.p95",
+              "lo": -423399136,
+              "hi": -95107566
+            }
+          ],
+          "unit": "ns/20",
+          "point": -227338416,
+          "low": -423399136,
+          "high": -78154374,
+          "status": "pass"
+        },
+        {
+          "name": "fresh-search-cli.p50",
+          "ref": 256511620,
+          "test": 254981040,
+          "bands": [
+            {
+              "name": "fresh-search-cli.p50",
+              "lo": -584196774,
+              "hi": -467648382
+            },
+            {
+              "name": "fresh-search-cli.p50",
+              "lo": -583860614,
+              "hi": -465519884
+            },
+            {
+              "name": "fresh-search-cli.p50",
+              "lo": -588059376,
+              "hi": -471627710
+            }
+          ],
+          "unit": "ns/20",
+          "point": -543634840,
+          "low": -588059376,
+          "high": -465519884,
+          "status": "pass"
+        },
+        {
+          "name": "fresh-search-cli.p95",
+          "ref": 389858097,
+          "test": 395455522,
+          "bands": [
+            {
+              "name": "fresh-search-cli.p95",
+              "lo": -1454888494,
+              "hi": -143640274
+            },
+            {
+              "name": "fresh-search-cli.p95",
+              "lo": -1546839692,
+              "hi": -71345856
+            },
+            {
+              "name": "fresh-search-cli.p95",
+              "lo": -1392187272,
+              "hi": -206962340
+            }
+          ],
+          "unit": "ns/20",
+          "point": -667767694,
+          "low": -1546839692,
+          "high": -71345856,
+          "status": "pass"
+        }
+      ],
+      "negative": {
+        "delayNs": {
+          "series": 33936525,
+          "parallel": 20097424,
+          "fresh-search-cli": 77971620
+        },
+        "metrics": [
+          {
+            "name": "series.p50",
+            "ref": 108202532,
+            "test": 142139057,
+            "bands": [
+              {
+                "name": "series.p50",
+                "lo": 456182806,
+                "hi": 468295032
+              },
+              {
+                "name": "series.p50",
+                "lo": 454619842,
+                "hi": 469973536
+              },
+              {
+                "name": "series.p50",
+                "lo": 452147724,
+                "hi": 471704662
+              }
+            ],
+            "unit": "ns/20",
+            "point": 462325436,
+            "low": 452147724,
+            "high": 471704662,
+            "status": "excess"
+          },
+          {
+            "name": "series.p95",
+            "ref": 169682621,
+            "test": 203619146,
+            "bands": [
+              {
+                "name": "series.p95",
+                "lo": 301992904,
+                "hi": 368496870
+              },
+              {
+                "name": "series.p95",
+                "lo": 278353708,
+                "hi": 373197628
+              },
+              {
+                "name": "series.p95",
+                "lo": 277546252,
+                "hi": 383672042
+              }
+            ],
+            "unit": "ns/20",
+            "point": 339365258,
+            "low": 277546252,
+            "high": 383672042,
+            "status": "excess"
+          },
+          {
+            "name": "parallel.p50",
+            "ref": 63353683,
+            "test": 83451107,
+            "bands": [
+              {
+                "name": "parallel.p50",
+                "lo": 271066888,
+                "hi": 279152284
+              },
+              {
+                "name": "parallel.p50",
+                "lo": 270011424,
+                "hi": 280530664
+              },
+              {
+                "name": "parallel.p50",
+                "lo": 268536512,
+                "hi": 282033388
+              }
+            ],
+            "unit": "ns/20",
+            "point": 275241114,
+            "low": 268536512,
+            "high": 282033388,
+            "status": "excess"
+          },
+          {
+            "name": "parallel.p95",
+            "ref": 100487118,
+            "test": 120584542,
+            "bands": [
+              {
+                "name": "parallel.p95",
+                "lo": 183364128,
+                "hi": 216643054
+              },
+              {
+                "name": "parallel.p95",
+                "lo": 177196962,
+                "hi": 224186116
+              },
+              {
+                "name": "parallel.p95",
+                "lo": 172545900,
+                "hi": 228211776
+              }
+            ],
+            "unit": "ns/20",
+            "point": 200974244,
+            "low": 172545900,
+            "high": 228211776,
+            "status": "excess"
+          },
+          {
+            "name": "fresh-search-cli.p50",
+            "ref": 256511620,
+            "test": 334483240,
+            "bands": [
+              {
+                "name": "fresh-search-cli.p50",
+                "lo": 1033959404,
+                "hi": 1062755566
+              },
+              {
+                "name": "fresh-search-cli.p50",
+                "lo": 1027162286,
+                "hi": 1068266394
+              },
+              {
+                "name": "fresh-search-cli.p50",
+                "lo": 1021126050,
+                "hi": 1074119314
+              }
+            ],
+            "unit": "ns/20",
+            "point": 1046409160,
+            "low": 1021126050,
+            "high": 1074119314,
+            "status": "excess"
+          },
+          {
+            "name": "fresh-search-cli.p95",
+            "ref": 389858097,
+            "test": 467829717,
+            "bands": [
+              {
+                "name": "fresh-search-cli.p95",
+                "lo": 686586880,
+                "hi": 819357054
+              },
+              {
+                "name": "fresh-search-cli.p95",
+                "lo": 686586880,
+                "hi": 827594616
+              },
+              {
+                "name": "fresh-search-cli.p95",
+                "lo": 686586880,
+                "hi": 845319016
+              }
+            ],
+            "unit": "ns/20",
+            "point": 779716206,
+            "low": 686586880,
+            "high": 845319016,
+            "status": "excess"
+          }
+        ],
+        "pass": true
+      }
+    },
+    {
+      "target": "darwin-arm64",
+      "measure": 152272178862,
+      "hash": "62e05a9e399314cd04a3d88277d48a2efa4ce8e62736c333d390f1d91ece9f13",
+      "host": "Apple M1 (Virtual)",
+      "metrics": [
+        {
+          "name": "series.p50",
+          "ref": 62416167,
+          "test": 61851542,
+          "bands": [
+            {
+              "name": "series.p50",
+              "lo": -151091334,
+              "hi": -115425006
+            },
+            {
+              "name": "series.p50",
+              "lo": -150568652,
+              "hi": -113736680
+            },
+            {
+              "name": "series.p50",
+              "lo": -148862430,
+              "hi": -115167334
+            }
+          ],
+          "unit": "ns/20",
+          "point": -136124834,
+          "low": -151091334,
+          "high": -113736680,
+          "status": "pass"
+        },
+        {
+          "name": "series.p95",
+          "ref": 89051792,
+          "test": 87947333,
+          "bands": [
+            {
+              "name": "series.p95",
+              "lo": -296185494,
+              "hi": -80874326
+            },
+            {
+              "name": "series.p95",
+              "lo": -289255584,
+              "hi": -84946652
+            },
+            {
+              "name": "series.p95",
+              "lo": -296351146,
+              "hi": -97144584
+            }
+          ],
+          "unit": "ns/20",
+          "point": -200192764,
+          "low": -296351146,
+          "high": -80874326,
+          "status": "pass"
+        },
+        {
+          "name": "parallel.p50",
+          "ref": 36771250,
+          "test": 36575916,
+          "bands": [
+            {
+              "name": "parallel.p50",
+              "lo": -89628506,
+              "hi": -62070320
+            },
+            {
+              "name": "parallel.p50",
+              "lo": -90654910,
+              "hi": -62178840
+            },
+            {
+              "name": "parallel.p50",
+              "lo": -89773924,
+              "hi": -63385424
+            }
+          ],
+          "unit": "ns/20",
+          "point": -77449180,
+          "low": -90654910,
+          "high": -62070320,
+          "status": "pass"
+        },
+        {
+          "name": "parallel.p95",
+          "ref": 52645083,
+          "test": 52603541,
+          "bands": [
+            {
+              "name": "parallel.p95",
+              "lo": -146507986,
+              "hi": -44056660
+            },
+            {
+              "name": "parallel.p95",
+              "lo": -149566340,
+              "hi": -43812256
+            },
+            {
+              "name": "parallel.p95",
+              "lo": -152359312,
+              "hi": -37918000
+            }
+          ],
+          "unit": "ns/20",
+          "point": -106121006,
+          "low": -152359312,
+          "high": -37918000,
+          "status": "pass"
+        },
+        {
+          "name": "fresh-search-cli.p50",
+          "ref": 126220083,
+          "test": 127766625,
+          "bands": [
+            {
+              "name": "fresh-search-cli.p50",
+              "lo": -265463014,
+              "hi": -188079750
+            },
+            {
+              "name": "fresh-search-cli.p50",
+              "lo": -264052910,
+              "hi": -187057000
+            },
+            {
+              "name": "fresh-search-cli.p50",
+              "lo": -262713258,
+              "hi": -194862854
+            }
+          ],
+          "unit": "ns/20",
+          "point": -221509326,
+          "low": -265463014,
+          "high": -187057000,
+          "status": "pass"
+        },
+        {
+          "name": "fresh-search-cli.p95",
+          "ref": 169134625,
+          "test": 174489084,
+          "bands": [
+            {
+              "name": "fresh-search-cli.p95",
+              "lo": -426727820,
+              "hi": -131589854
+            },
+            {
+              "name": "fresh-search-cli.p95",
+              "lo": -430168742,
+              "hi": -136877188
+            },
+            {
+              "name": "fresh-search-cli.p95",
+              "lo": -447439264,
+              "hi": -121915924
+            }
+          ],
+          "unit": "ns/20",
+          "point": -231180070,
+          "low": -447439264,
+          "high": -121915924,
+          "status": "pass"
+        }
+      ],
+      "negative": {
+        "delayNs": {
+          "series": 17810359,
+          "parallel": 10529017,
+          "fresh-search-cli": 33826925
+        },
+        "metrics": [
+          {
+            "name": "series.p50",
+            "ref": 62416167,
+            "test": 80226526,
+            "bands": [
+              {
+                "name": "series.p50",
+                "lo": 228278180,
+                "hi": 234308598
+              },
+              {
+                "name": "series.p50",
+                "lo": 227448596,
+                "hi": 235269430
+              },
+              {
+                "name": "series.p50",
+                "lo": 226377014,
+                "hi": 236792012
+              }
+            ],
+            "unit": "ns/20",
+            "point": 231374846,
+            "low": 226377014,
+            "high": 236792012,
+            "status": "excess"
+          },
+          {
+            "name": "series.p95",
+            "ref": 89051792,
+            "test": 106862151,
+            "bands": [
+              {
+                "name": "series.p95",
+                "lo": 168692012,
+                "hi": 186442014
+              },
+              {
+                "name": "series.p95",
+                "lo": 166401762,
+                "hi": 188501098
+              },
+              {
+                "name": "series.p95",
+                "lo": 166401762,
+                "hi": 187961512
+              }
+            ],
+            "unit": "ns/20",
+            "point": 178103596,
+            "low": 166401762,
+            "high": 188501098,
+            "status": "excess"
+          },
+          {
+            "name": "parallel.p50",
+            "ref": 36771250,
+            "test": 47300267,
+            "bands": [
+              {
+                "name": "parallel.p50",
+                "lo": 135248590,
+                "hi": 139122340
+              },
+              {
+                "name": "parallel.p50",
+                "lo": 134896006,
+                "hi": 139992674
+              },
+              {
+                "name": "parallel.p50",
+                "lo": 134507924,
+                "hi": 140878258
+              }
+            ],
+            "unit": "ns/20",
+            "point": 137037840,
+            "low": 134507924,
+            "high": 140878258,
+            "status": "excess"
+          },
+          {
+            "name": "parallel.p95",
+            "ref": 52645083,
+            "test": 63174100,
+            "bands": [
+              {
+                "name": "parallel.p95",
+                "lo": 101479090,
+                "hi": 111017090
+              },
+              {
+                "name": "parallel.p95",
+                "lo": 101479090,
+                "hi": 110716424
+              },
+              {
+                "name": "parallel.p95",
+                "lo": 100280006,
+                "hi": 111345424
+              }
+            ],
+            "unit": "ns/20",
+            "point": 105290174,
+            "low": 100280006,
+            "high": 111345424,
+            "status": "excess"
+          },
+          {
+            "name": "fresh-search-cli.p50",
+            "ref": 126220083,
+            "test": 160047008,
+            "bands": [
+              {
+                "name": "fresh-search-cli.p50",
+                "lo": 418944332,
+                "hi": 429679582
+              },
+              {
+                "name": "fresh-search-cli.p50",
+                "lo": 416510332,
+                "hi": 432267832
+              },
+              {
+                "name": "fresh-search-cli.p50",
+                "lo": 412839666,
+                "hi": 436383834
+              }
+            ],
+            "unit": "ns/20",
+            "point": 424098334,
+            "low": 412839666,
+            "high": 436383834,
+            "status": "excess"
+          },
+          {
+            "name": "fresh-search-cli.p95",
+            "ref": 169134625,
+            "test": 202961550,
+            "bands": [
+              {
+                "name": "fresh-search-cli.p95",
+                "lo": 323513582,
+                "hi": 348387000
+              },
+              {
+                "name": "fresh-search-cli.p95",
+                "lo": 323513582,
+                "hi": 348387000
+              },
+              {
+                "name": "fresh-search-cli.p95",
+                "lo": 319490334,
+                "hi": 351398916
+              }
+            ],
+            "unit": "ns/20",
+            "point": 338269250,
+            "low": 319490334,
+            "high": 351398916,
+            "status": "excess"
+          }
+        ],
+        "pass": true
+      }
+    },
+    {
+      "target": "win32-x64-msvc",
+      "measure": 152272178890,
+      "hash": "1624c5f9625a77de964b832f153ff8198c87df646a97806fdaa3d549388968a2",
+      "host": "AMD EPYC 9V74 80-Core Processor",
+      "metrics": [
+        {
+          "name": "series.p50",
+          "ref": 82030400,
+          "test": 82122400,
+          "bands": [
+            {
+              "name": "series.p50",
+              "lo": -165883800,
+              "hi": -158662600
+            },
+            {
+              "name": "series.p50",
+              "lo": -165977000,
+              "hi": -158886200
+            },
+            {
+              "name": "series.p50",
+              "lo": -165832600,
+              "hi": -159549600
+            }
+          ],
+          "unit": "ns/20",
+          "point": -162220800,
+          "low": -165977000,
+          "high": -158662600,
+          "status": "pass"
+        },
+        {
+          "name": "series.p95",
+          "ref": 85675000,
+          "test": 85225500,
+          "bands": [
+            {
+              "name": "series.p95",
+              "lo": -191487600,
+              "hi": -167441200
+            },
+            {
+              "name": "series.p95",
+              "lo": -191086800,
+              "hi": -169199000
+            },
+            {
+              "name": "series.p95",
+              "lo": -193861200,
+              "hi": -167597800
+            }
+          ],
+          "unit": "ns/20",
+          "point": -180340000,
+          "low": -193861200,
+          "high": -167441200,
+          "status": "pass"
+        },
+        {
+          "name": "parallel.p50",
+          "ref": 56878000,
+          "test": 56877700,
+          "bands": [
+            {
+              "name": "parallel.p50",
+              "lo": -115999800,
+              "hi": -111774400
+            },
+            {
+              "name": "parallel.p50",
+              "lo": -116045600,
+              "hi": -111962600
+            },
+            {
+              "name": "parallel.p50",
+              "lo": -116244200,
+              "hi": -111728400
+            }
+          ],
+          "unit": "ns/20",
+          "point": -113762000,
+          "low": -116244200,
+          "high": -111728400,
+          "status": "pass"
+        },
+        {
+          "name": "parallel.p95",
+          "ref": 59878100,
+          "test": 59581000,
+          "bands": [
+            {
+              "name": "parallel.p95",
+              "lo": -146911200,
+              "hi": -110385600
+            },
+            {
+              "name": "parallel.p95",
+              "lo": -145115800,
+              "hi": -112558600
+            },
+            {
+              "name": "parallel.p95",
+              "lo": -146911200,
+              "hi": -113939400
+            }
+          ],
+          "unit": "ns/20",
+          "point": -125698200,
+          "low": -146911200,
+          "high": -110385600,
+          "status": "pass"
+        },
+        {
+          "name": "fresh-search-cli.p50",
+          "ref": 170324000,
+          "test": 170391000,
+          "bands": [
+            {
+              "name": "fresh-search-cli.p50",
+              "lo": -346823000,
+              "hi": -332023000
+            },
+            {
+              "name": "fresh-search-cli.p50",
+              "lo": -346467800,
+              "hi": -331996800
+            },
+            {
+              "name": "fresh-search-cli.p50",
+              "lo": -346340200,
+              "hi": -331784400
+            }
+          ],
+          "unit": "ns/20",
+          "point": -339308000,
+          "low": -346823000,
+          "high": -331784400,
+          "status": "pass"
+        },
+        {
+          "name": "fresh-search-cli.p95",
+          "ref": 177002200,
+          "test": 176886000,
+          "bands": [
+            {
+              "name": "fresh-search-cli.p95",
+              "lo": -371479600,
+              "hi": -325805200
+            },
+            {
+              "name": "fresh-search-cli.p95",
+              "lo": -371212600,
+              "hi": -323415200
+            },
+            {
+              "name": "fresh-search-cli.p95",
+              "lo": -368004800,
+              "hi": -299578600
+            }
+          ],
+          "unit": "ns/20",
+          "point": -356328400,
+          "low": -371479600,
+          "high": -299578600,
+          "status": "pass"
+        }
+      ],
+      "negative": {
+        "delayNs": {
+          "series": 17135000,
+          "parallel": 11975620,
+          "fresh-search-cli": 35400440
+        },
+        "metrics": [
+          {
+            "name": "series.p50",
+            "ref": 82030400,
+            "test": 99165400,
+            "bands": [
+              {
+                "name": "series.p50",
+                "lo": 178120000,
+                "hi": 179086800
+              },
+              {
+                "name": "series.p50",
+                "lo": 178001800,
+                "hi": 179186000
+              },
+              {
+                "name": "series.p50",
+                "lo": 177829200,
+                "hi": 179343600
+              }
+            ],
+            "unit": "ns/20",
+            "point": 178639200,
+            "low": 177829200,
+            "high": 179343600,
+            "status": "excess"
+          },
+          {
+            "name": "series.p95",
+            "ref": 85675000,
+            "test": 102810000,
+            "bands": [
+              {
+                "name": "series.p95",
+                "lo": 169969400,
+                "hi": 172563600
+              },
+              {
+                "name": "series.p95",
+                "lo": 169969400,
+                "hi": 172352400
+              },
+              {
+                "name": "series.p95",
+                "lo": 169892600,
+                "hi": 172676400
+              }
+            ],
+            "unit": "ns/20",
+            "point": 171350000,
+            "low": 169892600,
+            "high": 172676400,
+            "status": "excess"
+          },
+          {
+            "name": "parallel.p50",
+            "ref": 56878000,
+            "test": 68853620,
+            "bands": [
+              {
+                "name": "parallel.p50",
+                "lo": 125565800,
+                "hi": 125983200
+              },
+              {
+                "name": "parallel.p50",
+                "lo": 125537600,
+                "hi": 125997200
+              },
+              {
+                "name": "parallel.p50",
+                "lo": 125443200,
+                "hi": 126015800
+              }
+            ],
+            "unit": "ns/20",
+            "point": 125756400,
+            "low": 125443200,
+            "high": 126015800,
+            "status": "excess"
+          },
+          {
+            "name": "parallel.p95",
+            "ref": 59878100,
+            "test": 71853720,
+            "bands": [
+              {
+                "name": "parallel.p95",
+                "lo": 117278400,
+                "hi": 120970600
+              },
+              {
+                "name": "parallel.p95",
+                "lo": 116732800,
+                "hi": 121057000
+              },
+              {
+                "name": "parallel.p95",
+                "lo": 115924200,
+                "hi": 121175600
+              }
+            ],
+            "unit": "ns/20",
+            "point": 119756200,
+            "low": 115924200,
+            "high": 121175600,
+            "status": "excess"
+          },
+          {
+            "name": "fresh-search-cli.p50",
+            "ref": 170324000,
+            "test": 205724440,
+            "bands": [
+              {
+                "name": "fresh-search-cli.p50",
+                "lo": 366431600,
+                "hi": 368323000
+              },
+              {
+                "name": "fresh-search-cli.p50",
+                "lo": 366125000,
+                "hi": 368572400
+              },
+              {
+                "name": "fresh-search-cli.p50",
+                "lo": 365661200,
+                "hi": 369018800
+              }
+            ],
+            "unit": "ns/20",
+            "point": 367360800,
+            "low": 365661200,
+            "high": 369018800,
+            "status": "excess"
+          },
+          {
+            "name": "fresh-search-cli.p95",
+            "ref": 177002200,
+            "test": 212402640,
+            "bands": [
+              {
+                "name": "fresh-search-cli.p95",
+                "lo": 352561600,
+                "hi": 355822600
+              },
+              {
+                "name": "fresh-search-cli.p95",
+                "lo": 352561600,
+                "hi": 356014600
+              },
+              {
+                "name": "fresh-search-cli.p95",
+                "lo": 352561600,
+                "hi": 356606400
+              }
+            ],
+            "unit": "ns/20",
+            "point": 354004400,
+            "low": 352561600,
+            "high": 356606400,
+            "status": "excess"
+          }
+        ],
+        "pass": true
+      }
+    },
+    {
+      "target": "win32-arm64-msvc",
+      "measure": 152272179231,
+      "hash": "5f70eea8be3349206c833a86f05eb9ed6aac82f94a6fad69148d6030f7cc64e2",
+      "host": "Cobalt 200",
+      "metrics": [
+        {
+          "name": "series.p50",
+          "ref": 83219600,
+          "test": 83273200,
+          "bands": [
+            {
+              "name": "series.p50",
+              "lo": -168025600,
+              "hi": -161253400
+            },
+            {
+              "name": "series.p50",
+              "lo": -168333400,
+              "hi": -160818000
+            },
+            {
+              "name": "series.p50",
+              "lo": -168513600,
+              "hi": -160731600
+            }
+          ],
+          "unit": "ns/20",
+          "point": -165367200,
+          "low": -168513600,
+          "high": -160731600,
+          "status": "pass"
+        },
+        {
+          "name": "series.p95",
+          "ref": 87300800,
+          "test": 88110100,
+          "bands": [
+            {
+              "name": "series.p95",
+              "lo": -186247000,
+              "hi": -140518800
+            },
+            {
+              "name": "series.p95",
+              "lo": -196144800,
+              "hi": -141971800
+            },
+            {
+              "name": "series.p95",
+              "lo": -199728600,
+              "hi": -144684600
+            }
+          ],
+          "unit": "ns/20",
+          "point": -158415600,
+          "low": -199728600,
+          "high": -140518800,
+          "status": "pass"
+        },
+        {
+          "name": "parallel.p50",
+          "ref": 58759000,
+          "test": 58661000,
+          "bands": [
+            {
+              "name": "parallel.p50",
+              "lo": -123468200,
+              "hi": -116532000
+            },
+            {
+              "name": "parallel.p50",
+              "lo": -123259800,
+              "hi": -116604400
+            },
+            {
+              "name": "parallel.p50",
+              "lo": -123680400,
+              "hi": -115803000
+            }
+          ],
+          "unit": "ns/20",
+          "point": -119478000,
+          "low": -123680400,
+          "high": -115803000,
+          "status": "pass"
+        },
+        {
+          "name": "parallel.p95",
+          "ref": 62748900,
+          "test": 62572100,
+          "bands": [
+            {
+              "name": "parallel.p95",
+              "lo": -163016000,
+              "hi": -114636600
+            },
+            {
+              "name": "parallel.p95",
+              "lo": -167178200,
+              "hi": -115844000
+            },
+            {
+              "name": "parallel.p95",
+              "lo": -166833400,
+              "hi": -112109000
+            }
+          ],
+          "unit": "ns/20",
+          "point": -129033800,
+          "low": -167178200,
+          "high": -112109000,
+          "status": "pass"
+        },
+        {
+          "name": "fresh-search-cli.p50",
+          "ref": 234996000,
+          "test": 234989900,
+          "bands": [
+            {
+              "name": "fresh-search-cli.p50",
+              "lo": -476829600,
+              "hi": -459832400
+            },
+            {
+              "name": "fresh-search-cli.p50",
+              "lo": -478049600,
+              "hi": -456358800
+            },
+            {
+              "name": "fresh-search-cli.p50",
+              "lo": -475849000,
+              "hi": -452084800
+            }
+          ],
+          "unit": "ns/20",
+          "point": -470114000,
+          "low": -478049600,
+          "high": -452084800,
+          "status": "pass"
+        },
+        {
+          "name": "fresh-search-cli.p95",
+          "ref": 243450300,
+          "test": 244024400,
+          "bands": [
+            {
+              "name": "fresh-search-cli.p95",
+              "lo": -494206200,
+              "hi": -457132800
+            },
+            {
+              "name": "fresh-search-cli.p95",
+              "lo": -491539000,
+              "hi": -456994200
+            },
+            {
+              "name": "fresh-search-cli.p95",
+              "lo": -495938000,
+              "hi": -458630200
+            }
+          ],
+          "unit": "ns/20",
+          "point": -475418600,
+          "low": -495938000,
+          "high": -456994200,
+          "status": "pass"
+        }
+      ],
+      "negative": {
+        "delayNs": {
+          "series": 17460160,
+          "parallel": 12549780,
+          "fresh-search-cli": 48690060
+        },
+        "metrics": [
+          {
+            "name": "series.p50",
+            "ref": 83219600,
+            "test": 100679760,
+            "bands": [
+              {
+                "name": "series.p50",
+                "lo": 181956400,
+                "hi": 183739600
+              },
+              {
+                "name": "series.p50",
+                "lo": 181848400,
+                "hi": 184107800
+              },
+              {
+                "name": "series.p50",
+                "lo": 181459200,
+                "hi": 184722400
+              }
+            ],
+            "unit": "ns/20",
+            "point": 182764000,
+            "low": 181459200,
+            "high": 184722400,
+            "status": "excess"
+          },
+          {
+            "name": "series.p95",
+            "ref": 87300800,
+            "test": 104760960,
+            "bands": [
+              {
+                "name": "series.p95",
+                "lo": 169738000,
+                "hi": 176199800
+              },
+              {
+                "name": "series.p95",
+                "lo": 168078800,
+                "hi": 176426000
+              },
+              {
+                "name": "series.p95",
+                "lo": 166372600,
+                "hi": 177053600
+              }
+            ],
+            "unit": "ns/20",
+            "point": 174601600,
+            "low": 166372600,
+            "high": 177053600,
+            "status": "excess"
+          },
+          {
+            "name": "parallel.p50",
+            "ref": 58759000,
+            "test": 71308780,
+            "bands": [
+              {
+                "name": "parallel.p50",
+                "lo": 132818800,
+                "hi": 134011200
+              },
+              {
+                "name": "parallel.p50",
+                "lo": 132748000,
+                "hi": 134247600
+              },
+              {
+                "name": "parallel.p50",
+                "lo": 132464600,
+                "hi": 134686400
+              }
+            ],
+            "unit": "ns/20",
+            "point": 133477600,
+            "low": 132464600,
+            "high": 134686400,
+            "status": "excess"
+          },
+          {
+            "name": "parallel.p95",
+            "ref": 62748900,
+            "test": 75298680,
+            "bands": [
+              {
+                "name": "parallel.p95",
+                "lo": 119140200,
+                "hi": 127565600
+              },
+              {
+                "name": "parallel.p95",
+                "lo": 117816200,
+                "hi": 127802800
+              },
+              {
+                "name": "parallel.p95",
+                "lo": 117353800,
+                "hi": 128264400
+              }
+            ],
+            "unit": "ns/20",
+            "point": 125497800,
+            "low": 117353800,
+            "high": 128264400,
+            "status": "excess"
+          },
+          {
+            "name": "fresh-search-cli.p50",
+            "ref": 234996000,
+            "test": 283686060,
+            "bands": [
+              {
+                "name": "fresh-search-cli.p50",
+                "lo": 501807800,
+                "hi": 506110200
+              },
+              {
+                "name": "fresh-search-cli.p50",
+                "lo": 501342600,
+                "hi": 507382600
+              },
+              {
+                "name": "fresh-search-cli.p50",
+                "lo": 500028000,
+                "hi": 509181400
+              }
+            ],
+            "unit": "ns/20",
+            "point": 503809200,
+            "low": 500028000,
+            "high": 509181400,
+            "status": "excess"
+          },
+          {
+            "name": "fresh-search-cli.p95",
+            "ref": 243450300,
+            "test": 292140360,
+            "bands": [
+              {
+                "name": "fresh-search-cli.p95",
+                "lo": 484723400,
+                "hi": 489376600
+              },
+              {
+                "name": "fresh-search-cli.p95",
+                "lo": 484723400,
+                "hi": 490027400
+              },
+              {
+                "name": "fresh-search-cli.p95",
+                "lo": 483826200,
+                "hi": 490760400
+              }
+            ],
+            "unit": "ns/20",
+            "point": 486900600,
+            "low": 483826200,
+            "high": 490760400,
+            "status": "excess"
+          }
+        ],
+        "pass": true
+      }
+    }
+  ],
+  "errors": [
+    {
+      "cell": "darwin-arm64-rust-parallel",
+      "error": "The expression evaluated to a falsy value:\n\n  assert(eligibleForCalibration && result.pass && result.status===\"pass\" && r.pass && result.negative.pass)\n"
+    },
+    {
+      "cell": "darwin-arm64-node-parallel",
+      "error": "ENOENT: no such file or directory, open 'records/k4-audit-control-darwin-arm64-node-parallel/manifest.json'"
+    },
+    {
+      "cell": "win32-arm64-msvc-rust-parallel",
+      "error": "The expression evaluated to a falsy value:\n\n  assert(eligibleForCalibration && result.pass && result.status===\"pass\" && r.pass && result.negative.pass)\n"
+    },
+    {
+      "cell": "win32-arm64-msvc-rust-series",
+      "error": "The expression evaluated to a falsy value:\n\n  assert(eligibleForCalibration && result.pass && result.status===\"pass\" && r.pass && result.negative.pass)\n"
+    }
+  ],
+  "pass": false,
+  "bindings": {
+    "linux-x64-gnu": {
+      "node": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+      "qa": "92b25621487f150740daa93d8a961f05f850b8ea12cc561e7b346ba25dd5d61a",
+      "git": "08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801",
+      "commits": "a6e1e973be079c679d44f4205d34dfe14cff15964eb9bed526a1aeb748b9a65e",
+      "reference": "ba289ae0e0344547a01c84189c330fb30e818619be254ec9d4a06dee466ee860",
+      "addon": "8e79915243a448489af51e2ef37b7bf402fb79096ffdef41ccc4ea3d22b2b20f",
+      "supervisor": "36069d3c25d2cc5a90f5631454e2ecf3192181180ad101a9d1c46c99fc8c899f"
+    },
+    "darwin-x64": {
+      "node": "25cc84c694014b6c97991915ce3916c331344d7f8f15f73544ae59c05b0778db",
+      "qa": "746129084f2cc0e176db8fc7cf4d62fe45603bf36f274671c03a9b40a40a49e2",
+      "git": "8a96263130d389f336c402eda9c06357e2f1b829187c730d1b247bfd53874116",
+      "commits": "a6e1e973be079c679d44f4205d34dfe14cff15964eb9bed526a1aeb748b9a65e",
+      "reference": "ba289ae0e0344547a01c84189c330fb30e818619be254ec9d4a06dee466ee860",
+      "addon": "dba201e68d87a8de24ea87a7ceb504441f17633e2031570ee9fd223f3a648709",
+      "supervisor": "8b24d3ded56593e3391918b42128d55661aff54554c8f5df419cf09a1cabc981"
+    },
+    "darwin-arm64": {
+      "node": "ff9365ccf73e95b7ac69867418124973addde63043650c0db96bd6a722c53cd8",
+      "qa": "1065f33cb2f3e58379136cbc767529713297df322ed83c705f415362a77228c8",
+      "git": "6f487a07ba5c4d48ebd60ebddac1fe723b01c02593673eaa4dc4acbf33be98f3",
+      "commits": "a6e1e973be079c679d44f4205d34dfe14cff15964eb9bed526a1aeb748b9a65e",
+      "reference": "ba289ae0e0344547a01c84189c330fb30e818619be254ec9d4a06dee466ee860",
+      "addon": "ff8ac7be15410913a2e84b3cab7827272873ff01ea65d214b146cf1f91ad054f",
+      "supervisor": "b09b6a8085daa6c777671a8e9c992609795afd680107a3861c815fc013b7ab8d"
+    },
+    "win32-x64-msvc": {
+      "node": "247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a",
+      "qa": "726a85e4dd974f14220cccab6ce9b4ce34cc61fe53158fe026f798088f0af68a",
+      "git": "e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0",
+      "commits": "a6e1e973be079c679d44f4205d34dfe14cff15964eb9bed526a1aeb748b9a65e",
+      "reference": "6df0cbe10a5adb537113615cc3a8907b446bad6c78e7af2e791a45e79f9bd5a2",
+      "addon": "c0a5891fb2b0fe056fa2d6092ac4a9017ef8784eff89910a3e6db38e04d5bc04",
+      "supervisor": "b05286cfe30f97272241d247f423dda0c675c460a7ff8c30362e402e1a9edea7"
+    },
+    "win32-arm64-msvc": {
+      "node": "c2eaa48231229b966bfef21554df203221862a9fc94ec2a6908aad5eaa6c0ba0",
+      "qa": "f66b7d38bfc60e2b72cc2408252679ba3c3649e0fab54afbb71b49bf8de5a24c",
+      "git": "9846f30749e1078f7af8f5ab7293ae8c407c764ea4bdca0f4fd75747a7db6030",
+      "commits": "a6e1e973be079c679d44f4205d34dfe14cff15964eb9bed526a1aeb748b9a65e",
+      "reference": "6df0cbe10a5adb537113615cc3a8907b446bad6c78e7af2e791a45e79f9bd5a2",
+      "addon": "cb983cffa3ddebbe3e3466461ec6beb36b5bcaa6ae01ab686840e30a6721af17",
+      "supervisor": "76dc91dc7997724e71fa22284be6efc1f9f2768719ba8c560eb2eee2ec227b32"
+    }
+  }
+}

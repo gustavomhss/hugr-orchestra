@@ -1,0 +1,68 @@
+{
+  "1": {
+    "differenceNs": [
+      85173657,
+      17657408,
+      8396980,
+      58604406,
+      514862
+    ],
+    "columns": [
+      "total",
+      "sumPid",
+      "sumWorkerDispatch",
+      "sumWait",
+      "other"
+    ]
+  },
+  "5": {
+    "differenceNs": [
+      34246787,
+      8697042,
+      6721403,
+      24047853,
+      10198934
+    ],
+    "columns": [
+      "total",
+      "sumPid",
+      "sumWorkerDispatch",
+      "toLastPid",
+      "afterLastPid"
+    ]
+  },
+  "10": {
+    "differenceNs": [
+      41928251,
+      15794255,
+      10567561,
+      16166974,
+      25761277
+    ],
+    "columns": [
+      "total",
+      "sumPid",
+      "sumWorkerDispatch",
+      "toLastPid",
+      "afterLastPid"
+    ],
+    "secondSlowerThanFirst": 125,
+    "secondSlowerThanSplit": 125
+  },
+  "version": {
+    "differenceNs": [
+      50150238,
+      10519013,
+      2649378,
+      36880821,
+      101026
+    ],
+    "columns": [
+      "total",
+      "sumPid",
+      "sumWorkerDispatch",
+      "sumWait",
+      "other"
+    ]
+  }
+}

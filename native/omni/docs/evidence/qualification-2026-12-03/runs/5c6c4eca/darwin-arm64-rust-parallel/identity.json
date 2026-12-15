@@ -1,0 +1,23 @@
+{
+  "origin": {
+    "kind": "control",
+    "cell": "darwin-arm64-rust-parallel",
+    "target": "darwin-arm64",
+    "language": "rust",
+    "mode": "parallel",
+    "head": "5c6c4eca4170d2bf00f192894f9f638e55d402fd",
+    "run": "49464405182",
+    "attempt": "1"
+  },
+  "host": {
+    "cpu": [
+      "Apple M1 (Virtual)"
+    ],
+    "kernel": "24.6.0",
+    "image": "macos15",
+    "version": "20261207.0585.1",
+    "node": "ff9365ccf73e95b7ac69867418124973addde63043650c0db96bd6a722c53cd8"
+  },
+  "result": "5b3cb0e32aca024c53e5f02c44d344ab08ae4b8f09bcb28996c6da24c9a559d7",
+  "manifest": "5fa2de76ec291fe3f5d760fe43919e4c6d98f427254b1c445124922930dc5dc4"
+}
