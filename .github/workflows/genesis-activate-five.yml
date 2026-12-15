@@ -1,4 +1,4 @@
-name: Genesis incremental Desktop activation
+name: Genesis candidate encoding verification
 on:
   push:
     branches: [genesis-incremental-final-preflight-20261213]
@@ -44,42 +44,25 @@ jobs:
           python3 -B modules/atlas/harness/gates/genesis_prepare.py --archive "$RUNNER_TEMP/atlas-controls/five.zip" --work "$RUNNER_TEMP/atlas-five"
           cp -r "$RUNNER_TEMP/atlas-controls/." "$RUNNER_TEMP/atlas-five/"
           for lane in S1 S3 S4; do cmp "$RUNNER_TEMP/atlas-five/review/$lane.json" "$RUNNER_TEMP/atlas-five/genesis-bindings/requests/$lane.json"; done
-      - uses: ./.github/actions/setup-bun
-      - uses: ./.github/actions/omni-binaries
-      - name: Build and verify the packaged Linux Desktop
-        working-directory: apps/desktop
-        run: |
-          set -euo pipefail
-          bun test/omni-smoke/build.ts
-          cp "$RUNNER_TEMP/atlas-five/install.ts" test/omni-smoke/installed-five-stores.ts
-          bun test/omni-smoke/installed-five-stores.ts
-      - name: Publish approved manifests, activate and read back from the installed Desktop
-        run: python3 -B "$RUNNER_TEMP/atlas-five/activate.py"
-      - name: Seal the verified portable installation for the requesting operator
-        shell: bash
-        run: |
-          set -euo pipefail
           cd "$RUNNER_TEMP/atlas-five"
-          echo "a1fe8b1589b2a6528e8bd7f731d0202c914666792e631f6fab6e1b564db977ca  recipient.pem" | sha256sum -c -
-          test -s receipts/readback.json
-          test -s unmounted/bundle.json
-          (cd unmounted && zip -q -r ../atlas-genesis.zip bundle.json carrier stores)
-          sha256sum atlas-genesis.zip > receipts/archive.sha256
-          openssl cms -encrypt -binary -aes-256-gcm -outform DER -in atlas-genesis.zip -out atlas-genesis.cms recipient.pem
-          sha256sum atlas-genesis.cms > receipts/transport.sha256
-          split -b 24M -d -a 3 atlas-genesis.cms part-
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: genesis-sealed-operator-copy
-          path: ${{ runner.temp }}/atlas-five/part-*
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 1
-      - name: Save only identities, digests and operation receipts
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: genesis-isolated-receipts
-          path: ${{ runner.temp }}/atlas-five/receipts/
-          if-no-files-found: warn
-          retention-days: 30
+          python3 - <<'PY'
+          import json, hashlib, pathlib
+          def digest(b): return hashlib.sha256(b).hexdigest()
+          for item in json.load(open('ratification.json'))['scopes']:
+              if not item['incremental']: continue
+              lane=item['lane']
+              raw=pathlib.Path(lane+'.candidate.json').read_bytes()
+              req=pathlib.Path('review/'+lane+'.json').read_bytes()
+              c=json.loads(raw)
+              assert c['candidate_id']==item['candidate_id']==json.loads(req)['candidate_id']
+              assert digest(req)==item['request_sha256']
+              assert raw==pathlib.Path(lane+'.repeat.json').read_bytes()
+              print(lane,digest(raw),len(raw),list(c.keys()),'original pin',item['candidate_sha256'])
+              for obj in (c,c['candidate']):
+                  for order in (True,False):
+                      for indent in (None,2):
+                          for newline in ('','\n'):
+                              data=json.dumps(obj,ensure_ascii=False,sort_keys=order,indent=indent,separators=(',',':') if indent is None else (',',': '))+newline
+                              if digest(data.encode())==item['candidate_sha256']:
+                                  print('matched original',obj is c,order,indent,repr(newline))
+          PY
