@@ -1,0 +1,1923 @@
+{
+  "identity": {
+    "origin": {
+      "kind": "control",
+      "cell": "darwin-arm64-rust-parallel",
+      "target": "darwin-arm64",
+      "language": "rust",
+      "mode": "parallel",
+      "head": "a01f428613ff723700882f682bb8f5ee3bb29b79",
+      "run": "49621513285",
+      "attempt": "1"
+    },
+    "host": {
+      "cpu": [
+        "Apple M1 (Virtual)"
+      ],
+      "kernel": "24.6.0",
+      "image": "macos15",
+      "version": "20261207.0585.1",
+      "node": "ff9365ccf73e95b7ac69867418124973addde63043650c0db96bd6a722c53cd8"
+    },
+    "result": "23a68d42bcfb09011a21395a3469004f0861d7ed9f069abc585e8cd57080c7ff",
+    "manifest": "d586b493c0fa9c7626144e40288283c615275535f5a38f20d1731b1a21f43886"
+  },
+  "parity": "ba289ae0e0344547a01c84189c330fb30e818619be254ec9d4a06dee466ee860",
+  "eligibleForCalibration": true,
+  "result": {
+    "run": {
+      "name": "control-rust-parallel",
+      "language": "rust",
+      "mode": "parallel",
+      "phase": "control",
+      "samples": 8000,
+      "command": "/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/omni-qa",
+      "args": [
+        "k4-agent",
+        "qa/out/control/control-rust-parallel.json"
+      ],
+      "binaryHash": "553ecf438b31b5d5c574b9fa2491dd16837b656a845767722e78c66bbb3959bf",
+      "configHash": "548f980af886766153a9c4045d38e3d20c8c073d5318eec2f089180fc81d9faf",
+      "git": "/opt/homebrew/Cellar/git/2.56.1/bin/git",
+      "gitHash": "6f487a07ba5c4d48ebd60ebddac1fe723b01c02593673eaa4dc4acbf33be98f3",
+      "commits": {
+        "semver": "3e64fdbfce78bfbd2eb97bdbdc50ce4d62c9831b",
+        "commander": "bd4ae263f6966183f3c9e8b105fb5ae3c568c047"
+      },
+      "started": "2026-12-15T20:30:02.852Z",
+      "setup": [
+        {
+          "ms": 1479.700542,
+          "idle": [
+            14920,
+            17560,
+            20200
+          ]
+        },
+        {
+          "ms": 6481.975125,
+          "idle": [
+            15520,
+            18250,
+            21060
+          ]
+        },
+        {
+          "ms": 11483.697875,
+          "idle": [
+            16010,
+            18910,
+            21740
+          ]
+        },
+        {
+          "ms": 16486.14475,
+          "idle": [
+            16360,
+            19280,
+            22220
+          ]
+        },
+        {
+          "ms": 21487.938292,
+          "idle": [
+            17370,
+            20400,
+            23630
+          ]
+        },
+        {
+          "ms": 26491.70375,
+          "idle": [
+            19440,
+            22640,
+            26390
+          ]
+        },
+        {
+          "ms": 31494.532708,
+          "idle": [
+            21770,
+            25250,
+            29480
+          ]
+        },
+        {
+          "ms": 36496.625167,
+          "idle": [
+            24060,
+            27690,
+            32150
+          ]
+        },
+        {
+          "ms": 41499.347083,
+          "idle": [
+            25060,
+            29100,
+            33610
+          ]
+        },
+        {
+          "ms": 46502.498167,
+          "idle": [
+            27090,
+            31380,
+            36060
+          ]
+        },
+        {
+          "ms": 51506.478792,
+          "idle": [
+            30340,
+            34660,
+            39420
+          ]
+        },
+        {
+          "ms": 56509.640292,
+          "idle": [
+            33310,
+            37650,
+            42570
+          ]
+        },
+        {
+          "ms": 61512.159875,
+          "idle": [
+            36350,
+            40730,
+            45770
+          ]
+        },
+        {
+          "ms": 66514.578833,
+          "idle": [
+            39810,
+            44230,
+            49350
+          ]
+        },
+        {
+          "ms": 71522.775917,
+          "idle": [
+            41110,
+            46640,
+            51990
+          ]
+        },
+        {
+          "ms": 76527.757208,
+          "idle": [
+            43090,
+            48740,
+            54220
+          ]
+        },
+        {
+          "ms": 81529.33275,
+          "idle": [
+            46340,
+            52090,
+            57710
+          ]
+        },
+        {
+          "ms": 86531.912292,
+          "idle": [
+            49240,
+            55140,
+            60820
+          ]
+        },
+        {
+          "ms": 91533.757417,
+          "idle": [
+            51700,
+            57750,
+            63510
+          ]
+        },
+        {
+          "ms": 96535.703875,
+          "idle": [
+            53720,
+            60080,
+            65960
+          ]
+        },
+        {
+          "ms": 101537.576583,
+          "idle": [
+            55760,
+            62200,
+            68180
+          ]
+        },
+        {
+          "ms": 106539.133292,
+          "idle": [
+            58470,
+            65000,
+            71010
+          ]
+        },
+        {
+          "ms": 111542.463292,
+          "idle": [
+            61370,
+            68040,
+            74210
+          ]
+        },
+        {
+          "ms": 116545.779958,
+          "idle": [
+            63820,
+            70600,
+            77010
+          ]
+        },
+        {
+          "ms": 121547.584458,
+          "idle": [
+            66210,
+            73050,
+            79590
+          ]
+        },
+        {
+          "ms": 126551.970083,
+          "idle": [
+            68690,
+            75580,
+            82170
+          ]
+        },
+        {
+          "ms": 131553.164167,
+          "idle": [
+            72360,
+            79320,
+            85950
+          ]
+        },
+        {
+          "ms": 136558.3025,
+          "idle": [
+            75790,
+            82860,
+            89610
+          ]
+        },
+        {
+          "ms": 141559.821333,
+          "idle": [
+            79110,
+            86240,
+            93020
+          ]
+        }
+      ],
+      "before": {
+        "time": "2026-12-15T20:32:22.937Z",
+        "available": 3,
+        "load": [
+          12.6025390625,
+          23.0859375,
+          12.0703125
+        ],
+        "usage": [
+          {
+            "user": 86410,
+            "nice": 0,
+            "sys": 54680,
+            "idle": 79110,
+            "irq": 0
+          },
+          {
+            "user": 85640,
+            "nice": 0,
+            "sys": 48330,
+            "idle": 86240,
+            "irq": 0
+          },
+          {
+            "user": 81560,
+            "nice": 0,
+            "sys": 45650,
+            "idle": 93020,
+            "irq": 0
+          }
+        ]
+      },
+      "after": {
+        "time": "2026-12-15T20:40:55.367Z",
+        "available": 3,
+        "load": [
+          6.63623046875,
+          13.15771484375,
+          12.31494140625
+        ],
+        "usage": [
+          {
+            "user": 404400,
+            "nice": 0,
+            "sys": 226640,
+            "idle": 101400,
+            "irq": 0
+          },
+          {
+            "user": 401160,
+            "nice": 0,
+            "sys": 218560,
+            "idle": 112740,
+            "irq": 0
+          },
+          {
+            "user": 392740,
+            "nice": 0,
+            "sys": 214870,
+            "idle": 124850,
+            "irq": 0
+          }
+        ]
+      },
+      "finished": "2026-12-15T20:40:55.367Z",
+      "status": 0,
+      "rawHash": "de3550f86ded5c8f943443f7a4394691bc9d9e0c3ed358daf494d35baae326eb",
+      "result": {
+        "pass": true,
+        "metrics": [
+          {
+            "name": "total.p50",
+            "standardNs": 30264292,
+            "probeNs": 30333667,
+            "limitNs": 33264292,
+            "marginNs": 2930625,
+            "pass": true
+          },
+          {
+            "name": "total.p95",
+            "standardNs": 42284250,
+            "probeNs": 42192500,
+            "limitNs": 45284250,
+            "marginNs": 3091750,
+            "pass": true
+          },
+          {
+            "name": "pid[0].p50",
+            "standardNs": 304250,
+            "probeNs": 304458,
+            "limitNs": 604250,
+            "marginNs": 299792,
+            "pass": true
+          },
+          {
+            "name": "pid[0].p95",
+            "standardNs": 1390584,
+            "probeNs": 1389750,
+            "limitNs": 1738230,
+            "marginNs": 348480,
+            "pass": true
+          },
+          {
+            "name": "pid[1].p50",
+            "standardNs": 150667,
+            "probeNs": 148459,
+            "limitNs": 450667,
+            "marginNs": 302208,
+            "pass": true
+          },
+          {
+            "name": "pid[1].p95",
+            "standardNs": 1341083,
+            "probeNs": 1338791,
+            "limitNs": 1676353.75,
+            "marginNs": 337562.75,
+            "pass": true
+          },
+          {
+            "name": "pid[2].p50",
+            "standardNs": 236042,
+            "probeNs": 238458,
+            "limitNs": 536042,
+            "marginNs": 297584,
+            "pass": true
+          },
+          {
+            "name": "pid[2].p95",
+            "standardNs": 2577625,
+            "probeNs": 2483708,
+            "limitNs": 3222031.25,
+            "marginNs": 738323.25,
+            "pass": true
+          },
+          {
+            "name": "pid[3].p50",
+            "standardNs": 2282000,
+            "probeNs": 2275709,
+            "limitNs": 2852500,
+            "marginNs": 576791,
+            "pass": true
+          },
+          {
+            "name": "pid[3].p95",
+            "standardNs": 4087084,
+            "probeNs": 4087250,
+            "limitNs": 5108855,
+            "marginNs": 1021605,
+            "pass": true
+          },
+          {
+            "name": "pid[4].p50",
+            "standardNs": 2796125,
+            "probeNs": 2821625,
+            "limitNs": 3495156.25,
+            "marginNs": 673531.25,
+            "pass": true
+          },
+          {
+            "name": "pid[4].p95",
+            "standardNs": 4752292,
+            "probeNs": 4646666,
+            "limitNs": 5940365,
+            "marginNs": 1293699,
+            "pass": true
+          },
+          {
+            "name": "pid[5].p50",
+            "standardNs": 2021875,
+            "probeNs": 2028084,
+            "limitNs": 2527343.75,
+            "marginNs": 499259.75,
+            "pass": true
+          },
+          {
+            "name": "pid[5].p95",
+            "standardNs": 4656000,
+            "probeNs": 4687250,
+            "limitNs": 5820000,
+            "marginNs": 1132750,
+            "pass": true
+          },
+          {
+            "name": "pid[6].p50",
+            "standardNs": 1623583,
+            "probeNs": 1629583,
+            "limitNs": 2029478.75,
+            "marginNs": 399895.75,
+            "pass": true
+          },
+          {
+            "name": "pid[6].p95",
+            "standardNs": 3716167,
+            "probeNs": 3736541,
+            "limitNs": 4645208.75,
+            "marginNs": 908667.75,
+            "pass": true
+          },
+          {
+            "name": "pid[7].p50",
+            "standardNs": 2106334,
+            "probeNs": 2115042,
+            "limitNs": 2632917.5,
+            "marginNs": 517875.5,
+            "pass": true
+          },
+          {
+            "name": "pid[7].p95",
+            "standardNs": 3826167,
+            "probeNs": 3728250,
+            "limitNs": 4782708.75,
+            "marginNs": 1054458.75,
+            "pass": true
+          },
+          {
+            "name": "pid[8].p50",
+            "standardNs": 2335959,
+            "probeNs": 2334334,
+            "limitNs": 2919948.75,
+            "marginNs": 585614.75,
+            "pass": true
+          },
+          {
+            "name": "pid[8].p95",
+            "standardNs": 4259667,
+            "probeNs": 4272750,
+            "limitNs": 5324583.75,
+            "marginNs": 1051833.75,
+            "pass": true
+          },
+          {
+            "name": "pid[9].p50",
+            "standardNs": 2342459,
+            "probeNs": 2345084,
+            "limitNs": 2928073.75,
+            "marginNs": 582989.75,
+            "pass": true
+          },
+          {
+            "name": "pid[9].p95",
+            "standardNs": 4322250,
+            "probeNs": 4368459,
+            "limitNs": 5402812.5,
+            "marginNs": 1034353.5,
+            "pass": true
+          }
+        ],
+        "baselinePass": true,
+        "negative": {
+          "pass": true,
+          "injectedNs": 20000083,
+          "position": 4,
+          "replayedSamples": 8000,
+          "isolated": true,
+          "failures": [
+            "total.p50",
+            "total.p95",
+            "pid[4].p50",
+            "pid[4].p95"
+          ],
+          "metrics": [
+            {
+              "name": "total.p50",
+              "standardNs": 30264292,
+              "probeNs": 50333750,
+              "limitNs": 33264292,
+              "marginNs": -17069458,
+              "pass": false
+            },
+            {
+              "name": "total.p95",
+              "standardNs": 42284250,
+              "probeNs": 62192583,
+              "limitNs": 45284250,
+              "marginNs": -16908333,
+              "pass": false
+            },
+            {
+              "name": "pid[0].p50",
+              "standardNs": 304250,
+              "probeNs": 304458,
+              "limitNs": 604250,
+              "marginNs": 299792,
+              "pass": true
+            },
+            {
+              "name": "pid[0].p95",
+              "standardNs": 1390584,
+              "probeNs": 1389750,
+              "limitNs": 1738230,
+              "marginNs": 348480,
+              "pass": true
+            },
+            {
+              "name": "pid[1].p50",
+              "standardNs": 150667,
+              "probeNs": 148459,
+              "limitNs": 450667,
+              "marginNs": 302208,
+              "pass": true
+            },
+            {
+              "name": "pid[1].p95",
+              "standardNs": 1341083,
+              "probeNs": 1338791,
+              "limitNs": 1676353.75,
+              "marginNs": 337562.75,
+              "pass": true
+            },
+            {
+              "name": "pid[2].p50",
+              "standardNs": 236042,
+              "probeNs": 238458,
+              "limitNs": 536042,
+              "marginNs": 297584,
+              "pass": true
+            },
+            {
+              "name": "pid[2].p95",
+              "standardNs": 2577625,
+              "probeNs": 2483708,
+              "limitNs": 3222031.25,
+              "marginNs": 738323.25,
+              "pass": true
+            },
+            {
+              "name": "pid[3].p50",
+              "standardNs": 2282000,
+              "probeNs": 2275709,
+              "limitNs": 2852500,
+              "marginNs": 576791,
+              "pass": true
+            },
+            {
+              "name": "pid[3].p95",
+              "standardNs": 4087084,
+              "probeNs": 4087250,
+              "limitNs": 5108855,
+              "marginNs": 1021605,
+              "pass": true
+            },
+            {
+              "name": "pid[4].p50",
+              "standardNs": 2796125,
+              "probeNs": 22821708,
+              "limitNs": 3495156.25,
+              "marginNs": -19326551.75,
+              "pass": false
+            },
+            {
+              "name": "pid[4].p95",
+              "standardNs": 4752292,
+              "probeNs": 24646749,
+              "limitNs": 5940365,
+              "marginNs": -18706384,
+              "pass": false
+            },
+            {
+              "name": "pid[5].p50",
+              "standardNs": 2021875,
+              "probeNs": 2028084,
+              "limitNs": 2527343.75,
+              "marginNs": 499259.75,
+              "pass": true
+            },
+            {
+              "name": "pid[5].p95",
+              "standardNs": 4656000,
+              "probeNs": 4687250,
+              "limitNs": 5820000,
+              "marginNs": 1132750,
+              "pass": true
+            },
+            {
+              "name": "pid[6].p50",
+              "standardNs": 1623583,
+              "probeNs": 1629583,
+              "limitNs": 2029478.75,
+              "marginNs": 399895.75,
+              "pass": true
+            },
+            {
+              "name": "pid[6].p95",
+              "standardNs": 3716167,
+              "probeNs": 3736541,
+              "limitNs": 4645208.75,
+              "marginNs": 908667.75,
+              "pass": true
+            },
+            {
+              "name": "pid[7].p50",
+              "standardNs": 2106334,
+              "probeNs": 2115042,
+              "limitNs": 2632917.5,
+              "marginNs": 517875.5,
+              "pass": true
+            },
+            {
+              "name": "pid[7].p95",
+              "standardNs": 3826167,
+              "probeNs": 3728250,
+              "limitNs": 4782708.75,
+              "marginNs": 1054458.75,
+              "pass": true
+            },
+            {
+              "name": "pid[8].p50",
+              "standardNs": 2335959,
+              "probeNs": 2334334,
+              "limitNs": 2919948.75,
+              "marginNs": 585614.75,
+              "pass": true
+            },
+            {
+              "name": "pid[8].p95",
+              "standardNs": 4259667,
+              "probeNs": 4272750,
+              "limitNs": 5324583.75,
+              "marginNs": 1051833.75,
+              "pass": true
+            },
+            {
+              "name": "pid[9].p50",
+              "standardNs": 2342459,
+              "probeNs": 2345084,
+              "limitNs": 2928073.75,
+              "marginNs": 582989.75,
+              "pass": true
+            },
+            {
+              "name": "pid[9].p95",
+              "standardNs": 4322250,
+              "probeNs": 4368459,
+              "limitNs": 5402812.5,
+              "marginNs": 1034353.5,
+              "pass": true
+            }
+          ]
+        }
+      },
+      "pass": true
+    },
+    "metrics": [
+      {
+        "name": "total.p50",
+        "ref": 30264292,
+        "test": 30333667,
+        "bands": [
+          {
+            "name": "total.p50",
+            "lo": -60895000,
+            "hi": -55867500
+          },
+          {
+            "name": "total.p50",
+            "lo": -60818320,
+            "hi": -55917520
+          },
+          {
+            "name": "total.p50",
+            "lo": -60691680,
+            "hi": -55986680
+          }
+        ],
+        "unit": "ns/20",
+        "point": -58612500,
+        "low": -60895000,
+        "high": -55867500,
+        "status": "pass"
+      },
+      {
+        "name": "total.p95",
+        "ref": 42284250,
+        "test": 42192500,
+        "bands": [
+          {
+            "name": "total.p95",
+            "lo": -72290000,
+            "hi": -50658340
+          },
+          {
+            "name": "total.p95",
+            "lo": -71809160,
+            "hi": -50222500
+          },
+          {
+            "name": "total.p95",
+            "lo": -72392500,
+            "hi": -49490000
+          }
+        ],
+        "unit": "ns/20",
+        "point": -61835000,
+        "low": -72392500,
+        "high": -49490000,
+        "status": "pass"
+      },
+      {
+        "name": "pid[0].p50",
+        "ref": 304250,
+        "test": 304458,
+        "bands": [
+          {
+            "name": "pid[0].p50",
+            "lo": -6038320,
+            "hi": -5950840
+          },
+          {
+            "name": "pid[0].p50",
+            "lo": -6036680,
+            "hi": -5950820
+          },
+          {
+            "name": "pid[0].p50",
+            "lo": -6035000,
+            "hi": -5948340
+          }
+        ],
+        "unit": "ns/20",
+        "point": -5995840,
+        "low": -6038320,
+        "high": -5948340,
+        "status": "pass"
+      },
+      {
+        "name": "pid[0].p95",
+        "ref": 1390584,
+        "test": 1389750,
+        "bands": [
+          {
+            "name": "pid[0].p95",
+            "lo": -7387275,
+            "hi": -6644790
+          },
+          {
+            "name": "pid[0].p95",
+            "lo": -7388535,
+            "hi": -6667685
+          },
+          {
+            "name": "pid[0].p95",
+            "lo": -7410440,
+            "hi": -6613535
+          }
+        ],
+        "unit": "ns/20",
+        "point": -6969600,
+        "low": -7410440,
+        "high": -6613535,
+        "status": "pass"
+      },
+      {
+        "name": "pid[1].p50",
+        "ref": 150667,
+        "test": 148459,
+        "bands": [
+          {
+            "name": "pid[1].p50",
+            "lo": -6134180,
+            "hi": -5933340
+          },
+          {
+            "name": "pid[1].p50",
+            "lo": -6132500,
+            "hi": -5932500
+          },
+          {
+            "name": "pid[1].p50",
+            "lo": -6136680,
+            "hi": -5932480
+          }
+        ],
+        "unit": "ns/20",
+        "point": -6044160,
+        "low": -6136680,
+        "high": -5932480,
+        "status": "pass"
+      },
+      {
+        "name": "pid[1].p95",
+        "ref": 1341083,
+        "test": 1338791,
+        "bands": [
+          {
+            "name": "pid[1].p95",
+            "lo": -7845625,
+            "hi": -6074360
+          },
+          {
+            "name": "pid[1].p95",
+            "lo": -7872500,
+            "hi": -6065010
+          },
+          {
+            "name": "pid[1].p95",
+            "lo": -7885000,
+            "hi": -6068535
+          }
+        ],
+        "unit": "ns/20",
+        "point": -6751255,
+        "low": -7885000,
+        "high": -6065010,
+        "status": "pass"
+      },
+      {
+        "name": "pid[2].p50",
+        "ref": 236042,
+        "test": 238458,
+        "bands": [
+          {
+            "name": "pid[2].p50",
+            "lo": -6330840,
+            "hi": -5464160
+          },
+          {
+            "name": "pid[2].p50",
+            "lo": -6337500,
+            "hi": -5459160
+          },
+          {
+            "name": "pid[2].p50",
+            "lo": -6366680,
+            "hi": -5339180
+          }
+        ],
+        "unit": "ns/20",
+        "point": -5951680,
+        "low": -6366680,
+        "high": -5339180,
+        "status": "pass"
+      },
+      {
+        "name": "pid[2].p95",
+        "ref": 2577625,
+        "test": 2483708,
+        "bands": [
+          {
+            "name": "pid[2].p95",
+            "lo": -19200195,
+            "hi": -10374585
+          },
+          {
+            "name": "pid[2].p95",
+            "lo": -19385850,
+            "hi": -10231660
+          },
+          {
+            "name": "pid[2].p95",
+            "lo": -19023750,
+            "hi": -10205820
+          }
+        ],
+        "unit": "ns/20",
+        "point": -14766465,
+        "low": -19385850,
+        "high": -10205820,
+        "status": "pass"
+      },
+      {
+        "name": "pid[3].p50",
+        "ref": 2282000,
+        "test": 2275709,
+        "bands": [
+          {
+            "name": "pid[3].p50",
+            "lo": -12277895,
+            "hi": -10739800
+          },
+          {
+            "name": "pid[3].p50",
+            "lo": -12266265,
+            "hi": -10739990
+          },
+          {
+            "name": "pid[3].p50",
+            "lo": -12213550,
+            "hi": -10714380
+          }
+        ],
+        "unit": "ns/20",
+        "point": -11535820,
+        "low": -12277895,
+        "high": -10714380,
+        "status": "pass"
+      },
+      {
+        "name": "pid[3].p95",
+        "ref": 4087084,
+        "test": 4087250,
+        "bands": [
+          {
+            "name": "pid[3].p95",
+            "lo": -21265625,
+            "hi": -19570420
+          },
+          {
+            "name": "pid[3].p95",
+            "lo": -21256450,
+            "hi": -19510625
+          },
+          {
+            "name": "pid[3].p95",
+            "lo": -21329795,
+            "hi": -19482485
+          }
+        ],
+        "unit": "ns/20",
+        "point": -20432100,
+        "low": -21329795,
+        "high": -19482485,
+        "status": "pass"
+      },
+      {
+        "name": "pid[4].p50",
+        "ref": 2796125,
+        "test": 2821625,
+        "bands": [
+          {
+            "name": "pid[4].p50",
+            "lo": -14471045,
+            "hi": -12614570
+          },
+          {
+            "name": "pid[4].p50",
+            "lo": -14474575,
+            "hi": -12625425
+          },
+          {
+            "name": "pid[4].p50",
+            "lo": -14450410,
+            "hi": -12702500
+          }
+        ],
+        "unit": "ns/20",
+        "point": -13470625,
+        "low": -14474575,
+        "high": -12614570,
+        "status": "pass"
+      },
+      {
+        "name": "pid[4].p95",
+        "ref": 4752292,
+        "test": 4646666,
+        "bands": [
+          {
+            "name": "pid[4].p95",
+            "lo": -28568125,
+            "hi": -23628960
+          },
+          {
+            "name": "pid[4].p95",
+            "lo": -28590230,
+            "hi": -23579180
+          },
+          {
+            "name": "pid[4].p95",
+            "lo": -28652915,
+            "hi": -23640230
+          }
+        ],
+        "unit": "ns/20",
+        "point": -25873980,
+        "low": -28652915,
+        "high": -23579180,
+        "status": "pass"
+      },
+      {
+        "name": "pid[5].p50",
+        "ref": 2021875,
+        "test": 2028084,
+        "bands": [
+          {
+            "name": "pid[5].p50",
+            "lo": -11473965,
+            "hi": -8629775
+          },
+          {
+            "name": "pid[5].p50",
+            "lo": -11410210,
+            "hi": -8645425
+          },
+          {
+            "name": "pid[5].p50",
+            "lo": -11432895,
+            "hi": -8587075
+          }
+        ],
+        "unit": "ns/20",
+        "point": -9985195,
+        "low": -11473965,
+        "high": -8587075,
+        "status": "pass"
+      },
+      {
+        "name": "pid[5].p95",
+        "ref": 4656000,
+        "test": 4687250,
+        "bands": [
+          {
+            "name": "pid[5].p95",
+            "lo": -23784190,
+            "hi": -21462090
+          },
+          {
+            "name": "pid[5].p95",
+            "lo": -23855030,
+            "hi": -21414180
+          },
+          {
+            "name": "pid[5].p95",
+            "lo": -23756665,
+            "hi": -21480840
+          }
+        ],
+        "unit": "ns/20",
+        "point": -22655000,
+        "low": -23855030,
+        "high": -21414180,
+        "status": "pass"
+      },
+      {
+        "name": "pid[6].p50",
+        "ref": 1623583,
+        "test": 1629583,
+        "bands": [
+          {
+            "name": "pid[6].p50",
+            "lo": -8681480,
+            "hi": -7291480
+          },
+          {
+            "name": "pid[6].p50",
+            "lo": -8692070,
+            "hi": -7311260
+          },
+          {
+            "name": "pid[6].p50",
+            "lo": -8681050,
+            "hi": -7298975
+          }
+        ],
+        "unit": "ns/20",
+        "point": -7997915,
+        "low": -8692070,
+        "high": -7291480,
+        "status": "pass"
+      },
+      {
+        "name": "pid[6].p95",
+        "ref": 3716167,
+        "test": 3736541,
+        "bands": [
+          {
+            "name": "pid[6].p95",
+            "lo": -20767075,
+            "hi": -15281250
+          },
+          {
+            "name": "pid[6].p95",
+            "lo": -20687075,
+            "hi": -15355840
+          },
+          {
+            "name": "pid[6].p95",
+            "lo": -20949375,
+            "hi": -15111240
+          }
+        ],
+        "unit": "ns/20",
+        "point": -18173355,
+        "low": -20949375,
+        "high": -15111240,
+        "status": "pass"
+      },
+      {
+        "name": "pid[7].p50",
+        "ref": 2106334,
+        "test": 2115042,
+        "bands": [
+          {
+            "name": "pid[7].p50",
+            "lo": -10963750,
+            "hi": -9784560
+          },
+          {
+            "name": "pid[7].p50",
+            "lo": -10950410,
+            "hi": -9768120
+          },
+          {
+            "name": "pid[7].p50",
+            "lo": -10954165,
+            "hi": -9801265
+          }
+        ],
+        "unit": "ns/20",
+        "point": -10357510,
+        "low": -10963750,
+        "high": -9768120,
+        "status": "pass"
+      },
+      {
+        "name": "pid[7].p95",
+        "ref": 3826167,
+        "test": 3728250,
+        "bands": [
+          {
+            "name": "pid[7].p95",
+            "lo": -24067090,
+            "hi": -19162490
+          },
+          {
+            "name": "pid[7].p95",
+            "lo": -24040630,
+            "hi": -19102080
+          },
+          {
+            "name": "pid[7].p95",
+            "lo": -24119175,
+            "hi": -19072485
+          }
+        ],
+        "unit": "ns/20",
+        "point": -21089175,
+        "low": -24119175,
+        "high": -19072485,
+        "status": "pass"
+      },
+      {
+        "name": "pid[8].p50",
+        "ref": 2335959,
+        "test": 2334334,
+        "bands": [
+          {
+            "name": "pid[8].p50",
+            "lo": -12265835,
+            "hi": -11126250
+          },
+          {
+            "name": "pid[8].p50",
+            "lo": -12250635,
+            "hi": -11137500
+          },
+          {
+            "name": "pid[8].p50",
+            "lo": -12226445,
+            "hi": -11188550
+          }
+        ],
+        "unit": "ns/20",
+        "point": -11712295,
+        "low": -12265835,
+        "high": -11126250,
+        "status": "pass"
+      },
+      {
+        "name": "pid[8].p95",
+        "ref": 4259667,
+        "test": 4272750,
+        "bands": [
+          {
+            "name": "pid[8].p95",
+            "lo": -22924365,
+            "hi": -19559145
+          },
+          {
+            "name": "pid[8].p95",
+            "lo": -22823125,
+            "hi": -19661040
+          },
+          {
+            "name": "pid[8].p95",
+            "lo": -22999585,
+            "hi": -19441450
+          }
+        ],
+        "unit": "ns/20",
+        "point": -21036675,
+        "low": -22999585,
+        "high": -19441450,
+        "status": "pass"
+      },
+      {
+        "name": "pid[9].p50",
+        "ref": 2342459,
+        "test": 2345084,
+        "bands": [
+          {
+            "name": "pid[9].p50",
+            "lo": -12320840,
+            "hi": -11007910
+          },
+          {
+            "name": "pid[9].p50",
+            "lo": -12315825,
+            "hi": -11012485
+          },
+          {
+            "name": "pid[9].p50",
+            "lo": -12339590,
+            "hi": -10998550
+          }
+        ],
+        "unit": "ns/20",
+        "point": -11659795,
+        "low": -12339590,
+        "high": -10998550,
+        "status": "pass"
+      },
+      {
+        "name": "pid[9].p95",
+        "ref": 4322250,
+        "test": 4368459,
+        "bands": [
+          {
+            "name": "pid[9].p95",
+            "lo": -22269795,
+            "hi": -19178950
+          },
+          {
+            "name": "pid[9].p95",
+            "lo": -22312290,
+            "hi": -19081260
+          },
+          {
+            "name": "pid[9].p95",
+            "lo": -22209375,
+            "hi": -19173750
+          }
+        ],
+        "unit": "ns/20",
+        "point": -20687070,
+        "low": -22312290,
+        "high": -19081260,
+        "status": "pass"
+      }
+    ],
+    "negative": {
+      "injectedNs": 20000083,
+      "metrics": [
+        {
+          "name": "total.p50",
+          "ref": 30264292,
+          "test": 50333750,
+          "bands": [
+            {
+              "name": "total.p50",
+              "lo": 339106660,
+              "hi": 344134160
+            },
+            {
+              "name": "total.p50",
+              "lo": 339183340,
+              "hi": 344084140
+            },
+            {
+              "name": "total.p50",
+              "lo": 339309980,
+              "hi": 344014980
+            }
+          ],
+          "unit": "ns/20",
+          "point": 341389160,
+          "low": 339106660,
+          "high": 344134160,
+          "status": "excess"
+        },
+        {
+          "name": "total.p95",
+          "ref": 42284250,
+          "test": 62192583,
+          "bands": [
+            {
+              "name": "total.p95",
+              "lo": 327711660,
+              "hi": 349343320
+            },
+            {
+              "name": "total.p95",
+              "lo": 328192500,
+              "hi": 349779160
+            },
+            {
+              "name": "total.p95",
+              "lo": 327609160,
+              "hi": 350511660
+            }
+          ],
+          "unit": "ns/20",
+          "point": 338166660,
+          "low": 327609160,
+          "high": 350511660,
+          "status": "excess"
+        },
+        {
+          "name": "pid[0].p50",
+          "ref": 304250,
+          "test": 304458,
+          "bands": [
+            {
+              "name": "pid[0].p50",
+              "lo": -6038320,
+              "hi": -5950840
+            },
+            {
+              "name": "pid[0].p50",
+              "lo": -6036680,
+              "hi": -5950820
+            },
+            {
+              "name": "pid[0].p50",
+              "lo": -6035000,
+              "hi": -5948340
+            }
+          ],
+          "unit": "ns/20",
+          "point": -5995840,
+          "low": -6038320,
+          "high": -5948340,
+          "status": "pass"
+        },
+        {
+          "name": "pid[0].p95",
+          "ref": 1390584,
+          "test": 1389750,
+          "bands": [
+            {
+              "name": "pid[0].p95",
+              "lo": -7387275,
+              "hi": -6644790
+            },
+            {
+              "name": "pid[0].p95",
+              "lo": -7388535,
+              "hi": -6667685
+            },
+            {
+              "name": "pid[0].p95",
+              "lo": -7410440,
+              "hi": -6613535
+            }
+          ],
+          "unit": "ns/20",
+          "point": -6969600,
+          "low": -7410440,
+          "high": -6613535,
+          "status": "pass"
+        },
+        {
+          "name": "pid[1].p50",
+          "ref": 150667,
+          "test": 148459,
+          "bands": [
+            {
+              "name": "pid[1].p50",
+              "lo": -6134180,
+              "hi": -5933340
+            },
+            {
+              "name": "pid[1].p50",
+              "lo": -6132500,
+              "hi": -5932500
+            },
+            {
+              "name": "pid[1].p50",
+              "lo": -6136680,
+              "hi": -5932480
+            }
+          ],
+          "unit": "ns/20",
+          "point": -6044160,
+          "low": -6136680,
+          "high": -5932480,
+          "status": "pass"
+        },
+        {
+          "name": "pid[1].p95",
+          "ref": 1341083,
+          "test": 1338791,
+          "bands": [
+            {
+              "name": "pid[1].p95",
+              "lo": -7845625,
+              "hi": -6074360
+            },
+            {
+              "name": "pid[1].p95",
+              "lo": -7872500,
+              "hi": -6065010
+            },
+            {
+              "name": "pid[1].p95",
+              "lo": -7885000,
+              "hi": -6068535
+            }
+          ],
+          "unit": "ns/20",
+          "point": -6751255,
+          "low": -7885000,
+          "high": -6065010,
+          "status": "pass"
+        },
+        {
+          "name": "pid[2].p50",
+          "ref": 236042,
+          "test": 238458,
+          "bands": [
+            {
+              "name": "pid[2].p50",
+              "lo": -6330840,
+              "hi": -5464160
+            },
+            {
+              "name": "pid[2].p50",
+              "lo": -6337500,
+              "hi": -5459160
+            },
+            {
+              "name": "pid[2].p50",
+              "lo": -6366680,
+              "hi": -5339180
+            }
+          ],
+          "unit": "ns/20",
+          "point": -5951680,
+          "low": -6366680,
+          "high": -5339180,
+          "status": "pass"
+        },
+        {
+          "name": "pid[2].p95",
+          "ref": 2577625,
+          "test": 2483708,
+          "bands": [
+            {
+              "name": "pid[2].p95",
+              "lo": -19200195,
+              "hi": -10374585
+            },
+            {
+              "name": "pid[2].p95",
+              "lo": -19385850,
+              "hi": -10231660
+            },
+            {
+              "name": "pid[2].p95",
+              "lo": -19023750,
+              "hi": -10205820
+            }
+          ],
+          "unit": "ns/20",
+          "point": -14766465,
+          "low": -19385850,
+          "high": -10205820,
+          "status": "pass"
+        },
+        {
+          "name": "pid[3].p50",
+          "ref": 2282000,
+          "test": 2275709,
+          "bands": [
+            {
+              "name": "pid[3].p50",
+              "lo": -12277895,
+              "hi": -10739800
+            },
+            {
+              "name": "pid[3].p50",
+              "lo": -12266265,
+              "hi": -10739990
+            },
+            {
+              "name": "pid[3].p50",
+              "lo": -12213550,
+              "hi": -10714380
+            }
+          ],
+          "unit": "ns/20",
+          "point": -11535820,
+          "low": -12277895,
+          "high": -10714380,
+          "status": "pass"
+        },
+        {
+          "name": "pid[3].p95",
+          "ref": 4087084,
+          "test": 4087250,
+          "bands": [
+            {
+              "name": "pid[3].p95",
+              "lo": -21265625,
+              "hi": -19570420
+            },
+            {
+              "name": "pid[3].p95",
+              "lo": -21256450,
+              "hi": -19510625
+            },
+            {
+              "name": "pid[3].p95",
+              "lo": -21329795,
+              "hi": -19482485
+            }
+          ],
+          "unit": "ns/20",
+          "point": -20432100,
+          "low": -21329795,
+          "high": -19482485,
+          "status": "pass"
+        },
+        {
+          "name": "pid[4].p50",
+          "ref": 2796125,
+          "test": 22821708,
+          "bands": [
+            {
+              "name": "pid[4].p50",
+              "lo": 385530615,
+              "hi": 387387090
+            },
+            {
+              "name": "pid[4].p50",
+              "lo": 385527085,
+              "hi": 387376235
+            },
+            {
+              "name": "pid[4].p50",
+              "lo": 385551250,
+              "hi": 387299160
+            }
+          ],
+          "unit": "ns/20",
+          "point": 386531035,
+          "low": 385527085,
+          "high": 387387090,
+          "status": "excess"
+        },
+        {
+          "name": "pid[4].p95",
+          "ref": 4752292,
+          "test": 24646749,
+          "bands": [
+            {
+              "name": "pid[4].p95",
+              "lo": 371433535,
+              "hi": 376372700
+            },
+            {
+              "name": "pid[4].p95",
+              "lo": 371411430,
+              "hi": 376422480
+            },
+            {
+              "name": "pid[4].p95",
+              "lo": 371348745,
+              "hi": 376361430
+            }
+          ],
+          "unit": "ns/20",
+          "point": 374127680,
+          "low": 371348745,
+          "high": 376422480,
+          "status": "excess"
+        },
+        {
+          "name": "pid[5].p50",
+          "ref": 2021875,
+          "test": 2028084,
+          "bands": [
+            {
+              "name": "pid[5].p50",
+              "lo": -11473965,
+              "hi": -8629775
+            },
+            {
+              "name": "pid[5].p50",
+              "lo": -11410210,
+              "hi": -8645425
+            },
+            {
+              "name": "pid[5].p50",
+              "lo": -11432895,
+              "hi": -8587075
+            }
+          ],
+          "unit": "ns/20",
+          "point": -9985195,
+          "low": -11473965,
+          "high": -8587075,
+          "status": "pass"
+        },
+        {
+          "name": "pid[5].p95",
+          "ref": 4656000,
+          "test": 4687250,
+          "bands": [
+            {
+              "name": "pid[5].p95",
+              "lo": -23784190,
+              "hi": -21462090
+            },
+            {
+              "name": "pid[5].p95",
+              "lo": -23855030,
+              "hi": -21414180
+            },
+            {
+              "name": "pid[5].p95",
+              "lo": -23756665,
+              "hi": -21480840
+            }
+          ],
+          "unit": "ns/20",
+          "point": -22655000,
+          "low": -23855030,
+          "high": -21414180,
+          "status": "pass"
+        },
+        {
+          "name": "pid[6].p50",
+          "ref": 1623583,
+          "test": 1629583,
+          "bands": [
+            {
+              "name": "pid[6].p50",
+              "lo": -8681480,
+              "hi": -7291480
+            },
+            {
+              "name": "pid[6].p50",
+              "lo": -8692070,
+              "hi": -7311260
+            },
+            {
+              "name": "pid[6].p50",
+              "lo": -8681050,
+              "hi": -7298975
+            }
+          ],
+          "unit": "ns/20",
+          "point": -7997915,
+          "low": -8692070,
+          "high": -7291480,
+          "status": "pass"
+        },
+        {
+          "name": "pid[6].p95",
+          "ref": 3716167,
+          "test": 3736541,
+          "bands": [
+            {
+              "name": "pid[6].p95",
+              "lo": -20767075,
+              "hi": -15281250
+            },
+            {
+              "name": "pid[6].p95",
+              "lo": -20687075,
+              "hi": -15355840
+            },
+            {
+              "name": "pid[6].p95",
+              "lo": -20949375,
+              "hi": -15111240
+            }
+          ],
+          "unit": "ns/20",
+          "point": -18173355,
+          "low": -20949375,
+          "high": -15111240,
+          "status": "pass"
+        },
+        {
+          "name": "pid[7].p50",
+          "ref": 2106334,
+          "test": 2115042,
+          "bands": [
+            {
+              "name": "pid[7].p50",
+              "lo": -10963750,
+              "hi": -9784560
+            },
+            {
+              "name": "pid[7].p50",
+              "lo": -10950410,
+              "hi": -9768120
+            },
+            {
+              "name": "pid[7].p50",
+              "lo": -10954165,
+              "hi": -9801265
+            }
+          ],
+          "unit": "ns/20",
+          "point": -10357510,
+          "low": -10963750,
+          "high": -9768120,
+          "status": "pass"
+        },
+        {
+          "name": "pid[7].p95",
+          "ref": 3826167,
+          "test": 3728250,
+          "bands": [
+            {
+              "name": "pid[7].p95",
+              "lo": -24067090,
+              "hi": -19162490
+            },
+            {
+              "name": "pid[7].p95",
+              "lo": -24040630,
+              "hi": -19102080
+            },
+            {
+              "name": "pid[7].p95",
+              "lo": -24119175,
+              "hi": -19072485
+            }
+          ],
+          "unit": "ns/20",
+          "point": -21089175,
+          "low": -24119175,
+          "high": -19072485,
+          "status": "pass"
+        },
+        {
+          "name": "pid[8].p50",
+          "ref": 2335959,
+          "test": 2334334,
+          "bands": [
+            {
+              "name": "pid[8].p50",
+              "lo": -12265835,
+              "hi": -11126250
+            },
+            {
+              "name": "pid[8].p50",
+              "lo": -12250635,
+              "hi": -11137500
+            },
+            {
+              "name": "pid[8].p50",
+              "lo": -12226445,
+              "hi": -11188550
+            }
+          ],
+          "unit": "ns/20",
+          "point": -11712295,
+          "low": -12265835,
+          "high": -11126250,
+          "status": "pass"
+        },
+        {
+          "name": "pid[8].p95",
+          "ref": 4259667,
+          "test": 4272750,
+          "bands": [
+            {
+              "name": "pid[8].p95",
+              "lo": -22924365,
+              "hi": -19559145
+            },
+            {
+              "name": "pid[8].p95",
+              "lo": -22823125,
+              "hi": -19661040
+            },
+            {
+              "name": "pid[8].p95",
+              "lo": -22999585,
+              "hi": -19441450
+            }
+          ],
+          "unit": "ns/20",
+          "point": -21036675,
+          "low": -22999585,
+          "high": -19441450,
+          "status": "pass"
+        },
+        {
+          "name": "pid[9].p50",
+          "ref": 2342459,
+          "test": 2345084,
+          "bands": [
+            {
+              "name": "pid[9].p50",
+              "lo": -12320840,
+              "hi": -11007910
+            },
+            {
+              "name": "pid[9].p50",
+              "lo": -12315825,
+              "hi": -11012485
+            },
+            {
+              "name": "pid[9].p50",
+              "lo": -12339590,
+              "hi": -10998550
+            }
+          ],
+          "unit": "ns/20",
+          "point": -11659795,
+          "low": -12339590,
+          "high": -10998550,
+          "status": "pass"
+        },
+        {
+          "name": "pid[9].p95",
+          "ref": 4322250,
+          "test": 4368459,
+          "bands": [
+            {
+              "name": "pid[9].p95",
+              "lo": -22269795,
+              "hi": -19178950
+            },
+            {
+              "name": "pid[9].p95",
+              "lo": -22312290,
+              "hi": -19081260
+            },
+            {
+              "name": "pid[9].p95",
+              "lo": -22209375,
+              "hi": -19173750
+            }
+          ],
+          "unit": "ns/20",
+          "point": -20687070,
+          "low": -22312290,
+          "high": -19081260,
+          "status": "pass"
+        }
+      ],
+      "pass": true
+    },
+    "status": "pass",
+    "pass": true
+  }
+}

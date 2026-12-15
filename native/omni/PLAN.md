@@ -1,5 +1,13 @@
 # hugr-omni — Plano de execução
 
+## 15/12/2026 · três ajustes Rust verificados, margem bloqueada
+
+[Recibos da calibração 49621513285](docs/evidence/qualification-2026-12-03/runs/a01f4286/rust-sizes/README.md).
+Rust ARM64 passou nas três células ajustadas, 66 métricas e três negativos. O Node paralelo
+do Windows x64 ficou inconclusivo. Quatro jobs Mac ficaram sem VM, três ARM64 e um Intel.
+Às 22h12 UTC faltavam dois resultados Intel. Preservar a primeira tentativa. A revisão de
+49623717573 exige aprovação integral. Sem repetição, exceção, margem, oficial ou publicação.
+
 ## 15/12/2026 · diagnóstico do Node x64 e alocação dos Macs
 
 A [atribuição dos postos](docs/evidence/qualification-2026-12-03/runs/a01f4286/windows-node/README.md)

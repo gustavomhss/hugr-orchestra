@@ -31,3 +31,8 @@ antes de solicitar os Macs técnicos. A sobreposição de solicitações pode pr
 fila, porém a tentativa histórica falhou mesmo sem essa sobreposição. Não há garantia de
 capacidade nem prova de que essa mudança sozinha resolva o problema. Esses diffs não
 autorizam nem acionam uma nova tentativa.
+
+Depois do Lean, o GitHub também cancelou as medições ARM64 de [Rust série](152847435482.json)
+e [Node série](152866120311.json) sem atribuir VM. A [medição Rust paralela](../rust-sizes/README.md)
+recebeu uma VM e passou. Todas estão na mesma tentativa. A separação de filas sugerida
+acima não resolve a indisponibilidade de capacidade por si só.
