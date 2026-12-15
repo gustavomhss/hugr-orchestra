@@ -1,0 +1,32 @@
+{
+  "origin": {
+    "kind": "volume",
+    "cell": "darwin-x64-rust-series",
+    "target": "darwin-x64",
+    "language": "rust",
+    "mode": "series",
+    "head": "37572d242d9855eb13fe611762ca7abfe96e635b",
+    "run": "49463704191",
+    "attempt": "1"
+  },
+  "sourcesLF": {
+    "qa/src/main.rs": "2a0caea151c1b9539dc017afce24e35d3d46a5c89a33e49ae431ff8700a39a1c",
+    "qa/src/k4_agent.rs": "91cf37a5b8cb7047fa1a33a7ba25ae9a71ae64ceb9ac735d4b27466ceced6a41",
+    "qa/node/k4-agent.mjs": "3673cd7413a365cf459759616c12db85740780e6bc09728dc34ee3006fa8cd01",
+    "qa/src/fetch.rs": "596e0cd7d2e6d956191e3b5a81b8b2d21939d4b1e70248cd2060a038d2bfa5ea",
+    "qa/workloads/agent.json": "eec885f9f752c2c809d895cc3af845d0a0e6a0050a72a38895b4ce45ad25bb27",
+    "scripts/k4-agent.mjs": "4f142029fac5d8050a5c857019876f42bdf1cb645f3b0d313bbb7e16fd6ca093",
+    "scripts/k4-agent-inputs.mjs": "86b43c5f2e2d6d3463364c0dd8fbc1c2bb5e067862535716ba3464afce0bd617",
+    "scripts/k4-agent-judge.mjs": "e169ecb74d7fba1ffa007b8b73f4682090ed6d7af6599d72994ad1461b7a8302",
+    "scripts/k4-isolation.mjs": "499910048007b1fcf6626723998132ebae1c7b61ab36eb89b8e18ac4987330f8",
+    "docs/k4-agent.md": "7424d84638d47b2da507a6c60bbcadf5e0b056dc9f6f2bb89292be8852daa6f9",
+    "scripts/k4-v4/lane.mjs": "f045e29445fdae08965c532f0cd62f83be4ff26cba792833772efafe3f11f65f",
+    "scripts/k4-v4/fixture.mjs": "e2a58333db418a25c6426817bd9d64ca9bb88bdb2d652c83a97f4e2dd6463594",
+    "scripts/k4-v4/volume.mjs": "4d53d4aab27d4e24e62bd7cb19af0c562c4924cd14ad537b7ba19f0cbe99b279"
+  },
+  "binary": "746129084f2cc0e176db8fc7cf4d62fe45603bf36f274671c03a9b40a40a49e2",
+  "samples": 48000,
+  "design": "89afd9c4c24daaaeb858b2c0a16792bb7cfdccf5324e2d1f3cc531369164ed8b",
+  "protocol": "41ed8ebb30679d097dd27003dec56a84c751b44d1dd6b0b0991d9860591bebb5",
+  "node": "v22.23.5"
+}

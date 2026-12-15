@@ -1,0 +1,22 @@
+[
+  {
+    "id": 16844395848,
+    "node_id": "MDg6QXJ0aWZhY3QxNjg0NDM5NTg0OA==",
+    "name": "k4-audit-volume-darwin-x64-rust-series",
+    "size_in_bytes": 5536,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16844395848",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16844395848/zip",
+    "expired": false,
+    "digest": "sha256:5adfda687a346070ee1cff76a08b3df72befb45fc64a552d6f623f033a0833ef",
+    "created_at": "2026-12-15T04:34:14Z",
+    "updated_at": "2026-12-15T04:34:14Z",
+    "expires_at": "2027-01-14T04:34:13Z",
+    "workflow_run": {
+      "id": 49463704191,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-capacity-ci",
+      "head_sha": "37572d242d9855eb13fe611762ca7abfe96e635b"
+    }
+  }
+]

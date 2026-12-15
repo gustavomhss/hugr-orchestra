@@ -1,5 +1,15 @@
 # hugr-omni — Plano de execução
 
+## 15/12/2026 · capacidade K4 v4 no Intel
+
+[Correção e ensaio 49463704191](docs/evidence/qualification-2026-12-03/runs/37572d24/README.md).
+Os 25 tamanhos cabem na projeção com as reservas. Rust em série prevê 358,57 min na VM
+Intel com 48.000 pares, preparação e análise externas. O CI transportou e julgou 96.063
+registros sintéticos. A duração real exige a primeira calibração. Para seguir à margem,
+exigir 20/20 células técnicas e 15/15 fluxos Lean com todos os negativos e revisão dos
+recibos. A margem estritamente positiva em duas VMs independentes por célula precede o
+oficial. Sem repetição, exceção, merge, tag, staging ou publicação.
+
 ## 15/12/2026 · dimensionamento Intel após isolamento completo
 
 [Adendo congelado antes da coleta](docs/k4-v4.md) e [recibos de 49460472222](docs/evidence/qualification-2026-12-03/runs/ae10bdb3/README.md).

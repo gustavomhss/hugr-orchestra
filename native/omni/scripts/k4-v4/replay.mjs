@@ -66,6 +66,7 @@ function checkTimeline(run, rows) {
   for (let i = 0; i < rows.length - 1; i++) sum += rows[i].totalNs;
   assert(Number.isSafeInteger(sum) && sum <= (after - before + 1) * 1e6, "K4 batches exceed wall time");
   const setupMs = run.setup.at(-1).ms - run.setup[0].ms;
+  assert(Math.abs(before - start - setupMs) <= 1000, "K4 idle history does not match setup duration");
   assert(setupMs + sum / 1e6 <= stop - start + 1, "K4 setup and batches exceed elapsed time");
 }
 

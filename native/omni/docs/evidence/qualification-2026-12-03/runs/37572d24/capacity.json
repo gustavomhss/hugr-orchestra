@@ -1,0 +1,214 @@
+{
+  "kind": "capacity only",
+  "original": "cd800c84b9656e63ac5f2dcc7cc7a434427cb836bf6156d1632490d3411fd01b",
+  "design": "89afd9c4c24daaaeb858b2c0a16792bb7cfdccf5324e2d1f3cc531369164ed8b",
+  "minutes": {
+    "prepare": 5,
+    "transfer": 15,
+    "audit": 10,
+    "job": 360,
+    "settle": 5
+  },
+  "cells": [
+    {
+      "cell": "darwin-arm64-node-series",
+      "pairs": 24000,
+      "retained": true,
+      "fits": true,
+      "minutes": 217.4633181553398
+    },
+    {
+      "cell": "darwin-arm64-node-parallel",
+      "pairs": 4000,
+      "retained": true,
+      "fits": true,
+      "minutes": 38.11332902912621
+    },
+    {
+      "cell": "darwin-arm64-rust-series",
+      "pairs": 4000,
+      "retained": true,
+      "fits": true,
+      "minutes": 45.63824545307443
+    },
+    {
+      "cell": "darwin-arm64-rust-parallel",
+      "pairs": 1000,
+      "retained": true,
+      "fits": true,
+      "minutes": 31.749908333333334
+    },
+    {
+      "cell": "darwin-x64-node-series",
+      "pairs": 48000,
+      "retained": false,
+      "job": 152255987535,
+      "rawHash": "14f417be5b4b88595b4befd844afecb33ce9db6e3be5e78bb94ac9ab06794a6f",
+      "measuredTransferMs": 17924,
+      "setupMs": 140117,
+      "seriesMs": 292959,
+      "onceMs": 300000,
+      "observedMinutes": 230.01846731391586,
+      "rawMinutes": 232.68318398058253,
+      "reservedMs": 18149289,
+      "vmMs": 19049289,
+      "externalMs": 900000,
+      "totalMs": 19949289,
+      "spareMs": 2550711,
+      "fits": true
+    },
+    {
+      "cell": "darwin-x64-node-parallel",
+      "pairs": 48000,
+      "retained": true,
+      "fits": true,
+      "minutes": 217.72517728155339
+    },
+    {
+      "cell": "darwin-x64-rust-series",
+      "pairs": 48000,
+      "retained": false,
+      "job": 152255987041,
+      "rawHash": "6d9a03e7ee77668d6f82b80987b080b381e22c1ddfee8b9b76e7f05006dae8b8",
+      "measuredTransferMs": 22138,
+      "setupMs": 230246,
+      "seriesMs": 333616,
+      "onceMs": 300000,
+      "observedMinutes": 263.1186061488673,
+      "rawMinutes": 264.281172815534,
+      "reservedMs": 20613932,
+      "vmMs": 21513932,
+      "externalMs": 900000,
+      "totalMs": 22413932,
+      "spareMs": 86068,
+      "fits": true
+    },
+    {
+      "cell": "darwin-x64-rust-parallel",
+      "pairs": 10000,
+      "retained": true,
+      "fits": true,
+      "minutes": 63.95288084142395
+    },
+    {
+      "cell": "linux-x64-gnu-node-series",
+      "pairs": 1000,
+      "retained": true,
+      "fits": true,
+      "minutes": 31.908443333333334
+    },
+    {
+      "cell": "linux-x64-gnu-node-parallel",
+      "pairs": 1000,
+      "retained": true,
+      "fits": true,
+      "minutes": 30.828143333333333
+    },
+    {
+      "cell": "linux-x64-gnu-rust-series",
+      "pairs": 1000,
+      "retained": true,
+      "fits": true,
+      "minutes": 31.09668
+    },
+    {
+      "cell": "linux-x64-gnu-rust-parallel",
+      "pairs": 16000,
+      "retained": true,
+      "fits": true,
+      "minutes": 41.57272621359223
+    },
+    {
+      "cell": "win32-arm64-msvc-node-series",
+      "pairs": 10000,
+      "retained": true,
+      "fits": true,
+      "minutes": 243.01126482200647
+    },
+    {
+      "cell": "win32-arm64-msvc-node-parallel",
+      "pairs": 12000,
+      "retained": true,
+      "fits": true,
+      "minutes": 165.18371844660194
+    },
+    {
+      "cell": "win32-arm64-msvc-rust-series",
+      "pairs": 2000,
+      "retained": true,
+      "fits": true,
+      "minutes": 58.40443666666667
+    },
+    {
+      "cell": "win32-arm64-msvc-rust-parallel",
+      "pairs": 4000,
+      "retained": true,
+      "fits": true,
+      "minutes": 60.266923737864076
+    },
+    {
+      "cell": "win32-x64-msvc-node-series",
+      "pairs": 1000,
+      "retained": true,
+      "fits": true,
+      "minutes": 47.59051666666667
+    },
+    {
+      "cell": "win32-x64-msvc-node-parallel",
+      "pairs": 1000,
+      "retained": true,
+      "fits": true,
+      "minutes": 37.44319333333333
+    },
+    {
+      "cell": "win32-x64-msvc-rust-series",
+      "pairs": 24000,
+      "retained": true,
+      "fits": true,
+      "minutes": 266.9033322815534
+    },
+    {
+      "cell": "win32-x64-msvc-rust-parallel",
+      "pairs": 64000,
+      "retained": true,
+      "fits": true,
+      "minutes": 343.02847564724914
+    },
+    {
+      "cell": "linux-x64-gnu-lean",
+      "pairs": 1000,
+      "retained": true,
+      "fits": true,
+      "minutes": 35.85294666666667
+    },
+    {
+      "cell": "darwin-x64-lean",
+      "pairs": 1000,
+      "retained": true,
+      "fits": true,
+      "minutes": 59.64940333333333
+    },
+    {
+      "cell": "darwin-arm64-lean",
+      "pairs": 1000,
+      "retained": true,
+      "fits": true,
+      "minutes": 45.10745166666667
+    },
+    {
+      "cell": "win32-x64-msvc-lean",
+      "pairs": 1000,
+      "retained": true,
+      "fits": true,
+      "minutes": 41.52853
+    },
+    {
+      "cell": "win32-arm64-msvc-lean",
+      "pairs": 1000,
+      "retained": true,
+      "fits": true,
+      "minutes": 55.438985
+    }
+  ],
+  "allFit": true
+}

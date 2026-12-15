@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "records": 96063,
+  "bytes": 16884729,
+  "limits": {
+    "timeout": 20280000,
+    "maxBuffer": 49184256
+  },
+  "hash": "38eb5ad9fd872341ff9b1611f08d03d7b7dbe98a54d86464a2cbe965743c45b5"
+}

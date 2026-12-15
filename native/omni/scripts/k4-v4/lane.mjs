@@ -40,7 +40,9 @@ async function plan() {
   assert(entry?.fits);
   const binary = hash("target/release/" + bin);
   assert.equal(text("target/release/head").trim(), head);
-  assert.equal(text("target/release/SHA256SUMS").trim(), binary + "  " + bin);
+  // GNU sha256sum also uses * for binary mode on Windows.
+  const sum = text("target/release/SHA256SUMS").trim();
+  assert([binary + "  " + bin, binary + " *" + bin].includes(sum));
   const manifest = { origin, sourcesLF, binary, samples: entry.pairs, design: report.design,
     protocol: hash("docs/k4-v4.md"), node: "v22.23.5" };
   mkdirSync("plan");
@@ -114,7 +116,9 @@ async function audit() {
     assert.equal(volume.records, 96063);
     save("plan/volume.json", volume);
   }
-  save("plan/audit.json", {identity, eligibleForCalibration:native && result.pass, result});
+  const config = json(folder + "/control-" + language + "-" + mode + ".json");
+  const parity = digest(JSON.stringify(config.expected));
+  save("plan/audit.json", {identity, parity, eligibleForCalibration:native && result.pass, result});
   console.log({kind, cell, samples, status:result.status, negative:result.negative.pass});
   assert(result.pass, "K4 control or negative did not pass");
 }
