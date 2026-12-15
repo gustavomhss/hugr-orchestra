@@ -19,6 +19,7 @@ jobs:
       - name: Restrict preparation to the requested dev history
         run: |
           set -euo pipefail
+          cp docs/atlas-genesis-requalification/automation/genesis_baseline.py "$RUNNER_TEMP/genesis_baseline.py"
           cp docs/atlas-genesis-requalification/automation/probe.json "$RUNNER_TEMP/probe.json"
           python3 - <<'PY'
           import json, re, os, subprocess
@@ -34,7 +35,7 @@ jobs:
       - name: Restore exact operator input
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16836757322/zip" > "$RUNNER_TEMP/atlas-controls/five.zip"
+        run: python3 -B "$RUNNER_TEMP/genesis_baseline.py" "$RUNNER_TEMP/atlas-controls/five.zip"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24.22.3
