@@ -1,0 +1,30 @@
+{
+  "source_revision": "88f990ba4f336297ad181013ab58c98a93d1c59c",
+  "purpose": "runtime-import-binding",
+  "candidate_id": "d45c29ea6dd6e0a08a9ed499f11c244af09ab418a9af3bddfb8c715011d1ac4f",
+  "entries": 11,
+  "criteria": 32,
+  "request_sha256": "a3207bf5e35b005c26a359c280d56b1999650e8826d13799c54f3bd8f5e988ba",
+  "approval_sha256": "eb178a7145e3b7532ff8c0b27d5eeea4585b20bad8a78d9f4fa9e56964a6c1c0",
+  "reviews": [
+    {
+      "reviewer": "s3a",
+      "sha256": "f431eacc6ff182f64d4977ecc0ce0f0fda21172ad6b53e371d14cfd1c72c567f",
+      "verdict": "PASS"
+    },
+    {
+      "reviewer": "s3b",
+      "sha256": "f9aaeacf90821926db842c91e3b845e875578c13f6f2da17eefd6e6839232379",
+      "verdict": "PASS"
+    }
+  ],
+  "preparation": 49462055444,
+  "replay": 49463912467,
+  "retained_bindings": "0bf0dec031243e8f50048d60df45d31460096c15",
+  "retained_lanes": [
+    "S1",
+    "S2",
+    "S4",
+    "S5"
+  ]
+}
