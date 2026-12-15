@@ -1,5 +1,10 @@
 import { describe, expect } from "bun:test"
-import { Effect, Schema } from "effect"
+import { Effect, Layer, Schema, Stream } from "effect"
+import { LLM, Message, ToolCallPart } from "@orchestra/llm"
+import { LLMClient, RequestExecutor } from "@orchestra/llm/route"
+import { ModelV2 } from "@orchestra/core/model"
+import { ProviderV2 } from "@orchestra/core/provider"
+import { SessionRunnerModel } from "@orchestra/core/session/runner/model"
 import { ReadToolInput, WriteResult } from "@orchestra/schema/board"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Board } from "@orchestra/core/board/board"
@@ -81,6 +86,11 @@ describe("BoardTools", () => {
           type: "json",
           value: { issue: { issue: { id: issue.id, number: issue.number, ref: issue.ref, title, seat: "backend" } } },
         })
+        const byCard = yield* call(registry, maestro, "board_read", { card: issue.ref })
+        expect(byCard).toMatchObject({
+          type: "json",
+          value: { issue: { issue: { id: issue.id, number: issue.number, ref: issue.ref, title, seat: "backend" } } },
+        })
         const rejected = yield* call(registry, maestro, "board_read", { project, issue: String(issue.number) })
         expect(rejected).toMatchObject({ type: "error", value: expect.stringContaining("Expected number") })
         const update = yield* call(registry, maestro, "board_issue", {
@@ -89,6 +99,120 @@ describe("BoardTools", () => {
         })
         expect(update).toMatchObject({ type: "json", value: { board_read: { project, issue: issue.number } } })
       }
+    }),
+  )
+
+  it.live("refuses invalid or ambiguous card selectors instead of returning the project list", () =>
+    Effect.gen(function* () {
+      const registry = yield* ToolRegistry.Service
+      yield* call(registry, maestro, "board_project", { key: "REF", name: "Refs", reason: "Start." })
+      yield* call(registry, maestro, "board_issue", { project: "REF", title: "A real card", reason: "Plan." })
+      for (const card of ["1", "ref-1", "REF-01", "REF-0", "REF-1.1", "REF-1 ", "REF-9007199254740993", 1, null])
+        expect((yield* call(registry, maestro, "board_read", { card })).type).toBe("error")
+      for (const selector of [{ project: "REF" }, { project: "OTHER" }, { issue: 1 }, { issue: "1" }])
+        expect((yield* call(registry, maestro, "board_read", { card: "REF-1", ...selector })).type).toBe("error")
+      expect((yield* call(registry, maestro, "board_read", { issue: 1 })).type).toBe("error")
+      expect(yield* call(registry, toolIdentity, "board_read", { card: "REF-1" })).toMatchObject({
+        type: "error", value: expect.stringContaining("belong to Maestro"),
+      })
+      expect(yield* call(registry, maestro, "board_read", { card: "REF-99" })).toEqual(
+        yield* call(registry, maestro, "board_read", { project: "REF", issue: 99 }),
+      )
+      expect(yield* call(registry, maestro, "board_read", {})).toMatchObject({ type: "json", value: { projects: expect.any(Array) } })
+    }),
+  )
+
+  it.live("preserves board_read argument types across the OpenRouter chat stream and real registry", () =>
+    Effect.gen(function* () {
+      const registry = yield* ToolRegistry.Service
+      const project = "WIRE"
+      yield* call(registry, maestro, "board_project", { key: project, name: "Wire", reason: "Start." })
+      const input = { project, title: "Read the actual card", seat: "backend", reason: "Plan." }
+      const created = yield* call(registry, maestro, "board_issue", input)
+      if (created.type !== "json") throw new Error("Expected the issue creation result")
+      const captured: unknown[] = []
+      const issue = Schema.decodeUnknownSync(WriteResult)(created.value).issue
+      if (!issue) throw new Error("Missing created issue")
+      const replies = [
+        { input: { project, issue: issue.number }, accepted: true },
+        { input: { project, issue: String(issue.number) }, accepted: false },
+        { input: { card: issue.ref }, accepted: true },
+      ]
+      const server = yield* Effect.acquireRelease(
+        Effect.sync(() =>
+          Bun.serve({
+            hostname: "127.0.0.1",
+            port: 0,
+            async fetch(request) {
+              const raw = JSON.stringify(replies[captured.length].input)
+              captured.push(await request.json())
+              const frames = [raw.slice(0, -2), raw.slice(-2)].map((args, index) => {
+                const part = index === 0
+                  ? { index: 0, id: "call_read", function: { name: "board_read", arguments: args } }
+                  : { index: 0, function: { arguments: args } }
+                return { choices: [{ index: 0, delta: { tool_calls: [part] }, finish_reason: null }] }
+              })
+              const end = { choices: [{ index: 0, delta: {}, finish_reason: "tool_calls" }] }
+              const body = [...frames, end].map((frame) => "data: " + JSON.stringify(frame) + "\n\n").join("")
+              return new Response(body + "data: [DONE]\n\n", { headers: { "Content-Type": "text/event-stream" } })
+            },
+          }),
+        ),
+        (server) => Effect.promise(() => server.stop(true)),
+      )
+      const id = ModelV2.ID.make("nvidia/nemotron-3-ultra-550b-a55b:free")
+      const model = yield* SessionRunnerModel.fromCatalogModel(ModelV2.Info.make({
+        id, providerID: ProviderV2.ID.make("openrouter"), name: "Fixture",
+        api: { id, type: "aisdk", package: "@openrouter/ai-sdk-provider", url: server.url.origin + "/v1", settings: {} },
+        capabilities: { tools: true, input: ["text"], output: ["text"] },
+        request: { headers: {}, body: {} }, variants: [], time: { released: 0 }, cost: [],
+        status: "active", enabled: true, limit: { context: 65536, output: 4096 },
+      }))
+      const request = LLM.request({
+        model, tools: (yield* toolDefinitions(registry)).filter((tool) => tool.name === "board_read"),
+        messages: [
+          Message.user("Open the card"),
+          Message.assistant([ToolCallPart.make({ id: "call_create", name: "board_issue", input })]),
+          Message.tool({ id: "call_create", name: "board_issue", result: created }),
+        ],
+      })
+      for (const reply of replies) {
+        const events = yield* LLMClient.stream(request).pipe(
+          Stream.runCollect, Effect.provide(LLMClient.layer.pipe(Layer.provide(RequestExecutor.fetchLayer))),
+        )
+        const collected = Array.from(events)
+        const args = collected.filter((event) => event.type === "tool-input-delta").map((event) => event.text).join("")
+        expect(args).toBe(JSON.stringify(reply.input))
+        const read = collected.find((event) => event.type === "tool-call")
+        if (!read) throw new Error("Expected a board_read call")
+        expect(read.name).toBe("board_read")
+        expect(read.input).toEqual(reply.input)
+        const result = yield* executeTool(registry, { sessionID, ...maestro, call: read })
+        if (!reply.accepted) {
+          expect(result).toMatchObject({ type: "error", value: expect.stringContaining("Expected number") })
+          continue
+        }
+        expect(result).toMatchObject({ type: "json", value: { issue: { issue: { id: issue.id, ref: issue.ref } } } })
+      }
+      expect(captured).toHaveLength(replies.length)
+      const outgoing = Schema.decodeUnknownSync(Schema.Struct({
+        tools: Schema.Array(Schema.Unknown),
+        messages: Schema.Array(Schema.Struct({ role: Schema.String, content: Schema.optional(Schema.NullOr(Schema.String)) })),
+      }))(captured[0])
+      expect(outgoing.tools[0]).toMatchObject({
+        function: {
+          name: "board_read",
+          parameters: { type: "object", properties: {
+            issue: { type: "integer", exclusiveMinimum: 0 },
+            card: { type: "string", pattern: "^[A-Z]{2,6}-[1-9][0-9]*$" },
+          } },
+        },
+      })
+      const output = outgoing.messages.find((part) => part.role === "tool")?.content
+      expect(JSON.parse(output ?? "null")).toMatchObject({
+        board_read: { project, issue: issue.number },
+        issue: { ref: issue.ref, number: issue.number },
+      })
     }),
   )
 
