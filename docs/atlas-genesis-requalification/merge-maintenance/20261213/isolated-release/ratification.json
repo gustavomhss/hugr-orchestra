@@ -1,0 +1,127 @@
+{
+  "principal": "/root",
+  "decision": "RATIFY_EXACT_ISOLATED_SET",
+  "product": "e9daeb27191678757a94a1a4ae026ef81b4e22e4",
+  "capture": "c48b2807247707222e9e9854f43a08d7655b12fe",
+  "runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "parent": null,
+  "archive_sha256": "626cf549fe05d445e4d17523f65a8bd0a4f6f81fa089fe1ca9b559a7b787f7b1",
+  "binding_commit": "59a506379ae3e8bf55b0e8e4996021751334e996",
+  "scopes": [
+    {
+      "lane": "S1",
+      "scope": "orchestra.s1",
+      "candidate_id": "3a608899a106da1d49e45284994ba4e25bf61c3d9a4fc856e01c02579edbbd02",
+      "candidate_sha256": "a068853d63e1c7db96e9004681e3c2acdfde414db51b38894b737987a757a921",
+      "request_sha256": "644c36d40a9cab282b304c1cc09447c808e79f1360522b428412776b7117948c",
+      "approval_sha256": "9d88b1adc9690faf99678b4a41900bbb8378fd78aa0c45ac4ad1e7e4ae618139"
+    },
+    {
+      "lane": "S2",
+      "scope": "orchestra.interfaces",
+      "candidate_id": "1637a4d6f30cf0af0a8af2a0d04b59b3a9ec6dba8d04486a40f0c090581e61ed",
+      "candidate_sha256": "c424e7ffcec3be3477524712d4068e82f28ba312eb3a25e9b150ad42643db9bf",
+      "request_sha256": "99cea96b780dcebbefc21feace7f658c429034091d026785b29d94983c8463ab",
+      "approval_sha256": "2f222d10b8a4cad738ab4d791f6f76bcc4b183daaa7a0b2ec6bc7dadc92cd72a"
+    },
+    {
+      "lane": "S3",
+      "scope": "orchestra.s3.agents",
+      "candidate_id": "d10547baeceea308fcfc847e65a27acce981937606074c5608c63cc04a5d35d0",
+      "candidate_sha256": "93a77621fc5306013cbaf9dc56c1c4757870c5fc6c9fb1df99920b2d246dbebc",
+      "request_sha256": "4c3a587b69681ef6fe877c9ec0811692466f3c02568d8c4aa292dd6741f3827f",
+      "approval_sha256": "43edddd86ca6e4812f167acdec7025e821d7cb674dcd2f6ebf563eb7652f7378"
+    },
+    {
+      "lane": "S4",
+      "scope": "atlas-continuity-rag-genesis",
+      "candidate_id": "46f9b84f4f997da79f59813bb4206fef045c4d793eb9a10fd0408e181aa274dc",
+      "candidate_sha256": "82759024d545f45dd366e1a7de2cc12fc524343d49123468d2be0ac984dc2887",
+      "request_sha256": "028218de1fc04b95a0dd4e74428bf4ad75ebbaeef4e0e1ed966130f0ce84f7ca",
+      "approval_sha256": "25fd370add615ba5170cb3410d0c92eb1516555e90a83f5b09ec371dd0f5d2e0"
+    },
+    {
+      "lane": "S5",
+      "scope": "s5-isolated-20261129",
+      "candidate_id": "abeed35ffbc0472ad0e7f5d267fbf7809b21f8738bb08b7d4c95f2e9e9182399",
+      "candidate_sha256": "a9936ab7f6a0636dee7af4f89494ad0c69c66a4afa8913027994479336bf5af2",
+      "request_sha256": "8cd21a619f997788abcc97a22e10fc87c7b9bfd846d79f296b59e34c2c8fd753",
+      "approval_sha256": "c09f73935e80b7e513f510d60ad018b05581c9f20ee876f8ec0f654845511d4b"
+    }
+  ],
+  "policies": {
+    "orchestra.s1": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "orchestra.s1": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "orchestra.interfaces": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "orchestra.interfaces": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "orchestra.s3.agents": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "orchestra.s3.agents": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "atlas-continuity-rag-genesis": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "atlas-continuity-rag-genesis": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "s5-isolated-20261129": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "s5-isolated-20261129": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "genesis-root": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "genesis-root": [
+            "/root"
+          ]
+        }
+      }
+    }
+  },
+  "statement": "As the coordinating agent /root I ratify only the five enumerated T2 advisory publications and the first generation composed exclusively of their emitted manifests in a fresh Linux CI environment. I verified the ten independent incremental decisions and exact candidate bindings. Each run must re-prepare and verify the identical inputs before any emission. This excludes contested or elevated writes, existing installations, production, and any modification of the reviewed corpus or runtime."
+}
