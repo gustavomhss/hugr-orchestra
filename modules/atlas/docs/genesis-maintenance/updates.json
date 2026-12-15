@@ -2,6 +2,25 @@
   {
     "decision": "updated",
     "documents": [
+      "S2:s2.l1.design-tui",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S5:s5.cli.source-l1.adopted",
+      "S5:s5.operational.l3-cli-omni-impact",
+      "S5:s5.operational.l4-cli-omni-maintenance"
+    ],
+    "sources": {
+      "apps/cli/src/commands/handlers/run.ts": "100644:3484e41d6e33e4538ae5145d29cb676f4d1de64f",
+      "apps/cli/src/services/daemon.ts": "100644:bd1cd153ba541e12ca722e11b9d0cdfd12817a7c",
+      "apps/cli/src/turn-transport.test.ts": "100644:43004466142c6a84c33756887573065f30789988",
+      "apps/cli/src/turn-transport.ts": "100644:fc669f26ec1506cf749508e91f5de7d3311cf068",
+      "apps/cli/src/turn.ts": "100644:499be6eb8b7db0f3e785ea2119195899af7a0d73"
+    },
+    "note": "CLI run and daemon clients preserve the caller signal during silent POST session waits and GET session event streams under Bun. Other routes keep their default transport policy. Stage-specific transport errors preserve the client cause. Loopback and generated-client coverage includes the default idle cutoff, cancellation, event delivery and single submission. The daemon interface, TUI launch, Maestro dispatch, Omni custody and prompt admission contracts are unchanged."
+  },
+  {
+    "decision": "updated",
+    "documents": [
       "S3:s3-l1-integrations",
       "S3:s3-l1-maestro"
     ],

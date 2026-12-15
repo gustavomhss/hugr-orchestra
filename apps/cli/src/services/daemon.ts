@@ -8,6 +8,7 @@ import { HttpServer } from "effect/unstable/http"
 import { randomBytes, randomUUID } from "crypto"
 import { spawn } from "node:child_process"
 import path from "path"
+import { turnFetch } from "../turn-transport"
 
 export interface Interface {
   readonly client: () => Effect.Effect<ReturnType<typeof Orchestra.make>, unknown>
@@ -261,7 +262,7 @@ export const layer = Layer.effect(
     const client = Effect.fn("cli.daemon.client")(function* () {
       const connection = yield* transport()
       const { Orchestra } = yield* Effect.promise(() => import("@orchestra/client"))
-      return Orchestra.make({ baseUrl: connection.url, headers: connection.headers })
+      return Orchestra.make({ baseUrl: connection.url, headers: connection.headers, fetch: turnFetch })
     })
 
     const status = Effect.fn("cli.daemon.status")(function* () {
