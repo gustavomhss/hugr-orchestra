@@ -6,8 +6,8 @@
   "historical_acceptance_commit": "4e56212ab38f875baa59a628cceccc870bdf85c4",
   "historical_documents": 190,
   "author_events": 152,
-  "updated_bodies": 70,
-  "retained_bodies": 3,
+  "updated_bodies": 71,
+  "retained_bodies": 2,
   "structured_overlays": 1,
   "other_historical_nodes": 116,
   "scope": "Git-maintained documents only; not a native ownership manifest, complete corpus or active-generation cursor.",
@@ -67,7 +67,7 @@
     {
       "id": "S1:s1.core.boundaries",
       "path": "documents/s1/s1.core.boundaries.md",
-      "git_blob": "b0668c41a04a7c6bfecea920eadd9c862aa23d6d",
+      "git_blob": "25a65be5f4b469217b94d6a7806d6451bbe14f6e",
       "disposition": "updated_body"
     },
     {
@@ -463,13 +463,13 @@
     {
       "id": "S5:platform200:entry",
       "path": "documents/s5/platform200-entry.md",
-      "git_blob": "d63b19e30bdae5047b1a9d05d2195402ac3ba8b6",
-      "disposition": "retained_body"
+      "git_blob": "02057910d351c2acfdfc31330dc3755f334b39a8",
+      "disposition": "updated_body"
     },
     {
       "id": "S5:platform200:maintenance",
       "path": "documents/s5/platform200-maintenance.md",
-      "git_blob": "97780cd51395a38559b69574396cd189dd6bb263",
+      "git_blob": "d53cb65e13b19b960033998233ec80cf8d2b3eb4",
       "disposition": "updated_body"
     },
     {
@@ -481,13 +481,13 @@
     {
       "id": "S5:platform200:ownership",
       "path": "documents/s5/platform200-ownership.md",
-      "git_blob": "a85ea51571c8cb4f2066d550f53b7a45d7916cdb",
+      "git_blob": "ea3cd47e4fbc5208aca2d057b409976dd6fefedd",
       "disposition": "updated_body"
     },
     {
       "id": "S5:platform200:relations",
       "path": "documents/s5/platform200-relations.md",
-      "git_blob": "f6291b7813318b6f3ee20eef6aa51c8a3378549f",
+      "git_blob": "c3d2224814253ace4b96421e2e945fa5eeaa8270",
       "disposition": "updated_body"
     },
     {
