@@ -1,0 +1,172 @@
+{
+  "runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "capture": "c48b2807247707222e9e9854f43a08d7655b12fe",
+  "archive_sha256": "626cf549fe05d445e4d17523f65a8bd0a4f6f81fa089fe1ca9b559a7b787f7b1",
+  "policies": {
+    "orchestra.s1": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "orchestra.s1": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "orchestra.interfaces": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "orchestra.interfaces": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "orchestra.s3.agents": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "orchestra.s3.agents": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "atlas-continuity-rag-genesis": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "atlas-continuity-rag-genesis": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "s5-isolated-20261129": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "s5-isolated-20261129": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "genesis-root": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "genesis-root": [
+            "/root"
+          ]
+        }
+      }
+    }
+  },
+  "scopes": [
+    {
+      "lane": "S1",
+      "scope": "orchestra.s1",
+      "candidate_id": "09dd06a0bc4d90d91551181b7cbfeea412ebfaac3979928be3bc0ac3ecdf2151",
+      "candidate_sha256": "5c5ec9858e341982994125828d42dde49ac6ae5d48bed8cee2ca7ba4f38d5485",
+      "request_sha256": "e2f3d99375ceec03ebffccb27abdb905adb56ca7b9480098c976a1396f11a474",
+      "approval_sha256": "a0814ba7604cecba7aee3a1255d410efdbde4c5d4757ae360de081ae43d32354",
+      "prior_manifest": "e942f9c362c06a2a0bc5ce40122866ff17d56abd6aca59aab37e1a5d047e2229",
+      "source": "8dc675a17d721741b5394ef2e1e53834179eeea1",
+      "head": "8dc675a17d721741b5394ef2e1e53834179eeea1",
+      "incremental": true,
+      "reviewers": [
+        "delta-a",
+        "delta-b"
+      ],
+      "manifest": "b529d835043650b8940d2823b5fa85d5de80caf41541e9247d93aed4e6aa1d43"
+    },
+    {
+      "lane": "S2",
+      "scope": "orchestra.interfaces",
+      "candidate_id": "1637a4d6f30cf0af0a8af2a0d04b59b3a9ec6dba8d04486a40f0c090581e61ed",
+      "candidate_sha256": "c424e7ffcec3be3477524712d4068e82f28ba312eb3a25e9b150ad42643db9bf",
+      "request_sha256": "99cea96b780dcebbefc21feace7f658c429034091d026785b29d94983c8463ab",
+      "approval_sha256": "2f222d10b8a4cad738ab4d791f6f76bcc4b183daaa7a0b2ec6bc7dadc92cd72a",
+      "prior_manifest": "a631facf8e7d2d41d0970ec71f0ae4b947785eff572a18c562cba027dcb0952b",
+      "source": "e9daeb27191678757a94a1a4ae026ef81b4e22e4",
+      "head": "c48b2807247707222e9e9854f43a08d7655b12fe",
+      "incremental": false,
+      "reviewers": [
+        "atlas-review-a",
+        "atlas-review-b"
+      ],
+      "manifest": "a631facf8e7d2d41d0970ec71f0ae4b947785eff572a18c562cba027dcb0952b"
+    },
+    {
+      "lane": "S3",
+      "scope": "orchestra.s3.agents",
+      "candidate_id": "d45c29ea6dd6e0a08a9ed499f11c244af09ab418a9af3bddfb8c715011d1ac4f",
+      "candidate_sha256": "350390b37bdfb768f049dedf72d1d07978ad3344d9e4420b34c5468f4653e61c",
+      "request_sha256": "a3207bf5e35b005c26a359c280d56b1999650e8826d13799c54f3bd8f5e988ba",
+      "approval_sha256": "eb178a7145e3b7532ff8c0b27d5eeea4585b20bad8a78d9f4fa9e56964a6c1c0",
+      "prior_manifest": "0c4aba8edd348e7269afc31fede65acd7dbe305bed18cf6f4b946964abd44955",
+      "source": "88f990ba4f336297ad181013ab58c98a93d1c59c",
+      "head": "88f990ba4f336297ad181013ab58c98a93d1c59c",
+      "incremental": true,
+      "reviewers": [
+        "s3a",
+        "s3b"
+      ],
+      "manifest": "2edf601bdf6045501726e033641c9f8ef4b209461f2a073c0b0a720947feb2d7"
+    },
+    {
+      "lane": "S4",
+      "scope": "atlas-continuity-rag-genesis",
+      "candidate_id": "2ffdbbcc7816daba0e67446c97fef23f8ff0aedc46424d5f491df6e558734ad9",
+      "candidate_sha256": "d93950d78130e4115203a84a5e47c198021c82260dfefefb7ac8b9317d540178",
+      "request_sha256": "215eddcd0ffa6e89e0eb26c4747224c9ce562e7450e9f63d56fc38cbd358dde6",
+      "approval_sha256": "b213dab4102c81a548f0c55a0224ed930729711ee3d4a4857535465dd7e48cc2",
+      "prior_manifest": "5c181e6c01eafc84e4b8eef6cbf62171ecea195da05b219ac3170c1b164f8b2e",
+      "source": "8dc675a17d721741b5394ef2e1e53834179eeea1",
+      "head": "8dc675a17d721741b5394ef2e1e53834179eeea1",
+      "incremental": true,
+      "reviewers": [
+        "delta-a",
+        "delta-b"
+      ],
+      "manifest": "c2a0dfe9fa279fb9e9ec1f2a405f2dcdc4ee658fcf5a6ad962772a499c261011"
+    },
+    {
+      "lane": "S5",
+      "scope": "s5-isolated-20261129",
+      "candidate_id": "abeed35ffbc0472ad0e7f5d267fbf7809b21f8738bb08b7d4c95f2e9e9182399",
+      "candidate_sha256": "a9936ab7f6a0636dee7af4f89494ad0c69c66a4afa8913027994479336bf5af2",
+      "request_sha256": "8cd21a619f997788abcc97a22e10fc87c7b9bfd846d79f296b59e34c2c8fd753",
+      "approval_sha256": "c09f73935e80b7e513f510d60ad018b05581c9f20ee876f8ec0f654845511d4b",
+      "prior_manifest": "cf0fa297dc20a4fe9737ee8deaee6d9d8850f132cbff4eb150406c60d36e0cbc",
+      "source": "e9daeb27191678757a94a1a4ae026ef81b4e22e4",
+      "head": "c48b2807247707222e9e9854f43a08d7655b12fe",
+      "incremental": false,
+      "reviewers": [
+        "atlas-review-a",
+        "atlas-review-b"
+      ],
+      "manifest": "cf0fa297dc20a4fe9737ee8deaee6d9d8850f132cbff4eb150406c60d36e0cbc"
+    }
+  ],
+  "baseline": "e9daeb27191678757a94a1a4ae026ef81b4e22e4",
+  "product": "88f990ba4f336297ad181013ab58c98a93d1c59c",
+  "generation": "f9ed8b84f96a1912306e362d2163cda1b6edef740c8adedf41ec499f6aaad387",
+  "archive": "8ad7ef9d4fb5fb8501156d090b20ea593f628d428efe94388e980dd796a2a721",
+  "filename": "atlas-genesis-2031.zip",
+  "run": 49464314809
+}
