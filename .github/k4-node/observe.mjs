@@ -5,8 +5,8 @@ import {once} from "node:events";
 import {hrtime} from "node:process";
 import {cpus} from "node:os";
 import {createHash} from "node:crypto";
-import {mkdirSync,readFileSync,writeFileSync} from "node:fs";
-import {resolve} from "node:path";
+import {existsSync,mkdirSync,readFileSync,writeFileSync} from "node:fs";
+import {resolve,dirname,join} from "node:path";
 import {prepareInputs} from "../../native/omni/scripts/k4-agent-inputs.mjs";
 import {settle,snapshot} from "../../native/omni/scripts/k4-isolation.mjs";
 
@@ -23,8 +23,17 @@ const profile={eligible:false,kind:"Node Git lifecycle only",run:e.GITHUB_RUN_ID
   attempt:e.GITHUB_RUN_ATTEMPT,instance:e.RUNNER_NAME,image:e.ImageOS,imageVersion:e.ImageVersion,
   cpu:[...new Set(cpus().map(x=>x.model.trim()))],nodeHash:hash(process.execPath),
   gitHash:hash(git),git:versions.stdout.toString().trim(),commits,setup:[]};
-const order=[["full","single","version"],["single","version","full"],["version","full","single"],
-  ["version","single","full"],["single","full","version"],["full","version","single"]];
+// Only compare the two previously observed binaries and their version controls.
+const wrapper=["cmd","bin"].map(d=>join(dirname(git),"..","..",d,"git.exe"))
+  .find(file=>existsSync(file) && hash(file)==="eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696");
+assert(wrapper);
+profile.paths=[git,wrapper];
+profile.wrapperHash=hash(wrapper);
+assert.equal(profile.gitHash,"e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0");
+assert.equal(profile.wrapperHash,"eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696");
+assert.equal(profile.nodeHash,"247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a");
+const order=[["full","wrapper","version","wrapperVersion"],["wrapper","wrapperVersion","full","version"],
+  ["wrapperVersion","version","wrapper","full"],["version","full","wrapperVersion","wrapper"]];
 const base=hrtime.bigint();
 const now=()=>Number(hrtime.bigint()-base);
 async function pipe(input) {
@@ -42,9 +51,10 @@ async function batch(round,mode) {
   const jobs=[];
   const start=now();
   for (const [i,{cwd,args}] of commands.entries()) {
-    const argv=mode==="version"?["--version"]:mode==="single"&&args[0]==="grep"?["grep","--threads=1",...args.slice(1)]:args;
+    const argv=mode.toLowerCase().endsWith("version")?["--version"]:args;
+    const exe=mode.startsWith("wrapper")?wrapper:git;
     const open=now();
-    const child=spawn(git,argv,{cwd,env,windowsHide:true,stdio:["ignore","pipe","pipe"]});
+    const child=spawn(exe,argv,{cwd,env,windowsHide:true,stdio:["ignore","pipe","pipe"]});
     const pid=now();
     assert(child.pid>0);
     jobs.push(finish(child,{i,open,pid}));
@@ -56,7 +66,7 @@ async function batch(round,mode) {
     assert.equal(exit.code,0);
     assert.equal(exit.signal,null);
     assert.equal(err.bytes.length,0);
-    assert(out.bytes.equals(mode==="version"?versions.stdout:Buffer.from(expected[i].stdout)));
+    assert(out.bytes.equals(mode.toLowerCase().endsWith("version")?versions.stdout:Buffer.from(expected[i].stdout)));
     assert(ts.open<=ts.pid && ts.pid<=ready && ready<=Math.min(ts.exit,ts.out,ts.err));
     assert(Math.max(ts.exit,ts.out,ts.err)<=ts.complete && ts.complete<=end);
     return ts;
@@ -78,7 +88,8 @@ try {
   }
   profile.after=snapshot();
   assert.equal(hash(git),profile.gitHash);
-  assert.equal(records.length,360);
+  assert.equal(hash(wrapper),profile.wrapperHash);
+  assert.equal(records.length,480);
   profile.groups={};
   for(const mode of order[0]) {
     const rows=records.filter(r=>r.mode===mode);
