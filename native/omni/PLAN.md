@@ -1,5 +1,14 @@
 # hugr-omni — Plano de execução
 
+## 14/12/2026 · Estudo da precisão do K4 v2
+
+[A auditoria 49439500225](docs/evidence/qualification-2026-12-03/runs/db78d773/README.md)
+passou nos seis testes e reproduziu os 45 controles arquivados. As sete reprovações de p95
+e mais 36 métricas aprovadas ficaram inconclusivas. Manter as faixas como diagnóstico.
+As matrizes continuam em 17/20 e 18/20. Encerrar a investigação de infraestrutura.
+O próximo passo proposto é dimensionar uma coleta fixa antes de qualquer revisão do protocolo.
+Sem nova coleta, medição do candidato, exceções, margem, oficial, merge ou publicação.
+
 ## 14/12/2026 · Ambiente do Git e correção da leitura de eventos
 
 [Dados e decisão](docs/evidence/qualification-2026-12-03/runs/e84a8e74/README.md).

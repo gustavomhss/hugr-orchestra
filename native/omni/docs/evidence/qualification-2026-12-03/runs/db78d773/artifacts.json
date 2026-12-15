@@ -1,0 +1,22 @@
+[
+  {
+    "id": 16832393634,
+    "node_id": "MDg6QXJ0aWZhY3QxNjgzMjM5MzYzNA==",
+    "name": "stat-audit",
+    "size_in_bytes": 79211,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16832393634",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16832393634/zip",
+    "expired": false,
+    "digest": "sha256:43ba6fcb4f08c31b5c37e46e3ff1a8c1517cb5b35427f1f9250dc0939c051617",
+    "created_at": "2026-12-15T01:38:14Z",
+    "updated_at": "2026-12-15T01:38:14Z",
+    "expires_at": "2027-01-14T01:38:13Z",
+    "workflow_run": {
+      "id": 49439500225,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-stats-ci",
+      "head_sha": "db78d77386cc7b47032c2973fda4084ed0002995"
+    }
+  }
+]
