@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       execute_native_attempt:
-        description: Run native recovery 12 once with signal-bound session transport
+        description: Run native recovery 13 once with individual Maestro commands
         type: boolean
         required: true
         default: false
@@ -22,16 +22,16 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 25
     env:
-      # Qualified in run 49465152117. This must remain the exact checkout, independent of dev drift.
-      PROOF_TASK_ID: hugr-site-debit-12
-      PROOF_CAPTURE_SHA: 63eb2de6444f0b073f8219bf971c51e3743df0b3
+      # Qualified in run 49469124794. This must remain the exact checkout, independent of dev drift.
+      PROOF_TASK_ID: hugr-site-debit-13
+      PROOF_CAPTURE_SHA: 0079878debff620e5b84dbfdd28beeeee6747e1c
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
       ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
       ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: "1"
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
-          ref: 63eb2de6444f0b073f8219bf971c51e3743df0b3
+          ref: 0079878debff620e5b84dbfdd28beeeee6747e1c
           fetch-depth: 0
           persist-credentials: false
       - name: Verify immutable capture checkout
@@ -72,7 +72,7 @@ jobs:
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PROOF_EXECUTION_AUTHORIZED: "true"
-        run: python script/site-task-proof-12.py
+        run: python script/site-task-proof-13.py
       - name: Retain evidence including blockers and failed attempts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
