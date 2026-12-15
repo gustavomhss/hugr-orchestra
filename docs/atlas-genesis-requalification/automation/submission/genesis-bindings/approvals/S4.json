@@ -1,17 +1,17 @@
 {
   "schema": "genesis-native-binding-approval/v1",
   "purpose": "runtime-import-binding",
-  "candidate_id": "2ffdbbcc7816daba0e67446c97fef23f8ff0aedc46424d5f491df6e558734ad9",
   "contract": "e4a13883dcfc3ca2e8eacef3d36ca69ac2c46e010ce886a4bf3df19ed54a07d2",
+  "candidate_id": "58038f76374582fdc32e0f82e8c761b637e5a32fba850519eda3b14431c84832",
   "reviewers": [
-    "delta-a",
-    "delta-b"
+    "parecer37a",
+    "parecer37b"
   ],
   "decisions": [
     {
-      "reviewer": "delta-a",
+      "reviewer": "parecer37a",
       "purpose": "runtime-import-binding",
-      "candidate_id": "2ffdbbcc7816daba0e67446c97fef23f8ff0aedc46424d5f491df6e558734ad9",
+      "candidate_id": "58038f76374582fdc32e0f82e8c761b637e5a32fba850519eda3b14431c84832",
       "contract": "e4a13883dcfc3ca2e8eacef3d36ca69ac2c46e010ce886a4bf3df19ed54a07d2",
       "verdict": "PASS",
       "criteria": [
@@ -84,12 +84,12 @@
         {
           "inputs": "2de5cbfd57e1039ab5c0e5a7eae2ae99f48180e066374ab5d9494a13b3101b50",
           "key": "S4:L1:coverage-governance",
-          "result": "ec856fb69354fdca8bcc9c0337e8ff6dbcf3ca9a8093d3ea76493a53ae597c93"
+          "result": "08787bc67d82a77742c2e0911fe673328c8e7b029e4afd2df060b4eba4a90e7f"
         },
         {
-          "inputs": "35518891d0e23778580e69d176a78bd14773bbde307dce4cb9052c85035d62cf",
+          "inputs": "b84355dcf53f0b4e28e12039e546456510ed21a4849f8bf3ff939e3143896319",
           "key": "S4:L1:host-boundaries",
-          "result": "e7838ee8b0be3a8022609570c717ff93e490a56733ce35fcf0b167c18b440c49"
+          "result": "105e8e7de0838160b36dcd23ef6115c5b9164def87b68f5f47e2e92c051ff55a"
         },
         {
           "inputs": "bf9763ac77fd18cded5a37f1a58417f59bf88534195a0b24d4fecb78030ff7d2",
@@ -97,22 +97,22 @@
           "result": "7531d737998a103d8c13fb079da46f9ed553b9a143cbc0bd03ef3b628996605f"
         },
         {
-          "inputs": "b1c79196f5e811983be8867336cc52ad305277bbdb2625dcfdbaa8ba350e2b9b",
+          "inputs": "d7d939e77763a8067f64b56b8be6aa3b6fa99a3a8f73bde40183ac2a7f634321",
           "key": "S4:L2:atlas-system",
           "result": "3e3691c23c8dfc71bae4048805339abe2697af0cd09f06c6fda5626e93c403e0"
         },
         {
-          "inputs": "426c0b0dcbfcc5cfacc2cb735766b05ee3e6a0a34b8acbb87b0ca0ec92a272c2",
+          "inputs": "e8aece5b3032fdaf450f0a1eea272a38dc81cd8b1fe4b5bd605a58a60f79c73c",
           "key": "S4:L2:genesis-governance",
           "result": "cac652089035a799b46b644428add937965c5deede40dd2f3a20c375d1c51029"
         },
         {
-          "inputs": "9a1b92fe16feb0ebadbd4b61ae08abbf22bd39e69d22f53df749b26968fbbb63",
+          "inputs": "87b969d137cef43d3045ce77f210684083b7c4c6461b0aca8caa0aa55c2c470f",
           "key": "S4:L2:continuity-rag-operations",
           "result": "63f9df751430c57e2c45be43bdc5a099b3066f14c2bf64a412be4534b592db16"
         },
         {
-          "inputs": "c995a5715da33b1c197b2080daf13183335c758469b1397cf6740e26652c1166",
+          "inputs": "216a760ab9d693ed43575648b46ae89cdc71c12466836e857fe35048f922fa6a",
           "key": "S4:L3:system-flows",
           "result": "0d368994e012bed5d3c5a1efcd9f89083af134b81764a40575c9d0677e5d4aef"
         },
@@ -122,7 +122,7 @@
           "result": "616f215e2322a742e285ad52334a5c29144a5ec734b60d634ff9d114e4ac057c"
         },
         {
-          "inputs": "3876ccba376143a067e1bb3d947429aaad7b0c437bc4b8f1fa74bf5c9b4cce9a",
+          "inputs": "f1e3b7feb7c4b823217e900d9cf87e5aaf8f8daf1277afc9b8b051ed636fe3e8",
           "key": "S4:L4:ownership",
           "result": "645964aa1e6a3aaade1eae6412b8794c7313f095f241e772148b7c21ba648e82"
         },
@@ -138,20 +138,20 @@
         }
       ],
       "decision_id_kind": "response-sha256",
-      "decision_id": "sha256:6835d6c31c562a8cf3d95c5029970a028bfac98996396d88721620b74b53c058",
+      "decision_id": "sha256:479970835874fff39be5b1d4558076e6afdf41bcdade2f0fdf42d41981fcc496",
       "request_ref": {
         "payload_path": "genesis-bindings/requests/S4.json",
-        "sha256": "215eddcd0ffa6e89e0eb26c4747224c9ce562e7450e9f63d56fc38cbd358dde6"
+        "sha256": "8044f16546d90bb16bc7c05cfee140cb054a334df95a89a14a32a376bf3535cc"
       },
       "response_ref": {
         "payload_path": "genesis-bindings/responses/A/S4.json",
-        "sha256": "6835d6c31c562a8cf3d95c5029970a028bfac98996396d88721620b74b53c058"
+        "sha256": "479970835874fff39be5b1d4558076e6afdf41bcdade2f0fdf42d41981fcc496"
       }
     },
     {
-      "reviewer": "delta-b",
+      "reviewer": "parecer37b",
       "purpose": "runtime-import-binding",
-      "candidate_id": "2ffdbbcc7816daba0e67446c97fef23f8ff0aedc46424d5f491df6e558734ad9",
+      "candidate_id": "58038f76374582fdc32e0f82e8c761b637e5a32fba850519eda3b14431c84832",
       "contract": "e4a13883dcfc3ca2e8eacef3d36ca69ac2c46e010ce886a4bf3df19ed54a07d2",
       "verdict": "PASS",
       "criteria": [
@@ -224,12 +224,12 @@
         {
           "inputs": "2de5cbfd57e1039ab5c0e5a7eae2ae99f48180e066374ab5d9494a13b3101b50",
           "key": "S4:L1:coverage-governance",
-          "result": "ec856fb69354fdca8bcc9c0337e8ff6dbcf3ca9a8093d3ea76493a53ae597c93"
+          "result": "08787bc67d82a77742c2e0911fe673328c8e7b029e4afd2df060b4eba4a90e7f"
         },
         {
-          "inputs": "35518891d0e23778580e69d176a78bd14773bbde307dce4cb9052c85035d62cf",
+          "inputs": "b84355dcf53f0b4e28e12039e546456510ed21a4849f8bf3ff939e3143896319",
           "key": "S4:L1:host-boundaries",
-          "result": "e7838ee8b0be3a8022609570c717ff93e490a56733ce35fcf0b167c18b440c49"
+          "result": "105e8e7de0838160b36dcd23ef6115c5b9164def87b68f5f47e2e92c051ff55a"
         },
         {
           "inputs": "bf9763ac77fd18cded5a37f1a58417f59bf88534195a0b24d4fecb78030ff7d2",
@@ -237,22 +237,22 @@
           "result": "7531d737998a103d8c13fb079da46f9ed553b9a143cbc0bd03ef3b628996605f"
         },
         {
-          "inputs": "b1c79196f5e811983be8867336cc52ad305277bbdb2625dcfdbaa8ba350e2b9b",
+          "inputs": "d7d939e77763a8067f64b56b8be6aa3b6fa99a3a8f73bde40183ac2a7f634321",
           "key": "S4:L2:atlas-system",
           "result": "3e3691c23c8dfc71bae4048805339abe2697af0cd09f06c6fda5626e93c403e0"
         },
         {
-          "inputs": "426c0b0dcbfcc5cfacc2cb735766b05ee3e6a0a34b8acbb87b0ca0ec92a272c2",
+          "inputs": "e8aece5b3032fdaf450f0a1eea272a38dc81cd8b1fe4b5bd605a58a60f79c73c",
           "key": "S4:L2:genesis-governance",
           "result": "cac652089035a799b46b644428add937965c5deede40dd2f3a20c375d1c51029"
         },
         {
-          "inputs": "9a1b92fe16feb0ebadbd4b61ae08abbf22bd39e69d22f53df749b26968fbbb63",
+          "inputs": "87b969d137cef43d3045ce77f210684083b7c4c6461b0aca8caa0aa55c2c470f",
           "key": "S4:L2:continuity-rag-operations",
           "result": "63f9df751430c57e2c45be43bdc5a099b3066f14c2bf64a412be4534b592db16"
         },
         {
-          "inputs": "c995a5715da33b1c197b2080daf13183335c758469b1397cf6740e26652c1166",
+          "inputs": "216a760ab9d693ed43575648b46ae89cdc71c12466836e857fe35048f922fa6a",
           "key": "S4:L3:system-flows",
           "result": "0d368994e012bed5d3c5a1efcd9f89083af134b81764a40575c9d0677e5d4aef"
         },
@@ -262,7 +262,7 @@
           "result": "616f215e2322a742e285ad52334a5c29144a5ec734b60d634ff9d114e4ac057c"
         },
         {
-          "inputs": "3876ccba376143a067e1bb3d947429aaad7b0c437bc4b8f1fa74bf5c9b4cce9a",
+          "inputs": "f1e3b7feb7c4b823217e900d9cf87e5aaf8f8daf1277afc9b8b051ed636fe3e8",
           "key": "S4:L4:ownership",
           "result": "645964aa1e6a3aaade1eae6412b8794c7313f095f241e772148b7c21ba648e82"
         },
@@ -278,14 +278,14 @@
         }
       ],
       "decision_id_kind": "response-sha256",
-      "decision_id": "sha256:ab81aeec665d443a9807ac62ccba1b5fcf8cc95e77eb7cf291d66b2a6443c1b9",
+      "decision_id": "sha256:bd465147b914594ae553c0ad3198b1656f9c73e84e1e9d724b7505c9b709bae5",
       "request_ref": {
         "payload_path": "genesis-bindings/requests/S4.json",
-        "sha256": "215eddcd0ffa6e89e0eb26c4747224c9ce562e7450e9f63d56fc38cbd358dde6"
+        "sha256": "8044f16546d90bb16bc7c05cfee140cb054a334df95a89a14a32a376bf3535cc"
       },
       "response_ref": {
         "payload_path": "genesis-bindings/responses/B/S4.json",
-        "sha256": "ab81aeec665d443a9807ac62ccba1b5fcf8cc95e77eb7cf291d66b2a6443c1b9"
+        "sha256": "bd465147b914594ae553c0ad3198b1656f9c73e84e1e9d724b7505c9b709bae5"
       }
     }
   ]

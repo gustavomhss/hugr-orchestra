@@ -3,23 +3,52 @@
   "active_source": "e9daeb27191678757a94a1a4ae026ef81b4e22e4",
   "bootstrap": false,
   "candidates": {
-    "S2": {
-      "candidate": "dbb1347d40f9aa4e9c0668ccaee1f933fd48eb8731d1b21975958ba603b783a9",
+    "S1": {
+      "candidate": "a90bb3c6a2aa74f18fdbf6e1a93873c74739217a4af94a674a1d60922f24f05b",
       "changes": {
         "dependency": [
-          "s2.l2.design-tui",
-          "s2.l4.entry"
+          "s1.subslice03.automation-flow",
+          "s1.subslice05.llm-contracts.l2",
+          "s1.subslice05.storage-evidence.l2",
+          "s1.l2.runtime-ownership",
+          "s1.subslice04.local-contracts",
+          "s1.l3.session-provider-flow",
+          "s1.subslice02.integration.l3",
+          "s1.subslice04.integrated-impact",
+          "s1.subslice02.ownership.l4",
+          "s1.subslice03.entry",
+          "s1.subslice04.maintenance",
+          "s1.l3.ownership-impact-map",
+          "s1.l4.safe-change",
+          "s1.l4.ownership-entry"
         ],
         "input": [],
         "result": [
-          "s2.l1.design-tui"
+          "s1.api.schema-contracts",
+          "s1.api.session-contract",
+          "s1.api.surface-disposition",
+          "s1.core.automation",
+          "s1.core.context",
+          "s1.core.economy",
+          "s1.core.persistence",
+          "s1.core.project",
+          "s1.core.security",
+          "s1.core.session-admission",
+          "s1.core.session-execution",
+          "s1.subslice01.runtime-models-economy-completion",
+          "s1.subslice01.session-state-completion",
+          "s1.subslice03.support",
+          "s1.subslice02.tools-security-completion",
+          "s1.subslice04.domains",
+          "s1.subslice01.session-lifecycle.l2",
+          "s1.subslice02.authority.l2"
         ]
       },
-      "previous": "1637a4d6f30cf0af0a8af2a0d04b59b3a9ec6dba8d04486a40f0c090581e61ed",
-      "unchanged": 10
+      "previous": "3a608899a106da1d49e45284994ba4e25bf61c3d9a4fc856e01c02579edbbd02",
+      "unchanged": 37
     },
     "S3": {
-      "candidate": "9c977d40a5b0f8d4640da5f527cb82c882c0d533f33857d6a2409f42d6fcf69d",
+      "candidate": "0153d89e235402d3c7fc9b37e17dcd9064c4b7098216c334ec595e6062ed5233",
       "changes": {
         "dependency": [
           "s3-l2-relay"
@@ -41,34 +70,51 @@
       "previous": "d10547baeceea308fcfc847e65a27acce981937606074c5608c63cc04a5d35d0",
       "unchanged": 0
     },
-    "S5": {
-      "candidate": "9a7acbe9765d79bee676baf04a75307e6efa65a00b3d1a91545a05789a1c8131",
+    "S4": {
+      "candidate": "58038f76374582fdc32e0f82e8c761b637e5a32fba850519eda3b14431c84832",
       "changes": {
-        "dependency": [],
+        "dependency": [
+          "S4:L2:atlas-system",
+          "S4:L2:genesis-governance",
+          "S4:L2:continuity-rag-operations",
+          "S4:L3:system-flows",
+          "S4:L4:ownership"
+        ],
         "input": [],
         "result": [
-          "s5.cli.source-l1.adopted",
-          "s5.operational.l3-cli-omni-impact",
-          "s5.operational.l4-cli-omni-maintenance"
+          "S4:L1:coverage-governance",
+          "S4:L1:host-boundaries"
         ]
       },
-      "previous": "abeed35ffbc0472ad0e7f5d267fbf7809b21f8738bb08b7d4c95f2e9e9182399",
-      "unchanged": 79
+      "previous": "46f9b84f4f997da79f59813bb4206fef045c4d793eb9a10fd0408e181aa274dc",
+      "unchanged": 8
     }
   },
   "outstanding": {
     "bodies": [
       "S1:s1.api.schema-contracts",
+      "S1:s1.core.session-execution",
       "S3:s3-l1-integrations",
       "S3:s3-l1-maestro",
       "S5:s5.cli.source-l1.adopted"
     ],
     "direct": [
       "S1:s1.api.schema-contracts",
+      "S1:s1.api.session-contract",
       "S1:s1.api.surface-disposition",
       "S1:s1.core.automation",
+      "S1:s1.core.context",
       "S1:s1.core.economy",
+      "S1:s1.core.persistence",
+      "S1:s1.core.project",
+      "S1:s1.core.security",
+      "S1:s1.core.session-admission",
+      "S1:s1.core.session-execution",
       "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-lifecycle.l2",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.subslice02.authority.l2",
+      "S1:s1.subslice02.tools-security-completion",
       "S1:s1.subslice03.support",
       "S1:s1.subslice04.domains",
       "S2:s2.l1.design-tui",
@@ -94,6 +140,8 @@
       "S1:s1.l3.session-provider-flow",
       "S1:s1.l4.ownership-entry",
       "S1:s1.l4.safe-change",
+      "S1:s1.subslice02.integration.l3",
+      "S1:s1.subslice02.ownership.l4",
       "S1:s1.subslice03.automation-flow",
       "S1:s1.subslice03.automation-impact",
       "S1:s1.subslice03.automation-maintenance",
@@ -101,6 +149,10 @@
       "S1:s1.subslice04.integrated-impact",
       "S1:s1.subslice04.local-contracts",
       "S1:s1.subslice04.maintenance",
+      "S1:s1.subslice05.integration.l3",
+      "S1:s1.subslice05.llm-contracts.l2",
+      "S1:s1.subslice05.ownership.l4",
+      "S1:s1.subslice05.storage-evidence.l2",
       "S2:s2.l2.design-tui",
       "S2:s2.l3.app-session",
       "S2:s2.l3.design-tui",
@@ -134,13 +186,18 @@
       "modules/maestro/coordination/playbooks/maestro-orchestra/work/board/SKILL.md",
       "modules/maestro/coordination/src/v2/conductor.ts",
       "modules/maestro/coordination/test/lucy-stage-contract.test.ts",
+      "modules/maestro/coordination/test/v2-atlas.test.ts",
       "modules/maestro/coordination/test/v2-conductor.test.ts",
       "packages/core/package.json",
       "packages/core/script/site-proof-review.ts",
       "packages/core/src/board/selector.ts",
       "packages/core/src/board/tools.ts",
+      "packages/core/src/session/runner/llm.ts",
+      "packages/core/src/session/runner/max-steps.ts",
+      "packages/core/src/session/store.ts",
       "packages/core/test/board-tools.test.ts",
       "packages/core/test/rename-guard.test.ts",
+      "packages/core/test/session-runner-review-budget.test.ts",
       "packages/core/test/test-omni-control.test.ts",
       "packages/schema/src/board.ts"
     ],
@@ -165,74 +222,101 @@
       "modules/maestro/coordination/playbooks/maestro-orchestra/work/board/SKILL.md",
       "modules/maestro/coordination/src/v2/conductor.ts",
       "modules/maestro/coordination/test/lucy-stage-contract.test.ts",
+      "modules/maestro/coordination/test/v2-atlas.test.ts",
       "modules/maestro/coordination/test/v2-conductor.test.ts",
       "packages/core/package.json",
       "packages/core/script/site-proof-review.ts",
       "packages/core/src/board/selector.ts",
       "packages/core/src/board/tools.ts",
+      "packages/core/src/session/runner/llm.ts",
+      "packages/core/src/session/runner/max-steps.ts",
+      "packages/core/src/session/store.ts",
       "packages/core/test/board-tools.test.ts",
       "packages/core/test/rename-guard.test.ts",
+      "packages/core/test/session-runner-review-budget.test.ts",
       "packages/core/test/test-omni-control.test.ts",
       "packages/schema/src/board.ts"
     ]
   },
   "prepare": [
-    "S2",
+    "S1",
     "S3",
-    "S5"
+    "S4"
   ],
-  "previous": "88f990ba4f336297ad181013ab58c98a93d1c59c",
+  "previous": "d1c269cc8d3e5964234405d1b0a431d94a9fb171",
   "publication": "not-requested",
   "push": {
     "bodies": [
-      "S5:s5.cli.source-l1.adopted"
+      "S1:s1.core.session-execution"
     ],
     "direct": [
-      "S2:s2.l1.design-tui",
-      "S3:s3-l1-integrations",
+      "S1:s1.api.session-contract",
+      "S1:s1.api.surface-disposition",
+      "S1:s1.core.context",
+      "S1:s1.core.persistence",
+      "S1:s1.core.project",
+      "S1:s1.core.security",
+      "S1:s1.core.session-admission",
+      "S1:s1.core.session-execution",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-lifecycle.l2",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.subslice02.authority.l2",
+      "S1:s1.subslice02.tools-security-completion",
       "S3:s3-l1-maestro",
-      "S5:s5.cli.source-l1.adopted",
-      "S5:s5.operational.l3-cli-omni-impact",
-      "S5:s5.operational.l4-cli-omni-maintenance"
+      "S4:S4:L1:host-boundaries"
     ],
     "downstream": [
-      "S2:s2.l2.design-tui",
-      "S2:s2.l3.app-session",
-      "S2:s2.l3.design-tui",
-      "S2:s2.l3.desktop-web",
-      "S2:s2.l4.app-session",
-      "S2:s2.l4.design-tui",
-      "S2:s2.l4.desktop-web",
-      "S2:s2.l4.entry",
+      "S1:s1.l2.runtime-ownership",
+      "S1:s1.l3.ownership-impact-map",
+      "S1:s1.l3.session-provider-flow",
+      "S1:s1.l4.ownership-entry",
+      "S1:s1.l4.safe-change",
+      "S1:s1.subslice02.integration.l3",
+      "S1:s1.subslice02.ownership.l4",
+      "S1:s1.subslice04.integrated-impact",
+      "S1:s1.subslice04.local-contracts",
+      "S1:s1.subslice04.maintenance",
+      "S1:s1.subslice05.integration.l3",
+      "S1:s1.subslice05.llm-contracts.l2",
+      "S1:s1.subslice05.ownership.l4",
+      "S1:s1.subslice05.storage-evidence.l2",
       "S3:s3-l2-integrations",
       "S3:s3-l2-maestro",
       "S3:s3-l3-flows",
       "S3:s3-l4-entry",
       "S3:s3-l4-maintenance",
       "S3:s3-l4-operational",
-      "S3:s3-l4-ownership"
+      "S3:s3-l4-ownership",
+      "S4:S4:L2:atlas-system",
+      "S4:S4:L2:continuity-rag-operations",
+      "S4:S4:L3:system-flows",
+      "S4:S4:L4:entry",
+      "S4:S4:L4:maintenance",
+      "S4:S4:L4:operational",
+      "S4:S4:L4:ownership"
     ],
     "notes": [
-      "apps/cli/src/commands/handlers/run.ts",
-      "apps/cli/src/services/daemon.ts",
-      "apps/cli/src/turn-transport.test.ts",
-      "apps/cli/src/turn-transport.ts",
-      "apps/cli/src/turn.ts"
+      "modules/maestro/coordination/test/v2-atlas.test.ts",
+      "packages/core/src/session/runner/llm.ts",
+      "packages/core/src/session/runner/max-steps.ts",
+      "packages/core/src/session/store.ts",
+      "packages/core/test/session-runner-review-budget.test.ts"
     ],
     "scopes": [
-      "S2",
+      "S1",
       "S3",
-      "S5"
+      "S4"
     ],
     "sources": [
-      "apps/cli/src/commands/handlers/run.ts",
-      "apps/cli/src/services/daemon.ts",
-      "apps/cli/src/turn-transport.test.ts",
-      "apps/cli/src/turn-transport.ts",
-      "apps/cli/src/turn.ts"
+      "modules/maestro/coordination/test/v2-atlas.test.ts",
+      "packages/core/src/session/runner/llm.ts",
+      "packages/core/src/session/runner/max-steps.ts",
+      "packages/core/src/session/store.ts",
+      "packages/core/test/session-runner-review-budget.test.ts"
     ]
   },
   "reverted": [],
   "schema": "genesis-incremental-plan/v1",
-  "target": "d1c269cc8d3e5964234405d1b0a431d94a9fb171"
+  "target": "5d65bc602d086c5e08649cdcf529df06e4a74802"
 }

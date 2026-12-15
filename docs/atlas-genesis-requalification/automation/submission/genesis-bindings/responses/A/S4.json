@@ -1,10 +1,87 @@
 {
-  "reviewer": "delta-a",
   "purpose": "runtime-import-binding",
   "scope": "atlas-continuity-rag-genesis",
-  "candidate_id": "2ffdbbcc7816daba0e67446c97fef23f8ff0aedc46424d5f491df6e558734ad9",
+  "candidate_id": "58038f76374582fdc32e0f82e8c761b637e5a32fba850519eda3b14431c84832",
   "contract": "e4a13883dcfc3ca2e8eacef3d36ca69ac2c46e010ce886a4bf3df19ed54a07d2",
-  "request_sha256": "215eddcd0ffa6e89e0eb26c4747224c9ce562e7450e9f63d56fc38cbd358dde6",
+  "entries": [
+    {
+      "inputs": "dcde3935df903c05e072d0606173d27b5326dff7e5d646bc023b509ce34d810e",
+      "key": "S4:L1:ownership-boundaries",
+      "result": "9fab290778236e3bd368514fdb5d16a81f09dae83ba6ec019d1e988b1a0f8156"
+    },
+    {
+      "inputs": "9f1048128fdb535b5979e05eb6243456211dcfb4667d91a02f74f86b4dff7097",
+      "key": "S4:L1:atlas-engine",
+      "result": "ad5fd4820b09cef4b3edb64190dc0f14bc40e0b3aa5d340e2df6d8768a0c8911"
+    },
+    {
+      "inputs": "690750727f240350f26cd41a1481f88d071d1fb8d4eeba19ba64610b4262d7d6",
+      "key": "S4:L1:atlas-host-genesis",
+      "result": "185feb9e4a1cc66e08cbf0cfd6c04d5d1492dd34e4df1448cca2e3f0d80b94ac"
+    },
+    {
+      "inputs": "b4e76df1f0cebaecad94853af483525f50bb482849749c2578b854e16d51fb43",
+      "key": "S4:L1:continuity-rag",
+      "result": "59e0c03f2d8cbd11f542ad7dd5df5b55edaa01b70b0bc4028222624642f7e762"
+    },
+    {
+      "inputs": "2de5cbfd57e1039ab5c0e5a7eae2ae99f48180e066374ab5d9494a13b3101b50",
+      "key": "S4:L1:coverage-governance",
+      "result": "08787bc67d82a77742c2e0911fe673328c8e7b029e4afd2df060b4eba4a90e7f"
+    },
+    {
+      "inputs": "b84355dcf53f0b4e28e12039e546456510ed21a4849f8bf3ff939e3143896319",
+      "key": "S4:L1:host-boundaries",
+      "result": "105e8e7de0838160b36dcd23ef6115c5b9164def87b68f5f47e2e92c051ff55a"
+    },
+    {
+      "inputs": "bf9763ac77fd18cded5a37f1a58417f59bf88534195a0b24d4fecb78030ff7d2",
+      "key": "S4:L1:native-runtime-delta",
+      "result": "7531d737998a103d8c13fb079da46f9ed553b9a143cbc0bd03ef3b628996605f"
+    },
+    {
+      "inputs": "d7d939e77763a8067f64b56b8be6aa3b6fa99a3a8f73bde40183ac2a7f634321",
+      "key": "S4:L2:atlas-system",
+      "result": "3e3691c23c8dfc71bae4048805339abe2697af0cd09f06c6fda5626e93c403e0"
+    },
+    {
+      "inputs": "e8aece5b3032fdaf450f0a1eea272a38dc81cd8b1fe4b5bd605a58a60f79c73c",
+      "key": "S4:L2:genesis-governance",
+      "result": "cac652089035a799b46b644428add937965c5deede40dd2f3a20c375d1c51029"
+    },
+    {
+      "inputs": "87b969d137cef43d3045ce77f210684083b7c4c6461b0aca8caa0aa55c2c470f",
+      "key": "S4:L2:continuity-rag-operations",
+      "result": "63f9df751430c57e2c45be43bdc5a099b3066f14c2bf64a412be4534b592db16"
+    },
+    {
+      "inputs": "216a760ab9d693ed43575648b46ae89cdc71c12466836e857fe35048f922fa6a",
+      "key": "S4:L3:system-flows",
+      "result": "0d368994e012bed5d3c5a1efcd9f89083af134b81764a40575c9d0677e5d4aef"
+    },
+    {
+      "inputs": "49ce8fffeff0764dac92ea7719da3b969a3f54e74966f81493012999d4de9a3e",
+      "key": "S4:L4:entry",
+      "result": "616f215e2322a742e285ad52334a5c29144a5ec734b60d634ff9d114e4ac057c"
+    },
+    {
+      "inputs": "f1e3b7feb7c4b823217e900d9cf87e5aaf8f8daf1277afc9b8b051ed636fe3e8",
+      "key": "S4:L4:ownership",
+      "result": "645964aa1e6a3aaade1eae6412b8794c7313f095f241e772148b7c21ba648e82"
+    },
+    {
+      "inputs": "4803469d48d6bdffebc0d4ee28b986cc33c585d277752fa322c4b826312139cf",
+      "key": "S4:L4:maintenance",
+      "result": "d8fd50e2d73f76ac1e10e2571e391c5324c67134bef59efc24c558775b20f5dc"
+    },
+    {
+      "inputs": "dff553b201daab9317afb55841b1a35a5095f08eb4b3dc8fa2bdca4abb768ea7",
+      "key": "S4:L4:operational",
+      "result": "a85e6c75646a2e1da18831222a86f9eabb0ca0623592c943c699bdd8f793385f"
+    }
+  ],
+  "reviewer": "parecer37a",
+  "request_sha256": "8044f16546d90bb16bc7c05cfee140cb054a334df95a89a14a32a376bf3535cc",
   "verdict": "PASS",
   "criteria": [
     {
@@ -52,87 +129,10 @@
       "verdict": "PASS"
     }
   ],
-  "entries": [
-    {
-      "inputs": "dcde3935df903c05e072d0606173d27b5326dff7e5d646bc023b509ce34d810e",
-      "key": "S4:L1:ownership-boundaries",
-      "result": "9fab290778236e3bd368514fdb5d16a81f09dae83ba6ec019d1e988b1a0f8156"
-    },
-    {
-      "inputs": "9f1048128fdb535b5979e05eb6243456211dcfb4667d91a02f74f86b4dff7097",
-      "key": "S4:L1:atlas-engine",
-      "result": "ad5fd4820b09cef4b3edb64190dc0f14bc40e0b3aa5d340e2df6d8768a0c8911"
-    },
-    {
-      "inputs": "690750727f240350f26cd41a1481f88d071d1fb8d4eeba19ba64610b4262d7d6",
-      "key": "S4:L1:atlas-host-genesis",
-      "result": "185feb9e4a1cc66e08cbf0cfd6c04d5d1492dd34e4df1448cca2e3f0d80b94ac"
-    },
-    {
-      "inputs": "b4e76df1f0cebaecad94853af483525f50bb482849749c2578b854e16d51fb43",
-      "key": "S4:L1:continuity-rag",
-      "result": "59e0c03f2d8cbd11f542ad7dd5df5b55edaa01b70b0bc4028222624642f7e762"
-    },
-    {
-      "inputs": "2de5cbfd57e1039ab5c0e5a7eae2ae99f48180e066374ab5d9494a13b3101b50",
-      "key": "S4:L1:coverage-governance",
-      "result": "ec856fb69354fdca8bcc9c0337e8ff6dbcf3ca9a8093d3ea76493a53ae597c93"
-    },
-    {
-      "inputs": "35518891d0e23778580e69d176a78bd14773bbde307dce4cb9052c85035d62cf",
-      "key": "S4:L1:host-boundaries",
-      "result": "e7838ee8b0be3a8022609570c717ff93e490a56733ce35fcf0b167c18b440c49"
-    },
-    {
-      "inputs": "bf9763ac77fd18cded5a37f1a58417f59bf88534195a0b24d4fecb78030ff7d2",
-      "key": "S4:L1:native-runtime-delta",
-      "result": "7531d737998a103d8c13fb079da46f9ed553b9a143cbc0bd03ef3b628996605f"
-    },
-    {
-      "inputs": "b1c79196f5e811983be8867336cc52ad305277bbdb2625dcfdbaa8ba350e2b9b",
-      "key": "S4:L2:atlas-system",
-      "result": "3e3691c23c8dfc71bae4048805339abe2697af0cd09f06c6fda5626e93c403e0"
-    },
-    {
-      "inputs": "426c0b0dcbfcc5cfacc2cb735766b05ee3e6a0a34b8acbb87b0ca0ec92a272c2",
-      "key": "S4:L2:genesis-governance",
-      "result": "cac652089035a799b46b644428add937965c5deede40dd2f3a20c375d1c51029"
-    },
-    {
-      "inputs": "9a1b92fe16feb0ebadbd4b61ae08abbf22bd39e69d22f53df749b26968fbbb63",
-      "key": "S4:L2:continuity-rag-operations",
-      "result": "63f9df751430c57e2c45be43bdc5a099b3066f14c2bf64a412be4534b592db16"
-    },
-    {
-      "inputs": "c995a5715da33b1c197b2080daf13183335c758469b1397cf6740e26652c1166",
-      "key": "S4:L3:system-flows",
-      "result": "0d368994e012bed5d3c5a1efcd9f89083af134b81764a40575c9d0677e5d4aef"
-    },
-    {
-      "inputs": "49ce8fffeff0764dac92ea7719da3b969a3f54e74966f81493012999d4de9a3e",
-      "key": "S4:L4:entry",
-      "result": "616f215e2322a742e285ad52334a5c29144a5ec734b60d634ff9d114e4ac057c"
-    },
-    {
-      "inputs": "3876ccba376143a067e1bb3d947429aaad7b0c437bc4b8f1fa74bf5c9b4cce9a",
-      "key": "S4:L4:ownership",
-      "result": "645964aa1e6a3aaade1eae6412b8794c7313f095f241e772148b7c21ba648e82"
-    },
-    {
-      "inputs": "4803469d48d6bdffebc0d4ee28b986cc33c585d277752fa322c4b826312139cf",
-      "key": "S4:L4:maintenance",
-      "result": "d8fd50e2d73f76ac1e10e2571e391c5324c67134bef59efc24c558775b20f5dc"
-    },
-    {
-      "inputs": "dff553b201daab9317afb55841b1a35a5095f08eb4b3dc8fa2bdca4abb768ea7",
-      "key": "S4:L4:operational",
-      "result": "a85e6c75646a2e1da18831222a86f9eabb0ca0623592c943c699bdd8f793385f"
-    }
-  ],
-  "basis": "Conferi os 11 critérios na ordem do contrato, as sete raízes, 15 tuplas, 322 observações, 37 dependências e 11 referências do alvo. A rotina de freshness verifica o grafo de 190 chaves, disposições, blobs e localizadores Platform200. O plano distingue o push em S4 das pendências acumuladas em S1, S3 e S4 na primeira preparação. O workflow restringe a preparação a dev e genesis_prepare verifica a identidade do runtime, exige dois resultados idênticos e preserva contrato, critérios e referências históricas. A nota do host está ligada à exportação do seletor compartilhado. Somente coverage-governance e host-boundaries mudam de resultado, sem troca de corpos. Cinco entradas dependentes renovam seus vínculos e oito tuplas permanecem idênticas.",
+  "reasoning": "A referência neutra 8dc675a1 conserva contrato, ordem das 15 chaves e 11 critérios. Só host-boundaries muda inputs e result. A nota atualiza cinco fontes com blobs conferidos. A fixture v2-atlas implementa advancePR como operação sem uso e a transição efetiva pertence ao store de Session. Em coverage-governance muda apenas result, compatível com a renovação das referências cumulativas. Conferi os blobs de genesis_prepare.py e genesis_delta.py. O preparo separa o impacto do push do acumulado, exige repetibilidade e restringe alterações ao conjunto previsto. Apenas inputs muda nos três itens L2, em system-flows e em L4 ownership. As oito outras tuplas coincidem, inclusive entry, maintenance e operational de L4. O alcance do grafo indica impacto potencial e não obriga uma mudança em toda rota de navegação. O delta preserva a autoridade de Atlas. A requisição cumulativa coincide byte a byte com a do push integrado. O candidato corresponde aos dois relatórios, que diferem apenas no ponto de partida. A revisão de origem e o HEAD observado coincidem em 5d65bc602d086c5e08649cdcf529df06e4a74802.",
   "limits": [
-    "Não requalifiquei os oito caminhos com restrições históricas do observador nem o censo de 2.220 arquivos. O escopo é o vínculo da manutenção. A preparação não comprova publicação, ativação, instalação ou consumo.",
-    "Critérios avaliados apenas quanto ao vínculo incremental. Usei as vistas filtradas e a verificação canônica relatada para os bytes originais. Não reconstruí o candidato nativo nem repeti a execução histórica."
+    "Cada critério foi avaliado exclusivamente para o vínculo incremental desta requisição. A avaliação não requalifica o histórico, não autoriza publicação ou ativação e não emite veredito de produto.",
+    "Conferência estática dos arquivos e comparação dos pedidos e planos fornecidos. A repetibilidade nativa depende do preparo informado pela CI. Não reconstruí o armazenamento nativo nem executei os testes localmente."
   ],
   "blockers": []
 }
