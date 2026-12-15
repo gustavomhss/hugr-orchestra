@@ -1,30 +1,31 @@
-name: Site proof 06 environment qualification
+name: Site proof 07 environment qualification
 
 on:
   push:
-    branches: [codex/debit-six]
+    branches: [codex/debit-seven]
     paths:
       - .github/workflows/site-proof-preflight.yml
-      - script/site-proof-06-preflight.py
-      - script/site-task-proof-06.py
-      - script/site-task-proof-06.md
+      - script/site-proof-07-preflight.py
+      - script/site-task-proof-07.py
+      - script/site-task-proof-07.md
       - script/site_proof_watch.py
       - script/test_site_proof_watch.py
-      - packages/core/test/board-tools.test.ts
+      - script/site_proof_review.py
+      - script/test_site_proof_review.py
 permissions:
   contents: read
 
 concurrency:
-  group: site-proof-preflight-06
+  group: site-proof-preflight-07
   cancel-in-progress: false
 
 jobs:
   preflight:
-    if: github.event_name == 'push' && github.run_attempt == '1' && github.ref == 'refs/heads/codex/debit-six'
+    if: github.event_name == 'push' && github.run_attempt == '1' && github.ref == 'refs/heads/codex/debit-seven'
     runs-on: ubuntu-22.04
     timeout-minutes: 25
     env:
-      PROOF_BASE_SHA: 7a32f2582a509f6507bf48c402d1bfb9f09e4410
+      PROOF_BASE_SHA: 5eeb46918250bbff8bd9765ed133c98e7e6f80b7
       PROOF_CAPTURE_SHA: ${{ github.sha }}
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
       ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
@@ -38,15 +39,16 @@ jobs:
           persist-credentials: false
       - name: Record source and unchanged security policy without credentials
         id: snapshot
-        run: python3 script/site-proof-06-preflight.py snapshot
+        run: python3 script/site-proof-07-preflight.py snapshot
       - name: Qualify the unchanged frozen transaction checks
         id: fixture
         run: python3 script/site-debit-fixture.py
       - name: Exercise the first-refusal monitor without a model
         id: watch
         run: |
-          PYTHONPYCACHEPREFIX="$RUNNER_TEMP/proof-pyc" python3 -m py_compile script/site-task-proof-06.py
+          PYTHONPYCACHEPREFIX="$RUNNER_TEMP/proof-pyc" python3 -m py_compile script/site-task-proof-07.py
           python3 script/test_site_proof_watch.py -v
+          python3 script/test_site_proof_review.py -v
       - name: Prepare the same Linux sandbox prerequisites
         id: linux
         run: |
@@ -64,8 +66,8 @@ jobs:
         id: guards
         run: |
           set -euo pipefail
-          trap 'proof_guard_exit=$?; cp "$RUNNER_TEMP/site-proof-06-guardrails.log" site-task-evidence/guardrails.log || exit 1; exit "$proof_guard_exit"' EXIT
-          bun run check:guards --base origin/dev 2>&1 | tee "$RUNNER_TEMP/site-proof-06-guardrails.log"
+          trap 'proof_guard_exit=$?; cp "$RUNNER_TEMP/site-proof-07-guardrails.log" site-task-evidence/guardrails.log || exit 1; exit "$proof_guard_exit"' EXIT
+          bun run check:guards --base origin/dev 2>&1 | tee "$RUNNER_TEMP/site-proof-07-guardrails.log"
       - name: Verify numeric issue identity with the native board tools
         id: board
         working-directory: packages/core
@@ -80,7 +82,7 @@ jobs:
         run: bun typecheck
       - name: Launch the native sandbox once without a model credential
         id: probe
-        run: python3 script/site-proof-06-preflight.py probe
+        run: python3 script/site-proof-07-preflight.py probe
       - name: Record qualification and verify unchanged policies
         if: always() && steps.snapshot.outcome == 'success'
         env:
@@ -94,12 +96,12 @@ jobs:
           PREFLIGHT_OMNI_OUTCOME: ${{ steps.omni.outcome }}
           PREFLIGHT_GUARDS_OUTCOME: ${{ steps.guards.outcome }}
           PREFLIGHT_PROBE_OUTCOME: ${{ steps.probe.outcome }}
-        run: python3 script/site-proof-06-preflight.py finalize
+        run: python3 script/site-proof-07-preflight.py finalize
       - name: Retain preparation evidence including any failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: site-proof-06-preflight-${{ github.run_id }}
+          name: site-proof-07-preflight-${{ github.run_id }}
           path: site-task-evidence/
           if-no-files-found: error
           retention-days: 30

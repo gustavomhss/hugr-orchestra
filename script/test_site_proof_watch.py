@@ -16,7 +16,7 @@ def event(tool, structured=None, error=None):
 ABSENT = event("board_read", error="There is no board project DEBIT.")
 ISSUE = {"ref": "DEBIT-17", "number": 17, "id": "bis_example", "seat": "backend"}
 START = [ABSENT, event("board_project"), event("board_read", {"project": {"key": "DEBIT"}}),
-         event("board_issue", {"issue": ISSUE})]
+         event("board_issue", {"issue": ISSUE, "board_read": {"project": "DEBIT", "issue": 17}})]
 
 
 class WatchTests(unittest.TestCase):
@@ -28,6 +28,16 @@ class WatchTests(unittest.TestCase):
                     watch.accept(line)
                 self.assertEqual(watch.stop, "wrong-read-issue" if change else None)
                 self.assertEqual(watch.index, 4 if change else 6)
+
+    def test_handoff_must_match_before_read(self):
+        for value in [None, {"project": "OTHER", "issue": 17}, {"project": "DEBIT", "issue": 18},
+                      {"project": "DEBIT", "issue": "17"}, {"project": "DEBIT", "issue": 17.0}]:
+            with self.subTest(value=value):
+                watch = BoardSequence()
+                for line in START[:-1] + [event("board_issue", {"issue": ISSUE, "board_read": value})]:
+                    watch.accept(line)
+                self.assertEqual(watch.stop, "invalid-read-handoff")
+                self.assertEqual(watch.index, 3)
 
     def test_invalid_paths_stop(self):
         for line in [ABSENT, event("task"), event("board_read", error="Invalid tool input"), "invalid"]:
