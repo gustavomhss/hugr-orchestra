@@ -188,5 +188,15 @@
       "packages/llm/src/protocols/openai-responses.ts": "100644:50d4b842bb6a27b50c6e48fd410736f26c00716f"
     },
     "note": "ChatGPT plan authorization uses per-host registration, validated identity and explicit inference consent. The active account narrows available models and uses the streaming, non-stored plan contract. API keys retain their own limits and cost handling. The provider boundary changes without transferring execution ownership from Maestro or changing Relay decisions."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S4:S4:L1:coverage-governance"
+    ],
+    "sources": {
+      ".github/workflows/site-luna-qualification.yml": "100644:805a6756bd016b5057f1cd523fa55cbf111dea7a"
+    },
+    "note": "This branch-only qualification rebuilds an isolated Linux CLI for the paired debit exercise. It runs the existing preparation controls without a model or plan login. No release, standing gate, coverage policy or ownership change is introduced, so the governance and downstream entries still apply."
   }
 ]
