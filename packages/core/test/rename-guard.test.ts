@@ -78,6 +78,23 @@ describe("rename guard", () => {
     ).toEqual([])
   })
 
+  test("Genesis protects the Zen basename only in its pinned provider row", () => {
+    const file = "modules/atlas/docs/genesis-maintenance/watch/S1.json"
+    const row = readFileSync(path.join(root, file), "utf8")
+      .split("\n")
+      .find((line) => line.includes('"opencode.ts"'))
+    if (!row) throw new Error("missing Zen provider in Genesis")
+    expect(kept(file)).toBe(false)
+    expect(oldNames(file, row)).toEqual([])
+    expect(oldNames(file.replace("S1", "S2"), row)).toHaveLength(1)
+    expect(oldNames(file, row.replace("plugin/provider", "other"))).toHaveLength(1)
+    expect(oldNames(file, row.replace("[36]", "[37]"))).toHaveLength(1)
+    for (const name of ["gitlab.ts", "opencode.ts", "openrouter.ts"]) {
+      expect(oldNames(file, row.replace(name, `${name}x`))).toHaveLength(1)
+    }
+    expect(oldNames(file, `${row}\n"opencode.ts"`)).toEqual([`${file}:2: "opencode.ts"`])
+  })
+
   test("historical component evidence protects only its exact upstream fixture path and blob", () => {
     const evidence = "docs/audits/evidence/m13-and-native-component-gates.json"
     const receipt = '"packages/codemode/test/fixtures/opencode-v2-openapi.json": "934b22e389f4ae86039967dd8134d750780b025c"'
