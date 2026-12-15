@@ -221,6 +221,7 @@ function summarize(props: ToolProps, t: UiI18n["t"]) {
     item.instruction !== "quoted" || !["quoted", "command-quoted", "blocking-judge-quoted", "blocking-scoped-judge-quoted"].includes(item.oracle),
   ) ?? value.rows[0]
   if (!first) return
+  const contextDrift = value.rows.find((item) => item.oracle === "context-drift")
   return {
     name, scope: scope(value.coverage),
     views: [{
@@ -230,7 +231,7 @@ function summarize(props: ToolProps, t: UiI18n["t"]) {
       label: "",
       witness: value.identity === "matched"
         ? t("ui.planning.criterion", { id: first.id, instruction: first.instruction, oracle: first.oracle })
-        : undefined,
+        : contextDrift && t("ui.planning.contextDrift", { id: contextDrift.id }),
     }],
   }
 }

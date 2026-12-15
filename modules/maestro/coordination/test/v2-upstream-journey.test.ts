@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test"
+import { createHash } from "node:crypto"
 import { Deferred, Effect, Layer, LayerMap, Option, Schema, Stream } from "effect"
 import { LLMClient, LLMEvent, type LLMRequest } from "@orchestra/llm"
 import { AgentV2 } from "@orchestra/core/agent"
@@ -49,7 +50,6 @@ import { MaestroToolsV2 } from "../src/v2/tools"
 import { worktree } from "./fixture/v2-governance"
 
 const planner = AgentV2.ID.make("archie")
-const name = "plan-wind-tunnel"
 const scenario = {
   graph: {
     coverage: "partial",
@@ -72,6 +72,46 @@ const card = {
 }
 const summary = "Hypothesis: schema → export. Unknown: billing. Verify dependencies before adoption."
 
+const wind = {
+  owner, assignment, card, summary, name: "plan-wind-tunnel", input: scenario,
+  description: "Plan a schema rename",
+}
+// Independent, literal acceptance fixture. The provider sees the pin and the inputs, not the expected bytes.
+const artifact = `labels: Normalize labels
+Goal: Preserve exports.
+Excluded: No API changes.
+Expected starting commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Use the project root. Stop on baseline drift, missing inputs or unavailable checks. Proposed scopes and checks grant no permissions.
+Read: ["labels.mjs"]
+Write: ["export.mjs"]
+Source AC-1: spec:1
+[AC-1] Preserve café labels.
+Proposed check for AC-1 (project-root command):
+node labels.mjs
+Produce rows: Normalized records
+On failure: Report divergent labels.
+Return changed paths, output and evidence by criterion. Separate observed results from checks not run.`
+const demand = {
+  target: "task", coverage: "complete", baselineSha: "a".repeat(40),
+  expectedSha256: createHash("sha256").update(artifact).digest("hex"),
+  goal: "Preserve exports.", exclusions: "No API changes.", reads: ["labels.mjs"], writes: ["export.mjs"],
+  items: [{ id: "AC-1", source: "spec:1", instruction: "Preserve café labels.", test: "node labels.mjs" }],
+  slices: [{
+    id: "labels", title: "Normalize labels", reads: ["labels.mjs"], writes: ["export.mjs"], covers: ["AC-1"],
+    inputs: [], output: { id: "rows", description: "Normalized records" }, stop: "Report divergent labels.",
+  }],
+}
+const brief = "Draft a pinned Task only. Do not dispatch or run checks. " + JSON.stringify(demand)
+const handoff = {
+  owner: brief, assignment: "Return the exact proposal. " + brief, name: "plan-handoff", input: demand,
+  description: "Plan export compatibility",
+  card: {
+    outcome: "done", artifacts: [{ kind: "task" }], blockers: [], risks: ["Checks not run."],
+    nextActions: ["Review the proposed bounds before adoption."],
+  },
+  summary: "Proposal only: " + demand.expectedSha256 + "\n" + artifact,
+}
+
 function call(id: string, tool: string, input: Record<string, unknown>) {
   return Stream.fromIterable([
     LLMEvent.stepStart({ index: 0 }),
@@ -92,36 +132,43 @@ function answer(text: string) {
   ])
 }
 
-function observed(request: LLMRequest, id: string) {
-  const part = request.messages.flatMap((message) => message.role === "tool" ? message.content : [])
+function result(request: LLMRequest, id: string) {
+  return request.messages.flatMap((message) => message.role === "tool" ? message.content : [])
     .filter((part) => part.type === "tool-result")
     .find((part) => part.id === id)
+}
+
+function observed(request: LLMRequest, id: string) {
+  const part = result(request, id)
   if (!part || part.result.type === "error") throw new Error("Missing successful " + id + ": " + JSON.stringify(part))
   return Schema.decodeUnknownSync(Schema.String)(part.result.value)
 }
 
 // The provider is scripted. Each continuation must receive the actual preceding tool result;
 // this proves a traversable route, not spontaneous model selection or a rendered UI.
-function turn(request: LLMRequest, index: number): Stream.Stream<LLMEvent> {
+type Case = typeof wind | typeof handoff
+function turn(spec: Case, request: LLMRequest, index: number): Stream.Stream<LLMEvent> {
+  const { name } = spec
+  const last = spec === handoff ? 5 : 4
   const advertised = request.tools.map((tool) => tool.name)
   const prompt = request.messages.filter((message) => message.role === "user").at(-1)?.content
     .flatMap((part) => part.type === "text" ? [part.text] : []).join("\n")
   if (index === 0) {
-    expect(prompt).toContain(owner)
+    expect(prompt).toContain(spec.owner)
     expect(advertised).toContain(TaskTool.name)
     return call("delegate", TaskTool.name, {
-      description: "Plan a schema rename", prompt: assignment, subagent_type: planner, writePaths: [],
+      description: spec.description, prompt: spec.assignment, subagent_type: planner, writePaths: [],
     })
   }
-  if (index === 4) {
+  if (index === last) {
     const returned = observed(request, "delegate")
     expect(returned).toContain("<task_result>")
-    expect(returned).toContain(JSON.stringify(card))
-    const line = returned.split("\n").find((line) => line.startsWith("Hypothesis:"))
-    if (!line) throw new Error("Task did not return an inline proposal")
-    return answer(line)
+    expect(returned).toContain(JSON.stringify(spec.card))
+    const start = returned.indexOf(spec.summary)
+    if (start < 0) throw new Error("Task did not return the complete inline proposal")
+    return answer(returned.slice(start, start + spec.summary.length))
   }
-  expect(prompt).toContain(assignment)
+  expect(prompt).toContain(spec.assignment)
   expect(advertised).not.toContain("maestro_record_plan_revision")
   if (index === 1) {
     expect(advertised).toContain(MaestroArsenal.names.describe)
@@ -131,13 +178,33 @@ function turn(request: LLMRequest, index: number): Stream.Stream<LLMEvent> {
     const descriptor = Schema.decodeUnknownSync(Schema.UnknownFromJsonString)(observed(request, "contract"))
     expect(descriptor).toMatchObject({ name, effects: [] })
     expect(advertised).toContain(MaestroArsenal.names.execute)
-    return call("simulate", MaestroArsenal.names.execute, { name, arguments: scenario })
+    if (spec === handoff) return call("drift", MaestroArsenal.names.execute, {
+      name, arguments: { ...demand, goal: "Replace exports." },
+    })
+    return call("simulate", MaestroArsenal.names.execute, { name, arguments: spec.input })
   }
-  if (index !== 3) throw new Error("Unexpected additional model turn")
+  if (spec === handoff && index === 3) {
+    const denial = result(request, "drift")?.result
+    expect(denial?.type).toBe("error")
+    expect(JSON.stringify(denial)).toContain("stale_artifact")
+    expect(JSON.stringify(denial)).not.toContain("Normalize labels")
+    return call("compose", MaestroArsenal.names.execute, { name, arguments: demand })
+  }
+  if (index !== last - 1) throw new Error("Unexpected additional model turn")
   const response = Schema.decodeUnknownSync(
     Schema.fromJsonString(Schema.Struct({ content: Schema.Array(Schema.Struct({ text: Schema.String })) })),
-  )(observed(request, "simulate"))
-  expect(Schema.decodeUnknownSync(Schema.UnknownFromJsonString)(response.content[0].text)).toEqual({
+  )(observed(request, spec === handoff ? "compose" : "simulate"))
+  const proposal = Schema.decodeUnknownSync(Schema.UnknownFromJsonString)(response.content[0].text)
+  if (spec === handoff) {
+    expect(proposal).toEqual({
+      scope: "proposal-only", target: "task", artifact, sha256: demand.expectedSha256, identity: "matched",
+      links: [{ item: "AC-1", instruction: "[AC-1] Preserve café labels." }],
+      rows: [{ id: "AC-1", instruction: "quoted", oracle: "quoted" }],
+    })
+    const actual = Schema.decodeUnknownSync(Schema.Struct({ artifact: Schema.String, sha256: Schema.String }))(proposal)
+    return answer(["Proposal only: " + actual.sha256, actual.artifact, "```upstream-result", JSON.stringify(spec.card), "```"].join("\n"))
+  }
+  expect(proposal).toEqual({
     scope: "declared-graph",
     coverage: "partial",
     scenarios: [{
@@ -145,12 +212,12 @@ function turn(request: LLMRequest, index: number): Stream.Stream<LLMEvent> {
       unaffected: [], unknown: ["billing"],
     }],
   })
-  return answer([summary, "```upstream-result", JSON.stringify(card), "```"].join("\n"))
+  return answer([spec.summary, "```upstream-result", JSON.stringify(spec.card), "```"].join("\n"))
 }
 
 // Same binding strategy as Core's Task fixture: the production coordinator drains the
 // matching registered runner even when the parent is waiting for a child to finish.
-const journey = Effect.gen(function* () {
+const journey = (spec: Case) => Effect.gen(function* () {
   const directory = AbsolutePath.make(yield* worktree)
   const data = yield* worktree
   const ready = yield* Deferred.make<SessionRunner.Interface>()
@@ -171,7 +238,7 @@ const journey = Effect.gen(function* () {
   const client = Layer.succeed(LLMClient.Service, LLMClient.Service.of({
     prepare: () => Effect.die("Unexpected provider metadata request"),
     generate: () => Effect.die("Unexpected provider generation"),
-    stream: (request) => Stream.unwrap(Effect.sync(() => turn(request, requests.push(request) - 1))),
+    stream: (request) => Stream.unwrap(Effect.sync(() => turn(spec, request, requests.push(request) - 1))),
   }))
   const host = AppNodeBuilder.build(
     LayerNode.group([
@@ -248,13 +315,15 @@ const journey = Effect.gen(function* () {
     const parent = yield* sessions.create({
       location: { directory }, agent: AgentV2.defaultID, model: ModelV2.Ref.make({ providerID, id }),
     })
-    yield* sessions.prompt({ sessionID: parent.id, prompt: { text: owner }, resume: false })
+    yield* sessions.prompt({ sessionID: parent.id, prompt: { text: spec.owner }, resume: false })
     yield* sessions.resume(parent.id)
-    const children = (yield* sessions.list()).filter((session) => session.parentID === parent.id)
+    const listed = yield* sessions.list()
+    const children = listed.filter((session) => session.parentID === parent.id)
     expect(children).toHaveLength(1)
     const child = children[0]
     expect(child.agent).toBe(planner)
-    expect(requests).toHaveLength(5)
+    expect(listed.some((session) => session.parentID === child.id)).toBe(false)
+    expect(requests).toHaveLength(spec === handoff ? 6 : 5)
     const database = yield* Database.Service
     const store = yield* SessionStore.Service
     expect(WriteRootsV2.read(yield* store.permissions(child.id))).toEqual([])
@@ -270,7 +339,10 @@ const journey = Effect.gen(function* () {
       .filter((part) => part.type === "tool")
     expect(parts.map((part) => [part.id, part.name, part.state.status])).toEqual([
       ["contract", MaestroArsenal.names.describe, "completed"],
-      ["simulate", MaestroArsenal.names.execute, "completed"],
+      ...(spec === handoff ? [
+        ["drift", MaestroArsenal.names.execute, "error"],
+        ["compose", MaestroArsenal.names.execute, "completed"],
+      ] : [["simulate", MaestroArsenal.names.execute, "completed"]]),
     ])
     const tasks = parentMessages.flatMap((message) => message.type === "assistant" ? message.content : [])
       .filter((part) => part.type === "tool")
@@ -279,15 +351,18 @@ const journey = Effect.gen(function* () {
       id: "delegate", name: TaskTool.name,
       state: { status: "completed", structured: {
         agent: planner, sessionID: child.id, parentSessionId: parent.id,
-        structured: { upstreamResult: card },
+        structured: { upstreamResult: spec.card },
       } },
     })
     expect(parentMessages.at(-1)).toMatchObject({
-      type: "assistant", finish: "stop", content: [expect.objectContaining({ type: "text", text: summary })],
+      type: "assistant", finish: "stop", content: [expect.objectContaining({ type: "text", text: spec.summary })],
     })
     expect((yield* coordinator.active).size).toBe(0)
   }).pipe(Effect.provide(host))
 })
 
 test("a native planning Task returns a partial wind-tunnel witness to Maestro without adoption", () =>
-  Effect.runPromise(Effect.scoped(journey)))
+  Effect.runPromise(Effect.scoped(journey(wind))))
+
+test("a native planning Task rejects stale bytes and returns the pinned Task proposal without dispatch", () =>
+  Effect.runPromise(Effect.scoped(journey(handoff))))

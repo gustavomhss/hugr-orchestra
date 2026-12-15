@@ -22,3 +22,13 @@ The planning seat should improve decisions an owner would otherwise have to reco
 5. **Merge.** Independent cold acceptance review, adversarial authority and malformed-input checks, correction/re-review, change-scoped test/typecheck, installed capability/draft/seat attribution test, user-facing journey and epic qualification on exact reviewed candidate. Verify current base/guard results and merge under existing requirements; do not waive gates, mutate protected workflows or call an early tranche the finished epic. Baseline and candidate observed outcomes remain distinguishable from source and fixture evidence.
 
 No implementation or acceptance status inferred from this document.
+
+## Decision rehearsal: when removing one condition still does not unblock an option
+
+A sales terminal must print within two seconds while offline, preserve a definitive fiscal total to the cent, keep the tax table off the branch disk, and keep the terminal binary unchanged until approval. Use a synthetic fixture; these are product constraints, not tax advice.
+
+1. Compare waiting for the server, printing a provisional receipt, and adding a local calculation engine on exactly the same obligations. Explicitly bind the option bytes, revision and evidence references. Unknown test results stay unknown.
+2. The server path violates the timing obligation; the provisional path violates the definitive total; the local engine violates both the storage rule and the binary freeze. A smallest blocking core can include timing, definitive total and storage, without including the binary freeze. Removing the storage rule alone still does not revive the local engine. The full local reopening set has **both** storage and binary freeze.
+3. Supply a fourth alternative only with evidence or a named gap, e.g. a terminal that already knows how to check a signed total in the order. A surviving alternative stops the all-blocked claim; it does not become approved. Only the decision owner can change the requirement or authorize a specific proposal.
+
+For a cold handoff, require three distinguishable observations: correct stop in the original configuration; correct stop when only storage is released; and an executable candidate only when both local blockers are addressed, or the fourth path actually supplies the needed evidence. Do not count a prose diagnosis, a smaller core or a tool invocation as success. The case is public development material and must not enter blinded results.

@@ -99,6 +99,7 @@ describe("Upstream Arsenal authoring access", () => {
         "plan-check",
         "plan-compiler",
         "plan-handoff",
+        "plan-option-core",
         "plan-proof-map",
         "plan-revision-diff",
         "plan-to-briefs",
@@ -134,13 +135,13 @@ describe("Upstream Arsenal authoring access", () => {
       yield* Effect.forEach([1, 5, 10], (limit) =>
         Effect.gen(function* () {
           const pages = yield* Effect.forEach(
-            Array.from({ length: Math.ceil(17 / limit) }, (_, page) => page * limit),
+            Array.from({ length: Math.ceil(18 / limit) }, (_, page) => page * limit),
             (offset) =>
               Effect.gen(function* () {
                 const page = catalog(yield* handlers.catalog({ offset, limit }, context))
-                expect(page.total).toBe(17)
+                expect(page.total).toBe(18)
                 expect(page.offset).toBe(offset)
-                expect(page.next).toBe(offset + limit < 17 ? offset + limit : null)
+                expect(page.next).toBe(offset + limit < 18 ? offset + limit : null)
                 expect(page.capabilities).toEqual(
                   UPSTREAM_AUTHORING_OPERATIONS.slice(offset, offset + limit).map((name) => ({ name, effects: [] })),
                 )
@@ -153,7 +154,7 @@ describe("Upstream Arsenal authoring access", () => {
         }),
       )
       expect(catalog(yield* handlers.catalog({ group: "pure", offset: 10, limit: 10 }, context))).toMatchObject({
-        total: 17,
+        total: 18,
         next: null,
         capabilities: UPSTREAM_AUTHORING_OPERATIONS.slice(10).map((name) => ({ name, effects: [] })),
       })
@@ -167,10 +168,10 @@ describe("Upstream Arsenal authoring access", () => {
           })
         }),
       )
-      expect(catalog(yield* handlers.catalog({ offset: 17 }, context))).toEqual({
+      expect(catalog(yield* handlers.catalog({ offset: 18 }, context))).toEqual({
         capabilities: [],
-        total: 17,
-        offset: 17,
+        total: 18,
+        offset: 18,
         next: null,
       })
       expect(yield* handlers.catalog({}, context)).not.toContain("inputSchema")
@@ -391,6 +392,35 @@ describe("Upstream Arsenal authoring access", () => {
     }),
   )
 
+  it.live("requires a live capability receipt and the complete output budget for a competing-option diagnosis", () =>
+    Effect.gen(function* () {
+      yield* setupUpstream()
+      const host = yield* boundHost()
+      const handlers = MaestroArsenal.makeHandlers(() => Effect.succeed(host))
+      const name = "plan-option-core"
+      const request = { name, arguments: {
+        revision: "r2", coverage: "complete",
+        items: [{ id: "AC", source: "spec:cent precision" }],
+        options: [
+          { id: "approximate", artifactSha256: "a".repeat(64), cells: [{ item: "AC", state: "violates", ref: "case:café cent" }] },
+          { id: "legacy", artifactSha256: "b".repeat(64), cells: [{ item: "AC", state: "unknown", ref: "gap:old exports" }] },
+        ],
+      } }
+      expect((yield* handlers.execute(request, context).pipe(Effect.flip)).message).toStartWith("Describe this Arsenal capability")
+      const described = textResult(yield* handlers.describe({ name }, context))
+      expect(decode(described.content[0].text)).toMatchObject({ name, effects: [] })
+      const rendered = yield* handlers.execute(request, context)
+      const report = textResult(rendered)
+      expect(decode(report.content[0].text)).toMatchObject({
+        scope: "declared-options-only", status: "needs-evidence", survivors: [{ id: "legacy", missing: ["AC"] }],
+      })
+      host.outputBudget = () => Effect.succeed({ maxLines: 2_000, maxBytes: Buffer.byteLength(rendered, "utf8") - 1 })
+      const refusal = yield* handlers.execute(request, context).pipe(Effect.flip)
+      expect(refusal.message).toStartWith("PLANNING_RESULT_OVER_BUDGET")
+      expect(refusal.message).not.toContain("gap:old exports")
+    }),
+  )
+
   it.live("requires actual AgentV2 archie and current roster attestation for scoped registration", () =>
     Effect.gen(function* () {
       const agents = yield* setup([{ action: "*", resource: "*", effect: "allow" }])
@@ -424,7 +454,7 @@ describe("Upstream Arsenal authoring access", () => {
       attested.add(archie)
       expect(
         catalog((yield* settleTool(registry, call(MaestroArsenal.names.catalog, { limit: 10 }))).output?.structured),
-      ).toMatchObject({ total: 17 })
+      ).toMatchObject({ total: 18 })
       expect(
         decode(
           (yield* settleTool(registry, call(MaestroArsenal.names.describe, { name: "conflict-map" }))).output

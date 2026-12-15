@@ -10,7 +10,7 @@ const sourceNames = ["anchor-gen", "brief-usage-check", "conflict-map", "context
 
 test("catalog preserves frozen source capabilities, includes explicit extensions and survives descriptor mutation", async () => {
   const tools = await Arsenal.list()
-  const currentNames = [...sourceNames, "plan-handoff", "plan-proof-map", "plan-revision-diff", "plan-wind-tunnel"].toSorted()
+  const currentNames = [...sourceNames, "plan-handoff", "plan-option-core", "plan-proof-map", "plan-revision-diff", "plan-wind-tunnel"].toSorted()
   expect(tools.map((tool) => tool.name)).toEqual(currentNames)
   expect(new Set(tools.map((tool) => tool.name)).size).toBe(currentNames.length)
   for (const tool of tools) {

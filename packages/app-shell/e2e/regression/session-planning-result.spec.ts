@@ -109,6 +109,18 @@ test("matched digest still distinguishes advisory checks from execution", async 
   await expect(card).toContainText("No execution evidence")
 })
 
+for (const identity of ["stale", "unknown"] as const) {
+  test("shows only the context discrepancy for a " + identity + " proof", async ({ page }) => {
+    const card = await show(page, "plan-proof-map", result({
+      ...proof, identity, rows: [{ ...proof.rows[0], oracle: "context-drift" }],
+    }))
+    await expect(card).toContainText(identity === "stale" ? "Stale artifact" : "No reference digest")
+    await expect(card).toContainText("Criterion contract · Declared judge files differ from the supplied list")
+    await expect(card).toContainText("No execution evidence")
+    await expect(card).not.toContainText("Supplied digest matches")
+  })
+}
+
 for (const sample of [
   { label: "budget", output: "WIND_TUNNEL_RESULT_OVER_BUDGET" },
   { label: "outer error", output: result(wind).replace("{", '{"isError":true,') },
@@ -171,7 +183,8 @@ test("Relay handoff matches sorted rows to step-ordered links without previewing
   const artifact = JSON.stringify({
     brief: "Summarize the menu",
     work_packages: links.map((entry) => ({
-      id: entry.step, title: entry.item, kind: "execute", instructions: entry.instruction,
+      id: entry.step, title: entry.item, kind: "execute",
+      instructions: entry.step === judged.step ? entry.instruction + "\n" + judged.instruction : entry.instruction,
       checklist: [{ id: entry.item, assert: entry.assert, cmd: "node verify.mjs" },
         ...(entry.step === judged.step ? [{ id: judged.item, assert: judged.assert, judge: "Compare exact values.",
           blocking: true, paths, context: paths }] : [])],

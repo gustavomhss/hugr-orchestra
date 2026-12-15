@@ -15,6 +15,7 @@ import { windTunnelSchema } from "./wind-tunnel"
 import { proofMapSchema } from "./proof-map"
 import { handoffSchema } from "./handoff"
 import { revisionDiffSchema } from "./revision-diff"
+import { optionCoreDescriptor } from "./option-core"
 
 const exactSites = { ...stringsSchema, description: "Exact POSIX paths or inclusive :Lstart-end ranges. Unescaped * or ? yields PATTERN_SCOPE_UNRESOLVED/HOLD until expanded via repo-mapper. Escape literal *, ? and backslash with a backslash; brackets are literal filename characters." }
 const paths = { id: stringSchema, writes: exactSites, reads: exactSites, appendOnly: exactSites }
@@ -47,6 +48,7 @@ const entries = new Map([
   ...definitions.map(([name, description, inputSchema, effects]) => ({ name, description, inputSchema, effects })),
   ...Object.values(acquisitionDescriptors),
   ...Object.values(governanceToolDescriptors),
+  optionCoreDescriptor,
 ].map((descriptor) => [descriptor.name, { descriptor, modulePath: `./tools/${descriptor.name}.ts` }]))
 
 export function descriptor(name: string): Descriptor {
@@ -91,7 +93,9 @@ export async function execute(name: string, args: unknown, context?: ArsenalCont
           ? await import("./tools/plan-revision-diff")
           : name === "plan-handoff"
             ? await import("./tools/plan-handoff")
-            : await import(entry.modulePath)
+            : name === "plan-option-core"
+              ? await import("./tools/plan-option-core")
+              : await import(entry.modulePath)
     return module.default as Tool
   }
   return load().then(async (tool) => {

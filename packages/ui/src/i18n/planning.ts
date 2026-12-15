@@ -20,4 +20,5 @@ export const PLANNING_COPY = {
   "ui.planning.unknown": "No reference digest · Check the source",
   "ui.planning.matched": "Supplied digest matches",
   "ui.planning.criterion": "Criterion {{id}} · Instruction: {{instruction}} · Check: {{oracle}}",
+  "ui.planning.contextDrift": "Criterion {{id}} · Declared judge files differ from the supplied list",
 } as const

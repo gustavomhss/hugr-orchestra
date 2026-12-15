@@ -92,8 +92,16 @@ it.live("the planning bundle extracts the shipped skill and executes its lazy ha
             target: "task", coverage: "complete", artifact: handoff.artifact,
             expectedSha256: handoff.sha256, items: [{ id: item.id, test: item.test }], links: handoff.links,
           })
+          const alternatives = await native("plan-option-core", {
+            revision: "draft", coverage: "complete", items: [{ id: "AC-1", source: "spec:1" }],
+            options: [
+              { id: "replay", artifactSha256: "a".repeat(64), cells: [{ item: "AC-1", state: "violates", ref: "case:rounding" }] },
+              { id: "approximate", artifactSha256: "b".repeat(64), cells: [{ item: "AC-1", state: "violates", ref: "case:minor-units" }] },
+            ],
+          })
           console.log(JSON.stringify({ content, effects: descriptor.effects, report: JSON.parse(result.content[0].text),
-            companion: { direct: diff.direct, proposed: handoff.scope, identity: proof.identity, evidence: proof.rows } }))
+            companion: { direct: diff.direct, proposed: handoff.scope, identity: proof.identity, evidence: proof.rows,
+              alternatives: { status: alternatives.status, core: alternatives.core } } }))
         `,
       },
     }
@@ -125,6 +133,7 @@ it.live("the planning bundle extracts the shipped skill and executes its lazy ha
       companion: {
         direct: [{ id: "plan", reasons: ["fingerprint"] }],
         proposed: "proposal-only", identity: "matched",
+        alternatives: { status: "all-blocked", core: ["AC-1"] },
         evidence: [{ id: "AC-1", instruction: "quoted", oracle: "quoted" }],
       },
       report: {

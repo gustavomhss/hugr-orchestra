@@ -13,6 +13,7 @@ export const UPSTREAM_AUTHORING_OPERATIONS = Object.freeze([
   "plan-check",
   "plan-compiler",
   "plan-handoff",
+  "plan-option-core",
   "plan-proof-map",
   "plan-revision-diff",
   "plan-to-briefs",

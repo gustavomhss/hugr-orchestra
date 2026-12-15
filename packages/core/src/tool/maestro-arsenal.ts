@@ -286,7 +286,8 @@ export function makeHandlers<C extends Invocation>(resolve: (context: C) => Effe
           return JSON.stringify(response)
         }
         const serialized = JSON.stringify(pending.success)
-        if (input.name === "plan-wind-tunnel" || input.name === "plan-proof-map" || input.name === "plan-revision-diff" || input.name === "plan-handoff") {
+        if (input.name === "plan-wind-tunnel" || input.name === "plan-proof-map" || input.name === "plan-revision-diff" ||
+          input.name === "plan-handoff" || input.name === "plan-option-core") {
           const budget = yield* host.outputBudget()
           const lines = serialized.split("\n").length
           if (!Number.isSafeInteger(budget.maxLines) || !Number.isSafeInteger(budget.maxBytes) || budget.maxLines < lines || budget.maxBytes < Buffer.byteLength(serialized, "utf8"))
