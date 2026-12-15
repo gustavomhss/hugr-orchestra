@@ -13,6 +13,20 @@ Fluxo mínimo:
 
 Escalação somente para mudança material ambígua (autoridade, contrato, comportamento ou evidência insuficiente). Os pareceres e recibos da qualificação histórica permanecem intactos. A diretriz de hoje prevalece sobre a logística formal de revisão descrita nos checkpoints anteriores, sem alterar o protocolo de admissão nativa.
 
+## Preparo incremental na dev — 15/12/2026
+
+O [PR #2029](https://github.com/gustavomhss/hugr-orchestra/pull/2029) integrou o preparo incremental em `8dc675a17d721741b5394ef2e1e53834179eeea1`. A [execução pós-merge](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49458351434) passou nos 15 testes e no guard documental com 190 entradas, 22 fontes alteradas desde a base do mapa e zero pendências documentais. A primeira execução incluiu as mudanças acumuladas desde #2021, inclusive a correção do Maestro em #2028. Nos pushes seguintes, o fluxo limita o preparo aos escopos afetados pelo push que ainda divergem da geração instalada.
+
+O [relatório nativo](merge-maintenance/20261215/8dc675a/report.json) registra 19 resultados alterados, 11 mudanças exclusivas de dependência e 160 tuplas preservadas. Apenas dois corpos mudaram, `s1.api.schema-contracts` e `s3-l1-maestro`. As demais alterações de resultado incluem evidências de manutenção. Os três candidatos foram reproduzidos byte a byte. S2 e S5 permanecem na geração anterior.
+
+| Pedido | Entradas | Resultados alterados | Só dependências | SHA-256 do pedido |
+| --- | ---: | ---: | ---: | --- |
+| [S1](merge-maintenance/20261215/8dc675a/S1.json) | 69 | 7 | 5 | `e2f3d99375ceec03ebffccb27abdb905adb56ca7b9480098c976a1396f11a474` |
+| [S3](merge-maintenance/20261215/8dc675a/S3.json) | 11 | 10 | 1 | `7f8534526abb4e570b04c2400da5de7a47f445c3dee7540d575b38bd6f813cd9` |
+| [S4](merge-maintenance/20261215/8dc675a/S4.json) | 15 | 2 | 5 | `215eddcd0ffa6e89e0eb26c4747224c9ce562e7450e9f63d56fc38cbd358dde6` |
+
+A geração publicada continua no corte #2021. O preparo não emite aprovações. A publicação requer dois pareceres independentes para cada nova identidade e uma nova ativação governada. O [procedimento de recuperação](https://github.com/gustavomhss/hugr-orchestra/blob/8dc675a17d721741b5394ef2e1e53834179eeea1/modules/atlas/docs/genesis-maintenance/README.md#incremental-native-preparation) usa o ZIP instalado se a referência de CI `16836757322` expirar. Retenção prevista até 14/01/2027 02h32 UTC.
+
 ## Geração publicada e lida no Desktop Linux
 
 A geração `6bd63d878f21d8e27c9ba04826eeb3e95b5300039a7ed22ae0380bd0d5a6ca5d` passou em [uma execução isolada](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49450329104) e [uma reprodução independente no CI](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49451236285). Ambas publicaram os cinco manifestos, ativaram o primeiro conjunto no ambiente descartável, instalaram a cópia em um projeto separado e serviram os 190 documentos pela rota `/api/atlas/genesis/knowledge`. Os [190 hashes](merge-maintenance/20261213/installed-release/readback.json), os pares de revisores e os cinco manifestos coincidiram. O projeto de controle recebeu `not-configured`.
