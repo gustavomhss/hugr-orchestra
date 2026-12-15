@@ -1,0 +1,52 @@
+name: Observe Bun turn transport on loopback
+on:
+  push:
+    branches: [codex/turn-transport]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version-file: package.json
+      - name: Compare silent waits and a live event stream over 320 seconds
+        run: |
+          cat > "$RUNNER_TEMP/observe.ts" <<'TS'
+          import { createServer } from "node:http"
+          import { once } from "node:events"
+          const server = createServer((req, res) => {
+            if (req.url === "/events") {
+              res.writeHead(200, { "content-type": "text/event-stream" })
+              res.write(": connected\n\n")
+              const ping = setInterval(() => res.write(": tick\n\n"), 20000)
+              res.on("close", () => clearInterval(ping))
+              setTimeout(() => res.end("data: done\n\n"), 320000)
+              return
+            }
+            setTimeout(() => res.writeHead(204).end(), 320000)
+          })
+          server.listen(0, "127.0.0.1")
+          await once(server, "listening")
+          const base = "http://127.0.0.1:" + server.address().port
+          console.log({ version: Bun.version, override: process.env.BUN_CONFIG_HTTP_IDLE_TIMEOUT ?? "none" })
+          const rows = await Promise.all(["wait-default", "wait-signal", "events"].map(async route => {
+            const start = performance.now()
+            const options = { method: route === "events" ? "GET" : "POST", signal: AbortSignal.timeout(350000) }
+            const result = await fetch(base + "/" + route, route === "wait-signal" ? {...options, timeout:false} : options)
+              .then(async response => { await response.text(); return {status:response.status} })
+              .catch(e => ({name:e.name, code:e.code, message:e.message}))
+            const row = { route, elapsed: Math.round(performance.now() - start), ...result }
+            console.log(JSON.stringify(row))
+            return row
+          }))
+          server.closeAllConnections()
+          server.close()
+          if (rows[1].status !== 204 || rows[2].status !== 200) process.exitCode = 1
+          TS
+          bun "$RUNNER_TEMP/observe.ts"
