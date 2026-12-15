@@ -151,8 +151,19 @@
     ],
     "sources": {
       "packages/core/test/rename-guard.test.ts": "100644:e48ba7b2c2886a3913258c362f9912eed6ed5882",
-      "packages/core/test/test-omni-control.test.ts": "100644:223f56ff4dab97004e063ab5b3e180e9734b2657"
+      "packages/core/test/test-omni-control.test.ts": "100644:b3bbd1e5a767204fa0b5cd6254e9949a65f8bce6"
     },
-    "note": "The rename guard now recognizes the Zen plugin basename only in the pinned S1 provider row and rejects its use in other rows or files. The Omni control requires the Genesis CLI refresh test alongside the existing companion and attachment tests. The support entry still routes to the same test families. The watch map and workflow remain unchanged."
+    "note": "The rename guard now recognizes the Zen plugin basename only in the pinned S1 provider row and rejects its use in other rows or files. The Omni control requires the Genesis CLI refresh test alongside the existing companion and attachment tests. The support entry still routes to the same test families. The watch map and Genesis bundle workflow remain unchanged. Site preflight now limits declared Omni scope to six Maestro and two CLI test invocations. Mutation tests reject broader assignments and changes to the commands or their working directories. Core board and budget checks retain suite scope."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S5:platform200:b-02",
+      "S5:platform200:manifest"
+    ],
+    "sources": {
+      "packages/script/test/module-boundaries.test.ts": "100644:2bce3753e6388c3b217043bf94cb2634c2b20c05"
+    },
+    "note": "The module boundary tests share a read-only Git baseline and copy it before ledger mutations. The gate, rule inventory, repository ownership and five-second test limit are unchanged. The existing Platform200 entries and their navigation still apply."
   }
 ]
