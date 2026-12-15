@@ -1,0 +1,44 @@
+{
+  "diagnosticOnly": true,
+  "run": "49437810868",
+  "head": "c007f0ecdd9820e5923255c9a839304b20b8c81b",
+  "image": "20261207.389.1",
+  "kernel": "10.0.20348",
+  "model": "AMD EPYC 7763 64-Core Processor                ",
+  "gitHash": "e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0",
+  "processes": {
+    "parent": {
+      "name": "bash",
+      "class": "BelowNormal",
+      "base": 6,
+      "threads": [
+        6
+      ]
+    },
+    "node": {
+      "name": "node",
+      "class": "BelowNormal",
+      "base": 6,
+      "threads": [
+        6
+      ]
+    },
+    "git": {
+      "name": "git",
+      "class": "BelowNormal",
+      "base": 6,
+      "threads": [
+        6
+      ]
+    },
+    "observer": {
+      "name": "powershell",
+      "class": "BelowNormal",
+      "base": 6,
+      "threads": [
+        6,
+        8
+      ]
+    }
+  }
+}

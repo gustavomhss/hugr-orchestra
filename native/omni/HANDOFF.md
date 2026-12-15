@@ -6,9 +6,9 @@
 O CI 49436164540 reprovou na conferência de eventos. A auditoria 49437362684
 reconstruiu as 40.960 chamadas dos arquivos existentes, sem executar novo benchmark.
 A redução do ambiente aumentou de 216 para 238 as criações acima de 3 ms no Server 2022.
-Rejeitar a intervenção. A disputa entre os comandos Git persiste. Verificar a prioridade de
-base herdada antes de nova proposta, sem ajustá-la. Manter os critérios, a reprovação da
-calibração e o bloqueio de margem, oficial, integração e publicação.
+Rejeitar a intervenção. A disputa entre os comandos Git persiste. O [inventário 49437810868](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49437810868)
+mostrou a mesma base 6 em Bash, Node e Git nos dois sistemas. Não alterar prioridades.
+Manter o critério, a reprovação da calibração e o bloqueio de margem, oficial e publicação.
 
 ## 14/12/2026 · Concorrência entre comandos Git no K4 v2
 

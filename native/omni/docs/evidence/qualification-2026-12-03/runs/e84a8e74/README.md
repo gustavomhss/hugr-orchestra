@@ -108,3 +108,24 @@ Essa verificação não exige medir latência. Não alterar prioridades, escolhe
 resultado ou repetir a calibração. Nenhuma alteração de produto, critério ou amostragem.
 Não integrar as branches de diagnóstico, auditoria ou dados. Margem e oficial bloqueados.
 Sem merge, tag, staging ou publicação.
+
+## Verificação complementar da prioridade de base
+
+[Inventário 49437810868](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49437810868),
+tentativa 1, [fonte c007f0ec](https://github.com/gustavomhss/hugr-orchestra/blob/c007f0ecdd9820e5923255c9a839304b20b8c81b/.github/omni-k4/priority.mjs),
+[hashes](priority/artifacts.json). Observação de configuração, sem latência nem mudança de
+prioridade. Nos dois sistemas, o caminho Bash → Node → Git mostrou a classe BelowNormal
+e base 6 nos três processos e em suas threads observadas. As imagens e o Git conferem com
+o estudo. O [Server 2022](priority/priority-windows-2022/priority.json) informou EPYC 7763
+e o [Server 2025](priority/priority-windows-2025/priority.json) informou EPYC 9V45.
+
+O Git leu uma entrada vazia com hash-object. Nenhum processo Rust de QA ou supervisor foi
+medido nesse inventário. É outra VM. O inventário não comprova a prioridade de cada thread
+da captura anterior. A [prioridade de base](https://learn.microsoft.com/en-us/windows/win32/procthread/scheduling-priorities)
+e a [prioridade dinâmica](https://learn.microsoft.com/en-us/windows/win32/procthread/priority-boosts)
+são distintas. O caminho observado não sustenta a hipótese de que o Git já inicie com
+vantagem sobre o Node. Não recomendar ajuste de prioridade com esse resultado.
+
+Encerrar a hipótese de limpeza do ambiente. Nenhum resultado válido permite promover
+o experimento a controle. Preservar os dados e a configuração até haver uma intervenção
+capaz de separar a disputa interna sem favorecer um braço.
