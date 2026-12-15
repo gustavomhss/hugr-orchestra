@@ -13,6 +13,12 @@ Fluxo mínimo:
 
 Escalação somente para mudança material ambígua (autoridade, contrato, comportamento ou evidência insuficiente). Os pareceres e recibos da qualificação histórica permanecem intactos. A diretriz de hoje prevalece sobre a logística formal de revisão descrita nos checkpoints anteriores, sem alterar o protocolo de admissão nativa.
 
+## Geração publicada e lida no Desktop Linux
+
+A geração `6bd63d878f21d8e27c9ba04826eeb3e95b5300039a7ed22ae0380bd0d5a6ca5d` passou em [uma execução isolada](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49450329104) e [uma reprodução independente no CI](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49451236285). Ambas publicaram os cinco manifestos, ativaram o primeiro conjunto no ambiente descartável, instalaram a cópia em um projeto separado e serviram os 190 documentos pela rota `/api/atlas/genesis/knowledge`. Os [190 hashes](merge-maintenance/20261213/installed-release/readback.json), os pares de revisores e os cinco manifestos coincidiram. O projeto de controle recebeu `not-configured`.
+
+A geração corresponde ao produto `e9daeb27191678757a94a1a4ae026ef81b4e22e4` (#2021). A [ratificação do coordenador](https://github.com/gustavomhss/hugr-orchestra/blob/a20df21a82501c7b1dd387120719e1ef08f954cc/docs/atlas-genesis-requalification/merge-maintenance/20261213/isolated-release/ratification.json) vale apenas para as operações isoladas. Consulte os [recibos da instalação](merge-maintenance/20261213/installed-release/README.md) e o impacto posterior dos merges #2024 e #2026. A instalação em estações de trabalho e o consumo por agentes em tarefas reais permanecem sem comprovação.
+
 ## Duas revisões de binding por candidato — 14/12/2026 (São Paulo)
 
 Os dois revisores de IA independentes avaliaram os cinco pedidos em lotes separados. Os [dez pareceres e respectivos hashes](merge-maintenance/20261213/genesis-bindings/index.json) registram PASS para o vínculo incremental em S1 a S5. Cada revisor conferiu 190 tuplas e 246 critérios, com o alcance e as limitações registrados em cada resposta. Ambos receberam visões filtradas, sem os votos anteriores, e se apoiaram na conferência dos bytes originais pelo operador para os trechos omitidos. A revisão mantém o alcance das evidências históricas.

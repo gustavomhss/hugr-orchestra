@@ -1,0 +1,11 @@
+{
+  "at": "32fed89da7a4e5abd192139c9f806c8a9c9d5dfa65b45184bb1a8bdd38014b46",
+  "emitted": true,
+  "mount": {
+    "candidate": "46f9b84f4f997da79f59813bb4206fef045c4d793eb9a10fd0408e181aa274dc",
+    "manifest": "5c181e6c01eafc84e4b8eef6cbf62171ecea195da05b219ac3170c1b164f8b2e",
+    "root": "/home/runner/work/_temp/atlas-five/stores/atlas-continuity-rag-genesis",
+    "scope": "atlas-continuity-rag-genesis"
+  },
+  "publication_sha256": "6e83e96b20291fb2ffb7d263f2c70600e8ba3de39e2044ff97ea874626758649"
+}
