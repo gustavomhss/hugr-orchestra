@@ -1,6 +1,6 @@
 export * as OmniSpawner from "./omni-spawner"
 
-// The Effect ChildProcessSpawner over hugr-omni (integration plan WP1: D-L1, D-L3..D-L6, D-L12, R2-1..R2-4, R2-17).
+// The Effect ChildProcessSpawner over hugr-fabric (integration plan WP1: D-L1, D-L3..D-L6, D-L12, R2-1..R2-4, R2-17).
 // cross-spawn-spawner.ts builds it when ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER is 1 or strict and hands it the legacy
 // spawn function for what omni does not support: `1` delegates, `strict` refuses. A cmd.exe
 // shell runs through omni too, with Node's verbatim command line (WP8b).
@@ -90,7 +90,7 @@ type Spawn = (
 ) => Effect.Effect<ChildProcessHandle, PlatformError.PlatformError, Scope.Scope>
 
 /**
- * Builds the omni spawn function. Loads hugr-omni now and fails loudly (a defect) when the addon or the supervisor is
+ * Builds the omni spawn function. Loads hugr-fabric now and fails loudly (a defect) when the addon or the supervisor is
  * missing: a caller that asked for omni never falls back silently (D-L2).
  */
 export const make = Effect.fnUntraced(function* (input: {
@@ -163,13 +163,13 @@ export function program(command: ChildProcess.StandardCommand): { file: string; 
 
 /**
  * The child's environment, always passed with inheritEnv:false (D-L3): process.env under `env` when the command
- * inherits (extendEnv, or no env at all, as Node does), otherwise `env` alone. HUGR_OMNI_* never reaches a child.
+ * inherits (extendEnv, or no env at all, as Node does), otherwise `env` alone. HUGR_FABRIC_* never reaches a child.
  */
 export function environment(opts: ChildProcess.CommandOptions) {
   if (opts.extendEnv || opts.env === undefined) return Omni.childEnv(opts.env)
   return Object.fromEntries(
     Object.entries(opts.env).filter(
-      (entry): entry is [string, string] => entry[1] !== undefined && !entry[0].toUpperCase().startsWith("HUGR_OMNI_"),
+      (entry): entry is [string, string] => entry[1] !== undefined && !(entry[0].toUpperCase().startsWith("HUGR_FABRIC_") || entry[0].toUpperCase().startsWith("HUGR_OMNI_")),
     ),
   )
 }
@@ -341,7 +341,7 @@ function stop(child: Omni.Child, after: Duration.Input | undefined, command: Chi
   return Effect.timeoutOrElse(ask(millis(after) ?? STOP_GRACE_MS), { duration: after, orElse: () => ask(0) })
 }
 
-/** OmniError code → PlatformError tag (plan WP1). */
+/** FabricError code → PlatformError tag (plan WP1). */
 function fromOmni(method: string, err: unknown, command: ChildProcess.Command) {
   const code = typeof err === "object" && err !== null && "code" in err ? String(err.code) : undefined
   const tag = (

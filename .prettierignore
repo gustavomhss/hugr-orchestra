@@ -7,7 +7,7 @@ modules/atlas/boundary/src/generated/
 # Exact-byte projections belong to own-snapshot-materialize, not the general formatter.
 foundation/atlas/.orchestra/skills/own/
 modules/atlas/.orchestra/skills/own/
-# hugr-omni keeps its own gate (native/omni/scripts/ci.mjs).
+# hugr-fabric keeps its own gate (native/omni/scripts/ci.mjs).
 native/omni/**
 # Exact-byte palette stylesheets belong to packages/app-shell/script/orchestra-palettes.ts.
 packages/app/src/orchestra/palette/generated/

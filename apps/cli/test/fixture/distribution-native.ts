@@ -18,7 +18,7 @@ export const target = `${process.platform === "win32" ? "windows" : process.plat
 export const versions = ["1.18.27", "1.18.28"] as const
 export const sha256 = (bytes: string | Uint8Array) => createHash("sha256").update(bytes).digest("hex")
 
-// Allow-listing removes provider credentials, npm config, HUGR_OMNI_* and all
+// Allow-listing removes provider credentials, npm config, HUGR_FABRIC_* and all
 // inherited ORCHESTRA_* overrides, including launcher and spawner overrides.
 export async function sandbox(directory: string) {
   await Promise.all(["home", "config", "data", "state", "cache", "tmp", "outside"].map((name) =>
@@ -147,8 +147,8 @@ export async function buildVersions(directory: string, artifacts?: { omni: strin
   const oracle = await captureOracle() // Canonical bytes captured before either compile.
   const release = resolve(cli, "../../native/omni/target/release")
   const companions = [
-    { source: join(release, process.platform === "win32" ? "hugr_omni_node.dll" : process.platform === "darwin" ? "libhugr_omni_node.dylib" : "libhugr_omni_node.so"), path: "bin/hugr_omni.node" },
-    { source: join(release, `hugr-omni-supervisor${process.platform === "win32" ? ".exe" : ""}`), path: `bin/hugr-omni-supervisor${process.platform === "win32" ? ".exe" : ""}` },
+    { source: join(release, process.platform === "win32" ? "hugr_fabric_node.dll" : process.platform === "darwin" ? "libhugr_fabric_node.dylib" : "libhugr_fabric_node.so"), path: "bin/hugr_fabric.node" },
+    { source: join(release, `hugr-fabric-supervisor${process.platform === "win32" ? ".exe" : ""}`), path: `bin/hugr-fabric-supervisor${process.platform === "win32" ? ".exe" : ""}` },
   ]
   const hashes = await Promise.all(companions.map(async (file) => {
     const info = await lstat(file.source)

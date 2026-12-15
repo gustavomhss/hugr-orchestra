@@ -6,7 +6,7 @@ Orchestra is an early release. This page lists what is not built, is opt-in, or 
 | --- | --- |
 | Seats | Frontend and documentation changes need explicit write paths. Security review and process audit are advisory. Only `lucy` can record a governed review. |
 | Signing | Desktop 0.3.9 macOS installers are signed and notarized on Apple Silicon and Intel ([producer verification](https://github.com/gustavomhss/hugr-orchestra/actions/runs/46486365294)). Windows installers are unsigned. Users moving from an older unsigned macOS build must manually install the first signed release. Future candidates must qualify their own signing and update behavior. |
-| Omni | Pre-release. Guarantees hold only where the conformance scenario is green in CI, and only in builds that include omni for their platform. |
+| Fabric | Pre-release. Guarantees hold only where the conformance scenario is green in CI, and only in builds that include Fabric for their platform. |
 | Providers | The native session core routes Anthropic Messages, OpenAI Responses, OpenAI-compatible chat and Google AI Studio Gemini. Bedrock Converse and OpenAI Chat are implemented in the model layer but are not yet routed by the native session core. Native Vertex is also unsupported. See [Models and engines](models.md). |
 | Agent terminal | Opt-in, with shell integration; not on Windows. |
 | Seat confinement | As described, on macOS and Linux. |

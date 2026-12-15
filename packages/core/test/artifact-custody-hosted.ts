@@ -7,8 +7,8 @@ import { ArtifactCustodyChannel } from "../src/capability/artifact/custody-chann
 import { Omni } from "../src/omni"
 
 assert.equal(process.geteuid?.(), 0)
-assert.ok(process.env.HUGR_OMNI_ADDON && process.env.HUGR_OMNI_SUPERVISOR)
-Omni.configure({ addon: process.env.HUGR_OMNI_ADDON, supervisor: process.env.HUGR_OMNI_SUPERVISOR })
+assert.ok(process.env.HUGR_FABRIC_ADDON && process.env.HUGR_FABRIC_SUPERVISOR)
+Omni.configure({ addon: process.env.HUGR_FABRIC_ADDON, supervisor: process.env.HUGR_FABRIC_SUPERVISOR })
 const root = await mkdtemp("/var/lib/orchestra-artifact-link-")
 try {
   const tree = join(root, "worktrees", "registered")

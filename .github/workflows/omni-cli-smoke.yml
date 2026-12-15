@@ -8,7 +8,7 @@ name: omni-cli-smoke
 # runtime, process.execPath and its realpath (reached through a symlink on Unix), the shipped addon and the shipped
 # supervisor are all the real ones; only the yargs layer is bypassed. The script fails unless the core loader took
 # both files from next to the binary. A second step requires `debug omni` to print `nonce tree: ok`, which covers the
-# import of hugr-omni from inside the compiled bundle.
+# import of hugr-fabric from inside the compiled bundle.
 on:
   workflow_dispatch:
   pull_request:
@@ -47,7 +47,7 @@ jobs:
       - name: omni binaries
         uses: ./.github/actions/omni-binaries
 
-      # build.ts takes OMNI_ARTIFACTS=<dir>/<omni id>/{hugr_omni.node,hugr-omni-supervisor[.exe]}.
+      # build.ts takes OMNI_ARTIFACTS=<dir>/<omni id>/{hugr_fabric.node,hugr-fabric-supervisor[.exe]}.
       - name: Stage omni artifacts
         run: |
           case "$RUNNER_OS-$RUNNER_ARCH" in
@@ -60,8 +60,8 @@ jobs:
           esac
           dir="$RUNNER_TEMP/omni-artifacts"
           mkdir -p "$dir/$id"
-          cp "$HUGR_OMNI_ADDON" "$dir/$id/hugr_omni.node"
-          cp "$HUGR_OMNI_SUPERVISOR" "$dir/$id/"
+          cp "$HUGR_FABRIC_ADDON" "$dir/$id/hugr_fabric.node"
+          cp "$HUGR_FABRIC_SUPERVISOR" "$dir/$id/"
           echo "OMNI_ARTIFACTS=$dir" >> "$GITHUB_ENV"
 
       - name: Build the CLI (--single)
@@ -115,7 +115,7 @@ jobs:
           const bin = process.platform === "win32" ? real : link
           const env: Record<string, string | undefined> = { ...process.env, BUN_BE_BUN: "1" }
           delete env.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER
-          for (const key of Object.keys(env)) if (key.toUpperCase().startsWith("HUGR_OMNI_")) delete env[key]
+          for (const key of Object.keys(env)) if (key.toUpperCase().startsWith("HUGR_FABRIC_") || key.toUpperCase().startsWith("HUGR_OMNI_")) delete env[key]
           console.log(`starting ${bin}`)
           const cli = spawn(bin, [path.resolve(".omni-cli-smoke/hold.ts")], { env, stdio: ["ignore", "pipe", "inherit"] })
           const held = await new Promise<string[]>((resolve) => {
@@ -150,13 +150,13 @@ jobs:
           EOF
           bun .omni-cli-smoke/driver.ts
 
-      # The shipped binary finds the addon and the supervisor next to itself, with no HUGR_OMNI_* to help it.
+      # The shipped binary finds the addon and the supervisor next to itself, with no HUGR_FABRIC_* to help it.
       - name: debug omni (in-bundle import)
         working-directory: apps/cli
         run: |
           bin=$(find dist -path '*/bin/orchestra' -o -path '*/bin/orchestra.exe' | head -1)
           [ -n "$bin" ] || { echo "::error::no built orchestra binary under dist"; exit 1; }
-          out=$(env -u HUGR_OMNI_ADDON -u HUGR_OMNI_SUPERVISOR -u ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER "$bin" debug omni)
+          out=$(env -u HUGR_FABRIC_ADDON -u HUGR_FABRIC_SUPERVISOR -u ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER "$bin" debug omni)
           echo "$out"
           grep -Fq "path: omni (ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER=on)" <<<"$out"
           grep -q "nonce tree: ok" <<<"$out"

@@ -21,8 +21,8 @@ Scripts live in `scripts/` next to this file. Design rules and values: `orchestr
   `open -a "HuGR Orchestra" --args --remote-debugging-port=9333`. Never stop or restart an instance the owner
   started; quitting the one you launched yourself is fine (`osascript -e 'quit app "HuGR Orchestra"'`).
 - **"Could not reach Local Server"**: read `~/Library/Application Support/ai.hugr.orchestra/logs/<latest>/server.log`.
-  In 0.2.1 the CLI cache `…/ai.hugr.orchestra/cli/<version>-…/` was extracted without `hugr_omni.node` and
-  `hugr-omni-supervisor`, so serve crash-loops on the omni preflight. `HUGR_OMNI_ADDON` and `HUGR_OMNI_SUPERVISOR`
+  In 0.2.1 the CLI cache `…/ai.hugr.orchestra/cli/<version>-…/` was extracted without `hugr_fabric.node` and
+  `hugr-fabric-supervisor`, so serve crash-loops on the omni preflight. `HUGR_FABRIC_ADDON` and `HUGR_FABRIC_SUPERVISOR`
   are not forwarded to the child. Workaround: copy both files from `HuGR Orchestra.app/Contents/Resources/omni/`
   into that cache folder, then relaunch.
 - The installed build lags `dev`. CSS injection is accurate for CSS. TSX changes cannot be seen this way; say so.

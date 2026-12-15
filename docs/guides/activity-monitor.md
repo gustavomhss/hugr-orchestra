@@ -67,13 +67,13 @@ Select **Read use proof** on a registered worktree to run the available check fo
 
 ## Trees
 
-**Trees** reads the ledger of pipe processes observed through this server process’s Omni spawner since startup. It refreshes the ledger and host CPU reading every two seconds while visible, without querying OS process membership. The initial inventory does not include processes already running before this server started, native collection calls, terminals or desktop processes.
+**Trees** reads the ledger of pipe processes observed through this server process’s Fabric spawner since startup. It refreshes the ledger and host CPU reading every two seconds while visible, without querying OS process membership. The initial inventory does not include processes already running before this server started, native collection calls, terminals or desktop processes.
 
 If the first snapshot has no CPU percentage, Trees requests one more snapshot after a short sampling interval. This can display host CPU while the process ledger is still empty.
 
 When the ledger is empty, **Read cache usage** opens Cache and measures the selected server’s declared Orchestra cache directory. Opening Cache through its tab still shows the last reading until you explicitly request a new one.
 
-On Linux Desktop, an owned sidecar with the protected custody service and an isolated executable profile can offer **Stop matching isolated trees…** for a nonempty name filter. The action covers the current sidecar's isolated cohort. A native confirmation shows which members will stop and which will keep running. Cancel leaves both groups running. The action requires a current sidecar and a live custody service. If Omni cannot confirm an exit, Trees reports an uncertain outcome.
+On Linux Desktop, an owned sidecar with the protected custody service and an isolated executable profile can offer **Stop matching isolated trees…** for a nonempty name filter. The action covers the current sidecar's isolated cohort. A native confirmation shows which members will stop and which will keep running. Cancel leaves both groups running. The action requires a current sidecar and a live custody service. If Fabric cannot confirm an exit, Trees reports an uncertain outcome.
 
 The table opens with live observations and shows the root PID beside each process name. Select **Include recent history** to see finished or unconfirmed observations. Select **Technical columns** for the native tree ID, memory-ceiling evidence, source and sample age. **What Trees covers** explains the data sources and their limits. Select **Read members** to open the row and request PIDs and names from the supervisor. The manual read takes priority over a pending refresh. The row reports when a read returns an empty membership or fails to return a new sample. Automatic refresh keeps the last sample and its age. Membership comes from the supervisor. The monitor uses the binding's observation request, whose timeout leaves the supervisor running. An empty sample can be refreshed while its observation handle is available. Root exit alone does not mean the tree is gone. After root exit, a reading with live members reports **alive**. An empty sample leaves the state **unknown** because the observation does not confirm that the supervisor retired the tree.
 
@@ -81,9 +81,9 @@ Expanding a row shows **Hypothesis: insufficient** and **Reachability: unread** 
 
 The spawner reads the stored session title at process creation through the tool registry’s captured session store and records that name with the process. Later selection or renaming does not rewrite the recorded owner. Without recorded provenance, Owner stays empty.
 
-On macOS, **Read members** can also measure the sum of the live tree members' physical footprints through Omni. The **Footprint** column shows the value, source `omni.darwin.phys-footprint`, and its own reading age. The sum is not a deduplicated total. Linux, Windows, and older bindings leave footprint **unread**. A failed or incomplete repeat preserves the last complete value and its timestamp.
+On macOS, **Read members** can also measure the sum of the live tree members' physical footprints through Fabric. The **Footprint** column shows the value, source `omni.darwin.phys-footprint`, and its own reading age. The sum is not a deduplicated total. Linux, Windows, and older bindings leave footprint **unread**. A failed or incomplete repeat preserves the last complete value and its timestamp.
 
-When Omni confirms a tree stopped after exceeding its memory ceiling, Trees shows the sampled resident bytes, the configured ceiling, and the sample time. The resident sum counts shared pages per process. The ceiling applies to process trees, and its reading stays separate from physical footprint and leak hypotheses.
+When Fabric confirms a tree stopped after exceeding its memory ceiling, Trees shows the sampled resident bytes, the configured ceiling, and the sample time. The resident sum counts shared pages per process. The ceiling applies to process trees, and its reading stays separate from physical footprint and leak hypotheses.
 
 The hypothesis is **insufficient** until there is a baseline for the same set of processes, a rise after the associated tool's recorded completion, and two further readings without a decrease. A complete series can show **compatible with a logical leak**. Missing evidence or a changed set of processes makes the hypothesis insufficient. Per-process CPU and machine memory pressure remain unread.
 
@@ -91,15 +91,15 @@ The **Tree id** column shows the native identity when the installed binding expo
 
 ### Linux member suspension
 
-On a Linux installation with a provisioned Omni isolation supervisor, **Read members** can offer **Suspend member…** for an eligible process. The Desktop confirmation shows the tree, member identity, owner and generation. After confirmation, Omni freezes the selected member and the server records the suspension. **Resume member…** requires a new confirmation for the same member and matching suspension record. Other reasons a process is paused can still apply. An unresolved control attempt is blocked for inspection.
+On a Linux installation with a provisioned Fabric isolation supervisor, **Read members** can offer **Suspend member…** for an eligible process. The Desktop confirmation shows the tree, member identity, owner and generation. After confirmation, Fabric freezes the selected member and the server records the suspension. **Resume member…** requires a new confirmation for the same member and matching suspension record. Other reasons a process is paused can still apply. An unresolved control attempt is blocked for inspection.
 
-The Linux Desktop keeps its regular supervisor. An administrator can provision a separate systemd socket and an Omni supervisor for single-task commands. The desktop account keeps its normal permissions. The isolated commands run as a dedicated non-root identity and need access to their working directories under that identity. Existing processes, terminals, shell commands and commands that need threads or subprocesses use the regular profile or are outside the isolated profile.
+The Linux Desktop keeps its regular supervisor. An administrator can provision a separate systemd socket and a Fabric supervisor for single-task commands. The desktop account keeps its normal permissions. The isolated commands run as a dedicated non-root identity and need access to their working directories under that identity. Existing processes, terminals, shell commands and commands that need threads or subprocesses use the regular profile or are outside the isolated profile.
 
 ### Enable Linux member suspension on a provisioned host
 
 Use Linux with a unified cgroup v2 mount that has the `pids` controller and supports `SO_PEERPIDFD` (Linux 6.5 or later, or a distribution backport). The supervisor and addon must both support isolated socket activation. Choose a workload UID and GID dedicated to one desktop account. Keep the workload group out of the desktop account’s primary and supplementary groups. The workload identity must have no privileged group or other sensitive files.
 
-Install the matching `hugr-omni-supervisor` in a root-owned directory where desktop users cannot replace it. Provision an empty root-owned cgroup below `/sys/fs/cgroup` with `pids` enabled for its children. Keep all cgroup ancestors protected from non-root writes. Arrange for the host's service setup to recreate the empty cgroup at boot before any isolated processes are started.
+Install the matching `hugr-fabric-supervisor` in a root-owned directory where desktop users cannot replace it. Provision an empty root-owned cgroup below `/sys/fs/cgroup` with `pids` enabled for its children. Keep all cgroup ancestors protected from non-root writes. Arrange for the host's service setup to recreate the empty cgroup at boot before any isolated processes are started.
 
 For example, for desktop UID `1000` and dedicated workload UID `62000` and GID `62001`, use an administrator-managed socket unit named `orchestra-omni-1000.socket` and its matching service template. Substitute the accounts, binary path and cgroup for your host.
 
@@ -122,20 +122,20 @@ WantedBy=sockets.target
 [Service]
 Type=exec
 User=root
-ExecStart=/usr/local/libexec/hugr-omni-supervisor --isolated-peer-uid 1000
+ExecStart=/usr/local/libexec/hugr-fabric-supervisor --isolated-peer-uid 1000
 StandardInput=socket
 StandardOutput=journal
 StandardError=journal
 NoNewPrivileges=yes
-Environment=HUGR_OMNI_ISOLATION_ROOT=/sys/fs/cgroup/orchestra-omni-1000
-Environment=HUGR_OMNI_ISOLATION_UID=62000
-Environment=HUGR_OMNI_ISOLATION_GID=62001
-Environment=HUGR_OMNI_ISOLATION_EXECUTABLES=/usr/bin/cat
+Environment=HUGR_FABRIC_ISOLATION_ROOT=/sys/fs/cgroup/orchestra-omni-1000
+Environment=HUGR_FABRIC_ISOLATION_UID=62000
+Environment=HUGR_FABRIC_ISOLATION_GID=62001
+Environment=HUGR_FABRIC_ISOLATION_EXECUTABLES=/usr/bin/cat
 ```
 
 The supervisor accepts requests only from the configured desktop UID. Processes under that account can request these approved executables with arguments and a working directory. Authorize only commands safe to expose under the dedicated workload identity. The supervisor's list is colon-separated and accepts root-owned executable paths with protected directories and no symlinks. The supervisor starts commands with a fixed `PATH` and `LANG`.
 
-Use a root-owned `/run/orchestra/omni` directory with mode `0755`, then start the socket unit. Launch the packaged Desktop with `ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES` set to a JSON array of exact absolute executable paths, such as `["/usr/bin/cat"]`. The setting applies to direct standard commands admitted by the owned sidecar's Omni spawner. The selected commands require the authenticated supervisor and fail if it is unavailable. An empty array leaves the profile unused. To enable Stop by query, use the trusted Desktop launcher and custody service described below. The custody service consumes each approval once and ties it to the current sidecar's process identity. When isolated processes start together, the sidecar queues their verification reads and makes a process eligible for Stop after its membership is verified.
+Use a root-owned `/run/orchestra/omni` directory with mode `0755`, then start the socket unit. Launch the packaged Desktop with `ORCHESTRA_ACTIVITY_ISOLATED_EXECUTABLES` set to a JSON array of exact absolute executable paths, such as `["/usr/bin/cat"]`. The setting applies to direct standard commands admitted by the owned sidecar's Fabric spawner. The selected commands require the authenticated supervisor and fail if it is unavailable. An empty array leaves the profile unused. To enable Stop by query, use the trusted Desktop launcher and custody service described below. The custody service consumes each approval once and ties it to the current sidecar's process identity. When isolated processes start together, the sidecar queues their verification reads and makes a process eligible for Stop after its membership is verified.
 
 The category names stay in English in both supported languages. Tab through the category strip once, then use Left/Right, Home or End to select a category.
 
@@ -151,7 +151,7 @@ In the owned Linux Desktop, select **Verify objects** to check direct `.turbo` a
 
 Select **Arm quarantine…** on a verified **Ready** row. The Desktop opens a native dialog with the exact object and generation. After you confirm, the sidecar checks the object again and records an **Armed** receipt if the evidence still matches. The object stays in its original location. If its evidence changes, verify it again before selecting **Arm quarantine…**.
 
-**Apply quarantine…** appears for an eligible **Armed** object managed by a dedicated Linux custody service. Desktop opens a second native confirmation with the exact object and destination. After approval, the service revalidates the protected source and Omni moves it into custody. IN/OUT shows **Out** once a second reading confirms the same object at the destination and its absence at the origin. An inconclusive attempt shows **Unknown** and requires inspection. Use a regular Desktop account. The custody service is provisioned separately by an administrator.
+**Apply quarantine…** appears for an eligible **Armed** object managed by a dedicated Linux custody service. Desktop opens a second native confirmation with the exact object and destination. After approval, the service revalidates the protected source and Fabric moves it into custody. IN/OUT shows **Out** once a second reading confirms the same object at the destination and its absence at the origin. An inconclusive attempt shows **Unknown** and requires inspection. Use a regular Desktop account. The custody service is provisioned separately by an administrator.
 
 ### Provision Linux custody
 
@@ -159,15 +159,15 @@ If **Quarantine** reports a ledger read failure, check that the Linux custody se
 
 Use a trusted Wayland session with Chromium sandboxing enabled and without X11 or input-injection interfaces available to delegated commands. Launch the owned, packaged Desktop with `XDG_SESSION_TYPE=wayland` and `WAYLAND_DISPLAY` set and `DISPLAY` unset. The operating system must prevent other processes from tracing Desktop during its launch.
 
-Install the matching Orchestra CLI and Omni files in an administrator-owned location. Create a separate root-owned directory with mode `0700` on a supported local disk filesystem. Under that root, create private `repositories`, `worktrees` and `quarantine` directories. Add each managed Git worktree from a primary checkout in `repositories`. Keep the checkout, worktree, Git metadata and eligible cache directories under administrator control. Declare the registrations in `registrations.json` as entries such as `{"projectID":"example","repository":"repo","worktree":"copy"}`. The directory names are single components under their respective directories. Use a separate custody root for a different registration set once this ledger contains evidence.
+Install the matching Orchestra CLI and Fabric files in an administrator-owned location. Create a separate root-owned directory with mode `0700` on a supported local disk filesystem. Under that root, create private `repositories`, `worktrees` and `quarantine` directories. Add each managed Git worktree from a primary checkout in `repositories`. Keep the checkout, worktree, Git metadata and eligible cache directories under administrator control. Declare the registrations in `registrations.json` as entries such as `{"projectID":"example","repository":"repo","worktree":"copy"}`. The directory names are single components under their respective directories. Use a separate custody root for a different registration set once this ledger contains evidence.
 
 Run `orchestra-activity-custody --root <root> --socket /run/<service>/custody.sock` as a dedicated root service under the host's initial PID namespace. Put the socket in a protected runtime directory that the service manager cleans on exit. The executable reads one credential frame from standard input. Create a fresh root-owned `0600` credential file for every broker launch. The frame is the ASCII line `ORCHESTRA-ACTIVITY-APPROVAL-V1` including its newline, followed by 32 cryptographically random bytes. The trusted launcher opens that file before dropping privileges to the Desktop account and gives Desktop the open descriptor as `ORCHESTRA_ACTIVITY_CUSTODY_FD`. Set `ORCHESTRA_ACTIVITY_CUSTODY_SOCKET` to the same socket path. Desktop closes the descriptor after reading and keeps the credential outside its renderer and ordinary sidecar. Launch a new Desktop session with the new credential after restarting the broker.
 
 Provision one broker per custody root. It acquires an exclusive lease before opening its socket. Give that broker exclusive control of the protected quarantine directory throughout its lifetime.
 
-**Quarantine** in the owned Linux Desktop shows objects the custody service recorded as **Out**. It reads the ledger on entry and on refresh. Select **Restore…** to open a new native confirmation showing the custody and original paths. Omni checks the current identity and requires the original path to be free. The row shows **Restored** after a second reading finds the same object at the original path and confirms that the custody path is absent. An occupied original path shows **Occupied** and keeps the object in custody. Refresh after the path is free to make Restore available. **Unknown** means the service could not verify the outcome and blocks a retry. The original **Out** receipt remains in IN/OUT as history.
+**Quarantine** in the owned Linux Desktop shows objects the custody service recorded as **Out**. It reads the ledger on entry and on refresh. Select **Restore…** to open a new native confirmation showing the custody and original paths. Fabric checks the current identity and requires the original path to be free. The row shows **Restored** after a second reading finds the same object at the original path and confirms that the custody path is absent. An occupied original path shows **Occupied** and keeps the object in custody. Refresh after the path is free to make Restore available. **Unknown** means the service could not verify the outcome and blocks a retry. The original **Out** receipt remains in IN/OUT as history.
 
-**Empty quarantine** opens a separate native confirmation for every active Linux custody entry, including entries hidden by the filter. The broker accepts a complete batch of up to 16 objects and checks the live identities and claims again. It records completion after Omni rereads every custody path and finds it absent. A refused or unresolved entry prevents emptying the batch.
+**Empty quarantine** opens a separate native confirmation for every active Linux custody entry, including entries hidden by the filter. The broker accepts a complete batch of up to 16 objects and checks the live identities and claims again. It records completion after Fabric rereads every custody path and finds it absent. A refused or unresolved entry prevents emptying the batch.
 
 **Quarantine** in the owned Windows Desktop shows archives the server kept after installing pinned tools. A verified archive enters custody after the installation publishes the completed tool directory. The list shows its owner, original path, and status. Refresh and filtering read the custody ledger. **Empty quarantine** opens a native confirmation for the entire batch, including entries hidden by the filter, once the running sidecar has verified custody of every archive. Entries retained from another sidecar instance remain visible for inspection.
 
@@ -198,11 +198,11 @@ the first attempt, revision `"0"` has no inventory or attempt. GET reads the
 latest published revision.
 
 Send an authenticated `POST /api/activity/docker/read` with an empty body to
-request a bounded inventory of containers. The server uses Omni to run
+request a bounded inventory of containers. The server uses Fabric to run
 `docker container ls --all --no-trunc --format json` and returns the full IDs
 and names when that command completes. A complete empty response includes
 `inventory.containers: []`. For a nonempty inventory, the same manual request
-starts a second Omni command with `--size` in the background. The inventory
+starts a second Fabric command with `--size` in the background. The inventory
 command has a 12-second deadline. The background size calculation allows up
 to 150 seconds, including time for Docker Desktop to wake its virtual machine.
 Both commands limit stdout to 256 KiB and stderr to

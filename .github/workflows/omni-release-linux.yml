@@ -68,7 +68,7 @@ jobs:
       - name: Compile Windows lookup controls on Linux (no native execution)
         run: |
           rustup target add x86_64-pc-windows-msvc
-          cargo check -p hugr-omni --tests --target x86_64-pc-windows-msvc
+          cargo check -p hugr-fabric --tests --target x86_64-pc-windows-msvc
       - name: Verify the standalone QA lockfile and retain a proposed repair on failure
         run: |
           if ! cargo fetch --locked --manifest-path qa/Cargo.toml; then
@@ -272,7 +272,7 @@ jobs:
       - name: Build QA host and fixture with the locked release source
         run: |
           cargo build --locked --release --workspace --bins
-          cargo build --locked --release -p hugr-omni-node
+          cargo build --locked --release -p hugr-fabric-node
           cargo build --locked --release --manifest-path qa/Cargo.toml --target-dir target
       - name: Qualify the existing QA harness and receipt controls
         run: |
@@ -301,7 +301,7 @@ jobs:
             native/omni/qa/out/qa-ci/
             native/omni/qa/out/pty-diagnostic/
             native/omni/dist/omni/linux-x64-gnu/
-            native/omni/target/release/omni-qa
+            native/omni/target/release/fabric-qa
             native/omni/target/release/omni-fixture
           if-no-files-found: warn
           retention-days: 30

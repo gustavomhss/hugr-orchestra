@@ -62,7 +62,7 @@ Limits: the PTY cursor and ring buffer count UTF-16 characters, not bytes. A Web
 
 ## Omni spawner
 
-Orchestra starts child processes only through `ChildProcessSpawner`, `Process` or `Process.interactive`. Only packages/core/src/omni.ts imports `hugr-omni`. Omni is a Rust supervisor that owns each child's whole process tree: when the app or agent dies, the supervisor stops every tree (SIGTERM then SIGKILL on Unix after a 2 second grace; a Job object on Windows), so no orphan keeps a port. It owns up to 4,096 trees and pauses output at 8 MiB per stream rather than dropping bytes.
+Orchestra starts child processes only through `ChildProcessSpawner`, `Process` or `Process.interactive`. Only packages/core/src/omni.ts imports `hugr-fabric`. Omni is a Rust supervisor that owns each child's whole process tree: when the app or agent dies, the supervisor stops every tree (SIGTERM then SIGKILL on Unix after a 2 second grace; a Job object on Windows), so no orphan keeps a port. It owns up to 4,096 trees and pauses output at 8 MiB per stream rather than dropping bytes.
 
 | `ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER` | Behavior |
 | --- | --- |

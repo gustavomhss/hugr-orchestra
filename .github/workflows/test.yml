@@ -293,8 +293,8 @@ jobs:
         with:
           name: omni-test-${{ runner.os }}-${{ runner.arch }}
           path: |
-            ${{ env.HUGR_OMNI_ADDON }}
-            ${{ env.HUGR_OMNI_SUPERVISOR }}
+            ${{ env.HUGR_FABRIC_ADDON }}
+            ${{ env.HUGR_FABRIC_SUPERVISOR }}
           if-no-files-found: error
           retention-days: 7
 

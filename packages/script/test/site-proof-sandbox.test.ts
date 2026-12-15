@@ -4,8 +4,8 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 
 test.skipIf(process.platform !== "linux")("site sandbox probe executes its real credential-free confined CLI", async () => {
-  expect(process.env.HUGR_OMNI_ADDON).toBeTruthy()
-  expect(process.env.HUGR_OMNI_SUPERVISOR).toBeTruthy()
+  expect(process.env.HUGR_FABRIC_ADDON).toBeTruthy()
+  expect(process.env.HUGR_FABRIC_SUPERVISOR).toBeTruthy()
   const root = path.resolve(import.meta.dirname, "../../..")
   const directory = await mkdtemp(path.join(tmpdir(), "site-sandbox-probe-"))
   try {

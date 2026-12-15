@@ -13,7 +13,7 @@ const TAIL = 20
 const CLOSE_WAIT = 2_000
 const LONG_LINE = 64 * 1024
 
-// The slice of hugr-omni's PipeChild<Uint8Array> used here (only core/src/omni.ts imports hugr-omni).
+// The slice of hugr-fabric's PipeChild<Uint8Array> used here (only core/src/omni.ts imports hugr-fabric).
 type Pipe = {
   readonly pid: number
   readonly output: AsyncIterable<{ stream: "stdout" | "stderr" | "pty"; data: Uint8Array }>

@@ -44,8 +44,8 @@ HUGR_PROOF_REAL=true HUGR_PROOF_ID="linux-$(node -p process.arch)-musl" HUGR_PRO
 triple=$(rustc -vV | sed -n 's/^host: //p')
 case "$1:$triple" in x86_64:x86_64-unknown-linux-musl|aarch64:aarch64-unknown-linux-musl) ;; *) fail MUSL_RUST_NATIVE_HOST_MISMATCH ;; esac
 mkdir -p target/release
-cp "/proof/omni-artifacts/linux-$(node -p process.arch)-musl/hugr_omni.node" target/release/libhugr_omni_node.so
-cp "/proof/omni-artifacts/linux-$(node -p process.arch)-musl/hugr-omni-supervisor" target/release/hugr-omni-supervisor
+cp "/proof/omni-artifacts/linux-$(node -p process.arch)-musl/hugr_fabric.node" target/release/libhugr_fabric_node.so
+cp "/proof/omni-artifacts/linux-$(node -p process.arch)-musl/hugr-fabric-supervisor" target/release/hugr-fabric-supervisor
 cp "/proof/omni-artifacts/linux-$(node -p process.arch)-musl/proof.json" /proof/evidence/omni-producer.json
 cd /proof/source/apps/cli
 exec env -i CI=true HOME=/proof/home TMPDIR=/proof/tmp PATH="$PATH" BUN_INSTALL_CACHE_DIR=/proof/bun-cache \

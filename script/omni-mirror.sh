@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publishes Omni to its read-only mirror (github.com/gustavomhss/hugr-omni) as a linear replay of dev.
+# Publishes HuGR - Fabric to its read-only mirror (github.com/gustavomhss/hugr-fabric) as a linear replay of dev.
 # Historical commits resolve packages/omni or native/omni at that commit, independently of current placement.
 #
 #   script/omni-mirror.sh <commit> <mirror-url> [--push]          # dev: replay up to <commit>

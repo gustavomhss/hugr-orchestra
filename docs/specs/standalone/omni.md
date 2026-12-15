@@ -1,3 +1,6 @@
+> **Historical Omni release specification.** For HuGR - Fabric, see the [current guide](../../guides/omni-standalone.md)
+> and [release runbook](../../../native/omni/RELEASING.md). Package names, approvals and measurements below belong to Omni.
+
 # Omni standalone release preparation
 
 Final-head status: **r23 Rust PID K4 FAIL.** The [original run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615) on `27685c8ac3e9cc22296782bc61f603cfb3f410e3`

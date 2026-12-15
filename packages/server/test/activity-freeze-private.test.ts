@@ -11,7 +11,7 @@ import { ActivityPrivateChannel } from "@orchestra/schema/activity-private-chann
 import { Effect } from "effect"
 import { ActivityPrivateChannelServer } from "../src/activity-private-channel"
 
-test.skipIf(process.platform !== "linux" || process.env.HUGR_OMNI_ISOLATION_CI !== "1")(
+test.skipIf(process.platform !== "linux" || process.env.HUGR_FABRIC_ISOLATION_CI !== "1")(
   "signed member confirmation freezes exactly one Linux child and resumes from its durable mark",
   async () => {
     expectSpawn(import.meta.path)

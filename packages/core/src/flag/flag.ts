@@ -27,7 +27,7 @@ export function omniSpawner(value: string | undefined): OmniSpawner {
   if (typeof OMNI_ENABLED !== "undefined" && !OMNI_ENABLED) {
     if (value !== undefined && !omniWarned.has("")) {
       omniWarned.add("")
-      console.warn("ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER is set, but this build has no hugr-omni for its platform; omni stays off.")
+      console.warn("ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER is set, but this build has no hugr-fabric for its platform; omni stays off.")
     }
     return "off"
   }

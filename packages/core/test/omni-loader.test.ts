@@ -72,34 +72,36 @@ describe("Omni counters and the positive control", () => {
 })
 
 describe("Omni.childEnv", () => {
-  test("merges process.env and extra, drops undefined, strips HUGR_OMNI_* from the result", () => {
-    const saved = { addon: process.env.HUGR_OMNI_ADDON, keep: process.env.OMNI_TEST_KEEP }
+  test("merges process.env and extra, drops undefined, strips Fabric and legacy Omni overrides from the result", () => {
+    const saved = { addon: process.env.HUGR_FABRIC_ADDON, keep: process.env.OMNI_TEST_KEEP }
     try {
-      process.env.HUGR_OMNI_ADDON = "/somewhere/addon.node"
+      process.env.HUGR_FABRIC_ADDON = "/somewhere/addon.node"
       process.env.OMNI_TEST_KEEP = "base"
       const env = Omni.childEnv({
         OMNI_TEST_KEEP: "extra",
         OMNI_TEST_NEW: "new",
         OMNI_TEST_GONE: undefined,
-        HUGR_OMNI_X: "1",
+        HUGR_FABRIC_X: "1",
+        HUGR_OMNI_X: "legacy",
       })
       expect(env.OMNI_TEST_KEEP).toBe("extra")
       expect(env.OMNI_TEST_NEW).toBe("new")
       expect("OMNI_TEST_GONE" in env).toBe(false)
+      expect(Object.keys(env).filter((key) => key.toUpperCase().startsWith("HUGR_FABRIC_"))).toEqual([])
       expect(Object.keys(env).filter((key) => key.toUpperCase().startsWith("HUGR_OMNI_"))).toEqual([])
       expect(Object.values(env).every((value) => typeof value === "string")).toBe(true)
       expect(Omni.childEnv({ OMNI_TEST_KEEP: undefined }).OMNI_TEST_KEEP).toBeUndefined()
     } finally {
-      restore("HUGR_OMNI_ADDON", saved.addon)
+      restore("HUGR_FABRIC_ADDON", saved.addon)
       restore("OMNI_TEST_KEEP", saved.keep)
     }
   })
 
   test.if(process.platform === "win32")("on Windows a later Path replaces PATH and only one key survives", () => {
-    const env = Omni.childEnv({ Path: "C:\\later", hugr_omni_lower: "x" })
+    const env = Omni.childEnv({ Path: "C:\\later", hugr_fabric_lower: "x" })
     expect(Object.keys(env).filter((key) => key.toUpperCase() === "PATH")).toEqual(["Path"])
     expect(env.Path).toBe("C:\\later")
-    expect(Object.keys(env).some((key) => key.toUpperCase() === "HUGR_OMNI_LOWER")).toBe(false)
+    expect(Object.keys(env).some((key) => key.toUpperCase() === "HUGR_FABRIC_LOWER")).toBe(false)
   })
 
   test.if(process.platform !== "win32")("elsewhere names are case-sensitive", () => {
@@ -112,7 +114,7 @@ describe("Omni.childEnv", () => {
 describe("Omni.locate", () => {
   test("configured paths win, and a configured file that does not exist fails loudly", async () => {
     const dir = await mkdtemp(path.join(os.tmpdir(), "omni-locate-"))
-    const files = { addon: path.join(dir, "hugr_omni.node"), supervisor: path.join(dir, "hugr-omni-supervisor") }
+    const files = { addon: path.join(dir, "hugr_fabric.node"), supervisor: path.join(dir, "hugr-fabric-supervisor") }
     await writeFile(files.addon, "")
     await writeFile(files.supervisor, "")
     // locate() takes the paths configure() would hold, so this test never configures the loader other tests use
@@ -126,7 +128,7 @@ describe("Omni.locate", () => {
   test("explicit addon with a missing sibling never borrows another candidate's supervisor", async () => {
     await using fixture = await locateFixture()
     expect(Omni.locate({})).toEqual(fixture.shipped)
-    const addon = path.join(fixture.dir, "orphan", "hugr_omni.node")
+    const addon = path.join(fixture.dir, "orphan", "hugr_fabric.node")
     await mkdir(path.dirname(addon))
     await writeFile(addon, "")
     expect(() => Omni.locate({ addon })).toThrow(
@@ -155,13 +157,13 @@ describe("Omni.locate", () => {
 
   test("given paths override environment; environment addon also requires its own sibling", async () => {
     await using fixture = await locateFixture()
-    const addon = path.join(fixture.dir, "env", "hugr_omni.node")
+    const addon = path.join(fixture.dir, "env", "hugr_fabric.node")
     await mkdir(path.dirname(addon))
     await writeFile(addon, "")
-    process.env.HUGR_OMNI_ADDON = addon
+    process.env.HUGR_FABRIC_ADDON = addon
     expect(Omni.locate(fixture.shipped)).toEqual(fixture.shipped)
     expect(() => Omni.locate({})).toThrow("configured supervisor")
-    process.env.HUGR_OMNI_SUPERVISOR = fixture.shipped.supervisor
+    process.env.HUGR_FABRIC_SUPERVISOR = fixture.shipped.supervisor
     expect(Omni.locate({})).toEqual({ addon, supervisor: fixture.shipped.supervisor })
   })
 
@@ -169,8 +171,8 @@ describe("Omni.locate", () => {
     await using fixture = await locateFixture()
     const cli = path.join(fixture.dir, "cli")
     const omni = path.join(fixture.dir, "omni")
-    const sibling = { addon: path.join(cli, "hugr_omni.node"), supervisor: path.join(cli, fixture.name) }
-    const shared = { addon: path.join(omni, "hugr_omni.node"), supervisor: path.join(omni, fixture.name) }
+    const sibling = { addon: path.join(cli, "hugr_fabric.node"), supervisor: path.join(cli, fixture.name) }
+    const shared = { addon: path.join(omni, "hugr_fabric.node"), supervisor: path.join(omni, fixture.name) }
     await Promise.all([cli, omni].map((dir) => mkdir(dir)))
     await Promise.all([path.join(cli, "orchestra"), ...Object.values(shared)].map((file) => writeFile(file, "")))
     process.execPath = path.join(cli, "orchestra")
@@ -183,26 +185,26 @@ describe("Omni.locate", () => {
 // No native load or spawn: provide a real on-disk alternate candidate to expose silent fallback.
 async function locateFixture() {
   const dir = await realpath(await mkdtemp(path.join(os.tmpdir(), "omni-locate-candidate-")))
-  const name = `hugr-omni-supervisor${process.platform === "win32" ? ".exe" : ""}`
-  const shipped = { addon: path.join(dir, "hugr_omni.node"), supervisor: path.join(dir, name) }
+  const name = `hugr-fabric-supervisor${process.platform === "win32" ? ".exe" : ""}`
+  const shipped = { addon: path.join(dir, "hugr_fabric.node"), supervisor: path.join(dir, name) }
   const executable = path.join(dir, "orchestra")
   await Promise.all([executable, ...Object.values(shipped)].map((file) => writeFile(file, "")))
   const saved = {
     executable: process.execPath,
-    addon: process.env.HUGR_OMNI_ADDON,
-    supervisor: process.env.HUGR_OMNI_SUPERVISOR,
+    addon: process.env.HUGR_FABRIC_ADDON,
+    supervisor: process.env.HUGR_FABRIC_SUPERVISOR,
   }
   process.execPath = executable
-  delete process.env.HUGR_OMNI_ADDON
-  delete process.env.HUGR_OMNI_SUPERVISOR
+  delete process.env.HUGR_FABRIC_ADDON
+  delete process.env.HUGR_FABRIC_SUPERVISOR
   return {
     dir,
     name,
     shipped,
     async [Symbol.asyncDispose]() {
       process.execPath = saved.executable
-      restore("HUGR_OMNI_ADDON", saved.addon)
-      restore("HUGR_OMNI_SUPERVISOR", saved.supervisor)
+      restore("HUGR_FABRIC_ADDON", saved.addon)
+      restore("HUGR_FABRIC_SUPERVISOR", saved.supervisor)
       await rm(dir, { recursive: true, force: true })
     },
   }

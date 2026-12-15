@@ -95,8 +95,8 @@ try {
       ORCHESTRA_EXPERIMENTAL_DISABLE_FILEWATCHER: "true", ORCHESTRA_DISABLE_MODELS_FETCH: "1",
       ORCHESTRA_PRINT_LOGS: "1",
       ...(label === "staged" ? {
-        HUGR_OMNI_ADDON: path.join(stagedOmni, companions[0]),
-        HUGR_OMNI_SUPERVISOR: path.join(stagedOmni, companions[1]),
+        HUGR_FABRIC_ADDON: path.join(stagedOmni, companions[0]),
+        HUGR_FABRIC_SUPERVISOR: path.join(stagedOmni, companions[1]),
       } : {}),
     }
     const password = Bun.spawn([binary, "service", "password"], { env, cwd: home, stdout: "pipe", stderr: "pipe", timeout: 60_000 })

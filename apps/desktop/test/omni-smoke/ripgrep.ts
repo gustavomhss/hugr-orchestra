@@ -16,7 +16,7 @@ if (!process.env.CI) throw new Error("packaged desktop proof requires hosted CI"
 const resources = provenance().resources
 const target = nativeCliTarget(process.platform, process.arch)
 const ripgrep = path.join(resources, "cli", `ripgrep-${target}`)
-const supervisor = `hugr-omni-supervisor${process.platform === "win32" ? ".exe" : ""}`
+const supervisor = `hugr-fabric-supervisor${process.platform === "win32" ? ".exe" : ""}`
 const version = (await Bun.file(path.join(resources, "cli", "manifest.json")).json()).version as string
 const signature = async (file: string) => {
   const check = signatureCheck(target, file)
@@ -42,8 +42,8 @@ if (!refused) throw new Error("MUTANT_SURVIVED: the packaging check accepted a C
 console.log(`PACKAGED_RIPGREP_MUTANT_KILLED ${JSON.stringify({ refused })}`)
 
 const omni = [
-  `HUGR_OMNI_ADDON=${path.join(resources, "omni", "hugr_omni.node")}`,
-  `HUGR_OMNI_SUPERVISOR=${path.join(resources, "omni", supervisor)}`,
+  `HUGR_FABRIC_ADDON=${path.join(resources, "omni", "hugr_fabric.node")}`,
+  `HUGR_FABRIC_SUPERVISOR=${path.join(resources, "omni", supervisor)}`,
 ]
 const proof = async (binary: string, directory: string, env: string[]) => {
   const child = Bun.spawn(

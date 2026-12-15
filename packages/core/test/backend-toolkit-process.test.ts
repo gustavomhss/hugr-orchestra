@@ -355,7 +355,7 @@ await server.stop(true)
           env: {
             ...process.env,
             ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1",
-            HUGR_OMNI_ADDON: path.join(f.root, "missing-addon.node"),
+            HUGR_FABRIC_ADDON: path.join(f.root, "missing-addon.node"),
           },
           stdout: "pipe",
           stderr: "pipe",

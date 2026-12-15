@@ -1,7 +1,7 @@
 name: omni-mirror
 
-# Publishes the commit's Omni tree to its read-only GitHub mirror, github.com/gustavomhss/hugr-omni
-# (native/omni/skills/omni-release/references/mirror.md).
+# Publishes the commit's Fabric tree to its read-only GitHub mirror, github.com/gustavomhss/hugr-fabric
+# (native/omni/skills/fabric-release/references/mirror.md).
 # - A push to dev that touches packages/omni or native/omni: script/omni-mirror.sh replays first-parent tree changes
 #   onto the mirror's main (one mirror commit each, deterministic, with an Orchestra-Commit trailer) and
 #   pushes fast-forward only, never forced. A mirror that has a commit Orchestra does not turns the job red. The gate is
@@ -32,7 +32,7 @@ permissions:
   contents: read
 
 env:
-  MIRROR: git@github.com:gustavomhss/hugr-omni.git
+  MIRROR: git@github.com:gustavomhss/hugr-fabric.git
 
 jobs:
   mirror:

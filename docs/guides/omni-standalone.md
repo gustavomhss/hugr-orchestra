@@ -1,8 +1,8 @@
-# Use Omni standalone
+# Use HuGR - Fabric standalone
 
-Omni now has a standalone service entry point, automatic Linux work sessions and its process SDK. Run
-`omni install` and `omni sessions enable --shell bash` once, then open a new interactive Bash terminal.
-Programs and agents started in that terminal inherit its managed session. `omni ps` discovers accessible
+Fabric now has a standalone service entry point, automatic Linux work sessions and its process SDK. Run
+`hugr-fabric install` and `hugr-fabric sessions enable --shell bash` once, then open a new interactive Bash terminal.
+Programs and agents started in that terminal inherit its managed session. `hugr-fabric ps` discovers accessible
 processes and distinguishes `managed` members from external `observed` processes. No agent adapter or
 per-command prefix is required.
 
@@ -16,6 +16,7 @@ cleanup or captured output. Existing processes and launches outside that termina
 managed; another shell started inside a managed session inherits its membership. Automatic onboarding itself
 supports Bash. macOS service support is experimental; Windows service activation is unavailable.
 
+The following receipts cover the earlier Omni packages. Fabric requires fresh qualification.
 The [Linux service receipt](../../native/omni/docs/evidence/service-2026-12-02/README.md) identifies the tested
 candidate, tarballs and real systemd acceptance. The separate
 [automatic-session evidence](../../native/omni/docs/evidence/session-2026-12-02/README.md) records the ownership
@@ -27,32 +28,32 @@ these imports.
 
 ## The process SDK
 
-Omni is a library for starting, observing and stopping operating-system processes. Your program calls it when it
+Fabric is a library for starting, observing and stopping operating-system processes. Your program calls it when it
 needs to run Git, a test runner, a language server or a development server. It supplies the process lifecycle;
 your application still decides what to run and what the result means.
 
 For example, a test runner can start a server, which starts more processes. Waiting for the first process to exit
-does not tell you that its descendants have stopped. Omni gives that work an owner and a `stop()` operation for
+does not tell you that its descendants have stopped. Fabric gives that work an owner and a `stop()` operation for
 the supervised tree, with the platform-specific limits in [GUARANTEES.md](../../native/omni/GUARANTEES.md).
 
 ## If you already use Orchestra
 
-Orchestra calls Omni through its process services and terminal backend. In a build that includes Omni, the
+Orchestra calls Fabric through its process services and terminal backend. In a build that includes Fabric, the
 default is on; ordinary use does not require importing the library or starting its supervisor yourself.
 The environment variable `ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER` controls the integration:
 
 | Value | Integration behavior |
 | --- | --- |
-| Unset or `1` | Use Omni; delegate unsupported process options to the legacy spawner. |
-| `strict` | Use Omni and refuse those unsupported options. |
+| Unset or `1` | Use Fabric; delegate unsupported process options to the legacy spawner. |
+| `strict` | Use Fabric and refuse those unsupported options. |
 | `0` or an empty value | Use the legacy spawner. |
 | Any other value | Use the legacy spawner and warn. |
 
-Builds that explicitly exclude Omni use the legacy spawner. The current unsupported options include piped
+Builds that explicitly exclude Fabric use the legacy spawner. The current unsupported options include piped
 commands (`pipeTo`), inherited stdio, extra file descriptors and kill signals other than SIGTERM/SIGKILL.
 There are also explicit exceptions in [the spawn allowlist](../../script/spawn-allowlist.json), so the switch does
-not mean every process in every subsystem uses Omni. The separate `ORCHESTRA_AGENT_TERMINAL` flag controls the
-agent's visible terminal mode; it is not the switch that enables Omni.
+not mean every process in every subsystem uses Fabric. The separate `ORCHESTRA_AGENT_TERMINAL` flag controls the
+agent's visible terminal mode; it is not the switch that enables Fabric.
 
 ## Try the installed candidate
 
@@ -65,27 +66,27 @@ Create a separate directory with Node.js 22 or later, Git and npm. Run `npm init
 tarballs. For Linux x64 with glibc, replacing the absolute paths with your downloaded artifacts:
 
 ```sh
-npm install --ignore-scripts --offline /absolute/path/hugr-omni-linux-x64-gnu-0.1.0.tgz /absolute/path/hugr-omni-0.1.0.tgz
+npm install --ignore-scripts --offline /absolute/path/hugr-fabric-linux-x64-gnu-0.1.0.tgz /absolute/path/hugr-fabric-0.1.0.tgz
 ```
 
 Use the native package matching your CPU and libc; the [packaging guide](../../native/omni/bindings/node/npm/README.md)
 lists the eight targets. The main package carries the JavaScript SDK and CLI, while the native package carries
 its addon, supervisor and observer executable. Installation does not activate the observer or sessions.
-For those features, follow the service guide above after making the installed `omni` executable available.
+For those features, follow the service guide above after making the installed `hugr-fabric` executable available.
 
-Run `git init` in this consumer project, then save the two files below there. Both examples import `hugr-omni`
+Run `git init` in this consumer project, then save the two files below there. Both examples import `hugr-fabric`
 from the installed package, without a source-checkout fallback. They use `.mjs` so Node runs top-level `await`
-without a TypeScript compiler. Do not set `HUGR_OMNI_ADDON` or `HUGR_OMNI_SUPERVISOR` for this installed trial.
+without a TypeScript compiler. Do not set `HUGR_FABRIC_ADDON` or `HUGR_FABRIC_SUPERVISOR` for this installed trial.
 
 ### 1. Run a command and collect its result
 
 Save this as `run-git.mjs`:
 
-<!-- omni-installed-example: run-git.mjs -->
+<!-- fabric-installed-example: run-git.mjs -->
 ```js
-import omni from "hugr-omni";
+import fabric from "hugr-fabric";
 
-const result = await omni.run("git", ["status", "--short"], {
+const result = await fabric.run("git", ["status", "--short"], {
   timeoutMs: 10_000,
 });
 
@@ -96,17 +97,17 @@ process.stderr.write(result.stderr);
 
 Run `node run-git.mjs` from the consumer project. `run()` waits for completion and returns stdout, stderr and status.
 A command that exits unsuccessfully returns `success: false`; inspect `reason` and `exitCode`. Failure to start,
-such as Git not being found, rejects with an `OmniError`. A timeout returns `reason: "timeout"`.
+such as Git not being found, rejects with a `FabricError`. A timeout returns `reason: "timeout"`.
 
 ### 2. Own a running process and stop it explicitly
 
 Save this as `own-process.mjs`. It starts a small Node process that announces readiness and stays running:
 
-<!-- omni-installed-example: own-process.mjs -->
+<!-- fabric-installed-example: own-process.mjs -->
 ```js
-import omni from "hugr-omni";
+import fabric from "hugr-fabric";
 
-const child = omni.spawn(process.execPath, [
+const child = fabric.spawn(process.execPath, [
   "-e",
   "console.log('READY'); setInterval(() => {}, 1000);",
 ], { timeoutMs: 10_000, graceMs: 500 });
@@ -139,7 +140,7 @@ processes, records their membership and performs cleanup. You do not run that su
 For a pseudo-terminal, `spawn()` accepts `pty: { cols: 80, rows: 24 }`; its handle also exposes `write()` and
 `resize()`. See the [terminal recipes](../../native/omni/docs/guide/recipes.md).
 
-Pass the command and each argument separately. Omni does not interpret your arguments as a shell expression.
+Pass the command and each argument separately. Fabric does not interpret your arguments as a shell expression.
 It is a process-management library, not a security sandbox: on Unix, a descendant can deliberately leave the
 tracked session, and killing the supervisor has different consequences across platforms.
 
@@ -165,19 +166,18 @@ rustup, native build tools and `cargo build --locked --release -p hugr-omni-node
 source guidance, not installation evidence for the current candidate. Those original source commands were
 `NOT_RUN` when that guide was prepared.
 
-## Verification status
+## Historical Omni verification
 
 The installed SDK candidate passed on all four Linux package variants at source
 `dae640394db3a2b23fecaa3878b0d30c79687e2f`, version `0.1.0`. The
 [original receipts and manifest](../../native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/manifest.json)
 identify Node 22 and Bun on x64/arm64 glibc and musl, plus Deno on glibc. Each of those ten consumers passed
 the five common SDK cases. Each Node consumer also passed both Worker policy controls and both marked
-examples above, executed verbatim. The Node 24 contract/idiom checks used the source build; they are separate
+examples as they appeared in that revision, executed verbatim. The Node 24 contract/idiom checks used the source build; they are separate
 from the installed Node 22 proof. Deno on musl and Bun/Deno executions of the Node-only examples remain N/A.
 
 The [release evidence](../../native/omni/docs/evidence/release-2026-12-03/README.md) records product K4,
 source suites, service/session receipts and the remaining release gates. Earlier observer and session receipts
-retain their own source and binary identities. The eight native optional packages are unchanged; macOS/Windows
-qualification, npm publisher authority and the owner publication step remain open. The
+retain their own source and binary identities. Fabric has new package names and requires its own artifacts, platform qualification, npm authority and publication approval. The
 [API contract](../../native/omni/docs/api-contract.md) defines behavior, and
 [GUARANTEES.md](../../native/omni/GUARANTEES.md) states the evidence scope per platform.

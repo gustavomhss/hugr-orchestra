@@ -6,12 +6,12 @@ How Orchestra is put together and what keeps it safe: its layers, durable sessio
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../images/readme/architecture-dark.png">
-  <img src="../images/readme/architecture-light.png" alt="Orchestra's layers from top to bottom: interfaces, seats, coordination, session core, tools, engines and the platform layer with omni, the OS sandbox, the SQLite store and the credential store.">
+  <img src="../images/readme/architecture-light.png" alt="Orchestra's layers from top to bottom: interfaces, seats, coordination, session core, tools, engines and the platform layer with Fabric, the OS sandbox, the SQLite store and the credential store.">
 </picture>
 
 - **Layers are enforced.** `script/module-architecture.json` assigns every package and module to one of 14 layers; a guard fails an import against that direction. Runtime dependencies point one way: Schema, then Core and Protocol, then Server.
 - **Light client.** The root of `@orchestra/client` carries no Effect, core or server code, so editors and scripts can use the generated client without the runtime.
-- **One door for processes.** Child processes start only through one module, which hands them to [omni](omni.md#omni). Sites that still spawn on their own are in an allowlist that only shrinks; a check fails on any new one.
+- **One door for processes.** Child processes start only through one module, which hands them to [Fabric](omni.md). Sites that still spawn on their own are in an allowlist that only shrinks; a check fails on any new one.
 
 ## Sessions and context
 
@@ -41,7 +41,7 @@ Every conversation, Maestro's or a specialist's, is a durable session in the loc
 | --- | --- |
 | macOS | Seatbelt |
 | Linux | bubblewrap through sandbox-runtime (needs `bubblewrap` and `socat`) |
-| Windows | AppContainer through omni |
+| Windows | AppContainer through Fabric |
 
 - **Fails closed:** if the sandbox cannot be applied, the command does not run.
 - Each command gets a fresh temporary folder and an environment scrubbed of tokens, secrets, passwords, API keys, the SSH agent socket and strings shaped like live keys.

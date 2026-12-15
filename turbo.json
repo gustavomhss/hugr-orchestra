@@ -10,7 +10,7 @@
     "modules/specialists/*/skills/**"
   ],
   "globalEnv": ["CI", "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER", "ORCHESTRA_OMNI_CONTROL"],
-  "globalPassThroughEnv": ["CI", "HUGR_OMNI_ADDON", "HUGR_OMNI_SUPERVISOR", "ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD"],
+  "globalPassThroughEnv": ["CI", "HUGR_FABRIC_ADDON", "HUGR_FABRIC_SUPERVISOR", "ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD"],
   "tasks": {
     "typecheck": {
       "dependsOn": ["transit"]
@@ -25,7 +25,7 @@
     "transit": {
       "dependsOn": ["^transit"]
     },
-    "hugr-omni#transit": {
+    "hugr-fabric#transit": {
       "dependsOn": ["^transit"],
       "inputs": [
         "$TURBO_DEFAULT$",

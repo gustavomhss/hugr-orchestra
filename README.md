@@ -64,7 +64,7 @@ The [getting started guide](docs/guides/getting-started.md) covers the first fiv
 | Context | Continuity (early summaries, masking, recall) and Lean (shorter tool output) | [Context](docs/guides/context.md) |
 | Tools | Built-in tools, MCP Dock, toolkit, skills, plugins and hooks | [Tools](docs/guides/tools.md), [skills](docs/guides/skills.md), [hooks](docs/guides/hooks.md) |
 | Atlas | Project knowledge versioned in git, and what each task cost | [Atlas](docs/guides/atlas.md) |
-| Omni | Native layer that owns every child process tree | [Omni](docs/guides/omni.md) |
+| HuGR - Fabric | Native layer that owns every child process tree | [Fabric](docs/guides/omni.md) |
 | Models | About 30 providers, or Plugin Mode with Claude Code, Gemini and GLM; Gemini/GLM setup covers Linux source/server builds | [Models and engines](docs/guides/models.md), [Claude Code](docs/guides/claude-mode.md), [Gemini](docs/guides/gemini-plugin-mode.md), [GLM](docs/guides/plugin-mode.md) |
 | Architecture and security | Layers, sessions, sandbox, interfaces (desktop, CLI, ACP, HTTP API) and the security model | [Architecture and security](docs/guides/architecture.md), [permissions](docs/guides/permissions.md) |
 

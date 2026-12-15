@@ -11,8 +11,8 @@ How Orchestra works:
 - [Workflows and Relay](relay.md)
 - [Atlas](atlas.md)
 - [Rag Studio](rag-studio.md)
-- [Omni](omni.md)
-- [Use Omni standalone](omni-standalone.md)
+- [HuGR - Fabric](omni.md)
+- [Use Fabric standalone](omni-standalone.md)
 - [Models and engines](models.md)
 - [Maturity and limits](limits.md)
 

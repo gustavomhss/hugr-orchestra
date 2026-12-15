@@ -8,16 +8,16 @@
 </style></head>
 <body><div class="canvas">
   <div class="head">
-    <div class="eyebrow">omni</div>
+    <div class="eyebrow">HuGR - Fabric</div>
     <h1>Every child process belongs to a tree, and a separate supervisor owns the trees.</h1>
-    <div class="sub">The app talks to omni through a native addon. The addon starts a supervisor process on first use and hands it each spawn over a private channel.</div>
+    <div class="sub">The app talks to Fabric through a native addon. The addon starts a supervisor process on first use and hands it each spawn over a private channel.</div>
   </div>
 
   <div class="top">
     <div class="card" id="host"><h3>App or server <span class="id">host</span></h3>
-      <p>Only one module imports omni. Output pipes are drained with backpressure: the pump pauses at 8 MiB per stream instead of dropping bytes.</p>
-      <div class="meta"><code>hugr_omni.node</code> (napi)</div></div>
-    <div class="card key" id="sup"><h3>Supervisor <span class="id">hugr-omni-supervisor</span></h3>
+      <p>Only one module imports Fabric. Output pipes are drained with backpressure: the pump pauses at 8 MiB per stream instead of dropping bytes.</p>
+      <div class="meta"><code>hugr_fabric.node</code> (napi)</div></div>
+    <div class="card key" id="sup"><h3>Supervisor <span class="id">hugr-fabric-supervisor</span></h3>
       <p>Started with <code>--host-pid</code>. Owns up to 4,096 trees. Watches the host and stops everything it owns when the host dies.</p></div>
   </div>
 

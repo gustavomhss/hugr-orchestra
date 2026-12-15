@@ -37,7 +37,7 @@ After the Linux Atlas check, inspect `observations.delivery` in `journey.json` a
 
 The three model turns are scripted on loopback. This checks the production Desktop, session and tool paths. It does not assess model judgment, external providers, delegated work, a full process restart or another operating system. Keep the live CLI checks separate.
 
-The GNU Linux CLI packages use the portable Omni addon and a static supervisor. The producer compares both archived files with the release build and checks their runtime requirements. The installed CLI job stays on Ubuntu 22.04 to exercise startup on an older glibc.
+The GNU Linux CLI packages use the portable Fabric addon and a static supervisor. The producer compares both archived files with the release build and checks their runtime requirements. The installed CLI job stays on Ubuntu 22.04 to exercise startup on an older glibc.
 
 Enable `live_provider` for one synthetic task on the free OpenRouter route using the original Linux x64 archive. The job uses the repository's `OPENROUTER_API_KEY` only for that task. Check the archive digest and require a `PASS` in `provider.json` on the first attempt. A skipped job, unavailable provider or missing key leaves live acceptance open. This covers the named model and CLI route only. Retain the run links and scope alongside the release receipt.
 

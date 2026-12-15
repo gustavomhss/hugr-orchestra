@@ -149,7 +149,7 @@ for (const channel of ["dev", "beta", "prod"] as const) {
 }
 
 for (const channel of ["dev", "beta", "prod"] as const) {
-  test(`ships hugr-omni as real files in Resources/omni for ${channel}, signed on macOS and Windows`, async () => {
+  test(`ships hugr-fabric as real files in Resources/omni for ${channel}, signed on macOS and Windows`, async () => {
     const previous = process.env.ORCHESTRA_CHANNEL
     process.env.ORCHESTRA_CHANNEL = channel
     const module = await import(`./electron-builder.config.ts?omni=${channel}`)
@@ -162,8 +162,8 @@ for (const channel of ["dev", "beta", "prod"] as const) {
     expect(config.files).toContain("!resources/omni/**")
     expect(JSON.stringify(config.extraResources)).not.toContain("native/")
     expect(config.mac?.binaries).toEqual([
-      "Contents/Resources/omni/hugr-omni-supervisor",
-      "Contents/Resources/omni/hugr_omni.node",
+      "Contents/Resources/omni/hugr-fabric-supervisor",
+      "Contents/Resources/omni/hugr_fabric.node",
     ])
     expect(typeof config.mac?.sign).toBe("function")
     expect(config.win?.signExts).toContain(".node")

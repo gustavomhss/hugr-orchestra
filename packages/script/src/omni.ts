@@ -5,7 +5,7 @@ import path from "path"
 import { inspectElf, nativeMachines, NATIVE_MACHINES, requireElfLibc } from "./tree-sitter-prebuilds"
 import { WorkspacePaths } from "./workspace-paths.ts"
 
-// D-L8/D-L9: the omni build each target ships, as hugr-omni's platform id. A target with `enabled: false` compiles
+// D-L8/D-L9: the omni build each target ships, as hugr-fabric's platform id. A target with `enabled: false` compiles
 // with OMNI_ENABLED=false (the legacy spawner) and ships no omni files. Every declared CLI target has a native build.
 export const omniTargets: Record<string, { id: string; enabled: boolean }> = {
   "linux-arm64": { id: "linux-arm64-gnu", enabled: true },
@@ -39,33 +39,33 @@ export function resolveOmni(input: { name: string; target: string; os: string; s
   return { omni, omniFiles }
 }
 
-/** Ships the addon as hugr_omni.node and the supervisor (executable) in `bin`, next to the binary. */
+/** Ships the addon as hugr_fabric.node and the supervisor (executable) in `bin`, next to the binary. */
 export function copyOmni(files: OmniFiles | undefined, bin: string) {
   if (!files) return
-  fs.copyFileSync(files.addon, `${bin}/hugr_omni.node`)
+  fs.copyFileSync(files.addon, `${bin}/hugr_fabric.node`)
   const supervisor = `${bin}/${path.basename(files.supervisor)}`
   fs.copyFileSync(files.supervisor, supervisor)
   fs.chmodSync(supervisor, 0o755)
 }
 
-// Where the addon and the supervisor for an omni id come from: OMNI_ARTIFACTS=<dir>/<id>/{hugr_omni.node,
-// hugr-omni-supervisor[.exe]}, required by every build but --single. A --single build without it takes this checkout's
+// Where the addon and the supervisor for an omni id come from: OMNI_ARTIFACTS=<dir>/<id>/{hugr_fabric.node,
+// hugr-fabric-supervisor[.exe]}, required by every build but --single. A --single build without it takes this checkout's
 // native/omni/target/{release,debug}, admitted for the requested CPU/libc. The files ship next to the binary, never embedded: Bun would
 // extract an embedded addon to $TMPDIR, where a planted supervisor wins (probe P1).
 function omniSources(os: string, id: string, single: boolean): OmniFiles {
-  const supervisor = `hugr-omni-supervisor${os === "win32" ? ".exe" : ""}`
+  const supervisor = `hugr-fabric-supervisor${os === "win32" ? ".exe" : ""}`
   const artifacts = process.env.OMNI_ARTIFACTS
   if (artifacts) {
     const files = {
-      addon: path.join(artifacts, id, "hugr_omni.node"),
+      addon: path.join(artifacts, id, "hugr_fabric.node"),
       supervisor: path.join(artifacts, id, supervisor),
     }
     return files
   }
   if (!single) throw new Error(`OMNI_ARTIFACTS is required: no omni artifacts for ${id} (OMNI_ENABLED target).`)
   const addon =
-    ({ darwin: "libhugr_omni_node.dylib", win32: "hugr_omni_node.dll" } as Record<string, string>)[os] ??
-    "libhugr_omni_node.so"
+    ({ darwin: "libhugr_fabric_node.dylib", win32: "hugr_fabric_node.dll" } as Record<string, string>)[os] ??
+    "libhugr_fabric_node.so"
   const native = WorkspacePaths.make(import.meta.dirname).domain("omni")
   const found = ["release", "debug"]
     .map((profile) => path.join(native, "target", profile))
