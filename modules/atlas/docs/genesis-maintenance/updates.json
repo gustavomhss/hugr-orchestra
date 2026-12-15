@@ -97,14 +97,17 @@
       "S4:S4:L1:coverage-governance"
     ],
     "sources": {
-      "modules/atlas/harness/gates/genesis_freshness.py": "100644:b34348a28735799a8a1ec9758ff10f26593828d6",
+      "modules/atlas/harness/gates/genesis_freshness.py": "100644:a1e7e9a2081c3b95f16c6eeaa9f7eaf870db3989",
       "modules/atlas/harness/gates/test_genesis_freshness.py": "100644:d9a3425b2db81f0f3c28cd8bf81bb03b753d41a5",
-      ".github/workflows/atlas-freshness.yml": "100644:6990ee0b03a603791bc0f698d4a850103124b6e2",
+      ".github/workflows/atlas-freshness.yml": "100644:1773b2550ca826633118a03361feff6240fc32a1",
       "modules/atlas/harness/gates/genesis_delta.py": "100644:9a1cb14ce72845c21cef3736bcfd8179931a72bf",
       "modules/atlas/harness/gates/genesis_prepare.py": "100644:1f0cdcad30573182dce262f6c110baaa395b0144",
-      "modules/atlas/harness/gates/test_genesis_delta.py": "100644:51b47dfc48428c1910e60f7d37f2b1205352957d"
+      "modules/atlas/harness/gates/test_genesis_delta.py": "100644:51b47dfc48428c1910e60f7d37f2b1205352957d",
+      "modules/atlas/harness/gates/genesis_baseline.py": "100644:f25e55315f868ba72edad9634ade46f50743b424",
+      "modules/atlas/harness/gates/test_genesis_baseline.py": "100644:070d04148bba1612012b138bad2ce049482778ef",
+      ".github/workflows/genesis-retention.yml": "100644:8fafd9b02cd191b09f02b2be59afb5ab3c132195"
     },
-    "note": "The required source check still verifies 190 entries, current dispositions, body pins and Platform200 locators. It now compares the push and the outstanding delta to the installed generation separately. Only dev can prepare neutral requests through the pinned runtime. Preparation requires identical repeated output and does not issue decisions, publish or activate."
+    "note": "The required source check still verifies 190 entries, current dispositions, body pins and Platform200 locators. It now compares the push and the outstanding delta to the installed generation separately. Only dev can prepare neutral requests through the pinned runtime. Preparation requires identical repeated output and does not issue decisions, publish or activate. The weekly operator renewal and CI preparation accept only byte-identical copies of the pinned archive, independent of the original Actions artifact ID. A renewal-only read verifies recovery. No valid archive stops preparation."
   },
   {
     "decision": "updated",
