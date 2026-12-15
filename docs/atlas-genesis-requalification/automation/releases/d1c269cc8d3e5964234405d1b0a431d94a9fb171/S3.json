@@ -1,0 +1,11 @@
+{
+  "at": "caa01c7f75ce29c9899ed3530aac95d2c00412ccfdfc338ce6e0b03d3a4eb1fc",
+  "emitted": true,
+  "mount": {
+    "candidate": "9c977d40a5b0f8d4640da5f527cb82c882c0d533f33857d6a2409f42d6fcf69d",
+    "manifest": "f860d035f863c2bcd1f2351d27a357c19620525478d9335f9e55f456729cb860",
+    "root": "/home/runner/work/_temp/atlas-five/stores/orchestra.s3.agents",
+    "scope": "orchestra.s3.agents"
+  },
+  "publication_sha256": "c6f3e24922e138e7d4633ab6218ae27d04df9d32c06583d24a3c9833caf534ea"
+}

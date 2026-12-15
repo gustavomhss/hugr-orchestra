@@ -1,0 +1,47 @@
+{
+  "activated": true,
+  "baseline_capture": "c48b2807247707222e9e9854f43a08d7655b12fe",
+  "emitted": true,
+  "generation": "4f4827ac8267120b7b353432fed3c7e6977ea34754bdab2b2cf3b1b928754f74",
+  "parent": "f9ed8b84f96a1912306e362d2163cda1b6edef740c8adedf41ec499f6aaad387",
+  "ratification": "ca239d45f399f2821740da567bf9dd38562c84e16e1c9a3acad034c3333e57a1",
+  "reader": "3b0ef10338d6c3e55b806f2479ac19b034523df57afc02502ee2d5faa966fa75",
+  "scopes": [
+    {
+      "artifacts": 69,
+      "entry": "s1.l4.ownership-entry",
+      "manifest": "b529d835043650b8940d2823b5fa85d5de80caf41541e9247d93aed4e6aa1d43",
+      "result": "f527d49503a75b6979b30950b0b609e0071d50829b8df869beb783c2e581f969",
+      "scope": "orchestra.s1"
+    },
+    {
+      "artifacts": 13,
+      "entry": "s2.l4.entry",
+      "manifest": "a744d971229ebd2141046408498b8ba2b7c00337c3a44e1cfd7167b7553977ca",
+      "result": "f16c160958c7f85f68c66a6690ab38f14bf6263315c819e56093df955d6011a0",
+      "scope": "orchestra.interfaces"
+    },
+    {
+      "artifacts": 11,
+      "entry": "s3-l4-entry",
+      "manifest": "f860d035f863c2bcd1f2351d27a357c19620525478d9335f9e55f456729cb860",
+      "result": "6ba614b68c65404603a2db79fbfaf189bfb82568ffd2f90c10bc22f1dd7b4665",
+      "scope": "orchestra.s3.agents"
+    },
+    {
+      "artifacts": 15,
+      "entry": "S4:L4:entry",
+      "manifest": "c2a0dfe9fa279fb9e9ec1f2a405f2dcdc4ee658fcf5a6ad962772a499c261011",
+      "result": "616f215e2322a742e285ad52334a5c29144a5ec734b60d634ff9d114e4ac057c",
+      "scope": "atlas-continuity-rag-genesis"
+    },
+    {
+      "artifacts": 82,
+      "entry": "platform200:entry",
+      "manifest": "e2c885587f45ffd3235eb7e84a628f7ceb750616eeeef708e706a46b62cdb992",
+      "result": "5373116a3e64a7a209c06b4d4548a582d673b0123dbec9520c1329dcc3835529",
+      "scope": "s5-isolated-20261129"
+    }
+  ],
+  "source": "d1c269cc8d3e5964234405d1b0a431d94a9fb171"
+}
