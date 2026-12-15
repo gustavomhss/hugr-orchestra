@@ -1,0 +1,20 @@
+name: Atlas ownership inventory
+on:
+  push:
+    branches: [atlas-owner-proof]
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Locate ownership and agent integration surfaces
+        run: |
+          git ls-files | grep -E '(^|/)\.orchestra/skills/([^/]*ownership|own)/.*/?SKILL.md$|(^|/)\.orchestra/skills/[^/]*ownership/SKILL.md$|^modules/atlas/.*[Oo][Ww][Nn].*SKILL.md' || true
+          git grep -lE 'atlas_context|readAtlasGenesisKnowledge|readConfiguredGenesisKnowledge|ORCHESTRA_ATLAS_GENESIS_CONFIG|/atlas/genesis/knowledge' -- 'modules/maestro/**/*.ts' 'apps/cli/**/*.ts' 'packages/**/*.ts' ':!**/generated*/**' || true
+          git ls-files | grep -E '(^|/)(AGENTS\.md|.*(genesis|atlas|ownership).*\.yml)$' | head -120
+          git grep -n 'atlas-genesis\|atlas-context\|atlas-source\|atlas-tools' -- packages/core/package.json modules/maestro/coordination/package.json || true
+          git ls-files 'modules/atlas/.orchestra/skills/own/*' | head -20
