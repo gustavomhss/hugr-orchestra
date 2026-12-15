@@ -151,7 +151,7 @@
     ],
     "sources": {
       "packages/core/test/rename-guard.test.ts": "100644:e48ba7b2c2886a3913258c362f9912eed6ed5882",
-      "packages/core/test/test-omni-control.test.ts": "100644:b3bbd1e5a767204fa0b5cd6254e9949a65f8bce6"
+      "packages/core/test/test-omni-control.test.ts": "100644:7cdf2df56ac595355f42f1b6745908b61b2034a3"
     },
     "note": "The rename guard now recognizes the Zen plugin basename only in the pinned S1 provider row and rejects its use in other rows or files. The Omni control requires the Genesis CLI refresh test alongside the existing companion and attachment tests. The support entry still routes to the same test families. The watch map and Genesis bundle workflow remain unchanged. Site preflight now limits declared Omni scope to six Maestro and two CLI test invocations. Mutation tests reject broader assignments and changes to the commands or their working directories. Core board and budget checks retain suite scope."
   },

@@ -408,8 +408,10 @@ test("only the exact mandatory historical receipt is classified as log data", ()
   const sources = Object.fromEntries(Object.keys(mentions).map((file) => [file, readFileSync(path.join(root, file), "utf8")]))
   const receipt = readFileSync(path.join(root, scopeReceipt.path), "latin1")
   sources[scopeReceipt.path] = receipt
-  expect(Object.keys(inspectScopeSources(sources))).toHaveLength(22)
-  expect(inspectScopeSources(sources)[scopeReceipt.path]).toBeUndefined()
+  const found = inspectScopeSources(sources)
+  expect(Object.keys(found)).toHaveLength(23)
+  expect(found[siteWorkflow]).toBe(8)
+  expect(found[scopeReceipt.path]).toBeUndefined()
   const missing = { ...sources }
   delete missing[scopeReceipt.path]
   expect(() => inspectScopeSources(missing)).toThrow(`OMNI_SCOPE_RECEIPT_MISSING: ${scopeReceipt.path}`)
