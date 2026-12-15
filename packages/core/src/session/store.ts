@@ -43,6 +43,8 @@ export interface Interface {
   readonly permissions: (sessionID: SessionSchema.ID) => Effect.Effect<Permission.Ruleset>
   /** The Session's scope and its use so far; undefined for an unscoped or unknown Session. */
   readonly scope: (sessionID: SessionSchema.ID) => Effect.Effect<SessionScope.State | undefined>
+  /** One-way host transition for a scoped quick PR lead. Never resets usage or rewrites the grant. */
+  readonly advancePR: (sessionID: SessionSchema.ID, next: "finish" | "limited") => Effect.Effect<SessionScope.State, SessionScope.WriteError>
   /** Writes the scope of a Session that has none, once, before its first prompt. */
   readonly narrow: (sessionID: SessionSchema.ID, scope: SessionScope.Scope) => Effect.Effect<void, SessionScope.WriteError>
   /**
@@ -315,6 +317,18 @@ const layer = Layer.effect(
             if (!current.found) return yield* new SessionScope.WriteError({ sessionID, reason: "missing-session" })
             if (current.state) return yield* new SessionScope.WriteError({ sessionID, reason: "already-scoped" })
             yield* writeScope(sessionID, SessionScope.initial(decoded))
+          }),
+        )
+      }),
+      advancePR: Effect.fn("SessionStore.advancePR")(function* (sessionID, next) {
+        return yield* scopeWrites.withPermit(
+          Effect.gen(function* () {
+            const { state } = yield* readScope(sessionID)
+            if (!state?.scope.quickPR || state.prStage !== (next === "finish" ? "entry" : "finish"))
+              return yield* new SessionScope.WriteError({ sessionID, reason: "invalid-scope" })
+            const updated = { ...state, prStage: next }
+            yield* writeScope(sessionID, updated)
+            return updated
           }),
         )
       }),

@@ -42,9 +42,28 @@ export function validate(reply: string, expected: Expected) {
   return validateCard(ReviewResultV2.parse(reply), expected)
 }
 
-export function validatePRDraft(reply: string, expected: Omit<Expected, "verdictRequired">) {
+export function validatePRDraft(reply: string, expected: Omit<Expected, "verdictRequired"> & { readonly budgetLimited?: boolean }) {
   if (expected.routing.profile.id !== "pr") throw new ValidationError("routing-mismatch")
-  return validateCard(ReviewResultV2.parsePRDraft(reply, expected.checkFacts.checks), { ...expected, verdictRequired: true })
+  const draft = ReviewResultV2.parsePRDraft(reply, expected.checkFacts.checks)
+  const required = { ...expected, verdictRequired: true }
+  if (!expected.budgetLimited) return validateCard(draft, required)
+
+  // Only the persisted host limit can take this path. A bare summary cannot become
+  // a verdict. Validate any supplied structured evidence before retaining it.
+  const tier = ReviewRouting.tier(expected.routing)
+  if (!draft && (reply.includes("```" + ReviewResultV2.TAG) || tier !== "quick")) throw new ValidationError("malformed-card")
+  const prior = draft && validateCard(draft, required)
+  const blocker = { kind: "review-budget", reason: "Host stopped review at the execution limit before completion." }
+  return validateCard({
+    outcome: "blocked", profile: "pr", tier, scope: expected.scope, routing: expected.routing,
+    overlays: expected.routing.overlays.map((overlay) => overlay.id),
+    checks: expected.checkFacts.checks, blockers: [...(prior?.blockers ?? expected.checkFacts.blockers), blocker],
+    findings: prior?.findings ?? [], questions: prior?.questions ?? [], handoffs: prior?.handoffs ?? [],
+    coverage: { examined: [], ...prior?.coverage,
+      notExamined: [...(prior?.coverage.notExamined ?? []), { item: "Completion of PR review", reason: "budget" }] },
+    risks: [...(prior?.risks ?? []), "Incomplete review. No verdict is authorized."],
+    nextActions: prior?.nextActions ?? [],
+  }, required)
 }
 
 function validateCard(card: ReviewResultV2.Card | undefined, expected: Expected): ReviewResultV2.Card {

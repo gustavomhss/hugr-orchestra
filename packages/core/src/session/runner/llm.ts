@@ -66,7 +66,7 @@ import { createHostedAuthorization } from "./host-authorization"
 import { createHostedMemory } from "./host-memory"
 import { STEP_TOOL_REFUSAL, narrowStepTools } from "./step-tools"
 import { TurnTransitionError, continueAfterCompaction, continueAfterOverflowCompaction } from "./turn-transition"
-import { DEFAULT_MAX_STEPS, MAX_STEPS_PROMPT, RECOVERY_SUMMARY_PROMPT } from "./max-steps"
+import { DEFAULT_MAX_STEPS, limitPrompt, RECOVERY_SUMMARY_PROMPT } from "./max-steps"
 import { Snapshot } from "../../snapshot"
 import { makeLocationNode } from "../../effect/app-node"
 import { llmClient, requestAdmission } from "../../effect/app-node-platform"
@@ -235,6 +235,7 @@ const layer = Layer.effect(
       const scoped = yield* store.scope(session.id)
       const isLastStep =
         attempt.terminal || currentStep >= (agent.info?.steps ?? DEFAULT_MAX_STEPS) || (scoped !== undefined && SessionScope.exhausted(scoped))
+      const terminalPrompt = attempt.terminal ? RECOVERY_SUMMARY_PROMPT : limitPrompt(scoped?.prStage)
       if (!isLastStep && orchestraTools) yield* mcp.ready()
       const stepTools = narrowStepTools(workflow?.view.tools, workflow?.view.tools?.mcp ? yield* mcp.toolIds() : {})
       const materialized = isLastStep || !orchestraTools ? undefined : yield* tools.materialize([...effectiveRules, ...stepTools.hidden])
@@ -251,7 +252,7 @@ const layer = Layer.effect(
       const messages = model
         ? yield* compaction.transform({
             sessionID: session.id,
-            messages: [...toLLMMessages(context, model), ...(isLastStep ? [Message.assistant(attempt.terminal ? RECOVERY_SUMMARY_PROMPT : MAX_STEPS_PROMPT)] : [])],
+            messages: [...toLLMMessages(context, model), ...(isLastStep ? [Message.assistant(terminalPrompt)] : [])],
             model,
             tools: toolMaterialization?.definitions ?? [],
           })
@@ -271,6 +272,8 @@ const layer = Layer.effect(
       yield* SessionRecovery.dispatch(db, attempt)
       if (model && request && (yield* compaction.compactIfNeeded({ sessionID: session.id, entries, model, request })))
         return yield* Effect.die(continueAfterCompaction(currentStep))
+      if (isLastStep && !attempt.terminal && scoped?.prStage === "finish")
+        yield* store.advancePR(session.id, "limited").pipe(Effect.orDie)
       // Capture overlaps the provider stream. A host can write during authorize, so that path still joins first.
       // The provider path joins before the first write and again at step end, so the file list revert uses is not dropped.
       let captured = Option.none<Snapshot.ID | undefined>()
@@ -412,7 +415,7 @@ const layer = Layer.effect(
               session,
               agent: agent.info,
               model: modelRef,
-              system: systemText,
+              system: isLastStep && scoped?.prStage && !attempt.terminal ? [...systemText, terminalPrompt] : systemText,
               context: contextText,
               instructionFiles: InstructionContext.agentsPaths(system.snapshot),
               history: context,

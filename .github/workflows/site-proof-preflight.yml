@@ -1,36 +1,40 @@
-name: Site proof 14 environment qualification
+name: Site proof 15 environment qualification
 
 on:
   push:
-    branches: [codex/debit-fourteen]
+    branches: [codex/debit-fifteen]
     paths:
-      - modules/maestro/coordination/src/v2/governance/review-result.ts
+      - modules/maestro/coordination/src/v2/tools/review-pr-facts.ts
       - modules/maestro/coordination/src/v2/tools/review-pr.ts
       - modules/maestro/coordination/src/v2/workflow/review-card.ts
       - modules/maestro/coordination/src/v2/workflow/review-fanout.ts
-      - modules/maestro/coordination/test/fixture/lucy-durable.ts
-      - modules/maestro/coordination/test/fixture/lucy-pr-entry.ts
-      - modules/maestro/coordination/test/lucy-check-binding.test.ts
+      - modules/maestro/coordination/test/lucy-durable-fanout.test.ts
       - modules/maestro/coordination/test/lucy-review-card.test.ts
+      - modules/maestro/coordination/test/v2-atlas.test.ts
+      - packages/core/src/session/runner/llm.ts
+      - packages/core/src/session/runner/max-steps.ts
+      - packages/core/src/session/scope.ts
+      - packages/core/src/session/store.ts
+      - packages/core/test/session-runner-review-budget.test.ts
       - script/test_site_proof_commands.py
       - .github/workflows/site-proof-preflight.yml
-      - script/site-proof-14-preflight.py
-      - script/site-task-proof-14.py
-      - script/site-task-proof-14.md
+      - script/site-proof-15-preflight.py
+      - script/site-task-proof-15.py
+      - script/site-task-proof-15.md
 permissions:
   contents: read
 
 concurrency:
-  group: site-proof-preflight-14
+  group: site-proof-preflight-15
   cancel-in-progress: false
 
 jobs:
   preflight:
-    if: github.event_name == 'push' && github.run_attempt == '1' && github.ref == 'refs/heads/codex/debit-fourteen'
+    if: github.event_name == 'push' && github.run_attempt == '1' && github.ref == 'refs/heads/codex/debit-fifteen'
     runs-on: ubuntu-22.04
     timeout-minutes: 25
     env:
-      PROOF_BASE_SHA: 18537c813f2ccaca23672b353b5257272fb5e40a
+      PROOF_BASE_SHA: aef5c1dbd707e9e8e68c704c896191cb860af71f
       PROOF_CAPTURE_SHA: ${{ github.sha }}
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
       ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
@@ -44,14 +48,14 @@ jobs:
           persist-credentials: false
       - name: Record source and unchanged security policy without credentials
         id: snapshot
-        run: python3 script/site-proof-14-preflight.py snapshot
+        run: python3 script/site-proof-15-preflight.py snapshot
       - name: Qualify the unchanged frozen transaction checks
         id: fixture
         run: python3 script/site-debit-fixture.py
       - name: Exercise the first-refusal monitor without a model
         id: watch
         run: |
-          PYTHONPYCACHEPREFIX="$RUNNER_TEMP/proof-pyc" python3 -m py_compile script/site-task-proof-14.py
+          PYTHONPYCACHEPREFIX="$RUNNER_TEMP/proof-pyc" python3 -m py_compile script/site-task-proof-15.py
           python3 script/test_site_proof_watch.py -v
           python3 script/test_site_proof_review.py -v
           python3 script/test_site_proof_card.py -v
@@ -72,8 +76,8 @@ jobs:
         id: guards
         run: |
           set -euo pipefail
-          trap 'proof_guard_exit=$?; cp "$RUNNER_TEMP/site-proof-14-guardrails.log" site-task-evidence/guardrails.log || exit 1; exit "$proof_guard_exit"' EXIT
-          bun run check:guards --base origin/dev 2>&1 | tee "$RUNNER_TEMP/site-proof-14-guardrails.log"
+          trap 'proof_guard_exit=$?; cp "$RUNNER_TEMP/site-proof-15-guardrails.log" site-task-evidence/guardrails.log || exit 1; exit "$proof_guard_exit"' EXIT
+          bun run check:guards --base origin/dev 2>&1 | tee "$RUNNER_TEMP/site-proof-15-guardrails.log"
       - name: Verify canonical card and numeric issue identity with the native board tools
         id: board
         working-directory: packages/core
@@ -85,6 +89,21 @@ jobs:
           grep -F 'preserves board_read argument types across the OpenRouter chat stream and real registry' ../../site-task-evidence/board.log
           grep -F 'refuses invalid or ambiguous card selectors' ../../site-task-evidence/board.log
           grep -F 'omni positive control: pass (suite:' ../../site-task-evidence/board.log
+          # Restore the old generic summary on the terminal turn. The entry contract must detect it.
+          source=src/session/runner/max-steps.ts
+          trap 'git show "HEAD:packages/core/$source" > "$source"' EXIT
+          sed -i '/export function limitPrompt/a\  return MAX_STEPS_PROMPT' "$source"
+          if bun test --timeout 30000 ./test/session-runner-review-budget.test.ts -t 'quick PR intake reserves' > ../../site-task-evidence/budget-before.log 2>&1; then
+            echo "The regression failed to detect a generic summary"
+            exit 1
+          fi
+          grep -F 'MAXIMUM STEPS REACHED' ../../site-task-evidence/budget-before.log
+          grep -F '1 fail' ../../site-task-evidence/budget-before.log
+          git show "HEAD:packages/core/$source" > "$source"
+          trap - EXIT
+          git diff --exit-code HEAD -- "$source"
+          bun test --timeout 30000 ./test/session-scope.test.ts ./test/session-runner-review-budget.test.ts 2>&1 | tee ../../site-task-evidence/budget.log
+          grep -F 'quick PR intake reserves ten calls' ../../site-task-evidence/budget.log
           cd ../../modules/maestro/coordination
           export ORCHESTRA_OMNI_CONTROL=declared
           logs="$GITHUB_WORKSPACE/site-task-evidence"
@@ -140,7 +159,7 @@ jobs:
           grep -F '(pass) native PR drafts bind all host check fields' "$logs/lucy.log"
           bun test --timeout 30000 ./test/lucy-check-policy.test.ts ./test/lucy-check-binding.test.ts ./test/lucy-pr-entry.test.ts ./test/lucy-durable-fanout.test.ts 2>&1 | tee "$logs/pr-binding.log"
           cd "$GITHUB_WORKSPACE"
-          export BACKEND_TOOLKIT_ROOT="$RUNNER_TEMP/site-proof-14-review"
+          export BACKEND_TOOLKIT_ROOT="$RUNNER_TEMP/site-proof-15-review"
           for mode in prepare verify; do
             bun --no-env-file --config=/dev/null packages/core/script/site-proof-review.ts "$mode" | tee "$logs/review-$mode.log"
             grep -F '"version":"8.30.1","status":"ready"' "$logs/review-$mode.log"
@@ -158,7 +177,7 @@ jobs:
           (cd apps/cli && bun typecheck)
       - name: Launch the native sandbox once without a model credential
         id: probe
-        run: python3 script/site-proof-14-preflight.py probe
+        run: python3 script/site-proof-15-preflight.py probe
       - name: Record qualification and verify unchanged policies
         if: always() && steps.snapshot.outcome == 'success'
         env:
@@ -172,12 +191,12 @@ jobs:
           PREFLIGHT_OMNI_OUTCOME: ${{ steps.omni.outcome }}
           PREFLIGHT_GUARDS_OUTCOME: ${{ steps.guards.outcome }}
           PREFLIGHT_PROBE_OUTCOME: ${{ steps.probe.outcome }}
-        run: python3 script/site-proof-14-preflight.py finalize
+        run: python3 script/site-proof-15-preflight.py finalize
       - name: Retain preparation evidence including any failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: site-proof-14-preflight-${{ github.run_id }}
+          name: site-proof-15-preflight-${{ github.run_id }}
           path: site-task-evidence/
           if-no-files-found: error
           retention-days: 30

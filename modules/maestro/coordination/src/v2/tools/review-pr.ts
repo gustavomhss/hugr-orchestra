@@ -145,7 +145,9 @@ export const run = Effect.fn("ReviewPRRequestV2.run")(function* (params: Input, 
         ...(params.prText === undefined ? {} : { prText: params.prText }), diff: prepared.diff, rules, scope, record: [] },
     }, port))
     if (ran.status !== "ran") return yield* failure("pr-unaddressed", "unexpected first-round state")
-    const facts = { candidate, method: ran.method, routing: ran.routing, scope, confirmed: ran.confirmed, checkFacts: ran.checkFacts, outcomes: ran.outcomes }
+    const limited = (yield* input.services.store.scope(lead))?.prStage === "limited"
+    const facts = { candidate, method: ran.method, routing: ran.routing, scope, confirmed: ran.confirmed, checkFacts: ran.checkFacts,
+      outcomes: ran.outcomes, ...(limited ? { budgetLimited: true as const } : {}) }
     yield* ReviewPRFactsV2.write(store, facts)
     return yield* output(ran.reply, facts, prepared, worktree, git, parent.projectID, input.services)
   }))
@@ -156,6 +158,7 @@ function output(reply: string, facts: ReviewPRFactsV2.Facts, prepared: ReviewPRE
   return Effect.gen(function* () {
     const card = yield* Effect.try({
       try: () => ReviewCardV2.validatePRDraft(reply, { routing: facts.routing, scope: facts.scope, checkFacts: facts.checkFacts,
+        ...(facts.budgetLimited ? { budgetLimited: true } : {}),
         ...(ReviewRouting.tier(facts.routing) === "quick" ? {} : { confirmed: facts.confirmed }) }),
       catch: (error) => failure("pr-card-invalid", String(error)),
     })
