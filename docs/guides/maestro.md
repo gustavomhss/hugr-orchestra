@@ -82,6 +82,28 @@ Outside a conversation, Maestro opens a conversation directory. Opening a worksp
 
 See [Maestro governance](maestro-governance.md) for keyboard navigation and how to read the recorded evidence.
 
+## Before you approve a plan
+
+Ask Maestro to have Archie draft a Task or a Relay work package. Give it the accepted outcomes, the boundaries,
+what must stay true and the evidence you would accept. One straightforward change usually needs one Task; use a
+work package when one checkpoint's named output is needed by another, or when you need a separate stop and review.
+The proposal does not start work.
+
+- **Try a change before adopting it.** Ask “If the vendor's schema slips, which checkpoints and acceptance
+  criteria move?” For a proposed Relay workflow, Archie can follow the inputs from each declared producer
+  without asking you to reconstruct the graph. Compare the results in the scenario picker. A named path explains
+  one reported impact; work outside the projection is not proved independent.
+- **Inspect a real choice.** If all listed options are blocked, the shortest set of rules that explains the impasse
+  may not be the full set of changes that reopens any particular option. Inspect each option's full blockers and
+  unresolved evidence, including options with longer change lists. A missing observation does not violate a rule.
+- **Check against your accepted spec.** Keep that list separate from the proposal. Look for missing IDs, altered
+  statements, and checks that would also pass on broken code. A matching digest describes the exact proposal
+  bytes, not their correctness. Open **Raw result** for the original report.
+
+These views report supplied declarations. They do not read every dependency in a live project, certify a check
+ran, approve a waiver, or publish a Relay workflow. Maestro owns the next adoption and execution step through
+the existing controls.
+
 ## The board
 
 Maestro is the only agent that writes the Projects board. Cards move in two ways:
