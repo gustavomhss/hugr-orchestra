@@ -167,7 +167,7 @@ test("Relay handoff matches sorted rows to step-ordered links without previewing
   }))
   const paths = ["fixtures/legacy-menu.csv", "fixtures/expected-menu.csv"]
   const judged = { item: "review", instruction: "[review] Compare menu values", step: "audit", control: "review",
-    assert: "Compare menu values", paths }
+    assert: "Compare menu values", paths, bindContext: true }
   const artifact = JSON.stringify({
     brief: "Summarize the menu",
     work_packages: links.map((entry) => ({

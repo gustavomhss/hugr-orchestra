@@ -4,7 +4,7 @@ import { arraySchema, booleanSchema, objectSchema } from "./contract"
 import type { JsonSchema } from "./contract"
 import type { AcceptanceItem } from "./tools/plan-check"
 
-interface Link { item: string; instruction: string; step?: string; control?: string; assert?: string; paths?: string[] }
+interface Link { item: string; instruction: string; step?: string; control?: string; assert?: string; paths?: string[]; bindContext?: boolean }
 export interface ProofMapInput {
   coverage: "complete" | "partial"
   target: "task" | "relay"
@@ -28,11 +28,12 @@ export const proofMapSchema = objectSchema({
     item: id, instruction: { ...quote, description: "One exact instruction line. Task: immediately followed by its check or linked via plan-handoff labels. Relay requires step, control and assert." },
     step: id, control: id, assert: quote,
     paths: { ...arraySchema(quote, 1, 32), description: "Relay judged items only. Exact ordered raw judge paths; no expansion or authorization." },
+    bindContext: { ...booleanSchema, const: true, description: "Relay judged items with paths only: also require the declared context array to equal these ordered paths." },
   }, ["item", "instruction"]), 0, 32),
 }, ["coverage", "target", "artifact", "items", "links"])
 
 // Only fields observed here are checked. This projection never replaces native RelaySprint decoding or lint.
-type Check = Pick<RelaySprint.Control, "id" | "assert" | "cmd" | "judge" | "blocking" | "host_check"> & { paths?: unknown }
+type Check = Pick<RelaySprint.Control, "id" | "assert" | "cmd" | "judge" | "blocking" | "host_check"> & { paths?: unknown; context?: unknown }
 type Step = Pick<RelaySprint.WorkPackage, "id" | "macro" | "instructions" | "kind"> & { checklist?: Check[] | null }
 type Group = Pick<RelaySprint.Macro, "id" | "instructions">
 
@@ -214,6 +215,7 @@ function oracle(plan: Projection, wp: Step, item: AcceptanceItem, link: Link) {
   if (scope === "invalid-scope") return scope
   if (control.judge && !control.blocking) return "advisory"
   if (scope) return scope
+  if (link.bindContext && judgeScope(control.context, link.paths)) return "context-drift"
   if (item.test.includes("${") || link.assert?.includes("${")) return "parameterized"
   if (control.cmd) return "command-quoted"
   return link.paths ? "blocking-scoped-judge-quoted" : "blocking-judge-quoted"
@@ -235,6 +237,7 @@ export function proofMap(input: ProofMapInput) {
   if (links.size !== input.links.length || input.links.some((link) =>
     !items.has(link.item) || !valid(link.instruction) ||
     (link.paths && (input.target !== "relay" || !items.get(link.item)?.judged || !link.paths.every(valid))) ||
+    (link.bindContext !== undefined && (!link.bindContext || !link.paths?.length)) ||
     (input.target === "relay"
       ? !link.step || !link.control || !valid(link.assert)
       : link.step !== undefined || link.control !== undefined || link.assert !== undefined)

@@ -30,7 +30,7 @@ const row = Schema.Struct({
   instruction: Schema.Literals([...common, "quoted", "ambiguous", "outside-step", "brief-only"]),
   oracle: Schema.Literals([...common, "quoted", "ambiguous", "unassociated", "conflicting", "host-unattested", "assert-drift",
     "kind-drift", "oracle-drift", "advisory", "command-quoted", "blocking-judge-quoted",
-    "scope-drift", "invalid-scope", "scope-unpinned", "blocking-scoped-judge-quoted"]),
+    "scope-drift", "invalid-scope", "scope-unpinned", "context-drift", "blocking-scoped-judge-quoted"]),
 })
 const proof = Schema.Struct({
   scope: Schema.Literal("declaration-only"), target: Schema.Literals(["task", "relay"]), coverage,
@@ -43,6 +43,7 @@ const link = Schema.Struct({
   item: handoffId, instruction: Schema.NonEmptyString, step: Schema.optionalKey(handoffId),
   control: Schema.optionalKey(handoffId), assert: Schema.optionalKey(Schema.NonEmptyString),
   paths: Schema.optionalKey(Schema.Array(Schema.String)),
+  bindContext: Schema.optionalKey(Schema.Literal(true)),
 })
 const handoff = Schema.Struct({
   scope: Schema.Literal("proposal-only"), target: proof.fields.target,
@@ -139,16 +140,17 @@ function proposal(value: typeof handoff.Type, t: UiI18n["t"]) {
     const prefix = "[" + item.id + "] "
     if (!entry.instruction.startsWith(prefix) || !entry.instruction.slice(prefix.length).trim()) return
     if (value.target === "task") {
-      if (entry.step || entry.control || entry.assert || entry.paths || item.oracle !== "quoted") return
+      if (entry.step || entry.control || entry.assert || entry.paths || entry.bindContext || item.oracle !== "quoted") return
       continue
     }
     if (!entry.step || entry.step !== item.step || entry.control !== item.id || item.control !== item.id ||
       !entry.assert || entry.instruction !== prefix + entry.assert) return
     if (item.oracle === "command-quoted") {
-      if (entry.paths) return
+      if (entry.paths || entry.bindContext) return
       scripted.add(entry.step)
     } else if (item.oracle === "blocking-scoped-judge-quoted") {
-      if (!entry.paths || !unique(entry.paths, 32) || entry.paths.some((path) => !path.trim() || path.length > 192)) return
+      if (!entry.bindContext || !entry.paths || !unique(entry.paths, 32) ||
+        entry.paths.some((path) => !path.trim() || path.length > 192)) return
     } else return
     packages.add(entry.step)
   }

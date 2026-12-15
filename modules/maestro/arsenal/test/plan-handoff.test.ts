@@ -77,7 +77,7 @@ test("native step-local controls and typed prior output survive direct proof-map
     { id: csv.id, assert: csv.instruction, judge: csv.test, blocking: true, context: scoped.context, paths: scoped.context },
     { id: gate.id, assert: gate.instruction, cmd: gate.test },
   ])
-  expect(result.links[1]).toMatchObject({ item: csv.id, paths: scoped.context })
+  expect(result.links[1]).toMatchObject({ item: csv.id, paths: scoped.context, bindContext: true })
   expect(result.rows[1]).toMatchObject({ id: csv.id, oracle: "blocking-scoped-judge-quoted" })
   expect(second.instructions).toContain("Require fix/rows: " + fix.output.description)
   expect(second.instructions).toContain(verify.stop)
@@ -87,6 +87,22 @@ test("native step-local controls and typed prior output survive direct proof-map
   })
   expect(proof.isError).toBeUndefined()
   expect(JSON.parse(proof.content[0].text)).toMatchObject({ identity: "matched", rows: result.rows })
+  for (const context of [undefined, [], ["smoke.mjs"], [...scoped.context].reverse()]) {
+    const artifact = JSON.stringify({
+      ...sprint, work_packages: [first, { ...second, checklist: [
+        { ...second.checklist![0], context },
+        second.checklist![1],
+      ] }],
+    })
+    const changed = await execute("plan-proof-map", {
+      target: "relay", coverage: "complete", artifact, links: result.links,
+      items: [{ id: cents.id, test: cents.test }, { id: csv.id, test: csv.test, judged: true }, { id: gate.id, test: gate.test }],
+    })
+    expect(changed.isError).toBeUndefined()
+    expect(JSON.parse(changed.content[0].text)).toMatchObject({
+      identity: "unknown", rows: expect.arrayContaining([expect.objectContaining({ id: csv.id, oracle: "context-drift" })]),
+    })
+  }
   await denied({ ...relay, slices: [fix, { ...verify, inputs: [] }] }, "missing_input")
   const independent = await compose({
     ...relay, items: [cents, { ...csv, context: ["smoke.mjs"] }, gate],

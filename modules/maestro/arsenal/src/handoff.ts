@@ -194,7 +194,7 @@ function compose(input: HandoffInput) {
         checks.set(entry.test, [...(checks.get(entry.test) ?? []), label])
       } else links.push({
         ...link, step: step.id, control: key, assert: entry.instruction,
-        ...(entry.context ? { paths: entry.context } : {}),
+        ...(entry.context ? { paths: entry.context, bindContext: true } : {}),
       })
       return {
         id: key, assert: entry.instruction,
