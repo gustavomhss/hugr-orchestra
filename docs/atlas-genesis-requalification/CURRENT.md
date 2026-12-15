@@ -13,6 +13,12 @@ Fluxo mínimo:
 
 Escalação somente para mudança material ambígua (autoridade, contrato, comportamento ou evidência insuficiente). Os pareceres e recibos da qualificação histórica permanecem intactos. A diretriz de hoje prevalece sobre a logística formal de revisão descrita nos checkpoints anteriores, sem alterar o protocolo de admissão nativa.
 
+## Pacote verificado até #2031 e delta posterior de #2032 — 15/12/2026
+
+A [instalação do corte #2031](merge-maintenance/20261215/88f990b/installed-release/README.md) passou no [Desktop Linux isolado](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49464314809). Geração `f9ed8b84f96a1912306e362d2163cda1b6edef740c8adedf41ec499f6aaad387`. O ZIP operacional foi conferido contra 190 textos e 380 vínculos de revisão. O projeto de controle permaneceu sem configuração. Em relação ao [ensaio #2029](merge-maintenance/20261215/8dc675a/installed-release/README.md), somente o manifesto de S3 mudou. Os dois ensaios partiram da mesma geração anterior de #2021. A referência do preparador na dev continua em #2021.
+
+O [PR #2032](https://github.com/gustavomhss/hugr-orchestra/pull/2032) entrou durante a instalação. O [guard e o preparo duplo](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49466183133) passaram. O [relatório](merge-maintenance/20261215/d1c269c/report.json) registra um corpo atualizado em S5 sobre transporte da CLI, seis chaves diretas e 15 dependentes no push. O artefato `16845022223` contém novos pedidos para [S2](merge-maintenance/20261215/d1c269c/S2.json), [S3](merge-maintenance/20261215/d1c269c/S3.json) e [S5](merge-maintenance/20261215/d1c269c/S5.json). Os três candidatos aguardam decisões próprias antes de qualquer nova ativação. O ZIP #2031 não cobre #2032.
+
 ## Preparo incremental na dev — 15/12/2026
 
 O [PR #2029](https://github.com/gustavomhss/hugr-orchestra/pull/2029) integrou o preparo incremental em `8dc675a17d721741b5394ef2e1e53834179eeea1`. A [execução pós-merge](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49458351434) passou nos 15 testes e no guard documental com 190 entradas, 22 fontes alteradas desde a base do mapa e zero pendências documentais. A primeira execução incluiu as mudanças acumuladas desde #2021, inclusive a correção do Maestro em #2028. Nos pushes seguintes, o fluxo limita o preparo aos escopos afetados pelo push que ainda divergem da geração instalada.

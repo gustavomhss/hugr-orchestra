@@ -1,0 +1,101 @@
+{
+  "candidate_id": "9c977d40a5b0f8d4640da5f527cb82c882c0d533f33857d6a2409f42d6fcf69d",
+  "contract": "9a242408e5f01bb3690036219a5d48f99416f84ff049383dd3b399376416f3f0",
+  "criteria": [
+    "purpose and installed behavior",
+    "explicit contracts and authority",
+    "decisions and current/historical distinction",
+    "dependency and navigation distinction",
+    "concrete safe maintenance and failure handling",
+    "source provenance and honest execution limits",
+    "QS-1",
+    "QS-2",
+    "QS-3",
+    "QS-4",
+    "QS-5",
+    "QS-6",
+    "CC-1",
+    "CC-2",
+    "CC-3",
+    "CC-7",
+    "GO-A1",
+    "GO-A2",
+    "GO-A3",
+    "GO-A4",
+    "GO-A5",
+    "GO-A6",
+    "GO-A7",
+    "GO-I1",
+    "GO-I2",
+    "GO-I3",
+    "GO-I4",
+    "GO-I5",
+    "GO-I6",
+    "GO-I7",
+    "GO-I8",
+    "runtime-import-binding"
+  ],
+  "entries": [
+    {
+      "inputs": "4eaef3396397956e5fbe128ca7f6d85a2ff5f1ba9ba2a2936642eb2c03b31883",
+      "key": "s3-l1-maestro",
+      "result": "98b0bd0a7253d06d47819e69668af2396f43db2e092c5a6b9cc5962055cc3a33"
+    },
+    {
+      "inputs": "7e537f41ebbe1c0262ae57f794ec6686f6be94d3dbdb49564724b8701bad717d",
+      "key": "s3-l1-relay",
+      "result": "b5e9d3126f43935ab789481639d115245ebd48226d6aedd4b93bf94380ae793f"
+    },
+    {
+      "inputs": "500c744544c01f0c6deb6af7051642e874115906c5889d22236f6f5f6870e708",
+      "key": "s3-l1-integrations",
+      "result": "246ced72f1cb9d8e59300f739ddc20e88d27a7ffd4e389fa778c676d42366e69"
+    },
+    {
+      "inputs": "658a0b6e9739c19a673f6e1e3d2bb47ab0de20ecdd8a042e92e0b75bfc8097db",
+      "key": "s3-l2-maestro",
+      "result": "31e29003fcd5106a21b2ab1bbfdb325c38a450bb9a13dc42d501b5a3f88138ec"
+    },
+    {
+      "inputs": "b717441ad6b9bb03eeee202f5b29caf75aa201844c4b60bed7f573adbde3e2d7",
+      "key": "s3-l2-relay",
+      "result": "1d01771a6d4481fe9494c0aaa0cd0aa4376e7e43e512b8e04fd26388c557d1c7"
+    },
+    {
+      "inputs": "b3162fc97605e4e04076a97ecb112b60abf2ab257532b9edbe90894a73beabbc",
+      "key": "s3-l2-integrations",
+      "result": "96486711c9ce345983118748276fafbdfcc57058095b5124c419704cd0fe7f55"
+    },
+    {
+      "inputs": "4b7e6129a5b86789ac76d9b3d2e641f52edb7ff5239e6a7f0cdd160097060c40",
+      "key": "s3-l3-flows",
+      "result": "2ab1f4a428c1e928ea42996d048d744f8e26953d9be4b2ce41c892f7d967257e"
+    },
+    {
+      "inputs": "0590cb6846daec73eff4d03758d48353ca72d11ca5ea08a9fe7460a6ca3aeea7",
+      "key": "s3-l4-entry",
+      "result": "6ba614b68c65404603a2db79fbfaf189bfb82568ffd2f90c10bc22f1dd7b4665"
+    },
+    {
+      "inputs": "8af7511ac4f44c6e9b253d4e8e4621436b6a1513be46dc87a8677feee66a7df2",
+      "key": "s3-l4-ownership",
+      "result": "d81aa9cc26a8bacf16221feb45eec246c392d5651c94576edd990543b242f131"
+    },
+    {
+      "inputs": "063f5ef2457b239362d2a4d4ad448bc3b2603bdadf30f6089e440d8a6eaf01c1",
+      "key": "s3-l4-maintenance",
+      "result": "34f15a004ed33d28aeb1000eedc9f6bfbb13c25e602d5725c4f71f573909d6f3"
+    },
+    {
+      "inputs": "5bfb18c686299a6358ad557f26576a8a1daeedb17492735221aed1834ba62732",
+      "key": "s3-l4-operational",
+      "result": "b0f6ea8b0b28ed895aba7ec2b2472c61b2e0f4f3a1b92d43944e53abe167574f"
+    }
+  ],
+  "observed_head": "d1c269cc8d3e5964234405d1b0a431d94a9fb171",
+  "purpose": "runtime-import-binding",
+  "root": "/home/runner/work/_temp/atlas-five/stores/orchestra.s3.agents",
+  "scope": "orchestra.s3.agents",
+  "source_revision": "d1c269cc8d3e5964234405d1b0a431d94a9fb171",
+  "transport_sha256": "68ac8c21623d38dd9ddc547b413903b9ed8a4a9b547b3312abc94d1951ded561"
+}
