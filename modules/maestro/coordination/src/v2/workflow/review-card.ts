@@ -54,16 +54,19 @@ export function validatePRDraft(reply: string, expected: Omit<Expected, "verdict
   if (!draft && (reply.includes("```" + ReviewResultV2.TAG) || tier !== "quick")) throw new ValidationError("malformed-card")
   const prior = draft && validateCard(draft, required)
   const blocker = { kind: "review-budget", reason: "Host stopped review at the execution limit before completion." }
-  return validateCard({
+  // Apply the strict wire schema on first delivery too. Retained facts are
+  // schema-decoded on read, so nested routing keys have the same order on replay.
+  const blocked = Schema.decodeUnknownSync(ReviewResultV2.Card)({
     outcome: "blocked", profile: "pr", tier, scope: expected.scope, routing: expected.routing,
     overlays: expected.routing.overlays.map((overlay) => overlay.id),
     checks: expected.checkFacts.checks, blockers: [...(prior?.blockers ?? expected.checkFacts.blockers), blocker],
     findings: prior?.findings ?? [], questions: prior?.questions ?? [], handoffs: prior?.handoffs ?? [],
-    coverage: { examined: [], ...prior?.coverage,
+    coverage: { ...(prior?.coverage ?? { examined: [] }),
       notExamined: [...(prior?.coverage.notExamined ?? []), { item: "Completion of PR review", reason: "budget" }] },
     risks: [...(prior?.risks ?? []), "Incomplete review. No verdict is authorized."],
     nextActions: prior?.nextActions ?? [],
-  }, required)
+  }, { onExcessProperty: "error" })
+  return validateCard(blocked, required)
 }
 
 function validateCard(card: ReviewResultV2.Card | undefined, expected: Expected): ReviewResultV2.Card {
