@@ -1,0 +1,169 @@
+{
+  "principal": "/root",
+  "decision": "RATIFY_EXACT_ISOLATED_SET",
+  "product": "8dc675a17d721741b5394ef2e1e53834179eeea1",
+  "capture": "c48b2807247707222e9e9854f43a08d7655b12fe",
+  "runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "parent": "6bd63d878f21d8e27c9ba04826eeb3e95b5300039a7ed22ae0380bd0d5a6ca5d",
+  "archive_sha256": "626cf549fe05d445e4d17523f65a8bd0a4f6f81fa089fe1ca9b559a7b787f7b1",
+  "binding_commit": "0bf0dec031243e8f50048d60df45d31460096c15",
+  "scopes": [
+    {
+      "lane": "S1",
+      "scope": "orchestra.s1",
+      "candidate_id": "09dd06a0bc4d90d91551181b7cbfeea412ebfaac3979928be3bc0ac3ecdf2151",
+      "candidate_sha256": "1e7bf255387d828a0d38ff76acf64b222c1d5cea020933d67eff5f528ca7bf90",
+      "request_sha256": "e2f3d99375ceec03ebffccb27abdb905adb56ca7b9480098c976a1396f11a474",
+      "approval_sha256": "a0814ba7604cecba7aee3a1255d410efdbde4c5d4757ae360de081ae43d32354",
+      "prior_manifest": "e942f9c362c06a2a0bc5ce40122866ff17d56abd6aca59aab37e1a5d047e2229",
+      "source": "8dc675a17d721741b5394ef2e1e53834179eeea1",
+      "head": "8dc675a17d721741b5394ef2e1e53834179eeea1",
+      "incremental": true,
+      "reviewers": [
+        "delta-a",
+        "delta-b"
+      ]
+    },
+    {
+      "lane": "S2",
+      "scope": "orchestra.interfaces",
+      "candidate_id": "1637a4d6f30cf0af0a8af2a0d04b59b3a9ec6dba8d04486a40f0c090581e61ed",
+      "candidate_sha256": "c424e7ffcec3be3477524712d4068e82f28ba312eb3a25e9b150ad42643db9bf",
+      "request_sha256": "99cea96b780dcebbefc21feace7f658c429034091d026785b29d94983c8463ab",
+      "approval_sha256": "2f222d10b8a4cad738ab4d791f6f76bcc4b183daaa7a0b2ec6bc7dadc92cd72a",
+      "prior_manifest": "a631facf8e7d2d41d0970ec71f0ae4b947785eff572a18c562cba027dcb0952b",
+      "source": "e9daeb27191678757a94a1a4ae026ef81b4e22e4",
+      "head": "c48b2807247707222e9e9854f43a08d7655b12fe",
+      "incremental": false,
+      "reviewers": [
+        "atlas-review-a",
+        "atlas-review-b"
+      ]
+    },
+    {
+      "lane": "S3",
+      "scope": "orchestra.s3.agents",
+      "candidate_id": "36e02e82f34a04fbb70a551797f250873e8fcef1afbc256ff84bfb46ae4f9d84",
+      "candidate_sha256": "91353aabd8bcffe84124298d5603e256c54d3795a808e3e73950b4e97aef12c7",
+      "request_sha256": "7f8534526abb4e570b04c2400da5de7a47f445c3dee7540d575b38bd6f813cd9",
+      "approval_sha256": "b46b1fa38cd52052333e251671e482ad1bfb065553383f311ecdebcfcb6c9df5",
+      "prior_manifest": "0c4aba8edd348e7269afc31fede65acd7dbe305bed18cf6f4b946964abd44955",
+      "source": "8dc675a17d721741b5394ef2e1e53834179eeea1",
+      "head": "8dc675a17d721741b5394ef2e1e53834179eeea1",
+      "incremental": true,
+      "reviewers": [
+        "delta-a",
+        "delta-b"
+      ]
+    },
+    {
+      "lane": "S4",
+      "scope": "atlas-continuity-rag-genesis",
+      "candidate_id": "2ffdbbcc7816daba0e67446c97fef23f8ff0aedc46424d5f491df6e558734ad9",
+      "candidate_sha256": "31de5501671c098eefcd05b3db2d85acfdca14eef63625cb89f02cd50a62bcb0",
+      "request_sha256": "215eddcd0ffa6e89e0eb26c4747224c9ce562e7450e9f63d56fc38cbd358dde6",
+      "approval_sha256": "b213dab4102c81a548f0c55a0224ed930729711ee3d4a4857535465dd7e48cc2",
+      "prior_manifest": "5c181e6c01eafc84e4b8eef6cbf62171ecea195da05b219ac3170c1b164f8b2e",
+      "source": "8dc675a17d721741b5394ef2e1e53834179eeea1",
+      "head": "8dc675a17d721741b5394ef2e1e53834179eeea1",
+      "incremental": true,
+      "reviewers": [
+        "delta-a",
+        "delta-b"
+      ]
+    },
+    {
+      "lane": "S5",
+      "scope": "s5-isolated-20261129",
+      "candidate_id": "abeed35ffbc0472ad0e7f5d267fbf7809b21f8738bb08b7d4c95f2e9e9182399",
+      "candidate_sha256": "a9936ab7f6a0636dee7af4f89494ad0c69c66a4afa8913027994479336bf5af2",
+      "request_sha256": "8cd21a619f997788abcc97a22e10fc87c7b9bfd846d79f296b59e34c2c8fd753",
+      "approval_sha256": "c09f73935e80b7e513f510d60ad018b05581c9f20ee876f8ec0f654845511d4b",
+      "prior_manifest": "cf0fa297dc20a4fe9737ee8deaee6d9d8850f132cbff4eb150406c60d36e0cbc",
+      "source": "e9daeb27191678757a94a1a4ae026ef81b4e22e4",
+      "head": "c48b2807247707222e9e9854f43a08d7655b12fe",
+      "incremental": false,
+      "reviewers": [
+        "atlas-review-a",
+        "atlas-review-b"
+      ]
+    }
+  ],
+  "policies": {
+    "orchestra.s1": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "orchestra.s1": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "orchestra.interfaces": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "orchestra.interfaces": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "orchestra.s3.agents": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "orchestra.s3.agents": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "atlas-continuity-rag-genesis": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "atlas-continuity-rag-genesis": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "s5-isolated-20261129": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "s5-isolated-20261129": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "genesis-root": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "genesis-root": [
+            "/root"
+          ]
+        }
+      }
+    }
+  },
+  "statement": "I, /root, as coordinating agent ratify the exact isolated T2 publications and one governed transition from the verified predecessor to the resulting five manifests. I have checked all six new incremental decisions on S1, S3, S4, and the exact unchanged bindings and manifests on S2 and S5. This excludes any other source, policy, review, elevated or contested operation, and changes to any user installation.",
+  "baseline": "e9daeb27191678757a94a1a4ae026ef81b4e22e4",
+  "predecessor_sha256": "23b420e88b22e9bca7daedb4c88cd3a1535bb86a16137af47a8b8dbfa513a7ba"
+}

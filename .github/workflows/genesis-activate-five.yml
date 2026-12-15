@@ -1,10 +1,10 @@
-name: Genesis isolated five-scope release
+name: Genesis incremental Desktop activation
 on:
   push:
     branches: [genesis-incremental-final-preflight-20261213]
     paths:
       - '.github/workflows/genesis-activate-five.yml'
-      - 'docs/atlas-genesis-requalification/merge-maintenance/20261213/isolated-release/**'
+      - 'docs/atlas-genesis-requalification/merge-maintenance/20261215/8dc675a/release/**'
 permissions:
   contents: read
   actions: read
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      DESKTOP_PR_HEAD: 'e9daeb27191678757a94a1a4ae026ef81b4e22e4'
+      DESKTOP_PR_HEAD: '8dc675a17d721741b5394ef2e1e53834179eeea1'
       ORCHESTRA_OMNI_CONTROL: declared
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
@@ -23,13 +23,27 @@ jobs:
       - name: Pin the approved build inputs
         run: |
           set -euo pipefail
-          mkdir "$RUNNER_TEMP/atlas-five"
-          cp docs/atlas-genesis-requalification/merge-maintenance/20261213/isolated-release/{activate.py,ratification.json,recipient.pem} "$RUNNER_TEMP/atlas-five/"
-          echo "5641a660a049c300c12a5c8feba1274ff6710f65c8657dbf3d214a997e9efd4d  $RUNNER_TEMP/atlas-five/ratification.json" | sha256sum -c -
-          git archive 59a506379ae3e8bf55b0e8e4996021751334e996:docs/atlas-genesis-requalification/merge-maintenance/20261213 genesis-bindings | tar -xf - -C "$RUNNER_TEMP/atlas-five"
-          cp docs/atlas-genesis-requalification/merge-maintenance/20261213/installed-five-stores.ts "$RUNNER_TEMP/atlas-five/install.ts"
+          mkdir "$RUNNER_TEMP/atlas-controls"
+          cp docs/atlas-genesis-requalification/merge-maintenance/20261215/8dc675a/release/{activate.py,ratification.json,recipient.pem,predecessor.json} "$RUNNER_TEMP/atlas-controls/"
+          echo "b2a87ad08e9b5e267b3bcd9e2ec7fe62a049885153da0c0387f14d23e7716253  $RUNNER_TEMP/atlas-controls/ratification.json" | sha256sum -c -
+          git archive 0bf0dec031243e8f50048d60df45d31460096c15:docs/atlas-genesis-requalification/merge-maintenance/20261215/8dc675a genesis-bindings | tar -xf - -C "$RUNNER_TEMP/atlas-controls"
+          cp docs/atlas-genesis-requalification/merge-maintenance/20261213/installed-five-stores.ts "$RUNNER_TEMP/atlas-controls/install.ts"
           git checkout --detach "$DESKTOP_PR_HEAD"
           python3 -B modules/atlas/harness/gates/genesis_freshness.py
+      - name: Restore exact operator input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16836757322/zip" > "$RUNNER_TEMP/atlas-controls/five.zip"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.22.3
+          package-manager-cache: false
+      - name: Reproduce the exact post-merge requests
+        run: |
+          set -euo pipefail
+          python3 -B modules/atlas/harness/gates/genesis_prepare.py --archive "$RUNNER_TEMP/atlas-controls/five.zip" --work "$RUNNER_TEMP/atlas-five"
+          cp -r "$RUNNER_TEMP/atlas-controls/." "$RUNNER_TEMP/atlas-five/"
+          for lane in S1 S3 S4; do cmp "$RUNNER_TEMP/atlas-five/review/$lane.json" "$RUNNER_TEMP/atlas-five/genesis-bindings/requests/$lane.json"; done
       - uses: ./.github/actions/setup-bun
       - uses: ./.github/actions/omni-binaries
       - name: Build and verify the packaged Linux Desktop
@@ -39,10 +53,6 @@ jobs:
           bun test/omni-smoke/build.ts
           cp "$RUNNER_TEMP/atlas-five/install.ts" test/omni-smoke/installed-five-stores.ts
           bun test/omni-smoke/installed-five-stores.ts
-      - name: Restore exact operator input
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16836757322/zip" > "$RUNNER_TEMP/atlas-five/five.zip"
       - name: Publish approved manifests, activate and read back from the installed Desktop
         run: python3 -B "$RUNNER_TEMP/atlas-five/activate.py"
       - name: Seal the verified portable installation for the requesting operator
@@ -50,7 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/atlas-five"
-          echo "35b017c963fb71d157f5a5bada164802af7bf2c0438820f89b11ffbec7ffe7a6  recipient.pem" | sha256sum -c -
+          echo "a1fe8b1589b2a6528e8bd7f731d0202c914666792e631f6fab6e1b564db977ca  recipient.pem" | sha256sum -c -
           test -s receipts/readback.json
           test -s unmounted/bundle.json
           (cd unmounted && zip -q -r ../atlas-genesis.zip bundle.json carrier stores)
