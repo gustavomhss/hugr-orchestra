@@ -24,12 +24,12 @@ INITIAL = "97bb60fe4e29d9d987b76c1cba2961b1abb7415b93a2e4a7db37e8d10c817a75"
 TESTS = "2e19daece59a788703ed9ecc558b2cc724bfc373db380685752a398344363629"
 LIMIT = 68
 PUBLIC = {"PATH": "/usr/bin:/bin", "HOME": "/nonexistent", "LANG": "C.UTF-8", "GIT_CONFIG_NOSYSTEM": "1"}
-LIVE = os.environ["GITHUB_REF"] == "refs/heads/codex/direct-fifteen-live"
+LIVE = os.environ["GITHUB_REF"] == "refs/heads/codex/direct-fifteen-live2"
 KEY = os.environ.pop("OPENROUTER_API_KEY", "")
 START = time.monotonic()
 RECEIPT = {
     "task": "debit-direct-15", "source": os.environ["GITHUB_SHA"], "run": os.environ["GITHUB_RUN_ID"],
-    "registration": "a7a6d9f2b43807daad135bbafb7fa213447e0c17e8e90f247568327625f6c2f2",
+    "registration": "e1af1212169261e56e792abc0bdd137907cbb7c1fd115217aa29d50265304c49",
     "model": MODEL, "live": LIVE, "status": "preparing", "steps": [], "calls": 0,
     "humanAcceptance": None, "paidFallback": False, "limits": [LIMIT, 4096, 480],
 }
@@ -226,6 +226,9 @@ except Exception as error:
     RECEIPT["error"] = type(error).__name__
     if isinstance(error, urllib.error.HTTPError):
         RECEIPT["httpStatus"] = error.code
+        delay = error.headers.get("Retry-After", "") if error.headers else ""
+        if re.fullmatch(r"[0-9]{1,10}", delay):
+            RECEIPT["retryAfterSeconds"] = int(delay)
     elif isinstance(error, (ValueError, TimeoutError)) and type(error) in (ValueError, TimeoutError):
         RECEIPT["reason"] = str(error)[:128]
 finally:

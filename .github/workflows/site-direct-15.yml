@@ -3,7 +3,7 @@
 name: Debit 15 direct agent
 on:
   push:
-    branches: [codex/direct-fifteen, codex/direct-fifteen-live]
+    branches: [codex/direct-fifteen, codex/direct-fifteen-live2]
 
 permissions:
   contents: read
@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   direct:
-    if: github.run_attempt == '1' && (github.ref == 'refs/heads/codex/direct-fifteen' || (github.event.created && github.ref == 'refs/heads/codex/direct-fifteen-live'))
+    if: github.run_attempt == '1' && (github.ref == 'refs/heads/codex/direct-fifteen' || (github.event.created && github.ref == 'refs/heads/codex/direct-fifteen-live2'))
     runs-on: ubuntu-22.04
     timeout-minutes: 25
     env:
@@ -30,7 +30,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git diff --name-only 588310f5880dd7f0ac54ce6410f4aed65e619283 HEAD)" = "$(printf '%s\n' .github/workflows/site-direct-15.yml modules/atlas/docs/genesis-maintenance/updates.json script/site-direct-15.py)"
-          if [[ "$GITHUB_REF" = refs/heads/codex/direct-fifteen-live ]]; then
+          if [[ "$GITHUB_REF" = refs/heads/codex/direct-fifteen-live2 ]]; then
             test "$(git rev-parse origin/codex/direct-fifteen)" = "$GITHUB_SHA"
           fi
       - name: Qualify the frozen suite and install bubblewrap
@@ -42,7 +42,7 @@ jobs:
         if: github.ref == 'refs/heads/codex/direct-fifteen'
         run: python3 script/site-direct-15.py
       - name: Run one direct agent
-        if: github.ref == 'refs/heads/codex/direct-fifteen-live' && github.event.created
+        if: github.ref == 'refs/heads/codex/direct-fifteen-live2' && github.event.created
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python3 script/site-direct-15.py

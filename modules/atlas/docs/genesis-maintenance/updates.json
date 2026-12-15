@@ -172,7 +172,7 @@
       "S4:S4:L1:coverage-governance"
     ],
     "sources": {
-      ".github/workflows/site-direct-15.yml": "100644:6639ced9ad159aa9f9dda6c11053548df58b6a0e"
+      ".github/workflows/site-direct-15.yml": "100644:0b11223360e78852d6acc6d4531fdbfbbb2dd45f"
     },
     "note": "The branch-only debit 15 control qualifies a frozen fixture and measures one standalone agent on a separate creation event. It adds no product, release or required CI gate. The existing coverage governance and downstream ownership, maintenance and system flow descriptions still apply."
   }
