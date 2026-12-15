@@ -14,6 +14,7 @@ DATA = ROOT / "docs/evidence/releases/0.1.0"
 TARGET = os.environ["LEAN_TARGET"]
 BIN = Path("bin")
 RG = {
+    "linux-x64-gnu": ("x86_64-unknown-linux-musl.tar.gz", "1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599"),
     "darwin-arm64": ("aarch64-apple-darwin.tar.gz", "378e973289176ca0c6054054ee7f631a065874a352bf43f0fa60ef079b6ba715"),
     "darwin-x64": ("x86_64-apple-darwin.tar.gz", "64811cb24e77cac3057d6c40b63ac9becf9082eedd54ca411b475b755d334882"),
     "win32-arm64-msvc": ("aarch64-pc-windows-msvc.zip", "00d931fb5237c9696ca49308818edb76d8eb6fc132761cb2a1bd616b2df02f8e"),

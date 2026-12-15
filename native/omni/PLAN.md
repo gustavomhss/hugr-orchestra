@@ -1,5 +1,13 @@
 # hugr-omni — Plano de execução
 
+## 14/12/2026 · K4 v3 aprovado e congelado
+
+[Contrato do K4 v3](docs/k4-v3.md). Mantém integralmente o v2 e exige, além dele,
+paridade e até 10% adicionais nos três fluxos do Lean em mediana e p95. A margem
+precisa ser estritamente positiva. A nova calibração Node/Node é independente.
+O controle técnico de 18/20 permanece bloqueado. Não repetir sem correção verificável
+da medição. Sem nova rodada de otimização, margem, oficial ou publicação.
+
 ## 14/12/2026 · Comparação do Lean nos Macs e no Windows
 
 [CI 49447987841 e dados completos](docs/evidence/qualification-2026-12-03/runs/8ba78a77/README.md).
@@ -226,7 +234,7 @@ Workloads reais, executados por um agente "usuário" scriptado em cada linguagem
 | **K1** processos órfãos após cada tarefa | **0** |
 | **K2** travamentos (tarefa sem retorno após timeout + graça) | **0** |
 | **K3** latência de stop (kill → árvore morta), p95 | ≤ graceMs + 500 ms |
-| **K4** [rodada de dez comandos](docs/k4-agent.md), p50 e p95 | ≤ stdlib + 3 ms em série e em paralelo. Por posição até o PID ≤ max(1,25 × stdlib, stdlib + 0,3 ms) |
+| **K4** [K4 v3](docs/k4-v3.md), p50 e p95 | ≤ stdlib + 3 ms em série e em paralelo. Por posição até o PID ≤ max(1,25 × stdlib, stdlib + 0,3 ms). Lean ≤ 1,10 × Node em cada fluxo. |
 | **K5** bytes de saída perdidos ou corrompidos (dentro dos limites documentados) | **0** |
 | **K6** soak de 1000 tarefas: fds/handles voltam ao baseline; crescimento de RSS | ≤ 10 MB |
 | **K7** crashes do host | **0** |

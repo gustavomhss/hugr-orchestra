@@ -1,5 +1,13 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## 14/12/2026 · K4 v3 aprovado e congelado
+
+[Contrato do K4 v3](docs/k4-v3.md). Mantém integralmente o v2 e exige, além dele,
+paridade e até 10% adicionais nos três fluxos do Lean em mediana e p95. A margem
+precisa ser estritamente positiva. A nova calibração Node/Node é independente.
+O controle técnico de 18/20 permanece bloqueado. Não repetir sem correção verificável
+da medição. Sem nova rodada de otimização, margem, oficial ou publicação.
+
 ## 14/12/2026 · Comparação do Lean nos Macs e no Windows
 
 [CI 49447987841 e dados completos](docs/evidence/qualification-2026-12-03/runs/8ba78a77/README.md).

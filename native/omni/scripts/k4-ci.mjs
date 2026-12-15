@@ -8,6 +8,7 @@ import { availableParallelism, cpus, loadavg, release } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { admit } from "./k4-v3-admission.mjs";
 import { agentRuns, sources } from "./k4-agent.mjs";
 
 const SAMPLES = 1000;
@@ -242,6 +243,10 @@ async function main() {
       "qa/src/record.rs", "qa/src/report/kpis.rs", "qa/node/perf.mjs", "qa/node/qa.mjs", "qa/node/runner.mjs", "bindings/node/index.js"];
     const paths = { ...binaries, ...Object.fromEntries(measuredSources.map((path) => [path, join(root, path)])) };
     receipt.identityBefore = identity(paths);
+    const current = Object.fromEntries(["node", "qa", "addon", "supervisor"].map((name) =>
+      [name, receipt.identityBefore[name].sha256]));
+    receipt.admission = admit(process.env.HUGR_K4_TECH_EVIDENCE, process.env.HUGR_K4_LEAN_EVIDENCE,
+      receipt.source.head, phase, { target: native.id, ...current });
     receipt.artifact = JSON.parse(readFileSync(binaries.artifactProof, "utf8"));
     if (binaries.packedProof) receipt.packedArtifact = JSON.parse(readFileSync(binaries.packedProof, "utf8"));
     verifyArtifact(receipt.artifact, receipt.source, receipt.identityBefore, native.id, receipt.packedArtifact);

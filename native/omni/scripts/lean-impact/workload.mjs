@@ -1,7 +1,7 @@
 // Disposable public consumer only. No activation, process interception or changes to Lean.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
@@ -9,7 +9,7 @@ import { createHash } from "node:crypto";
 const require = createRequire(import.meta.url);
 const cwd = resolve("lean");
 const windows = process.platform === "win32";
-const linux = process.platform === "linux";
+const linux = process.platform === "linux" && !existsSync("inputs.json");
 const exe = windows ? ".exe" : "";
 export const supervisor = "hugr-omni-supervisor" + exe;
 export const inputs = linux ? null : JSON.parse(readFileSync("inputs.json", "utf8"));
@@ -26,13 +26,7 @@ if (windows) {
 }
 const timeout = 15000;
 export const sha = (data) => createHash("sha256").update(data).digest("hex");
-export const tasks = [
-  ["git", "status"],
-  ["git", "diff", "--", "README.md"],
-  ["rg", "-n", "-j", "1", "--no-heading", "--color=never", "readonly", "src"],
-  ["git", "log", "-1", "--oneline"],
-];
-export const failure = ["git", "show", "missing-HuGR-real-host-ref"];
+export { tasks, failure } from "./cases.mjs";
 
 function standard([cmd, ...args], input, directory = cwd) {
   return new Promise((done, reject) => {

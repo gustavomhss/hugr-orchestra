@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { cpus, release } from "node:os";
-import { fileURLToPath, pathToFileURL } from "node:url";
-import { backend, cli, describe, failure, gitPath, inputs, rgPath, sha, supervisor, tasks } from "./workload.mjs";
+import { consumer } from "./consumer.mjs";
+import { gitPath, inputs, rgPath, sha, supervisor } from "./workload.mjs";
 
 const lean = "4c1558e93c9f50858676545c84636342a61fa7fa";
 const read = (name) => readFileSync(name);
@@ -38,76 +38,7 @@ for (const [name, base, paths] of [
   }
 }
 
-const { filter } = await import(pathToFileURL("lean/dist/core/index.js").href);
-const executors = { node: backend("node"), omni: backend("omni") };
-async function consume(execute, argv) {
-  const raw = await execute(argv);
-  const result = filter({ source: "shell", command: argv.join(" "), output: raw.stdout.toString("utf8"),
-    termination: { kind: "exited", code: raw.code }, completeness: "complete", presentation: "unknown" });
-  const shown = result.replacement === undefined ? raw.stdout : Buffer.from(result.replacement);
-  return { ...raw, shown, status: result.status, profile: result.profile ?? null };
-}
-
-const reference = [];
-for (const [i, task] of [...tasks, failure].entries()) {
-  console.log("Checking", task.join(" "));
-  const expected = await consume(executors.node, task);
-  const actual = await consume(executors.omni, task);
-  assert.deepEqual(actual, expected);
-  assert.notEqual(expected.status, "failed_open");
-  if (task === failure) {
-    assert.equal(expected.code, 128);
-    assert.match(expected.stderr.toString(), /missing-HuGR-real-host-ref/);
-    assert.equal(expected.status, "passthrough");
-    assert.deepEqual(expected.shown, expected.stdout);
-  } else {
-    assert.equal(expected.code, 0);
-    assert.equal(expected.stderr.length, 0);
-    assert(expected.stdout.length > 0);
-  }
-  if (i === 0 || i === 2) {
-    assert.equal(expected.status, "reduced", task.join(" ") + " did not reduce");
-    assert.equal(expected.profile, i === 0 ? "git-status" : "rg");
-    assert(expected.shown.length > 0 && expected.shown.length < expected.stdout.length);
-  }
-  if (i === 0 || i === 1) assert.match(expected.shown.toString(), /README\.md/);
-  if (i === 2) assert.match(expected.shown.toString(), /readonly/);
-  const output = describe(expected);
-  for (const run of Object.values(executors)) {
-    const view = await cli(run, task);
-    if (i === 0 || i === 2 || task === failure) assert.deepEqual(describe(view), output);
-    else assert.deepEqual(describe(view), describe(await cli(executors.node, task)));
-  }
-  reference.push({ argv: task, status: expected.status, profile: expected.profile, output });
-}
-
-async function measured(scenario, arm) {
-  const run = executors[arm];
-  const start = process.hrtime.bigint();
-  let response;
-  if (scenario === "fresh-search-cli") {
-    const child = await executors.node([process.execPath, fileURLToPath(new URL("./fresh.mjs", import.meta.url)), arm], undefined, process.cwd());
-    assert.equal(child.code, 0, child.stderr.toString());
-    assert.equal(child.stderr.length, 0);
-    response = child.stdout;
-  } else if (scenario === "parallel") {
-    response = await Promise.all(tasks.map((task) => consume(run, task)));
-  } else {
-    response = [];
-    for (const task of tasks) response.push(await consume(run, task));
-  }
-  const duration = Number(process.hrtime.bigint() - start);
-  if (scenario === "fresh-search-cli") {
-    assert.deepEqual(JSON.parse(response), reference[2].output);
-  } else {
-    for (const [i, value] of response.entries()) {
-      assert.deepEqual(describe(value), reference[i].output);
-      assert.equal(value.status, reference[i].status);
-      assert.equal(value.profile, reference[i].profile);
-    }
-  }
-  return duration;
-}
+const { reference, measured } = await consumer("omni");
 
 function summarize(rows) {
   const sorted = (xs) => xs.sort((a, b) => a - b);
@@ -131,7 +62,7 @@ for (let i = -6; i < 100; i++) {
     const name = scenarios[(j + i + 6) % scenarios.length];
     const order = i % 2 === 0 ? ["node", "omni"] : ["omni", "node"];
     const row = { pair: i, order };
-    for (const arm of order) row[arm] = await measured(name, arm);
+    for (const arm of order) row[arm] = await measured(name, arm === "node" ? arm : "probe");
     results[name][i < 0 ? "warm" : "pairs"].push(row);
     appendFileSync("progress.jsonl", JSON.stringify({ name, ...row }) + "\n");
   }
