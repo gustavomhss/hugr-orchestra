@@ -1,5 +1,18 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## 15/12/2026 · projeção ARM64 concluída, revisão pendente
+
+[49617642503](docs/evidence/qualification-2026-12-03/runs/661ca4bf/README.md) usou
+exclusivamente os três arquivos Rust inconclusivos de 49464405182. Os três jobs Linux
+reproduziram pontos, intervalos e negativos. A simulação da decisão completa indica
+8 mil pares no Mac ARM64 paralelo, 12 mil no Windows ARM64 paralelo e 16 mil em série.
+São estimativas de uma VM por célula. A proposta de antecipar o Node paralelo no Mac
+preserva os três slots técnicos. O job original ficou sem VM e sem amostras.
+
+O plano de 25 células e o protocolo continuam intactos. Revisão prospectiva pendente
+antes de qualquer coleta. Não redisparar a calibração anterior nem preencher lacunas
+com outra execução. Margem bloqueada, sem oficial, merge, tag, staging ou publicação.
+
 ## 15/12/2026 · calibração v4 encerrada, margem bloqueada
 
 [49464405182](docs/evidence/qualification-2026-12-03/runs/5c6c4eca/README.md)

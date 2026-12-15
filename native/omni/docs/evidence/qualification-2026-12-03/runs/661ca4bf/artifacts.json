@@ -1,0 +1,62 @@
+[
+  {
+    "id": 16917336173,
+    "node_id": "MDg6QXJ0aWZhY3QxNjkxNzMzNjE3Mw==",
+    "name": "k4-estimate-darwin-arm64-rust-parallel",
+    "size_in_bytes": 2740,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16917336173",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16917336173/zip",
+    "expired": false,
+    "digest": "sha256:d3531bed2e1d73aa2b0532cd12031a133a307db9f59aac2565bc070622ea5e30",
+    "created_at": "2026-12-15T18:41:18Z",
+    "updated_at": "2026-12-15T18:41:18Z",
+    "expires_at": "2027-01-14T18:41:17Z",
+    "workflow_run": {
+      "id": 49617642503,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-arm-plan",
+      "head_sha": "661ca4bf94bf250bb91baa81e5a9fd67452e41ec"
+    }
+  },
+  {
+    "id": 16916178236,
+    "node_id": "MDg6QXJ0aWZhY3QxNjkxNjE3ODIzNg==",
+    "name": "k4-estimate-win32-arm64-msvc-rust-series",
+    "size_in_bytes": 2574,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16916178236",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16916178236/zip",
+    "expired": false,
+    "digest": "sha256:19ad7956bfcccdcaaead98ee4614d7b3ed78511b3aaf0dd07d939e2df93088d6",
+    "created_at": "2026-12-15T18:46:10Z",
+    "updated_at": "2026-12-15T18:46:10Z",
+    "expires_at": "2027-01-14T18:46:09Z",
+    "workflow_run": {
+      "id": 49617642503,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-arm-plan",
+      "head_sha": "661ca4bf94bf250bb91baa81e5a9fd67452e41ec"
+    }
+  },
+  {
+    "id": 16915589335,
+    "node_id": "MDg6QXJ0aWZhY3QxNjkxNTU4OTMzNQ==",
+    "name": "k4-estimate-win32-arm64-msvc-rust-parallel",
+    "size_in_bytes": 2418,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16915589335",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16915589335/zip",
+    "expired": false,
+    "digest": "sha256:eed5519a2a6f75d658ff62457127f54b7c7a5fb5f0044927c40a6e9a85ebdab6",
+    "created_at": "2026-12-15T18:44:47Z",
+    "updated_at": "2026-12-15T18:44:47Z",
+    "expires_at": "2027-01-14T18:44:47Z",
+    "workflow_run": {
+      "id": 49617642503,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-arm-plan",
+      "head_sha": "661ca4bf94bf250bb91baa81e5a9fd67452e41ec"
+    }
+  }
+]

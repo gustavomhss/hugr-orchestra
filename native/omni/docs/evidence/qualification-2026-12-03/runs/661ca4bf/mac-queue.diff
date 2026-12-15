@@ -1,0 +1,18 @@
+--- a/.github/workflows/omni-artifacts.yml
++++ b/.github/workflows/omni-artifacts.yml
+@@ -76,11 +76,11 @@
+         include:
+           - { target: darwin-x64, runner: macos-15-intel, arch: x64, language: rust, mode: series }
++          - { target: darwin-arm64, runner: macos-15, arch: arm64, language: node, mode: parallel }
++          - { target: darwin-x64, runner: macos-15-intel, arch: x64, language: node, mode: series }
+           - { target: darwin-arm64, runner: macos-15, arch: arm64, language: rust, mode: series }
+-          - { target: darwin-x64, runner: macos-15-intel, arch: x64, language: node, mode: series }
++          - { target: darwin-x64, runner: macos-15-intel, arch: x64, language: rust, mode: parallel }
+           - { target: darwin-arm64, runner: macos-15, arch: arm64, language: node, mode: series }
+-          - { target: darwin-x64, runner: macos-15-intel, arch: x64, language: rust, mode: parallel }
++          - { target: darwin-x64, runner: macos-15-intel, arch: x64, language: node, mode: parallel }
+           - { target: darwin-arm64, runner: macos-15, arch: arm64, language: rust, mode: parallel }
+-          - { target: darwin-x64, runner: macos-15-intel, arch: x64, language: node, mode: parallel }
+-          - { target: darwin-arm64, runner: macos-15, arch: arm64, language: node, mode: parallel }
+     uses: ./.github/workflows/omni-k4-v4-lane.yml
+     with:
