@@ -124,3 +124,7 @@ Sources: [modules/maestro/coordination/src/seat-skill-content.ts](https://github
 ## Evidência incremental — merge #2013
 
 No alvo `bb503fc413e8356a83b57f2595d553df0b8a9ebf`, a implementação do Board e do registro de ferramentas não mudou neste merge. O novo teste de `board-tools.test.ts` exercita o registro real: cria duas issues, usa o `number` retornado por `board_issue` como número em `board_read`, confere id, number, ref, título e seat, e exige recusa do valor string. A prova em Linux no run 49333069122 (snapshot `3fa0d8b35037d26d1214837f288e48cad1520abb`) registra esse caso PASS, no conjunto de 10 PASS/0 fail, e o controle Omni isolado PASS. O teste qualifica o contrato no escopo sintético, não demonstra que Maestro realizará o handoff corretamente em um turno real. O histórico 47809572332 registra entradas inválidas repetidas, sem implementação ou review; não reinterpretá-lo como sucesso. O novo launcher separa o preflight sem modelo da tentativa futura, que não é evidenciada por este merge. Autoridade e guardas anteriormente descritos permanecem no alcance original; não há novo aceite semântico ou publicação.
+
+## Board issue handoff after [#2017](https://github.com/gustavomhss/hugr-orchestra/pull/2017)
+
+When `board_issue` returns an issue, its output includes `board_read` with the project key and integer issue number. Pass that object unchanged to `board_read` and verify the card before dispatch. Creating or updating the issue still leaves the read outstanding. The handoff grants no dispatch authority.
