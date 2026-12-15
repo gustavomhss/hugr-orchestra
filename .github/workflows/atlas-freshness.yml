@@ -1,0 +1,39 @@
+name: Atlas Genesis freshness
+on:
+  pull_request:
+    branches: [dev]
+    types: [opened, synchronize, reopened, ready_for_review]
+  merge_group:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: genesis-freshness-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  freshness:
+    name: Atlas Genesis freshness
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check stale and current fixtures
+        run: python3 -B modules/atlas/harness/gates/test_genesis_freshness.py
+      - name: Compare the integrated tree against Genesis inputs
+        run: python3 -B modules/atlas/harness/gates/genesis_freshness.py --out "$RUNNER_TEMP/genesis-worklist.json"
+      - name: Preserve affected keys even on stale changes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-worklist
+          path: ${{ runner.temp }}/genesis-worklist.json
+          if-no-files-found: error
+          retention-days: 30

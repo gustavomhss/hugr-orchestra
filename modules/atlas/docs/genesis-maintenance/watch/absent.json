@@ -1,0 +1,180 @@
+{
+  "file:.github/workflows/atlas-pilot.yml": [
+    "S4:S4:L1:coverage-governance"
+  ],
+  "file:apps/desktop/src/main/migrate.ts": [
+    "S2:s2.l1.desktop-web"
+  ],
+  "file:modules/atlas/docs/design/genesis-g3-recovery-contract.md": [
+    "S4:S4:L1:native-runtime-delta"
+  ],
+  "file:modules/atlas/docs/design/genesis-native-runtime.md": [
+    "S4:S4:L1:native-runtime-delta"
+  ],
+  "file:modules/atlas/docs/design/genesis-ownership-plan.md": [
+    "S1:s1.core.automation",
+    "S4:S4:L1:native-runtime-delta"
+  ],
+  "file:modules/atlas/packages/adapter-io/src/genesis-native-binding.ts": [
+    "S4:S4:L1:native-runtime-delta"
+  ],
+  "file:modules/atlas/packages/adapter-io/src/genesis-native-format.ts": [
+    "S4:S4:L1:native-runtime-delta",
+    "S4:S4:L4:entry",
+    "S4:S4:L4:operational"
+  ],
+  "file:modules/atlas/packages/adapter-io/src/genesis-native-io.ts": [
+    "S4:S4:L1:native-runtime-delta"
+  ],
+  "file:modules/atlas/packages/adapter-io/src/genesis-native.ts": [
+    "S4:S4:L1:native-runtime-delta"
+  ],
+  "file:modules/atlas/packages/adapter-io/src/ownership-access.ts": [
+    "S4:S4:L1:atlas-engine",
+    "S4:S4:L1:atlas-host-genesis"
+  ],
+  "file:modules/atlas/packages/adapter-io/src/ownership-input.ts": [
+    "S4:S4:L1:ownership-boundaries",
+    "S4:S4:L1:atlas-host-genesis",
+    "S4:S4:L1:coverage-governance",
+    "S4:S4:L1:native-runtime-delta",
+    "S5:platform200:relations"
+  ],
+  "file:modules/atlas/packages/adapter-io/src/ownership-rebuild.ts": [
+    "S4:S4:L1:atlas-host-genesis"
+  ],
+  "file:modules/atlas/packages/adapter-io/test/genesis-native-recovery.test.ts": [
+    "S4:S4:L1:native-runtime-delta"
+  ],
+  "file:modules/atlas/packages/adapter-io/test/genesis-native.test.ts": [
+    "S4:S4:L1:native-runtime-delta"
+  ],
+  "file:modules/atlas/packages/knowledge/src/ownership/read.ts": [
+    "S4:S4:L1:atlas-engine",
+    "S4:S4:L1:atlas-host-genesis",
+    "S4:S4:L1:native-runtime-delta"
+  ],
+  "file:modules/atlas/packages/knowledge/src/ownership/shape.ts": [
+    "S4:S4:L1:atlas-engine"
+  ],
+  "file:modules/atlas/packages/knowledge/src/ownership/types.ts": [
+    "S4:S4:L1:ownership-boundaries",
+    "S4:S4:L1:native-runtime-delta"
+  ],
+  "file:modules/atlas/packages/knowledge/src/ownership/update-plan.ts": [
+    "S4:S4:L1:atlas-engine"
+  ],
+  "file:modules/atlas/scripts/genesis-native.ts": [
+    "S4:S4:L1:native-runtime-delta",
+    "S4:S4:L4:entry",
+    "S4:S4:L4:maintenance",
+    "S4:S4:L4:operational"
+  ],
+  "file:modules/atlas/scripts/ownership-pilot.ts": [
+    "S4:S4:L1:ownership-boundaries",
+    "S4:S4:L1:atlas-host-genesis",
+    "S4:S4:L1:native-runtime-delta"
+  ],
+  "file:modules/maestro/arsenal/src/onboard/plan-cli.ts": [
+    "S3:s3-l1-maestro"
+  ],
+  "file:modules/maestro/coordination/src/ability-descriptors.ts": [
+    "S3:s3-l1-maestro"
+  ],
+  "file:modules/maestro/coordination/src/ability-registry.ts": [
+    "S3:s3-l1-maestro"
+  ],
+  "file:modules/maestro/coordination/src/lifecycle-fold.ts": [
+    "S3:s3-l1-maestro"
+  ],
+  "file:modules/maestro/coordination/src/verification-plan.ts": [
+    "S3:s3-l1-maestro",
+    "S3:s3-l2-maestro",
+    "S3:s3-l2-integrations",
+    "S3:s3-l3-flows",
+    "S3:s3-l4-entry",
+    "S3:s3-l4-ownership",
+    "S3:s3-l4-maintenance",
+    "S3:s3-l4-operational"
+  ],
+  "file:modules/maestro/coordination/test/ability-descriptors.test.ts": [
+    "S3:s3-l1-maestro"
+  ],
+  "file:modules/maestro/coordination/test/ability-registry.test.ts": [
+    "S3:s3-l1-maestro"
+  ],
+  "file:modules/maestro/coordination/test/lifecycle-fold.test.ts": [
+    "S3:s3-l1-maestro"
+  ],
+  "file:modules/maestro/coordination/test/verification-plan.test.ts": [
+    "S3:s3-l1-maestro"
+  ],
+  "file:packages/app-shell/src/components/ui/drawer.tsx": [
+    "S2:s2.l1.app-session"
+  ],
+  "file:packages/app-shell/src/pages/home-session-open.ts": [
+    "S2:s2.l1.app-session"
+  ],
+  "file:packages/core/src/database/migration/20261110002451_eminent_sphinx.ts": [
+    "S1:s1.subslice01.session-state-completion"
+  ],
+  "file:packages/core/src/database/migration/20261110115233_giant_terror.ts": [
+    "S1:s1.subslice01.session-state-completion"
+  ],
+  "file:packages/core/src/economy/admission.ts": [
+    "S1:s1.core.economy",
+    "S1:s1.subslice01.runtime-models-economy-completion"
+  ],
+  "file:packages/core/src/economy/executor.ts": [
+    "S1:s1.subslice01.runtime-models-economy-completion"
+  ],
+  "file:packages/core/src/economy/sql.ts": [
+    "S1:s1.subslice01.runtime-models-economy-completion"
+  ],
+  "file:packages/core/src/util/iife.ts": [
+    "S1:s1.subslice01.runtime-models-economy-completion"
+  ],
+  "file:packages/core/test/economy/admission.test.ts": [
+    "S1:s1.subslice01.runtime-models-economy-completion"
+  ],
+  "file:packages/core/test/economy/executor.test.ts": [
+    "S1:s1.subslice01.runtime-models-economy-completion"
+  ],
+  "file:packages/core/test/session-archive-http.test.ts": [
+    "S1:s1.subslice01.session-state-completion"
+  ],
+  "file:packages/core/vendor/hugr-lean-0.4.0-0660c2b5dc92.tgz": [
+    "S1:s1.subslice03.support"
+  ],
+  "file:packages/jimmy-specialist/skills/jimmy-web-research/SKILL.md": [
+    "S3:s3-l1-integrations",
+    "S3:s3-l2-maestro",
+    "S3:s3-l2-integrations",
+    "S3:s3-l3-flows",
+    "S3:s3-l4-entry",
+    "S3:s3-l4-ownership",
+    "S3:s3-l4-maintenance",
+    "S3:s3-l4-operational"
+  ],
+  "file:patches/pacote@21.5.0.patch": [
+    "S5:platform200:manifest",
+    "S5:platform200:b-07"
+  ],
+  "file:script/atlas-genesis/checkpoint-continuation-policy.mjs": [
+    "S4:S4:L1:coverage-governance"
+  ],
+  "file:script/atlas-genesis/checkpoint.mjs": [
+    "S4:S4:L1:coverage-governance"
+  ],
+  "file:script/atlas-genesis/index-reuse.mjs": [
+    "S4:S4:L1:coverage-governance"
+  ],
+  "file:script/atlas-genesis/realdata-evaluate.mjs": [
+    "S4:S4:L1:coverage-governance"
+  ],
+  "members:.orchestra/skills/execute-genesis": [
+    "S3:s3-l1-maestro",
+    "S3:s3-l1-relay",
+    "S3:s3-l1-integrations"
+  ]
+}

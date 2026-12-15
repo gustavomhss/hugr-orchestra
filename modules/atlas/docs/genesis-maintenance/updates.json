@@ -1,0 +1,44 @@
+[
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.automation",
+      "S3:s3-l1-maestro"
+    ],
+    "sources": {
+      "packages/core/src/board/tools.ts": "100644:64ae73720630c8283ae055d8be99177bada106ae",
+      "packages/core/test/board-tools.test.ts": "100644:3b8036b0dc2ec08975c276306a28752deb2a14b7",
+      "modules/maestro/coordination/playbooks/maestro-orchestra/work/board/SKILL.md": "100644:bc46f20b9b9dabeb83141c4962c743381a7a57c0"
+    },
+    "note": "After #2017 a successful board_issue returning a card supplies board_read with project and numeric issue. Maestro must still read and verify the card before dispatch. The tool test now exercises that typed handoff."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-integrations",
+      "S5:s5.cli.source-l1.adopted",
+      "S5:s5.operational.l2-cli"
+    ],
+    "sources": {
+      "apps/cli/src/commands/commands.ts": "100644:489b49e911ce8475f74741905576980a94bfc7dc",
+      "apps/cli/src/commands/handlers/genesis.ts": "100644:2276d6c8520ae7f9b12a5dbee13d11df4488cb1d",
+      "apps/cli/src/commands/handlers/genesis-refresh.ts": "100644:fbf7de7433864023f071b261445fe936c21a96f7",
+      "apps/cli/test/genesis-refresh.test.ts": "100644:2427448387ba7fcb52877bef235aa08efd20efea",
+      ".github/workflows/atlas-genesis-bundle.yml": "100644:130f9d2d8014fa824e4906a199141dc127c80037"
+    },
+    "note": "The CLI adds genesis refresh for a previously prepared scope. It reuses the verified companion to prepare a new file, classifies result and dependency changes by key and leaves publication and activation separate. The new handler does not alter seat permissions. The bundle job checks the comparison."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S4:S4:L1:coverage-governance"
+    ],
+    "sources": {
+      "modules/atlas/harness/gates/genesis_freshness.py": "100644:43cd6951bf2c465b80e6c00ccb3eb2750e2490d4",
+      "modules/atlas/harness/gates/test_genesis_freshness.py": "100644:d9a3425b2db81f0f3c28cd8bf81bb03b753d41a5",
+      ".github/workflows/atlas-freshness.yml": "100644:5fc06e3f19bf69fd76a4c6f93724469b227a2c80"
+    },
+    "note": "The source freshness check relates Git paths to the 190 prepared entries and reports downstream dependents. It checks maintenance notes, body pins and Platform200 locators on pull requests, merge groups and dev pushes. Existing Own checks remain separate."
+  }
+]
