@@ -100,7 +100,9 @@ describe("ChatGPT OAuth loopback callback", () => {
       const result = await Effect.runPromise(login.flow.callback)
       const next = await renew(result, new AbortController().signal)
       expect(next.refresh).toBe("dummy-refresh")
-      expect(next.metadata).toEqual(result.metadata)
+      const expected = { clientID: registration, subject: "subject", grant, models: ["test-model"] }
+      expect(result.metadata).toEqual(expected)
+      expect(next.metadata).toEqual(expected)
     } finally {
       await login.close()
       exchange.mockRestore()
