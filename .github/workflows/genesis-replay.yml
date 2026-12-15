@@ -1,0 +1,64 @@
+name: Genesis review replay
+on:
+  push:
+    branches: [genesis-incremental-final-preflight-20261213]
+    paths:
+      - 'docs/atlas-genesis-requalification/automation/probe.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  requests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Restrict preparation to the requested dev history
+        run: |
+          set -euo pipefail
+          cp docs/atlas-genesis-requalification/automation/probe.json "$RUNNER_TEMP/probe.json"
+          python3 - <<'PY'
+          import json, re, os, subprocess
+          spec=json.load(open(os.environ['RUNNER_TEMP']+'/probe.json'))
+          for field in ['previous','target']:
+              if not re.fullmatch('[0-9a-f]{40}',spec[field]): raise ValueError(field)
+          subprocess.run(['git','merge-base','--is-ancestor',spec['previous'],spec['target']],check=True)
+          subprocess.run(['git','merge-base','--is-ancestor',spec['target'],'origin/dev'],check=True)
+          subprocess.run(['git','checkout','--detach',spec['target']],check=True)
+          PY
+          mkdir "$RUNNER_TEMP/atlas-controls"
+          python3 -B modules/atlas/harness/gates/genesis_freshness.py
+      - name: Restore exact operator input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16836757322/zip" > "$RUNNER_TEMP/atlas-controls/five.zip"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.22.3
+          package-manager-cache: false
+      - name: Rebuild neutral requests from the last delivered cut
+        run: |
+          set -euo pipefail
+          previous=$(jq -er .previous "$RUNNER_TEMP/probe.json")
+          python3 -B modules/atlas/harness/gates/genesis_prepare.py --previous "$previous" --archive "$RUNNER_TEMP/atlas-controls/five.zip" --work "$RUNNER_TEMP/atlas-five"
+          cd "$RUNNER_TEMP/atlas-five"
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          path=pathlib.Path
+          report=json.loads(path("review/report.json").read_bytes())
+          pins={}
+          for lane in report['prepare']:
+              raw=path(lane+'.candidate.json').read_bytes()
+              if raw!=path(lane+'.repeat.json').read_bytes(): raise ValueError(lane)
+              pins[lane]=hashlib.sha256(raw).hexdigest()
+          path("review/pins.json").write_text(json.dumps(pins,sort_keys=True,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-review-replay
+          path: ${{ runner.temp }}/atlas-five/review/*.json
+          if-no-files-found: error
+          retention-days: 30
