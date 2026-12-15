@@ -1,5 +1,21 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## 15/12/2026 · calibração v4 iniciada, sem segundo disparo
+
+Acompanhar exclusivamente [49464405182](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49464405182),
+tentativa 1, disparada às 01h36m41s de Brasília. A fonte
+[9ba3aab7](https://github.com/gustavomhss/hugr-orchestra/tree/9ba3aab71b1fd54798d47fbbb36ae20e17055607/native/omni)
+e a [revisão de CI](https://github.com/gustavomhss/hugr-orchestra/blob/5c6c4eca4170d2bf00f192894f9f638e55d402fd/.github/workflows/omni-artifacts.yml)
+diferem só no workflow manual. Preservar a revisão de CI como origem dos recibos.
+O workflow tem cinco builds, vinte grupos de preparo, coleta e replay, cinco jobs Lean
+e uma conferência final. A conclusão da calibração requer o resultado do conjunto,
+os 65 IDs distintos dos controles, os hashes dos ZIPs e a auditoria dos dados originais.
+
+Conferir run, SHA e tentativa antes de qualquer ação. Guardar também os resultados com
+falha. A etapa seguinte depende de revisão dos recibos e admissão v4 por célula com os
+mesmos binários. O executor v3 presume 1.000 pares e não deve ser usado para essa margem.
+O workflow executa somente calibração. Sem novo disparo, oficial ou publicação.
+
 ## 15/12/2026 · capacidade K4 v4 no Intel
 
 [Correção e ensaio 49463704191](docs/evidence/qualification-2026-12-03/runs/37572d24/README.md).
