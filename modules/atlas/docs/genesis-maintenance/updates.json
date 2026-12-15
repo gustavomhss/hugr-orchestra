@@ -41,10 +41,10 @@
     "sources": {
       "modules/atlas/harness/gates/genesis_freshness.py": "100644:b34348a28735799a8a1ec9758ff10f26593828d6",
       "modules/atlas/harness/gates/test_genesis_freshness.py": "100644:d9a3425b2db81f0f3c28cd8bf81bb03b753d41a5",
-      ".github/workflows/atlas-freshness.yml": "100644:ede71c28906bb73a7fb7d8d253724c54fbaf001e",
-      "modules/atlas/harness/gates/genesis_delta.py": "100644:0ad633a0d1dbeb13778cdb684eb922a22b02e5c2",
+      ".github/workflows/atlas-freshness.yml": "100644:6990ee0b03a603791bc0f698d4a850103124b6e2",
+      "modules/atlas/harness/gates/genesis_delta.py": "100644:9a1cb14ce72845c21cef3736bcfd8179931a72bf",
       "modules/atlas/harness/gates/genesis_prepare.py": "100644:1f0cdcad30573182dce262f6c110baaa395b0144",
-      "modules/atlas/harness/gates/test_genesis_delta.py": "100644:a5e8d894c23ddf8b1d0a710c0579bc29e08f6b0e"
+      "modules/atlas/harness/gates/test_genesis_delta.py": "100644:51b47dfc48428c1910e60f7d37f2b1205352957d"
     },
     "note": "The required source check still verifies 190 entries, current dispositions, body pins and Platform200 locators. It now compares the push and the outstanding delta to the installed generation separately. Only dev can prepare neutral requests through the pinned runtime. Preparation requires identical repeated output and does not issue decisions, publish or activate."
   },

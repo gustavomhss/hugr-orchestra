@@ -54,6 +54,12 @@ def compare(old, new, routes):
                   guard.document(new, "updates.json"), index(old), index(new))
 
 
+def selected(outstanding, push, bootstrap):
+    if bootstrap:
+        return outstanding["scopes"]
+    return sorted(set(outstanding["scopes"]) & set(push["scopes"]))
+
+
 def plan(previous=None):
     target = guard.git("rev-parse", "HEAD").decode().strip()
     guard.git("merge-base", "--is-ancestor", ACTIVE, target)
@@ -67,16 +73,19 @@ def plan(previous=None):
     guard.require(not stale, "unresolved documentary changes")
     outstanding = compare(guard.tree(ACTIVE), files, routes)
     delta = outstanding
+    bootstrap = False
     if previous:
         guard.require(len(previous) == 40 and all(c in '0123456789abcdef' for c in previous),
                       "expected a full Git commit")
         guard.git("merge-base", "--is-ancestor", ACTIVE, previous)
         guard.git("merge-base", "--is-ancestor", previous, target)
-        delta = compare(guard.tree(previous), files, routes)
-    prepare = sorted(set(outstanding["scopes"]) & set(delta["scopes"]))
+        before = guard.tree(previous)
+        bootstrap = "modules/atlas/harness/gates/genesis_prepare.py" not in before
+        delta = compare(before, files, routes)
+    prepare = selected(outstanding, delta, bootstrap)
     return {"schema": "genesis-incremental-plan/v1", "active_generation": GENERATION,
             "active_source": ACTIVE, "target": target, "previous": previous or ACTIVE,
-            "outstanding": outstanding, "push": delta, "prepare": prepare,
+            "outstanding": outstanding, "push": delta, "prepare": prepare, "bootstrap": bootstrap,
             "reverted": sorted(set(delta["scopes"]) - set(outstanding["scopes"])),
             "publication": "not-requested"}
 

@@ -36,7 +36,7 @@ jobs:
       - name: Compare against the installed generation
         id: delta
         env:
-          PREVIOUS: ${{ github.event.before }}
+          PREVIOUS: ${{ github.event_name == 'push' && github.event.before || '' }}
         run: |
           python3 -B modules/atlas/harness/gates/genesis_delta.py --previous "$PREVIOUS" \
             --out "$RUNNER_TEMP/genesis-plan.json" --github-output "$GITHUB_OUTPUT"
@@ -75,7 +75,7 @@ jobs:
         run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16836757322/zip" > "$RUNNER_TEMP/baseline.zip"
       - name: Prepare twice and compare every tuple without publishing
         env:
-          PREVIOUS: ${{ github.event.before }}
+          PREVIOUS: ${{ github.event_name == 'push' && github.event.before || '' }}
         run: |
           python3 -B modules/atlas/harness/gates/genesis_prepare.py --previous "$PREVIOUS" \
             --archive "$RUNNER_TEMP/baseline.zip" --work "$RUNNER_TEMP/atlas-five"

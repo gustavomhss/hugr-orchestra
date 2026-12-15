@@ -49,6 +49,14 @@ class Delta(unittest.TestCase):
         self.assertEqual(change({}, {}, [row], [])["direct"], [OTHER])
         self.assertEqual(change({}, {}, [row], [row])["direct"], [])
 
+    def test_bootstrap_catches_prior_changes_and_next_push_skips_them(self):
+        outstanding = {"scopes": ["S1", "S3", "S4"]}
+        push = {"scopes": ["S4"]}
+        self.assertEqual(delta.selected(outstanding, push, True), ["S1", "S3", "S4"])
+        self.assertEqual(delta.selected(outstanding, push, False), ["S4"])
+        self.assertEqual(delta.selected(outstanding, {"scopes": []}, False), [])
+        self.assertEqual(delta.selected({"scopes": []}, push, False), [])
+
     def test_exact_classification_and_unchanged_tuple(self):
         before = candidate("one")
         report = dict(outstanding=dict(direct=[KEY], downstream=[]))
