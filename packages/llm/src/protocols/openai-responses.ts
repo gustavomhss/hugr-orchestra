@@ -84,6 +84,7 @@ const OpenAIResponsesInputItem = Schema.Union([
   OpenAIResponsesItemReference,
   Schema.Struct({
     type: Schema.tag("function_call"),
+    namespace: Schema.optionalKey(Schema.String),
     call_id: Schema.String,
     name: Schema.String,
     arguments: Schema.String,
@@ -985,6 +986,58 @@ export const route = Route.make({
   endpoint,
   auth,
   transport: httpTransport,
+  defaults: { providerOptions: { openai: { store: false } } },
+})
+
+// Sign in with ChatGPT has a narrower HTTP contract than project API keys.
+// Keep its restrictions out of the normal OpenAI and Azure routes.
+const ChatGPTBody = Schema.Struct({
+  ...OpenAIResponsesCoreFields,
+  tools: optionalArray(Schema.Struct({
+    type: Schema.tag("namespace"),
+    name: Schema.String,
+    description: Schema.String,
+    tools: Schema.Array(OpenAIResponsesTool),
+  })),
+  store: Schema.Literal(false),
+  stream: Schema.Literal(true),
+})
+type ChatGPTBody = Schema.Schema.Type<typeof ChatGPTBody>
+
+const fromChatGPT = Effect.fn("OpenAIResponses.fromChatGPT")(function* (request: LLMRequest) {
+  if (request.generation?.maxTokens !== undefined)
+    return yield* invalid("ChatGPT plan usage cannot enforce maxTokens. Use a provider that supports output limits.")
+  if (Object.keys(request.http?.body ?? {}).length)
+    return yield* invalid("ChatGPT plan usage does not support custom request fields")
+  const body = yield* fromRequest(request)
+  if (body.store !== false || body.temperature !== undefined || body.top_p !== undefined)
+    return yield* invalid("ChatGPT plan usage requires store=false and default sampling")
+  const input: OpenAIResponsesInputItem[] = []
+  const instructions = []
+  for (const item of body.input) {
+    if ("role" in item && item.role === "system") instructions.push(item.content)
+    else if ("type" in item && item.type === "function_call") input.push({ ...item, namespace: "orchestra" })
+    else input.push(item)
+  }
+  if (body.instructions) instructions.push(body.instructions)
+  const selected = typeof body.tool_choice === "object" ? body.tool_choice.name : undefined
+  const tools = selected ? body.tools?.filter((tool) => tool.name === selected) : body.tools
+  if (selected && !tools?.length) return yield* invalid("Missing selected ChatGPT tool")
+  return {
+    ...body, input, store: false as const,
+    instructions: instructions.join("\n\n") || undefined,
+    tool_choice: selected ? "required" as const : body.tool_choice,
+    tools: tools?.length ? [{ type: "namespace" as const, name: "orchestra", description: "Orchestra tools", tools }] : undefined,
+  } satisfies ChatGPTBody
+})
+
+export const chatGPTRoute = Route.make({
+  id: "openai-chatgpt-plan",
+  provider: "openai",
+  protocol: Protocol.make({ ...protocol, body: { schema: ChatGPTBody, from: fromChatGPT } }),
+  endpoint: Endpoint.path<ChatGPTBody>(PATH, { baseURL: DEFAULT_BASE_URL }),
+  auth,
+  transport: HttpTransport.sseJson.with<ChatGPTBody>(),
   defaults: { providerOptions: { openai: { store: false } } },
 })
 

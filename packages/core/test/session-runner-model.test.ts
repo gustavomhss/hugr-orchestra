@@ -1,5 +1,5 @@
 import { describe, expect } from "bun:test"
-import { GenerationOptions, LLM } from "@orchestra/llm"
+import { GenerationOptions, LLM, ToolDefinition } from "@orchestra/llm"
 import { LLMClient, RequestExecutor } from "@orchestra/llm/route"
 import { DateTime, Effect, Layer, Schema } from "effect"
 import { Headers } from "effect/unstable/http"
@@ -462,6 +462,40 @@ describe("SessionRunnerModel", () => {
 
       expect(headers.authorization).toBe("Bearer stored-secret")
       expect(resolved.route.defaults.http?.body).toEqual({ tenant: "work" })
+    }),
+  )
+
+  it.effect("selects plan transport only for consented ChatGPT grants and only on the public endpoint", () =>
+    Effect.gen(function* () {
+      const catalog = ModelV2.Info.make({
+        ...model({ type: "aisdk", package: "@ai-sdk/openai" }),
+        providerID: ProviderV2.ID.openai, request: { headers: {}, body: {} },
+      })
+      const plan = Credential.OAuth.make({
+        type: "oauth", methodID: Integration.MethodID.make("chatgpt-browser"), access: "dummy-access",
+        refresh: "dummy-refresh", expires: Date.now() + 60_000,
+        metadata: { grant: "chatgpt.tokens.use.direct", subject: "test", clientID: "oaiapp_test", models: ["api-test-model"] },
+      })
+      const resolved = yield* SessionRunnerModel.fromCatalogModel(catalog, plan)
+      expect(resolved.route.id).toBe("openai-chatgpt-plan")
+      const prepared = yield* LLMClient.prepare(LLM.request({
+        model: resolved, system: "Stay on task", prompt: "Hello",
+        tools: [ToolDefinition.make({ name: "read", description: "Read file", inputSchema: { type: "object" } })],
+      }))
+      expect(prepared.body).toMatchObject({ store: false, stream: true, instructions: "Stay on task",
+        tools: [{ type: "namespace", name: "orchestra", tools: [{ type: "function", name: "read" }] }] })
+      expect(JSON.stringify(prepared.body)).not.toContain("dummy-access")
+      expect(JSON.stringify(prepared.body)).not.toContain('"role":"system"')
+      const limited = yield* LLMClient.prepare(LLM.request({ model: resolved, prompt: "Hello",
+        generation: { maxTokens: 4096 } })).pipe(Effect.flip)
+      expect(String(limited)).toContain("maxTokens")
+      for (const metadata of [undefined, { ...plan.metadata, models: ["unavailable"] }]) {
+        yield* SessionRunnerModel.fromCatalogModel(catalog, Credential.OAuth.make({ ...plan, metadata })).pipe(Effect.flip)
+      }
+      yield* SessionRunnerModel.fromCatalogModel(ModelV2.Info.make({ ...catalog,
+        api: { ...catalog.api, url: "https://other.example/v1" } }), plan).pipe(Effect.flip)
+      const paid = yield* SessionRunnerModel.fromCatalogModel(catalog, Credential.Key.make({ type: "key", key: "dummy-key" }))
+      expect(paid.route.id).toBe("openai-responses")
     }),
   )
 

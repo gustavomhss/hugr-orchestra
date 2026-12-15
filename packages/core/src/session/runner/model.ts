@@ -6,6 +6,7 @@ import { AnthropicMessages, Gemini, OpenAICompatibleChat, OpenAIResponses } from
 import { Auth, type AnyRoute } from "@orchestra/llm/route"
 import { Context, Effect, Layer, Schema } from "effect"
 import { produce } from "immer"
+import { registered, reconnect, resource } from "../../plugin/provider/chatgpt-plan"
 import { Catalog } from "../../catalog"
 import { Credential } from "../../credential"
 import { Integration } from "../../integration"
@@ -166,6 +167,22 @@ export const fromCatalogModel = (
             Object.assign(draft.request.body, credential.metadata)
           })
     yield* ModelExecutionOptions.validateBody(resolved)
+    if (credential?.type === "oauth" && (resolved.providerID === ProviderV2.ID.openai ||
+      credential.methodID === "chatgpt-browser" || credential.methodID === "chatgpt-headless")) {
+      const refuse = (cause: string) => new ModelUnavailableError({ providerID: model.providerID, modelID: model.id, cause })
+      if (!registered(credential.metadata)) return yield* refuse(reconnect)
+      if (resolved.providerID !== ProviderV2.ID.openai || resolved.api.type !== "aisdk" ||
+        resolved.api.package !== "@ai-sdk/openai" || (resolved.api.url && resolved.api.url.replace(/\/$/, "") !== resource))
+        return yield* refuse("ChatGPT plan usage requires the OpenAI Responses endpoint")
+      if (options.generation?.maxTokens !== undefined)
+        return yield* refuse("ChatGPT plan usage cannot enforce maxTokens")
+      if (!Array.isArray(credential.metadata?.models) || !credential.metadata.models.includes(resolved.api.id))
+        return yield* refuse("Model unavailable for this ChatGPT account")
+      const plan = withDefaults(resolved, OpenAIResponses.chatGPTRoute, options.generation, options.providerOptions)
+        .with({ endpoint: { baseURL: resource }, auth: Auth.bearer(Auth.value(credential.access)) })
+        .model({ id: resolved.api.id })
+      return withReference(plan, model)
+    }
     const key = apiKey(resolved, credential)
     if (resolved.api.type === "aisdk" && resolved.api.package === "@ai-sdk/openai") {
       return yield* Effect.succeed(
