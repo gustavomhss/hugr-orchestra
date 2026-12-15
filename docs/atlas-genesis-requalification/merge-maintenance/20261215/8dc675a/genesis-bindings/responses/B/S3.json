@@ -1,0 +1,202 @@
+{
+  "purpose": "runtime-import-binding",
+  "scope": "orchestra.s3.agents",
+  "candidate_id": "36e02e82f34a04fbb70a551797f250873e8fcef1afbc256ff84bfb46ae4f9d84",
+  "contract": "9a242408e5f01bb3690036219a5d48f99416f84ff049383dd3b399376416f3f0",
+  "entries": [
+    {
+      "inputs": "83c48697dcfdba880f06fad9659d101ccf9e612aabd4efc9f9a234c0642d7691",
+      "key": "s3-l1-maestro",
+      "result": "2ba066f1e35bd2b22a9fd7523b2614ed2bd3d5351be909cea3ea258176641025"
+    },
+    {
+      "inputs": "7e537f41ebbe1c0262ae57f794ec6686f6be94d3dbdb49564724b8701bad717d",
+      "key": "s3-l1-relay",
+      "result": "04bc6631d92f5ca9b1a9b0544dfde28a43308ed2afe1d07db50168a6ff4ea682"
+    },
+    {
+      "inputs": "9f96d47fbb665f3dd4179833d729da59063fd11ef5b36722b8e2c23dbc122433",
+      "key": "s3-l1-integrations",
+      "result": "febe569b60a01d4ccb963b19b1143f70c2cbea64ce2a04473945a6f1c1bb9537"
+    },
+    {
+      "inputs": "d66173440776670380d0a287f378bad93d8a52bff157697bc146800d9fe80d8c",
+      "key": "s3-l2-maestro",
+      "result": "5a3572f008435c3097c3b6c123c5aa1d02f1122120445378b1bf31758eec0755"
+    },
+    {
+      "inputs": "c9f49abfca6e9d367486badfdbb1420441c1f31fd8003b0f4a77ca76f98a7461",
+      "key": "s3-l2-relay",
+      "result": "1d01771a6d4481fe9494c0aaa0cd0aa4376e7e43e512b8e04fd26388c557d1c7"
+    },
+    {
+      "inputs": "f23c42f72eebe02437b2aa51f20ef13f320b11c346e4acdbdb0723ac319a763d",
+      "key": "s3-l2-integrations",
+      "result": "491bf121bbfbc6b164ce79b4377e8885068c8a9e728ea5f019c0a4fdd068988c"
+    },
+    {
+      "inputs": "6de3a2e9893a7c683203f97d7b96adae5eadfd9c01f2a6fb3bbe14f59e6e00fd",
+      "key": "s3-l3-flows",
+      "result": "4dfcbda487a7ff4ef2e76905fbe407132e92ed430a15b6ae2d5c82bb7790acd7"
+    },
+    {
+      "inputs": "fa9d1ad45a7addf31bfb2ca66e5281b2293cb6a43518aaf90e78a67f55f41d74",
+      "key": "s3-l4-entry",
+      "result": "e8bd0f68767f250c1c59f3a26976af2542bc9c3408dd95451ce84b3b103c4043"
+    },
+    {
+      "inputs": "88395d66907ba5b44f9235e1b35b30c3dfd34e540c62ea660fe204936fa39ed3",
+      "key": "s3-l4-ownership",
+      "result": "5a803944a9e3d238a3a23480f21e511476c51dc0b8eb30b6ae230708697f615a"
+    },
+    {
+      "inputs": "79726b3ec1dc252d4ac9e0d3a0f341b81ea6de38bfeb1ff12097420fbf0c0940",
+      "key": "s3-l4-maintenance",
+      "result": "f06b9d064b47d6177d7f54ceec487651bb27e3854538cf74a48408b949a310ae"
+    },
+    {
+      "inputs": "1ec7e50ae694d3c8e4d556dcab354697189819053a1c6dce5b3f4d37124ae875",
+      "key": "s3-l4-operational",
+      "result": "4732b059f638b83bc9fbf155d0f066c14adb441f0c607476c4cce51d2133313c"
+    }
+  ],
+  "reviewer": "delta-b",
+  "request_sha256": "7f8534526abb4e570b04c2400da5de7a47f445c3dee7540d575b38bd6f813cd9",
+  "verdict": "PASS",
+  "criteria": [
+    {
+      "id": "purpose and installed behavior",
+      "verdict": "PASS"
+    },
+    {
+      "id": "explicit contracts and authority",
+      "verdict": "PASS"
+    },
+    {
+      "id": "decisions and current/historical distinction",
+      "verdict": "PASS"
+    },
+    {
+      "id": "dependency and navigation distinction",
+      "verdict": "PASS"
+    },
+    {
+      "id": "concrete safe maintenance and failure handling",
+      "verdict": "PASS"
+    },
+    {
+      "id": "source provenance and honest execution limits",
+      "verdict": "PASS"
+    },
+    {
+      "id": "QS-1",
+      "verdict": "PASS"
+    },
+    {
+      "id": "QS-2",
+      "verdict": "PASS"
+    },
+    {
+      "id": "QS-3",
+      "verdict": "PASS"
+    },
+    {
+      "id": "QS-4",
+      "verdict": "PASS"
+    },
+    {
+      "id": "QS-5",
+      "verdict": "PASS"
+    },
+    {
+      "id": "QS-6",
+      "verdict": "PASS"
+    },
+    {
+      "id": "CC-1",
+      "verdict": "PASS"
+    },
+    {
+      "id": "CC-2",
+      "verdict": "PASS"
+    },
+    {
+      "id": "CC-3",
+      "verdict": "PASS"
+    },
+    {
+      "id": "CC-7",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A1",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A2",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A3",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A4",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A5",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A6",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-A7",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I1",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I2",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I3",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I4",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I5",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I6",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I7",
+      "verdict": "PASS"
+    },
+    {
+      "id": "GO-I8",
+      "verdict": "PASS"
+    },
+    {
+      "id": "runtime-import-binding",
+      "verdict": "PASS"
+    }
+  ],
+  "basis": "Conferi 11 tuplas, 6.612 vínculos de entrada, 23 dependências e os 32 critérios na ordem do contrato. O novo corpo de s3-l1-maestro distingue a saída de board_issue da leitura necessária para task. O seletor compartilhado e o conductor associam o êxito à sessão, ao projeto e ao número exato. A revisão do projeto e o controle de escrita descartam leituras sobrepostas, e idle encerra o orçamento. As provas estáticas incluem recusa anterior à leitura, outro card, falha, escrita e fim de sessão. As notas e fontes sustentam dez resultados atualizados. s3-l2-relay conserva o resultado, com entrada recalculada pela dependência de s3-l1-relay. A mudança de admissão não altera os fluxos documentados de recuperação de Relay.",
+  "limits": [
+    "Inspeção estática do código e dos casos fornecidos. Não reproduzi a sessão histórica, o CI hospedado, a execução dos agentes ou a recuperação de Relay. A verificação da identidade devolvida também é instrução do playbook.",
+    "Decisão incremental sobre a vinculação dos critérios preservados às tuplas atuais. Para os hashes canônicos nativos e trechos filtrados, usei a reconstrução e os identificadores informados no pacote."
+  ],
+  "blockers": []
+}

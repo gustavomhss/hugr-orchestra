@@ -1,0 +1,152 @@
+{
+  "source_revision": "8dc675a17d721741b5394ef2e1e53834179eeea1",
+  "observed_head": "8dc675a17d721741b5394ef2e1e53834179eeea1",
+  "purpose": "runtime-import-binding",
+  "review_runs": 2,
+  "decisions": 6,
+  "candidates": [
+    {
+      "lane": "S1",
+      "scope": "orchestra.s1",
+      "candidate_id": "09dd06a0bc4d90d91551181b7cbfeea412ebfaac3979928be3bc0ac3ecdf2151",
+      "request_sha256": "e2f3d99375ceec03ebffccb27abdb905adb56ca7b9480098c976a1396f11a474",
+      "entries": 69,
+      "criteria": 51,
+      "reports": [
+        {
+          "reviewer": "delta-a",
+          "sha256": "b7e37872ea7249f897469c21ec14a2ab14df4f2419f3e9c9899f2e2610738f0e",
+          "verdict": "PASS",
+          "blockers": [],
+          "held_criteria": 0
+        },
+        {
+          "reviewer": "delta-b",
+          "sha256": "785dee2cdd93cddb4bee08e95cac52008c60816918774b0380acd3f56940d966",
+          "verdict": "PASS",
+          "blockers": [],
+          "held_criteria": 0
+        }
+      ],
+      "approval": {
+        "payload_path": "genesis-bindings/approvals/S1.json",
+        "sha256": "a0814ba7604cecba7aee3a1255d410efdbde4c5d4757ae360de081ae43d32354"
+      }
+    },
+    {
+      "lane": "S3",
+      "scope": "orchestra.s3.agents",
+      "candidate_id": "36e02e82f34a04fbb70a551797f250873e8fcef1afbc256ff84bfb46ae4f9d84",
+      "request_sha256": "7f8534526abb4e570b04c2400da5de7a47f445c3dee7540d575b38bd6f813cd9",
+      "entries": 11,
+      "criteria": 32,
+      "reports": [
+        {
+          "reviewer": "delta-a",
+          "sha256": "c6707ec8d0531832b0f07a222a09c8d56f2219370a5c000d55c1ac885f430cf8",
+          "verdict": "PASS",
+          "blockers": [],
+          "held_criteria": 0
+        },
+        {
+          "reviewer": "delta-b",
+          "sha256": "de8547ac722534d4ac8103410531a0a0e7959525c79e9f2dc1108f38a3dbdad4",
+          "verdict": "PASS",
+          "blockers": [],
+          "held_criteria": 0
+        }
+      ],
+      "approval": {
+        "payload_path": "genesis-bindings/approvals/S3.json",
+        "sha256": "b46b1fa38cd52052333e251671e482ad1bfb065553383f311ecdebcfcb6c9df5"
+      }
+    },
+    {
+      "lane": "S4",
+      "scope": "atlas-continuity-rag-genesis",
+      "candidate_id": "2ffdbbcc7816daba0e67446c97fef23f8ff0aedc46424d5f491df6e558734ad9",
+      "request_sha256": "215eddcd0ffa6e89e0eb26c4747224c9ce562e7450e9f63d56fc38cbd358dde6",
+      "entries": 15,
+      "criteria": 11,
+      "reports": [
+        {
+          "reviewer": "delta-a",
+          "sha256": "6835d6c31c562a8cf3d95c5029970a028bfac98996396d88721620b74b53c058",
+          "verdict": "PASS",
+          "blockers": [],
+          "held_criteria": 0
+        },
+        {
+          "reviewer": "delta-b",
+          "sha256": "ab81aeec665d443a9807ac62ccba1b5fcf8cc95e77eb7cf291d66b2a6443c1b9",
+          "verdict": "PASS",
+          "blockers": [],
+          "held_criteria": 0
+        }
+      ],
+      "approval": {
+        "payload_path": "genesis-bindings/approvals/S4.json",
+        "sha256": "b213dab4102c81a548f0c55a0224ed930729711ee3d4a4857535465dd7e48cc2"
+      }
+    }
+  ],
+  "retained": [
+    {
+      "lane": "S2",
+      "scope": "orchestra.interfaces",
+      "candidate_id": "1637a4d6f30cf0af0a8af2a0d04b59b3a9ec6dba8d04486a40f0c090581e61ed",
+      "request_sha256": "99cea96b780dcebbefc21feace7f658c429034091d026785b29d94983c8463ab",
+      "entries": 13,
+      "criteria": 11,
+      "reports": [
+        {
+          "reviewer": "atlas-review-a",
+          "sha256": "0aa6e3ef7759d3af73aebb98debfe1440c9aebdbafd21058ce521275fd97d85f",
+          "verdict": "PASS",
+          "blockers": [],
+          "held_criteria": 0
+        },
+        {
+          "reviewer": "atlas-review-b",
+          "sha256": "842cc765c6d26d05313740cc44815d01ab97f54aae4f5e505552ee61d629a356",
+          "verdict": "PASS",
+          "blockers": [],
+          "held_criteria": 0
+        }
+      ],
+      "approval": {
+        "payload_path": "genesis-bindings/approvals/S2.json",
+        "sha256": "2f222d10b8a4cad738ab4d791f6f76bcc4b183daaa7a0b2ec6bc7dadc92cd72a"
+      }
+    },
+    {
+      "lane": "S5",
+      "scope": "s5-isolated-20261129",
+      "candidate_id": "abeed35ffbc0472ad0e7f5d267fbf7809b21f8738bb08b7d4c95f2e9e9182399",
+      "request_sha256": "8cd21a619f997788abcc97a22e10fc87c7b9bfd846d79f296b59e34c2c8fd753",
+      "entries": 82,
+      "criteria": 141,
+      "reports": [
+        {
+          "reviewer": "atlas-review-a",
+          "sha256": "2f5aa2073291e9a6446bae90c1472ea2b5c88c459c584fc061f455b9e23dfddf",
+          "verdict": "PASS",
+          "blockers": [],
+          "held_criteria": 0
+        },
+        {
+          "reviewer": "atlas-review-b",
+          "sha256": "0accfa30b40a4b09dc94a34c2dadfbb3ca5272866af7c40e20115912b4904f2c",
+          "verdict": "PASS",
+          "blockers": [],
+          "held_criteria": 0
+        }
+      ],
+      "approval": {
+        "payload_path": "genesis-bindings/approvals/S5.json",
+        "sha256": "c09f73935e80b7e513f510d60ad018b05581c9f20ee876f8ec0f654845511d4b"
+      }
+    }
+  ],
+  "predecessor": "6bd63d878f21d8e27c9ba04826eeb3e95b5300039a7ed22ae0380bd0d5a6ca5d"
+}
