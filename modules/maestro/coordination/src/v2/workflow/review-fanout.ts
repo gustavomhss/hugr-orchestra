@@ -35,6 +35,23 @@ export { baseRules, changes, hunks, RULE_FILES, sliceDiff } from "./review-diff"
 
 /** The fenced block each stage returns its K9 record in. */
 export const TAGS = { entry: "review-entry", lens: "review-lens", verify: "review-verify" } as const
+// Keep the wire examples checked against the same union the entry parser consumes.
+const eligible = {
+  status: "eligible",
+  context: {
+    intent: [{ text: "<intent>", line: "<source:line>" }],
+    acceptance: [{ text: "<criterion>", line: "<source:line>" }],
+    invariants: "nothing found",
+    assumptions: "nothing found",
+  },
+  overlays: { confirmed: [], declined: [], added: [] },
+  slices: [],
+} satisfies ReviewResultV2.EntryRecord
+const blocked = {
+  status: "blocked",
+  blocker: { kind: "<kind>", reason: "<reason>" },
+} satisfies ReviewResultV2.EntryRecord
+
 
 // R8: a low host cap on review Sessions running at once, across every review in the process; the §8.3 child counts
 // are maxima under it. Probes keep their own cap inside `ReviewProbe`.
@@ -304,6 +321,10 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
     ReviewFanoutSupportV2.data("work card", input.facts.workCard),
     ...(input.facts.prText === undefined ? [] : [ReviewFanoutSupportV2.data("pr text", JSON.stringify(input.facts.prText).replaceAll("<", "\\u003c"))]),
     report ? ReviewFanoutSupportV2.data("captured repository files", JSON.stringify(files)) : ReviewFanoutSupportV2.data("diff", input.facts.diff),
+    "This turn returns only review-entry. The final review-result belongs to the finish turn. Use one exact JSON shape below, replacing placeholders with evidence. Omit absent optional fields. No extra keys or null values.",
+    `Eligible shape: ${JSON.stringify(eligible)}`,
+    `Blocked shape: ${JSON.stringify(blocked)}`,
+    'Each context field is an array of {"text":"...","line":"path:line"} or the literal "nothing found". Cite the supplied work card or PR text when appropriate. Confirmed and added overlays use {"id":"...","quote":"..."}, declined overlays use {"id":"...","reason":"..."}. Use slices of {"id":"...","paths":["..."]} only when needed. An optional raise is {"tier":"...","quote":"..."}.',
     `Reply with exactly one \`\`\`${TAGS.entry} block holding the entry record as JSON.`,
   ].join("\n\n")
   const entryReply = yield* runStage(lead, entryBrief, { key: "entry", finish: false })
@@ -409,7 +430,12 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
           "Report captured evidence and confirmed findings with confidence. Do not issue certifications, legal determinations, developer scores, or merge verdicts.",
           "Include humanDecisions, an array of at most 16 unresolved decisions. Each entry has status: pending, question (up to 240 characters) and reason (up to 480 characters). Use findingID only for an exact confirmed finding in this report. Use an empty array if there are no decisions. Keep unverified observations in questions.",
         ] : []),
-        ...(report ? [`Scope: ${JSON.stringify(input.facts.scope)}`, "The report must omit the verdict property. Return no governed receipt or record call."] : []),
+        `Scope: ${JSON.stringify(input.facts.scope)}`,
+        "Copy the exact scope, routing, checks and blockers above or below. Keep every host field. Use profile and tier IDs and an array of overlay IDs. Omit absent optional fields instead of emitting null.",
+        ...(report ? ["The report must omit the verdict property. Return no governed receipt or record call."] : []),
+        ...(checkFacts.blockers.length > 0 || entryBlocker
+          ? ['Return "outcome":"blocked" with the host blockers. Omit the verdict key entirely, including any null placeholder.']
+          : ['For a blocked outcome omit the verdict key entirely and include the blocker. Never emit a null verdict.']),
         `reviewMethodVersion: ${method}`,
         `routingDigest: ${ReviewRouting.digest(sessionRecord)}`,
         `catalogDigest: ${sessionRecord.catalog}`,
@@ -709,7 +735,6 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
       ...(open.length ? [ReviewFanoutSupportV2.data("open findings of the first round; mark each resolved or still open", JSON.stringify(open))] : []),
       `Coverage the host recorded:\n${JSON.stringify(coverage)}`,
       `Counts: ${JSON.stringify(counts)}`,
-      ...(report ? [] : [`Scope: ${JSON.stringify(input.facts.scope)}`]),
       ...record,
       `Reply with exactly one \`\`\`${ReviewResultV2.TAG} block.`,
     ],

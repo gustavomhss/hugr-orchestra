@@ -146,3 +146,7 @@ Source identities, fixture scope and unresolved applicability: residual-session-
 5. **Profundidade explícita:** cobertura integral de membership não pretende leitura integral de todos os research reports e leaves. Os pontos de consumo/autoridade foram lidos; cada entrada restante conserva família, necessidade, profundidade e fonte representante.
 
 Candidato L1 preparado; sem binding, publicação, ativação ou consumo real.
+
+## Preparação da revisão no exercício de débito
+
+Na [tentativa 10](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49458243905), a revisão começou sem o Gitleaks no cache isolado. A partir do [PR #2031](https://github.com/gustavomhss/hugr-orchestra/pull/2031), o host do exercício prepara a versão 8.30.1 pelo catálogo do toolkit e verifica a disponibilidade em um segundo processo antes de chamar o modelo. A Lucy consulta o cache em modo de leitura. A preparação do executável é independente do resultado da verificação durante a revisão.
