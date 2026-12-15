@@ -1,141 +1,198 @@
-name: K4 v4 ARM64 revision calibration only
+name: K4 v4 ARM64 calibration review and conditional margin
 on:
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
-concurrency:
-  group: omni-k4-isolated-hosts
-  cancel-in-progress: false
+env:
+  HUGR_PROOF_HEAD: a01f428613ff723700882f682bb8f5ee3bb29b79
 defaults:
   run:
     shell: bash
 jobs:
-  build:
-    name: Build ${{ matrix.target }}
+  preflight:
     if: github.repository == 'gustavomhss/hugr-orchestra' && github.run_attempt == 1
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64, triple: x86_64-unknown-linux-gnu }
-          - { target: darwin-x64, runner: macos-15-intel, arch: x64, triple: x86_64-apple-darwin }
-          - { target: darwin-arm64, runner: macos-15, arch: arm64, triple: aarch64-apple-darwin }
-          - { target: win32-x64-msvc, runner: windows-2022, arch: x64, triple: x86_64-pc-windows-msvc }
-          - { target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64, triple: aarch64-pc-windows-msvc }
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 30
-    env:
-      TRIPLE: ${{ matrix.triple }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           persist-credentials: false
-          sparse-checkout: native/omni
-      - name: Native Rust on Windows when absent
-        if: runner.os == 'Windows'
+          fetch-depth: 3
+          sparse-checkout: |
+            native/omni/scripts
+            native/omni/qa
+            native/omni/bindings/node
+            native/omni/docs/evidence/releases/0.1.0
+            native/omni/docs/evidence/qualification-2026-12-03/runs/661ca4bf
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+      - name: Check overlay scope, syntax and admission negatives only
         run: |
-          if ! command -v rustup >/dev/null; then
-            curl -fsSL -o "$RUNNER_TEMP/rustup-init.exe" "https://static.rust-lang.org/rustup/dist/$TRIPLE/rustup-init.exe"
-            "$RUNNER_TEMP/rustup-init.exe" -y --default-toolchain none --profile minimal
-            printf '%s\n' "$USERPROFILE\.cargo\bin" >> "$GITHUB_PATH"
-          fi
-      - name: Compile and identify the runner outside the measurement VM
-        working-directory: native/omni
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "$HUGR_PROOF_HEAD"
+          unexpected=$(git diff --name-only "$HUGR_PROOF_HEAD" HEAD | grep -Ev '^([.]github/workflows/(omni-artifacts|omni-margin-lane)[.]yml|native/omni/scripts/k4-v4/((admission|admission.test|tech-margin|lean-margin|lean-margin-replay|verify-controls|join-margin)[.]mjs|inputs[.]py))$' || true)
+          test -z "$unexpected"
+          git diff --exit-code "$HUGR_PROOF_HEAD" HEAD -- native/omni/crates native/omni/qa native/omni/bindings
+          cd native/omni/scripts/k4-v4
+          python3 -m py_compile inputs.py
+          for f in admission tech-margin lean-margin lean-margin-replay verify-controls join-margin; do node --check "$f.mjs"; done
+          node --test admission.test.mjs
+  review:
+    needs: preflight
+    # This group is held by the original calibration. Never cancel or replace it.
+    concurrency:
+      group: omni-k4-isolated-hosts
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      hash: ${{ steps.review.outputs.hash }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            native/omni/scripts
+            native/omni/qa
+            native/omni/bindings/node
+            native/omni/docs/evidence/releases/0.1.0
+            native/omni/docs/evidence/qualification-2026-12-03/runs/661ca4bf
+            native/omni/docs/evidence/qualification-2026-12-03/runs/509bab99
+            native/omni/docs/evidence/qualification-2026-12-03/runs/ae10bdb3
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.23.5"
+      - name: Require original success and authenticate calibration receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 native/omni/scripts/k4-v4/inputs.py
+      - id: review
         run: |
-          if [[ "$RUNNER_OS" = Linux ]]; then
-            node --check scripts/k4-v4/controls.mjs
-            node --check scripts/k4-v4/lane.mjs
-            node --test scripts/k4-v4/capacity.test.mjs scripts/k4-v4/large.test.mjs
-          fi
-          rustup set default-host "$TRIPLE"
-          rustup toolchain install --no-self-update
-          test "$(rustc -vV | sed -n 's/^host: //p')" = "$TRIPLE"
-          cargo build --release --locked --manifest-path qa/Cargo.toml --target-dir target
-          bin=omni-qa
-          if [[ "$RUNNER_OS" = Windows ]]; then bin=omni-qa.exe; fi
-          mkdir -p qa/out/builder
-          cp "target/release/$bin" qa/out/builder/
-          cd qa/out/builder
-          printf '%s\n' "$GITHUB_SHA" > head
-          if [[ "$RUNNER_OS" = macOS ]]; then shasum -a 256 "$bin" > SHA256SUMS; else sha256sum "$bin" > SHA256SUMS; fi
-          cat SHA256SUMS
+          set -euo pipefail
+          node native/omni/scripts/k4-v4/verify-controls.mjs
+          mkdir qa-binaries
+          mv calibrated/qa-* qa-binaries/
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: qa-${{ matrix.target }}-${{ github.sha }}
-          path: native/omni/qa/out/builder/
+          name: v4-admission
+          path: admission.json
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v4-verified-qa
+          path: qa-binaries/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v4-custody
+          path: |
+            calibrated/jobs.json
+            calibrated/artifacts.json
           if-no-files-found: error
           retention-days: 30
   mac:
-    name: K4 ${{ matrix.target }}-${{ matrix.language }}-${{ matrix.mode }}
-    needs: build
-    if: github.run_attempt == 1
+    name: Margin ${{ matrix.replica }}-${{ matrix.target }}-${{ matrix.language }}-${{ matrix.mode }}
+    needs: review
+    if: needs.review.result == 'success' && needs.review.outputs.hash != '' && github.run_attempt == 1
     strategy:
       fail-fast: false
       max-parallel: 3
       matrix:
         include:
-          - { target: darwin-x64, runner: macos-15-intel, arch: x64, language: rust, mode: series }
-          - { target: darwin-arm64, runner: macos-15, arch: arm64, language: node, mode: parallel }
-          - { target: darwin-x64, runner: macos-15-intel, arch: x64, language: node, mode: series }
-          - { target: darwin-arm64, runner: macos-15, arch: arm64, language: rust, mode: series }
-          - { target: darwin-x64, runner: macos-15-intel, arch: x64, language: rust, mode: parallel }
-          - { target: darwin-arm64, runner: macos-15, arch: arm64, language: node, mode: series }
-          - { target: darwin-x64, runner: macos-15-intel, arch: x64, language: node, mode: parallel }
-          - { target: darwin-arm64, runner: macos-15, arch: arm64, language: rust, mode: parallel }
-    uses: ./.github/workflows/omni-k4-v4-lane.yml
+          - { replica: A, target: darwin-x64, runner: macos-15-intel, arch: x64, language: rust, mode: series }
+          - { replica: B, target: darwin-x64, runner: macos-15-intel, arch: x64, language: rust, mode: series }
+          - { replica: A, target: darwin-arm64, runner: macos-15, arch: arm64, language: node, mode: parallel }
+          - { replica: B, target: darwin-arm64, runner: macos-15, arch: arm64, language: node, mode: parallel }
+          - { replica: A, target: darwin-x64, runner: macos-15-intel, arch: x64, language: node, mode: series }
+          - { replica: B, target: darwin-x64, runner: macos-15-intel, arch: x64, language: node, mode: series }
+          - { replica: A, target: darwin-arm64, runner: macos-15, arch: arm64, language: rust, mode: series }
+          - { replica: B, target: darwin-arm64, runner: macos-15, arch: arm64, language: rust, mode: series }
+          - { replica: A, target: darwin-x64, runner: macos-15-intel, arch: x64, language: rust, mode: parallel }
+          - { replica: B, target: darwin-x64, runner: macos-15-intel, arch: x64, language: rust, mode: parallel }
+          - { replica: A, target: darwin-arm64, runner: macos-15, arch: arm64, language: node, mode: series }
+          - { replica: B, target: darwin-arm64, runner: macos-15, arch: arm64, language: node, mode: series }
+          - { replica: A, target: darwin-x64, runner: macos-15-intel, arch: x64, language: node, mode: parallel }
+          - { replica: B, target: darwin-x64, runner: macos-15-intel, arch: x64, language: node, mode: parallel }
+          - { replica: A, target: darwin-arm64, runner: macos-15, arch: arm64, language: rust, mode: parallel }
+          - { replica: B, target: darwin-arm64, runner: macos-15, arch: arm64, language: rust, mode: parallel }
+    uses: ./.github/workflows/omni-margin-lane.yml
     with:
       target: ${{ matrix.target }}
       runner: ${{ matrix.runner }}
       arch: ${{ matrix.arch }}
       language: ${{ matrix.language }}
       mode: ${{ matrix.mode }}
-      kind: control
+      replica: ${{ matrix.replica }}
+      proof: ${{ needs.review.outputs.hash }}
   other:
-    name: K4 ${{ matrix.target }}-${{ matrix.language }}-${{ matrix.mode }}
-    needs: build
-    if: github.run_attempt == 1
+    name: Margin ${{ matrix.replica }}-${{ matrix.target }}-${{ matrix.language }}-${{ matrix.mode }}
+    needs: review
+    if: needs.review.result == 'success' && needs.review.outputs.hash != '' && github.run_attempt == 1
     strategy:
       fail-fast: false
       max-parallel: 12
       matrix:
         include:
-          - { target: win32-x64-msvc, runner: windows-2022, arch: x64, language: rust, mode: series }
-          - { target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64, language: rust, mode: series }
-          - { target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64, language: rust, mode: series }
-          - { target: win32-x64-msvc, runner: windows-2022, arch: x64, language: node, mode: series }
-          - { target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64, language: node, mode: series }
-          - { target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64, language: node, mode: series }
-          - { target: win32-x64-msvc, runner: windows-2022, arch: x64, language: rust, mode: parallel }
-          - { target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64, language: rust, mode: parallel }
-          - { target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64, language: rust, mode: parallel }
-          - { target: win32-x64-msvc, runner: windows-2022, arch: x64, language: node, mode: parallel }
-          - { target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64, language: node, mode: parallel }
-          - { target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64, language: node, mode: parallel }
-    uses: ./.github/workflows/omni-k4-v4-lane.yml
+          - { replica: A, target: win32-x64-msvc, runner: windows-2022, arch: x64, language: rust, mode: series }
+          - { replica: B, target: win32-x64-msvc, runner: windows-2022, arch: x64, language: rust, mode: series }
+          - { replica: A, target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64, language: rust, mode: series }
+          - { replica: B, target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64, language: rust, mode: series }
+          - { replica: A, target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64, language: rust, mode: series }
+          - { replica: B, target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64, language: rust, mode: series }
+          - { replica: A, target: win32-x64-msvc, runner: windows-2022, arch: x64, language: node, mode: series }
+          - { replica: B, target: win32-x64-msvc, runner: windows-2022, arch: x64, language: node, mode: series }
+          - { replica: A, target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64, language: node, mode: series }
+          - { replica: B, target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64, language: node, mode: series }
+          - { replica: A, target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64, language: node, mode: series }
+          - { replica: B, target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64, language: node, mode: series }
+          - { replica: A, target: win32-x64-msvc, runner: windows-2022, arch: x64, language: rust, mode: parallel }
+          - { replica: B, target: win32-x64-msvc, runner: windows-2022, arch: x64, language: rust, mode: parallel }
+          - { replica: A, target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64, language: rust, mode: parallel }
+          - { replica: B, target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64, language: rust, mode: parallel }
+          - { replica: A, target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64, language: rust, mode: parallel }
+          - { replica: B, target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64, language: rust, mode: parallel }
+          - { replica: A, target: win32-x64-msvc, runner: windows-2022, arch: x64, language: node, mode: parallel }
+          - { replica: B, target: win32-x64-msvc, runner: windows-2022, arch: x64, language: node, mode: parallel }
+          - { replica: A, target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64, language: node, mode: parallel }
+          - { replica: B, target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64, language: node, mode: parallel }
+          - { replica: A, target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64, language: node, mode: parallel }
+          - { replica: B, target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64, language: node, mode: parallel }
+    uses: ./.github/workflows/omni-margin-lane.yml
     with:
       target: ${{ matrix.target }}
       runner: ${{ matrix.runner }}
       arch: ${{ matrix.arch }}
       language: ${{ matrix.language }}
       mode: ${{ matrix.mode }}
-      kind: control
+      replica: ${{ matrix.replica }}
+      proof: ${{ needs.review.outputs.hash }}
   observe:
-    name: Lean ${{ matrix.target }}
-    needs: build
-    if: github.repository == 'gustavomhss/hugr-orchestra' && github.run_attempt == 1
+    name: Lean ${{ matrix.replica }}-${{ matrix.target }}
+    needs: review
+    if: github.repository == 'gustavomhss/hugr-orchestra' && needs.review.result == 'success' && needs.review.outputs.hash != '' && github.run_attempt == 1
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64 }
-          - { target: darwin-x64, runner: macos-15-intel, arch: x64 }
-          - { target: darwin-arm64, runner: macos-15, arch: arm64 }
-          - { target: win32-x64-msvc, runner: windows-2022, arch: x64 }
-          - { target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64 }
+          - { replica: A, target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64 }
+          - { replica: B, target: linux-x64-gnu, runner: ubuntu-24.04, arch: x64 }
+          - { replica: A, target: darwin-x64, runner: macos-15-intel, arch: x64 }
+          - { replica: B, target: darwin-x64, runner: macos-15-intel, arch: x64 }
+          - { replica: A, target: darwin-arm64, runner: macos-15, arch: arm64 }
+          - { replica: B, target: darwin-arm64, runner: macos-15, arch: arm64 }
+          - { replica: A, target: win32-x64-msvc, runner: windows-2022, arch: x64 }
+          - { replica: B, target: win32-x64-msvc, runner: windows-2022, arch: x64 }
+          - { replica: A, target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64 }
+          - { replica: B, target: win32-arm64-msvc, runner: windows-11-arm, arch: arm64 }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 360
     env:
+      ADMISSION_HASH: ${{ needs.review.outputs.hash }}
+      K4_REPLICA: ${{ matrix.replica }}
       LEAN_TARGET: ${{ matrix.target }}
     defaults:
       run:
@@ -149,6 +206,7 @@ jobs:
             native/omni/qa
             native/omni/bindings/node
             native/omni/docs/evidence/releases/0.1.0
+            native/omni/docs/evidence/qualification-2026-12-03/runs/661ca4bf
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           repository: gustavomhss/HuGR-Lean
@@ -159,6 +217,10 @@ jobs:
         with:
           node-version: "22.23.5"
           architecture: ${{ matrix.arch }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: v4-admission
+          path: .
       - name: Verify locked package and native tools
         env:
           GH_TOKEN: ${{ github.token }}
@@ -174,18 +236,20 @@ jobs:
           node node_modules/typescript/bin/tsc -p tsconfig.build.json
           printf '\nLocal change for the Lean consumer comparison.\n' >> README.md
           git status --short
-      - name: Node against Node, all three Lean flows, no candidate execution
-        run: node native/omni/scripts/lean-impact/qualify.mjs control
+      - name: Measure the three Lean flows against the locked candidate
+        run: node native/omni/scripts/k4-v4/lean-margin.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: k4-lean-${{ matrix.target }}
+          name: margin-lean-${{ matrix.replica }}-${{ matrix.target }}
           path: lean-evidence/
           if-no-files-found: error
           retention-days: 30
   join:
-    if: always() && !cancelled() && needs.build.result == 'success' && github.run_attempt == 1
-    needs: [build, mac, other, observe]
+    if: always() && !cancelled() && needs.review.result == 'success' && github.run_attempt == 1
+    needs: [review, mac, other, observe]
+    env:
+      ADMISSION_HASH: ${{ needs.review.outputs.hash }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -195,20 +259,24 @@ jobs:
           sparse-checkout: |
             native/omni/scripts
             native/omni/docs/evidence/releases/0.1.0
+            native/omni/docs/evidence/qualification-2026-12-03/runs/661ca4bf
             native/omni/docs/evidence/qualification-2026-12-03/runs/509bab99
             native/omni/docs/evidence/qualification-2026-12-03/runs/ae10bdb3
-            native/omni/docs/evidence/qualification-2026-12-03/runs/661ca4bf
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22.23.5"
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          pattern: k4-audit-control-*
+          pattern: margin-audit-*
           path: records
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          pattern: k4-lean-*
+          pattern: margin-lean-*
           path: records
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: v4-admission
+          path: .
       - name: Pin hosted job identities and original outcomes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -217,17 +285,17 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/1/jobs?per_page=100" --paginate \
             --jq '.jobs[] | {id,run_id,head_sha,status,conclusion,runner_group_name,labels,name,started_at,completed_at}' \
             | jq -s . > records/jobs.json
-      - name: Check all 20 technical controls and 15 Lean flows
+      - name: Require two distinct hosted jobs per cell and strict upper bounds
         run: |
           set -euo pipefail
-          node native/omni/scripts/k4-v4/controls.mjs records
+          node native/omni/scripts/k4-v4/join-margin.mjs
           test "${{ needs.mac.result }}-${{ needs.other.result }}-${{ needs.observe.result }}" = success-success-success
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: k4-v4-calibration
+          name: v4-margin-results
           path: |
-            records/calibration.json
+            margin.json
             records/jobs.json
           if-no-files-found: error
           retention-days: 30

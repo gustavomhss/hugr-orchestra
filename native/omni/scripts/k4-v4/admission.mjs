@@ -4,10 +4,10 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {digest, targets, lockHash} from "../lean-impact/verify.mjs";
 
-export const control = "49464405182";
-export const source = "5c6c4eca4170d2bf00f192894f9f638e55d402fd";
-export const design = "89afd9c4c24daaaeb858b2c0a16792bb7cfdccf5324e2d1f3cc531369164ed8b";
-export const protocol = "41ed8ebb30679d097dd27003dec56a84c751b44d1dd6b0b0991d9860591bebb5";
+export const control = "49621513285";
+export const source = "a01f428613ff723700882f682bb8f5ee3bb29b79";
+export const design = "02db444f2d3e39f1936520c9699629770e020248444d8b130db41a9739c158c0";
+export const protocol = "9c5c7e6e84fcac5183559c696fcad031c021245f95f268e440ff2fbb846d7f8d";
 export const runners = {"darwin-x64":"macos-15-intel","darwin-arm64":"macos-15","linux-x64-gnu":"ubuntu-24.04",
   "win32-x64-msvc":"windows-2022","win32-arm64-msvc":"windows-11-arm"};
 
@@ -24,6 +24,10 @@ export function gates() {
   assert.deepEqual([proof.next,proof.head,proof.run,proof.source,proof.control,proof.design,proof.protocol,proof.lock],
     ["margin",env.GITHUB_SHA,env.GITHUB_RUN_ID,source,control,design,protocol,lockHash]);
   assert.deepEqual([proof.technical,proof.flows,proof.pass],[20,15,true]);
+  const plan=readFileSync(new URL("../../docs/evidence/qualification-2026-12-03/runs/661ca4bf/frozen.json",import.meta.url),"utf8").replaceAll("\r\n","\n");
+  assert.equal(digest(plan),design);
+  assert.equal(JSON.parse(plan).protocol,protocol);
+  assert.deepEqual(proof.samples,JSON.parse(plan).samples);
   assert.equal(Object.keys(proof.samples).length,25);
   assert.equal(proof.jobs.length,65);
   assert(proof.jobs.every(id=>Number.isSafeInteger(id) && id>0));
@@ -35,7 +39,7 @@ export function gates() {
     assert.equal(proof.samples[target+"-lean"],1000);
     for (const lang of ["rust","node"]) for (const mode of ["series","parallel"]) {
       const n = proof.samples[[target,lang,mode].join("-")];
-      assert([1000,2000,4000,10000,12000,16000,24000,48000,64000].includes(n));
+      assert([1000,2000,4000,8000,10000,12000,16000,24000,48000,64000].includes(n));
       if (target==="darwin-x64" && mode==="series") assert.equal(n,48000);
     }
   }

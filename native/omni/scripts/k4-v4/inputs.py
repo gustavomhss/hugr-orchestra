@@ -9,8 +9,8 @@ import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
 repo = "gustavomhss/hugr-orchestra"
-source = "5c6c4eca4170d2bf00f192894f9f638e55d402fd"
-run = 49464405182
+source = "a01f428613ff723700882f682bb8f5ee3bb29b79"
+run = 49621513285
 root = pathlib.Path("calibrated")
 targets = ["linux-x64-gnu", "darwin-x64", "darwin-arm64", "win32-x64-msvc", "win32-arm64-msvc"]
 
@@ -27,7 +27,7 @@ def fetch(url):
 def status():
     data = json.loads(fetch("runs/" + str(run)))
     required = dict(id=run, run_attempt=1, event="workflow_dispatch", head_sha=source,
-                    head_branch="omni-controls-ci", path=".github/workflows/omni-artifacts.yml",
+                    head_branch="omni-arm-calibration", path=".github/workflows/omni-artifacts.yml",
                     status="completed", conclusion="success")
     check(all(data[k] == v for k, v in required.items()), "Calibration absent, not green or wrong identity")
     check(data["repository"]["full_name"] == repo and data["head_repository"]["full_name"] == repo, repo)
