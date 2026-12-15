@@ -60,6 +60,11 @@ class BoardSequence:
                         or issue["seat"] != "backend" or not issue["id"]):
                     self.stop = "invalid-created-issue"
                     return
+                handoff = data["structured"].get("board_read")
+                if (not isinstance(handoff, dict) or type(handoff.get("issue")) is not int
+                        or handoff != {"project": "DEBIT", "issue": number}):
+                    self.stop = "invalid-read-handoff"
+                    return
                 self.issue = {k: issue[k] for k in ("id", "ref", "number", "seat")}
             if self.index == 4:
                 actual = data["structured"]["issue"]["issue"]
