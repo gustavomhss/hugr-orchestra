@@ -165,5 +165,15 @@
       "packages/script/test/module-boundaries.test.ts": "100644:2bce3753e6388c3b217043bf94cb2634c2b20c05"
     },
     "note": "The module boundary tests share a read-only Git baseline and copy it before ledger mutations. The gate, rule inventory, repository ownership and five-second test limit are unchanged. The existing Platform200 entries and their navigation still apply."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S4:S4:L1:coverage-governance"
+    ],
+    "sources": {
+      ".github/workflows/site-direct-15.yml": "100644:6639ced9ad159aa9f9dda6c11053548df58b6a0e"
+    },
+    "note": "The branch-only debit 15 control qualifies a frozen fixture and measures one standalone agent on a separate creation event. It adds no product, release or required CI gate. The existing coverage governance and downstream ownership, maintenance and system flow descriptions still apply."
   }
 ]
