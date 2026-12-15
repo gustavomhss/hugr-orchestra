@@ -1,14 +1,29 @@
-// Disposable Linux consumer only. No activation, process interception or changes to Lean.
+// Disposable public consumer only. No activation, process interception or changes to Lean.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
 
 const require = createRequire(import.meta.url);
 const cwd = resolve("lean");
+const windows = process.platform === "win32";
+const linux = process.platform === "linux";
+const exe = windows ? ".exe" : "";
+export const supervisor = "hugr-omni-supervisor" + exe;
+export const inputs = linux ? null : JSON.parse(readFileSync("inputs.json", "utf8"));
+export const gitPath = inputs?.gitPath ?? "git";
+export const rgPath = linux ? "rg" : resolve("bin/rg" + exe);
+const executable = (cmd) => cmd === "git" ? gitPath : cmd === "rg" ? rgPath : cmd;
 const env = { PATH: process.env.PATH, LANG: "C", LC_ALL: "C", GIT_CONFIG_GLOBAL: "/dev/null",
   GIT_CONFIG_NOSYSTEM: "1", GIT_OPTIONAL_LOCKS: "0", GIT_TERMINAL_PROMPT: "0" };
+if (windows) {
+  env.GIT_CONFIG_GLOBAL = resolve("empty.gitconfig");
+  for (const name of ["SystemRoot", "SystemDrive", "WINDIR", "TEMP", "TMP", "COMSPEC", "PATHEXT", "USERPROFILE", "PROCESSOR_ARCHITECTURE"]) {
+    if (process.env[name]) env[name] = process.env[name];
+  }
+}
 const timeout = 15000;
 export const sha = (data) => createHash("sha256").update(data).digest("hex");
 export const tasks = [
@@ -21,7 +36,7 @@ export const failure = ["git", "show", "missing-HuGR-real-host-ref"];
 
 function standard([cmd, ...args], input, directory = cwd) {
   return new Promise((done, reject) => {
-    const child = spawn(cmd, args, { cwd: directory, env, timeout, killSignal: "SIGKILL", stdio: "pipe" });
+    const child = spawn(executable(cmd), args, { cwd: directory, env, timeout, killSignal: "SIGKILL", stdio: "pipe" });
     const out = [], err = [];
     child.on("error", reject);
     child.stdout.on("error", reject).on("data", (buf) => out.push(buf));
@@ -39,9 +54,9 @@ export function backend(arm) {
   if (arm === "node") return standard;
   assert.equal(arm, "omni");
   const omni = require("../../bindings/node/index.js");
-  omni.configure({ addon: resolve("bin/hugr-omni.node"), supervisor: resolve("bin/hugr-omni-supervisor") });
+  omni.configure({ addon: resolve("bin/hugr-omni.node"), supervisor: resolve("bin", supervisor) });
   return async ([cmd, ...args], input) => {
-    const child = await omni.run(cmd, args, { cwd, env, inheritEnv: false, text: false, timeoutMs: timeout,
+    const child = await omni.run(executable(cmd), args, { cwd, env, inheritEnv: false, text: false, timeoutMs: timeout,
       ...(input === undefined ? {} : { input }) });
     assert.equal(child.reason, "exit");
     return { code: child.exitCode, stdout: Buffer.from(child.stdout), stderr: Buffer.from(child.stderr) };
