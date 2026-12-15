@@ -1,32 +1,28 @@
-name: Site proof 12 environment qualification
+name: Site proof 13 environment qualification
 
 on:
   push:
-    branches: [codex/debit-twelve]
+    branches: [codex/debit-thirteen]
     paths:
-      - apps/cli/src/commands/handlers/run.ts
-      - apps/cli/src/services/daemon.ts
-      - apps/cli/src/turn.ts
-      - apps/cli/src/turn-transport.ts
-      - apps/cli/src/turn-transport.test.ts
+      - script/test_site_proof_commands.py
       - .github/workflows/site-proof-preflight.yml
-      - script/site-proof-12-preflight.py
-      - script/site-task-proof-12.py
-      - script/site-task-proof-12.md
+      - script/site-proof-13-preflight.py
+      - script/site-task-proof-13.py
+      - script/site-task-proof-13.md
 permissions:
   contents: read
 
 concurrency:
-  group: site-proof-preflight-12
+  group: site-proof-preflight-13
   cancel-in-progress: false
 
 jobs:
   preflight:
-    if: github.event_name == 'push' && github.run_attempt == '1' && github.ref == 'refs/heads/codex/debit-twelve'
+    if: github.event_name == 'push' && github.run_attempt == '1' && github.ref == 'refs/heads/codex/debit-thirteen'
     runs-on: ubuntu-22.04
     timeout-minutes: 25
     env:
-      PROOF_BASE_SHA: 88f990ba4f336297ad181013ab58c98a93d1c59c
+      PROOF_BASE_SHA: d1c269cc8d3e5964234405d1b0a431d94a9fb171
       PROOF_CAPTURE_SHA: ${{ github.sha }}
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
       ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
@@ -40,14 +36,14 @@ jobs:
           persist-credentials: false
       - name: Record source and unchanged security policy without credentials
         id: snapshot
-        run: python3 script/site-proof-12-preflight.py snapshot
+        run: python3 script/site-proof-13-preflight.py snapshot
       - name: Qualify the unchanged frozen transaction checks
         id: fixture
         run: python3 script/site-debit-fixture.py
       - name: Exercise the first-refusal monitor without a model
         id: watch
         run: |
-          PYTHONPYCACHEPREFIX="$RUNNER_TEMP/proof-pyc" python3 -m py_compile script/site-task-proof-12.py
+          PYTHONPYCACHEPREFIX="$RUNNER_TEMP/proof-pyc" python3 -m py_compile script/site-task-proof-13.py
           python3 script/test_site_proof_watch.py -v
           python3 script/test_site_proof_review.py -v
           python3 script/test_site_proof_card.py -v
@@ -68,13 +64,14 @@ jobs:
         id: guards
         run: |
           set -euo pipefail
-          trap 'proof_guard_exit=$?; cp "$RUNNER_TEMP/site-proof-12-guardrails.log" site-task-evidence/guardrails.log || exit 1; exit "$proof_guard_exit"' EXIT
-          bun run check:guards --base origin/dev 2>&1 | tee "$RUNNER_TEMP/site-proof-12-guardrails.log"
+          trap 'proof_guard_exit=$?; cp "$RUNNER_TEMP/site-proof-13-guardrails.log" site-task-evidence/guardrails.log || exit 1; exit "$proof_guard_exit"' EXIT
+          bun run check:guards --base origin/dev 2>&1 | tee "$RUNNER_TEMP/site-proof-13-guardrails.log"
       - name: Verify canonical card and numeric issue identity with the native board tools
         id: board
         working-directory: packages/core
         run: |
           set -euo pipefail
+          python3 ../../script/test_site_proof_commands.py -v 2>&1 | tee ../../site-task-evidence/commands.log
           bun test --timeout 30000 ./test/board-tools.test.ts ./test/omni-control-isolate.test.ts 2>&1 | tee ../../site-task-evidence/board.log
           grep -F 'reads the exact issue number returned by board_issue' ../../site-task-evidence/board.log
           grep -F 'preserves board_read argument types across the OpenRouter chat stream and real registry' ../../site-task-evidence/board.log
@@ -119,7 +116,7 @@ jobs:
           grep -F 'an invalid entry requires a blocked card' "$logs/lucy.log"
           grep -F 'rejects a null verdict' "$logs/lucy.log"
           cd "$GITHUB_WORKSPACE"
-          export BACKEND_TOOLKIT_ROOT="$RUNNER_TEMP/site-proof-12-review"
+          export BACKEND_TOOLKIT_ROOT="$RUNNER_TEMP/site-proof-13-review"
           for mode in prepare verify; do
             bun --no-env-file --config=/dev/null packages/core/script/site-proof-review.ts "$mode" | tee "$logs/review-$mode.log"
             grep -F '"version":"8.30.1","status":"ready"' "$logs/review-$mode.log"
@@ -137,7 +134,7 @@ jobs:
           (cd apps/cli && bun typecheck)
       - name: Launch the native sandbox once without a model credential
         id: probe
-        run: python3 script/site-proof-12-preflight.py probe
+        run: python3 script/site-proof-13-preflight.py probe
       - name: Record qualification and verify unchanged policies
         if: always() && steps.snapshot.outcome == 'success'
         env:
@@ -151,12 +148,12 @@ jobs:
           PREFLIGHT_OMNI_OUTCOME: ${{ steps.omni.outcome }}
           PREFLIGHT_GUARDS_OUTCOME: ${{ steps.guards.outcome }}
           PREFLIGHT_PROBE_OUTCOME: ${{ steps.probe.outcome }}
-        run: python3 script/site-proof-12-preflight.py finalize
+        run: python3 script/site-proof-13-preflight.py finalize
       - name: Retain preparation evidence including any failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: site-proof-12-preflight-${{ github.run_id }}
+          name: site-proof-13-preflight-${{ github.run_id }}
           path: site-task-evidence/
           if-no-files-found: error
           retention-days: 30
