@@ -8,7 +8,19 @@ const output = resolve(process.argv[2] ?? "")
 assert.equal(output, resolve(import.meta.dirname, `installed-release-${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}.node.mjs`))
 const entry = process.platform === "linux" ? "../installed-release/linux.ts" : "installed-release.ts"
 const built = await Bun.build({ entrypoints: [resolve(import.meta.dirname, entry)],
-  target: "node", format: "esm", packages: "external", env: "disable" })
+  target: "node", format: "esm", packages: "external", env: "disable",
+  // Node should run the exact checked-out manifest verifier without loading a TypeScript workspace package.
+  plugins: [{
+    name: "installed-cli-integrity",
+    setup(build) {
+      build.onResolve({ filter: /^@orchestra\/script\/cli-artifact-integrity$/, namespace: "file" }, (args) => ({
+        path: Bun.resolveSync(args.path, args.importer),
+        namespace: "file",
+        external: false,
+      }))
+    },
+  }],
+})
 for (const diagnostic of built.logs) console.error(diagnostic)
 assert.equal(built.success, true)
 assert.equal(built.outputs.length, 1)

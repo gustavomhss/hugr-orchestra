@@ -34,6 +34,10 @@ on:
         description: Measure first interactive window and first Monitor CPU in packaged macOS Intel Desktop
         type: boolean
         default: false
+      mac_owner_run:
+        description: With mac_startup_only, verify CLI coexistence using a signed release-desktop run
+        type: string
+        default: ''
       lean_native_only:
         description: Run the packaged macOS Desktop global Lean proof
         type: boolean
@@ -264,9 +268,97 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  mac-owner:
+    name: packaged macOS Intel Desktop with a registered CLI owner
+    if: inputs.mac_startup_only && inputs.mac_owner_run != ''
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
+    env:
+      ORCHESTRA_RELEASE_RUN: ${{ inputs.mac_owner_run }}
+      ORCHESTRA_RELEASE_ARCH: x64
+      ORCHESTRA_RELEASE_ATTEMPT: "1"
+    steps:
+      - name: Resolve the frozen signed producer separately from this observer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$ORCHESTRA_RELEASE_RUN" =~ ^[1-9][0-9]*$ ]]
+          api="repos/$GITHUB_REPOSITORY"
+          run=$(gh api "$api/actions/runs/$ORCHESTRA_RELEASE_RUN")
+          jq -e '.event == "workflow_dispatch" and .path == ".github/workflows/release-desktop.yml"
+            and .run_attempt == 1 and .conclusion == "success"' <<< "$run" >/dev/null
+          branch=$(jq -er .head_branch <<< "$run")
+          source=$(jq -er .head_sha <<< "$run")
+          [[ "$branch" =~ ^release-[0-9]+\.[0-9]+\.[0-9]+$ && "$source" =~ ^[a-f0-9]{40}$ ]]
+          test "$(gh api "$api/git/ref/heads/$branch" --jq .object.sha)" = "$source"
+          gh api "$api/compare/$source...dev" | jq -e '.status == "identical" or .status == "ahead"' >/dev/null
+          tree=$(gh api "$api/git/commits/$source" --jq .tree.sha)
+          [[ "$tree" =~ ^[a-f0-9]{40}$ ]]
+          {
+            echo "ORCHESTRA_RELEASE_SOURCE=$source"
+            echo "ORCHESTRA_RELEASE_TREE=$tree"
+            echo "ORCHESTRA_RELEASE_VERSION=${branch#release-}"
+            echo "ORCHESTRA_DELIVERY_EVIDENCE=$RUNNER_TEMP/evidence"
+            echo "ORCHESTRA_DELIVERY_PROFILE=$RUNNER_TEMP/profile"
+            echo "ORCHESTRA_RELEASE_PACKAGE_DIR=$RUNNER_TEMP/installer"
+            echo "ORCHESTRA_RELEASE_FEED_DIR=$RUNNER_TEMP/feed"
+            echo "ATLAS_DELIVERY_NATIVE_OBSERVER=$RUNNER_TEMP/observer"
+          } >> "$GITHUB_ENV"
+          mkdir "$RUNNER_TEMP/evidence"
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+        with:
+          node-version: "24.15.0"
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ env.ORCHESTRA_RELEASE_SOURCE }}
+          path: frozen
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.mac_owner_run }}
+          name: desktop-mac-x64
+          path: ${{ runner.temp }}/installer
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.mac_owner_run }}
+          name: release-desktop-feed
+          path: ${{ runner.temp }}/feed
+      - name: Verify the original installer against its own checkout and feed
+        working-directory: frozen
+        run: bun apps/desktop/test/installed-release/prepare.ts
+      - name: Typecheck the installation observer
+        working-directory: apps/desktop/test/atlas-delivery
+        run: bun typecheck
+      - name: Launch Desktop against a pre-existing CLI and verify its lifetime
+        working-directory: apps/desktop
+        env:
+          ORCHESTRA_PROVE_MAC_OWNER: "1"
+        run: |
+          set -euo pipefail
+          xcrun clang -O2 -framework AppKit test/atlas-delivery/launch.macos.m -o "$ATLAS_DELIVERY_NATIVE_OBSERVER"
+          driver="$PWD/test/atlas-delivery/installed-release-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.node.mjs"
+          bun test/atlas-delivery/build-installed-driver.ts "$driver"
+          node "$driver"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mac-owner-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
+          retention-days: 14
+
   mac-startup:
     name: packaged macOS Intel Desktop startup and Monitor
-    if: inputs.mac_startup_only
+    if: inputs.mac_startup_only && inputs.mac_owner_run == ''
     runs-on: macos-15-intel
     timeout-minutes: 35
     steps:

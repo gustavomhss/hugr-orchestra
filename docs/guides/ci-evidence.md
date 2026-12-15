@@ -2,6 +2,16 @@
 
 Work packages keep focused CI. The epic runs the broad suite. The evidence below makes the result precise without changing that cadence.
 
+## Windows Core startup
+
+The full Core shards and focused Windows Core runs check Windows PowerShell and the .NET Framework ACL and serialization APIs before loading Bun tests. Compare that step's duration with the separate fixture directory and file timings in the test log. Each process still creates a private fixture and enforces the production ten-second deadline for each protection operation. A failed readiness check stops the job.
+
+## Installed macOS server coexistence
+
+Dispatch `omni-desktop-smoke` with `mac_startup_only=true` and `mac_owner_run` set to the original successful signed Desktop producer ID. The Intel job verifies the frozen release source and installer, starts the bundled CLI in a disposable profile and launches the app with no sidecar override. The app must use the original server PID, load the project, then quit while the same CLI registration still answers. The observer stops its own server afterward.
+
+Inspect `install.json` and `installed-journey/journey.json` in the `mac-owner` artifact. Record the observer commit separately from the product source. This diagnostic cannot substitute for the clean installation or signed update receipts.
+
 ## Dependency installations
 
 The shared Setup Bun action uses `--frozen-lockfile` on a cold install. An installed-tree cache hit also runs a frozen dry-run validation, and both paths require unchanged tracked dependency manifests and lockfiles before tests or builds. A mismatched manifest is a failure on either path.

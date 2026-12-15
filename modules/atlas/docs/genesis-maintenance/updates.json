@@ -196,9 +196,9 @@
       "S5:platform200:manifest"
     ],
     "sources": {
-      ".github/workflows/test.yml": "100644:7c1c26f51ba4cab8b0e20f37502b6a9508a434c9"
+      ".github/workflows/test.yml": "100644:ecec142d764e822779caeaea5283b90a866a6195"
     },
-    "note": "The Windows dependency producer and unit jobs pin the same Node release and share frozen dependency files during cold qualification. Test result reuse, time limits and platform ownership remain unchanged."
+    "note": "The Windows dependency producer and unit jobs pin the same Node release and share frozen dependency files during cold qualification. Test result reuse, time limits and platform ownership remain unchanged. Windows Core checks the PowerShell runtime before both full and focused test preloads. Each real ACL operation retains its deadline and emits separate timing."
   },
   {
     "decision": "retained",
@@ -226,5 +226,29 @@
       "docs/guides/desktop-startup.md": "100644:4913425ce65ca24ff0c08b44d5204b661c38aa89"
     },
     "note": "Default packaged macOS startup can connect to a verified CLI owner after an exclusive database refusal. Explicit sidecar modes and activity custody remain separate. The existing Desktop startup and troubleshooting entries still apply."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S5:platform200:a-02",
+      "S5:platform200:a-03",
+      "S5:platform200:manifest"
+    ],
+    "sources": {
+      ".github/workflows/omni-desktop-smoke.yml": "100644:00d4262c434d988f94cccf3b4d42ceb02ab0860c"
+    },
+    "note": "The optional macOS coexistence observer verifies a pre-existing CLI across Desktop launch and quit with separate product and observer identities. Normal release receipts remain independent."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S5:s5.platform.hosted-ci.source-l1",
+      "S1:s1.subslice03.support"
+    ],
+    "sources": {
+      ".github/workflows/test-ci.yml": "100644:e86dd9a2db001c315c3dcf5f226b71f409cb8ce9",
+      "packages/core/test/preload.ts": "100644:ffab274e66d1cd5ebd9afcda8ff8804f557a566b"
+    },
+    "note": "Windows Core checks the PowerShell runtime before both full and focused test preloads. Each real ACL operation retains its deadline and emits separate timing."
   }
 ]
