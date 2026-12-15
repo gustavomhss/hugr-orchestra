@@ -1,0 +1,69 @@
+name: Isolated Maestro CLI diagnostic
+on:
+  push:
+    branches: [codex/stream-probe-b83a2c07b5]
+    paths: [.github/workflows/isolated-maestro-diagnostic.yml]
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.run_attempt == '1'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    env:
+      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
+      ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: "1"
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: b83a2c07b5f9947f7a08f612a18ccf36c9ad15f4
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/ripgrep
+      - uses: ./.github/actions/omni-binaries
+      - name: Check source guardrails
+        run: |
+          test "$(git rev-parse HEAD)" = b83a2c07b5f9947f7a08f612a18ccf36c9ad15f4
+          bun run check:guards --base origin/dev
+      - name: Package a single-turn diagnostic CLI without credentials or project data
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/probe"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/source"
+          python3 - <<'PY'
+          from pathlib import Path
+          def edit(file, anchor, content):
+              p=Path(file)
+              s=p.read_text()
+              assert s.count(anchor)==1
+              p.write_text(s.replace(anchor,content))
+          edit("packages/core/src/session/runner/llm.ts","          needsContinuation = result.needsContinuation","          return // One diagnostic turn only, including tool settlement.")
+          anchor="        const redactedNames = yield* Headers.CurrentRedactedNames"
+          edit("packages/llm/src/route/executor.ts",anchor,'''        const fs = awaitDiagnosticFS
+                  if (request.url !== "https://api.openai.com/v1/responses" || request.method !== "POST" || request.body._tag !== "Uint8Array")
+                    return yield* Effect.die("Diagnostic rejected unexpected route")
+                  const payload = JSON.parse(new TextDecoder().decode(request.body.body))
+                  const names = payload.tools?.flatMap((item) => item.tools?.map((tool) => tool.name) ?? []) ?? []
+                  if (payload.model !== "gpt-5.6-luna" || !names.includes("board_read") || !names.includes("read") || payload.store !== false || payload.stream !== true)
+                    return yield* Effect.die("Diagnostic requires native Maestro tools and plan")
+                  fs.writeFileSync("/tmp/hugr-probe-b83a2c07b5.once", JSON.stringify({
+                    model:payload.model,toolCount:names.length,read:names.includes("read"),board:names.includes("board_read"),
+                    task:names.includes("task"),namespaces:payload.tools.length,stream:payload.stream,store:payload.store
+                  }), {mode:0o600,flag:"wx"})
+          '''.replace("awaitDiagnosticFS",'require("node:fs")')+anchor)
+          PY
+          git diff -- packages/core/src/session/runner/llm.ts packages/llm/src/route/executor.ts > "$dest/limits.patch"
+          bun run apps/cli/script/build.ts --single --skip-install
+          cp -a apps/cli/dist/cli-linux-x64/bin "$dest/"
+          "$dest/bin/orchestra" --version
+          tar -C "$dest" -czf "$RUNNER_TEMP/maestro-probe.tgz" .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: isolated-maestro-b83a2c07b5
+          path: ${{ runner.temp }}/maestro-probe.tgz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
