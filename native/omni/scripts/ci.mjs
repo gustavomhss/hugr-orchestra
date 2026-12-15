@@ -62,6 +62,8 @@ const steps = [
   { name: "docs blocks (static)", on: lint, cmd: ["node", "scripts/readme-check/check.mjs", "--static"] },
   { name: "skills", on: lint, cmd: ["node", "scripts/skill-check/check.mjs"] },
   { name: "skill blocks (static)", on: lint, cmd: () => ["node", "scripts/readme-check/check.mjs", "--static", ...skillDocs()] },
+  { name: "Fabric contracts (types)", on: lint, cmd: tsc("contracts/tsconfig.json") },
+  { name: "Fabric contracts", cmd: ["node", "--experimental-strip-types", "--test", "contracts/v1.test.mjs"] },
   { name: "tsc", on: lint, cmd: tsc("bindings/node/tsconfig.json") },
   { name: "tsc (tests)", on: lint, cmd: tsc("bindings/node/test/tsconfig.json") },
   { name: "service CLI", on: lint, cmd: ["node", "--test", "bindings/node/cli/test/args.test.cjs", "bindings/node/cli/test/client.test.cjs", "bindings/node/cli/test/install.test.cjs", "bindings/node/cli/test/shell.test.cjs", "bindings/node/cli/test/sessions.test.cjs", "bindings/node/cli/test/shell-guard.test.cjs"] },
