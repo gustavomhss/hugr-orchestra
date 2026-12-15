@@ -10,11 +10,11 @@ test("Quick delivers decodable entry alternatives and exact finish scope", () =>
     const input = h.input("quick", { completion: "card-only" })
     yield* ReviewFanoutV2.run(input, h.port)
     const entry = brief(h.briefs, "lead:entry")
-    for (const status of ["Eligible", "Blocked"]) {
-      const prefix = status + " shape: "
+    for (const [label, status] of [["Eligible", "eligible"], ["Blocked", "blocked"]] as const) {
+      const prefix = label + " shape: "
       const example = entry.split("\n").find((line) => line.startsWith(prefix))
-      if (!example) throw new Error("missing entry shape " + status)
-      expect(ReviewResultV2.parseEntry(JSON.parse(example.slice(prefix.length)))?.status).toBe(status.toLowerCase())
+      if (!example) throw new Error("missing entry shape " + label)
+      expect(ReviewResultV2.parseEntry(JSON.parse(example.slice(prefix.length)))?.status).toBe(status)
     }
     const finish = brief(h.briefs, "lead:finish")
     expect(finish).toContain("Scope: " + JSON.stringify(input.facts.scope))
