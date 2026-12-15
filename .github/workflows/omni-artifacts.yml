@@ -1,4 +1,4 @@
-name: K4 scheduler reader path correction
+name: K4 Windows environment isolation diagnostic
 on:
   workflow_dispatch:
 permissions:
@@ -16,7 +16,7 @@ jobs:
       matrix:
         os: [windows-2022, windows-2025]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 18
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
@@ -28,6 +28,8 @@ jobs:
             /native/omni/scripts/k4-agent-inputs.mjs
             /native/omni/scripts/k4-isolation.mjs
             /native/omni/scripts/owners.mjs
+            /native/omni/scripts/schedule.mjs
+            /native/omni/scripts/schedule.test.mjs
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22.23.5"
@@ -38,14 +40,16 @@ jobs:
           github-token: ${{ github.token }}
           run-id: 49420488522
           path: native/omni/target/release
-      - name: Correlate direct thread replacements on the original CPU
+      - name: Check scheduler attribution and negative cases
+        run: node --test scripts/schedule.test.mjs
+      - name: Compare inherited and reduced environments in balanced blocks
         run: |
           (cd target/release && sha256sum -c SHA256SUMS)
           node scripts/owners.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: owners-${{ matrix.os }}
+          name: environment-${{ matrix.os }}
           path: native/omni/qa/out/owners/
           if-no-files-found: error
           retention-days: 30
