@@ -3,14 +3,18 @@
     "decision": "updated",
     "documents": [
       "S1:s1.core.automation",
+      "S1:s1.api.schema-contracts",
+      "S1:s1.api.surface-disposition",
+      "S1:s1.subslice04.domains",
       "S3:s3-l1-maestro"
     ],
     "sources": {
-      "packages/core/src/board/tools.ts": "100644:64ae73720630c8283ae055d8be99177bada106ae",
-      "packages/core/test/board-tools.test.ts": "100644:3b8036b0dc2ec08975c276306a28752deb2a14b7",
-      "modules/maestro/coordination/playbooks/maestro-orchestra/work/board/SKILL.md": "100644:bc46f20b9b9dabeb83141c4962c743381a7a57c0"
+      "packages/core/src/board/tools.ts": "100644:c0b21c61c411dbd1002ae9c963694e006c398a3d",
+      "packages/core/test/board-tools.test.ts": "100644:8259ef8581f1b93712dd15f8e0d9f980bbfd7944",
+      "modules/maestro/coordination/playbooks/maestro-orchestra/work/board/SKILL.md": "100644:e6df771d069a67cb28210e0ec937625043cc47c7",
+      "packages/schema/src/board.ts": "100644:f1eec43c7f0daec64ac877770a2bda8db312f47e"
     },
-    "note": "After #2017 a successful board_issue returning a card supplies board_read with project and numeric issue. Maestro must still read and verify the card before dispatch. The tool test now exercises that typed handoff."
+    "note": "Maestro can use the same KEY-N card reference for board_read and task. The tool resolves the project and safe integer internally and exposes the input fields at the schema root. The project and integer issue form still works. Quoted numbers and mixed selectors fail. The registry and chat stream tests cover this handoff. Board.read and public HTTP routes retain their existing contracts."
   },
   {
     "decision": "updated",
