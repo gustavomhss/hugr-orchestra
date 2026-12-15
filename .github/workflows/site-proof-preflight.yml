@@ -1,33 +1,31 @@
-name: Site proof 10 environment qualification
+name: Site proof 11 environment qualification
 
 on:
   push:
-    branches: [codex/debit-ten]
+    branches: [codex/debit-eleven]
     paths:
-      - modules/maestro/coordination/src/v2/conductor.ts
-      - modules/maestro/coordination/test/v2-conductor.test.ts
-      - modules/maestro/coordination/test/v2-conductor-concurrency.test.ts
-      - packages/core/package.json
-      - packages/core/src/board/selector.ts
-      - packages/core/src/board/tools.ts
+      - modules/maestro/coordination/src/v2/workflow/review-fanout.ts
+      - modules/maestro/coordination/test/lucy-stage-contract.test.ts
+      - modules/maestro/coordination/test/lucy-review-result.test.ts
+      - packages/core/script/site-proof-review.ts
       - .github/workflows/site-proof-preflight.yml
-      - script/site-proof-10-preflight.py
-      - script/site-task-proof-10.py
-      - script/site-task-proof-10.md
+      - script/site-proof-11-preflight.py
+      - script/site-task-proof-11.py
+      - script/site-task-proof-11.md
 permissions:
   contents: read
 
 concurrency:
-  group: site-proof-preflight-10
+  group: site-proof-preflight-11
   cancel-in-progress: false
 
 jobs:
   preflight:
-    if: github.event_name == 'push' && github.run_attempt == '1' && github.ref == 'refs/heads/codex/debit-ten'
+    if: github.event_name == 'push' && github.run_attempt == '1' && github.ref == 'refs/heads/codex/debit-eleven'
     runs-on: ubuntu-22.04
     timeout-minutes: 25
     env:
-      PROOF_BASE_SHA: c4ca60e2613c7162f953ae65a5e0d92376421882
+      PROOF_BASE_SHA: 8dc675a17d721741b5394ef2e1e53834179eeea1
       PROOF_CAPTURE_SHA: ${{ github.sha }}
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
       ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
@@ -41,14 +39,14 @@ jobs:
           persist-credentials: false
       - name: Record source and unchanged security policy without credentials
         id: snapshot
-        run: python3 script/site-proof-10-preflight.py snapshot
+        run: python3 script/site-proof-11-preflight.py snapshot
       - name: Qualify the unchanged frozen transaction checks
         id: fixture
         run: python3 script/site-debit-fixture.py
       - name: Exercise the first-refusal monitor without a model
         id: watch
         run: |
-          PYTHONPYCACHEPREFIX="$RUNNER_TEMP/proof-pyc" python3 -m py_compile script/site-task-proof-10.py
+          PYTHONPYCACHEPREFIX="$RUNNER_TEMP/proof-pyc" python3 -m py_compile script/site-task-proof-11.py
           python3 script/test_site_proof_watch.py -v
           python3 script/test_site_proof_review.py -v
           python3 script/test_site_proof_card.py -v
@@ -69,8 +67,8 @@ jobs:
         id: guards
         run: |
           set -euo pipefail
-          trap 'proof_guard_exit=$?; cp "$RUNNER_TEMP/site-proof-10-guardrails.log" site-task-evidence/guardrails.log || exit 1; exit "$proof_guard_exit"' EXIT
-          bun run check:guards --base origin/dev 2>&1 | tee "$RUNNER_TEMP/site-proof-10-guardrails.log"
+          trap 'proof_guard_exit=$?; cp "$RUNNER_TEMP/site-proof-11-guardrails.log" site-task-evidence/guardrails.log || exit 1; exit "$proof_guard_exit"' EXIT
+          bun run check:guards --base origin/dev 2>&1 | tee "$RUNNER_TEMP/site-proof-11-guardrails.log"
       - name: Verify canonical card and numeric issue identity with the native board tools
         id: board
         working-directory: packages/core
@@ -87,7 +85,7 @@ jobs:
           # Replay the failing pre-fix conductor on the hosted runner, then restore the exact candidate.
           source_path=modules/maestro/coordination/src/v2/conductor.ts
           trap 'git show "HEAD:$source_path" > src/v2/conductor.ts' EXIT
-          git show "$PROOF_BASE_SHA:$source_path" > src/v2/conductor.ts
+          git show "c4ca60e2613c7162f953ae65a5e0d92376421882:$source_path" > src/v2/conductor.ts
           regression='Maestro dispatches the canonical card immediately after reading it'
           if bun test --timeout 30000 ./test/v2-conductor.test.ts -t "$regression" > "$logs/conductor-before.log" 2>&1; then
             echo "The regression did not detect the original missing read"
@@ -101,6 +99,30 @@ jobs:
           bun test --timeout 30000 ./test/v2-conductor.test.ts ./test/v2-conductor-concurrency.test.ts 2>&1 | tee "$logs/conductor.log"
           grep -F "$regression" "$logs/conductor.log"
           grep -F 'a card read begun during a write' "$logs/conductor.log"
+          # Mutation control: the original briefs fail both new stage-contract tests.
+          fanout=src/v2/workflow/review-fanout.ts
+          original="modules/maestro/coordination/$fanout"
+          trap 'git show "HEAD:$original" > "$fanout"' EXIT
+          git show "$PROOF_BASE_SHA:$original" > "$fanout"
+          if bun test --timeout 30000 ./test/lucy-stage-contract.test.ts > "$logs/lucy-before.log" 2>&1; then
+            echo "The old briefs unexpectedly met the new contract"
+            exit 1
+          fi
+          grep -F 'missing entry shape Eligible' "$logs/lucy-before.log"
+          grep -F '2 fail' "$logs/lucy-before.log"
+          git show "HEAD:$original" > "$fanout"
+          trap - EXIT
+          git diff --exit-code HEAD -- "$fanout"
+          bun test --timeout 30000 ./test/lucy-stage-contract.test.ts ./test/lucy-review-result.test.ts ./test/lucy-review-card.test.ts ./test/v2-review-fanout.test.ts 2>&1 | tee "$logs/lucy.log"
+          grep -F 'Quick delivers decodable entry alternatives' "$logs/lucy.log"
+          grep -F 'an invalid entry requires a blocked card' "$logs/lucy.log"
+          grep -F 'rejects a null verdict' "$logs/lucy.log"
+          cd "$GITHUB_WORKSPACE"
+          export BACKEND_TOOLKIT_ROOT="$RUNNER_TEMP/site-proof-11-review"
+          for mode in prepare verify; do
+            bun --no-env-file --config=/dev/null packages/core/script/site-proof-review.ts "$mode" | tee "$logs/review-$mode.log"
+            grep -F '"version":"8.30.1","status":"ready"' "$logs/review-$mode.log"
+          done
       - name: Typecheck core and Maestro
         id: types
         run: |
@@ -108,7 +130,7 @@ jobs:
           (cd modules/maestro/coordination && bun typecheck)
       - name: Launch the native sandbox once without a model credential
         id: probe
-        run: python3 script/site-proof-10-preflight.py probe
+        run: python3 script/site-proof-11-preflight.py probe
       - name: Record qualification and verify unchanged policies
         if: always() && steps.snapshot.outcome == 'success'
         env:
@@ -122,12 +144,12 @@ jobs:
           PREFLIGHT_OMNI_OUTCOME: ${{ steps.omni.outcome }}
           PREFLIGHT_GUARDS_OUTCOME: ${{ steps.guards.outcome }}
           PREFLIGHT_PROBE_OUTCOME: ${{ steps.probe.outcome }}
-        run: python3 script/site-proof-10-preflight.py finalize
+        run: python3 script/site-proof-11-preflight.py finalize
       - name: Retain preparation evidence including any failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: site-proof-10-preflight-${{ github.run_id }}
+          name: site-proof-11-preflight-${{ github.run_id }}
           path: site-task-evidence/
           if-no-files-found: error
           retention-days: 30
