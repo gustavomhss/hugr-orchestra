@@ -1,5 +1,5 @@
 {
-  "candidate_id": "a90bb3c6a2aa74f18fdbf6e1a93873c74739217a4af94a674a1d60922f24f05b",
+  "candidate_id": "35b6b91da8ff342c443c2777e4125a0b2a206bb0329b0442e23e0365a62691ca",
   "contract": "3503d5acc84be88be7ec60ed768745bb7d75c9121c62597d9c51788df0af6bc3",
   "criteria": [
     "GO-A1",
@@ -73,7 +73,7 @@
     {
       "inputs": "8d5948d935b7726f4c881755022da71cdcd7016bd25ede2034ee5f25c20425ff",
       "key": "s1.api.schema-contracts",
-      "result": "2b85150860e9f900ad9f483f434e2325de4ac14eef41af6d9d4b0b3c22749ae9"
+      "result": "bd75f4c970e83a52b00572f4dba4ca8044457ebdaa61f35d428f3a781a9f6208"
     },
     {
       "inputs": "733854a3ced8ef33b54545fd61461bdaa69c4b07aaf2a226bd52ec7c1fa976dd",
@@ -88,7 +88,7 @@
     {
       "inputs": "3a8b7544cd0c6b8287d93695a3e56d54dc5d026bca2967fa8ab1dbd9a7f774a9",
       "key": "s1.api.session-contract",
-      "result": "3d954bc378264a015fd77b2252927c1fa40ca0233bc19b234eee1f7f94ee10f2"
+      "result": "894d09d601e669b537cec1e9661379ec55ea268e17087580c6fd1ed7a8e60765"
     },
     {
       "inputs": "d4594e11ed99f9fecbac990935572668518be59e033f11cb565a928294170e22",
@@ -98,12 +98,12 @@
     {
       "inputs": "42a63912f21e4580f6d48c248a0a781719f9ed13174cbc6d79df93bec7ee7659",
       "key": "s1.api.surface-disposition",
-      "result": "b0d62654ccf642381b79ef7b6c47d41972c2b448538a102404c4d9d4489b9e9e"
+      "result": "387a3631f31084be6c2bcc02963c238bad21be14ce9d00c4ae0d318ed51673f4"
     },
     {
       "inputs": "97cd04196cb7c05151ea4fac36b3404b15f5b91bd21df13c4eddc18d3b139b50",
       "key": "s1.core.automation",
-      "result": "efee27bbc4d4e3a747074df750113639c1b03c440776a16f06bdf2542463cc17"
+      "result": "94c44c10c69703d16cf845d6e5837899223484b6255e5df8875743876cdf7d93"
     },
     {
       "inputs": "3132c2d1e9a4595a3af2c0f3ac5e59187c0d8849c125d58bfa3f5f701222e1f5",
@@ -123,12 +123,12 @@
     {
       "inputs": "bafcb0aaa7a5406d0cd41f93e10cbd1e9fcc4ca5cf61dc18726d927eb5753ae0",
       "key": "s1.core.context",
-      "result": "52f65cea368c758c4ee0bce7e8b46a83164ad707798d2942e866366656849f36"
+      "result": "3d9f36df15e3fe3ab19bbdca3f50803231c8c4250346067636bfcb16de619fc6"
     },
     {
       "inputs": "074ee5c41e57f0ce05f68072e35910c0f7111c4f546ba9c6c9faeecb6057682c",
       "key": "s1.core.economy",
-      "result": "8bfff439d044761be08187cc3fb4cd03aa74b4970b99951586d4080371c6ce04"
+      "result": "c80eb461b5867bc9b3fbc092719fd9d8119cb4ece53e092ccb2c33411b5162ba"
     },
     {
       "inputs": "44471f6a54a608e09ca3de4f80d315e497026dba1234a20cc058b8f0d69c4883",
@@ -143,12 +143,12 @@
     {
       "inputs": "08a63b8e16e41b3087f38ad2035f6ce22f9f2e57d5c2dffbbefc19b2f2b094c2",
       "key": "s1.core.persistence",
-      "result": "db3c482d6147df1179ee9d9e46b73b7f9bb5552dba428f6324252b0599730d67"
+      "result": "2a6b81833b8569e47b4cb7d892cbf18daba65613b6be1dcd41c24bbabe9ac75c"
     },
     {
       "inputs": "8f7167afd52d67fd201f5e9c289c65f6405124f137fda82706b2e458d841a921",
       "key": "s1.core.project",
-      "result": "cd0d1379aaf797e1e3328a439447b388425295f7dda69b9a7131bce6f5e7dee2"
+      "result": "b75d13c1e3461e6cd2496175239a86d5f693dbb713c0c2d00892d454fcde187c"
     },
     {
       "inputs": "7b1232f4d28310318d790b9d4341aa85b80b854d63213f965cad7003435d9efb",
@@ -163,17 +163,17 @@
     {
       "inputs": "2dc44c631895be6e1d895c9f0806eccbc3bdfa593ed828120c42e19de043b218",
       "key": "s1.core.security",
-      "result": "36785035f2064090299b977d130e5991cf5bac2e1313eae57cb842e8056d61b4"
+      "result": "40f5d5f3adde3645079f0e7e6080ebbfa26e21f19548e337c9f2cd4dbaeac842"
     },
     {
       "inputs": "46c88802b078b916d0a298cb1500a02443c9c804faada94d0b72f9e9b4b2b87c",
       "key": "s1.core.session-admission",
-      "result": "8f5082d32c740ac6724d9ef88bb7a297f25195844da4d59600d18132da95fd77"
+      "result": "2462a0d4089fc7ac976eddf92bcf43865bb0d32b78f44b9110419e0b6e0ed0d5"
     },
     {
       "inputs": "6cce391c33d72b051580829af407afb519928e1724e5ee30bf886741d9637edb",
       "key": "s1.core.session-execution",
-      "result": "3664e11b2956c9ed49286062df1169e9e7e5f774f30490136880a381cef1f9fc"
+      "result": "ec0a9e6c156deec6eec8c95d9aac3868a0fb18280cb60e96f826d0d62d0ee02e"
     },
     {
       "inputs": "18629b425e5d9ab8b26341f5e13e716cc871a17a7313134f9996f8ee1437bff8",
@@ -238,22 +238,22 @@
     {
       "inputs": "499760ada605210965427da4829c97e48bc98f94512e412faa4c153b6a02c590",
       "key": "s1.subslice01.runtime-models-economy-completion",
-      "result": "017519c75a7bb9fdecdc37e45c1f6148d653e1b89c5ac628087b742ee70f30c9"
+      "result": "397d9e57dc868fe1ae2308fefa3b81fe887b1bab8c2c85e37a5c9a87fe888274"
     },
     {
       "inputs": "10bb9b12d8952ea4997e84a16b9fccc428da673f2ee5129f117a3482fc089b07",
       "key": "s1.subslice01.session-state-completion",
-      "result": "d1ebd781f2710a07a64ab258d24b0240a2c428b93d8f49bc53cbf957bd6f401e"
+      "result": "53903ff4c9c53cdcc20e46d54678c40b0b58c79726c2f11bb3ac6c7af17deae8"
     },
     {
-      "inputs": "7b3f55655b74fe658a7aaa2956217ac9452610a38a87c31b72a7bfe0c56c7d46",
+      "inputs": "13394191509e6d66242f08115d7ff8560fb2b4bf8563dc8348b708aff6e1db1e",
       "key": "s1.subslice03.support",
-      "result": "621420593c23c3270932c055f3b83919e00778e9fdddb3a935f4e2bafe8f11b6"
+      "result": "583e0453f57ebaefe8dc0955c0174bdc1bc5caef77e6115a285cf4949db1eed3"
     },
     {
       "inputs": "c764af1183f73d2c12926ad9b242577ba33e96d539ef4e4da378bcab32e1cac4",
       "key": "s1.subslice02.tools-security-completion",
-      "result": "22026f23828b9b5b999b6796594caf28e7ce3b442f74de99e5c4c9782c8bbb6f"
+      "result": "7534268024c32cd8297f5cb61bf7b741875d62c31a6683535a586715c7a79ffe"
     },
     {
       "inputs": "2f98d90c7746683694590ab4cbb44fcfef2254d74ef423b442b09fe7447336b1",
@@ -266,7 +266,7 @@
       "result": "1785bb6399ed4428583a70416b08318a34cb227847737fea316553956f7a64d9"
     },
     {
-      "inputs": "e1f49c46a327490287bba16eaa6146a26fcdb9f70ae3b260764289354536c872",
+      "inputs": "ce6f258be719c075c6b0248ba2014db15cc7f36007a75d44401278684dbb4a6a",
       "key": "s1.subslice03.automation-flow",
       "result": "1d569c0448e7f729cfdd5a3316a9311653a8504a26c233306e2c86273039bf02"
     },
@@ -283,7 +283,7 @@
     {
       "inputs": "1c25f404bfec7314cf8067acc8ce3ff9275d81f1497f7f75663e8c314e897f3e",
       "key": "s1.subslice04.domains",
-      "result": "66955eeb383ae71ba6e2da5c52f31e2463aa0f2722d45a8dce6fc2517ce6d96a"
+      "result": "fd3696e9e11bb663ed7bea399040b8aace5ffd7242c05601ac32d0c51b582e18"
     },
     {
       "inputs": "f494888ffe192637ffebe3342966a27b25feb93b370f56b2711408549b5fb94a",
@@ -296,29 +296,29 @@
       "result": "a3384e98ec8aae1f7a097ffdee215c4fda1d8dbefea99d207515a4c93c77a423"
     },
     {
-      "inputs": "aebb42b00b806d2b534c0bbd95f5eec8e9ec4d5000b2b6463faf3cc15b80d854",
+      "inputs": "a6e057af2890e831fbeb4e9a20b6b22a8a9c94d059f3104a8b9f5a3b09369c46",
       "key": "s1.subslice05.llm-contracts.l2",
       "result": "f5d6dcc49eb9943b860dd889f829b05847fa94c670beff7d376fba02dc6e987a"
     },
     {
-      "inputs": "66f631894299413e4a4afc88f0c6929f650df266c59ff802253534ae020cbda8",
+      "inputs": "57b31e3c19ff0f8e5bff66d71f2ef08c6477a2a66c6d84f740fc355709946668",
       "key": "s1.subslice05.storage-evidence.l2",
       "result": "1fb309c76ecd5151e29fa5c6094e176d3312663fc59257626f65c150a5356da4"
     },
     {
-      "inputs": "9f1616c2b8241174e407bb0e13baa9f4a738ad3bf9d1381636aeaaba0fa7982f",
+      "inputs": "afd38b4b8273bf44f25c8ee89755b0519961e32765bb9e77304f7189d5e1cf8d",
       "key": "s1.l2.runtime-ownership",
       "result": "603b7a0d3f0ca5fa3977653084deb0ea765fa96f0a0e2b69aa0f279d610c17e2"
     },
     {
-      "inputs": "fe3ce59057751778d98dc106ad9db32bf1d1b058fa0f695851fad1c997b477f7",
+      "inputs": "e9028ce1cc434db014b16068077a8da42f4e1577a4f9502eac5c8e2663801298",
       "key": "s1.subslice01.session-lifecycle.l2",
-      "result": "2c76bfecfb7cdcb0dc27c458a80e6535ca5219cbcab766206b67755787f0b504"
+      "result": "981dff42a7ceff013908ff7d7686c626f940651e2430f2d276d679bdd3010e02"
     },
     {
-      "inputs": "ada736f407c2bde9a34bb144d9872622be73e1a5a093a1001e8a62f02a30a6c9",
+      "inputs": "4531045641356721e371d74c92ff618a16a3083bea94b3c286022cb4d2ff399e",
       "key": "s1.subslice02.authority.l2",
-      "result": "017c454c16e63db57d5cab625a543a6a1bf9be744e921479a22589a90b884be3"
+      "result": "0f994c2612dcceacdcf4a79f878229873e3c47d8ea4780a2fe957efaa59e1076"
     },
     {
       "inputs": "7d90cfeac018e395a1ca0b83d4489943daf8296da613f5f9292fc929a4545691",
@@ -331,17 +331,17 @@
       "result": "55d4473a0bfb044ed99ec595cfb6c144dddc5f308eee79d81ada4efae0dbd5c7"
     },
     {
-      "inputs": "05369b5772993154c787e029cfc7bfd0593acf42c821288c5d72736a991ce25a",
+      "inputs": "28a00f0e0011b3280be9bbab2115ee031c2950d7d1ffeb07efb7e3c4da212ba1",
       "key": "s1.subslice04.local-contracts",
       "result": "1dad0602060a1a89402d9d1706eb58af20eee8eb7f2be11e78c124d4d04e5f94"
     },
     {
-      "inputs": "7727d4aa1414ad529f129324fc3eb370ee43cf7966736bfcdb698131aa84dee3",
+      "inputs": "419f415fada7b42328c974e6c8ffa95a83a50be4f553701cff492a900b7947e2",
       "key": "s1.l3.session-provider-flow",
       "result": "9df00b64efccd193fc22cfadca258f54a0862a389d9b5531f0530c35bf13d695"
     },
     {
-      "inputs": "a59a4ca41b2073ef9b9ff25456c84b91712e78c0cabcf529c8b7f2ec53bb3b14",
+      "inputs": "594feb6412441a951694100b90bc11dac37264649ae2b56b5a207d85bfbb2388",
       "key": "s1.subslice02.integration.l3",
       "result": "32c2df3da25bee2eebd60bff2e24c7b670e1fe7ea3f0bbd6b282ac6b36aa94db"
     },
@@ -356,12 +356,12 @@
       "result": "b7efa49cbd85015d60ceace296a7ea0fbe40b9727ce0354fccebb3d5666a99d9"
     },
     {
-      "inputs": "ea0d01f254ece1eb38c8c94ac480664b5057a6a2de3971df8f22f63fb5bf393a",
+      "inputs": "774bae83c02d259f5622380e46ba765ecbd3b4234ab5d2732f30139ad10f18ba",
       "key": "s1.subslice04.integrated-impact",
       "result": "3d6a6d451907b7f1fbc33d99f9e9e20af5cc0388b47ecf27fb27c3eb049b973f"
     },
     {
-      "inputs": "b0ea52bb29cd7ff3e663ef6a5524644f7377f75a9c834e815dc286b4a92c2d73",
+      "inputs": "a73557a95aea49385cc584c48558a670c3e11fcd0fd96471e763bc0d291acaf4",
       "key": "s1.subslice02.ownership.l4",
       "result": "9f2c51466627873f307efbee1a70e9d9b2a9bbf7a2e048eb10c39c2c04007d04"
     },
@@ -371,12 +371,12 @@
       "result": "efa61040a82241ba08d06c1f764ed174a8511b953b1b7b8e94db3a9921cbd200"
     },
     {
-      "inputs": "3d57498608990498bd2ae340995b6be84b9606d5d054acea5c8061230a1c7575",
+      "inputs": "a4a71d1a78a733b5798f18983d8ee66a47f9d51827fe0ea550ba65154ce578b6",
       "key": "s1.subslice03.entry",
       "result": "e2f3364e68b580ba43be7824f1269912fc9f6c4277c13bf0c25ff4ddd803b791"
     },
     {
-      "inputs": "f6347f777bce5d5a5a29c2003b154d30c478261bc83c49ed8d7697e3e617ddb6",
+      "inputs": "dc4698c051578ed14844c6b992d92378d997e22d0d3062f1bff990f3aca62a56",
       "key": "s1.subslice04.maintenance",
       "result": "f3029be85c2b7f7723bb4c0f8799fd105555494b9b0a739f4bff02ef3931e787"
     },
@@ -386,25 +386,25 @@
       "result": "4630d609748391884775b4eb463fc8098744b27871ec75ee403ab41c3ea946e5"
     },
     {
-      "inputs": "93657402056485dd6f0f7c08d0e4fb8d1f31f63ef5aa8ccc2468923b5e6d9b3f",
+      "inputs": "cd1f386ba8257553cafc7bb18475e6e246e8546a22ea0f53129332cb4dfb38b5",
       "key": "s1.l3.ownership-impact-map",
       "result": "6195ed0653bdba0b8b3c7e13740bbbfbc9aba9008fa9f273aebd976ce3c7394e"
     },
     {
-      "inputs": "4bc20f1c5ab3a5e354bf25a0df4d9d5a3fea39565c65c83e482cef67a893186a",
+      "inputs": "6c6c349a1007d51250ec831275d6a39efbc457469fba046e10a4f60280edeb73",
       "key": "s1.l4.safe-change",
       "result": "268fbd24a0d0206753649bdef7cbf2a0b187ba72d8cfd15737840f5d0b3040a3"
     },
     {
-      "inputs": "1b3484c137863587b60e91249e27353e745b928c635f6282499ca9676908cd89",
+      "inputs": "ea57f2033f253750583cab4bcb10db9a9634792043d400c618e1b66b17dbb13f",
       "key": "s1.l4.ownership-entry",
       "result": "f527d49503a75b6979b30950b0b609e0071d50829b8df869beb783c2e581f969"
     }
   ],
-  "observed_head": "5d65bc602d086c5e08649cdcf529df06e4a74802",
+  "observed_head": "588310f5880dd7f0ac54ce6410f4aed65e619283",
   "purpose": "runtime-import-binding",
   "root": "/home/runner/work/_temp/atlas-five/stores/orchestra.s1",
   "scope": "orchestra.s1",
-  "source_revision": "5d65bc602d086c5e08649cdcf529df06e4a74802",
-  "transport_sha256": "d9c2db294256ba72021a4d709382429ff1375413abad35f43d02f2674c3b5b55"
+  "source_revision": "588310f5880dd7f0ac54ce6410f4aed65e619283",
+  "transport_sha256": "2c2b5b44b75207c45dabfc1e90f17c49ab970dd45b540584829b6d2c32c69b65"
 }

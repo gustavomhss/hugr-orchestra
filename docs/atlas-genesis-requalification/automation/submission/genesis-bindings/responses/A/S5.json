@@ -1,11 +1,7 @@
 {
-  "reviewer": "s3a",
-  "purpose": "runtime-import-binding",
-  "scope": "s5-isolated-20261129",
-  "candidate_id": "9a7acbe9765d79bee676baf04a75307e6efa65a00b3d1a91545a05789a1c8131",
+  "blockers": [],
+  "candidate_id": "aeaa6257c23ddd01cca76177e58f26fe7a2aba2097a5e886593dfeec2f9f9efb",
   "contract": "ef277f21bb3d897774223cf2735ed6d90b3eb1b10ca3019aa7fb2e2a330284c9",
-  "request_sha256": "3e920e4e73274f70578ec85810dc3cf4d9a0261ac7cafdc2ad0e7ad58023989e",
-  "verdict": "PASS",
   "criteria": [
     {
       "id": "Omni: C1",
@@ -636,7 +632,7 @@
     {
       "inputs": "be4f9267c573c55aabdfb31b7c339bb9fa7b7dbaf99729d63456f591f9fc72b0",
       "key": "s5.cli.source-l1.adopted",
-      "result": "5d119f9e26ffbd83a1c96591e0e91bf9aa5f368f5cc8c4098336ec808b78521c"
+      "result": "2982d1ebd9920d522a01378b0160d22f6c117be38c9334eb2404329100ebe4ed"
     },
     {
       "inputs": "31247fb5073f27280e699fb2dc356e200a9695551c40ae8f6e67d5764c10bff9",
@@ -659,9 +655,9 @@
       "result": "537ae3b866c119c90b2a08345dd271c4325addbdebabfff23abdd101e7eb7ad7"
     },
     {
-      "inputs": "5c38c65d548b82b837af9d0578e418778722f419c4b03fdd4088744aed06a560",
+      "inputs": "c9fbd1c625bf71ac3c6b7fc436263b777409d0644018fcb2d3427bf72df67ef3",
       "key": "platform200:manifest",
-      "result": "546233d5635021d3fafe835f3dcd2498f1eecd3cf05fb46de284962ea22d9f62"
+      "result": "04e6c0f55866cad894b2e9594ff856e415260305967e3e8eaec28aaf8bb2d5ef"
     },
     {
       "inputs": "f5ed26c7d6f26b21e6bde967f2a1ab3559d76f51550e9f061ae560a3c211054a",
@@ -699,9 +695,9 @@
       "result": "41ab0fd05ee32dec2c3820d1eebc69dfe15d10f67bbb76386f57f84600158bdd"
     },
     {
-      "inputs": "b4b24e798bd5a13c2eee237d75054b1e3d9d36d049d637fcd2d9327f258c2223",
+      "inputs": "6fd155a4ddd2f30d36faa226f768c6773d728339cc001e6e61f183fe2c99ea40",
       "key": "platform200:b-02",
-      "result": "f5fae8b6c50631b16e70ce03abbc311a6650ad1495d1c42787533008d8f855d8"
+      "result": "dcaa8ce2d2bc67765b04ce7f76f44f1eb891f4a91fa5aa455cd01bb26d2cdb23"
     },
     {
       "inputs": "e8503d8855d633709fce72546f15d3ad3dc08a9abe0c3f8a1b941e4be6926c30",
@@ -769,22 +765,22 @@
       "result": "bea9cebf874388afeeeb69b27d4788664b335444330d3d8493805de3981a2b17"
     },
     {
-      "inputs": "7f7e37538c9bfe3f3d0d6697351ded0038059c93d95d7c5145163d6184fbf79b",
+      "inputs": "38ecc3a217d7564fc730f8ed15846e9e8ef9b5f3e66c7dabbf4c3e56649de542",
       "key": "platform200:relations",
       "result": "850b26fc3e20032e322443b0a3434ec0f6b9d8d7d3247314a16e96c1e0eea3c6"
     },
     {
-      "inputs": "4ed9c492aea9b6bc9a421997380edfe13af698664c3681d1f2ed8053cc18e41c",
+      "inputs": "e5529c9a70e28342a8af7d63539b2b9e3cb5beb6de51424c617480710c969b9d",
       "key": "platform200:ownership",
       "result": "0e47d30ff1ddf7ddad3d76866b62b88537f46b4bf0c76a334e23056582e01ad0"
     },
     {
-      "inputs": "49c6533d6409e3f2a557354cba7d2f61555dfd02d7bab8cfd99c4986554e4372",
+      "inputs": "e733590e65588c8e24694ac7c52baf4ca8965898aec1142b8bf1903c744a237a",
       "key": "platform200:maintenance",
       "result": "ca916ad7e83ea6eaf706400b82c84bf6acba6b21344891df719b67705a3ec29c"
     },
     {
-      "inputs": "4014d39f6da5d03990848a527d7ca8acb912cb227e547663f2e95eecde5ee173",
+      "inputs": "2197ade02a872d7cf49e7057744771a47c1737e28a02ae2ea9be8f41e069cf87",
       "key": "platform200:entry",
       "result": "5373116a3e64a7a209c06b4d4548a582d673b0123dbec9520c1329dcc3835529"
     },
@@ -941,12 +937,12 @@
     {
       "inputs": "fb5aca4f5b5ecf9fa0e0993eaa7847a1ea99833aa52a0ddd3c0b5cdd0bfe2a8d",
       "key": "s5.operational.l3-cli-omni-impact",
-      "result": "c28d9736cd2aff29a535cd53f00c92af5b7c1302e3832c76818c6c17b7675a80"
+      "result": "e599bc92d9f72c637a4d28d14d041c0be0d2f3e09d84476f16d42d58b9a15aa6"
     },
     {
       "inputs": "f6dc0ceac6b85f08b387d7c1fa22fb66b10ba232d38838991109d1d2117e1f01",
       "key": "s5.operational.l4-cli-omni-maintenance",
-      "result": "fc48992094e16bd52b51e1b3fd8c5debd78d17076e8f4176a8249224c59e3914"
+      "result": "299b12d56f252793685d8d12190cd18dfb9a5103604e568685674bbc88765841"
     },
     {
       "inputs": "b5fcda2558aee12a5261008f2dfa2a31730d99e728f91830d77f1ca53cce03c3",
@@ -984,11 +980,15 @@
       "result": "7f47d03842799e91d12ed73c84297f7fd2b0fb6cf525c6ada7281ccc61735f5d"
     }
   ],
-  "reasoning": "Conferi o primeiro pai 88f990ba4f336297ad181013ab58c98a93d1c59c do merge #2032, o delta e as regras de AGENTS.md. Verifiquei os cinco blobs registrados em updates.json e a correspondência entre pedido, critério, tuplas e escopo. O pedido e o relatório coincidem byte a byte com o artefato 16845022223 da execução dev 49466183133. No job 152275951396, o preparo duplo com runtime fixado confirmou o candidato, as alterações e a estabilidade do contrato e referências. O vínculo vale exclusivamente para a revisão d1c269cc8d3e5964234405d1b0a431d94a9fb171.\n\nConfrontei 82 tuplas com a captura instalada. Os três resultados e entradas alterados pertencem ao L1 CLI adotado e às duas entradas operacionais L3 e L4 ligadas diretamente a daemon.ts. L2 CLI e as demais 78 tuplas permanecem exatas. O índice aponta para ce430a24e70457aded922c72669835f456faa38f. O acréscimo delimita o relato anterior, preserva a proveniência histórica dos 162 caminhos e dá suporte ao contrato atualizado sem substituir o inventário original. Não houve alteração das evidências dos demais grupos Omni, Nix, CI, plataforma, regras ou guardas.\n\nO cliente gerado fornece URL, método e sinal. turnFetch só desliga o temporizador do Bun nas rotas exatas POST wait e GET event de sessão com sinal. Os outros caminhos usam fetch normal. run e o cliente do daemon adotam o adaptador, preservando os probes de saúde. runTurn mantém a submissão única e a combinação de eventos e histórico, sem reconectar ou repetir o modelo. Para ClientError de transporte em submissão, espera e eventos, a mensagem pública limita o diagnóstico à etapa e à causa reconhecida, com preservação da exceção para o chamador. É nesse contexto que interpreto a frase sobre erros do turno. A documentação atualiza o CLI sem ampliar a autoridade de execução.\n\nA execução de loopback 49464149488 em Bun 1.3.14 mostrou TimeoutError aos 300,003 s na espera padrão, HTTP 204 aos 320,005 s na espera adaptada e HTTP 200 no fluxo com eventos periódicos. No preflight 49465152117, os testes com o cliente gerado cobriram espera silenciosa, cancelamento, entrega única, submissão única e diagnóstico de falhas. A comparação entre a captura 63eb2de6 e o merge revelou mudanças apenas no lançador e na documentação. A tentativa 11 falhou e o canal exato permanece desconhecido.\n\nO parecer cobre o vínculo incremental do transporte 99631e4189b6c98233216383cd04179a75aa0dae03198e888acfcb8090b95ee2 ao candidato indicado.",
   "limits": [
-    "A classificação de erros não cobre genericamente histórico e permissões. O prazo externo de 480 segundos pertence ao exercício. A execução CLI comum usa sinal interno e pode aguardar indefinidamente uma conexão silenciosa sem cancelamento.",
-    "Julguei a compatibilidade incremental dos critérios. Não requalifiquei o corpus histórico nem reconstruí o armazenamento nativo.",
-    "Sem testes locais, execução ao vivo da prova 12, publicação, ativação ou verificação de leitura instalada."
+    "Parecer restrito ao vínculo incremental dos critérios e tuplas indicados. Sem requalificação de autoria, decisões ou corpos históricos, publicação ou ativação.",
+    "O replay 49586185372 e o pin nativo foram informados separadamente. O ZIP contém pedidos e relatório. O arquivo nativo não foi recalculado nesta revisão.",
+    "A leitura das fontes não comprova duração de cinco segundos, execução em Windows, instalação ou qualificação integral de S5."
   ],
-  "blockers": []
+  "purpose": "runtime-import-binding",
+  "reasoning": "Conferi os bytes do pedido e do relatório com a CI Linux 49585292671 e o alvo 588310f5880dd7f0ac54ce6410f4aed65e619283 com a revisão e o HEAD observado. O pedido neutro S5 de d1c269cc é anterior ao primeiro pai. Permanecem idênticos escopo, raiz, contrato, 141 critérios e ordem das 82 chaves. Comparei todas as tuplas. Das cinco mudanças de resultado, três são da evidência acumulada da CLI com entradas estáveis. O avanço de 5d65bc60 altera resultado e entradas de platform200:manifest e platform200:b-02. Apenas os identificadores de entradas mudam em relations, ownership, maintenance e entry de Platform200. As demais 73 tuplas são idênticas. O blob Git recalculado de module-boundaries.test.ts confere com a nota de retenção. O grupo prepara uma base Git uma vez, copia a árvore antes da escrita e verifica que o registro original segue vazio. Preserva as verificações de varredura insuficiente, referência inválida, crescimento de R1 e R3 e aceitação após commit. O diff não altera o verificador, as regras, a titularidade ou a configuração de tempo. A retenção sem troca de corpo no avanço é compatível com a mesma navegação e autoridade documental.",
+  "request_sha256": "a29a9cd958188f2066a0997924afe5a1f189a14c153322c1d3fe8f1de7a1efa1",
+  "reviewer": "delta38a",
+  "scope": "s5-isolated-20261129",
+  "verdict": "PASS"
 }

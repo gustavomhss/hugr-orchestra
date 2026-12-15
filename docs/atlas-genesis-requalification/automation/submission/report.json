@@ -4,7 +4,7 @@
   "bootstrap": false,
   "candidates": {
     "S1": {
-      "candidate": "a90bb3c6a2aa74f18fdbf6e1a93873c74739217a4af94a674a1d60922f24f05b",
+      "candidate": "35b6b91da8ff342c443c2777e4125a0b2a206bb0329b0442e23e0365a62691ca",
       "changes": {
         "dependency": [
           "s1.subslice03.automation-flow",
@@ -47,47 +47,26 @@
       "previous": "3a608899a106da1d49e45284994ba4e25bf61c3d9a4fc856e01c02579edbbd02",
       "unchanged": 37
     },
-    "S3": {
-      "candidate": "0153d89e235402d3c7fc9b37e17dcd9064c4b7098216c334ec595e6062ed5233",
+    "S5": {
+      "candidate": "aeaa6257c23ddd01cca76177e58f26fe7a2aba2097a5e886593dfeec2f9f9efb",
       "changes": {
         "dependency": [
-          "s3-l2-relay"
+          "platform200:relations",
+          "platform200:ownership",
+          "platform200:maintenance",
+          "platform200:entry"
         ],
         "input": [],
         "result": [
-          "s3-l1-maestro",
-          "s3-l1-relay",
-          "s3-l1-integrations",
-          "s3-l2-maestro",
-          "s3-l2-integrations",
-          "s3-l3-flows",
-          "s3-l4-entry",
-          "s3-l4-ownership",
-          "s3-l4-maintenance",
-          "s3-l4-operational"
+          "s5.cli.source-l1.adopted",
+          "platform200:manifest",
+          "platform200:b-02",
+          "s5.operational.l3-cli-omni-impact",
+          "s5.operational.l4-cli-omni-maintenance"
         ]
       },
-      "previous": "d10547baeceea308fcfc847e65a27acce981937606074c5608c63cc04a5d35d0",
-      "unchanged": 0
-    },
-    "S4": {
-      "candidate": "58038f76374582fdc32e0f82e8c761b637e5a32fba850519eda3b14431c84832",
-      "changes": {
-        "dependency": [
-          "S4:L2:atlas-system",
-          "S4:L2:genesis-governance",
-          "S4:L2:continuity-rag-operations",
-          "S4:L3:system-flows",
-          "S4:L4:ownership"
-        ],
-        "input": [],
-        "result": [
-          "S4:L1:coverage-governance",
-          "S4:L1:host-boundaries"
-        ]
-      },
-      "previous": "46f9b84f4f997da79f59813bb4206fef045c4d793eb9a10fd0408e181aa274dc",
-      "unchanged": 8
+      "previous": "abeed35ffbc0472ad0e7f5d267fbf7809b21f8738bb08b7d4c95f2e9e9182399",
+      "unchanged": 73
     }
   },
   "outstanding": {
@@ -130,6 +109,8 @@
       "S3:s3-l4-ownership",
       "S4:S4:L1:coverage-governance",
       "S4:S4:L1:host-boundaries",
+      "S5:platform200:b-02",
+      "S5:platform200:manifest",
       "S5:s5.cli.source-l1.adopted",
       "S5:s5.operational.l3-cli-omni-impact",
       "S5:s5.operational.l4-cli-omni-maintenance"
@@ -169,7 +150,11 @@
       "S4:S4:L4:entry",
       "S4:S4:L4:maintenance",
       "S4:S4:L4:operational",
-      "S4:S4:L4:ownership"
+      "S4:S4:L4:ownership",
+      "S5:platform200:entry",
+      "S5:platform200:maintenance",
+      "S5:platform200:ownership",
+      "S5:platform200:relations"
     ],
     "notes": [
       ".github/workflows/atlas-freshness.yml",
@@ -199,7 +184,8 @@
       "packages/core/test/rename-guard.test.ts",
       "packages/core/test/session-runner-review-budget.test.ts",
       "packages/core/test/test-omni-control.test.ts",
-      "packages/schema/src/board.ts"
+      "packages/schema/src/board.ts",
+      "packages/script/test/module-boundaries.test.ts"
     ],
     "scopes": [
       "S1",
@@ -235,88 +221,45 @@
       "packages/core/test/rename-guard.test.ts",
       "packages/core/test/session-runner-review-budget.test.ts",
       "packages/core/test/test-omni-control.test.ts",
-      "packages/schema/src/board.ts"
+      "packages/schema/src/board.ts",
+      "packages/script/test/module-boundaries.test.ts"
     ]
   },
   "prepare": [
     "S1",
-    "S3",
-    "S4"
+    "S5"
   ],
-  "previous": "d1c269cc8d3e5964234405d1b0a431d94a9fb171",
+  "previous": "5d65bc602d086c5e08649cdcf529df06e4a74802",
   "publication": "not-requested",
   "push": {
-    "bodies": [
-      "S1:s1.core.session-execution"
-    ],
+    "bodies": [],
     "direct": [
-      "S1:s1.api.session-contract",
-      "S1:s1.api.surface-disposition",
-      "S1:s1.core.context",
-      "S1:s1.core.persistence",
-      "S1:s1.core.project",
-      "S1:s1.core.security",
-      "S1:s1.core.session-admission",
-      "S1:s1.core.session-execution",
-      "S1:s1.subslice01.runtime-models-economy-completion",
-      "S1:s1.subslice01.session-lifecycle.l2",
-      "S1:s1.subslice01.session-state-completion",
-      "S1:s1.subslice02.authority.l2",
-      "S1:s1.subslice02.tools-security-completion",
-      "S3:s3-l1-maestro",
-      "S4:S4:L1:host-boundaries"
+      "S1:s1.subslice03.support",
+      "S5:platform200:b-02",
+      "S5:platform200:manifest"
     ],
     "downstream": [
-      "S1:s1.l2.runtime-ownership",
-      "S1:s1.l3.ownership-impact-map",
-      "S1:s1.l3.session-provider-flow",
-      "S1:s1.l4.ownership-entry",
-      "S1:s1.l4.safe-change",
-      "S1:s1.subslice02.integration.l3",
-      "S1:s1.subslice02.ownership.l4",
-      "S1:s1.subslice04.integrated-impact",
-      "S1:s1.subslice04.local-contracts",
-      "S1:s1.subslice04.maintenance",
-      "S1:s1.subslice05.integration.l3",
-      "S1:s1.subslice05.llm-contracts.l2",
-      "S1:s1.subslice05.ownership.l4",
-      "S1:s1.subslice05.storage-evidence.l2",
-      "S3:s3-l2-integrations",
-      "S3:s3-l2-maestro",
-      "S3:s3-l3-flows",
-      "S3:s3-l4-entry",
-      "S3:s3-l4-maintenance",
-      "S3:s3-l4-operational",
-      "S3:s3-l4-ownership",
-      "S4:S4:L2:atlas-system",
-      "S4:S4:L2:continuity-rag-operations",
-      "S4:S4:L3:system-flows",
-      "S4:S4:L4:entry",
-      "S4:S4:L4:maintenance",
-      "S4:S4:L4:operational",
-      "S4:S4:L4:ownership"
+      "S1:s1.subslice03.entry",
+      "S5:platform200:entry",
+      "S5:platform200:maintenance",
+      "S5:platform200:ownership",
+      "S5:platform200:relations"
     ],
     "notes": [
-      "modules/maestro/coordination/test/v2-atlas.test.ts",
-      "packages/core/src/session/runner/llm.ts",
-      "packages/core/src/session/runner/max-steps.ts",
-      "packages/core/src/session/store.ts",
-      "packages/core/test/session-runner-review-budget.test.ts"
+      "packages/core/test/rename-guard.test.ts",
+      "packages/core/test/test-omni-control.test.ts",
+      "packages/script/test/module-boundaries.test.ts"
     ],
     "scopes": [
       "S1",
-      "S3",
-      "S4"
+      "S5"
     ],
     "sources": [
-      "modules/maestro/coordination/test/v2-atlas.test.ts",
-      "packages/core/src/session/runner/llm.ts",
-      "packages/core/src/session/runner/max-steps.ts",
-      "packages/core/src/session/store.ts",
-      "packages/core/test/session-runner-review-budget.test.ts"
+      "packages/core/test/test-omni-control.test.ts",
+      "packages/script/test/module-boundaries.test.ts"
     ]
   },
   "reverted": [],
   "schema": "genesis-incremental-plan/v1",
-  "target": "5d65bc602d086c5e08649cdcf529df06e4a74802"
+  "target": "588310f5880dd7f0ac54ce6410f4aed65e619283"
 }
