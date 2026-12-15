@@ -285,7 +285,8 @@ test("native scope and strict-mode mutations of real source fail by exact path",
     [atlasGenesisWorkflow, "          (cd modules/atlas/boundary && bun test test/genesis-knowledge.test.ts)\n", "", "OMNI_GENESIS_SCOPE"],
     [atlasGenesisWorkflow, "      ORCHESTRA_OMNI_CONTROL: declared\n", "      ORCHESTRA_OMNI_CONTROL: declared\n      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: \"0\"\n", "OMNI_GENESIS_SCOPE"],
     [atlasGenesisWorkflow, "          (cd apps/desktop && bun test scripts/cli-staging.test.ts)\n", "", "OMNI_GENESIS_SCOPE"],
-    [atlasGenesisWorkflow, "          (cd apps/cli && bun test test/genesis-generation-companion.test.ts test/attach-genesis-artifacts.test.ts)\n", "", "OMNI_GENESIS_SCOPE"],
+    [atlasGenesisWorkflow, "bun test test/genesis-refresh.test.ts ", "bun test ", "OMNI_GENESIS_SCOPE"],
+    [atlasGenesisWorkflow, "          (cd apps/cli && bun test test/genesis-refresh.test.ts test/genesis-generation-companion.test.ts test/attach-genesis-artifacts.test.ts)\n", "", "OMNI_GENESIS_SCOPE"],
     [atlasGenesisNativeWorkflow, "ORCHESTRA_OMNI_CONTROL: declared", "ORCHESTRA_OMNI_CONTROL: suite", "OMNI_GENESIS_NATIVE_SCOPE"],
     [atlasGenesisNativeWorkflow, "ORCHESTRA_OMNI_CONTROL: declared", "ORCHESTRA_OMNI_CONTROL: off", "OMNI_GENESIS_NATIVE_SCOPE"],
     [atlasGenesisNativeWorkflow, "  packaged-linux:\n", "  other-job:\n", "OMNI_GENESIS_NATIVE_SCOPE"],
@@ -574,7 +575,7 @@ function inspectNativeAssignments(sources: Record<string, string>, guest: string
         "(cd packages/core && bun test test/atlas-genesis-configuration.test.ts test/atlas-genesis-bundle.test.ts)",
         "(cd modules/atlas/boundary && bun test test/genesis-knowledge.test.ts)",
         "(cd apps/desktop && bun test scripts/cli-staging.test.ts)",
-        "(cd apps/cli && bun test test/genesis-generation-companion.test.ts test/attach-genesis-artifacts.test.ts)",
+        "(cd apps/cli && bun test test/genesis-refresh.test.ts test/genesis-generation-companion.test.ts test/attach-genesis-artifacts.test.ts)",
       ].join("\n") &&
       genesisRuns[1]?.name === "Typecheck affected workspaces" &&
       genesisRuns[1]?.run?.trim() === [

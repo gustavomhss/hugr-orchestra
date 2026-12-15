@@ -50,5 +50,16 @@
       "packages/script/test/test-plan.test.ts": "100644:59b38fa9678916c744f7556f5cda6e985d32f291"
     },
     "note": "P039 now records the separate Linux CLI, Server and client jobs verified by the planner tests. The six packages and eight-minute step limit are unchanged. The Windows grouping is unchanged. The four downstream documents retain the same inventory, ownership and maintenance boundaries."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.subslice03.support"
+    ],
+    "sources": {
+      "packages/core/test/rename-guard.test.ts": "100644:e48ba7b2c2886a3913258c362f9912eed6ed5882",
+      "packages/core/test/test-omni-control.test.ts": "100644:223f56ff4dab97004e063ab5b3e180e9734b2657"
+    },
+    "note": "The rename guard now recognizes the Zen plugin basename only in the pinned S1 provider row and rejects its use in other rows or files. The Omni control requires the Genesis CLI refresh test alongside the existing companion and attachment tests. The support entry still routes to the same test families. The watch map and workflow remain unchanged."
   }
 ]
