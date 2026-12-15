@@ -11,6 +11,7 @@ import { Runtime } from "../../framework/runtime"
 import { Daemon } from "../../services/daemon"
 import { miniOptions } from "./mini-options"
 import { runTurn, type Event } from "../../turn"
+import { turnFetch } from "../../turn-transport"
 
 type Client = ReturnType<typeof Orchestra.make>
 
@@ -67,7 +68,7 @@ export default Runtime.handler(
       : port !== undefined
         ? { url: yield* daemon.startOn(port), headers: ServerAuth.headers({ password: yield* daemon.password() }) }
         : yield* daemon.transport()
-    const client = Orchestra.make({ baseUrl: transport.url, headers: transport.headers })
+    const client = Orchestra.make({ baseUrl: transport.url, headers: transport.headers, fetch: turnFetch })
 
     const mini = yield* Effect.try({
       try: () => miniOptions(input),

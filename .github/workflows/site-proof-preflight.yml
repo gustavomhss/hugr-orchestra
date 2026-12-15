@@ -1,31 +1,32 @@
-name: Site proof 11 environment qualification
+name: Site proof 12 environment qualification
 
 on:
   push:
-    branches: [codex/debit-eleven]
+    branches: [codex/debit-twelve]
     paths:
-      - modules/maestro/coordination/src/v2/workflow/review-fanout.ts
-      - modules/maestro/coordination/test/lucy-stage-contract.test.ts
-      - modules/maestro/coordination/test/lucy-review-result.test.ts
-      - packages/core/script/site-proof-review.ts
+      - apps/cli/src/commands/handlers/run.ts
+      - apps/cli/src/services/daemon.ts
+      - apps/cli/src/turn.ts
+      - apps/cli/src/turn-transport.ts
+      - apps/cli/src/turn-transport.test.ts
       - .github/workflows/site-proof-preflight.yml
-      - script/site-proof-11-preflight.py
-      - script/site-task-proof-11.py
-      - script/site-task-proof-11.md
+      - script/site-proof-12-preflight.py
+      - script/site-task-proof-12.py
+      - script/site-task-proof-12.md
 permissions:
   contents: read
 
 concurrency:
-  group: site-proof-preflight-11
+  group: site-proof-preflight-12
   cancel-in-progress: false
 
 jobs:
   preflight:
-    if: github.event_name == 'push' && github.run_attempt == '1' && github.ref == 'refs/heads/codex/debit-eleven'
+    if: github.event_name == 'push' && github.run_attempt == '1' && github.ref == 'refs/heads/codex/debit-twelve'
     runs-on: ubuntu-22.04
     timeout-minutes: 25
     env:
-      PROOF_BASE_SHA: 8dc675a17d721741b5394ef2e1e53834179eeea1
+      PROOF_BASE_SHA: 88f990ba4f336297ad181013ab58c98a93d1c59c
       PROOF_CAPTURE_SHA: ${{ github.sha }}
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
       ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
@@ -39,14 +40,14 @@ jobs:
           persist-credentials: false
       - name: Record source and unchanged security policy without credentials
         id: snapshot
-        run: python3 script/site-proof-11-preflight.py snapshot
+        run: python3 script/site-proof-12-preflight.py snapshot
       - name: Qualify the unchanged frozen transaction checks
         id: fixture
         run: python3 script/site-debit-fixture.py
       - name: Exercise the first-refusal monitor without a model
         id: watch
         run: |
-          PYTHONPYCACHEPREFIX="$RUNNER_TEMP/proof-pyc" python3 -m py_compile script/site-task-proof-11.py
+          PYTHONPYCACHEPREFIX="$RUNNER_TEMP/proof-pyc" python3 -m py_compile script/site-task-proof-12.py
           python3 script/test_site_proof_watch.py -v
           python3 script/test_site_proof_review.py -v
           python3 script/test_site_proof_card.py -v
@@ -67,8 +68,8 @@ jobs:
         id: guards
         run: |
           set -euo pipefail
-          trap 'proof_guard_exit=$?; cp "$RUNNER_TEMP/site-proof-11-guardrails.log" site-task-evidence/guardrails.log || exit 1; exit "$proof_guard_exit"' EXIT
-          bun run check:guards --base origin/dev 2>&1 | tee "$RUNNER_TEMP/site-proof-11-guardrails.log"
+          trap 'proof_guard_exit=$?; cp "$RUNNER_TEMP/site-proof-12-guardrails.log" site-task-evidence/guardrails.log || exit 1; exit "$proof_guard_exit"' EXIT
+          bun run check:guards --base origin/dev 2>&1 | tee "$RUNNER_TEMP/site-proof-12-guardrails.log"
       - name: Verify canonical card and numeric issue identity with the native board tools
         id: board
         working-directory: packages/core
@@ -103,7 +104,7 @@ jobs:
           fanout=src/v2/workflow/review-fanout.ts
           original="modules/maestro/coordination/$fanout"
           trap 'git show "HEAD:$original" > "$fanout"' EXIT
-          git show "$PROOF_BASE_SHA:$original" > "$fanout"
+          git show "8dc675a17d721741b5394ef2e1e53834179eeea1:$original" > "$fanout"
           if bun test --timeout 30000 ./test/lucy-stage-contract.test.ts > "$logs/lucy-before.log" 2>&1; then
             echo "The old briefs unexpectedly met the new contract"
             exit 1
@@ -118,19 +119,25 @@ jobs:
           grep -F 'an invalid entry requires a blocked card' "$logs/lucy.log"
           grep -F 'rejects a null verdict' "$logs/lucy.log"
           cd "$GITHUB_WORKSPACE"
-          export BACKEND_TOOLKIT_ROOT="$RUNNER_TEMP/site-proof-11-review"
+          export BACKEND_TOOLKIT_ROOT="$RUNNER_TEMP/site-proof-12-review"
           for mode in prepare verify; do
             bun --no-env-file --config=/dev/null packages/core/script/site-proof-review.ts "$mode" | tee "$logs/review-$mode.log"
             grep -F '"version":"8.30.1","status":"ready"' "$logs/review-$mode.log"
           done
-      - name: Typecheck core and Maestro
+          cd apps/cli
+          bun test --timeout 30000 ./src/turn.test.ts ./src/turn-ancestry.test.ts ./src/commands/handlers/run.test.ts 2>&1 | tee "$logs/turn.log"
+          BUN_CONFIG_HTTP_IDLE_TIMEOUT=2 bun test --timeout 30000 ./src/turn-transport.test.ts 2>&1 | tee "$logs/transport.log"
+          grep -F '(pass) a silent turn survives the Bun idle cutoff' "$logs/transport.log"
+          grep -F '(pass) a caller can still cancel a silent session wait' "$logs/transport.log"
+      - name: Typecheck core, Maestro and CLI
         id: types
         run: |
           (cd packages/core && bun typecheck)
           (cd modules/maestro/coordination && bun typecheck)
+          (cd apps/cli && bun typecheck)
       - name: Launch the native sandbox once without a model credential
         id: probe
-        run: python3 script/site-proof-11-preflight.py probe
+        run: python3 script/site-proof-12-preflight.py probe
       - name: Record qualification and verify unchanged policies
         if: always() && steps.snapshot.outcome == 'success'
         env:
@@ -144,12 +151,12 @@ jobs:
           PREFLIGHT_OMNI_OUTCOME: ${{ steps.omni.outcome }}
           PREFLIGHT_GUARDS_OUTCOME: ${{ steps.guards.outcome }}
           PREFLIGHT_PROBE_OUTCOME: ${{ steps.probe.outcome }}
-        run: python3 script/site-proof-11-preflight.py finalize
+        run: python3 script/site-proof-12-preflight.py finalize
       - name: Retain preparation evidence including any failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: site-proof-11-preflight-${{ github.run_id }}
+          name: site-proof-12-preflight-${{ github.run_id }}
           path: site-task-evidence/
           if-no-files-found: error
           retention-days: 30
