@@ -19,6 +19,8 @@ For the bounded renderer, require complete declared coverage. Give each criterio
 
 For each Relay judgment, supply `items[].context`: the exact nonempty set of files the judge needs from that slice's declared reads. The judge cannot see the executor's instructions or infer context from the read list. Do not include future artifacts, secret files, or two files with the same basename. If the context is unavailable or does not let a judge distinguish pass from fail, leave that obligation blocked. The proposed context names are not evidence that the files exist, are readable, or were judged.
 
+For a proposed Relay handoff, optionally supply `scenarios` with named shocks and the IDs of the starting slices. The renderer uses only the explicit producer-to-consumer links in `slices[].inputs`, and reports affected acceptance IDs alongside the same pinned artifact bytes. Do not hand-write a second graph for this proposal. The result is complete only for this proposal's declared links: step order does not prove a content dependency, a step outside the projection is not proved independent, and existing live workflows are not read. When a required link is missing, resolve the proposal before offering a conclusion.
+
 ## Inspect what reaches the executor
 
 - **Task:** read the exact prompt on its own. Are the goal, non-goals, baseline, scope, sources, acceptance instructions, checks and return evidence usable without guessing? No Relay wrapper, steps or dispatch metadata.

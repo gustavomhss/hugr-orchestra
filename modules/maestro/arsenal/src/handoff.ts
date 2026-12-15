@@ -5,6 +5,8 @@ import { proofMap } from "./proof-map"
 import type { ProofMapInput } from "./proof-map"
 import type { AcceptanceItem } from "./tools/plan-check"
 import { validateArgs } from "./validate"
+import { projectScenarios, scenarioSchema } from "./wind-tunnel"
+import type { WindTunnelInput } from "./wind-tunnel"
 
 interface Obligation extends AcceptanceItem {
   context?: string[]
@@ -33,6 +35,7 @@ export interface HandoffInput {
   writes: string[]
   items: Obligation[]
   slices: Slice[]
+  scenarios?: WindTunnelInput["scenarios"]
   expectedSha256?: string
 }
 
@@ -70,6 +73,10 @@ export const handoffSchema = objectSchema({
   baselineSha: { type: "string", pattern: "^[a-f0-9]{40}$" },
   goal: line, exclusions: line, reads: paths, writes: paths,
   items: arraySchema(item, 1, 32), slices: arraySchema(slice, 1, 16),
+  scenarios: {
+    ...arraySchema(scenarioSchema(16), 1, 8),
+    description: "Relay only. Seed proposed step IDs. Trace only explicit input references to affected acceptance IDs, not scheduling, verification or live workflow state. Impact report limit: 16384 formatted UTF-8 bytes.",
+  },
   expectedSha256: { type: "string", pattern: "^[a-f0-9]{64}$", description: "Optional pin on exact output bytes. Not provenance or authorization." },
 }, ["target", "coverage", "baselineSha", "goal", "exclusions", "reads", "writes", "items", "slices"])
 
@@ -86,6 +93,7 @@ function file(value: string) {
 }
 
 function check(input: HandoffInput) {
+  if (input.scenarios && input.target !== "relay") return "scenarios_require_relay"
   if (input.coverage !== "complete") return "partial_coverage"
   if ((input.target === "task") !== (input.slices.length === 1)) return "invalid_slice_count"
   const prose = [input.goal, input.exclusions,
@@ -244,8 +252,29 @@ export function handoff(input: HandoffInput) {
   if (proof.identity === "stale") return { error: "stale_artifact" }
   if (proof.rows.some((row) => row.instruction !== "quoted" ||
     !["quoted", "blocking-scoped-judge-quoted", "command-quoted"].includes(row.oracle))) return { error: "ambiguous_witness" }
-  return {
+  const packet = {
     scope: "proposal-only", target: input.target, ...proposal,
     sha256: proof.sha256, identity: proof.identity, rows: proof.rows,
   }
+  if (!input.scenarios) return packet
+
+  // The validated proposal owns this projection. Linear position, path overlap and
+  // instruction text are not edges. Never write hypothetical scenarios into Relay.
+  const nodes = input.slices.map((step) => ({
+    id: step.id, depends_on: [...new Set(step.inputs.map((ref) => ref.from))],
+  }))
+  const trace = projectScenarios({ graph: { coverage: input.coverage, nodes }, scenarios: input.scenarios })
+  if ("error" in trace) return { error: trace.error }
+  const impact = {
+    scope: "only-this-proposed-workflow",
+    artifactSha256: proof.sha256,
+    coverage: trace.coverage,
+    scenarios: trace.scenarios.map((scenario) => {
+      const reached = new Set([...scenario.direct, ...scenario.transitive.map((step) => step.id)])
+      const affectedItems = input.slices.flatMap((step) => reached.has(step.id) ? step.covers : []).sort()
+      return { ...scenario, affectedItems }
+    }),
+  }
+  if (Buffer.byteLength(JSON.stringify(impact, null, 2)) > 16384) return { error: "impact_limit" }
+  return { ...packet, impact }
 }

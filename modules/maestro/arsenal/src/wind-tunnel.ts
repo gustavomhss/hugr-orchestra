@@ -9,13 +9,16 @@ export interface WindTunnelInput {
 
 const id: JsonSchema = { type: "string", minLength: 1, maxLength: 64, pattern: "^[A-Za-z0-9][A-Za-z0-9_.:-]*$" }
 const node = objectSchema({ id, depends_on: { ...arraySchema(id, 0, 127), uniqueItems: true } }, ["id", "depends_on"])
-const scenario = objectSchema({ id, seeds: { ...arraySchema(id, 1, 128), uniqueItems: true } }, ["id", "seeds"])
+export function scenarioSchema(maxSeeds: number) {
+  return objectSchema({ id, seeds: { ...arraySchema(id, 1, maxSeeds), uniqueItems: true } }, ["id", "seeds"])
+}
+
 export const windTunnelSchema = objectSchema({
   graph: objectSchema({
     coverage: { type: "string", enum: ["complete", "partial"] },
     nodes: arraySchema(node, 1, 128),
   }, ["coverage", "nodes"]),
-  scenarios: arraySchema(scenario, 1, 8),
+  scenarios: arraySchema(scenarioSchema(128), 1, 8),
 }, ["graph", "scenarios"])
 
 type Consumers = Map<string, string[]>

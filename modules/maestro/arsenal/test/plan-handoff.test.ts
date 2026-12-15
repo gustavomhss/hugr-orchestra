@@ -43,6 +43,7 @@ async function denied(input: unknown, error: string) {
   const result = JSON.parse(response.content[0].text)
   expect(result).toMatchObject({ error })
   expect(result).not.toHaveProperty("artifact")
+  expect(result).not.toHaveProperty("impact")
 }
 
 test("one ordinary prompt carries exact evidence and one copy of a shared command, never a task call", async () => {
@@ -211,4 +212,66 @@ test("judge context cannot consume a future output or skip its last producer", a
     ...input, slices: [fix, rewrite, { ...verify, inputs: [{ from: rewrite.id, output: rewrite.output.id }] }],
   })
   expect(accepted.artifact).toContain("Require rewrite/updated: Updated rows")
+})
+
+test("scenarios follow explicit producer outputs only, preserving native bytes and criterion owners", async () => {
+  const items = ["A1", "B1", "C1", "C2", "D1"].map((id) => ({ ...gate, id }))
+  const steps = ["A", "B", "C", "D"].map((id) => {
+    const from = id === "D" ? "C" : id === "C" ? "A" : undefined
+    return {
+      ...fix, id, covers: items.filter((item) => item.id.startsWith(id)).map((item) => item.id),
+      inputs: from ? [{ from, output: "out-" + from }] : [],
+      output: { id: "out-" + id, description: "Result of " + id },
+    }
+  })
+  // All four write the same path sequentially. B consumes no declared output.
+  const input = { ...relay, items, slices: steps }
+  const base = await compose(input)
+  expect(base).not.toHaveProperty("impact")
+  const scenarios = [{ id: "change", seeds: ["A"] }, { id: "joint", seeds: ["C", "A"] }]
+  const report = await compose({ ...input, scenarios, expectedSha256: base.sha256 })
+  expect(report.artifact).toEqual(base.artifact)
+  expect(report.sha256).toEqual(base.sha256)
+  expect(report.rows).toEqual(base.rows)
+  expect(report.links).toEqual(base.links)
+  const expected = [
+    {
+      id: "change", direct: ["A"], transitive: [{ id: "C", via: "A", depth: 1 }, { id: "D", via: "C", depth: 2 }],
+      unaffected: ["B"], unknown: [], affectedItems: ["A1", "C1", "C2", "D1"],
+    },
+    {
+      id: "joint", direct: ["A", "C"], transitive: [{ id: "D", via: "C", depth: 1 }],
+      unaffected: ["B"], unknown: [], affectedItems: ["A1", "C1", "C2", "D1"],
+    },
+  ]
+  expect(report).toHaveProperty("impact", {
+    scope: "only-this-proposed-workflow", artifactSha256: base.sha256, coverage: "complete", scenarios: expected,
+  })
+  const reordered = await compose({ ...input, scenarios, slices: [steps[1], steps[0], steps[2], steps[3]] })
+  expect(reordered.sha256).not.toEqual(base.sha256)
+  expect(reordered).toHaveProperty("impact.scenarios", expected)
+  await denied({ ...input, scenarios, expectedSha256: reordered.sha256 }, "stale_artifact")
+})
+
+test("failed scenarios never return a partial handoff or impact", async () => {
+  const shock = { id: "shock", seeds: [fix.id] }
+  await denied({ ...task, scenarios: [shock] }, "scenarios_require_relay")
+  await denied({ ...relay, coverage: "partial", scenarios: [shock] }, "partial_coverage")
+  await denied({ ...relay, scenarios: [shock, { id: "unknown", seeds: [fix.output.id] }] }, "unknown_seed")
+  await denied({ ...relay, scenarios: [shock, shock] }, "duplicate_scenario")
+  await denied({ ...relay, scenarios: [{ id: "dup", seeds: [fix.id, fix.id] }] }, "invalid_arguments")
+  await denied({ ...relay, scenarios: Array.from({ length: 9 }, (_, i) => ({ ...shock, id: "x" + i })) }, "invalid_arguments")
+})
+
+test("reject an oversized impact as a unit even when its underlying Relay artifact fits", async () => {
+  const ids = Array.from({ length: 16 }, (_, i) => String(i).padStart(48, "s"))
+  const items = ids.map((id) => ({ ...gate, id }))
+  const slices = ids.map((id, i) => ({
+    ...fix, id, covers: [id], output: { ...fix.output, id },
+    inputs: i ? [{ from: ids[i - 1], output: ids[i - 1] }] : [],
+  }))
+  const input = { ...relay, items, slices }
+  const base = await compose(input)
+  const scenarios = ids.slice(0, 8).map((id) => ({ id, seeds: [ids[0]] }))
+  await denied({ ...input, scenarios, expectedSha256: base.sha256 }, "impact_limit")
 })

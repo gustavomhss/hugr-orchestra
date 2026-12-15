@@ -50,6 +50,11 @@ const handoff = Schema.Struct({
   scope: Schema.Literal("proposal-only"), target: proof.fields.target,
   artifact: Schema.NonEmptyString, sha256: proof.fields.sha256, identity: Schema.Literals(["matched", "unknown"]),
   links: Schema.Array(link), rows: proof.fields.rows,
+  impact: Schema.optionalKey(Schema.Struct({
+    scope: Schema.Literal("only-this-proposed-workflow"),
+    artifactSha256: proof.fields.sha256, coverage: Schema.Literal("complete"),
+    scenarios: Schema.Array(Schema.Struct({ ...scenario.fields, affectedItems: ids })),
+  })),
 })
 
 const strict = { onExcessProperty: "error" } as const
@@ -277,15 +282,38 @@ function proposal(value: typeof handoff.Type, t: UiI18n["t"]) {
   if (!task && (packages.size < 2 || packages.size > 16 || scripted.size !== packages.size)) return
   const bytes = new TextEncoder().encode(value.artifact).byteLength
   if (bytes > 65536 || !value.artifact.trim() || value.artifact.includes("\u0000")) return
+  const scope = t(value.identity === "matched" ? "ui.planning.pin" : "ui.planning.unpinned")
+  const overview = {
+    title: t(task ? "ui.planning.task" : "ui.planning.relay"),
+    counts: t("ui.planning.proposal", { steps: task ? 1 : packages.size, count: value.rows.length, bytes }),
+    label: t("ui.planning.digest"),
+    witness: value.sha256.slice(0, 12) + "…",
+  }
+  const impact = value.impact
+  if (!impact) return { name: "plan-handoff", scope, views: [overview] }
+  if (task || impact.artifactSha256 !== value.sha256) return
+  const scenarios = scenarioForests({ scope: "declared-graph", coverage: impact.coverage, scenarios: impact.scenarios })
+  if (!scenarios || scenarios[0]?.signature !== [...packages].toSorted().join(" ")) return
+  const criteria = new Map(impact.scenarios.map((entry) => [entry.id, entry.affectedItems]))
+  for (const { item, paths } of scenarios) {
+    const affected = criteria.get(item.id)
+    const implied = value.links.filter((entry) => entry.step && paths.has(entry.step)).map((entry) => entry.item).sort()
+    if (!affected || !unique(affected, 32) || affected.length !== implied.length ||
+      affected.some((key, index) => key !== implied[index])) return
+  }
   return {
-    name: "plan-handoff",
-    scope: t(value.identity === "matched" ? "ui.planning.pin" : "ui.planning.unpinned"),
-    views: [{
-      title: t(task ? "ui.planning.task" : "ui.planning.relay"),
-      counts: t("ui.planning.proposal", { steps: task ? 1 : packages.size, count: value.rows.length, bytes }),
-      label: t("ui.planning.digest"),
-      witness: value.sha256.slice(0, 12) + "…",
-    }],
+    name: "plan-handoff", scope,
+    views: [overview, ...scenarios.map(({ item, paths }) => ({
+      title: t("ui.planning.scenario", { id: item.id }),
+      impact: () => {
+        const work = workList(item, false, t)
+        return {
+          ...work,
+          groups: [...work.groups, { title: t("ui.planning.handoffCriteria"), entries: criteria.get(item.id) ?? [] }],
+          path: trail(item.transitive, () => paths)?.nodes, caption: t("ui.planning.route"),
+        }
+      },
+    }))],
   }
 }
 
@@ -387,7 +415,8 @@ ToolRegistry.register({
               <div style={{ "border-inline-start": "2px solid var(--border-weak-base)", "padding-inline-start": "12px" }}>
                 <Show when={result.views.length > 1} fallback={<strong>{current()?.title}</strong>}>
                   <select
-                    aria-label={i18n.t(result.name === "plan-option-core" ? "ui.planning.optionChoose" : "ui.planning.choose")}
+                    aria-label={i18n.t(result.name === "plan-option-core" ? "ui.planning.optionChoose"
+                      : result.name === "plan-handoff" ? "ui.planning.handoffChoose" : "ui.planning.choose")}
                     style={{ "max-width": "100%", color: "var(--text-strong)", background: "var(--surface-base)" }}
                     onChange={(event) => select(event.currentTarget.selectedIndex)}
                   >
@@ -408,7 +437,8 @@ ToolRegistry.register({
                   <Show when={preview()}>
                     {(detail) => (
                       <span style={{ color: "var(--v2-text-text-muted)" }}>
-                        {result.scope} · {i18n.t("ui.planning.reached", {
+                        {result.name === "plan-handoff" ? i18n.t("ui.planning.handoffImpact") : result.scope}
+                        {" · "}{i18n.t("ui.planning.reached", {
                           count: detail().observed,
                           total: detail().total,
                         })}

@@ -235,6 +235,7 @@ test("narrow path preview names skipped work and resets when switching scenarios
   await expect.poll(() => card.evaluate((node) =>
     node.scrollWidth <= node.clientWidth && node.getBoundingClientRect().width <= 360,
   )).toBe(true)
+  await card.evaluate((node) => node.scrollIntoView({ block: "center" }))
   await info.attach("narrow impact", { body: await card.screenshot(), contentType: "image/png" })
   const details = card.getByRole("button", { name: "Show full path and work list" })
   await expect(details).toHaveAttribute("aria-expanded", "false")
@@ -353,12 +354,22 @@ test("Relay handoff matches sorted rows to step-ordered links without previewing
       id: entry.item, step: entry.step, control: entry.control, instruction: "quoted",
       oracle: entry === judged ? "blocking-scoped-judge-quoted" : "command-quoted",
     })),
+    impact: { scope: "only-this-proposed-workflow", artifactSha256: digest, coverage: "complete", scenarios: [
+      { id: "draft-delayed", direct: ["draft"], transitive: [], unaffected: ["audit"], unknown: [], affectedItems: ["draft"] },
+    ] },
   })
   const card = await show(page, "plan-handoff", output)
-  await expect(card.getByText("Proposed Relay handoff", { exact: true })).toBeVisible()
+  const selector = card.getByRole("combobox", { name: "Inspect proposed workflow scenarios" })
+  await expect(selector).toHaveValue("Proposed Relay handoff")
   await expect(card).toContainText("Reported digest match · Source unverified")
   await expect(card).toContainText("Steps: 2 · Criteria: 3")
   await expect(card).not.toContainText("node verify.mjs")
+  await expect(card).not.toContainText(paths[0])
+  await selector.selectOption({ label: "Scenario draft-delayed" })
+  await expect(card).toContainText("Only this proposed workflow · Within declared impact: 1 of 2")
+  await expect(card).toContainText("Affected criteria · 1")
+  await expect(card.getByText("audit", { exact: true })).toBeVisible()
+  await expect(card.getByText("Outside declared impact · 1")).toBeVisible()
   await expect(card).not.toContainText(paths[0])
 })
 

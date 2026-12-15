@@ -18,6 +18,7 @@ const request = {
   goal: "Preserve export compatibility.", exclusions: "No API changes.",
   reads: ["labels.mjs", "columns.mjs", "export.mjs", "legacy.csv"], writes: ["export.mjs"],
   items: [first, later, judge],
+  scenarios: [{ id: "normalize-unavailable", seeds: ["labels"] }],
   slices: [
     {
       id: "labels", title: "Normalize labels", reads: ["labels.mjs"], writes: ["export.mjs"],
@@ -45,6 +46,7 @@ const compose = async () => Schema.decodeUnknownSync(Schema.Struct({
   artifact: Schema.String,
   sha256: Schema.String,
   links: Schema.Array(Schema.Unknown),
+  impact: Schema.Unknown,
 }))(await invoke("plan-handoff", request))
 
 // A local inactive document, not a publication. Admission checks the same graph the
@@ -68,6 +70,10 @@ test("the byte-pinned proposal retains ordered step-local controls through nativ
   expect(inspected.byteLength).toBeGreaterThan(handoff.artifact.length)
   expect(inspected.digest).toBe(createHash("sha256").update(bytes).digest("hex"))
   expect(inspected.digest).toBe(handoff.sha256)
+  expect(handoff.impact).toMatchObject({
+    scope: "only-this-proposed-workflow", artifactSha256: inspected.digest,
+    scenarios: [{ id: "normalize-unavailable", affectedItems: [first.id, later.id, judge.id] }],
+  })
   expect(AuthoringLint.lint(inspected.sprint)).toEqual([])
 
   const document = await draft(inspected)
