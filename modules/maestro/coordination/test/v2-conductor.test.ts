@@ -47,6 +47,43 @@ test("a board change needs a fresh project read, and a carded dispatch needs tha
   expect(refusal(await call(conductor, "board_move", { project: "ORC", number: 4 }))).toContain("maestro-board-unread")
 })
 
+test("Maestro dispatches the canonical card immediately after reading it", async () => {
+  const conductor = ConductorV2.make(worktree([]).snapshot)
+  const task = { subagent_type: "backend", card: "DEBIT-1", writePaths: ["debit.py"] }
+  await call(conductor, "board_read", { project: "DEBIT" })
+  await call(conductor, "board_issue", { project: "DEBIT", title: "Debit" })
+  expect(refusal(await call(conductor, "task", task))).toContain("maestro-board-unread")
+  expect(Exit.isSuccess(await call(conductor, "board_read", { card: task.card }))).toBe(true)
+  expect(Exit.isSuccess(await call(conductor, "task", task))).toBe(true)
+  for (const card of ["DEBIT-2", "OTHER-1", "DEBIT-01", "DEBIT-1.0", "DEBIT-1-extra"])
+    expect(refusal(await call(conductor, "task", { ...task, card }))).toContain("maestro-board-unread")
+  expect(Exit.isSuccess(await call(conductor, "board_move", { project: "DEBIT", number: 1 }))).toBe(true)
+  expect(refusal(await call(conductor, "task", task))).toContain("maestro-board-unread")
+  await call(conductor, "board_read", { project: "DEBIT", issue: 1 })
+  expect(Exit.isSuccess(await call(conductor, "task", task))).toBe(true)
+  conductor.idle("ses_a")
+  expect(refusal(await call(conductor, "task", task))).toContain("maestro-board-unread")
+})
+
+test("invalid, ambiguous and failed card reads grant no authority", async () => {
+  const conductor = ConductorV2.make(worktree([]).snapshot)
+  const card = "ORC-4"
+  for (const input of [
+    { card, project: "ORC" }, { card, issue: 4 }, { card, project: "ORC", issue: 4 },
+    { card: "ORC-04" }, { card: "ORC-9007199254740993" }, { project: "ORC", issue: "4" },
+  ]) {
+    await call(conductor, "board_read", input)
+    expect(refusal(await call(conductor, "task", { card }))).toContain("maestro-board-unread")
+    expect(refusal(await call(conductor, "board_move", { project: "ORC" }))).toContain("maestro-board-unread")
+  }
+  const failure = await Effect.runPromiseExit(
+    conductor.run({ tool: "board_read", args: { card }, sessionID: "ses_a", callID: "read", agent: "maestro" }, Effect.fail("missing")),
+  )
+  expect(Exit.isFailure(failure)).toBe(true)
+  expect(refusal(await call(conductor, "task", { card }))).toContain("maestro-board-unread")
+  expect(refusal(await call(conductor, "board_move", { project: "ORC" }))).toContain("maestro-board-unread")
+})
+
 test("Maestro never merges a pull request from the shell", async () => {
   const conductor = ConductorV2.make(worktree([]).snapshot)
   expect(refusal(await call(conductor, "bash", { command: "cd repo && gh pr merge 12 --squash" }))).toContain("board_queue")
