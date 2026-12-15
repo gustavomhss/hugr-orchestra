@@ -1,0 +1,53 @@
+name: Genesis operator retention
+on:
+  schedule:
+    - cron: '23 6 * * 2'
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths:
+      - '.github/workflows/genesis-retention.yml'
+      - 'modules/atlas/harness/gates/genesis_baseline.py'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: genesis-operator-renewal
+  cancel-in-progress: false
+
+jobs:
+  retain:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          sparse-checkout: modules/atlas/harness/gates
+      - name: Restore the verified archive without changing any input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B modules/atlas/harness/gates/genesis_baseline.py "$RUNNER_TEMP/operator.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-five-operator-renewal
+          path: ${{ runner.temp }}/operator.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 90
+      - name: Check restoration with the original artifact excluded
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4; do
+            if python3 -B modules/atlas/harness/gates/genesis_baseline.py --renewal-only "$RUNNER_TEMP/restored.zip"; then
+              cmp "$RUNNER_TEMP/operator.zip" "$RUNNER_TEMP/restored.zip"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1

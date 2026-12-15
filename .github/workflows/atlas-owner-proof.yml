@@ -1,20 +1,47 @@
-name: Atlas ownership inventory
+name: Atlas operator proof
 on:
   push:
     branches: [atlas-owner-proof]
 permissions:
   contents: read
+  actions: read
 jobs:
-  collect:
+  verify:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           persist-credentials: false
-      - name: Locate ownership and agent integration surfaces
+          fetch-depth: 0
+      - name: Run regression and cumulative freshness checks
         run: |
-          git ls-files | grep -E '(^|/)\.orchestra/skills/([^/]*ownership|own)/.*/?SKILL.md$|(^|/)\.orchestra/skills/[^/]*ownership/SKILL.md$|^modules/atlas/.*[Oo][Ww][Nn].*SKILL.md' || true
-          git grep -lE 'atlas_context|readAtlasGenesisKnowledge|readConfiguredGenesisKnowledge|ORCHESTRA_ATLAS_GENESIS_CONFIG|/atlas/genesis/knowledge' -- 'modules/maestro/**/*.ts' 'apps/cli/**/*.ts' 'packages/**/*.ts' ':!**/generated*/**' || true
-          git ls-files | grep -E '(^|/)(AGENTS\.md|.*(genesis|atlas|ownership).*\.yml)$' | head -120
-          git grep -n 'atlas-genesis\|atlas-context\|atlas-source\|atlas-tools' -- packages/core/package.json modules/maestro/coordination/package.json || true
-          git ls-files 'modules/atlas/.orchestra/skills/own/*' | head -20
+          set -euo pipefail
+          p=modules/atlas/harness/gates
+          python3 -B "$p/test_genesis_baseline.py"
+          python3 -B "$p/test_genesis_delta.py"
+          python3 -B "$p/test_genesis_freshness.py"
+          python3 -B "$p/genesis_freshness.py"
+          python3 -B "$p/genesis_delta.py" --previous 18537c813f2ccaca23672b353b5257272fb5e40a --out "$RUNNER_TEMP/plan.json"
+          jq .push "$RUNNER_TEMP/plan.json"
+      - name: Recover from a rotated envelope with the seed excluded
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd modules/atlas/harness/gates
+          python3 -B genesis_baseline.py "$RUNNER_TEMP/operator.zip"
+          python3 -B - <<'PY'
+          import io, os, zipfile
+          from pathlib import Path
+          import genesis_baseline as g
+          raw = (Path(os.environ["RUNNER_TEMP"]) / "operator.zip").read_bytes()
+          buf = io.BytesIO()
+          with zipfile.ZipFile(buf, "w") as z: z.writestr("operator.zip", raw)
+          rows = [dict(id=i, name=g.NAME, created_at=str(i), expired=False, workflow_run=dict(head_branch="dev")) for i in (3, 4)]
+          files = {3:buf.getvalue(), 4:b"wrong"}
+          if g.restore(rows, files.__getitem__, False) != raw: raise ValueError("drift")
+          print("Recovery verified without the seed. Damaged latest wrapper refused.")
+          PY
+      - uses: ./.github/actions/setup-bun
+      - run: bun run check:guards --base origin/dev
