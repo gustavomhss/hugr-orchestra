@@ -125,6 +125,12 @@ def capture(z, scratch, output):
 def prepare(z, scratch, out, cli, head, lane, pack):
     root=scratch/"stores"/pack["scope"]
     git("worktree","add","--detach",str(root),head)
+    # Native Desktop requires each isolated donor to opt in separately.
+    sidecar=root/".atlas"
+    need(not sidecar.is_symlink(),"unexpected sidecar link")
+    sidecar.mkdir(exist_ok=True)
+    with (sidecar/"genesis-runtime").open("xb") as marker:
+        marker.write(b"orchestra-atlas-genesis/v1\n")
     relative=P+"/"+lane+"/native-package.json"
     data=js(pack)
     (root/relative).write_bytes(data)
@@ -167,7 +173,7 @@ def prepare(z, scratch, out, cli, head, lane, pack):
     need(report["kind"]=="unchanged" and report["changes"]==[] and report["identicalTuples"]==LANES[lane]
          and report["publication"]=="not-requested" and new.read_bytes()==dest.read_bytes(),"refresh drift")
     need(not (root/".atlas/projection.json").exists(),"unexpected projection")
-    with tarfile.open(out/(lane+".cas.tar.gz"),"w:gz") as t:t.add(root/".atlas/cas",arcname="cas")
+    with tarfile.open(out/(lane+".cas.tar.gz"),"w:gz") as t:t.add(root/".atlas/cas",arcname="cas");t.add(sidecar/"genesis-runtime",arcname="genesis-runtime")
     req=dict(purpose="runtime-import-binding",candidate_id=receipt["candidate_id"],scope=candidate["scope"],
              contract=candidate["contract"],criteria=candidate["criteria"],entries=entries,observed_head=head,
              source_revision=SOURCE,root=str(root),transport_sha256=digest(data))
