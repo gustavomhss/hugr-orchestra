@@ -1,0 +1,471 @@
+{
+  "schema": "hugr-omni-k4-lean-v3",
+  "phase": "control",
+  "source": "65361bcd2a511f2b5288b5deead06a02c46bb3c7",
+  "workflowSHA": "e188267cc8b9dcda41da8a5de27d354c8c916424",
+  "attempt": "1",
+  "run": "49450875645",
+  "repository": "gustavomhss/hugr-orchestra",
+  "started": "2026-12-15T03:00:05.611Z",
+  "setup": [
+    {
+      "ms": 866.459681,
+      "idle": [
+        24840,
+        26880,
+        26950,
+        27370
+      ]
+    },
+    {
+      "ms": 5872.085617,
+      "idle": [
+        29630,
+        30960,
+        31850,
+        32350
+      ]
+    },
+    {
+      "ms": 10874.839052,
+      "idle": [
+        34580,
+        35940,
+        36210,
+        37340
+      ]
+    },
+    {
+      "ms": 15880.53232,
+      "idle": [
+        39280,
+        40930,
+        40840,
+        42330
+      ]
+    }
+  ],
+  "target": "linux-x64-gnu",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "Intel(R) Xeon(R) 6973P-C",
+  "kernel": "7.0.0-1020-azure",
+  "threads": 4,
+  "image": "ubuntu24",
+  "imageVersion": "20261129.29.1",
+  "lean": "4c1558e93c9f50858676545c84636342a61fa7fa",
+  "leanVersion": "0.11.0",
+  "leanLockHash": "1946e8074f24b7ed6b273e0b403e45e1372d772a659b9657880dc4e9e35a9628",
+  "coreHash": "e22b844192eb9a9972fec9a273b242aa1d58e7392bfba264fb23e625c57ce9da",
+  "cliHash": "3ea125cd043d509d9028b104b4d0c819eaae8f56d86f89f674a8e6b1cce8091f",
+  "node": "v22.23.5",
+  "nodeHash": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+  "git": "git version 2.56.1",
+  "gitHash": "08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801",
+  "rg": "ripgrep 15.1.0 (rev af60c2de9d)",
+  "rgHash": "ebeaf56f8a25e102e9419933423738b3a2a613a444fd749d695e15eba53f71f2",
+  "inputs": {
+    "target": "linux-x64-gnu",
+    "name": "hugr-omni-linux-x64-gnu",
+    "artifact": 15871366601,
+    "archive": "b4ea12ea548626c4e351bcb36c35d763b4f6e109d3c031096d296a26cecab587",
+    "tarball": "d63867c8b1641d9a7d2684790299997aee8b8322cf66bc7c57062ae6b1b7c93c",
+    "rg": {
+      "url": "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz",
+      "archive": "1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599",
+      "binary": "ebeaf56f8a25e102e9419933423738b3a2a613a444fd749d695e15eba53f71f2"
+    },
+    "gitPath": "/usr/bin/git",
+    "gitSha256": "08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801"
+  },
+  "lock": "38de83d447d52c5dd93d2a886ecc893ed9af4eea4e757d9b4c6bf0a568d82c75",
+  "addonHash": "8e79915243a448489af51e2ef37b7bf402fb79096ffdef41ccc4ea3d22b2b20f",
+  "supervisorHash": "36069d3c25d2cc5a90f5631454e2ecf3192181180ad101a9d1c46c99fc8c899f",
+  "bindingHash": "b4637d8b5151b7de1363fc4a6ca87a6e2973a8c507b9d1ef4b766c8fb8074e3d",
+  "namesHash": "9691e63e9ad37a9d20408da70626156ac3673cf28798b26d7807136f4da8c164",
+  "sources": {
+    "cases.mjs": "a25b64b8697e2a0baef37b6a3d54542667a77c0c4429f226ffde19e809c7d387",
+    "consumer.mjs": "026324f1f64d404e2c83fbb3a50c0f40249dafcd39e0eb5a8f5b7f20b9b907fe",
+    "fresh.mjs": "a454a5bfc0f84ff8cf6aba03a68e5003e9efbb383a709f8dd9ba65ba442d3b4c",
+    "workload.mjs": "8f0580d3fa181ec52b5121e6517a30ea1b2f43194da044e07b866e0544fa8c0e",
+    "judge.mjs": "fe1b9d5d7969b25bb925d6a810ecce12451467e00cc41e6fce3b4f079fe0d5d1",
+    "prepare.py": "c07090e3f32b9aa64a2352b6fabad1a2723b671b76094fe1e9f0cda1c1f79fda",
+    "qualify.mjs": "c510e0ab3e3447392850c1a753e05f8febc6ccfc0a964dfeaffe01cccbb98dfc",
+    "verify.mjs": "37e36423ee8d03106e2dd7452c50113283ebb116e56a4f1ef3ea8aa8167b4ecd",
+    "../k4-isolation.mjs": "499910048007b1fcf6626723998132ebae1c7b61ab36eb89b8e18ac4987330f8",
+    "../k4-v3-admission.mjs": "deb0643cdb4c376b4a1a27201bac5cc015c358cbfe6279266e316517466d0f18",
+    "../../docs/k4-v3.md": "27954a85ccb46fa73570e2ee817225184780dfa9fcbbb0463d3139cdb3057dff"
+  },
+  "before": {
+    "target": "linux-x64-gnu",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) 6973P-C",
+    "kernel": "7.0.0-1020-azure",
+    "threads": 4,
+    "image": "ubuntu24",
+    "imageVersion": "20261129.29.1",
+    "lean": "4c1558e93c9f50858676545c84636342a61fa7fa",
+    "leanVersion": "0.11.0",
+    "leanLockHash": "1946e8074f24b7ed6b273e0b403e45e1372d772a659b9657880dc4e9e35a9628",
+    "coreHash": "e22b844192eb9a9972fec9a273b242aa1d58e7392bfba264fb23e625c57ce9da",
+    "cliHash": "3ea125cd043d509d9028b104b4d0c819eaae8f56d86f89f674a8e6b1cce8091f",
+    "node": "v22.23.5",
+    "nodeHash": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+    "git": "git version 2.56.1",
+    "gitHash": "08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801",
+    "rg": "ripgrep 15.1.0 (rev af60c2de9d)",
+    "rgHash": "ebeaf56f8a25e102e9419933423738b3a2a613a444fd749d695e15eba53f71f2",
+    "inputs": {
+      "target": "linux-x64-gnu",
+      "name": "hugr-omni-linux-x64-gnu",
+      "artifact": 15871366601,
+      "archive": "b4ea12ea548626c4e351bcb36c35d763b4f6e109d3c031096d296a26cecab587",
+      "tarball": "d63867c8b1641d9a7d2684790299997aee8b8322cf66bc7c57062ae6b1b7c93c",
+      "rg": {
+        "url": "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz",
+        "archive": "1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599",
+        "binary": "ebeaf56f8a25e102e9419933423738b3a2a613a444fd749d695e15eba53f71f2"
+      },
+      "gitPath": "/usr/bin/git",
+      "gitSha256": "08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801"
+    },
+    "lock": "38de83d447d52c5dd93d2a886ecc893ed9af4eea4e757d9b4c6bf0a568d82c75",
+    "addonHash": "8e79915243a448489af51e2ef37b7bf402fb79096ffdef41ccc4ea3d22b2b20f",
+    "supervisorHash": "36069d3c25d2cc5a90f5631454e2ecf3192181180ad101a9d1c46c99fc8c899f",
+    "bindingHash": "b4637d8b5151b7de1363fc4a6ca87a6e2973a8c507b9d1ef4b766c8fb8074e3d",
+    "namesHash": "9691e63e9ad37a9d20408da70626156ac3673cf28798b26d7807136f4da8c164",
+    "sources": {
+      "cases.mjs": "a25b64b8697e2a0baef37b6a3d54542667a77c0c4429f226ffde19e809c7d387",
+      "consumer.mjs": "026324f1f64d404e2c83fbb3a50c0f40249dafcd39e0eb5a8f5b7f20b9b907fe",
+      "fresh.mjs": "a454a5bfc0f84ff8cf6aba03a68e5003e9efbb383a709f8dd9ba65ba442d3b4c",
+      "workload.mjs": "8f0580d3fa181ec52b5121e6517a30ea1b2f43194da044e07b866e0544fa8c0e",
+      "judge.mjs": "fe1b9d5d7969b25bb925d6a810ecce12451467e00cc41e6fce3b4f079fe0d5d1",
+      "prepare.py": "c07090e3f32b9aa64a2352b6fabad1a2723b671b76094fe1e9f0cda1c1f79fda",
+      "qualify.mjs": "c510e0ab3e3447392850c1a753e05f8febc6ccfc0a964dfeaffe01cccbb98dfc",
+      "verify.mjs": "37e36423ee8d03106e2dd7452c50113283ebb116e56a4f1ef3ea8aa8167b4ecd",
+      "../k4-isolation.mjs": "499910048007b1fcf6626723998132ebae1c7b61ab36eb89b8e18ac4987330f8",
+      "../k4-v3-admission.mjs": "deb0643cdb4c376b4a1a27201bac5cc015c358cbfe6279266e316517466d0f18",
+      "../../docs/k4-v3.md": "27954a85ccb46fa73570e2ee817225184780dfa9fcbbb0463d3139cdb3057dff"
+    }
+  },
+  "identityHash": "32578ad74f63bd0b9e31170f6cc4fa978ec8f2b54387adfcfbee710d2f884dc5",
+  "reference": [
+    {
+      "argv": [
+        "git",
+        "status"
+      ],
+      "status": "reduced",
+      "profile": "git-status",
+      "output": {
+        "code": 0,
+        "stdout": "1d07ba2f985ed619c02d2d85c60c479029f1761bd8f9ea1989b5d1179b667660",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "a9afe4f1e36fa516f8e1dec154012ec3c1d8628086f37751b4b3aed705bbc77c",
+        "bytes": 279,
+        "errorBytes": 0,
+        "shownBytes": 146
+      },
+      "cliOutput": {
+        "code": 0,
+        "stdout": "1d07ba2f985ed619c02d2d85c60c479029f1761bd8f9ea1989b5d1179b667660",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "a9afe4f1e36fa516f8e1dec154012ec3c1d8628086f37751b4b3aed705bbc77c",
+        "bytes": 279,
+        "errorBytes": 0,
+        "shownBytes": 146
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--",
+        "README.md"
+      ],
+      "status": "passthrough",
+      "profile": null,
+      "output": {
+        "code": 0,
+        "stdout": "a24fa11f393e723f143cf7dda193b2872253031caa4943e87a0c734389869150",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "a24fa11f393e723f143cf7dda193b2872253031caa4943e87a0c734389869150",
+        "bytes": 281,
+        "errorBytes": 0,
+        "shownBytes": 281
+      },
+      "cliOutput": {
+        "code": 0,
+        "stdout": "a24fa11f393e723f143cf7dda193b2872253031caa4943e87a0c734389869150",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "a24fa11f393e723f143cf7dda193b2872253031caa4943e87a0c734389869150",
+        "bytes": 281,
+        "errorBytes": 0,
+        "shownBytes": 281
+      }
+    },
+    {
+      "argv": [
+        "rg",
+        "-n",
+        "-j",
+        "1",
+        "--no-heading",
+        "--color=never",
+        "readonly",
+        "src"
+      ],
+      "status": "reduced",
+      "profile": "rg",
+      "output": {
+        "code": 0,
+        "stdout": "bcbe1241dee5c1604d6bfd66a27f300f8dd98bedc75b80f13e3ffd175a244a3f",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "b110ef2e42a58b08a35bcafbed4f03d0f4f8e8ecaba8e7049e0a690ab1c3c2e1",
+        "bytes": 41071,
+        "errorBytes": 0,
+        "shownBytes": 31445
+      },
+      "cliOutput": {
+        "code": 0,
+        "stdout": "bcbe1241dee5c1604d6bfd66a27f300f8dd98bedc75b80f13e3ffd175a244a3f",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "b110ef2e42a58b08a35bcafbed4f03d0f4f8e8ecaba8e7049e0a690ab1c3c2e1",
+        "bytes": 41071,
+        "errorBytes": 0,
+        "shownBytes": 31445
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "log",
+        "-1",
+        "--oneline"
+      ],
+      "status": "passthrough",
+      "profile": null,
+      "output": {
+        "code": 0,
+        "stdout": "7482819ca41c71dce50a0d331341bd166c3fc3ea5a08b871a6b890811bc43948",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "7482819ca41c71dce50a0d331341bd166c3fc3ea5a08b871a6b890811bc43948",
+        "bytes": 66,
+        "errorBytes": 0,
+        "shownBytes": 66
+      },
+      "cliOutput": {
+        "code": 0,
+        "stdout": "7482819ca41c71dce50a0d331341bd166c3fc3ea5a08b871a6b890811bc43948",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "7482819ca41c71dce50a0d331341bd166c3fc3ea5a08b871a6b890811bc43948",
+        "bytes": 66,
+        "errorBytes": 0,
+        "shownBytes": 66
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "missing-HuGR-real-host-ref"
+      ],
+      "status": "passthrough",
+      "profile": null,
+      "output": {
+        "code": 128,
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "e7c91bc4dbf3f5a51f91dd08d860f878dac026bfa7bb12880198e23ed2d6a47e",
+        "shown": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "errorBytes": 207,
+        "shownBytes": 0
+      },
+      "cliOutput": {
+        "code": 128,
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "e7c91bc4dbf3f5a51f91dd08d860f878dac026bfa7bb12880198e23ed2d6a47e",
+        "shown": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "errorBytes": 207,
+        "shownBytes": 0
+      }
+    }
+  ],
+  "after": {
+    "target": "linux-x64-gnu",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) 6973P-C",
+    "kernel": "7.0.0-1020-azure",
+    "threads": 4,
+    "image": "ubuntu24",
+    "imageVersion": "20261129.29.1",
+    "lean": "4c1558e93c9f50858676545c84636342a61fa7fa",
+    "leanVersion": "0.11.0",
+    "leanLockHash": "1946e8074f24b7ed6b273e0b403e45e1372d772a659b9657880dc4e9e35a9628",
+    "coreHash": "e22b844192eb9a9972fec9a273b242aa1d58e7392bfba264fb23e625c57ce9da",
+    "cliHash": "3ea125cd043d509d9028b104b4d0c819eaae8f56d86f89f674a8e6b1cce8091f",
+    "node": "v22.23.5",
+    "nodeHash": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+    "git": "git version 2.56.1",
+    "gitHash": "08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801",
+    "rg": "ripgrep 15.1.0 (rev af60c2de9d)",
+    "rgHash": "ebeaf56f8a25e102e9419933423738b3a2a613a444fd749d695e15eba53f71f2",
+    "inputs": {
+      "target": "linux-x64-gnu",
+      "name": "hugr-omni-linux-x64-gnu",
+      "artifact": 15871366601,
+      "archive": "b4ea12ea548626c4e351bcb36c35d763b4f6e109d3c031096d296a26cecab587",
+      "tarball": "d63867c8b1641d9a7d2684790299997aee8b8322cf66bc7c57062ae6b1b7c93c",
+      "rg": {
+        "url": "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz",
+        "archive": "1c9297be4a084eea7ecaedf93eb03d058d6faae29bbc57ecdaf5063921491599",
+        "binary": "ebeaf56f8a25e102e9419933423738b3a2a613a444fd749d695e15eba53f71f2"
+      },
+      "gitPath": "/usr/bin/git",
+      "gitSha256": "08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801"
+    },
+    "lock": "38de83d447d52c5dd93d2a886ecc893ed9af4eea4e757d9b4c6bf0a568d82c75",
+    "addonHash": "8e79915243a448489af51e2ef37b7bf402fb79096ffdef41ccc4ea3d22b2b20f",
+    "supervisorHash": "36069d3c25d2cc5a90f5631454e2ecf3192181180ad101a9d1c46c99fc8c899f",
+    "bindingHash": "b4637d8b5151b7de1363fc4a6ca87a6e2973a8c507b9d1ef4b766c8fb8074e3d",
+    "namesHash": "9691e63e9ad37a9d20408da70626156ac3673cf28798b26d7807136f4da8c164",
+    "sources": {
+      "cases.mjs": "a25b64b8697e2a0baef37b6a3d54542667a77c0c4429f226ffde19e809c7d387",
+      "consumer.mjs": "026324f1f64d404e2c83fbb3a50c0f40249dafcd39e0eb5a8f5b7f20b9b907fe",
+      "fresh.mjs": "a454a5bfc0f84ff8cf6aba03a68e5003e9efbb383a709f8dd9ba65ba442d3b4c",
+      "workload.mjs": "8f0580d3fa181ec52b5121e6517a30ea1b2f43194da044e07b866e0544fa8c0e",
+      "judge.mjs": "fe1b9d5d7969b25bb925d6a810ecce12451467e00cc41e6fce3b4f079fe0d5d1",
+      "prepare.py": "c07090e3f32b9aa64a2352b6fabad1a2723b671b76094fe1e9f0cda1c1f79fda",
+      "qualify.mjs": "c510e0ab3e3447392850c1a753e05f8febc6ccfc0a964dfeaffe01cccbb98dfc",
+      "verify.mjs": "37e36423ee8d03106e2dd7452c50113283ebb116e56a4f1ef3ea8aa8167b4ecd",
+      "../k4-isolation.mjs": "499910048007b1fcf6626723998132ebae1c7b61ab36eb89b8e18ac4987330f8",
+      "../k4-v3-admission.mjs": "deb0643cdb4c376b4a1a27201bac5cc015c358cbfe6279266e316517466d0f18",
+      "../../docs/k4-v3.md": "27954a85ccb46fa73570e2ee817225184780dfa9fcbbb0463d3139cdb3057dff"
+    }
+  },
+  "rawHash": "41288dbed71aa5de1ad3eb0efb65a365c9dbe196d83ed4d0f189c83e182b275b",
+  "result": {
+    "phase": "control",
+    "results": {
+      "series": {
+        "metrics": [
+          {
+            "rank": 500,
+            "nodeNs": 21974217,
+            "probeNs": 21974337,
+            "marginTenthsNs": 21973017,
+            "pass": true
+          },
+          {
+            "rank": 950,
+            "nodeNs": 25212121,
+            "probeNs": 25011167,
+            "marginTenthsNs": 27221661,
+            "pass": true
+          }
+        ],
+        "baselinePass": true,
+        "delayNs": 5042425,
+        "negative": [
+          {
+            "rank": 500,
+            "nodeNs": 21974217,
+            "probeNs": 27016642,
+            "marginTenthsNs": -28450033,
+            "pass": false
+          },
+          {
+            "rank": 950,
+            "nodeNs": 25212121,
+            "probeNs": 30254546,
+            "marginTenthsNs": -25212129,
+            "pass": false
+          }
+        ],
+        "detected": true,
+        "pass": true
+      },
+      "parallel": {
+        "metrics": [
+          {
+            "rank": 500,
+            "nodeNs": 13793490,
+            "probeNs": 13760317,
+            "marginTenthsNs": 14125220,
+            "pass": true
+          },
+          {
+            "rank": 950,
+            "nodeNs": 16412645,
+            "probeNs": 16343822,
+            "marginTenthsNs": 17100875,
+            "pass": true
+          }
+        ],
+        "baselinePass": true,
+        "delayNs": 3282529,
+        "negative": [
+          {
+            "rank": 500,
+            "nodeNs": 13793490,
+            "probeNs": 17076019,
+            "marginTenthsNs": -19031800,
+            "pass": false
+          },
+          {
+            "rank": 950,
+            "nodeNs": 16412645,
+            "probeNs": 19695174,
+            "marginTenthsNs": -16412645,
+            "pass": false
+          }
+        ],
+        "detected": true,
+        "pass": true
+      },
+      "fresh-search-cli": {
+        "metrics": [
+          {
+            "rank": 500,
+            "nodeNs": 85758175,
+            "probeNs": 85762424,
+            "marginTenthsNs": 85715685,
+            "pass": true
+          },
+          {
+            "rank": 950,
+            "nodeNs": 97068260,
+            "probeNs": 97397184,
+            "marginTenthsNs": 93779020,
+            "pass": true
+          }
+        ],
+        "baselinePass": true,
+        "delayNs": 19413652,
+        "negative": [
+          {
+            "rank": 500,
+            "nodeNs": 85758175,
+            "probeNs": 105171827,
+            "marginTenthsNs": -108378345,
+            "pass": false
+          },
+          {
+            "rank": 950,
+            "nodeNs": 97068260,
+            "probeNs": 116481912,
+            "marginTenthsNs": -97068260,
+            "pass": false
+          }
+        ],
+        "detected": true,
+        "pass": true
+      }
+    },
+    "pass": true
+  },
+  "finished": "2026-12-15T03:04:35.747Z"
+}

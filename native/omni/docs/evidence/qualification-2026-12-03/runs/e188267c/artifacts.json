@@ -1,0 +1,122 @@
+[
+  {
+    "id": 16840350974,
+    "node_id": "MDg6QXJ0aWZhY3QxNjg0MDM1MDk3NA==",
+    "name": "k4-lean-audit",
+    "size_in_bytes": 2054,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16840350974",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16840350974/zip",
+    "expired": false,
+    "digest": "sha256:b094aa5fc826e1f5467a96da0bfe14e1e1298252e3702dafeade9db849b3408e",
+    "created_at": "2026-12-15T03:25:32Z",
+    "updated_at": "2026-12-15T03:25:32Z",
+    "expires_at": "2027-01-14T03:25:32Z",
+    "workflow_run": {
+      "id": 49450875645,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-lean-controls",
+      "head_sha": "e188267cc8b9dcda41da8a5de27d354c8c916424"
+    }
+  },
+  {
+    "id": 16839623795,
+    "node_id": "MDg6QXJ0aWZhY3QxNjgzOTYyMzc5NQ==",
+    "name": "k4-lean-win32-arm64-msvc",
+    "size_in_bytes": 43210,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16839623795",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16839623795/zip",
+    "expired": false,
+    "digest": "sha256:fac068fc6d7bb1104111d749a8fb6417bc13cdc6c5d6a7829b9f1d875cf8a371",
+    "created_at": "2026-12-15T03:18:47Z",
+    "updated_at": "2026-12-15T03:18:47Z",
+    "expires_at": "2027-01-14T03:18:46Z",
+    "workflow_run": {
+      "id": 49450875645,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-lean-controls",
+      "head_sha": "e188267cc8b9dcda41da8a5de27d354c8c916424"
+    }
+  },
+  {
+    "id": 16839321760,
+    "node_id": "MDg6QXJ0aWZhY3QxNjgzOTMyMTc2MA==",
+    "name": "k4-lean-darwin-arm64",
+    "size_in_bytes": 47866,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16839321760",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16839321760/zip",
+    "expired": false,
+    "digest": "sha256:c5a69eeb2a024bc716ded79cf27edc81e1e0dcc141e4077e4978f97e145181f1",
+    "created_at": "2026-12-15T03:13:55Z",
+    "updated_at": "2026-12-15T03:13:55Z",
+    "expires_at": "2027-01-14T03:13:54Z",
+    "workflow_run": {
+      "id": 49450875645,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-lean-controls",
+      "head_sha": "e188267cc8b9dcda41da8a5de27d354c8c916424"
+    }
+  },
+  {
+    "id": 16838533443,
+    "node_id": "MDg6QXJ0aWZhY3QxNjgzODUzMzQ0Mw==",
+    "name": "k4-lean-darwin-x64",
+    "size_in_bytes": 52570,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16838533443",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16838533443/zip",
+    "expired": false,
+    "digest": "sha256:57d8e0b1cfa267fd6213b1eab94d4a88bf024c2be099a3c61b9cd583a83170b0",
+    "created_at": "2026-12-15T03:25:19Z",
+    "updated_at": "2026-12-15T03:25:19Z",
+    "expires_at": "2027-01-14T03:25:17Z",
+    "workflow_run": {
+      "id": 49450875645,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-lean-controls",
+      "head_sha": "e188267cc8b9dcda41da8a5de27d354c8c916424"
+    }
+  },
+  {
+    "id": 16838223803,
+    "node_id": "MDg6QXJ0aWZhY3QxNjgzODIyMzgwMw==",
+    "name": "k4-lean-win32-x64-msvc",
+    "size_in_bytes": 43082,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16838223803",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16838223803/zip",
+    "expired": false,
+    "digest": "sha256:f15d89be3f7f5f5af8f01e6ce7971e5e83c8064d1ba9804251a99e0bead67d7a",
+    "created_at": "2026-12-15T03:08:47Z",
+    "updated_at": "2026-12-15T03:08:47Z",
+    "expires_at": "2027-01-14T03:08:46Z",
+    "workflow_run": {
+      "id": 49450875645,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-lean-controls",
+      "head_sha": "e188267cc8b9dcda41da8a5de27d354c8c916424"
+    }
+  },
+  {
+    "id": 16838003688,
+    "node_id": "MDg6QXJ0aWZhY3QxNjgzODAwMzY4OA==",
+    "name": "k4-lean-linux-x64-gnu",
+    "size_in_bytes": 48810,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16838003688",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/16838003688/zip",
+    "expired": false,
+    "digest": "sha256:0df1087f5636affd14c2b4171963fdde11e8690056c6be9008b977494db20e99",
+    "created_at": "2026-12-15T03:04:36Z",
+    "updated_at": "2026-12-15T03:04:36Z",
+    "expires_at": "2027-01-14T03:04:35Z",
+    "workflow_run": {
+      "id": 49450875645,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-lean-controls",
+      "head_sha": "e188267cc8b9dcda41da8a5de27d354c8c916424"
+    }
+  }
+]

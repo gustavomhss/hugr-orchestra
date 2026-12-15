@@ -1,5 +1,14 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## 15/12/2026 · K4 v3 com calibração do Lean concluída
+
+[Recibos da primeira execução 49450875645](docs/evidence/qualification-2026-12-03/runs/e188267c/README.md).
+Fonte avaliada `65361bcd2a511f2b5288b5deead06a02c46bb3c7`. Os 13 testes sintéticos passaram.
+Node contra Node passou em 15/15 fluxos e os 30 atrasos foram detectados. A maior
+diferença da calibração foi +1,60%. O Omni não foi cronometrado. Não repetir o controle.
+A matriz técnica de 18/20 não satisfaz o K4 v3. Não houve correção da causa que justifique
+repeti-la. Sem evidência dos segundos modelos dos Macs. Margem, oficial e release bloqueados.
+
 ## 14/12/2026 · K4 v3 aprovado e congelado
 
 [Contrato do K4 v3](docs/k4-v3.md). Mantém integralmente o v2 e exige, além dele,

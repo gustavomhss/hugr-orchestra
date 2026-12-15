@@ -1,0 +1,639 @@
+{
+  "source": "65361bcd2a511f2b5288b5deead06a02c46bb3c7",
+  "run": "49450875645",
+  "controls": [
+    {
+      "target": "linux-x64-gnu",
+      "flow": "series",
+      "cpu": "Intel(R) Xeon(R) 6973P-C",
+      "rawHash": "41288dbed71aa5de1ad3eb0efb65a365c9dbe196d83ed4d0f189c83e182b275b",
+      "metrics": [
+        {
+          "rank": 500,
+          "nodeNs": 21974217,
+          "probeNs": 21974337,
+          "marginTenthsNs": 21973017,
+          "pass": true
+        },
+        {
+          "rank": 950,
+          "nodeNs": 25212121,
+          "probeNs": 25011167,
+          "marginTenthsNs": 27221661,
+          "pass": true
+        }
+      ],
+      "baselinePass": true,
+      "delayNs": 5042425,
+      "negative": [
+        {
+          "rank": 500,
+          "nodeNs": 21974217,
+          "probeNs": 27016642,
+          "marginTenthsNs": -28450033,
+          "pass": false
+        },
+        {
+          "rank": 950,
+          "nodeNs": 25212121,
+          "probeNs": 30254546,
+          "marginTenthsNs": -25212129,
+          "pass": false
+        }
+      ],
+      "detected": true,
+      "pass": true
+    },
+    {
+      "target": "linux-x64-gnu",
+      "flow": "parallel",
+      "cpu": "Intel(R) Xeon(R) 6973P-C",
+      "rawHash": "41288dbed71aa5de1ad3eb0efb65a365c9dbe196d83ed4d0f189c83e182b275b",
+      "metrics": [
+        {
+          "rank": 500,
+          "nodeNs": 13793490,
+          "probeNs": 13760317,
+          "marginTenthsNs": 14125220,
+          "pass": true
+        },
+        {
+          "rank": 950,
+          "nodeNs": 16412645,
+          "probeNs": 16343822,
+          "marginTenthsNs": 17100875,
+          "pass": true
+        }
+      ],
+      "baselinePass": true,
+      "delayNs": 3282529,
+      "negative": [
+        {
+          "rank": 500,
+          "nodeNs": 13793490,
+          "probeNs": 17076019,
+          "marginTenthsNs": -19031800,
+          "pass": false
+        },
+        {
+          "rank": 950,
+          "nodeNs": 16412645,
+          "probeNs": 19695174,
+          "marginTenthsNs": -16412645,
+          "pass": false
+        }
+      ],
+      "detected": true,
+      "pass": true
+    },
+    {
+      "target": "linux-x64-gnu",
+      "flow": "fresh-search-cli",
+      "cpu": "Intel(R) Xeon(R) 6973P-C",
+      "rawHash": "41288dbed71aa5de1ad3eb0efb65a365c9dbe196d83ed4d0f189c83e182b275b",
+      "metrics": [
+        {
+          "rank": 500,
+          "nodeNs": 85758175,
+          "probeNs": 85762424,
+          "marginTenthsNs": 85715685,
+          "pass": true
+        },
+        {
+          "rank": 950,
+          "nodeNs": 97068260,
+          "probeNs": 97397184,
+          "marginTenthsNs": 93779020,
+          "pass": true
+        }
+      ],
+      "baselinePass": true,
+      "delayNs": 19413652,
+      "negative": [
+        {
+          "rank": 500,
+          "nodeNs": 85758175,
+          "probeNs": 105171827,
+          "marginTenthsNs": -108378345,
+          "pass": false
+        },
+        {
+          "rank": 950,
+          "nodeNs": 97068260,
+          "probeNs": 116481912,
+          "marginTenthsNs": -97068260,
+          "pass": false
+        }
+      ],
+      "detected": true,
+      "pass": true
+    },
+    {
+      "target": "darwin-x64",
+      "flow": "series",
+      "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+      "rawHash": "58ac1d0fcb850d14000ea819385fa1f1829844a8d840cf9dcaac65d41a4e23ad",
+      "metrics": [
+        {
+          "rank": 500,
+          "nodeNs": 143622132,
+          "probeNs": 144233221,
+          "marginTenthsNs": 137511242,
+          "pass": true
+        },
+        {
+          "rank": 950,
+          "nodeNs": 171378800,
+          "probeNs": 169907407,
+          "marginTenthsNs": 186092730,
+          "pass": true
+        }
+      ],
+      "baselinePass": true,
+      "delayNs": 34275760,
+      "negative": [
+        {
+          "rank": 500,
+          "nodeNs": 143622132,
+          "probeNs": 177897892,
+          "marginTenthsNs": -199135468,
+          "pass": false
+        },
+        {
+          "rank": 950,
+          "nodeNs": 171378800,
+          "probeNs": 205654560,
+          "marginTenthsNs": -171378800,
+          "pass": false
+        }
+      ],
+      "detected": true,
+      "pass": true
+    },
+    {
+      "target": "darwin-x64",
+      "flow": "parallel",
+      "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+      "rawHash": "58ac1d0fcb850d14000ea819385fa1f1829844a8d840cf9dcaac65d41a4e23ad",
+      "metrics": [
+        {
+          "rank": 500,
+          "nodeNs": 84355087,
+          "probeNs": 83795724,
+          "marginTenthsNs": 89948717,
+          "pass": true
+        },
+        {
+          "rank": 950,
+          "nodeNs": 104246829,
+          "probeNs": 103390183,
+          "marginTenthsNs": 112813289,
+          "pass": true
+        }
+      ],
+      "baselinePass": true,
+      "delayNs": 20849366,
+      "negative": [
+        {
+          "rank": 500,
+          "nodeNs": 84355087,
+          "probeNs": 105204453,
+          "marginTenthsNs": -124138573,
+          "pass": false
+        },
+        {
+          "rank": 950,
+          "nodeNs": 104246829,
+          "probeNs": 125096195,
+          "marginTenthsNs": -104246831,
+          "pass": false
+        }
+      ],
+      "detected": true,
+      "pass": true
+    },
+    {
+      "target": "darwin-x64",
+      "flow": "fresh-search-cli",
+      "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+      "rawHash": "58ac1d0fcb850d14000ea819385fa1f1829844a8d840cf9dcaac65d41a4e23ad",
+      "metrics": [
+        {
+          "rank": 500,
+          "nodeNs": 335079884,
+          "probeNs": 335548817,
+          "marginTenthsNs": 330390554,
+          "pass": true
+        },
+        {
+          "rank": 950,
+          "nodeNs": 387945931,
+          "probeNs": 392654968,
+          "marginTenthsNs": 340855561,
+          "pass": true
+        }
+      ],
+      "baselinePass": true,
+      "delayNs": 77589187,
+      "negative": [
+        {
+          "rank": 500,
+          "nodeNs": 335079884,
+          "probeNs": 412669071,
+          "marginTenthsNs": -440811986,
+          "pass": false
+        },
+        {
+          "rank": 950,
+          "nodeNs": 387945931,
+          "probeNs": 465535118,
+          "marginTenthsNs": -387945939,
+          "pass": false
+        }
+      ],
+      "detected": true,
+      "pass": true
+    },
+    {
+      "target": "darwin-arm64",
+      "flow": "series",
+      "cpu": "Apple M1 (Virtual)",
+      "rawHash": "6bc4d887ad651599528c7be74eb0b72105fa1489eadd107346102e564848a3f2",
+      "metrics": [
+        {
+          "rank": 500,
+          "nodeNs": 68812375,
+          "probeNs": 68402083,
+          "marginTenthsNs": 72915295,
+          "pass": true
+        },
+        {
+          "rank": 950,
+          "nodeNs": 107826000,
+          "probeNs": 109555375,
+          "marginTenthsNs": 90532250,
+          "pass": true
+        }
+      ],
+      "baselinePass": true,
+      "delayNs": 21565200,
+      "negative": [
+        {
+          "rank": 500,
+          "nodeNs": 68812375,
+          "probeNs": 90377575,
+          "marginTenthsNs": -146839625,
+          "pass": false
+        },
+        {
+          "rank": 950,
+          "nodeNs": 107826000,
+          "probeNs": 129391200,
+          "marginTenthsNs": -107826000,
+          "pass": false
+        }
+      ],
+      "detected": true,
+      "pass": true
+    },
+    {
+      "target": "darwin-arm64",
+      "flow": "parallel",
+      "cpu": "Apple M1 (Virtual)",
+      "rawHash": "6bc4d887ad651599528c7be74eb0b72105fa1489eadd107346102e564848a3f2",
+      "metrics": [
+        {
+          "rank": 500,
+          "nodeNs": 41475833,
+          "probeNs": 41590709,
+          "marginTenthsNs": 40327073,
+          "pass": true
+        },
+        {
+          "rank": 950,
+          "nodeNs": 65695750,
+          "probeNs": 65964834,
+          "marginTenthsNs": 63004910,
+          "pass": true
+        }
+      ],
+      "baselinePass": true,
+      "delayNs": 13139150,
+      "negative": [
+        {
+          "rank": 500,
+          "nodeNs": 41475833,
+          "probeNs": 54614983,
+          "marginTenthsNs": -89915667,
+          "pass": false
+        },
+        {
+          "rank": 950,
+          "nodeNs": 65695750,
+          "probeNs": 78834900,
+          "marginTenthsNs": -65695750,
+          "pass": false
+        }
+      ],
+      "detected": true,
+      "pass": true
+    },
+    {
+      "target": "darwin-arm64",
+      "flow": "fresh-search-cli",
+      "cpu": "Apple M1 (Virtual)",
+      "rawHash": "6bc4d887ad651599528c7be74eb0b72105fa1489eadd107346102e564848a3f2",
+      "metrics": [
+        {
+          "rank": 500,
+          "nodeNs": 140202500,
+          "probeNs": 140722042,
+          "marginTenthsNs": 135007080,
+          "pass": true
+        },
+        {
+          "rank": 950,
+          "nodeNs": 209606125,
+          "probeNs": 211732375,
+          "marginTenthsNs": 188343625,
+          "pass": true
+        }
+      ],
+      "baselinePass": true,
+      "delayNs": 41921225,
+      "negative": [
+        {
+          "rank": 500,
+          "nodeNs": 140202500,
+          "probeNs": 182123725,
+          "marginTenthsNs": -279009750,
+          "pass": false
+        },
+        {
+          "rank": 950,
+          "nodeNs": 209606125,
+          "probeNs": 251527350,
+          "marginTenthsNs": -209606125,
+          "pass": false
+        }
+      ],
+      "detected": true,
+      "pass": true
+    },
+    {
+      "target": "win32-x64-msvc",
+      "flow": "series",
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "rawHash": "67964e53695edce227c6e8d77012bbb11700f6408d2f33651d9ff85e815ca424",
+      "metrics": [
+        {
+          "rank": 500,
+          "nodeNs": 66419000,
+          "probeNs": 66257200,
+          "marginTenthsNs": 68037000,
+          "pass": true
+        },
+        {
+          "rank": 950,
+          "nodeNs": 71708100,
+          "probeNs": 72151100,
+          "marginTenthsNs": 67278100,
+          "pass": true
+        }
+      ],
+      "baselinePass": true,
+      "delayNs": 14341620,
+      "negative": [
+        {
+          "rank": 500,
+          "nodeNs": 66419000,
+          "probeNs": 80760620,
+          "marginTenthsNs": -76997200,
+          "pass": false
+        },
+        {
+          "rank": 950,
+          "nodeNs": 71708100,
+          "probeNs": 86049720,
+          "marginTenthsNs": -71708100,
+          "pass": false
+        }
+      ],
+      "detected": true,
+      "pass": true
+    },
+    {
+      "target": "win32-x64-msvc",
+      "flow": "parallel",
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "rawHash": "67964e53695edce227c6e8d77012bbb11700f6408d2f33651d9ff85e815ca424",
+      "metrics": [
+        {
+          "rank": 500,
+          "nodeNs": 44520100,
+          "probeNs": 44597400,
+          "marginTenthsNs": 43747100,
+          "pass": true
+        },
+        {
+          "rank": 950,
+          "nodeNs": 47941600,
+          "probeNs": 48517100,
+          "marginTenthsNs": 42186600,
+          "pass": true
+        }
+      ],
+      "baselinePass": true,
+      "delayNs": 9588320,
+      "negative": [
+        {
+          "rank": 500,
+          "nodeNs": 44520100,
+          "probeNs": 54108420,
+          "marginTenthsNs": -51363100,
+          "pass": false
+        },
+        {
+          "rank": 950,
+          "nodeNs": 47941600,
+          "probeNs": 57529920,
+          "marginTenthsNs": -47941600,
+          "pass": false
+        }
+      ],
+      "detected": true,
+      "pass": true
+    },
+    {
+      "target": "win32-x64-msvc",
+      "flow": "fresh-search-cli",
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "rawHash": "67964e53695edce227c6e8d77012bbb11700f6408d2f33651d9ff85e815ca424",
+      "metrics": [
+        {
+          "rank": 500,
+          "nodeNs": 138447200,
+          "probeNs": 138300600,
+          "marginTenthsNs": 139913200,
+          "pass": true
+        },
+        {
+          "rank": 950,
+          "nodeNs": 148955000,
+          "probeNs": 150783500,
+          "marginTenthsNs": 130670000,
+          "pass": true
+        }
+      ],
+      "baselinePass": true,
+      "delayNs": 29791000,
+      "negative": [
+        {
+          "rank": 500,
+          "nodeNs": 138447200,
+          "probeNs": 168238200,
+          "marginTenthsNs": -159462800,
+          "pass": false
+        },
+        {
+          "rank": 950,
+          "nodeNs": 148955000,
+          "probeNs": 178746000,
+          "marginTenthsNs": -148955000,
+          "pass": false
+        }
+      ],
+      "detected": true,
+      "pass": true
+    },
+    {
+      "target": "win32-arm64-msvc",
+      "flow": "series",
+      "cpu": "Cobalt 100",
+      "rawHash": "2aa122c5e1ac6a293118ad3dd11d72f7f8e96f93ec0f54be1d50757ccd4ba2cd",
+      "metrics": [
+        {
+          "rank": 500,
+          "nodeNs": 120302500,
+          "probeNs": 120172600,
+          "marginTenthsNs": 121601500,
+          "pass": true
+        },
+        {
+          "rank": 950,
+          "nodeNs": 125669500,
+          "probeNs": 125449900,
+          "marginTenthsNs": 127865500,
+          "pass": true
+        }
+      ],
+      "baselinePass": true,
+      "delayNs": 25133900,
+      "negative": [
+        {
+          "rank": 500,
+          "nodeNs": 120302500,
+          "probeNs": 145436400,
+          "marginTenthsNs": -131036500,
+          "pass": false
+        },
+        {
+          "rank": 950,
+          "nodeNs": 125669500,
+          "probeNs": 150803400,
+          "marginTenthsNs": -125669500,
+          "pass": false
+        }
+      ],
+      "detected": true,
+      "pass": true
+    },
+    {
+      "target": "win32-arm64-msvc",
+      "flow": "parallel",
+      "cpu": "Cobalt 100",
+      "rawHash": "2aa122c5e1ac6a293118ad3dd11d72f7f8e96f93ec0f54be1d50757ccd4ba2cd",
+      "metrics": [
+        {
+          "rank": 500,
+          "nodeNs": 88028700,
+          "probeNs": 87862900,
+          "marginTenthsNs": 89686700,
+          "pass": true
+        },
+        {
+          "rank": 950,
+          "nodeNs": 91876300,
+          "probeNs": 91824600,
+          "marginTenthsNs": 92393300,
+          "pass": true
+        }
+      ],
+      "baselinePass": true,
+      "delayNs": 18375260,
+      "negative": [
+        {
+          "rank": 500,
+          "nodeNs": 88028700,
+          "probeNs": 106403960,
+          "marginTenthsNs": -95723900,
+          "pass": false
+        },
+        {
+          "rank": 950,
+          "nodeNs": 91876300,
+          "probeNs": 110251560,
+          "marginTenthsNs": -91876300,
+          "pass": false
+        }
+      ],
+      "detected": true,
+      "pass": true
+    },
+    {
+      "target": "win32-arm64-msvc",
+      "flow": "fresh-search-cli",
+      "cpu": "Cobalt 100",
+      "rawHash": "2aa122c5e1ac6a293118ad3dd11d72f7f8e96f93ec0f54be1d50757ccd4ba2cd",
+      "metrics": [
+        {
+          "rank": 500,
+          "nodeNs": 350462100,
+          "probeNs": 350598800,
+          "marginTenthsNs": 349095100,
+          "pass": true
+        },
+        {
+          "rank": 950,
+          "nodeNs": 362809500,
+          "probeNs": 362447900,
+          "marginTenthsNs": 366425500,
+          "pass": true
+        }
+      ],
+      "baselinePass": true,
+      "delayNs": 72561900,
+      "negative": [
+        {
+          "rank": 500,
+          "nodeNs": 350462100,
+          "probeNs": 423024000,
+          "marginTenthsNs": -375156900,
+          "pass": false
+        },
+        {
+          "rank": 950,
+          "nodeNs": 362809500,
+          "probeNs": 435371400,
+          "marginTenthsNs": -362809500,
+          "pass": false
+        }
+      ],
+      "detected": true,
+      "pass": true
+    }
+  ],
+  "failed": [],
+  "errors": [],
+  "pass": true
+}

@@ -1,0 +1,683 @@
+{
+  "schema": "hugr-omni-k4-lean-v3",
+  "phase": "control",
+  "source": "65361bcd2a511f2b5288b5deead06a02c46bb3c7",
+  "workflowSHA": "e188267cc8b9dcda41da8a5de27d354c8c916424",
+  "attempt": "1",
+  "run": "49450875645",
+  "repository": "gustavomhss/hugr-orchestra",
+  "started": "2026-12-15T03:02:16.495Z",
+  "setup": [
+    {
+      "ms": 1221.3375,
+      "idle": [
+        15120,
+        18110,
+        20560
+      ]
+    },
+    {
+      "ms": 6223.562166,
+      "idle": [
+        15470,
+        18550,
+        21130
+      ]
+    },
+    {
+      "ms": 11224.682416,
+      "idle": [
+        15870,
+        19000,
+        21610
+      ]
+    },
+    {
+      "ms": 16226.451041,
+      "idle": [
+        16410,
+        19610,
+        22280
+      ]
+    },
+    {
+      "ms": 21228.615791,
+      "idle": [
+        18750,
+        21990,
+        25220
+      ]
+    },
+    {
+      "ms": 26232.258416,
+      "idle": [
+        21010,
+        24400,
+        28460
+      ]
+    },
+    {
+      "ms": 31237.785791,
+      "idle": [
+        23620,
+        27190,
+        31600
+      ]
+    },
+    {
+      "ms": 36241.733875,
+      "idle": [
+        24270,
+        28150,
+        32700
+      ]
+    },
+    {
+      "ms": 41244.700625,
+      "idle": [
+        25610,
+        29470,
+        34030
+      ]
+    },
+    {
+      "ms": 46251.030375,
+      "idle": [
+        28480,
+        32430,
+        37110
+      ]
+    },
+    {
+      "ms": 51253.932708,
+      "idle": [
+        31010,
+        35320,
+        40330
+      ]
+    },
+    {
+      "ms": 56256.346875,
+      "idle": [
+        32500,
+        37820,
+        43000
+      ]
+    },
+    {
+      "ms": 61257.952208,
+      "idle": [
+        35110,
+        40680,
+        45730
+      ]
+    },
+    {
+      "ms": 66264.749875,
+      "idle": [
+        38590,
+        44220,
+        49320
+      ]
+    },
+    {
+      "ms": 71266.563791,
+      "idle": [
+        41670,
+        47410,
+        52550
+      ]
+    },
+    {
+      "ms": 76269.932708,
+      "idle": [
+        44450,
+        50310,
+        55550
+      ]
+    },
+    {
+      "ms": 81274.605708,
+      "idle": [
+        47690,
+        53610,
+        58870
+      ]
+    },
+    {
+      "ms": 86277.83425,
+      "idle": [
+        50390,
+        56400,
+        61700
+      ]
+    },
+    {
+      "ms": 91283.3915,
+      "idle": [
+        52670,
+        59040,
+        64680
+      ]
+    },
+    {
+      "ms": 96286.085916,
+      "idle": [
+        54340,
+        61030,
+        66780
+      ]
+    },
+    {
+      "ms": 101288.005916,
+      "idle": [
+        56760,
+        63500,
+        69330
+      ]
+    },
+    {
+      "ms": 106289.218208,
+      "idle": [
+        58790,
+        65640,
+        71600
+      ]
+    },
+    {
+      "ms": 111291.654208,
+      "idle": [
+        61160,
+        68090,
+        74030
+      ]
+    },
+    {
+      "ms": 116292.651125,
+      "idle": [
+        64170,
+        71180,
+        77120
+      ]
+    },
+    {
+      "ms": 121296.666875,
+      "idle": [
+        67220,
+        74370,
+        80390
+      ]
+    },
+    {
+      "ms": 126301.31425,
+      "idle": [
+        69390,
+        76680,
+        82770
+      ]
+    },
+    {
+      "ms": 131303.170416,
+      "idle": [
+        72430,
+        79930,
+        86100
+      ]
+    },
+    {
+      "ms": 136305.167375,
+      "idle": [
+        75450,
+        83130,
+        89520
+      ]
+    },
+    {
+      "ms": 141308.73775,
+      "idle": [
+        78780,
+        86540,
+        93020
+      ]
+    },
+    {
+      "ms": 146312.980541,
+      "idle": [
+        82870,
+        90630,
+        97150
+      ]
+    },
+    {
+      "ms": 151315.906291,
+      "idle": [
+        86570,
+        94390,
+        101010
+      ]
+    }
+  ],
+  "target": "darwin-arm64",
+  "platform": "darwin",
+  "arch": "arm64",
+  "cpu": "Apple M1 (Virtual)",
+  "kernel": "24.6.0",
+  "threads": 3,
+  "image": "macos15",
+  "imageVersion": "20261207.0585.1",
+  "lean": "4c1558e93c9f50858676545c84636342a61fa7fa",
+  "leanVersion": "0.11.0",
+  "leanLockHash": "1946e8074f24b7ed6b273e0b403e45e1372d772a659b9657880dc4e9e35a9628",
+  "coreHash": "e22b844192eb9a9972fec9a273b242aa1d58e7392bfba264fb23e625c57ce9da",
+  "cliHash": "3ea125cd043d509d9028b104b4d0c819eaae8f56d86f89f674a8e6b1cce8091f",
+  "node": "v22.23.5",
+  "nodeHash": "ff9365ccf73e95b7ac69867418124973addde63043650c0db96bd6a722c53cd8",
+  "git": "git version 2.56.1",
+  "gitHash": "6f487a07ba5c4d48ebd60ebddac1fe723b01c02593673eaa4dc4acbf33be98f3",
+  "rg": "ripgrep 15.1.0 (rev af60c2de9d)",
+  "rgHash": "4fdf1d8365af224bc70e3c1490d8461d859c37cc70e739a11e987af0215f3e94",
+  "inputs": {
+    "target": "darwin-arm64",
+    "name": "hugr-omni-darwin-arm64",
+    "artifact": 15866629821,
+    "archive": "7d1ce628521b98ef17923dfcd73f2f611060389bcaf402b3bd9f28b9cd105e7e",
+    "tarball": "a2ce8077864c01dd9cdf02d76b36ddf11c0d3ee45045a4b919a6a7dff34ada7a",
+    "rg": {
+      "url": "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-aarch64-apple-darwin.tar.gz",
+      "archive": "378e973289176ca0c6054054ee7f631a065874a352bf43f0fa60ef079b6ba715",
+      "binary": "4fdf1d8365af224bc70e3c1490d8461d859c37cc70e739a11e987af0215f3e94"
+    },
+    "gitPath": "/opt/homebrew/bin/git",
+    "gitSha256": "6f487a07ba5c4d48ebd60ebddac1fe723b01c02593673eaa4dc4acbf33be98f3"
+  },
+  "lock": "38de83d447d52c5dd93d2a886ecc893ed9af4eea4e757d9b4c6bf0a568d82c75",
+  "addonHash": "ff8ac7be15410913a2e84b3cab7827272873ff01ea65d214b146cf1f91ad054f",
+  "supervisorHash": "b09b6a8085daa6c777671a8e9c992609795afd680107a3861c815fc013b7ab8d",
+  "bindingHash": "b4637d8b5151b7de1363fc4a6ca87a6e2973a8c507b9d1ef4b766c8fb8074e3d",
+  "namesHash": "9691e63e9ad37a9d20408da70626156ac3673cf28798b26d7807136f4da8c164",
+  "sources": {
+    "cases.mjs": "a25b64b8697e2a0baef37b6a3d54542667a77c0c4429f226ffde19e809c7d387",
+    "consumer.mjs": "026324f1f64d404e2c83fbb3a50c0f40249dafcd39e0eb5a8f5b7f20b9b907fe",
+    "fresh.mjs": "a454a5bfc0f84ff8cf6aba03a68e5003e9efbb383a709f8dd9ba65ba442d3b4c",
+    "workload.mjs": "8f0580d3fa181ec52b5121e6517a30ea1b2f43194da044e07b866e0544fa8c0e",
+    "judge.mjs": "fe1b9d5d7969b25bb925d6a810ecce12451467e00cc41e6fce3b4f079fe0d5d1",
+    "prepare.py": "c07090e3f32b9aa64a2352b6fabad1a2723b671b76094fe1e9f0cda1c1f79fda",
+    "qualify.mjs": "c510e0ab3e3447392850c1a753e05f8febc6ccfc0a964dfeaffe01cccbb98dfc",
+    "verify.mjs": "37e36423ee8d03106e2dd7452c50113283ebb116e56a4f1ef3ea8aa8167b4ecd",
+    "../k4-isolation.mjs": "499910048007b1fcf6626723998132ebae1c7b61ab36eb89b8e18ac4987330f8",
+    "../k4-v3-admission.mjs": "deb0643cdb4c376b4a1a27201bac5cc015c358cbfe6279266e316517466d0f18",
+    "../../docs/k4-v3.md": "27954a85ccb46fa73570e2ee817225184780dfa9fcbbb0463d3139cdb3057dff"
+  },
+  "before": {
+    "target": "darwin-arm64",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M1 (Virtual)",
+    "kernel": "24.6.0",
+    "threads": 3,
+    "image": "macos15",
+    "imageVersion": "20261207.0585.1",
+    "lean": "4c1558e93c9f50858676545c84636342a61fa7fa",
+    "leanVersion": "0.11.0",
+    "leanLockHash": "1946e8074f24b7ed6b273e0b403e45e1372d772a659b9657880dc4e9e35a9628",
+    "coreHash": "e22b844192eb9a9972fec9a273b242aa1d58e7392bfba264fb23e625c57ce9da",
+    "cliHash": "3ea125cd043d509d9028b104b4d0c819eaae8f56d86f89f674a8e6b1cce8091f",
+    "node": "v22.23.5",
+    "nodeHash": "ff9365ccf73e95b7ac69867418124973addde63043650c0db96bd6a722c53cd8",
+    "git": "git version 2.56.1",
+    "gitHash": "6f487a07ba5c4d48ebd60ebddac1fe723b01c02593673eaa4dc4acbf33be98f3",
+    "rg": "ripgrep 15.1.0 (rev af60c2de9d)",
+    "rgHash": "4fdf1d8365af224bc70e3c1490d8461d859c37cc70e739a11e987af0215f3e94",
+    "inputs": {
+      "target": "darwin-arm64",
+      "name": "hugr-omni-darwin-arm64",
+      "artifact": 15866629821,
+      "archive": "7d1ce628521b98ef17923dfcd73f2f611060389bcaf402b3bd9f28b9cd105e7e",
+      "tarball": "a2ce8077864c01dd9cdf02d76b36ddf11c0d3ee45045a4b919a6a7dff34ada7a",
+      "rg": {
+        "url": "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-aarch64-apple-darwin.tar.gz",
+        "archive": "378e973289176ca0c6054054ee7f631a065874a352bf43f0fa60ef079b6ba715",
+        "binary": "4fdf1d8365af224bc70e3c1490d8461d859c37cc70e739a11e987af0215f3e94"
+      },
+      "gitPath": "/opt/homebrew/bin/git",
+      "gitSha256": "6f487a07ba5c4d48ebd60ebddac1fe723b01c02593673eaa4dc4acbf33be98f3"
+    },
+    "lock": "38de83d447d52c5dd93d2a886ecc893ed9af4eea4e757d9b4c6bf0a568d82c75",
+    "addonHash": "ff8ac7be15410913a2e84b3cab7827272873ff01ea65d214b146cf1f91ad054f",
+    "supervisorHash": "b09b6a8085daa6c777671a8e9c992609795afd680107a3861c815fc013b7ab8d",
+    "bindingHash": "b4637d8b5151b7de1363fc4a6ca87a6e2973a8c507b9d1ef4b766c8fb8074e3d",
+    "namesHash": "9691e63e9ad37a9d20408da70626156ac3673cf28798b26d7807136f4da8c164",
+    "sources": {
+      "cases.mjs": "a25b64b8697e2a0baef37b6a3d54542667a77c0c4429f226ffde19e809c7d387",
+      "consumer.mjs": "026324f1f64d404e2c83fbb3a50c0f40249dafcd39e0eb5a8f5b7f20b9b907fe",
+      "fresh.mjs": "a454a5bfc0f84ff8cf6aba03a68e5003e9efbb383a709f8dd9ba65ba442d3b4c",
+      "workload.mjs": "8f0580d3fa181ec52b5121e6517a30ea1b2f43194da044e07b866e0544fa8c0e",
+      "judge.mjs": "fe1b9d5d7969b25bb925d6a810ecce12451467e00cc41e6fce3b4f079fe0d5d1",
+      "prepare.py": "c07090e3f32b9aa64a2352b6fabad1a2723b671b76094fe1e9f0cda1c1f79fda",
+      "qualify.mjs": "c510e0ab3e3447392850c1a753e05f8febc6ccfc0a964dfeaffe01cccbb98dfc",
+      "verify.mjs": "37e36423ee8d03106e2dd7452c50113283ebb116e56a4f1ef3ea8aa8167b4ecd",
+      "../k4-isolation.mjs": "499910048007b1fcf6626723998132ebae1c7b61ab36eb89b8e18ac4987330f8",
+      "../k4-v3-admission.mjs": "deb0643cdb4c376b4a1a27201bac5cc015c358cbfe6279266e316517466d0f18",
+      "../../docs/k4-v3.md": "27954a85ccb46fa73570e2ee817225184780dfa9fcbbb0463d3139cdb3057dff"
+    }
+  },
+  "identityHash": "635e7adcabc3deade2b58d2735192865ee4974f47b3c160d67e4535cfba2414e",
+  "reference": [
+    {
+      "argv": [
+        "git",
+        "status"
+      ],
+      "status": "reduced",
+      "profile": "git-status",
+      "output": {
+        "code": 0,
+        "stdout": "1d07ba2f985ed619c02d2d85c60c479029f1761bd8f9ea1989b5d1179b667660",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "a9afe4f1e36fa516f8e1dec154012ec3c1d8628086f37751b4b3aed705bbc77c",
+        "bytes": 279,
+        "errorBytes": 0,
+        "shownBytes": 146
+      },
+      "cliOutput": {
+        "code": 0,
+        "stdout": "1d07ba2f985ed619c02d2d85c60c479029f1761bd8f9ea1989b5d1179b667660",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "a9afe4f1e36fa516f8e1dec154012ec3c1d8628086f37751b4b3aed705bbc77c",
+        "bytes": 279,
+        "errorBytes": 0,
+        "shownBytes": 146
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--",
+        "README.md"
+      ],
+      "status": "passthrough",
+      "profile": null,
+      "output": {
+        "code": 0,
+        "stdout": "a24fa11f393e723f143cf7dda193b2872253031caa4943e87a0c734389869150",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "a24fa11f393e723f143cf7dda193b2872253031caa4943e87a0c734389869150",
+        "bytes": 281,
+        "errorBytes": 0,
+        "shownBytes": 281
+      },
+      "cliOutput": {
+        "code": 0,
+        "stdout": "a24fa11f393e723f143cf7dda193b2872253031caa4943e87a0c734389869150",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "a24fa11f393e723f143cf7dda193b2872253031caa4943e87a0c734389869150",
+        "bytes": 281,
+        "errorBytes": 0,
+        "shownBytes": 281
+      }
+    },
+    {
+      "argv": [
+        "rg",
+        "-n",
+        "-j",
+        "1",
+        "--no-heading",
+        "--color=never",
+        "readonly",
+        "src"
+      ],
+      "status": "reduced",
+      "profile": "rg",
+      "output": {
+        "code": 0,
+        "stdout": "de588b950095507b80e49e9855b909b7f9977bb9f674ed6c87a89d9c2ad78406",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "0d6335e87fb70a93f9c9eb6093d4f756768ed715c577e77af79d135717d04b34",
+        "bytes": 41071,
+        "errorBytes": 0,
+        "shownBytes": 31445
+      },
+      "cliOutput": {
+        "code": 0,
+        "stdout": "de588b950095507b80e49e9855b909b7f9977bb9f674ed6c87a89d9c2ad78406",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "0d6335e87fb70a93f9c9eb6093d4f756768ed715c577e77af79d135717d04b34",
+        "bytes": 41071,
+        "errorBytes": 0,
+        "shownBytes": 31445
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "log",
+        "-1",
+        "--oneline"
+      ],
+      "status": "passthrough",
+      "profile": null,
+      "output": {
+        "code": 0,
+        "stdout": "7482819ca41c71dce50a0d331341bd166c3fc3ea5a08b871a6b890811bc43948",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "7482819ca41c71dce50a0d331341bd166c3fc3ea5a08b871a6b890811bc43948",
+        "bytes": 66,
+        "errorBytes": 0,
+        "shownBytes": 66
+      },
+      "cliOutput": {
+        "code": 0,
+        "stdout": "7482819ca41c71dce50a0d331341bd166c3fc3ea5a08b871a6b890811bc43948",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "7482819ca41c71dce50a0d331341bd166c3fc3ea5a08b871a6b890811bc43948",
+        "bytes": 66,
+        "errorBytes": 0,
+        "shownBytes": 66
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "missing-HuGR-real-host-ref"
+      ],
+      "status": "passthrough",
+      "profile": null,
+      "output": {
+        "code": 128,
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "e7c91bc4dbf3f5a51f91dd08d860f878dac026bfa7bb12880198e23ed2d6a47e",
+        "shown": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "errorBytes": 207,
+        "shownBytes": 0
+      },
+      "cliOutput": {
+        "code": 128,
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "e7c91bc4dbf3f5a51f91dd08d860f878dac026bfa7bb12880198e23ed2d6a47e",
+        "shown": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "errorBytes": 207,
+        "shownBytes": 0
+      }
+    }
+  ],
+  "after": {
+    "target": "darwin-arm64",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M1 (Virtual)",
+    "kernel": "24.6.0",
+    "threads": 3,
+    "image": "macos15",
+    "imageVersion": "20261207.0585.1",
+    "lean": "4c1558e93c9f50858676545c84636342a61fa7fa",
+    "leanVersion": "0.11.0",
+    "leanLockHash": "1946e8074f24b7ed6b273e0b403e45e1372d772a659b9657880dc4e9e35a9628",
+    "coreHash": "e22b844192eb9a9972fec9a273b242aa1d58e7392bfba264fb23e625c57ce9da",
+    "cliHash": "3ea125cd043d509d9028b104b4d0c819eaae8f56d86f89f674a8e6b1cce8091f",
+    "node": "v22.23.5",
+    "nodeHash": "ff9365ccf73e95b7ac69867418124973addde63043650c0db96bd6a722c53cd8",
+    "git": "git version 2.56.1",
+    "gitHash": "6f487a07ba5c4d48ebd60ebddac1fe723b01c02593673eaa4dc4acbf33be98f3",
+    "rg": "ripgrep 15.1.0 (rev af60c2de9d)",
+    "rgHash": "4fdf1d8365af224bc70e3c1490d8461d859c37cc70e739a11e987af0215f3e94",
+    "inputs": {
+      "target": "darwin-arm64",
+      "name": "hugr-omni-darwin-arm64",
+      "artifact": 15866629821,
+      "archive": "7d1ce628521b98ef17923dfcd73f2f611060389bcaf402b3bd9f28b9cd105e7e",
+      "tarball": "a2ce8077864c01dd9cdf02d76b36ddf11c0d3ee45045a4b919a6a7dff34ada7a",
+      "rg": {
+        "url": "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-aarch64-apple-darwin.tar.gz",
+        "archive": "378e973289176ca0c6054054ee7f631a065874a352bf43f0fa60ef079b6ba715",
+        "binary": "4fdf1d8365af224bc70e3c1490d8461d859c37cc70e739a11e987af0215f3e94"
+      },
+      "gitPath": "/opt/homebrew/bin/git",
+      "gitSha256": "6f487a07ba5c4d48ebd60ebddac1fe723b01c02593673eaa4dc4acbf33be98f3"
+    },
+    "lock": "38de83d447d52c5dd93d2a886ecc893ed9af4eea4e757d9b4c6bf0a568d82c75",
+    "addonHash": "ff8ac7be15410913a2e84b3cab7827272873ff01ea65d214b146cf1f91ad054f",
+    "supervisorHash": "b09b6a8085daa6c777671a8e9c992609795afd680107a3861c815fc013b7ab8d",
+    "bindingHash": "b4637d8b5151b7de1363fc4a6ca87a6e2973a8c507b9d1ef4b766c8fb8074e3d",
+    "namesHash": "9691e63e9ad37a9d20408da70626156ac3673cf28798b26d7807136f4da8c164",
+    "sources": {
+      "cases.mjs": "a25b64b8697e2a0baef37b6a3d54542667a77c0c4429f226ffde19e809c7d387",
+      "consumer.mjs": "026324f1f64d404e2c83fbb3a50c0f40249dafcd39e0eb5a8f5b7f20b9b907fe",
+      "fresh.mjs": "a454a5bfc0f84ff8cf6aba03a68e5003e9efbb383a709f8dd9ba65ba442d3b4c",
+      "workload.mjs": "8f0580d3fa181ec52b5121e6517a30ea1b2f43194da044e07b866e0544fa8c0e",
+      "judge.mjs": "fe1b9d5d7969b25bb925d6a810ecce12451467e00cc41e6fce3b4f079fe0d5d1",
+      "prepare.py": "c07090e3f32b9aa64a2352b6fabad1a2723b671b76094fe1e9f0cda1c1f79fda",
+      "qualify.mjs": "c510e0ab3e3447392850c1a753e05f8febc6ccfc0a964dfeaffe01cccbb98dfc",
+      "verify.mjs": "37e36423ee8d03106e2dd7452c50113283ebb116e56a4f1ef3ea8aa8167b4ecd",
+      "../k4-isolation.mjs": "499910048007b1fcf6626723998132ebae1c7b61ab36eb89b8e18ac4987330f8",
+      "../k4-v3-admission.mjs": "deb0643cdb4c376b4a1a27201bac5cc015c358cbfe6279266e316517466d0f18",
+      "../../docs/k4-v3.md": "27954a85ccb46fa73570e2ee817225184780dfa9fcbbb0463d3139cdb3057dff"
+    }
+  },
+  "rawHash": "6bc4d887ad651599528c7be74eb0b72105fa1489eadd107346102e564848a3f2",
+  "result": {
+    "phase": "control",
+    "results": {
+      "series": {
+        "metrics": [
+          {
+            "rank": 500,
+            "nodeNs": 68812375,
+            "probeNs": 68402083,
+            "marginTenthsNs": 72915295,
+            "pass": true
+          },
+          {
+            "rank": 950,
+            "nodeNs": 107826000,
+            "probeNs": 109555375,
+            "marginTenthsNs": 90532250,
+            "pass": true
+          }
+        ],
+        "baselinePass": true,
+        "delayNs": 21565200,
+        "negative": [
+          {
+            "rank": 500,
+            "nodeNs": 68812375,
+            "probeNs": 90377575,
+            "marginTenthsNs": -146839625,
+            "pass": false
+          },
+          {
+            "rank": 950,
+            "nodeNs": 107826000,
+            "probeNs": 129391200,
+            "marginTenthsNs": -107826000,
+            "pass": false
+          }
+        ],
+        "detected": true,
+        "pass": true
+      },
+      "parallel": {
+        "metrics": [
+          {
+            "rank": 500,
+            "nodeNs": 41475833,
+            "probeNs": 41590709,
+            "marginTenthsNs": 40327073,
+            "pass": true
+          },
+          {
+            "rank": 950,
+            "nodeNs": 65695750,
+            "probeNs": 65964834,
+            "marginTenthsNs": 63004910,
+            "pass": true
+          }
+        ],
+        "baselinePass": true,
+        "delayNs": 13139150,
+        "negative": [
+          {
+            "rank": 500,
+            "nodeNs": 41475833,
+            "probeNs": 54614983,
+            "marginTenthsNs": -89915667,
+            "pass": false
+          },
+          {
+            "rank": 950,
+            "nodeNs": 65695750,
+            "probeNs": 78834900,
+            "marginTenthsNs": -65695750,
+            "pass": false
+          }
+        ],
+        "detected": true,
+        "pass": true
+      },
+      "fresh-search-cli": {
+        "metrics": [
+          {
+            "rank": 500,
+            "nodeNs": 140202500,
+            "probeNs": 140722042,
+            "marginTenthsNs": 135007080,
+            "pass": true
+          },
+          {
+            "rank": 950,
+            "nodeNs": 209606125,
+            "probeNs": 211732375,
+            "marginTenthsNs": 188343625,
+            "pass": true
+          }
+        ],
+        "baselinePass": true,
+        "delayNs": 41921225,
+        "negative": [
+          {
+            "rank": 500,
+            "nodeNs": 140202500,
+            "probeNs": 182123725,
+            "marginTenthsNs": -279009750,
+            "pass": false
+          },
+          {
+            "rank": 950,
+            "nodeNs": 209606125,
+            "probeNs": 251527350,
+            "marginTenthsNs": -209606125,
+            "pass": false
+          }
+        ],
+        "detected": true,
+        "pass": true
+      }
+    },
+    "pass": true
+  },
+  "finished": "2026-12-15T03:13:53.762Z"
+}
