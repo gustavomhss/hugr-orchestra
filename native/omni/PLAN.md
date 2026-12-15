@@ -1,5 +1,14 @@
 # hugr-omni — Plano de execução
 
+## 15/12/2026 · rodada encerrada pelo titular, sem margem
+
+[Fechamento e proposta pendente](docs/evidence/qualification-2026-12-03/runs/a01f4286/closure/README.md).
+49621513285 e 49623717573 encerrados na tentativa 1. Treze auditorias técnicas aprovadas,
+uma inconclusiva, quatro alocações perdidas e duas células Intel sem auditoria ao encerrar.
+Cinco jobs Lean verdes. Nenhuma medição de margem. Não retomar ou redisparar estes runs.
+A proposta de dimensionamento e alocação exige aprovação antes de uma nova campanha.
+Sem alteração de limite, exceção, merge, tag, staging ou publicação.
+
 ## 15/12/2026 · três ajustes Rust verificados, margem bloqueada
 
 [Recibos da calibração 49621513285](docs/evidence/qualification-2026-12-03/runs/a01f4286/rust-sizes/README.md).

@@ -1,0 +1,80 @@
+[
+  {
+    "completed_at": "2026-12-15T19:09:39Z",
+    "conclusion": "success",
+    "head_sha": "92859fda6c88d43b86303968ceaa99698b9fe3a9",
+    "id": 152825706363,
+    "name": "preflight",
+    "run_attempt": 1,
+    "run_id": 49623717573,
+    "runner_id": 1000120000,
+    "started_at": "2026-12-15T19:09:34Z",
+    "status": "completed",
+    "steps_count": 7
+  },
+  {
+    "completed_at": "2026-12-15T22:15:34Z",
+    "conclusion": "cancelled",
+    "head_sha": "92859fda6c88d43b86303968ceaa99698b9fe3a9",
+    "id": 152825790469,
+    "name": "review",
+    "run_attempt": 1,
+    "run_id": 49623717573,
+    "runner_id": 0,
+    "started_at": "2026-12-15T19:09:40Z",
+    "status": "completed",
+    "steps_count": 0
+  },
+  {
+    "completed_at": "2026-12-15T22:15:34Z",
+    "conclusion": "skipped",
+    "head_sha": "92859fda6c88d43b86303968ceaa99698b9fe3a9",
+    "id": 152959392886,
+    "name": "Margin ${{ matrix.replica }}-${{ matrix.target }}-${{ matrix.language }}-${{ matrix.mode }}",
+    "run_attempt": 1,
+    "run_id": 49623717573,
+    "runner_id": null,
+    "started_at": "2026-12-15T22:15:35Z",
+    "status": "completed",
+    "steps_count": 0
+  },
+  {
+    "completed_at": "2026-12-15T22:15:34Z",
+    "conclusion": "skipped",
+    "head_sha": "92859fda6c88d43b86303968ceaa99698b9fe3a9",
+    "id": 152959393775,
+    "name": "Margin ${{ matrix.replica }}-${{ matrix.target }}-${{ matrix.language }}-${{ matrix.mode }}",
+    "run_attempt": 1,
+    "run_id": 49623717573,
+    "runner_id": null,
+    "started_at": "2026-12-15T22:15:35Z",
+    "status": "completed",
+    "steps_count": 0
+  },
+  {
+    "completed_at": "2026-12-15T22:15:35Z",
+    "conclusion": "cancelled",
+    "head_sha": "92859fda6c88d43b86303968ceaa99698b9fe3a9",
+    "id": 152959394626,
+    "name": "Lean ${{ matrix.replica }}-${{ matrix.target }}",
+    "run_attempt": 1,
+    "run_id": 49623717573,
+    "runner_id": null,
+    "started_at": "2026-12-15T22:15:35Z",
+    "status": "completed",
+    "steps_count": 0
+  },
+  {
+    "completed_at": "2026-12-15T22:15:35Z",
+    "conclusion": "cancelled",
+    "head_sha": "92859fda6c88d43b86303968ceaa99698b9fe3a9",
+    "id": 152959395686,
+    "name": "join",
+    "run_attempt": 1,
+    "run_id": 49623717573,
+    "runner_id": null,
+    "started_at": "2026-12-15T22:15:35Z",
+    "status": "completed",
+    "steps_count": 0
+  }
+]
