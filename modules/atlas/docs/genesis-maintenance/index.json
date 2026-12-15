@@ -112,7 +112,7 @@
     {
       "id": "S1:s1.core.models",
       "path": "documents/s1/s1.core.models.md",
-      "git_blob": "6dc78226d7c55e5e983e1278a5cf20dec515dd0b",
+      "git_blob": "43ff332f469d72f39addfd733e29de102af67d76",
       "disposition": "updated_body"
     },
     {
@@ -184,7 +184,7 @@
     {
       "id": "S1:s1.runtime.llm_providers.l1",
       "path": "documents/s1/s1.runtime.llm_providers.l1.md",
-      "git_blob": "72ace8a9a6a4b195221b54fe67e01a960490570c",
+      "git_blob": "41f642d1d2f9fb654ea333d7b43dea5ed34d4080",
       "disposition": "updated_body"
     },
     {
@@ -364,7 +364,7 @@
     {
       "id": "S3:s3-l1-integrations",
       "path": "documents/s3/s3-l1-integrations.md",
-      "git_blob": "c745b5ccfcd37894f0dcf0dc09fafc164b120029",
+      "git_blob": "9e505be31d2273a091d7a674376557dd4f391789",
       "disposition": "updated_body"
     },
     {

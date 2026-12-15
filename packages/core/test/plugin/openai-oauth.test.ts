@@ -1,5 +1,5 @@
 import { generateKeyPairSync, sign } from "node:crypto"
-import { renew } from "@orchestra/core/plugin/provider/chatgpt-plan"
+import { renew } from "../../src/plugin/provider/chatgpt-plan"
 import { get } from "node:http"
 import { createConnection, createServer } from "node:net"
 import { describe, expect, spyOn, test } from "bun:test"
