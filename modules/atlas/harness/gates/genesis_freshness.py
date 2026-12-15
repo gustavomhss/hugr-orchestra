@@ -79,7 +79,12 @@ def routes(files):
                  "apps/cli/test/genesis-refresh.test.ts",
                  ".github/workflows/atlas-genesis-bundle.yml"):
         exact[path].add("S5:s5.cli.source-l1.adopted")
-    for path in (".github/workflows/atlas-freshness.yml", "modules/atlas/harness/gates/genesis_freshness.py", "modules/atlas/harness/gates/test_genesis_freshness.py"):
+    for path in (".github/workflows/atlas-freshness.yml",
+                 "modules/atlas/harness/gates/genesis_freshness.py",
+                 "modules/atlas/harness/gates/test_genesis_freshness.py",
+                 "modules/atlas/harness/gates/genesis_delta.py",
+                 "modules/atlas/harness/gates/genesis_prepare.py",
+                 "modules/atlas/harness/gates/test_genesis_delta.py"):
         exact[path].add("S4:S4:L1:coverage-governance")
     return keys, exact, members, dependents
 

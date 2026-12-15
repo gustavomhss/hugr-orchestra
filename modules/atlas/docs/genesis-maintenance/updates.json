@@ -39,11 +39,14 @@
       "S4:S4:L1:coverage-governance"
     ],
     "sources": {
-      "modules/atlas/harness/gates/genesis_freshness.py": "100644:43cd6951bf2c465b80e6c00ccb3eb2750e2490d4",
+      "modules/atlas/harness/gates/genesis_freshness.py": "100644:b34348a28735799a8a1ec9758ff10f26593828d6",
       "modules/atlas/harness/gates/test_genesis_freshness.py": "100644:d9a3425b2db81f0f3c28cd8bf81bb03b753d41a5",
-      ".github/workflows/atlas-freshness.yml": "100644:5fc06e3f19bf69fd76a4c6f93724469b227a2c80"
+      ".github/workflows/atlas-freshness.yml": "100644:ede71c28906bb73a7fb7d8d253724c54fbaf001e",
+      "modules/atlas/harness/gates/genesis_delta.py": "100644:0ad633a0d1dbeb13778cdb684eb922a22b02e5c2",
+      "modules/atlas/harness/gates/genesis_prepare.py": "100644:1f0cdcad30573182dce262f6c110baaa395b0144",
+      "modules/atlas/harness/gates/test_genesis_delta.py": "100644:a5e8d894c23ddf8b1d0a710c0579bc29e08f6b0e"
     },
-    "note": "The source freshness check relates Git paths to the 190 prepared entries and reports downstream dependents. It checks maintenance notes, body pins and Platform200 locators on pull requests, merge groups and dev pushes. Existing Own checks remain separate."
+    "note": "The required source check still verifies 190 entries, current dispositions, body pins and Platform200 locators. It now compares the push and the outstanding delta to the installed generation separately. Only dev can prepare neutral requests through the pinned runtime. Preparation requires identical repeated output and does not issue decisions, publish or activate."
   },
   {
     "decision": "updated",

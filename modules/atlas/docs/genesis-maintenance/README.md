@@ -27,3 +27,18 @@ Read the actual first-parent Git diff, update only materially affected claims, v
 4. When a carrier has an updated transport, run `orchestra genesis refresh <carrier> <previous-candidate.json> <new-candidate.json>` for its affected scope. Keep the installed generation until a replacement is admitted through the existing native path. A passing Git check is documentary evidence only.
 
 The watch maps stay pinned until a new verified capture replaces them. A replacement must reconcile added and removed selectors and recheck outstanding updates. Keep historical approvals, archived payloads and oracle data out of the maps.
+
+## Incremental native preparation
+
+The [verified installation](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49451236285) corresponds to product commit `e9daeb27`. The freshness job compares each integrated tree with this installed baseline and separately measures the new push. Its `genesis-worklist` artifact includes `genesis-plan.json`. The plan tracks changed source blobs, directory membership, changed maintenance notes, indexed bodies, direct keys and downstream consumers. A full revert removes the affected scope from the outstanding set. A push unrelated to outstanding work leaves earlier requests untouched.
+
+On dev, the follow-up job runs only for scopes affected by this push that still differ from the installed baseline. Dispatch the workflow on dev to regenerate requests for all outstanding scopes. Each affected scope is prepared twice in a new worktree with the pinned native runtime. The `genesis-binding-requests` artifact includes the target, prior and new candidate identities, tuple changes and exact review requests. Never treat a prepared candidate as an approval. Retain the installed manifests until two independent decisions cover each changed candidate and the governed publication, activation and readback succeed.
+
+The operator archive is pinned to Actions artifact `16836757322`. If it expires, the CI preparation job stops. For a private recovery, check out the exact target with full history and run the same preparation from the repository root with the verified installation ZIP. Use Node 24 and Python 3.11 or newer. The work directory must be new and must match the intended binding location. Omit `--previous` to include all outstanding scopes.
+
+```sh
+python3 -B modules/atlas/harness/gates/genesis_prepare.py \
+  --archive /private/atlas-genesis.zip --work /private/atlas-five
+```
+
+Keep the work directory private. Only the JSON files inside its `review` directory are for review. Changed runtime pins, missing inputs, unexpected tuple changes and unstable replay require reconciliation. A replacement baseline needs the verified generation, product commit, capture and archive digests to move together.
