@@ -6,11 +6,12 @@ import os
 import pathlib
 import subprocess
 import zipfile
+from ledger import collect
 from concurrent.futures import ThreadPoolExecutor
 
 repo = "gustavomhss/hugr-orchestra"
-source = "5c6c4eca4170d2bf00f192894f9f638e55d402fd"
-run = 49464405182
+source = "02fc3df5f3203a32ce2f207ee336da068722d997"
+run = 49667837698
 root = pathlib.Path("calibrated")
 targets = ["linux-x64-gnu", "darwin-x64", "darwin-arm64", "win32-x64-msvc", "win32-arm64-msvc"]
 
@@ -27,7 +28,7 @@ def fetch(url):
 def status():
     data = json.loads(fetch("runs/" + str(run)))
     required = dict(id=run, run_attempt=1, event="workflow_dispatch", head_sha=source,
-                    head_branch="omni-controls-ci", path=".github/workflows/omni-artifacts.yml",
+                    head_branch="omni-final-calibration", path=".github/workflows/omni-artifacts.yml",
                     status="completed", conclusion="success")
     check(all(data[k] == v for k, v in required.items()), "Calibration absent, not green or wrong identity")
     check(data["repository"]["full_name"] == repo and data["head_repository"]["full_name"] == repo, repo)
@@ -53,10 +54,7 @@ if __name__ == "__main__":
     status()
     root.mkdir()
     prefix = "runs/" + str(run)
-    jobs = json.loads(fetch(prefix + "/attempts/1/jobs?per_page=100"))
-    check(len(jobs["jobs"]) == jobs["total_count"] == 71, "Expected 71 jobs")
-    fields = ["id", "name", "head_sha", "run_id", "labels", "runner_group_name", "status", "conclusion"]
-    (root / "jobs.json").write_text(json.dumps([{k: j[k] for k in fields} for j in jobs["jobs"]]))
+    collect(run, source, "control", root, True)
     data = json.loads(fetch(prefix + "/artifacts?per_page=100"))
     check(len(data["artifacts"]) == data["total_count"], "Truncated inventory")
     expected = {"k4-v4-calibration"}
@@ -70,5 +68,12 @@ if __name__ == "__main__":
     check(len(records) == len(expected) == len({a["name"] for a in records}), "Incomplete or ambiguous evidence")
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(download, records))
+    original = json.loads((root / "k4-v4-calibration/ledger.json").read_text())
+    fresh = json.loads((root / "ledger.json").read_text())
+    for field in ("run", "attempt", "sha", "phase", "total_count", "notices"):
+        check(original[field] == fresh[field], "changed ledger " + field)
+    def references(record):
+        return sorted((j["id"], j["name"], j["run_id"], j["head_sha"], j["run_attempt"]) for j in record["jobs"])
+    check(references(original) == references(fresh), "changed job identity")
     (root / "artifacts.json").write_text(json.dumps(records))
     status()

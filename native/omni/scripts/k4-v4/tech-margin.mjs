@@ -34,7 +34,7 @@ function context() {
   assert.equal(attempt, "1");
   assert.match(run, /^[1-9]\d*$/);
   assert.match(head, /^[a-f0-9]{40}$/);
-  assert.equal(candidate, "5c6c4eca4170d2bf00f192894f9f638e55d402fd");
+  assert.equal(candidate, "02fc3df5f3203a32ce2f207ee336da068722d997");
   assert.equal(execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), head);
   assert(["darwin-arm64", "darwin-x64", "linux-x64-gnu", "win32-x64-msvc", "win32-arm64-msvc"].includes(target));
   assert(["A", "B"].includes(replica) && ["node", "rust"].includes(language) && ["series", "parallel"].includes(mode));
