@@ -1,0 +1,641 @@
+{
+  "schema": "omni-lean-breakdown-v1",
+  "phase": "diagnostic",
+  "source": "ce43537b6177447bf5c5277056cf3a3ba82a7924",
+  "workflowSHA": "ce43537b6177447bf5c5277056cf3a3ba82a7924",
+  "attempt": "1",
+  "run": "49458223657",
+  "repository": "gustavomhss/hugr-orchestra",
+  "started": "2026-12-15T03:54:11.419Z",
+  "setup": [
+    {
+      "ms": 2490.543028,
+      "idle": [
+        28110,
+        38950,
+        38670,
+        46270
+      ]
+    },
+    {
+      "ms": 7492.309192,
+      "idle": [
+        29700,
+        40990,
+        40560,
+        48010
+      ]
+    },
+    {
+      "ms": 12494.340767,
+      "idle": [
+        32150,
+        43660,
+        43320,
+        50920
+      ]
+    },
+    {
+      "ms": 17495.460355,
+      "idle": [
+        35040,
+        46680,
+        46500,
+        54350
+      ]
+    },
+    {
+      "ms": 22496.704459,
+      "idle": [
+        38350,
+        50200,
+        50140,
+        58490
+      ]
+    },
+    {
+      "ms": 27497.33692,
+      "idle": [
+        41920,
+        53730,
+        53960,
+        62480
+      ]
+    },
+    {
+      "ms": 32497.453389,
+      "idle": [
+        43990,
+        55840,
+        56330,
+        64940
+      ]
+    },
+    {
+      "ms": 37498.011867,
+      "idle": [
+        46810,
+        58790,
+        59500,
+        68290
+      ]
+    },
+    {
+      "ms": 42499.545923,
+      "idle": [
+        48980,
+        60860,
+        61660,
+        70540
+      ]
+    },
+    {
+      "ms": 47501.359652,
+      "idle": [
+        50610,
+        62890,
+        63680,
+        72600
+      ]
+    },
+    {
+      "ms": 52501.935719,
+      "idle": [
+        52690,
+        65210,
+        66120,
+        75310
+      ]
+    },
+    {
+      "ms": 57503.378914,
+      "idle": [
+        54740,
+        67250,
+        68320,
+        77800
+      ]
+    },
+    {
+      "ms": 62504.17983,
+      "idle": [
+        56310,
+        69090,
+        70560,
+        80090
+      ]
+    },
+    {
+      "ms": 67504.86534,
+      "idle": [
+        57130,
+        70010,
+        71560,
+        81130
+      ]
+    },
+    {
+      "ms": 72506.027085,
+      "idle": [
+        57730,
+        71000,
+        72450,
+        82210
+      ]
+    },
+    {
+      "ms": 77506.544072,
+      "idle": [
+        59860,
+        73220,
+        75320,
+        85480
+      ]
+    },
+    {
+      "ms": 82507.072023,
+      "idle": [
+        61440,
+        75100,
+        76890,
+        87550
+      ]
+    },
+    {
+      "ms": 87508.224446,
+      "idle": [
+        63670,
+        77310,
+        79480,
+        90130
+      ]
+    },
+    {
+      "ms": 92509.504364,
+      "idle": [
+        66880,
+        79680,
+        83390,
+        94580
+      ]
+    },
+    {
+      "ms": 97510.58327,
+      "idle": [
+        70080,
+        83670,
+        87300,
+        98960
+      ]
+    },
+    {
+      "ms": 102511.429853,
+      "idle": [
+        73240,
+        87710,
+        91850,
+        103800
+      ]
+    },
+    {
+      "ms": 107512.1304,
+      "idle": [
+        75590,
+        91710,
+        95370,
+        107600
+      ]
+    },
+    {
+      "ms": 112513.152535,
+      "idle": [
+        78820,
+        95870,
+        99600,
+        112080
+      ]
+    },
+    {
+      "ms": 117514.763237,
+      "idle": [
+        80950,
+        99270,
+        103050,
+        116400
+      ]
+    },
+    {
+      "ms": 122515.570958,
+      "idle": [
+        83620,
+        103350,
+        106990,
+        121060
+      ]
+    },
+    {
+      "ms": 127517.046055,
+      "idle": [
+        85530,
+        107260,
+        110980,
+        125410
+      ]
+    },
+    {
+      "ms": 132517.829434,
+      "idle": [
+        87680,
+        109450,
+        113910,
+        128020
+      ]
+    },
+    {
+      "ms": 137518.753294,
+      "idle": [
+        88750,
+        110940,
+        115200,
+        129460
+      ]
+    },
+    {
+      "ms": 142520.001214,
+      "idle": [
+        88920,
+        111170,
+        115420,
+        129770
+      ]
+    },
+    {
+      "ms": 147521.243805,
+      "idle": [
+        89490,
+        111850,
+        116160,
+        130750
+      ]
+    },
+    {
+      "ms": 152523.006117,
+      "idle": [
+        90850,
+        113650,
+        117900,
+        132910
+      ]
+    },
+    {
+      "ms": 157524.090863,
+      "idle": [
+        94340,
+        118170,
+        121570,
+        137120
+      ]
+    },
+    {
+      "ms": 162525.372849,
+      "idle": [
+        97950,
+        121860,
+        125520,
+        141200
+      ]
+    },
+    {
+      "ms": 167527.105013,
+      "idle": [
+        102110,
+        126320,
+        130140,
+        145880
+      ]
+    }
+  ],
+  "target": "darwin-x64",
+  "platform": "darwin",
+  "arch": "x64",
+  "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+  "kernel": "24.6.0",
+  "threads": 4,
+  "image": "macos15",
+  "imageVersion": "20261207.0896.2",
+  "lean": "4c1558e93c9f50858676545c84636342a61fa7fa",
+  "leanVersion": "0.11.0",
+  "leanLockHash": "1946e8074f24b7ed6b273e0b403e45e1372d772a659b9657880dc4e9e35a9628",
+  "coreHash": "e22b844192eb9a9972fec9a273b242aa1d58e7392bfba264fb23e625c57ce9da",
+  "cliHash": "3ea125cd043d509d9028b104b4d0c819eaae8f56d86f89f674a8e6b1cce8091f",
+  "node": "v22.23.5",
+  "nodeHash": "25cc84c694014b6c97991915ce3916c331344d7f8f15f73544ae59c05b0778db",
+  "git": "git version 2.55.0",
+  "gitHash": "8a96263130d389f336c402eda9c06357e2f1b829187c730d1b247bfd53874116",
+  "rg": "ripgrep 15.1.0 (rev af60c2de9d)",
+  "rgHash": "3bafa7e6ee51ba3ac4ed065883484a309be09b26ea6dad561ae4049bfe049c50",
+  "inputs": {
+    "target": "darwin-x64",
+    "name": "hugr-omni-darwin-x64",
+    "artifact": 15870926214,
+    "archive": "59ff4723359580972fe87a7c93727c18932a08bfb94085829c8fcd1121990e0b",
+    "tarball": "d9f6ae025f9932c493a14cf07d397223540b179f3f6ef596c4c6fdd23b2ab4f1",
+    "rg": {
+      "url": "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-apple-darwin.tar.gz",
+      "archive": "64811cb24e77cac3057d6c40b63ac9becf9082eedd54ca411b475b755d334882",
+      "binary": "3bafa7e6ee51ba3ac4ed065883484a309be09b26ea6dad561ae4049bfe049c50"
+    },
+    "gitPath": "/usr/local/bin/git",
+    "gitSha256": "8a96263130d389f336c402eda9c06357e2f1b829187c730d1b247bfd53874116"
+  },
+  "lock": "38de83d447d52c5dd93d2a886ecc893ed9af4eea4e757d9b4c6bf0a568d82c75",
+  "addonHash": "dba201e68d87a8de24ea87a7ceb504441f17633e2031570ee9fd223f3a648709",
+  "supervisorHash": "8b24d3ded56593e3391918b42128d55661aff54554c8f5df419cf09a1cabc981",
+  "bindingHash": "b4637d8b5151b7de1363fc4a6ca87a6e2973a8c507b9d1ef4b766c8fb8074e3d",
+  "namesHash": "9691e63e9ad37a9d20408da70626156ac3673cf28798b26d7807136f4da8c164",
+  "sources": {
+    "cases.mjs": "a25b64b8697e2a0baef37b6a3d54542667a77c0c4429f226ffde19e809c7d387",
+    "consumer.mjs": "026324f1f64d404e2c83fbb3a50c0f40249dafcd39e0eb5a8f5b7f20b9b907fe",
+    "fresh.mjs": "a454a5bfc0f84ff8cf6aba03a68e5003e9efbb383a709f8dd9ba65ba442d3b4c",
+    "workload.mjs": "8f0580d3fa181ec52b5121e6517a30ea1b2f43194da044e07b866e0544fa8c0e",
+    "judge.mjs": "fe1b9d5d7969b25bb925d6a810ecce12451467e00cc41e6fce3b4f079fe0d5d1",
+    "prepare.py": "c07090e3f32b9aa64a2352b6fabad1a2723b671b76094fe1e9f0cda1c1f79fda",
+    "qualify.mjs": "c510e0ab3e3447392850c1a753e05f8febc6ccfc0a964dfeaffe01cccbb98dfc",
+    "verify.mjs": "37e36423ee8d03106e2dd7452c50113283ebb116e56a4f1ef3ea8aa8167b4ecd",
+    "../k4-isolation.mjs": "499910048007b1fcf6626723998132ebae1c7b61ab36eb89b8e18ac4987330f8",
+    "../k4-v3-admission.mjs": "deb0643cdb4c376b4a1a27201bac5cc015c358cbfe6279266e316517466d0f18",
+    "../../docs/k4-v3.md": "27954a85ccb46fa73570e2ee817225184780dfa9fcbbb0463d3139cdb3057dff"
+  },
+  "before": {
+    "target": "darwin-x64",
+    "platform": "darwin",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+    "kernel": "24.6.0",
+    "threads": 4,
+    "image": "macos15",
+    "imageVersion": "20261207.0896.2",
+    "lean": "4c1558e93c9f50858676545c84636342a61fa7fa",
+    "leanVersion": "0.11.0",
+    "leanLockHash": "1946e8074f24b7ed6b273e0b403e45e1372d772a659b9657880dc4e9e35a9628",
+    "coreHash": "e22b844192eb9a9972fec9a273b242aa1d58e7392bfba264fb23e625c57ce9da",
+    "cliHash": "3ea125cd043d509d9028b104b4d0c819eaae8f56d86f89f674a8e6b1cce8091f",
+    "node": "v22.23.5",
+    "nodeHash": "25cc84c694014b6c97991915ce3916c331344d7f8f15f73544ae59c05b0778db",
+    "git": "git version 2.55.0",
+    "gitHash": "8a96263130d389f336c402eda9c06357e2f1b829187c730d1b247bfd53874116",
+    "rg": "ripgrep 15.1.0 (rev af60c2de9d)",
+    "rgHash": "3bafa7e6ee51ba3ac4ed065883484a309be09b26ea6dad561ae4049bfe049c50",
+    "inputs": {
+      "target": "darwin-x64",
+      "name": "hugr-omni-darwin-x64",
+      "artifact": 15870926214,
+      "archive": "59ff4723359580972fe87a7c93727c18932a08bfb94085829c8fcd1121990e0b",
+      "tarball": "d9f6ae025f9932c493a14cf07d397223540b179f3f6ef596c4c6fdd23b2ab4f1",
+      "rg": {
+        "url": "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-apple-darwin.tar.gz",
+        "archive": "64811cb24e77cac3057d6c40b63ac9becf9082eedd54ca411b475b755d334882",
+        "binary": "3bafa7e6ee51ba3ac4ed065883484a309be09b26ea6dad561ae4049bfe049c50"
+      },
+      "gitPath": "/usr/local/bin/git",
+      "gitSha256": "8a96263130d389f336c402eda9c06357e2f1b829187c730d1b247bfd53874116"
+    },
+    "lock": "38de83d447d52c5dd93d2a886ecc893ed9af4eea4e757d9b4c6bf0a568d82c75",
+    "addonHash": "dba201e68d87a8de24ea87a7ceb504441f17633e2031570ee9fd223f3a648709",
+    "supervisorHash": "8b24d3ded56593e3391918b42128d55661aff54554c8f5df419cf09a1cabc981",
+    "bindingHash": "b4637d8b5151b7de1363fc4a6ca87a6e2973a8c507b9d1ef4b766c8fb8074e3d",
+    "namesHash": "9691e63e9ad37a9d20408da70626156ac3673cf28798b26d7807136f4da8c164",
+    "sources": {
+      "cases.mjs": "a25b64b8697e2a0baef37b6a3d54542667a77c0c4429f226ffde19e809c7d387",
+      "consumer.mjs": "026324f1f64d404e2c83fbb3a50c0f40249dafcd39e0eb5a8f5b7f20b9b907fe",
+      "fresh.mjs": "a454a5bfc0f84ff8cf6aba03a68e5003e9efbb383a709f8dd9ba65ba442d3b4c",
+      "workload.mjs": "8f0580d3fa181ec52b5121e6517a30ea1b2f43194da044e07b866e0544fa8c0e",
+      "judge.mjs": "fe1b9d5d7969b25bb925d6a810ecce12451467e00cc41e6fce3b4f079fe0d5d1",
+      "prepare.py": "c07090e3f32b9aa64a2352b6fabad1a2723b671b76094fe1e9f0cda1c1f79fda",
+      "qualify.mjs": "c510e0ab3e3447392850c1a753e05f8febc6ccfc0a964dfeaffe01cccbb98dfc",
+      "verify.mjs": "37e36423ee8d03106e2dd7452c50113283ebb116e56a4f1ef3ea8aa8167b4ecd",
+      "../k4-isolation.mjs": "499910048007b1fcf6626723998132ebae1c7b61ab36eb89b8e18ac4987330f8",
+      "../k4-v3-admission.mjs": "deb0643cdb4c376b4a1a27201bac5cc015c358cbfe6279266e316517466d0f18",
+      "../../docs/k4-v3.md": "27954a85ccb46fa73570e2ee817225184780dfa9fcbbb0463d3139cdb3057dff"
+    }
+  },
+  "identityHash": "271d19ed5d500779f75177c47a99836527de8cf3f2f903d2e47800f9e1528d8a",
+  "diagnosticOnly": true,
+  "scripts": [
+    [
+      "diagnose.mjs",
+      "736fe726d89951eb9e4153c1785cb8b799365d10f6fa15c34ee1ff56f05edc3c"
+    ],
+    [
+      "windows.mjs",
+      "333f93007cb679c7d4e376585e87d66ea8fb30634673fc9cf2ed0bebda6544ce"
+    ],
+    [
+      "windows-child.mjs",
+      "84d0762045d53d6970e2799c753aa1d4507311cd6294515d54b4cc73b573cfb5"
+    ],
+    [
+      "intel.mjs",
+      "d4470b385c8e2efe7d7dc408d89a21a00fad7a616c11c26a94d4612bbc906d1f"
+    ]
+  ],
+  "reference": [
+    {
+      "argv": [
+        "git",
+        "status"
+      ],
+      "status": "reduced",
+      "profile": "git-status",
+      "output": {
+        "code": 0,
+        "stdout": "1d07ba2f985ed619c02d2d85c60c479029f1761bd8f9ea1989b5d1179b667660",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "a9afe4f1e36fa516f8e1dec154012ec3c1d8628086f37751b4b3aed705bbc77c",
+        "bytes": 279,
+        "errorBytes": 0,
+        "shownBytes": 146
+      },
+      "cliOutput": {
+        "code": 0,
+        "stdout": "1d07ba2f985ed619c02d2d85c60c479029f1761bd8f9ea1989b5d1179b667660",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "a9afe4f1e36fa516f8e1dec154012ec3c1d8628086f37751b4b3aed705bbc77c",
+        "bytes": 279,
+        "errorBytes": 0,
+        "shownBytes": 146
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--",
+        "README.md"
+      ],
+      "status": "passthrough",
+      "profile": null,
+      "output": {
+        "code": 0,
+        "stdout": "a24fa11f393e723f143cf7dda193b2872253031caa4943e87a0c734389869150",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "a24fa11f393e723f143cf7dda193b2872253031caa4943e87a0c734389869150",
+        "bytes": 281,
+        "errorBytes": 0,
+        "shownBytes": 281
+      },
+      "cliOutput": {
+        "code": 0,
+        "stdout": "a24fa11f393e723f143cf7dda193b2872253031caa4943e87a0c734389869150",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "a24fa11f393e723f143cf7dda193b2872253031caa4943e87a0c734389869150",
+        "bytes": 281,
+        "errorBytes": 0,
+        "shownBytes": 281
+      }
+    },
+    {
+      "argv": [
+        "rg",
+        "-n",
+        "-j",
+        "1",
+        "--no-heading",
+        "--color=never",
+        "readonly",
+        "src"
+      ],
+      "status": "reduced",
+      "profile": "rg",
+      "output": {
+        "code": 0,
+        "stdout": "de588b950095507b80e49e9855b909b7f9977bb9f674ed6c87a89d9c2ad78406",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "0d6335e87fb70a93f9c9eb6093d4f756768ed715c577e77af79d135717d04b34",
+        "bytes": 41071,
+        "errorBytes": 0,
+        "shownBytes": 31445
+      },
+      "cliOutput": {
+        "code": 0,
+        "stdout": "de588b950095507b80e49e9855b909b7f9977bb9f674ed6c87a89d9c2ad78406",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "0d6335e87fb70a93f9c9eb6093d4f756768ed715c577e77af79d135717d04b34",
+        "bytes": 41071,
+        "errorBytes": 0,
+        "shownBytes": 31445
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "log",
+        "-1",
+        "--oneline"
+      ],
+      "status": "passthrough",
+      "profile": null,
+      "output": {
+        "code": 0,
+        "stdout": "7482819ca41c71dce50a0d331341bd166c3fc3ea5a08b871a6b890811bc43948",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "7482819ca41c71dce50a0d331341bd166c3fc3ea5a08b871a6b890811bc43948",
+        "bytes": 66,
+        "errorBytes": 0,
+        "shownBytes": 66
+      },
+      "cliOutput": {
+        "code": 0,
+        "stdout": "7482819ca41c71dce50a0d331341bd166c3fc3ea5a08b871a6b890811bc43948",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "shown": "7482819ca41c71dce50a0d331341bd166c3fc3ea5a08b871a6b890811bc43948",
+        "bytes": 66,
+        "errorBytes": 0,
+        "shownBytes": 66
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "missing-HuGR-real-host-ref"
+      ],
+      "status": "passthrough",
+      "profile": null,
+      "output": {
+        "code": 128,
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "e7c91bc4dbf3f5a51f91dd08d860f878dac026bfa7bb12880198e23ed2d6a47e",
+        "shown": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "errorBytes": 207,
+        "shownBytes": 0
+      },
+      "cliOutput": {
+        "code": 128,
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "e7c91bc4dbf3f5a51f91dd08d860f878dac026bfa7bb12880198e23ed2d6a47e",
+        "shown": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "errorBytes": 207,
+        "shownBytes": 0
+      }
+    }
+  ],
+  "count": 110,
+  "after": {
+    "target": "darwin-x64",
+    "platform": "darwin",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+    "kernel": "24.6.0",
+    "threads": 4,
+    "image": "macos15",
+    "imageVersion": "20261207.0896.2",
+    "lean": "4c1558e93c9f50858676545c84636342a61fa7fa",
+    "leanVersion": "0.11.0",
+    "leanLockHash": "1946e8074f24b7ed6b273e0b403e45e1372d772a659b9657880dc4e9e35a9628",
+    "coreHash": "e22b844192eb9a9972fec9a273b242aa1d58e7392bfba264fb23e625c57ce9da",
+    "cliHash": "3ea125cd043d509d9028b104b4d0c819eaae8f56d86f89f674a8e6b1cce8091f",
+    "node": "v22.23.5",
+    "nodeHash": "25cc84c694014b6c97991915ce3916c331344d7f8f15f73544ae59c05b0778db",
+    "git": "git version 2.55.0",
+    "gitHash": "8a96263130d389f336c402eda9c06357e2f1b829187c730d1b247bfd53874116",
+    "rg": "ripgrep 15.1.0 (rev af60c2de9d)",
+    "rgHash": "3bafa7e6ee51ba3ac4ed065883484a309be09b26ea6dad561ae4049bfe049c50",
+    "inputs": {
+      "target": "darwin-x64",
+      "name": "hugr-omni-darwin-x64",
+      "artifact": 15870926214,
+      "archive": "59ff4723359580972fe87a7c93727c18932a08bfb94085829c8fcd1121990e0b",
+      "tarball": "d9f6ae025f9932c493a14cf07d397223540b179f3f6ef596c4c6fdd23b2ab4f1",
+      "rg": {
+        "url": "https://github.com/BurntSushi/ripgrep/releases/download/15.1.0/ripgrep-15.1.0-x86_64-apple-darwin.tar.gz",
+        "archive": "64811cb24e77cac3057d6c40b63ac9becf9082eedd54ca411b475b755d334882",
+        "binary": "3bafa7e6ee51ba3ac4ed065883484a309be09b26ea6dad561ae4049bfe049c50"
+      },
+      "gitPath": "/usr/local/bin/git",
+      "gitSha256": "8a96263130d389f336c402eda9c06357e2f1b829187c730d1b247bfd53874116"
+    },
+    "lock": "38de83d447d52c5dd93d2a886ecc893ed9af4eea4e757d9b4c6bf0a568d82c75",
+    "addonHash": "dba201e68d87a8de24ea87a7ceb504441f17633e2031570ee9fd223f3a648709",
+    "supervisorHash": "8b24d3ded56593e3391918b42128d55661aff54554c8f5df419cf09a1cabc981",
+    "bindingHash": "b4637d8b5151b7de1363fc4a6ca87a6e2973a8c507b9d1ef4b766c8fb8074e3d",
+    "namesHash": "9691e63e9ad37a9d20408da70626156ac3673cf28798b26d7807136f4da8c164",
+    "sources": {
+      "cases.mjs": "a25b64b8697e2a0baef37b6a3d54542667a77c0c4429f226ffde19e809c7d387",
+      "consumer.mjs": "026324f1f64d404e2c83fbb3a50c0f40249dafcd39e0eb5a8f5b7f20b9b907fe",
+      "fresh.mjs": "a454a5bfc0f84ff8cf6aba03a68e5003e9efbb383a709f8dd9ba65ba442d3b4c",
+      "workload.mjs": "8f0580d3fa181ec52b5121e6517a30ea1b2f43194da044e07b866e0544fa8c0e",
+      "judge.mjs": "fe1b9d5d7969b25bb925d6a810ecce12451467e00cc41e6fce3b4f079fe0d5d1",
+      "prepare.py": "c07090e3f32b9aa64a2352b6fabad1a2723b671b76094fe1e9f0cda1c1f79fda",
+      "qualify.mjs": "c510e0ab3e3447392850c1a753e05f8febc6ccfc0a964dfeaffe01cccbb98dfc",
+      "verify.mjs": "37e36423ee8d03106e2dd7452c50113283ebb116e56a4f1ef3ea8aa8167b4ecd",
+      "../k4-isolation.mjs": "499910048007b1fcf6626723998132ebae1c7b61ab36eb89b8e18ac4987330f8",
+      "../k4-v3-admission.mjs": "deb0643cdb4c376b4a1a27201bac5cc015c358cbfe6279266e316517466d0f18",
+      "../../docs/k4-v3.md": "27954a85ccb46fa73570e2ee817225184780dfa9fcbbb0463d3139cdb3057dff"
+    }
+  },
+  "rawHash": "71ac472500da140ec628acb8aa9670d6b71e1dd7e94ecc4e9df28f746e0b879d",
+  "finished": "2026-12-15T03:57:25.039Z"
+}

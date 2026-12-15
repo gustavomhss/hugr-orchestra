@@ -1,5 +1,21 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## 15/12/2026 · K4 v4 congelado e dimensionado
+
+[Protocolo](docs/k4-v4.md) com os mesmos limites e duas VMs independentes por alvo.
+[Dimensionamento Linux 49458540945](docs/evidence/qualification-2026-12-03/runs/509bab99/README.md)
+com cinco testes sintéticos, 45 controles técnicos e cinco do Lean. Cabem 23 de 25
+configurações. Série no Intel inconclusiva pelo p95 da primeira matriz anterior ao isolamento.
+Node não atinge a precisão até 128 mil pares. Rust exigiria 64 mil e 478 minutos brutos.
+A revisão independente confirmou o bloqueio e a preservação de todas as gravações.
+
+[Diagnóstico 49458223657](docs/evidence/qualification-2026-12-03/runs/ce43537b/README.md)
+com os pacotes travados. O maior custo no Windows aparece na primeira chamada de busca.
+No Intel a diferença se distribui pelos quatro comandos, com contribuição pequena dos filtros.
+As três coletas são diagnósticas, sem alteração de binários. Manter a entrada de qualificação
+v3 separada. O v4 parou no planejamento, antes de habilitar a campanha em VMs.
+Sem repetição de gates, calibração v4, margem, oficial, merge, tag, staging ou publicação.
+
 ## 15/12/2026 · K4 v3 e disputa de CPU nos controles
 
 [A auditoria de 40.960 chamadas](docs/evidence/qualification-2026-12-03/runs/ec6bda2b/README.md)
