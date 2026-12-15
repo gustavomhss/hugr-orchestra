@@ -16,7 +16,7 @@ Quote the operative words and source revision. Keep the original criterion ID; i
 
 Where installed and authorized, use `plan-proof-map` only on the declared inputs its descriptor accepts. Supply the original Task prompt or original Relay JSON bytes, never reformatted excerpts. Compare with an independently supplied prior digest when available; missing identity is unknown, a mismatch is stale. Reacquire before relying on either. A matching digest says nothing about authority.
 
-- For a Task, quote the complete instruction line and distinct exact command or judgment line once each. Omit step, control and assertion fields.
+- For a Task, quote the complete instruction line and exact command or judgment line. The renderer associates the check with its criterion under the exact `Proposed check for ID` heading. A manual prompt must put the check on the next line after that criterion's instruction. A matching check elsewhere is unassociated; ambiguous duplicate declarations are not evidence. Omit step, control and assertion fields.
 - For Relay, identify the intended step and control and quote the exact assertion text as well as the instruction and command or judgment. An instruction present only in the global brief or another step is not local. A nonblocking judgment is advisory. Compare the judge's paths, context and diff exposure against the original requirement: identical wording may grade different material. A host callback requires separate host evidence; the map cannot attest it. Do not invent missing assertion text to satisfy the projection.
 - Keep one link per supplied item. Describe extra witnesses separately. Never treat partial coverage as exhaustive. A quote match is not native schema validation, a live step or execution evidence.
 

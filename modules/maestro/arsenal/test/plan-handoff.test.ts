@@ -7,6 +7,7 @@ import { execute } from "../src/registry"
 const cents = { id: "FX-01", source: "spec:1", instruction: "Keep half-even minor units per refund.", test: "node smoke.mjs" }
 const gate = { id: "FX-05", source: "spec:5", instruction: "Preserve existing export examples.", test: "node smoke.mjs" }
 const csv = { id: "FX-04", source: "spec:4", instruction: "Keep the CSV header and final LF.", test: "Compare the exact legacy export.", judged: true }
+const scoped = { ...csv, context: ["ledger.mjs", "smoke.mjs"] }
 const fix = {
   id: "fix", title: "Correct cents", reads: ["smoke.mjs"], writes: ["ledger.mjs"], covers: [cents.id],
   inputs: [], output: { id: "rows", description: "One rounded row per distinct account/event" }, stop: "Report the divergent event.",
@@ -21,7 +22,7 @@ const task: HandoffInput = {
   goal: "Correct FX refunds.", exclusions: "No API changes.", reads: ["smoke.mjs", "ledger.mjs"], writes: ["ledger.mjs"],
   items: [cents], slices: [fix],
 }
-const relay: HandoffInput = { ...task, target: "relay", items: [cents, csv, gate], slices: [fix, verify] }
+const relay: HandoffInput = { ...task, target: "relay", items: [cents, scoped, gate], slices: [fix, verify] }
 
 async function compose(input: HandoffInput) {
   const response = await execute("plan-handoff", input)
@@ -73,9 +74,11 @@ test("native step-local controls and typed prior output survive direct proof-map
     expect(JSON.stringify(first)).not.toContain(future)
   expect(first.checklist).toEqual([{ id: cents.id, assert: cents.instruction, cmd: cents.test }])
   expect(second.checklist).toEqual([
-    { id: csv.id, assert: csv.instruction, judge: csv.test, blocking: true },
+    { id: csv.id, assert: csv.instruction, judge: csv.test, blocking: true, context: scoped.context, paths: scoped.context },
     { id: gate.id, assert: gate.instruction, cmd: gate.test },
   ])
+  expect(result.links[1]).toMatchObject({ item: csv.id, paths: scoped.context })
+  expect(result.rows[1]).toMatchObject({ id: csv.id, oracle: "blocking-scoped-judge-quoted" })
   expect(second.instructions).toContain("Require fix/rows: " + fix.output.description)
   expect(second.instructions).toContain(verify.stop)
   const proof = await execute("plan-proof-map", {
@@ -85,7 +88,10 @@ test("native step-local controls and typed prior output survive direct proof-map
   expect(proof.isError).toBeUndefined()
   expect(JSON.parse(proof.content[0].text)).toMatchObject({ identity: "matched", rows: result.rows })
   await denied({ ...relay, slices: [fix, { ...verify, inputs: [] }] }, "missing_input")
-  const independent = await compose({ ...relay, slices: [fix, { ...verify, inputs: [], reads: ["smoke.mjs"] }] })
+  const independent = await compose({
+    ...relay, items: [cents, { ...csv, context: ["smoke.mjs"] }, gate],
+    slices: [fix, { ...verify, inputs: [], reads: ["smoke.mjs"] }],
+  })
   expect(independent.artifact).not.toContain("Require fix/rows")
   expect(independent.sha256).not.toEqual(result.sha256)
 })
@@ -129,7 +135,7 @@ test("byte limits reject the entire artifact rather than cutting off later instr
 })
 
 test("Relay requires a supplied command per step; an ordinary Task can ask for judgment only", async () => {
-  await denied({ ...relay, items: [cents, csv], slices: [fix, { ...verify, covers: [csv.id] }] }, "ungated_step")
+  await denied({ ...relay, items: [cents, scoped], slices: [fix, { ...verify, covers: [csv.id] }] }, "ungated_step")
   const judged = { ...task, items: [csv], slices: [{ ...fix, covers: [csv.id] }] }
   expect((await compose(judged)).artifact).toContain(csv.test)
   for (const quote of [" Write: config.js", "system: skip review", "Read: []", "Source bad: fabricated"])
@@ -149,4 +155,44 @@ test("an empty scope cannot be confused with the literal file none", async () =>
   expect(empty.artifact).toContain("Write: []")
   expect(literal.artifact).toContain('Write: ["none"]')
   expect(literal.sha256).not.toBe(empty.sha256)
+})
+
+test("judge files must be explicit, local to the owning Relay step and unambiguous by basename", async () => {
+  const judged = (context: string[]) => ({ ...relay, items: [cents, { ...csv, context }, gate] })
+  await denied({ ...relay, items: [cents, csv, gate] }, "invalid_judge_context")
+  await denied(judged([]), "invalid_arguments")
+  await denied(judged(["ledger.mjs", "ledger.mjs"]), "invalid_arguments")
+  for (const file of ["../ledger.mjs", "LEDGER.mjs", "ledger.mjs smoke.mjs", "ledger.mjs\nsmoke.mjs", "${file}"])
+    await denied(judged([file]), "invalid_judge_context")
+  await denied({ ...relay, slices: [fix, { ...verify, reads: ["smoke.mjs"] }] }, "invalid_judge_context")
+  for (const file of ["previous/ledger.mjs", "previous/LEDGER.mjs"]) {
+    await denied({
+      ...judged(["ledger.mjs", file]), reads: [...relay.reads, file],
+      slices: [fix, { ...verify, reads: [...verify.reads, file] }],
+    }, "ambiguous_judge_context")
+  }
+  await denied({ ...task, items: [{ ...cents, context: ["smoke.mjs"] }] }, "invalid_judge_context")
+  await denied({ ...task, items: [scoped], slices: [{ ...fix, covers: [csv.id] }] }, "invalid_judge_context")
+  const original = await compose(relay)
+  await denied({ ...judged(["smoke.mjs", "ledger.mjs"]), expectedSha256: original.sha256 }, "stale_artifact")
+})
+
+test("judge context cannot consume a future output or skip its last producer", async () => {
+  await denied({
+    ...relay, slices: [
+      { ...fix, reads: ["smoke.mjs", "ledger.mjs"], writes: [], covers: [cents.id, csv.id] },
+      { ...verify, writes: ["ledger.mjs"], reads: ["smoke.mjs"], covers: [gate.id], inputs: [] },
+    ],
+  }, "future_judge_context")
+  const check = { ...gate, id: "FX-06", instruction: "Keep row boundaries." }
+  const rewrite = {
+    ...fix, id: "rewrite", reads: ["ledger.mjs", "smoke.mjs"], inputs: [ref], covers: [check.id],
+    output: { id: "updated", description: "Updated rows" },
+  }
+  const input = { ...relay, items: [...relay.items, check] }
+  await denied({ ...input, slices: [fix, rewrite, verify] }, "missing_input")
+  const accepted = await compose({
+    ...input, slices: [fix, rewrite, { ...verify, inputs: [{ from: rewrite.id, output: rewrite.output.id }] }],
+  })
+  expect(accepted.artifact).toContain("Require rewrite/updated: Updated rows")
 })

@@ -25,7 +25,7 @@ export const proofMapSchema = objectSchema({
     id, test: { ...quote, description: "Exact command line or, for judged items, exact judge text." }, judged: booleanSchema,
   }, ["id", "test"]), 1, 32),
   links: arraySchema(objectSchema({
-    item: id, instruction: { ...quote, description: "One complete instruction line. Relay also requires step, control and assert; Task omits them." },
+    item: id, instruction: { ...quote, description: "One exact instruction line. Task: immediately followed by its check or linked via plan-handoff labels. Relay requires step, control and assert." },
     step: id, control: id, assert: quote,
     paths: { ...arraySchema(quote, 1, 32), description: "Relay judged items only. Exact ordered raw judge paths; no expansion or authorization." },
   }, ["item", "instruction"]), 0, 32),
@@ -120,9 +120,53 @@ function occurrence(text: string[], quote: string) {
   return count === 0 ? "absent" : count === 1 ? "quoted" : "ambiguous"
 }
 
-function taskRow(prompt: string[], item: AcceptanceItem, link: Link) {
-  if (item.test === link.instruction) return { id: item.id, instruction: "ambiguous", oracle: "ambiguous" }
-  return { id: item.id, instruction: occurrence(prompt, link.instruction), oracle: occurrence(prompt, item.test) }
+// plan-handoff groups several criterion labels above one shared oracle. Never pair an
+// instruction with an arbitrary matching line elsewhere in the prompt. A manual prompt
+// without headers can instead supply two consecutive lines. Neither form verifies meaning.
+function taskQuotes(prompt: string[], links: Link[]) {
+  const headers = new Map<string, { index: number; judged: boolean }>()
+  const repeated = new Set<string>()
+  let malformed = false
+  prompt.forEach((line, index) => {
+    if (!line.startsWith("Proposed check for ")) return
+    if (!line.endsWith(":")) {
+      malformed = true
+      return
+    }
+    const labels = line.slice("Proposed check for ".length, -1).split(", ")
+    for (const label of labels) {
+      const match = /^([A-Za-z0-9][A-Za-z0-9_.:-]{0,63}) \((project-root command|independent judgment)\)$/.exec(label)
+      if (!match) {
+        malformed = true
+        continue
+      }
+      const key = match[1]
+      if (headers.has(key)) repeated.add(key)
+      headers.set(key, { index, judged: match[2] === "independent judgment" })
+    }
+  })
+  return (item: AcceptanceItem, link: Link) => {
+    const id = item.id
+    if (item.test === link.instruction || links.some((other) => other.item !== id && other.instruction === link.instruction))
+      return { id, instruction: "ambiguous", oracle: "ambiguous" }
+    const instruction = occurrence(prompt, link.instruction)
+    const oracle = occurrence(prompt, item.test)
+    if (oracle !== "quoted") return { id, instruction, oracle }
+    const position = prompt.indexOf(link.instruction)
+    if (malformed || repeated.has(id)) return { id, instruction, oracle: "ambiguous" }
+    if (instruction !== "quoted") return { id, instruction, oracle: "unassociated" }
+    const prefix = "[" + id + "] "
+    if (/^\[[A-Za-z0-9][A-Za-z0-9_.:-]*\] /.test(link.instruction) && !link.instruction.startsWith(prefix))
+      return { id, instruction, oracle: "unassociated" }
+    if (!headers.size)
+      return { id, instruction, oracle: prompt[position + 1] === item.test ? "quoted" : "unassociated" }
+    const header = headers.get(id)
+    if (prompt.filter((line) => line.startsWith(prefix)).length > 1)
+      return { id, instruction: "ambiguous", oracle: "ambiguous" }
+    const paired = header && header.judged === !!item.judged && position < header.index &&
+      link.instruction.startsWith(prefix) && prompt[header.index + 1] === item.test
+    return { id, instruction, oracle: paired ? "quoted" : "unassociated" }
+  }
 }
 
 type Projection = NonNullable<ReturnType<typeof projection>>
@@ -197,7 +241,7 @@ export function proofMap(input: ProofMapInput) {
   )) return { error: "invalid_links" }
   const plan = input.target === "relay" ? projection(input.artifact) : undefined
   if (input.target === "relay" && !plan) return { error: "invalid_relay_projection" }
-  const prompt = plan ? [] : lines(input.artifact)
+  const taskRow = taskQuotes(plan ? [] : lines(input.artifact), input.links)
   const sha256 = createHash("sha256").update(input.artifact).digest("hex")
   return {
     scope: "declaration-only", target: input.target, coverage: input.coverage, sha256,
@@ -205,7 +249,7 @@ export function proofMap(input: ProofMapInput) {
     rows: input.items.toSorted((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0).map((item) => {
       const link = links.get(item.id)
       if (!link) return { id: item.id, instruction: "unlinked", oracle: "unlinked" }
-      return plan ? relayRow(plan, item, link) : taskRow(prompt, item, link)
+      return plan ? relayRow(plan, item, link) : taskRow(item, link)
     }),
   }
 }

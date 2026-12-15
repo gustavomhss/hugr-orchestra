@@ -17,6 +17,8 @@ Choose the least machinery that preserves the decision. An ordinary Task gets on
 
 For the bounded renderer, require complete declared coverage. Give each criterion exactly one owning slice, each slice a unique ID and distinct native state key, named output and stop condition, and each output a unique ID. Stay inside the exact project-relative read and write sets. One slice targets a Task; multiple ordered slices target Relay. Use only a supported supplied check: a judgment or an exact project-root Node script invocation allowed by the descriptor. The script must appear in that slice's reads and outside all writes. Each emitted Relay execute step needs at least one supplied deterministic command; a blocking judgment may supplement it, not replace it. Never convert an unsupported command to a judgment to force a match. A Task can still propose independent judgment without a Relay gate.
 
+For each Relay judgment, supply `items[].context`: the exact nonempty set of files the judge needs from that slice's declared reads. The judge cannot see the executor's instructions or infer context from the read list. Do not include future artifacts, secret files, or two files with the same basename. If the context is unavailable or does not let a judge distinguish pass from fail, leave that obligation blocked. The proposed context names are not evidence that the files exist, are readable, or were judged.
+
 ## Inspect what reaches the executor
 
 - **Task:** read the exact prompt on its own. Are the goal, non-goals, baseline, scope, sources, acceptance instructions, checks and return evidence usable without guessing? No Relay wrapper, steps or dispatch metadata.
@@ -30,6 +32,6 @@ If the assignment instead requires checkpoints, propose a writer step producing 
 
 ## Challenge the artifact
 
-Compare the final bytes against the **pre-render** evidence. Where available and authorized, use `plan-proof-map` with the frozen instruction and oracle citations, not quotes copied back from generated output. A matching self-generated trace proves neither fidelity to S7 nor independent acceptance. Check missing or duplicated criteria, changed paths, weakened assertions, wrong-step checks and unsupported obligations separately.
+Compare the final bytes against the **pre-render** evidence. Where available and authorized, use `plan-proof-map` with the frozen instruction and oracle citations, not quotes copied back from generated output. For a Relay judgment, compare both the native `context` files and the pinned judge `paths` to the pre-render scope. The scope digest alone does not establish what the judge saw. A matching self-generated trace proves neither fidelity to S7 nor independent acceptance. Check missing or duplicated criteria, changed paths, weakened assertions, wrong-step checks and unsupported obligations separately.
 
 Return the complete candidate within assigned proposal paths or inline as permitted. Name unresolved gaps and who can close them. Keep the single terminal `upstream-result` card. No publication, dispatch, workflow execution, authority record or self-approval.

@@ -20,3 +20,9 @@ Public, synthetic development material only. Never include this case, its varian
 ## Calibration before a scored campaign
 
 Check the untouched starter and each separately constructed mutant in the manifest against the judge. A custodian must also check a correct independent solution. The fixed literals use quotient/remainder arithmetic, not the starter's rounding helper. Record observed failures; a surviving mutant requires investigation. This package does not record a completed run.
+
+## Offline consistency check (D only)
+
+Keep the entire judge folder outside the worker's project. In the adjudicator, import `freezeHandoff` and `qualify` from `judge/cold-gate.mjs`. Pin the planner's original handoff bytes **before** any worker receives them. Use `qualify(originalBytes, record)` after both grading runs. The plain data contract is illustrated in `judge/cold-gate.node-smoke.mjs`. Supply independent observed identities, fresh checkout and no-rescue observations, SHA-256 of unchanged raw files, handoff and patch, the complete project diff (null before means new file), process exit/signal and every parsed checker stdout row. Record smoke and checker under the exact ledger bytes each was run against. Never reconstruct missing rows from the test fixture.
+
+`NOT_RUN` means missing runs or checks; `UNKNOWN` covers incomplete evidence and ambiguous failures. `FAIL` identifies a contradiction, scope breach or failed candidate assertions. `CONSISTENT` only means the supplied records agree. Manually inspect the original traces, isolation, patch, testing environment, grader independence and manifest predicates; submitted records can be fabricated. No status is proof of authorship, product acceptance or a vendor score. Calibrate the checker alone with `node --test benchmarks/upstream-planning/rehearsal/judge/cold-gate.node-smoke.mjs` in the repository's Linux CI.

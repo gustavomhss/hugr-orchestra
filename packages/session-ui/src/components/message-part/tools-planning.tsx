@@ -28,7 +28,7 @@ const common = ["absent", "other-step", "unlinked", "step-absent", "unsupported-
 const row = Schema.Struct({
   id, step: Schema.optionalKey(id), control: Schema.optionalKey(id),
   instruction: Schema.Literals([...common, "quoted", "ambiguous", "outside-step", "brief-only"]),
-  oracle: Schema.Literals([...common, "quoted", "ambiguous", "conflicting", "host-unattested", "assert-drift",
+  oracle: Schema.Literals([...common, "quoted", "ambiguous", "unassociated", "conflicting", "host-unattested", "assert-drift",
     "kind-drift", "oracle-drift", "advisory", "command-quoted", "blocking-judge-quoted",
     "scope-drift", "invalid-scope", "scope-unpinned", "blocking-scoped-judge-quoted"]),
 })
@@ -42,6 +42,7 @@ const handoffId = Schema.String.check(Schema.isPattern(/^[A-Za-z0-9][A-Za-z0-9_.
 const link = Schema.Struct({
   item: handoffId, instruction: Schema.NonEmptyString, step: Schema.optionalKey(handoffId),
   control: Schema.optionalKey(handoffId), assert: Schema.optionalKey(Schema.NonEmptyString),
+  paths: Schema.optionalKey(Schema.Array(Schema.String)),
 })
 const handoff = Schema.Struct({
   scope: Schema.Literal("proposal-only"), target: proof.fields.target,
@@ -116,9 +117,10 @@ function validRow(item: typeof row.Type, target: "task" | "relay") {
     return item.instruction === item.oracle && !item.step && !item.control
   if (target === "task") {
     const tokens = ["quoted", "absent", "ambiguous"]
-    return !item.step && !item.control && tokens.includes(item.instruction) && tokens.includes(item.oracle)
+    return !item.step && !item.control && tokens.includes(item.instruction) &&
+      (tokens.includes(item.oracle) || item.oracle === "unassociated")
   }
-  if (!item.step || !item.control || item.oracle === "quoted" || item.oracle === "ambiguous") return false
+  if (!item.step || !item.control || ["quoted", "ambiguous", "unassociated"].includes(item.oracle)) return false
   const missing = ["unsupported-kind", "step-absent"]
   return (!missing.includes(item.instruction) && !missing.includes(item.oracle)) || item.instruction === item.oracle
 }
@@ -137,14 +139,18 @@ function proposal(value: typeof handoff.Type, t: UiI18n["t"]) {
     const prefix = "[" + item.id + "] "
     if (!entry.instruction.startsWith(prefix) || !entry.instruction.slice(prefix.length).trim()) return
     if (value.target === "task") {
-      if (entry.step || entry.control || entry.assert || item.oracle !== "quoted") return
+      if (entry.step || entry.control || entry.assert || entry.paths || item.oracle !== "quoted") return
       continue
     }
     if (!entry.step || entry.step !== item.step || entry.control !== item.id || item.control !== item.id ||
       !entry.assert || entry.instruction !== prefix + entry.assert) return
-    if (item.oracle !== "command-quoted" && item.oracle !== "blocking-judge-quoted") return
+    if (item.oracle === "command-quoted") {
+      if (entry.paths) return
+      scripted.add(entry.step)
+    } else if (item.oracle === "blocking-scoped-judge-quoted") {
+      if (!entry.paths || !unique(entry.paths, 32) || entry.paths.some((path) => !path.trim() || path.length > 192)) return
+    } else return
     packages.add(entry.step)
-    if (item.oracle === "command-quoted") scripted.add(entry.step)
   }
   const task = value.target === "task"
   if (!task && (packages.size < 2 || packages.size > 16 || scripted.size !== packages.size)) return

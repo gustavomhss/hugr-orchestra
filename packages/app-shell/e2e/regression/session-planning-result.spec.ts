@@ -165,25 +165,32 @@ test("Relay handoff matches sorted rows to step-ordered links without previewing
   const links = ["draft", "audit"].map((item) => ({
     item, instruction: "[" + item + "] Check menu", step: item, control: item, assert: "Check menu",
   }))
+  const paths = ["fixtures/legacy-menu.csv", "fixtures/expected-menu.csv"]
+  const judged = { item: "review", instruction: "[review] Compare menu values", step: "audit", control: "review",
+    assert: "Compare menu values", paths }
   const artifact = JSON.stringify({
     brief: "Summarize the menu",
     work_packages: links.map((entry) => ({
       id: entry.step, title: entry.item, kind: "execute", instructions: entry.instruction,
-      checklist: [{ id: entry.item, assert: entry.assert, cmd: "node verify.mjs" }],
+      checklist: [{ id: entry.item, assert: entry.assert, cmd: "node verify.mjs" },
+        ...(entry.step === judged.step ? [{ id: judged.item, assert: judged.assert, judge: "Compare exact values.",
+          blocking: true, paths, context: paths }] : [])],
     })),
   })
   const digest = createHash("sha256").update(artifact).digest("hex")
   const output = result({
-    scope: "proposal-only", target: "relay", artifact, identity: "matched", sha256: digest, links,
-    rows: [...links].reverse().map((entry) => ({
-      id: entry.item, step: entry.step, control: entry.control, instruction: "quoted", oracle: "command-quoted",
+    scope: "proposal-only", target: "relay", artifact, identity: "matched", sha256: digest, links: [...links, judged],
+    rows: [...links, judged].reverse().map((entry) => ({
+      id: entry.item, step: entry.step, control: entry.control, instruction: "quoted",
+      oracle: entry === judged ? "blocking-scoped-judge-quoted" : "command-quoted",
     })),
   })
   const card = await show(page, "plan-handoff", output)
   await expect(card.getByText("Proposed Relay handoff", { exact: true })).toBeVisible()
   await expect(card).toContainText("Reported digest match · Source unverified")
-  await expect(card).toContainText("Steps: 2 · Criteria: 2")
+  await expect(card).toContainText("Steps: 2 · Criteria: 3")
   await expect(card).not.toContainText("node verify.mjs")
+  await expect(card).not.toContainText(paths[0])
 })
 
 for (const [label, output] of [

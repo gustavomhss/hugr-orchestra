@@ -11,11 +11,13 @@ import { UpstreamProposal } from "../src/upstream-proposal"
 
 const first = { id: "AC-1", source: "spec:1", instruction: "Preserve café labels.", test: "node labels.mjs" }
 const later = { id: "AC-2", source: "spec:2", instruction: "Retain CSV column order.", test: "node columns.mjs" }
+const judge = { id: "AC-3", source: "spec:3", instruction: "Check the export against the legacy rows.",
+  test: "Compare values and exact column order.", judged: true, context: ["export.mjs", "legacy.csv"] }
 const request = {
   target: "relay", coverage: "complete", baselineSha: "a".repeat(40),
   goal: "Preserve export compatibility.", exclusions: "No API changes.",
-  reads: ["labels.mjs", "columns.mjs", "export.mjs"], writes: ["export.mjs"],
-  items: [first, later],
+  reads: ["labels.mjs", "columns.mjs", "export.mjs", "legacy.csv"], writes: ["export.mjs"],
+  items: [first, later, judge],
   slices: [
     {
       id: "labels", title: "Normalize labels", reads: ["labels.mjs"], writes: ["export.mjs"],
@@ -23,8 +25,8 @@ const request = {
       stop: "Return the first divergent label.",
     },
     {
-      id: "verify", title: "Compare columns", reads: ["export.mjs", "columns.mjs"], writes: [],
-      covers: [later.id], inputs: [{ from: "labels", output: "rows" }],
+      id: "verify", title: "Compare columns", reads: ["export.mjs", "columns.mjs", "legacy.csv"], writes: [],
+      covers: [later.id, judge.id], inputs: [{ from: "labels", output: "rows" }],
       output: { id: "report", description: "Column comparison" }, stop: "Report column drift.",
     },
   ],
@@ -75,24 +77,30 @@ test("the byte-pinned proposal retains ordered step-local controls through nativ
   expect(admitted.work_packages.map((wp) => wp.id)).toEqual(["labels", "verify"])
   const [start, finish] = admitted.work_packages
   expect(start.checklist).toEqual([{ id: first.id, assert: first.instruction, cmd: first.test }])
-  expect(finish.checklist).toEqual([{ id: later.id, assert: later.instruction, cmd: later.test }])
+  expect(finish.checklist).toEqual([
+    { id: later.id, assert: later.instruction, cmd: later.test },
+    { id: judge.id, assert: judge.instruction, judge: judge.test, blocking: true, paths: judge.context, context: judge.context },
+  ])
   expect(start.instructions).toContain(first.instruction)
   expect(finish.instructions).toContain("Require labels/rows: Normalized records")
   expect(finish.instructions).toContain(later.instruction)
   // Check only the brief and first WP. The complete draft intentionally contains all WPs.
   const initial = JSON.stringify([admitted.brief, start])
-  for (const value of [later.id, later.source, later.instruction, "columns.mjs", "Compare columns", "Column comparison", "Report column drift."])
+  for (const value of [later.id, later.source, later.instruction, "columns.mjs", "Compare columns", "Column comparison", "Report column drift.",
+    judge.id, judge.source, judge.test, "legacy.csv"])
     expect(initial).not.toContain(value)
 
   const proof = (artifact: string) => invoke("plan-proof-map", {
     target: "relay", coverage: "complete", artifact, expectedSha256: inspected.digest, links: handoff.links,
-    items: request.items.map((entry) => ({ id: entry.id, test: entry.test })),
+    items: [{ id: first.id, test: first.test }, { id: later.id, test: later.test },
+      { id: judge.id, test: judge.test, judged: true }],
   })
   expect(await proof(handoff.artifact)).toMatchObject({
     identity: "matched", sha256: inspected.digest,
     rows: [
       { id: first.id, step: start.id, control: first.id, instruction: "quoted", oracle: "command-quoted" },
       { id: later.id, step: finish.id, control: later.id, instruction: "quoted", oracle: "command-quoted" },
+      { id: judge.id, step: finish.id, control: judge.id, instruction: "quoted", oracle: "blocking-scoped-judge-quoted" },
     ],
   })
   // Structural equivalence does not rescue a byte pin.
@@ -110,6 +118,7 @@ test("the byte-pinned proposal retains ordered step-local controls through nativ
     rows: [
       { id: first.id, oracle: "oracle-drift" },
       { id: later.id, oracle: "command-quoted" },
+      { id: judge.id, oracle: "blocking-scoped-judge-quoted" },
     ],
   })
 })

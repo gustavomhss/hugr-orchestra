@@ -7,6 +7,7 @@ import type { AcceptanceItem } from "./tools/plan-check"
 import { validateArgs } from "./validate"
 
 interface Obligation extends AcceptanceItem {
+  context?: string[]
   source: string
   instruction: string
 }
@@ -44,6 +45,10 @@ const paths = {
 }
 const item = objectSchema({
   id, source: line, instruction: line, judged: booleanSchema,
+  context: {
+    ...paths, minItems: 1,
+    description: "Required only for Relay judged items. Ordered project-relative files from this step's reads, distinct basenames ignoring case. Declares both judge context and hashed scope; no read permission or file availability implied.",
+  },
   test: {
     ...line,
     description: "Supplied judge criterion if judged=true; otherwise exactly node path/to/script.mjs (.js/.cjs also accepted) from project root, in step reads and outside all writes.",
@@ -126,6 +131,17 @@ function check(input: HandoffInput) {
       outstanding.delete(key)
       if (kinds.has(entry.test) && kinds.get(entry.test) !== !!entry.judged) return "invalid_check"
       kinds.set(entry.test, !!entry.judged)
+      if (input.target === "relay" && entry.judged) {
+        // Relay reads context by line, displays only basenames and hashes space-separated paths.
+        // Exact membership inherits portable path checks and the last-writer input check above.
+        const context = entry.context
+        if (!context?.length || context.some((path) => !step.reads.includes(path))) return "invalid_judge_context"
+        if (new Set(context.map((path) => path.slice(path.lastIndexOf("/") + 1).toLowerCase())).size !== context.length)
+          return "ambiguous_judge_context"
+        // A declared read alone cannot make a future step's output available to this judge.
+        if (context.some((path) => !writers.has(path) && input.slices.some((other) => other.writes.includes(path))))
+          return "future_judge_context"
+      } else if (entry.context !== undefined) return "invalid_judge_context"
       if (entry.judged) {
         // A Task quotes the oracle verbatim on its own line. Never let it pose as a scope or role.
         if (input.target === "task" && /^(?:\[|#|(?:goal|excluded|expected starting commit|read|write|step|on failure|system|developer|assistant|user|tool|role)\s*:|(?:source|require|produce|proposed check for)\s)/i.test(entry.test.trimStart()))
@@ -176,10 +192,15 @@ function compose(input: HandoffInput) {
         links.push(link)
         const label = key + (entry.judged ? " (independent judgment)" : " (project-root command)")
         checks.set(entry.test, [...(checks.get(entry.test) ?? []), label])
-      } else links.push({ ...link, step: step.id, control: key, assert: entry.instruction })
+      } else links.push({
+        ...link, step: step.id, control: key, assert: entry.instruction,
+        ...(entry.context ? { paths: entry.context } : {}),
+      })
       return {
         id: key, assert: entry.instruction,
-        ...(entry.judged ? { judge: entry.test, blocking: true } : { cmd: entry.test }),
+        ...(entry.judged
+          ? { judge: entry.test, blocking: true, ...(entry.context ? { context: entry.context, paths: entry.context } : {}) }
+          : { cmd: entry.test }),
       }
     })
     for (const [test, labels] of checks) instructions.push("Proposed check for " + labels.join(", ") + ":", test)
@@ -222,7 +243,7 @@ export function handoff(input: HandoffInput) {
   if ("error" in proof) return { error: proof.error }
   if (proof.identity === "stale") return { error: "stale_artifact" }
   if (proof.rows.some((row) => row.instruction !== "quoted" ||
-    !["quoted", "blocking-judge-quoted", "command-quoted"].includes(row.oracle))) return { error: "ambiguous_witness" }
+    !["quoted", "blocking-scoped-judge-quoted", "command-quoted"].includes(row.oracle))) return { error: "ambiguous_witness" }
   return {
     scope: "proposal-only", target: input.target, ...proposal,
     sha256: proof.sha256, identity: proof.identity, rows: proof.rows,
