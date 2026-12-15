@@ -10,7 +10,7 @@ Escolha a necessidade, leia a síntese e abra as bases L2 indicadas. Dentro dela
 | --- | --- |
 | Como localização, imports, exports e política de módulos se relacionam? | [L3 R1/R7](platform200-relations.md), depois [B-02][original-b-02-md], [B-03][original-b-03-md] e [A-05][original-a-05-md]. |
 | O que conecta lock, patches, cache e tarefas? | [L3 R2/R3](platform200-relations.md), com [B-01][original-b-01-md], [B-06][original-b-06-md], [B-07][original-b-07-md], [A-01][original-a-01-md] e [C-02][original-c-02-md]. |
-| Como os artefatos chegam à distribuição, e qual é o alcance de qualificação e proveniência? | [L3 R4–R6](platform200-relations.md); [A-02][original-a-02-md] e [A-03](platform200-a-03.md) para workflows; [A-04](platform200-a-04.md), [A-05][original-a-05-md] e [A-06][original-a-06-md] para contratos Nix. |
+| Como os artefatos chegam à distribuição, e qual é o alcance de qualificação e proveniência? | [L3 R4–R6](platform200-relations.md); [A-02](platform200-a-02.md) e [A-03](platform200-a-03.md) para workflows; [A-04](platform200-a-04.md), [A-05][original-a-05-md] e [A-06][original-a-06-md] para contratos Nix. |
 | Como interpretar planos de extração, cancelamentos e convergência? | [L3 R8](platform200-relations.md), seguido de [C-05][original-c-05-md], [C-06][original-c-06-md], [C-07][original-c-07-md] e [C-08][original-c-08-md], conservando a autoridade histórica. |
 | O que distinguir entre inventário, recuperação, arquivo histórico e mirror? | [L3 R9](platform200-relations.md), com [B-03][original-b-03-md], [B-04][original-b-04-md] e [C-04][original-c-04-md]. |
 | Que objeto uma observação visual ou smoke realmente descreve? | [L3 R10](platform200-relations.md) e [C-01][original-c-01-md], separando fontes, build, modalidade de observação e superfície. |
@@ -25,7 +25,7 @@ A contagem por corpo corresponde às suas seções primárias vinculadas ao mani
 | Corpo | Tema | Primárias |
 | --- | --- | ---: |
 | [A-01][original-a-01-md] | Preparação de CI e controles declarados | 11 |
-| [A-02][original-a-02-md] | Artefatos nativos e contratos de integração | 12 |
+| [A-02](platform200-a-02.md) | Artefatos nativos e contratos de integração | 12 |
 | [A-03](platform200-a-03.md) | Distribuição, releases e gates | 6 |
 | [A-04](platform200-a-04.md) | Contratos de distribuição e derivação Nix | 8 |
 | [A-05][original-a-05-md] | Preparação determinística e identidade de dependências | 11 |
@@ -57,7 +57,6 @@ Consulte o [índice nativo][original-native-package-json] para identidades, SHAs
 O pacote não reivindica PASS global, execução de produto, testes ou CI, manutenção executada, integração de runtime nem consumidores comprovados. Identidade de transporte e aceite documental não substituem comprovação operacional ou admissão Atlas; essas fronteiras permanecem explícitas em L3/L4.
 
 [original-a-01-md]: https://github.com/gustavomhss/hugr-orchestra/blob/0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3/modules/atlas/docs/design/genesis-chatgpt-results/20261113-external-platform-200/bodies/a-01.md
-[original-a-02-md]: https://github.com/gustavomhss/hugr-orchestra/blob/0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3/modules/atlas/docs/design/genesis-chatgpt-results/20261113-external-platform-200/bodies/a-02.md
 [original-a-05-md]: https://github.com/gustavomhss/hugr-orchestra/blob/0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3/modules/atlas/docs/design/genesis-chatgpt-results/20261113-external-platform-200/bodies/a-05.md
 [original-a-06-md]: https://github.com/gustavomhss/hugr-orchestra/blob/0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3/modules/atlas/docs/design/genesis-chatgpt-results/20261113-external-platform-200/bodies/a-06.md
 [original-b-01-md]: https://github.com/gustavomhss/hugr-orchestra/blob/0af4bcc4bcfcd4d58c5e45a21c319fe10d47b9f3/modules/atlas/docs/design/genesis-chatgpt-results/20261113-external-platform-200/bodies/b-01.md

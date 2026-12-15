@@ -7,7 +7,7 @@
     "sha256": "293392e28b20da40124af6ed710f3fb29fc6f208446ff966448617562c4e8c1d",
     "historical_count": 200
   },
-  "target": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+  "target": "a312e9b420305f52d4d2b3a55aec734091214a78",
   "entries": [
     {
       "path": ".github/workflows/distribution-bundle.yml",
@@ -25,11 +25,33 @@
         "line_count": 267
       },
       "current": {
-        "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+        "commit": "a312e9b420305f52d4d2b3a55aec734091214a78",
         "path": ".github/workflows/distribution-bundle.yml",
         "git_blob": "db62647c849590c9902288dbdedba11583b0eb89"
       },
       "material_claim_scope": "Distribution and original artifact qualification only"
+    },
+    {
+      "path": ".github/workflows/omni-artifacts.yml",
+      "operation": "OVERLAY_CURRENT_SOURCE_LOCATOR",
+      "historical_pointer": "/entries/29",
+      "historical_record": {
+        "id": "P030",
+        "path": ".github/workflows/omni-artifacts.yml",
+        "git_blob_sha": "474b13ec132053b9dd0b5d089af315d77d5ee530",
+        "mode": "100644",
+        "object_type": "blob",
+        "byte_length": 6019,
+        "batch": "A",
+        "sha256": "050cbf038385e8b5870d76d7a2732d217e1366a92902c50beccb905f66ee90d2",
+        "line_count": 145
+      },
+      "current": {
+        "commit": "a312e9b420305f52d4d2b3a55aec734091214a78",
+        "path": ".github/workflows/omni-artifacts.yml",
+        "git_blob": "6fb6ae03f9d44d10d9b85e77f303399c84dd24d3"
+      },
+      "material_claim_scope": "Desktop guest matrix selection and precedence in PR #2018"
     },
     {
       "path": ".github/workflows/release-cli.yml",
@@ -47,7 +69,7 @@
         "line_count": 387
       },
       "current": {
-        "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+        "commit": "a312e9b420305f52d4d2b3a55aec734091214a78",
         "path": ".github/workflows/release-cli.yml",
         "git_blob": "c7a8f53dd2af7208336dcfcf3d451b8d74b97485"
       },
@@ -69,9 +91,9 @@
         "line_count": 493
       },
       "current": {
-        "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+        "commit": "a312e9b420305f52d4d2b3a55aec734091214a78",
         "path": ".github/workflows/release-desktop.yml",
-        "git_blob": "abaceb18b61a26639461230ab7e449aa7cfb1f07"
+        "git_blob": "e18facd245a2f5d05546d4ac8c44b4a2b7831a5e"
       },
       "material_claim_scope": "Distribution and original artifact qualification only"
     },
@@ -81,9 +103,9 @@
       "historical_pointer": null,
       "historical_record": null,
       "current": {
-        "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+        "commit": "a312e9b420305f52d4d2b3a55aec734091214a78",
         "path": ".github/workflows/release-installed.yml",
-        "git_blob": "4cdf679a874504e554b4d69ec25d04bfc13715b0"
+        "git_blob": "a6f2364b894b4c48b1f10bf57d007d7aafa06731"
       },
       "material_claim_scope": "Distribution and original artifact qualification only"
     },
@@ -93,15 +115,15 @@
       "historical_pointer": null,
       "historical_record": null,
       "current": {
-        "commit": "d373b3b5c59b17fafa49c4cc55e25a967c633052",
+        "commit": "a312e9b420305f52d4d2b3a55aec734091214a78",
         "path": "docs/guides/releases.md",
-        "git_blob": "f1e04e7c970ba06f416692b4bff91324ed0d5871"
+        "git_blob": "2bf7ea5905c6979f4a0a1355ebc22706fb49dc6d"
       },
       "material_claim_scope": "Distribution and original artifact qualification only"
     }
   ],
   "limits": [
     "Original historical manifest stays byte-identical. Do not mix source revisions in its 200-entry inventory.",
-    "This is a current source overlay for three original record pointers and two additional evidence paths; not a rewritten approved manifest or new binding."
+    "Four historical pointers and two additional evidence paths are located at the target revision. Locator refreshes alone do not qualify the files or establish a binding."
   ]
 }
