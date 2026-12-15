@@ -1,0 +1,30 @@
+{
+  "origin": {
+    "kind": "control",
+    "cell": "win32-arm64-msvc-rust-parallel",
+    "target": "win32-arm64-msvc",
+    "language": "rust",
+    "mode": "parallel",
+    "head": "a01f428613ff723700882f682bb8f5ee3bb29b79",
+    "run": "49621513285",
+    "attempt": "1"
+  },
+  "sourcesLF": {
+    "qa/src/main.rs": "2a0caea151c1b9539dc017afce24e35d3d46a5c89a33e49ae431ff8700a39a1c",
+    "qa/src/k4_agent.rs": "a56025c175078ce46741149fb5a5e978225394a5ff09c08cb6a2111e346dce80",
+    "qa/node/k4-agent.mjs": "3673cd7413a365cf459759616c12db85740780e6bc09728dc34ee3006fa8cd01",
+    "qa/src/fetch.rs": "596e0cd7d2e6d956191e3b5a81b8b2d21939d4b1e70248cd2060a038d2bfa5ea",
+    "qa/workloads/agent.json": "eec885f9f752c2c809d895cc3af845d0a0e6a0050a72a38895b4ce45ad25bb27",
+    "scripts/k4-agent.mjs": "4f142029fac5d8050a5c857019876f42bdf1cb645f3b0d313bbb7e16fd6ca093",
+    "scripts/k4-agent-inputs.mjs": "86b43c5f2e2d6d3463364c0dd8fbc1c2bb5e067862535716ba3464afce0bd617",
+    "scripts/k4-agent-judge.mjs": "362e9653e7781719955c87bbf95ee1bd85f6445a9ccf148f162dea200e9adba7",
+    "scripts/k4-isolation.mjs": "499910048007b1fcf6626723998132ebae1c7b61ab36eb89b8e18ac4987330f8",
+    "docs/k4-agent.md": "7424d84638d47b2da507a6c60bbcadf5e0b056dc9f6f2bb89292be8852daa6f9",
+    "scripts/k4-v4/lane.mjs": "cddb727a15024062857a82caf8ec63fba08a8c1099c99a0e089401204eeafa3f"
+  },
+  "binary": "7c8078baf47e888eb09df35a82dbefbdeffa7aa03a7550c242ade4e10596bea6",
+  "samples": 12000,
+  "design": "02db444f2d3e39f1936520c9699629770e020248444d8b130db41a9739c158c0",
+  "protocol": "9c5c7e6e84fcac5183559c696fcad031c021245f95f268e440ff2fbb846d7f8d",
+  "node": "v22.23.5"
+}

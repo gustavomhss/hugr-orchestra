@@ -1,0 +1,849 @@
+[
+  {
+    "origin": {
+      "kind": "control",
+      "cell": "win32-x64-msvc-node-parallel",
+      "target": "win32-x64-msvc",
+      "language": "node",
+      "mode": "parallel",
+      "head": "a01f428613ff723700882f682bb8f5ee3bb29b79",
+      "run": "49621513285",
+      "attempt": "1"
+    },
+    "host": {
+      "cpu": [
+        "INTEL(R) XEON(R) PLATINUM 8573C"
+      ],
+      "kernel": "10.0.20348",
+      "image": "win22",
+      "version": "20261207.389.1",
+      "node": "247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a"
+    },
+    "raw": "c8a5b39d521589fb9a69f2bd5e86aea480a0c8735da974877a3af2c2866d0606",
+    "git": "e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0",
+    "receipt": "5ea97d5a34adb20c8f1ab423a904c7572b7ebb0a5d3238d79c54bdcefaea0386",
+    "seconds": 325.471,
+    "busy": 3.841380645280225,
+    "p95": [
+      {
+        "pair": 229,
+        "total": 165234600,
+        "pid": 23465800,
+        "outside": 141768800
+      },
+      {
+        "pair": 179,
+        "total": 166701200,
+        "pid": 23535300,
+        "outside": 143165900
+      }
+    ],
+    "pooledP95": 166246500,
+    "tail": {
+      "n": 100,
+      "total": 183959369,
+      "pid": 26316949,
+      "outside": 157642420
+    },
+    "others": {
+      "n": 1900,
+      "total": 156336333.42105263,
+      "pid": 23996913.57894737,
+      "outside": 132339419.84210527
+    },
+    "peakWindow": {
+      "n": 60,
+      "total": 184139531.66666666,
+      "pid": 26640941.666666668,
+      "outside": 157498590
+    },
+    "peakTail": {
+      "std": 22,
+      "probe": 22
+    },
+    "peakStartOffsetLowerSeconds": 56.6492719,
+    "allOtherTimeSeconds": 0.28149419999999736,
+    "endpointRows": [
+      {
+        "size": 10,
+        "overSummary": {
+          "draws": 113,
+          "fromPeakBoth": 11,
+          "fromPeakEither": 49,
+          "outsideDominant": 102,
+          "outsideOver3ms": 75
+        },
+        "upperSummary": {
+          "draws": 2,
+          "fromPeakBoth": 2,
+          "fromPeakEither": 2,
+          "outsideDominant": 2,
+          "outsideOver3ms": 2
+        },
+        "upperPairs": [
+          [
+            206,
+            193
+          ]
+        ],
+        "low": -4887700,
+        "upper": {
+          "delta": 3121200,
+          "index": 3956,
+          "ref": {
+            "pair": 206,
+            "total": 165923500,
+            "pid": 25033200,
+            "outside": 140890300
+          },
+          "test": {
+            "pair": 193,
+            "total": 169044700,
+            "pid": 24853900,
+            "outside": 144190800
+          },
+          "hotPairs": 50
+        },
+        "over": 113,
+        "hottestPairsWeighted": 30.4296875,
+        "hottestPairsWeightedOver": 36.72566371681416,
+        "overByPeakWeight": [
+          [
+            10,
+            4
+          ],
+          [
+            20,
+            10
+          ],
+          [
+            30,
+            34
+          ],
+          [
+            40,
+            39
+          ],
+          [
+            50,
+            23
+          ],
+          [
+            60,
+            3
+          ]
+        ],
+        "allByPeakWeight": [
+          [
+            0,
+            197
+          ],
+          [
+            10,
+            561
+          ],
+          [
+            20,
+            901
+          ],
+          [
+            30,
+            923
+          ],
+          [
+            40,
+            752
+          ],
+          [
+            50,
+            437
+          ],
+          [
+            60,
+            196
+          ],
+          [
+            70,
+            77
+          ],
+          [
+            80,
+            44
+          ],
+          [
+            90,
+            8
+          ]
+        ]
+      },
+      {
+        "size": 20,
+        "overSummary": {
+          "draws": 47,
+          "fromPeakBoth": 2,
+          "fromPeakEither": 14,
+          "outsideDominant": 44,
+          "outsideOver3ms": 38
+        },
+        "upperSummary": {
+          "draws": 3,
+          "fromPeakBoth": 0,
+          "fromPeakEither": 0,
+          "outsideDominant": 3,
+          "outsideOver3ms": 3
+        },
+        "upperPairs": [
+          [
+            801,
+            729
+          ]
+        ],
+        "low": -5786400,
+        "upper": {
+          "delta": 2750400,
+          "index": 335,
+          "ref": {
+            "pair": 801,
+            "total": 163749100,
+            "pid": 24429800,
+            "outside": 139319300
+          },
+          "test": {
+            "pair": 729,
+            "total": 166499500,
+            "pid": 24082800,
+            "outside": 142416700
+          },
+          "hotPairs": 30
+        },
+        "over": 47,
+        "hottestPairsWeighted": 30.6201171875,
+        "hottestPairsWeightedOver": 35.319148936170215,
+        "overByPeakWeight": [
+          [
+            20,
+            5
+          ],
+          [
+            30,
+            15
+          ],
+          [
+            40,
+            24
+          ],
+          [
+            50,
+            3
+          ]
+        ],
+        "allByPeakWeight": [
+          [
+            0,
+            507
+          ],
+          [
+            10,
+            530
+          ],
+          [
+            20,
+            788
+          ],
+          [
+            30,
+            730
+          ],
+          [
+            40,
+            570
+          ],
+          [
+            50,
+            425
+          ],
+          [
+            60,
+            260
+          ],
+          [
+            70,
+            126
+          ],
+          [
+            80,
+            86
+          ],
+          [
+            90,
+            42
+          ],
+          [
+            100,
+            25
+          ],
+          [
+            110,
+            3
+          ],
+          [
+            120,
+            2
+          ],
+          [
+            130,
+            2
+          ]
+        ]
+      },
+      {
+        "size": 50,
+        "overSummary": {
+          "draws": 42,
+          "fromPeakBoth": 0,
+          "fromPeakEither": 17,
+          "outsideDominant": 36,
+          "outsideOver3ms": 29
+        },
+        "upperSummary": {
+          "draws": 1,
+          "fromPeakBoth": 0,
+          "fromPeakEither": 0,
+          "outsideDominant": 1,
+          "outsideOver3ms": 0
+        },
+        "upperPairs": [
+          [
+            885,
+            689
+          ]
+        ],
+        "low": -6810000,
+        "upper": {
+          "delta": 2618200,
+          "index": 2230,
+          "ref": {
+            "pair": 885,
+            "total": 164636500,
+            "pid": 24511500,
+            "outside": 140125000
+          },
+          "test": {
+            "pair": 689,
+            "total": 167254700,
+            "pid": 24251500,
+            "outside": 143003200
+          },
+          "hotPairs": 30
+        },
+        "over": 42,
+        "hottestPairsWeighted": 29.82421875,
+        "hottestPairsWeightedOver": 27.142857142857142,
+        "overByPeakWeight": [
+          [
+            0,
+            4
+          ],
+          [
+            30,
+            38
+          ]
+        ],
+        "allByPeakWeight": [
+          [
+            0,
+            1473
+          ],
+          [
+            30,
+            1561
+          ],
+          [
+            60,
+            757
+          ],
+          [
+            90,
+            239
+          ],
+          [
+            120,
+            51
+          ],
+          [
+            150,
+            14
+          ],
+          [
+            180,
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "origin": {
+      "kind": "control",
+      "cell": "win32-x64-msvc-node-series",
+      "target": "win32-x64-msvc",
+      "language": "node",
+      "mode": "series",
+      "head": "a01f428613ff723700882f682bb8f5ee3bb29b79",
+      "run": "49621513285",
+      "attempt": "1"
+    },
+    "host": {
+      "cpu": [
+        "AMD EPYC 9V74 80-Core Processor                "
+      ],
+      "kernel": "10.0.20348",
+      "image": "win22",
+      "version": "20261207.389.1",
+      "node": "247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a"
+    },
+    "raw": "b50e85006a38f95d2b9594a38da44326e45708acf2e279c2f55244c83d3cd0c3",
+    "git": "e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0",
+    "receipt": null,
+    "seconds": 670.182,
+    "busy": 1.166790513621673,
+    "p95": [
+      {
+        "pair": 116,
+        "total": 339066200,
+        "pid": 19107300,
+        "outside": 319958900
+      },
+      {
+        "pair": 130,
+        "total": 340640700,
+        "pid": 19487700,
+        "outside": 321153000
+      }
+    ],
+    "pooledP95": 339727900,
+    "tail": {
+      "n": 100,
+      "total": 350931170,
+      "pid": 19597829,
+      "outside": 331333341
+    },
+    "others": {
+      "n": 1900,
+      "total": 323362462.8947368,
+      "pid": 17745193.57894737,
+      "outside": 305617269.31578946
+    },
+    "peakWindow": {
+      "n": 60,
+      "total": 327930643.3333333,
+      "pid": 18201341.666666668,
+      "outside": 309729301.6666667
+    },
+    "peakTail": {
+      "std": 2,
+      "probe": 2
+    },
+    "peakStartOffsetLowerSeconds": 119.6163314,
+    "allOtherTimeSeconds": 0.26223030000005565,
+    "endpointRows": []
+  },
+  {
+    "origin": {
+      "kind": "control",
+      "cell": "win32-x64-msvc-node-parallel",
+      "target": "win32-x64-msvc",
+      "language": "node",
+      "mode": "parallel",
+      "head": "5c6c4eca4170d2bf00f192894f9f638e55d402fd",
+      "run": "49464405182",
+      "attempt": "1"
+    },
+    "host": {
+      "cpu": [
+        "AMD EPYC 9V45 96-Core Processor                "
+      ],
+      "kernel": "10.0.20348",
+      "image": "win22",
+      "version": "20261207.389.1",
+      "node": "247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a"
+    },
+    "raw": "3b120758a08148aaa5b10a8831f097d4f9db61286dad2e72c03cd26097dd11ac",
+    "git": "e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0",
+    "receipt": "45fb1f6e192b107e1d4f63c0ebeaf617b5f08b3bd3a26adc99f0bc0427de843d",
+    "seconds": 215.799,
+    "busy": 3.771852510901348,
+    "p95": [
+      {
+        "pair": 878,
+        "total": 111928800,
+        "pid": 16363600,
+        "outside": 95565200
+      },
+      {
+        "pair": 205,
+        "total": 112208100,
+        "pid": 16387700,
+        "outside": 95820400
+      }
+    ],
+    "pooledP95": 112058600,
+    "tail": {
+      "n": 100,
+      "total": 120434565,
+      "pid": 18278391,
+      "outside": 102156174
+    },
+    "others": {
+      "n": 1900,
+      "total": 103691614.89473684,
+      "pid": 16013912.842105264,
+      "outside": 87677702.05263157
+    },
+    "peakWindow": {
+      "n": 60,
+      "total": 108004861.66666667,
+      "pid": 16293665,
+      "outside": 91711196.66666667
+    },
+    "peakTail": {
+      "probe": 6,
+      "std": 5
+    },
+    "peakStartOffsetLowerSeconds": 37.9364584,
+    "allOtherTimeSeconds": 0.26344170000001554,
+    "endpointRows": [
+      {
+        "size": 10,
+        "overSummary": {
+          "draws": 0,
+          "fromPeakBoth": 0,
+          "fromPeakEither": 0,
+          "outsideDominant": 0,
+          "outsideOver3ms": 0
+        },
+        "upperSummary": {
+          "draws": 3,
+          "fromPeakBoth": 0,
+          "fromPeakEither": 0,
+          "outsideDominant": 3,
+          "outsideOver3ms": 0
+        },
+        "upperPairs": [
+          [
+            120,
+            906
+          ]
+        ],
+        "low": -725700,
+        "upper": {
+          "delta": 1722300,
+          "index": 4025,
+          "ref": {
+            "pair": 120,
+            "total": 111654400,
+            "pid": 16410800,
+            "outside": 95243600
+          },
+          "test": {
+            "pair": 906,
+            "total": 113376700,
+            "pid": 16756500,
+            "outside": 96620200
+          },
+          "hotPairs": 40
+        },
+        "over": 0,
+        "hottestPairsWeighted": 30.4296875,
+        "hottestPairsWeightedOver": null,
+        "overByPeakWeight": [],
+        "allByPeakWeight": [
+          [
+            0,
+            197
+          ],
+          [
+            10,
+            561
+          ],
+          [
+            20,
+            901
+          ],
+          [
+            30,
+            923
+          ],
+          [
+            40,
+            752
+          ],
+          [
+            50,
+            437
+          ],
+          [
+            60,
+            196
+          ],
+          [
+            70,
+            77
+          ],
+          [
+            80,
+            44
+          ],
+          [
+            90,
+            8
+          ]
+        ]
+      },
+      {
+        "size": 20,
+        "overSummary": {
+          "draws": 0,
+          "fromPeakBoth": 0,
+          "fromPeakEither": 0,
+          "outsideDominant": 0,
+          "outsideOver3ms": 0
+        },
+        "upperSummary": {
+          "draws": 1,
+          "fromPeakBoth": 0,
+          "fromPeakEither": 0,
+          "outsideDominant": 1,
+          "outsideOver3ms": 0
+        },
+        "upperPairs": [
+          [
+            223,
+            353
+          ]
+        ],
+        "low": -697600,
+        "upper": {
+          "delta": 1710800,
+          "index": 3903,
+          "ref": {
+            "pair": 223,
+            "total": 112862800,
+            "pid": 16182400,
+            "outside": 96680400
+          },
+          "test": {
+            "pair": 353,
+            "total": 114573600,
+            "pid": 15776000,
+            "outside": 98797600
+          },
+          "hotPairs": 30
+        },
+        "over": 0,
+        "hottestPairsWeighted": 30.6201171875,
+        "hottestPairsWeightedOver": null,
+        "overByPeakWeight": [],
+        "allByPeakWeight": [
+          [
+            0,
+            507
+          ],
+          [
+            10,
+            530
+          ],
+          [
+            20,
+            788
+          ],
+          [
+            30,
+            730
+          ],
+          [
+            40,
+            570
+          ],
+          [
+            50,
+            425
+          ],
+          [
+            60,
+            260
+          ],
+          [
+            70,
+            126
+          ],
+          [
+            80,
+            86
+          ],
+          [
+            90,
+            42
+          ],
+          [
+            100,
+            25
+          ],
+          [
+            110,
+            3
+          ],
+          [
+            120,
+            2
+          ],
+          [
+            130,
+            2
+          ]
+        ]
+      },
+      {
+        "size": 50,
+        "overSummary": {
+          "draws": 0,
+          "fromPeakBoth": 0,
+          "fromPeakEither": 0,
+          "outsideDominant": 0,
+          "outsideOver3ms": 0
+        },
+        "upperSummary": {
+          "draws": 2,
+          "fromPeakBoth": 0,
+          "fromPeakEither": 2,
+          "outsideDominant": 2,
+          "outsideOver3ms": 2
+        },
+        "upperPairs": [
+          [
+            971,
+            196
+          ]
+        ],
+        "low": -658300,
+        "upper": {
+          "delta": 1689800,
+          "index": 1572,
+          "ref": {
+            "pair": 971,
+            "total": 111953800,
+            "pid": 21349600,
+            "outside": 90604200
+          },
+          "test": {
+            "pair": 196,
+            "total": 113643600,
+            "pid": 16913900,
+            "outside": 96729700
+          },
+          "hotPairs": 30
+        },
+        "over": 0,
+        "hottestPairsWeighted": 29.82421875,
+        "hottestPairsWeightedOver": null,
+        "overByPeakWeight": [],
+        "allByPeakWeight": [
+          [
+            0,
+            1473
+          ],
+          [
+            30,
+            1561
+          ],
+          [
+            60,
+            757
+          ],
+          [
+            90,
+            239
+          ],
+          [
+            120,
+            51
+          ],
+          [
+            150,
+            14
+          ],
+          [
+            180,
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "origin": {
+      "kind": "control",
+      "cell": "win32-x64-msvc-node-series",
+      "target": "win32-x64-msvc",
+      "language": "node",
+      "mode": "series",
+      "head": "5c6c4eca4170d2bf00f192894f9f638e55d402fd",
+      "run": "49464405182",
+      "attempt": "1"
+    },
+    "host": {
+      "cpu": [
+        "AMD EPYC 9V45 96-Core Processor                "
+      ],
+      "kernel": "10.0.20348",
+      "image": "win22",
+      "version": "20261207.389.1",
+      "node": "247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a"
+    },
+    "raw": "ab537f49972f9c5c17233ac513c44193c8115a06f21eb330afea3748981c6265",
+    "git": "e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0",
+    "receipt": "99d08f15f5cbfdd51cd639595bd56c53c9e06d0a1082b9c7d1e256745f639558",
+    "seconds": 583.968,
+    "busy": 1.1348772535481397,
+    "p95": [
+      {
+        "pair": 569,
+        "total": 311512600,
+        "pid": 17730700,
+        "outside": 293781900
+      },
+      {
+        "pair": 574,
+        "total": 311010800,
+        "pid": 17651500,
+        "outside": 293359300
+      }
+    ],
+    "pooledP95": 311164300,
+    "tail": {
+      "n": 100,
+      "total": 324226386,
+      "pid": 18263021,
+      "outside": 305963365
+    },
+    "others": {
+      "n": 1900,
+      "total": 281218326.5263158,
+      "pid": 14695600.210526315,
+      "outside": 266522726.31578946
+    },
+    "peakWindow": {
+      "n": 60,
+      "total": 286452230,
+      "pid": 15172066.666666666,
+      "outside": 271280163.3333333
+    },
+    "peakTail": {
+      "std": 1,
+      "probe": 1
+    },
+    "peakStartOffsetLowerSeconds": 99.8571847,
+    "allOtherTimeSeconds": 0.26801829999999427,
+    "endpointRows": []
+  }
+]

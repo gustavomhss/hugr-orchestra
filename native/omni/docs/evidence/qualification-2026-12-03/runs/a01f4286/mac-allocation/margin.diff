@@ -1,0 +1,11 @@
+--- a/.github/workflows/omni-artifacts.yml
++++ b/.github/workflows/omni-artifacts.yml
+@@ -97,6 +97,6 @@
+   mac:
+     name: Margin ${{ matrix.replica }}-${{ matrix.target }}-${{ matrix.language }}-${{ matrix.mode }}
+-    needs: review
+-    if: needs.review.result == 'success' && needs.review.outputs.hash != '' && github.run_attempt == 1
++    needs: [review, observe]
++    if: always() && !cancelled() && needs.review.result == 'success' && needs.review.outputs.hash != '' && github.run_attempt == 1
+     strategy:
+       fail-fast: false

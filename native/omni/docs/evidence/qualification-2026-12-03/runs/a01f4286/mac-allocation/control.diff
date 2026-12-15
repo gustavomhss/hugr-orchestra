@@ -1,0 +1,11 @@
+--- a/.github/workflows/omni-artifacts.yml
++++ b/.github/workflows/omni-artifacts.yml
+@@ -69,6 +69,6 @@
+   mac:
+     name: K4 ${{ matrix.target }}-${{ matrix.language }}-${{ matrix.mode }}
+-    needs: build
+-    if: github.run_attempt == 1
++    needs: [build, observe]
++    if: always() && !cancelled() && needs.build.result == 'success' && github.run_attempt == 1
+     strategy:
+       fail-fast: false

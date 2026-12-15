@@ -1,0 +1,241 @@
+{
+  "eligible": false,
+  "kind": "Node Git lifecycle only",
+  "run": "49630217756",
+  "head": "364b0d8f85654caac9be869390f7b53103bf48d7",
+  "attempt": "1",
+  "instance": "GitHub Actions 1000120153",
+  "image": "win22",
+  "imageVersion": "20261213.394.1",
+  "cpu": [
+    "AMD EPYC 7763 64-Core Processor"
+  ],
+  "nodeHash": "247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a",
+  "gitHash": "e7a4965b06aa75ac8f1ed6799e19567c30a268e4f12412e748d162c04414d0f0",
+  "git": "git version 2.56.1.windows.2",
+  "commits": {
+    "semver": "3e64fdbfce78bfbd2eb97bdbdc50ce4d62c9831b",
+    "commander": "bd4ae263f6966183f3c9e8b105fb5ae3c568c047"
+  },
+  "setup": [
+    {
+      "ms": 2323.2457,
+      "idle": [
+        972671,
+        1001156,
+        977750,
+        998078
+      ]
+    },
+    {
+      "ms": 7334.9785,
+      "idle": [
+        977703,
+        1006203,
+        982781,
+        1003093
+      ]
+    },
+    {
+      "ms": 12340.9295,
+      "idle": [
+        982671,
+        1011171,
+        987765,
+        1008093
+      ]
+    },
+    {
+      "ms": 17354.0377,
+      "idle": [
+        987671,
+        1016203,
+        992765,
+        1013109
+      ]
+    }
+  ],
+  "paths": [
+    "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+    "C:\\Program Files\\Git\\cmd\\git.exe"
+  ],
+  "wrapperHash": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696",
+  "before": {
+    "time": "2026-12-15T19:42:03.777Z",
+    "available": 4,
+    "load": [
+      0,
+      0,
+      0
+    ],
+    "usage": [
+      {
+        "user": 33531,
+        "nice": 0,
+        "sys": 21140,
+        "idle": 987671,
+        "irq": 328
+      },
+      {
+        "user": 16062,
+        "nice": 0,
+        "sys": 9843,
+        "idle": 1016203,
+        "irq": 125
+      },
+      {
+        "user": 30671,
+        "nice": 0,
+        "sys": 18671,
+        "idle": 992765,
+        "irq": 296
+      },
+      {
+        "user": 17703,
+        "nice": 0,
+        "sys": 11296,
+        "idle": 1013109,
+        "irq": 562
+      }
+    ]
+  },
+  "after": {
+    "time": "2026-12-15T19:43:23.968Z",
+    "available": 4,
+    "load": [
+      0,
+      0,
+      0
+    ],
+    "usage": [
+      {
+        "user": 61687,
+        "nice": 0,
+        "sys": 70671,
+        "idle": 990171,
+        "irq": 531
+      },
+      {
+        "user": 42531,
+        "nice": 0,
+        "sys": 60687,
+        "idle": 1019078,
+        "irq": 312
+      },
+      {
+        "user": 56437,
+        "nice": 0,
+        "sys": 71000,
+        "idle": 994859,
+        "irq": 375
+      },
+      {
+        "user": 44093,
+        "nice": 0,
+        "sys": 62640,
+        "idle": 1015562,
+        "irq": 593
+      }
+    ]
+  },
+  "groups": {
+    "full": {
+      "median": 164954800,
+      "p95": 183056700,
+      "pipesAfterExitP95": 0,
+      "delta": {
+        "elapsed": 28650621.428571433,
+        "launch": 3418294.2857142873,
+        "waitExit": 25230756.428571433,
+        "afterExit": 1570.7142857142862,
+        "pipesAfterExit": 0
+      },
+      "lastExit": [
+        2,
+        1,
+        1,
+        2,
+        22,
+        8,
+        2,
+        10,
+        8,
+        64
+      ]
+    },
+    "wrapper": {
+      "median": 188702200,
+      "p95": 207168800,
+      "pipesAfterExitP95": 0,
+      "delta": {
+        "elapsed": 34567847.61904764,
+        "launch": 1904214.523809526,
+        "waitExit": 32662320.952380955,
+        "afterExit": 1312.1428571428569,
+        "pipesAfterExit": 0
+      },
+      "lastExit": [
+        2,
+        1,
+        5,
+        2,
+        20,
+        10,
+        5,
+        13,
+        4,
+        58
+      ]
+    },
+    "version": {
+      "median": 138131300,
+      "p95": 149837400,
+      "pipesAfterExitP95": 0,
+      "delta": {
+        "elapsed": 24150584.2857143,
+        "launch": 2879141.904761903,
+        "waitExit": 21269488.571428567,
+        "afterExit": 1953.8095238095239,
+        "pipesAfterExit": 0
+      },
+      "lastExit": [
+        0,
+        0,
+        2,
+        3,
+        2,
+        9,
+        13,
+        24,
+        31,
+        36
+      ]
+    },
+    "wrapperVersion": {
+      "median": 163749600,
+      "p95": 181492800,
+      "pipesAfterExitP95": 0,
+      "delta": {
+        "elapsed": 39441496.90476191,
+        "launch": 2124599.523809526,
+        "waitExit": 37313395,
+        "afterExit": 3502.380952380953,
+        "pipesAfterExit": 0
+      },
+      "lastExit": [
+        0,
+        2,
+        4,
+        9,
+        9,
+        9,
+        15,
+        21,
+        20,
+        31
+      ]
+    }
+  },
+  "complete": true,
+  "hash": "bcb35cf4d4483982c8dfd4774cccad1534a939ba22a8c2886489f4d7ceb6216e"
+}

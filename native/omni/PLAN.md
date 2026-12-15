@@ -1,5 +1,19 @@
 # hugr-omni — Plano de execução
 
+## 15/12/2026 · diagnóstico do Node x64 e alocação dos Macs
+
+A [atribuição dos postos](docs/evidence/qualification-2026-12-03/runs/a01f4286/windows-node/README.md)
+localizou o limite de 3,1212 ms nos pares 206 e 193. A parcela de PID foi −0,1793 ms e
+o restante +3,3005 ms. No [diagnóstico independente](docs/evidence/qualification-2026-12-03/runs/364b0d8f/README.md)
+com o Git de K4, a maior parte da variação ocorreu até a entrega do evento exit.
+Os diagnósticos não pontuam. Nenhuma alteração de código do produto ou critério.
+
+Os [dois cancelamentos](docs/evidence/qualification-2026-12-03/runs/a01f4286/mac-allocation/README.md)
+ocorreram sem VM, no Mac ARM64 Node paralelo e no Intel Node série. Os cinco jobs Lean e as
+quatro auditorias técnicas Linux passaram. Os [manifestos Rust ARM64](docs/evidence/qualification-2026-12-03/runs/a01f4286/rust-sizes/)
+confirmam 12 mil e 16 mil no Windows. Conferir os recibos finais no mesmo run 49621513285.
+Sem reposição de células, margem, oficial, merge, tag, staging ou publicação.
+
 ## 15/12/2026 · calibração ARM64 e admissão condicional no Actions
 
 Acompanhar os dois workflows existentes. Consultar tentativa 1, SHA e resultados de
