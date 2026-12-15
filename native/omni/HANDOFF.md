@@ -1,5 +1,14 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## 15/12/2026 · revisão ARM64 congelada antes da calibração
+
+O titular aprovou os [25 tamanhos](docs/evidence/qualification-2026-12-03/runs/661ca4bf/frozen.json)
+e a antecipação do Node paralelo na fila do Mac ARM64. Mudam três quantidades Rust ARM64,
+8 mil no Mac paralelo, 12 mil no Windows paralelo e 16 mil no Windows série. A calibração
+anterior permanece encerrada. Uma calibração completa da [revisão](docs/k4-v4.md)
+com os mesmos limites. Somente após sucesso integral e auditoria dos recibos originais
+admitir a margem A e B. Sem repetição, oficial, merge, tag, staging ou publicação.
+
 ## 15/12/2026 · projeção ARM64 concluída, revisão pendente
 
 [49617642503](docs/evidence/qualification-2026-12-03/runs/661ca4bf/README.md) usou

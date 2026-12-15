@@ -15,7 +15,9 @@ use crate::setup::{K4_WARM, Mode};
 
 const WIDTH: usize = 10;
 // The parent binds each cell to its exact count in the frozen sizing reports.
-const COUNTS: [u32; 9] = [1_000, 2_000, 4_000, 10_000, 12_000, 16_000, 24_000, 48_000, 64_000];
+const COUNTS: [u32; 10] = [
+    1_000, 2_000, 4_000, 8_000, 10_000, 12_000, 16_000, 24_000, 48_000, 64_000,
+];
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
 
 fn default_samples() -> u32 {

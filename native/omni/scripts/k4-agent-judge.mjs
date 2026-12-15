@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 const WARM = 30;
 // Never infer N from the wire: a truncated large run cannot qualify as a smaller one.
-const COUNTS = [1_000, 2_000, 4_000, 10_000, 12_000, 16_000, 24_000, 48_000, 64_000];
+const COUNTS = [1_000, 2_000, 4_000, 8_000, 10_000, 12_000, 16_000, 24_000, 48_000, 64_000];
 const POSITION = 4;
 const DELAY_NS = 20_000_000;
 const FIELDS = ["arm", "matched", "mode", "pair", "phase", "pidNs", "totalNs"];

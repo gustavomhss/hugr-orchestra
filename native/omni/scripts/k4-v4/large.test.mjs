@@ -49,10 +49,10 @@ test("48k control uses exact independent ranks, 30 warmups and only the final in
 });
 
 test("the planned count is explicit and limited to the frozen sizes", () => {
-  for (const samples of [0, null, false, 1000.5, "48000", 47_999, 8_000, 32_000, 128_000]) {
+  for (const samples of [0, null, false, 1000.5, "48000", 47_999, 7_999, 8_001, 32_000, 128_000]) {
     assert.throws(() => judgeAgent([], "margin", "parallel", samples), /sample count/);
   }
-  for (const samples of [1000, 2000, 4000, 10000, 12000, 16000, 24000, 48000, 64000]) {
+  for (const samples of [1000, 2000, 4000, 8000, 10000, 12000, 16000, 24000, 48000, 64000]) {
     assert.throws(() => judgeAgent([], "official", "parallel", samples), /record count/);
   }
 });
