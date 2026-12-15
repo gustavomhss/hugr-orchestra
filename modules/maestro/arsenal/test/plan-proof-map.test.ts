@@ -55,6 +55,59 @@ test("a proposed Task uses exact distinct lines, not substrings or inferred chec
   expect(await read(extended)).toMatchObject({ rows: [{ id: item.id }, { id: extra.id, instruction: "unlinked", oracle: "unlinked" }] })
 })
 
+test("two distinct quoted lines do not attest a swapped Task pairing, even under a matching artifact pin", async () => {
+  const second = { id: "AC-10", test: "bun test header" }
+  const other = { item: second.id, instruction: "Keep the header." }
+  const items = [item, second]
+  const links = [link, other]
+  const proof = (lines: string[]) => {
+    const artifact = lines.join("\r\n")
+    return read({ ...task, items, links, artifact, expectedSha256: digest(artifact) })
+  }
+  expect(await proof([link.instruction, item.test, other.instruction, second.test])).toMatchObject({
+    rows: [{ oracle: "quoted" }, { oracle: "quoted" }],
+  })
+  expect(await proof([link.instruction, second.test, other.instruction, item.test])).toMatchObject({
+    identity: "matched", rows: [{ oracle: "unassociated" }, { oracle: "unassociated" }],
+  })
+  expect(await proof([link.instruction, "unrelated", item.test, other.instruction, second.test])).toMatchObject({
+    rows: [{ oracle: "unassociated" }, { oracle: "quoted" }],
+  })
+})
+
+test("a rendered Task binds the exact criterion label, grading kind and immediately following line", async () => {
+  const second = { id: "AC-10", test: "Compare the export.", judged: true }
+  const items = [item, second]
+  const links = [
+    { item: item.id, instruction: "[AC-1] Preserve cents." },
+    { item: second.id, instruction: "[AC-10] Keep the header." },
+  ]
+  const firstHeader = "Proposed check for AC-1 (project-root command):"
+  const secondHeader = "Proposed check for AC-10 (independent judgment):"
+  const proof = (checks: string[]) => read({
+    ...task, items, links, artifact: [...links.map((entry) => entry.instruction), ...checks].join("\n"),
+  })
+  expect(await proof([firstHeader, item.test, secondHeader, second.test])).toMatchObject({
+    rows: [{ oracle: "quoted" }, { oracle: "quoted" }],
+  })
+  expect(await proof([firstHeader, second.test, secondHeader, item.test])).toMatchObject({
+    rows: [{ oracle: "unassociated" }, { oracle: "unassociated" }],
+  })
+  expect(await proof([firstHeader, item.test, secondHeader.replace("independent judgment", "project-root command"), second.test]))
+    .toMatchObject({ rows: [{ oracle: "quoted" }, { oracle: "unassociated" }] })
+  expect(await proof([firstHeader, item.test, secondHeader, second.test, firstHeader, "other"]))
+    .toMatchObject({ rows: [{ oracle: "ambiguous" }, { oracle: "quoted" }] })
+  expect(await proof([firstHeader, item.test, secondHeader, second.test, "[AC-1] Different."]))
+    .toMatchObject({ rows: [{ instruction: "ambiguous", oracle: "ambiguous" }, { oracle: "quoted" }] })
+  expect(await proof([firstHeader.slice(0, -1), item.test, secondHeader, second.test]))
+    .toMatchObject({ rows: [{ oracle: "ambiguous" }, { oracle: "ambiguous" }] })
+  const shared = "Proposed check for AC-10 (project-root command), AC-1 (project-root command):"
+  expect(await read({
+    ...task, items: [item, { ...item, id: second.id }], links,
+    artifact: [...links.map((entry) => entry.instruction), shared, item.test].join("\n"),
+  })).toMatchObject({ rows: [{ oracle: "quoted" }, { oracle: "quoted" }] })
+})
+
 test("global brief, self-check, legacy dod and unrelated gates cannot fill a step-local gap", async () => {
   const other = { id: first.id, self_check: [link.instruction], dod: [{ cmd: item.test }], checklist: [{ id: "download", cmd: "bun test download" }] }
   expect(await sprint({ brief: link.instruction, work_packages: [other] })).toMatchObject({
