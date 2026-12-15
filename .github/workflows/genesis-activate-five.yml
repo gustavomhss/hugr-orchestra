@@ -24,7 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir "$RUNNER_TEMP/atlas-five"
-          cp docs/atlas-genesis-requalification/merge-maintenance/20261213/isolated-release/{activate.py,ratification.json} "$RUNNER_TEMP/atlas-five/"
+          cp docs/atlas-genesis-requalification/merge-maintenance/20261213/isolated-release/{activate.py,ratification.json,recipient.pem} "$RUNNER_TEMP/atlas-five/"
           echo "5641a660a049c300c12a5c8feba1274ff6710f65c8657dbf3d214a997e9efd4d  $RUNNER_TEMP/atlas-five/ratification.json" | sha256sum -c -
           git archive 59a506379ae3e8bf55b0e8e4996021751334e996:docs/atlas-genesis-requalification/merge-maintenance/20261213 genesis-bindings | tar -xf - -C "$RUNNER_TEMP/atlas-five"
           cp docs/atlas-genesis-requalification/merge-maintenance/20261213/installed-five-stores.ts "$RUNNER_TEMP/atlas-five/install.ts"
@@ -45,6 +45,26 @@ jobs:
         run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16836757322/zip" > "$RUNNER_TEMP/atlas-five/five.zip"
       - name: Publish approved manifests, activate and read back from the installed Desktop
         run: python3 -B "$RUNNER_TEMP/atlas-five/activate.py"
+      - name: Seal the verified portable installation for the requesting operator
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/atlas-five"
+          echo "35b017c963fb71d157f5a5bada164802af7bf2c0438820f89b11ffbec7ffe7a6  recipient.pem" | sha256sum -c -
+          test -s receipts/readback.json
+          test -s unmounted/bundle.json
+          (cd unmounted && zip -q -r ../atlas-genesis.zip bundle.json carrier stores)
+          sha256sum atlas-genesis.zip > receipts/archive.sha256
+          openssl cms -encrypt -binary -aes-256-gcm -outform DER -in atlas-genesis.zip -out atlas-genesis.cms recipient.pem
+          sha256sum atlas-genesis.cms > receipts/transport.sha256
+          split -b 24M -d -a 3 atlas-genesis.cms part-
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: genesis-sealed-operator-copy
+          path: ${{ runner.temp }}/atlas-five/part-*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
       - name: Save only identities, digests and operation receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
