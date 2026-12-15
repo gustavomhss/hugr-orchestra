@@ -1,5 +1,15 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## 15/12/2026 · dimensionamento Intel após isolamento completo
+
+[Adendo congelado antes da coleta](docs/k4-v4.md) e [recibos de 49460472222](docs/evidence/qualification-2026-12-03/runs/ae10bdb3/README.md).
+Uma VM Intel nova por linguagem em paralelo, tentativa 1. Node e Rust passaram no A/A e
+nos negativos. O primeiro N suficiente na grade foi 48.000 pares por série. As outras 23
+quantidades foram preservadas. A estimativa congelada excede seis horas para ambas as séries.
+Ela multiplica a espera inicial, que só ocorre uma vez. Mesmo separando esse custo, a projeção
+com reserva para Rust é 372 minutos. Capacidade inconclusiva. Preservar os dados e o
+veredito. Não repetir a coleta. Sem campanha de calibração, margem, oficial ou publicação.
+
 ## 15/12/2026 · K4 v4 congelado e dimensionado
 
 [Protocolo](docs/k4-v4.md) com os mesmos limites e duas VMs independentes por alvo.

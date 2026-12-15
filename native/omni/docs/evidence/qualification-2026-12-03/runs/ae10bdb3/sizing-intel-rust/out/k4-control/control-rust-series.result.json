@@ -1,0 +1,900 @@
+{
+  "name": "control-rust-series",
+  "language": "rust",
+  "mode": "series",
+  "phase": "control",
+  "command": "/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/omni-qa",
+  "args": [
+    "k4-agent",
+    "/Users/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/k4-control/control-rust-series.json"
+  ],
+  "binaryHash": "3ca74b93ab1a0d8682b88885984adcc86011ca339442be5ee22bbd929aa96582",
+  "configHash": "07d94dd76db3b5cba38941b937bca0499e502417c02f00a5531b23b44f734643",
+  "git": "/usr/local/Cellar/git/2.55.0/bin/git",
+  "gitHash": "8a96263130d389f336c402eda9c06357e2f1b829187c730d1b247bfd53874116",
+  "commits": {
+    "semver": "3e64fdbfce78bfbd2eb97bdbdc50ce4d62c9831b",
+    "commander": "bd4ae263f6966183f3c9e8b105fb5ae3c568c047"
+  },
+  "started": "2026-12-15T04:07:37.102Z",
+  "setup": [
+    {
+      "ms": 1531.766083,
+      "idle": [
+        17540,
+        23260,
+        25170,
+        27480
+      ]
+    },
+    {
+      "ms": 6532.324288,
+      "idle": [
+        19500,
+        25650,
+        27840,
+        30640
+      ]
+    },
+    {
+      "ms": 11533.432392,
+      "idle": [
+        20700,
+        27120,
+        30440,
+        32520
+      ]
+    },
+    {
+      "ms": 16534.56604,
+      "idle": [
+        21600,
+        29050,
+        31860,
+        33980
+      ]
+    },
+    {
+      "ms": 21536.839903,
+      "idle": [
+        21750,
+        29250,
+        32090,
+        34160
+      ]
+    },
+    {
+      "ms": 26539.09263,
+      "idle": [
+        21810,
+        29380,
+        32180,
+        34340
+      ]
+    },
+    {
+      "ms": 31539.411763,
+      "idle": [
+        21810,
+        29380,
+        32200,
+        34340
+      ]
+    },
+    {
+      "ms": 36540.865128,
+      "idle": [
+        22380,
+        29990,
+        32900,
+        35090
+      ]
+    },
+    {
+      "ms": 41542.565004,
+      "idle": [
+        22380,
+        29990,
+        32900,
+        35090
+      ]
+    },
+    {
+      "ms": 46565.373721,
+      "idle": [
+        22380,
+        30000,
+        32900,
+        35100
+      ]
+    },
+    {
+      "ms": 51578.581453,
+      "idle": [
+        22380,
+        30000,
+        32910,
+        35100
+      ]
+    },
+    {
+      "ms": 56579.44265,
+      "idle": [
+        22530,
+        30140,
+        33140,
+        35340
+      ]
+    },
+    {
+      "ms": 61580.343356,
+      "idle": [
+        23170,
+        30870,
+        33900,
+        36090
+      ]
+    },
+    {
+      "ms": 66589.854851,
+      "idle": [
+        23680,
+        31460,
+        34450,
+        36770
+      ]
+    },
+    {
+      "ms": 71590.633533,
+      "idle": [
+        23860,
+        31730,
+        34800,
+        37170
+      ]
+    },
+    {
+      "ms": 76603.925953,
+      "idle": [
+        23860,
+        31730,
+        34800,
+        37170
+      ]
+    },
+    {
+      "ms": 81605.894481,
+      "idle": [
+        23860,
+        31730,
+        34800,
+        37170
+      ]
+    },
+    {
+      "ms": 86610.966495,
+      "idle": [
+        24180,
+        32010,
+        35130,
+        37550
+      ]
+    },
+    {
+      "ms": 91611.286455,
+      "idle": [
+        25150,
+        33080,
+        36350,
+        38960
+      ]
+    },
+    {
+      "ms": 96612.560035,
+      "idle": [
+        25490,
+        33640,
+        37000,
+        39690
+      ]
+    },
+    {
+      "ms": 101613.539386,
+      "idle": [
+        27550,
+        35760,
+        39230,
+        42170
+      ]
+    },
+    {
+      "ms": 106614.343378,
+      "idle": [
+        29330,
+        37710,
+        42170,
+        45150
+      ]
+    },
+    {
+      "ms": 111615.65351,
+      "idle": [
+        31840,
+        40510,
+        45160,
+        48290
+      ]
+    },
+    {
+      "ms": 116617.329216,
+      "idle": [
+        35140,
+        43310,
+        48720,
+        52240
+      ]
+    },
+    {
+      "ms": 121618.308031,
+      "idle": [
+        38190,
+        46590,
+        51010,
+        55940
+      ]
+    },
+    {
+      "ms": 126619.048846,
+      "idle": [
+        41820,
+        50730,
+        55450,
+        60500
+      ]
+    },
+    {
+      "ms": 131619.836344,
+      "idle": [
+        44530,
+        53800,
+        59090,
+        64130
+      ]
+    },
+    {
+      "ms": 136621.054739,
+      "idle": [
+        47450,
+        57440,
+        62780,
+        68680
+      ]
+    },
+    {
+      "ms": 141622.646807,
+      "idle": [
+        50790,
+        61500,
+        66400,
+        73020
+      ]
+    },
+    {
+      "ms": 146623.956499,
+      "idle": [
+        53990,
+        65440,
+        70500,
+        77570
+      ]
+    },
+    {
+      "ms": 151630.71501,
+      "idle": [
+        56870,
+        69030,
+        73570,
+        81610
+      ]
+    },
+    {
+      "ms": 156631.660793,
+      "idle": [
+        59880,
+        73040,
+        76980,
+        86050
+      ]
+    },
+    {
+      "ms": 161633.020507,
+      "idle": [
+        61980,
+        76700,
+        80800,
+        90430
+      ]
+    },
+    {
+      "ms": 166633.839035,
+      "idle": [
+        65660,
+        80740,
+        84650,
+        94740
+      ]
+    },
+    {
+      "ms": 171634.660553,
+      "idle": [
+        70540,
+        85640,
+        89280,
+        99650
+      ]
+    },
+    {
+      "ms": 176635.422668,
+      "idle": [
+        73340,
+        88670,
+        92890,
+        103370
+      ]
+    },
+    {
+      "ms": 181636.429195,
+      "idle": [
+        76280,
+        92070,
+        96640,
+        107910
+      ]
+    },
+    {
+      "ms": 186637.753938,
+      "idle": [
+        79590,
+        95380,
+        100130,
+        111520
+      ]
+    },
+    {
+      "ms": 191639.383994,
+      "idle": [
+        84470,
+        100280,
+        105050,
+        116470
+      ]
+    },
+    {
+      "ms": 196640.001227,
+      "idle": [
+        87140,
+        103100,
+        108590,
+        120450
+      ]
+    },
+    {
+      "ms": 201641.200799,
+      "idle": [
+        90960,
+        106960,
+        112890,
+        124960
+      ]
+    },
+    {
+      "ms": 206641.919981,
+      "idle": [
+        94300,
+        110890,
+        117030,
+        129400
+      ]
+    },
+    {
+      "ms": 211642.808282,
+      "idle": [
+        96700,
+        115010,
+        120980,
+        133330
+      ]
+    },
+    {
+      "ms": 216644.672053,
+      "idle": [
+        99760,
+        118710,
+        123900,
+        137370
+      ]
+    },
+    {
+      "ms": 221646.523032,
+      "idle": [
+        104450,
+        123480,
+        128790,
+        142260
+      ]
+    },
+    {
+      "ms": 226647.699743,
+      "idle": [
+        108280,
+        127430,
+        132940,
+        146420
+      ]
+    },
+    {
+      "ms": 231649.717039,
+      "idle": [
+        112340,
+        131590,
+        137670,
+        151260
+      ]
+    }
+  ],
+  "before": {
+    "time": "2026-12-15T04:11:27.348Z",
+    "available": 4,
+    "load": [
+      2.69580078125,
+      15.77001953125,
+      10.35693359375
+    ],
+    "usage": [
+      {
+        "user": 132800,
+        "nice": 0,
+        "sys": 99880,
+        "idle": 112340,
+        "irq": 0
+      },
+      {
+        "user": 125750,
+        "nice": 0,
+        "sys": 87920,
+        "idle": 131600,
+        "irq": 0
+      },
+      {
+        "user": 122090,
+        "nice": 0,
+        "sys": 85830,
+        "idle": 137680,
+        "irq": 0
+      },
+      {
+        "user": 115650,
+        "nice": 0,
+        "sys": 79220,
+        "idle": 151270,
+        "irq": 0
+      }
+    ]
+  },
+  "after": {
+    "time": "2026-12-15T04:17:00.964Z",
+    "available": 4,
+    "load": [
+      6.23291015625,
+      10.23974609375,
+      9.3671875
+    ],
+    "usage": [
+      {
+        "user": 239070,
+        "nice": 0,
+        "sys": 182160,
+        "idle": 255060,
+        "irq": 0
+      },
+      {
+        "user": 222950,
+        "nice": 0,
+        "sys": 162690,
+        "idle": 291120,
+        "irq": 0
+      },
+      {
+        "user": 175340,
+        "nice": 0,
+        "sys": 131750,
+        "idle": 370300,
+        "irq": 0
+      },
+      {
+        "user": 159150,
+        "nice": 0,
+        "sys": 115360,
+        "idle": 403670,
+        "irq": 0
+      }
+    ]
+  },
+  "finished": "2026-12-15T04:17:00.964Z",
+  "status": 0,
+  "rawHash": "6d9a03e7ee77668d6f82b80987b080b381e22c1ddfee8b9b76e7f05006dae8b8",
+  "result": {
+    "pass": true,
+    "metrics": [
+      {
+        "name": "total.p50",
+        "standardNs": 146061819,
+        "probeNs": 146372207,
+        "limitNs": 149061819,
+        "marginNs": 2689612,
+        "pass": true
+      },
+      {
+        "name": "total.p95",
+        "standardNs": 253202484,
+        "probeNs": 239425264,
+        "limitNs": 256202484,
+        "marginNs": 16777220,
+        "pass": true
+      },
+      {
+        "name": "pid[0].p50",
+        "standardNs": 1223132,
+        "probeNs": 1223347,
+        "limitNs": 1528915,
+        "marginNs": 305568,
+        "pass": true
+      },
+      {
+        "name": "pid[0].p95",
+        "standardNs": 1981564,
+        "probeNs": 2223745,
+        "limitNs": 2476955,
+        "marginNs": 253210,
+        "pass": true
+      },
+      {
+        "name": "pid[1].p50",
+        "standardNs": 1152887,
+        "probeNs": 1145666,
+        "limitNs": 1452887,
+        "marginNs": 307221,
+        "pass": true
+      },
+      {
+        "name": "pid[1].p95",
+        "standardNs": 2102124,
+        "probeNs": 2049859,
+        "limitNs": 2627655,
+        "marginNs": 577796,
+        "pass": true
+      },
+      {
+        "name": "pid[2].p50",
+        "standardNs": 1146349,
+        "probeNs": 1166742,
+        "limitNs": 1446349,
+        "marginNs": 279607,
+        "pass": true
+      },
+      {
+        "name": "pid[2].p95",
+        "standardNs": 1941409,
+        "probeNs": 1968369,
+        "limitNs": 2426761.25,
+        "marginNs": 458392.25,
+        "pass": true
+      },
+      {
+        "name": "pid[3].p50",
+        "standardNs": 1158713,
+        "probeNs": 1150374,
+        "limitNs": 1458713,
+        "marginNs": 308339,
+        "pass": true
+      },
+      {
+        "name": "pid[3].p95",
+        "standardNs": 2097913,
+        "probeNs": 1881268,
+        "limitNs": 2622391.25,
+        "marginNs": 741123.25,
+        "pass": true
+      },
+      {
+        "name": "pid[4].p50",
+        "standardNs": 1157991,
+        "probeNs": 1152679,
+        "limitNs": 1457991,
+        "marginNs": 305312,
+        "pass": true
+      },
+      {
+        "name": "pid[4].p95",
+        "standardNs": 1994402,
+        "probeNs": 1906822,
+        "limitNs": 2493002.5,
+        "marginNs": 586180.5,
+        "pass": true
+      },
+      {
+        "name": "pid[5].p50",
+        "standardNs": 1244241,
+        "probeNs": 1239738,
+        "limitNs": 1555301.25,
+        "marginNs": 315563.25,
+        "pass": true
+      },
+      {
+        "name": "pid[5].p95",
+        "standardNs": 2021234,
+        "probeNs": 2183246,
+        "limitNs": 2526542.5,
+        "marginNs": 343296.5,
+        "pass": true
+      },
+      {
+        "name": "pid[6].p50",
+        "standardNs": 1133061,
+        "probeNs": 1162552,
+        "limitNs": 1433061,
+        "marginNs": 270509,
+        "pass": true
+      },
+      {
+        "name": "pid[6].p95",
+        "standardNs": 1960110,
+        "probeNs": 2132350,
+        "limitNs": 2450137.5,
+        "marginNs": 317787.5,
+        "pass": true
+      },
+      {
+        "name": "pid[7].p50",
+        "standardNs": 1144123,
+        "probeNs": 1157221,
+        "limitNs": 1444123,
+        "marginNs": 286902,
+        "pass": true
+      },
+      {
+        "name": "pid[7].p95",
+        "standardNs": 2029765,
+        "probeNs": 1838293,
+        "limitNs": 2537206.25,
+        "marginNs": 698913.25,
+        "pass": true
+      },
+      {
+        "name": "pid[8].p50",
+        "standardNs": 1140944,
+        "probeNs": 1151251,
+        "limitNs": 1440944,
+        "marginNs": 289693,
+        "pass": true
+      },
+      {
+        "name": "pid[8].p95",
+        "standardNs": 2125385,
+        "probeNs": 1886994,
+        "limitNs": 2656731.25,
+        "marginNs": 769737.25,
+        "pass": true
+      },
+      {
+        "name": "pid[9].p50",
+        "standardNs": 1145662,
+        "probeNs": 1156204,
+        "limitNs": 1445662,
+        "marginNs": 289458,
+        "pass": true
+      },
+      {
+        "name": "pid[9].p95",
+        "standardNs": 2070728,
+        "probeNs": 2025033,
+        "limitNs": 2588410,
+        "marginNs": 563377,
+        "pass": true
+      }
+    ],
+    "baselinePass": true,
+    "negative": {
+      "pass": true,
+      "injectedNs": 20000086,
+      "position": 4,
+      "replayedSamples": 1000,
+      "isolated": true,
+      "failures": [
+        "total.p50",
+        "total.p95",
+        "pid[4].p50",
+        "pid[4].p95"
+      ],
+      "metrics": [
+        {
+          "name": "total.p50",
+          "standardNs": 146061819,
+          "probeNs": 166372293,
+          "limitNs": 149061819,
+          "marginNs": -17310474,
+          "pass": false
+        },
+        {
+          "name": "total.p95",
+          "standardNs": 253202484,
+          "probeNs": 259425350,
+          "limitNs": 256202484,
+          "marginNs": -3222866,
+          "pass": false
+        },
+        {
+          "name": "pid[0].p50",
+          "standardNs": 1223132,
+          "probeNs": 1223347,
+          "limitNs": 1528915,
+          "marginNs": 305568,
+          "pass": true
+        },
+        {
+          "name": "pid[0].p95",
+          "standardNs": 1981564,
+          "probeNs": 2223745,
+          "limitNs": 2476955,
+          "marginNs": 253210,
+          "pass": true
+        },
+        {
+          "name": "pid[1].p50",
+          "standardNs": 1152887,
+          "probeNs": 1145666,
+          "limitNs": 1452887,
+          "marginNs": 307221,
+          "pass": true
+        },
+        {
+          "name": "pid[1].p95",
+          "standardNs": 2102124,
+          "probeNs": 2049859,
+          "limitNs": 2627655,
+          "marginNs": 577796,
+          "pass": true
+        },
+        {
+          "name": "pid[2].p50",
+          "standardNs": 1146349,
+          "probeNs": 1166742,
+          "limitNs": 1446349,
+          "marginNs": 279607,
+          "pass": true
+        },
+        {
+          "name": "pid[2].p95",
+          "standardNs": 1941409,
+          "probeNs": 1968369,
+          "limitNs": 2426761.25,
+          "marginNs": 458392.25,
+          "pass": true
+        },
+        {
+          "name": "pid[3].p50",
+          "standardNs": 1158713,
+          "probeNs": 1150374,
+          "limitNs": 1458713,
+          "marginNs": 308339,
+          "pass": true
+        },
+        {
+          "name": "pid[3].p95",
+          "standardNs": 2097913,
+          "probeNs": 1881268,
+          "limitNs": 2622391.25,
+          "marginNs": 741123.25,
+          "pass": true
+        },
+        {
+          "name": "pid[4].p50",
+          "standardNs": 1157991,
+          "probeNs": 21152765,
+          "limitNs": 1457991,
+          "marginNs": -19694774,
+          "pass": false
+        },
+        {
+          "name": "pid[4].p95",
+          "standardNs": 1994402,
+          "probeNs": 21906908,
+          "limitNs": 2493002.5,
+          "marginNs": -19413905.5,
+          "pass": false
+        },
+        {
+          "name": "pid[5].p50",
+          "standardNs": 1244241,
+          "probeNs": 1239738,
+          "limitNs": 1555301.25,
+          "marginNs": 315563.25,
+          "pass": true
+        },
+        {
+          "name": "pid[5].p95",
+          "standardNs": 2021234,
+          "probeNs": 2183246,
+          "limitNs": 2526542.5,
+          "marginNs": 343296.5,
+          "pass": true
+        },
+        {
+          "name": "pid[6].p50",
+          "standardNs": 1133061,
+          "probeNs": 1162552,
+          "limitNs": 1433061,
+          "marginNs": 270509,
+          "pass": true
+        },
+        {
+          "name": "pid[6].p95",
+          "standardNs": 1960110,
+          "probeNs": 2132350,
+          "limitNs": 2450137.5,
+          "marginNs": 317787.5,
+          "pass": true
+        },
+        {
+          "name": "pid[7].p50",
+          "standardNs": 1144123,
+          "probeNs": 1157221,
+          "limitNs": 1444123,
+          "marginNs": 286902,
+          "pass": true
+        },
+        {
+          "name": "pid[7].p95",
+          "standardNs": 2029765,
+          "probeNs": 1838293,
+          "limitNs": 2537206.25,
+          "marginNs": 698913.25,
+          "pass": true
+        },
+        {
+          "name": "pid[8].p50",
+          "standardNs": 1140944,
+          "probeNs": 1151251,
+          "limitNs": 1440944,
+          "marginNs": 289693,
+          "pass": true
+        },
+        {
+          "name": "pid[8].p95",
+          "standardNs": 2125385,
+          "probeNs": 1886994,
+          "limitNs": 2656731.25,
+          "marginNs": 769737.25,
+          "pass": true
+        },
+        {
+          "name": "pid[9].p50",
+          "standardNs": 1145662,
+          "probeNs": 1156204,
+          "limitNs": 1445662,
+          "marginNs": 289458,
+          "pass": true
+        },
+        {
+          "name": "pid[9].p95",
+          "standardNs": 2070728,
+          "probeNs": 2025033,
+          "limitNs": 2588410,
+          "marginNs": 563377,
+          "pass": true
+        }
+      ]
+    }
+  },
+  "pass": true
+}

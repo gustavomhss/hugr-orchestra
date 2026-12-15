@@ -1,0 +1,825 @@
+{
+  "kind": "Intel prospective sizing only",
+  "protocol": "6d15c5e0afac64cabddcf1ba9361defc7b440183c5336209334cfb1a639218c3",
+  "original": "cd800c84b9656e63ac5f2dcc7cc7a434427cb836bf6156d1632490d3411fd01b",
+  "inputs": [
+    {
+      "job": 152255987535,
+      "language": "node",
+      "receipt": "fd186ae607a9142a00c8176c54f74532e9bbfc234b6ee4805088bca4bb20a50a",
+      "raw": "14f417be5b4b88595b4befd844afecb33ce9db6e3be5e78bb94ac9ab06794a6f",
+      "git": "8a96263130d389f336c402eda9c06357e2f1b829187c730d1b247bfd53874116",
+      "milliseconds": 433076,
+      "aa": true,
+      "negative": true,
+      "failures": []
+    },
+    {
+      "job": 152255987041,
+      "language": "rust",
+      "receipt": "79488104b01301d3f3f250264d9ec031460774bad2d55a2fdca84906c8c3d605",
+      "raw": "6d9a03e7ee77668d6f82b80987b080b381e22c1ddfee8b9b76e7f05006dae8b8",
+      "git": "8a96263130d389f336c402eda9c06357e2f1b829187c730d1b247bfd53874116",
+      "milliseconds": 563862,
+      "aa": true,
+      "negative": true,
+      "failures": []
+    }
+  ],
+  "source": "ae10bdb39611786a3c31e171f1424235b211f27b",
+  "run": "49460472222",
+  "attempt": "1",
+  "cells": [
+    {
+      "cell": "darwin-x64-node-series",
+      "ms": 433076,
+      "required": 48000,
+      "feasiblePairs": 32000,
+      "fits": false,
+      "trials": [
+        {
+          "n": 1000,
+          "rawMinutes": 7.217933333333334,
+          "plannedMinutes": 39.383313333333334,
+          "worst": {
+            "run": "49460472222",
+            "size": 50,
+            "name": "total.p95",
+            "ratio": 4.356095666666667
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 3.5946593333333334
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 3.769789333333333
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 4.356095666666667
+            }
+          ]
+        },
+        {
+          "n": 2000,
+          "rawMinutes": 14.225635598705502,
+          "plannedMinutes": 48.493326278317156,
+          "worst": {
+            "run": "49460472222",
+            "size": 50,
+            "name": "total.p95",
+            "ratio": 2.619757
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 2.563584666666667
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 2.611868
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 2.619757
+            }
+          ]
+        },
+        {
+          "n": 4000,
+          "rawMinutes": 28.24104012944984,
+          "plannedMinutes": 66.71335216828479,
+          "worst": {
+            "run": "49460472222",
+            "size": 10,
+            "name": "total.p95",
+            "ratio": 1.9748833333333333
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 1.9748833333333333
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 1.9110823333333333
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 1.905698
+            }
+          ]
+        },
+        {
+          "n": 8000,
+          "rawMinutes": 56.27184919093851,
+          "plannedMinutes": 103.15340394822006,
+          "worst": {
+            "run": "49460472222",
+            "size": 10,
+            "name": "total.p95",
+            "ratio": 1.5008276666666667
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 1.5008276666666667
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 1.4279253333333333
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 1.4444083333333333
+            }
+          ]
+        },
+        {
+          "n": 10000,
+          "rawMinutes": 70.28725372168284,
+          "plannedMinutes": 121.3734298381877,
+          "worst": {
+            "run": "49460472222",
+            "size": 10,
+            "name": "total.p95",
+            "ratio": 1.38697
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 1.38697
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 1.3748666666666667
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 1.3364433333333334
+            }
+          ]
+        },
+        {
+          "n": 12000,
+          "rawMinutes": 84.30265825242718,
+          "plannedMinutes": 139.59345572815533,
+          "worst": {
+            "run": "49460472222",
+            "size": 10,
+            "name": "total.p95",
+            "ratio": 1.2871053333333333
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 1.2871053333333333
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 1.2496553333333333
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 1.2496553333333333
+            }
+          ]
+        },
+        {
+          "n": 16000,
+          "rawMinutes": 112.33346731391586,
+          "plannedMinutes": 176.03350750809062,
+          "worst": {
+            "run": "49460472222",
+            "size": 10,
+            "name": "total.p95",
+            "ratio": 1.2416456666666666
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 1.2416456666666666
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 1.1798666666666666
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 1.170415
+            }
+          ]
+        },
+        {
+          "n": 24000,
+          "rawMinutes": 168.3950854368932,
+          "plannedMinutes": 248.91361106796117,
+          "worst": {
+            "run": "49460472222",
+            "size": 10,
+            "name": "total.p95",
+            "ratio": 1.1156846666666667
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 1.1156846666666667
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 1.066539
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 1.065158
+            }
+          ]
+        },
+        {
+          "n": 32000,
+          "rawMinutes": 224.45670355987056,
+          "plannedMinutes": 321.7937146278317,
+          "worst": {
+            "run": "49460472222",
+            "size": 20,
+            "name": "total.p95",
+            "ratio": 1.0588816666666667
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 1.0408823333333332
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 1.0588816666666667
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 1.0103666666666666
+            }
+          ]
+        },
+        {
+          "n": 48000,
+          "rawMinutes": 336.57993980582523,
+          "plannedMinutes": 467.5539217475728,
+          "worst": {
+            "run": "49460472222",
+            "size": 10,
+            "name": "total.p95",
+            "ratio": 0.9903556666666666
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 0.9903556666666666
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 0.9903556666666666
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 0.940578
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "cell": "darwin-x64-rust-series",
+      "ms": 563862,
+      "required": 48000,
+      "feasiblePairs": 24000,
+      "fits": false,
+      "trials": [
+        {
+          "n": 1000,
+          "rawMinutes": 9.3977,
+          "plannedMinutes": 42.21701,
+          "worst": {
+            "run": "49460472222",
+            "size": 50,
+            "name": "total.p95",
+            "ratio": 6.706892333333333
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 6.226792333333333
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 5.933531666666667
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 6.706892333333333
+            }
+          ]
+        },
+        {
+          "n": 2000,
+          "rawMinutes": 18.521680582524272,
+          "plannedMinutes": 54.078184757281555,
+          "worst": {
+            "run": "49460472222",
+            "size": 50,
+            "name": "total.p95",
+            "ratio": 4.923556
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 4.363689666666667
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 4.362810333333333
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 4.923556
+            }
+          ]
+        },
+        {
+          "n": 4000,
+          "rawMinutes": 36.76964174757282,
+          "plannedMinutes": 77.80053427184467,
+          "worst": {
+            "run": "49460472222",
+            "size": 50,
+            "name": "total.p95",
+            "ratio": 3.648444666666667
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 3.2145983333333334
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 3.2868466666666665
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 3.648444666666667
+            }
+          ]
+        },
+        {
+          "n": 8000,
+          "rawMinutes": 73.26556407766991,
+          "plannedMinutes": 125.24523330097088,
+          "worst": {
+            "run": "49460472222",
+            "size": 50,
+            "name": "total.p95",
+            "ratio": 2.468711
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 2.2577866666666666
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 2.23591
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 2.468711
+            }
+          ]
+        },
+        {
+          "n": 10000,
+          "rawMinutes": 91.51352524271844,
+          "plannedMinutes": 148.967582815534,
+          "worst": {
+            "run": "49460472222",
+            "size": 50,
+            "name": "total.p95",
+            "ratio": 2.3317976666666667
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 2.0224373333333334
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 1.9672193333333334
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 2.3317976666666667
+            }
+          ]
+        },
+        {
+          "n": 12000,
+          "rawMinutes": 109.761486407767,
+          "plannedMinutes": 172.6899323300971,
+          "worst": {
+            "run": "49460472222",
+            "size": 50,
+            "name": "total.p95",
+            "ratio": 1.977434
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 1.8914113333333333
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 1.7468273333333333
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 1.977434
+            }
+          ]
+        },
+        {
+          "n": 16000,
+          "rawMinutes": 146.25740873786407,
+          "plannedMinutes": 220.1346313592233,
+          "worst": {
+            "run": "49460472222",
+            "size": 50,
+            "name": "total.p95",
+            "ratio": 1.6848116666666666
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 1.6487093333333334
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 1.59698
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 1.6848116666666666
+            }
+          ]
+        },
+        {
+          "n": 24000,
+          "rawMinutes": 219.24925339805824,
+          "plannedMinutes": 315.02402941747573,
+          "worst": {
+            "run": "49460472222",
+            "size": 50,
+            "name": "total.p95",
+            "ratio": 1.358791
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 1.3278463333333332
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 1.2709593333333333
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 1.358791
+            }
+          ]
+        },
+        {
+          "n": 32000,
+          "rawMinutes": 292.2410980582524,
+          "plannedMinutes": 409.91342747572816,
+          "worst": {
+            "run": "49460472222",
+            "size": 50,
+            "name": "total.p95",
+            "ratio": 1.1408646666666666
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 1.0891183333333334
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 1.0811783333333334
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 1.1408646666666666
+            }
+          ]
+        },
+        {
+          "n": 48000,
+          "rawMinutes": 438.22478737864077,
+          "plannedMinutes": 599.6922235922331,
+          "worst": {
+            "run": "49460472222",
+            "size": 10,
+            "name": "total.p95",
+            "ratio": 0.9456823333333333
+          },
+          "limiting": [
+            {
+              "run": "49460472222",
+              "size": 10,
+              "name": "total.p95",
+              "ratio": 0.9456823333333333
+            },
+            {
+              "run": "49460472222",
+              "size": 20,
+              "name": "total.p95",
+              "ratio": 0.940064
+            },
+            {
+              "run": "49460472222",
+              "size": 50,
+              "name": "total.p95",
+              "ratio": 0.9456823333333333
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "cell": "darwin-arm64-node-series",
+      "pairs": 24000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "darwin-arm64-node-parallel",
+      "pairs": 4000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "darwin-arm64-rust-series",
+      "pairs": 4000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "darwin-arm64-rust-parallel",
+      "pairs": 1000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "darwin-x64-node-series",
+      "pairs": 48000,
+      "fits": false,
+      "retained": false
+    },
+    {
+      "cell": "darwin-x64-node-parallel",
+      "pairs": 48000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "darwin-x64-rust-series",
+      "pairs": 48000,
+      "fits": false,
+      "retained": false
+    },
+    {
+      "cell": "darwin-x64-rust-parallel",
+      "pairs": 10000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "linux-x64-gnu-node-series",
+      "pairs": 1000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "linux-x64-gnu-node-parallel",
+      "pairs": 1000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "linux-x64-gnu-rust-series",
+      "pairs": 1000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "linux-x64-gnu-rust-parallel",
+      "pairs": 16000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "win32-arm64-msvc-node-series",
+      "pairs": 10000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "win32-arm64-msvc-node-parallel",
+      "pairs": 12000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "win32-arm64-msvc-rust-series",
+      "pairs": 2000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "win32-arm64-msvc-rust-parallel",
+      "pairs": 4000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "win32-x64-msvc-node-series",
+      "pairs": 1000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "win32-x64-msvc-node-parallel",
+      "pairs": 1000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "win32-x64-msvc-rust-series",
+      "pairs": 24000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "win32-x64-msvc-rust-parallel",
+      "pairs": 64000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "linux-x64-gnu-lean",
+      "pairs": 1000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "darwin-x64-lean",
+      "pairs": 1000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "darwin-arm64-lean",
+      "pairs": 1000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "win32-x64-msvc-lean",
+      "pairs": 1000,
+      "fits": true,
+      "retained": true
+    },
+    {
+      "cell": "win32-arm64-msvc-lean",
+      "pairs": 1000,
+      "fits": true,
+      "retained": true
+    }
+  ],
+  "allFit": false
+}

@@ -1,0 +1,17 @@
+{
+  "hosted": "github-hosted",
+  "run": "49460472222",
+  "attempt": "1",
+  "sha": "ae10bdb39611786a3c31e171f1424235b211f27b",
+  "language": "node",
+  "platform": "darwin",
+  "arch": "x64",
+  "version": "v22.23.5",
+  "node": "25cc84c694014b6c97991915ce3916c331344d7f8f15f73544ae59c05b0778db",
+  "model": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+  "machine": "x86_64",
+  "translated": "",
+  "hardwareArm": "",
+  "image": "macos15",
+  "imageVersion": "20261207.0896.2"
+}
