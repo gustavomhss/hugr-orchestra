@@ -40,5 +40,15 @@
       ".github/workflows/atlas-freshness.yml": "100644:5fc06e3f19bf69fd76a4c6f93724469b227a2c80"
     },
     "note": "The source freshness check relates Git paths to the 190 prepared entries and reports downstream dependents. It checks maintenance notes, body pins and Platform200 locators on pull requests, merge groups and dev pushes. Existing Own checks remain separate."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:platform200:a-03"
+    ],
+    "sources": {
+      "packages/script/test/test-plan.test.ts": "100644:59b38fa9678916c744f7556f5cda6e985d32f291"
+    },
+    "note": "P039 now records the separate Linux CLI, Server and client jobs verified by the planner tests. The six packages and eight-minute step limit are unchanged. The Windows grouping is unchanged. The four downstream documents retain the same inventory, ownership and maintenance boundaries."
   }
 ]

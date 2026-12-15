@@ -330,8 +330,8 @@ export function coreShards(name: Platform, host: string, count: number) {
   }))
 }
 
-// Core is sharded by measured time above. Linux Maestro has its own clock. Windows CLI, Server and
-// clients have separate clocks after cold 43453802489 exhausted the combined job before CLI started. Boundary's
+// Core is sharded by measured time above. Keep CLI, Server and clients on separate clocks on both
+// platforms. The combined job timed out on Windows (43453802489) and Linux (49420227632). Boundary's
 // dominant producer file gets one of two bins; Maestro's currency file has its own Windows bin, and the
 // other Maestro files are packed into as many bins as their measured time needs. Process-query and rollback have an independent lane. Package scopes
 // stay disjoint except those explicit file partitions. The libs complement still owns future packages. Relay and
@@ -356,13 +356,9 @@ export function packageLanes(name: Platform, host: string) {
   return [
     lane("app-unit", "app unit", filters(["app"]), { appMode: "unit", ...(linux ? { electron: true } : {}) }),
     ...[1, 2, 3].map((index) => lane(`app-browser-${index}`, `app browser ${index}/3`, filters(["app"]), { appMode: "browser", appBrowserShard: `${index}/3`, ...(linux ? { electron: true } : {}) })),
-    ...(linux
-      ? [lane("cli", "cli, server, clients", filters(["cli", "server", "sdk-next", "client", "tui", "session-ui"]), { electron: linux })]
-      : [
-          lane("cli", "cli", filters(["cli"])),
-          lane("server", "server", filters(["server"])),
-          lane("clients", "clients, SDK, TUI", filters(["client", "sdk-next", "tui", "session-ui"])),
-        ]),
+    lane("cli", "cli", filters(["cli"]), linux ? { electron: true } : {}),
+    lane("server", "server", filters(["server"]), linux ? { electron: true } : {}),
+    lane("clients", "clients, SDK, TUI", filters(["client", "sdk-next", "tui", "session-ui"]), linux ? { electron: true } : {}),
     ...(linux
       ? [lane("atlas", "atlas boundary", filters(["atlas-boundary"]), { electron: linux, hosted: false, rollback: false })]
       : [
