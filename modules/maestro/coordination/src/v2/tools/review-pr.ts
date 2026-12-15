@@ -155,7 +155,7 @@ function output(reply: string, facts: ReviewPRFactsV2.Facts, prepared: ReviewPRE
   git: MaestroChainTools.Services["atlas"]["git"], project: string, services: MaestroChainTools.Services) {
   return Effect.gen(function* () {
     const card = yield* Effect.try({
-      try: () => ReviewCardV2.validate(reply, { routing: facts.routing, scope: facts.scope, checkFacts: facts.checkFacts,
+      try: () => ReviewCardV2.validatePRDraft(reply, { routing: facts.routing, scope: facts.scope, checkFacts: facts.checkFacts,
         ...(ReviewRouting.tier(facts.routing) === "quick" ? {} : { confirmed: facts.confirmed }) }),
       catch: (error) => failure("pr-card-invalid", String(error)),
     })

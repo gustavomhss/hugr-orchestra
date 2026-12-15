@@ -30,14 +30,24 @@ export type Confirmed = {
   readonly evidence: MaestroEvent.Review.Evidence
 }
 
-export function validate(reply: string, expected: {
+type Expected = {
   readonly routing: ReviewRouting.Record
   readonly scope: { readonly base: string; readonly head: string; readonly files: number; readonly changedLines: number }
   readonly verdictRequired?: boolean
   readonly confirmed?: ReadonlyArray<Confirmed>
   readonly checkFacts: ReviewChecksV2.Facts
-}): ReviewResultV2.Card {
-  const card = ReviewResultV2.parse(reply)
+}
+
+export function validate(reply: string, expected: Expected) {
+  return validateCard(ReviewResultV2.parse(reply), expected)
+}
+
+export function validatePRDraft(reply: string, expected: Omit<Expected, "verdictRequired">) {
+  if (expected.routing.profile.id !== "pr") throw new ValidationError("routing-mismatch")
+  return validateCard(ReviewResultV2.parsePRDraft(reply, expected.checkFacts.checks), { ...expected, verdictRequired: true })
+}
+
+function validateCard(card: ReviewResultV2.Card | undefined, expected: Expected): ReviewResultV2.Card {
   if (!card) throw new ValidationError("malformed-card")
   if (
     !isDeepStrictEqual(card.routing, expected.routing) ||

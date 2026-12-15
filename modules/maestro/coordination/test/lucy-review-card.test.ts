@@ -299,3 +299,47 @@ test("a failed required check cannot approve and does not become a finding; a fa
   expect(probed.blockers).toEqual([])
   expect(ReviewCardV2.validate(reply(settled(routing, probed)), bound(routing, probed)).verdict).toBe("APPROVE")
 })
+
+const scan = {
+  id: "gitleaks", pack: "gitleaks", lane: "no-build", version: "8.30.1", status: "pass", workspaceExecuted: false,
+} as const
+const quickPR = { ...routing, tier: { ...routing.tier, id: "quick" } }
+const scanFacts = collected(quickPR, [scan])
+const pr = bound(quickPR, scanFacts)
+const draft = settled(quickPR, scanFacts, { tier: "quick", checks: "host" })
+
+test("native PR drafts bind all host check fields without model transcription", () => {
+  const value = ReviewCardV2.validatePRDraft(reply(draft), pr)
+  expect(value.checks).toEqual([scan])
+  expect(ReviewCardV2.validate(reply(value), pr)).toEqual(value)
+  expect(ReviewCardV2.validatePRDraft(reply(value), pr)).toEqual(value)
+  invalid(draft, "malformed-card", pr)
+  const other = collected(quickPR, [{ ...scan, version: "another" }])
+  expect(ReviewCardV2.validatePRDraft(reply(draft), bound(quickPR, other)).checks).toEqual(other.checks)
+  expect(ReviewCardV2.validatePRDraft(reply({ ...draft, verdict: "REJECT" }), pr).verdict).toBe("REJECT")
+})
+
+test("explicit PR check arrays cannot hide omissions or override host evidence", () => {
+  for (const checks of [
+    [], [{ id: scan.id, lane: scan.lane, status: scan.status }], [scan, scan],
+    [{ ...scan, version: "changed" }], [{ ...scan, workspaceExecuted: true }], [{ ...scan, status: "fail" }],
+  ]) expect(() => ReviewCardV2.validatePRDraft(reply({ ...draft, checks }), pr)).toThrow("checks-mismatch")
+  for (const checks of [undefined, null, "HOST", { source: "host" }])
+    expect(() => ReviewCardV2.validatePRDraft(reply({ ...draft, checks }), pr)).toThrow("malformed-card")
+  expect(() => ReviewCardV2.validatePRDraft(reply(draft) + reply(draft), pr)).toThrow("malformed-card")
+  expect(() => ReviewCardV2.validatePRDraft(reply({ ...draft, extra: true }), pr)).toThrow("malformed-card")
+})
+
+test("PR check binding preserves the scope, verdict and blocker gates", () => {
+  expect(() => ReviewCardV2.validatePRDraft(reply({ ...draft, verdict: undefined }), pr)).toThrow("verdict-mismatch")
+  expect(() => ReviewCardV2.validatePRDraft(reply({ ...draft, scope: { ...scope, head: "other" } }), pr)).toThrow("scope-mismatch")
+  const facts = collected(requiredRoute)
+  const blocked = settled(requiredRoute, facts, { checks: "host" })
+  const validate = (patch: object) => ReviewCardV2.validatePRDraft(reply({ ...blocked, ...patch }), bound(requiredRoute, facts))
+  expect(validate({}).outcome).toBe("blocked")
+  expect(() => validate({ outcome: "done", verdict: "APPROVE", blockers: [] })).toThrow("checks-blocked")
+  const failed = collected(requiredRoute, [{ ...unavailable, status: "fail", reason: "failure" }])
+  expect(() => ReviewCardV2.validatePRDraft(reply(settled(requiredRoute, failed, {
+    checks: "host", outcome: "done", verdict: "APPROVE",
+  })), bound(requiredRoute, failed))).toThrow("checks-blocked")
+})

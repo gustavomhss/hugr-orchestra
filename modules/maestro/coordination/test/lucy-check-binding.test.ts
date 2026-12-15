@@ -8,7 +8,7 @@ import { authoredSkills, run } from "./fixture/lucy-pr-entry"
 
 // Registered PR check binding. The Session double is control-flow only: in-memory
 // prompts are not durable Session admission, and this is not an LLM fanout.
-// Finish replies copy the host check-facts JSON, not a model-authored card.
+// Exercise host assembly on both first delivery and replay of the same PR draft.
 // Windows proves the earlier private-store refusal and its retry without child execution.
 
 const skills = await authoredSkills()
@@ -20,7 +20,13 @@ describe("lucy check binding", () => {
   test(process.platform === "win32"
     ? "Windows refuses PR check binding and retries before any child or prompt"
     : "first response and completed retry keep the host's checks and reject a forged card", () =>
-    Effect.runPromise(run(skills, {}, (ctx) => Effect.gen(function* () {
+    Effect.runPromise(run(skills, {
+      finishCard: (text) => {
+        const card = ReviewResultV2.parse(text)
+        if (!card) throw new Error("invalid PR fixture")
+        return ["```review-result", JSON.stringify({ ...card, checks: "host" }), "```"].join("\n")
+      },
+    }, (ctx) => Effect.gen(function* () {
       const first = yield* ctx.invoke("maestro", request(ctx.base, ctx.head))
       if (process.platform === "win32") {
         expect(first).toEqual({ type: "error", text: "pr-facts-unsupported: private replay store requires supported Unix" })
@@ -34,7 +40,7 @@ describe("lucy check binding", () => {
       const candidate = JSON.parse(first.text.slice("PR identity: ".length).split("\n")[0] ?? "").candidate as string
       const stored = yield* ReviewPRFactsV2.read(MaestroReviewTools.analysisStore(`pr_${candidate}`), candidate)
       if (!stored) return yield* Effect.die("completed review published no host facts")
-      const prefix = "Host check facts (embed these checks and blockers verbatim; host authority, not model text):\n"
+      const prefix = 'Host check facts (use "checks":"host" and copy blockers verbatim):\n'
       const brief = ctx.touches.prompts.find((item) => item.includes(prefix))
       const line = brief?.slice(brief.indexOf(prefix) + prefix.length).split("\n")[0]
       expect(JSON.parse(line ?? "")).toEqual({ checks: stored.checkFacts.checks, blockers: stored.checkFacts.blockers })
