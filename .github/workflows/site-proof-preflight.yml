@@ -108,14 +108,13 @@ jobs:
           grep -F 'omni positive control: pass (suite:' ../../site-task-evidence/budget.log
           grep -F 'quick PR intake reserves ten calls' ../../site-task-evidence/budget.log
           cd ../../modules/maestro/coordination
-          export ORCHESTRA_OMNI_CONTROL=declared
           logs="$GITHUB_WORKSPACE/site-task-evidence"
           # Replay the failing pre-fix conductor on the hosted runner, then restore the exact candidate.
           source_path=modules/maestro/coordination/src/v2/conductor.ts
           trap 'git show "HEAD:$source_path" > src/v2/conductor.ts' EXIT
           git show "c4ca60e2613c7162f953ae65a5e0d92376421882:$source_path" > src/v2/conductor.ts
           regression='Maestro dispatches the canonical card immediately after reading it'
-          if bun test --timeout 30000 ./test/v2-conductor.test.ts -t "$regression" > "$logs/conductor-before.log" 2>&1; then
+          if ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/v2-conductor.test.ts -t "$regression" > "$logs/conductor-before.log" 2>&1; then
             echo "The regression did not detect the original missing read"
             exit 1
           fi
@@ -124,7 +123,7 @@ jobs:
           git show "HEAD:$source_path" > src/v2/conductor.ts
           trap - EXIT
           git diff --exit-code HEAD -- src/v2/conductor.ts
-          bun test --timeout 30000 ./test/v2-conductor.test.ts ./test/v2-conductor-concurrency.test.ts 2>&1 | tee "$logs/conductor.log"
+          ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/v2-conductor.test.ts ./test/v2-conductor-concurrency.test.ts 2>&1 | tee "$logs/conductor.log"
           grep -F "$regression" "$logs/conductor.log"
           grep -F 'a card read begun during a write' "$logs/conductor.log"
           # Mutation control: the original briefs fail both new stage-contract tests.
@@ -132,7 +131,7 @@ jobs:
           original="modules/maestro/coordination/$fanout"
           trap 'git show "HEAD:$original" > "$fanout"' EXIT
           git show "8dc675a17d721741b5394ef2e1e53834179eeea1:$original" > "$fanout"
-          if bun test --timeout 30000 ./test/lucy-stage-contract.test.ts > "$logs/lucy-before.log" 2>&1; then
+          if ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/lucy-stage-contract.test.ts > "$logs/lucy-before.log" 2>&1; then
             echo "The old briefs unexpectedly met the new contract"
             exit 1
           fi
@@ -146,7 +145,7 @@ jobs:
           original="modules/maestro/coordination/$result"
           trap 'git show "HEAD:$original" > "$result"' EXIT
           sed -i 's/return decodeReply(text, checks)/return decodeReply(text)/' "$result"
-          if bun test --timeout 30000 ./test/lucy-review-card.test.ts -t 'native PR drafts bind all host check fields' > "$logs/binding-before.log" 2>&1; then
+          if ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/lucy-review-card.test.ts -t 'native PR drafts bind all host check fields' > "$logs/binding-before.log" 2>&1; then
             echo "The binding regression did not detect missing host assembly"
             exit 1
           fi
@@ -155,12 +154,12 @@ jobs:
           git show "HEAD:$original" > "$result"
           trap - EXIT
           git diff --exit-code HEAD -- "$result"
-          bun test --timeout 30000 ./test/lucy-stage-contract.test.ts ./test/lucy-review-result.test.ts ./test/lucy-review-card.test.ts ./test/v2-review-fanout.test.ts 2>&1 | tee "$logs/lucy.log"
+          ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/lucy-stage-contract.test.ts ./test/lucy-review-result.test.ts ./test/lucy-review-card.test.ts ./test/v2-review-fanout.test.ts 2>&1 | tee "$logs/lucy.log"
           grep -F 'Quick delivers decodable entry alternatives' "$logs/lucy.log"
           grep -F 'an invalid entry requires a blocked card' "$logs/lucy.log"
           grep -F 'rejects a null verdict' "$logs/lucy.log"
           grep -F '(pass) native PR drafts bind all host check fields' "$logs/lucy.log"
-          bun test --timeout 30000 ./test/lucy-check-policy.test.ts ./test/lucy-check-binding.test.ts ./test/lucy-pr-entry.test.ts ./test/lucy-durable-fanout.test.ts 2>&1 | tee "$logs/pr-binding.log"
+          ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/lucy-check-policy.test.ts ./test/lucy-check-binding.test.ts ./test/lucy-pr-entry.test.ts ./test/lucy-durable-fanout.test.ts 2>&1 | tee "$logs/pr-binding.log"
           cd "$GITHUB_WORKSPACE"
           export BACKEND_TOOLKIT_ROOT="$RUNNER_TEMP/site-proof-15-review"
           for mode in prepare verify; do
@@ -168,8 +167,8 @@ jobs:
             grep -F '"version":"8.30.1","status":"ready"' "$logs/review-$mode.log"
           done
           cd apps/cli
-          bun test --timeout 30000 ./src/turn.test.ts ./src/turn-ancestry.test.ts ./src/commands/handlers/run.test.ts 2>&1 | tee "$logs/turn.log"
-          BUN_CONFIG_HTTP_IDLE_TIMEOUT=2 bun test --timeout 30000 ./src/turn-transport.test.ts 2>&1 | tee "$logs/transport.log"
+          ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./src/turn.test.ts ./src/turn-ancestry.test.ts ./src/commands/handlers/run.test.ts 2>&1 | tee "$logs/turn.log"
+          BUN_CONFIG_HTTP_IDLE_TIMEOUT=2 ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./src/turn-transport.test.ts 2>&1 | tee "$logs/transport.log"
           grep -F '(pass) a silent turn survives the Bun idle cutoff' "$logs/transport.log"
           grep -F '(pass) a caller can still cancel a silent session wait' "$logs/transport.log"
       - name: Typecheck core, Maestro and CLI
