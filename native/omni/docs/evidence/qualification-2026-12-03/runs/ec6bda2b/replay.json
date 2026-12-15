@@ -1,0 +1,3650 @@
+{
+  "kind": "diagnostic replay only",
+  "run": "49436164540",
+  "source": "e84a8e74ce5bafbd51f0c798019d494fb5ebceb4",
+  "controls": [
+    {
+      "run": "49123962684",
+      "source": "6399a84c85a7af4a4897cbfe1c5f9336f46cfa67",
+      "target": "darwin-arm64",
+      "receipt": "7830a63ff95cf73d13cf12c5e3f088f90d86574bfdec06815625b60f17b4d59b",
+      "raw": "1a9aa231fa0785832b836546f16cc4ab8f4cbeceaf2120fb91149890abd681c1",
+      "pass": false,
+      "metrics": [
+        {
+          "name": "total.p95",
+          "standardNs": 159542042,
+          "probeNs": 163691875,
+          "limitNs": 162542042,
+          "marginNs": -1149833,
+          "pass": false,
+          "arms": {
+            "probe": {
+              "all": {
+                "count": 1000,
+                "batchNs": 103247663269,
+                "synchronousNs": 9266220348
+              },
+              "above": {
+                "count": 52,
+                "batchNs": 10421700875,
+                "synchronousNs": 1037049219
+              },
+              "first": 24,
+              "second": 28,
+              "quarters": [
+                1,
+                28,
+                23,
+                0
+              ]
+            },
+            "std": {
+              "all": {
+                "count": 1000,
+                "batchNs": 102419634907,
+                "synchronousNs": 9048203582
+              },
+              "above": {
+                "count": 43,
+                "batchNs": 8685909873,
+                "synchronousNs": 797782532
+              },
+              "first": 20,
+              "second": 23,
+              "quarters": [
+                0,
+                18,
+                24,
+                1
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "49123962684",
+      "source": "6399a84c85a7af4a4897cbfe1c5f9336f46cfa67",
+      "target": "win32-x64-msvc",
+      "receipt": "4103b6f156c69de9c9ca16f4b900f220c4ec661a5079690a9f6ca51562de333e",
+      "raw": "b66d4d76a9cf20b536fbb98428c887aa9321ab89fe1dc968f345d81c7711302b",
+      "pass": false,
+      "metrics": [
+        {
+          "name": "pid[4].p95",
+          "standardNs": 1129300,
+          "probeNs": 1158600,
+          "limitNs": 1429300,
+          "marginNs": 270700,
+          "pass": true,
+          "arms": {
+            "probe": {
+              "all": {
+                "count": 1000,
+                "batchNs": 106111363800,
+                "synchronousNs": 11196664900
+              },
+              "above": {
+                "count": 43,
+                "batchNs": 4575126700,
+                "synchronousNs": 580761400
+              },
+              "first": 24,
+              "second": 19,
+              "quarters": [
+                10,
+                11,
+                9,
+                13
+              ]
+            },
+            "std": {
+              "all": {
+                "count": 1000,
+                "batchNs": 106137115900,
+                "synchronousNs": 11079507200
+              },
+              "above": {
+                "count": 36,
+                "batchNs": 3783109200,
+                "synchronousNs": 511327800
+              },
+              "first": 22,
+              "second": 14,
+              "quarters": [
+                9,
+                9,
+                9,
+                9
+              ]
+            }
+          }
+        },
+        {
+          "name": "pid[5].p95",
+          "standardNs": 2983700,
+          "probeNs": 3864400,
+          "limitNs": 3729625,
+          "marginNs": -134775,
+          "pass": false,
+          "arms": {
+            "probe": {
+              "all": {
+                "count": 1000,
+                "batchNs": 106111363800,
+                "synchronousNs": 11196664900
+              },
+              "above": {
+                "count": 64,
+                "batchNs": 6839462200,
+                "synchronousNs": 1117034400
+              },
+              "first": 28,
+              "second": 36,
+              "quarters": [
+                22,
+                14,
+                10,
+                18
+              ]
+            },
+            "std": {
+              "all": {
+                "count": 1000,
+                "batchNs": 106137115900,
+                "synchronousNs": 11079507200
+              },
+              "above": {
+                "count": 41,
+                "batchNs": 4303688800,
+                "synchronousNs": 732431500
+              },
+              "first": 21,
+              "second": 20,
+              "quarters": [
+                10,
+                12,
+                8,
+                11
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "49141137679",
+      "source": "55573c69ae3328ee4d40e4aade865b8ff6aa1c20",
+      "target": "darwin-arm64",
+      "receipt": "c16acd32917dd0214d1221c4b106bd6fc3d95760d46543eb99ae1219d18eb881",
+      "raw": "b099eaa2d19abcfb604868355777479c372deb45ec7fe0eb1f3171fb6416c82d",
+      "pass": true,
+      "metrics": [
+        {
+          "name": "total.p95",
+          "standardNs": 155727458,
+          "probeNs": 149100333,
+          "limitNs": 158727458,
+          "marginNs": 9627125,
+          "pass": true,
+          "arms": {
+            "probe": {
+              "all": {
+                "count": 1000,
+                "batchNs": 104431425212,
+                "synchronousNs": 10087109094
+              },
+              "above": {
+                "count": 34,
+                "batchNs": 7029146958,
+                "synchronousNs": 821430968
+              },
+              "first": 19,
+              "second": 15,
+              "quarters": [
+                8,
+                2,
+                8,
+                16
+              ]
+            },
+            "std": {
+              "all": {
+                "count": 1000,
+                "batchNs": 105073636698,
+                "synchronousNs": 9879391771
+              },
+              "above": {
+                "count": 46,
+                "batchNs": 8948889879,
+                "synchronousNs": 916854658
+              },
+              "first": 22,
+              "second": 24,
+              "quarters": [
+                15,
+                6,
+                14,
+                11
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run": "49141137679",
+      "source": "55573c69ae3328ee4d40e4aade865b8ff6aa1c20",
+      "target": "win32-x64-msvc",
+      "receipt": "efe1decae87715c3cafa4637d8cd82f407e4f7bf405fce654e9129dc3c9ba52f",
+      "raw": "1aca23b087854b25df44b5a8127131d60b38b6686f27c404702d138e3e31999a",
+      "pass": false,
+      "metrics": [
+        {
+          "name": "pid[4].p95",
+          "standardNs": 1605100,
+          "probeNs": 2946100,
+          "limitNs": 2006375,
+          "marginNs": -939725,
+          "pass": false,
+          "arms": {
+            "probe": {
+              "all": {
+                "count": 1000,
+                "batchNs": 105562598200,
+                "synchronousNs": 11162337500
+              },
+              "above": {
+                "count": 59,
+                "batchNs": 6217419900,
+                "synchronousNs": 859674800
+              },
+              "first": 26,
+              "second": 33,
+              "quarters": [
+                17,
+                19,
+                12,
+                11
+              ]
+            },
+            "std": {
+              "all": {
+                "count": 1000,
+                "batchNs": 105180677600,
+                "synchronousNs": 10894581700
+              },
+              "above": {
+                "count": 45,
+                "batchNs": 4729334300,
+                "synchronousNs": 583627500
+              },
+              "first": 21,
+              "second": 24,
+              "quarters": [
+                11,
+                11,
+                12,
+                11
+              ]
+            }
+          }
+        },
+        {
+          "name": "pid[5].p95",
+          "standardNs": 1287500,
+          "probeNs": 3660900,
+          "limitNs": 1609375,
+          "marginNs": -2051525,
+          "pass": false,
+          "arms": {
+            "probe": {
+              "all": {
+                "count": 1000,
+                "batchNs": 105562598200,
+                "synchronousNs": 11162337500
+              },
+              "above": {
+                "count": 64,
+                "batchNs": 6725014600,
+                "synchronousNs": 974353000
+              },
+              "first": 29,
+              "second": 35,
+              "quarters": [
+                21,
+                9,
+                19,
+                15
+              ]
+            },
+            "std": {
+              "all": {
+                "count": 1000,
+                "batchNs": 105180677600,
+                "synchronousNs": 10894581700
+              },
+              "above": {
+                "count": 49,
+                "batchNs": 5135175700,
+                "synchronousNs": 781083200
+              },
+              "first": 27,
+              "second": 22,
+              "quarters": [
+                9,
+                10,
+                16,
+                14
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "hosts": {
+    "2022": {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "blocks": [
+        {
+          "n": 0,
+          "positions": [
+            {
+              "position": 1,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 3300
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 484085800,
+                "slack": 113400,
+                "away": 65400300,
+                "preempted": 3300,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 65286900
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 2,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 42600,
+                  "idle": 11700
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 396403500,
+                "slack": 91200,
+                "away": 52970300,
+                "preempted": 54300,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 52879100
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 3,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 1100
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 430687900,
+                "slack": 139600,
+                "away": 67603600,
+                "preempted": 1100,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 67464000
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 4,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 107600,
+                  "idle": 28200,
+                  "git-3": 28000
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 474120300,
+                "slack": 108800,
+                "away": 74466800,
+                "preempted": 163800,
+                "preceding": 28000,
+                "current": 0,
+                "minEarlier": 27700,
+                "minAway": 74358000
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 5,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 2245100,
+                  "git-3": 5104200,
+                  "git-1": 45244900,
+                  "git-4": 2372700,
+                  "git-2": 13516600,
+                  "idle": 13800
+                },
+                "earlierMajority": 13,
+                "awayMajority": 17,
+                "ns": 565838800,
+                "slack": 109300,
+                "away": 153145600,
+                "preempted": 68497300,
+                "preceding": 66238400,
+                "current": 0,
+                "minEarlier": 66231300,
+                "minAway": 153036300
+              },
+              "over3ms": {
+                "calls": 13,
+                "owners": {
+                  "other": 789400,
+                  "git-4": 1633300,
+                  "git-1": 40956500,
+                  "git-2": 13299800,
+                  "git-3": 5024800
+                },
+                "earlierMajority": 11,
+                "awayMajority": 13,
+                "ns": 83811000,
+                "slack": 2600,
+                "away": 72404000,
+                "preempted": 61703800,
+                "preceding": 60914400,
+                "current": 0,
+                "minEarlier": 60911800,
+                "minAway": 72401400
+              }
+            },
+            {
+              "position": 6,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 3737000,
+                  "git-4": 67328100,
+                  "git-2": 54680700,
+                  "git-1": 26560600,
+                  "qa": 183700,
+                  "git-3": 20634800,
+                  "idle": 25200,
+                  "git-5": 55975400
+                },
+                "earlierMajority": 21,
+                "awayMajority": 24,
+                "ns": 731314500,
+                "slack": 108100,
+                "away": 324027600,
+                "preempted": 229125500,
+                "preceding": 225179600,
+                "current": 0,
+                "minEarlier": 225171800,
+                "minAway": 323919500
+              },
+              "over3ms": {
+                "calls": 23,
+                "owners": {
+                  "other": 2925500,
+                  "git-2": 54533100,
+                  "qa": 149200,
+                  "git-1": 25602500,
+                  "git-4": 67280600,
+                  "git-3": 20618000,
+                  "idle": 25200,
+                  "git-5": 55975400
+                },
+                "earlierMajority": 21,
+                "awayMajority": 23,
+                "ns": 276483800,
+                "slack": 5400,
+                "away": 255973100,
+                "preempted": 227109500,
+                "preceding": 224009600,
+                "current": 0,
+                "minEarlier": 224004200,
+                "minAway": 255967700
+              }
+            },
+            {
+              "position": 7,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 1254300,
+                  "git-5": 17478300,
+                  "git-1": 16885200,
+                  "idle": 3700,
+                  "git-3": 8113300,
+                  "git-2": 30852300,
+                  "git-6": 3648800,
+                  "qa": 10300,
+                  "git-4": 25048400
+                },
+                "earlierMajority": 12,
+                "awayMajority": 14,
+                "ns": 578248400,
+                "slack": 125400,
+                "away": 175616800,
+                "preempted": 103294600,
+                "preceding": 102026300,
+                "current": 0,
+                "minEarlier": 102022600,
+                "minAway": 175491400
+              },
+              "over3ms": {
+                "calls": 12,
+                "owners": {
+                  "other": 939100,
+                  "idle": 3700,
+                  "git-3": 8113300,
+                  "git-2": 30823800,
+                  "git-1": 16655800,
+                  "git-6": 3648800,
+                  "git-5": 17461100,
+                  "qa": 10300,
+                  "git-4": 25011700
+                },
+                "earlierMajority": 12,
+                "awayMajority": 12,
+                "ns": 115203500,
+                "slack": 2400,
+                "away": 104693100,
+                "preempted": 102667600,
+                "preceding": 101714500,
+                "current": 0,
+                "minEarlier": 101712100,
+                "minAway": 104690700
+              }
+            },
+            {
+              "position": 8,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 3782700,
+                  "git-4": 12590000,
+                  "git-2": 12763800,
+                  "git-7": 19829500,
+                  "git-6": 30338900,
+                  "git-1": 43117400,
+                  "git-3": 44296000,
+                  "git-5": 84407200,
+                  "qa": 116800,
+                  "idle": 3200
+                },
+                "earlierMajority": 15,
+                "awayMajority": 16,
+                "ns": 724361600,
+                "slack": 110500,
+                "away": 324398600,
+                "preempted": 251245500,
+                "preceding": 247342800,
+                "current": 0,
+                "minEarlier": 247336600,
+                "minAway": 324288100
+              },
+              "over3ms": {
+                "calls": 15,
+                "owners": {
+                  "other": 3437100,
+                  "git-4": 12582000,
+                  "git-2": 12737000,
+                  "git-7": 19829500,
+                  "git-6": 30338900,
+                  "git-1": 42856700,
+                  "git-3": 44276200,
+                  "git-5": 84407200,
+                  "qa": 93800,
+                  "idle": 3200
+                },
+                "earlierMajority": 15,
+                "awayMajority": 15,
+                "ns": 270448900,
+                "slack": 4200,
+                "away": 256890800,
+                "preempted": 250561600,
+                "preceding": 247027500,
+                "current": 0,
+                "minEarlier": 247023300,
+                "minAway": 256886600
+              }
+            },
+            {
+              "position": 9,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 1952900,
+                  "git-6": 58218300,
+                  "git-3": 25492200,
+                  "git-1": 26945700,
+                  "git-2": 16463400,
+                  "git-4": 23642200,
+                  "git-5": 25194900,
+                  "git-7": 3992100,
+                  "git-8": 4658300,
+                  "qa": 79800,
+                  "unknown": 16700
+                },
+                "earlierMajority": 7,
+                "awayMajority": 8,
+                "ns": 664088300,
+                "slack": 105400,
+                "away": 259569500,
+                "preempted": 186656500,
+                "preceding": 184607100,
+                "current": 0,
+                "minEarlier": 184603500,
+                "minAway": 259464100
+              },
+              "over3ms": {
+                "calls": 8,
+                "owners": {
+                  "other": 1720800,
+                  "git-6": 58218300,
+                  "git-3": 25457600,
+                  "git-4": 23625200,
+                  "git-1": 26904900,
+                  "git-2": 16337900,
+                  "git-5": 25194900,
+                  "git-7": 3992100,
+                  "git-8": 4658300,
+                  "qa": 79800,
+                  "unknown": 16700
+                },
+                "earlierMajority": 7,
+                "awayMajority": 8,
+                "ns": 199530000,
+                "slack": 2400,
+                "away": 192054500,
+                "preempted": 186206500,
+                "preceding": 184389200,
+                "current": 0,
+                "minEarlier": 184386800,
+                "minAway": 192052100
+              }
+            },
+            {
+              "position": 10,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 2358000,
+                  "git-3": 21928400,
+                  "git-4": 19907900,
+                  "git-6": 27124700,
+                  "git-8": 21038500,
+                  "git-5": 14302700,
+                  "git-2": 55326600,
+                  "git-1": 18888900,
+                  "git-7": 9040900,
+                  "qa": 80100,
+                  "idle": 32400,
+                  "git-9": 27638600,
+                  "git-10": 18500
+                },
+                "earlierMajority": 15,
+                "awayMajority": 17,
+                "ns": 693327500,
+                "slack": 100500,
+                "away": 295055800,
+                "preempted": 217686200,
+                "preceding": 215197200,
+                "current": 18500,
+                "minEarlier": 215192300,
+                "minAway": 294955300
+              },
+              "over3ms": {
+                "calls": 15,
+                "owners": {
+                  "other": 2135000,
+                  "git-3": 21874300,
+                  "git-4": 19873200,
+                  "git-6": 27124700,
+                  "git-8": 21038500,
+                  "git-5": 14302700,
+                  "git-2": 55301100,
+                  "git-1": 17723000,
+                  "git-7": 9040900,
+                  "qa": 69200,
+                  "idle": 18700,
+                  "git-9": 27638600,
+                  "git-10": 18500
+                },
+                "earlierMajority": 14,
+                "awayMajority": 15,
+                "ns": 241711800,
+                "slack": 3700,
+                "away": 227805800,
+                "preempted": 216158400,
+                "preceding": 213917000,
+                "current": 18500,
+                "minEarlier": 213913300,
+                "minAway": 227802100
+              }
+            }
+          ],
+          "name": "original",
+          "calls": 5120,
+          "pairs": 6314,
+          "events": 12633,
+          "self": [
+            {
+              "index": 1373,
+              "at": 7538089829,
+              "core": 0,
+              "reason": 27
+            },
+            {
+              "index": 1669,
+              "at": 7569779810,
+              "core": 3,
+              "reason": 34
+            },
+            {
+              "index": 3372,
+              "at": 7756088813,
+              "core": 2,
+              "reason": 0
+            },
+            {
+              "index": 3462,
+              "at": 7765894012,
+              "core": 1,
+              "reason": 0
+            },
+            {
+              "index": 4401,
+              "at": 7868253731,
+              "core": 2,
+              "reason": 34
+            }
+          ],
+          "outside": []
+        },
+        {
+          "n": 1,
+          "positions": [
+            {
+              "position": 1,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 16000
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 483192100,
+                "slack": 129400,
+                "away": 67292400,
+                "preempted": 16000,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 67163000
+              },
+              "over3ms": {
+                "calls": 1,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 3196100,
+                "slack": 200,
+                "away": 173300,
+                "preempted": 0,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 173100
+              }
+            },
+            {
+              "position": 2,
+              "all": {
+                "calls": 512,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 383228400,
+                "slack": 91500,
+                "away": 53045500,
+                "preempted": 0,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 52954000
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 3,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 36100,
+                  "git-1": 111900
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 410934400,
+                "slack": 113400,
+                "away": 65920000,
+                "preempted": 148000,
+                "preceding": 111900,
+                "current": 0,
+                "minEarlier": 111700,
+                "minAway": 65806600
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 4,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 295600,
+                  "git-2": 72800,
+                  "git-1": 169500
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 445673300,
+                "slack": 111100,
+                "away": 70665100,
+                "preempted": 537900,
+                "preceding": 242300,
+                "current": 0,
+                "minEarlier": 241400,
+                "minAway": 70554000
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 5,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 3199300,
+                  "git-4": 5777300,
+                  "git-1": 41752800,
+                  "idle": 5300,
+                  "git-2": 10913800,
+                  "git-3": 14435200,
+                  "qa": 12700
+                },
+                "earlierMajority": 23,
+                "awayMajority": 28,
+                "ns": 549368800,
+                "slack": 111200,
+                "away": 162893600,
+                "preempted": 76096400,
+                "preceding": 72879100,
+                "current": 0,
+                "minEarlier": 72872900,
+                "minAway": 162782400
+              },
+              "over3ms": {
+                "calls": 14,
+                "owners": {
+                  "other": 1240500,
+                  "git-4": 1869600,
+                  "git-1": 27071200,
+                  "git-2": 8769500,
+                  "git-3": 14435200,
+                  "idle": 1000
+                },
+                "earlierMajority": 10,
+                "awayMajority": 14,
+                "ns": 79596800,
+                "slack": 2700,
+                "away": 67553400,
+                "preempted": 53387000,
+                "preceding": 52145500,
+                "current": 0,
+                "minEarlier": 52142800,
+                "minAway": 67550700
+              }
+            },
+            {
+              "position": 6,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 3594700,
+                  "git-3": 13798000,
+                  "git-1": 43539200,
+                  "git-2": 44378200,
+                  "git-5": 27095100,
+                  "git-4": 18160000,
+                  "qa": 200000,
+                  "idle": 20500
+                },
+                "earlierMajority": 34,
+                "awayMajority": 37,
+                "ns": 609439400,
+                "slack": 107600,
+                "away": 221324800,
+                "preempted": 150785700,
+                "preceding": 146970500,
+                "current": 0,
+                "minEarlier": 146961100,
+                "minAway": 221217200
+              },
+              "over3ms": {
+                "calls": 33,
+                "owners": {
+                  "other": 2501700,
+                  "git-1": 39224700,
+                  "git-2": 43260700,
+                  "git-3": 13728100,
+                  "git-5": 26951200,
+                  "git-4": 17065100,
+                  "qa": 178400
+                },
+                "earlierMajority": 32,
+                "awayMajority": 32,
+                "ns": 177866700,
+                "slack": 7300,
+                "away": 148361200,
+                "preempted": 142909900,
+                "preceding": 140229800,
+                "current": 0,
+                "minEarlier": 140222800,
+                "minAway": 148353900
+              }
+            },
+            {
+              "position": 7,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 3393000,
+                  "git-4": 18087500,
+                  "git-3": 63971500,
+                  "git-1": 47670400,
+                  "git-2": 35566300,
+                  "git-6": 4586900,
+                  "qa": 101600,
+                  "git-5": 8856400,
+                  "idle": 12300
+                },
+                "earlierMajority": 26,
+                "awayMajority": 28,
+                "ns": 638520100,
+                "slack": 113400,
+                "away": 260321700,
+                "preempted": 182245900,
+                "preceding": 178739000,
+                "current": 0,
+                "minEarlier": 178731200,
+                "minAway": 260208300
+              },
+              "over3ms": {
+                "calls": 27,
+                "owners": {
+                  "other": 2924900,
+                  "git-4": 18046400,
+                  "git-3": 63879100,
+                  "git-1": 47579700,
+                  "git-2": 35526700,
+                  "git-6": 4586900,
+                  "qa": 101600,
+                  "git-5": 8712500,
+                  "idle": 12300
+                },
+                "earlierMajority": 26,
+                "awayMajority": 27,
+                "ns": 215884000,
+                "slack": 6600,
+                "away": 193063000,
+                "preempted": 181370100,
+                "preceding": 178331300,
+                "current": 0,
+                "minEarlier": 178324700,
+                "minAway": 193056400
+              }
+            },
+            {
+              "position": 8,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 3906400,
+                  "git-1": 60962200,
+                  "git-4": 31631000,
+                  "git-6": 8670600,
+                  "git-2": 51660400,
+                  "git-3": 25413900,
+                  "git-5": 12598100,
+                  "qa": 85100,
+                  "git-7": 7539200,
+                  "idle": 5300
+                },
+                "earlierMajority": 20,
+                "awayMajority": 21,
+                "ns": 657893400,
+                "slack": 106100,
+                "away": 281867700,
+                "preempted": 202472200,
+                "preceding": 198475400,
+                "current": 0,
+                "minEarlier": 198469900,
+                "minAway": 281761600
+              },
+              "over3ms": {
+                "calls": 21,
+                "owners": {
+                  "other": 3749700,
+                  "git-1": 60918600,
+                  "git-4": 31631000,
+                  "git-6": 8670600,
+                  "git-2": 51660400,
+                  "git-3": 25411400,
+                  "git-5": 12568600,
+                  "qa": 85100,
+                  "git-7": 7539200,
+                  "idle": 5300
+                },
+                "earlierMajority": 20,
+                "awayMajority": 21,
+                "ns": 234780300,
+                "slack": 4800,
+                "away": 217167400,
+                "preempted": 202239900,
+                "preceding": 198399800,
+                "current": 0,
+                "minEarlier": 198395000,
+                "minAway": 217162600
+              }
+            },
+            {
+              "position": 9,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 2207700,
+                  "git-2": 43377600,
+                  "git-5": 13730500,
+                  "git-7": 27142900,
+                  "git-6": 12671400,
+                  "git-1": 28924200,
+                  "git-8": 12232300,
+                  "git-4": 2677100,
+                  "git-3": 19875000,
+                  "qa": 56500,
+                  "idle": 16500
+                },
+                "earlierMajority": 16,
+                "awayMajority": 17,
+                "ns": 612945100,
+                "slack": 103900,
+                "away": 235544900,
+                "preempted": 162911700,
+                "preceding": 160631000,
+                "current": 0,
+                "minEarlier": 160625000,
+                "minAway": 235441000
+              },
+              "over3ms": {
+                "calls": 16,
+                "owners": {
+                  "other": 1920800,
+                  "git-2": 43319800,
+                  "git-5": 13730500,
+                  "git-7": 27142900,
+                  "git-6": 12653600,
+                  "git-1": 28834300,
+                  "git-8": 12232300,
+                  "git-4": 2650500,
+                  "git-3": 19732900,
+                  "qa": 56500,
+                  "idle": 3600
+                },
+                "earlierMajority": 16,
+                "awayMajority": 16,
+                "ns": 181018700,
+                "slack": 3900,
+                "away": 167645100,
+                "preempted": 162277700,
+                "preceding": 160296800,
+                "current": 0,
+                "minEarlier": 160292900,
+                "minAway": 167641200
+              }
+            },
+            {
+              "position": 10,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 1746600,
+                  "git-1": 21530200,
+                  "qa": 72500,
+                  "git-4": 4909500,
+                  "git-5": 33105500,
+                  "git-6": 5690600,
+                  "git-7": 4470600,
+                  "git-2": 25115900,
+                  "git-3": 12812300,
+                  "git-8": 6710200,
+                  "git-9": 2584100,
+                  "idle": 7000
+                },
+                "earlierMajority": 13,
+                "awayMajority": 14,
+                "ns": 570573100,
+                "slack": 97500,
+                "away": 193058700,
+                "preempted": 118755000,
+                "preceding": 116928900,
+                "current": 0,
+                "minEarlier": 116924500,
+                "minAway": 192961200
+              },
+              "over3ms": {
+                "calls": 13,
+                "owners": {
+                  "other": 1160300,
+                  "git-1": 21514300,
+                  "qa": 72500,
+                  "git-4": 4909500,
+                  "git-5": 33105500,
+                  "git-6": 5677700,
+                  "git-7": 4004200,
+                  "git-3": 12668600,
+                  "git-2": 24965200,
+                  "git-8": 5692400,
+                  "git-9": 2584100,
+                  "idle": 7000
+                },
+                "earlierMajority": 12,
+                "awayMajority": 13,
+                "ns": 137228100,
+                "slack": 3000,
+                "away": 126086300,
+                "preempted": 116361300,
+                "preceding": 115121500,
+                "current": 0,
+                "minEarlier": 115118700,
+                "minAway": 126083300
+              }
+            }
+          ],
+          "name": "clean",
+          "calls": 5120,
+          "pairs": 6405,
+          "events": 12818,
+          "self": [
+            {
+              "index": 193,
+              "at": 8138692020,
+              "core": 3,
+              "reason": 34
+            },
+            {
+              "index": 281,
+              "at": 8148428796,
+              "core": 1,
+              "reason": 34
+            },
+            {
+              "index": 414,
+              "at": 8162246622,
+              "core": 0,
+              "reason": 27
+            },
+            {
+              "index": 2353,
+              "at": 8371769692,
+              "core": 1,
+              "reason": 0
+            },
+            {
+              "index": 3078,
+              "at": 8451124482,
+              "core": 2,
+              "reason": 34
+            },
+            {
+              "index": 4143,
+              "at": 8567516937,
+              "core": 1,
+              "reason": 34
+            },
+            {
+              "index": 4393,
+              "at": 8594634180,
+              "core": 0,
+              "reason": 34
+            },
+            {
+              "index": 4551,
+              "at": 8611997246,
+              "core": 0,
+              "reason": 34
+            }
+          ],
+          "outside": []
+        },
+        {
+          "n": 2,
+          "positions": [
+            {
+              "position": 1,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 4600
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 488474300,
+                "slack": 132900,
+                "away": 68795800,
+                "preempted": 4600,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 68662900
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 2,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 27500
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 387093100,
+                "slack": 93700,
+                "away": 53706100,
+                "preempted": 27500,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 53612400
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 3,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 8300
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 416177500,
+                "slack": 111400,
+                "away": 67016900,
+                "preempted": 8300,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 66905500
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 4,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 121700,
+                  "idle": 27700
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 450610500,
+                "slack": 112500,
+                "away": 71696000,
+                "preempted": 149400,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 71583500
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 5,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 3371400,
+                  "git-1": 56769800,
+                  "git-2": 12228000,
+                  "git-3": 16379700,
+                  "git-4": 6792100
+                },
+                "earlierMajority": 34,
+                "awayMajority": 35,
+                "ns": 568611800,
+                "slack": 111100,
+                "away": 178522900,
+                "preempted": 95541000,
+                "preceding": 92169600,
+                "current": 0,
+                "minEarlier": 92160100,
+                "minAway": 178411800
+              },
+              "over3ms": {
+                "calls": 15,
+                "owners": {
+                  "other": 984200,
+                  "git-1": 33901700,
+                  "git-2": 6751100,
+                  "git-3": 15002900,
+                  "git-4": 5544200
+                },
+                "earlierMajority": 14,
+                "awayMajority": 15,
+                "ns": 85369700,
+                "slack": 3200,
+                "away": 72216800,
+                "preempted": 62184100,
+                "preceding": 61199900,
+                "current": 0,
+                "minEarlier": 61196700,
+                "minAway": 72213600
+              }
+            },
+            {
+              "position": 6,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 3685400,
+                  "git-3": 48824500,
+                  "git-1": 56594800,
+                  "git-2": 59135200,
+                  "git-5": 11069400,
+                  "idle": 6200,
+                  "git-4": 13005400,
+                  "qa": 271300
+                },
+                "earlierMajority": 43,
+                "awayMajority": 45,
+                "ns": 659359400,
+                "slack": 107100,
+                "away": 268579900,
+                "preempted": 192592200,
+                "preceding": 188629300,
+                "current": 0,
+                "minEarlier": 188618600,
+                "minAway": 268472800
+              },
+              "over3ms": {
+                "calls": 33,
+                "owners": {
+                  "other": 2670100,
+                  "git-3": 48733700,
+                  "git-1": 48101500,
+                  "git-2": 51526800,
+                  "git-5": 9537100,
+                  "idle": 6200,
+                  "git-4": 12962600,
+                  "qa": 183800
+                },
+                "earlierMajority": 33,
+                "awayMajority": 33,
+                "ns": 210595300,
+                "slack": 7300,
+                "away": 182939400,
+                "preempted": 173721800,
+                "preceding": 170861700,
+                "current": 0,
+                "minEarlier": 170854400,
+                "minAway": 182932100
+              }
+            },
+            {
+              "position": 7,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 3182600,
+                  "git-1": 43226500,
+                  "git-2": 60082300,
+                  "git-4": 31318000,
+                  "git-3": 17853500,
+                  "git-5": 10067700,
+                  "idle": 1100,
+                  "git-6": 13522400,
+                  "qa": 223400
+                },
+                "earlierMajority": 24,
+                "awayMajority": 27,
+                "ns": 641875800,
+                "slack": 111300,
+                "away": 257402600,
+                "preempted": 179477500,
+                "preceding": 176070400,
+                "current": 0,
+                "minEarlier": 176063300,
+                "minAway": 257291300
+              },
+              "over3ms": {
+                "calls": 26,
+                "owners": {
+                  "other": 2961700,
+                  "git-1": 42894300,
+                  "git-2": 60050000,
+                  "git-4": 31306900,
+                  "git-3": 17588900,
+                  "git-5": 10052900,
+                  "idle": 1100,
+                  "git-6": 13522400,
+                  "qa": 223400
+                },
+                "earlierMajority": 24,
+                "awayMajority": 26,
+                "ns": 212546400,
+                "slack": 6100,
+                "away": 190105300,
+                "preempted": 178601600,
+                "preceding": 175415400,
+                "current": 0,
+                "minEarlier": 175409300,
+                "minAway": 190099200
+              }
+            },
+            {
+              "position": 8,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 3789400,
+                  "git-4": 15827400,
+                  "git-2": 15788400,
+                  "git-1": 17119700,
+                  "git-6": 3653100,
+                  "git-7": 5416300,
+                  "git-5": 27035500,
+                  "idle": 5900,
+                  "git-3": 23514900,
+                  "qa": 30200,
+                  "unknown": 2700
+                },
+                "earlierMajority": 13,
+                "awayMajority": 13,
+                "ns": 560787500,
+                "slack": 107700,
+                "away": 181096300,
+                "preempted": 112183500,
+                "preceding": 108355300,
+                "current": 0,
+                "minEarlier": 108350200,
+                "minAway": 180988600
+              },
+              "over3ms": {
+                "calls": 13,
+                "owners": {
+                  "other": 3361300,
+                  "git-4": 15783100,
+                  "git-2": 15686100,
+                  "git-1": 16894600,
+                  "git-6": 3653100,
+                  "git-7": 5416300,
+                  "git-5": 27035500,
+                  "idle": 5900,
+                  "git-3": 23381200,
+                  "qa": 25000,
+                  "unknown": 2700
+                },
+                "earlierMajority": 13,
+                "awayMajority": 13,
+                "ns": 124583200,
+                "slack": 3000,
+                "away": 113670200,
+                "preempted": 111244800,
+                "preceding": 107849900,
+                "current": 0,
+                "minEarlier": 107846900,
+                "minAway": 113667200
+              }
+            },
+            {
+              "position": 9,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 1782400,
+                  "git-1": 75326600,
+                  "git-3": 11507200,
+                  "git-2": 24413000,
+                  "git-4": 16769100,
+                  "git-5": 6798400,
+                  "git-6": 6086600,
+                  "git-7": 20693900,
+                  "git-8": 499300,
+                  "qa": 22800,
+                  "idle": 2300
+                },
+                "earlierMajority": 17,
+                "awayMajority": 18,
+                "ns": 617622600,
+                "slack": 101700,
+                "away": 236191100,
+                "preempted": 163901600,
+                "preceding": 162094100,
+                "current": 0,
+                "minEarlier": 162088600,
+                "minAway": 236089400
+              },
+              "over3ms": {
+                "calls": 17,
+                "owners": {
+                  "other": 1668800,
+                  "git-1": 75309800,
+                  "git-3": 11507200,
+                  "git-2": 24361900,
+                  "git-4": 16405400,
+                  "git-5": 6798400,
+                  "git-6": 6086600,
+                  "git-7": 20693900,
+                  "git-8": 499300,
+                  "qa": 22800,
+                  "idle": 2300
+                },
+                "earlierMajority": 17,
+                "awayMajority": 17,
+                "ns": 181218900,
+                "slack": 4500,
+                "away": 166962800,
+                "preempted": 163356400,
+                "preceding": 161662500,
+                "current": 0,
+                "minEarlier": 161658000,
+                "minAway": 166958300
+              }
+            },
+            {
+              "position": 10,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 4217100,
+                  "git-1": 14886400,
+                  "git-3": 32536600,
+                  "git-2": 23641000,
+                  "git-4": 18433900,
+                  "git-6": 8960600,
+                  "git-5": 61858500,
+                  "git-7": 5920400,
+                  "git-8": 18300400,
+                  "git-9": 2571800,
+                  "qa": 57200,
+                  "idle": 7500
+                },
+                "earlierMajority": 8,
+                "awayMajority": 10,
+                "ns": 646324700,
+                "slack": 96100,
+                "away": 265940100,
+                "preempted": 191391400,
+                "preceding": 187109600,
+                "current": 0,
+                "minEarlier": 187105300,
+                "minAway": 265844000
+              },
+              "over3ms": {
+                "calls": 9,
+                "owners": {
+                  "other": 4030300,
+                  "git-3": 32460200,
+                  "git-2": 23466500,
+                  "git-4": 18410000,
+                  "git-6": 8960600,
+                  "git-5": 60760600,
+                  "git-7": 5920400,
+                  "git-1": 14839000,
+                  "git-8": 18300400,
+                  "git-9": 2571800,
+                  "qa": 57200,
+                  "idle": 7500
+                },
+                "earlierMajority": 8,
+                "awayMajority": 9,
+                "ns": 206743500,
+                "slack": 2700,
+                "away": 198838800,
+                "preempted": 189784500,
+                "preceding": 185689500,
+                "current": 0,
+                "minEarlier": 185686900,
+                "minAway": 198836100
+              }
+            }
+          ],
+          "name": "clean",
+          "calls": 5120,
+          "pairs": 6462,
+          "events": 12926,
+          "self": [
+            {
+              "index": 1571,
+              "at": 9015569079,
+              "core": 0,
+              "reason": 34
+            },
+            {
+              "index": 1642,
+              "at": 9023044468,
+              "core": 0,
+              "reason": 0
+            }
+          ],
+          "outside": [
+            {
+              "index": 2756,
+              "k": 8877,
+              "left": false,
+              "at": 9143090009,
+              "resume": 9143090911,
+              "from": 1,
+              "to": 1,
+              "reason": 31
+            },
+            {
+              "index": 3966,
+              "k": 12977,
+              "left": false,
+              "at": 9274506718,
+              "resume": 9274507252,
+              "from": 1,
+              "to": 0,
+              "reason": 31
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "positions": [
+            {
+              "position": 1,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 11600
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 526320800,
+                "slack": 120600,
+                "away": 69899800,
+                "preempted": 11600,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 69779200
+              },
+              "over3ms": {
+                "calls": 1,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 4853300,
+                "slack": 700,
+                "away": 152000,
+                "preempted": 0,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 151300
+              }
+            },
+            {
+              "position": 2,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 20200
+                },
+                "earlierMajority": 0,
+                "awayMajority": 1,
+                "ns": 416901200,
+                "slack": 97400,
+                "away": 56274800,
+                "preempted": 20200,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 56177400
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 3,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 23500
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 443995200,
+                "slack": 112200,
+                "away": 69843800,
+                "preempted": 23500,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 69731600
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 4,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 190200,
+                  "git-1": 48300,
+                  "idle": 14600,
+                  "git-2": 11100
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 484763400,
+                "slack": 114100,
+                "away": 74898700,
+                "preempted": 264200,
+                "preceding": 59400,
+                "current": 0,
+                "minEarlier": 58900,
+                "minAway": 74784600
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 5,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 3021600,
+                  "git-1": 35440300,
+                  "git-4": 12263200,
+                  "git-3": 4563700,
+                  "git-2": 7847000,
+                  "idle": 13700
+                },
+                "earlierMajority": 13,
+                "awayMajority": 15,
+                "ns": 563708100,
+                "slack": 111600,
+                "away": 144122600,
+                "preempted": 63149500,
+                "preceding": 60114200,
+                "current": 0,
+                "minEarlier": 60107900,
+                "minAway": 144011000
+              },
+              "over3ms": {
+                "calls": 12,
+                "owners": {
+                  "other": 1477700,
+                  "git-4": 12239600,
+                  "git-1": 33145800,
+                  "git-3": 4497900,
+                  "git-2": 5582400
+                },
+                "earlierMajority": 11,
+                "awayMajority": 12,
+                "ns": 74970500,
+                "slack": 2400,
+                "away": 64131800,
+                "preempted": 56943400,
+                "preceding": 55465700,
+                "current": 0,
+                "minEarlier": 55463300,
+                "minAway": 64129400
+              }
+            },
+            {
+              "position": 6,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 6100200,
+                  "git-4": 54414000,
+                  "git-1": 154249700,
+                  "git-2": 131332300,
+                  "git-3": 71767000,
+                  "qa": 444400,
+                  "git-5": 13730600,
+                  "idle": 1100
+                },
+                "earlierMajority": 46,
+                "awayMajority": 50,
+                "ns": 950161700,
+                "slack": 110300,
+                "away": 526550100,
+                "preempted": 432039300,
+                "preceding": 425493600,
+                "current": 0,
+                "minEarlier": 425479200,
+                "minAway": 526439800
+              },
+              "over3ms": {
+                "calls": 48,
+                "owners": {
+                  "other": 5243500,
+                  "git-4": 54351600,
+                  "git-1": 153966500,
+                  "git-2": 129418800,
+                  "git-3": 69834500,
+                  "qa": 421700,
+                  "git-5": 13730600,
+                  "idle": 1100
+                },
+                "earlierMajority": 44,
+                "awayMajority": 48,
+                "ns": 501307400,
+                "slack": 12200,
+                "away": 456296800,
+                "preempted": 426968300,
+                "preceding": 421302000,
+                "current": 0,
+                "minEarlier": 421289800,
+                "minAway": 456284600
+              }
+            },
+            {
+              "position": 7,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 3899200,
+                  "git-1": 50366400,
+                  "git-2": 129321000,
+                  "git-3": 37571400,
+                  "git-6": 6473600,
+                  "git-4": 56751800,
+                  "qa": 207200,
+                  "git-5": 32717800,
+                  "idle": 3400
+                },
+                "earlierMajority": 27,
+                "awayMajority": 28,
+                "ns": 816743100,
+                "slack": 112500,
+                "away": 399142200,
+                "preempted": 317311800,
+                "preceding": 313202000,
+                "current": 0,
+                "minEarlier": 313193600,
+                "minAway": 399029700
+              },
+              "over3ms": {
+                "calls": 28,
+                "owners": {
+                  "other": 3630500,
+                  "git-1": 50366400,
+                  "git-2": 129291800,
+                  "git-3": 37571400,
+                  "git-6": 6473600,
+                  "git-4": 56749300,
+                  "qa": 173100,
+                  "git-5": 32717800,
+                  "idle": 3400
+                },
+                "earlierMajority": 27,
+                "awayMajority": 28,
+                "ns": 356720400,
+                "slack": 7900,
+                "away": 331279500,
+                "preempted": 316977300,
+                "preceding": 313170300,
+                "current": 0,
+                "minEarlier": 313162400,
+                "minAway": 331271600
+              }
+            },
+            {
+              "position": 8,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 2124600,
+                  "git-1": 41752600,
+                  "git-5": 9913900,
+                  "git-4": 53225500,
+                  "git-2": 31328600,
+                  "git-3": 26661700,
+                  "qa": 16000,
+                  "git-6": 31730600,
+                  "git-7": 4775400
+                },
+                "earlierMajority": 11,
+                "awayMajority": 11,
+                "ns": 685315000,
+                "slack": 109200,
+                "away": 272226900,
+                "preempted": 201528900,
+                "preceding": 199388300,
+                "current": 0,
+                "minEarlier": 199384600,
+                "minAway": 272117700
+              },
+              "over3ms": {
+                "calls": 11,
+                "owners": {
+                  "other": 1635500,
+                  "git-1": 41717800,
+                  "git-5": 9902500,
+                  "git-4": 53196500,
+                  "git-2": 31238100,
+                  "git-3": 26661700,
+                  "qa": 16000,
+                  "git-6": 31730600,
+                  "git-7": 4775400
+                },
+                "earlierMajority": 11,
+                "awayMajority": 11,
+                "ns": 213581200,
+                "slack": 3500,
+                "away": 203403800,
+                "preempted": 200874100,
+                "preceding": 199222600,
+                "current": 0,
+                "minEarlier": 199219100,
+                "minAway": 203400300
+              }
+            },
+            {
+              "position": 9,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 2256300,
+                  "git-1": 25018800,
+                  "git-7": 7318300,
+                  "git-3": 43824400,
+                  "git-8": 2282000,
+                  "git-2": 44589300,
+                  "git-6": 27839400,
+                  "git-4": 14357800,
+                  "git-5": 26965700,
+                  "unknown": 13200,
+                  "idle": 1500
+                },
+                "earlierMajority": 12,
+                "awayMajority": 16,
+                "ns": 727038200,
+                "slack": 107900,
+                "away": 312146600,
+                "preempted": 194466700,
+                "preceding": 192195700,
+                "current": 0,
+                "minEarlier": 192190100,
+                "minAway": 312038700
+              },
+              "over3ms": {
+                "calls": 16,
+                "owners": {
+                  "other": 2094000,
+                  "git-1": 24970200,
+                  "git-7": 7318300,
+                  "git-3": 43789800,
+                  "git-8": 2282000,
+                  "git-2": 44485300,
+                  "git-6": 27839400,
+                  "git-4": 14357800,
+                  "git-5": 26949600,
+                  "idle": 1500
+                },
+                "earlierMajority": 12,
+                "awayMajority": 16,
+                "ns": 260686300,
+                "slack": 4300,
+                "away": 245083200,
+                "preempted": 194087900,
+                "preceding": 191992400,
+                "current": 0,
+                "minEarlier": 191988100,
+                "minAway": 245078900
+              }
+            },
+            {
+              "position": 10,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 2690800,
+                  "git-4": 41223700,
+                  "git-1": 15309500,
+                  "git-2": 33405600,
+                  "git-3": 43930800,
+                  "git-5": 17118300,
+                  "git-6": 19186100,
+                  "git-7": 34728500,
+                  "git-8": 5792200,
+                  "git-9": 5569600,
+                  "qa": 69700
+                },
+                "earlierMajority": 14,
+                "awayMajority": 14,
+                "ns": 708158900,
+                "slack": 106400,
+                "away": 293560400,
+                "preempted": 219024800,
+                "preceding": 216264300,
+                "current": 0,
+                "minEarlier": 216256800,
+                "minAway": 293454000
+              },
+              "over3ms": {
+                "calls": 14,
+                "owners": {
+                  "other": 2183700,
+                  "git-1": 15163000,
+                  "git-2": 33256600,
+                  "git-4": 41195500,
+                  "git-3": 43860500,
+                  "git-5": 17095300,
+                  "git-6": 19176600,
+                  "git-7": 34728500,
+                  "git-8": 5792200,
+                  "git-9": 5569600,
+                  "qa": 69700
+                },
+                "earlierMajority": 14,
+                "awayMajority": 14,
+                "ns": 239284200,
+                "slack": 4500,
+                "away": 226559300,
+                "preempted": 218091200,
+                "preceding": 215837800,
+                "current": 0,
+                "minEarlier": 215833300,
+                "minAway": 226554800
+              }
+            }
+          ],
+          "name": "original",
+          "calls": 5120,
+          "pairs": 6589,
+          "events": 13184,
+          "self": [
+            {
+              "index": 298,
+              "at": 9603667224,
+              "core": 3,
+              "reason": 28
+            },
+            {
+              "index": 473,
+              "at": 9623905879,
+              "core": 1,
+              "reason": 28
+            },
+            {
+              "index": 2718,
+              "at": 9875776761,
+              "core": 3,
+              "reason": 34
+            },
+            {
+              "index": 3207,
+              "at": 9930514211,
+              "core": 1,
+              "reason": 34
+            },
+            {
+              "index": 4265,
+              "at": 10048022721,
+              "core": 1,
+              "reason": 34
+            },
+            {
+              "index": 4672,
+              "at": 10093396969,
+              "core": 2,
+              "reason": 0
+            }
+          ],
+          "outside": []
+        }
+      ]
+    },
+    "2025": {
+      "cpu": "AMD EPYC 9V45 96-Core Processor                ",
+      "blocks": [
+        {
+          "n": 0,
+          "positions": [
+            {
+              "position": 1,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 30100
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 515316100,
+                "slack": 116300,
+                "away": 97554400,
+                "preempted": 30100,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 97438100
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 2,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 104400,
+                  "qa": 25000
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 430930500,
+                "slack": 109700,
+                "away": 90276700,
+                "preempted": 129400,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 90167000
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 3,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 278500,
+                  "qa": 30400
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 482381400,
+                "slack": 107600,
+                "away": 109800800,
+                "preempted": 308900,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 109693200
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 4,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 746000,
+                  "qa": 14200,
+                  "git-1": 20000,
+                  "git-3": 70300,
+                  "idle": 6100,
+                  "git-2": 3500
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 505868100,
+                "slack": 107100,
+                "away": 119747600,
+                "preempted": 860100,
+                "preceding": 93800,
+                "current": 0,
+                "minEarlier": 90000,
+                "minAway": 119640500
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 5,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 1514600,
+                  "git-3": 20700,
+                  "git-1": 225600,
+                  "git-2": 2800,
+                  "qa": 11700
+                },
+                "earlierMajority": 0,
+                "awayMajority": 3,
+                "ns": 502959300,
+                "slack": 105000,
+                "away": 122794700,
+                "preempted": 1775400,
+                "preceding": 249100,
+                "current": 0,
+                "minEarlier": 239800,
+                "minAway": 122689700
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 6,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 1904400,
+                  "qa": 36800,
+                  "git-1": 142900,
+                  "git-4": 48300,
+                  "idle": 3200,
+                  "git-2": 166000,
+                  "git-5": 3500,
+                  "git-3": 9400
+                },
+                "earlierMajority": 0,
+                "awayMajority": 1,
+                "ns": 503744700,
+                "slack": 130000,
+                "away": 122101700,
+                "preempted": 2314500,
+                "preceding": 370100,
+                "current": 0,
+                "minEarlier": 358200,
+                "minAway": 121971700
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 7,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 2333200,
+                  "qa": 20300,
+                  "git-3": 20700,
+                  "git-1": 52800,
+                  "git-2": 19300,
+                  "git-4": 33600
+                },
+                "earlierMajority": 0,
+                "awayMajority": 7,
+                "ns": 506294200,
+                "slack": 106900,
+                "away": 126092800,
+                "preempted": 2479900,
+                "preceding": 126400,
+                "current": 0,
+                "minEarlier": 120600,
+                "minAway": 125985900
+              },
+              "over3ms": {
+                "calls": 1,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 1,
+                "ns": 4346000,
+                "slack": 200,
+                "away": 3559400,
+                "preempted": 0,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 3559200
+              }
+            },
+            {
+              "position": 8,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 1244300,
+                  "git-2": 135700,
+                  "git-5": 3400,
+                  "git-4": 31000,
+                  "git-1": 61100,
+                  "git-3": 68100,
+                  "unknown": 209600,
+                  "qa": 14700
+                },
+                "earlierMajority": 0,
+                "awayMajority": 10,
+                "ns": 507977200,
+                "slack": 110600,
+                "away": 131899500,
+                "preempted": 1767900,
+                "preceding": 299300,
+                "current": 0,
+                "minEarlier": 293000,
+                "minAway": 131788900
+              },
+              "over3ms": {
+                "calls": 1,
+                "owners": {
+                  "other": 30200
+                },
+                "earlierMajority": 0,
+                "awayMajority": 1,
+                "ns": 8526900,
+                "slack": 200,
+                "away": 7627700,
+                "preempted": 30200,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 7627500
+              }
+            },
+            {
+              "position": 9,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 754000,
+                  "git-1": 104600,
+                  "git-2": 166800,
+                  "git-4": 25500,
+                  "git-3": 47300,
+                  "qa": 8000,
+                  "idle": 900
+                },
+                "earlierMajority": 0,
+                "awayMajority": 5,
+                "ns": 500913800,
+                "slack": 108100,
+                "away": 131780400,
+                "preempted": 1107100,
+                "preceding": 344200,
+                "current": 0,
+                "minEarlier": 339300,
+                "minAway": 131672300
+              },
+              "over3ms": {
+                "calls": 2,
+                "owners": {
+                  "other": 23500
+                },
+                "earlierMajority": 0,
+                "awayMajority": 2,
+                "ns": 14765400,
+                "slack": 600,
+                "away": 12909800,
+                "preempted": 23500,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 12909200
+              }
+            },
+            {
+              "position": 10,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 1330900,
+                  "git-1": 41500,
+                  "git-4": 47600,
+                  "git-3": 17400,
+                  "git-2": 172500
+                },
+                "earlierMajority": 0,
+                "awayMajority": 8,
+                "ns": 492655800,
+                "slack": 129400,
+                "away": 125459200,
+                "preempted": 1609900,
+                "preceding": 279000,
+                "current": 0,
+                "minEarlier": 272300,
+                "minAway": 125329800
+              },
+              "over3ms": {
+                "calls": 2,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 2,
+                "ns": 8138200,
+                "slack": 600,
+                "away": 6524200,
+                "preempted": 0,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 6523600
+              }
+            }
+          ],
+          "name": "original",
+          "calls": 5120,
+          "pairs": 6692,
+          "events": 13390,
+          "self": [
+            {
+              "index": 658,
+              "at": 1460065766,
+              "core": 2,
+              "reason": 34
+            },
+            {
+              "index": 1318,
+              "at": 1508483375,
+              "core": 2,
+              "reason": 34
+            },
+            {
+              "index": 1519,
+              "at": 1523852350,
+              "core": 3,
+              "reason": 34
+            },
+            {
+              "index": 1703,
+              "at": 1537615545,
+              "core": 0,
+              "reason": 34
+            },
+            {
+              "index": 3199,
+              "at": 1645408019,
+              "core": 3,
+              "reason": 34
+            },
+            {
+              "index": 4887,
+              "at": 1766999373,
+              "core": 0,
+              "reason": 28
+            }
+          ],
+          "outside": []
+        },
+        {
+          "n": 1,
+          "positions": [
+            {
+              "position": 1,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 164300
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 475569000,
+                "slack": 110900,
+                "away": 94050500,
+                "preempted": 164300,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 93939600
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 2,
+              "all": {
+                "calls": 512,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 403300800,
+                "slack": 100300,
+                "away": 86325500,
+                "preempted": 0,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 86225200
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 3,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 66200
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 446450400,
+                "slack": 107200,
+                "away": 104656000,
+                "preempted": 66200,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 104548800
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 4,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 518800,
+                  "git-3": 55100,
+                  "git-1": 44000
+                },
+                "earlierMajority": 0,
+                "awayMajority": 1,
+                "ns": 477756600,
+                "slack": 105200,
+                "away": 118241800,
+                "preempted": 617900,
+                "preceding": 99100,
+                "current": 0,
+                "minEarlier": 94400,
+                "minAway": 118136600
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 5,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 995800,
+                  "git-1": 152800,
+                  "git-4": 3400,
+                  "idle": 6800,
+                  "git-3": 15900,
+                  "git-2": 10200
+                },
+                "earlierMajority": 0,
+                "awayMajority": 1,
+                "ns": 473918200,
+                "slack": 107800,
+                "away": 121414700,
+                "preempted": 1184900,
+                "preceding": 182300,
+                "current": 0,
+                "minEarlier": 174700,
+                "minAway": 121306900
+              },
+              "over3ms": {
+                "calls": 1,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 1,
+                "ns": 6527700,
+                "slack": 200,
+                "away": 5754300,
+                "preempted": 0,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 5754100
+              }
+            },
+            {
+              "position": 6,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 1330100,
+                  "git-2": 16600,
+                  "git-1": 160300,
+                  "qa": 35800,
+                  "git-3": 2800,
+                  "git-4": 51300,
+                  "git-5": 3700
+                },
+                "earlierMajority": 0,
+                "awayMajority": 1,
+                "ns": 473986400,
+                "slack": 104300,
+                "away": 118076400,
+                "preempted": 1600600,
+                "preceding": 234700,
+                "current": 0,
+                "minEarlier": 226200,
+                "minAway": 117972100
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 7,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 753000,
+                  "git-1": 53200,
+                  "git-2": 22700,
+                  "git-4": 11900,
+                  "git-3": 6300,
+                  "qa": 3900
+                },
+                "earlierMajority": 0,
+                "awayMajority": 1,
+                "ns": 469398100,
+                "slack": 104900,
+                "away": 113859600,
+                "preempted": 851000,
+                "preceding": 94100,
+                "current": 0,
+                "minEarlier": 90400,
+                "minAway": 113754700
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 8,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 927600,
+                  "git-2": 27200,
+                  "git-1": 55600,
+                  "git-3": 50500,
+                  "qa": 20700,
+                  "git-5": 23900,
+                  "git-4": 7400
+                },
+                "earlierMajority": 0,
+                "awayMajority": 2,
+                "ns": 463693200,
+                "slack": 104000,
+                "away": 114450500,
+                "preempted": 1112900,
+                "preceding": 164600,
+                "current": 0,
+                "minEarlier": 159600,
+                "minAway": 114346500
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 9,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 2629200,
+                  "git-3": 328200,
+                  "git-5": 7700,
+                  "qa": 12700,
+                  "git-2": 1154300,
+                  "git-1": 30800,
+                  "git-4": 6900
+                },
+                "earlierMajority": 0,
+                "awayMajority": 3,
+                "ns": 460403000,
+                "slack": 101200,
+                "away": 115993700,
+                "preempted": 4169800,
+                "preceding": 1527900,
+                "current": 0,
+                "minEarlier": 1524900,
+                "minAway": 115892500
+              },
+              "over3ms": {
+                "calls": 1,
+                "owners": {
+                  "other": 1153700,
+                  "git-3": 320900,
+                  "git-2": 1111200,
+                  "git-1": 16100
+                },
+                "earlierMajority": 0,
+                "awayMajority": 1,
+                "ns": 4507200,
+                "slack": 200,
+                "away": 3649900,
+                "preempted": 2601900,
+                "preceding": 1448200,
+                "current": 0,
+                "minEarlier": 1448000,
+                "minAway": 3649700
+              }
+            },
+            {
+              "position": 10,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 344500,
+                  "git-4": 24100,
+                  "git-1": 36800,
+                  "git-2": 3700,
+                  "git-3": 3000
+                },
+                "earlierMajority": 0,
+                "awayMajority": 6,
+                "ns": 462179300,
+                "slack": 101300,
+                "away": 116162400,
+                "preempted": 412100,
+                "preceding": 67600,
+                "current": 0,
+                "minEarlier": 64400,
+                "minAway": 116061100
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            }
+          ],
+          "name": "clean",
+          "calls": 5120,
+          "pairs": 6179,
+          "events": 12362,
+          "self": [
+            {
+              "index": 78,
+              "at": 1951322501,
+              "core": 1,
+              "reason": 34
+            },
+            {
+              "index": 1093,
+              "at": 2024566789,
+              "core": 3,
+              "reason": 0
+            },
+            {
+              "index": 2269,
+              "at": 2105821941,
+              "core": 2,
+              "reason": 34
+            },
+            {
+              "index": 2657,
+              "at": 2132794707,
+              "core": 3,
+              "reason": 34
+            }
+          ],
+          "outside": []
+        },
+        {
+          "n": 2,
+          "positions": [
+            {
+              "position": 1,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 60300
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 472498100,
+                "slack": 103000,
+                "away": 93509200,
+                "preempted": 60300,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 93406200
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 2,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 500
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 404913600,
+                "slack": 101200,
+                "away": 87862700,
+                "preempted": 500,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 87761500
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 3,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 140400,
+                  "git-1": 4000,
+                  "idle": 3600
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 446446700,
+                "slack": 108600,
+                "away": 106259400,
+                "preempted": 148000,
+                "preceding": 4000,
+                "current": 0,
+                "minEarlier": 3800,
+                "minAway": 106150800
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 4,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 501900,
+                  "git-1": 68700,
+                  "git-3": 40700
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 478151400,
+                "slack": 107000,
+                "away": 118710400,
+                "preempted": 611300,
+                "preceding": 109400,
+                "current": 0,
+                "minEarlier": 104200,
+                "minAway": 118603400
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 5,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 1144100,
+                  "git-1": 169700,
+                  "git-3": 19500,
+                  "git-4": 7300,
+                  "git-2": 17000
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 472396000,
+                "slack": 108100,
+                "away": 117828400,
+                "preempted": 1357600,
+                "preceding": 213500,
+                "current": 0,
+                "minEarlier": 203900,
+                "minAway": 117720300
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 6,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 1291400,
+                  "git-4": 43500,
+                  "git-1": 119600,
+                  "qa": 35000,
+                  "git-2": 8500,
+                  "git-3": 7700
+                },
+                "earlierMajority": 0,
+                "awayMajority": 2,
+                "ns": 480042400,
+                "slack": 107000,
+                "away": 123614300,
+                "preempted": 1505700,
+                "preceding": 179300,
+                "current": 0,
+                "minEarlier": 171200,
+                "minAway": 123507300
+              },
+              "over3ms": {
+                "calls": 1,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 1,
+                "ns": 4368300,
+                "slack": 100,
+                "away": 3668800,
+                "preempted": 0,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 3668700
+              }
+            },
+            {
+              "position": 7,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 269400,
+                  "git-1": 13900,
+                  "git-2": 16500,
+                  "qa": 7500,
+                  "git-4": 4000
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 466103900,
+                "slack": 107000,
+                "away": 113519600,
+                "preempted": 311300,
+                "preceding": 34400,
+                "current": 0,
+                "minEarlier": 32900,
+                "minAway": 113412600
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 8,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 1171900,
+                  "git-1": 90500,
+                  "git-2": 40800,
+                  "git-4": 349200,
+                  "git-3": 4024400,
+                  "qa": 7300
+                },
+                "earlierMajority": 1,
+                "awayMajority": 7,
+                "ns": 474845500,
+                "slack": 102300,
+                "away": 124974200,
+                "preempted": 5684100,
+                "preceding": 4504900,
+                "current": 0,
+                "minEarlier": 4499400,
+                "minAway": 124871900
+              },
+              "over3ms": {
+                "calls": 1,
+                "owners": {
+                  "other": 341500,
+                  "git-4": 340800,
+                  "git-3": 4000500
+                },
+                "earlierMajority": 1,
+                "awayMajority": 1,
+                "ns": 5594100,
+                "slack": 100,
+                "away": 4897300,
+                "preempted": 4682800,
+                "preceding": 4341300,
+                "current": 0,
+                "minEarlier": 4341200,
+                "minAway": 4897200
+              }
+            },
+            {
+              "position": 9,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 493900,
+                  "git-3": 2100,
+                  "git-4": 21800,
+                  "git-2": 267500,
+                  "git-1": 49100,
+                  "qa": 7400
+                },
+                "earlierMajority": 0,
+                "awayMajority": 1,
+                "ns": 459293400,
+                "slack": 106100,
+                "away": 113187500,
+                "preempted": 841800,
+                "preceding": 340500,
+                "current": 0,
+                "minEarlier": 336100,
+                "minAway": 113081400
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 10,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 603400,
+                  "git-4": 32900,
+                  "git-2": 40900,
+                  "git-3": 17600,
+                  "git-1": 8000,
+                  "git-5": 2000
+                },
+                "earlierMajority": 0,
+                "awayMajority": 4,
+                "ns": 463702900,
+                "slack": 104000,
+                "away": 117959000,
+                "preempted": 704800,
+                "preceding": 101400,
+                "current": 0,
+                "minEarlier": 95900,
+                "minAway": 117855000
+              },
+              "over3ms": {
+                "calls": 1,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 1,
+                "ns": 4549400,
+                "slack": 300,
+                "away": 3881500,
+                "preempted": 0,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 3881200
+              }
+            }
+          ],
+          "name": "clean",
+          "calls": 5120,
+          "pairs": 6252,
+          "events": 12509,
+          "self": [
+            {
+              "index": 1194,
+              "at": 2549594368,
+              "core": 0,
+              "reason": 34
+            },
+            {
+              "index": 2764,
+              "at": 2660204818,
+              "core": 1,
+              "reason": 34
+            },
+            {
+              "index": 3707,
+              "at": 2726222199,
+              "core": 2,
+              "reason": 34
+            },
+            {
+              "index": 4338,
+              "at": 2770911993,
+              "core": 1,
+              "reason": 34
+            },
+            {
+              "index": 4939,
+              "at": 2813815865,
+              "core": 2,
+              "reason": 28
+            }
+          ],
+          "outside": []
+        },
+        {
+          "n": 3,
+          "positions": [
+            {
+              "position": 1,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 489600
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 518812200,
+                "slack": 112000,
+                "away": 102662400,
+                "preempted": 489600,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 102550400
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 2,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 427100
+                },
+                "earlierMajority": 0,
+                "awayMajority": 0,
+                "ns": 434562500,
+                "slack": 139500,
+                "away": 92991800,
+                "preempted": 427100,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 92852300
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 3,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 345600,
+                  "git-2": 17700,
+                  "idle": 20400,
+                  "git-1": 3300
+                },
+                "earlierMajority": 0,
+                "awayMajority": 1,
+                "ns": 483465600,
+                "slack": 111700,
+                "away": 112289900,
+                "preempted": 387000,
+                "preceding": 21000,
+                "current": 0,
+                "minEarlier": 20500,
+                "minAway": 112178200
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 4,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 1062600,
+                  "git-3": 43300,
+                  "git-1": 52000,
+                  "git-2": 16000
+                },
+                "earlierMajority": 0,
+                "awayMajority": 1,
+                "ns": 507089700,
+                "slack": 122600,
+                "away": 123676400,
+                "preempted": 1173900,
+                "preceding": 111300,
+                "current": 0,
+                "minEarlier": 106300,
+                "minAway": 123553800
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 5,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 1682900,
+                  "git-1": 155300,
+                  "git-4": 10700,
+                  "git-2": 8000,
+                  "git-3": 35400,
+                  "idle": 1900
+                },
+                "earlierMajority": 0,
+                "awayMajority": 1,
+                "ns": 501543700,
+                "slack": 110500,
+                "away": 123570300,
+                "preempted": 1894200,
+                "preceding": 209400,
+                "current": 0,
+                "minEarlier": 200000,
+                "minAway": 123459800
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 6,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 1918600,
+                  "git-1": 85800,
+                  "git-4": 48900,
+                  "git-2": 32700,
+                  "qa": 12100,
+                  "idle": 1100,
+                  "git-3": 2900
+                },
+                "earlierMajority": 0,
+                "awayMajority": 8,
+                "ns": 519294500,
+                "slack": 108100,
+                "away": 137572800,
+                "preempted": 2102100,
+                "preceding": 170300,
+                "current": 0,
+                "minEarlier": 162400,
+                "minAway": 137464700
+              },
+              "over3ms": {
+                "calls": 3,
+                "owners": {
+                  "other": 345200
+                },
+                "earlierMajority": 0,
+                "awayMajority": 3,
+                "ns": 14744500,
+                "slack": 900,
+                "away": 11906300,
+                "preempted": 345200,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 11905400
+              }
+            },
+            {
+              "position": 7,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 2652200,
+                  "git-2": 161900,
+                  "git-1": 2218200,
+                  "git-4": 14300,
+                  "git-3": 47700,
+                  "qa": 11100,
+                  "git-5": 8200
+                },
+                "earlierMajority": 0,
+                "awayMajority": 8,
+                "ns": 507754700,
+                "slack": 106000,
+                "away": 128247600,
+                "preempted": 5113600,
+                "preceding": 2450300,
+                "current": 0,
+                "minEarlier": 2443000,
+                "minAway": 128141600
+              },
+              "over3ms": {
+                "calls": 1,
+                "owners": {
+                  "other": 1172600,
+                  "git-3": 1600,
+                  "git-1": 2021100,
+                  "git-2": 116400
+                },
+                "earlierMajority": 0,
+                "awayMajority": 1,
+                "ns": 4783500,
+                "slack": 200,
+                "away": 3945100,
+                "preempted": 3311700,
+                "preceding": 2139100,
+                "current": 0,
+                "minEarlier": 2138900,
+                "minAway": 3944900
+              }
+            },
+            {
+              "position": 8,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 1514600,
+                  "git-1": 217800,
+                  "git-2": 44300,
+                  "qa": 18300,
+                  "git-3": 92200,
+                  "idle": 1200,
+                  "git-4": 7900
+                },
+                "earlierMajority": 0,
+                "awayMajority": 9,
+                "ns": 502859800,
+                "slack": 106000,
+                "away": 126529600,
+                "preempted": 1896300,
+                "preceding": 362200,
+                "current": 0,
+                "minEarlier": 355100,
+                "minAway": 126423600
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            },
+            {
+              "position": 9,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 1857900,
+                  "git-4": 42500,
+                  "qa": 40000,
+                  "git-3": 329500,
+                  "git-2": 93700,
+                  "git-1": 153200,
+                  "git-5": 2600
+                },
+                "earlierMajority": 0,
+                "awayMajority": 9,
+                "ns": 501771500,
+                "slack": 107200,
+                "away": 130032800,
+                "preempted": 2519400,
+                "preceding": 621500,
+                "current": 0,
+                "minEarlier": 614100,
+                "minAway": 129925600
+              },
+              "over3ms": {
+                "calls": 1,
+                "owners": {
+                  "other": 35100
+                },
+                "earlierMajority": 0,
+                "awayMajority": 1,
+                "ns": 6946700,
+                "slack": 200,
+                "away": 6119700,
+                "preempted": 35100,
+                "preceding": 0,
+                "current": 0,
+                "minEarlier": 0,
+                "minAway": 6119500
+              }
+            },
+            {
+              "position": 10,
+              "all": {
+                "calls": 512,
+                "owners": {
+                  "other": 1833300,
+                  "git-5": 7400,
+                  "git-2": 117600,
+                  "git-4": 42500,
+                  "git-3": 23400,
+                  "git-1": 129800,
+                  "qa": 5600
+                },
+                "earlierMajority": 0,
+                "awayMajority": 5,
+                "ns": 490829200,
+                "slack": 216600,
+                "away": 122109200,
+                "preempted": 2159600,
+                "preceding": 320700,
+                "current": 0,
+                "minEarlier": 314000,
+                "minAway": 121892600
+              },
+              "over3ms": {
+                "calls": 0,
+                "owners": {},
+                "earlierMajority": 0,
+                "awayMajority": 0
+              }
+            }
+          ],
+          "name": "original",
+          "calls": 5120,
+          "pairs": 7391,
+          "events": 14788,
+          "self": [
+            {
+              "index": 392,
+              "at": 3019466864,
+              "core": 3,
+              "reason": 0
+            },
+            {
+              "index": 1159,
+              "at": 3078332386,
+              "core": 3,
+              "reason": 34
+            },
+            {
+              "index": 2617,
+              "at": 3198458575,
+              "core": 3,
+              "reason": 34
+            },
+            {
+              "index": 2913,
+              "at": 3220027328,
+              "core": 3,
+              "reason": 34
+            },
+            {
+              "index": 3838,
+              "at": 3286243612,
+              "core": 3,
+              "reason": 34
+            },
+            {
+              "index": 4209,
+              "at": 3313098975,
+              "core": 1,
+              "reason": 34
+            }
+          ],
+          "outside": []
+        }
+      ]
+    }
+  }
+}

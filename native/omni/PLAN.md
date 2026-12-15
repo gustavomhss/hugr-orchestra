@@ -1,5 +1,16 @@
 # hugr-omni — Plano de execução
 
+## 15/12/2026 · K4 v3 e disputa de CPU nos controles
+
+[A auditoria de 40.960 chamadas](docs/evidence/qualification-2026-12-03/runs/ec6bda2b/README.md)
+passou em 49456403351. Calibração técnica mantida em 18/20. No M1, 93 dos 95 excedentes
+ficaram nos 500 pares centrais. No diagnóstico do Windows Server 2022, comandos Git anteriores
+ocuparam a CPU de origem por mais de metade do tempo em 87 das 96 chamadas acima de 3 ms
+nas posições 5 e 6. Sem intervenção comprovada para repetir a matriz. O inventário de Mac
+foi separado dos builds antigos. Faltam os segundos modelos aptos e capacidade para testar
+a hipótese de contenção no Windows. Lean 15/15 preservado. Margem e oficial bloqueados.
+Não integrar a branch de diagnóstico. Sem tag, staging ou publicação.
+
 ## 15/12/2026 · K4 v3 com calibração do Lean concluída
 
 [Recibos da primeira execução 49450875645](docs/evidence/qualification-2026-12-03/runs/e188267c/README.md).
