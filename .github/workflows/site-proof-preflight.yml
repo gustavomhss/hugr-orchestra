@@ -1,31 +1,29 @@
-name: Site proof 07 environment qualification
+name: Site proof 08 environment qualification
 
 on:
   push:
-    branches: [codex/debit-seven]
+    branches: [codex/debit-eight]
     paths:
       - .github/workflows/site-proof-preflight.yml
-      - script/site-proof-07-preflight.py
-      - script/site-task-proof-07.py
-      - script/site-task-proof-07.md
-      - script/site_proof_watch.py
-      - script/test_site_proof_watch.py
-      - script/site_proof_review.py
-      - script/test_site_proof_review.py
+      - script/site-proof-08-preflight.py
+      - script/site-task-proof-08.py
+      - script/site-task-proof-08.md
+      - script/site_proof_card.py
+      - script/test_site_proof_card.py
 permissions:
   contents: read
 
 concurrency:
-  group: site-proof-preflight-07
+  group: site-proof-preflight-08
   cancel-in-progress: false
 
 jobs:
   preflight:
-    if: github.event_name == 'push' && github.run_attempt == '1' && github.ref == 'refs/heads/codex/debit-seven'
+    if: github.event_name == 'push' && github.run_attempt == '1' && github.ref == 'refs/heads/codex/debit-eight'
     runs-on: ubuntu-22.04
     timeout-minutes: 25
     env:
-      PROOF_BASE_SHA: 5eeb46918250bbff8bd9765ed133c98e7e6f80b7
+      PROOF_BASE_SHA: 6d21f04e84b7d37feb339202593a73675f8a99ff
       PROOF_CAPTURE_SHA: ${{ github.sha }}
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
       ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
@@ -39,16 +37,17 @@ jobs:
           persist-credentials: false
       - name: Record source and unchanged security policy without credentials
         id: snapshot
-        run: python3 script/site-proof-07-preflight.py snapshot
+        run: python3 script/site-proof-08-preflight.py snapshot
       - name: Qualify the unchanged frozen transaction checks
         id: fixture
         run: python3 script/site-debit-fixture.py
       - name: Exercise the first-refusal monitor without a model
         id: watch
         run: |
-          PYTHONPYCACHEPREFIX="$RUNNER_TEMP/proof-pyc" python3 -m py_compile script/site-task-proof-07.py
+          PYTHONPYCACHEPREFIX="$RUNNER_TEMP/proof-pyc" python3 -m py_compile script/site-task-proof-08.py
           python3 script/test_site_proof_watch.py -v
           python3 script/test_site_proof_review.py -v
+          python3 script/test_site_proof_card.py -v
       - name: Prepare the same Linux sandbox prerequisites
         id: linux
         run: |
@@ -66,15 +65,17 @@ jobs:
         id: guards
         run: |
           set -euo pipefail
-          trap 'proof_guard_exit=$?; cp "$RUNNER_TEMP/site-proof-07-guardrails.log" site-task-evidence/guardrails.log || exit 1; exit "$proof_guard_exit"' EXIT
-          bun run check:guards --base origin/dev 2>&1 | tee "$RUNNER_TEMP/site-proof-07-guardrails.log"
-      - name: Verify numeric issue identity with the native board tools
+          trap 'proof_guard_exit=$?; cp "$RUNNER_TEMP/site-proof-08-guardrails.log" site-task-evidence/guardrails.log || exit 1; exit "$proof_guard_exit"' EXIT
+          bun run check:guards --base origin/dev 2>&1 | tee "$RUNNER_TEMP/site-proof-08-guardrails.log"
+      - name: Verify canonical card and numeric issue identity with the native board tools
         id: board
         working-directory: packages/core
         run: |
           set -euo pipefail
           bun test --timeout 30000 ./test/board-tools.test.ts ./test/omni-control-isolate.test.ts 2>&1 | tee ../../site-task-evidence/board.log
           grep -F 'reads the exact issue number returned by board_issue' ../../site-task-evidence/board.log
+          grep -F 'preserves board_read argument types across the OpenRouter chat stream and real registry' ../../site-task-evidence/board.log
+          grep -F 'refuses invalid or ambiguous card selectors' ../../site-task-evidence/board.log
           grep -F 'omni positive control: pass (suite:' ../../site-task-evidence/board.log
       - name: Typecheck the owning package
         id: types
@@ -82,7 +83,7 @@ jobs:
         run: bun typecheck
       - name: Launch the native sandbox once without a model credential
         id: probe
-        run: python3 script/site-proof-07-preflight.py probe
+        run: python3 script/site-proof-08-preflight.py probe
       - name: Record qualification and verify unchanged policies
         if: always() && steps.snapshot.outcome == 'success'
         env:
@@ -96,12 +97,12 @@ jobs:
           PREFLIGHT_OMNI_OUTCOME: ${{ steps.omni.outcome }}
           PREFLIGHT_GUARDS_OUTCOME: ${{ steps.guards.outcome }}
           PREFLIGHT_PROBE_OUTCOME: ${{ steps.probe.outcome }}
-        run: python3 script/site-proof-07-preflight.py finalize
+        run: python3 script/site-proof-08-preflight.py finalize
       - name: Retain preparation evidence including any failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: site-proof-07-preflight-${{ github.run_id }}
+          name: site-proof-08-preflight-${{ github.run_id }}
           path: site-task-evidence/
           if-no-files-found: error
           retention-days: 30
