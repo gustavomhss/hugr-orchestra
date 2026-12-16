@@ -1,11 +1,11 @@
 // A target-local registry is a consumer boundary. Only the producer sees the checkout.
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { appendFileSync, chmodSync, copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, chmodSync, copyFileSync, cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { components, exe, identity, isolatedEnvironment, packageSdk, sdk, supervisor, versions } from "./package.mjs";
+import { components, exe, identity, isolatedEnvironment, packageSdk, rustSources, sdk, supervisor, versions } from "./package.mjs";
 
 const application = new URL("../../qa/consumers/application.rs", import.meta.url);
 const windows = process.platform === "win32";
@@ -49,7 +49,7 @@ function relocateMac(app, run) {
 
 export function installedRust({ root, triple, profile, catalog, supervisorPath, fixturePath, archive, env, facts }) {
   const componentsByName = components(profile, catalog, supervisorPath, archive);
-  const { registry, packages, hashes } = packageSdk(root, triple, componentsByName, env);
+  const { registry, packages, hashes, sources } = packageSdk(root, triple, componentsByName, env);
   Object.assign(facts, { triple, packages, components: hashes,
     scope: "two candidate package versions with identical native components",
     storage: mac ? "volatile CI store, no Keychain claim" : "platform private store" });
@@ -79,7 +79,10 @@ export function installedRust({ root, triple, profile, catalog, supervisorPath, 
     assert.match(dependency.source, /^registry\+/);
     const inside = relative(home, dependency.manifest_path);
     assert.ok(!inside.startsWith("..") && !isAbsolute(inside));
-    const native = join(dirname(dependency.manifest_path), "native");
+    const unpacked = dirname(dependency.manifest_path);
+    assert.deepEqual(rustSources(unpacked), sources, "missing or changed Rust source in the .crate");
+    const native = join(unpacked, "native");
+    assert.deepEqual(readdirSync(native).sort(), [...Object.keys(hashes), "target.txt"].sort());
     assert.equal(readFileSync(join(native, "target.txt"), "utf8"), triple);
     const dir = join(deployment, version);
     mkdirSync(dir);
@@ -92,10 +95,15 @@ export function installedRust({ root, triple, profile, catalog, supervisorPath, 
       if (!windows && name === supervisor) chmodSync(installed, 0o700);
       assert.deepEqual(identity(installed), expected);
     }
-    const args = ["rustc", "--frozen", "--release", "--target", triple, "--bin", "external"];
+    const args = ["rustc", "--frozen", "--release", "--target", triple, "--bin", "external",
+      "--message-format=json-render-diagnostics"];
     if (!archive && !windows) args.push("--", "-C", mac ?
       "link-arg=-Wl,-headerpad_max_install_names" : "link-arg=-Wl,-rpath,$ORIGIN");
-    run("cargo", args);
+    const events = run("cargo", args).trim().split("\n").map(line => JSON.parse(line));
+    const producer = events.find(e => e.reason === "build-script-executed" && e.package_id === dependency.id);
+    assert.ok(producer?.out_dir, "missing build directory for " + version);
+    const cached = join(producer.out_dir, supervisor);
+    assert.deepEqual(identity(cached), hashes[supervisor]);
     const built = join(app, "target", triple, "release", exe("external"));
     // In musl the archive is already linked. Check the package default supervisor
     // before relocation with no supervisor next to this executable.
@@ -103,10 +111,16 @@ export function installedRust({ root, triple, profile, catalog, supervisorPath, 
     const program = join(dir, exe("external"));
     copyFileSync(built, program);
     if (mac) relocateMac(program, run);
+    // A relocated client must ignore the build-time hint even if the original
+    // cache still exists and contains an executable with the right filename.
+    copyFileSync(fixture, cached);
+    assert.notEqual(identity(cached).sha256, hashes[supervisor].sha256);
+    run(program, [fixture], { cwd: deployment });
     clients.push(program);
-    facts.consumers.push({ version, ...identity(program), lock: identity(join(app, "Cargo.lock")).sha256 });
+    facts.consumers.push({ version, ...identity(program), lock: identity(join(app, "Cargo.lock")).sha256,
+      rustFiles: Object.keys(sources).length, ignoredBuildSentinel: true });
   }
-  // Remove every Cargo build output and dependency before exercising the installed client.
+  // Repeat with every Cargo build output and dependency removed.
   for (const name of ["app", "producer", "packages", "registry", "cargo", "bad-home", "tampered"]) {
     rmSync(join(root, name), { recursive: true, force: true });
   }

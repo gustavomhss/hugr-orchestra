@@ -8,8 +8,8 @@
 //                                  docs block run for real, K4 on a release build and the npm packages (K9)
 //   --release --source-only       runs the source steps for native qualification, whose workflow owns K4 and K9
 //
-// A v* tag or RELEASE=1 means --release. TEST_FILTER is passed to `cargo test`. Stops at the first failing step and
-// prints how long each step took.
+// A v* tag or RELEASE=1 means --release. TEST_FILTER is passed to `cargo test`. Full manual runs collect independent
+// consumer and workspace failures together. Prerequisite failures always stop the gate immediately.
 import { workspaceTests } from "../runtime/qa/evidence/process-cut.mjs";
 import { spawnSync } from "node:child_process";
 import { readdirSync } from "node:fs";
@@ -50,9 +50,9 @@ function consumers(profile) {
   return [
     { name: "Fabric Rust host " + profile, cmd: ["cargo", "build", "--locked", "-p", "fabric-runtime-abi",
       "--example", "rust_host", ...(profile === "release" ? ["--release"] : [])] },
-    { name: "installed Fabric consumers " + profile, cmd: ["node", "runtime/qa/qualification/installed.mjs", profile] },
+    { name: "installed Fabric consumers " + profile, collect: qualification, cmd: ["node", "runtime/qa/qualification/installed.mjs", profile] },
     ...["bun", "deno"].map(runtime => ({
-      name: "installed Fabric " + runtime + " " + profile,
+      name: "installed Fabric " + runtime + " " + profile, collect: qualification,
       cmd: npx("-p", runtime === "bun" ? "bun@1" : "deno@2", "node", "runtime/sdk/typescript/qualify.mjs",
         "--host", runtime, ...opts),
     })),
@@ -109,7 +109,7 @@ const steps = [
   // The teeth of the docs-block checker. Its run cases need the workspace binaries and the addon built above, and network
   // once for TypeScript; the lint lane already fetches TypeScript, so Linux only.
   { name: "readme-check teeth", on: lint, cmd: ["node", "--test", "scripts/readme-check/check.test.mjs"] },
-  { name: "cargo test", run: () => workspaceTests("cargo", ["test", "--workspace", "--no-fail-fast", "--", ...filter], filter.length > 0) },
+  { name: "cargo test", collect: qualification, run: () => workspaceTests("cargo", ["test", "--workspace", "--no-fail-fast", "--", ...filter], filter.length > 0) },
   { name: "TS runner teeth", cmd: ["node", "bindings/node/test/teeth.mjs"] },
   { name: "TS contract (node 22)", cmd: ["node", "bindings/node/test/contract.mjs"] },
   { name: "TS idioms (node 22)", cmd: ["node", "bindings/node/test/idioms.mjs"] },
@@ -128,7 +128,7 @@ const steps = [
       "-p", "fabric-runtime-cli", "-p", "omni-fixture", "-p", "fabric-supervisor",
       "-p", "fabric-runtime-abi", "-p", "fabric-runtime-typescript"] },
     ...consumers("release"),
-    { name: "Fabric CLI origin continuity", on: ["linux", "windows"], cmd: ["node", "runtime/qa/qualification/continuity.mjs"] },
+    { name: "Fabric CLI origin continuity", collect: qualification, on: ["linux", "windows"], cmd: ["node", "runtime/qa/qualification/continuity.mjs"] },
     { name: "Fabric LIB1 protobuf compiler", run: prepareProtobuf },
     { name: "Fabric LIB1 isolated provider",
       cmd: ["cargo", "test", "--locked", "--manifest-path", "runtime/transport/link/qualification/Cargo.toml",
@@ -192,6 +192,7 @@ function packageSteps() {
 const plan = steps.filter((s) => (!s.on || s.on.includes(os)) && (!s.release || release));
 console.log(`ci: ${plan.length} steps on ${os}${release ? " (release)" : ""}`);
 const times = [];
+const failures = [];
 for (const s of plan) {
   console.log(`\n=== ${s.name}`);
   const t0 = Date.now();
@@ -206,12 +207,18 @@ for (const s of plan) {
   }
   times.push([s.name, (Date.now() - t0) / 1000]);
   if (failure) {
-    report();
+    failures.push(s.name);
     console.error(`\nci: FAILED at "${s.name}": ${failure}`);
+    if (s.collect) continue;
+    report();
     process.exit(1);
   }
 }
 report();
+if (failures.length) {
+  console.error("ci: failed steps: " + failures.join(", "));
+  process.exit(1);
+}
 console.log("\nci: green");
 
 function report() {

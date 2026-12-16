@@ -10,7 +10,7 @@ mod wal;
 use cut::{Controller, admit, binding, directory, installation, journal, marker, open, publish, request};
 use fabric_runtime::admission::budget::Denial;
 use fabric_runtime::execution::pipeline::Outcome;
-use fabric_runtime::owner::{Error, Gate, Item, Managed, PrivateStore, Status};
+use fabric_runtime::owner::{Boot, Error, Gate, Item, Managed, PrivateStore, Status};
 use hugr_fabric::Command;
 use serde_json::json;
 use std::fs;
@@ -37,11 +37,20 @@ fn hold(phase: &str) -> ! {
 }
 
 impl PrivateStore for InterruptedStore {
+    fn boot(&self) -> Option<Boot> {
+        if self.phase == "D08-restoring" {
+            // The journal has confirmed this generation and validated the
+            // installation. The ledger has not yet restored its pending debits.
+            hold(&self.phase);
+        }
+        None
+    }
     fn load(&self, item: Item) -> Result<Option<Vec<u8>>, Error> {
         self.inner.load(item)
     }
 
     fn create(&self, item: Item, bytes: &[u8]) -> Result<(), Error> {
+        assert_ne!(self.phase, "D08-restoring");
         self.inner.create(item, bytes)?;
         if item == Item::Reference && self.phase == "D01" {
             hold(&self.phase);
@@ -50,6 +59,7 @@ impl PrivateStore for InterruptedStore {
     }
 
     fn activate(&self, bytes: &[u8; 34]) -> Result<(), Error> {
+        assert!(matches!(self.phase.as_str(), "D02-before" | "D02-after"));
         let staged = self.inner.0.join("fixture.staging");
         let mut file = fs::File::create_new(&staged)?;
         file.write_all(bytes)?;
@@ -148,23 +158,31 @@ async fn execute(host: &Managed, dir: &Path, key: &str, code: u32) {
 }
 
 async fn interrupted(dir: &Path, phase: &str) {
-    if matches!(phase, "D01" | "D02-before" | "D02-after") {
+    if matches!(phase, "D01" | "D02-before" | "D02-after" | "D08-restoring") {
         let store = InterruptedStore {
             inner: FixtureStore(dir.into()),
             phase: phase.into(),
         };
-        let _ = Managed::with_store(dir.into(), installation(dir).into(), 1, store, true)
+        let _ = Managed::with_store(dir.into(), installation(dir).into(), 1, store, phase != "D08-restoring")
             .await
             .unwrap();
         panic!("activation returned before cut");
     }
     let slots = if phase.starts_with("D07") { 2 } else { 1 };
-    let host = open(dir, slots, phase != "D08-recovered").await;
+    let host = open(dir, slots, phase != "D08-replacement").await;
     match phase {
         "D07-checkpoint" | "D07-reuse" => wal::interrupted(dir, phase, &host).await,
         "D06" => execute(&host, dir, "C4", 7).await,
-        "D08" => {
-            execute(&host, dir, "P7", 0).await;
+        "D08-retired" => execute(&host, dir, "P7", 0).await,
+        "D08" | "D08-replacement" => {
+            if phase == "D08" {
+                execute(&host, dir, "P7", 0).await;
+            } else {
+                let p7 = host.lookup("P7").await.unwrap().unwrap();
+                assert_eq!(p7.receipt.status, Status::Cleaned);
+                assert_eq!(p7.outcome, Outcome::Success);
+                assert!(!host.owner().settle(p7.receipt.obligation).await.unwrap());
+            }
             let (_, handoff) = admit(&host, "C4").await;
             let mut fixture = Command::new(binary("omni-fixture"));
             fixture.cwd(dir).args(["pidlog=C4.effects", "ready", "hang"]);
@@ -184,16 +202,6 @@ async fn interrupted(dir: &Path, phase: &str) {
             marker(phase);
             panic!("replacement exited early: {:?}", child.wait().await);
         }
-        "D08-recovered" => {
-            let p7 = host.lookup("P7").await.unwrap().unwrap();
-            assert_eq!(p7.receipt.status, Status::Cleaned);
-            assert_eq!(p7.outcome, Outcome::Success);
-            assert!(!host.owner().settle(p7.receipt.obligation).await.unwrap());
-            let c4 = host.lookup("C4").await.unwrap().unwrap();
-            assert_eq!(c4.receipt.status, Status::Outstanding);
-            assert!(c4.started && !c4.live);
-            full(&host).await;
-        }
         _ => panic!("unplanned cut"),
     }
     marker(phase);
@@ -208,7 +216,7 @@ fn effects(dir: &Path, key: &str) -> String {
 }
 
 async fn recovery(dir: &Path, phase: &str) {
-    let replacement = phase == "D08";
+    let replacement = phase.starts_with("D08");
     let mut first = Controller::start(dir, TEST, phase);
     assert_eq!(first.next().await, phase);
     let before = effects(dir, "C4");
@@ -223,14 +231,22 @@ async fn recovery(dir: &Path, phase: &str) {
         )
         .unwrap();
     drop(db);
+    let wal = cut::wal_image(dir);
     first.interrupt().await;
+    assert_eq!(cut::wal_image(dir), wal);
 
-    if replacement {
-        let mut second = Controller::start(dir, TEST, "D08-recovered");
-        assert_eq!(second.next().await, "D08-recovered");
-        assert!(binding(&journal(dir)) == original);
+    if phase == "D08" {
+        let mut second = Controller::start(dir, TEST, "D08-restoring");
+        assert_eq!(second.next().await, "D08-restoring");
+        let db = journal(dir);
+        assert!(binding(&db) == original);
+        let generation: u64 = db.query_row("SELECT generation FROM origin", [], |r| r.get(0)).unwrap();
+        assert_eq!(generation, owner + 1);
         assert_eq!(effects(dir, "C4"), before);
+        let wal = cut::wal_image(dir);
         second.interrupt().await;
+        drop(db);
+        assert_eq!(cut::wal_image(dir), wal);
     }
     let host = open(dir, 1, false).await;
     let report = host.lookup("C4").await.unwrap().unwrap();
@@ -265,6 +281,9 @@ async fn recovery(dir: &Path, phase: &str) {
     host.close().await.unwrap();
     assert!(binding(&journal(dir)) == original);
     assert_eq!(effects(dir, "C4"), before);
+    if phase == "D08-replacement" {
+        return;
+    }
     publish(
         &format!("{}.json", phase.to_lowercase()),
         json!({
@@ -304,4 +323,28 @@ async fn c1_3g_process_boundaries() {
         .expect("incomplete process cut observation");
         fs::remove_dir_all(dir).unwrap();
     }
+}
+
+// Complement the cut inside ledger restoration. In this ordering the first
+// recovery finishes before C4 is submitted, as in the observer's D08 example.
+#[tokio::test]
+async fn replacement_after_first_recovery_survives_a_second_loss() {
+    hugr_fabric::binding::supervisor(binary("hugr-fabric-supervisor")).unwrap();
+    let dir = directory();
+    tokio::time::timeout(Duration::from_secs(60), async {
+        let mut initial = Controller::start(&dir, TEST, "D08-retired");
+        assert_eq!(initial.next().await, "D08-retired");
+        let p7 = effects(&dir, "P7");
+        let original = binding(&journal(&dir));
+        assert!(!dir.join("C4.effects").exists());
+        let wal = cut::wal_image(&dir);
+        initial.interrupt().await;
+        assert_eq!(cut::wal_image(&dir), wal);
+        recovery(&dir, "D08-replacement").await;
+        assert_eq!(effects(&dir, "P7"), p7);
+        assert!(binding(&journal(&dir)) == original);
+    })
+    .await
+    .expect("incomplete replacement recovery");
+    fs::remove_dir_all(dir).unwrap();
 }

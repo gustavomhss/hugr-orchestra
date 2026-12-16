@@ -22,14 +22,25 @@ fn main() -> Result<(), Box<dyn Error>> {
             "windows" => ("dylib", "fabric_runtime_abi.lib", "hugr-fabric-supervisor.exe"),
             _ => return Err("Unsupported Fabric target".into()),
         };
-        let output = PathBuf::from(env::var("OUT_DIR")?).join(supervisor);
+        let out = PathBuf::from(env::var("OUT_DIR")?);
+        let output = out.join(supervisor);
         fs::copy(native.join(supervisor), &output)?;
         #[cfg(unix)]
         {
             use std::os::unix::fs::PermissionsExt;
             fs::set_permissions(&output, fs::Permissions::from_mode(0o700))?;
         }
+        // Only conventional <profile>/build/<package>/out belongs to a
+        // known Cargo profile. For custom layouts use normal Core resolution.
+        let profile = out
+            .ancestors()
+            .nth(2)
+            .filter(|p| p.file_name().is_some_and(|name| name == "build"))
+            .and_then(|p| p.parent())
+            .and_then(|p| p.canonicalize().ok())
+            .unwrap_or_default();
         println!("cargo:rerun-if-changed=native");
+        println!("cargo:rustc-env=FABRIC_BUILD_PROFILE={}", profile.display());
         println!("cargo:rustc-env=FABRIC_PACKAGE_SUPERVISOR={}", output.display());
         (native, kind, library)
     } else {
@@ -42,6 +53,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             "libfabric_runtime_abi.a"
         };
         println!("cargo:rustc-env=FABRIC_PACKAGE_SUPERVISOR=");
+        println!("cargo:rustc-env=FABRIC_BUILD_PROFILE=");
         (directory, "static", library)
     };
     if !directory.is_absolute() {

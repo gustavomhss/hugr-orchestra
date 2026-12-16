@@ -119,7 +119,7 @@ for (const [cut, witnesses] of Object.entries(windows)) {
 }
 
 test("D05 process receipt requires a different installation and two distinct windows", async () => {
-  const { assessCut } = await import("./process-cut.mjs");
+  const { assessCut, assessProcess } = await import("./process-cut.mjs");
   const facts = { cut: "D05", attempt: "a", control: false, request: "C4", installation: "i1",
     owner: 1, obligation: 1, sameInstallation: true, sameObligation: true, attemptsBefore: 0, attemptsAfter: 0,
     effectPid: 99, recordingSuspended: true, effects: 1, effectsAfter: 1, state: "present", startKnown: false,
@@ -133,5 +133,33 @@ test("D05 process receipt requires a different installation and two distinct win
   }
   for (const bad of [{ effectsAfter: 2 }, { state: "absent" }, { live: true }, { denied: false }]) {
     assert.equal(assessCut({ ...facts, ...bad }, control, "a").verdict, "failed");
+  }
+
+  const sample = (phase, values) => ({ attempt: "a", installation: phase, phase, cut: phase.slice(0, 3),
+    sameInstallation: true, faultConfirmed: true, effects: 0, ...values });
+  const commit = { request: "C4", admissionsBefore: 1, debitsBefore: 2, dispatched: false };
+  const end = { request: "C4", owner: 1, obligation: 2, live: false, denied: true,
+    sameObligation: true, effects: 1, effectsAfter: 1 };
+  const wal = { request: "C4", sameObligation: true, walCreated: true };
+  const observations = Object.fromEntries([
+    ...["D01", "D02-before", "D02-after"].map(phase => sample(phase, { reference: "active" })),
+    sample("D03", { ...commit, state: "absent", debitsAfter: 0 }),
+    sample("D04", { ...commit, state: "present", debitsAfter: 2 }),
+    sample("D06", { ...end, exitCode: 7, interruptions: 1 }),
+    sample("D07-checkpoint", { ...wal, checkpointBlocked: true, reused: false }),
+    sample("D07-reuse", { ...wal, checkpointBlocked: false, reused: true }),
+    sample("D08", { ...end, exitCode: null, interruptions: 2 }),
+  ].map(v => [v.phase, v]));
+  const evaluate = rows => assessProcess({ attempt: "a", facts, control, observations: rows }).verdict;
+  assert.equal(evaluate(observations), "proven");
+  for (const name of Object.keys(observations)) {
+    const altered = delta => evaluate({ ...observations, [name]: { ...observations[name], ...delta } });
+    assert.equal(evaluate({ ...observations, [name]: undefined }), "unproven");
+    assert.equal(altered({ installation: "i1" }), "unproven");
+    assert.equal(altered({ effects: 2 }), "failed");
+  }
+  for (const [name, change] of [["D03", { debitsAfter: 1 }], ["D04", { dispatched: true }],
+    ["D06", { exitCode: 0 }], ["D07-reuse", { reused: false }], ["D08", { interruptions: 1 }]]) {
+    assert.equal(evaluate({ ...observations, [name]: { ...observations[name], ...change } }), "failed");
   }
 });

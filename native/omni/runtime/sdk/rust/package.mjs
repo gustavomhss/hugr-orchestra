@@ -3,8 +3,8 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, cpSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { basename, join } from "node:path";
+import { copyFileSync, cpSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { basename, join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const sdk = "fabric-runtime-sdk";
@@ -17,11 +17,19 @@ export function identity(path) {
 }
 
 export function components(profile, catalog, producer, archive) {
-  const files = {
-    "catalog.rs": join(catalog, "catalog.rs"),
-    "constants.rs": join(catalog, "constants.rs"),
-    [supervisor]: producer,
-  };
+  const files = { [supervisor]: producer };
+  // The producer splits v1 records into as many include! fragments as needed.
+  // Stage the complete generated Rust projection, including future fragments.
+  for (const name of readdirSync(catalog).sort()) {
+    if (name.endsWith(".rs")) files[name] = join(catalog, name);
+  }
+  assert.ok(files["catalog.rs"] && files["constants.rs"]);
+  for (const [name, path] of Object.entries(files)) {
+    if (!name.endsWith(".rs")) continue;
+    for (const [, child] of readFileSync(path, "utf8").matchAll(/include!\("([^"]+)"\)/g)) {
+      assert.ok(Object.hasOwn(files, child), name + " requires " + child);
+    }
+  }
   if (archive) files["libfabric_runtime_abi.a"] = archive;
   else if (process.platform === "win32") {
     files["fabric_runtime_abi.dll"] = join(profile, "fabric_runtime_abi.dll");
@@ -33,6 +41,11 @@ export function components(profile, catalog, producer, archive) {
   return files;
 }
 
+export function rustSources(root) {
+  const sources = readdirSync(root, { recursive: true }).filter(name => name.endsWith(".rs")).sort();
+  return Object.fromEntries(sources.map(name => [name.split(sep).join("/"), identity(join(root, name))]));
+}
+
 export function packageSdk(scratch, triple, files, env) {
   const registry = join(scratch, "registry");
   const index = join(registry, "index", "fa", "br");
@@ -42,6 +55,7 @@ export function packageSdk(scratch, triple, files, env) {
   const root = fileURLToPath(new URL(".", import.meta.url));
   cpSync(root, source, { recursive: true, filter: path =>
     statSync(path).isDirectory() || (path.endsWith(".rs") && basename(path) !== "tests.rs") });
+  copyFileSync(join(root, "README.md"), join(source, "README.md"));
   mkdirSync(native);
   writeFileSync(join(native, "target.txt"), triple);
   const hashes = {};
@@ -58,7 +72,7 @@ export function packageSdk(scratch, triple, files, env) {
       "[package]", 'name = "' + sdk + '"', 'version = "' + version + '"', 'edition = "2024"',
       'description = "Fabric Rust SDK with native components for ' + triple + '"',
       'license = "MIT OR Apache-2.0"', 'repository = "https://github.com/gustavomhss/hugr-fabric"',
-      'include = ["**/*.rs", "native/**"]', '[lib]', 'path = "lib.rs"', "",
+      'include = ["**/*.rs", "native/**", "README.md"]', '[lib]', 'path = "lib.rs"', "",
     ].join("\n"));
     execFileSync("cargo", ["package", "--no-verify", "--offline", "--allow-dirty", "--target-dir", target],
       { cwd: source, env, stdio: "inherit", timeout: 120_000 });
@@ -70,7 +84,7 @@ export function packageSdk(scratch, triple, files, env) {
     records.push(JSON.stringify({ name: sdk, vers: version, deps: [], cksum: info.sha256, features: {}, yanked: false }));
   }
   writeFileSync(join(index, sdk), records.join("\n") + "\n");
-  return { registry, packages, hashes };
+  return { registry, packages, hashes, sources: rustSources(source) };
 }
 
 export function isolatedEnvironment(env, home, registry) {

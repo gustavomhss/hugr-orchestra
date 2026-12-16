@@ -2,9 +2,9 @@
 use super::support::FixtureStore;
 use fabric_runtime::owner::{Admission, Gate, Handoff, Managed, Receipt, Status, Submission};
 use hugr_fabric::{Command, Lines, PipeChild, Reason, Stdin, Stream};
-use rusqlite::{Connection, OpenFlags};
+use rusqlite::{Connection, OpenFlags, config::DbConfig};
 use std::fs;
-use std::io::Write;
+use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 use tokio::sync::mpsc;
@@ -108,7 +108,30 @@ impl Controller {
 }
 
 pub fn journal(dir: &Path) -> Connection {
-    Connection::open_with_flags(dir.join("runtime.sqlite3"), OpenFlags::SQLITE_OPEN_READ_WRITE).unwrap()
+    let db = Connection::open_with_flags(dir.join("runtime.sqlite3"), OpenFlags::SQLITE_OPEN_READ_WRITE).unwrap();
+    // A surviving observer can become the last connection when the owner
+    // dies. It must never checkpoint or remove the WAL on its way out.
+    assert!(
+        db.set_db_config(DbConfig::SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE, true)
+            .unwrap()
+    );
+    assert!(db.db_config(DbConfig::SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE).unwrap());
+    db
+}
+
+pub fn wal_image(dir: &Path) -> (u64, [u8; 32]) {
+    let mut file = fs::File::open(dir.join("runtime.sqlite3-wal")).unwrap();
+    let size = file.metadata().unwrap().len();
+    let mut header = [0; 32];
+    file.read_exact(&mut header).unwrap();
+    assert!(matches!(
+        u32::from_be_bytes(header[..4].try_into().unwrap()),
+        0x377f0682 | 0x377f0683
+    ));
+    let page = u64::from(u32::from_be_bytes(header[8..12].try_into().unwrap()));
+    assert!(page.is_power_of_two() && (512..=65536).contains(&page));
+    assert!(size >= 32 + 24 + page);
+    (size, header)
 }
 
 pub fn binding(db: &Connection) -> [u8; 32] {

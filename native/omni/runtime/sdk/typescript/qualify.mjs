@@ -3,13 +3,14 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdtempSync, renameSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { delimiter, join, resolve } from "node:path";
+import { delimiter, isAbsolute, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { candidate, install } from "./pack.mjs";
 import { digest, supervisor } from "./stage.mjs";
 
 const { values } = parseArgs({ options: {
   profile: { type: "string" }, host: { type: "string", default: "node" },
+  executable: { type: "string" },
   "require-complete": { type: "boolean" }, // v1 is mandatory for every qualification.
   reuse: { type: "boolean" }, "observer-dir": { type: "string" },
 } });
@@ -23,6 +24,10 @@ const archive = candidate(profile, values.reuse ?? (out ? "if-present" : false))
 const observer = new URL("observer.mjs", import.meta.url);
 
 function executable() {
+  if (values.executable !== undefined) {
+    assert.ok(isAbsolute(values.executable), "--executable must be an absolute runtime path");
+    return values.executable;
+  }
   if (host === "node") return process.execPath;
   if (!windows) return host;
   // npm may supply a Windows cmd shim. Dispatch only the runtime executable.
@@ -86,8 +91,9 @@ function qualify() {
     renameSync(modules, join(incoming, "node_modules"));
     renameSync(retired, modules);
     run("--smoke");
-    console.log(JSON.stringify({ case: "c1_npm_installed", host, target: archive.info.target,
-      revision: process.env.GITHUB_SHA, ...archive.info.archive, installMs, relocated: true, offline: true,
+    console.log(JSON.stringify({ case: "c1_npm_installed", host, executable: command, target: archive.info.target,
+      revision: process.env.HUGR_PROOF_HEAD ?? process.env.GITHUB_SHA,
+      ...archive.info.archive, installMs, relocated: true, offline: true,
       previous: previous.info.archive, previousSource: "same_native_candidate",
       cases: ["upgrade", "rollback", "mixed_supervisor", "mixed_addon"] }));
   } finally {

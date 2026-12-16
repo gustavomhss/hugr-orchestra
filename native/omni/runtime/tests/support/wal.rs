@@ -4,15 +4,7 @@ use super::*;
 use std::io::Read;
 
 fn header(dir: &Path) -> [u8; 12] {
-    let mut bytes = [0; 32];
-    fs::File::open(dir.join("runtime.sqlite3-wal"))
-        .unwrap()
-        .read_exact(&mut bytes)
-        .unwrap();
-    assert!(matches!(
-        u32::from_be_bytes(bytes[..4].try_into().unwrap()),
-        0x377f0682 | 0x377f0683
-    ));
+    let (_, bytes) = cut::wal_image(dir);
     // Checkpoint sequence followed by both salts. No page contents are read.
     bytes[12..24].try_into().unwrap()
 }
@@ -99,8 +91,10 @@ pub(super) async fn observe(dir: &Path, phase: &str) {
         )
         .unwrap();
     assert!(obligation > first_commit);
+    let expected_wal = cut::wal_image(dir);
     controller.interrupt().await;
     drop(db);
+    assert_eq!(cut::wal_image(dir), expected_wal);
     let host = open(dir, 2, false).await;
     let result = host.lookup("C4").await.unwrap().unwrap();
     assert_eq!(result.receipt.owner, owner);

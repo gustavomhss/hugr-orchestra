@@ -6,6 +6,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { context, fileIdentity, hash, inputManifest, json, sourceIdentity, success, writeJson } from "./contracts-ci/environment.mjs";
 import { qualifyJavaScript } from "./contracts-ci/javascript.mjs";
+import { qualifyTypeScript, verifyTypeScript } from "../runtime/sdk/typescript/linux.mjs";
 import { musl } from "../runtime/qa/consumers/musl.mjs";
 import { qualifyRust } from "./contracts-ci/rust.mjs";
 import { judgeJavaScript, judgeMatrix, judgeRust, requiredModes, rustInventory } from "./contracts-ci/validation.mjs";
@@ -46,6 +47,7 @@ try {
     }
   }
   else qualifyJavaScript(ctx, receipt, out);
+  if (mode !== "verify") qualifyTypeScript(ctx, receipt, out);
   receipt.sourceAfter = sourceIdentity(root);
   assert.deepEqual(receipt.sourceAfter, receipt.source, "source changed during qualification");
   assert.equal(inputManifest(root).sha256, receipt.inputs.sha256, "inputs changed during qualification");
@@ -150,6 +152,7 @@ function verify(ctx, result, directory) {
     return receipt;
   });
   result.matrix = judgeMatrix(ctx.id, receipts);
+  result.typeScript = verifyTypeScript(ctx, receipts, directory);
   result.fixture = fileIdentity(ctx.fixturePath);
   result.deno = ctx.id.endsWith("-musl") ? { status: "not_applicable", reason: "Deno has no native musl package in this matrix." } : { status: "pass" };
   result.crossGuestRuntimeVerification = "Each runtime was hashed before and after its own run; verify rejudges preserved logs without reopening runtime paths from another guest.";

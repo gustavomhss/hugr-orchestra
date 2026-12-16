@@ -83,6 +83,26 @@ fn bytes(source: &[u8]) -> raw::Bytes {
     }
 }
 
+#[cfg(not(feature = "workspace"))]
+fn cargo_supervisor() -> Option<raw::Bytes> {
+    use std::path::Path;
+    let profile = Path::new(env!("FABRIC_BUILD_PROFILE"));
+    if !profile.is_absolute() {
+        return None;
+    }
+    let exe = std::env::current_exe().ok()?.canonicalize().ok()?;
+    let dir = exe.parent()?;
+    if dir != profile && dir != profile.join("deps") && dir != profile.join("examples") {
+        return None;
+    }
+    let hint = env!("FABRIC_PACKAGE_SUPERVISOR");
+    let file = Path::new(hint);
+    if dir.join(file.file_name()?).try_exists().ok()? {
+        return None;
+    }
+    file.is_file().then(|| bytes(hint.as_bytes()))
+}
+
 fn ns(value: Option<Duration>) -> Result<u64, Error> {
     value
         .unwrap_or_default()
@@ -107,9 +127,7 @@ impl Client {
         // A relocated binary uses the Core's normal sibling discovery.
         // A Cargo consumer can also run straight from its build directory.
         #[cfg(not(feature = "workspace"))]
-        let package = Some(env!("FABRIC_PACKAGE_SUPERVISOR"))
-            .filter(|p| !p.is_empty() && std::path::Path::new(p).is_file())
-            .map(|s| bytes(s.as_bytes()));
+        let package = cargo_supervisor();
         #[cfg(feature = "workspace")]
         let package = None::<raw::Bytes>;
         let options = raw::ContextOptions {

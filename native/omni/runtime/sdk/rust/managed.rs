@@ -277,6 +277,9 @@ impl Origin {
     }
 
     /// Read the current observation without resubmitting the work.
+    /// `Ok(None)` means no request observation was available, including
+    /// `READ_STATUS_UNAVAILABLE`. The job may have started or completed.
+    /// Preserve the original key and query again without replaying the effect.
     pub async fn lookup(&self, key: &str) -> Result<Option<Request>, Error> {
         let receipt = self.query(key, c::PROJECTION_DETAILS)?.await?;
         let Some(row) = receipt.row(c::ROW_REQUEST)? else {

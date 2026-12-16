@@ -62,7 +62,8 @@ export function candidate(profile, reuse = false, previous = false) {
   }
   const info = JSON.parse(readFileSync(receipt, "utf8"));
   assert.deepEqual(info, { target, manifest, hashes, archive: identity(archive) }, "npm candidate belongs to another build");
-  console.log(JSON.stringify({ case: "c1_npm_candidate", revision: process.env.GITHUB_SHA, profile, target, variant, version: manifest.version,
+  console.log(JSON.stringify({ case: "c1_npm_candidate", revision: process.env.HUGR_PROOF_HEAD ?? process.env.GITHUB_SHA,
+    profile, target, variant, version: manifest.version,
     path: archive, ...info.archive, hashes }));
   return { archive, info };
 }

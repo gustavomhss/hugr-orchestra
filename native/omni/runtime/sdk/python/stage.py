@@ -86,17 +86,22 @@ def project() -> bytes:
     return ("\n".join(out) + "\n").encode()
 
 
-def build(profile: Path, output: Path, version: str) -> Path:
+def layout(version: str) -> tuple[str, str, str, str]:
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:\.dev[0-9]+)?", version):
         raise ValueError("Invalid development version")
     platform = sysconfig.get_platform().replace("-", "_").replace(".", "_")
     tag = f"py3-none-{platform}"
     stem = f"hugr_fabric-{version}"
-    output.mkdir(exist_ok=True, parents=True)
-    wheel = output / f"{stem}-{tag}.whl"
     lib = {"win32": "fabric_runtime_abi.dll", "darwin": "libfabric_runtime_abi.dylib",
            "linux": "libfabric_runtime_abi.so"}[sys.platform]
     supervisor = "hugr-fabric-supervisor" + (".exe" if sys.platform == "win32" else "")
+    return stem, tag, lib, supervisor
+
+
+def build(profile: Path, output: Path, version: str) -> Path:
+    stem, tag, lib, supervisor = layout(version)
+    output.mkdir(exist_ok=True, parents=True)
+    wheel = output / f"{stem}-{tag}.whl"
     files = {f"hugr_fabric/{p.name}": p.read_bytes()
              for p in (ROOT / "hugr_fabric").iterdir() if p.suffix in {".py", ".pyi"} or p.name == "py.typed"}
     files["hugr_fabric/_abi.py"] = project()

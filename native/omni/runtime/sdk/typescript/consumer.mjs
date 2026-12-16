@@ -65,7 +65,10 @@ async function consumer() {
   assert.equal(failed.failure.position, 1);
   assert.deepEqual(failed.failure.stderr, { text: "deta", omittedBytes: 2 });
   assert.deepEqual(calls.map(c => c.action), ["run", "run", "pipe"]);
-  console.log(JSON.stringify({ case: "c1_4j_installed", calls }));
+  // Only fixed public fixture values. Measure the exact serialized answers offline.
+  const answers = [summary, missing, failed].map(answer => JSON.stringify(answer));
+  assert.deepEqual(answers.map(answer => Buffer.byteLength(answer)), calls.map(c => c.bytes));
+  console.log(JSON.stringify({ case: "c1_4j_installed", calls, answers }));
   const child = spawn(fixture, ["cat"], { stdin: "pipe", text: false });
   try {
     await child.write(Uint8Array.of(1, 0, 255));

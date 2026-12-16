@@ -23,8 +23,12 @@ impl PrivateDir {
     }
 
     fn origin(&self) -> Origin {
+        Self::origin_at(self.0.clone())
+    }
+
+    fn origin_at(directory: PathBuf) -> Origin {
         Origin {
-            directory: self.0.clone(),
+            directory,
             name: "checkout".into(),
             binding: [5; 32],
         }

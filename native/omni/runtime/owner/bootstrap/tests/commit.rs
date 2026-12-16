@@ -3,6 +3,7 @@
 #[path = "../../../tests/support/evidence.rs"]
 mod evidence;
 use super::*;
+use crate::owner::Receipt;
 use hugr_fabric::{Command, Reason, Stream};
 use rusqlite::hooks::{Action, Wal};
 use rusqlite::{Connection, OpenFlags};
@@ -23,8 +24,10 @@ fn suspend(phase: &str, counts: &[AtomicU64; 2], empty: bool) -> ! {
     }
 }
 
-async fn interrupted(dir: PrivateDir, committed: bool) -> Result<(), Error> {
-    let owner = dir.open(Opening::Create).await?;
+async fn interrupted(path: PathBuf, committed: bool) -> Result<(), Error> {
+    // The controller owns cleanup even on setup failure. Never construct a
+    // directory-removal guard in the process receiving a path from outside.
+    let owner = Owner::open(PrivateDir::origin_at(path), Opening::Create, limits()).await?;
     let (tx, rx) = mpsc::channel(1);
     owner
         .call(move |worker| {
@@ -57,8 +60,9 @@ async fn interrupted(dir: PrivateDir, committed: bool) -> Result<(), Error> {
     Err(Error::Unavailable)
 }
 
-fn inspect(dir: &PrivateDir, committed: bool) -> Result<(), Error> {
+fn inspect(dir: &PrivateDir, committed: bool) -> Result<Option<Receipt>, Error> {
     let db = Connection::open_with_flags(dir.0.join("runtime.sqlite3"), OpenFlags::SQLITE_OPEN_READ_WRITE)?;
+    assert!(db.set_db_config(rusqlite::config::DbConfig::SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE, true)?);
     db.busy_timeout(Duration::ZERO)?;
     let facts: (u64, u64, u64, u64) = db.query_row(
         "SELECT high_water,(SELECT count(*) FROM admission WHERE request='C4' AND status='open'),
@@ -69,15 +73,23 @@ fn inspect(dir: &PrivateDir, committed: bool) -> Result<(), Error> {
     )?;
     if committed {
         assert_eq!(facts, (1, 1, 2, 0));
+        let original = db.query_row("SELECT owner,obligation FROM admission WHERE request='C4'", [], |row| {
+            Ok(Receipt {
+                owner: row.get(0)?,
+                obligation: row.get(1)?,
+                status: Status::Outstanding,
+            })
+        })?;
+        Ok(Some(original))
     } else {
         assert_eq!(facts, (0, 0, 0, 0));
         let contention = db.execute_batch("BEGIN IMMEDIATE").unwrap_err();
         assert_eq!(contention.sqlite_error_code(), Some(rusqlite::ErrorCode::DatabaseBusy));
+        Ok(None)
     }
-    Ok(())
 }
 
-async fn observe(committed: bool) -> Result<(), Error> {
+async fn observe(committed: bool, retry: bool) -> Result<(), Error> {
     let dir = PrivateDir::new()?;
     let phase = if committed { "D04" } else { "D03" };
     let mut cmd = Command::new(std::env::current_exe()?);
@@ -100,7 +112,7 @@ async fn observe(committed: bool) -> Result<(), Error> {
         }
         eprintln!("{}", line.text);
     }
-    inspect(&dir, committed)?;
+    let original = inspect(&dir, committed)?;
     let exit = process
         .stop(Some(Duration::ZERO))
         .await
@@ -109,15 +121,34 @@ async fn observe(committed: bool) -> Result<(), Error> {
     let owner = dir.open(Opening::Reopen).await?;
     let (tx, mut rx) = mpsc::channel(1);
     let recovered = owner.lookup("C4").await?;
+    assert_eq!(recovered, original);
     let debits = owner.call(|w| w.journal.debit_count()).await?;
     if committed {
         let receipt = recovered.ok_or(Error::RecoveryRequired)?;
         assert_eq!(receipt.status, Status::Outstanding);
         assert_eq!(debits, 2);
-        assert_eq!(
-            owner.submit(request("C4"), live, tx).await?,
-            Admission::Existing(receipt)
-        );
+        owner
+            .call(|w| {
+                let pending = w.journal.pending()?;
+                assert_eq!(pending.len(), 1);
+                let mut scopes = pending[0].scopes.clone();
+                scopes.sort();
+                assert_eq!(scopes, ["mission", "target"]);
+                Ok(())
+            })
+            .await?;
+        if retry {
+            assert_eq!(
+                owner.submit(request("C4"), live, tx.clone()).await?,
+                Admission::Existing(receipt)
+            );
+        }
+        // This low-level owner cannot restore a live custody. Both debits
+        // remain outstanding and the recovery fence must reject fresh work.
+        assert!(matches!(
+            owner.submit(request("probe"), live, tx).await,
+            Err(Error::RecoveryRequired)
+        ));
         assert!(rx.try_recv().is_err());
         assert!(!owner.settle(receipt.obligation).await?);
     } else {
@@ -131,6 +162,9 @@ async fn observe(committed: bool) -> Result<(), Error> {
         assert!(owner.settle(receipt.obligation).await?);
     }
     owner.close().await?;
+    if retry {
+        return Ok(());
+    }
     // A successful reopen required the same private fixture binding.
     evidence::publish(
         if committed { "d04.json" } else { "d03.json" },
@@ -148,8 +182,31 @@ async fn observe(committed: bool) -> Result<(), Error> {
 #[tokio::test]
 async fn c1_3b_admission_process_cut() -> Result<(), Error> {
     if let Some(dir) = std::env::var_os(DIRECTORY) {
-        return interrupted(PrivateDir(dir.into()), std::env::var(PHASE).as_deref() == Ok("D04")).await;
+        let committed = match std::env::var(PHASE).as_deref() {
+            Ok("D03") => false,
+            Ok("D04") => true,
+            _ => return Err(Error::Incompatible),
+        };
+        return interrupted(dir.into(), committed).await;
     }
+    configure()?;
+    for committed in [false, true] {
+        tokio::time::timeout(Duration::from_secs(45), observe(committed, false))
+            .await
+            .map_err(|_| Error::Unavailable)??;
+    }
+    Ok(())
+}
+
+#[tokio::test]
+async fn d04_retry_does_not_issue_a_second_handoff() -> Result<(), Error> {
+    configure()?;
+    tokio::time::timeout(Duration::from_secs(45), observe(true, true))
+        .await
+        .map_err(|_| Error::Unavailable)?
+}
+
+fn configure() -> Result<(), Error> {
     let exe = std::env::current_exe()?;
     let profile = exe
         .parent()
@@ -157,10 +214,5 @@ async fn c1_3b_admission_process_cut() -> Result<(), Error> {
         .ok_or(Error::Unavailable)?;
     hugr_fabric::binding::supervisor(profile.join(format!("hugr-fabric-supervisor{}", std::env::consts::EXE_SUFFIX)))
         .map_err(|_| Error::Unavailable)?;
-    for committed in [false, true] {
-        tokio::time::timeout(Duration::from_secs(45), observe(committed))
-            .await
-            .map_err(|_| Error::Unavailable)??;
-    }
     Ok(())
 }

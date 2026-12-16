@@ -108,6 +108,7 @@ async fn observe_cut(dir: &Path, control: bool, retry: bool) {
     let before = attempts(&db);
     assert_eq!(recording_suspended, !control);
     assert_eq!(before, u64::from(control));
+    let expected_wal = cut::wal_image(dir);
     controller.interrupt().await;
     assert_eq!(!db.is_autocommit(), recording_suspended);
     if recording_suspended {
@@ -116,6 +117,7 @@ async fn observe_cut(dir: &Path, control: bool, retry: bool) {
     // This is a fresh snapshot after releasing the observer's lock.
     assert_eq!(attempts(&db), before);
     drop(db);
+    assert_eq!(cut::wal_image(dir), expected_wal);
     let mut observations = Vec::new();
     for _ in 0..2 {
         let host = open(dir, 2, false).await;

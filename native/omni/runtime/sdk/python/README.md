@@ -14,6 +14,8 @@ CI installs with pip offline, relocates the package and runs an isolated consume
 
 The default upgrade and rollback exercise uses two development package versions built from the same native candidate. Supply `--previous-wheel PATH` for a prior compatible wheel and `--version VERSION` for the candidate. The `FABRIC_PYTHON_RECEIPT` line records the hashes, installation order and source of the previous wheel. This checks swapping the local Python package. Continuity of a managed request across owner restarts requires the separate host test.
 
+After qualification the matrix retains the candidate wheel and `candidate.json` in `<profile>/fabric-python/`. The host observer installs that same archive after checking its SHA-256, source inputs, native binaries and CI run identity. An isolated observer can package its own wheel when the profile has no matrix directory. Use `--observer-dir DIR --reuse` to require the retained wheel even in a focused run. A missing or mismatched candidate fails the full workspace gate.
+
 To retain the package for a local installation, stage into a fresh output directory and use pip in a clean environment.
 
 ```sh

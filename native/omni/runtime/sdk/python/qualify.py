@@ -13,7 +13,7 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from stage import build
+from stage import CATALOG, build, layout
 
 
 def digest(path: Path) -> str:
@@ -45,9 +45,59 @@ def run(root: Path, package: Path, fixture: Path, *opts: str) -> None:
                    cwd=root, env=env, check=True, timeout=90)
 
 
+def identity(profile: Path, version: str) -> dict:
+    stem, tag, lib, supervisor = layout(version)
+    source = HERE / "hugr_fabric"
+    inputs = [HERE / "stage.py", HERE / "observer.py", *sorted(CATALOG.glob("*.json")),
+              *(p for p in sorted(source.iterdir()) if p.suffix in {".py", ".pyi"} or p.name == "py.typed")]
+    return {
+        "wheel": f"{stem}-{tag}.whl",
+        "revision": os.getenv("HUGR_PROOF_HEAD") or os.getenv("GITHUB_SHA"),
+        "run": os.getenv("GITHUB_RUN_ID"), "attempt": os.getenv("GITHUB_RUN_ATTEMPT"),
+        "inputs": {f"{p.parent.name}/{p.name}": digest(p) for p in inputs},
+        "native": {name: digest(profile / name) for name in (lib, supervisor)},
+    }
+
+
+def preserve(profile: Path, wheel: Path, info: dict) -> None:
+    # Publish the receipt last. A partial replacement must never authorize use.
+    store = profile / "fabric-python"
+    store.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=store) as tmp:
+        copy = Path(tmp) / wheel.name
+        shutil.copyfile(wheel, copy)
+        if digest(copy) != info["sha256"]:
+            raise RuntimeError("Wheel changed during staging")
+        receipt = Path(tmp) / "candidate.json"
+        receipt.write_text(json.dumps(info, sort_keys=True), encoding="utf-8")
+        os.replace(copy, store / wheel.name)
+        os.replace(receipt, store / receipt.name)
+
+
+def observer_wheel(profile: Path, root: Path, args: argparse.Namespace) -> tuple[Path, str]:
+    store = profile / "fabric-python"
+    receipt = store / "candidate.json"
+    # The full workspace gate always follows the installed matrix. A focused
+    # test with just the native binaries can still stage a standalone client.
+    required = args.reuse or "FABRIC_CUT_ATTEMPT" in os.environ
+    if not required and not store.exists():
+        wheel = build(profile, root, args.version)
+        print("FABRIC_PYTHON_OBSERVER_SOURCE=standalone")
+        return wheel, digest(wheel)
+    info = json.loads(receipt.read_text(encoding="utf-8"))
+    expected = identity(profile, args.version)
+    wheel = root / expected["wheel"]
+    shutil.copyfile(store / wheel.name, wheel)
+    sha = digest(wheel)
+    if info != {**expected, "sha256": sha, "bytes": wheel.stat().st_size}:
+        raise RuntimeError("Observer wheel differs from the installed matrix candidate")
+    print("FABRIC_PYTHON_OBSERVER_SOURCE=matrix")
+    return wheel, sha
+
+
 def qualify(profile: Path, root: Path, args: argparse.Namespace) -> None:
-    wheel = build(profile, root, args.version)
     if args.observer_dir:
+        wheel, sha = observer_wheel(profile, root, args)
         directory = args.observer_dir.resolve()
         if directory.exists() and any(directory.iterdir()):
             raise ValueError("Use a new, private directory for the installed observer")
@@ -56,9 +106,13 @@ def qualify(profile: Path, root: Path, args: argparse.Namespace) -> None:
         with tempfile.TemporaryDirectory(dir=directory) as work:
             install(Path(work), wheel, directory / "installed")
         shutil.copy2(HERE / "observer.py", directory)
-        print("FABRIC_PYTHON_OBSERVER_SHA256=" + digest(wheel))
+        if digest(wheel) != sha:
+            raise RuntimeError("Observer wheel changed during installation")
+        print("FABRIC_PYTHON_OBSERVER_SHA256=" + sha)
         return
 
+    info = identity(profile, args.version)
+    wheel = build(profile, root, args.version)
     package = root / "installed"
     previous = args.previous_wheel.resolve() if args.previous_wheel else build(profile, root, "0.1.0.dev0")
     if previous == wheel:
@@ -91,8 +145,13 @@ def qualify(profile: Path, root: Path, args: argparse.Namespace) -> None:
         raise RuntimeError("Wheel changed during qualification")
     install(root, previous, package)
     run(root, package, fixture, "--smoke")
+    if info != identity(profile, args.version):
+        raise RuntimeError("Wheel inputs changed during qualification")
+    info.update(sha256=candidate, bytes=wheel.stat().st_size)
+    preserve(profile, wheel, info)
     print("FABRIC_PYTHON_RECEIPT=" + json.dumps({
-        "sha256": candidate, "bytes": wheel.stat().st_size, "previous_sha256": prior,
+        "sha256": candidate, "bytes": info["bytes"], "previous_sha256": prior,
+        "wheel": wheel.name, "revision": info["revision"], "native": info["native"],
         "previous_source": "provided" if args.previous_wheel else "same_native_candidate",
         "order": [previous.name, wheel.name, previous.name],
         "cases": ["offline", "relocation", "concurrent_waits", "cancel_wait",
@@ -107,7 +166,10 @@ def main():
     parser.add_argument("--version", default="0.1.0.dev1")
     parser.add_argument("--previous-wheel", type=Path)
     parser.add_argument("--observer-dir", type=Path)
+    parser.add_argument("--reuse", action="store_true", help="Require an existing matrix wheel for the observer")
     args = parser.parse_args()
+    if args.reuse and not args.observer_dir:
+        parser.error("--reuse requires --observer-dir")
     with tempfile.TemporaryDirectory(prefix="fabric-python-") as directory:
         qualify(args.profile.resolve(), Path(directory), args)
 
