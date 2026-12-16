@@ -1,29 +1,14 @@
-name: omni-service
+name: Fabric service
 
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
-    paths:
-      - native/omni/crates/omni-service/**
-      - native/omni/bindings/node/cli/**
-      - native/omni/bindings/node/package.json
-      - native/omni/bindings/node/npm/**
-      - native/omni/scripts/service-ci.mjs
-      - native/omni/scripts/session-ci.*
-      - native/omni/qa/session-*/**
-      - native/omni/scripts/build-artifacts.mjs
-      - native/omni/scripts/artifacts.node-smoke.mjs
-      - native/omni/scripts/ci.mjs
-      - .github/workflows/omni-service.yml
+  workflow_call:
   workflow_dispatch:
 
 permissions:
   contents: read
-  issues: read
-  pull-requests: read
 
 concurrency:
-  group: omni-service-${{ github.event.pull_request.number || github.ref }}
+  group: fabric-service-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -31,54 +16,18 @@ jobs:
     name: Native gate (Linux only)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
-    defaults:
-      run:
-        working-directory: native/omni
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          fetch-depth: 0
+          ref: ${{ github.sha }}
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-      - name: Change guards
-        working-directory: .
-        env:
-          BASE_REF: ${{ github.event.pull_request.base.sha || 'origin/dev' }}
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          # Match guards.yml: only active, write-authorized approval labels clear their named rule.
-          # A manual dispatch has no PR approval context. After an approval changes, re-run this job.
-          set -euo pipefail
-          approved=""
-          if [ -n "$PR_NUMBER" ]; then
-            events=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/events" --paginate \
-              --jq '[.[] | select(.event=="labeled" and (.label.name | startswith("guardrail-approved")))] | group_by(.label.name) | map(last) | .[] | "\(.label.name)|\(.actor.login)"')
-            labels=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json labels --jq '.labels[].name')
-            for label in $events; do
-              name="${label%%|*}"; actor="${label##*|}"
-              level=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$actor/permission" --jq .permission)
-              case "$level" in admin|write|maintain) ;; *) echo "ignoring $name: $actor has $level access"; continue ;; esac
-              grep -qxF -- "$name" <<< "$labels" || continue
-              id="${name#guardrail-approved}"; id="${id#:}"
-              approved="$approved,${id:-protected-paths}"
-            done
-          fi
-          # Judge the candidate with the base branch's guard engine, as in guards.yml.
-          runner=script/guards/run.ts
-          if git show "$BASE_REF:script/guards/run.ts" 2>/dev/null | grep -q -- '--cwd'; then
-            mkdir -p "$RUNNER_TEMP/guards-base"
-            git archive "$BASE_REF" script/guards | tar -x -C "$RUNNER_TEMP/guards-base"
-            runner="$RUNNER_TEMP/guards-base/script/guards/run.ts"
-          fi
-          GUARDRAIL_APPROVED="${approved#,}" bun run "$runner" --cwd "$PWD" --base "$BASE_REF"
       - name: Rust cache
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
-          workspaces: native/omni -> target
           key: service-fast-linux
           save-if: false
       - name: Prepare Linux gate
@@ -94,7 +43,9 @@ jobs:
             echo OMNI_FORMAT_PATCH_END
             exit 1
           fi
+      # PRs already run the fast gate for this revision in ci.yml.
       - name: Canonical native fast gate
+        if: github.event_name == 'workflow_dispatch'
         run: node scripts/ci.mjs
       - name: Check service compilation for other platforms on Linux
         run: |
@@ -108,21 +59,18 @@ jobs:
     timeout-minutes: 45
     env:
       HUGR_PROOF_ID: linux-x64-gnu
-      HUGR_PROOF_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
-    defaults:
-      run:
-        working-directory: native/omni
+      HUGR_PROOF_HEAD: ${{ github.sha }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.sha }}
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
       - name: Rust cache
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
-          workspaces: native/omni -> target
           key: service-package-linux
           save-if: false
       - name: Zig for the declared glibc floor
@@ -155,8 +103,8 @@ jobs:
         with:
           name: omni-service-linux-${{ github.sha }}
           path: |
-            native/omni/dist/omni/linux-x64-gnu/
-            native/omni/dist/npm/tarballs/*.tgz
-            native/omni/dist/npm/proofs/*.json
+            dist/omni/linux-x64-gnu/
+            dist/npm/tarballs/*.tgz
+            dist/npm/proofs/*.json
           if-no-files-found: ignore
           retention-days: 7

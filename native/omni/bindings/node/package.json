@@ -6,11 +6,11 @@
   "license": "MIT OR Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gustavomhss/hugr-omni.git",
+    "url": "git+https://github.com/gustavomhss/hugr-fabric.git",
     "directory": "bindings/node"
   },
-  "homepage": "https://github.com/gustavomhss/hugr-omni#readme",
-  "bugs": "https://github.com/gustavomhss/hugr-omni/issues",
+  "homepage": "https://github.com/gustavomhss/hugr-fabric#readme",
+  "bugs": "https://github.com/gustavomhss/hugr-fabric/issues",
   "type": "commonjs",
   "main": "index.js",
   "types": "index.d.ts",

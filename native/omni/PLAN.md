@@ -1,5 +1,12 @@
 # hugr-omni — Plano de execução
 
+## Fonte oficial do Fabric
+
+O código, a CI e as releases ficam em [gustavomhss/hugr-fabric](https://github.com/gustavomhss/hugr-fabric),
+na branch `main`. O Orchestra consome uma cópia em `native/omni` e registra o commit e a árvore do Fabric em
+`native/omni-source.json`. O workflow `fabric-sync.yml` confere essa cópia no PR de atualização do Orchestra.
+Consulte o [roadmap](docs/campaigns.md) e o [procedimento de release](RELEASING.md).
+
 ## 16/12/2026 · 0.1.0 publicada, K4 sem efeito bloqueante nesta versão
 
 [Decisão do titular e recibos](docs/evidence/releases/0.1.0/current.md). Os nove tarballs
@@ -10,7 +17,7 @@ dos READMEs inclui os comandos de instalação. Preservar os demais critérios e
 da CI da tag. Os registros abaixo descrevem os respectivos estágios anteriores.
 
 > Status: **G0 assinado (B)** · contrato congelado (D5) · primeira onda (W00, W01, W03–W06) na `main` (PR #4) · segunda onda (W02, W07, W09, W10, W12, W12w) na `main` (GitLab, `c2e745b`): contrato 36/36 · 2026-10-02
-> Repo: `github.com/gustavomhss/hugr-omni` (público) · CI: GitHub Actions (`scripts/ci.mjs`) · Licença: MIT OR Apache-2.0
+> Repo: `github.com/gustavomhss/hugr-fabric` (público) · CI: GitHub Actions (`scripts/ci.mjs`) · Licença: MIT OR Apache-2.0
 > Lead/orquestrador: Claude (sessão principal). Execução: sub-agentes Claude. Revisão: Codex CLI.
 
 ---
@@ -673,8 +680,8 @@ Fase 2-3 S4 → SB1 → SB2 · SB3 → SB4 → SB6                              
 
 #### W21 · Release v0.1
 - **Quem:** o lead prepara, **você aprova a publicação** · **Depende:** B5 verde, KPIs no alvo, WP-H, trusted publishing e REL-02 · **Escreve:** `.github/workflows/release.yml`, `CHANGELOG.md`, `RELEASING.md`.
-- **Completude:** C-REL-01: candidato completo, fonte canônica e mirror conferidos, autoridade do publisher verificada e recibos por pacote/runtime.
-- **Sucesso:** nove tarballs na mesma versão qualificados na matriz de oito alvos; após aprovação, oito pacotes nativos publicados antes do main, smoke de registry e tag canônica `omni-v*` espelhada. Python e Rust publicados ficam no v0.2.
+- **Completude:** C-REL-01: candidato completo, commit e árvore do Fabric conferidos, autoridade do publisher verificada e recibos por pacote/runtime.
+- **Sucesso:** nove tarballs na mesma versão qualificados na matriz de oito alvos; após aprovação, oito pacotes nativos publicados antes do main, smoke de registry e tag `v*` no Fabric mediante autorização específica. Python e Rust publicados ficam no v0.2.
 - **Invariantes:** nenhum token de longa duração; release reproduzível a partir da tag; lane Linux não encerra macOS/Windows nem publica automaticamente.
 - **Qualidade:** CHANGELOG para usuários e limites de SDK, observer e sessões descritos separadamente.
 - **DoD:** revisão de riscos do lead, QA full com KPIs no alvo, hashes e artefatos completos apresentados e aprovação da publicação exata antes de publish/tag.

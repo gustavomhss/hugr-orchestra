@@ -1,25 +1,20 @@
-name: omni-release-linux
+name: Fabric Linux qualification
 
-# Candidate qualification only. The eight-package release contract is unchanged.
+# A manual candidate run retains proof for the selected revision. No publication.
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
-    paths:
-      - native/omni/**
-      - docs/guides/omni-standalone.md
-      - .github/workflows/omni-release-linux.yml
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: omni-release-linux-${{ github.event.pull_request.number || github.ref }}
+  group: fabric-qualification-${{ github.ref }}
   cancel-in-progress: true
 
 env:
-  HUGR_PROOF_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+  HUGR_PROOF_HEAD: ${{ github.sha }}
   HUGR_SDK_PROOF: '1'
+  HUGR_SDK_GUIDE: ${{ github.workspace }}/docs/guides/omni-standalone.md
 
 jobs:
   release:
@@ -28,9 +23,6 @@ jobs:
     timeout-minutes: 60
     env:
       HUGR_PROOF_ID: linux-x64-gnu
-    defaults:
-      run:
-        working-directory: native/omni
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -53,7 +45,6 @@ jobs:
           printf 'HUGR_BUN=%s\nHUGR_DENO=%s\n' "$omni_bun" "$omni_deno" >> "$GITHUB_ENV"
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
-          workspaces: native/omni -> target
           key: release-linux-x64
           save-if: false
       - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
@@ -82,7 +73,7 @@ jobs:
       - name: Canonical release gate, real K4 and installed Node, Bun, Deno
         run: node scripts/ci.mjs --release
       - name: Diagnose measured K4 separately from qualification
-        if: always() && hashFiles('native/omni/qa/out/k4-ci/receipt.json') != ''
+        if: always() && hashFiles('qa/out/k4-ci/receipt.json') != ''
         timeout-minutes: 5
         run: |
           if ! command -v strace >/dev/null 2>&1; then
@@ -96,11 +87,11 @@ jobs:
         with:
           name: omni-release-linux-x64-gnu-${{ env.HUGR_PROOF_HEAD }}
           path: |
-            native/omni/dist/omni/linux-x64-gnu/
-            native/omni/dist/npm/tarballs/*.tgz
-            native/omni/dist/npm/proofs/*.json
-            native/omni/qa/out/k4-ci/
-            native/omni/qa/out/lockfile/
+            dist/omni/linux-x64-gnu/
+            dist/npm/tarballs/*.tgz
+            dist/npm/proofs/*.json
+            qa/out/k4-ci/
+            qa/out/lockfile/
           if-no-files-found: warn
           retention-days: 30
 
@@ -117,9 +108,6 @@ jobs:
     timeout-minutes: 60
     env:
       HUGR_PROOF_ID: ${{ matrix.id }}
-    defaults:
-      run:
-        working-directory: native/omni
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -146,7 +134,6 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         if: matrix.build == 'zig'
         with:
-          workspaces: native/omni -> target
           key: release-${{ matrix.id }}
           save-if: false
       - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
@@ -174,7 +161,7 @@ jobs:
       - name: Existing Rust suites and fixture on native musl
         if: matrix.build == 'alpine'
         run: |
-          docker run --rm -v "$GITHUB_WORKSPACE":/repo -w /repo/native/omni \
+          docker run --rm -v "$GITHUB_WORKSPACE":/repo -w /repo \
             -e GITHUB_ACTIONS -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e GITHUB_JOB -e GITHUB_REPOSITORY \
             -e HUGR_PROOF_HEAD -e HUGR_PROOF_ID rust:1.98-alpine sh -euc '
               apk add --no-cache nodejs npm git gcc musl-dev coreutils procps bash >/dev/null
@@ -191,7 +178,7 @@ jobs:
       - name: Existing Node 24 suites on native musl
         if: matrix.build == 'alpine'
         run: |
-          docker run --rm -v "$GITHUB_WORKSPACE":/repo -w /repo/native/omni \
+          docker run --rm -v "$GITHUB_WORKSPACE":/repo -w /repo \
             -e GITHUB_ACTIONS -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e GITHUB_JOB -e GITHUB_REPOSITORY \
             -e HUGR_PROOF_HEAD -e HUGR_PROOF_ID node:24-alpine sh -euc '
               apk add --no-cache git coreutils procps >/dev/null
@@ -205,9 +192,9 @@ jobs:
       - name: Clean installation and SDK scenarios on native Alpine
         if: matrix.build == 'alpine'
         run: |
-          docker run --rm -v "$GITHUB_WORKSPACE":/repo -w /repo/native/omni \
+          docker run --rm -v "$GITHUB_WORKSPACE":/repo -w /repo \
             -e GITHUB_ACTIONS -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e GITHUB_JOB -e GITHUB_REPOSITORY \
-            -e HUGR_PROOF_HEAD -e HUGR_PROOF_ID -e HUGR_SDK_PROOF node:22-alpine sh -euc '
+            -e HUGR_PROOF_HEAD -e HUGR_PROOF_ID -e HUGR_SDK_PROOF -e HUGR_SDK_GUIDE=/repo/docs/guides/omni-standalone.md node:22-alpine sh -euc '
               apk add --no-cache git tar python3 coreutils procps >/dev/null
               git config --global --add safe.directory /repo
               printf "%s\n" "::group::Prepare Bun 1.4.5 in native Alpine before product proofs"
@@ -228,10 +215,10 @@ jobs:
         with:
           name: omni-release-${{ matrix.id }}-${{ env.HUGR_PROOF_HEAD }}
           path: |
-            native/omni/dist/omni/${{ matrix.id }}/
-            native/omni/dist/npm/tarballs/*.tgz
-            native/omni/dist/npm/proofs/*.json
-            native/omni/qa/out/contracts/${{ matrix.id }}/
+            dist/omni/${{ matrix.id }}/
+            dist/npm/tarballs/*.tgz
+            dist/npm/proofs/*.json
+            qa/out/contracts/${{ matrix.id }}/
           if-no-files-found: warn
           retention-days: 30
 
@@ -241,9 +228,6 @@ jobs:
     timeout-minutes: 75
     env:
       HUGR_PROOF_ID: linux-x64-gnu
-    defaults:
-      run:
-        working-directory: native/omni
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -254,7 +238,6 @@ jobs:
           node-version: '22'
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
-          workspaces: native/omni -> target
           key: full-qa-linux-x64
           save-if: false
       - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
@@ -298,11 +281,11 @@ jobs:
         with:
           name: omni-full-qa-linux-x64-gnu-${{ env.HUGR_PROOF_HEAD }}
           path: |
-            native/omni/qa/out/qa-ci/
-            native/omni/qa/out/pty-diagnostic/
-            native/omni/dist/omni/linux-x64-gnu/
-            native/omni/target/release/omni-qa
-            native/omni/target/release/omni-fixture
+            qa/out/qa-ci/
+            qa/out/pty-diagnostic/
+            dist/omni/linux-x64-gnu/
+            target/release/omni-qa
+            target/release/omni-fixture
           if-no-files-found: warn
           retention-days: 30
 
@@ -310,9 +293,6 @@ jobs:
     name: Public registry observation (read only)
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    defaults:
-      run:
-        working-directory: native/omni
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -328,6 +308,6 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: omni-release-registry-${{ env.HUGR_PROOF_HEAD }}
-          path: native/omni/qa/out/registry/receipt.json
+          path: qa/out/registry/receipt.json
           if-no-files-found: error
           retention-days: 30

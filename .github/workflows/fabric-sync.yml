@@ -1,0 +1,67 @@
+name: Fabric consumer
+
+on:
+  pull_request:
+    branches: [dev]
+    paths:
+      - native/omni/**
+      - native/omni-source.json
+      - script/fabric-sync.sh
+      - .github/workflows/fabric-sync.yml
+  workflow_dispatch:
+  schedule:
+    - cron: "27 7 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Fabric source pin
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: script
+      - name: Verify the committed tree against Fabric main
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # Use the base checker once the migration has landed.
+          if [[ -n "$BASE_SHA" ]] && git cat-file -e "$BASE_SHA:script/fabric-sync.sh" 2>/dev/null; then
+            git show "$BASE_SHA:script/fabric-sync.sh" > "$RUNNER_TEMP/fabric-sync.sh"
+            bash "$RUNNER_TEMP/fabric-sync.sh" --check-import
+          else
+            bash script/fabric-sync.sh --check-import
+          fi
+
+  propose:
+    name: Propose a Fabric update
+    if: github.event_name == 'schedule' && github.repository == 'gustavomhss/hugr-orchestra' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+          sparse-checkout: script
+      - id: plan
+        run: bash script/fabric-sync.sh --propose
+      - name: Offer a review branch in Orchestra
+        if: steps.plan.outputs.commit != ''
+        env:
+          BRANCH: ${{ steps.plan.outputs.branch }}
+          COMMIT: ${{ steps.plan.outputs.commit }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(git ls-remote --heads origin "refs/heads/$BRANCH")
+          if [[ -z "$existing" ]]; then
+            git -c 'credential.https://github.com.helper=!gh auth git-credential' push origin "$COMMIT:refs/heads/$BRANCH"
+          fi
+          echo "[Review the Fabric update]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/dev...$BRANCH?expand=1)" >> "$GITHUB_STEP_SUMMARY"

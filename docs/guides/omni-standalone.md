@@ -1,5 +1,9 @@
 # Use Omni standalone
 
+[Fabric](https://github.com/gustavomhss/hugr-fabric) owns the product, roadmap, CI and releases.
+The [installed SDK examples](../../native/omni/docs/guides/omni-standalone.md) travel with the
+[revision consumed by Orchestra](../../native/omni-source.json).
+
 Use the [process SDK](#install-omni-010) directly from your project. For automatic Linux work sessions,
 make the installed `omni` executable available on your PATH, run `omni install` and
 `omni sessions enable --shell bash` once, then open a new interactive Bash terminal.
@@ -142,7 +146,7 @@ tracked session, and killing the supervisor has different consequences across pl
 
 ## Build packages in CI
 
-The canonical [Linux preparation workflow](../../.github/workflows/omni-release-linux.yml) uses
+The [Fabric Linux qualification workflow](https://github.com/gustavomhss/hugr-fabric/blob/main/.github/workflows/qualification.yml) uses
 `scripts/build-artifacts.mjs`, `bindings/node/npm/pack.mjs` and `verify.mjs`. It retains source identity,
 binary and tarball hashes, ABI checks and installation receipts. Its SDK proof runs finite output and nonzero
 exit, typed startup errors, timeout cleanup, streaming tree stop and a real PTY through the installed package.
@@ -180,3 +184,16 @@ The [earlier release evidence](../../native/omni/docs/evidence/release-2026-12-0
 source suites and service/session receipts for the specific builds tested. The
 [API contract](../../native/omni/docs/api-contract.md) defines behavior, and
 [GUARANTEES.md](../../native/omni/GUARANTEES.md) states the evidence scope per platform.
+
+## Updating the Orchestra copy
+
+Propose source changes in Fabric. Orchestra's [daily sync](../../.github/workflows/fabric-sync.yml)
+compares the recorded revision with Fabric main. When an update is available, open the compare link
+in the run summary to review the generated branch against dev. The sync job only writes review
+branches here. A manual dispatch verifies the current pin without proposing an update.
+
+Check the upstream diff and the consumer integration in the PR. Complete the required Genesis
+documentation review for affected inputs and retain those updates outside `native/omni`.
+The source check compares the Git tree including file modes, validates the pinned commit against
+Fabric main and rejects backwards updates. Keep adapters and Orchestra-specific changes outside
+that copy. Fabric publication proceeds independently.

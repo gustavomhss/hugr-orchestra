@@ -7,7 +7,7 @@
     "sha256": "293392e28b20da40124af6ed710f3fb29fc6f208446ff966448617562c4e8c1d",
     "historical_count": 200
   },
-  "target": "b4fd674131850905f70e30ece1435c198d414f02",
+  "target": "8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481",
   "entries": [
     {
       "path": ".github/workflows/distribution-bundle.yml",
@@ -25,7 +25,7 @@
         "line_count": 267
       },
       "current": {
-        "commit": "b4fd674131850905f70e30ece1435c198d414f02",
+        "commit": "8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481",
         "path": ".github/workflows/distribution-bundle.yml",
         "git_blob": "db62647c849590c9902288dbdedba11583b0eb89"
       },
@@ -47,14 +47,14 @@
         "line_count": 145
       },
       "current": {
-        "commit": "b4fd674131850905f70e30ece1435c198d414f02",
+        "commit": "8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481",
         "path": ".github/workflows/omni-artifacts.yml",
         "git_blob": "bdec73e716126de6bc94a82e2b22088dc952eedf"
       },
       "material_claim_scope": "Desktop guest matrix selection and precedence in PR #2018, Windows ARM64 QA shell in PR #2049"
     },
     {
-      "path": ".github/workflows/omni-mirror.yml",
+      "path": ".github/workflows/fabric-sync.yml",
       "operation": "OVERLAY_CURRENT_SOURCE_LOCATOR",
       "historical_pointer": "/entries/33",
       "historical_record": {
@@ -69,11 +69,11 @@
         "line_count": 76
       },
       "current": {
-        "commit": "b4fd674131850905f70e30ece1435c198d414f02",
-        "path": ".github/workflows/omni-mirror.yml",
-        "git_blob": "ddafb7c038f4f74e52e09123f13e48a47c09577b"
+        "commit": "8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481",
+        "path": ".github/workflows/fabric-sync.yml",
+        "git_blob": "ccd5977c1fe1f1dbc2543d122b9e1cb959148665"
       },
-      "material_claim_scope": "Renamed Omni mirror destination and existing fast-forward replay"
+      "material_claim_scope": "The historical P034 exporter was retired. Its successor verifies the Fabric source pin and proposes reviewed downstream updates in Orchestra."
     },
     {
       "path": ".github/workflows/release-cli.yml",
@@ -91,7 +91,7 @@
         "line_count": 387
       },
       "current": {
-        "commit": "b4fd674131850905f70e30ece1435c198d414f02",
+        "commit": "8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481",
         "path": ".github/workflows/release-cli.yml",
         "git_blob": "c7a8f53dd2af7208336dcfcf3d451b8d74b97485"
       },
@@ -113,7 +113,7 @@
         "line_count": 493
       },
       "current": {
-        "commit": "b4fd674131850905f70e30ece1435c198d414f02",
+        "commit": "8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481",
         "path": ".github/workflows/release-desktop.yml",
         "git_blob": "e18facd245a2f5d05546d4ac8c44b4a2b7831a5e"
       },
@@ -125,7 +125,7 @@
       "historical_pointer": null,
       "historical_record": null,
       "current": {
-        "commit": "b4fd674131850905f70e30ece1435c198d414f02",
+        "commit": "8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481",
         "path": ".github/workflows/release-installed.yml",
         "git_blob": "a6f2364b894b4c48b1f10bf57d007d7aafa06731"
       },
@@ -137,7 +137,7 @@
       "historical_pointer": null,
       "historical_record": null,
       "current": {
-        "commit": "b4fd674131850905f70e30ece1435c198d414f02",
+        "commit": "8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481",
         "path": "docs/guides/releases.md",
         "git_blob": "2bf7ea5905c6979f4a0a1355ebc22706fb49dc6d"
       },
@@ -146,6 +146,6 @@
   ],
   "limits": [
     "Original historical manifest stays byte-identical. Do not mix source revisions in its 200-entry inventory.",
-    "Five historical pointers and two additional evidence paths are located at the target revision. Locator refreshes alone do not qualify the files or establish a binding."
+    "The five historical pointers retain their original records. P034 now points to the replacement consumer workflow. The two additional evidence paths remain outside the historical inventory. A locator does not confer acceptance."
   ]
 }

@@ -498,7 +498,7 @@
       "id": "S5:platform200:a-02",
       "path": "documents/s5/platform200-a-02.md",
       "disposition": "updated_body",
-      "git_blob": "631ac31e2f9e0228b36645b69d3f8bdf63bcb196"
+      "git_blob": "f9f99597188aa41544fb6f77ba09fc406cbac4c3"
     },
     {
       "id": "S5:platform200:a-03",
@@ -515,31 +515,31 @@
     {
       "id": "S5:platform200:entry",
       "path": "documents/s5/platform200-entry.md",
-      "git_blob": "740801f403de0647fa17e78cd4933530ac745bd9",
+      "git_blob": "72ccd7d0a07614668213b797a0acf5bc98bdd603",
       "disposition": "updated_body"
     },
     {
       "id": "S5:platform200:maintenance",
       "path": "documents/s5/platform200-maintenance.md",
-      "git_blob": "d53cb65e13b19b960033998233ec80cf8d2b3eb4",
+      "git_blob": "ede2628fbc8d02dc0ea13f1de9ce0e0662132394",
       "disposition": "updated_body"
     },
     {
       "id": "S5:platform200:manifest",
       "path": "documents/s5/platform200-manifest.json",
-      "git_blob": "0162ba7da11bdf66eaf551b89f486993d43b1000",
+      "git_blob": "bc9c8ab88ab838bbf411cd79b9cab87392134495",
       "disposition": "structured_overlay"
     },
     {
       "id": "S5:platform200:ownership",
       "path": "documents/s5/platform200-ownership.md",
-      "git_blob": "ea3cd47e4fbc5208aca2d057b409976dd6fefedd",
+      "git_blob": "53f479f92cacdd31d323ca236a7b86fd8cf0ec08",
       "disposition": "updated_body"
     },
     {
       "id": "S5:platform200:relations",
       "path": "documents/s5/platform200-relations.md",
-      "git_blob": "cf27e069ca302a96a1f991d08d9e782a1a9abc53",
+      "git_blob": "a259f707fc03eb7ebba815ee92350851af6a5f8c",
       "disposition": "updated_body"
     },
     {

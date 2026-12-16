@@ -87,7 +87,7 @@ with git, plus `tokio` with the features `#[tokio::main]` needs:
 
 ```toml
 [dependencies]
-hugr-omni = { git = "https://github.com/gustavomhss/hugr-omni" }
+hugr-omni = { git = "https://github.com/gustavomhss/hugr-fabric" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -120,21 +120,19 @@ CI, not from this file.
 
 ## Working on it
 
-The gate is `node scripts/ci.mjs`; it drives `cargo` itself. The `omni` workflow (`.github/workflows/omni.yml`
-in the Orchestra repository) runs it on Linux, Windows and macOS when dispatched manually or for epic-labeled
-pull requests that touch `native/omni`. The separate `omni-release-linux` workflow prepares candidate packages
-and installed-consumer evidence on Linux. The [release report](docs/evidence/release-2026-12-03/README.md)
-identifies the specific source and artifacts tested. Start from
+[HuGR Fabric](https://github.com/gustavomhss/hugr-fabric) is the source repository for `hugr-omni`.
+Send pull requests to its `main` branch. [Fabric CI](.github/workflows/ci.yml) checks each PR and runs
+`node scripts/ci.mjs` on Linux, Windows and macOS for product changes. Fabric also owns
+[Linux qualification](.github/workflows/qualification.yml), [packaging](.github/workflows/release.yml)
+and [release approvals](RELEASING.md). See the [roadmap](docs/campaigns.md) for proposed work. Start from
 [AGENTS.md](AGENTS.md) and [PLAN.md](PLAN.md). `scripts/readme-check` runs every quickstart in this file, so keep
 exactly one `ts quickstart` and one `rust quickstart` block.
 
 ## In Orchestra
 
-Orchestra starts child processes through `packages/core/src/omni.ts`, the only file that imports `hugr-omni`; it is
-behind the `ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER` flag (`0`, `1` or `strict`). The desktop app ships the addon and the
-supervisor as resources, and `script/omni-mirror.sh` publishes this folder to a read-only mirror. The user guide is
-[docs/guides/omni.md](../../docs/guides/omni.md); the integration notes are in
-[docs/orchestra-integration.md](docs/orchestra-integration.md).
+Orchestra consumes a copy of Fabric in `native/omni`. Its `fabric-sync.yml` workflow checks the copy
+against the Fabric commit and tree recorded in `native/omni-source.json`. Updates go through a separate
+Orchestra pull request. See the [integration notes](docs/orchestra-integration.md).
 
 ## Read on
 
