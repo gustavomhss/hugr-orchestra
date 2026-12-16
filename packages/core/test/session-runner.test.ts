@@ -2957,15 +2957,26 @@ describe("SessionRunnerLLM", () => {
     }),
   )
 
-  it.effect("forces a text response at the default step ceiling when an agent sets no steps", () =>
+  // A timed-out long run must never consume the next test's scripted responses.
+  // Keep the final request and a count instead of 200 growing conversation histories.
+  let turns = 0
+  let last: (typeof requests)[number] | undefined
+  const ceiling = SessionRunnerFixture.create({
+    capture(request) {
+      turns++
+      last = request
+    },
+  })
+  // This exercises the real journal and all turns. It needs neither a virtual clock
+  // nor per-effect diagnostic spans across the entire growing transcript.
+  ceiling.it.live("forces a text response at the default step ceiling when an agent sets no steps", () =>
     Effect.gen(function* () {
-      yield* setup
+      yield* ceiling.setup
       const session = yield* SessionV2.Service
       yield* session.prompt({ sessionID, prompt: Prompt.make({ text: "Loop forever" }), resume: false })
 
-      requests.length = 0
-      executions.length = 0
-      runnerFixture.responses = Array.from({ length: DEFAULT_MAX_STEPS + 5 }, (_, index) => [
+      turns = 0
+      ceiling.responses = Array.from({ length: DEFAULT_MAX_STEPS + 5 }, (_, index) => [
         LLMEvent.stepStart({ index: 0 }),
         LLMEvent.toolCall({ id: `call-loop-${index}`, name: "echo", input: { text: "again" } }),
         LLMEvent.stepFinish({ index: 0, reason: "tool-calls" }),
@@ -2974,13 +2985,13 @@ describe("SessionRunnerLLM", () => {
 
       yield* session.resume(sessionID)
 
-      expect(requests).toHaveLength(DEFAULT_MAX_STEPS)
-      expect(requests.at(-1)?.toolChoice).toMatchObject({ type: "none" })
-      expect(requests.at(-1)?.messages.at(-1)).toMatchObject({
+      expect(turns).toBe(DEFAULT_MAX_STEPS)
+      expect(last?.toolChoice).toMatchObject({ type: "none" })
+      expect(last?.messages.at(-1)).toMatchObject({
         role: "assistant",
         content: [{ type: "text", text: expect.stringContaining("MAXIMUM STEPS REACHED") }],
       })
-    }),
+    }).pipe(Effect.withTracerEnabled(false)),
   )
 
   it.effect("forces a text response on an agent's configured final step", () =>
