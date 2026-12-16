@@ -449,7 +449,6 @@
       "modules/maestro/coordination/playbooks/maestro-orchestra/tools/context/SKILL.md": "100644:151738e1fd3936f56d97d2b6317449913ceeffb4",
       "modules/maestro/coordination/src/v2/guide-index-source.ts": "100644:8dd92b6eaead629897a3ca1da1e3d6305bec8347",
       "modules/maestro/coordination/src/v2/team-source.ts": "100644:baaa78891b36b1609fcec2ead15dad18c0b5921d",
-      "packages/core/src/session/runner/maestro-instructions.ts": "100644:ad044410c4acab10a13cab568c5e33499f11e1c4",
       "packages/core/test/maestro-instructions.test.ts": "100644:2523137f6674990e032dd1b6787d7dd0748f28f0"
     },
     "note": "Native Maestro selects instructions from its permanent rules, effective tool catalogs, applicable procedures and turn state. Workflow instructions, approval, attribution, tool permissions, host delivery and historical baselines remain protected. Source spans allow request-only catalog omission. Trace usage remains inclusive. The guide, ownership notes and regressions document these boundaries."
@@ -567,5 +566,41 @@
       "packages/core/test/session-runner-tool-registry.test.ts": "100644:edf917ecac1a0ebbeb106867cfde838de45e3aeb"
     },
     "note": "Native per-input discovery projects seat shortcuts and eligible child paths. The registry preserves captured identities, on-demand exclusions, scope and original tool settlement. The runner preserves hosted, Relay and fixed budget surfaces. Regression tests exercise role grants, pagination, stale registrations and actual request transitions."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.core.context",
+      "S1:s1.subslice01.session-state-completion"
+    ],
+    "sources": {
+      "packages/core/src/system-context/index.ts": "100644:11e13ee0eff8b175ca61e46555e047b8c567ba03"
+    },
+    "note": "The public SystemContext namespace retains its 14 runtime keys and canonical schema and error identities. Request-specific catalog projection belongs to the internal algebra, not the public facade. Snapshot shape, observation and reconciliation are unchanged."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.core.economy",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay"
+    ],
+    "sources": {
+      "packages/core/src/session/runner/maestro-instructions.ts": "100644:94dba318bf249885cda45f8c2491f440c6a10059"
+    },
+    "note": "Native Maestro still projects only admitted catalogs from source-owned spans. The runner imports the same projection directly from the internal algebra. No change to turn policy, durable context, tool grants, dispatch, or Relay admission."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S5:platform200:c-02",
+      "S5:platform200:manifest"
+    ],
+    "sources": {
+      ".gitattributes": "100644:5688d9d9302e73cd95c6bf88552cc79cd931e307"
+    },
+    "note": "P013 already describes LF transport for bundled prompts. The same rule now covers the bundled Maestro prompt: Windows checkouts preserve its LF-delimited section boundaries. The prompt blob, parser, merge drivers, historical inventory and source paths are unchanged."
   }
 ]
