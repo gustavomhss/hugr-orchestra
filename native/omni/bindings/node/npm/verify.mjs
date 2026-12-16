@@ -1,10 +1,10 @@
 // The clean-install proof of C-PKG-01 / K9 (W14): installs the packed tarballs into an empty project with one package
-// manager, with no HUGR_OMNI_* variable and no compiler involved, and runs the TS quickstart (bindings/node/examples).
+// manager, with no HUGR_FABRIC_* variable and no compiler involved, and runs the TS quickstart (bindings/node/examples).
 //
 //   node bindings/node/npm/verify.mjs <tarballs-dir> <node|bun|deno>     (node: npm installs, node runs)
 //
 // The tarballs (from pack.mjs) are served by a read-only registry on 127.0.0.1, so each package manager resolves the
-// optionalDependencies with its own os/cpu/libc logic; nothing is published. The directory needs hugr-omni and the
+// optionalDependencies with its own os/cpu/libc logic; nothing is published. The directory needs hugr-fabric and the
 // package of the platform this runs on; the other platform packages are answered with a bare packument (Deno reads all
 // eight, and never fetches the ones that do not match). Deno has no musl build: on musl (Alpine) only node and bun run. Bun and Deno come from HUGR_BUN / HUGR_DENO (default `bun`,
 // `deno`; e.g. `npx -y deno@2`). Any failure throws, and so does an install or a quickstart that takes 30 s.
@@ -42,7 +42,7 @@ const id = Object.keys(PLATFORMS).find((k) => {
   const p = PLATFORMS[k];
   return p.os === process.platform && p.cpu === process.arch && p.libc === libc;
 });
-assert(id, `${process.platform}-${process.arch}${libc ? `-${libc}` : ""} is not a hugr-omni platform`);
+assert(id, `${process.platform}-${process.arch}${libc ? `-${libc}` : ""} is not a hugr-fabric platform`);
 if (process.env.HUGR_PROOF_ID) assert.equal(id, process.env.HUGR_PROOF_ID, "verification host does not match requested target");
 const vendorStage = conptyMode(id) ? readConptyArtifact(id) : undefined;
 assert(!(runtime === "deno" && libc === "musl"), "Deno has no musl build: on musl, verify with node and bun only");
@@ -58,10 +58,10 @@ const entries = readdirSync(tarballs)
   });
 const names = entries.map((e) => e.json.name);
 const nativeName = nativePackageName(id);
-assert(names.includes("hugr-omni") && names.includes(nativeName), `${tarballs} needs hugr-omni and ${nativeName}`);
-const version = entries.find((e) => e.json.name === "hugr-omni").json.version;
+assert(names.includes("hugr-fabric") && names.includes(nativeName), `${tarballs} needs hugr-fabric and ${nativeName}`);
+const version = entries.find((e) => e.json.name === "hugr-fabric").json.version;
 const absent = Object.keys(PLATFORMS).filter((other) => !names.includes(nativePackageName(other)));
-const tmp = mkdtempSync(join(tmpdir(), "hugr-omni-k9-"));
+const tmp = mkdtempSync(join(tmpdir(), "hugr-fabric-k9-"));
 
 // A package that only its `libc` keeps off this machine (the other libc's package, same os and cpu) gets a stub tarball
 // (its package.json, no addon): Bun and Deno do not read `libc` (measured: bun 1.x, deno 2.x) and install it, as they
@@ -72,7 +72,7 @@ for (const other of libcOnly) {
   const { os, cpu, libc: lib } = PLATFORMS[other];
   const dir = join(tmp, "stubs", other);
   mkdirSync(join(dir, "package"), { recursive: true });
-  const json = { name: nativePackageName(other), version, os: [os], cpu: [cpu], libc: [lib], main: "hugr-omni.node" };
+  const json = { name: nativePackageName(other), version, os: [os], cpu: [cpu], libc: [lib], main: "hugr-fabric.node" };
   writeFileSync(join(dir, "package", "package.json"), JSON.stringify(json));
   execFileSync("tar", ["-czf", "stub.tgz", "package"], { cwd: dir });
   entries.push({ file: join(dir, "stub.tgz"), json });
@@ -111,7 +111,7 @@ writeFileSync(
     private: true,
     type: "module",
     scripts: { dev: `node -e "console.log('ready'); setInterval(function () {}, 1000)"` },
-    dependencies: { "hugr-omni": version },
+    dependencies: { "hugr-fabric": version },
   }),
 );
 copyFileSync(quickstart, join(project, "quickstart.ts"));
@@ -119,7 +119,7 @@ execFileSync("git", ["init", "-q"], { cwd: project }); // the quickstart runs `g
 
 // Nothing that points at a checkout; a clean cache for the package manager under test.
 const env = { ...process.env };
-for (const v of ["HUGR_OMNI_ADDON", "HUGR_OMNI_SUPERVISOR", "HUGR_OMNI_SERVICE", "HUGR_OMNI_STATE_DIR", "CARGO_TARGET_DIR", "NODE_PATH"]) delete env[v];
+for (const v of ["HUGR_FABRIC_ADDON", "HUGR_FABRIC_SUPERVISOR", "HUGR_FABRIC_SERVICE", "HUGR_FABRIC_STATE_DIR", "CARGO_TARGET_DIR", "NODE_PATH"]) delete env[v];
 const sh = promisify(exec);
 async function timed(command, extraEnv) {
   const start = performance.now();
@@ -184,18 +184,18 @@ try {
   const installed = await timed(...install);
 
   // Installed: the main package and only this platform's, no lifecycle script, nothing compiled, supervisor next to the addon.
-  const main = createRequire(join(project, "package.json")).resolve("hugr-omni");
+  const main = createRequire(join(project, "package.json")).resolve("hugr-fabric");
   const addon = createRequire(main).resolve(nativeName);
   for (const other of Object.keys(PLATFORMS).filter((o) => o !== id)) {
     if (runtime !== "node" && libcOnly.includes(other)) continue; // declared: Bun and Deno do not read `libc`
     const otherName = nativePackageName(other);
     assert.throws(() => createRequire(main).resolve(`${otherName}/package.json`), `${otherName} must not be installed on ${id}`);
   }
-  const supervisor = join(dirname(addon), process.platform === "win32" ? "hugr-omni-supervisor.exe" : "hugr-omni-supervisor");
-  const service = join(dirname(addon), process.platform === "win32" ? "hugr-omni-service.exe" : "hugr-omni-service");
+  const supervisor = join(dirname(addon), process.platform === "win32" ? "hugr-fabric-supervisor.exe" : "hugr-fabric-supervisor");
+  const service = join(dirname(addon), process.platform === "win32" ? "hugr-fabric-service.exe" : "hugr-fabric-service");
   assert(existsSync(supervisor), "the supervisor is not next to the addon");
   assert(existsSync(service), "the service is not next to the addon");
-  const measuredBinaries = [["hugr_omni.node", addon], [basename(supervisor), supervisor], [basename(service), service]];
+  const measuredBinaries = [["hugr_fabric.node", addon], [basename(supervisor), supervisor], [basename(service), service]];
   const sha256 = {
     ...Object.fromEntries(measuredBinaries.map(([name, file]) => [name, createHash("sha256").update(readFileSync(file)).digest("hex")])),
     ...(vendorStage && verifyConptyFiles(dirname(addon), id)),
@@ -219,7 +219,7 @@ try {
     }
   }
   for (const dir of [dirname(main), dirname(addon)]) assert.equal(JSON.parse(readFileSync(join(dir, "package.json"), "utf8")).scripts, undefined, `${dir} has scripts`);
-  assert.match(installed.out, /hugr-omni/, "the install log is empty: the check below would pass on nothing");
+  assert.match(installed.out, /hugr-fabric/, "the install log is empty: the check below would pass on nothing");
   assert.doesNotMatch(installed.out, /node-gyp|gyp ERR|cargo (build|install)|rustc|maturin/i, "the install compiled something");
 
   // The quickstart, as written. Node 22 has no `await using` and no .ts: tsc (typing it against the installed index.d.ts) lowers it.
@@ -234,7 +234,7 @@ try {
   }
   // The platform package comes before a Cargo build: a decoy build where the loader would look (<project>/target) must not matter.
   mkdirSync(join(project, "target", "debug"), { recursive: true });
-  writeFileSync(join(project, "target", "debug", { darwin: "libhugr_omni_node.dylib", win32: "hugr_omni_node.dll" }[process.platform] ?? "libhugr_omni_node.so"), "not a library");
+  writeFileSync(join(project, "target", "debug", { darwin: "libhugr_fabric_node.dylib", win32: "hugr_fabric_node.dll" }[process.platform] ?? "libhugr_fabric_node.so"), "not a library");
   const hello = await timed(run);
   assert.match(hello.out, /^true /, "run() of the quickstart did not succeed");
   assert.match(hello.out, /parentPid/, "processes() of the quickstart listed nothing");
@@ -301,12 +301,12 @@ try {
   if (runtime === "node") {
     // The loader's messages, from the package alone (no platform package, no checkout): unsupported, and not installed.
     const alone = join(tmp, "alone");
-    cpSync(dirname(main), join(alone, "node_modules", "hugr-omni"), { recursive: true });
-    const help = execFileSync(process.execPath, [join(alone, "node_modules/hugr-omni/cli/main.cjs"), "--help"], { cwd: alone, env, encoding: "utf8" });
+    cpSync(dirname(main), join(alone, "node_modules", "hugr-fabric"), { recursive: true });
+    const help = execFileSync(process.execPath, [join(alone, "node_modules/hugr-fabric/cli/main.cjs"), "--help"], { cwd: alone, env, encoding: "utf8" });
     assert.match(help, /install/);
     assert.match(help, /\bps\b/);
     // The addon loads at the first use (WP-H), so the probe uses it: spawn() throws the loader's message.
-    writeFileSync(join(alone, "probe.cjs"), `if (process.argv[2]) Object.defineProperty(process, "platform", { value: process.argv[2] });\ntry { require("hugr-omni").spawn("x"); console.log("LOADED"); } catch (e) { console.log(e.message); }\n`);
+    writeFileSync(join(alone, "probe.cjs"), `if (process.argv[2]) Object.defineProperty(process, "platform", { value: process.argv[2] });\ntry { require("hugr-fabric").spawn("x"); console.log("LOADED"); } catch (e) { console.log(e.message); }\n`);
     const probe = (...args) => execFileSync(process.execPath, ["probe.cjs", ...args], { cwd: alone, env, encoding: "utf8" });
     const unsupported = probe("freebsd");
     for (const supported of Object.keys(PLATFORMS)) assert(unsupported.includes(supported), `the unsupported-platform message does not list ${supported}: ${unsupported}`);

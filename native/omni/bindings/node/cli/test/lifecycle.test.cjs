@@ -9,10 +9,10 @@ const { createInterface } = require("node:readline");
 const { after, test } = require("node:test");
 const { promisify } = require("node:util");
 
-assert.equal(process.env.OMNI_SERVICE_CI, "1", "run via scripts/service-ci.mjs on Actions");
-const cli = process.env.OMNI_TEST_CLI;
-const binary = process.env.OMNI_TEST_SERVICE;
-const testRoot = process.env.OMNI_TEST_ROOT;
+assert.equal(process.env.FABRIC_SERVICE_CI, "1", "run via scripts/service-ci.mjs on Actions");
+const cli = process.env.FABRIC_TEST_CLI;
+const binary = process.env.FABRIC_TEST_SERVICE;
+const testRoot = process.env.FABRIC_TEST_ROOT;
 assert(testRoot, "the acceptance fixtures need a private test root");
 const phases = [];
 const execute = promisify(execFile);
@@ -21,7 +21,7 @@ async function command(file, args) {
   return execute(file, args, { timeout: 10_000, maxBuffer: 1024 * 1024 });
 }
 
-async function omni(state, args) {
+async function fabric(state, args) {
   const result = await command(cli, [...args, "--state-dir", state, "--json"]);
   return JSON.parse(result.stdout);
 }
@@ -133,10 +133,10 @@ test("installed daemon discovers external processes and signals only the identif
   let service;
   try {
     service = await daemon(state);
-    const status = await omni(state, ["status"]);
+    const status = await fabric(state, ["status"]);
     assert.equal(status.service.pid, service.pid);
     assert.equal(status.sample.stale, false);
-    const list = await omni(state, ["ps"]);
+    const list = await fabric(state, ["ps"]);
     const retained = observed(list, sentinel);
     const disposable = observed(list, target);
     const invalid = await request(state, { v: 2, op: "unknown-operation" });
@@ -147,7 +147,7 @@ test("installed daemon discovers external processes and signals only the identif
     assert.equal(stale.ok, false);
     alive(sentinel);
     assert.equal(disposable.capabilities.signal, "pidfd");
-    const sent = await omni(state, ["signal", disposable.pid + ":" + disposable.birth]);
+    const sent = await fabric(state, ["signal", disposable.pid + ":" + disposable.birth]);
     assert.equal(sent.outcome, "signal-sent");
     assert.equal(sent.scope, "individual");
     await waitExit(target);
@@ -156,7 +156,7 @@ test("installed daemon discovers external processes and signals only the identif
     await waitExit(service);
     alive(sentinel);
     service = await daemon(state);
-    const restarted = await omni(state, ["status"]);
+    const restarted = await fabric(state, ["status"]);
     assert.equal(restarted.service.pid, service.pid);
     alive(sentinel);
     phases.push({ name: "daemon", inventory: "external-observed", identityMismatchRejected: true,
@@ -174,25 +174,25 @@ test("real systemd user install and uninstall preserve independent processes and
   const kept = join(state, "user-note.txt");
   writeFileSync(kept, "keep this data\n");
   const sentinel = await fixture();
-  const unit = join(process.env.HOME, ".config/systemd/user/hugr-omni.service");
+  const unit = join(process.env.HOME, ".config/systemd/user/hugr-fabric.service");
   let installed = false;
   try {
     const ready = waitForSocket(state);
-    await omni(state, ["install"]);
+    await fabric(state, ["install"]);
     installed = true;
     await ready;
-    assert.equal((await command("systemctl", ["--user", "is-enabled", "hugr-omni.service"])).stdout.trim(), "enabled");
-    assert.equal((await command("systemctl", ["--user", "is-active", "hugr-omni.service"])).stdout.trim(), "active");
-    const status = await omni(state, ["status"]);
+    assert.equal((await command("systemctl", ["--user", "is-enabled", "hugr-fabric.service"])).stdout.trim(), "enabled");
+    assert.equal((await command("systemctl", ["--user", "is-active", "hugr-fabric.service"])).stdout.trim(), "active");
+    const status = await fabric(state, ["status"]);
     assert.equal(realpathSync("/proc/" + status.service.pid + "/exe"), binary, "systemd must launch the exact installed path, including literal $ and %");
     assert.equal(statSync(state).mode & 0o777, 0o700);
     assert.equal(statSync(join(state, "service.sock")).mode & 0o777, 0o600);
-    observed(await omni(state, ["ps"]), sentinel);
-    await omni(state, ["install"]);
+    observed(await fabric(state, ["ps"]), sentinel);
+    await fabric(state, ["install"]);
     alive(sentinel);
-    await omni(state, ["uninstall"]);
+    await fabric(state, ["uninstall"]);
     installed = false;
-    await assert.rejects(command("systemctl", ["--user", "is-active", "hugr-omni.service"]),
+    await assert.rejects(command("systemctl", ["--user", "is-active", "hugr-fabric.service"]),
       (error) => /^(inactive|unknown)$/.test(error.stdout.trim()), "uninstall must stop the actual service");
     assert.equal(existsSync(unit), false);
     assert.equal(existsSync(join(state, "install.json")), false);
@@ -201,11 +201,11 @@ test("real systemd user install and uninstall preserve independent processes and
     phases.push({ name: "systemd", install: true, repeatInstall: true, uninstall: true,
       privateSocket: true, independentProcessSurvived: true, existingDataPreserved: true });
   } finally {
-    if (installed) await omni(state, ["uninstall"]);
+    if (installed) await fabric(state, ["uninstall"]);
     await terminate(sentinel);
   }
 });
 
 after(() => {
-  writeFileSync(process.env.OMNI_TEST_RECEIPT, JSON.stringify({ phases }, null, 2) + "\n");
+  writeFileSync(process.env.FABRIC_TEST_RECEIPT, JSON.stringify({ phases }, null, 2) + "\n");
 });

@@ -1,5 +1,5 @@
 //! QA-C: shells and REPLs in a terminal (`qa/workloads/shells.json`): a command, Ctrl-C on a long one, `exit`.
-//! omni only: the stdlib has no terminal.
+//! fabric only: the stdlib has no terminal.
 
 use std::collections::BTreeMap;
 use std::time::{Duration, Instant};
@@ -46,7 +46,7 @@ pub fn load(root: &std::path::Path) -> Result<Vec<Shell>, String> {
 }
 
 pub async fn shells(runner: &mut Runner) -> Result<(), String> {
-    if runner.arm != Arm::Omni {
+    if runner.arm != Arm::Fabric {
         return Err("QA-C has no std arm: the stdlib has no terminal".into());
     }
     for shell in load(&runner.setup.root)? {

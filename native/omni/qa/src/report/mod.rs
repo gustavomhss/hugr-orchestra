@@ -1,5 +1,5 @@
 //! K1–K8 from the runners' records, per language and arm, as `qa/out/report.json` and a readable
-//! `qa/out/report.md`. omni is judged against the PLAN §4.2 targets (`kpis::judge`); the stdlib is the baseline it is
+//! `qa/out/report.md`. fabric is judged against the PLAN §4.2 targets (`kpis::judge`); the stdlib is the baseline it is
 //! compared with. The metadata (commit, versions, load) is bounded by what is left of the budget: missing metadata
 //! never delays the report.
 
@@ -130,7 +130,7 @@ pub fn write(root: &Path, out: &Path, run: &Run) -> Result<bool, String> {
         "verdict": if pass { "pass" } else { "fail" },
         "oracle_control": match &run.control { Ok(s) => serde_json::json!({"ok": true, "detail": s}),
                                                Err(e) => serde_json::json!({"ok": false, "detail": e}) },
-        "kpis": per.iter().map(|(lang, omni, std, _)| (lang.clone(), serde_json::json!({"omni": omni, "std": std})))
+        "kpis": per.iter().map(|(lang, fabric, std, _)| (lang.clone(), serde_json::json!({"fabric": fabric, "std": std})))
             .collect::<serde_json::Map<_, _>>(),
         "k8_windows_parity": k8,
         "invocations": run.invocations.iter().map(|i| serde_json::json!({
@@ -144,7 +144,7 @@ pub fn write(root: &Path, out: &Path, run: &Run) -> Result<bool, String> {
     let mut md = String::new();
     let _ = writeln!(
         md,
-        "# hugr-omni QA: {os} {}, {}\n",
+        "# hugr-fabric QA: {os} {}, {}\n",
         std::env::consts::ARCH,
         run.mode.name()
     );
@@ -170,17 +170,17 @@ pub fn write(root: &Path, out: &Path, run: &Run) -> Result<bool, String> {
     let mut head = String::from("| KPI | target |");
     let mut rule = String::from("|---|---|");
     for (lang, ..) in &per {
-        let _ = write!(head, " {lang} omni | {lang} std |");
+        let _ = write!(head, " {lang} fabric | {lang} std |");
         rule.push_str("---|---|");
     }
-    let _ = writeln!(md, "{head} omni |\n{rule}---|");
+    let _ = writeln!(md, "{head} fabric |\n{rule}---|");
     for (i, (name, target)) in KPI_NAMES.iter().zip(TARGETS).enumerate() {
         let mut row = format!("| {name} | {target} |");
-        for (_, omni, std, _) in &per {
+        for (_, fabric, std, _) in &per {
             match i {
                 7 => row.push_str(" | |"),
                 _ => {
-                    let _ = write!(row, " {} | {} |", cell(omni, i, "omni"), cell(std, i, "std"));
+                    let _ = write!(row, " {} | {} |", cell(fabric, i, "fabric"), cell(std, i, "std"));
                 }
             }
         }
@@ -197,8 +197,8 @@ pub fn write(root: &Path, out: &Path, run: &Run) -> Result<bool, String> {
         let _ = writeln!(md, "{row} {verdict} |");
     }
     runners(&mut md, run);
-    for (lang, omni, std, _) in &per {
-        for (arm, k) in [("omni", omni), ("std", std)] {
+    for (lang, fabric, std, _) in &per {
+        for (arm, k) in [("fabric", fabric), ("std", std)] {
             if !k.failed.is_empty() {
                 let baseline = if arm == "std" {
                     " (the baseline; not judged)"

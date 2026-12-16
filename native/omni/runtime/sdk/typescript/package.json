@@ -1,0 +1,12 @@
+{
+  "name": "hugr-fabric",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HuGR Fabric runtime candidate for Node-API hosts",
+  "type": "module",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
+  "types": "./index.d.ts",
+  "files": ["index.js", "link.js", "managed.js", "index.d.ts", "fabric.node", "hugr-fabric-supervisor", "hugr-fabric-supervisor.exe"],
+  "engines": { "node": ">=22" },
+  "license": "MIT OR Apache-2.0"
+}

@@ -4,9 +4,9 @@
 Physical lines, counted on the raw bytes, nothing stripped: <= 400 passes, > 400 FAILS. The limit is per file, never
 per change.
 
-Scope: every file tracked by git under the omni root, the parent of this
-script's directory (`git ls-files` run there, so a checkout that holds omni as
-a subfolder, such as Orchestra's native/omni, scans omni only). Each file is classified as
+Scope: every file tracked by git under the fabric root, the parent of this
+script's directory (`git ls-files` run there, so a checkout that holds fabric as
+a subfolder, such as Orchestra's native/omni, scans fabric only). Each file is classified as
 CODE (checked) or NOT-CODE (documents, data, config, assets; skipped) by the
 closed sets below. A file that fits neither set is a hard failure, so a new
 kind of source file can never slip past unchecked.
@@ -26,14 +26,14 @@ SWEET, OK, MAX = 400, 400, 400
 
 CODE_EXT = {
     ".rs", ".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs",
-    ".py", ".pyi", ".sh", ".bash", ".ps1",
+    ".py", ".pyi", ".sh", ".bash", ".ps1", ".sql", ".c", ".h",
 }
 NOT_CODE_EXT = {
     ".md", ".txt", ".json", ".jsonc", ".jsonl", ".yaml", ".yml", ".toml", ".lock",
     ".cfg", ".ini", ".dockerfile", ".svg", ".png", ".jpg", ".jpeg", ".gif", ".ico",
     ".bin", ".csv", ".stderr",  # Raw evidence captures and diagnostic stderr are data, not source code.
 }
-NOT_CODE_NAMES = {".gitignore", ".gitattributes", ".editorconfig", ".npmignore", "LICENSE"}
+NOT_CODE_NAMES = {"py.typed", ".gitignore", ".gitattributes", ".editorconfig", ".npmignore", "LICENSE"}
 
 
 def classify(path: Path, root: Path) -> str:
@@ -61,7 +61,7 @@ def count_lines(data: bytes) -> int:
 
 
 def main() -> int:
-    # The omni root, not the git top level: inside Orchestra, omni is native/omni and the rest is not ours.
+    # The fabric root, not the git top level: inside Orchestra, fabric is native/omni and the rest is not ours.
     root = Path(__file__).resolve().parent.parent
     try:
         # Run in the root, `git ls-files` lists only that subtree, with paths relative to it.

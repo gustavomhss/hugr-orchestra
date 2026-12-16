@@ -193,7 +193,7 @@ fn ours(p: &Proc, snap: &[Proc], held: &Held) -> bool {
 }
 
 fn log(tag: &str, what: &str) -> PathBuf {
-    let path = std::env::temp_dir().join(format!("omni-qa-{tag}{what}.log"));
+    let path = std::env::temp_dir().join(format!("fabric-qa-{tag}{what}.log"));
     let _ = std::fs::remove_file(&path);
     path
 }

@@ -15,16 +15,16 @@ assert.equal(realpathSync(process.execPath), settings.runtimePath);
 assert.equal(realpathSync(process.cwd()), settings.project);
 const hash = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
 assert.equal(hash(process.execPath), settings.runtimeSha256);
-for (const key of Object.keys(process.env)) assert(!key.startsWith("HUGR_OMNI_"), `native override leaked: ${key}`);
+for (const key of Object.keys(process.env)) assert(!key.startsWith("HUGR_FABRIC_"), `native override leaked: ${key}`);
 assert.equal(process.env.NODE_PATH, undefined, "NODE_PATH can redirect the installed import");
-const installed = realpathSync(createRequire(import.meta.url).resolve("hugr-omni"));
+const installed = realpathSync(createRequire(import.meta.url).resolve("hugr-fabric"));
 assert.equal(installed, settings.files.main.path, "SDK resolution escaped the K9 consumer");
 const requireInstalled = createRequire(installed);
 const { nativePackageName } = requireInstalled("./npm-names.cjs");
 const addon = realpathSync(requireInstalled.resolve(nativePackageName(settings.id)));
 assert.equal(addon, settings.files.addon.path);
 for (const file of Object.values(settings.files)) assert.equal(hash(file.path), file.sha256, `installed file changed: ${file.path}`);
-const { default: omni } = await import("hugr-omni");
+const { default: fabric } = await import("hugr-fabric");
 register(settings.registry, "acceptance-host", identity(process.pid));
 const fixture = join(dirname(process.argv[2]), "fixture.py");
 const observer = await witness(settings.python.path, fixture, settings.registry);
@@ -147,7 +147,7 @@ try {
   await scenario("finite-output-and-nonzero", async () => {
     const results = [];
     for (const code of [0, 7]) {
-      const result = await bounded(omni.run(settings.python.path, [fixture, "finite", String(code)], { timeoutMs: 5_000 }), 8_000, "finite run");
+      const result = await bounded(fabric.run(settings.python.path, [fixture, "finite", String(code)], { timeoutMs: 5_000 }), 8_000, "finite run");
       assert.equal(result.reason, "exit");
       assert.equal(result.exitCode, code);
       assert.equal(result.signal, null);
@@ -164,13 +164,13 @@ try {
     assert(!existsSync(missing));
     const errors = [];
     const expected = (error) => {
-      assert(error instanceof Error && error instanceof omni.OmniError);
+      assert(error instanceof Error && error instanceof fabric.FabricError);
       assert.equal(error.code, "NOT_FOUND");
       errors.push({ name: error.name, code: error.code, message: error.message });
       return true;
     };
-    assert.throws(() => omni.spawn(missing), expected, "spawn must throw synchronously");
-    await assert.rejects(omni.run(missing), expected, "run must reject with the typed startup error");
+    assert.throws(() => fabric.spawn(missing), expected, "spawn must throw synchronously");
+    await assert.rejects(fabric.run(missing), expected, "run must reject with the typed startup error");
     return { errors };
   });
 
@@ -178,7 +178,7 @@ try {
     const markerPath = join(dirname(process.argv[2]), "timeout-ready.json");
     const controller = new AbortController();
     const start = performance.now();
-    const pending = omni.run(settings.python.path, [fixture, "tree", settings.registry, markerPath],
+    const pending = fabric.run(settings.python.path, [fixture, "tree", settings.registry, markerPath],
       { timeoutMs: 8_000, graceMs: 100, signal: controller.signal });
     let settled = false;
     pending.finally(() => { settled = true; }).catch(() => {});
@@ -192,8 +192,8 @@ try {
       assert(elapsed >= 7_900 && elapsed < 13_000, `timeout outside its bounded observation: ${elapsed}`);
       assert.equal(result.reason, "timeout");
       assert.equal(result.success, false);
-      assert.equal(result.stderr, "OMNI_TREE_STDERR\n");
-      assert.deepEqual(JSON.parse(result.stdout.trim().replace(/^OMNI_READY /, "")), marker);
+      assert.equal(result.stderr, "FABRIC_TREE_STDERR\n");
+      assert.deepEqual(JSON.parse(result.stdout.trim().replace(/^FABRIC_READY /, "")), marker);
       return { before, after, result, elapsed };
     } finally {
       if (!settled) { controller.abort(); await bounded(pending.catch(() => null), 10_000, "failed timeout-case shutdown"); }
@@ -201,11 +201,11 @@ try {
   });
 
   await scenario("streaming-stop-tree-absence", async () => {
-    const child = omni.spawn(settings.python.path, [fixture, "tree", settings.registry], { timeoutMs: 15_000, graceMs: 100 });
+    const child = fabric.spawn(settings.python.path, [fixture, "tree", settings.registry], { timeoutMs: 15_000, graceMs: 100 });
     const stream = collect(child);
-    const marker = JSON.parse(await stream.line("OMNI_READY ", "stdout"));
+    const marker = JSON.parse(await stream.line("FABRIC_READY ", "stdout"));
     assert.equal(marker.event, "tree-ready");
-    await stream.line("OMNI_TREE_STDERR", "stderr");
+    await stream.line("FABRIC_TREE_STDERR", "stderr");
     const before = await pin(marker, 3, child);
     const exit = await bounded(child.stop(), 5_000, "streamed tree stop");
     const after = await gone(before, child);
@@ -217,25 +217,25 @@ try {
   });
 
   await scenario("pty-input-resize-and-absence", async () => {
-    const child = omni.spawn(settings.python.path, [fixture, "tty", settings.registry],
+    const child = fabric.spawn(settings.python.path, [fixture, "tty", settings.registry],
       { pty: { cols: 91, rows: 29 }, timeoutMs: 15_000, graceMs: 100 });
     const stream = collect(child);
-    const marker = JSON.parse(await stream.line("OMNI_READY ", "pty"));
+    const marker = JSON.parse(await stream.line("FABRIC_READY ", "pty"));
     assert.equal(marker.event, "pty-ready");
     assert.deepEqual(marker.tty, [true, true, true]);
     assert.equal(marker.cols, 91);
     assert.equal(marker.rows, 29);
     const before = await pin(marker, 1, child);
     await child.write("ping-installed-sdk\n");
-    assert.equal(await stream.line("OMNI_PONG ", "pty"), "installed-sdk");
+    assert.equal(await stream.line("FABRIC_PONG ", "pty"), "installed-sdk");
     const resize = await bounded((async () => {
       const from = stream.lines.length;
       child.resize(103, 37);
       // Resize queues a supervisor request; a later stdin write is not its completion barrier.
-      const resizeEvent = JSON.parse(await stream.line("OMNI_RESIZED ", "pty", from));
+      const resizeEvent = JSON.parse(await stream.line("FABRIC_RESIZED ", "pty", from));
       assert.deepEqual(resizeEvent, { signal: "SIGWINCH", cols: 103, rows: 37 });
       await child.write("size\n");
-      const resized = JSON.parse(await stream.line("OMNI_SIZE ", "pty", from));
+      const resized = JSON.parse(await stream.line("FABRIC_SIZE ", "pty", from));
       assert.deepEqual(resized, { cols: 103, rows: 37 });
       return { resizeEvent, resized };
     })(), 5_000, "PTY resize event and size confirmation");
@@ -272,5 +272,5 @@ try {
     process.exitCode = 1;
   }
   writeFileSync(settings.result, JSON.stringify(receipt, null, 2) + "\n");
-  process.stdout.write("OMNI_INSTALLED_SDK_COMMON=" + JSON.stringify(receipt) + "\n");
+  process.stdout.write("FABRIC_INSTALLED_SDK_COMMON=" + JSON.stringify(receipt) + "\n");
 }

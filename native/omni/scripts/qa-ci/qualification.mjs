@@ -1,9 +1,9 @@
-// Completeness checks around the existing QA judge. Stdlib failures are measured, never held to Omni's targets.
+// Completeness checks around the existing QA judge. Stdlib failures are measured, never held to Fabric's targets.
 import assert from "node:assert/strict";
 
 const LANGS = ["rust", "ts"];
-const INVOCATIONS = [["QA-A", "omni"], ["QA-A", "std"], ["QA-B", "omni"], ["QA-B", "std"],
-  ["QA-C", "omni"], ["QA-D", "omni"], ["QA-D", "std"], ["QA-E", "omni"], ["QA-E", "std"], ["K6", "omni"]];
+const INVOCATIONS = [["QA-A", "fabric"], ["QA-A", "std"], ["QA-B", "fabric"], ["QA-B", "std"],
+  ["QA-C", "fabric"], ["QA-D", "fabric"], ["QA-D", "std"], ["QA-E", "fabric"], ["QA-E", "std"], ["K6", "fabric"]];
 const SHELLS = {
   linux: ["bash", "zsh", "pwsh", "node-repl", "python-repl"],
   macos: ["bash", "zsh", "pwsh", "node-repl", "python-repl"],
@@ -18,7 +18,7 @@ function integer(value, name, nonnegative = true) {
 function names(mode, workload, arm, plans, os) {
   const full = mode === "full";
   const repeat = (values) => Array.from({ length: full ? 3 : 1 }, () => values).flat();
-  if (workload === "QA-A") return repeat(full || arm === "omni"
+  if (workload === "QA-A") return repeat(full || arm === "fabric"
     ? ["cargo-test", "cargo-test-cut", "npm-test", "npm-test-cut"] : ["cargo-test-cut", "npm-test-cut"]);
   if (workload === "QA-B") return Array.from({ length: full ? 10 : 2 }, (_, i) => "vite-" + i);
   if (workload === "QA-C") return SHELLS[os];
@@ -35,13 +35,13 @@ function record(record, workload, arm, injected) {
   for (const key of ["ms", "orphans", "incomplete", "lost"]) integer(record[key], key);
   for (const key of ["hung", "unobserved"]) assert.equal(typeof record[key], "boolean", key + " must be boolean");
   assert(!("skip" in record), "all applicable shells and workloads must run; skip is not coverage");
-  if (arm === "omni") {
-    assert(!("fail" in record), "Omni task failed: " + record.fail);
-    assert.equal(record.hung, false, "an Omni timeout is a failure");
-    assert.equal(record.unobserved, false, "Omni K1 was not observed");
-    assert.equal(record.incomplete, 0, "Omni K1 identity is incomplete");
-    assert.equal(record.orphans, injected ? 1 : 0, injected ? "expected exactly one injected orphan" : "Omni left an unexpected orphan");
-    assert.equal(record.lost, 0, "Omni lost output bytes");
+  if (arm === "fabric") {
+    assert(!("fail" in record), "Fabric task failed: " + record.fail);
+    assert.equal(record.hung, false, "a Fabric timeout is a failure");
+    assert.equal(record.unobserved, false, "Fabric K1 was not observed");
+    assert.equal(record.incomplete, 0, "Fabric K1 identity is incomplete");
+    assert.equal(record.orphans, injected ? 1 : 0, injected ? "expected exactly one injected orphan" : "Fabric left an unexpected orphan");
+    assert.equal(record.lost, 0, "Fabric lost output bytes");
   }
   if (workload === "K6") {
     assert.equal(record.samples, 1000, "K6 must contain 1000 measured tasks");
@@ -59,8 +59,8 @@ function record(record, workload, arm, injected) {
   }
 }
 
-function omniKpis(kpis, negative, orphanStops) {
-  assert(kpis && typeof kpis === "object", "Omni KPI summary is absent");
+function fabricKpis(kpis, negative, orphanStops) {
+  assert(kpis && typeof kpis === "object", "Fabric KPI summary is absent");
   for (const key of ["tasks", "k1_orphans", "k1_tasks", "k1_incomplete", "k1_unobserved", "k2_hung",
     "k3_stops", "k3_trees_survived", "k5_lost_bytes", "k7_crashes"]) integer(kpis[key], key);
   for (const key of ["k1_incomplete", "k1_unobserved", "k2_hung", "k7_crashes"]) assert.equal(kpis[key], 0, key + " must be zero");
@@ -107,8 +107,8 @@ export function qualify(report, status, source, plans, negative = false, host = 
   const intelMacNegative = negative && os === "macos" && arch === "x86_64";
   const expected = LANGS.flatMap((lang) => INVOCATIONS.map(([workload, arm]) => {
     if (intelMacNegative && lang === "ts") {
-      if (workload === "QA-B" && arm === "std") return [lang, "K6", "omni"];
-      if (workload === "K6" && arm === "omni") return [lang, "QA-B", "std"];
+      if (workload === "QA-B" && arm === "std") return [lang, "K6", "fabric"];
+      if (workload === "K6" && arm === "fabric") return [lang, "QA-B", "std"];
     }
     return [lang, workload, arm];
   }));
@@ -117,7 +117,7 @@ export function qualify(report, status, source, plans, negative = false, host = 
   const coverage = report.invocations.map((item) => {
     assert(Array.isArray(item.leftovers), "a final OS observation failed");
     item.leftovers.forEach((pid) => assert(Number.isSafeInteger(pid) && pid > 0, "invalid leftover PID"));
-    if (item.arm === "omni") assert.deepEqual(item.leftovers, [], "Omni leftovers survived the runner");
+    if (item.arm === "fabric") assert.deepEqual(item.leftovers, [], "Fabric leftovers survived the runner");
     const records = item.records;
     assert(Array.isArray(records) && records.length > 1, "invocation did not produce measurements");
     assert.equal(records.at(-1).kind, "end", "runner did not reach its end marker");
@@ -129,7 +129,7 @@ export function qualify(report, status, source, plans, negative = false, host = 
     for (const key of ["hung", "unobserved"]) assert(end[key] === undefined || end[key] === false, "end marker carries a failure");
     const measured = records.slice(0, -1);
     assert.deepEqual(measured.map((row) => row.name), names(mode, item.workload, item.arm, plans, os), "workload task coverage differs: " + item.workload + " " + item.arm);
-    const injected = negative && item.arm === "omni" && item.workload !== "K6";
+    const injected = negative && item.arm === "fabric" && item.workload !== "K6";
     measured.forEach((row, index) => record(row, item.workload, item.arm, injected && index === 0));
     if (injected && Number.isSafeInteger(measured[0].stop_ms) && Number.isSafeInteger(measured[0].grace_ms)) {
       orphanStops[item.lang]++;
@@ -138,7 +138,7 @@ export function qualify(report, status, source, plans, negative = false, host = 
       measuredSoakTasks: item.workload === "K6" ? measured[0].samples : null,
       observedOrphans: measured.reduce((n, row) => n + row.orphans, 0) };
   });
-  for (const lang of LANGS) omniKpis(report.kpis[lang].omni, negative, orphanStops[lang]);
+  for (const lang of LANGS) fabricKpis(report.kpis[lang].fabric, negative, orphanStops[lang]);
   const k8 = os === "windows" ? (negative ? "CONTROL_ONLY" : "PENDING_SEPARATE_K4")
     : os === "linux" ? "N/A_LINUX" : "N/A";
   return { pass: true, mode, negativeControl: negative, k4: "NOT_RUN_SEPARATE_RELEASE_GATE", k8, coverage };

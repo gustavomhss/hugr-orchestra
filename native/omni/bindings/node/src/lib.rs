@@ -1,7 +1,7 @@
-//! The native addon behind `bindings/node/index.js`: the Node/Bun/Deno binding of hugr-omni (W13).
+//! The native addon behind `bindings/node/index.js`: the Node/Bun/Deno binding of hugr-fabric (W13).
 //!
 //! It converts types and the async model, nothing more (INV-01): every rule of `docs/api-contract.md` is the Rust
-//! core's (`hugr_omni`), and `index.js` only adapts the JS idioms (async iteration, `AbortSignal`, `await using`).
+//! core's (`hugr_fabric`), and `index.js` only adapts the JS idioms (async iteration, `AbortSignal`, `await using`).
 //!
 //! - **Async:** each promise is a napi `JsDeferred` settled on the JS thread; the future behind it is the core's and
 //!   is polled by `exec` (one thread, no runtime of its own: the core's runtime and reader threads wake it).

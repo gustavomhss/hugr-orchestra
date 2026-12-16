@@ -1,7 +1,7 @@
 //! Protected quarantine exercises real Linux filesystem operations as the privileged sidecar.
 #![cfg(target_os = "linux")]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
-use hugr_omni::binding::quarantine_protected_linux as protected_linux;
+use hugr_fabric::binding::quarantine_protected_linux as protected_linux;
 use std::os::unix::fs::{PermissionsExt, symlink};
 #[path = "protected_blob/proof.rs"]
 mod protected_blob;
@@ -10,7 +10,7 @@ mod protected_blob;
 #[ignore = "requires a root-owned fixture on a supported Linux filesystem"]
 fn protected_quarantine() {
     protected_blob::run();
-    let root = format!("/var/lib/omni-quarantine-test-{}", std::process::id());
+    let root = format!("/var/lib/fabric-quarantine-test-{}", std::process::id());
     let base = std::path::Path::new(&root);
     std::fs::create_dir(base).unwrap();
     std::fs::set_permissions(base, std::fs::Permissions::from_mode(0o700)).unwrap();

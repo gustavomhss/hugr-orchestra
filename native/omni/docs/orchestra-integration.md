@@ -9,7 +9,7 @@ source, CI and releases on `main`. Orchestra imports the exact tree under `nativ
 commit and tree in `native/omni-source.json`. The consumer's `fabric-sync.yml` checks that pin on updates.
 The original plan below preserves the 2026-10-06 decision for historical context. This change supersedes all
 earlier instructions to edit source in Orchestra, push to a mirror or tag releases in Orchestra, including §10.
-See [the current process](../skills/omni-release/references/mirror.md).
+See [the current process](../skills/fabric-release/references/mirror.md).
 
 **End state.**
 - Every child process and terminal that Orchestra owns is started by omni, except the sites in §3, each listed with

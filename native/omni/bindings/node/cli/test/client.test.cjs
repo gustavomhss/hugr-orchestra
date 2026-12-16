@@ -8,7 +8,7 @@ const { join } = require("node:path");
 const { query } = require("../client.cjs");
 
 async function endpoint(t, respond) {
-  const directory = await mkdtemp(join(tmpdir(), "omni-client-"));
+  const directory = await mkdtemp(join(tmpdir(), "fabric-client-"));
   await chmod(directory, 0o700);
   const clients = new Set();
   const server = createServer((socket) => {

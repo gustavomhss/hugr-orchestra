@@ -108,7 +108,7 @@ fn checkout(cache: &Path, pin: &Pin) -> Result<(), String> {
     if git(&["rev-parse", "HEAD"]).is_ok_and(|head| head.trim() == pin.commit) {
         return Ok(());
     }
-    eprintln!("omni-qa: fetching {} at {}", pin.url, pin.commit);
+    eprintln!("fabric-qa: fetching {} at {}", pin.url, pin.commit);
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
     git(&["init", "-q"])?;
@@ -132,7 +132,7 @@ fn stamped(stamp: &Path, pin: &str, step: impl FnOnce() -> Result<(), String>) -
     if std::fs::read_to_string(stamp).is_ok_and(|s| s == pin) {
         return Ok(());
     }
-    eprintln!("omni-qa: preparing {}", stamp.parent().map_or(stamp, |p| p).display());
+    eprintln!("fabric-qa: preparing {}", stamp.parent().map_or(stamp, |p| p).display());
     step()?;
     if let Some(dir) = stamp.parent() {
         std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;

@@ -29,7 +29,7 @@ def main():
     options = parser.parse_args()
     settings = json.loads(Path(options.settings).read_text())
     target = Path(options.receipt)
-    receipt = {"schema": "hugr-omni-installed-session-v1", "status": "failed",
+    receipt = {"schema": "hugr-fabric-installed-session-v1", "status": "failed",
                "stage": "installed-product", "sourceHead": settings["sourceHead"],
                "package": settings["package"], "sha256": settings["sha256"],
                "cases": [], "cleanup": "pending"}
@@ -98,7 +98,7 @@ def main():
                     artifact = target.with_name(target.stem + "-agent-trajectory.json")
                     shutil.copyfile(trajectory, artifact)
                     case.outcome["agent"]["trajectoryArtifact"] = artifact.name
-            print("OMNI_SESSION_CASE=" + json.dumps({"name": name, "status": case.outcome["status"]}), flush=True)
+            print("FABRIC_SESSION_CASE=" + json.dumps({"name": name, "status": case.outcome["status"]}), flush=True)
             if cleanup_errors:
                 break
         if hashlib.sha256(Path(settings["binary"]).read_bytes()).hexdigest() != settings["sha256"]["service"]:
@@ -130,7 +130,7 @@ def main():
             receipt["status"] = "failed"
         receipt["cleanup"] = "pass" if not cleanup_errors else cleanup_errors
         target.write_text(json.dumps(receipt, indent=2) + "\n")
-        print("OMNI_SESSION_PRODUCT_RECEIPT=" + json.dumps(receipt, sort_keys=True), flush=True)
+        print("FABRIC_SESSION_PRODUCT_RECEIPT=" + json.dumps(receipt, sort_keys=True), flush=True)
     return 0 if receipt["status"] == "pass" else 1
 
 

@@ -9,8 +9,8 @@ from context import alive, payload
 from support import run, wait_group_empty
 
 
-BEGIN = "# >>> hugr-omni bash sessions v1 >>>"
-END = "# <<< hugr-omni bash sessions v1 <<<"
+BEGIN = "# >>> hugr-fabric bash sessions v1 >>>"
+END = "# <<< hugr-fabric bash sessions v1 <<<"
 
 
 def command(case, mode, *args):
@@ -18,9 +18,9 @@ def command(case, mode, *args):
 
 
 def prepare(case):
-    rc = ("export OMNI_STARTUP_COUNT=$((OMNI_STARTUP_COUNT + 1))\n"
-          "PS1='OMNI_PROMPT> '\n" + command(case, "report", "startup") + "\n")
-    profile = ('export OMNI_LOGIN_COUNT=$((OMNI_LOGIN_COUNT + 1))\n'
+    rc = ("export FABRIC_STARTUP_COUNT=$((FABRIC_STARTUP_COUNT + 1))\n"
+          "PS1='FABRIC_PROMPT> '\n" + command(case, "report", "startup") + "\n")
+    profile = ('export FABRIC_LOGIN_COUNT=$((FABRIC_LOGIN_COUNT + 1))\n'
                '. "$HOME/.bashrc"\n')
     for name, body in ((".bashrc", rc), (".bash_profile", profile)):
         path = case.home / name
@@ -62,16 +62,16 @@ def unavailable_manager(case):
 def startup(case, login=False, forged=False, trace=False):
     env = dict(case.env)
     if forged:
-        env["OMNI_SESSION_ID"] = "f" * 32
+        env["FABRIC_SESSION_ID"] = "f" * 32
     if trace:
-        env["PS4"] = "+OMNI_TRACE:" + chr(36) + "{BASH_SOURCE[0]}:" + chr(36) + "LINENO:"
+        env["PS4"] = "+FABRIC_TRACE:" + chr(36) + "{BASH_SOURCE[0]}:" + chr(36) + "LINENO:"
     args = ["/bin/bash", "-i"]
     if login:
         args.append("-l")
     if trace:
         args.append("-x")
     if forged:
-        args = ["/bin/bash", "-c", "export _HUGR_OMNI_ATTEMPT_PID=$$; exec /bin/bash -i"]
+        args = ["/bin/bash", "-c", "export _HUGR_FABRIC_ATTEMPT_PID=$$; exec /bin/bash -i"]
     terminal = case.terminal(args, env)
     ready = terminal.event("report", "startup")
     session = case.bind(ready["root"])
@@ -194,14 +194,14 @@ def automatic_nonlogin(case):
     exit_shell(case, terminal, session, code=1)
     case.outcome["assertions"].update(automaticNonlogin=True, nestedSessionReused=True,
                                       missingReceiptDidNotRecurseOrGrantOwnership=True,
-                                      ordinaryCommandNeededNoOmniPrefix=True)
+                                      ordinaryCommandNeededNoFabricPrefix=True)
 
 
 def automatic_login(case):
     prepare(case)
     enable(case)
     terminal, session = startup(case, login=True, trace=True)
-    traces = re.findall(r"(?m)^\+OMNI_TRACE:/etc/profile:([0-9]+):", terminal.transcript)
+    traces = re.findall(r"(?m)^\+FABRIC_TRACE:/etc/profile:([0-9]+):", terminal.transcript)
     if not traces or traces.count(traces[0]) != 2:
         raise AssertionError("The documented two executions of system login startup were not observed")
     case.outcome["systemLoginStartupPasses"] = 2
@@ -231,7 +231,7 @@ def fallback(case, missing_binary=False):
     try:
         terminal = case.terminal(["/bin/bash", "-i"], env)
         ready = terminal.event("report", "startup")
-        if "hugr-omni-session-" in ready["root"]["cgroup"] or ready["startupCount"] != 1:
+        if "hugr-fabric-session-" in ready["root"]["cgroup"] or ready["startupCount"] != 1:
             raise AssertionError("Failed preflight did not retain the original shell")
         terminal.command("exit")
         if terminal.wait() != 0:
@@ -247,7 +247,7 @@ def command_string(case):
     enable(case)
     terminal = case.terminal(["/bin/bash", "-i", "-c", command(case, "report", "command-string")])
     report = terminal.event("report", "command-string")
-    if "hugr-omni-session-" in report["root"]["cgroup"] or payload(case.cli_call(["sessions", "list"])):
+    if "hugr-fabric-session-" in report["root"]["cgroup"] or payload(case.cli_call(["sessions", "list"])):
         raise AssertionError("A Bash command string was automatically intercepted")
     if terminal.wait() != 0:
         raise AssertionError("The unmodified command string did not run normally")
@@ -266,7 +266,7 @@ def disable_live(case):
         raise AssertionError("Disable replaced the active session")
     fresh = case.terminal(["/bin/bash", "-i"])
     outside = fresh.event("report", "startup")
-    if "hugr-omni-session-" in outside["root"]["cgroup"]:
+    if "hugr-fabric-session-" in outside["root"]["cgroup"]:
         raise AssertionError("New shells still entered after disable")
     fresh.command("exit")
     if fresh.wait() != 0:

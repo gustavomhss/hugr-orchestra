@@ -9,11 +9,14 @@
 // most three spaces of indentation; a fence never closed runs to the end of the document (and is a violation here).
 // `ts`, `rust` and `sh` blocks are run by run.mjs; `text` (sample output) is listed, not run; a `toml` block gives the
 // `[dependencies]` of the `rust` blocks after it (the nearest one before each), which run.mjs builds them with, swapping
-// the `git` URL of hugr-omni for the local checkout. A fence with no language, or another one, is a violation: a block
+// the `git` URL of hugr-fabric for the local checkout. A fence with no language, or another one, is a violation: a block
 // must say what it is, so none hides from the runner.
 //
 // A `sh` block holds simple commands, one per line (`program arg arg`, optional `# comment`): no shell is involved, so no
-// pipe, variable, quote or redirect. It is checked here and run by run.mjs.
+// pipe, variable, quote or redirect. It is checked here and run by run.mjs, with one exception, which the lead removes at
+// the release: the install line(s) of the `## Install` block of README.md and bindings/node/README.md may stay
+// unexecuted while the package is not published (PRE_RELEASE_INSTALL, matched literally; any other line in that block
+// makes the whole block run).
 //
 // So that every fence-shaped line of a document is accounted for, a line that looks like a fence is either an extracted
 // opener, an extracted closer, or a violation: outside a block, one that is not a valid opener (in a blockquote or on a
@@ -24,6 +27,8 @@
 export const RUNNABLE = new Set(["ts", "rust"]);
 const LANGS = new Set(["ts", "rust", "sh", "toml", "text"]);
 export const QUICKSTART_LINES = 10;
+/** The only `sh` lines allowed not to run (README.md, under `## Install`) until the release publishes the package. */
+export const PRE_RELEASE_INSTALL = ["npm install hugr-fabric", "bun add hugr-fabric", "deno add npm:hugr-fabric"];
 
 /** The commands of a `sh` block: each non-blank line without its `# comment`, as `{ line, argv }`; `argv` is null when
  *  the line is not a simple command (it holds a character a shell would interpret). */
@@ -39,8 +44,15 @@ export function commands(code) {
     });
 }
 
-/** The block languages that run.mjs executes. */
-export const isRun = (b) => RUNNABLE.has(b.lang) || b.lang === "sh";
+/** Is `b` the pre-release install block: README.md or bindings/node/README.md, under `## Install`, with no line but the literal install lines? */
+export function isPreReleaseInstall(b) {
+  const readme = b.file === "README.md" || b.file === "bindings/node/README.md";
+  const lines = b.lang === "sh" ? commands(b.code) : [];
+  return readme && b.heading === "Install" && lines.length > 0 && lines.every((c) => PRE_RELEASE_INSTALL.includes(c.line));
+}
+
+/** The blocks run.mjs runs: `ts`, `rust`, and every `sh` block that is not the pre-release install. */
+export const isRun = (b) => RUNNABLE.has(b.lang) || (b.lang === "sh" && !isPreReleaseInstall(b));
 
 const OPENER = /^ {0,3}(`{3,}|~{3,})(.*)$/;
 const CLOSER = /^ {0,3}(`{3,}|~{3,}) *$/;
@@ -98,8 +110,8 @@ function dependencyProblems(toml, repository) {
   const out = [];
   if (lines[0] !== "[dependencies]") out.push("must start with `[dependencies]`");
   if (lines.some((l, i) => i > 0 && l.startsWith("["))) out.push("must hold only the `[dependencies]` table");
-  const dep = /^hugr-omni\s*=\s*\{[^}\n]*\bgit\s*=\s*"([^"\n]+)"[^}\n]*\}$/m.exec(toml.replace(/^[ \t]+/gm, ""));
-  if (!dep) out.push('must give hugr-omni as one inline table with a git URL: `hugr-omni = { git = "https://..." }`');
+  const dep = /^hugr-fabric\s*=\s*\{[^}\n]*\bgit\s*=\s*"([^"\n]+)"[^}\n]*\}$/m.exec(toml.replace(/^[ \t]+/gm, ""));
+  if (!dep) out.push('must give hugr-fabric as one inline table with a git URL: `hugr-fabric = { git = "https://..." }`');
   else if (dep[1] !== repository) out.push(`names the git URL ${dep[1]}, not the repository of Cargo.toml (${repository})`);
   return out;
 }
@@ -125,7 +137,7 @@ export function validate(blocks, files, readme, repository) {
       if (b.deps === null || b.deps === undefined) out.push(`${where}: a rust block needs a toml block before it that gives its [dependencies]`);
       else for (const problem of dependencyProblems(b.deps, repository)) out.push(`${where}: the toml block before it ${problem}`);
     }
-    if (b.lang === "sh") {
+    if (b.lang === "sh" && !isPreReleaseInstall(b)) {
       for (const c of commands(b.code)) {
         if (c.argv === null) out.push(`${where}: \`${c.line}\` is not a simple command; a sh block runs one \`program arg arg\` per line, with no shell`);
       }

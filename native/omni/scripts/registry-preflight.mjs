@@ -21,7 +21,7 @@ const names = [manifest.name, ...dependencies.map(([name]) => name)];
 const head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
 assert.equal(head, process.env.HUGR_PROOF_HEAD, "source must match the requested candidate");
 const receipt = {
-  schema: "hugr-omni-public-registry-v1", candidate, head, started: new Date().toISOString(),
+  schema: "hugr-fabric-public-registry-v1", candidate, head, started: new Date().toISOString(),
   manifestPath, manifestSha256: createHash("sha256").update(manifestBytes).digest("hex"),
   registry: "https://registry.npmjs.org", authenticated: false,
   publisherAuthority: "NOT_VERIFIED", nameOwnership: "NOT_VERIFIED",
@@ -75,5 +75,5 @@ receipt.existingCandidateNames = receipt.packages.filter((item) => item.candidat
 const out = join(root, "qa/out/registry");
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "receipt.json"), JSON.stringify(receipt, null, 2) + "\n");
-console.log("OMNI_REGISTRY_RECEIPT=" + JSON.stringify(receipt));
+console.log("FABRIC_REGISTRY_RECEIPT=" + JSON.stringify(receipt));
 process.exitCode = receipt.status === "COMPLETE" ? 0 : 1;

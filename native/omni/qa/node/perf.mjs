@@ -1,5 +1,5 @@
 // K4 and K6 for the TS runner, as the Rust runner measures them (qa/src/rust/perf.rs): a trivial child through each
-// arm, interleaved, timed to the pid and to the exit; and the 1000-task omni soak, with this host's and its
+// arm, interleaved, timed to the pid and to the exit; and the 1000-task fabric soak, with this host's and its
 // supervisor's descriptors and memory before and after. Both within this runner's bound: past it, a K2 record.
 
 import { spawn as cpSpawn } from "node:child_process";
@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { run, runPty, spawn } from "./arm.mjs";
 import { emit, hung, oracle, ownBoundMs, setup } from "./runner.mjs";
 
-const omni = createRequire(import.meta.url)("../../bindings/node/index.js");
+const fabric = createRequire(import.meta.url)("../../bindings/node/index.js");
 
 /** `promise`, or `null` once `untilMs` (a `Date.now()` instant) has passed. */
 function before(promise, untilMs) {
@@ -19,15 +19,15 @@ function before(promise, untilMs) {
 export async function spawnOverhead() {
   const boundMs = ownBoundMs();
   const until = Date.now() + boundMs;
-  const samples = { omni: [[], []], std: [[], []] };
+  const samples = { fabric: [[], []], std: [[], []] };
   const n = setup.sizes.samples;
   for (let i = 0; i < setup.sizes.k4Warm + n; i++) {
-    for (const arm of i % 2 === 0 ? ["omni", "std"] : ["std", "omni"]) {
+    for (const arm of i % 2 === 0 ? ["fabric", "std"] : ["std", "fabric"]) {
       const t0 = performance.now();
       let tPid;
       let exited;
-      if (arm === "omni") {
-        const child = omni.spawn(setup.fixture, ["exit=0"]);
+      if (arm === "fabric") {
+        const child = fabric.spawn(setup.fixture, ["exit=0"]);
         tPid = performance.now();
         exited = child.wait();
       } else {
@@ -41,7 +41,7 @@ export async function spawnOverhead() {
         return;
       }
       const tExit = performance.now();
-      const success = arm === "omni" ? status.success === true && status.exitCode === 0 : status.code === 0 && status.signal === null;
+      const success = arm === "fabric" ? status.success === true && status.exitCode === 0 : status.code === 0 && status.signal === null;
       if (!success) throw new Error(`K4 ${arm} fixture did not exit successfully: ${JSON.stringify(status)}`);
       if (i >= setup.sizes.k4Warm) {
         samples[arm][0].push((tPid - t0) * 1000);
@@ -50,7 +50,7 @@ export async function spawnOverhead() {
     }
   }
   const p50 = (v) => v.sort((a, b) => a - b)[Math.floor(v.length / 2)];
-  for (const arm of ["omni", "std"]) {
+  for (const arm of ["fabric", "std"]) {
     const [pid, rt] = samples[arm];
     emit({ kind: "k4", workload: "K4", name: "spawn-exit", arm, pid_p50_us: p50(pid), rt_p50_us: p50(rt), samples: n });
   }
@@ -60,7 +60,7 @@ export async function spawnOverhead() {
 const ONE_MS = 10_000;
 
 export async function soak(runner) {
-  if (runner.arm !== "omni") throw new Error("K6 measures the library: omni only");
+  if (runner.arm !== "fabric") throw new Error("K6 measures the library: fabric only");
   const ctx = runner.ctx();
   // Room is kept for the K1 check after the soak.
   const boundMs = ownBoundMs() - 20_000;
@@ -93,7 +93,7 @@ export async function soak(runner) {
       await new Promise((resolve) => setTimeout(resolve, 100));
       after = await oracle.usage();
     }
-    record = { kind: "k6", workload: "K6", name: "soak", arm: "omni", ms, orphans: 0, incomplete: 0, lost: 0, samples: setup.sizes.soak, before: before0, after };
+    record = { kind: "k6", workload: "K6", name: "soak", arm: "fabric", ms, orphans: 0, incomplete: 0, lost: 0, samples: setup.sizes.soak, before: before0, after };
   }
   try {
     const found = await oracle.check(ctx.probe(), true, ctx.since);
@@ -109,10 +109,10 @@ export async function soak(runner) {
 /** Soak task `i`: a run, a tree spawned and stopped, or a run in a terminal, in turn. */
 async function one(i, ctx, pinUntil) {
   if (i % 3 === 0) {
-    const r = await run("omni", ctx.fixture(["out=x", "exit=0"]), ctx);
+    const r = await run("fabric", ctx.fixture(["out=x", "exit=0"]), ctx);
     if (r.how !== "exit" || r.code !== 0 || r.out.toString() !== "x") throw new Error(`unexpected result ${JSON.stringify(r)}`);
   } else if (i % 3 === 1) {
-    const proc = spawn("omni", ctx.fixture(["tree=1", "hang"]), ctx);
+    const proc = spawn("fabric", ctx.fixture(["tree=1", "hang"]), ctx);
     await proc.expect("PID 1 ", ONE_MS);
     if (pinUntil !== undefined) {
       const { roots } = ctx.probe();

@@ -17,10 +17,10 @@ assert(["before-start", "after-start"].includes(mode));
 const settings = JSON.parse(readFileSync(settingsPath, "utf8"));
 const hash = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
 assert.equal(realpathSync(process.execPath), settings.runtimePath);
-assert.equal(realpathSync(createRequire(import.meta.url).resolve("hugr-omni")), settings.files.main.path);
+assert.equal(realpathSync(createRequire(import.meta.url).resolve("hugr-fabric")), settings.files.main.path);
 assert.equal(hash(settings.files.main.path), settings.files.main.sha256);
-for (const key of Object.keys(process.env)) assert(!key.startsWith("HUGR_OMNI_"), `native override leaked: ${key}`);
-const { default: omni } = await import("hugr-omni");
+for (const key of Object.keys(process.env)) assert(!key.startsWith("HUGR_FABRIC_"), `native override leaked: ${key}`);
+const { default: fabric } = await import("hugr-fabric");
 
 async function bounded(promise, label) {
   let timer;
@@ -32,7 +32,7 @@ async function bounded(promise, label) {
 }
 
 async function hold(role) {
-  const child = omni.spawn(settings.runtimePath, ["-e", "console.log('WORKER_POLICY_READY'); setInterval(() => {}, 1000);"],
+  const child = fabric.spawn(settings.runtimePath, ["-e", "console.log('WORKER_POLICY_READY'); setInterval(() => {}, 1000);"],
     { timeoutMs: 20_000, graceMs: 100 });
   const member = identity(child.pid);
   register(settings.registry, `${mode}-${role}`, member);
@@ -59,7 +59,7 @@ if (!isMainThread) {
   let held;
   try {
     // This loads the installed package's default in a new Env, with no explicit path in this Worker.
-    omni.configure({});
+    fabric.configure({});
     parentPort.postMessage({ stage: "loaded" });
     assert.equal((await bounded(once(parentPort, "message"), "spawn command"))[0], "spawn");
     held = await hold("worker-child");
@@ -104,7 +104,7 @@ if (!isMainThread) {
     return { identity: native, executable, sha256 };
   }
   try {
-    omni.configure({ supervisor: custom });
+    fabric.configure({ supervisor: custom });
     if (mode === "after-start") main = await hold("main-child");
     worker = new Worker(new URL(import.meta.url), { workerData: { settingsPath, mode } });
     worker.on("error", (error) => { workerError = error; });
@@ -161,6 +161,6 @@ if (!isMainThread) {
       process.exitCode = 1;
     }
     writeFileSync(join(qa, `worker-${mode}.json`), JSON.stringify(result, null, 2) + "\n");
-    process.stdout.write("OMNI_INSTALLED_WORKER_POLICY=" + JSON.stringify(result) + "\n");
+    process.stdout.write("FABRIC_INSTALLED_WORKER_POLICY=" + JSON.stringify(result) + "\n");
   }
 }

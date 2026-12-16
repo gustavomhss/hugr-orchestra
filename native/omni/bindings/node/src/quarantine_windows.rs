@@ -1,6 +1,6 @@
 //! Async Node adapter for the internal Windows quarantine binding.
 
-use hugr_omni::binding::quarantine_windows;
+use hugr_fabric::binding::quarantine_windows;
 use napi::bindgen_prelude::AsyncTask;
 use napi::{Env, Task};
 use napi_derive::napi;
