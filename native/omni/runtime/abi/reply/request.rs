@@ -90,6 +90,9 @@ impl Reply {
 
     fn request_view(&mut self, link: &Link, r: Request) -> c::RequestState {
         let mut result = r.report.as_ref().map_or(c::REQUEST_RESULT_ABSENT, decision);
+        if !r.services.is_empty() {
+            result = c::REQUEST_RESULT_SUCCESS;
+        }
         let stages = if let Some(stage) = r.stages {
             result = pipeline::outcome(stage.result);
             self.links(stage, r.binary)
@@ -129,7 +132,7 @@ impl Reply {
             resource_count: 0,
             execution,
             interaction_execution_id: ptr::null(),
-            services: ptr::null(),
+            services: self.service_links(link, &r.services),
             stages,
             diagnostic: ptr::null(),
             position: ptr::null(),
@@ -198,6 +201,7 @@ impl Reply {
         let mut reply = Self::empty(c::KIND_SNAPSHOT);
         let origin_id = reply.text(link.origin());
         let data = match rows {
+            Some(Rows::Services(list, exact)) => list.iter().map(|s| reply.service_row(link, s, exact)).collect(),
             Some(Rows::Sessions(list)) => list
                 .iter()
                 .map(|s| {

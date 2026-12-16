@@ -25,6 +25,8 @@ pub struct Host {
 
 #[derive(Default)]
 pub(crate) struct Participants {
+    pub(crate) terminals: HashMap<String, crate::terminal::Device>,
+    pub(crate) endpoints: HashMap<u64, std::sync::Weak<Link>>,
     pub(crate) grants: HashMap<String, Grant>,
     windows: HashMap<String, std::sync::Weak<Pending>>,
 }
@@ -43,6 +45,7 @@ pub(crate) enum Subject {
     Session(String),
     Mission(String),
     Request(String),
+    Service(String, String, Option<u64>),
     Terminal(String, String, String),
 }
 
@@ -56,6 +59,7 @@ pub(crate) struct Binding {
 }
 
 pub(crate) struct Link {
+    pub(crate) endpoint: u64,
     pub(crate) host: Host,
     pub(crate) actor: String,
     pub(crate) context: u64,
@@ -107,19 +111,30 @@ impl Host {
 }
 
 impl Link {
-    pub(crate) fn permits(&self, subject: &Subject, actions: u32) -> bool {
-        let reads = c::ACTION_READ_STATE | c::ACTION_READ_OUTPUT | c::ACTION_READ_HISTORY;
-        if self.closed.is_cancelled() || (self.query && actions & !reads != 0) {
-            return false;
+    pub(crate) fn actions(&self, state: &Participants, subject: &Subject) -> u32 {
+        if self.closed.is_cancelled() {
+            return 0;
         }
+        let mask = if self.query {
+            c::ACTION_READ_STATE | c::ACTION_READ_OUTPUT | c::ACTION_READ_HISTORY
+        } else {
+            (c::ACTION_CHANGE_MISSION << 1) - 1
+        };
         if self.administrator {
-            return true;
+            return mask;
         }
-        self.host.state.lock().is_ok_and(|state| {
-            state.grants.values().any(|grant| {
-                grant.participant == self.actor && grant.subject == *subject && grant.actions & actions == actions
-            })
-        })
+        state
+            .grants
+            .values()
+            .filter(|g| g.subject == *subject && g.participant == self.actor)
+            .fold(0, |a, g| a | g.actions)
+            & mask
+    }
+    pub(crate) fn permits(&self, subject: &Subject, actions: u32) -> bool {
+        self.host
+            .state
+            .lock()
+            .is_ok_and(|state| self.actions(&state, subject) & actions == actions)
     }
 
     fn manager(&self) -> bool {
@@ -131,6 +146,12 @@ impl Link {
     }
     pub(crate) fn target(&self) -> String {
         format!("{}.local", self.origin())
+    }
+}
+
+impl Drop for Link {
+    fn drop(&mut self) {
+        self.closed.cancel();
     }
 }
 
@@ -207,6 +228,7 @@ pub(crate) unsafe extern "C" fn connect(
             spec.kind
         };
         let binding = queue::binding(context)?;
+        let endpoint = queue::fresh()?;
         start(context, tag, op, |_| async move {
             let Some(binding) = binding else {
                 return Reply::failure(
@@ -218,6 +240,7 @@ pub(crate) unsafe extern "C" fn connect(
                 return denied();
             }
             let link = Arc::new(Link {
+                endpoint,
                 context,
                 host: binding.host,
                 actor: binding.actor,
@@ -226,7 +249,12 @@ pub(crate) unsafe extern "C" fn connect(
                 closed: binding.closed.child_token(),
             });
             match (mode, binding.window) {
-                (c::BINDING_HOST_CONTEXT, None) => Reply::connection(link),
+                (c::BINDING_HOST_CONTEXT, None) => {
+                    if let Ok(mut state) = link.host.state.lock() {
+                        crate::terminal::register(&mut state, &link);
+                    }
+                    Reply::connection(link)
+                }
                 (c::BINDING_HUMAN_WINDOW, Some(code)) => Pending::open(link, code),
                 _ => denied(),
             }

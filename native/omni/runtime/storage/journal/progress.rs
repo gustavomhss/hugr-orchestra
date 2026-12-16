@@ -29,12 +29,26 @@ impl Journal {
         if let Some(sample) = &boot {
             // Only a transition on the very same proven target excludes
             // all prior positions. Keep missing or different targets open.
-            self.connection.execute(
-                "UPDATE admission SET status='cleaned'
-                WHERE status='open' AND obligation IN (
-                  SELECT obligation FROM boot WHERE destination=?1 AND token<>?2)",
-                params![sample.destination, sample.token],
-            )?;
+            let tx = self
+                .connection
+                .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+            {
+                let mut query = tx.prepare(
+                    "SELECT DISTINCT b.token FROM boot b JOIN admission a USING(obligation)
+                    WHERE a.status='open' AND b.destination=?1 AND b.token<>?2",
+                )?;
+                let rows = query.query_map(params![sample.destination, sample.token], |r| r.get::<_, String>(0))?;
+                let mut finish = tx.prepare(
+                    "UPDATE admission SET status='cleaned' WHERE status='open' AND obligation IN (
+                     SELECT obligation FROM boot WHERE destination=?1 AND token=?2)",
+                )?;
+                for old in rows.collect::<Result<Vec<_>, _>>()? {
+                    if sample.supersedes(&old) {
+                        finish.execute(params![sample.destination, old])?;
+                    }
+                }
+            }
+            tx.commit()?;
         }
         self.boot = boot;
         Ok(())
@@ -93,6 +107,16 @@ impl Journal {
                 },
             )
             .optional()?;
+        if !report.started
+            && self.connection.query_row(
+                "SELECT EXISTS(SELECT 1 FROM attempt WHERE obligation=?1)",
+                [receipt.obligation],
+                |r| r.get::<_, bool>(0),
+            )?
+        {
+            report.started = true;
+            report.start_known = true;
+        }
         Ok(report)
     }
 }

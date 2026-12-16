@@ -28,6 +28,7 @@ pub(crate) struct Request {
     pub stages: Option<pipeline::Report>,
     pub cancel: bool,
     pub binary: bool,
+    pub services: Vec<fabric_runtime::services::Service>,
 }
 
 fn reason(cause: Reason) -> u32 {
@@ -43,6 +44,20 @@ fn reason(cause: Reason) -> u32 {
 }
 
 impl Request {
+    pub(crate) fn service(key: String, session: String, mission: Option<String>) -> Self {
+        Self {
+            key,
+            session,
+            mission,
+            state: c::REQUEST_STATE_FINISHED,
+            reason: 0,
+            report: None,
+            stages: None,
+            cancel: false,
+            binary: false,
+            services: Vec::new(),
+        }
+    }
     pub(crate) async fn load(link: &Link, key: &str, report: Option<Report>) -> Option<Self> {
         let managed = &link.host.managed;
         let mut report = match report {
@@ -99,6 +114,7 @@ impl Request {
             stages: None,
             cancel: false,
             binary: true,
+            services: Vec::new(),
         })
     }
 
@@ -140,6 +156,7 @@ pub(crate) enum Rows {
     Missions(Vec<Mission>),
     Request(Box<Request>),
     Resources(Vec<Balance>),
+    Services(Vec<fabric_runtime::services::Service>, bool),
 }
 
 pub(crate) unsafe extern "C" fn read(
@@ -187,6 +204,23 @@ pub(crate) unsafe extern "C" fn read(
                     return Reply::unsupported();
                 }
                 let rows = match (&subject, projection) {
+                    (Subject::Service(session, name, attempt), _) => {
+                        let list = if attempt.is_some() {
+                            owner.service_history(session).await
+                        } else {
+                            owner.services(session).await
+                        };
+                        list.map(|mut services| {
+                            services.retain(|s| s.name == *name && attempt.is_none_or(|a| s.attempt == a));
+                            Rows::Services(services, attempt.is_some())
+                        })
+                    }
+                    (Subject::Terminal(..), _) | (Subject::Request(_), c::PROJECTION_TERMINAL) => {
+                        if mode == c::QUERY_MODE_UNTIL {
+                            return Reply::unsupported();
+                        }
+                        return crate::terminal::view(&link, &subject, gap);
+                    }
                     (Subject::Origin, c::PROJECTION_SESSIONS) => owner.sessions().await.map(Rows::Sessions),
                     (Subject::Origin, c::PROJECTION_MISSIONS) => owner.missions().await.map(Rows::Missions),
                     (Subject::Origin, c::PROJECTION_RESOURCES) => owner.resources().await.map(Rows::Resources),
@@ -214,6 +248,16 @@ pub(crate) unsafe extern "C" fn read(
                 };
                 let status = match (&rows, mode) {
                     (Rows::Request(r), c::QUERY_MODE_UNTIL) => r.condition(condition),
+                    (Rows::Services(list, _), c::QUERY_MODE_UNTIL) if condition == c::CONDITION_READY => {
+                        use fabric_runtime::services::ServiceState;
+                        match list.first().map(|s| s.state) {
+                            Some(ServiceState::Ready) => Some(observed),
+                            Some(ServiceState::Failed | ServiceState::Stopped) => {
+                                Some(c::READ_STATUS_CONDITION_UNREACHABLE)
+                            }
+                            _ => None,
+                        }
+                    }
                     (_, c::QUERY_MODE_UNTIL) => return Reply::unsupported(),
                     _ => Some(observed),
                 };

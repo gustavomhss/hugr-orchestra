@@ -125,3 +125,21 @@ fn return_unsent_or_rejected_closes_only_its_own_position() {
     assert_eq!(second.proof().expect("rejected").stage(), stage(1));
     assert_eq!(second.snapshot().creation, Creation::Rejected);
 }
+
+#[tokio::test]
+async fn wait_for_creation_distinguishes_a_held_terminal_and_an_unused_launch() {
+    tokio::time::timeout(Duration::from_secs(5), async {
+        let mut terminal = Custody::new(stage(0));
+        let _launch = terminal.begin().expect("held launch");
+        recognized(&terminal, "7:94", true);
+        assert!(!terminal.0.created.is_cancelled());
+        terminal.observe(ManagedEvent::Released);
+        assert_eq!(terminal.wait_creation().await.as_deref(), Some("7:94"));
+        assert!(terminal.proof().is_none());
+        let mut omitted = Custody::new(stage(1));
+        drop(omitted.begin());
+        assert_eq!(omitted.wait_creation().await, None);
+    })
+    .await
+    .expect("creation evidence");
+}

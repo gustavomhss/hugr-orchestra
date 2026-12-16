@@ -169,7 +169,7 @@ export async function run(command, args = [], options = {}) {
   return execute([program(command, args, options)], options, false);
 }
 
-export async function pipe(stages, options = {}) {
+function chain(stages, options) {
   check(Array.isArray(stages) && stages.length > 0, "A pipeline needs at least one stage");
   check(options.mergeStderr === undefined, "A pipeline keeps diagnostics separate");
   const commands = Array.from(stages, stage => {
@@ -179,7 +179,11 @@ export async function pipe(stages, options = {}) {
     }
     return program(stage.command, stage.args, stage);
   });
-  return execute(commands, options, true);
+  return commands;
+}
+
+export async function pipe(stages, options = {}) {
+  return execute(chain(stages, options), options, true);
 }
 
 function checked(reply) {
@@ -262,7 +266,101 @@ export function spawn(command, args = [], options = {}) {
 }
 
 import { associate } from "./link.js";
+import { terminalActions, sessionActions } from "./managed.js";
 
 export function connectChild(target) {
   return associate(target, process.stdin, process.stdout, FabricError);
+}
+
+const requestStates = ["unknown", "queued", "active", "not_started", "finished"];
+const causes = [null, "capacity", "memory_pressure", "high_load", "low_battery", "mission_changed",
+  "expired", "cancelled", "capacity_exceeded", "guarantee_unavailable", "conflict", "creation_failed", "refused"];
+const reads = ["unknown", "observed", "wait_expired", "condition_unreachable", "unavailable"];
+
+function receipt(reply, text) {
+  const record = reply.request;
+  const reading = { read: reads[reply.readStatus ?? 1] ?? "unknown", gap: Boolean(reply.gap) };
+  if (!record) return { ...reading, request: null };
+  let capture = null;
+  if (reply.stages) capture = pipeline(reply, text);
+  else if (reply.root && reply.stdout !== undefined && reply.stderr !== undefined) {
+    capture = { ...exit(reply.root), stdout: output(reply.stdout, text), stderr: output(reply.stderr, text) };
+  }
+  return {
+    ...reading,
+    request: {
+      origin: record.origin, key: record.key, session: record.session, mission: record.mission ?? null,
+      state: requestStates[record.state] ?? "unknown", reason: causes[record.reason] ?? null,
+      result: outcomes[record.outcome] ?? "unknown", execution: record.execution ?? null,
+      cancelRequested: record.cancelState ? record.cancelState === 2 : null,
+      cleanup: cleanups[reply.cleanup] ?? "unknown", exit: reply.root ? exit(reply.root) : null, capture,
+    },
+  };
+}
+
+export async function connect(origin, { queryOnly = false, signal } = {}) {
+  check(literal(origin, "origin").length > 0, "A named origin is required");
+  const reply = checked(await submit(signal, (api, id) => api.connect(id, origin, flag(queryOnly, "queryOnly", false))));
+  const link = reply.handle;
+  if (!link || reply.identity?.origin !== origin) {
+    link?.close();
+    throw new FabricError("INCOMPATIBLE", "Origin mismatch");
+  }
+
+  const mutate = async (action, name, details = {}) => {
+    check(literal(name, "identity").length > 0, "A name or ID is required");
+    return checked(await submit(undefined, (api, id) => api.mutate(id, link, action, { origin, name, ...details })));
+  };
+
+  async function inspect(key, options = {}, cancel = false) {
+    check(literal(key, "key").length > 0, "A request key is required");
+    const condition = [undefined, "started", "final", "cleaned"].indexOf(options.until);
+    check(condition >= 0, "Unknown wait condition");
+    const q = { origin, key, cancel, condition, terminal: false, output: false, wait: count(options.waitMs, "waitMs", 0xffffffff) };
+    const response = checked(await submit(options.signal, (api, id) => api.inspect(id, link, q)));
+    return receipt(response, false);
+  }
+
+  const client = { link, origin, check, submit, checked, literal, program, count, dimension, receipt, cleanups };
+  function session({ id: session, version, mission, name }) {
+    const send = async (key, stages, options, piping) => {
+      check(literal(key, "key").length > 0, "A request key is required");
+      const priority = ["default", "interactive", "background"].indexOf(options.priority ?? "default");
+      check(priority >= 0, "Invalid priority");
+      const owner = { origin, key, session, version, mission, priority, wait: count(options.waitMs, "waitMs", 0xffffffff) };
+      const args = { ...request(options), owner };
+      const text = flag(options.text, "text", true);
+      const response = checked(await submit(options.signal, (api, id) => api.execute(id, stages, args, piping, link)));
+      return receipt(response, text);
+    };
+    return Object.freeze({
+      id: session, name, mission: mission ?? null, version,
+      ...sessionActions(client, { origin, session, version, mission, priority: 0 }),
+      async run(key, command, args = [], options = {}) {
+        return send(key, [program(command, args, options)], options, false);
+      },
+      async pipe(key, stages, options = {}) { return send(key, chain(stages, options), options, true); },
+      async end() { return cleanups[(await mutate("end", session)).cleanup] ?? "unknown"; },
+    });
+  }
+
+  return Object.freeze({
+    origin,
+    ...terminalActions(client),
+    status: (key, options) => inspect(key, options),
+    cancel: key => inspect(key, {}, true),
+    async createMission(name, { slots, reserved } = {}) {
+      if (slots !== undefined) check(count(slots, "slots", 0xffffffff) > 0, "Expected at least one slot");
+      if (reserved !== undefined) check(count(reserved, "reserved", 0xffffffff) <= slots, "Invalid reservation");
+      const result = await mutate("mission", name, { slots, reserved });
+      return Object.freeze({ id: result.identity.id, name: result.identity.name });
+    },
+    async completeMission(id) { await mutate("complete", id); },
+    async cancelMission(id) { return cleanups[(await mutate("cancel", id)).cleanup] ?? "unknown"; },
+    async createSession(name, mission) {
+      if (mission !== undefined) literal(mission, "mission");
+      return session((await mutate("session", name, { mission })).identity);
+    },
+    close() { link.close(); },
+  });
 }

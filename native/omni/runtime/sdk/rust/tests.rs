@@ -32,8 +32,8 @@ fn finish(run: Run) -> Result<Output, Error> {
 }
 
 #[test]
-fn partial_provider_cannot_be_negotiated() {
-    assert!(!fabric_runtime_abi::review_table().complete());
+fn all_slots_are_present_but_unqualified_managed_behavior_blocks_negotiation() {
+    assert!(fabric_runtime_abi::review_table().complete());
     assert!(matches!(
         Client::connect(),
         Err(Error::Status(raw::STATUS_INCOMPATIBLE_ABI))

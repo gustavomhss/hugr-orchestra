@@ -120,5 +120,10 @@ async fn exercise(dir: PathBuf) {
         host.owner().lookup("B3").await.unwrap().unwrap().status,
         Status::Cleaned
     );
+    let attempts = host.attempts("B3").await.unwrap();
+    assert_eq!(attempts.len(), 1);
+    assert_eq!(attempts[0].position, 0);
+    assert_eq!(attempts[0].tree, target.tree_id());
+    assert!(attempts[0].stopped);
     Arc::try_unwrap(host).ok().unwrap().close().await.unwrap();
 }

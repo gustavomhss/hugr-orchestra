@@ -86,8 +86,14 @@ async fn c1_2e_api_singleton() -> Result<(), Error> {
         owner.up("B", "test", plan, deadline)
     );
     let services = a.map_err(|_| Error::Unavailable)?;
-    assert_eq!(services, b.map_err(|_| Error::Unavailable)?);
+    let joined = b.map_err(|_| Error::Unavailable)?;
+    let other = joined.first().ok_or(Error::Conflict)?;
     let observed = services.first().ok_or(Error::Conflict)?;
+    assert_eq!(observed.attempt, other.attempt);
+    assert!(matches!(
+        (observed.created, other.created),
+        (Some(true), Some(false)) | (Some(false), Some(true))
+    ));
     assert_eq!(observed.state, ServiceState::Ready);
     assert_eq!(owner.resources().await?.first().map(|b| b.used), Some(1));
     let id = observed.attempt;

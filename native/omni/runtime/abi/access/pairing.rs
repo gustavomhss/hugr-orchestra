@@ -34,6 +34,18 @@ impl Inputs {
             c::SUBJECT_MISSION => self.mission(link, sel.cast()).map(Subject::Mission),
             c::SUBJECT_REQUEST => self.key(link, self.fixed(sel.cast())?).map(Subject::Request),
             c::SUBJECT_TERMINAL => self.terminal(sel.cast()),
+            c::SUBJECT_SERVICE => {
+                let s = self.prefix(sel.cast::<c::ServiceSubject>())?;
+                Ok(Subject::Service(
+                    self.session(link, &s.session)?,
+                    self.text(s.service_id)?,
+                    None,
+                ))
+            }
+            c::SUBJECT_SERVICE_INSTANCE => {
+                let (session, name, attempt) = self.service_target(link, sel.cast())?;
+                Ok(Subject::Service(session, name, Some(attempt)))
+            }
             _ => Err(BAD),
         }
     }
@@ -196,6 +208,7 @@ pub(crate) unsafe extern "C" fn confirm(
                 return denied();
             }
             state.grants.insert(ack, grant);
+            crate::terminal::register(&mut state, &window.link);
             Reply::connection(window.link.clone())
         })
     })
@@ -261,6 +274,7 @@ pub(crate) unsafe extern "C" fn revoke(
             let Some(old) = state.grants.remove(&grant) else {
                 return denied();
             };
+            crate::terminal::revoke(&mut state, &old);
             Reply::grant(link.origin(), &old, c::GRANT_STATE_REVOKED)
         })
     })

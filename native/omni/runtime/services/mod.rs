@@ -82,6 +82,9 @@ pub struct Service {
     pub name: String,
     /// Origin-local admission. Zero for an undispatched definition.
     pub attempt: u64,
+    /// Present only on a group result. True for the request that dispatched
+    /// the observed attempt. False means the request joined another start.
+    pub created: Option<bool>,
     /// Stable key for reading this attempt's logs.
     pub key: Option<String>,
     /// Present status.
@@ -117,6 +120,7 @@ struct Instance {
     changes: watch::Sender<Service>,
     users: BTreeSet<u64>,
     keep: bool,
+    creator: Option<u64>,
     retries: u32,
     custody: Option<Custody>,
     executor: Executor,
@@ -131,6 +135,7 @@ impl Instance {
             mission: group.owner.mission.clone(),
             name: d.name.clone(),
             attempt: 0,
+            created: None,
             key: None,
             address: None,
             state: ServiceState::Waiting,
@@ -142,6 +147,7 @@ impl Instance {
             definition: d.clone(),
             users: BTreeSet::new(),
             keep: false,
+            creator: None,
             retries: 0,
             custody: None,
             executor: group.executor.clone(),

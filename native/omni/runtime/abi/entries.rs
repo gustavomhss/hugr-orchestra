@@ -49,7 +49,12 @@ pub(crate) fn table() -> c::ApiV1 {
         request_cancel_start: Some(crate::requests::cancel),
         state_read_start: Some(crate::state::read),
         output_open_start: Some(crate::child::open),
-        ..Default::default()
+        terminal_start: Some(crate::terminal::launch),
+        control_take_start: Some(crate::terminal::take),
+        control_transfer_start: Some(crate::terminal::transfer),
+        attention_start: Some(crate::terminal::notice),
+        service_up_start: Some(crate::services::up),
+        service_stop_start: Some(crate::services::stop),
     }
 }
 

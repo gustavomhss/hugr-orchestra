@@ -32,6 +32,7 @@ pub enum Opening {
 }
 
 pub(crate) struct Worker {
+    pub(super) observations: Option<(tokio::runtime::Handle, mpsc::WeakSender<Job>)>,
     pub(crate) ledger: Ledger,
     pub(crate) services: crate::services::Services,
     pub(crate) queue: crate::admission::queue::Pending,
@@ -66,6 +67,7 @@ impl Worker {
         journal.init_queue()?;
         Ok(Self {
             ledger,
+            observations: None,
             active: HashMap::new(),
             queue: Default::default(),
             services: Default::default(),
@@ -119,6 +121,9 @@ impl Owner {
         init: impl FnOnce() -> Result<(Worker, T), Error> + Send + 'static,
     ) -> Result<(Self, T), Error> {
         let (jobs, mut queue) = mpsc::channel::<Job>(64);
+        let observations = tokio::runtime::Handle::try_current()
+            .ok()
+            .map(|runtime| (runtime, jobs.downgrade()));
         let (ready, opened) = oneshot::channel();
         let (finish, closed) = oneshot::channel();
         std::thread::Builder::new()
@@ -131,6 +136,7 @@ impl Owner {
                         return;
                     }
                 };
+                worker.observations = observations;
                 if ready.send(Ok(data)).is_err() {
                     return;
                 }

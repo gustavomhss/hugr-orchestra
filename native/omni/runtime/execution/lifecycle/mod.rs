@@ -25,6 +25,7 @@ struct Shared {
     stage: Stage,
     record: Mutex<Record>,
     settled: CancellationToken,
+    created: CancellationToken,
     streams: Streams,
 }
 
@@ -44,6 +45,7 @@ impl Custody {
                 group: None,
             }),
             settled: CancellationToken::new(),
+            created: CancellationToken::new(),
             streams: Streams::new(),
         }))
     }
@@ -127,6 +129,21 @@ impl Custody {
         self.record().snapshot.proof(self.stage())
     }
 
+    /// Wait for a confirmed program start or final loss of that evidence.
+    /// A held PTY waits for Go. None is never a proof of non-creation.
+    pub async fn wait_creation(&self) -> Option<String> {
+        tokio::select! {
+            _ = self.0.created.cancelled() => (),
+            _ = self.0.settled.cancelled() => (),
+        }
+        let view = self.snapshot();
+        if view.creation == Creation::Started {
+            view.tree_id.map(|id| id.to_string())
+        } else {
+            None
+        }
+    }
+
     /// Return a proof, or None on loss of observation. Dropping a waiter has no effect on the tree.
     pub async fn wait_cleanup(&self) -> Option<Proof> {
         self.0.settled.cancelled().await;
@@ -159,12 +176,17 @@ impl Custody {
             }
             return;
         }
+        let before = record.snapshot.creation;
         record.snapshot.apply(event);
+        let started = before != Creation::Started && record.snapshot.creation == Creation::Started;
         if record.snapshot.cleanup != Cleanup::Pending {
             let token = record.cancel.take();
             drop(record);
             drop(token);
             self.0.settled.cancel();
+        } else if started {
+            drop(record);
+            self.0.created.cancel();
         }
     }
 }

@@ -5,7 +5,7 @@ import asyncio
 import ctypes as c
 import os
 import sys
-from concurrent.futures import Future
+from concurrent.futures import Future, TimeoutError as WaitExpired
 from pathlib import Path
 from threading import Lock, Thread
 
@@ -64,6 +64,13 @@ class Call:
 
     def result(self):
         try:
+            if os.name == "nt" and sys.version_info < (3, 14):
+                # Older Windows locks do not interrupt an unbounded acquire on Ctrl-C.
+                while not self.future.done():
+                    try:
+                        return self.future.result(timeout=0.1)
+                    except WaitExpired:
+                        continue
             return self.future.result()
         except KeyboardInterrupt:
             self.cancel()

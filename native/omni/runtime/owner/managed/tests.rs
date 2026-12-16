@@ -262,3 +262,42 @@ async fn host_owns_native_channel_and_read_grant_never_stops_work() -> Result<()
     assert!(owner.owner().settle(receipt.obligation).await?);
     Arc::try_unwrap(owner).map_err(|_| Error::Occupied)?.close().await
 }
+
+#[tokio::test]
+async fn history_uses_the_original_binding_across_reopen() -> Result<(), Error> {
+    let path = Private::new()?;
+    let store = Store::default();
+    let host = path.open(store.clone(), true).await?;
+    let owner = host.owner();
+    owner.create_mission("M42".into(), "restore".into()).await?;
+    let session = owner
+        .create_session("S7".into(), "check".into(), Some("M42".into()))
+        .await?;
+    let options = RunOptions {
+        session: Some("S7".into()),
+        ..Default::default()
+    };
+    let prepared = host
+        .prepare("R8", options, None, &ExecOptions::default(), |h| {
+            h.field("operation", b"test")
+        })
+        .await?;
+    let (receipt, handoff) = prepared.admit(1).await?;
+    assert!(handoff.is_some());
+    drop(handoff);
+    assert!(owner.settle(receipt.obligation).await?);
+    let original = session.version;
+    owner.bind_session(session.id.clone(), original.clone(), None).await?;
+    host.close().await?;
+    let host = path.open(store, false).await?;
+    let binding = host.request_session("R8").await?.ok_or(Error::Unavailable)?;
+    assert_eq!(binding, ("S7".into(), Some("M42".into()), original));
+    let records = host.session_requests("S7", 0, 1).await?;
+    assert_eq!(records.len(), 1);
+    assert_eq!(records[0].0, "R8");
+    assert_eq!(records[0].1.receipt.status, Status::Prevented);
+    assert!(records[0].1.start_known);
+    assert!(host.session_requests("S7", receipt.obligation, 1).await?.is_empty());
+    assert!(host.session_requests("S7", 0, 0).await.is_err());
+    host.close().await
+}

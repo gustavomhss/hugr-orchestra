@@ -49,7 +49,7 @@ class ProcessInfo:
 
 
 class FabricError(Exception):
-    def __init__(self, code, message, result=None):
+    def __init__(self, code: str, message: str, result: Output | None = None):
         super().__init__(message)
         self.code = code
         self.result = result
@@ -141,7 +141,8 @@ def decode(view):
 def consume(api, result, completion=None):
     """Resolve and release a diagnostic or successful result exactly once."""
     if not result:
-        if completion is not None and not completion.code and completion.kind in (a.kind["NONE"],a.kind["END"],a.kind["WRITE_RECEIPT"]):
+        empty = (a.kind["NONE"], a.kind["END"], a.kind["WRITE_RECEIPT"])
+        if completion is not None and not completion.code and completion.kind in empty:
             return None
         if completion is not None and completion.code:
             raise FabricError(name("ERROR", completion.code), "No native diagnostic supplied")

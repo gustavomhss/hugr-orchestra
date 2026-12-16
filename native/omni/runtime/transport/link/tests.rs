@@ -27,3 +27,33 @@ async fn c1_3d_bound_channel() -> Result<(), Error> {
     assert!(client_result.is_err());
     Ok(())
 }
+
+#[tokio::test]
+async fn control_does_not_accept_a_data_hello_or_wrong_cursor() -> Result<(), Error> {
+    let target = Reference {
+        origin: "local".into(),
+        key: "B3".into(),
+    };
+    for cursor in [None, Some((1, 0)), Some((0, 1)), Some((0, 0))] {
+        let (mut server, client) = duplex(128);
+        let accept = async {
+            let result = match cursor {
+                None => wire::negotiate(&mut server, &target, 1).await,
+                Some((position, offset)) => {
+                    wire::negotiate_data(&mut server, &target, 1, position, offset, false).await
+                }
+            };
+            drop(server);
+            result
+        };
+        let (server, client) = tokio::join!(accept, connect_data(client, &target, 1, 0, 0));
+        if cursor == Some((0, 0)) {
+            server?;
+            drop(client?);
+        } else {
+            assert!(matches!(server, Err(Error::Incompatible)));
+            assert!(client.is_err());
+        }
+    }
+    Ok(())
+}

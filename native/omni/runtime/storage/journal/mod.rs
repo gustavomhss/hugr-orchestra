@@ -7,6 +7,7 @@ use rusqlite::{Connection, OpenFlags, OptionalExtension, TransactionBehavior, pa
 use crate::admission::budget::Debit;
 use crate::owner::{Error, Opening, Origin, Receipt, Status, Submission};
 
+mod attempt;
 mod progress;
 mod retention;
 mod sessions;
@@ -72,7 +73,8 @@ impl Journal {
             )
             .optional()?
             .ok_or(Error::Incompatible)?;
-        // No purging in this slice. Gaps, incomplete scope sets or an older
+        attempt::initialize(&tx)?;
+        // Immutable keys are retained. Gaps, incomplete scope sets or an older
         // owner's unresolved debit prevent any new dispatch until recovery.
         let incomplete: bool = tx.query_row(
             "SELECT (SELECT count(*) FROM admission) != ?1
@@ -187,7 +189,12 @@ impl Journal {
         })
     }
 
-    pub(crate) fn release(&mut self, id: u64, status: Status) -> Result<(), Error> {
+    pub(crate) fn release(
+        &mut self,
+        id: u64,
+        status: Status,
+        retained: &[crate::execution::Custody],
+    ) -> Result<(), Error> {
         let state = match status {
             Status::Prevented => "prevented",
             Status::Cleaned => "cleaned",
@@ -196,6 +203,7 @@ impl Journal {
         let tx = self
             .connection
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        attempt::finish(&tx, retained)?;
         if tx.execute(
             "UPDATE admission SET status=?1
              WHERE obligation=?2 AND owner=?3 AND status='open'",

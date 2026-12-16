@@ -15,6 +15,12 @@ fixture = sys.argv[2]
 
 
 async def asynchronous():
+    try:
+        await fabric.aio.connect("standalone")
+    except fabric.FabricError as exc:
+        assert exc.code == "BINDING_REQUIRED"
+    else:
+        raise AssertionError("An origin name was mistaken for authorization")
     output, wrong = await asyncio.gather(
         fabric.aio.run([fixture, "cat"], input=b"a\x00\xff", text=False),
         fabric.aio.run([fixture, "exit=7"]),
@@ -28,12 +34,10 @@ async def asynchronous():
         assert (await child.wait()).success
         await lines.aclose()
     # The marker proves the child started before cancellation.
-    marker = Path("started.txt")
     task = asyncio.create_task(fabric.aio.run([fixture, "pidlog=started.txt", "hang"]))
-    while not marker.exists() or not marker.read_bytes().endswith(b"\n"):
-        if task.done():
-            raise AssertionError("command finished before marker")
-        await asyncio.sleep(0)
+    observed = await fabric.aio.run([fixture, "watch=stdout:1:started.txt"], timeout=10)
+    assert observed.success and observed.stdout.startswith("LOGGED ")
+    assert not task.done()
     task.cancel()
     try:
         await task
@@ -84,6 +88,32 @@ def reject_partial_success():
         raise AssertionError("An incomplete v1 table was accepted")
 
 
+def check_packet_lifetimes():
+    from hugr_fabric._data import packet
+    from hugr_fabric._facts import snapshot
+    from hugr_fabric._request import blob, command
+    from hugr_fabric._service import environment
+    import gc
+
+    cmd = command([fixture, "ready"], env={"LANG": "C"}, timeout=0.001)
+    services = environment([fabric.Definition("api", [fixture, "ready", "hang"],
+                                              ready=fabric.Check("output", b"READY", stream="stdout"))], 1)
+    session = packet(a.SessionState, state=a.values["SESSION_STATE"]["ACTIVE"],
+                     identity=a.SessionId(blob("here"), blob("s1")), name=blob("test"),
+                     binding=c.pointer(a.MissionBinding(None, blob("v1"))))
+    row = a.StateRow(a.row["SESSION"], c.cast(c.pointer(session), c.c_void_p))
+    state = packet(a.StateSnapshot, status=a.values["READ_STATUS"]["OBSERVED"],
+                   origin_id=blob("here"), count=1, rows=c.pointer(row))
+    del row, session
+    gc.collect()
+    assert cmd.timeout_ns == 1_000_000 and cmd.environment.contents.change_count == 1
+    assert services.definitions[0].contents.ready.contents.criterion.len == 5
+    report = snapshot(state)
+    del state
+    gc.collect()
+    assert report.rows == (fabric.Session("here", "s1", "test", "active", "v1", None),)
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Assertions must be enabled")
@@ -93,6 +123,7 @@ def main():
     assert c.sizeof(a.Completion) == 32 and c.sizeof(a.ApiInfoV1) == 32
     assert c.sizeof(a.RunRequest) == 40
     reject_partial_success()
+    check_packet_lifetimes()
     try:
         context = driver()
     except IncompleteProvider as exc:

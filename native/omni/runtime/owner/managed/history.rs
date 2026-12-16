@@ -39,7 +39,9 @@ impl Managed {
                     return Err(Error::RecoveryRequired);
                 }
                 let mut query = db.prepare(
-                    "SELECT a.request,a.obligation,a.owner,a.status,r.started,r.exit_code,r.cancelled,r.timed_out
+                    "SELECT a.request,a.obligation,a.owner,a.status,
+                    CASE WHEN EXISTS (SELECT 1 FROM attempt t WHERE t.obligation=a.obligation) THEN 1 ELSE r.started END,
+                    r.exit_code,r.cancelled,r.timed_out
                  FROM admission a JOIN queued q ON q.request=a.request
                  LEFT JOIN result r ON r.obligation=a.obligation
                  WHERE q.session=?1 AND a.obligation>?2 ORDER BY a.obligation LIMIT ?3",

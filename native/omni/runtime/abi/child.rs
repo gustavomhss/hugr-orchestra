@@ -243,6 +243,10 @@ pub(crate) unsafe extern "C" fn write(
         // SAFETY: the client borrows the target and byte buffer until write_start returns.
         let inputs = unsafe { Inputs::new() };
         let target = inputs.prefix(target)?;
+        if target.kind == c::INPUT_TARGET_CONTROLLED_TERMINAL && target.child == 0 {
+            let bytes = inputs.bytes(inputs.fixed(data)?)?.to_vec();
+            return crate::terminal::write(context, tag, op, &inputs, target.controlled, bytes);
+        }
         if target.kind != c::INPUT_TARGET_PRIVATE_CHILD || !target.controlled.is_null() {
             return Err(INVALID);
         }

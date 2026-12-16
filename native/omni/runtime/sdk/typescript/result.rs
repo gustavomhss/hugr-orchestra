@@ -1,6 +1,8 @@
 //! Decode while the producer retains all referenced storage. Owned JS
 //! payloads carry no borrowed ABI pointers beyond this module.
 use crate::{c, incompatible};
+mod state;
+mod terminal;
 use napi::Result;
 use napi::bindgen_prelude::Buffer;
 use napi_derive::napi;
@@ -41,6 +43,13 @@ pub struct Stage {
 #[derive(Default)]
 #[napi(object, object_from_js = false)]
 pub struct Answer {
+    pub control: Option<terminal::Control>,
+    pub attention: Option<terminal::Attention>,
+    pub position: Option<Buffer>,
+    pub identity: Option<state::Identity>,
+    pub request: Option<state::State>,
+    pub read_status: Option<u32>,
+    pub gap: Option<bool>,
     pub handle: Option<crate::handle::Resource>,
     pub stream: Option<u32>,
     pub continues: Option<bool>,
@@ -183,6 +192,16 @@ impl Borrowed<'_> {
 
 pub(super) fn decode(api: &c::ApiV1, result: u64, item: Option<c::Completion>) -> Result<Answer> {
     let mut answer = Answer::default();
+    if result == 0
+        && let Some(completion) = item
+    {
+        match completion.kind {
+            c::KIND_END => answer.end = Some(true),
+            c::KIND_NONE | c::KIND_WRITE_RECEIPT => (),
+            _ if completion.code != 0 => (),
+            _ => return Err(incompatible()),
+        }
+    }
     if result != 0 {
         let owner = Borrowed(api, result);
         let get = api.result_view.ok_or_else(incompatible)?;
@@ -197,12 +216,25 @@ pub(super) fn decode(api: &c::ApiV1, result: u64, item: Option<c::Completion>) -
         if unsafe { get(result, &mut view) } != c::STATUS_OK
             || view.struct_size < size_of::<c::ResultView>() as u32
             || item.is_some_and(|i| i.kind != view.kind)
-            || view.resource_kind != c::RESOURCE_NONE
+            || (view.resource_kind != c::RESOURCE_NONE && !matches!(view.kind, c::KIND_CONNECTION | c::KIND_CURSOR))
         {
             return Err(incompatible());
         }
         answer.error = owner.diagnostic(view.error)?;
         match view.kind {
+            c::KIND_CURSOR if view.resource_kind == c::RESOURCE_CURSOR => {
+                answer.handle = Some(crate::handle::claim(api, result, c::RESOURCE_CURSOR)?);
+            }
+            c::KIND_CONTROL => answer.control = Some(owner.control(view.value.cast())?),
+            c::KIND_ATTENTION => answer.attention = Some(owner.attention(view.value.cast())?),
+            c::KIND_CONNECTION if view.resource_kind == c::RESOURCE_CONNECTION => {
+                let origin = owner.read(view.value.cast::<c::OriginInfo>())?;
+                answer.identity = Some(state::Identity::origin(owner.text(origin.origin_id)?));
+                answer.handle = Some(crate::handle::claim(api, result, c::RESOURCE_CONNECTION)?);
+            }
+            c::KIND_REQUEST | c::KIND_SNAPSHOT | c::KIND_SESSION | c::KIND_MISSION | c::KIND_CLOSURE => {
+                owner.managed(view, &mut answer)?
+            }
             c::KIND_RUN => {
                 let outcome = owner.read(view.value.cast::<c::RunOutcome>())?;
                 answer.root = Some(owner.exit(outcome.exit)?);
@@ -217,6 +249,10 @@ pub(super) fn decode(api: &c::ApiV1, result: u64, item: Option<c::Completion>) -
             c::KIND_EXIT => answer.root = Some(owner.exit(view.value.cast())?),
             c::KIND_OUTPUT_ITEM => {
                 let chunk = owner.read(view.value.cast::<c::OutputItem>())?;
+                if chunk.struct_size >= size_of::<c::OutputItemJ6>() as u32 {
+                    let extended = owner.read(view.value.cast::<c::OutputItemJ6>())?;
+                    answer.position = Some(owner.bytes(extended.next_position)?);
+                }
                 answer.stream = Some(chunk.stream);
                 answer.stdout = Some(owner.bytes(chunk.data)?);
                 answer.continues = Some(chunk.flags & c::OUTPUT_CONTINUES != 0);

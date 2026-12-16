@@ -5,6 +5,7 @@ import asyncio
 from ._child import NativeChild
 from ._data import Output
 from ._driver import driver
+from ._managed import connect as connect
 from ._pipeline import Pipeline, pipeline_start
 from ._request import run_start
 

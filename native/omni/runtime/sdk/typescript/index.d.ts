@@ -126,3 +126,72 @@ export interface Observer {
 }
 /** Only for a child launched with dedicated host-provisioned stdin and stdout. */
 export function connectChild(target: { origin: string; key: string; connection: bigint }): Promise<Observer>;
+
+export interface Observation {
+  read: "unknown" | "observed" | "wait_expired" | "condition_unreachable" | "unavailable";
+  gap: boolean;
+  request: {
+    origin: string;
+    key: string;
+    session: string;
+    mission: string | null;
+    state: "unknown" | "queued" | "active" | "not_started" | "finished";
+    reason: string | null;
+    result: PipelineResult["reason"];
+    execution: string | null;
+    cancelRequested: boolean | null;
+    cleanup: Cleanup;
+    exit: Exit | null;
+    capture: RunResult | PipelineResult | null;
+  } | null;
+}
+export interface ManagedOptions {
+  priority?: "default" | "interactive" | "background";
+  waitMs?: number;
+}
+export interface Session {
+  readonly id: string;
+  readonly name: string;
+  readonly mission: string | null;
+  readonly version: string;
+  run(key: string, command: string, args?: readonly string[], options?: RunOptions & ManagedOptions): Promise<Observation>;
+  pipe(key: string, stages: readonly Stage[], options?: CaptureOptions & ManagedOptions): Promise<Observation>;
+  end(): Promise<Cleanup>;
+}
+export interface Origin {
+  readonly origin: string;
+  createMission(name: string, options?: { slots?: number; reserved?: number }): Promise<{ id: string; name: string }>;
+  completeMission(id: string): Promise<void>;
+  cancelMission(id: string): Promise<Cleanup>;
+  createSession(name: string, mission?: string): Promise<Session>;
+  status(key: string, options?: { until?: "started" | "final" | "cleaned"; waitMs?: number; signal?: AbortSignal }): Promise<Observation>;
+  cancel(key: string): Promise<Observation>;
+  close(): void;
+}
+export function connect(origin: string, options?: { queryOnly?: boolean; signal?: AbortSignal }): Promise<Origin>;
+
+export interface Endpoint { instance: string; participant: string; connection: string }
+export interface Control {
+  target: string;
+  execution: string;
+  terminal: string;
+  version?: string;
+  holder?: Endpoint;
+  returnTo?: Endpoint;
+  actions: number;
+}
+export interface Attention { notice: string; pending: boolean; prompt?: string; decision?: string }
+export interface Session {
+  terminal(key: string, command: string, args?: readonly string[],
+    options?: ProgramOptions & { cols?: number; rows?: number; signal?: AbortSignal }): Promise<Observation>;
+}
+export interface Origin {
+  terminal(key: string, options?: { signal?: AbortSignal }): Promise<{control: Control | null; attention: Attention | null; gap: boolean}>;
+  take(state: Control, notice?: string): Promise<Control>;
+  transfer(state: Control, recipient: Endpoint, notice?: string): Promise<Control>;
+  ask(state: Control, notice: string, prompt?: string): Promise<Attention>;
+  resolve(state: Control, notice: string, decision?: string): Promise<Attention>;
+  write(state: Control, data: string | Uint8Array, notice?: string): Promise<void>;
+  output(key: string, options?: {after?: Uint8Array; signal?: AbortSignal}):
+    AsyncIterable<{stream: Stream; data: Uint8Array; position: Uint8Array; lostBefore?: bigint}>;
+}

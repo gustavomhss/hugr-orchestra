@@ -13,7 +13,7 @@ pub use managed::{ExecOptions, Managed, Report, RunOptions};
 pub use recovery::Boot;
 
 pub use bootstrap::{Opening, Origin, Owner};
-pub use dispatch::{Admission, Gate, Handoff, Submission};
+pub use dispatch::{Admission, Attempt, Gate, Handoff, Submission};
 
 use crate::admission::budget::Denial;
 

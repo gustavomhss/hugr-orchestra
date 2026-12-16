@@ -23,6 +23,7 @@ pub struct Program {
 
 #[napi(object, object_to_js = false)]
 pub struct Options {
+    pub owner: Option<crate::managed::Association>,
     pub input: Option<Buffer>,
     pub max_output_bytes: Option<f64>,
     pub timeout: Option<u32>,
@@ -152,6 +153,7 @@ impl Runtime {
         stages: Vec<Program>,
         options: Options,
         pipeline: bool,
+        link: Option<&crate::handle::Resource>,
     ) -> Result<Object<'a>> {
         if stages.is_empty() || (!pipeline && stages.len() != 1) || (pipeline && options.merge_stderr) {
             return Err(Error::from_reason("Invalid stage list"));
@@ -164,10 +166,23 @@ impl Runtime {
             .collect::<Result<Vec<_>>>()?;
         let input = options.input.as_deref().map(bytes);
         let max_output_bytes = number(options.max_output_bytes)?;
+        let binding = options.owner.as_ref();
+        let mission = binding.and_then(|s| s.mission.as_deref()).map(text);
+        let session = binding.map(|s| s.identity());
+        let expected = binding.map(|s| s.expected(&mission));
+        let wait = binding.and_then(|s| s.wait).map(|w| ns(Some(w)));
+        let managed = match (binding, link) {
+            (Some(s), Some(link)) => Some(s.request(link.id, ptr(&session), ptr(&expected), ptr(&wait))),
+            (None, None) => None,
+            _ => return Err(incompatible()),
+        };
         if pipeline {
             let start = self.inner.api.pipeline_start.ok_or_else(incompatible)?;
             let pointers: Vec<_> = commands.iter().map(from_ref).collect();
             let mut flags = c::PIPELINE_BINARY_OUTPUT;
+            if managed.is_some() {
+                flags |= c::PIPELINE_MANAGED;
+            }
             if options.timeout.is_some() {
                 flags |= c::PIPELINE_HAS_TIMEOUT;
             }
@@ -186,7 +201,7 @@ impl Runtime {
                 max_output_bytes,
                 timeout_ns: ns(options.timeout),
                 grace_ns: ns(options.grace),
-                managed: null(),
+                managed: ptr(&managed),
             };
             // SAFETY: the command arena and input live through this synchronous submission.
             self.submit(env, tag, |id, key, op, err| unsafe {
@@ -196,15 +211,15 @@ impl Runtime {
             let start = self.inner.api.run_start.ok_or_else(incompatible)?;
             let request = c::RunRequest {
                 struct_size: size_of::<c::RunRequest>() as u32,
-                flags: if options.max_output_bytes.is_some() {
+                flags: (if options.max_output_bytes.is_some() {
                     c::RUN_HAS_MAX_OUTPUT
                 } else {
                     0
-                },
+                }) | if managed.is_some() { c::RUN_MANAGED } else { 0 },
                 command: commands.as_ptr(),
                 input: ptr(&input),
                 max_output_bytes,
-                managed: null(),
+                managed: ptr(&managed),
             };
             // SAFETY: the command arena and input live through this synchronous submission.
             self.submit(env, tag, |id, key, op, err| unsafe {

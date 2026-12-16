@@ -1,11 +1,13 @@
 //! Slot-only command admission. The writer hands off a launch without waiting
 //! for the Core or holding a state lock across I/O.
 
+mod attempt;
 use super::bootstrap::Worker;
 use super::{Error, Owner, Receipt, Status};
 use crate::admission::budget::{Check, Denial, Request};
 use crate::execution::{Custody, Launch, Stage};
 use crate::state::settlement::Evidence;
+pub use attempt::Attempt;
 use tokio::sync::mpsc;
 
 /// Internal request normalized by trusted state, not a wire type.
@@ -157,7 +159,7 @@ impl Worker {
             }
         };
         if let Err(reason) = self.ledger.authorize(&debit, gate().check()) {
-            if let Err(e) = self.journal.release(id, Status::Prevented) {
+            if let Err(e) = self.journal.release(id, Status::Prevented, &[]) {
                 self.journal.recovery_required = true;
                 return Err(e);
             }
@@ -175,6 +177,7 @@ impl Worker {
                 position,
             });
             let launch = custody.begin().ok_or(Error::RecoveryRequired)?;
+            self.follow_start(custody.clone());
             retained.push(custody.clone());
             work.push(Handoff { custody, launch });
         }
@@ -227,7 +230,7 @@ impl Worker {
         if !self.ledger.would_settle(debit, last) {
             return Err(Error::RecoveryRequired);
         }
-        if let Err(e) = self.journal.release(obligation, status) {
+        if let Err(e) = self.journal.release(obligation, status, retained) {
             self.journal.recovery_required = true;
             return Err(e);
         }

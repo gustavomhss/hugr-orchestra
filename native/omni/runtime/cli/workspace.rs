@@ -45,7 +45,7 @@ fn parse(args: &[OsString]) -> Result<Args, String> {
     Ok(out)
 }
 
-fn id(prefix: char) -> Result<String, String> {
+pub(super) fn id(prefix: char) -> Result<String, String> {
     let mut bytes = [0; 16];
     getrandom::fill(&mut bytes).map_err(|_| "cannot generate an identity")?;
     Ok(format!("{prefix}-{:032x}", u128::from_be_bytes(bytes)))

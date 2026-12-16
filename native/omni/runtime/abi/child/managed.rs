@@ -70,10 +70,12 @@ pub(crate) unsafe extern "C" fn open(
             if !chunks {
                 return Reply::unsupported();
             }
-            let Subject::Request(ref key) = subject else {
-                return Reply::unsupported();
+            let available = match &subject {
+                Subject::Request(key) => link.host.managed.streams(key, 0).await,
+                Subject::Terminal(..) => Ok(crate::terminal::streams(&link, &subject)),
+                _ => return Reply::unsupported(),
             };
-            let streams = match link.host.managed.streams(key, 0).await {
+            let streams = match available {
                 Ok(Some(value)) => value,
                 Ok(None) => return Reply::unavailable(),
                 Err(e) => return Reply::owner_error(e),

@@ -3,7 +3,9 @@
 mod child;
 mod command;
 mod handle;
+mod managed;
 mod result;
+mod terminal;
 
 use fabric_runtime_sdk::raw as c;
 use napi::bindgen_prelude::Object;

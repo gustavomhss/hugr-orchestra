@@ -6,7 +6,7 @@
   "type": "module",
   "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
   "types": "./index.d.ts",
-  "files": ["index.js", "link.js", "index.d.ts", "fabric.node", "hugr-fabric-supervisor", "hugr-fabric-supervisor.exe"],
+  "files": ["index.js", "link.js", "managed.js", "index.d.ts", "fabric.node", "hugr-fabric-supervisor", "hugr-fabric-supervisor.exe"],
   "engines": { "node": ">=22" },
   "license": "MIT OR Apache-2.0"
 }

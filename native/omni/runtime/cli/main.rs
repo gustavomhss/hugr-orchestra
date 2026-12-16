@@ -2,6 +2,7 @@
 
 mod managed;
 mod pipeline;
+mod service;
 mod workspace;
 
 use std::ffi::{OsStr, OsString};
@@ -26,6 +27,10 @@ Run one program or pipe programs together without a shell.
   fabric session new NAME [--mission ID]
   fabric session list | close ID | bind ID MISSION | detach ID
   fabric resources
+  fabric up SERVICE [--ready /health] [--session ID] [--timeout-ms N] -- PROGRAM [ARG ...]
+
+The foreground service host accepts logs, status and stop on stdin.
+Set HUGR_FABRIC_SESSION to select a session for up. HTTP checks use PORT.
 
 Managed commands accept --origin DIR or HUGR_FABRIC_ORIGIN.
 
@@ -105,6 +110,9 @@ async fn dispatch(words: Vec<OsString>) -> Reply {
     };
     if action == "--help" || action == "-h" {
         return write(io::stdout(), USAGE.as_bytes()).map(|()| ExitCode::SUCCESS);
+    }
+    if action == "up" {
+        return service::up(rest).await;
     }
     if action == "host-link" {
         return managed::host_link(rest).await;

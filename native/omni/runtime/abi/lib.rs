@@ -10,8 +10,10 @@ mod pipeline;
 mod queue;
 mod reply;
 mod requests;
+mod services;
 mod sessions;
 mod state;
+mod terminal;
 mod tree;
 
 use std::sync::LazyLock;
@@ -55,7 +57,9 @@ pub unsafe extern "C" fn hugr_fabric_get_api_v1(major: u32, info: *mut raw::ApiI
         }
         input::region(info, 1)?;
         let table = review_table();
-        let available = major == 1 && table.complete();
+        // The trusted in-process host supports only a subset of managed
+        // policies. A structurally full table is insufficient for CAP1.
+        let available = major == 1 && table.complete() && managed_policies_supported();
         let mut descriptor = raw::ApiInfoV1 {
             struct_size: size,
             abi_major: 1,
@@ -78,4 +82,8 @@ pub unsafe extern "C" fn hugr_fabric_get_api_v1(major: u32, info: *mut raw::ApiI
             Err(raw::STATUS_INCOMPATIBLE_ABI)
         }
     })
+}
+
+fn managed_policies_supported() -> bool {
+    false
 }

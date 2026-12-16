@@ -143,7 +143,7 @@ impl Services {
         for d in &g.plan.0 {
             let id = (g.owner.id.clone(), d.name.clone());
             if !blocked {
-                self.start(w, &id, Some(g.deadline))?;
+                self.start(w, &id, Some((sequence, g.deadline)))?;
             }
             let s = self.instances.get(&id).ok_or(Failure::Unavailable)?;
             if let Some(err) = &s.failure {
@@ -158,13 +158,17 @@ impl Services {
                 _ => {}
             }
             if s.ready_for(d.readiness.is_some()) {
-                views.push(s.view.clone());
+                let mut view = s.view.clone();
+                view.created = Some(s.creator == Some(sequence));
+                views.push(view);
             }
         }
         Ok((views.len() == g.plan.0.len()).then_some(views))
     }
 
-    fn start(&mut self, w: &mut Worker, key: &Key, deadline: Option<Instant>) -> Result<(), Failure> {
+    fn start(&mut self, w: &mut Worker, key: &Key, request: Option<(u64, Instant)>) -> Result<(), Failure> {
+        let deadline = request.map(|(_, d)| d);
+        let creator = request.map(|(id, _)| id);
         let s = self.instances.get(key).ok_or(Failure::Unavailable)?;
         if s.view.state != ServiceState::Waiting {
             return Ok(());
@@ -214,6 +218,7 @@ impl Services {
         };
         let handoff = launch.try_recv().map_err(|_| Failure::Unavailable)?;
         let slot = self.instances.get_mut(key).ok_or(Failure::Unavailable)?;
+        slot.creator = creator;
         slot.view.attempt = receipt.obligation;
         slot.view.state = ServiceState::Starting;
         slot.view.key = Some(request);

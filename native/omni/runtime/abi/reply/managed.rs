@@ -115,6 +115,7 @@ impl Reply {
                 )
             }
             Subject::Terminal(t, e, k) => (c::SUBJECT_TERMINAL, self.term_key(t, e, k).cast()),
+            Subject::Service(session, name, attempt) => self.service_selector(origin, session, name, *attempt),
         };
         let subject = self.keep(c::StateSubject {
             struct_size: size_of::<c::StateSubject>() as u32,

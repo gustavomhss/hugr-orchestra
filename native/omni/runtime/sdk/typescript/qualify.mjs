@@ -13,7 +13,7 @@ const library = windows ? "fabric_runtime_typescript.dll" :
   "libfabric_runtime_typescript." + (process.platform === "darwin" ? "dylib" : "so");
 
 async function consumer() {
-  const { run, pipe, FabricError } = await import("hugr-fabric");
+  const { run, pipe, spawn, connect, FabricError } = await import("hugr-fabric");
   const fixture = resolve(exe("omni-fixture"));
   await assert.rejects(run(fixture, ["hang"], { timeoutMs: -1 }), { code: "INVALID_ARGUMENT" });
   await assert.rejects(pipe([]), { code: "INVALID_ARGUMENT" });
@@ -35,6 +35,21 @@ async function consumer() {
   assert.equal(bytes.reason, "exit");
   assert.equal(Buffer.from(bytes.stderr).toString(), "detail");
   await assert.rejects(run(resolve("missing-program")), { code: "NOT_FOUND" });
+  await assert.rejects(connect("unbound"), { code: "BINDING_REQUIRED" });
+  const child = spawn(fixture, ["cat"], { stdin: "pipe", text: false });
+  try {
+    await child.write(Uint8Array.of(1, 0, 255));
+    await child.closeStdin();
+    const seen = [];
+    for await (const chunk of child.chunks()) {
+      assert.equal(chunk.stream, "stdout");
+      seen.push(...chunk.data);
+    }
+    assert.deepEqual(seen, [1, 0, 255]);
+    assert.equal((await child.wait()).success, true);
+  } finally {
+    await child.dispose();
+  }
   const args = ["", "a b", "::", "$HOME", "*"];
   assert.deepEqual(JSON.parse((await run(fixture, ["argv", ...args])).stdout), args);
   const input = Uint8Array.from([0, 2, 128, 255]);
@@ -80,7 +95,7 @@ function install() {
   try {
     const dest = join(temp, "node_modules", "hugr-fabric");
     mkdirSync(dest, { recursive: true });
-    for (const file of ["index.js", "link.js", "index.d.ts", "package.json"]) {
+    for (const file of ["index.js", "link.js", "managed.js", "index.d.ts", "package.json"]) {
       copyFileSync(new URL(file, import.meta.url), join(dest, file));
     }
     const files = [

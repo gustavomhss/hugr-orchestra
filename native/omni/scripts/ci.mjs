@@ -75,7 +75,7 @@ const steps = [
   // The suite on this OS.
   { name: "build", cmd: ["cargo", "build", "--workspace", "--bins"] },
   { name: "build addon", cmd: ["cargo", "build", "-p", "hugr-fabric-node"] },
-  { name: "Fabric recovery evidence controls", cmd: ["node", "--test", "runtime/qa/evidence/controls.test.mjs"] },
+  { name: "Fabric recovery evidence controls", cmd: ["node", "--test", "runtime/qa/evidence/controls.test.mjs", "runtime/sdk/agent/agent.test.mjs"] },
   { name: "Fabric native provider", cmd: ["cargo", "build", "--locked", "-p", "fabric-runtime-abi", "-p", "fabric-runtime-typescript"] },
   { name: "installed C consumer", on: ["linux", "darwin"], cmd: ["node", "runtime/qa/consumers/installed.mjs"] },
   { name: "installed Python runtime", cmd: ["python3", "runtime/sdk/python/qualify.py", "--profile", resolve(target, "debug")] },

@@ -7,6 +7,8 @@ mod child;
 mod managed;
 mod pipeline;
 mod request;
+mod services;
+mod terminal;
 use hugr_fabric::{Data, Error, ErrorCode, Exit, Reason, RunOutput};
 
 pub(crate) struct Reply {

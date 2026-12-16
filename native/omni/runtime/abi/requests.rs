@@ -24,6 +24,7 @@ pub(crate) fn execution(r: Receipt) -> String {
 
 pub(crate) enum Work {
     Command(Box<Command>),
+    Terminal(Box<Command>),
     Chain(Vec<Command>),
 }
 
@@ -163,6 +164,15 @@ impl Job {
         let intent = self.intent.bytes();
         let version = Some(self.version);
         let result = match work {
+            Work::Terminal(command) => match managed.terminal(key, *command, intent, self.options, version).await {
+                Ok((receipt, terminal)) => {
+                    if let Some(terminal) = terminal {
+                        crate::terminal::retain(link, key, receipt, terminal);
+                    }
+                    lookup(link, key, None).await
+                }
+                Err(e) => Err(e),
+            },
             Work::Command(command) => managed
                 .execute_with(key, *command, intent, self.options, version, self.limits)
                 .await
