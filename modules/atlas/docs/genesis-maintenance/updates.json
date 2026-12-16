@@ -649,5 +649,15 @@
       "packages/core/test/session-runner-tool-registry.test.ts": "100644:d856f9cba14dca02ad2102951c8fdbbb2f868951"
     },
     "note": "Progressive instructions select registered seat guidance by granted tools, successful discovery and host review stage. Regression coverage protects custom prompts, grant boundaries, expansion, overrides and input resets."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S3:s3-l1-integrations"
+    ],
+    "sources": {
+      "modules/app-dock/src/application-tools.test.ts": "100644:b52ce6edcaba4143a4716039afa14532aa292a63"
+    },
+    "note": "Two in-memory App Dock agent drafts now satisfy the required seatInstructions method and fail if the App Dock test unexpectedly calls it. This test-only fixture change leaves App Dock product behavior, authority and integration claims unchanged."
   }
 ]
