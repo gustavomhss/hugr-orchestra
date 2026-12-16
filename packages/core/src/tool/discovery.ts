@@ -1,0 +1,122 @@
+export * as ToolDiscovery from "./discovery"
+
+import { Effect, Schema } from "effect"
+import { Tool } from "./tool"
+
+export const name = "discover_tools"
+
+// This is a navigation index, never an allow-list. Unknown registrations remain
+// reachable without adding a new case here or trusting their descriptions.
+const groups = new Map(Object.entries({
+  "board/cards": "board_read board_project board_epic board_issue",
+  "board/flow": "board_move board_request_move board_steps board_queue board_dequeue board_bundle",
+  "board/decisions": "board_question board_settings board_decision",
+  "coordination/team": "task team_message todowrite schedule_manage",
+  "coordination/planning": "maestro_record_plan_revision maestro_record_context maestro_catalog_context maestro_workflows maestro_assess_modernization",
+  "coordination/approval": "maestro_record_admission maestro_present_approval maestro_record_approval maestro_grant_authorization",
+  "review/checks": "ci_run maestro_record_validation maestro_prepare_review_checks",
+  "review/decision": "maestro_request_review maestro_read_review_evidence maestro_record_result_decision",
+  "code/inspect": "glob grep read",
+  "code/change": "apply_patch write edit",
+  "code/run": "bash process_control process_get process_wait process_cancel session_diagnostics",
+  "content/sheets": "sheet_read sheet_edit",
+  "content/documents": "document_read document_edit",
+  "content/media": "image_create video_create",
+  "integrations/arsenal": "maestro_arsenal_catalog maestro_arsenal_describe maestro_arsenal_execute",
+  "integrations/services": "service_find service_describe service_call",
+  "communication/channels": "channel_read channel_send channel_update",
+  "communication/meetings": "meeting_recall meeting_commitments live_look",
+  "context/skills": "skill maestro_evaluate_skills",
+  "context/atlas": "atlas_context atlas_memory_recall atlas_memory_emit",
+  "context/memory": "context_compact context_recall lean_recall",
+}).flatMap(([path, names]) => names.split(" ").map((id) => [id, path] as const)))
+
+const width = 8
+type Entry = { readonly identity: object }
+type Index = ReadonlyMap<string, Entry>
+type Page = { children: string[]; tools: string[] }
+
+function index(entries: Index) {
+  const pages = new Map<string, Page>()
+  function add(path: string, tools: string[]) {
+    const page: Page = { children: [], tools: [] }
+    pages.set(path, page)
+    if (path !== "/") {
+      const parent = path.slice(0, path.lastIndexOf("/")) || "/"
+      if (!pages.has(parent)) add(parent, [])
+      pages.get(parent)?.children.push(path)
+    }
+    if (tools.length <= width) {
+      page.tools = tools
+      return
+    }
+    // Split even an arbitrarily large extension family into bounded pages.
+    const size = Math.ceil(tools.length / width)
+    for (let start = 0; start < tools.length; start += size)
+      add(path + "/" + (start / size + 1), tools.slice(start, start + size))
+  }
+  const buckets = Map.groupBy([...entries.keys()].sort(), (id) =>
+    groups.get(id) ?? (id.startsWith("mcp_") ? "integrations/mcp" : "extensions/other"))
+  for (const [path, tools] of buckets) add("/" + path, tools)
+  return pages
+}
+
+const base = (seat: string) => seat === "maestro"
+  ? ["skill", "board_read", "board_project", "board_issue", "task"]
+  : ["skill", "read", "glob", "grep", "bash", "apply_patch"]
+
+// One cursor per user input, owned by the drain. No session transcript, tool
+// output or provider-supplied text can impersonate an earlier successful open.
+export function create() {
+  let owner = ""
+  let focus = new Map<string, object>()
+  let phase: string[] = []
+  const reset = () => {
+    owner = ""
+    focus.clear()
+    phase = []
+  }
+  function project(seat: string, entries: Index) {
+    if (owner !== seat) reset()
+    owner = seat
+    const pages = index(entries)
+    const lookup = (path: string) => pages.get(path) ??
+      (entries.has(path) ? { children: [], tools: [path] } : undefined)
+    const retained = [...focus].filter(([id, token]) => entries.get(id)?.identity === token)
+    focus = new Map(retained)
+    const visible = new Set([...base(seat), ...phase, ...focus.keys()])
+    const opened = new Set<string>()
+    const tool = Tool.make({
+      description: "Browse this seat's available tools. Use / for the root, a listed path for its children, or an exact tool name. Opening a group or name exposes its original functions next turn. Roots: " +
+        pages.get("/")?.children.sort().join(", "),
+      input: Schema.Struct({ path: Schema.String }),
+      inputParseOptions: { onExcessProperty: "error" },
+      output: Schema.Struct({ children: Schema.Array(Schema.String), tools: Schema.Array(Schema.String) }),
+      execute: ({ path }) => {
+        const page = lookup(path)
+        return page ? Effect.succeed(page) : Effect.fail(new Tool.Failure({ message: "Unavailable tool or path. Browse /." }))
+      },
+      toModelOutput: ({ output }) => [{ type: "text", text: JSON.stringify(output) }],
+    })
+    // Called only after the registry has validated and settled the canonical call.
+    function accepted(id: string, input: unknown) {
+      if (id === name && typeof input === "object" && input && "path" in input && typeof input.path === "string") {
+        const page = lookup(input.path)
+        if (!page) return
+        for (const key of page.tools) opened.add(key)
+        focus = new Map([...opened].flatMap((key) => {
+          const entry = entries.get(key)
+          return entry ? [[key, entry.identity] as const] : []
+        }))
+      }
+      if (seat !== "maestro") return
+      if (id === "task") phase = ["read", "bash", "maestro_request_review", "maestro_prepare_review_checks"]
+      if (id === "maestro_request_review") phase = ["maestro_read_review_evidence", "maestro_record_result_decision", "ci_run"]
+    }
+    return { tool, visible, accepted }
+  }
+  return { project, reset }
+}
+
+export type Cursor = ReturnType<typeof create>
+export type Request = { readonly seat: string; readonly cursor: Cursor; readonly accepts: (id: string) => boolean }
