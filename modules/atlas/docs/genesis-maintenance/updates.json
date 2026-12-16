@@ -212,6 +212,16 @@
     "note": "The optional same-database status check filters registered local services by database and version before reporting health. The CLI service still owns registration and listener lifetime."
   },
   {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-maestro"
+    ],
+    "sources": {
+      "modules/maestro/coordination/src/seats/prompt/lucy.txt": "100644:973ed0508532efeb129c2db7fecd54ac21211aa7"
+    },
+    "note": "The Maestro guide records native PR draft binding. The reviewer supplies judgment, coverage and explicit risks. The host assembles the recorded candidate facts. Review ownership and the published card contract are unchanged."
+  },
+  {
     "decision": "retained",
     "documents": [
       "S2:s2.l1.desktop-web",
