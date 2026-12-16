@@ -20,7 +20,7 @@ type Summary = typeof Summary.Type
 const DESCRIPTION_LIMIT = 300
 const LIST_BUDGET = 12_000
 
-const render = (skills: ReadonlyArray<Summary>) => {
+const render = (skills: ReadonlyArray<Summary>, compact = false) => {
   const entries = skills.map((skill) =>
     [
       "  <skill>",
@@ -44,7 +44,8 @@ const render = (skills: ReadonlyArray<Summary>) => {
       ? ["No skills are currently available."]
       : [
           "<available_skills>",
-          ...entries.slice(0, shown),
+          ...entries.slice(0, shown).map((entry, index) =>
+            compact ? `- ${skills[index].name} — ${clip(skills[index].description)}` : entry),
           "</available_skills>",
           ...(rest.length === 0
             ? []
@@ -57,6 +58,15 @@ const render = (skills: ReadonlyArray<Summary>) => {
 
 const clip = (text: string) =>
   text.length <= DESCRIPTION_LIMIT ? text : `${text.slice(0, DESCRIPTION_LIMIT - 1).trimEnd()}…`
+
+const summaries = Schema.is(Schema.Array(Summary))
+
+/** Only change the layout of the exact, admitted listing. Keep XML for ambiguous multi-line entries. */
+export function compact(text: string, value: Schema.Json) {
+  if (!summaries(value) || value.some((skill) => /[\r\n]/.test(skill.name + skill.description))) return
+  if (render(value) !== text) return
+  return render(value, true)
+}
 
 export interface Interface {
   /** The skill listing for the agent and, given a scoped Session, narrowed to that Session's scope. */
@@ -87,6 +97,7 @@ const layer = Layer.effect(
           .toSorted((a, b) => a.name.localeCompare(b.name))
         return SystemContext.make({
           key: SystemContext.Key.make("core/skill-guidance"),
+          catalog: true,
           codec: Schema.toCodecJson(Schema.Array(Summary)),
           load: Effect.succeed(available),
           baseline: render,

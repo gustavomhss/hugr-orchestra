@@ -59,6 +59,12 @@ describe("SkillGuidance", () => {
         ].join("\n"),
       )
 
+      const projected = SystemContext.projectCatalogs(initialized, { "core/skill-guidance": SkillGuidance.compact })
+      expect(projected).toContain("- effect — Build applications with Effect")
+      expect(projected).not.toContain("denied")
+      expect(projected).not.toContain("<skill>")
+      expect(initialized.baseline).toContain("<skill>")
+      expect(SkillGuidance.compact(initialized.baseline, [{ name: "other", description: "other" }])).toBeUndefined()
       skills = []
       expect(
         yield* guidance
@@ -83,8 +89,12 @@ describe("SkillGuidance", () => {
     )
     return Effect.gen(function* () {
       const guidance = yield* SkillGuidance.Service
-      const baseline = (yield* guidance.load({ id: agent.id, info: agent }).pipe(Effect.flatMap(SystemContext.initialize)))
-        .baseline
+      const generation = yield* guidance.load({ id: agent.id, info: agent }).pipe(Effect.flatMap(SystemContext.initialize))
+      const { baseline } = generation
+      const projected = SystemContext.projectCatalogs(generation, { "core/skill-guidance": SkillGuidance.compact })
+      expect(projected.split("</available_skills>")[1]).toEqual(baseline.split("</available_skills>")[1])
+      expect(projected).toContain(`- skill-00 — ${"x".repeat(299)}…`)
+      expect(projected).not.toContain("- skill-59 —")
       const listed = baseline.slice(baseline.indexOf("<available_skills>"), baseline.indexOf("</available_skills>"))
 
       expect(listed.length).toBeLessThanOrEqual(12_100)

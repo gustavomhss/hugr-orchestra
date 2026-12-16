@@ -66,3 +66,7 @@ Este L2 preserva os casos H e propaga deltas estáticos P. Contabilidade de rese
 ## Evidência local de testes na revisão de PR
 
 A sessão do Maestro delimita a busca. Um retorno de task precisa apontar para um backend com vínculo direto, no mesmo projeto e diretório. O identificador do comprovante distingue execuções do mesmo comando em sessões diferentes. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]
+
+## Disponibilidade e autoridade
+
+A lista anunciada após as restrições do turno determina os procedimentos apresentados. Texto de projeto não seleciona seções. A ausência de catálogo não concede acesso. O procedimento de registro durável acompanha o fluxo ativo ou o carregamento do playbook governado com a ferramenta de registro disponível. A atribuição real, a análise independente e a autorização seguem obrigatórias.

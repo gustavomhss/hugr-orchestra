@@ -440,7 +440,6 @@
       "packages/client/src/generated/types.ts": "100644:48071860d9334ca6653cfd3867e961233a20efe2",
       "packages/core/src/session/message-updater.ts": "100644:e7a24e997c0b530c8dde4bfd7e07a7fc078e8218",
       "packages/core/src/session/projector.ts": "100644:7c17010d30df08c59075f524ee917e0eaeb6cd6a",
-      "packages/core/src/session/runner/llm.ts": "100644:8e9298cc095a235b4013c859e3a4f2e385264e81",
       "packages/core/src/session/runner/publish-llm-event.ts": "100644:4977e4d08d7759aaad5da78039af734daffee4e6",
       "packages/core/test/session-projector.test.ts": "100644:9c8af221ed52b4e141c4a0e74e4e2a447c742f95",
       "packages/llm/src/protocols/openai-responses.ts": "100644:8d7e1e5c8aacf805c84d60df709e971f41c8101d",
@@ -451,5 +450,42 @@
       "packages/schema/src/session-message.ts": "100644:679f2fed82a7a6afde76c5f18573f488c054ce11"
     },
     "note": "OpenAI Responses retains explicit cache writes and optional component totals without item IDs or nested subtotals. The session checks inclusive totals, projects each known settlement once, and exposes optional attribution on the step, assistant and generated client. Diagnostics group counts by model and mark uncovered tokens. Trace input includes cache and trace output includes reasoning. This changes no provider authorization, tool permissions, routing or historical acceptance."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.context",
+      "S1:s1.core.economy",
+      "S1:s1.core.security",
+      "S1:s1.core.session-admission",
+      "S1:s1.core.session-execution",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.subslice02.tools-security-completion",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership",
+      "S4:S4:L1:host-boundaries"
+    ],
+    "sources": {
+      ".orchestra/skills/maestro-maintenance/SKILL.md": "100644:850b377b7f4c43d7fdc697b612d414d0d90b016b",
+      ".orchestra/skills/maestro-ownership/SKILL.md": "100644:84a002b7953a05cddaec3e73bb8459f9ef293a8b",
+      ".orchestra/skills/maestro-usage/SKILL.md": "100644:582eeeb1de4e4fdffc8dc286b1f6faf0051fba16",
+      "docs/guides/maestro.md": "100644:985aec402c7e3ffd528057cc8992789dd4aaef45",
+      "modules/maestro/coordination/playbooks/maestro-orchestra/tools/context/SKILL.md": "100644:151738e1fd3936f56d97d2b6317449913ceeffb4",
+      "modules/maestro/coordination/src/v2/guide-index-source.ts": "100644:8dd92b6eaead629897a3ca1da1e3d6305bec8347",
+      "modules/maestro/coordination/src/v2/team-source.ts": "100644:baaa78891b36b1609fcec2ead15dad18c0b5921d",
+      "packages/core/src/session/runner/llm.ts": "100644:dbbba437c0bf1656626235b86630e2909dc78b1f",
+      "packages/core/src/session/runner/maestro-instructions.ts": "100644:ad044410c4acab10a13cab568c5e33499f11e1c4",
+      "packages/core/test/maestro-instructions.test.ts": "100644:2523137f6674990e032dd1b6787d7dd0748f28f0"
+    },
+    "note": "Native Maestro selects instructions from its permanent rules, effective tool catalogs, applicable procedures and turn state. Workflow instructions, approval, attribution, tool permissions, host delivery and historical baselines remain protected. Source spans allow request-only catalog omission. Trace usage remains inclusive. The guide, ownership notes and regressions document these boundaries."
   }
 ]
