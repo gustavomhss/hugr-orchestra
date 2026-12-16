@@ -327,6 +327,8 @@ def delivery_volume():
 
 
 def main():
+    # Cargo emits UTF-8 even when Python inherits a legacy Windows code page.
+    sys.stdout.reconfigure(encoding="utf-8")
     os.chdir(ROOT.parent)
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     require(head == os.getenv("GITHUB_SHA", head), "Unexpected checkout")
