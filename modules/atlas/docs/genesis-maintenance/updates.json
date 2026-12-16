@@ -105,6 +105,31 @@
   {
     "decision": "updated",
     "documents": [
+      "S1:s1.core.tools",
+      "S1:s1.subslice01.config-project-supplement",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion"
+    ],
+    "sources": {
+      "packages/core/src/patch.ts": "100644:bfbeb62276e06ca4346ce6e99553a25ee5414689",
+      "packages/core/src/tool/apply-patch.ts": "100644:50608f7da974c3845273f1820d6c5602030295a4",
+      "packages/core/test/session-runner-patch.test.ts": "100644:3811b50f4ae568c2e5c85423389f2b60eda1d682"
+    },
+    "note": "Patch matching now reports stale context as a typed failure during preparation. Session recovery can record the rejection before continuing. File mutation order, provider limits and the review requirement for unknown outcomes stay unchanged. The session guide records this boundary."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.subslice01.session-state-completion"
+    ],
+    "sources": {
+      "packages/core/test/session-runner.test.ts": "100644:eabecfe154f2f725a311772ccf23e806b24e3a6e"
+    },
+    "note": "The default step ceiling test now isolates its provider and records the final request and count with a live clock and no test-local diagnostic spans. The same 200 real runner turns, final tool prohibition, time limit and runtime contract remain in force."
+  },
+  {
+    "decision": "updated",
+    "documents": [
       "S3:s3-l1-maestro",
       "S3:s3-l1-integrations",
       "S5:s5.cli.source-l1.adopted",
