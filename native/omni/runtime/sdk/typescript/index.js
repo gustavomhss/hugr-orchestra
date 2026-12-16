@@ -1,10 +1,29 @@
 import { Buffer } from "node:buffer";
 import { createRequire } from "node:module";
+import process from "node:process";
+import { createReadStream } from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const binary = process.platform === "win32" ? "hugr-fabric-supervisor.exe" : "hugr-fabric-supervisor";
 const executable = fileURLToPath(new URL(binary, import.meta.url));
+// Verify package membership once, before loading any native code. A mismatched
+// pair refuses execution. An observer using only the host channel needs neither.
+async function matchesPackage(name) {
+  try {
+    const expected = require("./package.json").fabricNative?.[name];
+    if (!expected) return false;
+    const digest = createHash("sha256");
+    const source = createReadStream(fileURLToPath(new URL(name, import.meta.url)), { highWaterMark: 256 * 1024 });
+    for await (const chunk of source) digest.update(chunk);
+    return digest.digest("hex") === expected;
+  } catch {
+    return false;
+  }
+}
+const matched = (await Promise.all([matchesPackage(binary), matchesPackage("fabric.node")])).every(Boolean);
+
 let runtime;
 let sequence = 0;
 
@@ -31,6 +50,7 @@ const outcomes = ["unknown", "success", "failure", "timeout", "cancelled", "memo
 
 function bridge() {
   if (runtime) return runtime;
+  if (!matched) throw new FabricError("INCOMPATIBLE_ABI", "Fabric native components do not match the installed package");
   try {
     const { Runtime } = require("./fabric.node");
     runtime = new Runtime(executable, process.env.HUGR_FABRIC_SUPERVISOR || undefined);
@@ -108,7 +128,7 @@ function diagnostic(issue, result) {
 }
 
 function output(data, text) {
-  return text ? data.toString("utf8") : data;
+  return text ? Buffer.from(data.buffer, data.byteOffset, data.byteLength).toString("utf8") : data;
 }
 
 function pipeline(reply, text) {

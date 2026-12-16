@@ -18,7 +18,7 @@ const digests = {};
 function install(name) {
   const file = name + (process.platform === "win32" ? ".exe" : "");
   const path = join(dir, file);
-  copyFileSync(resolve(env.CARGO_TARGET_DIR ?? "target", "debug", file), path);
+  copyFileSync(join(env.FABRIC_QA_PROFILE ?? resolve(env.CARGO_TARGET_DIR ?? "target", "debug"), file), path);
   digests[file] = createHash("sha256").update(readFileSync(path)).digest("hex");
   return path;
 }

@@ -1,6 +1,7 @@
 // Runs inside the existing native Alpine contract job. Never substitute the build host for a target.
 import assert from "node:assert/strict";
 import { packageArchive } from "./archive.mjs";
+import { installedRust } from "../../sdk/rust/qualify.mjs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -39,6 +40,8 @@ export function musl(ctx, out) {
     const started = performance.now();
     run("cargo", ["build", "--locked", "--release", "--target", triple, "-p", "fabric-runtime-abi"],
       { cwd: process.cwd(), env: process.env, timeout: 900_000 });
+    run("cargo", ["build", "--locked", "--release", "--target", triple, "-p", "fabric-runtime-abi",
+      "--example", "rust_host"], { cwd: process.cwd(), env: process.env, timeout: 900_000 });
     facts.buildMs = Math.ceil(performance.now() - started);
     run(process.execPath, [resolve("runtime/abi/catalog/generate.mjs"), "--write", installed]);
     const archive = "libfabric_runtime_abi.a";
@@ -109,6 +112,14 @@ export function musl(ctx, out) {
     build("with-rust", "additional", ["-L", scratch, "-l", "static=additional_rs"]);
     build("transitive", "transitive");
     assert.equal(facts.consumers.length, 7);
+    const root = join(scratch, "installed");
+    mkdirSync(root);
+    facts.installed = { passed: false };
+    installedRust({ root, triple, profile: join(target, triple, "release"), catalog: installed,
+      supervisorPath: supervisor, fixturePath: fixture, archive: provider, env, facts: facts.installed });
+    assert.equal(facts.installed.components[archive].sha256, facts.archive.sha256);
+    assert.equal(facts.installed.components["hugr-fabric-supervisor"].sha256, facts.supervisor.sha256);
+    assert.equal(facts.installed.passed, true);
   } finally {
     writeFileSync(join(out, "native-consumers.json"), JSON.stringify(facts, null, 2));
     rmSync(scratch, { recursive: true, force: true });

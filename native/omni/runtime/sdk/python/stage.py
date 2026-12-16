@@ -102,6 +102,9 @@ def build(profile: Path, output: Path, version: str) -> Path:
     files["hugr_fabric/_abi.py"] = project()
     for name in (lib, supervisor):
         files[f"hugr_fabric/_native/{name}"] = (profile / name).read_bytes()
+    hashes = {name: hashlib.sha256(files[f"hugr_fabric/_native/{name}"]).hexdigest()
+              for name in (lib, supervisor)}
+    files["hugr_fabric/_abi.py"] += f"native_hashes = {hashes!r}\n".encode()
     info = f"{stem}.dist-info"
     files[f"{info}/METADATA"] = (
         f"Metadata-Version: 2.1\nName: hugr-fabric\nVersion: {version}\n"

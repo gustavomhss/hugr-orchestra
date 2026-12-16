@@ -117,3 +117,21 @@ for (const [cut, witnesses] of Object.entries(windows)) {
     for (const witness of witnesses) assert.equal(replay(witness).verdict, "unproven", witness);
   });
 }
+
+test("D05 process receipt requires a different installation and two distinct windows", async () => {
+  const { assessCut } = await import("./process-cut.mjs");
+  const facts = { cut: "D05", attempt: "a", control: false, request: "C4", installation: "i1",
+    owner: 1, obligation: 1, sameInstallation: true, sameObligation: true, attemptsBefore: 0, attemptsAfter: 0,
+    effectPid: 99, recordingSuspended: true, effects: 1, effectsAfter: 1, state: "present", startKnown: false,
+    live: false, denied: true, faultConfirmed: true };
+  const control = { ...facts, control: true, installation: "i2", attemptsBefore: 1,
+    attemptsAfter: 1, recordingSuspended: false, startKnown: true };
+  assert.equal(assessCut(facts, control, "a").verdict, "proven");
+  for (const bad of [{ faultConfirmed: false }, { attemptsBefore: 1 }, { installation: "i2" },
+    { attempt: "b" }, { startKnown: true }, { live: undefined }, { recordingSuspended: false }]) {
+    assert.equal(assessCut({ ...facts, ...bad }, control, "a").verdict, "unproven");
+  }
+  for (const bad of [{ effectsAfter: 2 }, { state: "absent" }, { live: true }, { denied: false }]) {
+    assert.equal(assessCut({ ...facts, ...bad }, control, "a").verdict, "failed");
+  }
+});

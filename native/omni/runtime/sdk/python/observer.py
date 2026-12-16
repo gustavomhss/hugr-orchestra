@@ -4,9 +4,14 @@ import json
 from pathlib import Path
 import sys
 
-# The source qualification uses the same standalone transport module the wheel ships.
-sys.path.insert(0, str(Path(__file__).resolve().parent / "hugr_fabric"))
-from link import HostLink
+# Only the installation made beside this relocated script may supply the client.
+installation = Path(__file__).resolve().parent / "installed"
+sys.path.insert(0, str(installation))
+from hugr_fabric import link as transport
+
+if not Path(transport.__file__).resolve().is_relative_to(installation):
+    raise ImportError("Expected the installed observer wheel")
+HostLink = transport.HostLink
 
 action, origin, key, connection = sys.argv[1:]
 if action != "status":

@@ -1,20 +1,52 @@
-//! The static consumer links the supplied archive without invoking an ABI generator.
-use std::{env, error::Error, path::PathBuf};
+//! The producer stages the native component. Consumers never invoke the generator.
+use std::{env, error::Error, fs, path::PathBuf};
 
 fn main() -> Result<(), Box<dyn Error>> {
-    println!("cargo:rerun-if-env-changed=HUGR_FABRIC_NATIVE_DIR");
-    if env::var_os("CARGO_FEATURE_WORKSPACE").is_some() {
+    println!("cargo:rustc-check-cfg=cfg(feature, values(\"workspace\"))");
+    let native = PathBuf::from(env::var("CARGO_MANIFEST_DIR")?).join("native");
+    let packaged = native.is_dir();
+    if !packaged && env::var_os("CARGO_FEATURE_WORKSPACE").is_some() {
         return Ok(());
     }
-    let directory = PathBuf::from(env::var("HUGR_FABRIC_NATIVE_DIR")?);
-    if !directory.is_absolute() {
-        return Err("HUGR_FABRIC_NATIVE_DIR must be absolute".into());
-    }
-    let library = if env::var("CARGO_CFG_TARGET_ENV")? == "msvc" {
-        "fabric_runtime_abi.lib"
+    let (directory, kind, library) = if packaged {
+        let target = env::var("TARGET")?;
+        if fs::read_to_string(native.join("target.txt"))? != target {
+            return Err(format!("Fabric native component does not match {target}").into());
+        }
+        let (kind, library, supervisor) = match env::var("CARGO_CFG_TARGET_OS")?.as_str() {
+            "linux" if env::var("CARGO_CFG_TARGET_ENV")? == "musl" => {
+                ("static", "libfabric_runtime_abi.a", "hugr-fabric-supervisor")
+            }
+            "linux" => ("dylib", "libfabric_runtime_abi.so", "hugr-fabric-supervisor"),
+            "macos" => ("dylib", "libfabric_runtime_abi.dylib", "hugr-fabric-supervisor"),
+            "windows" => ("dylib", "fabric_runtime_abi.lib", "hugr-fabric-supervisor.exe"),
+            _ => return Err("Unsupported Fabric target".into()),
+        };
+        let output = PathBuf::from(env::var("OUT_DIR")?).join(supervisor);
+        fs::copy(native.join(supervisor), &output)?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            fs::set_permissions(&output, fs::Permissions::from_mode(0o700))?;
+        }
+        println!("cargo:rerun-if-changed=native");
+        println!("cargo:rustc-env=FABRIC_PACKAGE_SUPERVISOR={}", output.display());
+        (native, kind, library)
     } else {
-        "libfabric_runtime_abi.a"
+        // Internal static archive qualification from the workspace.
+        println!("cargo:rerun-if-env-changed=HUGR_FABRIC_NATIVE_DIR");
+        let directory = PathBuf::from(env::var("HUGR_FABRIC_NATIVE_DIR")?);
+        let library = if env::var("CARGO_CFG_TARGET_ENV")? == "msvc" {
+            "fabric_runtime_abi.lib"
+        } else {
+            "libfabric_runtime_abi.a"
+        };
+        println!("cargo:rustc-env=FABRIC_PACKAGE_SUPERVISOR=");
+        (directory, "static", library)
     };
+    if !directory.is_absolute() {
+        return Err("Fabric native directory must be absolute".into());
+    }
     for name in [library, "catalog.rs", "constants.rs"] {
         let file = directory.join(name);
         if !file.is_file() {
@@ -22,7 +54,8 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
         println!("cargo:rerun-if-changed={}", file.display());
     }
+    println!("cargo:rustc-env=HUGR_FABRIC_NATIVE_DIR={}", directory.display());
     println!("cargo:rustc-link-search=native={}", directory.display());
-    println!("cargo:rustc-link-lib=static=fabric_runtime_abi");
+    println!("cargo:rustc-link-lib={kind}=fabric_runtime_abi");
     Ok(())
 }

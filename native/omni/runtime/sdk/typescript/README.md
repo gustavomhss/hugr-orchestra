@@ -4,16 +4,25 @@ This private ESM package targets a matching native build and Node-API 8.
 It runs alongside the existing Node package. Its native ABI must negotiate
 the full v1 table before any command starts.
 
-From the workspace root, after CI builds the native workspace, stage the
-addon, supervisor and public TypeScript surface into a **new** directory.
+From the workspace root, after CI builds the release candidate, pack a private
+archive for the current OS, CPU and Linux libc.
 
 ```sh
-node runtime/sdk/typescript/stage.mjs target/debug /tmp/fabric-candidate
+node runtime/sdk/typescript/pack.mjs target/release
 ```
 
-Install that directory in an empty Node 22+ consumer with
-`npm install --offline --no-audit --no-fund --ignore-scripts /tmp/fabric-candidate`.
-The script never downloads an executable or falls back to a checkout.
+The receipt prints the path, size and SHA-256 of `candidate.tgz`. Transfer
+that file to an empty Node 22+ project and install it offline.
+
+```sh
+npm install --offline --ignore-scripts --no-audit --no-fund ./candidate.tgz
+```
+
+The package includes the addon, supervisor and `hugr-fabric/agent`. The ESM
+entry checks both packaged native files against the manifest asynchronously
+on first import. A mismatch rejects execution with `INCOMPATIBLE_ABI`.
+Verify the archive against the producer's receipt before installing. The
+embedded hashes detect inconsistent components within the installed package.
 
 ## Private commands and pipelines
 
@@ -113,15 +122,21 @@ subsequent status for cleanup. Keep stdout exclusively for wire bytes. See
 
 ## Qualification
 
-The CI harness stages a fresh candidate under an empty consumer and runs
-against the relocated native supervisor and fixture.
+The CI harness packs two private versions with the same native build. It
+installs both in empty projects with separate, offline npm caches and no
+install scripts. It exercises relocation, upgrade, rollback and deliberately
+mixed components in fresh processes. This proves the packaging operations
+for one native build. Compatibility across released versions remains separate.
 
 ```sh
 node runtime/sdk/typescript/qualify.mjs --profile target/debug --require-complete
+node runtime/sdk/typescript/qualify.mjs --profile target/debug --host bun --reuse
+node runtime/sdk/typescript/qualify.mjs --profile target/debug --host deno --reuse
 ```
 
-Select `--host bun` or `--host deno` in a job with the matching host installed.
-Omitting `--require-complete` allows the separate negative negotiation check.
-An incompatible table remains explicitly unqualified for execution parity.
+All hosts require ABI v1. The Bun and Deno runs use the same npm archive
+and require the corresponding runtime on PATH. Deno is excluded on musl.
 The standalone suite covers private commands, streams, pipelines, and refusal
-of an unbound origin. Host-authorized workflows require their own integration proof.
+of an unbound origin. The host integration test installs this archive and the
+Python wheel outside the checkout. It checks scoped observation, reconnection,
+and the stored decisions for 042 and P7. The host verifies resumed bytes.

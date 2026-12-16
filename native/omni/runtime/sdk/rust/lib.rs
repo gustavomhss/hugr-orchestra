@@ -2,6 +2,7 @@
 
 pub mod child;
 mod driver;
+pub mod host;
 pub mod managed;
 mod output;
 pub mod pipeline;
@@ -103,12 +104,20 @@ impl Client {
 
     fn open(table: &'static raw::ApiV1, supervisor: Option<&str>) -> Result<Self, Error> {
         let path = supervisor.map(|s| bytes(s.as_bytes()));
+        // A relocated binary uses the Core's normal sibling discovery.
+        // A Cargo consumer can also run straight from its build directory.
+        #[cfg(not(feature = "workspace"))]
+        let package = Some(env!("FABRIC_PACKAGE_SUPERVISOR"))
+            .filter(|p| !p.is_empty() && std::path::Path::new(p).is_file())
+            .map(|s| bytes(s.as_bytes()));
+        #[cfg(feature = "workspace")]
+        let package = None::<raw::Bytes>;
         let options = raw::ContextOptions {
             struct_size: size_of::<raw::ContextOptions>() as u32,
             path_format: raw::PATH_FORMAT_UTF8,
             supervisor_explicit: path.as_ref().map_or(ptr::null(), ptr::from_ref),
             supervisor_env: ptr::null(),
-            supervisor_package: ptr::null(),
+            supervisor_package: package.as_ref().map_or(ptr::null(), ptr::from_ref),
         };
         Context::open(table, &options).map(Self)
     }

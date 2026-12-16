@@ -29,9 +29,31 @@ async def asynchronous():
     async with await fabric.aio.spawn([fixture, "ready", "read-line"], stdin="pipe") as child:
         lines = child.lines()
         assert (await anext(lines)).data == "READY"
+        # Each wait is a distinct native observation. A task that has reached
+        # the first suspension of Child.wait has submitted its operation.
+        submitted = asyncio.Event()
+
+        async def observe():
+            submitted.set()
+            return await child.wait()
+
+        first = asyncio.create_task(observe())
+        await submitted.wait()
+        submitted.clear()
+        other = asyncio.create_task(observe())
+        await submitted.wait()
+        assert not first.done() and not other.done()
+        first.cancel()
+        try:
+            await first
+        except asyncio.CancelledError:
+            pass
+        else:
+            raise AssertionError("Cancelled root wait completed normally")
+        assert not other.done()
         await child.write(b"done\n")
         assert (await anext(lines)).data == "GOT done"
-        assert (await child.wait()).success
+        assert (await other).success and (await child.wait()).success
         await lines.aclose()
     # The marker proves the child started before cancellation.
     task = asyncio.create_task(fabric.aio.run([fixture, "pidlog=started.txt", "hang"]))
@@ -198,6 +220,21 @@ def main():
         raise RuntimeError("Assertions must be enabled")
     assert Path(fixture).is_file()
     assert Path(fabric.__file__).resolve().is_relative_to(Path(sys.argv[1]).resolve())
+    if "--smoke" in sys.argv[3:]:
+        assert fabric.run([fixture, "out=alive"]).stdout == "alive"
+        driver().close()
+        return
+    if "--incompatible" in sys.argv[3:]:
+        marker = Path("unexpected-pid")
+        assert not marker.exists()
+        try:
+            fabric.run([fixture, f"pidlog={marker}"])
+        except fabric.FabricError as error:
+            assert error.code == "INCOMPATIBLE_ABI" and "Incompatible packaged " in str(error)
+        else:
+            raise AssertionError("Mixed installation was accepted")
+        assert not marker.exists()
+        return
     assert c.sizeof(a.Api) == 44 * c.sizeof(c.c_void_p)
     assert c.sizeof(a.Completion) == 32 and c.sizeof(a.ApiInfoV1) == 32
     assert c.sizeof(a.RunRequest) == 40

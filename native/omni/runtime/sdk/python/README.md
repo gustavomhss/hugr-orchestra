@@ -10,7 +10,9 @@ Use a profile containing the workspace ABI library, supervisor and fixture. From
 python3 runtime/sdk/python/qualify.py --profile target/debug --require-complete
 ```
 
-This stages the wheel, installs it into an empty directory with pip offline, and runs a consumer in isolated mode. The complete v1 table is mandatory. The consumer fails on a missing binary, malformed descriptor, missing symbol, refused negotiation or partially populated table.
+CI installs with pip offline, relocates the package and runs an isolated consumer outside the checkout. It checks the complete v1 table, runs concurrent waits, cancels one while the other completes, and verifies that a mismatched ABI or supervisor is refused before the command runs. On first use the SDK checks both bundled binaries against their SHA-256 hashes. These checks detect a mixed installation. The wheel publisher must be verified separately.
+
+The default upgrade and rollback exercise uses two development package versions built from the same native candidate. Supply `--previous-wheel PATH` for a prior compatible wheel and `--version VERSION` for the candidate. The `FABRIC_PYTHON_RECEIPT` line records the hashes, installation order and source of the previous wheel. This checks swapping the local Python package. Continuity of a managed request across owner restarts requires the separate host test.
 
 To retain the package for a local installation, stage into a fresh output directory and use pip in a clean environment.
 

@@ -1,5 +1,6 @@
 //! First-owner, commit and handoff evidence for the local B3 path.
 
+mod commit;
 use super::*;
 use crate::admission::budget::Denial;
 use crate::owner::{Admission, Gate, Status, Submission};

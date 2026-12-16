@@ -34,7 +34,7 @@ async fn c1_j5_real_handover_and_revocation() {
 
 async fn exercise(dir: PathBuf) {
     let host = Arc::new(
-        Managed::with_store(dir.clone(), "origin".into(), 1, FixtureStore(dir), true)
+        Managed::with_store(dir.clone(), "origin".into(), 2, FixtureStore(dir), true)
             .await
             .unwrap(),
     );
@@ -102,11 +102,21 @@ async fn exercise(dir: PathBuf) {
     assert!(String::from_utf8(stale.stderr).unwrap().contains("keyboard changed"));
 
     let enter = if cfg!(windows) { "\r" } else { "\n" };
-    let delivery = {
+    {
         let mut kb = shared.lock().unwrap();
         assert_eq!(kb.holder(), Some(&human));
         assert!(kb.write(&agent, original, Some("mobile"), b"early".to_vec()).is_err());
         assert!(kb.write(&human, current, Some("other"), b"wrong".to_vec()).is_err());
+    }
+    // The same agent can still complete an independent terminal while the
+    // reviewer is deciding. The pending review keeps its original debit.
+    exercise_neighbor(&host, &terminal, &agent, enter).await;
+    assert_eq!(host.owner().lookup(key).await.unwrap(), Some(receipt));
+    assert!(!host.owner().settle(receipt.obligation).await.unwrap());
+    let delivery = {
+        let mut kb = shared.lock().unwrap();
+        assert_eq!(kb.holder(), Some(&human));
+        assert_eq!(kb.version(), current);
         kb.write(&human, current, Some("mobile"), format!("review{enter}").into_bytes())
             .unwrap()
     };
@@ -145,13 +155,58 @@ async fn exercise(dir: PathBuf) {
     let capture = terminal.streams().capture(Stream::Pty);
     let transcript = String::from_utf8_lossy(&capture.data);
     assert!(transcript.contains("GOT continue"), "{transcript}");
-    for rejected in ["wrong", "early", "old"] {
+    for rejected in ["wrong", "early", "old", "neighbor"] {
         assert!(!transcript.contains(rejected), "{transcript}");
     }
     work.custody.wait_cleanup().await.unwrap();
     assert!(host.owner().settle(receipt.obligation).await.unwrap());
     drop(link);
     Arc::try_unwrap(host).ok().unwrap().close().await.unwrap();
+}
+
+async fn exercise_neighbor(host: &Managed, review: &Terminal, agent: &Participant, enter: &str) {
+    let request = Submission {
+        key: "neighbor".into(),
+        version: "v1".into(),
+        fingerprint: [82; 32],
+        scopes: vec!["target".into()],
+    };
+    let (tx, mut rx) = mpsc::channel(1);
+    let Admission::Forwarded(receipt) = host.owner().submit(request, || Gate::live("v1"), tx).await.unwrap() else {
+        panic!("expected an independent dispatch")
+    };
+    let work = rx.recv().await.unwrap();
+    let mut command = Command::new(binary("omni-fixture"));
+    command.pty(PtySize::default()).args(["ready", "read-line"]);
+    let terminal = Arc::new(Terminal::open(work.launch, &command).unwrap());
+    assert_ne!(terminal.child().tree_id(), review.child().tree_id());
+    let mut cursor = terminal.streams().reader(Stream::Pty, 0).unwrap();
+    let mut bytes = Vec::new();
+    while !bytes.windows(5).any(|b| b == b"READY") {
+        let block = cursor.next().await.unwrap();
+        assert_eq!(block.missing, 0);
+        bytes.extend_from_slice(&block.data);
+    }
+    let mut keyboard = Keyboard::attach(terminal.clone());
+    keyboard.grant(agent.clone(), Rights::all()).unwrap();
+    let version = keyboard.take(agent, 0).unwrap();
+    keyboard
+        .write(agent, version, None, format!("neighbor{enter}").into_bytes())
+        .unwrap()
+        .wait()
+        .await
+        .unwrap();
+    assert!(terminal.child().wait().await.unwrap().success());
+    terminal.stop(None).await.unwrap();
+    terminal.streams().ended().await;
+    let capture = terminal.streams().capture(Stream::Pty);
+    assert!(capture.complete);
+    let transcript = String::from_utf8_lossy(&capture.data);
+    assert!(transcript.contains("GOT neighbor"), "{transcript}");
+    assert!(!transcript.contains("review"), "{transcript}");
+    work.custody.wait_cleanup().await.unwrap();
+    assert!(host.owner().settle(receipt.obligation).await.unwrap());
+    assert!(!host.owner().settle(receipt.obligation).await.unwrap());
 }
 
 async fn exercise_data_pressure(host: Arc<Managed>, key: &str, receipt: fabric_runtime::owner::Receipt) {

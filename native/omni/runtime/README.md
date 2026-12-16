@@ -117,3 +117,30 @@ Boot-based settlement requires an independent host attestation of the same
 destination. Windows boot evidence remains unqualified. The
 [experimental independent link](transport/link/qualification/README.md)
 has its own dependency graph and tests and is unavailable to production clients.
+
+### Reading candidate evidence
+
+A full manual native run exercises debug and release builds from the same
+revision. For each platform, check the installed receipt, both package
+versions, offline consumer logs and artifact hashes. The Rust local registry
+and npm and wheel candidates are disposable. Two versions containing the
+same native bytes test packaging and relocation. Cross-version migration
+requires a preserved earlier build. The [continuity probe](qa/qualification/continuity.mjs)
+accepts baseline and candidate binary directories in that order. Hosted
+Linux and Windows use debug and release by default. The unsigned macOS
+gate checks refusal. A signed host with its real Keychain group must also
+demonstrate lock, failed access, unlock and lookup of the original key.
+
+The [process collector](qa/evidence/process-cut.mjs) binds D01–D08 to
+one CI attempt and checks separate observations for activation, admission,
+dispatch, result, WAL and settlement. D05 holds the writer between the
+fixture effect and its attempt record. The control waits for that record.
+These are instrumented tests with a disposable private store. Keep separate
+receipts for the unmodified package, dedicated system reset and physical
+power loss. An observer outside the target must survive the latter two.
+A passing process suite alone does not certify either fault class.
+
+Import times, latency samples, memory, event-loop progress and agent response
+bytes are diagnostics. Human first-use decisions, README task completion,
+model-specific token counts and comparative performance need their own
+observations. A missing measurement remains unqualified.

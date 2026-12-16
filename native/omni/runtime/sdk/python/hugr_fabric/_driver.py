@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import ctypes as c
+import hashlib
 import os
 import sys
 from concurrent.futures import Future, TimeoutError as WaitExpired
@@ -107,6 +108,19 @@ class Driver:
         basename = {"win32": "fabric_runtime_abi.dll", "darwin": "libfabric_runtime_abi.dylib",
                     "linux": "libfabric_runtime_abi.so"}[sys.platform]
         supervisor = native / ("hugr-fabric-supervisor" + (".exe" if os.name == "nt" else ""))
+        # Detect a mixed installation before loading the ABI or starting a
+        # supervisor. This identifies the bundled pair, not the wheel publisher.
+        for path in (native / basename, supervisor):
+            try:
+                with path.open("rb") as src:
+                    digest = hashlib.sha256()
+                    for chunk in iter(lambda: src.read(1024 * 1024), b""):
+                        digest.update(chunk)
+            except OSError as exc:
+                code = "NOT_EXECUTABLE" if path == supervisor else "INCOMPATIBLE_ABI"
+                raise FabricError(code, f"Cannot open packaged {path.name}") from exc
+            if a.native_hashes.get(path.name) != digest.hexdigest():
+                raise FabricError("INCOMPATIBLE_ABI", f"Incompatible packaged {path.name}")
         try:
             self.lib = c.CDLL(str(native / basename))
         except OSError as exc:

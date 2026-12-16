@@ -80,6 +80,20 @@ function nativeConsumers(ctx, dir) {
   assert.equal(facts.supervisor.sha256, hash(ctx.paths.supervisor));
   assert.match(facts.archive.sha256, /^[0-9a-f]{64}$/);
   assert.deepEqual(facts.consumers.map(c => c.name), ["source", "c-client", "sdk", "abort", "with-c", "with-rust", "transitive"]);
+  const { installed } = facts;
+  assert.equal(installed.passed, true);
+  assert.equal(installed.triple, ctx.triple);
+  assert.equal(installed.rejectedCorruptArchive, true);
+  assert.equal(installed.components["libfabric_runtime_abi.a"].sha256, facts.archive.sha256);
+  assert.equal(installed.components["hugr-fabric-supervisor"].sha256, facts.supervisor.sha256);
+  assert.equal(installed.packages.length, 2);
+  assert.equal(installed.consumers.length, 2);
+  assert.notEqual(installed.packages[0].version, installed.packages[1].version);
+  for (const [i, pkg] of installed.packages.entries()) {
+    assert.equal(installed.consumers[i].version, pkg.version);
+    assert.match(pkg.sha256, /^[0-9a-f]{64}$/);
+    assert.ok(Number.isSafeInteger(pkg.bytes) && pkg.bytes > 0);
+  }
   const evidence = { "native-consumers.json": hash(path), "supervisor.elf.txt": hash(join(dir, "supervisor.elf.txt")) };
   for (const name of ["provider.map", "provider.symbols.txt"]) evidence[name] = hash(join(dir, name));
   for (const { name, sha256, bytes } of facts.consumers) {
