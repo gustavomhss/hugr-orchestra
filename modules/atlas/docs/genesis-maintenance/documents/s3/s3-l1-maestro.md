@@ -155,6 +155,10 @@ O prompt padrão reúne regras permanentes, catálogos das capacidades anunciada
 
 O Maestro começa com as operações elegíveis de cartão, despacho e skills. Uma delegação concluída expõe os atalhos de verificação. O pedido de revisão abre os de evidência e decisão. Um especialista começa com o subconjunto autorizado de leitura, busca, skills, alteração e execução. A ferramenta discover_tools aceita uma raiz, um caminho ou um nome exato. A seleção só altera as definições anunciadas. As operações preservam os controles originais e o catálogo respeita as restrições da sessão.
 
+## Instruções progressivas por papel
+
+O Maestro mantém as regras permanentes e os limites de delegação. O índice de skills e os procedimentos acompanham as ferramentas do turno. Uma consulta a /instructions em discover_tools recupera a orientação detalhada do próprio papel. O registro local associa os exemplos aos prompts nativos instalados. Uma substituição personalizada mantém o texto do dono. O backend recupera o exemplo completo na verificação e a revisão rápida usa o cartão da etapa de entrada antes do parecer final.
+
 ## Operações de planejamento (#2019, `93942453`)
 
 `modules/maestro/arsenal/src/registry.ts` registra cinco operações com efeitos declarados vazios e imports explícitos. `plan-wind-tunnel` calcula impacto no grafo fornecido. `plan-revision-diff` preserva os caminhos de cada revisão separadamente. `plan-option-core` procura um conjunto mínimo de restrições que bloqueie todas as opções declaradas; uma matriz parcial não certifica o bloqueio. `plan-handoff` compõe uma proposta para Task ou Relay e `plan-proof-map` compara instruções e verificações com os critérios fornecidos, sem executá-las.

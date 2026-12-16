@@ -61,6 +61,14 @@ describe("SkillGuidance", () => {
       )
 
       const projected = yield* projectCatalogs(initialized, { "core/skill-guidance": SkillGuidance.compact })
+      const index = yield* projectCatalogs(initialized, {
+        "core/skill-guidance": (text, value) => SkillGuidance.compact(text, value, true),
+      })
+      expect(index).toContain("/instructions")
+      expect(index).toContain("- effect")
+      expect(index).not.toContain("Build applications with Effect")
+      expect(index).not.toContain("denied")
+      expect(index).not.toContain("hidden")
       expect(projected).toContain("- effect — Build applications with Effect")
       expect(projected).not.toContain("denied")
       expect(projected).not.toContain("<skill>")

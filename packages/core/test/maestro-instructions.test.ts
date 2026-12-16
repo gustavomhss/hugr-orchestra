@@ -103,6 +103,64 @@ describe("native Maestro instructions", () => {
       }
     }))
 
+  it.effect("defers guidance only behind the native navigator and restores it inside the same grants", () =>
+    Effect.gen(function* () {
+      const system = yield* context
+      const names = ["discover_tools", "skill", "task", "board_read"]
+      const start = yield* compose(system, names, { phase: "initial" })
+      const expanded = yield* compose(system, names, { phase: "expanded" })
+      expect(start.context).toEqual([system.baseline])
+      expect(expanded.context).toEqual(start.context)
+      expect(start.system[0]).toBe(expanded.system[0])
+      expect(start.system[1]).toContain(owner)
+      expect(start.system[1]).toContain("Team catalog")
+      expect(start.system[1]).not.toContain("Guide catalog")
+      expect(start.system[2]).toContain("writePaths")
+      expect(start.system[2]).toContain("read-only")
+      expect(start.system[2]).toContain("/instructions")
+      expect(start.system[2]).not.toContain("# Briefs")
+      expect(start.system[2]).not.toContain("# Doing the work")
+      expect(expanded.system).toEqual((yield* compose(system, names)).system)
+      expect(expanded.system[1]).toContain("Guide catalog")
+      expect(expanded.system[2]).toContain("# Briefs")
+      expect(expanded.system[2]).toContain("# Doing the work")
+      expect(expanded.system[2]).not.toContain("# Shell")
+      const verify = yield* compose(system, [...names, "bash", "maestro_prepare_review_checks"], { phase: "verification" })
+      for (const rule of ["# Shell", "# Doing the work", "maestro-run-governed", "never revert or stash"])
+        expect(verify.system[2]).toContain(rule)
+      const planning = yield* compose(system, [...names, "maestro_workflows"], { phase: "working" })
+      expect(planning.system[2]).toContain("# Briefs")
+      const workflow = yield* compose(system, names, { phase: "initial", workflow: "bound" })
+      expect(workflow.system).toEqual((yield* compose(system, names, { workflow: "bound" })).system)
+      const denied = yield* compose(system, ["discover_tools"], { phase: "expanded" })
+      expect(denied.system.join("\n")).not.toContain("Team catalog")
+      expect(denied.system.join("\n")).not.toContain("# Briefs")
+      expect((yield* compose(system, names, { phase: "working", hosted: true })).system).toEqual([AgentPrompt.maestro, system.baseline])
+    }))
+
+  it.effect("a native seat uses its own stage only and always recovers the original at finish", () =>
+    Effect.gen(function* () {
+      const system = yield* context
+      const native = (id: string) => ({
+        ...agent("full", AgentV2.ID.make(id)), instructions: { original: "full", working: "short" },
+      })
+      const backend = native("backend")
+      const lucy = native("lucy")
+      const names = ["discover_tools", "read", "skill"]
+      const work = { agent: backend, phase: "working" as const }
+      expect((yield* compose(system, names, work)).system[0]).toBe("short")
+      for (const override of [{ hosted: true }, { recovery: true }, { terminal: true }, { workflow: "bound" }])
+        expect((yield* compose(system, names, { ...work, ...override })).system[0]).toBe("full")
+      for (const phase of ["initial", "verification", "expanded", "decision"] as const)
+        expect((yield* compose(system, names, { agent: backend, phase })).system[0]).toBe("full")
+      expect((yield* compose(system, ["read"], work)).system[0]).toBe("full")
+      expect((yield* compose(system, names, { agent: lucy, prStage: "entry" })).system[0]).toBe("short")
+      expect((yield* compose(system, names, { agent: lucy, prStage: "finish" })).system[0]).toBe("full")
+      expect((yield* compose(system, names, { agent: lucy, phase: "working" })).system[0]).toBe("full")
+      const custom = { ...backend, info: { ...backend.info, system: "custom" } }
+      expect((yield* compose(system, names, { ...work, agent: custom })).system).toEqual(["custom", system.baseline])
+    }))
+
   it.effect("retains unmarked, historical and mismatched context, including lookalike headings and tags", () =>
     Effect.gen(function* () {
       const system = yield* context

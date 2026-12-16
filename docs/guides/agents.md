@@ -135,3 +135,11 @@ replace an existing definition silently. A removed agent can be restored from it
 **Create agent** and confirming **Restore**; restoration preserves its saved settings. Permission choices marked
 **overridden** have a later matching rule. Selecting a new action writes that override last, while untouched rules
 retain their order.
+
+## How a seat finds instructions
+
+During a native turn, a seat can ask the runtime for more detail by calling `discover_tools` with the path `/instructions` when that path is listed. The next prompt expands the current seat's guidance. Opening it keeps the current tool selection and grants no new access. Like any other tool call it uses the session's budget.
+
+Maestro keeps the owner rules, delegation boundaries and evidence requirements in view. It can look up the guide index, skill descriptions and detailed planning procedures as needed. An execution seat can recover its full skill descriptions while working. The backend retains its result contract, with the full example available on request and after shell verification. A quick review uses the host's entry card first and restores the complete review example for the finish stage.
+
+A new input or seat clears the selection. A custom prompt stays intact. A hosted engine, a Relay step or a turn with no room for another lookup keeps its normal instruction path. No editing of project instructions or saved context is required.

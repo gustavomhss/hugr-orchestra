@@ -385,7 +385,7 @@ const registryLayer = Layer.effect(
           advertised ? advertised.has(name) : !isOnDemand(registration.tool) && (!request || request.accepts(name))))
         // Exact host projections, small sets and name collisions keep their original surface.
         const browser = request && !advertised && eligible.size > 8 && !collision &&
-          !whollyDisabled(ToolDiscovery.name, permissions) ? request.cursor.project(request.seat, eligible) : undefined
+          !whollyDisabled(ToolDiscovery.name, permissions) ? request.cursor.project(request.seat, eligible, request.instructions) : undefined
         if (!browser) request?.cursor.reset()
         const navigator = browser ? { identity: {}, tool: browser.tool } : undefined
         if (navigator) registrations.set(ToolDiscovery.name, navigator)
