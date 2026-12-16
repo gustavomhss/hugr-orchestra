@@ -1,4 +1,4 @@
-"""B1 gate. Called from native/omni by scripts/ci.mjs on all three runners."""
+"""B1 and B2 gates. Called from native/omni by scripts/ci.mjs on all three runners."""
 import json
 import os
 from pathlib import Path
@@ -35,6 +35,29 @@ REQUIRED = {
     "journey::coverage_is_per_stream_and_unknown_is_not_zero",
     "journey::actual_input_and_agent_output_round_trip",
 }
+B2_REQUIRED = {
+    "cost::bounded_delivery_under_load",
+    "journey::same_local_evidence_for_both_and_no_implicit_detail",
+    "journey::agent_citation_reopens_authorized_report_only",
+    "journey::renewal_filters_progress_but_delivers_failure_once",
+    "journey::safe_point_coalesces_and_revocation_drops_pending",
+    "journey::deadlines_exit_loss_and_partial_reads_are_distinct",
+    "journey::shared_collection_cost_and_pinned_recovery",
+    "journey::host_control_separates_empty_returns_from_reads",
+    "observe::cpu_and_silence_never_invent_progress",
+    "observe::interaction_and_age_follow_current_attempt",
+    "observe::job_failure_is_not_the_workflow_verdict",
+    "readers::slow_reader_loses_only_evicted_bytes",
+    "readers::pending_is_not_consumed_and_final_loss_is_counted_once",
+    "readers::pinned_point_survives_window_eviction",
+    "readers::independent_waiters_cannot_miss_registration",
+    "source::queue_admission_binding_reconnect_and_expiry",
+    "source::mission_continuity_is_decided_by_origin",
+    "source::pipeline_preserves_stages_and_service_attempt",
+    "source::actions_pin_and_isolate_attempts",
+    "source::provider_budget_is_serial_and_respects_reset",
+    "source::identical_ticket_cannot_authorize_another_attempt",
+}
 CONTROLS = [
     ("src/read/trace/parse.rs", "seq <= last", "seq < last",
      "trace::strict_sequence_even_when_both_events_are_samples"),
@@ -44,6 +67,20 @@ CONTROLS = [
      "verify::open_only_the_bound_bytes"),
     ("examples/inspect/console.rs", "let trace = reader::load", "reference.selection = None;\n    let trace = reader::load",
      "journey::actual_input_and_agent_output_round_trip"),
+]
+
+
+B2_CONTROLS = [
+    ("src/live/source/mod.rs", " || ticket != self.connection", "",
+     "source::pipeline_preserves_stages_and_service_attempt"),
+    ("src/live/observe/mod.rs", "self.delta = delta;", "self.delta = delta.or(cpu);",
+     "observe::cpu_and_silence_never_invent_progress"),
+    ("src/live/readers/bytes.rs", "slot.pending = Some(Chunk {", "slot.position = next; slot.pending = Some(Chunk {",
+     "readers::pending_is_not_consumed_and_final_loss_is_counted_once"),
+    ("src/live/readers/mod.rs", "if r.selection.is_none() {", "if true {",
+     "readers::pinned_point_survives_window_eviction"),
+    ("src/live/source/actions/wire.rs", " || item.run_attempt != self.data.attempt", "",
+     "source::actions_pin_and_isolate_attempts"),
 ]
 
 
@@ -62,9 +99,9 @@ def cargo(command, *args, cwd=None, negative=False):
     return result.returncode, output
 
 
-def controls():
+def controls(block, mutations):
     # Keep the checkout immutable. Separate target from the final release pass.
-    with tempfile.TemporaryDirectory(prefix="b1-", dir=ROOT.parent) as folder:
+    with tempfile.TemporaryDirectory(prefix=block+"-", dir=ROOT.parent) as folder:
         work = Path(folder)
         copy = work / ROOT.name
         copy.mkdir()
@@ -73,84 +110,104 @@ def controls():
         for part in ("Cargo.toml", "Cargo.lock"):
             shutil.copyfile(ROOT / part, copy / part)
         shutil.copytree(ROOT.parent / "contracts/fixtures", work / "contracts/fixtures")
-        for i, (name, old, new, case) in enumerate(CONTROLS, 1):
+        for i, (name, old, new, case) in enumerate(mutations, 1):
             path = copy / name
             original = path.read_text(encoding="utf-8")
             require(original.count(old) == 1, f"WP0{i} mutation point changed")
             path.write_text(original.replace(old, new), encoding="utf-8")
-            code, output = cargo("test", "--target-dir", str(work / "target"), "--test", "b1",
+            code, output = cargo("test", "--target-dir", str(work / "target"), "--test", block,
                                  "--", "--exact", case, "--color", "never", cwd=work, negative=True)
             require(code == 101 and f"test {case} ... FAILED" in output and "1 failed" in output,
                     f"Expected a failed assertion for {case}, got exit {code}\n{output}")
             path.write_text(original, encoding="utf-8")
-            print(f"B1 WP0{i} detected and reverted {case}", flush=True)
+            label = f"WP0{i}" if i <= 4 else "Actions"
+            print(f"{block.upper()} {label} detected and reverted {case}", flush=True)
 
 
 def suite():
     _, output = cargo("test", "--release", "--all-targets", "--message-format=json",
                       "--", "--show-output", "--color", "never")
-    binaries = []
+    binaries = {}
     for line in output.splitlines():
         if not line.startswith("{"):
             continue
         record = json.loads(line)
-        if (record.get("reason") == "compiler-artifact" and record["target"]["name"] == "b1"
+        if (record.get("reason") == "compiler-artifact" and record["target"]["name"] in ("b1", "b2")
                 and "test" in record["target"]["kind"] and record["executable"]):
-            binaries.append(record["executable"])
+            name = record["target"]["name"]
+            require(name not in binaries, f"Ambiguous {name} program")
+            binaries[name] = record["executable"]
     passed = re.findall(r"^test ([\w:]+) \.\.\. ok\r?$", output, re.MULTILINE)
-    require(len(binaries) == 1, "Missing or ambiguous B1 test program")
+    require(len(binaries) == 2, "Missing test program")
     require(not re.search(r"\b[1-9]\d* (?:ignored|filtered out)", output), "Incomplete test selection")
     require(all(passed.count(case) == 1 for case in REQUIRED), f"Missing or duplicate case. Passed {passed}")
+    require(all(passed.count(case) == 1 for case in B2_REQUIRED), f"Missing or duplicate B2 case. Passed {passed}")
     for case in sorted(passed):
-        print("B1 pass", case)
+        print("B2 pass" if case in B2_REQUIRED else "B1 pass", case)
+    for line in output.splitlines():
+        if line.startswith(("B2-GET ", "B2-HOST ")):
+            print(line)
     subprocess.run(["node", "--experimental-strip-types", "intelligence/tests/b1/trace/parity.mjs"],
                    input=output.encode("utf-8"), check=True, timeout=30)
-    return binaries[0]
+    return binaries
 
 
-def windows_sample(args):
+def windows_sample(args, env, marker):
     # PROCESS_MEMORY_COUNTERS starts with two DWORDs, then PeakWorkingSetSize and seven SIZE_Ts.
     import ctypes as c
 
     class Counters(c.Structure):
         _fields_ = [("size", c.c_uint32), ("faults", c.c_uint32), ("peak", c.c_size_t), ("rest", c.c_size_t * 7)]
 
-    env = {**os.environ, "FABRIC_B1_SAMPLE_RSS": "1"}
     with subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, env=env) as child:
         try:
             lines = []
             for line in child.stdout:
                 lines.append(line)
-                if b"C2-JOURNEY " in line:
+                if marker in line:
                     break
-            require(lines and b"C2-JOURNEY " in lines[-1], "Missing Windows measurement marker")
+            require(lines and marker in lines[-1], "Missing Windows measurement marker")
             data = Counters()
             data.size = c.sizeof(data)
             ok = c.windll.psapi.GetProcessMemoryInfo(c.c_void_p(int(child._handle)), c.byref(data), data.size)
             require(ok, "Cannot read the test process peak working set")
+            times = (c.c_uint64 * 4)()
+            ok = c.windll.kernel32.GetProcessTimes(c.c_void_p(int(child._handle)),
+                                                  *(c.byref(times, 8*i) for i in range(4)))
+            require(ok, "Cannot read process CPU")
+            cpu_ns = (times[2] + times[3]) * 100
             rest, _ = child.communicate(input=b"\x01", timeout=15)
             require(child.returncode == 0, "Windows measurement did not finish")
-            return data.peak, b"".join(lines) + rest
+            return data.peak, cpu_ns, b"".join(lines) + rest
         finally:
             if child.poll() is None:
                 child.kill()
 
 
-def sample(binary):
-    args = [binary, "--exact", JOURNEY, "--nocapture", "--test-threads=1", "--color", "never"]
+def sample(binary, mode=None, blocks=0):
+    case = "cost::bounded_delivery_under_load" if mode else JOURNEY
+    marker = b"B2-LOAD " if mode else b"C2-JOURNEY "
+    env = {**os.environ, "FABRIC_B1_SAMPLE_RSS": "1"}
+    if mode:
+        env.update(FABRIC_B2_MODE=mode, FABRIC_B2_BLOCKS=str(blocks))
+    args = [binary, "--exact", case, "--nocapture", "--test-threads=1", "--color", "never"]
     if sys.platform == "win32":
-        peak, out = windows_sample(args)
+        peak, cpu_ns, out = windows_sample(args, env, marker)
     else:
-        with tempfile.TemporaryFile() as output, subprocess.Popen(args, stdout=output) as child:
+        with tempfile.TemporaryFile() as output, subprocess.Popen(args, stdout=output, env=env) as child:
             _, status, usage = os.wait4(child.pid, 0)
             child.returncode = os.waitstatus_to_exitcode(status)
             require(child.returncode == 0, "Journey measurement failed")
             peak = usage.ru_maxrss * (1 if sys.platform == "darwin" else 1024)
+            cpu_ns = round((usage.ru_utime + usage.ru_stime) * 1e9)
             output.seek(0)
             out = output.read()
-    lines = re.findall(rb"C2-JOURNEY ([^\r\n]+)", out)
+    lines = re.findall(marker + rb"([^\r\n]+)", out)
     require(peak > 0 and len(lines) == 1 and b"1 passed" in out, "Incomplete journey sample")
     result = {key: int(value) for key, value in re.findall(r"(\w+)=(\d+)", lines[0].decode("ascii"))}
+    if mode:
+        require(result["blocks"] == blocks and result["residual"] == 0 and len(result) == 10, "Bad load sample")
+        return {**result, "peak_rss_bytes": peak, "process_cpu_ns": cpu_ns}
     require(result["report_bytes"] == 5 and len(result) == 6, "Invalid measurement")
     return {**result, "peak_rss_bytes": peak}
 
@@ -164,16 +221,23 @@ def main():
         subprocess.run([tool, "--version"], check=True)
     subprocess.run(["cargo", "fmt", "--manifest-path", str(MANIFEST), "--all", "--", "--check"], check=True)
     cargo("clippy", "--all-targets", "--", "-D", "warnings")
-    controls()
-    binary = suite()
+    print("B2 source", head, sys.platform, MANIFEST, PACKAGE, flush=True)
+    controls("b1", CONTROLS)
+    controls("b2", B2_CONTROLS)
+    binaries = suite()
     rows = []
     for i in range(30):
-        row = sample(binary)
+        row = sample(binaries["b1"])
         rows.append(row)
         print("B1 release", i + 1, json.dumps(row))
     medians = {k: statistics.median(r[k] for r in rows) for k in rows[0]}
     print("B1 medians", json.dumps(medians))
     print("B1 verified", head, sys.platform, f"{len(REQUIRED)} required cases, 4 controls, {len(rows)} release samples")
+
+    for mode in ("off", "one", "two", "blocked"):
+        for blocks in (256, 2560):
+            print("B2 load", mode, json.dumps(sample(binaries["b2"], mode, blocks)))
+    print("B2 verified", head, sys.platform, f"{len(B2_REQUIRED)} required cases, 5 controls, 8 release samples")
 
 
 if __name__ == "__main__":

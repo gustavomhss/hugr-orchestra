@@ -56,6 +56,14 @@ pub struct Evidence<'a> {
 }
 
 impl<'a> Evidence<'a> {
+    pub(crate) fn latest(&self) -> Option<u64> {
+        self.events.last().map(|e| e.seq)
+    }
+
+    pub(crate) fn tail(&self, after: u64) -> &'a [Event] {
+        &self.events[self.events.partition_point(|event| event.seq <= after)..]
+    }
+
     /// The document describes missing positions from 1 to its last event.
     pub fn trace(origin: &'a str, t: &'a Trace) -> Self {
         Self::index(origin, "trace", t.execution(), t.events(), 1)

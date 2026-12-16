@@ -104,3 +104,98 @@ disco vazio. O pico de RSS inclui o processo de teste. No Windows, a medição u
 até a confirmação da entrega. Nos demais sistemas, considera a vida inteira do processo.
 Use as medianas como referência por sistema, sem extrapolar para outras cargas.
 O aceite exige `B1 verified` nos três sistemas para o mesmo SHA.
+
+## B2 · Observe com fontes controladas
+
+**O teste do cupom travou?** Em 30 segundos, o executor passou de 335 para 347
+casos concluídos de 500. Há 12 novas conclusões. Sem a contagem, os mesmos 9 segundos
+de CPU confirmam atividade e deixam o progresso desconhecido. Silêncio por si só
+não pede intervenção.
+
+As três entradas do [exemplo privado](examples/observe.rs) usam dados de demonstração.
+A URL exata seleciona uma resposta local de exemplo. Nenhuma delas inicia um comando
+gerenciado, acessa a rede ou requer o Desktop.
+
+```text
+cargo run --locked --example observe
+cargo run --locked --example observe -- --agent
+cargo run --locked --example observe -- https://github.com/example/cart/actions/runs/123
+```
+
+No teclado, use `f` para fixar a amostra, `n` para receber a falha e `v` para voltar
+ao presente. Confirme cada ação com Enter. Se a janela já perdeu o evento, a seleção
+fica indisponível até uma nova escolha. O agente usa o mesmo resumo. No exemplo de
+Actions, Windows falhou e Linux continua. O resultado global permanece desconhecido.
+
+### Cinco critérios de revisão
+
+1. **Sucesso.** Uma pessoa pode rever o passado enquanto outro leitor acompanha o
+   presente. Uma falha de job merece atenção mesmo com o workflow ainda em andamento.
+2. **Completude.** [WP01](src/live/source/mod.rs) recebe pedidos e tentativas validados
+   pela C1 ou emite GETs para o host autorizado. [WP02](src/live/observe/mod.rs)
+   interpreta as medições. [WP03](src/live/readers/mod.rs) mantém cursores, posição
+   fixa e espera. [WP04](src/live/view/mod.rs) compõe as respostas. O Inspector reutiliza
+   a evidência do B1. Abrir o relatório continua sendo uma ação separada.
+3. **Invariantes.** O host mantém a autoridade, o relógio monotônico e a única drenagem
+   do Core. Só use o mesmo grupo para acessos comprovadamente equivalentes. Revalide
+   a autorização de metadados, detalhes e conteúdo em cada operação. Em caso de revogação,
+   remova o leitor e suas pendências. Desconexão exige recuperar a chave original com
+   nova autorização. Um prazo de observação jamais encerra o trabalho observado.
+4. **Qualidade.** Uma janela emprestada por fluxo. O host reserva por canal até 64
+   leitores e até 64 KiB por resposta, com uma pendência por leitor. Os blocos têm
+   posição em bytes entregues, ordinal estável e perdas na origem separadas. Reenvie
+   o bloco desde o último consumo efetivo. Só confirme com `ack` após a entrega.
+   Ao perder bytes, descarte a linha parcial. Nunca some o total de perdas à mesma
+   lacuna imediata. O produtor deve separar blocos a cada perda e sinalizar cada fim.
+5. **Aceite.** [A etapa de CI](ci.py) exige os testes de B1 e B2 por nome, com controles
+   negativos em cópia temporária. Em B2, remove a verificação da instância, usa CPU
+   como progresso, avança antes do consumo, ignora a seleção e mistura tentativas de
+   jobs. Cada controle precisa falhar no caso esperado. A suíte restaurada precisa passar
+   em Linux, macOS e Windows na mesma revisão.
+
+### Integração do host
+
+A C1 entrega alterações por chave de pedido e posições monotônicas por fluxo. Uma
+tentativa avulsa usa a identidade do Trace. A origem confirma a continuidade da missão.
+A C2 mantém só o último registro e as diferenças comparáveis. O host chama as operações
+curtas em série e realiza I/O fora delas. O acesso a detalhes recebe uma função de
+leitura sob demanda para a tentativa confirmada. A C3 pode continuar usando o B1.
+
+Para Actions, uma instância de `Actions` atende até 64 leitores em até oito coletas.
+Use `join`, solicite `next` sob demanda e passe o GET relativo ao cliente autorizado
+do GitHub.com. Desabilite redirecionamentos externos e aplique `max_bytes` antes de
+armazenar a resposta. Use `accept` uma vez por ticket. Informe o maior prazo entre a
+reposição da cota e a espera pedida pelo provedor. O cliente do host preserva o vínculo
+entre o GET e a origem. A C2 valida repositório, execução e tentativa e não busca logs.
+A referência sem número de tentativa fica vinculada na primeira leitura confirmada.
+Para uma nova tentativa use `/attempts/N`.
+
+Uma rodada contém um GET de execução e até quatro páginas de 100 jobs, em série,
+com 1 MiB de entrada total. Cadência mínima de 5 s, prazo de 10 s por GET, até 240
+requisições por coleta. Recuo de 10, 20 e 40 s em falhas consecutivas. Respeite a
+pausa maior da origem. A quarta falha encerra a coleta. Sem confirmação de cobertura,
+não exiba fração fechada. O cliente gh instalado aceita `run view --attempt --json`.
+Para controlar cada página, use as leituras GET individuais no transporte do host.
+
+A integração arma `poll` no mesmo turno que confere a posição. O host controla o
+despertar e os prazos. Para a espera de falha ou fim, o avanço bem-sucedido é consumido
+sem chamar o modelo. Cada renovação técnica preserva o leitor e o prazo absoluto.
+Passe pelo próximo ponto seguro do host para entregar uma alteração pendente.
+Chame `leave` ao sair e descarte o transporte local que perdeu o último interessado.
+A saída nunca exige uma operação de escrita no GitHub.
+
+### Limites da prova
+
+A CI compara 256 e 2.560 blocos de 4 KiB, com acompanhamento desligado, um leitor,
+dois leitores e um parado. Mede tempo de entrega, custo da atualização, pico de bytes
+pendentes, liberação de reservas, controle simulado, CPU e pico do processo de teste.
+No Windows a resolução do relógio de CPU pode produzir zero em amostras curtas.
+Os campos de entrega desligada são inaplicáveis. A memória residual registrada é
+a reserva do Observe ao sair. O RSS inclui o processo de teste.
+
+A comparação de espera usa o mesmo roteiro de sete rodadas com falha no fim.
+A e B simulam retorno curto e longo. C e D usam renovação pelo host com e sem
+Observe, mantendo o compartilhamento. As contagens medem entregas de ferramenta
+e leituras controladas. Chamadas reais de modelo e economia de tokens permanecem
+desconhecidas. O B5 deve medir o SDK, a drenagem e o controle reais da C1, assim
+como uma tentativa autorizada do GitHub e o custo do cliente existente.

@@ -1,4 +1,5 @@
-//! Offline evidence for Fabric. This workspace is private to the Intelligence campaign.
+//! Evidence for Fabric. This workspace is private to the Intelligence campaign.
+pub mod live;
 pub mod read;
 
 /// Verification of producer-bound content.
