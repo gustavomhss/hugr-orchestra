@@ -198,7 +198,27 @@ if (tool === "sleep") {
     })))
   else if (method === "GET" && resource.startsWith("compare/"))
     output(await operation(`compare:${resource}`, false, () => ({ status: "identical" })))
-  else if (method === "GET" && resource.startsWith("actions/runs/")) {
+  else if (method === "GET" && resource === "actions/runs/44/artifacts?per_page=100") {
+    if (args.length !== 4 || !args.includes("--paginate") || !args.includes("--slurp"))
+      throw new Error("FIXTURE_ARTIFACT_PAGINATION_REQUIRED")
+    output(await operation("stability.list:44", false, async () => {
+      const zip = await readFile(confined(join(process.env.RUNNER_TEMP!, "stability.zip")))
+      const unrelated = Array.from({ length: 100 }, (_, i) => ({ id: i + 1, name: `report-${i + 1}` }))
+      const receipt = {
+        id: 101, name: "e2e-stability-linux-1of1", expired: false,
+        digest: "sha256:" + (state.stabilityFault === "digest" ? "0".repeat(64) : digest(zip)),
+      }
+      const total = state.stabilityFault === "inventory" ? 102 : 101
+      return [
+        { total_count: total, artifacts: unrelated },
+        { total_count: total, artifacts: [receipt] },
+      ]
+    }))
+  } else if (method === "GET" && resource === "actions/artifacts/101/zip" && args.length === 2) {
+    const bytes = await operation("stability.download:101", false, () =>
+      readFile(confined(join(process.env.RUNNER_TEMP!, "stability.zip"))))
+    process.stdout.write(bytes)
+  } else if (method === "GET" && resource.startsWith("actions/runs/")) {
     const id = Number(resource.slice("actions/runs/".length))
     const workflows: Record<number, string> = {
       11: "release-cli.yml",

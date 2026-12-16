@@ -151,6 +151,10 @@ Na revisão nativa de PR, o Maestro inclui comprovantes locais de testes executa
 
 O prompt padrão reúne regras permanentes, catálogos das capacidades anunciadas, procedimentos aplicáveis e estado do turno. A sessão preserva a base inteira. Uma solicitação sem ferramentas pode omitir equipe, guia e skills sem apagar essas fontes. O usuário pode continuar substituindo o prompt. Os motores hospedados conservam o caminho próprio de entrega.
 
+## Descoberta por seat
+
+O Maestro começa com as operações elegíveis de cartão, despacho e skills. Uma delegação concluída expõe os atalhos de verificação. O pedido de revisão abre os de evidência e decisão. Um especialista começa com o subconjunto autorizado de leitura, busca, skills, alteração e execução. A ferramenta discover_tools aceita uma raiz, um caminho ou um nome exato. A seleção só altera as definições anunciadas. As operações preservam os controles originais e o catálogo respeita as restrições da sessão.
+
 ## Operações de planejamento (#2019, `93942453`)
 
 `modules/maestro/arsenal/src/registry.ts` registra cinco operações com efeitos declarados vazios e imports explícitos. `plan-wind-tunnel` calcula impacto no grafo fornecido. `plan-revision-diff` preserva os caminhos de cada revisão separadamente. `plan-option-core` procura um conjunto mínimo de restrições que bloqueie todas as opções declaradas; uma matriz parcial não certifica o bloqueio. `plan-handoff` compõe uma proposta para Task ou Relay e `plan-proof-map` compara instruções e verificações com os critérios fornecidos, sem executá-las.

@@ -139,3 +139,6 @@ RESULTS histórico: agregado N500 M não é sweep/comparação R/D ou first-pass
 
 **Uso:** localizar família na coverage, capturas H e contrato do driver; aplicar só deltas P sustentados, atualizar SPEC/skill/testes pertinentes, preservar evidência. Julgamento independente e consumo seguem pendentes.
 
+## Catálogo no passo publicado
+
+O vínculo Relay avalia cada resposta do assistente. Nesse contrato o runner entrega diretamente o conjunto permitido pelo passo. Não cria uma resposta intermediária de navegação que poderia consumir uma tentativa ou ser confundida com uma entrega. As verificações de ferramentas, comandos e permissões continuam no caminho de execução.

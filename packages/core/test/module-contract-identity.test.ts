@@ -8,11 +8,13 @@ import { FileSystem } from "@orchestra/core/filesystem"
 import { PluginV2 } from "@orchestra/core/plugin"
 import { ReviewAnalyze } from "@orchestra/core/review-toolkit/analyze"
 import { AbsolutePath } from "@orchestra/core/schema"
+import { SessionRecoveryControl } from "@orchestra/core/session"
 import { SystemContext } from "@orchestra/core/system-context/index"
 import { ToolSafety } from "@orchestra/core/tool-safety"
 import { Unavailable } from "../src/atlas-error"
 import { DirectoryUnavailableError } from "../src/project/copy-error"
 import { Failed } from "../src/review-toolkit/analyze-contract"
+import { SessionRecovery } from "../src/session/recovery"
 import {
   combine,
   DuplicateKeyError,
@@ -43,6 +45,13 @@ test("public domain facades preserve canonical schemas and error constructors", 
     ProjectCopy.DirectoryUnavailableError,
   )
   expect(new Failed({ reason: "unavailable" })).toBeInstanceOf(ReviewAnalyze.Failed)
+})
+
+test("the session control facade exposes only the canonical receipt reader from recovery", () => {
+  expect(SessionRecoveryControl.recentToolReceipts).toBe(SessionRecovery.recentToolReceipts)
+  expect(Object.keys(SessionRecoveryControl).filter((key) => Object.hasOwn(SessionRecovery, key))).toEqual([
+    "recentToolReceipts",
+  ])
 })
 
 test("SystemContext keeps its public namespace and canonical algebra", async () => {
