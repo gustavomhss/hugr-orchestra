@@ -5,11 +5,12 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import zipfile
 
 import genesis_delta as delta
-from genesis_freshness import ROOT, document, git, require, tree
+from genesis_freshness import BASE, ROOT, document, git, require, tree
 
 CAPTURE = "c48b2807247707222e9e9854f43a08d7655b12fe"
 OPERATOR = "626cf549fe05d445e4d17523f65a8bd0a4f6f81fa089fe1ca9b559a7b787f7b1"
@@ -73,6 +74,38 @@ def restore_installed(archive, lane, scratch):
     return mount["candidate"], prior, pack
 
 
+def exact_source_entry(revision, name):
+    """Read one literal Git entry. Only successful empty output proves absence."""
+    require(isinstance(revision, str) and re.fullmatch(r"[0-9a-f]{40}", revision),
+            "expected a full source commit")
+    require(isinstance(name, str) and "\0" not in name
+            and all(part not in ("", ".", "..") for part in name.split("/")),
+            "invalid source path for deletion proof")
+    resolved = git("rev-parse", "--verify", "--end-of-options", revision + "^{commit}")
+    require(resolved == (revision + "\n").encode(), "source commit identity mismatch")
+    listed = git("--literal-pathspecs", "ls-tree", "--full-tree", "-z", revision, "--", name)
+    if not listed:
+        return None
+    require(listed.endswith(b"\0") and listed.count(b"\0") == 1, "ambiguous deletion evidence " + name)
+    info, separator, matched = listed[:-1].partition(b"\t")
+    require(separator and matched == name.encode("utf-8"), "nonliteral deletion evidence " + name)
+    return info
+
+
+def assert_deleted_note(name, files, target, refs, inputs):
+    # A tombstone is documentary evidence, not consent to remove an existing
+    # source binding or to refresh a missing/nonregular runtime input.
+    require(name not in refs and "file:" + name not in inputs,
+            "removed or non-regular source requires transport review " + name)
+    require(name not in files and exact_source_entry(target, name) is None,
+            "source disposition mismatch " + name)
+    prior = exact_source_entry(BASE, name)
+    require(prior is not None and re.fullmatch(rb"100(?:644|755) blob [0-9a-f]{40}", prior),
+            "deletion has no regular baseline source " + name)
+    require(git("cat-file", "-t", prior.split()[-1].decode()) == b"blob\n",
+            "deletion baseline blob unavailable " + name)
+
+
 def maintain(art, lane, root, files, report, index, rows):
     key = lane + ":" + art["key"]
     body = art["body"]
@@ -112,6 +145,9 @@ def maintain(art, lane, root, files, report, index, rows):
         if key not in row["documents"] or not set(row["sources"]).intersection(changes["notes"]):
             continue
         for name, stamp in sorted(row["sources"].items()):
+            if stamp == "deleted":
+                assert_deleted_note(name, files, target, refs, inputs)
+                continue
             require(files.get(name) == stamp, "source disposition mismatch " + name)
             refresh(name)
         art["evidence"].append("Git maintenance at " + target + ". " + row["note"])
