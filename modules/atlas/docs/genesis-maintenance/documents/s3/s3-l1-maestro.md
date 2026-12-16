@@ -142,3 +142,7 @@ With [#2024](https://github.com/gustavomhss/hugr-orchestra/pull/2024), Maestro c
 ## Entrada e encerramento da revisão da Lucy
 
 Na [tentativa 10](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49458243905), a resposta de entrada não pôde ser interpretada e o cartão bloqueado continha um veredito nulo. O [PR #2031](https://github.com/gustavomhss/hugr-orchestra/pull/2031) inclui nas instruções de entrada os dois formatos válidos de `review-entry`. No encerramento, o host fornece o escopo exato e os resultados das verificações. Um cartão `blocked` precisa descrever o impedimento e omitir o campo `verdict`. A validação permanece estrita.
+
+## Evidência local de testes na revisão de PR
+
+Na revisão nativa de PR, o Maestro inclui comprovantes locais de testes executados por ele e pelos seus filhos diretos de backend. O identificador da revisão inclui esses comprovantes. A mesma solicitação com evidência diferente ganha identidade própria. A repetição sem mudanças usa os fatos retidos. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]

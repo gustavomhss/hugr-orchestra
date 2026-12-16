@@ -156,3 +156,7 @@ Na [tentativa 10](https://github.com/gustavomhss/hugr-orchestra/actions/runs/494
 ## Assinatura do ChatGPT
 
 O login no navegador registra o Orchestra por instalação e exige permissão de uso do plano. A conexão antiga precisa de novo consentimento. O Maestro continua responsável pela execução e o Relay conserva os critérios de avanço.
+
+## Evidência local de testes na revisão de PR
+
+O Core localiza chamadas locais concluídas pelo runtime. A coordenação cruza os identificadores de sessão, mensagem e chamada com o resultado estruturado. Só entram comandos de teste reconhecidos, individuais e em primeiro plano na raiz do projeto. A Lucy recebe executor, ferramenta de teste, árvore, resultado e, quando reconhecida, a contagem. Argumentos, saída bruta e conversa ficam fora do resumo. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]

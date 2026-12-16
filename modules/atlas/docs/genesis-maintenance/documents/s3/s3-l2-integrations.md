@@ -79,3 +79,7 @@ SDK/executable e toolkit têm pins e targets próprios. P: toolkit acrescenta no
 7. Preserve conflitos históricos e marque runtime/CI/live acceptance como `NOT_RUN` quando não exercitados.
 
 Este L2 candidato mantém regras H de retry/unknown e limita deltas P ao estático. Provider, Dock, Janitor, presets, packaging e runtime enforcement não exercitados; J1/J2, binding e publicação pendentes.
+
+## Evidência local de testes na revisão de PR
+
+A revisão de PR só associa um teste ao código quando as árvores capturadas no início e no fim do turno coincidem com a árvore do commit. Isso cobre testes anteriores ao commit. Sem as duas capturas, a execução fica fora da evidência. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]

@@ -62,3 +62,7 @@ Pinned sources: [modules/maestro/coordination/src/seats/billy.ts](https://github
 H: roster textual não prova disponibilidade; prompt não amplia profile ou paths. P: policy efetiva combina agent/session e é reavaliada no settlement positivo; não prova confinamento global ou concorrência. Leitura de contexto Atlas por Lucy declarada não concede mutation/ownership. Não transferir garantias entre plataformas.
 
 Este L2 preserva os casos H e propaga deltas estáticos P. Contabilidade de reservas/budget sobreposto e transferência extraída do workflow exigem evidência delegada para preservação de settlement/concorrência. J1/J2, approval real, build, CI, binding e publicação pendentes.
+
+## Evidência local de testes na revisão de PR
+
+A sessão do Maestro delimita a busca. Um retorno de task precisa apontar para um backend com vínculo direto, no mesmo projeto e diretório. O identificador do comprovante distingue execuções do mesmo comando em sessões diferentes. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]

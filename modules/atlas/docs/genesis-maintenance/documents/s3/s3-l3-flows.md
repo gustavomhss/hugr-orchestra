@@ -117,3 +117,7 @@ Janitor é scanner/read-only: identifica candidatos/órfãos e entrega report a 
 ## 7. Limites desta adoção
 
 Este corpo cobre os quatro fluxos descritos, mas ainda exige dois novos pareceres independentes sobre seus bytes; o produtor não concede PASS. O aceite dos predecessores L2-v2 não libera este L3. Nenhuma Session do produto, provider, workflow, build, cache, Dock, Janitor, CI, importação, publicação ou leitura Atlas foi executada por esta adoção: runtime `NOT_RUN`. Os originais históricos superiores e seus prompts/aceites completos não foram recuperados. O alternativo anterior permanece preservado como input; esta nova autoria registra somente a adoção/correção realizada, sem usar alegação histórica como release. P: os três candidatos L2 propagam os deltas estáticos; preservam oracle H e as lacunas de runtime/delegação, inclusive equivalência atual não demonstrada de verification-plan e comparação direcionada de host/serve/MCP. Nenhuma decisão nova foi emitida. Todos os 263 grupos foram roteados, o que não é revisão exaustiva de cada claim. J1/J2, binding, publicação, leitura e ativação continuam pendentes.
+
+## Evidência local de testes na revisão de PR
+
+O host envia as verificações locais na entrada da revisão de PR e nos fatos do parecer. O validador confere o cartão contra os mesmos fatos e mantém as verificações obrigatórias do catálogo. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]

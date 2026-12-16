@@ -233,6 +233,25 @@
     "note": "The integration guide and Maestro guide describe the native Quick PR citation correction, unchanged session budget, immutable context and explicit blockers. Scripted regression coverage is separate from live model validation."
   },
   {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "modules/maestro/coordination/src/v2/workflow/review-session-tests.ts": "100644:a8e3717c1a844bda734b1a3ec796ee7d7df31911",
+      "modules/maestro/coordination/test/lucy-session-tests.test.ts": "100644:c0214a408f76eadd9ebe702e8eb6aad7f4961052"
+    },
+    "note": "The guides describe prior local test observations from runtime receipts on the reviewed tree, their candidate and replay binding, and the separate authority of existing analyzer checks."
+  },
+  {
     "decision": "retained",
     "documents": [
       "S2:s2.l1.desktop-web",

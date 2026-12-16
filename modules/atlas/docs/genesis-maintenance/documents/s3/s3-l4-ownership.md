@@ -82,3 +82,7 @@ Cada mudança deve registrar:
 - desconhecidos (`UNKNOWN`/`NOT_RUN`).
 
 Não transfira ownership porque um diretório tem muitos arquivos, um documento o menciona ou Maestro coordenou o trabalho. P: Dock acrescenta resultados tipados e documentação de browser/native/screenshot; autoridade e compatibilidade permanecem separadas de catálogo/registro. Relay Python preflight e cache têm owner no wrapper e não substituem settlement nativo. Nenhuma fronteira foi exercitada neste intake. [S3-R-006, S3-R-019, S3-R-039, S3-R-168, S3-R-179]
+
+## Evidência local de testes na revisão de PR
+
+O Core mantém os comprovantes. O Maestro seleciona os que pertencem à revisão e a Lucy avalia a evidência. A verificação local registra o resultado de um comando anterior. Os controles obrigatórios do repositório mantêm autoridade própria. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]
