@@ -70,7 +70,12 @@ impl Services {
         true
     }
 
-    pub(crate) fn requirements(&self, session: &Session, uses: &[Requirement]) -> Result<Option<String>, Denial> {
+    pub(crate) fn requirements(
+        &self,
+        session: &Session,
+        uses: &[Requirement],
+        dependencies: &mut Vec<Custody>,
+    ) -> Result<Option<String>, Denial> {
         let mut waiting = None;
         let mut names = BTreeSet::new();
         for dep in uses {
@@ -93,7 +98,9 @@ impl Services {
             if dep.ready && s.definition.readiness.is_none() {
                 return Err(Denial::Invalid);
             }
-            if !s.ready_for(dep.ready) || s.custody.as_ref().is_none_or(|c| c.snapshot().root.is_some()) {
+            if let Some(custody) = s.custody.as_ref().filter(|_| s.ready_for(dep.ready)) {
+                dependencies.push(custody.clone());
+            } else {
                 waiting.get_or_insert_with(|| dep.name.clone());
             }
         }
@@ -127,6 +134,12 @@ impl Services {
         let mut needed = Demand::default();
         let mut all = Demand::default();
         for d in &g.plan.0 {
+            w.ledger
+                .validate_demand(&g.scopes, &d.reservation, false, false)
+                .map_err(|why| match why {
+                    Denial::ExceedsBudget(scope) => Failure::TooLarge(scope),
+                    _ => Failure::Invalid,
+                })?;
             all.add(&d.reservation).map_err(|_| Failure::Invalid)?;
             let key = (g.owner.id.clone(), d.name.clone());
             match self.instances.get(&key) {
@@ -236,14 +249,16 @@ impl Services {
         }
         let mut effective = s.definition.clone();
         let mut dependencies = BTreeMap::new();
+        let mut live = Vec::new();
         for dep in &s.definition.dependencies {
             let prior = self
                 .instances
                 .get(&(s.owner.id.clone(), dep.name.clone()))
                 .ok_or(Failure::Invalid)?;
-            if !prior.ready_for(dep.ready) || prior.custody.as_ref().is_none_or(|c| c.snapshot().root.is_some()) {
+            let Some(custody) = prior.custody.as_ref().filter(|_| prior.ready_for(dep.ready)) else {
                 return Ok(());
-            }
+            };
+            live.push(custody.clone());
             dependencies.insert(dep.name.clone(), prior.view.attempt);
             if let Some(env) = &dep.env {
                 let address = prior.view.address.clone().ok_or(Failure::Invalid)?;
@@ -265,7 +280,10 @@ impl Services {
         let (target, mut launch) = mpsc::channel(1);
         let gate = || Gate {
             version: version.clone(),
-            cancelled: false,
+            cancelled: live.iter().any(|custody| {
+                let facts = custody.snapshot();
+                facts.root.is_some() || facts.cancel_requested
+            }),
             expired: deadline.is_some_and(|d| Instant::now() >= d),
         };
         use sha2::Digest;

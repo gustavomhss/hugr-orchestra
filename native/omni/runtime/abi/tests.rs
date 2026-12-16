@@ -37,7 +37,8 @@ impl Owned {
             table: ptr::null(),
         };
         // SAFETY: writable negotiation descriptor with the full capacity.
-        assert_eq!(unsafe { hugr_fabric_get_api_v1(1, &mut info) }, c::STATUS_OK);
+        let status = unsafe { hugr_fabric_get_api_v1(1, &mut info) };
+        assert_eq!(status, c::STATUS_OK);
         assert_eq!(info.table_size as usize, size_of::<c::ApiV1>());
         assert!(!info.table.is_null());
         // SAFETY: successful negotiation returns the immutable provider-owned table.
@@ -104,6 +105,9 @@ impl Owned {
         let status = unsafe { self.0.result_view.unwrap()(self.1, &mut view) };
         assert_eq!(status, c::STATUS_OK);
         assert_eq!(kind, view.kind);
+        if kind != c::KIND_NONE {
+            assert!(!view.value.is_null());
+        }
         view
     }
 
@@ -219,7 +223,9 @@ fn exercise(host: &Host, target: PathBuf) {
     unsafe {
         let request = &*view.value.cast::<c::RequestState>();
         assert_eq!(request.result, c::REQUEST_RESULT_SUCCESS);
-        let outcome = &*(*request.execution).outcome;
+        let execution = request.execution.as_ref().expect("execution");
+        let outcome = execution.outcome.as_ref().expect("capture");
+        assert!(!outcome.stdout_data.data.is_null());
         assert_eq!(
             std::slice::from_raw_parts(outcome.stdout_data.data, outcome.stdout_data.len),
             b"abc"
@@ -253,8 +259,9 @@ fn exercise(host: &Host, target: PathBuf) {
         let snapshot = &*view.value.cast::<c::StateSnapshot>();
         assert_eq!(snapshot.status, c::READ_STATUS_OBSERVED);
         assert_eq!(snapshot.count, 1);
-        let row = &*snapshot.rows;
+        let row = snapshot.rows.as_ref().expect("one row");
         assert_eq!(row.kind, c::ROW_REQUEST);
+        assert!(!row.value.is_null());
         assert_eq!((*row.value.cast::<c::RequestState>()).state, c::REQUEST_STATE_FINISHED);
     }
 }
@@ -270,7 +277,8 @@ fn authorized_origin_requires_one_claim_and_preserves_original_request() {
         .parent()
         .unwrap()
         .to_owned();
-    let runtime = tokio::runtime::Builder::new_current_thread()
+    let runtime = tokio::runtime::Builder::new_multi_thread()
+        .worker_threads(2)
         .enable_all()
         .build()
         .unwrap();
@@ -281,7 +289,9 @@ fn authorized_origin_requires_one_claim_and_preserves_original_request() {
     let host = Host::new(shared.clone());
     exercise(&host, target);
     drop(host);
-    let managed = Arc::try_unwrap(shared).ok().expect("context and connection released");
+    let Ok(managed) = Arc::try_unwrap(shared) else {
+        panic!("context and connection were not released")
+    };
     runtime.block_on(managed.close()).expect("clean owner shutdown");
     std::fs::remove_dir_all(path).unwrap();
 }

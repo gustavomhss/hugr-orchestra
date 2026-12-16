@@ -89,3 +89,54 @@ impl Protection {
                 .is_some_and(|v| next.memory > v.saturating_sub(b.memory_bytes).saturating_sub(old.memory))
     }
 }
+
+impl Ledger {
+    /// Reject permanently impossible charges before protecting any free capacity.
+    /// The actual reserve still recomputes all live balances in the writer.
+    pub(crate) fn validate_demand(
+        &self,
+        scopes: &[String],
+        reservation: &Reservation,
+        interactive: bool,
+        pipeline: bool,
+    ) -> Result<(), Denial> {
+        let coverage = if pipeline {
+            super::Coverage::Pipeline
+        } else {
+            super::Coverage::Tree
+        };
+        if reservation
+            .limits
+            .iter()
+            .any(|&limit| !crate::execution::limits::supports(limit, coverage))
+        {
+            return Err(Denial::UnsupportedLimit);
+        }
+        if scopes.is_empty() {
+            return Err(Denial::Invalid);
+        }
+        for scope in scopes {
+            let b = self
+                .accounts
+                .get(scope)
+                .ok_or(Denial::Invalid)?
+                .balance(String::new())
+                .budget;
+            if b.cpu_units.is_some() && reservation.cpu.is_none()
+                || b.memory_bytes.is_some() && reservation.memory.is_none()
+            {
+                return Err(Denial::Invalid);
+            }
+            if b.slots == 0
+                || (!interactive && b.reserved_interactive == b.slots)
+                || b.cpu_units.zip(reservation.cpu).is_some_and(|(max, n)| n.get() > max)
+                || b.memory_bytes
+                    .zip(reservation.memory)
+                    .is_some_and(|(max, n)| n.get() > max)
+            {
+                return Err(Denial::ExceedsBudget(scope.clone()));
+            }
+        }
+        Ok(())
+    }
+}

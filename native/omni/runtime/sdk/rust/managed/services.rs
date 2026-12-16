@@ -14,7 +14,8 @@ pub struct Service {
     pub ready: bool,
     /// Published loopback address if declared.
     pub address: Option<String>,
-    target: String,
+    /// Exact target of this service attempt.
+    pub target: String,
     session: String,
     origin: String,
 }

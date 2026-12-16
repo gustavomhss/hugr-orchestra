@@ -3,7 +3,7 @@ from typing import Generator, Literal, Mapping, Sequence, TypeAlias
 from . import aio as aio
 from ._facts import (
     Attention as Attention, Balance as Balance, Closure as Closure, Control as Control,
-    Endpoint as Endpoint, Mission as Mission, Request as Request, Resources as Resources,
+    Endpoint as Endpoint, Execution as Execution, Mission as Mission, Request as Request, Resources as Resources,
     Service as Service, ServiceState as ServiceState, Session as Session, Snapshot as Snapshot, Terminal as Terminal,
     TerminalState as TerminalState,
 )

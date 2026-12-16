@@ -82,11 +82,23 @@ impl Worker {
         {
             return Status::Denied(Denial::MissionChanged);
         }
+        if let Err(reason) = self.ledger.validate_demand(
+            &entry.request.scopes,
+            &entry.reservation,
+            options.interactive,
+            entry.target.positions() > 1,
+        ) {
+            return Status::Denied(reason);
+        }
+        let mut dependencies = Vec::new();
         if !entry.reservation.services.is_empty() {
             let Some(session) = &entry.binding else {
                 return Status::Denied(Denial::Invalid);
             };
-            match self.services.requirements(session, &entry.reservation.services) {
+            match self
+                .services
+                .requirements(session, &entry.reservation.services, &mut dependencies)
+            {
                 Ok(Some(name)) => return Status::Queued(Reason::Service(name)),
                 Err(reason) => return Status::Denied(reason),
                 Ok(None) => {}
@@ -115,7 +127,11 @@ impl Worker {
             gate.expired |= options.deadline.is_some_and(|d| Instant::now() >= d);
             crate::owner::Gate {
                 version: gate.version.clone(),
-                cancelled: gate.cancelled,
+                cancelled: gate.cancelled
+                    || dependencies.iter().any(|custody| {
+                        let facts = custody.snapshot();
+                        facts.root.is_some() || facts.cancel_requested
+                    }),
                 expired: gate.expired,
             }
         };

@@ -3,6 +3,29 @@ use super::{Error, Managed, Receipt, Report, Status, Worker};
 use rusqlite::{OptionalExtension, params};
 
 impl Managed {
+    /// Recover output for exactly the live service creation identified by
+    /// the origin's obligation. Never follow a replacement by service name.
+    pub async fn service_streams(&self, obligation: u64) -> Result<Option<crate::execution::streams::Streams>, Error> {
+        self.owner
+            .call(move |worker| {
+                if obligation == 0 || worker.services.attempt(obligation).is_none() {
+                    return Ok(None);
+                }
+                let Some((_, positions)) = worker.active.get(&obligation) else {
+                    return Ok(None);
+                };
+                let [custody] = positions.as_slice() else {
+                    return Err(Error::RecoveryRequired);
+                };
+                let stage = custody.stage();
+                if stage.owner != worker.journal.generation || stage.obligation != obligation || stage.position != 0 {
+                    return Err(Error::RecoveryRequired);
+                }
+                Ok((custody.snapshot().creation == crate::execution::Creation::Started).then(|| custody.streams()))
+            })
+            .await
+    }
+
     /// Resolve the exact owner generation and obligation in this origin.
     /// Only admitted attempts with a confirmed creation are addressable.
     pub async fn key_for_attempt(&self, owner: u64, obligation: u64) -> Result<Option<String>, Error> {

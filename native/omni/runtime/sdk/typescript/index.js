@@ -292,7 +292,7 @@ function receipt(reply, text) {
       origin: record.origin, key: record.key, session: record.session, mission: record.mission ?? null,
       services: record.services ?? null,
       state: requestStates[record.state] ?? "unknown", reason: causes[record.reason] ?? null,
-      result: outcomes[record.outcome] ?? "unknown", execution: record.execution ?? null,
+      result: outcomes[record.outcome] ?? "unknown", target: record.target ?? null, execution: record.execution ?? null,
       cancelRequested: record.cancelState ? record.cancelState === 2 : null,
       cleanup: cleanups[reply.cleanup] ?? "unknown", exit: reply.root ? exit(reply.root) : null, capture,
     },
@@ -317,12 +317,12 @@ export async function connect(origin, { queryOnly = false, signal } = {}) {
     check(literal(key, "key").length > 0, "A request key is required");
     const condition = [undefined, "started", "final", "cleaned"].indexOf(options.until);
     check(condition >= 0, "Unknown wait condition");
-    const q = { origin, key, cancel, condition, terminal: false, output: false, wait: count(options.waitMs, "waitMs", 0xffffffff) };
+    const q = { origin, key, cancel, condition, terminal: false, wait: count(options.waitMs, "waitMs", 0xffffffff) };
     const response = checked(await submit(options.signal, (api, id) => api.inspect(id, link, q)));
     return receipt(response, false);
   }
 
-  const client = { link, origin, check, submit, checked, literal, program, count, dimension, receipt, cleanups };
+  const client = { link, origin, FabricError, check, submit, checked, literal, program, count, dimension, receipt, cleanups };
   function session({ id: session, version, mission, name }) {
     const send = async (key, stages, options, piping) => {
       check(literal(key, "key").length > 0, "A request key is required");

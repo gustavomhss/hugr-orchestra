@@ -32,6 +32,20 @@ async function consumer() {
   assert.equal(Buffer.from(bytes.stderr).toString(), "detail");
   await assert.rejects(run(resolve("missing-program")), { code: "NOT_FOUND" });
   await assert.rejects(connect("unbound"), { code: "BINDING_REQUIRED" });
+  const { agent } = await import("./agent.mjs");
+  const calls = [];
+  const assistant = agent({ run }, { bytesPerStream: 4, measure: item => calls.push(item) });
+  const summary = await assistant.run(fixture, ["out=abcdef", "err=bad", "exit=7"]);
+  assert.deepEqual(summary, {
+    state: "finished", success: false, reason: "exit", exitCode: 7,
+    stdout: { text: "abcd", omittedBytes: 2 }, stderr: { text: "bad" },
+  });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].bytes, Buffer.byteLength(JSON.stringify(summary)));
+  const missing = await assistant.run(resolve("missing-program"));
+  assert.equal(missing.state, "not_started");
+  assert.equal(missing.code, "NOT_FOUND");
+  console.log(JSON.stringify({ case: "c1_4j_installed", calls }));
   const child = spawn(fixture, ["cat"], { stdin: "pipe", text: false });
   try {
     await child.write(Uint8Array.of(1, 0, 255));
@@ -96,6 +110,7 @@ async function install() {
     const fixture = exe("omni-fixture");
     copyFileSync(join(profile, fixture), join(temp, fixture));
     copyFileSync(fileURLToPath(import.meta.url), join(temp, "consumer.mjs"));
+    copyFileSync(new URL("../agent/index.mjs", import.meta.url), join(temp, "agent.mjs"));
     const env = { ...process.env };
     if (args.includes("--require-complete")) env.FABRIC_REQUIRE_V1 = "1";
     for (const key of ["HUGR_FABRIC_ADDON", "HUGR_FABRIC_SUPERVISOR", "NODE_PATH", "NODE_OPTIONS"]) delete env[key];

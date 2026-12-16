@@ -1,5 +1,5 @@
 //! One native read, an independent capture prefix and a bounded replay window.
-//! Cursors own only their byte offset. Global offsets order stdout, stderr and PTY blocks.
+//! Cursors select all sources in arrival order or one source in its own byte offsets.
 
 mod marker;
 #[cfg(test)]
@@ -17,14 +17,14 @@ pub use marker::{InvalidMarker, Marker};
 const WINDOW: u64 = 1 << 20;
 const ITEMS: usize = 1024;
 
-/// Bytes in arrival order. An offset always identifies the first byte here.
+/// Retained bytes in arrival order, or an empty block reporting an evicted suffix.
 #[derive(Debug, Clone)]
 pub struct Block {
     /// Underlying source.
     pub stream: Stream,
-    /// Absolute offset in the attempt's exposed byte stream.
+    /// First available offset in this cursor's stream, or the end of a gap.
     pub position: u64,
-    /// Bytes this cursor missed before the returned block, across all sources.
+    /// Bytes this cursor missed in its selected stream before the returned block.
     pub missing: u64,
     /// At most a single Core read, shared with other consumers.
     pub data: Arc<[u8]>,
@@ -43,6 +43,7 @@ pub struct Capture {
 
 #[derive(Debug, Default)]
 struct Source {
+    next: u64,
     prefix: Capture,
     tail: Option<VecDeque<u8>>,
     limit: usize,
@@ -50,9 +51,28 @@ struct Source {
     marker: Option<Search>,
 }
 
+// All three end offsets are monotonic. Binary search locates a block in any
+// one stream without a second byte queue or scanning unrelated output.
+#[derive(Debug)]
+struct Entry {
+    stream: Stream,
+    position: u64,
+    ends: [u64; 3],
+    data: Arc<[u8]>,
+}
+
+impl Entry {
+    fn end(&self, stream: Option<Stream>) -> u64 {
+        match stream {
+            Some(source) => self.ends[index(source)],
+            None => self.position.saturating_add(self.data.len() as u64),
+        }
+    }
+}
+
 #[derive(Debug, Default)]
 struct State {
-    window: VecDeque<Block>,
+    window: VecDeque<Entry>,
     next: u64,
     started: bool,
     ended: bool,
@@ -144,13 +164,15 @@ impl Streams {
             (data.len() - kept) as u64
         };
         source.prefix.dropped = source.prefix.dropped.saturating_add(extra);
+        source.next = source.next.saturating_add(data.len() as u64);
+        let ends = state.sources.each_ref().map(|item| item.next);
         let position = state.next;
         state.next = position.saturating_add(data.len() as u64);
-        state.window.push_back(Block {
+        state.window.push_back(Entry {
             stream,
             data,
             position,
-            missing: 0,
+            ends,
         });
         while state.window.len() > ITEMS
             || state
@@ -213,8 +235,19 @@ impl Streams {
     pub fn cursor(&self, position: u64) -> Cursor {
         Cursor {
             streams: self.clone(),
+            stream: None,
             position,
         }
+    }
+
+    /// Subscribe to one source of this attempt. Reject positions beyond its
+    /// observed extent, and report any evicted bytes on the first read.
+    pub fn reader(&self, stream: Stream, position: u64) -> Option<Cursor> {
+        (position <= self.state().sources[index(stream)].next).then(|| Cursor {
+            streams: self.clone(),
+            stream: Some(stream),
+            position,
+        })
     }
 
     /// Wait for the end of native drainage. This makes no claim about the tree.
@@ -241,6 +274,7 @@ impl Streams {
 #[derive(Debug)]
 pub struct Cursor {
     streams: Streams,
+    stream: Option<Stream>,
     position: u64,
 }
 
@@ -256,19 +290,48 @@ impl Cursor {
             let changed = self.streams.0.changed.notified();
             {
                 let state = self.streams.state();
-                let at = state
-                    .window
-                    .partition_point(|block| block.position + block.data.len() as u64 <= self.position);
-                if let Some(block) = state.window.get(at) {
-                    let mut result = block.clone();
-                    result.missing = block.position.saturating_sub(self.position);
-                    if self.position > block.position {
-                        let skip = (self.position - block.position) as usize;
-                        result.data = block.data[skip..].into();
-                        result.position = self.position;
+                // A different source at the head records only bytes already
+                // evicted from this stream. Skip that entire plateau.
+                let seek = match (self.stream, state.window.front()) {
+                    (Some(stream), Some(first)) if stream != first.stream => {
+                        self.position.max(first.ends[index(stream)])
                     }
-                    self.position = block.position + block.data.len() as u64;
-                    return Some(result);
+                    _ => self.position,
+                };
+                let at = state.window.partition_point(|block| block.end(self.stream) <= seek);
+                if let Some(block) = state.window.get(at) {
+                    let end = block.end(self.stream);
+                    let start = end.saturating_sub(block.data.len() as u64);
+                    let position = start.max(self.position);
+                    let missing = start.saturating_sub(self.position);
+                    let skip = (position - start) as usize;
+                    let data = if skip == 0 {
+                        block.data.clone()
+                    } else {
+                        block.data[skip..].into()
+                    };
+                    self.position = end;
+                    return Some(Block {
+                        stream: block.stream,
+                        position,
+                        missing,
+                        data,
+                    });
+                }
+                // The entire suffix was evicted. Publish its gap once, even
+                // when this source produces no further data before EOF.
+                if let Some(stream) = self.stream {
+                    let position = state.sources[index(stream)].next;
+                    if position > self.position {
+                        let missing = position - self.position;
+                        self.position = position;
+                        return Some(Block {
+                            stream,
+                            position,
+                            missing,
+                            data: Arc::default(),
+                        });
+                    }
                 }
                 if state.ended {
                     return None;

@@ -116,6 +116,13 @@ impl Reply {
                 )
             }
             Subject::Terminal(t, e, k) => (c::SUBJECT_TERMINAL, self.term_key(t, e, k).cast()),
+            Subject::Execution(t, e) => {
+                let key = c::ExecutionKey {
+                    target_id: self.text(t),
+                    execution_id: self.text(e),
+                };
+                (c::SUBJECT_EXECUTION, self.keep(key).cast())
+            }
             Subject::Target(t) => {
                 let id = self.text(t);
                 (c::SUBJECT_TARGET, self.keep(id).cast())

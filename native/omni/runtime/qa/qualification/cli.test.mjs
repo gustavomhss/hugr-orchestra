@@ -79,7 +79,7 @@ test("J6 · unknown origin stays absent on lookup", () => {
   assert.equal(existsSync(absent), false);
 });
 
-if (process.platform === "linux") {
+if (process.platform !== "darwin") {
   test("J2/J6 · two sessions share a mission, same key never reruns, closing one preserves both mission and sibling", () => {
     const origin = ["--origin", join(dir, "local")];
     const mission = invoke(["mission", "new", "Checkout", "--concurrency", "3", "--reserve-interactive", "1", ...origin]).out.trim();
@@ -106,7 +106,7 @@ if (process.platform === "linux") {
   });
 }
 
-if (process.platform === "linux") {
+if (process.platform !== "darwin") {
   test("J3 · HTTP readiness, on-demand logs and explicit stop belong to one service attempt", async () => {
     const origin = ["--origin", join(dir, "service")];
     const session = invoke(["session", "new", "Checkout", ...origin]).out.trim();
@@ -139,5 +139,15 @@ if (process.platform === "linux") {
     assert.match(err, /service-marker/);
     assert.match(out, /api · stopped/);
     assert.match(invoke(["resources", ...origin]).out, /target · 0\/4 in use/);
+  });
+}
+
+// CI builds an unsigned debug CLI. This must fail closed before creating an origin.
+if (process.platform === "darwin") {
+  test("J2 · a CLI without a Keychain application identifier cannot initialize a private origin", () => {
+    const path = join(dir, "unsigned");
+    const observed = invoke(["session", "new", "Checkout", "--origin", path], 2);
+    assert.match(observed.err, /no confirmation from the origin|origin unavailable or incompatible/);
+    assert.equal(existsSync(path), false);
   });
 }

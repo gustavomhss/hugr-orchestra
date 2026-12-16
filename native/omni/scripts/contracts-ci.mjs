@@ -40,7 +40,10 @@ try {
   if (mode === "verify") verify(ctx, receipt, directory);
   else if (mode === "rust") {
     qualifyRust(ctx, receipt, out);
-    if (ctx.platform.libc === "musl") musl(ctx, out);
+    if (ctx.platform.libc === "musl") {
+      musl(ctx, out);
+      receipt.nativeConsumers = nativeConsumers(ctx, out);
+    }
   }
   else qualifyJavaScript(ctx, receipt, out);
   receipt.sourceAfter = sourceIdentity(root);
@@ -70,6 +73,25 @@ function captured(dir, record, channel) {
   return readFileSync(path, "utf8");
 }
 
+function nativeConsumers(ctx, dir) {
+  const path = join(dir, "native-consumers.json");
+  const facts = json(path);
+  assert.equal(facts.triple, ctx.triple);
+  assert.equal(facts.supervisor.sha256, hash(ctx.paths.supervisor));
+  assert.match(facts.archive.sha256, /^[0-9a-f]{64}$/);
+  assert.deepEqual(facts.consumers.map(c => c.name), ["source", "c-client", "sdk", "with-c", "with-rust", "transitive"]);
+  const evidence = { "native-consumers.json": hash(path), "supervisor.elf.txt": hash(join(dir, "supervisor.elf.txt")) };
+  for (const { name, sha256, bytes } of facts.consumers) {
+    assert.match(sha256, /^[0-9a-f]{64}$/);
+    assert.ok(Number.isSafeInteger(bytes) && bytes > 0);
+    if (name !== "c-client") evidence[name + ".lock"] = hash(join(dir, name + ".lock"));
+    for (const suffix of [".map", ".elf.txt", ".symbols.txt"]) {
+      evidence[name + suffix] = hash(join(dir, name + suffix));
+    }
+  }
+  return evidence;
+}
+
 function verify(ctx, result, directory) {
   const receipts = requiredModes(ctx.id).map((runtime) => {
     const dir = join(directory, runtime);
@@ -81,6 +103,9 @@ function verify(ctx, result, directory) {
     assert.deepEqual(receipt.inventory, ctx.inventory);
     assert.deepEqual(receipt.artifact, ctx.artifact);
     assert.equal(hash(ctx.fixturePath), receipt.fixture.sha256);
+    if (runtime === "rust" && ctx.platform.libc === "musl") {
+      assert.deepEqual(receipt.nativeConsumers, nativeConsumers(ctx, dir), "native consumer evidence changed");
+    }
     for (const command of receipt.preparation) {
       success(command);
       captured(dir, command, "stdout");

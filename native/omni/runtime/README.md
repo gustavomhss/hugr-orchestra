@@ -28,6 +28,10 @@ go to stderr. A timeout covers the entire request.
 
 The following example uses a private local directory controlled by the
 operator. The shell variables just capture IDs printed by the CLI.
+On Windows, use a fixed local volume with a private directory and the same
+user account. On macOS the host needs a signed application identifier and
+matching Keychain access group. An unsigned debug CLI cannot create a managed
+origin there. Private runs and pipelines work without an origin.
 
 ```sh
 export HUGR_FABRIC_ORIGIN="$HOME/.fabric-checkout"

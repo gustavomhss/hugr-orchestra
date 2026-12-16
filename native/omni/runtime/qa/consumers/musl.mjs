@@ -71,6 +71,9 @@ export function musl(ctx, out) {
     writeFileSync(join(second, "Cargo.toml"), prefix("second") + '[lib]\npath="lib.rs"\n[dependencies]\nfabric-runtime-sdk=' + dep);
     writeFileSync(join(second, "lib.rs"), "pub fn accept(_: &fabric_runtime_sdk::Client) {}\n");
     const cargo = join(app, "Cargo.toml");
+    // Start with the candidate resolution. Cargo may trim unused packages and add the
+    // local app, but the actual consumer build cannot fetch or change dependencies.
+    copyFileSync(resolve("Cargo.lock"), join(app, "Cargo.lock"));
     const build = (name, feature, extra = []) => {
       const deps = name === "source" ? 'hugr-fabric={path=' + JSON.stringify(resolve("crates/hugr-fabric")) +
         '}\ntokio={version="1",features=["rt","time"]}' : 'fabric-runtime-sdk=' + dep +
@@ -78,7 +81,10 @@ export function musl(ctx, out) {
       writeFileSync(cargo, prefix(name) + '[workspace]\n[[bin]]\nname="' + name +
         '"\npath="main.rs"\n[features]\ncore=[]\nadditional=[]\ntransitive=[]\n[dependencies]\n' + deps);
       const start = performance.now();
-      run("cargo", ["rustc", "--offline", "--release", "--target", triple, "--features", feature,
+      run("cargo", ["metadata", "--offline", "--format-version", "1", "--filter-platform", triple],
+        { cwd: app, stdio: ["ignore", "ignore", "inherit"] });
+      copyFileSync(join(app, "Cargo.lock"), join(out, name + ".lock"));
+      run("cargo", ["rustc", "--frozen", "--release", "--target", triple, "--features", feature,
         "--bin", name, "--", "-C", "link-arg=-Wl,-Map=" + join(out, name + ".map"), ...extra], { cwd: app });
       execute(name, join(app, "target", triple, "release", name));
       facts.consumers.at(-1).buildMs = Math.ceil(performance.now() - start);

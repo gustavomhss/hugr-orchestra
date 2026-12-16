@@ -1,5 +1,6 @@
 //! Reference recovery under marker-controlled faults, no system-wide side effects.
 
+mod service_output;
 use super::*;
 use crate::owner::{Admission, Boot, Gate, Item, Submission};
 use std::sync::{Arc, Mutex};

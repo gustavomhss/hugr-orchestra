@@ -36,7 +36,7 @@ impl Reply {
         })
     }
 
-    fn stage(&mut self, stage: StageOutcome) -> *const c::StageOutcome {
+    fn stage(&mut self, stage: StageOutcome, id: Option<String>) -> *const c::StageOutcome {
         let facts = stage.facts;
         let launch = match facts.creation {
             Creation::Started => c::LAUNCH_STARTED,
@@ -67,10 +67,15 @@ impl Reply {
         } else {
             ptr::null()
         };
+        let execution_id = if launch == c::LAUNCH_STARTED {
+            self.string_ptr(id.as_deref())
+        } else {
+            ptr::null()
+        };
         self.keep(c::StageOutcome {
             struct_size: size_of::<c::StageOutcome>() as u32,
             launch,
-            execution_id: ptr::null(),
+            execution_id,
             root,
             error,
             diagnostic,
@@ -115,7 +120,7 @@ impl Reply {
         })
     }
 
-    pub(super) fn links(&mut self, report: Report, binary: bool) -> *const c::StageLinks {
+    pub(super) fn links(&mut self, report: Report, binary: bool, execution: Option<String>) -> *const c::StageLinks {
         let cleanup = if report.cleanup {
             c::CLEANUP_CONFIRMED
         } else if report.stages.iter().any(|stage| stage.facts.cleanup == Cleanup::Lost) {
@@ -124,7 +129,12 @@ impl Reply {
             c::CLEANUP_PENDING
         };
         let count = report.stages.len();
-        let rows = report.stages.into_iter().map(|s| self.stage(s)).collect();
+        let rows = report
+            .stages
+            .into_iter()
+            .enumerate()
+            .map(|(position, s)| self.stage(s, execution.as_ref().map(|id| format!("{id}-{position}"))))
+            .collect();
         let items = self.list(rows);
         let output = report
             .output
@@ -160,7 +170,7 @@ impl Reply {
             }
         }
         let result = outcome(report.result);
-        let stages = reply.links(report, binary);
+        let stages = reply.links(report, binary, None);
         reply.value(c::PipelineOutcome {
             struct_size: size_of::<c::PipelineOutcome>() as u32,
             result,

@@ -116,6 +116,37 @@ def check_packet_lifetimes():
     assert report.rows == (fabric.Session("here", "s1", "test", "active", "v1", None),)
 
 
+def check_output_contract():
+    from hugr_fabric._data import decode, packet
+    from hugr_fabric._request import blob
+
+    # No host is needed to check typed wire selection or copied cursor positions.
+    client = object.__new__(fabric.Origin)
+    execution = fabric.Execution("target", "exec")
+    terminal = fabric.Terminal("target", "exec", "term")
+    query = client._output_query(execution, "stderr", False, b"after")
+    assert query.subject.contents.kind == a.subject["EXECUTION"]
+    assert query.stream == a.values["STREAM"]["STDERR"]
+    query = client._output_query(terminal, None, False, None)
+    assert query.subject.contents.kind == a.subject["TERMINAL"]
+    assert query.stream == a.values["STREAM"]["PTY"]
+    for bad, stream in [("request", "stdout"), (execution, "pty"), (terminal, "stdout")]:
+        try:
+            client._output_query(bad, stream, False, None)
+        except fabric.FabricError as exc:
+            assert exc.code == "INVALID_ARGUMENT"
+        else:
+            raise AssertionError("Wrong output subject or stream was accepted")
+    item = a.OutputItemJ6(base=packet(a.OutputItem, stream=query.stream, data=blob(b"line"),
+                                      format=a.values["ITEM_FORMAT"]["BINARY_CHUNK"]),
+                          next_position=blob(b"opaque"))
+    item.base.struct_size = c.sizeof(item)
+    view = packet(a.ResultView, kind=a.kind["OUTPUT_ITEM"], value=c.addressof(item))
+    chunk = decode(view)
+    del item
+    assert chunk.next_position == b"opaque" and chunk.data == b"line" and chunk.stream == "pty"
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Assertions must be enabled")
@@ -126,6 +157,7 @@ def main():
     assert c.sizeof(a.RunRequest) == 40
     reject_partial_success()
     check_packet_lifetimes()
+    check_output_contract()
     context = driver()
     try:
         synchronous()

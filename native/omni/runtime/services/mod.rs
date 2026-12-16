@@ -239,8 +239,12 @@ impl Instance {
     }
 
     fn ready_for(&self, ready: bool) -> bool {
-        matches!(self.view.state, ServiceState::Ready)
-            || (!ready && matches!(self.view.state, ServiceState::Running | ServiceState::Unhealthy))
+        (matches!(self.view.state, ServiceState::Ready)
+            || (!ready && matches!(self.view.state, ServiceState::Running | ServiceState::Unhealthy)))
+            && self.custody.as_ref().is_some_and(|c| {
+                let facts = c.snapshot();
+                facts.root.is_none() && !facts.cancel_requested
+            })
     }
 }
 
@@ -266,6 +270,14 @@ impl Drop for Services {
 }
 
 impl Services {
+    /// Resolve a live service attempt by its exact obligation within this owner.
+    pub(crate) fn attempt(&self, obligation: u64) -> Option<&Service> {
+        self.instances
+            .values()
+            .find(|s| obligation != 0 && s.view.attempt == obligation && s.custody.is_some())
+            .map(|s| &s.view)
+    }
+
     /// Session closure and explicit mission cancellation affect the original
     /// bindings only. Cancel dependents before prerequisites.
     pub(crate) fn stop_bound(&mut self, id: &str, mission: bool) -> usize {

@@ -101,7 +101,11 @@ impl Reply {
         }
         let stages = if let Some(stage) = r.stages {
             result = pipeline::outcome(stage.result);
-            self.links(stage, r.binary)
+            self.links(
+                stage,
+                r.binary,
+                r.report.as_ref().map(|report| execution(report.receipt)),
+            )
         } else {
             ptr::null()
         };

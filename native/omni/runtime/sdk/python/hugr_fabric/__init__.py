@@ -4,7 +4,7 @@ from ._data import Chunk, CommandNotFoundError, Exit, FabricError, MemoryLimit, 
 from ._driver import driver as _driver
 from ._pipeline import Pipeline, Stage, pipeline_start as _pipeline
 from ._request import run_start as _run
-from ._facts import (Attention, Balance, Closure, Control, Endpoint, Mission, Request, Resources,
+from ._facts import (Attention, Balance, Closure, Control, Endpoint, Execution, Mission, Request, Resources,
                      Service, ServiceState, Session, Snapshot, Terminal, TerminalState)
 from ._managed import Origin
 from ._policy import Budget, Condition, Evidence
@@ -30,6 +30,6 @@ def spawn(argv, **options) -> Child:
 __all__ = ["run", "pipe", "spawn", "aio", "Child", "Chunk", "CommandNotFoundError",
            "Exit", "FabricError", "MemoryLimit", "Output", "Pipeline", "ProcessInfo", "Stage"]
 
-__all__ += ["Budget", "Condition", "Evidence", "ServiceState", "Attention", "Balance", "Check", "Closure", "Control", "Definition", "Endpoint",
+__all__ += ["Budget", "Condition", "Evidence", "ServiceState", "Attention", "Balance", "Check", "Closure", "Control", "Definition", "Endpoint", "Execution",
             "Mission", "Origin", "Request", "Resources", "Service", "Session", "Snapshot",
             "Terminal", "TerminalState", "Use"]

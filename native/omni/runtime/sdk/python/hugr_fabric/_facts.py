@@ -109,6 +109,12 @@ class Closure:
 
 
 @dataclass(frozen=True)
+class Execution:
+    target: str
+    execution: str
+
+
+@dataclass(frozen=True)
 class Terminal:
     target: str
     execution: str

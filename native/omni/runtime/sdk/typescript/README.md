@@ -85,9 +85,12 @@ try {
 Keep the original request key across reconnections. Closing a reader or
 aborting a local wait releases that observation. An authorized
 `origin.cancel(key)` requests cancellation of the managed work. Read the
-receipt for the cleanup state. To resume output, supply the last delivered
-`position` as `after` to `origin.output(key, { after })` and inspect
-`lostBefore` on every block.
+receipt for the cleanup state. Once `request.target` and `request.execution`
+are available, read `origin.output({ target, execution, stream: "stdout" })`.
+For a terminal, use `origin.output({ ...control, stream: "pty" })`.
+Resume the same attempt and stream with the previous block’s opaque
+`position` as the `after` option. Check `lostBefore` on every block, including
+an empty block that reports an entirely evicted suffix.
 
 For a managed terminal, call `session.terminal(key, command, args)` and read
 `origin.terminal(key)`. A participant takes the observed control with

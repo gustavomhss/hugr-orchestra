@@ -26,7 +26,7 @@ function scenario(t, changes = {}) {
   const submit = fact("client", 1, "submit");
   const invocation = fact("effect", 1, "invocation", { invocation: "A", parents: [identity(submit)] });
   const cut = fact("controller", 1, "fault", {
-    fault: spec.fault, window: cuts[spec.cut], confirmed: true, parents: [identity(invocation)], ...changes.cut,
+    fault: spec.fault, window: cuts[spec.cut], confirmed: true, recordingSuspended: true, parents: [identity(invocation)], ...changes.cut,
   });
   const recovered = fact("client", 2, "recovered", {
     complete: true, retained: true, authorized: true, atomic: true, state: "present",
@@ -36,6 +36,7 @@ function scenario(t, changes = {}) {
     scope: "local", simultaneous: true, requests: changes.held ?? ["C4", "P8"],
   });
   const events = [submit, invocation, cut, recovered, held];
+  if (changes.cycle) submit.parents = [identity(recovered)];
   if (changes.duplicate) events.push({ ...invocation, invocation: "B", instance: "B" });
   if (changes.reverse) events.reverse();
   const positions = events.map(e => sink.record(e));
@@ -68,7 +69,51 @@ test("c1_4c_judge_controls · simultaneous excess admission", t => {
 test("c1_4c_judge_controls · missing proof cannot pass", t => {
   for (const changes of [
     { returned: { complete: false } }, { returned: { authorized: false } }, { returned: { state: "unavailable" } },
+    { cycle: true }, { cut: { request: "foreign" } }, { cut: { recordingSuspended: false } },
     { cut: { confirmed: false } }, { cut: { parents: [] } }, { coverage: { timeout: true } },
     { coverage: { installation: "B" } }, { gap: true }, { conflict: true }, { tamper: true },
   ]) assert.equal(scenario(t, changes).verdict, "unproven");
 });
+
+// Independently describe which witnesses precede each fault in the synthetic lab.
+const windows = {
+  D01: ["prepared"], D02: ["activating"], D03: ["committing"], D04: ["commit"],
+  D05: ["invocation"], D06: ["result"], D07: ["commit", "wal-created", "checkpoint", "wal-reuse"],
+  D08: ["first-recovery", "retired", "replacement", "commit"],
+};
+for (const [cut, witnesses] of Object.entries(windows)) {
+  test("c1_4c_judge_controls · " + cut + " requires every independent witness", t => {
+    const dir = mkdtempSync(join(tmpdir(), "fabric-cut-"));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const spec = { ...plan, cut };
+    function replay(omit) {
+      const sink = observe(join(dir, String(omit)), spec, privateKey);
+      const counts = new Map();
+      function add(source, kind, fields = {}) {
+        const sequence = (counts.get(source) ?? 0) + 1;
+        counts.set(source, sequence);
+        const event = { source, kind, sequence, instance: "A", attempt: spec.attempt, request: spec.request, ...fields };
+        sink.record(event);
+        return identity(event);
+      }
+      const submit = add("client", "submit");
+      add("effect", "observing");
+      const parents = [];
+      for (const kind of witnesses) {
+        const source = { commit: "client", result: "client", invocation: "effect", retired: "observer" }[kind] ?? "controller";
+        const id = add(source, kind, { parents: [submit], invocation: "I", execution: "E", outcome: "OK" });
+        if (omit !== kind) parents.push(id);
+      }
+      const fault = add("controller", "fault", { fault: spec.fault, window: cuts[cut], confirmed: true,
+        recordingSuspended: true, parents });
+      const recovered = add("client", "recovered", { parents: [fault], authorized: true, complete: true, retained: true,
+        state: "present", atomic: true, binding: spec.installation, reference: "active", execution: "E", outcome: "OK" });
+      add("observer", "held", { scope: spec.scope, requests: ["C4", "P8"], simultaneous: true, parents: [recovered] });
+      const ranges = [...counts].map(([source, last]) => ({ source, last, instance: "A" }));
+      return judge(spec, sink.seal({ ranges, installation: spec.installation, artifact: spec.artifact,
+        complete: true, timeout: false }), publicKey);
+    }
+    assert.equal(replay().verdict, "proven");
+    for (const witness of witnesses) assert.equal(replay(witness).verdict, "unproven", witness);
+  });
+}

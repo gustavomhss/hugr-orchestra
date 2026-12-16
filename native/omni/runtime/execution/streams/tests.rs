@@ -90,3 +90,77 @@ fn pipeline_diagnostic_keeps_only_the_tail_across_reads() {
     assert!(!tail.complete);
     assert!(!streams.overflowed());
 }
+
+#[tokio::test]
+async fn replay_resumes_inside_one_source_without_recounting_other_sources() {
+    let streams = Streams::new();
+    streams.start();
+    let bytes: Arc<[u8]> = b"abc".as_slice().into();
+    streams.push(Stream::Stderr, b"skip".as_slice().into());
+    streams.push(Stream::Stdout, bytes.clone());
+    streams.push(Stream::Stderr, b"other".as_slice().into());
+    streams.push(Stream::Stdout, b"def".as_slice().into());
+    streams.finish(true);
+
+    let mut first = streams.reader(Stream::Stdout, 0).expect("first");
+    let block = first.next().await.expect("first data");
+    assert!(Arc::ptr_eq(&block.data, &bytes));
+    assert_eq!((block.position, block.missing), (0, 0));
+    assert_eq!(first.position(), 3);
+    let mut partial = streams.reader(Stream::Stdout, 2).expect("partial");
+    let tail = partial.next().await.expect("suffix");
+    assert_eq!(&*tail.data, b"c");
+    assert_eq!((tail.position, tail.missing), (2, 0));
+    for mut cursor in [first, partial, streams.reader(Stream::Stdout, 3).expect("resume")] {
+        let block = cursor.next().await.expect("second data");
+        assert_eq!(&*block.data, b"def");
+        assert_eq!((block.position, block.missing, cursor.position()), (3, 0, 6));
+        assert!(cursor.next().await.is_none());
+    }
+    assert!(streams.reader(Stream::Stdout, 7).is_none());
+    assert!(streams.reader(Stream::Stderr, 9).is_some());
+}
+
+#[tokio::test]
+async fn replay_reports_only_local_loss_including_an_entirely_evicted_suffix() {
+    let streams = Streams::new();
+    streams.start();
+    streams.push(Stream::Stdout, b"abc".as_slice().into());
+    streams.push(Stream::Stderr, b"ignored".as_slice().into());
+    for _ in 0..ITEMS {
+        streams.push(Stream::Stderr, Arc::from([1]));
+    }
+    let mut live = streams.reader(Stream::Stdout, 1).expect("live");
+    let gap = tokio::time::timeout(Duration::from_secs(2), live.next())
+        .await
+        .expect("gap visible before EOF")
+        .expect("gap");
+    assert_eq!((gap.position, gap.missing), (3, 2));
+    assert!(gap.data.is_empty());
+    let mut behind = streams.reader(Stream::Stdout, 0).expect("behind");
+    streams.push(Stream::Stdout, b"de".as_slice().into());
+    streams.finish(true);
+    for (mut cursor, lost) in [(live, 0), (behind, 3)] {
+        let next = cursor.next().await.expect("retained");
+        assert_eq!((next.position, next.missing), (3, lost));
+        assert_eq!(&*next.data, b"de");
+        assert_eq!(cursor.position(), 5);
+        assert!(cursor.next().await.is_none());
+    }
+}
+
+#[tokio::test]
+async fn terminal_gap_without_retained_bytes_is_reported_once() {
+    let streams = Streams::new();
+    streams.start();
+    streams.push(Stream::Pty, vec![0; WINDOW as usize + 1].into());
+    streams.finish(true);
+    let mut tty = streams.reader(Stream::Pty, 1).expect("tty");
+    let gap = tty.next().await.expect("terminal loss");
+    assert!(gap.data.is_empty());
+    assert_eq!(
+        (gap.missing, gap.position, tty.position()),
+        (WINDOW, WINDOW + 1, WINDOW + 1)
+    );
+    assert!(tty.next().await.is_none());
+}

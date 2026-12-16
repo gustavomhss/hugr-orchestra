@@ -32,7 +32,7 @@ pub struct Terminal {
 }
 
 impl Terminal {
-    fn key(&self) -> c::TerminalKey {
+    pub(super) fn key(&self) -> c::TerminalKey {
         c::TerminalKey {
             terminal_id: text(&self.id),
             execution: c::ExecutionKey {

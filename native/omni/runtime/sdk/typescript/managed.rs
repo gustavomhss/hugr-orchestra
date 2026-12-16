@@ -70,10 +70,17 @@ pub struct Mutation {
 }
 
 #[napi(object, object_to_js = false)]
+pub struct OutputSource {
+    pub target: String,
+    pub execution: String,
+    pub terminal: Option<String>,
+    pub stream: u32,
+    pub after: Option<napi::bindgen_prelude::Buffer>,
+}
+
+#[napi(object, object_to_js = false)]
 pub struct Query {
     pub terminal: bool,
-    pub output: bool,
-    pub after: Option<napi::bindgen_prelude::Buffer>,
     pub origin: String,
     pub key: String,
     pub cancel: bool,
@@ -173,6 +180,42 @@ impl Runtime {
         }
     }
 
+    /// Output belongs to the exact observed attempt, never to a request alias.
+    #[napi]
+    pub fn open_output<'a>(&self, env: &'a Env, tag: u32, link: &Resource, source: OutputSource) -> Result<Object<'a>> {
+        let open = self.inner.api.output_open_start.ok_or_else(incompatible)?;
+        let execution = c::ExecutionKey {
+            target_id: text(&source.target),
+            execution_id: text(&source.execution),
+        };
+        let terminal = source.terminal.as_ref().map(|id| c::TerminalKey {
+            execution,
+            terminal_id: text(id),
+        });
+        let (kind, selector) = match (source.stream, &terminal) {
+            (c::STREAM_STDOUT | c::STREAM_STDERR, None) => (c::SUBJECT_EXECUTION, from_ref(&execution).cast()),
+            (c::STREAM_PTY, Some(key)) => (c::SUBJECT_TERMINAL, from_ref(key).cast()),
+            _ => return Err(napi::Error::from_reason("Invalid output source")),
+        };
+        let subject = c::StateSubject {
+            struct_size: size_of::<c::StateSubject>() as u32,
+            kind,
+            selector,
+        };
+        let after = source.after.as_deref().map(super::command::bytes);
+        let query = c::OutputQuery {
+            struct_size: size_of::<c::OutputQuery>() as u32,
+            stream: source.stream,
+            subject: &subject,
+            options: null(),
+            after: ptr(&after),
+        };
+        // SAFETY: both keys and the optional resume position live through submission.
+        self.submit(env, tag, |id, cor, op, error| unsafe {
+            open(id, cor, link.id, &query, op, error)
+        })
+    }
+
     /// Request cancellation is separate from abandonment of the local observer.
     #[napi]
     pub fn inspect<'a>(&self, env: &'a Env, tag: u32, link: &Resource, q: Query) -> Result<Object<'a>> {
@@ -194,21 +237,6 @@ impl Runtime {
             kind: c::SUBJECT_REQUEST,
             selector: from_ref(&key).cast(),
         };
-        if q.output {
-            let open = self.inner.api.output_open_start.ok_or_else(incompatible)?;
-            let after = q.after.as_deref().map(super::command::bytes);
-            let query = c::OutputQuery {
-                struct_size: size_of::<c::OutputQuery>() as u32,
-                stream: c::STREAM_ABSENT,
-                subject: &subject,
-                options: null(),
-                after: ptr(&after),
-            };
-            // SAFETY: the request key, position, subject and query outlive submission.
-            return self.submit(env, tag, |id, cor, op, error| unsafe {
-                open(id, cor, link.id, &query, op, error)
-            });
-        }
         let query = c::StateQuery {
             struct_size: size_of::<c::StateQuery>() as u32,
             mode: if q.condition == c::CONDITION_ABSENT {

@@ -139,6 +139,7 @@ export interface Observation {
     reason: string | null;
     services: readonly ServiceInstance[] | null;
     result: PipelineResult["reason"];
+    target: string | null;
     execution: string | null;
     cancelRequested: boolean | null;
     cleanup: Cleanup;
@@ -181,6 +182,10 @@ export interface Control {
   returnTo?: Endpoint;
   actions: number;
 }
+export type OutputSource = { target: string; execution: string } & (
+  | { stream: "stdout" | "stderr"; terminal?: never }
+  | { stream: "pty"; terminal: string }
+);
 export interface Attention { notice: string; pending: boolean; prompt?: string; decision?: string }
 export interface Session {
   terminal(key: string, command: string, args?: readonly string[],
@@ -193,7 +198,7 @@ export interface Origin {
   ask(state: Control, notice: string, prompt?: string): Promise<Attention>;
   resolve(state: Control, notice: string, decision?: string): Promise<Attention>;
   write(state: Control, data: string | Uint8Array, notice?: string): Promise<void>;
-  output(key: string, options?: {after?: Uint8Array; signal?: AbortSignal}):
+  output(source: OutputSource, options?: {after?: Uint8Array; signal?: AbortSignal}):
     AsyncIterable<{stream: Stream; data: Uint8Array; position: Uint8Array; lostBefore?: bigint}>;
 }
 

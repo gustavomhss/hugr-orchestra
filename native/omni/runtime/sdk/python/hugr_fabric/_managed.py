@@ -7,7 +7,7 @@ import ctypes as c
 from . import _abi as a
 from ._data import FabricError, invalid, packet
 from ._driver import driver
-from ._facts import Control, Endpoint, Mission, Resource, Service, Session, Terminal
+from ._facts import Control, Endpoint, Execution, Mission, Request, Resource, Service, Session, Terminal
 from ._pipeline import pipeline_start
 from ._request import blob, command, ns, number, optional, run_start
 from ._service import environment, prerequisites
@@ -116,6 +116,9 @@ class Origin:
             kind, ptr = "MISSION", identity(value)
         elif isinstance(value, Session):
             kind, ptr = "SESSION", identity(value)
+        elif isinstance(value, Execution):
+            kind = "EXECUTION"
+            ptr = c.pointer(a.ExecutionKey(blob(value.target), blob(value.execution)))
         elif isinstance(value, Service):
             kind = "SERVICE_INSTANCE"
             ptr = c.pointer(packet(a.ServiceTarget, service_id=blob(value.name),
@@ -196,10 +199,28 @@ class Origin:
                       controlled=c.pointer(controlled))
         await self._ctx.start(self._api.write_start, c.byref(opts), c.byref(blob(data))).wait()
 
-    async def output(self, subject, *, stream="absent", lines=False, after=None):
+    def _output_query(self, subject, stream, lines, after):
+        if isinstance(subject, (Service, Request)):
+            if subject.origin != self.origin or not subject.target or not subject.execution:
+                raise FabricError("STALE_STATE", "Obtain the execution identity from this origin")
+            subject = Execution(subject.target, subject.execution)
+        if isinstance(subject, Terminal):
+            stream = "pty" if stream is None else stream
+            valid = stream == "pty"
+        elif isinstance(subject, Execution):
+            stream = "stdout" if stream is None else stream
+            valid = stream in ("stdout", "stderr")
+        else:
+            valid = False
+        if not valid or (after is not None and (not isinstance(after, bytes) or not after)):
+            raise FabricError("INVALID_ARGUMENT", "Select one execution stream or terminal PTY and its own position")
         options = packet(a.OutputOptions, view=enum("VIEW", "lines" if lines else "chunks"))
-        query = packet(a.OutputQuery, subject=c.pointer(self._subject(subject)),
-                       stream=enum("STREAM", stream), options=c.pointer(options), after=optional(after))
+        return packet(a.OutputQuery, subject=c.pointer(self._subject(subject)),
+                      stream=enum("STREAM", stream), options=c.pointer(options), after=optional(after))
+
+    async def output(self, subject, *, stream=None, lines=False, after=None):
+        """Use the position of the last consumed chunk for this exact stream."""
+        query = self._output_query(subject, stream, lines, after)
         cursor = await self._submit(self._api.output_open_start, query)
         if not isinstance(cursor, Resource) or cursor.value is not None:
             raise invalid()
@@ -209,6 +230,8 @@ class Origin:
                 item = await read.wait()
                 if item is None:
                     return
+                if not item.next_position or enum("STREAM", item.stream) != query.stream:
+                    raise invalid()
                 yield item
         finally:
             cursor.close()

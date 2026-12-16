@@ -34,6 +34,7 @@ pub struct State {
     pub reason: u32,
     pub outcome: u32,
     pub cancel_state: u32,
+    pub target: Option<String>,
     pub execution: Option<String>,
 }
 
@@ -72,6 +73,7 @@ impl Borrowed<'_> {
             reason: item.reason,
             outcome: item.result,
             cancel_state: item.cancel_state,
+            target: self.optional(item.target_id)?,
             execution,
         });
         Ok(())

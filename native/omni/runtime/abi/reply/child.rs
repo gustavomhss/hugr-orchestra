@@ -3,15 +3,29 @@ use super::{Reply, c};
 use hugr_fabric::{ControlMember, Data, FreezeOutcome, ProcessInfo, SelectiveStopOutcome, Stream};
 
 impl Reply {
-    pub(crate) fn positioned(stream: u32, bytes: Vec<u8>, lost_before: u64, position: u64) -> Self {
+    pub(crate) fn positioned(
+        stream: u32,
+        bytes: Vec<u8>,
+        lost_before: u64,
+        position: Vec<u8>,
+        line: Option<bool>,
+    ) -> Self {
         let mut reply = Self::empty(c::KIND_OUTPUT_ITEM);
         let data = reply.buffer(bytes);
-        let next_position = reply.buffer(position.to_be_bytes().to_vec());
+        let next_position = reply.buffer(position);
+        let mut flags = if lost_before > 0 { c::OUTPUT_HAS_LOST_BEFORE } else { 0 };
+        if line == Some(true) {
+            flags |= c::OUTPUT_CONTINUES;
+        }
         let base = c::OutputItem {
             struct_size: size_of::<c::OutputItemJ6>() as u32,
             stream,
-            format: c::ITEM_FORMAT_BINARY_CHUNK,
-            flags: if lost_before != 0 { c::OUTPUT_HAS_LOST_BEFORE } else { 0 },
+            format: if line.is_some() {
+                c::ITEM_FORMAT_UTF8_LINE
+            } else {
+                c::ITEM_FORMAT_BINARY_CHUNK
+            },
+            flags,
             lost_before,
             data,
         };

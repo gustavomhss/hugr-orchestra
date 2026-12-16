@@ -1,6 +1,6 @@
 from typing import AsyncGenerator, Sequence
 from . import (_Command, _Data, Attention, Chunk, Closure, Control, Definition, Condition, Use,
-               Endpoint, Mission, Request, Service, Session, Snapshot, Terminal)
+               Endpoint, Execution, Mission, Request, Service, Session, Snapshot, Terminal)
 
 class Origin:
     origin: str
@@ -40,5 +40,5 @@ class Origin:
     async def take(self, current: Control, *, notice: str | None = ...) -> Control: ...
     async def transfer(self, current: Control, recipient: Endpoint, *, notice: str | None = ...) -> Control: ...
     async def write(self, current: Control, data: _Data, *, notice: str | None = ...) -> None: ...
-    def output(self, subject: str | Terminal, *, stream: str = ..., lines: bool = ...,
+    def output(self, subject: Request | Execution | Service | Terminal, *, stream: str | None = ..., lines: bool = ...,
                after: bytes | None = ...) -> AsyncGenerator[Chunk, None]: ...

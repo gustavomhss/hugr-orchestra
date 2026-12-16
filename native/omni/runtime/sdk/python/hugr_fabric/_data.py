@@ -39,6 +39,7 @@ class Chunk:
     data: bytes | str
     lost_before: int
     continues: bool
+    next_position: bytes | None = None
 
 
 @dataclass(frozen=True)
@@ -124,8 +125,12 @@ def decode(view):
     if view.kind == a.kind["OUTPUT_ITEM"]:
         chunk = read(c.cast(view.value, c.POINTER(a.OutputItem)))
         text = name("ITEM_FORMAT", chunk.format) != "BINARY_CHUNK"
+        position = None
+        if chunk.struct_size >= c.sizeof(a.OutputItemJ6):
+            extended = c.cast(view.value, c.POINTER(a.OutputItemJ6)).contents
+            position = copy(extended.next_position)
         return Chunk(name("STREAM", chunk.stream).lower(), copy(chunk.data, text),
-                     chunk.lost_before, bool(chunk.flags & a.flags["OUTPUT"]["CONTINUES"]))
+                     chunk.lost_before, bool(chunk.flags & a.flags["OUTPUT"]["CONTINUES"]), position)
     if view.kind == a.kind["TREE_SAMPLE"]:
         sample = read(c.cast(view.value, c.POINTER(a.TreeSample)))
         flags = a.flags["PROCESS"]

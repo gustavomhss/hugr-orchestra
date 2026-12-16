@@ -30,6 +30,14 @@ impl Inputs {
         let sel = subject.selector;
         match subject.kind {
             c::SUBJECT_ORIGIN if sel.is_null() => Ok(Subject::Origin),
+            c::SUBJECT_EXECUTION => {
+                let e = self.fixed(sel.cast::<c::ExecutionKey>())?;
+                let target = self.text(e.target_id)?;
+                if target != link.target() {
+                    return Err(BAD);
+                }
+                Ok(Subject::Execution(target, self.text(e.execution_id)?))
+            }
             c::SUBJECT_TARGET => {
                 let target = self.text(self.fixed(sel.cast())?)?;
                 if target != link.target() {

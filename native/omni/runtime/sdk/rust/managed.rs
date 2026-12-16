@@ -64,6 +64,8 @@ pub struct Request {
     pub result: Option<u32>,
     /// Confirmed attempt when available.
     pub execution: Option<String>,
+    /// Exact target of this attempt, when available.
+    pub target: Option<String>,
     /// Native exit code, when observed.
     pub code: Option<u32>,
     /// Preserved stdout bytes, distinct from an unavailable capture.
@@ -124,38 +126,6 @@ impl Client {
 }
 
 impl Origin {
-    /// Read a live request without replaying it. Pass the prior block's opaque position to resume.
-    pub async fn output(&self, key: &str, after: Option<&[u8]>) -> Result<crate::child::Cursor, Error> {
-        let op = {
-            let key = self.key(key);
-            let subject = c::StateSubject {
-                struct_size: size_of::<c::StateSubject>() as u32,
-                kind: c::SUBJECT_REQUEST,
-                selector: ptr::from_ref(&key).cast(),
-            };
-            let after = after.map(bytes);
-            self.send(
-                self.handle.context.api.output_open_start,
-                &c::OutputQuery {
-                    struct_size: size_of::<c::OutputQuery>() as u32,
-                    stream: c::STREAM_ABSENT,
-                    subject: &subject,
-                    after: optional(&after),
-                    options: ptr::null(),
-                },
-            )?
-        };
-        let receipt = op.await?;
-        let view = receipt.checked(c::KIND_CURSOR)?;
-        if view.resource_kind != c::RESOURCE_CURSOR {
-            return Err(INVALID);
-        }
-        Ok(crate::child::Cursor {
-            context: self.handle.context.clone(),
-            id: receipt.claim(c::RESOURCE_CURSOR)?,
-        })
-    }
-
     fn send<T>(&self, entry: Option<SendCall<T>>, request: &T) -> Result<Operation, Error> {
         let send = entry.ok_or(INVALID)?;
         let ctx = &self.handle.context;
@@ -342,6 +312,7 @@ impl Receipt {
             key: self.text(state.key.request_id)?,
             state: state.state,
             execution: None,
+            target: self.optional_text(state.target_id)?,
             code: None,
             stdout: None,
             stderr: None,
@@ -367,7 +338,9 @@ impl Receipt {
     }
 }
 
+mod output;
 mod services;
+pub use output::Source;
 pub use services::Service;
 mod terminal;
 pub use terminal::{Endpoint, Terminal};

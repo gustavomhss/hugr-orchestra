@@ -22,6 +22,7 @@ pub struct Chunk {
 pub struct Cursor {
     pub(crate) context: Arc<Context>,
     pub(crate) id: u64,
+    pub(crate) managed: bool,
 }
 
 impl Drop for Cursor {
@@ -57,6 +58,7 @@ impl Child {
         Ok(Cursor {
             context: self.context.clone(),
             id,
+            managed: false,
         })
     }
 }
@@ -79,10 +81,20 @@ impl Cursor {
         let item = receipt.read(view.value.cast::<c::OutputItem>())?;
         let position = if item.struct_size >= size_of::<c::OutputItemJ6>() as u32 {
             let extended = receipt.read(view.value.cast::<c::OutputItemJ6>())?;
-            Some(receipt.copy(extended.next_position)?)
+            let bytes = receipt.copy(extended.next_position).map_err(|error| {
+                if self.managed {
+                    Error::Status(c::STATUS_INCOMPATIBLE_ABI)
+                } else {
+                    error
+                }
+            })?;
+            Some(bytes)
         } else {
             None
         };
+        if self.managed && position.as_ref().is_none_or(Vec::is_empty) {
+            return Err(Error::Status(c::STATUS_INCOMPATIBLE_ABI));
+        }
         Ok(Some(Chunk {
             stream: item.stream,
             format: item.format,

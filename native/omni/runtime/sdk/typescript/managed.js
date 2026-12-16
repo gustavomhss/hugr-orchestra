@@ -2,13 +2,7 @@
 // a stale control version, even when the same participant still has control.
 import { Buffer } from "node:buffer";
 
-export function terminalActions({ link, origin, check, submit, checked, literal }) {
-  async function inspect(key, signal, output, after) {
-    check(literal(key, "key").length > 0, "A request key is required");
-    const q = { origin, key, condition: 0, cancel: false, output, terminal: !output, after };
-    return checked(await submit(signal, (api, id) => api.inspect(id, link, q)));
-  }
-
+export function terminalActions({ link, origin, FabricError, check, submit, checked, literal }) {
   async function change(verb, state, details) {
     const { target, execution, terminal, version } = state;
     for (const field of [target, execution, terminal, version]) literal(field, "terminal version or identity");
@@ -18,7 +12,9 @@ export function terminalActions({ link, origin, check, submit, checked, literal 
 
   return {
     async terminal(key, { signal } = {}) {
-      const reply = await inspect(key, signal, false);
+      check(literal(key, "key").length > 0, "A request key is required");
+      const q = { origin, key, condition: 0, cancel: false, terminal: true };
+      const reply = checked(await submit(signal, (api, id) => api.inspect(id, link, q)));
       return { control: reply.control ?? null, attention: reply.attention ?? null, gap: Boolean(reply.gap) };
     },
     async take(state, notice) {
@@ -38,16 +34,22 @@ export function terminalActions({ link, origin, check, submit, checked, literal 
       check(typeof data === "string" || data instanceof Uint8Array, "Expected string or Uint8Array");
       await change("write", state, { data: Buffer.from(data), notice });
     },
-    async *output(key, { after, signal } = {}) {
-      if (after !== undefined) check(after instanceof Uint8Array, "Invalid output position");
-      const opened = await inspect(key, signal, true, after === undefined ? undefined : Buffer.from(after));
-      const cursor = opened.handle;
+    async *output(source, { after, signal } = {}) {
+      const { target, execution, terminal, stream } = source ?? {};
+      const id = [null, "stdout", "stderr", "pty"].indexOf(stream);
+      check(id > 0, "Expected stdout, stderr or pty");
+      check(literal(target, "target").length && literal(execution, "execution").length, "Missing execution identity");
+      check(stream === "pty" ? literal(terminal, "terminal").length : terminal === undefined, "Invalid terminal identity");
+      if (after !== undefined) check(after instanceof Uint8Array && after.length, "Invalid output position");
+      const query = { target, execution, terminal, stream: id, after: after === undefined ? undefined : Buffer.from(after) };
+      const { handle: cursor } = checked(await submit(signal, (api, tag) => api.openOutput(tag, link, query)));
       try {
         for (;;) {
-          const item = checked(await submit(signal, (host, id) => host.childCall(id, cursor, "read")));
+          const item = checked(await submit(signal, (host, tag) => host.childCall(tag, cursor, "read")));
           if (item.end) return;
-          const stream = [null, "stdout", "stderr", "pty"][item.stream];
-          check(stream && item.position, "Invalid cursor response");
+          if (item.stream !== id || !item.position?.length) {
+            throw new FabricError("INCOMPATIBLE_ABI", "Missing output position or mismatched stream");
+          }
           yield {
             stream, data: item.stdout, position: item.position,
             lostBefore: item.lostBefore === undefined ? undefined : BigInt(item.lostBefore),
