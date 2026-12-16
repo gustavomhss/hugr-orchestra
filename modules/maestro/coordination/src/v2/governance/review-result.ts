@@ -152,7 +152,7 @@ function decodeReply(text: string, facts?: PRFacts) {
   if (facts && json && typeof json === "object" && "checks" in json && json.checks === "host") {
     if ("candidate" in json) {
       const { candidate, ...judgment } = json
-      if (!facts.candidate || candidate !== facts.candidate || facts.routing.profile.id !== "pr") return
+      if (!facts.candidate || !/^[a-f0-9]{64}$/.test(facts.candidate) || candidate !== "host" || facts.routing.profile.id !== "pr") return
       // Reject mixed drafts. Never overwrite conflicting model claims with host values.
       if (["routing", "scope", "profile", "tier", "overlays"].some((key) => Object.hasOwn(json, key))) return
       return Option.getOrUndefined(decodeCard({

@@ -158,7 +158,6 @@ export type Stages = {
 }
 
 export type Input = {
-  readonly prCandidate?: string
   readonly completion?: "governed" | "card-only" | "report"
   /** New report admissions only; runs once before the final lead turn, under the original request lifetime. */
   readonly afterConfirmed?: (context: ReviewVariantsV2.Context, stages: ReviewVariantsV2.Stages) => Effect.Effect<ReviewVariantsV2.Result, Tool.Failure, Scope.Scope>
@@ -230,8 +229,8 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
   const report = input.completion === "report"
   if (report && input.repositoryFiles === undefined)
     return yield* new Tool.Failure({ message: "ReviewRequestRejected: engagement-source-unavailable. A report requires captured file authority." })
-  const candidate = cardOnly ? input.prCandidate : undefined
-  const routeLabel = candidate ? "Routing record (host reference only)" : "Routing record (embed it verbatim as the card's routing)"
+  const compactPR = cardOnly && input.request.profile === "pr"
+  const routeLabel = compactPR ? "Routing record (host reference only)" : "Routing record (embed it verbatim as the card's routing)"
   const standalone = cardOnly || report
   const authority = input.repositoryFiles === undefined ? undefined : new Set(input.repositoryFiles)
   const catalog = input.catalog
@@ -444,11 +443,11 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
           "Include humanDecisions, an array of at most 16 unresolved decisions. Each entry has status: pending, question (up to 240 characters) and reason (up to 480 characters). Use findingID only for an exact confirmed finding in this report. Use an empty array if there are no decisions. Keep unverified observations in questions.",
         ] : []),
         `Scope: ${JSON.stringify(input.facts.scope)}`,
-        candidate ? [
+        compactPR ? [
           "Return the compact native PR draft in review-result. The host attaches routing, profile, tier, overlays, scope and checks for this candidate. Omit those metadata fields except the checks reference below.",
-          'Copy candidate and "checks":"host" exactly. Replace the outcome and verdict placeholders with your own decision. For blocked reviews omit verdict. Copy all host blockers. Fill every array, including risks even when empty. Report only coverage you examined and explain gaps.',
+          'Use exactly "candidate":"host" and "checks":"host". The host identifies the reviewed revision from this finish turn. Do not copy a digest. Replace the outcome and verdict placeholders with your own decision. For blocked reviews omit verdict. Copy all host blockers. Fill every array, including risks even when empty. Report only coverage you examined and explain gaps.',
           "PR draft shape: " + JSON.stringify({
-            candidate, checks: "host", outcome: "<done or blocked>", verdict: "<APPROVE, FIX_FIRST or REJECT>",
+            candidate: "host", checks: "host", outcome: "<done or blocked>", verdict: "<APPROVE, FIX_FIRST or REJECT>",
             findings: [], questions: [], coverage: { examined: [], notExamined: [] },
             handoffs: [], blockers: checkFacts.blockers, risks: [], nextActions: [],
           }),

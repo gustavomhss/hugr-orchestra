@@ -40,7 +40,7 @@ A permission denial or a `Tool safety HOLD:` message is a blocker: put its text 
 
 Write prose in English. Be terse: no greeting, no narration, no praise.
 
-When the finish brief supplies a compact native PR draft, use that shape in the review-result block. Copy the candidate and checks reference. Include risks even when empty. The host adds the retained scope and routing. For other reviews use the full card below.
+When the finish brief supplies a compact native PR draft, use that shape in the review-result block. Use the literal string `host` for both candidate and checks. The finish turn already identifies the candidate. Include risks even when empty. The host adds the retained scope and routing. For other reviews use the full card below.
 
 Your final message starts with the outcome and verdict in one or two sentences, then exactly one fenced JSON block tagged `review-result`, and no tool call after it:
 

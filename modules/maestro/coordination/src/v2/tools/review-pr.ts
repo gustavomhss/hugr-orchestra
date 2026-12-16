@@ -122,6 +122,8 @@ export const run = Effect.fn("ReviewPRRequestV2.run")(function* (params: Input, 
           yield* ReviewPREvidenceV2.recheck(git, worktree, prepared)
           first = false
         }
+        // Binding is established by the candidate-specific lead and finish prompt, never by a model echo.
+        if (turn.key === "finish" && child !== lead) return yield* failure("pr-finish-identity", "unexpected finish session")
         const prompt = promptID(child, turn.key)
         yield* sessions.prompt({ id: prompt, sessionID: child, prompt: { text: brief }, delivery: "queue", resume: false }).pipe(
           Effect.mapError(() => failure("pr-prompt-refused", "review prompt refused")))
@@ -137,7 +139,7 @@ export const run = Effect.fn("ReviewPRRequestV2.run")(function* (params: Input, 
     const scope = { base: prepared.baseSHA, head: prepared.headSHA, files: prepared.changedPaths.length,
       changedLines: prepared.changes.reduce((sum, change) => sum + change.added.length + change.removed, 0) }
     const ran = yield* Effect.scoped(ReviewFanoutV2.run({
-      completion: "card-only", prCandidate: candidate, request: { stage: "code", profile: "pr", settings, ...(params.tier ? { tier: params.tier } : {}) },
+      completion: "card-only", request: { stage: "code", profile: "pr", settings, ...(params.tier ? { tier: params.tier } : {}) },
       base: { files: prepared.baseFiles }, head: { files: prepared.headFiles, changes: prepared.changes },
       catalog, stages: input.stages, skills: yield* input.services.atlas.skills.list(),
       fs: input.services.atlas.fs, store: input.services.store, verifierModel: "same", cache, reviewed: prepared.headSHA,
@@ -145,6 +147,7 @@ export const run = Effect.fn("ReviewPRRequestV2.run")(function* (params: Input, 
         ...(params.prText === undefined ? {} : { prText: params.prText }), diff: prepared.diff, rules, scope, record: [] },
     }, port))
     if (ran.status !== "ran") return yield* failure("pr-unaddressed", "unexpected first-round state")
+    if (ran.lead !== lead) return yield* failure("pr-finish-identity", "unexpected review lead")
     const limited = (yield* input.services.store.scope(lead))?.prStage === "limited"
     const facts = { candidate, method: ran.method, routing: ran.routing, scope, confirmed: ran.confirmed, checkFacts: ran.checkFacts,
       outcomes: ran.outcomes, ...(limited ? { budgetLimited: true as const } : {}) }

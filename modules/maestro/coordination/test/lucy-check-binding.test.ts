@@ -98,7 +98,7 @@ test.skipIf(process.platform === "win32")("the native PR brief produces a candid
       const shape = JSON.parse(line.slice(prefix.length))
       expect(shape.risks).toEqual([])
       expect(shape.checks).toBe("host")
-      expect(shape.candidate).toMatch(/^[0-9a-f]{64}$/)
+      expect(shape.candidate).toBe("host")
       const result = { ...shape, outcome: card.outcome, verdict: card.verdict, coverage: card.coverage }
       return ["```review-result", JSON.stringify(result), "```"].join("\n")
     },

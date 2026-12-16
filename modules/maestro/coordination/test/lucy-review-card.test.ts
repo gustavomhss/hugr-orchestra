@@ -373,7 +373,7 @@ test("budget closure preserves the actual blockers and coverage of a valid block
 
 const candidate = "b".repeat(64)
 const compact = {
-  candidate, checks: "host", outcome: "done", verdict: "APPROVE",
+  candidate: "host", checks: "host", outcome: "done", verdict: "APPROVE",
   findings: [], questions: [], coverage: { examined: ["duration.py"], notExamined: [] },
   handoffs: [], blockers: [], risks: ["Only elapsed seconds were exercised."], nextActions: [],
 }
@@ -392,6 +392,9 @@ test("a compact PR draft retains judgment and uses the bound candidate's complet
 })
 
 test("a missing risks list stays invalid even with a complete host budget", () => {
+  const broken = reply(compact).replace('"candidate":"host"', '"candidate":"' + candidate)
+  expect(() => ReviewCardV2.validatePRDraft(broken, { ...pr, candidate })).toThrow("malformed-card")
+  expect(() => ReviewCardV2.validatePRDraft(reply(compact), { ...pr, candidate: "invalid" })).toThrow("malformed-card")
   const observed = reply({ ...draft, risks: undefined }).replace('"itemsPerLens":1', '"itemsPerLens":1,"itemsPerLens":1')
   expect(() => ReviewCardV2.validatePRDraft(observed, { ...pr, candidate })).toThrow("malformed-card")
   for (const patch of [
