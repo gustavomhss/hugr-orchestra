@@ -64,6 +64,7 @@ const steps = [
   { name: "skill blocks (static)", on: lint, cmd: () => ["node", "scripts/readme-check/check.mjs", "--static", ...skillDocs()] },
   { name: "Fabric contracts (types)", on: lint, cmd: tsc("contracts/tsconfig.json") },
   { name: "Fabric contracts", cmd: ["node", "--experimental-strip-types", "--test", "contracts/v1.test.mjs"] },
+  { name: "Fabric runtime ABI catalog", cmd: ["node", "--test", "runtime/abi/catalog/catalog.test.mjs"] },
   { name: "tsc", on: lint, cmd: tsc("bindings/node/tsconfig.json") },
   { name: "tsc (tests)", on: lint, cmd: tsc("bindings/node/test/tsconfig.json") },
   { name: "service CLI", on: lint, cmd: ["node", "--test", "bindings/node/cli/test/args.test.cjs", "bindings/node/cli/test/client.test.cjs", "bindings/node/cli/test/install.test.cjs", "bindings/node/cli/test/shell.test.cjs", "bindings/node/cli/test/sessions.test.cjs", "bindings/node/cli/test/shell-guard.test.cjs"] },
@@ -74,6 +75,9 @@ const steps = [
   // The suite on this OS.
   { name: "build", cmd: ["cargo", "build", "--workspace", "--bins"] },
   { name: "build addon", cmd: ["cargo", "build", "-p", "hugr-fabric-node"] },
+  { name: "Fabric recovery evidence controls", cmd: ["node", "--test", "runtime/qa/evidence/controls.test.mjs", "runtime/sdk/agent/agent.test.mjs"] },
+  { name: "Fabric native provider", cmd: ["cargo", "build", "--locked", "-p", "fabric-runtime-abi", "-p", "fabric-runtime-typescript"] },
+  { name: "installed Fabric consumers", cmd: ["node", "runtime/qa/qualification/installed.mjs"] },
   // The teeth of the docs-block checker. Its run cases need the workspace binaries and the addon built above, and network
   // once for TypeScript; the lint lane already fetches TypeScript, so Linux only.
   { name: "readme-check teeth", on: lint, cmd: ["node", "--test", "scripts/readme-check/check.test.mjs"] },
@@ -89,6 +93,18 @@ const steps = [
 
   { name: "quarantine (bun Windows)", on: ["windows"], cmd: bun("test", "bindings/node/test/quarantine-windows.test.ts"), env: checkoutSupervisor },
   { name: "selective stop (bun Windows)", on: ["windows"], cmd: bun("test", "bindings/node/test/selective-stop-windows.test.ts"), env: checkoutSupervisor },
+
+  // Isolate the unpublished cryptographic provider from ordinary builds.
+  ...(process.env.GITHUB_EVENT_NAME === "workflow_dispatch" && !filter.length ? [
+    { name: "Fabric LIB1 protobuf compiler", on: lint, run: () => {
+      if (spawnSync("protoc", ["--version"], { stdio: "inherit" }).status === 0) return null;
+      const setup = spawnSync("sudo", ["apt-get", "install", "-y", "protobuf-compiler"], { stdio: "inherit" });
+      return setup.status === 0 ? null : "protoc is required to qualify the isolated provider";
+    } },
+    { name: "Fabric LIB1 isolated provider", on: lint,
+      cmd: ["cargo", "test", "--locked", "--manifest-path", "runtime/transport/link/qualification/Cargo.toml",
+        "--target-dir", resolve(target, "link-qualification")] },
+  ] : []),
 
   // Release only.
   { name: "musl executables", on: ["linux"], release: true, cmd: ["cargo", "build", "--release", "-p", "fabric-supervisor", "-p", "fabric-service", "--target", "x86_64-unknown-linux-musl"] },

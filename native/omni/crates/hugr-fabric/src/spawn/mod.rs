@@ -12,6 +12,10 @@ mod sys;
 mod tests;
 mod validate;
 
+pub(crate) fn check_request(request: &Request) -> Result<(), Error> {
+    validate::check(request, HOST)
+}
+
 use std::ffi::OsString;
 use std::path::PathBuf;
 use std::time::Duration;

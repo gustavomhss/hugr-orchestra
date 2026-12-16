@@ -113,17 +113,35 @@ impl Attempt {
 /// One `Spawn` round trip on `sup`: creates the pipes, hands the child's ends over, and returns the
 /// host's ends with the tree (rolled back if the host cannot take its terminal ends).
 pub(super) fn spawn_on(sup: &Arc<Gen>, spec: Spec) -> Result<Spawned, Error> {
+    spawn_tracking(sup, spec, None)
+}
+
+pub(super) fn spawn_tracking(
+    sup: &Arc<Gen>,
+    spec: Spec,
+    failure: Option<&mut super::SpawnFailure>,
+) -> Result<Spawned, Error> {
+    spawn_linked(sup, spec, failure, super::Link::default())
+}
+
+pub(super) fn spawn_linked(
+    sup: &Arc<Gen>,
+    spec: Spec,
+    mut failure: Option<&mut super::SpawnFailure>,
+    link: super::Link,
+) -> Result<Spawned, Error> {
+    use super::SpawnFailure;
     sup.home()?;
     let pty = match spec.mode {
         Mode::Pty(size) => Some((size.cols, size.rows)),
         Mode::Pipe => None,
     };
-    let piped = pty.is_none() && spec.stdin == Stdin::Pipe;
+    let piped = pty.is_none() && (spec.stdin == Stdin::Pipe || link.input.is_some());
     let merged = pty.is_none() && spec.merge_stderr;
     let (host, handles, fds) = match pty {
         Some(_) => ([None, None, None], [0; 3], Vec::new()),
         None => {
-            let created = pipes(piped, merged);
+            let created = pipes(piped, merged, link);
             let (host, child) = created.map_err(|e| Error::host_ends("cannot create the child's pipes", &e))?;
             let given = sup.chan().hand_over(child);
             let (handles, fds) = given.map_err(|e| Error::host_ends("cannot pass the pipes to the supervisor", &e))?;
@@ -151,17 +169,28 @@ pub(super) fn spawn_on(sup: &Arc<Gen>, spec: Spec) -> Result<Spawned, Error> {
             verbatim: spec.verbatim.map(OsString::into_encoded_bytes),
         })
     };
+    if let Some(track) = failure.as_deref_mut() {
+        *track = SpawnFailure::Unknown;
+    }
     let answer = sup
         .call(Want::Spawn { pty: pty.is_some() }, 0, frame, fds)
         .inspect_err(|_| {
             // An error with the generation alive means nothing was sent (too big, admission): take the ends back.
             if sup.alive() {
                 sup.chan().reclaim(handles);
+                if let Some(track) = failure.as_deref_mut() {
+                    *track = SpawnFailure::NotSent;
+                }
             }
         });
     let (id, pid, ends, life) = match answer? {
         Answer::Spawned { id, pid, ends, life } => (id, pid, ends, life),
-        Answer::Failed { code, errno, msg } => return Err(failed(code, errno, &msg, &program.to_string_lossy())),
+        Answer::Failed { code, errno, msg } => {
+            if let Some(track) = failure {
+                *track = SpawnFailure::Rejected;
+            }
+            return Err(failed(code, errno, &msg, &program.to_string_lossy()));
+        }
         _ => {
             return Err(Error::supervisor_refused(
                 "Spawn",
@@ -170,6 +199,9 @@ pub(super) fn spawn_on(sup: &Arc<Gen>, spec: Spec) -> Result<Spawned, Error> {
             ));
         }
     };
+    if failure.is_some() {
+        life.send_modify(|state| state.managed = true);
+    }
     let tree = Tree::new(sup.clone(), id, life, cfg!(unix) && pty.is_some());
     let stdio = match (ends, host) {
         (Some(ends), _) => sup.chan().pty(ends),
@@ -179,8 +211,12 @@ pub(super) fn spawn_on(sup: &Arc<Gen>, spec: Spec) -> Result<Spawned, Error> {
     match stdio {
         Ok(stdio) => Ok(Spawned { tree, pid, stdio }),
         Err(e) => {
-            // The tree exists in the supervisor: end it (dropping it then sends Release).
-            tree.stop_detached(Duration::ZERO);
+            // A managed caller must retain the registration until a receipt or explicit channel loss.
+            if let Some(track) = failure {
+                *track = SpawnFailure::Assembly(Box::new(tree));
+            } else {
+                tree.stop_detached(Duration::ZERO);
+            }
             Err(Error::host_ends(
                 "cannot take the terminal ends of the started program",
                 &e,
@@ -192,11 +228,21 @@ pub(super) fn spawn_on(sup: &Arc<Gen>, spec: Spec) -> Result<Spawned, Error> {
 /// The host's and the child's ends, in stdin, stdout, stderr order (stdout is always a pipe).
 type Ends3 = [Option<Pipe>; 3];
 
-fn pipes(piped: bool, merged: bool) -> std::io::Result<(Ends3, Ends3)> {
-    let (in_host, in_child) = match piped {
-        true => sys::pipe().map(|(r, w)| (Some(w), Some(r)))?,
-        false => (None, None),
+fn pipes(piped: bool, merged: bool, link: super::Link) -> std::io::Result<(Ends3, Ends3)> {
+    let (in_host, in_child) = match link.input {
+        Some(input) => (None, Some(input)),
+        None if piped => sys::pipe().map(|(r, w)| (Some(w), Some(r)))?,
+        None => (None, None),
     };
+    // When stdout goes directly to the next stage, only the diagnostic has a host reader.
+    // The managed pump labels that single host channel Stderr.
+    if let Some(output) = link.output {
+        let (err_host, err_child) = sys::pipe()?;
+        return Ok((
+            [in_host, Some(err_host), None],
+            [in_child, Some(output), Some(err_child)],
+        ));
+    }
     let (out_r, out_w) = sys::pipe()?;
     let (err_host, err_child) = match merged {
         true => (None, None),

@@ -1,0 +1,103 @@
+{
+  "abi": [1, 0],
+  "calling_convention": "C",
+  "returns": "Status",
+  "negotiation": {
+    "symbol": "hugr_fabric_get_api_v1",
+    "params": [["major","uint32_t"], ["info",{"mut":"ApiInfoV1"}]],
+    "fixed": [
+      ["struct_size","uint32_t"], ["abi_major","uint32_t"], ["abi_minor","uint32_t"],
+      ["table_size","uint32_t"], ["capabilities","uint64_t"], ["table",{"const":"void"}]
+    ]
+  },
+  "submit": {
+    "first": [["context","Context"], ["correlation","uint64_t"]],
+    "last": [["operation",{"mut":"Operation"}], ["error",{"mut":"Result"}]]
+  },
+  "slots": [
+    [1,"context_open",{
+      "direct":[["options",{"const":"ContextOptions"}], ["context",{"mut":"Context"}], ["error",{"mut":"Result"}]],
+      "lifetime":{"own":"context"}
+    }],
+    [2,"context_close",{"direct":[["context","Context"]], "lifetime":"close"}],
+    [3,"wait",{"direct":[["context","Context"]], "lifetime":"observe"}],
+    [4,"take",{
+      "direct":[["context","Context"], ["items",{"mut":"Completion"}], ["capacity","size_t"],
+        ["byte_budget","size_t"], ["count",{"mut":"size_t"}], ["required_bytes",{"mut":"size_t"}]],
+      "lifetime":"drain"
+    }],
+    [5,"operation_cancel",{"direct":[["context","Context"], ["operation","Operation"]], "lifetime":"cancel_local"}],
+    [6,"result_view",{"direct":[["result","Result"], ["view",{"mut":"ResultView"}]], "lifetime":{"borrow":"result"}}],
+    [7,"result_claim",{
+      "direct":[["result","Result"], ["expected_kind","uint32_t"], ["resource",{"mut":"Ref"}]],
+      "lifetime":"claim"
+    }],
+    [8,"release",{"direct":[["ref","Ref"]], "lifetime":"return"}],
+    [9,"run_start",{
+      "submit":[["request",{"const":"RunRequest"}]],
+      "outcome":{"mode":"RUN.MANAGED","clear":"RUN","set":"REQUEST"}
+    }],
+    [10,"spawn",{
+      "direct":[["context","Context"], ["options",{"const":"SpawnOptions"}], ["child",{"mut":"Child"}], ["error",{"mut":"Result"}]],
+      "lifetime":{"own":"child"}
+    }],
+    [11,"child_info",{"direct":[["child","Child"], ["info",{"mut":"ChildInfo"}]], "lifetime":{"borrow":"child"}}],
+    [12,"child_output",{
+      "direct":[["child","Child"], ["options",{"const":"OutputOptions"}], ["cursor",{"mut":"Cursor"}], ["error",{"mut":"Result"}]],
+      "lifetime":{"own":"cursor"}
+    }],
+    [13,"read_start",{
+      "submit":[["cursor","Cursor"], ["options",{"const":"ReadOptions"}]],
+      "outcome":{"one_of":["OUTPUT_ITEM","END"]}
+    }],
+    [14,"write_start",{
+      "submit":[["target",{"const":"InputTarget"}], ["data",{"const":"Bytes"}]],
+      "outcome":{"one_of":["WRITE_RECEIPT"]}
+    }],
+    [15,"stdin_close_start",{"submit":[["child","Child"]], "outcome":{"one_of":["NONE"]}}],
+    [16,"pty_resize",{
+      "direct":[["child","Child"], ["cols","uint16_t"], ["rows","uint16_t"], ["error",{"mut":"Result"}]],
+      "lifetime":"direct"
+    }],
+    [17,"root_wait_start",{"submit":[["child","Child"]], "outcome":{"one_of":["EXIT"]}}],
+    [18,"tree_stop_start",{
+      "submit":[["target",{"const":"TreeTarget"}], ["options",{"const":"StopOptions"}]],
+      "outcome":{"by":"TreeTarget.kind","cases":{"PRIVATE_CHILD":"EXIT","MANAGED_EXECUTION":"CLOSURE"}}
+    }],
+    [19,"tree_read_start",{
+      "submit":[["child","Child"], ["options",{"const":"TreeReadOptions"}]],
+      "outcome":{"one_of":["TREE_SAMPLE"]}
+    }],
+    [20,"control_members_start",{"submit":[["child","Child"]], "outcome":{"one_of":["CONTROL_MEMBERS"]}}],
+    [21,"stop_selected_start",{"submit":[["selection",{"const":"SelectedStop"}]], "outcome":{"one_of":["SELECTIVE_OUTCOMES"]}}],
+    [22,"freeze_member_start",{
+      "submit":[["child","Child"], ["change",{"const":"MemberChange"}]],
+      "outcome":{"one_of":["FREEZE_OUTCOME"]}
+    }],
+    [23,"origin_connect_start",{"submit":[["options",{"const":"ConnectOptions"}]], "outcome":{"one_of":["CONNECTION","PENDING_LINK"]}}],
+    [24,"mission_create_start",{"submit":[["connection","Connection"], ["spec",{"const":"MissionSpec"}]], "outcome":{"one_of":["MISSION"]}}],
+    [25,"session_create_start",{"submit":[["connection","Connection"], ["spec",{"const":"SessionSpec"}]], "outcome":{"one_of":["SESSION"]}}],
+    [26,"session_mission_start",{"submit":[["connection","Connection"], ["change",{"const":"MissionChange"}]], "outcome":{"one_of":["SESSION"]}}],
+    [27,"state_read_start",{"submit":[["connection","Connection"], ["query",{"const":"StateQuery"}]], "outcome":{"one_of":["SNAPSHOT"]}}],
+    [28,"request_cancel_start",{"submit":[["connection","Connection"], ["key",{"const":"RequestKey"}]], "outcome":{"one_of":["REQUEST"]}}],
+    [29,"session_end_start",{"submit":[["connection","Connection"], ["session",{"const":"SessionId"}]], "outcome":{"one_of":["CLOSURE"]}}],
+    [30,"mission_complete_start",{"submit":[["connection","Connection"], ["mission",{"const":"MissionId"}]], "outcome":{"one_of":["MISSION"]}}],
+    [31,"mission_cancel_start",{"submit":[["connection","Connection"], ["mission",{"const":"MissionId"}]], "outcome":{"one_of":["CLOSURE"]}}],
+    [32,"service_up_start",{"submit":[["connection","Connection"], ["request",{"const":"ServiceRequest"}]], "outcome":{"one_of":["REQUEST"]}}],
+    [33,"service_stop_start",{"submit":[["connection","Connection"], ["target",{"const":"ServiceTarget"}]], "outcome":{"one_of":["CLOSURE"]}}],
+    [34,"pipeline_start",{
+      "submit":[["request",{"const":"PipelineRequest"}]],
+      "outcome":{"mode":"PIPELINE.MANAGED","clear":"PIPELINE","set":"REQUEST"}
+    }],
+    [35,"link_approve_start",{"submit":[["connection","Connection"], ["approval",{"const":"LinkApproval"}]], "outcome":{"one_of":["LINK_ACK"]}}],
+    [36,"link_wait_start",{"submit":[["pending","PendingLink"]], "outcome":{"one_of":["LINK_ACK"]}}],
+    [37,"link_confirm_start",{"submit":[["pending","PendingLink"], ["confirmation",{"const":"LinkConfirmation"}]], "outcome":{"one_of":["CONNECTION"]}}],
+    [38,"access_grant_start",{"submit":[["connection","Connection"], ["grant",{"const":"GrantSpec"}]], "outcome":{"one_of":["GRANT"]}}],
+    [39,"access_revoke_start",{"submit":[["connection","Connection"], ["grant",{"const":"GrantId"}]], "outcome":{"one_of":["GRANT"]}}],
+    [40,"terminal_start",{"submit":[["connection","Connection"], ["request",{"const":"TerminalRequest"}]], "outcome":{"one_of":["REQUEST"]}}],
+    [41,"attention_start",{"submit":[["connection","Connection"], ["notice",{"const":"AttentionNotice"}]], "outcome":{"one_of":["ATTENTION"]}}],
+    [42,"control_take_start",{"submit":[["connection","Connection"], ["target",{"const":"ControlTarget"}]], "outcome":{"one_of":["CONTROL"]}}],
+    [43,"control_transfer_start",{"submit":[["connection","Connection"], ["transfer",{"const":"TransferRequest"}]], "outcome":{"one_of":["CONTROL"]}}],
+    [44,"output_open_start",{"submit":[["connection","Connection"], ["query",{"const":"OutputQuery"}]], "outcome":{"one_of":["CURSOR"]}}]
+  ]
+}

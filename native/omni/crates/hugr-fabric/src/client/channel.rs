@@ -85,8 +85,12 @@ pub(super) struct Life {
     pub exit: Option<Exit>,
     /// The supervisor confirmed the tree gone (`Stopped`), or its root never started.
     pub gone: bool,
-    /// No exit will ever be reported (the generation died, or the root never started).
+    /// No more facts can be relied on for this registration.
     pub lost: bool,
+    /// A managed owner retains this registration across the Child drop.
+    pub managed: bool,
+    /// A detached Stop was refused. Another pending Stop may still prove cleanup.
+    pub drop_refused: Option<Ack>,
 }
 
 pub(super) type LifeTx = Arc<watch::Sender<Life>>;

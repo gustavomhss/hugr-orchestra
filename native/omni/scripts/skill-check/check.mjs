@@ -134,7 +134,7 @@ function checkFile(root, path, lines, first, known, foreign, used) {
       continue;
     }
     if (option && !known.names.has(id)) out.push(`${path}:${line}: \`${id}\` is not a name of ${DTS} (a renamed or invented option?); if it is another library's, list it in ${FOREIGN}`);
-    if (code && !known.codes.has(id)) out.push(`${path}:${line}: \`${id}\` is not an \`FabricError\` code of ${DTS}; if it is another name (an env var, a signal), list it in ${FOREIGN}`);
+    if (code && !known.codes.has(id)) out.push(`${path}:${line}: \`${id}\` is not a \`FabricError\` code of ${DTS}; if it is another name (an env var, a signal), list it in ${FOREIGN}`);
   }
   return { out, linked, checked, links: found.links.length };
 }

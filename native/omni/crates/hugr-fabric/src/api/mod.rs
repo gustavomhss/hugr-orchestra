@@ -3,6 +3,7 @@
 //! module that implements them; this module is the table of contents.
 
 mod command;
+pub(crate) use crate::process::{ManagedChild, ManagedEvent, StagePorts};
 
 pub use crate::io::{Lines, Output};
 pub use crate::process::{Child, PipeChild, PtyChild};
@@ -11,3 +12,5 @@ pub use crate::types::{
 };
 pub use command::Command;
 pub use tokio_util::sync::CancellationToken;
+
+pub(crate) use crate::process::tree_rss;

@@ -14,6 +14,8 @@
 //! - nothing the child wrote before end of file is lost.
 
 mod collect;
+mod managed;
+pub(crate) use managed::{Tap, drained};
 mod out;
 mod queue;
 mod stdin;
@@ -62,11 +64,23 @@ impl Pumps {
         text: bool,
         collection_limit: Option<usize>,
     ) -> Result<Pumps, Error> {
+        Self::start_with(rt, source, text, collection_limit, None)
+    }
+
+    pub(crate) fn start_with(
+        rt: &tokio::runtime::Handle,
+        source: Source,
+        text: bool,
+        collection_limit: Option<usize>,
+        tap: Option<Tap>,
+    ) -> Result<Pumps, Error> {
         let (streams, first, second, pty) = match source {
             Source::Pipes { stdout, stderr } => ([Stream::Stdout, Stream::Stderr], stdout, stderr, false),
             Source::Pty { output } => ([Stream::Pty, Stream::Stderr], output, None, true),
         };
-        let shared = Arc::new(Shared::new(text, streams, [true, second.is_some()], collection_limit));
+        let mut shared = Shared::new(text, streams, [true, second.is_some()], collection_limit);
+        shared.tap = tap;
+        let shared = Arc::new(shared);
         let pumps = Pumps { shared, rt: rt.clone() };
         queue::read(&pumps.shared, 0, first, pty)?;
         if let Some(stderr) = second {

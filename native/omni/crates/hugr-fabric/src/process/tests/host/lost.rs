@@ -131,14 +131,14 @@ fn own_supervisor() -> u32 {
     let me = std::process::id();
     let mine: Vec<u32> = processes()
         .into_iter()
-        .filter(|(_, ppid, name)| *ppid == me && name.starts_with("hugr-fabric-super"))
+        .filter(|(_, ppid, name)| *ppid == me && name == "hugr-fabric-supervisor")
         .map(|(pid, ..)| pid)
         .collect();
     assert_eq!(mine.len(), 1, "this process's supervisors: {mine:?}");
     mine[0]
 }
 
-/// Every process: pid, parent pid, and name (Linux truncates it to 15 bytes).
+/// Every process: pid, parent pid, and name (use the executable since Linux truncates comm to 15 bytes).
 #[cfg(target_os = "linux")]
 fn processes() -> Vec<(u32, u32, String)> {
     let entries = std::fs::read_dir("/proc").expect("/proc");
@@ -147,7 +147,9 @@ fn processes() -> Vec<(u32, u32, String)> {
             let pid: u32 = entry.ok()?.file_name().to_str()?.parse().ok()?;
             // `<pid> (<name>) <state> <ppid> ...`
             let stat = std::fs::read_to_string(format!("/proc/{pid}/stat")).ok()?;
-            let (name, rest) = stat.split_once(" (")?.1.rsplit_once(") ")?;
+            let (_, rest) = stat.rsplit_once(") ")?;
+            let exe = std::fs::read_link(format!("/proc/{pid}/exe")).ok()?;
+            let name = exe.file_name()?.to_str()?;
             let ppid = rest.split(' ').nth(1)?.parse().ok()?;
             Some((pid, ppid, name.to_owned()))
         })

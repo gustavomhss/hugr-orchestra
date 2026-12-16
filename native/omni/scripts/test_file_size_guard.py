@@ -45,6 +45,9 @@ CASES = [
     # (name, files, expected exit code, text that must appear in the output[, fabric root inside the repo])
     ("400 lines passes", {"src/a.rs": lines(400)}, 0, "sweet 1"),
     ("401 lines fails and names the file", {"src/big.rs": lines(401)}, 1, "FAIL   401  src/big.rs"),
+    ("C is code", {"runtime/client.c": lines(401)}, 1, "FAIL   401  runtime/client.c"),
+    ("headers are code", {"runtime/api.h": lines(401)}, 1, "FAIL   401  runtime/api.h"),
+    ("SQL is code", {"runtime/schema.sql": lines(401)}, 1, "FAIL   401  runtime/schema.sql"),
     ("no trailing newline still counts the last line",
      {"src/a.py": lines(401, end_newline=False)}, 1, "FAIL   401  src/a.py"),
     ("documents are not checked",

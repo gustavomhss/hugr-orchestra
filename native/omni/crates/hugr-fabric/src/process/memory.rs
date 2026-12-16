@@ -140,3 +140,41 @@ fn member_identity(pid: Pid, root: u32) -> Option<(u64, u64)> {
     }
     Some((fields.get(19)?.parse().ok()?, 0))
 }
+
+/// A complete membership sample on both sides of the OS query. Never use physical footprint as RSS.
+pub(crate) async fn tree_rss(child: &super::Child) -> Result<Option<(u64, u64)>, crate::error::Error> {
+    let members = child.observe_processes().await?;
+    if members.is_empty() {
+        return Ok(None);
+    }
+    let mut ids: Vec<_> = members.into_iter().map(|member| member.pid).collect();
+    ids.sort_unstable();
+    let query: Vec<_> = ids.iter().copied().map(Pid::from_u32).collect();
+    let sample = crate::client::runtime()?
+        .spawn_blocking(move || {
+            let mut system = System::new();
+            system.refresh_processes_specifics(
+                ProcessesToUpdate::Some(&query),
+                true,
+                ProcessRefreshKind::nothing().without_tasks().with_memory(),
+            );
+            let bytes = query.iter().try_fold(0u64, |sum, id| {
+                let resident = system.process(*id)?.memory();
+                // A missing per-process read can appear as zero. This API has no proof of a real zero.
+                if resident == 0 { None } else { sum.checked_add(resident) }
+            })?;
+            let time = SystemTime::now().duration_since(UNIX_EPOCH).ok()?;
+            Some((bytes, u64::try_from(time.as_millis()).ok()?))
+        })
+        .await
+        .ok()
+        .flatten();
+    let mut after: Vec<_> = child
+        .observe_processes()
+        .await?
+        .into_iter()
+        .map(|member| member.pid)
+        .collect();
+    after.sort_unstable();
+    Ok(if after == ids { sample } else { None })
+}

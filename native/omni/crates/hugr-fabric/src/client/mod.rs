@@ -9,6 +9,8 @@
 mod channel;
 mod hold;
 mod inventory;
+mod managed;
+pub(crate) use managed::{Link, SpawnFailure, spawn_managed};
 #[cfg(all(test, target_os = "linux"))]
 pub(crate) mod inventory_probe;
 #[cfg(target_os = "linux")]
@@ -110,6 +112,10 @@ pub(crate) fn runtime() -> Result<&'static tokio::runtime::Runtime, Error> {
 /// A Unix PTY root is held before exec until `Tree::go`: the caller starts its reader on the terminal
 /// output first, then calls `go`, so `spawn_pty()` still reports exec failures synchronously.
 pub(crate) fn spawn(spec: Spec) -> Result<Spawned, Error> {
+    spawn_on(&generation(&spec)?, spec)
+}
+
+fn generation(spec: &Spec) -> Result<Arc<Gen>, Error> {
     let rt = runtime()?;
     let sup = if spec.member_isolation {
         if !matches!(spec.mode, crate::spawn::Mode::Pipe) {
@@ -138,7 +144,7 @@ pub(crate) fn spawn(spec: Spec) -> Result<Spawned, Error> {
             &std::io::Error::other("member freeze capability missing"),
         ));
     }
-    spawn_on(&sup, spec)
+    Ok(sup)
 }
 
 /// The supervisor binary to start from now on (a binding's `configure`, WP-H): it wins over
@@ -319,6 +325,9 @@ impl Tree {
 
     /// Why no exit will come: the generation died, or the root never started.
     fn lost(&self) -> Error {
+        if let Some(ack) = self.life.borrow().drop_refused {
+            return self.refused("Stop", &Answer::Ack(ack));
+        }
         match self.sup.alive() {
             false => self.sup.gone(),
             true => Error::terminal_never_started(),

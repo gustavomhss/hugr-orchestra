@@ -174,6 +174,7 @@ pub(super) struct Shared {
     room: Condvar,
     pub text: bool,
     pub streams: [Stream; 2],
+    pub(super) tap: Option<super::Tap>,
 }
 
 impl Shared {
@@ -199,6 +200,7 @@ impl Shared {
             room: Condvar::new(),
             text,
             streams,
+            tap: None,
         }
     }
 
@@ -270,6 +272,13 @@ impl Shared {
         {
             let mut guard = self.lock();
             let st = &mut *guard;
+            if !st.cut
+                && let Some(tap) = &self.tap
+            {
+                for (slot, _) in st.slots.iter().enumerate().filter(|(_, s)| s.open) {
+                    tap.submit(self.streams[slot], None);
+                }
+            }
             if !st.cut && matches!(st.claim, Claim::Free(_) | Claim::Attached) {
                 for (slot, s) in st.slots.iter_mut().enumerate().filter(|(_, s)| s.open) {
                     let lost = std::mem::take(&mut s.lost);
@@ -314,6 +323,11 @@ impl Shared {
         if st.closed {
             return false;
         }
+        if !st.cut
+            && let Some(tap) = &self.tap
+        {
+            tap.submit(self.streams[slot], Some(bytes));
+        }
         let budget = if st.feeding() { st.claim.budget() } else { 0 };
         let s = &mut st.slots[slot];
         let take = budget.saturating_sub(s.queued).min(bytes.len());
@@ -354,6 +368,11 @@ impl Shared {
         {
             let mut st = self.lock();
             let s = &mut st.slots[slot];
+            if failure.is_some()
+                && let Some(tap) = &self.tap
+            {
+                tap.submit(self.streams[slot], None);
+            }
             s.open = false;
             let lost = std::mem::take(&mut s.lost);
             if st.feeding() {

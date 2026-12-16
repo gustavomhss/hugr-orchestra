@@ -25,6 +25,12 @@ type Routed = (Option<(Waiter, Answer)>, Option<Event>);
 enum Event {
     Exited(LifeTx, u64, Exit),
     Gone(LifeTx),
+    StopRefused {
+        life: LifeTx,
+        result: fabric_proto::Ack,
+        detached: bool,
+        last: bool,
+    },
 }
 
 impl Gen {
@@ -122,7 +128,32 @@ impl Gen {
                     return Err(format!("it reported the exit of tree {id} twice"));
                 }
             }
-            Some(Event::Gone(life)) => life.send_modify(|l| l.gone = true),
+            Some(Event::Gone(life)) => life.send_modify(|l| {
+                l.gone = true;
+                l.drop_refused = None;
+            }),
+            Some(Event::StopRefused {
+                life,
+                result,
+                detached,
+                last,
+            }) => {
+                life.send_if_modified(|state| {
+                    if !state.managed || state.gone {
+                        return false;
+                    }
+                    if detached {
+                        state.drop_refused = Some(result);
+                    }
+                    // An explicit refusal can be retried. Do not strand a receipt waiter after
+                    // the final Drop request failed and no other Stop can yield a reply.
+                    if last && state.drop_refused.is_some() {
+                        state.lost = true;
+                        return true;
+                    }
+                    detached
+                });
+            }
             None => {}
         }
         if let Some((to, answer)) = reply {
@@ -181,13 +212,26 @@ impl Gen {
                 (req, Answer::Failed { code, errno, msg }, None)
             }
             Msg::Ack { req, id, result } => {
-                check(
+                let want = check(
                     st,
                     req,
                     |w| !matches!(w, Want::Spawn { .. } | Want::ControlStopBatch { .. }),
                     Some(id),
                 )?;
-                (req, Answer::Ack(result), None)
+                let event = if want == Want::Stop {
+                    st.trees.get(&id).map(|life| Event::StopRefused {
+                        life: life.clone(),
+                        result,
+                        detached: st.pending.get(&req).is_some_and(|p| matches!(p.to, Waiter::Ignore)),
+                        last: !st
+                            .pending
+                            .iter()
+                            .any(|(&key, p)| key != req && p.id == id && p.want == Want::Stop),
+                    })
+                } else {
+                    None
+                };
+                (req, Answer::Ack(result), event)
             }
             Msg::Stopped { req, id } => {
                 check(st, req, |w| w == Want::Stop, Some(id))?;

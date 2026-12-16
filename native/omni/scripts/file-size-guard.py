@@ -26,14 +26,14 @@ SWEET, OK, MAX = 400, 400, 400
 
 CODE_EXT = {
     ".rs", ".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs",
-    ".py", ".pyi", ".sh", ".bash", ".ps1",
+    ".py", ".pyi", ".sh", ".bash", ".ps1", ".sql", ".c", ".h",
 }
 NOT_CODE_EXT = {
     ".md", ".txt", ".json", ".jsonc", ".jsonl", ".yaml", ".yml", ".toml", ".lock",
     ".cfg", ".ini", ".dockerfile", ".svg", ".png", ".jpg", ".jpeg", ".gif", ".ico",
     ".bin", ".csv", ".stderr",  # Raw evidence captures and diagnostic stderr are data, not source code.
 }
-NOT_CODE_NAMES = {".gitignore", ".gitattributes", ".editorconfig", ".npmignore", "LICENSE"}
+NOT_CODE_NAMES = {"py.typed", ".gitignore", ".gitattributes", ".editorconfig", ".npmignore", "LICENSE"}
 
 
 def classify(path: Path, root: Path) -> str:
