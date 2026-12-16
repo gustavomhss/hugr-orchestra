@@ -5,7 +5,7 @@ import { ReviewFanoutV2 } from "../src/v2/workflow/review-fanout"
 import { brief, harness, run } from "./fixture/lucy-fanout"
 
 const entry = {
-  status: "eligible",
+  status: "eligible" as const,
   context: {
     intent: [{ text: "Update the label", line: "pr text:1" }],
     acceptance: [{ text: "Keep the public API", line: "AGENTS.md:2" }],

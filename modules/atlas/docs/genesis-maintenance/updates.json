@@ -260,5 +260,16 @@
       "packages/core/test/preload.ts": "100644:ffab274e66d1cd5ebd9afcda8ff8804f557a566b"
     },
     "note": "Windows Core checks the PowerShell runtime before both full and focused test preloads. Each real ACL operation retains its deadline and emits separate timing."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro"
+    ],
+    "sources": {
+      "modules/maestro/coordination/test/lucy-entry-citations.test.ts": "100644:fc84238ff3d11ede15dd0415c41415a7c8e7d864"
+    },
+    "note": "The integration guide and Maestro guide describe the native Quick PR citation correction, unchanged session budget, immutable context and explicit blockers. Scripted regression coverage is separate from live model validation."
   }
 ]

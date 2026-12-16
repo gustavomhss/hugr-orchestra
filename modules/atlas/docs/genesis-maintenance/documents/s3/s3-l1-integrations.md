@@ -32,6 +32,8 @@ Entradas não lidas individualmente têm **classificação por família** e font
 
 H aplica profile/visibilidade de seats; P amplia review de Lucy com descriptor próprio, leitura de código compartilhada e grants específicos. Lucy possui quatro raízes declaradas e review-result; scopes de filhos são descritos na spec, não provados em execução. Charter orienta, não substitui gate/runner. [E02; S3-R-032/083/095/099/117/246]
 
+**Entrada de revisão rápida de PR.** O teste de integração da Lucy usa o perfil de PR e o registro real de escopo da sessão. Ele verifica que uma solicitação de fontes continua na mesma sessão, respeita o limite da etapa e preserva o conteúdo da revisão. A resposta simulada cobre alterações de texto, de rota e de evidência já citada. [C:modules/maestro/coordination/test/lucy-entry-citations.test.ts]
+
 ## 3. Árvores de skills, geração e instalação
 
 Specialists são assets; P resolve todos os roots em `modules/specialists/<id>/skills`, team compartilhado. H backend sete próprias+team-stack; P Archie acrescenta hook; Jimmy duas raízes, Lucy declara review/lens/audit/team-stack. Team-stack acrescenta navegação SQL/compiladas, não grants. [E02–E03; S3-R-077/088/095/099/237]
