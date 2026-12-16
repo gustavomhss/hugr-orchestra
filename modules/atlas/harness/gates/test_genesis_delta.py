@@ -1,6 +1,11 @@
 """Exercise incremental planning and the boundary between preparation and admission."""
+import os
 import unittest
 from collections import defaultdict
+from pathlib import Path
+from subprocess import CalledProcessError
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import genesis_delta as delta
 import genesis_prepare as native
@@ -72,6 +77,90 @@ class Delta(unittest.TestCase):
         for invalid in [dict(before, contract="wrong"), candidate("two"), dict(before, entries=[])]:
             with self.assertRaises(ValueError):
                 native.compare("S1", before, invalid, report)
+
+
+class DeletedNotes(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        # In particular, a caller's GIT_INDEX_FILE must never receive fixture entries.
+        env = patch.dict(os.environ, {k: v for k, v in os.environ.items() if not k.startswith("GIT_")},
+                         clear=True)
+        env.start()
+        self.addCleanup(env.stop)
+        git = native.git
+        self.git = lambda *args: git("-C", temp.name, *args)
+        self.git("init", "--quiet", "--object-format=sha1")
+        self.name = "removed.yml"
+        self.live = self.root / "live"
+        self.live.write_bytes(b"current")
+        self.oid = self.git("hash-object", "-w", "live").decode().strip()
+        self.target = self.revision()
+        self.before = self.revision("100644")
+        for control in (patch.object(native, "git", self.git), patch.object(native, "BASE", self.before)):
+            control.start()
+            self.addCleanup(control.stop)
+        body = self.root / native.PREFIX / "S4" / "body"
+        body.parent.mkdir(parents=True)
+        body.write_bytes(b"fixture")
+
+    def revision(self, mode=None):
+        self.git("read-tree", "--empty")
+        self.git("update-index", "--add", "--cacheinfo", "100644", self.oid, "live")
+        if mode:
+            self.git("update-index", "--add", "--cacheinfo", mode, self.oid, self.name)
+        tree = self.git("write-tree").decode().strip()
+        return self.git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                        "-c", "commit.gpgSign=false", "commit-tree", tree, "-m", "fixture").decode().strip()
+
+    def maintain(self, stamp="deleted", refs=(), inputs=(), target=None, sources=()):
+        art = dict(key="body", body=dict(path="body", sha256=native.digest(b"fixture")),
+                   source_refs=list(refs), input_keys=list(inputs), evidence=[])
+        key = "S4:body"
+        report = dict(target=target or self.target,
+                      outstanding=dict(direct=[key], sources=sources, notes=[self.name], bodies=[]))
+        files = {"live": "100644:" + self.oid}
+        row = dict(documents=[key], sources={self.name: stamp, **files}, note="Membership updated.")
+        native.maintain(art, "S4", self.root, files, report, {}, [row])
+        return art
+
+    def test_mixed_maintenance_keeps_only_real_bindings(self):
+        for baseline in (self.before, self.revision("100755")):
+            with patch.object(native, "BASE", baseline):
+                art = self.maintain(sources=[self.name])
+                self.assertEqual(art, self.maintain())
+                self.assertEqual(art["input_keys"], ["file:live"])
+                self.assertEqual(art["source_refs"], [dict(path="live", commit=self.target,
+                                 git_blob_sha=self.oid, sha256=native.digest(b"current"))])
+                self.assertEqual(art["evidence"], ["Git maintenance at " + self.target + ". Membership updated."])
+
+    def test_bound_deletion_requires_transport_review_even_for_notes_only(self):
+        for sources in ([], [self.name]):
+            for binding in (dict(refs=[dict(path=self.name)]), dict(inputs=["file:" + self.name])):
+                with self.assertRaisesRegex(ValueError, "requires transport review"):
+                    self.maintain(sources=sources, **binding)
+
+    def test_absence_requires_prior_regular_blob_and_exact_target(self):
+        for before in (self.target, self.revision("120000")):
+            with patch.object(native, "BASE", before), self.assertRaisesRegex(ValueError, "regular baseline"):
+                self.maintain()
+        for target in (self.before, self.revision("120000")):
+            with self.assertRaisesRegex(ValueError, "disposition mismatch"):
+                self.maintain(target=target)
+        for stamp in ("DELETED", "deleted ", A):
+            with self.assertRaisesRegex(ValueError, "disposition mismatch"):
+                self.maintain(stamp=stamp)
+
+    def test_unavailable_evidence_is_not_absence(self):
+        for operation in ("ls-tree", "cat-file"):
+            def missing(*args):
+                if operation in args:
+                    raise CalledProcessError(1, "git")
+                return self.git(*args)
+
+            with patch.object(native, "git", missing), self.assertRaises(CalledProcessError):
+                self.maintain()
 
 
 if __name__ == "__main__":

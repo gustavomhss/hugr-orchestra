@@ -152,10 +152,10 @@
       "modules/atlas/harness/gates/test_genesis_freshness.py": "100644:d9a3425b2db81f0f3c28cd8bf81bb03b753d41a5",
       ".github/workflows/atlas-freshness.yml": "100644:6990ee0b03a603791bc0f698d4a850103124b6e2",
       "modules/atlas/harness/gates/genesis_delta.py": "100644:9a1cb14ce72845c21cef3736bcfd8179931a72bf",
-      "modules/atlas/harness/gates/genesis_prepare.py": "100644:1f0cdcad30573182dce262f6c110baaa395b0144",
-      "modules/atlas/harness/gates/test_genesis_delta.py": "100644:51b47dfc48428c1910e60f7d37f2b1205352957d"
+      "modules/atlas/harness/gates/genesis_prepare.py": "100644:8697afa3d7c0fb7bad2055659b604401727d6484",
+      "modules/atlas/harness/gates/test_genesis_delta.py": "100644:dd8836cdacf2a8d86cef772429229dc0e27d5c6a"
     },
-    "note": "The required source check still verifies 190 entries, current dispositions, body pins and Platform200 locators. It now compares the push and the outstanding delta to the installed generation separately. Only dev can prepare neutral requests through the pinned runtime. Preparation requires identical repeated output and does not issue decisions, publish or activate."
+    "note": "The required source check still verifies 190 entries, current dispositions, body pins and Platform200 locators. It now compares the push and the outstanding delta to the installed generation separately. Only dev can prepare neutral requests through the pinned runtime. Preparation requires identical repeated output and does not issue decisions, publish or activate. Preparation accepts a documentary deletion only for a regular baseline blob verified absent at the target. A source reference or file input still requires transport review; the regression tests cover both bindings and mixed maintenance rows."
   },
   {
     "decision": "updated",
@@ -1066,5 +1066,15 @@
       "modules/atlas/docs/genesis-maintenance/documents/s5/platform200-manifest.json": "100644:97fd191e2e16316efeda5e23740b0647af6630ad"
     },
     "note": "The seven Platform200 locators reference Orchestra f80c65ce2fa8a406a1244aa31be52fe8a7b0c73c. P025, P030, P036 and P037 track the Fabric binary names. The historical inventory and the replacement of P034 by the consumer workflow remain intact."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S3:s3-l1-integrations"
+    ],
+    "sources": {
+      "modules/app-dock/src/application-tools.test.ts": "100644:b52ce6edcaba4143a4716039afa14532aa292a63"
+    },
+    "note": "Two in-memory App Dock agent drafts now satisfy the required seatInstructions method and fail if the App Dock test unexpectedly calls it. This test-only fixture change leaves App Dock product behavior, authority and integration claims unchanged."
   }
 ]
