@@ -1,5 +1,13 @@
 # HANDOFF — estado atual do hugr-omni (2026-12-03)
 
+## 16/12/2026 · K4 encerrado inconclusivo, release bloqueada
+
+[Fechamento e revisão do impacto no Lean](docs/evidence/qualification-2026-12-03/runs/02fc3df5/closure/README.md).
+Calibração 49667837698 e admissão 49667972295 encerradas na tentativa 1. Nenhuma
+medição de margem. Os pilotos diretos mostraram custo no primeiro lançamento do
+Windows e cinco valores pontuais acima do orçamento. Não promover pilotos a aceite.
+Sem nova matriz, repetição, alteração de limite, oficial, merge ou publicação.
+
 ## 15/12/2026 · última campanha em andamento
 
 [Identidades e primeira observação](docs/evidence/qualification-2026-12-03/runs/02fc3df5/README.md).

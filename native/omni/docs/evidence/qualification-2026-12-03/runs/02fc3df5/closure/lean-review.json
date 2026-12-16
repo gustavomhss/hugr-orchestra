@@ -1,0 +1,630 @@
+{
+  "lock": "38de83d447d52c5dd93d2a886ecc893ed9af4eea4e757d9b4c6bf0a568d82c75",
+  "pilot": [
+    {
+      "target": "linux-x64-gnu",
+      "flow": "series",
+      "run": "49445934450",
+      "receipt": "2436dbe8/lean-impact.json",
+      "sha256": "c2c57c920a4508f4a479c1c9f20958acd965a3d1c3a3457105c0a8a67ea6ca65",
+      "p50": {
+        "nodeNs": 35185256,
+        "omniNs": 31678119,
+        "diffNs": -3507137,
+        "deltaPct": -9.96763,
+        "above10pct": false,
+        "excessInTenthsOfNs": -70256626
+      },
+      "p95": {
+        "nodeNs": 38331959,
+        "omniNs": 33511708,
+        "diffNs": -4820251,
+        "deltaPct": -12.57502,
+        "above10pct": false,
+        "excessInTenthsOfNs": -86534469
+      },
+      "nodeFirst": {
+        "pairs": 50,
+        "slower": 1,
+        "pairedDeltaRank25Ns": -3813880
+      },
+      "omniFirst": {
+        "pairs": 50,
+        "slower": 1,
+        "pairedDeltaRank25Ns": -3168297
+      }
+    },
+    {
+      "target": "linux-x64-gnu",
+      "flow": "parallel",
+      "run": "49445934450",
+      "receipt": "2436dbe8/lean-impact.json",
+      "sha256": "c2c57c920a4508f4a479c1c9f20958acd965a3d1c3a3457105c0a8a67ea6ca65",
+      "p50": {
+        "nodeNs": 22300655,
+        "omniNs": 21826525,
+        "diffNs": -474130,
+        "deltaPct": -2.12608,
+        "above10pct": false,
+        "excessInTenthsOfNs": -27041955
+      },
+      "p95": {
+        "nodeNs": 23946140,
+        "omniNs": 23597528,
+        "diffNs": -348612,
+        "deltaPct": -1.45582,
+        "above10pct": false,
+        "excessInTenthsOfNs": -27432260
+      },
+      "nodeFirst": {
+        "pairs": 50,
+        "slower": 16,
+        "pairedDeltaRank25Ns": -585399
+      },
+      "omniFirst": {
+        "pairs": 50,
+        "slower": 16,
+        "pairedDeltaRank25Ns": -570782
+      }
+    },
+    {
+      "target": "linux-x64-gnu",
+      "flow": "fresh-search-cli",
+      "run": "49445934450",
+      "receipt": "2436dbe8/lean-impact.json",
+      "sha256": "c2c57c920a4508f4a479c1c9f20958acd965a3d1c3a3457105c0a8a67ea6ca65",
+      "p50": {
+        "nodeNs": 93832876,
+        "omniNs": 96557573,
+        "diffNs": 2724697,
+        "deltaPct": 2.90378,
+        "above10pct": false,
+        "excessInTenthsOfNs": -66585906
+      },
+      "p95": {
+        "nodeNs": 97235833,
+        "omniNs": 102111011,
+        "diffNs": 4875178,
+        "deltaPct": 5.01377,
+        "above10pct": false,
+        "excessInTenthsOfNs": -48484053
+      },
+      "nodeFirst": {
+        "pairs": 50,
+        "slower": 46,
+        "pairedDeltaRank25Ns": 2841300
+      },
+      "omniFirst": {
+        "pairs": 50,
+        "slower": 47,
+        "pairedDeltaRank25Ns": 3406587
+      }
+    },
+    {
+      "target": "darwin-x64",
+      "flow": "series",
+      "run": "49447987841",
+      "receipt": "8ba78a77/darwin-x64/lean-impact.json",
+      "sha256": "59b9d30df069b184fa680fe7dfad02391ac5a6428856594191c24bdea1125ddf",
+      "p50": {
+        "nodeNs": 161687484,
+        "omniNs": 184856599,
+        "diffNs": 23169115,
+        "deltaPct": 14.32957,
+        "above10pct": true,
+        "excessInTenthsOfNs": 70003666
+      },
+      "p95": {
+        "nodeNs": 276010103,
+        "omniNs": 241650526,
+        "diffNs": -34359577,
+        "deltaPct": -12.44867,
+        "above10pct": false,
+        "excessInTenthsOfNs": -619605873
+      },
+      "nodeFirst": {
+        "pairs": 50,
+        "slower": 32,
+        "pairedDeltaRank25Ns": 5797233
+      },
+      "omniFirst": {
+        "pairs": 50,
+        "slower": 33,
+        "pairedDeltaRank25Ns": 9310295
+      }
+    },
+    {
+      "target": "darwin-x64",
+      "flow": "parallel",
+      "run": "49447987841",
+      "receipt": "8ba78a77/darwin-x64/lean-impact.json",
+      "sha256": "59b9d30df069b184fa680fe7dfad02391ac5a6428856594191c24bdea1125ddf",
+      "p50": {
+        "nodeNs": 94154661,
+        "omniNs": 99309547,
+        "diffNs": 5154886,
+        "deltaPct": 5.47491,
+        "above10pct": false,
+        "excessInTenthsOfNs": -42605801
+      },
+      "p95": {
+        "nodeNs": 174768014,
+        "omniNs": 151567894,
+        "diffNs": -23200120,
+        "deltaPct": -13.27481,
+        "above10pct": false,
+        "excessInTenthsOfNs": -406769214
+      },
+      "nodeFirst": {
+        "pairs": 50,
+        "slower": 25,
+        "pairedDeltaRank25Ns": -474567
+      },
+      "omniFirst": {
+        "pairs": 50,
+        "slower": 28,
+        "pairedDeltaRank25Ns": 1815665
+      }
+    },
+    {
+      "target": "darwin-x64",
+      "flow": "fresh-search-cli",
+      "run": "49447987841",
+      "receipt": "8ba78a77/darwin-x64/lean-impact.json",
+      "sha256": "59b9d30df069b184fa680fe7dfad02391ac5a6428856594191c24bdea1125ddf",
+      "p50": {
+        "nodeNs": 379711618,
+        "omniNs": 387500407,
+        "diffNs": 7788789,
+        "deltaPct": 2.05124,
+        "above10pct": false,
+        "excessInTenthsOfNs": -301823728
+      },
+      "p95": {
+        "nodeNs": 709277737,
+        "omniNs": 573440005,
+        "diffNs": -135837732,
+        "deltaPct": -19.15156,
+        "above10pct": false,
+        "excessInTenthsOfNs": -2067655057
+      },
+      "nodeFirst": {
+        "pairs": 50,
+        "slower": 30,
+        "pairedDeltaRank25Ns": 8822168
+      },
+      "omniFirst": {
+        "pairs": 50,
+        "slower": 27,
+        "pairedDeltaRank25Ns": 5845066
+      }
+    },
+    {
+      "target": "darwin-arm64",
+      "flow": "series",
+      "run": "49447987841",
+      "receipt": "8ba78a77/darwin-arm64/lean-impact.json",
+      "sha256": "1935a74effd34b09fe481ccc6f8638a5509f5524439c1ccf2332100031d76913",
+      "p50": {
+        "nodeNs": 63861417,
+        "omniNs": 66680333,
+        "diffNs": 2818916,
+        "deltaPct": 4.41411,
+        "above10pct": false,
+        "excessInTenthsOfNs": -35672257
+      },
+      "p95": {
+        "nodeNs": 92327667,
+        "omniNs": 94991250,
+        "diffNs": 2663583,
+        "deltaPct": 2.88492,
+        "above10pct": false,
+        "excessInTenthsOfNs": -65691837
+      },
+      "nodeFirst": {
+        "pairs": 50,
+        "slower": 32,
+        "pairedDeltaRank25Ns": 1894624
+      },
+      "omniFirst": {
+        "pairs": 50,
+        "slower": 31,
+        "pairedDeltaRank25Ns": 2309542
+      }
+    },
+    {
+      "target": "darwin-arm64",
+      "flow": "parallel",
+      "run": "49447987841",
+      "receipt": "8ba78a77/darwin-arm64/lean-impact.json",
+      "sha256": "1935a74effd34b09fe481ccc6f8638a5509f5524439c1ccf2332100031d76913",
+      "p50": {
+        "nodeNs": 39474334,
+        "omniNs": 39546750,
+        "diffNs": 72416,
+        "deltaPct": 0.18345,
+        "above10pct": false,
+        "excessInTenthsOfNs": -38750174
+      },
+      "p95": {
+        "nodeNs": 58973208,
+        "omniNs": 56454000,
+        "diffNs": -2519208,
+        "deltaPct": -4.27178,
+        "above10pct": false,
+        "excessInTenthsOfNs": -84165288
+      },
+      "nodeFirst": {
+        "pairs": 50,
+        "slower": 26,
+        "pairedDeltaRank25Ns": 147459
+      },
+      "omniFirst": {
+        "pairs": 50,
+        "slower": 33,
+        "pairedDeltaRank25Ns": 1557416
+      }
+    },
+    {
+      "target": "darwin-arm64",
+      "flow": "fresh-search-cli",
+      "run": "49447987841",
+      "receipt": "8ba78a77/darwin-arm64/lean-impact.json",
+      "sha256": "1935a74effd34b09fe481ccc6f8638a5509f5524439c1ccf2332100031d76913",
+      "p50": {
+        "nodeNs": 129229250,
+        "omniNs": 134678708,
+        "diffNs": 5449458,
+        "deltaPct": 4.21689,
+        "above10pct": false,
+        "excessInTenthsOfNs": -74734670
+      },
+      "p95": {
+        "nodeNs": 176893417,
+        "omniNs": 197758583,
+        "diffNs": 20865166,
+        "deltaPct": 11.79533,
+        "above10pct": true,
+        "excessInTenthsOfNs": 31758243
+      },
+      "nodeFirst": {
+        "pairs": 50,
+        "slower": 38,
+        "pairedDeltaRank25Ns": 11216292
+      },
+      "omniFirst": {
+        "pairs": 50,
+        "slower": 31,
+        "pairedDeltaRank25Ns": 3476917
+      }
+    },
+    {
+      "target": "win32-x64-msvc",
+      "flow": "series",
+      "run": "49447987841",
+      "receipt": "8ba78a77/win32-x64-msvc/lean-impact.json",
+      "sha256": "4b016021e4ab8f59fe8f140d643a5fe67c08545e3e1430dcfbdfdcd9d90ac936",
+      "p50": {
+        "nodeNs": 100385000,
+        "omniNs": 102706400,
+        "diffNs": 2321400,
+        "deltaPct": 2.3125,
+        "above10pct": false,
+        "excessInTenthsOfNs": -77171000
+      },
+      "p95": {
+        "nodeNs": 109458700,
+        "omniNs": 112479300,
+        "diffNs": 3020600,
+        "deltaPct": 2.75958,
+        "above10pct": false,
+        "excessInTenthsOfNs": -79252700
+      },
+      "nodeFirst": {
+        "pairs": 50,
+        "slower": 38,
+        "pairedDeltaRank25Ns": 1430900
+      },
+      "omniFirst": {
+        "pairs": 50,
+        "slower": 48,
+        "pairedDeltaRank25Ns": 3489800
+      }
+    },
+    {
+      "target": "win32-x64-msvc",
+      "flow": "parallel",
+      "run": "49447987841",
+      "receipt": "8ba78a77/win32-x64-msvc/lean-impact.json",
+      "sha256": "4b016021e4ab8f59fe8f140d643a5fe67c08545e3e1430dcfbdfdcd9d90ac936",
+      "p50": {
+        "nodeNs": 73037000,
+        "omniNs": 75277500,
+        "diffNs": 2240500,
+        "deltaPct": 3.06762,
+        "above10pct": false,
+        "excessInTenthsOfNs": -50632000
+      },
+      "p95": {
+        "nodeNs": 81034300,
+        "omniNs": 81275400,
+        "diffNs": 241100,
+        "deltaPct": 0.29753,
+        "above10pct": false,
+        "excessInTenthsOfNs": -78623300
+      },
+      "nodeFirst": {
+        "pairs": 50,
+        "slower": 44,
+        "pairedDeltaRank25Ns": 1682000
+      },
+      "omniFirst": {
+        "pairs": 50,
+        "slower": 46,
+        "pairedDeltaRank25Ns": 2476700
+      }
+    },
+    {
+      "target": "win32-x64-msvc",
+      "flow": "fresh-search-cli",
+      "run": "49447987841",
+      "receipt": "8ba78a77/win32-x64-msvc/lean-impact.json",
+      "sha256": "4b016021e4ab8f59fe8f140d643a5fe67c08545e3e1430dcfbdfdcd9d90ac936",
+      "p50": {
+        "nodeNs": 207015300,
+        "omniNs": 232865300,
+        "diffNs": 25850000,
+        "deltaPct": 12.487,
+        "above10pct": true,
+        "excessInTenthsOfNs": 51484700
+      },
+      "p95": {
+        "nodeNs": 230013900,
+        "omniNs": 254643600,
+        "diffNs": 24629700,
+        "deltaPct": 10.70792,
+        "above10pct": true,
+        "excessInTenthsOfNs": 16283100
+      },
+      "nodeFirst": {
+        "pairs": 50,
+        "slower": 50,
+        "pairedDeltaRank25Ns": 25437800
+      },
+      "omniFirst": {
+        "pairs": 50,
+        "slower": 50,
+        "pairedDeltaRank25Ns": 25474000
+      }
+    },
+    {
+      "target": "win32-arm64-msvc",
+      "flow": "series",
+      "run": "49447987841",
+      "receipt": "8ba78a77/win32-arm64-msvc/lean-impact.json",
+      "sha256": "57e825a392973b6eb6f918262a679bef5094ea3f8c061af98f5593dd4a0cac25",
+      "p50": {
+        "nodeNs": 123415600,
+        "omniNs": 125178200,
+        "diffNs": 1762600,
+        "deltaPct": 1.42818,
+        "above10pct": false,
+        "excessInTenthsOfNs": -105789600
+      },
+      "p95": {
+        "nodeNs": 126560800,
+        "omniNs": 128904500,
+        "diffNs": 2343700,
+        "deltaPct": 1.85184,
+        "above10pct": false,
+        "excessInTenthsOfNs": -103123800
+      },
+      "nodeFirst": {
+        "pairs": 50,
+        "slower": 43,
+        "pairedDeltaRank25Ns": 2000200
+      },
+      "omniFirst": {
+        "pairs": 50,
+        "slower": 40,
+        "pairedDeltaRank25Ns": 1628300
+      }
+    },
+    {
+      "target": "win32-arm64-msvc",
+      "flow": "parallel",
+      "run": "49447987841",
+      "receipt": "8ba78a77/win32-arm64-msvc/lean-impact.json",
+      "sha256": "57e825a392973b6eb6f918262a679bef5094ea3f8c061af98f5593dd4a0cac25",
+      "p50": {
+        "nodeNs": 89219100,
+        "omniNs": 91660500,
+        "diffNs": 2441400,
+        "deltaPct": 2.73641,
+        "above10pct": false,
+        "excessInTenthsOfNs": -64805100
+      },
+      "p95": {
+        "nodeNs": 91883600,
+        "omniNs": 94832900,
+        "diffNs": 2949300,
+        "deltaPct": 3.20982,
+        "above10pct": false,
+        "excessInTenthsOfNs": -62390600
+      },
+      "nodeFirst": {
+        "pairs": 50,
+        "slower": 41,
+        "pairedDeltaRank25Ns": 2414900
+      },
+      "omniFirst": {
+        "pairs": 50,
+        "slower": 43,
+        "pairedDeltaRank25Ns": 2590600
+      }
+    },
+    {
+      "target": "win32-arm64-msvc",
+      "flow": "fresh-search-cli",
+      "run": "49447987841",
+      "receipt": "8ba78a77/win32-arm64-msvc/lean-impact.json",
+      "sha256": "57e825a392973b6eb6f918262a679bef5094ea3f8c061af98f5593dd4a0cac25",
+      "p50": {
+        "nodeNs": 351102400,
+        "omniNs": 386162800,
+        "diffNs": 35060400,
+        "deltaPct": 9.9858,
+        "above10pct": false,
+        "excessInTenthsOfNs": -498400
+      },
+      "p95": {
+        "nodeNs": 358088000,
+        "omniNs": 398224900,
+        "diffNs": 40136900,
+        "deltaPct": 11.20867,
+        "above10pct": true,
+        "excessInTenthsOfNs": 43281000
+      },
+      "nodeFirst": {
+        "pairs": 50,
+        "slower": 50,
+        "pairedDeltaRank25Ns": 32709300
+      },
+      "omniFirst": {
+        "pairs": 50,
+        "slower": 50,
+        "pairedDeltaRank25Ns": 37063500
+      }
+    }
+  ],
+  "separateDiagnostics": [
+    {
+      "target": "darwin-x64",
+      "run": "49458223657",
+      "receipt": "ce43537b/k4-profile-darwin-x64/pairs.jsonl",
+      "sha256": "71ac472500da140ec628acb8aa9670d6b71e1dd7e94ecc4e9df28f746e0b879d",
+      "p50": {
+        "nodeNs": 103072780,
+        "omniNs": 107601857,
+        "diffNs": 4529077,
+        "deltaPct": 4.39406,
+        "above10pct": false,
+        "excessInTenthsOfNs": -57782010
+      },
+      "p95": {
+        "nodeNs": 160678807,
+        "omniNs": 164985364,
+        "diffNs": 4306557,
+        "deltaPct": 2.68023,
+        "above10pct": false,
+        "excessInTenthsOfNs": -117613237
+      },
+      "nodeFirst": {
+        "pairs": 50,
+        "slower": 39,
+        "pairedDeltaRank25Ns": 4547891
+      },
+      "omniFirst": {
+        "pairs": 50,
+        "slower": 37,
+        "pairedDeltaRank25Ns": 5121264
+      }
+    },
+    {
+      "target": "win32-x64-msvc",
+      "run": "49458223657",
+      "receipt": "ce43537b/k4-profile-win32-x64-msvc/pairs.jsonl",
+      "sha256": "b476f6dbb12d8f65117e6aacc2a308468aec95895511d70135e6a02ba45cf0bd",
+      "p50": {
+        "nodeNs": 197554000,
+        "omniNs": 224587000,
+        "diffNs": 27033000,
+        "deltaPct": 13.68385,
+        "above10pct": true,
+        "excessInTenthsOfNs": 72776000
+      },
+      "p95": {
+        "nodeNs": 205159900,
+        "omniNs": 233913000,
+        "diffNs": 28753100,
+        "deltaPct": 14.01497,
+        "above10pct": true,
+        "excessInTenthsOfNs": 82371100
+      },
+      "nodeFirst": {
+        "pairs": 50,
+        "slower": 50,
+        "pairedDeltaRank25Ns": 26605400
+      },
+      "omniFirst": {
+        "pairs": 50,
+        "slower": 50,
+        "pairedDeltaRank25Ns": 26492300
+      },
+      "rgCallNs": {
+        "slower": 100,
+        "pairedDeltaRank50Ns": 18065400
+      },
+      "rgNs": {
+        "slower": 100,
+        "pairedDeltaRank50Ns": 19455300
+      },
+      "cliNs": {
+        "slower": 58,
+        "pairedDeltaRank50Ns": 833600
+      },
+      "totalNs": {
+        "slower": 100,
+        "pairedDeltaRank50Ns": 26605400
+      }
+    },
+    {
+      "target": "win32-arm64-msvc",
+      "run": "49458223657",
+      "receipt": "ce43537b/k4-profile-win32-arm64-msvc/pairs.jsonl",
+      "sha256": "c365dee07a3bf2cb59c9fc26c690a688117db9eacc05672035d110b81b7dc0b5",
+      "p50": {
+        "nodeNs": 353923900,
+        "omniNs": 387081200,
+        "diffNs": 33157300,
+        "deltaPct": 9.36848,
+        "above10pct": false,
+        "excessInTenthsOfNs": -22350900
+      },
+      "p95": {
+        "nodeNs": 381359300,
+        "omniNs": 416420900,
+        "diffNs": 35061600,
+        "deltaPct": 9.19385,
+        "above10pct": false,
+        "excessInTenthsOfNs": -30743300
+      },
+      "nodeFirst": {
+        "pairs": 50,
+        "slower": 50,
+        "pairedDeltaRank25Ns": 34158400
+      },
+      "omniFirst": {
+        "pairs": 50,
+        "slower": 50,
+        "pairedDeltaRank25Ns": 35447000
+      },
+      "rgCallNs": {
+        "slower": 100,
+        "pairedDeltaRank50Ns": 25752000
+      },
+      "rgNs": {
+        "slower": 100,
+        "pairedDeltaRank50Ns": 27611000
+      },
+      "cliNs": {
+        "slower": 59,
+        "pairedDeltaRank50Ns": 362100
+      },
+      "totalNs": {
+        "slower": 100,
+        "pairedDeltaRank50Ns": 34401300
+      }
+    }
+  ]
+}
