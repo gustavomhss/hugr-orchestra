@@ -150,3 +150,9 @@ Na revisão nativa de PR, o Maestro inclui comprovantes locais de testes executa
 ## Instruções do Maestro nativo
 
 O prompt padrão reúne regras permanentes, catálogos das capacidades anunciadas, procedimentos aplicáveis e estado do turno. A sessão preserva a base inteira. Uma solicitação sem ferramentas pode omitir equipe, guia e skills sem apagar essas fontes. O usuário pode continuar substituindo o prompt. Os motores hospedados conservam o caminho próprio de entrega.
+
+## Operações de planejamento (#2019, `93942453`)
+
+`modules/maestro/arsenal/src/registry.ts` registra cinco operações com efeitos declarados vazios e imports explícitos. `plan-wind-tunnel` calcula impacto no grafo fornecido. `plan-revision-diff` preserva os caminhos de cada revisão separadamente. `plan-option-core` procura um conjunto mínimo de restrições que bloqueie todas as opções declaradas; uma matriz parcial não certifica o bloqueio. `plan-handoff` compõe uma proposta para Task ou Relay e `plan-proof-map` compara instruções e verificações com os critérios fornecidos, sem executá-las.
+
+A lista de autoria em `packages/core/src/tool/upstream-arsenal.ts` passa de 13 para 18 operações. O host em `packages/core/src/tool/maestro-arsenal.ts` confere o resultado serializado das cinco novas operações contra os limites de linhas e bytes UTF-8 antes de chamar `afterExecute`. Se não couber, recusa o resultado em vez de admitir uma versão truncada.
