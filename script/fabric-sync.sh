@@ -69,7 +69,8 @@ if [[ ${1:-} == --check-import ]]; then
   # Negative control: a deleted vendored file must invalidate a genuine pin.
   git update-index --force-remove -- "$path/Cargo.toml"
   drift=$(git write-tree)
-  if verify "$drift" >/dev/null 2>&1; then fail "Accepted a modified Fabric tree"; fi
+  if error=$(verify "$drift" 2>&1); then fail "Accepted a modified Fabric tree"; fi
+  [[ $error == *"Edit $path upstream"* ]] || fail "Unexpected rejection: $error"
   echo "Import reproduced the pin and rejected downstream drift."
   exit 0
 fi
