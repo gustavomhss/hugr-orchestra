@@ -531,8 +531,8 @@ const layer = Layer.effect(
             yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
               "orchestra.usage.known": stepSettlement.usageKnown,
               ...(stepSettlement.usageKnown ? {
-                "gen_ai.usage.input_tokens": stepSettlement.tokens.input,
-                "gen_ai.usage.output_tokens": stepSettlement.tokens.output,
+                "gen_ai.usage.input_tokens": stepSettlement.tokens.input + stepSettlement.tokens.cache.read + stepSettlement.tokens.cache.write,
+                "gen_ai.usage.output_tokens": stepSettlement.tokens.output + stepSettlement.tokens.reasoning,
                 "orchestra.usage.reasoning_tokens": stepSettlement.tokens.reasoning,
                 "orchestra.usage.cache_read_tokens": stepSettlement.tokens.cache.read,
                 "orchestra.usage.cache_write_tokens": stepSettlement.tokens.cache.write,
@@ -560,6 +560,7 @@ const layer = Layer.effect(
                 costSource,
                 tokens: stepSettlement.tokens,
                 usageKnown: stepSettlement.usageKnown,
+                attribution: stepSettlement.attribution,
                 snapshot: endSnapshot,
                 files,
               }),

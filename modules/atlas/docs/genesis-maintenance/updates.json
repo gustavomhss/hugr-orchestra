@@ -20,7 +20,6 @@
     ],
     "sources": {
       "modules/maestro/coordination/test/v2-atlas.test.ts": "100644:5318a2a76b24428da5aa6ba8f798c757efe73846",
-      "packages/core/src/session/runner/llm.ts": "100644:64035767824776ef4efaa1129512a359c4a92d11",
       "packages/core/src/session/runner/max-steps.ts": "100644:de5f73cf0d95a0aaf3c48cc585ab6179ffcf5a78",
       "packages/core/src/session/store.ts": "100644:ac3c63f1fdb25852d335c50245cdecabcee82295",
       "packages/core/test/session-runner-review-budget.test.ts": "100644:e0971e51426936e24a85fa8b7c6a7f5435d89510"
@@ -209,8 +208,7 @@
       "packages/core/src/plugin/provider/chatgpt-plan.ts": "100644:dedc24fb427b93ff7d2fc69ada8aa03fd41527e1",
       "packages/core/src/plugin/provider/openai.ts": "100644:7a654dfbf67a13fc1930bb3d1d8b908f3dcf8ebe",
       "packages/core/src/session/runner/model.ts": "100644:28c22e07269b39ce15bb449b92ef207a22e95a91",
-      "packages/core/test/session-runner-model.test.ts": "100644:76d0c0666373244ae7bede7cdf0bd32290279fc6",
-      "packages/llm/src/protocols/openai-responses.ts": "100644:50d4b842bb6a27b50c6e48fd410736f26c00716f"
+      "packages/core/test/session-runner-model.test.ts": "100644:76d0c0666373244ae7bede7cdf0bd32290279fc6"
     },
     "note": "ChatGPT plan authorization uses per-host registration, validated identity and explicit inference consent. The active account narrows available models and uses the streaming, non-stored plan contract. API keys retain their own limits and cost handling. The provider boundary changes without transferring execution ownership from Maestro or changing Relay decisions."
   },
@@ -324,13 +322,11 @@
       "S1:s1.runtime.llm_turns.l1"
     ],
     "sources": {
-      "packages/llm/src/protocols/openai-responses.ts": "100644:c9296547a2cd9f1db6298aef009a0109d564e3da",
       "packages/llm/src/route/client.ts": "100644:f8e3b135a5c952086a621276e2566c767194ceda",
       "packages/llm/src/route/executor.ts": "100644:16c994a58fd8537c5e85820dc30a122e9f2addb5",
       "packages/llm/src/route/protocol.ts": "100644:0769b5c14a0d7959b52b50ea18513150ab994677",
       "packages/llm/src/route/transport/http.ts": "100644:84e519134c3ca8580012cec8a864f9c0d80ca3b2",
-      "packages/llm/src/route/transport/index.ts": "100644:811a13bbc3982e3eaf3621478a9d003e7649ee52",
-      "packages/llm/test/provider/openai-responses.test.ts": "100644:4f25edb28b32899752a2f226db1aa3072f1d0d27"
+      "packages/llm/src/route/transport/index.ts": "100644:811a13bbc3982e3eaf3621478a9d003e7649ee52"
     },
     "note": "The provider guide describes per-stream HTTP correlation, redaction and error envelope precedence. The turn and recording contracts retain their existing failure and capture policies. No retries or raw recordings are added."
   },
@@ -417,5 +413,43 @@
       "modules/atlas/docs/genesis-maintenance/documents/s5/platform200-manifest.json": "100644:0162ba7da11bdf66eaf551b89f486993d43b1000"
     },
     "note": "The Platform200 overlay now locates P030 and P034 at b4fd6741 and preserves the historical records. All seven locators resolve at the same source. The downstream ownership, entry, maintenance and relations still apply."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.api.client-projection",
+      "S1:s1.api.codegen",
+      "S1:s1.api.schema-contracts",
+      "S1:s1.api.stream-contract",
+      "S1:s1.api.surface-disposition",
+      "S1:s1.core.context",
+      "S1:s1.core.security",
+      "S1:s1.core.session-admission",
+      "S1:s1.core.session-execution",
+      "S1:s1.runtime.llm_providers.l1",
+      "S1:s1.runtime.llm_recording.l1",
+      "S1:s1.runtime.llm_turns.l1",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.subslice02.tools-security-completion",
+      "S1:s1.subslice04.domains",
+      "S1:s1.subslice04.local-contracts",
+      "S4:S4:L1:host-boundaries"
+    ],
+    "sources": {
+      "packages/client/src/generated/types.ts": "100644:48071860d9334ca6653cfd3867e961233a20efe2",
+      "packages/core/src/session/message-updater.ts": "100644:e7a24e997c0b530c8dde4bfd7e07a7fc078e8218",
+      "packages/core/src/session/projector.ts": "100644:7c17010d30df08c59075f524ee917e0eaeb6cd6a",
+      "packages/core/src/session/runner/llm.ts": "100644:8e9298cc095a235b4013c859e3a4f2e385264e81",
+      "packages/core/src/session/runner/publish-llm-event.ts": "100644:4977e4d08d7759aaad5da78039af734daffee4e6",
+      "packages/core/test/session-projector.test.ts": "100644:9c8af221ed52b4e141c4a0e74e4e2a447c742f95",
+      "packages/llm/src/protocols/openai-responses.ts": "100644:8d7e1e5c8aacf805c84d60df709e971f41c8101d",
+      "packages/llm/src/schema/events.ts": "100644:f785badf09b244a8debeca463be1d9abba67fc11",
+      "packages/llm/test/provider/openai-responses.test.ts": "100644:2c6fc0878a8c58b26f404600bb07ff33a6671088",
+      "packages/schema/src/llm.ts": "100644:50a9dbf93903d2018cf90d075a68f0a3def2c307",
+      "packages/schema/src/session-event.ts": "100644:0b750c171ed59d6a56dc99a067c66c9060348780",
+      "packages/schema/src/session-message.ts": "100644:679f2fed82a7a6afde76c5f18573f488c054ce11"
+    },
+    "note": "OpenAI Responses retains explicit cache writes and optional component totals without item IDs or nested subtotals. The session checks inclusive totals, projects each known settlement once, and exposes optional attribution on the step, assistant and generated client. Diagnostics group counts by model and mark uncovered tokens. Trace input includes cache and trace output includes reasoning. This changes no provider authorization, tool permissions, routing or historical acceptance."
   }
 ]
