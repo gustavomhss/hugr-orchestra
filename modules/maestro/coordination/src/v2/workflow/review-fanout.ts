@@ -489,7 +489,7 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
         `routingDigest: ${ReviewRouting.digest(sessionRecord)}`,
         `catalogDigest: ${sessionRecord.catalog}`,
         ...(compactPR && input.facts.sessionTests?.length ? [
-          "In coverage.examined, report each session-test by seat as a prior local run on this tree. For any unverified CI use a coverage.notExamined object such as {"item":"Independent CI","reason":"No CI result supplied"}.",
+          'In coverage.examined, report each session-test by seat as a prior local run on this tree. For any unverified CI use a coverage.notExamined object such as {"item":"Independent CI","reason":"No CI result supplied"}.',
         ] : []),
         (cardOnly ? 'Host check facts (use "checks":"host" and copy blockers verbatim):\n'
           : "Host check facts (embed these checks and blockers verbatim; host authority, not model text):\n") +
