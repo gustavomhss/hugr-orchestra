@@ -1,11 +1,14 @@
-import { describe, expect } from "bun:test"
-import { Cause, Effect, Exit, Schema } from "effect"
+import { describe, expect, test } from "bun:test"
+import { createHash } from "node:crypto"
+import { Cause, Effect, Exit, Fiber, Schema } from "effect"
 import { SystemContext } from "@orchestra/core/system-context"
+import { projectCatalogs } from "../../src/system-context/algebra"
 import { it } from "../lib/effect"
 
 const key = SystemContext.Key.make
 const stringContext = (input: {
   key: string
+  catalog?: true
   value: string | SystemContext.Unavailable
   baseline?: (value: string) => string
   update?: (previous: string, current: string) => string
@@ -13,6 +16,7 @@ const stringContext = (input: {
 }) =>
   SystemContext.make({
     key: key(input.key),
+    catalog: input.catalog,
     codec: Schema.toCodecJson(Schema.String),
     load: Effect.succeed(input.value),
     baseline: input.baseline ?? String,
@@ -21,6 +25,79 @@ const stringContext = (input: {
   })
 
 describe("SystemContext", () => {
+  test("synchronous sources without catalogs need no asynchronous digest", () => {
+    const context = stringContext({ key: "core/plain", value: "plain" })
+    const generation = Effect.runSync(SystemContext.initialize(context))
+    expect(Effect.runSync(projectCatalogs(generation, { "core/plain": () => "" }))).toBe("plain")
+    expect(Effect.runSync(SystemContext.replace(context, {}))).toEqual({ _tag: "ReplacementReady", generation })
+    expect(Effect.runSync(SystemContext.reconcile(context, generation.snapshot))).toEqual({ _tag: "Unchanged" })
+  })
+
+  it.effect("matches stored UTF-16 spans and UTF-8 SHA-256 across initialization and replacement", () =>
+    Effect.gen(function* () {
+      const value = "ação 🧠 e\u0301\r\n尾"
+      const context = SystemContext.combine([
+        stringContext({ key: "core/before", value: "Prólogo 🚲" }),
+        stringContext({ key: "core/catalog", value, catalog: true }),
+        stringContext({ key: "core/after", value: "FIM" }),
+      ])
+      const generation = yield* SystemContext.initialize(context)
+      const digest = createHash("sha256").update(value).digest("hex")
+      expect(digest).toBe("6395ce57020754a12d5d269f9158209c7acf7dbdacba2df4bc6587559ceaab80")
+      const catalogSpan = { start: 12, end: 25, digest }
+      expect(generation.snapshot["core/catalog"]).toEqual({ value, catalogSpan })
+      const replacement = { _tag: "ReplacementReady", generation }
+      expect(yield* SystemContext.replace(context, {})).toEqual(replacement)
+      expect(yield* SystemContext.reconcile(context, { "core/gone": { value: "old" } })).toEqual(replacement)
+
+      const project = { "core/catalog": () => "" }
+      const baseline = "Prólogo 🚲\n\n" + value + "\n\nFIM"
+      expect(generation.baseline).toBe(baseline)
+      expect(yield* projectCatalogs(generation, project)).toBe("Prólogo 🚲\n\nFIM")
+      for (const span of [
+        undefined,
+        { ...catalogSpan, digest: "0".repeat(64) },
+        { ...catalogSpan, start: -1 },
+        { ...catalogSpan, end: baseline.length + 1 },
+      ]) {
+        const snapshot = { "core/catalog": { value, catalogSpan: span } }
+        expect(yield* projectCatalogs({ baseline, snapshot }, project)).toBe(baseline)
+      }
+      for (const text of [baseline.replace("🧠", "🚲"), baseline.replace("\n\n", "\r\n")]) {
+        expect(yield* projectCatalogs({ ...generation, baseline: text }, project)).toBe(text)
+      }
+    }),
+  )
+
+  it.effect("interrupting a catalog digest cannot publish a partial replacement", () =>
+    Effect.gen(function* () {
+      const previous = { "core/old": { value: "keep" } }
+      const rendered: string[] = []
+      const published: SystemContext.ReplacementResult[] = []
+      const context = stringContext({
+        key: "core/catalog",
+        value: "next",
+        catalog: true,
+        baseline: (text) => {
+          rendered.push(text)
+          return text
+        },
+      })
+      // Start on this stack and interrupt before the digest promise can resume the fiber.
+      const fiber = yield* SystemContext.replace(context, previous).pipe(
+        Effect.tap((result) => Effect.sync(() => published.push(result))),
+        Effect.forkChild({ startImmediately: true }),
+      )
+      expect(rendered).toEqual(["next"])
+      yield* Fiber.interrupt(fiber)
+      const exit = yield* Fiber.await(fiber)
+      expect(Exit.isFailure(exit) && Cause.hasInterruptsOnly(exit.cause)).toBe(true)
+      expect((yield* SystemContext.replace(context, previous))._tag).toBe("ReplacementReady")
+      expect(previous).toEqual({ "core/old": { value: "keep" } })
+      expect(published).toEqual([])
+    }),
+  )
+
   it.effect("stores the canonical JSON encoding of the loaded value", () =>
     Effect.gen(function* () {
       const context = SystemContext.make({

@@ -258,7 +258,7 @@ const layer = Layer.effect(
         definitions: materialized.definitions.filter((tool) => allowed(tool.name)),
       }
       const promptCacheKey = /^ses_[0-9a-f]{64}$/.test(session.id) ? session.id.slice(4) : session.id
-      const { system: systemText, context: contextText } = instructionsForTurn({
+      const { system: systemText, context: contextText } = yield* instructionsForTurn({
         agent, system, tools: toolMaterialization?.definitions ?? [], history: context,
         workflow: workflow?.view.instructions, terminal: isLastStep, recovery: attempt.terminal, hosted: !!host,
       })

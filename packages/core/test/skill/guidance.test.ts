@@ -60,7 +60,7 @@ describe("SkillGuidance", () => {
         ].join("\n"),
       )
 
-      const projected = projectCatalogs(initialized, { "core/skill-guidance": SkillGuidance.compact })
+      const projected = yield* projectCatalogs(initialized, { "core/skill-guidance": SkillGuidance.compact })
       expect(projected).toContain("- effect — Build applications with Effect")
       expect(projected).not.toContain("denied")
       expect(projected).not.toContain("<skill>")
@@ -92,7 +92,7 @@ describe("SkillGuidance", () => {
       const guidance = yield* SkillGuidance.Service
       const generation = yield* guidance.load({ id: agent.id, info: agent }).pipe(Effect.flatMap(SystemContext.initialize))
       const { baseline } = generation
-      const projected = projectCatalogs(generation, { "core/skill-guidance": SkillGuidance.compact })
+      const projected = yield* projectCatalogs(generation, { "core/skill-guidance": SkillGuidance.compact })
       expect(projected.split("</available_skills>")[1]).toEqual(baseline.split("</available_skills>")[1])
       expect(projected).toContain(`- skill-00 — ${"x".repeat(299)}…`)
       expect(projected).not.toContain("- skill-59 —")
