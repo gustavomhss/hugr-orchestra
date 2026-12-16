@@ -46,7 +46,7 @@ describe("SystemContext", () => {
       expect(digest).toBe("6395ce57020754a12d5d269f9158209c7acf7dbdacba2df4bc6587559ceaab80")
       const catalogSpan = { start: 12, end: 25, digest }
       expect(generation.snapshot["core/catalog"]).toEqual({ value, catalogSpan })
-      const replacement = { _tag: "ReplacementReady", generation }
+      const replacement: SystemContext.ReplacementReady = { _tag: "ReplacementReady", generation }
       expect(yield* SystemContext.replace(context, {})).toEqual(replacement)
       expect(yield* SystemContext.reconcile(context, { "core/gone": { value: "old" } })).toEqual(replacement)
 
