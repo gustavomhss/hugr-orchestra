@@ -633,7 +633,7 @@
       "S1:s1.subslice01.session-state-completion"
     ],
     "sources": {
-      "packages/core/test/system-context/index.test.ts": "100644:29da76e10c58c3fbd8446169163a18c073b4b64d"
+      "packages/core/test/system-context/index.test.ts": "100644:30b4aa9480e20cee219c03bf94c4fa19b07298dd"
     },
     "note": "The internal SystemContext algebra now uses Web Crypto inside Effect for SHA-256 of UTF-8 catalog spans; offsets still index JavaScript strings. The regression checks digest parity and interruption before the publication callback. It does not establish that SubtleCrypto stops or verify database persistence."
   }
