@@ -1,0 +1,83 @@
+name: Offline tool catalog inspection
+on:
+  push:
+    branches: [codex/luna-tool-audit-18]
+    paths: [.github/workflows/offline-catalog.yml]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    env:
+      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
+      ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: "1"
+      ORCHESTRA_DISABLE_MODELS_FETCH: "1"
+      ORCHESTRA_INHERIT_CREDENTIALS: "0"
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 50c344e102810fad6abf46a4b67cddba26eadf6d
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/ripgrep
+      - uses: ./.github/actions/omni-binaries
+      - name: Inspect a tool registry without a model or a task
+        run: |
+
+          set -euo pipefail
+          export ORCHESTRA_CONFIG_DIR="$RUNNER_TEMP/cfg" ORCHESTRA_DB="$RUNNER_TEMP/tools.db"
+          export CATALOG_FILE="$RUNNER_TEMP/catalog.json"
+          mkdir "$ORCHESTRA_CONFIG_DIR" "$RUNNER_TEMP/sample"
+          git -C "$RUNNER_TEMP/sample" init -b main
+          python3 - <<'INNER'
+          import os,json
+          from pathlib import Path
+          config=json.loads(r'''{"model": "openai/gpt-5.6-luna", "default_agent": "maestro", "trusted_projects": [], "agents": {"maestro": {"model": "openai/gpt-5.6-luna", "engine": "orchestra", "steps": 32, "permissions": [{"action": "edit", "resource": "*", "effect": "deny"}, {"action": "write", "resource": "*", "effect": "deny"}, {"action": "apply_patch", "resource": "*", "effect": "deny"}]}, "backend": {"model": "openai/gpt-5.6-luna", "engine": "orchestra", "steps": 16}, "lucy": {"model": "openai/gpt-5.6-luna", "engine": "orchestra", "steps": 16}, "archie": {"model": "openai/gpt-5.6-luna", "engine": "orchestra", "steps": 4}}, "permissions": [{"action": "bash", "resource": "*", "effect": "deny"}, {"action": "bash", "resource": "python -m unittest discover -s tests -v", "effect": "allow"}, {"action": "bash", "resource": "python3 -m unittest discover -s tests -v", "effect": "allow"}, {"action": "bash", "resource": "git status --short", "effect": "allow"}, {"action": "bash", "resource": "git diff", "effect": "allow"}, {"action": "bash", "resource": "git diff -- debit.py", "effect": "allow"}, {"action": "bash", "resource": "git add -- debit.py", "effect": "allow"}, {"action": "bash", "resource": "git commit -m *", "effect": "allow"}, {"action": "bash", "resource": "git rev-parse HEAD", "effect": "allow"}, {"action": "external_directory", "resource": "*", "effect": "deny"}, {"action": "webfetch", "resource": "*", "effect": "deny"}, {"action": "websearch", "resource": "*", "effect": "deny"}]}''')
+          config['trusted_projects']=[os.environ['RUNNER_TEMP']+'/sample']
+          (Path(os.environ['ORCHESTRA_CONFIG_DIR'])/'orchestra.json').write_text(json.dumps(config))
+          f=Path('packages/server/src/handlers/agent.ts')
+          s=f.read_text()
+          insert='''
+                    const registry = yield* ToolRegistry.Service
+                    const out = {}
+                    for (const id of ["maestro","backend"]) {
+                      const agent = yield* agents.get(AgentV2.ID.make(id))
+                      if (!agent) throw new Error("agent absent")
+                      const extra = [{action:"question", resource:"*",effect:"deny"}]
+                      if (id === "backend") extra.push({action:"tool_safety_write_root",resource:"*",effect:"deny"},{action:"tool_safety_write_root",resource:"debit.py",effect:"allow"})
+                      const mat = yield* registry.materialize([...agent.permissions,...extra])
+                      out[id] = {steps:agent.steps,tools:mat.definitions}
+                    }
+                    yield* Effect.promise(()=>Bun.write(process.env.CATALOG_FILE,JSON.stringify(out)))
+          '''
+          anchor='const agents = yield* AgentV2.Service'
+          assert anchor in s
+          f.write_text(s.replace(anchor,anchor+insert,1))
+          INNER
+          cli="$PWD/apps/cli/src/index.ts"
+          (
+           cd "$RUNNER_TEMP/sample"
+           bun "$cli" debug agents > "$RUNNER_TEMP/agents.json"
+           bun "$cli" service stop
+          )
+          cat > packages/llm/src/protocols/project-catalog.ts <<'TS'
+          import { ToolSchemaProjection } from "./utils/tool-schema"
+          const data = await Bun.file(process.env.CATALOG_FILE).json()
+          for(const [id,row] of Object.entries(data)) {
+            const defs = row.tools.map(t=>({type:"function",name:t.name,description:t.description,parameters:ToolSchemaProjection.openAI(t.inputSchema),strict:false}))
+            console.log(id, row.steps, defs.length,defs.map(t=>t.name).join(","))
+            if (!defs.length || !defs.some(t=>t.name==="bash")) throw Error(id)
+            row.tools = defs
+          }
+          await Bun.write(process.env.CATALOG_FILE,JSON.stringify(data))
+          TS
+          bun packages/llm/src/protocols/project-catalog.ts
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: catalog
+          path: ${{ runner.temp }}/catalog.json
+          if-no-files-found: error
+          retention-days: 3
