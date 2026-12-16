@@ -47,3 +47,17 @@ test("the reader rejects incompatible or ambiguous evidence", () => {
     assert.throws(() => parseTrace(JSON.stringify(trace)), TypeError, String(change))
   }
 })
+
+test("session names require paired surrogates and count UTF-16 units", () => {
+  const withName = name => {
+    const trace = failure()
+    trace.execution.session.name = name
+    return JSON.stringify(trace)
+  }
+  for (const name of ["\ud800", "\udfff", "a\ud800b", "\udfff\ud800", "😀".repeat(65)]) {
+    assert.throws(() => parseTrace(withName(name)), TypeError)
+  }
+  for (const name of ["\ud800\udc00", "\udbff\udfff", "😀".repeat(64), "á".repeat(128)]) {
+    assert.equal(parseTrace(withName(name)).execution.session.name, name)
+  }
+})

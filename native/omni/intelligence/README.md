@@ -53,8 +53,9 @@ por documento e 4 KiB por referência. A resposta mostra até oito eventos da se
 a contagem omitida e o contexto. Outros consumidores precisam delimitar entrada e saída,
 confirmar a origem e verificar o acesso de cada leitor a metadados e conteúdo separadamente.
 Sem autorização local verificável, solicite acesso ou reconexão. Faça I/O em um worker.
-O leitor exige texto Unicode válido. Um substituto UTF-16 isolado em um nome, aceito
-por JSON.parse quando escapado, é recusado pelo leitor Rust. C0 precisa alinhar esse limite.
+O nome da sessão segue a [regra da C0](../contracts/README.md).
+Cada par substituto válido ocupa duas das 128 unidades UTF-16. Uma metade isolada é rejeitada
+pelos dois leitores, inclusive em uma sequência de escape JSON.
 
 **Artifacts e B4.** A origem fornece um vínculo estável por tentativa, sessão, destino,
 origem, ID e versão. Reserve espaço privado antes de [abrir](src/artifacts/verify/mod.rs).
@@ -75,24 +76,19 @@ São exemplos de leitura para a próxima integração. A captura ainda está for
 | stderr interrompido sem contagem | Perda de tamanho desconhecido. Não juntar texto através da lacuna. |
 | Fim normal de stdout, sem confirmação do fim de outra fonte | Só stdout terminou. A limpeza em 4 ainda permite o artefato em 5. |
 
-## Pedido de integração à C0 · CI remota
+## Aceite na CI remota
 
-A raiz executa um workspace diferente. Selecionar explicitamente este manifesto em
-Linux, macOS e Windows, a partir de `native/omni`, preservando os testes da C0.
-Registrar o SHA, sistema, pacote, versões e nomes dos casos que passaram. Conservar
-a saída completa do teste Rust em UTF-8 como `b1.log` para a comparação com TypeScript.
+O [gate do Fabric](../scripts/ci.mjs) chama [a etapa B1](ci.py) em Linux, macOS e Windows.
+Ela seleciona explicitamente `intelligence/Cargo.toml` e o pacote `fabric-intelligence`.
+Preserva os testes de contrato da C0. O filtro do workspace da raiz não restringe os casos do B1.
 
-```text
-cargo fmt --manifest-path intelligence/Cargo.toml --all -- --check
-cargo clippy --locked --manifest-path intelligence/Cargo.toml -p fabric-intelligence --all-targets -- -D warnings
-cargo test --locked --manifest-path intelligence/Cargo.toml -p fabric-intelligence --all-targets -- --show-output
-node --experimental-strip-types intelligence/tests/b1/trace/parity.mjs b1.log
-```
+A etapa valida a revisão, registra as versões, roda Rustfmt e Clippy e exige os 20 casos
+obrigatórios uma vez cada. A saída da suíte em release alimenta diretamente a
+[comparação com TypeScript](tests/b1/trace/parity.mjs). Somente documentos públicos de teste
+entram nessa comparação. Ausência de evidência, filtro vazio e timeout impedem o aceite.
 
-Exigir os casos da biblioteca e de [B1](tests/b1.rs), sem filtros ou casos ignorados.
-Usar Node 22.17 ou compatível. A comparação usa apenas documentos públicos de teste.
-Em cópias isoladas, aplicar uma alteração por vez e exigir falha do caso indicado.
-Restaurar e repetir no SHA final. Ausência de evidência ou timeout impede o aceite.
+A CI aplica cada alteração abaixo em uma cópia temporária, exige a falha específica
+e restaura a cópia. A suíte final roda no checkout original.
 
 | Pacote | Alteração deliberada | Caso que deve falhar |
 | --- | --- | --- |
@@ -101,9 +97,10 @@ Restaurar e repetir no SHA final. Ausência de evidência ou timeout impede o ac
 | WP03 | Remover a comparação de SHA-256 | `open_only_the_bound_bytes` |
 | WP04 | Ignorar a seleção explícita na entrada do exemplo | `actual_input_and_agent_output_round_trip` |
 
-Para medir na CI, isolar a jornada Windows em perfil release, com 30 processos novos
-por sistema. Registrar pico de RSS do processo de teste e preservar as linhas
-`C2-JOURNEY` com bytes e latências de abertura inicial, navegação no índice já carregado
+A etapa executa a jornada da tentativa Windows em 30 processos novos por sistema.
+As linhas `B1 release` registram bytes e tempos de abertura inicial, navegação no índice
 e verificação. A abertura mede a primeira leitura do processo, sem presumir cache de
-disco vazio. Comparar os dados brutos por sistema. O resultado funcional e o custo
-permanecem pendentes até a execução remota.
+disco vazio. O pico de RSS inclui o processo de teste. No Windows, a medição usa o pico
+até a confirmação da entrega. Nos demais sistemas, considera a vida inteira do processo.
+Use as medianas como referência por sistema, sem extrapolar para outras cargas.
+O aceite exige `B1 verified` nos três sistemas para o mesmo SHA.

@@ -1,6 +1,6 @@
 //! Open a source-confirmed version via a single, private, bounded copy.
 //! Blocking I/O belongs on an integration worker. No wire ID is interpreted as a path.
-mod scratch;
+mod private_copy;
 
 use crate::Access;
 use crate::read::trace::Artifact;
@@ -167,7 +167,7 @@ impl Opening<'_> {
         if meta.bytes > self.limit {
             return Err(Error::Limit);
         }
-        let mut private = scratch::create(self.directory).map_err(|_| Error::Storage)?;
+        let mut private = private_copy::create(self.directory).map_err(|_| Error::Storage)?;
         {
             let mut source = opener().map_err(|_| Error::Source)?;
             copy_checked(&mut source, &mut private, meta, self.limit, usage)?;

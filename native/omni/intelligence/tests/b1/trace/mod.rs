@@ -107,6 +107,30 @@ fn safe_numbers_and_utf16() {
 }
 
 #[test]
+fn escaped_utf16_requires_pairs() {
+    // Inject raw JSON escapes. Rust strings cannot hold an isolated surrogate.
+    let raw = std::str::from_utf8(WINDOWS).unwrap();
+    for escaped in [
+        r"\ud800",
+        r"\udfff",
+        r"a\ud800b",
+        r"\udfff\ud800",
+        r"\ud800\ud800\udc00",
+    ] {
+        let text = raw.replacen("Checkout", escaped, 1);
+        assert_eq!(compare(text.as_bytes()).unwrap_err(), Error::Json);
+    }
+    for (escaped, name) in [
+        (r"\ud800\udc00", "\u{10000}"),
+        (r"\udbff\udfff", "\u{10ffff}"),
+        (r"\ud83d\ude00", "😀"),
+    ] {
+        let text = raw.replacen("Checkout", escaped, 1);
+        assert_eq!(compare(text.as_bytes()).unwrap().execution().name, name);
+    }
+}
+
+#[test]
 fn missing_start_alone_cannot_hide_exit() {
     let mut v = document();
     v["events"] = json!([v["events"][3]]);

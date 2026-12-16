@@ -23,7 +23,9 @@ Leia uma string JSON com `parseTrace(json)`. Use `replay(trace, cursor)` para re
 
 - **Execution** identifica uma tentativa iniciada. Retry gera outro ID. Um erro antes de spawn continua sendo
   erro de admissão ou criação. **Session** agrupa tentativas, tem ID estável, nome de exibição e responsável
-  pela vida do processo. Nem o nome, nem o ID, nem um PID autorizam controle. Use nomes sem dados privados.
+  pela vida do processo. O nome de exibição precisa ser Unicode válido, com até 128 unidades UTF-16.
+  Um par substituto válido conta duas unidades. Recuse substitutos isolados, inclusive escapados em JSON.
+  Nem o nome, nem o ID, nem um PID autorizam controle. Use nomes sem dados privados.
 - **ExecutionTarget** identifica o destino na hora da execução. **Capabilities** declara o que ele consegue
   fazer. Desconhecido, indisponível, medido e imposto têm sentidos distintos. Só anuncie o que foi verificado.
 - **Event** pertence a uma execução. Um escritor por fluxo atribui `seq` a partir de 1. O cursor é exclusivo,

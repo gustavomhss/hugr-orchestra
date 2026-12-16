@@ -45,12 +45,6 @@ fn windows_keyboard_and_agent_reopen_the_same_point() {
     let file = inspect(sources, &r, reader::public_fixture).unwrap();
     let warm = start.elapsed();
     let mut bytes = vec![];
-    assert_eq!(
-        reader::report_from(&file, || Ok(&b"jello"[..]), &mut bytes),
-        Err(fabric_intelligence::artifacts::verify::Error::Changed)
-    );
-    assert!(bytes.is_empty());
-    assert_eq!(file.citation, r);
     let start = Instant::now();
     reader::report(&file, &mut bytes).unwrap();
     let verified = start.elapsed();
@@ -64,6 +58,22 @@ fn windows_keyboard_and_agent_reopen_the_same_point() {
         verified.as_nanos()
     );
     assert_eq!(bytes, b"hello");
+    // Let the Windows CI reader sample this live process's peak working set.
+    #[cfg(windows)]
+    if std::env::var_os("FABRIC_B1_SAMPLE_RSS").is_some() {
+        use std::io::{Read, Write};
+        std::io::stdout().flush().unwrap();
+        let mut ack = [0];
+        std::io::stdin().read_exact(&mut ack).unwrap();
+        assert_eq!(ack, [1]);
+    }
+    bytes.clear();
+    assert_eq!(
+        reader::report_from(&file, || Ok(&b"jello"[..]), &mut bytes),
+        Err(fabric_intelligence::artifacts::verify::Error::Changed)
+    );
+    assert!(bytes.is_empty());
+    assert_eq!(file.citation, r);
     assert_eq!(src.navigate(s, Move::First).unwrap().from_seq, 1);
     assert_eq!(src.navigate(s, Move::Last).unwrap().from_seq, 5);
 

@@ -30,8 +30,10 @@ function execution(value: unknown) {
   const session = value.session
   object(session, "id name owner")
   id(session.id, "session.id")
+  // In Unicode mode a valid pair is one code point outside the surrogate range.
+  // The wire limit still counts UTF-16 units, including both halves of each pair.
   check(typeof session.name === "string" && session.name.trim().length &&
-    session.name.length <= 128 && !/[\x00-\x1f\x7f]/.test(session.name), "session.name")
+    session.name.length <= 128 && !/[\x00-\x1f\x7f\ud800-\udfff]/u.test(session.name), "session.name")
   oneOf(session.owner, "host service", "session.owner")
   const target = value.target
   object(target, "id os arch capabilities")
