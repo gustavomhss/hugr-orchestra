@@ -1,4 +1,5 @@
 import type { Effect, Stream } from "effect"
+import type { StreamDiagnostics } from "../protocol"
 import type { Endpoint } from "../endpoint"
 import type { Auth } from "../auth"
 import type { Interface as RequestExecutorInterface } from "../executor"
@@ -7,6 +8,7 @@ import type { LLMError, LLMRequest } from "../../schema"
 import type { RequestAdmission } from "../admission"
 
 export interface TransportRuntime {
+  readonly onResponse?: (diagnostics: StreamDiagnostics) => void
   readonly http: RequestExecutorInterface
   readonly webSocket?: WebSocketExecutorInterface
   readonly admission?: RequestAdmission.Interface

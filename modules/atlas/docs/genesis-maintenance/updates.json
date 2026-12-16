@@ -250,5 +250,35 @@
       "packages/core/test/preload.ts": "100644:ffab274e66d1cd5ebd9afcda8ff8804f557a566b"
     },
     "note": "Windows Core checks the PowerShell runtime before both full and focused test preloads. Each real ACL operation retains its deadline and emits separate timing."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.runtime.llm_providers.l1",
+      "S1:s1.runtime.llm_recording.l1",
+      "S1:s1.runtime.llm_turns.l1"
+    ],
+    "sources": {
+      "packages/llm/src/protocols/openai-responses.ts": "100644:c9296547a2cd9f1db6298aef009a0109d564e3da",
+      "packages/llm/src/route/client.ts": "100644:f8e3b135a5c952086a621276e2566c767194ceda",
+      "packages/llm/src/route/executor.ts": "100644:16c994a58fd8537c5e85820dc30a122e9f2addb5",
+      "packages/llm/src/route/protocol.ts": "100644:0769b5c14a0d7959b52b50ea18513150ab994677",
+      "packages/llm/src/route/transport/http.ts": "100644:84e519134c3ca8580012cec8a864f9c0d80ca3b2",
+      "packages/llm/src/route/transport/index.ts": "100644:811a13bbc3982e3eaf3621478a9d003e7649ee52",
+      "packages/llm/test/provider/openai-responses.test.ts": "100644:4f25edb28b32899752a2f226db1aa3072f1d0d27"
+    },
+    "note": "The provider guide describes per-stream HTTP correlation, redaction and error envelope precedence. The turn and recording contracts retain their existing failure and capture policies. No retries or raw recordings are added."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.runtime.llm_providers.l1",
+      "S1:s1.runtime.llm_recording.l1"
+    ],
+    "sources": {
+      "packages/llm/src/protocols/utils/tool-schema.ts": "100644:650148ef3046d74aab6a616749ec4b4b9d905b7c",
+      "packages/llm/test/tool-schema-projection.test.ts": "100644:694f6512c0ae7e08bef34484d4b4b1b0df3a9a92"
+    },
+    "note": "The OpenAI provider guide now describes root reference resolution, preservation of board actions and native input validation. Projection tests use the actual board schemas without changing recording policy."
   }
 ]
