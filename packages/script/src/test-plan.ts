@@ -44,7 +44,7 @@ export function shardCount(seconds: number, target: number, margin: number) {
 // Size from the larger of the measured total and current file weights, scaled by platform overhead.
 export function packageShards(timings: Timings, directory: string, platform: Platform) {
   if (directory === "apps/desktop") return desktopAnchors.length
-  if (directory === "packages/app-shell") return appBrowserAnchors.length
+  if (directory === "packages/app-shell") return browserControls(platform).length
   if (directory === "modules/atlas/boundary") return platform === "windows" ? 2 : 1
   if (directory === "modules/maestro/coordination" && platform === "windows") return maestroWindowsBins(timings).length
   const total = timings.totals[directory]?.[platform]
@@ -82,8 +82,10 @@ const UNTIMED_FLOOR = 1
 export function plannedBins(timings: Timings, directory: string, platform: Platform) {
   if (directory === "apps/desktop") return desktopBins(timings, platform)
   // Linux browser files use historical Windows weights until Linux cold reports supply their own.
-  if (directory === "packages/app-shell")
-    return balance(weigh(directory, timings.files[`${directory}:${platform}`] ?? timings.files[`${directory}:windows`] ?? {}, 0, UNTIMED_FLOOR), appBrowserAnchors.length, appBrowserAnchors)
+  if (directory === "packages/app-shell") {
+    const controls = browserControls(platform)
+    return balance(weigh(directory, timings.files[`${directory}:${platform}`] ?? timings.files[`${directory}:windows`] ?? {}, 0, UNTIMED_FLOOR), controls.length, controls)
+  }
   if (directory === "modules/maestro/coordination" && platform === "windows") return maestroWindowsBins(timings)
   const weights = weigh(
     directory,
@@ -245,6 +247,12 @@ export const appBrowserAnchors = [
   "test-browser/lean-chapter-route.test.ts", "test-browser/lean-native-product.test.ts", "test-browser/prompt-retry.test.ts",
 ]
 
+// Windows browser 2/3 exhausted its ten-minute job in 49879022687. The fourth
+// bin has its own native positive control; Linux keeps its original partition.
+export function browserControls(platform: Platform) {
+  return platform === "windows" ? [...appBrowserAnchors, "test-browser/model-execution-consumer.test.tsx"] : appBrowserAnchors
+}
+
 function testFiles(directory: string, folder = "test") {
   return (readdirSync(path.join(directory, folder), { recursive: true }) as string[])
     .map((file) => `${folder}/${file.replaceAll("\\", "/")}`)
@@ -355,7 +363,10 @@ export function packageLanes(name: Platform, host: string) {
   })
   return [
     lane("app-unit", "app unit", filters(["app"]), { appMode: "unit", ...(linux ? { electron: true } : {}) }),
-    ...[1, 2, 3].map((index) => lane(`app-browser-${index}`, `app browser ${index}/3`, filters(["app"]), { appMode: "browser", appBrowserShard: `${index}/3`, ...(linux ? { electron: true } : {}) })),
+    ...browserControls(name).map((_, index, controls) => {
+      const shard = `${index + 1}/${controls.length}`
+      return lane(`app-browser-${index + 1}`, `app browser ${shard}`, filters(["app"]), { appMode: "browser", appBrowserShard: shard, ...(linux ? { electron: true } : {}) })
+    }),
     lane("cli", "cli", filters(["cli"]), linux ? { electron: true } : {}),
     lane("server", "server", filters(["server"]), linux ? { electron: true } : {}),
     lane("clients", "clients, SDK, TUI", filters(["client", "sdk-next", "tui", "session-ui"]), linux ? { electron: true } : {}),
