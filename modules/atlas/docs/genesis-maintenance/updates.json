@@ -228,7 +228,7 @@
       "S3:s3-l1-maestro"
     ],
     "sources": {
-      "modules/maestro/coordination/test/lucy-entry-citations.test.ts": "100644:7620278678c82dba000793e6d98f8328b8794a9f"
+      "modules/maestro/coordination/test/lucy-entry-citations.test.ts": "100644:be62bb9ddc8eb91eb0f340d5dfef100243799644"
     },
     "note": "The integration guide and Maestro guide describe the native Quick PR citation correction, unchanged session budget, immutable context and explicit blockers. Scripted regression coverage is separate from live model validation."
   },

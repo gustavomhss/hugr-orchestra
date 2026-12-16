@@ -10,7 +10,7 @@ const entry = {
     intent: [{ text: "Update the label", line: "pr text:1" }],
     acceptance: [{ text: "Keep the public API", line: "AGENTS.md:2" }],
     invariants: "Only edit the implementation and its test.",
-    assumptions: "nothing found",
+    assumptions: "nothing found" as const,
   },
   overlays: { confirmed: [], declined: [], added: [] },
   slices: [],
