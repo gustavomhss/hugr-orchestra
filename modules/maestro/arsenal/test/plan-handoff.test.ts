@@ -214,10 +214,14 @@ test("Relay requires a supplied command per step; an ordinary Task can ask for j
 })
 
 test("distinct Relay IDs must also be distinct native state keys", async () => {
-  await denied({ ...relay, slices: [
+  const pair = (id: string) => ({ ...relay, slices: [
     { ...fix, id: "fx:a" },
-    { ...verify, id: "fx_a", inputs: [{ ...ref, from: "fx:a" }] },
-  ] }, "state_key_collision")
+    { ...verify, id, inputs: [{ ...ref, from: "fx:a" }] },
+  ] })
+  for (const id of ["fx_a", "FX_A", "FX:A"]) await denied(pair(id), "state_key_collision")
+  await denied(pair("other."), "invalid_state_key")
+  const preserved = JSON.parse((await compose(pair("FX_B"))).artifact)
+  expect(preserved.work_packages.map((step: { id: string }) => step.id)).toEqual(["fx:a", "FX_B"])
 })
 
 test("an empty scope cannot be confused with the literal file none", async () => {

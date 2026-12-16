@@ -75,6 +75,22 @@ test("two distinct quoted lines do not attest a swapped Task pairing, even under
   })
 })
 
+test("a manual Task cannot bind a repeated label even when the adjacent oracle and artifact pin match", async () => {
+  const instruction = "[AC-1] Preserve cents."
+  const check = (last: string, separator: string) => {
+    const artifact = [instruction, item.test, last].join(separator)
+    return read({ ...task, artifact, expectedSha256: digest(artifact), links: [{ ...link, instruction }] })
+  }
+  for (const separator of ["\n", "\r\n"]) {
+    expect(await check("[AC-1] Round cents.", separator)).toMatchObject({
+      identity: "matched", rows: [{ instruction: "ambiguous", oracle: "ambiguous" }],
+    })
+    expect(await check("[AC-10] Keep the header.", separator)).toMatchObject({
+      identity: "matched", rows: [{ instruction: "quoted", oracle: "quoted" }],
+    })
+  }
+})
+
 test("a rendered Task binds the exact criterion label, grading kind and immediately following line", async () => {
   const second = { id: "AC-10", test: "Compare the export.", judged: true }
   const items = [item, second]

@@ -119,8 +119,10 @@ function check(input: HandoffInput) {
     if (new Set(step.inputs.map((ref) => ref.from)).size !== step.inputs.length ||
       step.inputs.some((ref) => producers.get(ref.from)?.id !== ref.output)) return "invalid_input"
     if (input.target === "relay") {
-      // Mirror ArmState.safe: each non-portable byte maps to one underscore.
-      const stateKey = Buffer.from(step.id, "utf8").toString("latin1").replace(/[^A-Za-z0-9._-]/g, "_")
+      // Compare ArmState.safe suffixes portably without changing the proposed IDs.
+      // Windows strips trailing dots and case-insensitive filesystems fold ASCII case.
+      const stateKey = Buffer.from(step.id, "utf8").toString("latin1").replace(/[^A-Za-z0-9._-]/g, "_").toLowerCase()
+      if (stateKey.endsWith(".")) return "invalid_state_key"
       if (stateKeys.has(stateKey)) return "state_key_collision"
       stateKeys.add(stateKey)
       const parents = new Set(step.inputs.map((ref) => ref.from))

@@ -159,11 +159,11 @@ function taskQuotes(prompt: string[], links: Link[]) {
     const prefix = "[" + id + "] "
     if (/^\[[A-Za-z0-9][A-Za-z0-9_.:-]*\] /.test(link.instruction) && !link.instruction.startsWith(prefix))
       return { id, instruction, oracle: "unassociated" }
+    if (prompt.filter((line) => line.startsWith(prefix)).length > 1)
+      return { id, instruction: "ambiguous", oracle: "ambiguous" }
     if (!headers.size)
       return { id, instruction, oracle: prompt[position + 1] === item.test ? "quoted" : "unassociated" }
     const header = headers.get(id)
-    if (prompt.filter((line) => line.startsWith(prefix)).length > 1)
-      return { id, instruction: "ambiguous", oracle: "ambiguous" }
     const paired = header && header.judged === !!item.judged && position < header.index &&
       link.instruction.startsWith(prefix) && prompt[header.index + 1] === item.test
     return { id, instruction, oracle: paired ? "quoted" : "unassociated" }
