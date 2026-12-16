@@ -1,0 +1,188 @@
+//! Owner entry points. A weak wake-up job never extends owner lifetime.
+
+use super::{Entry, Options, Pressure, Reason, Status};
+use crate::admission::budget::Denial;
+use crate::owner::{Error, Gate, Handoff, Owner, Submission};
+use crate::state::identity::{Session, valid_id};
+use tokio::sync::{mpsc, watch};
+
+impl Owner {
+    /// Queue one command under its original key. Every subscriber follows the
+    /// original deadline. Dropping a receiver only ends that observation.
+    pub async fn enqueue(
+        &self,
+        mut submission: Submission,
+        gate: impl FnMut() -> Gate + Send + 'static,
+        target: mpsc::Sender<Handoff>,
+        options: Options,
+    ) -> Result<watch::Receiver<Status>, Error> {
+        let jobs = self.jobs.downgrade();
+        let runtime = tokio::runtime::Handle::try_current().ok();
+        self.call(move |worker| {
+            let key = &submission.key;
+            if !valid_id(key) {
+                return Err(Denial::Invalid.into());
+            }
+            if let Some(entry) = worker.queue.live.get(key) {
+                if entry.request.fingerprint != submission.fingerprint
+                    || entry.options.session != options.session
+                    || entry.options.interactive != options.interactive
+                    || entry.request.version != submission.version
+                {
+                    return Err(Error::Conflict);
+                }
+                return Ok(entry.status.subscribe());
+            }
+            if let Some(status) = worker.journal.queue_history(key, Some(&submission.fingerprint))? {
+                return Ok(watch::channel(status).1);
+            }
+            if worker.journal.recovery_required {
+                return Err(Error::RecoveryRequired);
+            }
+            let binding = match &options.session {
+                Some(id) => Some(
+                    worker
+                        .sessions
+                        .get(id)
+                        .filter(|s| s.open && s.version == submission.version)
+                        .ok_or(Denial::MissionChanged)?
+                        .clone(),
+                ),
+                None => None,
+            };
+            if let Some(session) = &binding {
+                worker.scopes(session, &mut submission.scopes);
+            }
+            let timer = match options.deadline {
+                Some(deadline) => Some((runtime.ok_or(Error::Unavailable)?, deadline)),
+                None => None,
+            };
+            let (status, receiver) = watch::channel(Status::Queued(Reason::Pressure(worker.queue.pressure)));
+            let key = key.clone();
+            let entry = Entry {
+                request: submission,
+                options,
+                gate: Box::new(gate),
+                target,
+                status,
+                binding,
+            };
+            worker.journal.register_wait(&entry)?;
+            worker.queue.live.insert(key.clone(), entry);
+            worker.queue.order.push_back(key.clone());
+            worker.pump_queue();
+            if let Some((runtime, deadline)) = timer
+                && worker.queue.live.contains_key(&key)
+            {
+                let mut done = receiver.clone();
+                runtime.spawn(async move {
+                    tokio::select! {
+                        _=tokio::time::sleep_until(deadline.into())=>{
+                            if let Some(sender)=jobs.upgrade() {
+                                let _ = sender.send(Box::new(move |worker|{
+                                    if worker.queue.live.contains_key(&key){worker.pump_queue();}
+                                })).await;
+                            }
+                        }
+                        _=done.wait_for(|state|!matches!(state,Status::Queued(_)))=>{}
+                    }
+                });
+            }
+            Ok(receiver)
+        })
+        .await
+    }
+
+    /// Check current admission state. Does not pump, resubmit or change priority.
+    pub async fn queue_status(&self, key: &str) -> Result<Option<Status>, Error> {
+        let key = key.to_owned();
+        self.call(move |worker| {
+            if let Some(entry) = worker.queue.live.get(&key) {
+                return Ok(Some(entry.status.borrow().clone()));
+            }
+            worker.journal.queue_history(&key, None)
+        })
+        .await
+    }
+
+    /// Withdraw only pending work. False means the caller must inspect the
+    /// original operation, which may have crossed the dispatch boundary.
+    pub async fn cancel_queued(&self, key: &str) -> Result<bool, Error> {
+        let key = key.to_owned();
+        self.call(move |worker| {
+            let Some(entry) = worker.queue.live.remove(&key) else {
+                return Ok(false);
+            };
+            worker.queue.order.retain(|k| k != &key);
+            if let Err(e) = worker.journal.finish_wait(&key, &Denial::Cancelled) {
+                entry.notify(Status::Unavailable);
+                return Err(e);
+            }
+            entry.notify(Status::Denied(Denial::Cancelled));
+            worker.pump_queue();
+            Ok(true)
+        })
+        .await
+    }
+
+    /// Apply host pressure without disturbing already running tasks.
+    pub async fn update_pressure(&self, pressure: Pressure) -> Result<(), Error> {
+        self.call(move |worker| {
+            worker.queue.pressure = pressure;
+            worker.pump_queue();
+            Ok(())
+        })
+        .await
+    }
+
+    /// Immutable original session binding for an admitted attempt in this host.
+    pub async fn admitted_session(&self, obligation: u64) -> Result<Option<Session>, Error> {
+        self.call(move |worker| worker.journal.binding_at(obligation)).await
+    }
+}
+
+impl crate::owner::Worker {
+    pub(crate) fn stop_bound(&mut self, id: &str, mission: bool) -> Result<usize, Error> {
+        let selected = |s: &Session| {
+            if mission {
+                s.mission.as_deref() == Some(id)
+            } else {
+                s.id == id
+            }
+        };
+        let keys: Vec<_> = self
+            .queue
+            .live
+            .iter()
+            .filter(|(_, e)| e.binding.as_ref().is_some_and(selected))
+            .map(|(k, _)| k.clone())
+            .collect();
+        let mut count = 0;
+        for key in keys {
+            self.journal.finish_wait(&key, &Denial::Cancelled)?;
+            if let Some(entry) = self.queue.live.remove(&key) {
+                entry.notify(Status::Denied(Denial::Cancelled));
+                count += 1;
+            }
+        }
+        for (&obligation, (_, trees)) in &self.active {
+            if self.journal.binding_at(obligation)?.as_ref().is_some_and(selected) {
+                for tree in trees {
+                    tree.cancel();
+                }
+                count += 1;
+            }
+        }
+        self.pump_queue();
+        Ok(count)
+    }
+}
+
+impl Owner {
+    /// Request cancellation on the original mission binding. The count reports
+    /// accepted requests, never an assertion that every tree already stopped.
+    pub async fn cancel_mission(&self, id: &str) -> Result<usize, Error> {
+        let id = id.to_owned();
+        self.call(move |worker| worker.stop_bound(&id, true)).await
+    }
+}

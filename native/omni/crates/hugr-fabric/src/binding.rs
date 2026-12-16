@@ -12,6 +12,42 @@ use crate::error::Error;
 pub use crate::process::RunHandle;
 use crate::types::RunOutput;
 
+/// An internally managed pipe or terminal child.
+pub type ManagedChild = crate::api::ManagedChild;
+/// A fact about this managed attempt, delivered by the Core.
+pub type ManagedEvent = crate::api::ManagedEvent;
+
+/// Starts a child for the managed owner, retaining the supervisor receipt even if assembly fails.
+/// The observer runs on the spawning thread or on the Core runtime and must never block.
+pub fn spawn_managed(
+    command: &Command,
+    observer: impl Fn(ManagedEvent) + Send + Sync + 'static,
+) -> Result<ManagedChild, Error> {
+    command.spawn_managed(StagePorts::default(), observer)
+}
+
+/// One stage's owned endpoints. Dropping an unsubmitted stage closes its ends.
+pub type StagePorts = crate::api::StagePorts;
+
+/// Check the input and whether stage-local settings conflict with the collective options.
+pub fn stage_options(command: &Command) -> Result<bool, Error> {
+    command.stage_options()
+}
+
+/// Whether the builder contains a terminal request.
+pub fn terminal_requested(command: &Command) -> bool {
+    command.terminal_requested()
+}
+
+/// Synchronous Core spawn with the native endpoints of a validated pipeline.
+pub fn spawn_stage(
+    command: &Command,
+    ports: StagePorts,
+    observer: impl Fn(ManagedEvent) + Send + Sync + 'static,
+) -> Result<ManagedChild, Error> {
+    command.spawn_managed(ports, observer)
+}
+
 /// Runs the unchanged core machine, registering non-owning Env custody immediately after actual child acquisition.
 pub async fn run_owned(command: &Command, on_spawn: impl FnOnce(RunHandle) + Send) -> Result<RunOutput, Error> {
     command.run_owned(on_spawn).await
@@ -255,3 +291,8 @@ pub mod quarantine_protected_linux;
 /// Internal host acquisition for bounded, captured Git history.
 #[cfg(any(target_os = "linux", target_os = "macos", windows))]
 pub mod review_history;
+
+/// A sample of current tree RSS (bytes, Unix milliseconds), absent for incomplete observation.
+pub async fn tree_rss(child: &crate::api::Child) -> Result<Option<(u64, u64)>, Error> {
+    crate::api::tree_rss(child).await
+}

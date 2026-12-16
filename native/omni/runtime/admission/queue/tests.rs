@@ -1,0 +1,167 @@
+//! Exercise the real owner, durable waiting keys and slot policy without running commands.
+use super::*;
+use crate::admission::budget::Budget;
+use crate::owner::{Error, Opening, Origin, Owner};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
+
+struct Store(Origin);
+impl Drop for Store {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0.directory);
+    }
+}
+
+fn temp() -> Result<Store, Error> {
+    let stamp = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_err(std::io::Error::other)?
+        .as_nanos();
+    let path = std::env::temp_dir().join(format!("fabric-queue-{}-{stamp}", std::process::id()));
+    std::fs::create_dir(&path)?;
+    Ok(Store(Origin {
+        directory: path.canonicalize()?,
+        name: "test".into(),
+        binding: [3; 32],
+    }))
+}
+
+fn task(key: &str, scopes: &[&str]) -> Submission {
+    Submission {
+        key: key.into(),
+        scopes: scopes.iter().map(|s| s.to_string()).collect(),
+        version: "1".into(),
+        fingerprint: [2; 32],
+    }
+}
+fn gate() -> Gate {
+    Gate::live("1")
+}
+
+#[tokio::test]
+async fn c1_2d_old_request() -> Result<(), Error> {
+    let store = temp()?;
+    let owner = Owner::open(
+        store.0.clone(),
+        Opening::Create,
+        vec![("host".into(), 1), ("space".into(), 1)],
+    )
+    .await?;
+    let (tx, mut rx) = mpsc::channel(3);
+    let first = owner
+        .enqueue(task("busy", &["space"]), gate, tx.clone(), Options::default())
+        .await?;
+    let Status::Admitted(receipt) = first.borrow().clone() else {
+        return Err(Error::Conflict);
+    };
+    drop(rx.try_recv().map_err(|_| Error::NotForwarded)?);
+    let oldest = owner
+        .enqueue(task("old", &["host", "space"]), gate, tx.clone(), Options::default())
+        .await?;
+    let next = owner
+        .enqueue(task("new", &["host"]), gate, tx.clone(), Options::default())
+        .await?;
+    assert_eq!(*oldest.borrow(), Status::Queued(Reason::Capacity("space".into())));
+    assert_eq!(*next.borrow(), Status::Queued(Reason::Older("host".into())));
+    assert!(owner.settle(receipt.obligation).await?);
+    let Status::Admitted(original) = oldest.borrow().clone() else {
+        return Err(Error::Conflict);
+    };
+    assert!(matches!(*next.borrow(), Status::Queued(_)));
+    drop(rx.try_recv().map_err(|_| Error::NotForwarded)?);
+    owner.update_pressure(Pressure::Critical(Signal::Memory)).await?;
+    assert!(owner.settle(original.obligation).await?);
+    assert_eq!(
+        *next.borrow(),
+        Status::Queued(Reason::Pressure(Pressure::Critical(Signal::Memory)))
+    );
+    assert!(owner.cancel_queued("new").await?);
+    assert_eq!(*next.borrow(), Status::Denied(Denial::Cancelled));
+    owner.update_pressure(Pressure::Normal).await?;
+    assert!(rx.is_empty());
+    owner.close().await?;
+    Ok(())
+}
+
+#[tokio::test]
+async fn mission_budget_and_withdrawal_survive_reopen() -> Result<(), Error> {
+    let store = temp()?;
+    let limits = vec![("host".into(), 3)];
+    let owner = Owner::open(store.0.clone(), Opening::Create, limits.clone()).await?;
+    let budget = Budget {
+        reserved_interactive: 1,
+        ..Budget::slots(2)
+    };
+    owner
+        .create_mission_with_budget("M42".into(), "mobile".into(), budget)
+        .await?;
+    let session = owner
+        .create_session("S".into(), "checkout".into(), Some("M42".into()))
+        .await?;
+    let (tx, mut rx) = mpsc::channel(2);
+    let opts = Options {
+        session: Some("S".into()),
+        ..Options::default()
+    };
+    let first = owner
+        .enqueue(task("first", &["host"]), gate, tx.clone(), opts.clone())
+        .await?;
+    let second = owner.enqueue(task("second", &["host"]), gate, tx.clone(), opts).await?;
+    assert_eq!(*second.borrow(), Status::Queued(Reason::Capacity("mission.M42".into())));
+    owner.bind_session(session.id, session.version, None).await?;
+    assert_eq!(*second.borrow(), Status::Denied(Denial::MissionChanged));
+    let Status::Admitted(receipt) = first.borrow().clone() else {
+        return Err(Error::Conflict);
+    };
+    drop(rx.try_recv().map_err(|_| Error::NotForwarded)?);
+    assert!(owner.settle(receipt.obligation).await?);
+    owner.close().await?;
+    let owner = Owner::open(store.0.clone(), Opening::Reopen, limits).await?;
+    assert_eq!(
+        owner.queue_status("second").await?,
+        Some(Status::Denied(Denial::MissionChanged))
+    );
+    let old = owner
+        .admitted_session(receipt.obligation)
+        .await?
+        .ok_or(Error::Conflict)?;
+    assert_eq!(old.mission.as_deref(), Some("M42"));
+    assert_eq!(owner.session("S").await?.ok_or(Error::Conflict)?.mission, None);
+    assert!(
+        owner
+            .resources()
+            .await?
+            .iter()
+            .any(|b| b.scope == "mission.M42" && b.budget == budget && b.used == 0)
+    );
+    owner.close().await?;
+    Ok(())
+}
+
+#[tokio::test]
+async fn observer_drop_does_not_renew_deadline() -> Result<(), Error> {
+    let store = temp()?;
+    let owner = Owner::open(store.0.clone(), Opening::Create, vec![("host".into(), 1)]).await?;
+    let (tx, rx) = mpsc::channel(1);
+    owner.update_pressure(Pressure::High(Signal::Load)).await?;
+    let opts = Options {
+        deadline: Instant::now().checked_add(Duration::from_millis(100)),
+        ..Options::default()
+    };
+    drop(owner.enqueue(task("B3", &["host"]), gate, tx.clone(), opts).await?);
+    let mut again = owner
+        .enqueue(task("B3", &["host"]), gate, tx, Options::default())
+        .await?;
+    let done = tokio::time::timeout(
+        Duration::from_secs(10),
+        again.wait_for(|s| !matches!(s, Status::Queued(_))),
+    )
+    .await
+    .map_err(|_| Error::Unavailable)?
+    .map_err(|_| Error::Unavailable)?
+    .clone();
+    assert_eq!(done, Status::Denied(Denial::Expired));
+    owner.update_pressure(Pressure::Normal).await?;
+    assert!(rx.is_empty());
+    owner.close().await?;
+    Ok(())
+}

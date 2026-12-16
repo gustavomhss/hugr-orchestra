@@ -172,12 +172,24 @@ impl Child {
         grace: Duration,
         collection_limit: Option<usize>,
     ) -> Result<Child, Error> {
+        Self::assemble(rt, spawned, text, grace, collection_limit, None, |life| life.kill())
+    }
+
+    pub(super) fn assemble(
+        rt: &Handle,
+        spawned: Spawned,
+        text: bool,
+        grace: Duration,
+        collection_limit: Option<usize>,
+        tap: Option<crate::io::Tap>,
+        rollback: impl FnOnce(Life),
+    ) -> Result<Child, Error> {
         let Spawned { tree, pid, stdio } = spawned;
         let life = Life::new(tree);
-        let (pumps, stdin) = match ends(rt, stdio, text, collection_limit) {
+        let (pumps, stdin) = match ends(rt, stdio, text, collection_limit, tap) {
             Ok(ends) => ends,
             Err(e) => {
-                life.kill();
+                rollback(life);
                 return Err(e);
             }
         };
@@ -216,12 +228,20 @@ fn ends(
     stdio: HostStdio,
     text: bool,
     collection_limit: Option<usize>,
+    tap: Option<crate::io::Tap>,
 ) -> Result<(Pumps, Option<Stdin>), Error> {
+    #[cfg(test)]
+    if super::tests::managed::fail_ends() {
+        return Err(Error::host_ends(
+            "cannot open child streams",
+            &std::io::Error::other("injected assembly failure"),
+        ));
+    }
     let (source, input) = match stdio {
         HostStdio::Pipes { stdin, stdout, stderr } => (Source::Pipes { stdout, stderr }, stdin),
         HostStdio::Pty { output, input } => (Source::Pty { output }, Some(input)),
     };
-    let pumps = Pumps::start(rt, source, text, collection_limit)?;
+    let pumps = Pumps::start_with(rt, source, text, collection_limit, tap)?;
     match input.map(|sink| Stdin::start(rt, sink)).transpose() {
         Ok(stdin) => Ok((pumps, stdin)),
         Err(e) => {
@@ -234,7 +254,7 @@ fn ends(
 /// A child with pipes (`Command::spawn`).
 #[derive(Debug)]
 pub struct PipeChild {
-    child: Child,
+    pub(super) child: Child,
 }
 
 impl PipeChild {
@@ -257,7 +277,7 @@ impl Deref for PipeChild {
 /// A child inside a terminal (`Command::spawn_pty`).
 #[derive(Debug)]
 pub struct PtyChild {
-    child: Child,
+    pub(super) child: Child,
 }
 
 impl PtyChild {

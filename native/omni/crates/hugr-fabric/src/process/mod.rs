@@ -8,6 +8,7 @@ mod child;
 mod deadline;
 mod exit;
 mod life;
+mod managed;
 mod memory;
 mod owned;
 mod run;
@@ -18,6 +19,7 @@ use tokio_util::sync::CancellationToken;
 
 pub use child::{Child, PipeChild, PtyChild};
 pub(crate) use child::{spawn_pipe, spawn_pty};
+pub(crate) use managed::{ManagedChild, ManagedEvent, StagePorts, spawn_managed};
 pub use owned::RunHandle;
 pub(crate) use run::run_owned;
 
@@ -55,3 +57,5 @@ impl Default for Options {
         }
     }
 }
+
+pub(crate) use memory::tree_rss;

@@ -1,0 +1,29 @@
+[package]
+name = "fabric-runtime"
+description = "HuGR Fabric local managed runtime (internal)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+sha2 = "=0.10.9"
+hmac = "=0.12.1"
+getrandom = "=0.3.4"
+tokio = { workspace = true, features = ["sync", "rt", "time", "macros", "net", "io-util"] }
+hugr-fabric = { path = "../crates/hugr-fabric" }
+rusqlite = { version = "=0.44.0", default-features = false, features = ["bundled"] }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt", "time"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Security_Cryptography", "Win32_Storage_FileSystem", "Win32_Security", "Win32_System_Memory", "Win32_Security_Authorization", "Win32_System_Threading"] }

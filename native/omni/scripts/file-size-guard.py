@@ -26,7 +26,7 @@ SWEET, OK, MAX = 400, 400, 400
 
 CODE_EXT = {
     ".rs", ".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs",
-    ".py", ".pyi", ".sh", ".bash", ".ps1",
+    ".py", ".pyi", ".sh", ".bash", ".ps1", ".sql", ".c", ".h",
 }
 NOT_CODE_EXT = {
     ".md", ".txt", ".json", ".jsonc", ".jsonl", ".yaml", ".yml", ".toml", ".lock",

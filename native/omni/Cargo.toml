@@ -1,7 +1,7 @@
 [workspace]
 resolver = "3"
 # bindings/node joins in W13 (it owns bindings/node/Cargo.toml and this line).
-members = ["crates/*", "bindings/node"]
+members = ["crates/*", "bindings/node", "runtime", "runtime/abi", "runtime/cli", "runtime/sdk/rust"]
 
 [workspace.package]
 version = "0.1.0"

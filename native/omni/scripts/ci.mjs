@@ -64,6 +64,7 @@ const steps = [
   { name: "skill blocks (static)", on: lint, cmd: () => ["node", "scripts/readme-check/check.mjs", "--static", ...skillDocs()] },
   { name: "Fabric contracts (types)", on: lint, cmd: tsc("contracts/tsconfig.json") },
   { name: "Fabric contracts", cmd: ["node", "--experimental-strip-types", "--test", "contracts/v1.test.mjs"] },
+  { name: "Fabric runtime ABI catalog", cmd: ["node", "--test", "runtime/abi/catalog/catalog.test.mjs"] },
   { name: "tsc", on: lint, cmd: tsc("bindings/node/tsconfig.json") },
   { name: "tsc (tests)", on: lint, cmd: tsc("bindings/node/test/tsconfig.json") },
   { name: "service CLI", on: lint, cmd: ["node", "--test", "bindings/node/cli/test/args.test.cjs", "bindings/node/cli/test/client.test.cjs", "bindings/node/cli/test/install.test.cjs", "bindings/node/cli/test/shell.test.cjs", "bindings/node/cli/test/sessions.test.cjs", "bindings/node/cli/test/shell-guard.test.cjs"] },
@@ -74,6 +75,9 @@ const steps = [
   // The suite on this OS.
   { name: "build", cmd: ["cargo", "build", "--workspace", "--bins"] },
   { name: "build addon", cmd: ["cargo", "build", "-p", "hugr-fabric-node"] },
+  { name: "Fabric native provider", cmd: ["cargo", "build", "--locked", "-p", "fabric-runtime-abi"] },
+  { name: "installed C consumer", on: ["linux", "darwin"], cmd: ["node", "runtime/qa/consumers/installed.mjs"] },
+  { name: "installed Fabric CLI", cmd: ["node", "--test", "runtime/qa/qualification/cli.test.mjs"] },
   // The teeth of the docs-block checker. Its run cases need the workspace binaries and the addon built above, and network
   // once for TypeScript; the lint lane already fetches TypeScript, so Linux only.
   { name: "readme-check teeth", on: lint, cmd: ["node", "--test", "scripts/readme-check/check.test.mjs"] },

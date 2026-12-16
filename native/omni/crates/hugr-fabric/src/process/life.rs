@@ -125,6 +125,29 @@ impl Life {
         self.wait().await
     }
 
+    /// A held or failed Unix terminal may never report Exited. Only a wire receipt resolves its custody.
+    pub(super) async fn stop_unstarted(&self) -> Result<(), Error> {
+        self.tree.stop_unstarted().await
+    }
+
+    pub(super) async fn wait_stopped(&self) -> Result<(), Error> {
+        self.tree.wait_stopped().await
+    }
+
+    /// A successfully started tree may have a stop receipt despite losing its root status.
+    pub(super) fn stopped(&self) -> bool {
+        self.tree.stopped()
+    }
+
+    /// Only return a status that is already cached by the client.
+    pub(super) async fn observed_exit(&self) -> Option<Result<Exit, Error>> {
+        if self.root_exited() {
+            Some(self.wait().await)
+        } else {
+            None
+        }
+    }
+
     /// Force-kills the tree without waiting for it (drop): never blocks. Does nothing in a forked copy.
     pub(super) fn kill(&self) {
         if self.at_home() {

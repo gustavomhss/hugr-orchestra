@@ -1,0 +1,111 @@
+//! Host operations. Observers may leave independently of admission or lifetime.
+
+use super::*;
+use crate::owner::{Error, Owner};
+use crate::state::identity::valid_id;
+use tokio::sync::watch;
+
+impl Owner {
+    /// Start a validated graph, or join the same attempts. Each caller has
+    /// its own monotonic deadline. Returning never transfers terminal control.
+    pub async fn up(&self, key: &str, session: &str, plan: Plan, deadline: Instant) -> Result<Vec<Service>, Failure> {
+        if !valid_id(key) {
+            return Err(Failure::Invalid);
+        }
+        let key = key.to_owned();
+        let session = session.to_owned();
+        let executor = Executor {
+            runtime: Handle::try_current().map_err(|_| Failure::Unavailable)?,
+            jobs: self.jobs.downgrade(),
+        };
+        let mut receiver = self
+            .call(move |w| {
+                let Some(owner) = w.sessions.get(&session).filter(|s| s.open).cloned() else {
+                    return Ok(Err(Failure::Binding));
+                };
+                if let Some(old) = w.services.groups.values().find(|g| g.key == key) {
+                    if old.owner != owner || old.plan != plan {
+                        return Ok(Err(Failure::Conflict(key)));
+                    }
+                    return Ok(Ok(old.outcome.subscribe()));
+                }
+                if Instant::now() >= deadline {
+                    return Ok(Err(Failure::Expired));
+                }
+                let mut scopes = vec!["target".to_owned()];
+                w.scopes(&owner, &mut scopes);
+                let sequence = w.services.sequence.checked_add(1).ok_or(Error::Incompatible)?;
+                w.services.sequence = sequence;
+                let (outcome, observer) = watch::channel(None);
+                w.services.groups.insert(
+                    sequence,
+                    Group {
+                        key,
+                        owner,
+                        plan,
+                        scopes,
+                        deadline,
+                        executor: executor.clone(),
+                        outcome,
+                        attached: false,
+                    },
+                );
+                w.pump_queue();
+                let mut done = observer.clone();
+                executor.runtime.spawn(async move {
+                    tokio::select! {
+                        _=tokio::time::sleep_until(deadline.into())=>{
+                            if let Some(sender)=executor.jobs.upgrade(){
+                                let _=sender.send(Box::new(|worker|worker.pump_queue())).await;
+                            }
+                        }
+                        _=done.wait_for(Option::is_some)=>{}
+                    }
+                });
+                Ok(Ok(observer))
+            })
+            .await
+            .map_err(|_| Failure::Unavailable)??;
+        let result = receiver
+            .wait_for(Option::is_some)
+            .await
+            .map_err(|_| Failure::Unavailable)?
+            .clone();
+        result.ok_or(Failure::Unavailable)?
+    }
+
+    /// Inspect only, without triggering probes or starting a dependency.
+    pub async fn services(&self, session: &str) -> Result<Vec<Service>, Error> {
+        let id = session.to_owned();
+        self.call(move |w| {
+            Ok(w.services
+                .instances
+                .values()
+                .filter(|s| s.owner.id == id)
+                .map(|s| s.view.clone())
+                .collect())
+        })
+        .await
+    }
+
+    /// Completed attempts retain their original dependency bindings.
+    pub async fn service_history(&self, session: &str) -> Result<Vec<Service>, Error> {
+        let id = session.to_owned();
+        self.call(move |w| Ok(w.services.history.iter().filter(|s| s.session == id).cloned().collect()))
+            .await
+    }
+
+    /// Stop only this named service under the authority of its owning session.
+    pub async fn stop_service(&self, session: &str, name: &str) -> Result<bool, Error> {
+        let key = (session.to_owned(), name.to_owned());
+        self.call(move |w| {
+            let Some(service) = w.services.instances.get_mut(&key) else {
+                return Ok(false);
+            };
+            service.stop();
+            w.pump_queue();
+            Ok(true)
+        })
+        .await
+    }
+}

@@ -1,0 +1,21 @@
+[package]
+name = "fabric-runtime-abi"
+description = "Internal Fabric C ABI and adapters"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+path = "lib.rs"
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[dependencies]
+fabric-runtime = { path = ".." }
+hugr-fabric = { path = "../../crates/hugr-fabric" }
+tokio = { workspace = true, features = ["rt-multi-thread", "sync", "time", "net"] }
+
+[lints]
+workspace = true

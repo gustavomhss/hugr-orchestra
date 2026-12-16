@@ -193,6 +193,30 @@ impl Command {
         process::run_owned(&self.request(self.pty), &self.opts, on_spawn).await
     }
 
+    pub(crate) fn stage_options(&self) -> Result<bool, Error> {
+        crate::spawn::check_request(&self.req)?;
+        Ok(self.pty.is_none()
+            && !self.req.merge_stderr
+            && self.req.timeout.is_none()
+            && self.req.grace == crate::spawn::DEFAULT_GRACE
+            && self.req.stdin == Stdin::Closed
+            && self.opts.input.is_none()
+            && !self.opts.backpressure
+            && self.opts.max_output_bytes == process::DEFAULT_MAX_OUTPUT)
+    }
+
+    pub(crate) fn terminal_requested(&self) -> bool {
+        self.pty.is_some()
+    }
+
+    pub(crate) fn spawn_managed(
+        &self,
+        ports: process::StagePorts,
+        observer: impl Fn(process::ManagedEvent) + Send + Sync + 'static,
+    ) -> Result<process::ManagedChild, Error> {
+        process::spawn_managed(ports, &self.request(self.pty), &self.opts, observer)
+    }
+
     fn request(&self, pty: Option<PtySize>) -> Request {
         let mut req = self.req.clone();
         req.mode = match pty {
