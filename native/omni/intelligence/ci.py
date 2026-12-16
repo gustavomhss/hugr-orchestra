@@ -1,4 +1,4 @@
-"""B1 through B4 gates. Called from native/omni by scripts/ci.mjs on all three runners."""
+"""B1 through B5 gates. Called from native/omni by scripts/ci.mjs on all three runners."""
 import json
 import os
 from pathlib import Path
@@ -10,6 +10,10 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(ROOT / "tests/b5/qualification"))
+import b5
+
 MANIFEST = Path("intelligence/Cargo.toml")
 PACKAGE = "fabric-intelligence"
 JOURNEY = "journey::windows_keyboard_and_agent_reopen_the_same_point"
@@ -187,7 +191,8 @@ def controls(block, mutations):
             original = path.read_text(encoding="utf-8")
             require(original.count(old) == 1, f"WP0{i} mutation point changed")
             path.write_text(original.replace(old, new), encoding="utf-8")
-            code, output = cargo("test", "--target-dir", str(work / "target"), "--test", block,
+            program = b5.PROGRAM[case] if block == "b5" else block
+            code, output = cargo("test", "--target-dir", str(work / "target"), "--test", program,
                                  "--", "--exact", case, "--color", "never", cwd=work, negative=True)
             require(code == 101 and f"test {case} ... FAILED" in output and "1 failed" in output,
                     f"Expected a failed assertion for {case}, got exit {code}\n{output}")
@@ -214,18 +219,19 @@ def suite():
     passed = re.findall(r"^test ([\w:]+) \.\.\. ok\r?$", output, re.MULTILINE)
     require(len(binaries) == 4, "Missing test program")
     require(not re.search(r"\b[1-9]\d* (?:ignored|filtered out)", output), "Incomplete test selection")
-    require(all(passed.count(case) == 1 for case in REQUIRED), f"Missing or duplicate case. Passed {passed}")
-    require(all(passed.count(case) == 1 for case in B2_REQUIRED), f"Missing or duplicate B2 case. Passed {passed}")
-    require(all(passed.count(case) == 1 for case in B3_REQUIRED), f"Missing or duplicate B3 case. Passed {passed}")
-    require(all(passed.count(case) == 1 for case in B4_REQUIRED), f"Missing or duplicate B4 case. Passed {passed}")
-    for case in sorted(passed):
-        print("B4 pass" if case in B4_REQUIRED else "B3 pass" if case in B3_REQUIRED else "B2 pass" if case in B2_REQUIRED else "B1 pass", case)
+    groups = (REQUIRED, B2_REQUIRED, B3_REQUIRED, B4_REQUIRED, b5.REQUIRED)
+    for number, cases in enumerate(groups, 1):
+        require(all(passed.count(case) == 1 for case in cases), f"Missing or duplicate B{number} case. Passed {passed}")
+        for case in sorted(cases):
+            print(f"B{number} pass", case)
+    baseline = set(passed) - b5.REQUIRED
+    require(baseline == set.union(*groups[:-1]), "Unexpected baseline case")
     for line in output.splitlines():
         if line.startswith(("B2-GET ", "B2-HOST ", "B3-SEEK ", "B3-DIAG ")):
             print(line)
     subprocess.run(["node", "--experimental-strip-types", "intelligence/tests/b1/trace/parity.mjs"],
                    input=output.encode("utf-8"), check=True, timeout=30)
-    return binaries
+    return binaries, baseline
 
 
 def windows_sample(args, env, marker):
@@ -260,11 +266,15 @@ def windows_sample(args, env, marker):
                 child.kill()
 
 
-def sample(binary, mode=None, blocks=0, recorder=False, delivery=False):
+def sample(binary, mode=None, blocks=0, recorder=False, delivery=False, combined=False):
     case = "cost::bounded_delivery_under_load" if mode else JOURNEY
     marker = b"B2-LOAD " if mode else b"C2-JOURNEY "
     env = {**os.environ, "FABRIC_B1_SAMPLE_RSS": "1"}
-    if delivery:
+    if combined:
+        case = "pressure::combined_load"
+        marker = b"B5-LOAD "
+        env.update(FABRIC_B5_MODE=mode, FABRIC_B5_BLOCKS=str(blocks))
+    elif delivery:
         case = "cost::controlled_report_on_local_volume"
         marker = b"B4-LOAD "
         env.update(FABRIC_B4_SAMPLE="1")
@@ -296,7 +306,7 @@ def sample(binary, mode=None, blocks=0, recorder=False, delivery=False):
                 "Unexpected copy or disk accounting")
         return {**result, "peak_rss_bytes": peak, "process_cpu_ns": cpu_ns}
     if mode:
-        require(result["blocks"] == blocks and result["residual"] == 0 and len(result) == (9 if recorder else 10), "Bad load sample")
+        require(result["blocks"] == blocks and result["residual"] == 0 and len(result) == (11 if combined else 9 if recorder else 10), "Bad load sample")
         return {**result, "peak_rss_bytes": peak, "process_cpu_ns": cpu_ns}
     require(result["report_bytes"] == 5 and len(result) == 6, "Invalid measurement")
     return {**result, "peak_rss_bytes": peak}
@@ -346,7 +356,9 @@ def main():
     print("B4 source", head, sys.platform, MANIFEST, PACKAGE, flush=True)
     delivery_volume()
     controls("b4", B4_CONTROLS)
-    binaries = suite()
+    print("B5 source", head, sys.platform, MANIFEST, PACKAGE, flush=True)
+    controls("b5", b5.CONTROLS)
+    binaries, baseline = suite()
     rows = []
     for i in range(30):
         row = sample(binaries["b1"])
@@ -368,6 +380,7 @@ def main():
 
     print("B4 load", json.dumps(sample(binaries["b4"], delivery=True)))
     print("B4 verified", head, sys.platform, f"{len(B4_REQUIRED)} required cases, 3 controls, 1 release sample")
+    b5.qualify(head, binaries, baseline, sample)
 
 
 if __name__ == "__main__":

@@ -132,3 +132,6 @@ fn blocked_a_does_not_serialize_b_or_control() -> Result<()> {
     b.expire(9999)?;
     Ok(())
 }
+
+#[path = "../../b5/pressure/blocked.rs"]
+mod blocked;

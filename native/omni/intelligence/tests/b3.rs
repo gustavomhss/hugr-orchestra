@@ -152,3 +152,6 @@ fn sample(seq: u64) -> Event {
         ..trace().events()[1].clone()
     }
 }
+
+#[path = "b5/pressure/mod.rs"]
+mod pressure;

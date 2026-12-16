@@ -117,3 +117,8 @@ fn consume(h: &mut Actions, id: Subscription, t: u64) -> String {
     h.ack(receipt, G).unwrap();
     msg
 }
+
+#[path = "b5/actions/mod.rs"]
+mod actions;
+#[path = "b5/pipeline/mod.rs"]
+mod pipeline;

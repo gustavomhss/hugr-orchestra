@@ -282,3 +282,6 @@ fn missing_ack_never_means_repeat() {
         assert_eq!(area.count(), 0);
     }
 }
+
+#[path = "../../b5/delivery/mod.rs"]
+mod delivery;

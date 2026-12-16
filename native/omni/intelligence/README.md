@@ -330,3 +330,13 @@ Mantenha o proprietário das cópias e o orçamento ativos até a limpeza. A ret
 versão pertence ao catálogo do host. Descarte o objeto expirado em um worker e confira
 as pendências. O adaptador da C1 deve fazer a admissão durável e a consulta autenticada.
 B5 qualifica o rustdoc supervisionado, o reinício da origem e a integração real.
+
+## B5 · Prova integrada da C2
+
+O checkout mostra **0 falhas**. A suíte terminou, o filtro saiu com código 2 e o gerador
+publicou o resumo do que conseguiu ler. A pessoa pode abrir a saída da etapa 92 e o
+agente pode citar o mesmo evento. Com permissão para ler o diagnóstico, ambos encontram
+a linha 84 sem `status`. Sem essa permissão, o código 2 continua visível e a causa fica em aberto.
+
+[Exemplos, limites e matriz de aceite](tests/b5/README.md) · O host de teste controla as
+origens locais. A integração com o runtime da C1 e a qualificação do produto ficam pendentes.
