@@ -29,7 +29,7 @@ import {
 } from "./session-runner-harness"
 
 export namespace SessionRunnerFixture {
-  export function create() {
+  export function create(options?: { readonly capture?: (request: LLMRequest) => void }) {
     const requests: LLMRequest[] = []
     let response: LLMEvent[] = []
     let responses: LLMEvent[][] | undefined
@@ -47,7 +47,8 @@ export namespace SessionRunnerFixture {
       LLMClient.Service.of({
         prepare: () => Effect.die("unused"),
         stream: ((request: LLMRequest) => {
-          requests.push(request)
+          if (options?.capture) options.capture(request)
+          else requests.push(request)
           if (responseStream) {
             const stream = responseStream
             responseStream = undefined
