@@ -1,5 +1,14 @@
 # hugr-omni — Plano de execução
 
+## 16/12/2026 · 0.1.0 publicada, K4 sem efeito bloqueante nesta versão
+
+[Decisão do titular e recibos](docs/evidence/releases/0.1.0/current.md). Os nove tarballs
+públicos conferem com o lock. Não repetir staging, publicação ou tags. O K4 permanece
+inconclusivo. [Otimização futura #2048](https://github.com/gustavomhss/hugr-orchestra/issues/2048).
+A CI pós-publicação inclui os ajustes de macOS, tar do Windows e QA ARM64. A verificação
+dos READMEs inclui os comandos de instalação. Preservar os demais critérios e o histórico
+da CI da tag. Os registros abaixo descrevem os respectivos estágios anteriores.
+
 > Status: **G0 assinado (B)** · contrato congelado (D5) · primeira onda (W00, W01, W03–W06) na `main` (PR #4) · segunda onda (W02, W07, W09, W10, W12, W12w) na `main` (GitLab, `c2e745b`): contrato 36/36 · 2026-10-02
 > Repo: `github.com/gustavomhss/hugr-omni` (público) · CI: GitHub Actions (`scripts/ci.mjs`) · Licença: MIT OR Apache-2.0
 > Lead/orquestrador: Claude (sessão principal). Execução: sub-agentes Claude. Revisão: Codex CLI.

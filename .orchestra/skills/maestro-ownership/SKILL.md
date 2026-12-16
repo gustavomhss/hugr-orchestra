@@ -14,6 +14,7 @@ day to day: `maestro-usage`. User guide: `docs/guides/maestro.md`.
 | Piece | Code |
 |---|---|
 | Native prompt | `packages/core/src/agent/prompt/maestro.txt`, loaded as `AgentPrompt.maestro` (`agent/prompt.ts`); config `system` overrides it (`plugin/agent.ts`) |
+| Native turn composition | `packages/core/src/session/runner/maestro-instructions.ts` selects the permanent rules, catalogs, active procedures and execution state from the final tool surface. Hosted engines and system overrides retain their delivery path. |
 | Roster, profiles, default labels | `modules/maestro/coordination/src/roster.ts` (`BACKEND_DEFAULT_LABEL` is the only place the backend seat's default name may appear) |
 | Seat definitions and charters | `modules/maestro/coordination/src/seats/*.ts`, `seats/prompt/*.txt`, `seats/seat.ts` (`define`, `Seats.skillSource`) |
 | Seat skill trees | `modules/specialists/<id>/skills`, shared `modules/specialists/team/skills`; embedded by `modules/maestro/coordination/src/seat-skills-module.ts` and `seat-skill-root.ts` |

@@ -1,0 +1,131 @@
+{
+  "observed": "2026-12-16T03:20:13.320913+00:00",
+  "packages": [
+    {
+      "name": "hugr-omni-linux-x64-gnu",
+      "version": "0.1.0",
+      "url": "https://registry.npmjs.org/hugr-omni-linux-x64-gnu",
+      "latest": "0.1.0",
+      "published": "2026-12-04T23:52:48.119Z",
+      "sha256_lock": "d63867c8b1641d9a7d2684790299997aee8b8322cf66bc7c57062ae6b1b7c93c",
+      "tarball": "https://registry.npmjs.org/hugr-omni-linux-x64-gnu/-/hugr-omni-linux-x64-gnu-0.1.0.tgz",
+      "sha256": "d63867c8b1641d9a7d2684790299997aee8b8322cf66bc7c57062ae6b1b7c93c",
+      "bytes": 2024300,
+      "registryIntegrity": "sha512-d4LDuDrzq+7Ak6JerdsQDau3wXSefxdfXwpiUkKp9tLXEh1zBL2QcwcxPUErTWLqFkhpl5v9A3/y7EZic9Cyfg==",
+      "matches": true
+    },
+    {
+      "name": "hugr-omni-linux-arm64-gnu",
+      "version": "0.1.0",
+      "url": "https://registry.npmjs.org/hugr-omni-linux-arm64-gnu",
+      "latest": "0.1.0",
+      "published": "2026-12-04T23:52:25.807Z",
+      "sha256_lock": "8be01d014334788369ec7a58cdf119783905fb1fb8cef0d65212617f9b86585d",
+      "tarball": "https://registry.npmjs.org/hugr-omni-linux-arm64-gnu/-/hugr-omni-linux-arm64-gnu-0.1.0.tgz",
+      "sha256": "8be01d014334788369ec7a58cdf119783905fb1fb8cef0d65212617f9b86585d",
+      "bytes": 1978135,
+      "registryIntegrity": "sha512-YEW+MnHO+wT6aisPBdmSfyxz3iuG/B+vunS9aWOxNdFs9J4SW/HmRvIjtbKk6xS9ztt3cFgf1+v/m1YfiDYnKA==",
+      "matches": true
+    },
+    {
+      "name": "hugr-omni-linux-x64-musl",
+      "version": "0.1.0",
+      "url": "https://registry.npmjs.org/hugr-omni-linux-x64-musl",
+      "latest": "0.1.0",
+      "published": "2026-12-04T23:52:10.093Z",
+      "sha256_lock": "57a03cb02896f07ac7327d2483fe9e0fad26453c0b2f95478137b26d8f411644",
+      "tarball": "https://registry.npmjs.org/hugr-omni-linux-x64-musl/-/hugr-omni-linux-x64-musl-0.1.0.tgz",
+      "sha256": "57a03cb02896f07ac7327d2483fe9e0fad26453c0b2f95478137b26d8f411644",
+      "bytes": 2159574,
+      "registryIntegrity": "sha512-0L25mUtp+8i8mnbxrK8RkqWBFaqHdhMPykL0vA5CmBepkLcy+tEwGP3KhpO6D0fKs0p1mmN1OSvsr9mnnkc5eQ==",
+      "matches": true
+    },
+    {
+      "name": "hugr-omni-linux-arm64-musl",
+      "version": "0.1.0",
+      "url": "https://registry.npmjs.org/hugr-omni-linux-arm64-musl",
+      "latest": "0.1.0",
+      "published": "2026-12-04T23:51:38.119Z",
+      "sha256_lock": "b2197df2559115400af8de41b56a1ca8603ca78650e9ac3cfc19e6d2bf7dca33",
+      "tarball": "https://registry.npmjs.org/hugr-omni-linux-arm64-musl/-/hugr-omni-linux-arm64-musl-0.1.0.tgz",
+      "sha256": "b2197df2559115400af8de41b56a1ca8603ca78650e9ac3cfc19e6d2bf7dca33",
+      "bytes": 2139403,
+      "registryIntegrity": "sha512-toplKfQ+9YnXSQpNPWSl7eROwfDCiAXM7RbW18/gsJi3T/f9KUjoK3yigWR9T+iX+ynq7jcd22U9Rf7i2uVMuA==",
+      "matches": true
+    },
+    {
+      "name": "hugr-omni-darwin-x64",
+      "version": "0.1.0",
+      "url": "https://registry.npmjs.org/hugr-omni-darwin-x64",
+      "latest": "0.1.0",
+      "published": "2026-12-04T23:51:19.605Z",
+      "sha256_lock": "d9f6ae025f9932c493a14cf07d397223540b179f3f6ef596c4c6fdd23b2ab4f1",
+      "tarball": "https://registry.npmjs.org/hugr-omni-darwin-x64/-/hugr-omni-darwin-x64-0.1.0.tgz",
+      "sha256": "d9f6ae025f9932c493a14cf07d397223540b179f3f6ef596c4c6fdd23b2ab4f1",
+      "bytes": 1580053,
+      "registryIntegrity": "sha512-/7IUSH/wXLDhm2e8HhoxuB2qqk2Dc5QnHxjm/EzD/TnB19YzbsMyzDCpyNes/fwZxriM+KRy9pipQ1OW8mS1vQ==",
+      "matches": true
+    },
+    {
+      "name": "hugr-omni-darwin-arm64",
+      "version": "0.1.0",
+      "url": "https://registry.npmjs.org/hugr-omni-darwin-arm64",
+      "latest": "0.1.0",
+      "published": "2026-12-04T23:51:04.740Z",
+      "sha256_lock": "a2ce8077864c01dd9cdf02d76b36ddf11c0d3ee45045a4b919a6a7dff34ada7a",
+      "tarball": "https://registry.npmjs.org/hugr-omni-darwin-arm64/-/hugr-omni-darwin-arm64-0.1.0.tgz",
+      "sha256": "a2ce8077864c01dd9cdf02d76b36ddf11c0d3ee45045a4b919a6a7dff34ada7a",
+      "bytes": 1545165,
+      "registryIntegrity": "sha512-tIcLP6G5iauR53TG7MiGeROKJePhlaUBTmI3R/PpiyqQQeb0fVN4eJxloTiTAQPIw67LlePg56o/zBnGwGAXtQ==",
+      "matches": true
+    },
+    {
+      "name": "@gmhs/hugr-omni-win32-x64-msvc",
+      "version": "0.1.0",
+      "url": "https://registry.npmjs.org/@gmhs%2fhugr-omni-win32-x64-msvc",
+      "latest": "0.1.0",
+      "published": "2026-12-04T23:50:36.526Z",
+      "sha256_lock": "b9519590e63c0b22791d1a158fcae85c0453d7261ce2eee0f3678d01bf858b00",
+      "tarball": "https://registry.npmjs.org/@gmhs/hugr-omni-win32-x64-msvc/-/hugr-omni-win32-x64-msvc-0.1.0.tgz",
+      "sha256": "b9519590e63c0b22791d1a158fcae85c0453d7261ce2eee0f3678d01bf858b00",
+      "bytes": 2102926,
+      "registryIntegrity": "sha512-l8O8QfWsZiIHCBoMwBV/miAxcb8250UTh0HSsi6OUjNSo7opZSPWGCU9V7+8GH7A/8RhXAevupudBjjhTCcCpA==",
+      "matches": true
+    },
+    {
+      "name": "hugr-omni-win32-arm64-msvc",
+      "version": "0.1.0",
+      "url": "https://registry.npmjs.org/hugr-omni-win32-arm64-msvc",
+      "latest": "0.1.0",
+      "published": "2026-12-04T23:48:51.241Z",
+      "sha256_lock": "faf384e520d892e448f096e5dda2468607522753c83489cf891bdc603d35c796",
+      "tarball": "https://registry.npmjs.org/hugr-omni-win32-arm64-msvc/-/hugr-omni-win32-arm64-msvc-0.1.0.tgz",
+      "sha256": "faf384e520d892e448f096e5dda2468607522753c83489cf891bdc603d35c796",
+      "bytes": 1974854,
+      "registryIntegrity": "sha512-5OmiAvru/CCStQbcT5VPDZBc959RXHiKkeqJv5HHqGQVK51WlNIYktUX7ZtT8wzliYu6hiA7FYm/Ya8CGpu+ZQ==",
+      "matches": true
+    },
+    {
+      "name": "hugr-omni",
+      "version": "0.1.0",
+      "url": "https://registry.npmjs.org/hugr-omni",
+      "latest": "0.1.0",
+      "published": "2026-12-04T23:56:02.310Z",
+      "sha256_lock": "be88dc829af07065457ad514c1491ac31bfd7f180cd803eb8eedfa7acf01aee4",
+      "tarball": "https://registry.npmjs.org/hugr-omni/-/hugr-omni-0.1.0.tgz",
+      "sha256": "be88dc829af07065457ad514c1491ac31bfd7f180cd803eb8eedfa7acf01aee4",
+      "bytes": 34124,
+      "registryIntegrity": "sha512-CuXa0hlO3tj/h8ctF+k0mPl9hldZ99kW3C+ec7NsaANdDw3BwoZtwa+rxw3++ZDUDJMeTXIjUY5qHesZJDbfRQ==",
+      "matches": true
+    }
+  ],
+  "content_lock_sha256": "38de83d447d52c5dd93d2a886ecc893ed9af4eea4e757d9b4c6bf0a568d82c75",
+  "version": "0.1.0",
+  "performance": {
+    "control_decision": "inconclusive",
+    "blocks_release": false,
+    "decision_by": "owner",
+    "decision_date": "2026-12-16",
+    "future_work": "https://github.com/gustavomhss/hugr-orchestra/issues/2048"
+  }
+}

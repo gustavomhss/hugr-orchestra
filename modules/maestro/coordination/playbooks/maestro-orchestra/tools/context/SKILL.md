@@ -15,7 +15,7 @@ The system prompt is built from registered Context Sources in packages/core/src/
 
 | Term | Meaning |
 | --- | --- |
-| Context Epoch | the rendered baseline, stored and reused byte for byte every turn so the provider prompt cache keeps hitting |
+| Context Epoch | the complete stored baseline. Native Maestro can omit unavailable catalogs and shorten skill markup for one request. The permanent rules stay first. Cache reuse depends on the actual request |
 | mid-session change | a new instruction file or skill does not rewrite the prompt; one durable system message carries it at the next safe boundary |
 | `unavailable` | a source that cannot be observed right now keeps its last snapshot; it is not treated as removed |
 | compaction | starts a new epoch |

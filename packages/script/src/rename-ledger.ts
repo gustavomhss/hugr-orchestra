@@ -86,6 +86,12 @@ export const protectedStrings: Protected[] = [
   },
   { pattern: /\boh-my-opencode\b/g, reason: "third-party plugin package" },
 
+  {
+    pattern:
+      /^    \["packages\/core\/src\/plugin\/provider", \[36\], \["gitlab\.ts", "google-vertex\.ts", "google\.ts", "groq\.ts", "kilo\.ts", "llmgateway\.ts", "mistral\.ts", "nvidia\.ts", "openai-compatible\.ts", "openai\.ts", "opencode\.ts", "openrouter\.ts"\]\],$/gm,
+    paths: /^modules\/atlas\/docs\/genesis-maintenance\/watch\/S1\.json$/,
+    reason: "the pinned Genesis provider row stores the Zen plugin basename separately from its directory",
+  },
   // OpenCode Zen and Go: a third-party provider whose id, env var, console and wire protocol are not ours.
   // Context patterns come before the plain `opencode-go` entry, which would otherwise hide their context.
   { pattern: /"opencode"(?=,\s*"opencode-go")/g, reason: "the Zen provider id in a provider list" },

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto"
 import { Effect, Option, Schema } from "effect"
 
 /**
@@ -29,6 +30,8 @@ export type Unavailable = typeof unavailable
 /** Defines one typed source before its value type is hidden by `make`. */
 export interface Source<A> {
   readonly key: Key
+  /** Catalogs may be omitted from an individual request without changing the durable generation. */
+  readonly catalog?: true
   readonly codec: Schema.Codec<A, Schema.Json, never, never>
   readonly load: Effect.Effect<A | Unavailable>
   readonly baseline: (current: A) => string
@@ -46,6 +49,7 @@ export interface SystemContext {
 /** Durable comparison state for one admitted source. */
 export const SourceSnapshot = Schema.Struct({
   value: Schema.Json,
+  catalogSpan: Schema.optional(Schema.Struct({ start: Schema.Int, end: Schema.Int, digest: Schema.String })),
   removed: Schema.optional(Schema.NonEmptyString),
 })
 export type SourceSnapshot = typeof SourceSnapshot.Type
@@ -105,6 +109,7 @@ interface Loaded {
 }
 
 interface Rendered {
+  readonly catalog?: true
   readonly text: string
   readonly snapshot: SourceSnapshot
 }
@@ -146,6 +151,7 @@ export function make<A>(source: Source<A>): SystemContext {
           })
           return {
             baseline: (): Rendered => ({
+              catalog: source.catalog,
               text: requireText(source.key, "baseline", source.baseline(value)),
               snapshot: snapshot(),
             }),
@@ -206,10 +212,42 @@ export function initialize(value: SystemContext): Effect.Effect<Generation, Init
 function initializeObservation(entries: ReadonlyArray<Entry>): Generation {
   const available = entries.filter((entry): entry is AvailableEntry => entry._tag === "Available")
   const rendered = available.map((entry) => [entry.key, entry.baseline()] as const)
-  return {
-    baseline: render(rendered.map(([, result]) => result.text)),
-    snapshot: Object.fromEntries(rendered.map(([key, result]) => [key, result.snapshot])),
+  let offset = 0
+  const snapshot = Object.fromEntries(rendered.map(([key, result]) => {
+    const start = offset
+    const end = start + result.text.length
+    offset = end + separator.length
+    if (!result.catalog) return [key, result.snapshot]
+    return [key, { ...result.snapshot, catalogSpan: { start, end, digest: digest(result.text) } }]
+  }))
+  return { baseline: render(rendered.map(([, result]) => result.text)), snapshot }
+}
+
+const separator = "\n\n"
+const digest = (text: string) => createHash("sha256").update(text).digest("hex")
+
+/** Project only source-owned ranges. Never identify privileged sections by matching text in a repository file.
+ * Historical generations and changed sources without their original coordinates keep their complete baseline.
+ */
+export function projectCatalogs(
+  { baseline, snapshot }: Generation,
+  projections: Readonly<Record<string, (text: string, value: Schema.Json) => string | undefined>>,
+) {
+  const ranges = Object.entries(projections).flatMap(([key, project]) => {
+    const source = snapshot[key]
+    return source?.catalogSpan ? [{ ...source.catalogSpan, project, value: source.value }] : []
+  }).sort((a, b) => b.start - a.start)
+  let text = baseline
+  for (const { start, end, digest: expected, project, value } of ranges) {
+    if (start < 0 || start >= end || end > text.length || digest(text.slice(start, end)) !== expected) return baseline
+    if (start > 0 && text.slice(start - separator.length, start) !== separator) return baseline
+    if (end < text.length && text.slice(end, end + separator.length) !== separator) return baseline
+    const replacement = project(text.slice(start, end), value)
+    if (replacement === undefined) continue
+    if (replacement) text = text.slice(0, start) + replacement + text.slice(end)
+    else text = start === 0 ? text.slice(end + separator.length) : text.slice(0, start - separator.length) + text.slice(end)
   }
+  return text
 }
 
 /** Reconciles current source values with one active generation. */
@@ -293,7 +331,7 @@ function context(sources: ReadonlyArray<PackedSource>): SystemContext {
 }
 
 function render(parts: ReadonlyArray<string>) {
-  return parts.join("\n\n")
+  return parts.join(separator)
 }
 
 function getSnapshot(snapshot: Snapshot, key: Key) {

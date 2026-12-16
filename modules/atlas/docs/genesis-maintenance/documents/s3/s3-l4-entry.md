@@ -102,3 +102,7 @@ Todos os corpos desta S3 estão pinados ao baseline acima. O repositório pode t
 ## 6. Regra de parada
 
 Uma resposta é suficiente quando identifica: componente e owner, identidade/porta, fonte autoral, efeito permitido, negativos obrigatórios, evidência usada e desconhecidos. Não carregue o corpus inteiro para uma troca de label; não responda a uma falha multiporta usando apenas um catálogo.
+
+## Evidência local de testes na revisão de PR
+
+Para diagnosticar um resultado de teste ausente na revisão nativa, comece pelos comprovantes de execução do Maestro e da tarefa de backend. O ponto de ligação é review-session-tests.ts. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]

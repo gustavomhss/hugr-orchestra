@@ -213,6 +213,12 @@ jobs:
         working-directory: native/omni
         run: rustup show active-toolchain || rustup toolchain install
 
+      - name: Check Windows Core runtime before test preload
+        if: runner.os == 'Windows' && steps.request.outputs.directory == 'packages/core'
+        shell: powershell
+        timeout-minutes: 1
+        run: ./script/windows-core-runtime.ps1
+
       # A per-run secret for the omni positive control's verdict line: script/test-omni-control.ts prints it in its one
       # verdict line and removes it from the environment before any test loads; test-ci.ts accepts only that line.
       - name: Omni control nonce

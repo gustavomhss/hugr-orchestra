@@ -110,6 +110,8 @@ jobs:
     if: inputs.mac_update_proof == false
     needs: [plan]
     uses: ./.github/workflows/omni-artifacts.yml
+    with:
+      desktop_guests: true
 
   guest-tree-sitter:
     if: inputs.mac_update_proof == false

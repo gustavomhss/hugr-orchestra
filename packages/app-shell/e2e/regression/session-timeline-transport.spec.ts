@@ -11,6 +11,10 @@ import {
   userMessage,
 } from "../performance/timeline-stability/fixture"
 
+if (process.platform === "win32") {
+  test.use({ trace: { mode: "retain-on-failure-and-retries", sources: false } })
+}
+
 // Each delivery is one V2 event: the history seeds empty text slots, which stay hidden until a text.ended fills them.
 function slots(count: number) {
   return {
@@ -70,11 +74,16 @@ test("delivers server heartbeat without mutating the timeline", async ({ page })
     messages: [userMessage(), assistantMessage([textPart("prt_transport_steady", "steady")])],
   })
   await timeline.waitForPart(steadyID)
+  // A plain-text fallback can survive several polls. The final Markdown paragraph adds a trailing
+  // newline to the row's textContent, so sample only after that exact part has rendered.
+  const paragraph = page.locator(`[data-timeline-part-id="${steadyID}"] [data-markdown-block] p`)
+  await expect(paragraph).toHaveText("steady")
   const before = await stableTimelineRows(page)
 
   await timeline.transport.writeRaw(": heartbeat\n\n")
   await timeline.send(partUpdated(shell(sentinelID, "completed", "heartbeat processed")))
   await timeline.waitForPart(sentinelID)
+  await expect(paragraph).toHaveText("steady")
 
   await expect
     .poll(async () => {

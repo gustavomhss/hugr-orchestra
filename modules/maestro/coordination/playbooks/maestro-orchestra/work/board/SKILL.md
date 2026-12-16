@@ -24,9 +24,14 @@ The board tracks projects, epics and cards (issues). Card ids look like `KEY-N` 
 
 ## Tools
 
+When `board_issue` returns a card, copy `issue.ref` unchanged into `board_read` as the only selector,
+for example `{"card":"APP-12"}`. Check the returned issue ID, number and reference before dispatch.
+Use the same reference for `task.card`. The numeric alternative takes `project` and a JSON integer
+`issue`. A suggested input alone does not count as a read.
+
 | Tool | Does |
 |---|---|
-| `board_read` | No `project`: lists projects (key, name, goal, status, repo). With `since`: a cursor and what the owner did. With `issue`: that card's page with its git trail. |
+| `board_read` | Empty input lists projects. Use `card` for the issue page and its git trail, or `project` for the board. Use `since` to request recent owner activity. |
 | `board_project` | Creates a project by name, or updates one by key. `repo` is the directory. |
 | `board_epic` | Creates an epic (needs a title) or updates one by number. |
 | `board_issue` | Creates a card in Backlog; updates link branch, PR, session, seat, attempts, crash reason and guardrail rule. `depends_on` replaces the list. `area` and `order` come from the plan of `archie`; null clears. |

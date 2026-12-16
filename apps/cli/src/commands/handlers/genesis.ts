@@ -9,6 +9,7 @@ import { Flag } from "@orchestra/core/flag/flag"
 import { Commands } from "../commands"
 import { Runtime } from "../../framework/runtime"
 import { InstallationVersion } from "@orchestra/core/installation/version"
+import { comparePrepared, readPrepared } from "./genesis-refresh"
 import { resolveGenesisCompanion } from "./genesis-companion"
 
 export default Runtime.handler(
@@ -49,19 +50,32 @@ export default Runtime.handler(
     }
 
     const spawner = yield* ChildProcessSpawner
-    const args = [input.operation, input.repo, input.input, ...Option.toArray(input.outputOrApproval)]
+    const output = Option.getOrUndefined(input.outputOrApproval)
     const exit = yield* Effect.scoped(
       Effect.gen(function* () {
+        const baseline = input.operation === "refresh"
+          ? yield* Effect.tryPromise(() => readPrepared(input.repo, input.input))
+          : undefined
+        if (baseline && !output) return yield* Effect.fail(new Error("refresh requires a new candidate path"))
+        const args = baseline && output
+          ? ["prepare", input.repo, baseline.candidate.transport.path, output]
+          : [input.operation, input.repo, input.input, ...Option.toArray(input.outputOrApproval)]
         const child = yield* spawner.spawn(ChildProcess.make(executable, args, {
           stdin: "ignore",
-          stdout: "inherit",
+          stdout: baseline ? "ignore" : "inherit",
           stderr: "inherit",
           extendEnv: true,
         }))
-        return yield* child.exitCode
+        const code = yield* child.exitCode
+        if (code === 0 && baseline && output) {
+          const delta = yield* Effect.tryPromise(async () => comparePrepared(baseline, await readPrepared(input.repo, output)))
+          console.log(JSON.stringify(delta))
+        }
+        return code
       }),
     ).pipe(Effect.catch((error) => Effect.sync(() => {
-      console.error(JSON.stringify({ kind: "error", error: "Could not start Genesis companion", detail: error.message }))
+      const message = input.operation === "refresh" ? "Genesis refresh refused" : "Could not start Genesis companion"
+      console.error(JSON.stringify({ kind: "error", error: message, detail: error.message }))
       return 1
     })))
     process.exitCode = Number(exit)

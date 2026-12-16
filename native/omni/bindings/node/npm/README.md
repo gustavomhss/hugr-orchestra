@@ -14,9 +14,9 @@ Keep both manifests coherent when changing metadata or the version. Payload path
 Create public tarballs with `pack.mjs` as below. A raw `npm pack` from `bindings/node` produces a private source
 archive, not the public distribution; it still requires the owned Cargo artifacts or explicit native paths.
 
-`0.1.0` is the current **candidate version**. Each row below requires its own native GitHub Actions evidence. Follow
-[RELEASING.md](../../../RELEASING.md) for the evidence and owner publication gate, and the
-[release qualification report](../../../docs/evidence/release-2026-12-03/README.md) for observed results and remaining gates.
+[0.1.0 was published](../../../docs/evidence/releases/0.1.0/current.md) on 2026-12-04. Preserve those
+archives and hashes. For a new version follow [RELEASING.md](../../../RELEASING.md) and collect native
+GitHub Actions evidence for each row below.
 
 | id | built with | `.node` from | supervisor and service from |
 |---|---|---|---|

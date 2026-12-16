@@ -18,6 +18,8 @@ export const Scope = Schema.Struct({
   /** Tool ids the Session may call. For a Claude Code built-in, the id is Orchestra's name for it (`read`, `grep`, ...). */
   tools: Schema.Array(Schema.NonEmptyString),
   budgets: Schema.Struct({ loads: NonNegativeInt, toolCalls: PositiveInt }),
+  /** Host-only cap on intake in the same lead Session. The total grant never changes. */
+  quickPR: Schema.optional(Schema.Struct({ entryTools: NonNegativeInt })),
 })
 export type Scope = typeof Scope.Type
 
@@ -34,6 +36,7 @@ export type Deviation = typeof Deviation.Type
 /** The scope with what the Session has used of it, as `session.metadata[KEY]` keeps it. */
 export const State = Schema.Struct({
   scope: Scope,
+  prStage: Schema.optional(Schema.Literals(["entry", "finish", "limited"])),
   loads: NonNegativeInt,
   toolCalls: NonNegativeInt,
   /** Nodes whose content the Session holds: the delivered entry, then each node it loaded. */
@@ -59,6 +62,7 @@ export const initial = (scope: Scope): State => ({
   scope,
   loads: 0,
   toolCalls: 0,
+  ...(scope.quickPR ? { prStage: "entry" as const } : {}),
   held: [scope.skills.entry],
   deviations: [],
 })
@@ -72,7 +76,9 @@ export function decide(state: State, request: Request): Deviation | undefined {
       return deviation(
         "tool-budget",
         request.name,
-        `This Session's tool call budget (${state.scope.budgets.toolCalls}) is spent. Finish in your next reply without tools.`,
+        state.prStage === "entry"
+          ? "Entry tool allowance spent. Return review-entry now without tools. The remaining calls are reserved for review."
+          : `This Session's tool call budget (${state.scope.budgets.toolCalls}) is spent. Finish in your next reply without tools.`,
       )
     return undefined
   }
@@ -97,8 +103,10 @@ export function admit(state: State, request: Request): State {
 
 export const allowsSkill = (scope: Scope, name: string) => scope.skills.allow.includes(name)
 
-/** True once the tool call budget is spent: the Session's next turn is its last. */
-export const exhausted = (state: State) => state.toolCalls >= state.scope.budgets.toolCalls
+/** Entry and finish share one cumulative counter, including parallel calls charged by the store. */
+export const exhausted = (state: State) =>
+  state.prStage === "limited" || state.toolCalls >= state.scope.budgets.toolCalls ||
+  (state.prStage === "entry" && state.scope.quickPR !== undefined && state.toolCalls >= state.scope.quickPR.entryTools)
 
 function deviation(kind: Deviation["kind"], name: string, detail: string): Deviation {
   return { kind, name, detail }

@@ -145,3 +145,16 @@ Orchestra keeps its rules by treating Claude Code as an execution host for one p
 
 See the [Plugin Mode: Claude Code guide](claude-mode.md) and the [host contract](../specs/plugin-mode/contract.md).
 
+
+## ChatGPT plan usage
+
+Choose OpenAI → Continue with ChatGPT. Approve plan usage for HuGR Orchestra in your browser.
+A connection created before plan usage support needs this consent once. API keys retain separate billing.
+The model list comes from the selected account. A model may be absent from that plan even if the API offers it.
+
+For a remote host, forward local port 1455 to 127.0.0.1:1455 on that host before choosing the forwarding option.
+Keep the browser connection on loopback. Each host has its own registration identifier.
+
+The [plan endpoint](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations)
+requires streaming without storage. Choose default sampling and omit explicit output token caps.
+Requests requiring an enforced per-generation cap cannot run through this route.

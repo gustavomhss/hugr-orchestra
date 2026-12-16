@@ -37,6 +37,8 @@ const FAILURE_TAIL = 15
 // UTF-16 units: even four-byte code points fit within a 16 KiB emitted segment.
 const OUTPUT_SEGMENT = 4096
 
+export class SessionOwnerLiveError extends Error {}
+
 export async function startOwnedServe(options: {
   logger: Logger
   privateActivityApproval?: boolean
@@ -93,7 +95,7 @@ export async function startOwnedServe(options: {
 
   const activity = createOwnedActivity({ state, options, hostname: HOSTNAME, port, url, env })
 
-  const launch = () => {
+  const launch = (initial = false) => {
     state.generation?.abort()
     const generation = new AbortController()
     state.generation = generation
@@ -170,7 +172,8 @@ export async function startOwnedServe(options: {
     child.once("spawn", () => options.onSpawn?.(child.pid))
     // Keep a bounded witness, independent of the diagnostic tail, even across output segments.
     const listenerHint = new AbortController()
-    const refusal = { newerDatabase: false, versionMismatch: false, stdout: "", stderr: "" }
+    const ownerLive = "SessionExecution.OwnershipError: Session execution ownership is unavailable (owner-live)"
+    const refusal = { authenticated: false, ownerLive: false, newerDatabase: false, versionMismatch: false, stdout: "", stderr: "" }
     const newerDatabase = "newer Orchestra version"
     const versionMismatch = "Owned CLI executable version differs from its manifest"
     const record = (stream: "stdout" | "stderr", line: string) => {
@@ -183,7 +186,8 @@ export async function startOwnedServe(options: {
       const witness = refusal[stream] + line
       refusal.newerDatabase ||= witness.includes(newerDatabase)
       refusal.versionMismatch ||= witness.includes(versionMismatch)
-      refusal[stream] = witness.slice(-(versionMismatch.length - 1))
+      refusal.ownerLive ||= initial && witness.includes(ownerLive)
+      refusal[stream] = witness.slice(-(Math.max(versionMismatch.length, ownerLive.length) - 1))
       write(stream, text)
     }
     forward(child.stdout, (line) => record("stdout", line), password)
@@ -220,11 +224,13 @@ export async function startOwnedServe(options: {
     )
     // `close` is emitted before stdout/stderr emit "end", and forward flushes a partial line only on end.
     // Decide once both have ended, against this child's bounded refusal witness.
+    const ownership = Promise.withResolvers<boolean>()
     const drained = { stdout: false, stderr: false, closed: false, decided: false }
     const decide = () => {
       if (drained.decided || !drained.closed || !drained.stdout || !drained.stderr) return
       drained.decided = true
-      if (state.stopping) return
+      ownership.resolve(refusal.ownerLive && !refusal.newerDatabase && !refusal.versionMismatch && !state.stopping)
+      if (state.stopping || (refusal.ownerLive && !refusal.authenticated)) return
       // A database this build does not know will fail the same way on every start. Restarting only
       // hides that behind a health timeout.
       if (refusal.newerDatabase) {
@@ -266,7 +272,9 @@ export async function startOwnedServe(options: {
         : poll(() => healthy(url, password, signal, expectedVersion), signal),
       exited.then(() => Promise.reject(new Error("Owned serve exited before its health check passed"))),
       failed,
-    ]).finally(() => {
+    ]).then(() => {
+      refusal.authenticated = true
+    }).finally(() => {
       clearTimeout(deadline)
       startup.abort()
     }).catch((error: unknown) => {
@@ -275,15 +283,18 @@ export async function startOwnedServe(options: {
     })
     // Restarted generations have no renderer waiter, but their protected bootstrap owns the same readiness.
     void readiness.catch(() => undefined)
-    return { child, readiness }
+    return { child, readiness, ownership: ownership.promise }
   }
 
   options.logger.log("owned serve starting", { command: options.command, url })
-  const first = launch()
-  const health = first.readiness.catch((error: unknown) => {
+  const first = launch(true)
+  const health = first.readiness.catch(async (error: unknown) => {
+    // Exit can precede both stream tails. Only wait for a refusal from an exited first child.
+    const ownerLive = !state.child && !state.stopping && await Promise.race([first.ownership, delay(2_000).then(() => false)])
     // The renderer shows this message, so it carries what the server last said about why it did not come up.
     const reason = error instanceof Error ? error.message : String(error)
-    throw new Error(recent.length ? `${reason}\n\nLast server output:\n${recent.join("\n")}` : reason)
+    const Failure = ownerLive ? SessionOwnerLiveError : Error
+    throw new Failure(recent.length ? `${reason}\n\nLast server output:\n${recent.join("\n")}` : reason)
   })
 
   const stop = async () => {

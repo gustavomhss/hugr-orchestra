@@ -2,12 +2,12 @@ export * as SessionRecovery from "./recovery"
 export { Attempt, Reconcile, Status, Tool, ToolReceipt } from "@orchestra/schema/session-recovery"
 
 import { SessionRecovery } from "@orchestra/schema/session-recovery"
-import { and, eq, inArray, isNotNull, isNull } from "drizzle-orm"
+import { and, desc, eq, inArray, isNotNull, isNull } from "drizzle-orm"
 import { Cause, Effect, Exit, Schema } from "effect"
 import type { Database } from "../database/database"
 import { SessionSchema } from "./schema"
 import type { SessionMessage } from "./message"
-import { SessionInputTable } from "./sql"
+import { SessionInputTable, SessionMessageTable } from "./sql"
 import { SessionExecutionAttemptTable, SessionExecutionStateTable, SessionExecutionToolTable } from "./recovery.sql"
 import { TurnTransitionError } from "./runner/turn-transition"
 
@@ -92,6 +92,19 @@ export const settleTool = (db: Db, attempt: Handle, callID: string, outcome: "su
   db.update(SessionExecutionToolTable).set({ outcome, source: "runtime", evidence }).where(and(
     eq(SessionExecutionToolTable.attempt_id, attempt.id), eq(SessionExecutionToolTable.call_id, callID),
   )).run().pipe(Effect.orDie, Effect.asVoid)
+
+/** Only local runtime publications from completed steps. No prompt or tool payload leaves this lookup. */
+export const recentToolReceipts = (db: Db, sessionID: SessionSchema.ID, name: string, limit: number) =>
+  db.select({ messageID: SessionMessageTable.id, callID: SessionExecutionToolTable.call_id })
+    .from(SessionExecutionAttemptTable)
+    .innerJoin(SessionExecutionToolTable, eq(SessionExecutionToolTable.attempt_id, SessionExecutionAttemptTable.id))
+    .innerJoin(SessionMessageTable, eq(SessionMessageTable.id, SessionExecutionToolTable.assistant_message_id))
+    .where(and(
+      eq(SessionExecutionAttemptTable.session_id, sessionID), eq(SessionMessageTable.session_id, sessionID),
+      eq(SessionExecutionAttemptTable.phase, "settled"), isNull(SessionExecutionAttemptTable.reason),
+      eq(SessionExecutionToolTable.executor, "orchestra"), eq(SessionExecutionToolTable.name, name),
+      eq(SessionExecutionToolTable.source, "runtime"), eq(SessionExecutionToolTable.outcome, "succeeded"),
+    )).orderBy(desc(SessionMessageTable.seq), desc(SessionExecutionToolTable.call_id)).limit(limit).all().pipe(Effect.orDie)
 
 export const hasWake = (db: Db, sessionID: SessionSchema.ID) => db.select({ id: SessionInputTable.id }).from(SessionInputTable).where(and(
   eq(SessionInputTable.session_id, sessionID), eq(SessionInputTable.wake_requested, true), isNull(SessionInputTable.promoted_seq),

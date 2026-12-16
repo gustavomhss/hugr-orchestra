@@ -1,6 +1,6 @@
 export * as BoardTools from "./tools"
 
-import { Effect, Layer } from "effect"
+import { Effect, Layer, Schema } from "effect"
 import {
   BundleInput,
   BundleResult,
@@ -10,7 +10,9 @@ import {
   DequeueInput,
   DequeueResult,
   EpicInput,
+  Issue,
   IssueInput,
+  Key,
   MoveInput,
   ProjectInput,
   QueueInput,
@@ -27,6 +29,7 @@ import { makeGlobalNode } from "../effect/app-node"
 import { ApplicationTools } from "../tool/application-tools"
 import { Tool } from "../tool/tool"
 import { Board } from "./board"
+import { BoardSelector } from "./selector"
 
 // Planning and movement belong to Maestro. Any seat may create a proposal or request a move;
 // trusted authorship comes from the invocation, never from the tool payload.
@@ -41,27 +44,34 @@ export const node = makeGlobalNode({
         .register({
           board_read: Tool.make({
             description:
-              "Read a board project: epics, issues with steps, open questions, what the owner did since `since` (notes, answers, undos, pauses, holds), attachment names and, with `issue`, that issue's page with its live git trail. Pass the returned `cursor` as `since` next time. Without `project`, list the projects and their keys.",
-            input: ReadToolInput,
+              "Read one card by passing its full issue.ref as card (KEY-N), the same value used by task. Alternatively use project with an integer issue. A project alone returns its board, including epics, issues, questions and attachments. Pass the previous cursor as since for recent activity. Empty input lists projects.",
+            // Keep the fields directly in parameters.properties for chat providers that only inspect the root.
+            input: Schema.Struct(ReadToolInput.fields),
             output: ReadToolOutput,
             execute: (input, context) => {
-              const project = input.project
-              if (project === undefined)
-                return guard(
-                  context,
-                  board.summaries().pipe(
-                    Effect.map((summaries) => ({
-                      projects: summaries.map((summary) => ({
-                        key: summary.project.key,
-                        name: summary.project.name,
-                        goal: summary.project.goal,
-                        status: summary.project.status,
-                        githubRepo: summary.project.githubRepo,
-                      })),
+              const target = BoardSelector.read(input)
+              if (target) return guard(context, board.read({ ...target, since: input.since }))
+              if (input.card !== undefined) {
+                if (input.project !== undefined || input.issue !== undefined)
+                  return Effect.fail(new Tool.Failure({ message: "Pass card alone or use project with issue." }))
+                return Effect.fail(new Tool.Failure({ message: "Card number exceeds the safe integer range." }))
+              }
+              if (input.issue !== undefined)
+                return Effect.fail(new Tool.Failure({ message: "A numeric issue requires its project." }))
+              return guard(
+                context,
+                board.summaries().pipe(
+                  Effect.map((summaries) => ({
+                    projects: summaries.map((summary) => ({
+                      key: summary.project.key,
+                      name: summary.project.name,
+                      goal: summary.project.goal,
+                      status: summary.project.status,
+                      githubRepo: summary.project.githubRepo,
                     })),
-                  ),
-                )
-              return guard(context, board.read({ ...input, project }))
+                  })),
+                ),
+              )
             },
           }),
           board_project: Tool.make({
@@ -81,8 +91,16 @@ export const node = makeGlobalNode({
             description:
               "Any seat may create an issue in Backlog (omit `number`; needs `title` and `reason`). Only Maestro may update one by `number` or assign execution fields: branch, PR, session, seat, `attempts`, `crash_reason`, `guardrail_rule`. Authorship is captured automatically. `depends_on` replaces the list. `area` (workspace packages, as turbo names them) and `order` (landing order among cards sharing an area) come from archie's plan; null clears.",
             input: IssueInput,
-            output: WriteResult,
-            execute: (input, context) => result(board.issue(input, writer(context))),
+            output: Schema.Struct({
+              board_read: Schema.optionalKey(Schema.Struct({ project: Key, issue: Issue.fields.number })),
+              ...WriteResult.fields,
+            }),
+            execute: (input, context) =>
+              result(board.issue(input, writer(context))).pipe(
+                Effect.map((output) =>
+                  output.issue ? { board_read: { project: input.project, issue: output.issue.number }, ...output } : output,
+                ),
+              ),
           }),
           board_move: Tool.make({
             description:

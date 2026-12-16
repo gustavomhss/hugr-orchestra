@@ -4,6 +4,19 @@ Maestro is the agent you talk to. It understands what you want, sends the work t
 Projects board current, checks what comes back and tells you where things stand. It does not write the plan or do the
 research itself: those go to the planning and research teammates.
 
+## What Maestro receives on a turn
+
+The built-in native Maestro always carries the owner’s authority, permission boundaries, independent review,
+five work criteria and evidence rules. The session supplies project context. The team directory follows availability
+of `task`. The product guide index and skill list follow `skill`. The runner selects procedures for the tools actually
+offered after permission, scope and workflow filters. Active workflow instructions and continuity guidance follow
+the state of the turn. Final and recovery turns retain their text-only constraints.
+
+A fresh text-only turn can therefore omit catalogs without deleting them from the session. A later request with
+tools gets the relevant catalogs back. Older baselines without source boundaries retain the full context until
+replacement. Existing updates stay in history. Tool authorization is checked at execution. A custom system prompt
+or a hosted engine keeps its own delivery path.
+
 ## Your team
 
 Each teammate has a role. You can rename any of them with the setting `agent.<id>.name`; Maestro's name is fixed.

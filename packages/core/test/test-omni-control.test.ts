@@ -137,6 +137,7 @@ test("legacy rollback checks nothing and says so", async () => {
 // name in pieces (string concatenation, a computed key) is not detected; that would be deliberate, not an accident.
 const scopeVariable = /ORCHESTRA_OMNI_CONTROL(?![A-Z0-9_])/g
 const spawnerVariable = /ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER(?![A-Z0-9_])/g
+const siteWorkflow = ".github/workflows/site-proof-preflight.yml"
 const sidecarWorkflow = ".github/workflows/omni.yml"
 const activityWorkflow = ".github/workflows/omni-desktop-smoke.yml"
 const atlasRuntimeWorkflow = ".github/workflows/atlas-runtime-checks.yml"
@@ -155,6 +156,7 @@ const mentions: Record<string, string> = {
   "packages/core/test/browser-suite-control.test.ts": "qualifies the isolated browser aggregate with real positive and negative child runs",
   ".github/workflows/test-ci.yml": "the Run tests step sets the scope from the request (pinned below)",
   ".github/workflows/test.yml": "the focused hosted sandbox and process-query proofs run single files outside the lanes' suite scope, so they declare",
+  [siteWorkflow]: "only the named Maestro and CLI preflight commands may select declared scope",
   [sidecarWorkflow]: "the focused Linux Desktop sidecar proof runs its declaring supervisor tests in strict mode (pinned below)",
   [activityWorkflow]: "the focused Activity Monitor Stop and Move proof runs declaring Core tests (pinned below)",
   [atlasRuntimeWorkflow]: "the focused Atlas runtime and npm entrypoint proof declares enabled native spawning (pinned below)",
@@ -177,6 +179,7 @@ const mentions: Record<string, string> = {
 const ALLOWED_ASSIGNMENTS = {
   ".github/workflows/test-ci.yml": { ORCHESTRA_OMNI_CONTROL: "${{ steps.request.outputs.omni_control }}" },
   ".github/workflows/distribution-bundle.yml": { ORCHESTRA_OMNI_CONTROL: "suite" },
+  [siteWorkflow]: { ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1", ORCHESTRA_OMNI_CONTROL: "declared" },
   [sidecarWorkflow]: { ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict", ORCHESTRA_OMNI_CONTROL: "declared" },
   [activityWorkflow]: { ORCHESTRA_OMNI_CONTROL: "declared" },
   [atlasRuntimeWorkflow]: { ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1", ORCHESTRA_OMNI_CONTROL: "declared" },
@@ -227,7 +230,26 @@ test("only the ledgered files mention the control's scope variable, and test-ci.
   expect(nonce).toBeLessThan(run)
   expect(steps[nonce]?.run).toContain('echo "omni control nonce: $nonce"')
   expect(steps[nonce]?.run).toContain('echo "ORCHESTRA_OMNI_CONTROL_NONCE=$nonce" >> "$GITHUB_ENV"')
+  inspectSiteAssignments(sources[siteWorkflow])
   inspectNativeAssignments(sources, readFileSync(path.join(root, muslGuest), "utf8"))
+})
+
+test("site preflight refuses ambient, disabled, redirected and expanded Omni scope", () => {
+  const source = readFileSync(path.join(root, siteWorkflow), "utf8")
+  inspectSiteAssignments(source)
+  const first = "ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/v2-conductor.test.ts -t"
+  for (const [before, after] of [
+    [first, "bun test --timeout 30000 ./test/v2-conductor.test.ts -t"],
+    [first, "ORCHESTRA_OMNI_CONTROL=off bun test"],
+    [first, first.replace("v2-conductor", "another")],
+    ["          cd apps/cli", "          cd packages/core"],
+    ["          cd apps/cli", "          cd apps/cli\n          export ORCHESTRA_OMNI_CONTROL=declared"],
+    ["id: board", "id: unrelated"],
+    ['ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"', 'ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "0"'],
+  ] as const) {
+    expect(source.split(before)).toHaveLength(2)
+    expect(() => inspectSiteAssignments(source.replace(before, after))).toThrow(`OMNI_SITE_SCOPE: ${siteWorkflow}`)
+  }
 })
 
 test("native scope and strict-mode mutations of real source fail by exact path", () => {
@@ -285,7 +307,8 @@ test("native scope and strict-mode mutations of real source fail by exact path",
     [atlasGenesisWorkflow, "          (cd modules/atlas/boundary && bun test test/genesis-knowledge.test.ts)\n", "", "OMNI_GENESIS_SCOPE"],
     [atlasGenesisWorkflow, "      ORCHESTRA_OMNI_CONTROL: declared\n", "      ORCHESTRA_OMNI_CONTROL: declared\n      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: \"0\"\n", "OMNI_GENESIS_SCOPE"],
     [atlasGenesisWorkflow, "          (cd apps/desktop && bun test scripts/cli-staging.test.ts)\n", "", "OMNI_GENESIS_SCOPE"],
-    [atlasGenesisWorkflow, "          (cd apps/cli && bun test test/genesis-generation-companion.test.ts test/attach-genesis-artifacts.test.ts)\n", "", "OMNI_GENESIS_SCOPE"],
+    [atlasGenesisWorkflow, "bun test test/genesis-refresh.test.ts ", "bun test ", "OMNI_GENESIS_SCOPE"],
+    [atlasGenesisWorkflow, "          (cd apps/cli && bun test test/genesis-refresh.test.ts test/genesis-generation-companion.test.ts test/attach-genesis-artifacts.test.ts)\n", "", "OMNI_GENESIS_SCOPE"],
     [atlasGenesisNativeWorkflow, "ORCHESTRA_OMNI_CONTROL: declared", "ORCHESTRA_OMNI_CONTROL: suite", "OMNI_GENESIS_NATIVE_SCOPE"],
     [atlasGenesisNativeWorkflow, "ORCHESTRA_OMNI_CONTROL: declared", "ORCHESTRA_OMNI_CONTROL: off", "OMNI_GENESIS_NATIVE_SCOPE"],
     [atlasGenesisNativeWorkflow, "  packaged-linux:\n", "  other-job:\n", "OMNI_GENESIS_NATIVE_SCOPE"],
@@ -385,8 +408,10 @@ test("only the exact mandatory historical receipt is classified as log data", ()
   const sources = Object.fromEntries(Object.keys(mentions).map((file) => [file, readFileSync(path.join(root, file), "utf8")]))
   const receipt = readFileSync(path.join(root, scopeReceipt.path), "latin1")
   sources[scopeReceipt.path] = receipt
-  expect(Object.keys(inspectScopeSources(sources))).toHaveLength(22)
-  expect(inspectScopeSources(sources)[scopeReceipt.path]).toBeUndefined()
+  const found = inspectScopeSources(sources)
+  expect(Object.keys(found)).toHaveLength(23)
+  expect(found[siteWorkflow]).toBe(8)
+  expect(found[scopeReceipt.path]).toBeUndefined()
   const missing = { ...sources }
   delete missing[scopeReceipt.path]
   expect(() => inspectScopeSources(missing)).toThrow(`OMNI_SCOPE_RECEIPT_MISSING: ${scopeReceipt.path}`)
@@ -485,6 +510,36 @@ function inspectBrowserAssignments(sources: Record<string, string>) {
     "OMNI_BROWSER_WORKFLOW_SCOPE: " + file)
 }
 
+// The board proof runs in suite mode. A shell export here would also reach the review tool and future commands.
+function inspectSiteAssignments(source: string) {
+  const workflow = YAML.parse(source) as {
+    jobs?: { preflight?: { env?: Record<string, unknown>; steps?: { id?: string; run?: string; "working-directory"?: string }[] } }
+  }
+  const job = workflow.jobs?.preflight
+  const steps = job?.steps?.filter((step) => step.id === "board") ?? []
+  const lines = steps[0]?.run?.split("\n").filter((line) => line.trimStart().startsWith("cd ") || line.match(scopeVariable))
+  const commands = [
+    "cd ../../modules/maestro/coordination",
+    "if ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/v2-conductor.test.ts -t \"$regression\" > \"$logs/conductor-before.log\" 2>&1; then",
+    "ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/v2-conductor.test.ts ./test/v2-conductor-concurrency.test.ts 2>&1 | tee \"$logs/conductor.log\"",
+    "if ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/lucy-stage-contract.test.ts > \"$logs/lucy-before.log\" 2>&1; then",
+    "if ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/lucy-review-card.test.ts -t 'native PR drafts bind all host check fields' > \"$logs/binding-before.log\" 2>&1; then",
+    "ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/lucy-stage-contract.test.ts ./test/lucy-review-result.test.ts ./test/lucy-review-card.test.ts ./test/v2-review-fanout.test.ts 2>&1 | tee \"$logs/lucy.log\"",
+    "ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/lucy-check-policy.test.ts ./test/lucy-check-binding.test.ts ./test/lucy-pr-entry.test.ts ./test/lucy-durable-fanout.test.ts 2>&1 | tee \"$logs/pr-binding.log\"",
+    "cd \"$GITHUB_WORKSPACE\"",
+    "cd apps/cli",
+    "ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./src/turn.test.ts ./src/turn-ancestry.test.ts ./src/commands/handlers/run.test.ts 2>&1 | tee \"$logs/turn.log\"",
+    "BUN_CONFIG_HTTP_IDLE_TIMEOUT=2 ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./src/turn-transport.test.ts 2>&1 | tee \"$logs/transport.log\"",
+  ]
+  requireScope(
+    steps.length === 1 && steps[0]?.["working-directory"] === "packages/core" &&
+      job?.env?.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER === ALLOWED_ASSIGNMENTS[siteWorkflow].ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER &&
+      source.match(spawnerVariable)?.length === 1 && source.match(scopeVariable)?.length === 8 &&
+      lines?.length === commands.length && commands.every((command, index) => lines[index] === command),
+    `OMNI_SITE_SCOPE: ${siteWorkflow}`,
+  )
+}
+
 function inspectNativeAssignments(sources: Record<string, string>, guest: string) {
   Object.keys(ALLOWED_ASSIGNMENTS).forEach((file) =>
     requireScope(sources[file]?.trim(), `OMNI_ASSIGNMENTS_SOURCE_EMPTY: ${file}`),
@@ -574,7 +629,7 @@ function inspectNativeAssignments(sources: Record<string, string>, guest: string
         "(cd packages/core && bun test test/atlas-genesis-configuration.test.ts test/atlas-genesis-bundle.test.ts)",
         "(cd modules/atlas/boundary && bun test test/genesis-knowledge.test.ts)",
         "(cd apps/desktop && bun test scripts/cli-staging.test.ts)",
-        "(cd apps/cli && bun test test/genesis-generation-companion.test.ts test/attach-genesis-artifacts.test.ts)",
+        "(cd apps/cli && bun test test/genesis-refresh.test.ts test/genesis-generation-companion.test.ts test/attach-genesis-artifacts.test.ts)",
       ].join("\n") &&
       genesisRuns[1]?.name === "Typecheck affected workspaces" &&
       genesisRuns[1]?.run?.trim() === [

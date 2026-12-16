@@ -233,7 +233,10 @@ const layer = Layer.effect(
         if (virtualIDs.has(provider.id)) return !provider.disabled
         return available(provider, active.get(provider.integrationID ?? Integration.ID.make(provider.id)))
       })
-      return { providers, virtuals }
+      const selected = active.get(Integration.ID.make("openai"))?.connections[0]
+      const openai = selected?.type === "credential" ? loaded.find((item) => item.id === selected.id)?.value : undefined
+      const plan = openai?.type === "oauth" ? openai.metadata?.models : undefined
+      return { providers, virtuals, plan: Array.isArray(plan) ? new Set<unknown>(plan) : undefined }
     })
 
     const projectModels = (virtuals: ProviderRecord[]) =>
@@ -291,7 +294,8 @@ const layer = Layer.effect(
         available: Effect.fn("CatalogV2.model.available")(function* () {
           const available = yield* availability()
           const providerIDs = new Set(available.providers.map((provider) => provider.id))
-          return projectModels(available.virtuals).filter((model) => providerIDs.has(model.providerID) && model.enabled)
+          return projectModels(available.virtuals).filter((model) => providerIDs.has(model.providerID) && model.enabled &&
+            (model.providerID !== ProviderV2.ID.openai || !available.plan || available.plan.has(model.api.id)))
         }),
 
         default: Effect.fn("CatalogV2.model.default")(function* () {

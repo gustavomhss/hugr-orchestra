@@ -8,14 +8,14 @@
 //   node --test scripts/readme-check/check.test.mjs
 
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { spawn, spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { after, test } from "node:test";
-import { extract } from "./blocks.mjs";
-import { isAlive, survivors } from "./run.mjs";
+import { commands, extract, isRun } from "./blocks.mjs";
+import { installProject, isAlive, survivors } from "./run.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const script = join(here, "check.mjs");
@@ -28,7 +28,8 @@ const TS = fence("ts quickstart", 'import { run } from "hugr-omni";', 'console.l
 const RUST = fence("rust quickstart", "fn main() {}");
 const GIT = "https://github.com/gustavomhss/hugr-omni";
 const DEPS = fence("toml", "[dependencies]", `hugr-omni = { git = "${GIT}" }`, 'tokio = { version = "1", features = ["macros", "rt-multi-thread"] }');
-const INSTALL = fence("sh", "npm install hugr-omni     # Node", "bun add hugr-omni");
+const INSTALL = fence("sh", "npm install --save-exact hugr-omni@0.1.0  # Node",
+  "bun add --exact hugr-omni@0.1.0  # Bun", "deno add npm:hugr-omni@0.1.0  # Deno");
 const README = `# title\n\n${TS}\nprose\n\n${DEPS}\n${RUST}\n## Install\n\n${INSTALL}\n${fence("text", "sample output")}`;
 const NODE_README = `# pkg\n\n## Install\n\n${INSTALL}\n${fence("ts quickstart", "console.log(1);")}`;
 const GUIDE = `# guide\n\n${fence("ts", "console.log(1);")}`;
@@ -55,28 +56,50 @@ function expects(got, code, ...names) {
 }
 
 /** The static rules on a temp repository with README.md and docs/guide/recipes.md (each replaceable). */
-const NODE_BARE = `# pkg\n\n${fence("ts quickstart", "console.log(1);")}`;
 const rules = (readme = README, guide = GUIDE, node = NODE_README) =>
   cli(["--static", "--root", tree({ "README.md": readme, "bindings/node/README.md": node, "docs/guide/recipes.md": guide })]);
 
 test("static: clean docs pass, and the summary counts what was not run", () => {
-  expects(rules(), 0, "OK", "not run: text 1, toml 1 (the rust blocks' dependencies), pre-release install lines 4");
+  expects(rules(), 0, "OK", "not run: text 1, toml 1 (the rust blocks' dependencies)");
 });
 
-test("static: only the READMEs' literal install lines under ## Install stay unexecuted, and each is printed", () => {
-  const got = rules();
-  expects(got, 0, "not run (pre-release install): npm install hugr-omni", "not run (pre-release install): bun add hugr-omni");
-  // Any other line in the block, the same lines under another heading, or in a guide: the block is run, nothing is printed.
-  const notExempt = (readme, node = NODE_BARE) => {
-    const r = rules(readme, GUIDE, node);
-    expects(r, 0, "pre-release install lines 0");
-    assert.ok(!r.text.includes("not run (pre-release install)"), r.text);
-  };
-  notExempt(README.replace(INSTALL, fence("sh", "npm install hugr-omni", "npm install left-pad")));
-  notExempt(README.replace("## Install", "## Setup"));
-  notExempt(README.replace(INSTALL, fence("sh", "npm install hugr-omni extra")));
-  notExempt(README.replace(INSTALL, ""), NODE_README.replace(INSTALL, fence("sh", "npm install left-pad")));
-  expects(rules(README, `${GUIDE}\n## Install\n\n${INSTALL}`), 0, "pre-release install lines 4"); // only the two READMEs count
+test("static: the published package install blocks participate in the execution plan", () => {
+  const expected = commands(extract(INSTALL, "fixture").blocks[0].code);
+  for (const file of ["README.md", "bindings/node/README.md"]) {
+    const content = readFileSync(join(repo, file), "utf8");
+    const blocks = extract(content, file).blocks.filter(b => b.lang === "sh" && b.heading === "Install");
+    assert.equal(blocks.length, 1);
+    assert.ok(isRun(blocks[0]));
+    assert.deepEqual(commands(blocks[0].code), expected);
+  }
+  for (const file of ["README.md", "bindings/node/README.md", "docs/guide/recipes.md"]) {
+    for (const command of ["npm install hugr-omni", "npm install hugr-omni extra", "npm install left-pad"]) {
+      const block = extract("## Setup\n" + fence("sh", command), file).blocks[0];
+      assert.ok(isRun(block));
+    }
+  }
+  expects(rules(README.replace(INSTALL, fence("sh", "npm install hugr-omni | cat"))), 1, "not a simple command");
+});
+
+test("package managers install into separate disposable projects without changing the caller", () => {
+  const work = tree({});
+  const env = Object.freeze({ PATH: "tools", HOME: "caller", NPM_CONFIG_PREFIX: "outside", npm_config_global: "true" });
+  const rows = commands(extract(INSTALL, "fixture").blocks[0].code);
+  const projects = rows.map(row => installProject(row.argv, work, env));
+  assert.equal(new Set(projects.map(p => p.cwd)).size, 3);
+  for (const [i, p] of projects.entries()) {
+    assert.equal(dirname(p.cwd), work);
+    assert.equal(JSON.parse(readFileSync(join(p.cwd, "package.json"), "utf8")).private, true);
+    assert.equal(p.env.HOME, join(p.cwd, "home"));
+    assert.equal(p.env.USERPROFILE, p.env.HOME);
+    assert.equal(p.env.PATH, env.PATH);
+    assert.equal(p.env.NPM_CONFIG_PREFIX, undefined);
+    assert.equal(p.env.npm_config_global, undefined);
+    assert.deepEqual(p.command.slice(-rows[i].argv.length), rows[i].argv);
+    if (i) assert.deepEqual(p.command.slice(0, 6),
+      ["npm", "exec", "--yes", "--package", i === 1 ? "bun@1.4.5" : "deno@2.9.6", "--"]);
+  }
+  assert.equal(installProject(["cargo", "build"], work, env), null);
 });
 
 test("static: a rust block takes its dependencies from the toml block before it, which must name the git URL of hugr-omni", () => {

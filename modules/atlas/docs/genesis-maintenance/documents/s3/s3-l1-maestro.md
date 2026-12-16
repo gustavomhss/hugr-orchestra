@@ -36,6 +36,10 @@ H CLI compõe MaestroSeatsV2, Continuity, Claude e Dock condicional; Maestro reg
 
 Fontes da tabela: [C:roster; C:seats/index; C:seats/backend; C:seats/archie; C:seats/jimmy; C:seats/lucy; C:seats/live; C:seats/patty; C:seats/billy; C:seats/rosie; C:seats/frankie].
 
+**Fontes na entrada da revisão.** A Lucy indica o texto e a linha de origem de cada intenção, critério, invariante e premissa. Na entrada nativa de PR, as regras da base chegam com linhas numeradas e um campo sem evidência usa uma lista vazia. Na revisão rápida de PR, se o único erro for texto sem referência ou um marcador de ausência dentro de um objeto e ainda houver orçamento de entrada, o Maestro pede as fontes uma vez à mesma sessão. A correção precisa preservar o texto, o restante do contexto e a rota proposta. A Lucy pode declarar um bloqueio. Uma resposta ainda inválida impede o parecer. [C:src/seats/prompt/lucy.txt, C:src/v2/governance/review-result.ts, C:src/v2/workflow/review-fanout.ts]
+
+**Revisão nativa de PR, parecer compacto.** A Lucy pode devolver um parecer compacto com as referências `"candidate":"host"` e `"checks":"host"`. O Maestro identifica a revisão pela sessão e pela mensagem final vinculadas ao candidato. Ele incorpora escopo, perfil, nível efetivo, sobreposições, roteamento e verificações do registro daquela revisão. A Lucy informa o que examinou, os riscos, os bloqueios e o parecer. A lista de riscos é obrigatória mesmo quando vazia. Um bloqueio impede a aprovação. A validação dos cartões completos continua em vigor. [C:src/seats/prompt/lucy.txt, C:src/v2/governance/review-result.ts, C:src/v2/workflow/review-card.ts, C:src/v2/tools/review-pr.ts]
+
 Há nove definições mais o conductor. Ausência de `staffed` significa disponível, e no máximo um seat pode declarar cada papel `research`, `planner`, `approves`. Um dispatch novo para seat não staffed é recusado; uma continuação reservada, workflow ou resume pode atravessar essa barreira, preservando trabalho retido. Estar no roster não prova qualificação nem disponibilidade de runtime instalado: falha de carregamento deixa a Location abrir com warning, sem seats nativos e com denials. [C:seats/index; C:v2/governance; C:v2/seats-service; C:v2/seats]
 
 **Identidade de autoridade.** A spec ratificada define `ComposedActor = projectId + sessionId + memberId`; label, modelo e Task ID não substituem essa identidade. A implementação percorre Sessions persistidas até a raiz, recusa ciclo, ausência, falha de leitura e projeto diferente. `LogicalTaskV2` mantém identidade `tsk_` ao lado da Session; no resume estrito exige trabalho retido do mesmo projeto/member e filho direto do caller. Compatibilidade histórica lê autoridade antiga do pai imediato sem reescrever o evento. [B:docs/specs/hugr-maestro/actor-identity-contract.md — intenção; C:session-authority; C:v2/governance/logical-task — observação]
@@ -124,3 +128,25 @@ Sources: [modules/maestro/coordination/src/seat-skill-content.ts](https://github
 ## Evidência incremental — merge #2013
 
 No alvo `bb503fc413e8356a83b57f2595d553df0b8a9ebf`, a implementação do Board e do registro de ferramentas não mudou neste merge. O novo teste de `board-tools.test.ts` exercita o registro real: cria duas issues, usa o `number` retornado por `board_issue` como número em `board_read`, confere id, number, ref, título e seat, e exige recusa do valor string. A prova em Linux no run 49333069122 (snapshot `3fa0d8b35037d26d1214837f288e48cad1520abb`) registra esse caso PASS, no conjunto de 10 PASS/0 fail, e o controle Omni isolado PASS. O teste qualifica o contrato no escopo sintético, não demonstra que Maestro realizará o handoff corretamente em um turno real. O histórico 47809572332 registra entradas inválidas repetidas, sem implementação ou review; não reinterpretá-lo como sucesso. O novo launcher separa o preflight sem modelo da tentativa futura, que não é evidenciada por este merge. Autoridade e guardas anteriormente descritos permanecem no alcance original; não há novo aceite semântico ou publicação.
+
+## Board issue handoff after [#2017](https://github.com/gustavomhss/hugr-orchestra/pull/2017)
+
+When `board_issue` returns an issue, its output includes `board_read` with the project key and integer issue number. The numeric form requires an integer, including on the subsequent read. Creating or updating the issue still leaves the read outstanding. The handoff grants no dispatch authority.
+
+[Run 49438248322](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49438248322) recorded an integer on issue creation and a quoted number in the following read. The refusal ended the attempt before delegation. The session export does not retain the provider response bytes.
+
+With [#2024](https://github.com/gustavomhss/hugr-orchestra/pull/2024), Maestro can reuse `issue.ref` as `board_read.card` and later as `task.card`. The Board tool resolves the key and number internally. Verify the returned card identity before dispatch. The numeric read remains available separately.
+
+[Attempt 09](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49455080449) exposed a gap in the conductor. It rejected a task immediately after the Board returned the requested card. With [#2028](https://github.com/gustavomhss/hugr-orchestra/pull/2028), both components resolve the same selector. A successful card read records the exact project and issue for that session and drain. A project read alone cannot authorize a carded task. A write invalidates the read, and an overlapping read cannot restore it. [Hosted regression coverage](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49457083313) reproduced the denial on the prior conductor and passed on the corrected source.
+
+## Entrada e encerramento da revisão da Lucy
+
+Na [tentativa 10](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49458243905), a resposta de entrada não pôde ser interpretada e o cartão bloqueado continha um veredito nulo. O [PR #2031](https://github.com/gustavomhss/hugr-orchestra/pull/2031) inclui nas instruções de entrada os dois formatos válidos de `review-entry`. No encerramento, o host fornece o escopo exato e os resultados das verificações. Um cartão `blocked` precisa descrever o impedimento e omitir o campo `verdict`. A validação permanece estrita.
+
+## Evidência local de testes na revisão de PR
+
+Na revisão nativa de PR, o Maestro inclui comprovantes locais de testes executados por ele e pelos seus filhos diretos de backend. O identificador da revisão inclui esses comprovantes. A mesma solicitação com evidência diferente ganha identidade própria. A repetição sem mudanças usa os fatos retidos. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]
+
+## Instruções do Maestro nativo
+
+O prompt padrão reúne regras permanentes, catálogos das capacidades anunciadas, procedimentos aplicáveis e estado do turno. A sessão preserva a base inteira. Uma solicitação sem ferramentas pode omitir equipe, guia e skills sem apagar essas fontes. O usuário pode continuar substituindo o prompt. Os motores hospedados conservam o caminho próprio de entrega.

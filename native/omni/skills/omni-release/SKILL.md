@@ -1,6 +1,6 @@
 ---
 name: omni-release
-description: "Procedure for releasing hugr-omni - bumping one version across the Rust workspace, the npm main package, its platform optionalDependencies and the plugin manifest; the --release gate and the release workflow that builds and proves each platform package on its own OS and CPU; pack and verify; publishing the platform packages first and hugr-omni last, only after the owner's explicit yes; the K4 note; the GitHub mirror; and adding a build target. Use when preparing or cutting an omni release, bumping its version, publishing to npm, touching release.yml, pack.mjs or verify.mjs, adding a platform target, or when asked about the gustavomhss/hugr-omni mirror."
+description: "Procedure for releasing hugr-omni - bumping one version across the Rust workspace, the npm main package, its platform optionalDependencies and the plugin manifest; the --release gate and the release workflow that builds and proves each platform package on its own OS and CPU; pack and verify; publishing the platform packages first and hugr-omni last, only after the owner's explicit yes; the K4 note; the GitHub mirror; and adding a build target. Use when preparing or cutting an omni release, bumping its version, publishing to npm, touching release.yml, pack.mjs or verify.mjs, adding a platform target, or when asked about the gustavomhss/hugr-fabric mirror."
 ---
 
 # Releasing hugr-omni
@@ -11,7 +11,9 @@ A release is one version for every artifact, proven per platform before anything
 [ADR-0004](../../docs/adr/0004-packaging.md) preserves the historical spike; its five-target matrix is not the
 current eight-package contract. The current state and owner decisions are in [HANDOFF.md](../../HANDOFF.md).
 
-The current preparation keeps `0.1.0` as a candidate and executes only in Linux GitHub Actions. Do not run local
+The [0.1.0 release record](../../docs/evidence/releases/0.1.0/current.md) confirms publication.
+The owner resolved K4 as advisory solely for that locked version. Keep its inconclusive result.
+The remaining procedure applies to future releases. Do not run local
 builds, tests or formatters, dispatch macOS/Windows jobs, activate the user's host, publish packages or push release
 tags as part of this preparation. Linux receipts cannot qualify other operating systems or establish npm publisher
 identity. Preserve all eight native optional packages even when a qualification run builds a subset.
@@ -22,7 +24,7 @@ identity. Preserve all eight native optional packages even when a qualification 
 - Publishing to npm, or answering "can we publish?".
 - Changing `.github/workflows/release.yml`, `bindings/node/npm/pack.mjs` or `verify.mjs`.
 - Adding a build target. Read [references/new-target.md](references/new-target.md).
-- Anything about the GitHub repository `gustavomhss/hugr-omni`. Read [references/mirror.md](references/mirror.md).
+- Anything about the GitHub repository `gustavomhss/hugr-fabric`. Read [references/mirror.md](references/mirror.md).
 
 ## When not to use
 
@@ -48,7 +50,7 @@ identity. Preserve all eight native optional packages even when a qualification 
 
 ## 2. Bump the version, everywhere at once
 
-Keep one version for all artifacts. Do not bump the current `0.1.0` candidate merely to prepare it. If a release
+Keep one version for all artifacts. Never reuse the published 0.1.0 version. If a release
 version change is needed, change it in:
 
 - `Cargo.toml` (`[workspace.package] version`) and the workspace crate versions in `Cargo.lock`. The crates inherit
@@ -91,9 +93,8 @@ After the yes:
    `@gmhs/hugr-omni-win32-x64-msvc` and `hugr-omni-win32-arm64-msvc` (plus any target added since).
 2. Publish **`hugr-omni` last.** Deno reads the packument of every optional dependency, and fails on one that does
    not exist yet.
-3. The first publish ends the pre-release state. Remove the `PRE_RELEASE_INSTALL` exception from
-   `scripts/readme-check/blocks.mjs`, and the pre-release notice from the README. The install lines then run in
-   `--release` like any other block.
+3. Verify the published versions separately from the README install commands. Keep the examples pinned
+   to the published version and run them in clean projects during the release checks.
 4. Tag the release on the source of truth (Orchestra `native/omni`), never on the mirror
    ([references/mirror.md](references/mirror.md)).
 
@@ -107,4 +108,4 @@ After the yes:
 - Product K4, WP-H, registry version/publisher identity and canonical-to-mirror tree equality are resolved.
 - The exact nine tarballs, their hashes and supporting receipts are frozen for review.
 - The owner said yes to this release.
-- Platform packages were published before `hugr-omni`. `PRE_RELEASE_INSTALL` is gone after the first publish.
+- Platform packages were published before `hugr-omni`. The README install commands run in isolated projects.

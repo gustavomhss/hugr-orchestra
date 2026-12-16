@@ -1,8 +1,17 @@
-# HANDOFF — estado atual do hugr-omni (2026-12-03)
+# HANDOFF — estado atual do hugr-omni (2026-12-16)
+
+## 16/12/2026 · 0.1.0 publicada, K4 sem efeito bloqueante nesta versão
+
+[Decisão do titular e recibos](docs/evidence/releases/0.1.0/current.md). Os nove tarballs
+públicos conferem com o lock. Não repetir staging, publicação ou tags. O K4 permanece
+inconclusivo. [Otimização futura #2048](https://github.com/gustavomhss/hugr-orchestra/issues/2048).
+A CI pós-publicação inclui os ajustes de macOS, tar do Windows e QA ARM64. A verificação
+dos READMEs inclui os comandos de instalação. Preservar os demais critérios e o histórico
+da CI da tag. Os registros abaixo descrevem os respectivos estágios anteriores.
 
 ## Qualificação do candidato standalone
 
-Esta seção é o ponto de retomada atual; os relatos abaixo são históricos. A fonte canônica é
+Registro histórico de preparação. A fonte canônica é
 `gustavomhss/hugr-orchestra`, branch `dev`, diretório `native/omni`. `gustavomhss/hugr-omni` é o mirror read-only,
 atualizado exclusivamente pelo workflow canônico existente.
 

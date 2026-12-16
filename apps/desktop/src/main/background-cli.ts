@@ -16,6 +16,25 @@ type Logger = {
   error(message: string, meta?: Record<string, unknown>): void
 }
 
+// An unset original state home means the CLI default. The login shell may have inherited
+// the Electron userData directory after applyDesktopEnv, so it cannot replace this candidate.
+export function recoveryHomes(original: string | undefined, shell: string | undefined) {
+  return shell === undefined || original === shell ? [original] : [original, shell]
+}
+
+// Never invoke service start on this path. It can replace a different version.
+export async function existingBackgroundCli(binary: string, logger: Logger, shellStateHome: string | undefined, signal: AbortSignal) {
+  for (const home of recoveryHomes(stateHome, shellStateHome)) {
+    const status = await run(binary, ["service", "status", "--same-database"], logger, { stateHome: home, signal })
+    const url = serviceUrl(status)
+    if (!url || !/^http:\/\/127\.0\.0\.1:[1-9]\d{0,4}$/.test(url) || !URL.canParse(url)) continue
+    const password = await run(binary, ["service", "password"], logger, { redact: true, stateHome: home, signal })
+    signal.throwIfAborted()
+    return { url, username: "orchestra", password }
+  }
+  return undefined
+}
+
 export async function startBackgroundCli(logger: Logger, shellStateHome?: string, signal?: AbortSignal) {
   signal?.throwIfAborted()
   const { app } = await import("electron")

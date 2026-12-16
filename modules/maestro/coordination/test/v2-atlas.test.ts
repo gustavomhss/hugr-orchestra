@@ -483,6 +483,7 @@ describe("V2 workflow knowledge resolve", () => {
           permissions: () => Effect.die("unused"),
           scope: () => Effect.succeed(undefined),
           narrow: () => Effect.void,
+          advancePR: () => Effect.die("unused"),
           charge: () => Effect.die("unused"),
         } satisfies SessionStore.Interface
         return yield* WorkflowKnowledgeV2.resolve(

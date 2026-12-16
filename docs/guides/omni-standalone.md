@@ -1,13 +1,14 @@
 # Use Omni standalone
 
-Omni now has a standalone service entry point, automatic Linux work sessions and its process SDK. Run
-`omni install` and `omni sessions enable --shell bash` once, then open a new interactive Bash terminal.
+Use the [process SDK](#install-omni-010) directly from your project. For automatic Linux work sessions,
+make the installed `omni` executable available on your PATH, run `omni install` and
+`omni sessions enable --shell bash` once, then open a new interactive Bash terminal.
 Programs and agents started in that terminal inherit its managed session. `omni ps` discovers accessible
 processes and distinguishes `managed` members from external `observed` processes. No agent adapter or
 per-command prefix is required.
 
-The service is a pre-release implementation, not a published release. Follow the
-[native service guide](../../native/omni/docs/guide/service.md) for candidate/source installation and removal.
+The [published npm package](https://www.npmjs.com/package/hugr-omni/v/0.1.0) includes the preview service.
+Follow the [native service guide](../../native/omni/docs/guide/service.md) for activation and removal.
 Automatic sessions require Linux, cgroup v2, a working systemd user manager version 254 or newer and the
 supported Bash startup files. The session root is the Bash process: its exit or crash triggers cleanup of the
 remaining session members. Exiting one child agent while Bash remains open does not end the session.
@@ -54,24 +55,20 @@ There are also explicit exceptions in [the spawn allowlist](../../script/spawn-a
 not mean every process in every subsystem uses Omni. The separate `ORCHESTRA_AGENT_TERMINAL` flag controls the
 agent's visible terminal mode; it is not the switch that enables Omni.
 
-## Try the installed candidate
+## Install Omni 0.1.0
 
-The current source version is `0.1.0`, a pre-release candidate. Use the main tarball and the native tarball from
-one identified qualification run; do not assume that a registry package with the same name is this candidate.
-The [release runbook](../../native/omni/RELEASING.md) identifies the required source, package and runtime receipts.
-A Linux qualification does not establish macOS or Windows support for that candidate.
-
-Create a separate directory with Node.js 22 or later, Git and npm. Run `npm init -y` and install the two downloaded
-tarballs. For Linux x64 with glibc, replacing the absolute paths with your downloaded artifacts:
+Start in an empty directory with Node.js 22 or later, Git and npm available.
 
 ```sh
-npm install --ignore-scripts --offline /absolute/path/hugr-omni-linux-x64-gnu-0.1.0.tgz /absolute/path/hugr-omni-0.1.0.tgz
+npm init -y
+npm install --save-exact hugr-omni@0.1.0
 ```
 
-Use the native package matching your CPU and libc; the [packaging guide](../../native/omni/bindings/node/npm/README.md)
-lists the eight targets. The main package carries the JavaScript SDK and CLI, while the native package carries
+The package manager selects the native package for your OS, CPU and libc. The
+[packaging guide](../../native/omni/bindings/node/npm/README.md) lists the eight targets.
+The main package carries the JavaScript SDK and CLI, while the native package carries
 its addon, supervisor and observer executable. Installation does not activate the observer or sessions.
-For those features, follow the service guide above after making the installed `omni` executable available.
+For those features, use the local CLI at `./node_modules/.bin/omni` and follow the service guide above.
 
 Run `git init` in this consumer project, then save the two files below there. Both examples import `hugr-omni`
 from the installed package, without a source-checkout fallback. They use `.mjs` so Node runs top-level `await`
@@ -153,8 +150,7 @@ Node runs the two marked blocks above verbatim and records their hashes. Bun and
 scenarios; these Node examples are explicitly not their guide qualification. Deno is not a musl target.
 
 Selecting one target for a qualification run preserves all eight native optional dependencies in the main
-manifest. It does not publish anything or reduce the distribution contract. See the release runbook for the
-remaining platform and publisher prerequisites.
+manifest. The [release runbook](../../native/omni/RELEASING.md) describes how to verify each package.
 
 ## Historical source-only trial
 
@@ -162,12 +158,17 @@ The original guide was inspected against Orchestra `fc8ae331eb481432f70208beb061
 mirror `f5c8a8fbace3937e06d35236ba0cd36acf54e859` on 2026-12-02. That route used a clean checkout, Rust through
 rustup, native build tools and `cargo build --locked --release -p hugr-omni-node -p omni-supervisor`, then imported
 `./bindings/node/index.js` from examples saved in the Omni root. It predates the service and is historical SDK
-source guidance, not installation evidence for the current candidate. Those original source commands were
+source guidance. Those original source commands were
 `NOT_RUN` when that guide was prepared.
 
 ## Verification status
 
-The installed SDK candidate passed on all four Linux package variants at source
+The [registry smoke test](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47450615176)
+installed `hugr-omni@0.1.0` from npm in a clean Linux x64 glibc project. Node 22 launched a supervised
+process and verified its output. The [content lock](../../native/omni/docs/evidence/releases/0.1.0/scoped-release-lock.json)
+lists the main package and all eight native archives. K4 performance qualification remained inconclusive.
+
+An earlier installed SDK candidate passed on all four Linux package variants at source
 `dae640394db3a2b23fecaa3878b0d30c79687e2f`, version `0.1.0`. The
 [original receipts and manifest](../../native/omni/docs/evidence/release-2026-12-03/qualified/dae64039/sdk/manifest.json)
 identify Node 22 and Bun on x64/arm64 glibc and musl, plus Deno on glibc. Each of those ten consumers passed
@@ -175,9 +176,7 @@ the five common SDK cases. Each Node consumer also passed both Worker policy con
 examples above, executed verbatim. The Node 24 contract/idiom checks used the source build; they are separate
 from the installed Node 22 proof. Deno on musl and Bun/Deno executions of the Node-only examples remain N/A.
 
-The [release evidence](../../native/omni/docs/evidence/release-2026-12-03/README.md) records product K4,
-source suites, service/session receipts and the remaining release gates. Earlier observer and session receipts
-retain their own source and binary identities. The eight native optional packages are unchanged; macOS/Windows
-qualification, npm publisher authority and the owner publication step remain open. The
+The [earlier release evidence](../../native/omni/docs/evidence/release-2026-12-03/README.md) records
+source suites and service/session receipts for the specific builds tested. The
 [API contract](../../native/omni/docs/api-contract.md) defines behavior, and
 [GUARANTEES.md](../../native/omni/GUARANTEES.md) states the evidence scope per platform.

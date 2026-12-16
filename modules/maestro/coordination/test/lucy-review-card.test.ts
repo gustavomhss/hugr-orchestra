@@ -299,3 +299,121 @@ test("a failed required check cannot approve and does not become a finding; a fa
   expect(probed.blockers).toEqual([])
   expect(ReviewCardV2.validate(reply(settled(routing, probed)), bound(routing, probed)).verdict).toBe("APPROVE")
 })
+
+const scan = {
+  id: "gitleaks", pack: "gitleaks", lane: "no-build", version: "8.30.1", status: "pass", workspaceExecuted: false,
+} as const
+const quickPR = { ...routing, tier: { ...routing.tier, id: "quick" } }
+const scanFacts = collected(quickPR, [scan])
+const pr = bound(quickPR, scanFacts)
+const draft = settled(quickPR, scanFacts, { tier: "quick", checks: "host" })
+
+test("native PR drafts bind all host check fields without model transcription", () => {
+  const value = ReviewCardV2.validatePRDraft(reply(draft), pr)
+  expect(value.checks).toEqual([scan])
+  expect(ReviewCardV2.validate(reply(value), pr)).toEqual(value)
+  expect(ReviewCardV2.validatePRDraft(reply(value), pr)).toEqual(value)
+  invalid(draft, "malformed-card", pr)
+  const other = collected(quickPR, [{ ...scan, version: "another" }])
+  expect(ReviewCardV2.validatePRDraft(reply(draft), bound(quickPR, other)).checks).toEqual(other.checks)
+  expect(ReviewCardV2.validatePRDraft(reply({ ...draft, verdict: "REJECT" }), pr).verdict).toBe("REJECT")
+})
+
+test("explicit PR check arrays cannot hide omissions or override host evidence", () => {
+  for (const checks of [
+    [], [{ id: scan.id, lane: scan.lane, status: scan.status }], [scan, scan],
+    [{ ...scan, version: "changed" }], [{ ...scan, workspaceExecuted: true }], [{ ...scan, status: "fail" }],
+  ]) expect(() => ReviewCardV2.validatePRDraft(reply({ ...draft, checks }), pr)).toThrow("checks-mismatch")
+  for (const checks of [undefined, null, "HOST", { source: "host" }])
+    expect(() => ReviewCardV2.validatePRDraft(reply({ ...draft, checks }), pr)).toThrow("malformed-card")
+  expect(() => ReviewCardV2.validatePRDraft(reply(draft) + reply(draft), pr)).toThrow("malformed-card")
+  expect(() => ReviewCardV2.validatePRDraft(reply({ ...draft, extra: true }), pr)).toThrow("malformed-card")
+})
+
+test("PR check binding preserves the scope, verdict and blocker gates", () => {
+  expect(() => ReviewCardV2.validatePRDraft(reply({ ...draft, verdict: undefined }), pr)).toThrow("verdict-mismatch")
+  expect(() => ReviewCardV2.validatePRDraft(reply({ ...draft, scope: { ...scope, head: "other" } }), pr)).toThrow("scope-mismatch")
+  const facts = collected(requiredRoute)
+  const blocked = settled(requiredRoute, facts, { checks: "host" })
+  const validate = (patch: object) => ReviewCardV2.validatePRDraft(reply({ ...blocked, ...patch }), bound(requiredRoute, facts))
+  expect(validate({}).outcome).toBe("blocked")
+  expect(() => validate({ outcome: "done", verdict: "APPROVE", blockers: [] })).toThrow("checks-blocked")
+  const failed = collected(requiredRoute, [{ ...unavailable, status: "fail", reason: "failure" }])
+  expect(() => ReviewCardV2.validatePRDraft(reply(settled(requiredRoute, failed, {
+    checks: "host", outcome: "done", verdict: "APPROVE",
+  })), bound(requiredRoute, failed))).toThrow("checks-blocked")
+})
+
+test("a host-limited quick PR can never turn a summary or apparent approval into a verdict", () => {
+  const limited = { ...pr, budgetLimited: true }
+  for (const text of ["Maximum steps reached. Review pending.", reply(draft)]) {
+    const result = ReviewCardV2.validatePRDraft(text, limited)
+    expect(result.outcome).toBe("blocked")
+    expect(result).not.toHaveProperty("verdict")
+    expect(result.blockers).toContainEqual(expect.objectContaining({ kind: "review-budget" }))
+    expect(result.coverage.notExamined).toContainEqual(expect.objectContaining({ reason: "budget" }))
+    expect(result.checks).toEqual([scan])
+    expect(ReviewCardV2.validate(reply(result), pr)).toEqual(result)
+  }
+  expect(() => ReviewCardV2.validatePRDraft("Maximum steps reached.", pr)).toThrow("malformed-card")
+  expect(() => ReviewCardV2.validatePRDraft(reply({ ...draft, checks: [] }), limited)).toThrow("checks-mismatch")
+  expect(() => ReviewCardV2.validatePRDraft(reply({ ...draft, budgetLimited: true }), pr)).toThrow("malformed-card")
+})
+
+test("budget closure preserves the actual blockers and coverage of a valid blocked draft", () => {
+  const text = reply({ ...draft, outcome: "blocked", verdict: undefined,
+    blockers: [{ kind: "evidence", reason: "Missing evidence" }],
+    coverage: { examined: ["one"], notExamined: [{ item: "two", reason: "budget" }] } })
+  const result = ReviewCardV2.validatePRDraft(text, { ...pr, budgetLimited: true })
+  expect(result.blockers.map((item) => item.kind)).toEqual(["evidence", "review-budget"])
+  expect(result.coverage.examined).toEqual(["one"])
+  expect(result.coverage.notExamined[0]).toEqual({ item: "two", reason: "budget" })
+  expect(result).not.toHaveProperty("verdict")
+})
+
+const candidate = "b".repeat(64)
+const compact = {
+  candidate: "host", checks: "host", outcome: "done", verdict: "APPROVE",
+  findings: [], questions: [], coverage: { examined: ["duration.py"], notExamined: [] },
+  handoffs: [], blockers: [], risks: ["Only elapsed seconds were exercised."], nextActions: [],
+}
+
+test("a compact PR draft retains judgment and uses the bound candidate's complete metadata", () => {
+  const value = ReviewCardV2.validatePRDraft(reply(compact), { ...pr, candidate })
+  expect(value).toEqual({ ...draft, checks: [scan], risks: compact.risks, coverage: compact.coverage })
+  expect(ReviewCardV2.validate(reply(value), pr)).toEqual(value)
+  invalid(compact, "malformed-card", pr)
+  expect(() => ReviewCardV2.validatePRDraft(reply(compact), pr)).toThrow("malformed-card")
+  const raised = { ...routing, tier: { ...routing.tier, id: "quick", raise: { id: "standard", source: "model" as const, quote: "risk" } } }
+  const boundPR = { ...bound(raised, collected(raised)), candidate }
+  expect(ReviewCardV2.validatePRDraft(reply({ ...compact, verdict: "REJECT" }), boundPR)).toMatchObject({
+    verdict: "REJECT", tier: "standard", routing: raised,
+  })
+})
+
+test("a missing risks list stays invalid even with a complete host budget", () => {
+  const broken = reply(compact).replace('"candidate":"host"', '"candidate":"' + candidate)
+  expect(() => ReviewCardV2.validatePRDraft(broken, { ...pr, candidate })).toThrow("malformed-card")
+  expect(() => ReviewCardV2.validatePRDraft(reply(compact), { ...pr, candidate: "invalid" })).toThrow("malformed-card")
+  const observed = reply({ ...draft, risks: undefined }).replace('"itemsPerLens":1', '"itemsPerLens":1,"itemsPerLens":1')
+  expect(() => ReviewCardV2.validatePRDraft(observed, { ...pr, candidate })).toThrow("malformed-card")
+  for (const patch of [
+    { candidate: "c".repeat(64) }, { candidate: undefined }, { risks: undefined }, { risks: null },
+    { coverage: undefined }, { checks: [] }, { checks: undefined }, { routing: quickPR }, { scope },
+    { profile: "pr" }, { tier: "quick" }, { overlays: [] }, { budget: {} },
+  ]) {
+    expect(() => ReviewCardV2.validatePRDraft(reply({ ...compact, ...patch }), { ...pr, candidate })).toThrow("malformed-card")
+  }
+  expect(() => ReviewCardV2.validatePRDraft(reply({ ...compact, verdict: undefined }), { ...pr, candidate })).toThrow("verdict-mismatch")
+})
+
+test("the compact draft cannot drop a required blocker or approve on a spent budget", () => {
+  const facts = collected(requiredRoute)
+  const target = { ...bound(requiredRoute, facts), candidate }
+  expect(() => ReviewCardV2.validatePRDraft(reply(compact), target)).toThrow("checks-blocked")
+  const blocked = { ...compact, outcome: "blocked", verdict: undefined, blockers: facts.blockers }
+  expect(ReviewCardV2.validatePRDraft(reply(blocked), target).blockers).toEqual(facts.blockers)
+  const limited = ReviewCardV2.validatePRDraft(reply(compact), { ...pr, candidate, budgetLimited: true })
+  expect(limited.outcome).toBe("blocked")
+  expect(limited.verdict).toBeUndefined()
+})

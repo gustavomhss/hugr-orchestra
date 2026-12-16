@@ -8,6 +8,10 @@ name: omni-artifacts
 on:
   workflow_call:
     inputs:
+      desktop_guests:
+        description: "Build only the Windows and WSL CLI dependencies. Packing takes precedence."
+        type: boolean
+        default: false
       pack:
         description: "Also pack the npm packages and prove a clean install"
         type: boolean
@@ -18,6 +22,10 @@ on:
         default: ""
   workflow_dispatch:
     inputs:
+      desktop_guests:
+        description: "Build only the Windows and WSL CLI dependencies. Packing and native qualification take precedence."
+        type: boolean
+        default: false
       native_qualification:
         description: "Qualify the four macOS and Windows targets. Requires pack and a full source SHA in ref."
         type: boolean
@@ -84,17 +92,21 @@ jobs:
       matrix:
         # build: zig (glibc 2.17 floor), alpine (musl, inside rust:alpine) or native; the triples are in
         # build-artifacts.mjs. runtimes: what verify.mjs proves.
+        # Desktop builds Darwin on each Mac and uses GNU for WSL.
+        # 0 = Darwin, 1 = Windows, 2 = Linux GNU, 3 = Linux musl.
         include: >-
-          ${{ fromJSON(format('[{0}{1}]',
+          ${{ fromJSON(format(
+            inputs.native_qualification && '[{0},{1}]' ||
+            inputs.desktop_guests && !inputs.pack && '[{1},{2}]' ||
+            '[{0},{1},{2},{3}]',
             '{"id":"darwin-arm64","os":"macos-15","build":"native","runtimes":"node bun deno"},
-             {"id":"darwin-x64","os":"macos-15-intel","build":"native","runtimes":"node bun deno"},
-             {"id":"win32-x64-msvc","os":"windows-2022","build":"native","runtimes":"node bun deno"},
+             {"id":"darwin-x64","os":"macos-15-intel","build":"native","runtimes":"node bun deno"}',
+            '{"id":"win32-x64-msvc","os":"windows-2022","build":"native","runtimes":"node bun deno"},
              {"id":"win32-arm64-msvc","os":"windows-11-arm","build":"native","runtimes":"node bun deno"}',
-            !inputs.native_qualification && ',
-             {"id":"linux-x64-gnu","os":"ubuntu-24.04","build":"zig","runtimes":"node bun deno"},
-             {"id":"linux-arm64-gnu","os":"ubuntu-24.04-arm","build":"zig","runtimes":"node bun deno"},
-             {"id":"linux-x64-musl","os":"ubuntu-24.04","build":"alpine","runtimes":"node bun"},
-             {"id":"linux-arm64-musl","os":"ubuntu-24.04-arm","build":"alpine","runtimes":"node bun"}' || '')) }}
+            '{"id":"linux-x64-gnu","os":"ubuntu-24.04","build":"zig","runtimes":"node bun deno"},
+             {"id":"linux-arm64-gnu","os":"ubuntu-24.04-arm","build":"zig","runtimes":"node bun deno"}',
+            '{"id":"linux-x64-musl","os":"ubuntu-24.04","build":"alpine","runtimes":"node bun"},
+             {"id":"linux-arm64-musl","os":"ubuntu-24.04-arm","build":"alpine","runtimes":"node bun"}')) }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: ${{ inputs.native_qualification && 150 || 40 }}
     env:
@@ -283,7 +295,13 @@ jobs:
           retention-days: 30
 
       - name: Full native workloads and real orphan control (Rust and Node)
-        if: inputs.native_qualification && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
+        if: inputs.native_qualification && matrix.id != 'win32-arm64-msvc' && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
+        run: node scripts/qa-ci.mjs
+
+      # Git Bash can prevent the legacy PowerShell QA-C child from submitting its command on ARM64.
+      - name: Full Windows ARM64 workloads and real orphan control (Rust and Node)
+        if: inputs.native_qualification && matrix.id == 'win32-arm64-msvc' && !cancelled() && (steps.k4.outcome == 'success' || steps.k4.outcome == 'failure')
+        shell: pwsh
         run: node scripts/qa-ci.mjs
 
       - name: Native source contracts, runtime idioms and hardening

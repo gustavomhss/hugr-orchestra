@@ -283,7 +283,7 @@ export const serveForever = Effect.fn("cli.serve")(function* (input: ServeInput)
       // Closing the server waits for every open connection, and the event stream never ends on its own. Scope
       // finalizers run in reverse, so this drops the connections before the server closes.
       yield* Effect.addFinalizer(() => Effect.sync(() => listening.server.closeAllConnections?.()))
-      if (input.register) yield* daemon.register(address)
+      if (input.register) yield* daemon.register(address, Database.defaultFilename)
       console.log(`server listening on ${HttpServer.formatAddress(address)}`)
       if (input.onListening) yield* input.onListening(address, root)
       return yield* wait

@@ -48,7 +48,7 @@ describe("test shard planner", () => {
   test("dedicated lanes preserve package filters and partition Linux HttpApi", () => {
     const linux = packageLanes("linux", "ubuntu-24.04")
     expect(linux.map((lane) => lane.part)).toEqual([
-      "packages-app-unit", "packages-app-browser-1", "packages-app-browser-2", "packages-app-browser-3", "packages-cli", "packages-atlas", "packages-relay", "packages-desktop-bun-1", "packages-desktop-bun-2", "packages-desktop-bun-3", "packages-desktop-node",
+      "packages-app-unit", "packages-app-browser-1", "packages-app-browser-2", "packages-app-browser-3", "packages-cli", "packages-server", "packages-clients", "packages-atlas", "packages-relay", "packages-desktop-bun-1", "packages-desktop-bun-2", "packages-desktop-bun-3", "packages-desktop-node",
       ...Array.from({ length: linuxMaestroShards }, (_, index) => `packages-maestro-${index + 1}`),
       "packages-libs", "gates", "httpapi-1", "httpapi-2", "sandbox",
     ])
@@ -398,12 +398,14 @@ describe("test shard planner", () => {
     expect(workflow).toContain("timeout-minutes: ${{ matrix.budget && 12 || 8 }}")
   })
 
-  test("Linux package matrix gives Maestro dedicated shards within the default budget", () => {
+  test("Linux gives CLI, Server, clients and Maestro separate jobs within the default budget", () => {
     const common: { name: "linux"; host: string } = { name: "linux", host: "fixture-host" }
     const expected = [
       { ...common, part: "packages-app-unit", label: "app unit", turbo: true, filters: "--filter=@orchestra/app", appMode: "unit", electron: true },
       ...[1, 2, 3].map((index) => ({ ...common, part: `packages-app-browser-${index}`, label: `app browser ${index}/3`, turbo: true, filters: "--filter=@orchestra/app", appMode: "browser", appBrowserShard: `${index}/3`, electron: true })),
-      { ...common, part: "packages-cli", label: "cli, server, clients", turbo: true, filters: "--filter=@orchestra/cli --filter=@orchestra/server --filter=@orchestra/sdk-next --filter=@orchestra/client --filter=@orchestra/tui --filter=@orchestra/session-ui", electron: true },
+      { ...common, part: "packages-cli", label: "cli", turbo: true, filters: "--filter=@orchestra/cli", electron: true },
+      { ...common, part: "packages-server", label: "server", turbo: true, filters: "--filter=@orchestra/server", electron: true },
+      { ...common, part: "packages-clients", label: "clients, SDK, TUI", turbo: true, filters: "--filter=@orchestra/client --filter=@orchestra/sdk-next --filter=@orchestra/tui --filter=@orchestra/session-ui", electron: true },
       { ...common, part: "packages-atlas", label: "atlas boundary", turbo: true, filters: "--filter=@orchestra/atlas-boundary", electron: true, hosted: false, rollback: false },
       { ...common, part: "packages-relay", label: "relay", turbo: true, filters: "--filter=@orchestra/relay" },
       ...[1, 2, 3].map((index) => ({ ...common, part: `packages-desktop-bun-${index}`, label: `desktop Bun ${index}/3`, turbo: true, filters: "--filter=@orchestra/desktop", desktop: "bun", desktopShard: `${index}/3`, electron: true })),

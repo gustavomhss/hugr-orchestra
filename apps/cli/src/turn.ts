@@ -1,9 +1,22 @@
-import type { Orchestra, PermissionsListRequestsOutput, SessionsEventsOutput } from "@orchestra/client"
+import { ClientError, type Orchestra, type PermissionsListRequestsOutput, type SessionsEventsOutput } from "@orchestra/client"
 
 type Client = ReturnType<typeof Orchestra.make>
 export type Event = SessionsEventsOutput
 export type PermissionRequest = PermissionsListRequestsOutput["data"][number]
 export type Reply = "once" | "always" | "reject"
+
+// Keep the original error for callers. Do not expose request URLs, headers or response bodies.
+function transportFailure(stage: string, error: unknown) {
+  if (!(error instanceof ClientError) || error.reason !== "Transport") return error
+  const cause = error.cause
+  // Bun reports its idle timeout as a DOMException with numeric code 23.
+  if (cause instanceof DOMException && cause.name === "TimeoutError")
+    return new Error(`Transport during ${stage} (TimeoutError)`, { cause: error })
+  const code = cause && typeof cause === "object" && "code" in cause ? cause.code : undefined
+  const detail = typeof code === "string" && /^(?:ETIMEDOUT|ECONNRESET|ECONNREFUSED|EPIPE|ENOTFOUND|ECONNABORTED)$/.test(code)
+    ? ` (${code})` : ""
+  return new Error(`Transport during ${stage}${detail}`, { cause: error })
+}
 
 /**
  * Drives one admitted prompt (or command) to completion: streams the session's durable events from before the prompt,
@@ -45,7 +58,7 @@ export async function runTurn(
   const stream = (async () => {
     for await (const event of client.sessions.events({ sessionID: input.sessionID, after: baseline }, { signal }))
       deliver(event)
-  })().catch(fail)
+  })().catch((error) => fail(transportFailure("session events", error)))
   const permissions = answerPermissions(client, input.sessionID, input.location, signal, input.onPermission).catch(fail)
 
   try {
@@ -53,10 +66,14 @@ export async function runTurn(
       failure.promise,
       (async () => {
         signal.throwIfAborted()
-        const admitted = await untilAborted(signal, () => input.submit(signal))
+        const admitted = await untilAborted(signal, () => input.submit(signal)).catch((error) => {
+          throw transportFailure("turn submission", error)
+        })
         for (let attempt = 0; attempt < 40; attempt++) {
           signal.throwIfAborted()
-          await client.sessions.wait({ sessionID: input.sessionID }, { signal })
+          await client.sessions.wait({ sessionID: input.sessionID }, { signal }).catch((error) => {
+            throw transportFailure("session wait", error)
+          })
           await flush(client, input.sessionID, state, deliver, signal)
           if (state.promoted.has(admitted.id)) return true
           await Bun.sleep(250)

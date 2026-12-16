@@ -22,6 +22,7 @@ import { GovernanceRecordsV2 } from "../governance/records"
 import { ReviewResultV2 } from "../governance/review-result"
 import { ReviewCardV2 } from "../workflow/review-card"
 import { ReviewFanoutV2 } from "../workflow/review-fanout"
+import { ReviewSessionTests } from "../workflow/review-session-tests"
 import { ReviewPREvidenceV2 } from "../workflow/review-pr-evidence"
 import type { MaestroChainTools } from "./chain"
 import type { MaestroReviewTools } from "./review"
@@ -64,7 +65,9 @@ export const run = Effect.fn("ReviewPRRequestV2.run")(function* (params: Input, 
   if (root.exitCode !== 0 || root.truncated || !worktree) return yield* failure("pr-root-unavailable", "Git root is unavailable")
   const prepared = yield* ReviewPREvidenceV2.prepare(git, { worktree, baseRef: params.baseRef, headRef: params.headRef })
   const settings = yield* input.settings(parent.projectID)
+  const tests = yield* ReviewSessionTests.collect(input.services, parent, worktree, prepared.headSHA)
   const candidate = GovernanceRecordsV2.hash({
+    ...(tests.length ? { sessionTests: tests } : {}),
     domain: "orchestra-pr-review-v1", parent: parent.id, project: parent.projectID, location: parent.location,
     baseRef: params.baseRef, headRef: params.headRef, baseCommit: prepared.baseCommit, headCommit: prepared.headCommit,
     baseSHA: prepared.baseSHA, headSHA: prepared.headSHA, diffSHA256: prepared.sha256,
@@ -122,6 +125,8 @@ export const run = Effect.fn("ReviewPRRequestV2.run")(function* (params: Input, 
           yield* ReviewPREvidenceV2.recheck(git, worktree, prepared)
           first = false
         }
+        // Binding is established by the candidate-specific lead and finish prompt, never by a model echo.
+        if (turn.key === "finish" && child !== lead) return yield* failure("pr-finish-identity", "unexpected finish session")
         const prompt = promptID(child, turn.key)
         yield* sessions.prompt({ id: prompt, sessionID: child, prompt: { text: brief }, delivery: "queue", resume: false }).pipe(
           Effect.mapError(() => failure("pr-prompt-refused", "review prompt refused")))
@@ -141,11 +146,14 @@ export const run = Effect.fn("ReviewPRRequestV2.run")(function* (params: Input, 
       base: { files: prepared.baseFiles }, head: { files: prepared.headFiles, changes: prepared.changes },
       catalog, stages: input.stages, skills: yield* input.services.atlas.skills.list(),
       fs: input.services.atlas.fs, store: input.services.store, verifierModel: "same", cache, reviewed: prepared.headSHA,
-      facts: { workCard: JSON.stringify({ candidate, scope, changedPaths: prepared.changedPaths, diffSHA256: prepared.sha256 }),
+      facts: { sessionTests: tests, workCard: JSON.stringify({ candidate, scope, changedPaths: prepared.changedPaths, diffSHA256: prepared.sha256 }),
         ...(params.prText === undefined ? {} : { prText: params.prText }), diff: prepared.diff, rules, scope, record: [] },
     }, port))
     if (ran.status !== "ran") return yield* failure("pr-unaddressed", "unexpected first-round state")
-    const facts = { candidate, method: ran.method, routing: ran.routing, scope, confirmed: ran.confirmed, checkFacts: ran.checkFacts, outcomes: ran.outcomes }
+    if (ran.lead !== lead) return yield* failure("pr-finish-identity", "unexpected review lead")
+    const limited = (yield* input.services.store.scope(lead))?.prStage === "limited"
+    const facts = { candidate, method: ran.method, routing: ran.routing, scope, confirmed: ran.confirmed, checkFacts: ran.checkFacts,
+      outcomes: ran.outcomes, ...(limited ? { budgetLimited: true as const } : {}) }
     yield* ReviewPRFactsV2.write(store, facts)
     return yield* output(ran.reply, facts, prepared, worktree, git, parent.projectID, input.services)
   }))
@@ -155,7 +163,8 @@ function output(reply: string, facts: ReviewPRFactsV2.Facts, prepared: ReviewPRE
   git: MaestroChainTools.Services["atlas"]["git"], project: string, services: MaestroChainTools.Services) {
   return Effect.gen(function* () {
     const card = yield* Effect.try({
-      try: () => ReviewCardV2.validate(reply, { routing: facts.routing, scope: facts.scope, checkFacts: facts.checkFacts,
+      try: () => ReviewCardV2.validatePRDraft(reply, { candidate: facts.candidate, routing: facts.routing, scope: facts.scope, checkFacts: facts.checkFacts,
+        ...(facts.budgetLimited ? { budgetLimited: true } : {}),
         ...(ReviewRouting.tier(facts.routing) === "quick" ? {} : { confirmed: facts.confirmed }) }),
       catch: (error) => failure("pr-card-invalid", String(error)),
     })

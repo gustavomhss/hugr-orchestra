@@ -169,7 +169,21 @@ function run(db: DatabaseService, event: SessionEvent.Event, replay = false) {
           return message.type === "shell" ? message : undefined
         })
       },
-      updateAssistant: updateMessage,
+      updateAssistant: (message) => Effect.gen(function* () {
+        yield* updateMessage(message)
+        // Only a new durable settlement contributes. Tool progress, late updates, unknown
+        // usage and duplicate settlements must not change the lifetime session counters.
+        if (event.type !== SessionEvent.Step.Ended.type || !message.usageKnown || !message.tokens) return
+        const { input, output, reasoning, cache } = message.tokens
+        if (![input, output, reasoning, cache.read, cache.write].every((n) => Number.isSafeInteger(n) && n >= 0)) return
+        yield* db.update(SessionTable).set({
+          tokens_input: sql`${SessionTable.tokens_input} + ${input}`,
+          tokens_output: sql`${SessionTable.tokens_output} + ${output}`,
+          tokens_reasoning: sql`${SessionTable.tokens_reasoning} + ${reasoning}`,
+          tokens_cache_read: sql`${SessionTable.tokens_cache_read} + ${cache.read}`,
+          tokens_cache_write: sql`${SessionTable.tokens_cache_write} + ${cache.write}`,
+        }).where(eq(SessionTable.id, event.data.sessionID)).run().pipe(Effect.orDie)
+      }),
       updateShell: updateMessage,
       appendMessage,
     }

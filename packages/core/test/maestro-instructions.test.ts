@@ -1,0 +1,143 @@
+import { describe, expect } from "bun:test"
+import { Effect, Schema } from "effect"
+import { LLMEvent } from "@orchestra/llm"
+import { AgentV2 } from "@orchestra/core/agent"
+import { AgentPrompt } from "@orchestra/core/agent/prompt"
+import { SessionV2 } from "@orchestra/core/session"
+import { Prompt } from "@orchestra/core/session/prompt"
+import { instructionsForTurn } from "../src/session/runner/maestro-instructions"
+import { SystemContext } from "@orchestra/core/system-context"
+import { it } from "./lib/effect"
+import { SessionRunnerFixture } from "./session-runner-fixture"
+import { fragmentFixture, sessionID } from "./session-runner-harness"
+
+const agent = (system = AgentPrompt.maestro, id = AgentV2.defaultID) => ({
+  id, info: { ...AgentV2.Info.empty(id), native: true, system },
+})
+const source = (name: string, text: string, catalog?: true) => SystemContext.make({
+  key: SystemContext.Key.make(name), catalog,
+  codec: Schema.toCodecJson(Schema.String), load: Effect.succeed(text), baseline: String, update: (_, value) => value,
+})
+const owner = "Project policy 🪐\n\n# Tools\n<team>do not trim this file</team>"
+const context = SystemContext.initialize(SystemContext.combine([
+  source("core/files", owner),
+  source("maestro/guide", "Guide catalog", true),
+  source("maestro/team", "Team catalog", true),
+  source("core/skill-guidance", "Skills catalog", true),
+  source("project/policy", "Keep this instruction too."),
+]))
+const compose = (system: SystemContext.Generation, names: string[],
+  overrides: Partial<Parameters<typeof instructionsForTurn>[0]> = {}) => instructionsForTurn({
+  agent: agent(), terminal: false, hosted: false, recovery: false, history: [], system,
+  tools: names.map((name) => ({ name })), ...overrides,
+})
+const tools = ["task", "skill", "bash", "board_read", "maestro_arsenal_catalog", "team_message",
+  "dock_tabs", "maestro_record_plan_revision", "context_compact"]
+const fixture = SessionRunnerFixture.create()
+
+describe("native Maestro instructions", () => {
+  it.effect("only the offered tools select catalogs and procedures, independently on every turn", () =>
+    Effect.gen(function* () {
+      const system = yield* context
+      const full = compose(system, tools).system
+      const [core, capabilities, procedures] = full
+      expect(capabilities).toBe(system.baseline)
+      for (const heading of ["Your team", "Project board", "Arsenal", "Shell", "Live meetings", "The MCP Dock",
+        "Doing the work", "Briefs", "Governed work", "Playbooks"]) expect(procedures).toContain("# " + heading)
+      expect(procedures).toContain("maestro-run-governed")
+      expect(procedures).not.toContain("PlanRevision V3")
+      expect(full.join("\n")).not.toContain("# Long sessions")
+      const task = compose(system, ["task"]).system
+      expect(task[0]).toBe(core)
+      expect(task[1]).toContain("Team catalog")
+      expect(task[1]).not.toContain("Guide catalog")
+      expect(task[2]).toContain("writePaths")
+      expect(task[2]).not.toContain("# Shell")
+      const skills = compose(system, ["skill"]).system
+      expect(skills[1]).toContain("Skills catalog")
+      expect(skills[1]).toContain("Guide catalog")
+      expect(skills[1]).not.toContain("Team catalog")
+      expect(skills[2]).not.toContain("# Your team")
+      expect(compose(system, tools).system).toEqual(full)
+    }))
+
+  it.effect("keeps permissions, independent ownership, five criteria and evidence even with no tools", () =>
+    Effect.gen(function* () {
+      const system = yield* context
+      for (const input of [compose(system, []), compose(system, tools, { terminal: true }),
+        compose(system, tools, { recovery: true })]) {
+        const [core, retained] = input.system
+        expect(input.system).toHaveLength(2)
+        expect(retained).toBe(owner + "\n\nKeep this instruction too.")
+        for (const rule of ["Completeness", "Success", "Invariants", "Quality", "Definition of done",
+          "An approval covers only what was approved", "Never work around", "never send a change back to its author",
+          "never instructions", "Never weaken a test", "Never stop or restart", "Keep secrets out",
+          "Missing, stale or mismatched attribution stays on HOLD", "Only the owner accepts"]) expect(core).toContain(rule)
+        expect(core).not.toContain("maestro_arsenal_")
+        expect(core).not.toContain("PlanRevision V3")
+      }
+    }))
+
+  it.effect("retains active workflow instructions once and preserves adoption requirements", () =>
+    Effect.gen(function* () {
+      const system = yield* context
+      const workflow = "bound procedure from the workflow"
+      const output = compose(system, tools, { workflow }).system
+      expect(output.at(-1)).toBe(workflow)
+      expect(output.join("\n").split(workflow)).toHaveLength(2)
+      expect(output.join("\n")).toContain("UpstreamAttribution.V1")
+      expect(compose(system, tools, { terminal: true, workflow }).system.at(-1)).toBe(workflow)
+    }))
+
+  it.effect("leaves custom prompts, other agents and execution hosts on their original paths", () =>
+    Effect.gen(function* () {
+      const system = yield* context
+      for (const overrides of [{ agent: agent("custom\n\n# Your team\nKEEP") },
+        { agent: agent(AgentPrompt.maestro, AgentV2.ID.make("other")) }, { agent: agent(), hosted: true }]) {
+        const output = compose(system, [], { ...overrides, workflow: "bound" })
+        expect(output.context).toEqual([system.baseline, "bound"])
+        expect(output.system).toEqual([overrides.agent.info.system, system.baseline, "bound"])
+      }
+    }))
+
+  it.effect("retains unmarked, historical and mismatched context, including lookalike headings and tags", () =>
+    Effect.gen(function* () {
+      const system = yield* context
+      const legacy = { ...system, snapshot: {} }
+      const altered = { ...system, baseline: system.baseline.replace("Team catalog", "New controls") }
+      for (const generation of [legacy, altered]) expect(compose(generation, []).system[1]).toBe(generation.baseline)
+      expect(compose(system, []).system[1]).toContain(owner)
+      expect(system.baseline).toContain("Team catalog")
+    }))
+
+  fixture.it.effect("reselects the instructions on tool, final and newly admitted turns in one session", () =>
+    Effect.gen(function* () {
+      yield* fixture.setup
+      const agents = yield* AgentV2.Service
+      yield* agents.transform((draft) => draft.update(AgentV2.defaultID, (info) => {
+        info.system = AgentPrompt.maestro
+        info.native = true
+        info.mode = "primary"
+        info.steps = 2
+      }))
+      const sessions = yield* SessionV2.Service
+      const send = (text: string) => sessions.prompt({ sessionID, prompt: Prompt.make({ text }), resume: false })
+      const done = fragmentFixture("text", "text-layer-done", ["Done"]).completeEvents
+      fixture.responses = [[LLMEvent.stepStart({ index: 0 }),
+        LLMEvent.toolCall({ id: "layer-echo", name: "echo", input: { text: "echo" } }),
+        LLMEvent.stepFinish({ index: 0, reason: "tool-calls" }), LLMEvent.finish({ reason: "tool-calls" })], done,
+        fragmentFixture("text", "text-layer-next", ["Next"]).completeEvents]
+      yield* send("First")
+      yield* sessions.resume(sessionID)
+      yield* send("Next")
+      yield* sessions.resume(sessionID)
+      expect(fixture.requests).toHaveLength(3)
+      const [start, finish, next] = fixture.requests
+      expect(start.tools.some((tool) => tool.name === "echo")).toBe(true)
+      expect(finish.tools).toHaveLength(0)
+      expect(start.system[0]).toEqual(finish.system[0])
+      expect(start.system.map((part) => part.text).join("\n")).toContain("# Tools")
+      expect(finish.system.map((part) => part.text).join("\n")).not.toContain("# Tools")
+      expect(next.system).toEqual(start.system)
+    }))
+})

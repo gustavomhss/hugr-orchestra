@@ -57,6 +57,7 @@ import { createJournalPublisher } from "./journal-publisher"
 import { validateHostedStream } from "./hosted-stream"
 import { Prompt } from "../prompt"
 import { ExecutionHost } from "./execution-host"
+import { instructionsForTurn } from "./maestro-instructions"
 import { toLLMMessages } from "./to-llm-message"
 import { SessionTitle } from "./title"
 import { ReadToolFileSystem } from "../../tool/read-filesystem"
@@ -66,7 +67,7 @@ import { createHostedAuthorization } from "./host-authorization"
 import { createHostedMemory } from "./host-memory"
 import { STEP_TOOL_REFUSAL, narrowStepTools } from "./step-tools"
 import { TurnTransitionError, continueAfterCompaction, continueAfterOverflowCompaction } from "./turn-transition"
-import { DEFAULT_MAX_STEPS, MAX_STEPS_PROMPT, RECOVERY_SUMMARY_PROMPT } from "./max-steps"
+import { DEFAULT_MAX_STEPS, limitPrompt, RECOVERY_SUMMARY_PROMPT } from "./max-steps"
 import { Snapshot } from "../../snapshot"
 import { makeLocationNode } from "../../effect/app-node"
 import { llmClient, requestAdmission } from "../../effect/app-node-platform"
@@ -235,6 +236,7 @@ const layer = Layer.effect(
       const scoped = yield* store.scope(session.id)
       const isLastStep =
         attempt.terminal || currentStep >= (agent.info?.steps ?? DEFAULT_MAX_STEPS) || (scoped !== undefined && SessionScope.exhausted(scoped))
+      const terminalPrompt = attempt.terminal ? RECOVERY_SUMMARY_PROMPT : limitPrompt(scoped?.prStage)
       if (!isLastStep && orchestraTools) yield* mcp.ready()
       const stepTools = narrowStepTools(workflow?.view.tools, workflow?.view.tools?.mcp ? yield* mcp.toolIds() : {})
       const materialized = isLastStep || !orchestraTools ? undefined : yield* tools.materialize([...effectiveRules, ...stepTools.hidden])
@@ -245,13 +247,15 @@ const layer = Layer.effect(
           stepTools.advertises(tool.name) && (!scoped || scoped.scope.tools.includes(tool.name))),
       }
       const promptCacheKey = /^ses_[0-9a-f]{64}$/.test(session.id) ? session.id.slice(4) : session.id
-      const contextText = [system.baseline, workflow?.view.instructions].filter((part): part is string => !!part)
-      const systemText = agent.info?.system ? [agent.info.system, ...contextText] : contextText
+      const { system: systemText, context: contextText } = instructionsForTurn({
+        agent, system, tools: toolMaterialization?.definitions ?? [], history: context,
+        workflow: workflow?.view.instructions, terminal: isLastStep, recovery: attempt.terminal, hosted: !!host,
+      })
       // Only provider-model turns pass through the compaction transform; a hosted engine receives its history as is.
       const messages = model
         ? yield* compaction.transform({
             sessionID: session.id,
-            messages: [...toLLMMessages(context, model), ...(isLastStep ? [Message.assistant(attempt.terminal ? RECOVERY_SUMMARY_PROMPT : MAX_STEPS_PROMPT)] : [])],
+            messages: [...toLLMMessages(context, model), ...(isLastStep ? [Message.assistant(terminalPrompt)] : [])],
             model,
             tools: toolMaterialization?.definitions ?? [],
           })
@@ -271,6 +275,8 @@ const layer = Layer.effect(
       yield* SessionRecovery.dispatch(db, attempt)
       if (model && request && (yield* compaction.compactIfNeeded({ sessionID: session.id, entries, model, request })))
         return yield* Effect.die(continueAfterCompaction(currentStep))
+      if (isLastStep && !attempt.terminal && scoped?.prStage === "finish")
+        yield* store.advancePR(session.id, "limited").pipe(Effect.orDie)
       // Capture overlaps the provider stream. A host can write during authorize, so that path still joins first.
       // The provider path joins before the first write and again at step end, so the file list revert uses is not dropped.
       let captured = Option.none<Snapshot.ID | undefined>()
@@ -412,7 +418,7 @@ const layer = Layer.effect(
               session,
               agent: agent.info,
               model: modelRef,
-              system: systemText,
+              system: isLastStep && scoped?.prStage && !attempt.terminal ? [...systemText, terminalPrompt] : systemText,
               context: contextText,
               instructionFiles: InstructionContext.agentsPaths(system.snapshot),
               history: context,
@@ -528,8 +534,8 @@ const layer = Layer.effect(
             yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
               "orchestra.usage.known": stepSettlement.usageKnown,
               ...(stepSettlement.usageKnown ? {
-                "gen_ai.usage.input_tokens": stepSettlement.tokens.input,
-                "gen_ai.usage.output_tokens": stepSettlement.tokens.output,
+                "gen_ai.usage.input_tokens": stepSettlement.tokens.input + stepSettlement.tokens.cache.read + stepSettlement.tokens.cache.write,
+                "gen_ai.usage.output_tokens": stepSettlement.tokens.output + stepSettlement.tokens.reasoning,
                 "orchestra.usage.reasoning_tokens": stepSettlement.tokens.reasoning,
                 "orchestra.usage.cache_read_tokens": stepSettlement.tokens.cache.read,
                 "orchestra.usage.cache_write_tokens": stepSettlement.tokens.cache.write,
@@ -557,6 +563,7 @@ const layer = Layer.effect(
                 costSource,
                 tokens: stepSettlement.tokens,
                 usageKnown: stepSettlement.usageKnown,
+                attribution: stepSettlement.attribution,
                 snapshot: endSnapshot,
                 files,
               }),
