@@ -212,6 +212,46 @@
     "note": "The optional same-database status check filters registered local services by database and version before reporting health. The CLI service still owns registration and listener lifetime."
   },
   {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-maestro"
+    ],
+    "sources": {
+      "modules/maestro/coordination/src/seats/prompt/lucy.txt": "100644:a8483943744412eeb6d4fe1cfbf0822b74c3ea4f"
+    },
+    "note": "The Maestro guide records cited context fields and a single same-session correction for missing citations within the Quick PR entry allowance. Native finish drafts preserve host binding and reviewer ownership of judgment, coverage and risks."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro"
+    ],
+    "sources": {
+      "modules/maestro/coordination/test/lucy-entry-citations.test.ts": "100644:be62bb9ddc8eb91eb0f340d5dfef100243799644"
+    },
+    "note": "The integration guide and Maestro guide describe the native Quick PR citation correction, unchanged session budget, immutable context and explicit blockers. Scripted regression coverage is separate from live model validation."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "modules/maestro/coordination/src/v2/workflow/review-session-tests.ts": "100644:a8e3717c1a844bda734b1a3ec796ee7d7df31911",
+      "modules/maestro/coordination/test/lucy-session-tests.test.ts": "100644:8a0f251e9a291205deefed7e18dc31dba1d207b3"
+    },
+    "note": "The guides describe prior local test observations from runtime receipts on the reviewed tree, their candidate and replay binding, and the separate authority of existing analyzer checks."
+  },
+  {
     "decision": "retained",
     "documents": [
       "S2:s2.l1.desktop-web",

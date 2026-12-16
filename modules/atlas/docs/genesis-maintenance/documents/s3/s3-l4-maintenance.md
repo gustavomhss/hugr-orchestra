@@ -95,3 +95,7 @@ Antes de editar, escreva: objetivo, fonte autoral, owner, consumers, tipo de are
 ## 9. Definition of done local
 
 A receita está completa quando fonte e gerados estão coerentes, checks positivos e negativos foram observados, consumers reais foram exercitados, receipts foram persistidos e runtime/CI têm status real. Sem execução, registre `NOT_RUN`; sem medição, `UNKNOWN`; sem dois pareceres independentes, o artefato não está aceito. P: estes são requisitos de manutenção, não checks executados; os candidatos e locators não demonstram eficácia de packaging, host delegado ou instalação.
+
+## Evidência local de testes na revisão de PR
+
+Ao mudar o formato de retorno de bash ou task, rode lucy-session-tests.test.ts em CI. Preserve o vínculo com a árvore revisada, o isolamento entre sessões, a identidade na repetição e a distinção entre falha e resultado indisponível. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]

@@ -28,6 +28,7 @@ export function collect(input: {
   readonly settings: ReviewSettings.Input | undefined
   readonly entryBlockers?: Facts["blockers"]
   readonly probes?: ReadonlyArray<ReviewProbe.Observed>
+  readonly sessionTests?: Facts["checks"]
 }): Facts {
   const accepted = new Set(ReviewSettings.read(input.settings ?? {}).acceptedUnavailable)
   const accepts = (id: string, lane?: string) => accepted.has(id) || (lane !== undefined && accepted.has(lane))
@@ -38,7 +39,8 @@ export function collect(input: {
   const produced = new Set(projected.flatMap((check) => (check.pack ? [check.pack] : [])))
   const missing = requiredPacks.flatMap((pack) => (produced.has(pack.id) ? [] : [missingCheck(pack, accepts)]))
   const analyzerRows = [...projected, ...missing, ...releaseMissing]
-  const checks = sort(dedupe([...analyzerRows, ...probeRows]))
+  // Local execution observations cannot supply a missing analyzer pack or replace a required check.
+  const checks = sort(dedupe([...analyzerRows, ...probeRows, ...(input.sessionTests ?? [])]))
   const requiredIds = new Set(requiredPacks.map((pack) => pack.id))
   const required = listed([
     ...analyzerRows.flatMap((check) => (requiredIds.has(check.pack ?? "") ? [identity(check)] : [])),
