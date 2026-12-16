@@ -98,6 +98,36 @@ fn one_context_preserves_binary_input_and_two_stage_failures() {
 }
 
 #[test]
+fn abandoning_a_wait_preserves_the_pending_block() {
+    let (client, fixture) = client();
+    let child = client
+        .spawn(
+            &fixture,
+            &["cat"],
+            SpawnOptions {
+                mode: Mode::Pipe,
+                binary: true,
+                ..Default::default()
+            },
+        )
+        .unwrap();
+    let mut cursor = child.chunks().unwrap();
+    {
+        // No bytes are possible before we write. Drop the waiter after submission.
+        let mut first = std::pin::pin!(cursor.next());
+        let mut cx = Task::from_waker(Waker::noop());
+        assert!(first.as_mut().poll(&mut cx).is_pending());
+    }
+    finish(child.write(b"x")).unwrap();
+    finish(child.close_stdin()).unwrap();
+    let block = finish(cursor.next()).unwrap().unwrap();
+    assert_eq!(block.data, b"x");
+    assert!(finish(cursor.next()).unwrap().is_none());
+    assert!(finish(child.wait()).unwrap().success());
+    assert!(finish(child.stop(None)).unwrap().success());
+}
+
+#[test]
 fn pty_and_capture_keep_actual_evidence() {
     let (client, fixture) = client();
     let terminal = client

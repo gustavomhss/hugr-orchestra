@@ -45,6 +45,25 @@ fn reason(cause: Reason) -> u32 {
     }
 }
 
+// Creation survives an owner restart. Fresh custody does not. Neither proves
+// cleanup, and an observed decision can precede release of the debit.
+fn observation(r: &Report) -> Option<(u32, u32)> {
+    match r.receipt.status {
+        Status::Prevented => Some((c::REQUEST_STATE_NOT_STARTED, c::REQUEST_REASON_CREATION_FAILED)),
+        Status::Cleaned => Some((c::REQUEST_STATE_FINISHED, 0)),
+        Status::Outstanding if r.start_known && r.started => {
+            if r.outcome != pipeline::Outcome::Unknown || r.exit_code.is_some() {
+                Some((c::REQUEST_STATE_FINISHED, 0))
+            } else if r.live {
+                Some((c::REQUEST_STATE_ACTIVE, 0))
+            } else {
+                None
+            }
+        }
+        Status::Outstanding => None,
+    }
+}
+
 impl Request {
     pub(crate) fn service(key: String, session: String, mission: Option<String>) -> Self {
         Self {
@@ -75,15 +94,7 @@ impl Request {
                 session = s.id;
                 mission = s.mission;
             }
-            match r.receipt.status {
-                Status::Prevented => (c::REQUEST_STATE_NOT_STARTED, c::REQUEST_REASON_CREATION_FAILED),
-                Status::Cleaned => (c::REQUEST_STATE_FINISHED, 0),
-                Status::Outstanding if r.start_known && r.started && r.exit_code.is_some() => {
-                    (c::REQUEST_STATE_FINISHED, 0)
-                }
-                Status::Outstanding if r.started => (c::REQUEST_STATE_ACTIVE, 0),
-                Status::Outstanding => return None,
-            }
+            observation(r)?
         } else {
             let Some(status) = managed.owner().queue_status(key).await.ok()? else {
                 let group = managed.owner().service_request(key).await.ok()??;
@@ -188,6 +199,54 @@ impl Request {
         } else {
             None
         }
+    }
+}
+
+#[test]
+fn recovered_start_is_not_proof_of_live_custody() {
+    use fabric_runtime::owner::Receipt;
+    let mut report = Report {
+        receipt: Receipt {
+            owner: 1,
+            obligation: 1,
+            status: Status::Outstanding,
+        },
+        start_known: true,
+        started: true,
+        live: false,
+        exit_code: None,
+        stdout: Vec::new(),
+        stderr: Vec::new(),
+        output_available: false,
+        output_complete: false,
+        timed_out: false,
+        cancelled: false,
+        outcome: pipeline::Outcome::Unknown,
+    };
+    assert_eq!(observation(&report), None);
+    report.live = true;
+    assert_eq!(observation(&report), Some((c::REQUEST_STATE_ACTIVE, 0)));
+    report.live = false;
+    report.outcome = pipeline::Outcome::Failure;
+    assert_eq!(observation(&report), Some((c::REQUEST_STATE_FINISHED, 0)));
+    report.outcome = pipeline::Outcome::Unknown;
+    report.exit_code = Some(0);
+    assert_eq!(observation(&report), Some((c::REQUEST_STATE_FINISHED, 0)));
+
+    let mut request = Request::service("request".into(), "session".into(), None);
+    request.report = Some(report.clone());
+    assert_eq!(request.result(), c::REQUEST_RESULT_ABSENT);
+    report.output_available = true;
+    for (outcome, expected) in [
+        (pipeline::Outcome::Success, c::REQUEST_RESULT_SUCCESS),
+        (pipeline::Outcome::OutputLimit, c::REQUEST_RESULT_FAILURE),
+        (pipeline::Outcome::Failure, c::REQUEST_RESULT_FAILURE),
+    ] {
+        report.outcome = outcome;
+        request.report = Some(report.clone());
+        assert_eq!(request.result(), expected);
+        request.redact();
+        assert_eq!(request.result(), expected);
     }
 }
 

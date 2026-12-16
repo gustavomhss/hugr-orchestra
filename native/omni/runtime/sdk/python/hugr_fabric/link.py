@@ -17,6 +17,8 @@ class Receipt:
     cancelled: bool
     timed_out: bool
     code: int | None
+    outcome: str
+    live: bool
 
 
 def _identifier(value: str) -> bytes:
@@ -40,7 +42,7 @@ class HostLink:
         self._reader = source
         self._writer = sink
         self._closed = True
-        body = b"HuGR-Fabric/1" + _identifier(origin) + _identifier(key) + connection.to_bytes(8, "big") + b"\0"
+        body = b"HuGR-Fabric/2" + _identifier(origin) + _identifier(key) + connection.to_bytes(8, "big") + b"\0"
         packet = len(body).to_bytes(4, "big") + body
         self._send(packet)
         if self._read(4) != packet[:4] or self._read(len(body)) != body:
@@ -77,12 +79,20 @@ class HostLink:
                 return None
             if status > 3:
                 raise ValueError("Unknown receipt status")
-            obligation, owner, flags, code = unpack(">QQBI", self._read(21))
+            obligation, owner, flags, code, detail = unpack(">QQBIB", self._read(22))
             if flags >= 32 or flags & 3 == 1:
                 raise ValueError("Invalid receipt flags")
+            outcomes = ("unknown", "success", "failure", "cancelled", "timeout", "output_limit")
+            outcome = detail & 7
+            if detail > 15 or outcome >= len(outcomes):
+                raise ValueError("Invalid receipt outcome or live flags")
             result = Receipt(("outstanding", "prevented", "cleaned")[status - 1], obligation, owner,
                              bool(flags & 1), bool(flags & 2), bool(flags & 4), bool(flags & 8),
-                             code if flags & 16 else None)
+                             code if flags & 16 else None, outcomes[outcome], bool(detail & 8))
+            if (result.live and (not result.started or status != 1)
+                    or result.cancelled != (result.outcome == "cancelled")
+                    or result.timed_out != (result.outcome == "timeout")):
+                raise ValueError("Inconsistent receipt")
             self._closed = False
             return result
 

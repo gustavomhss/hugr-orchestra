@@ -163,3 +163,41 @@ async fn native_forwarding_does_not_recapture_or_truncate_stdout() {
     .await
     .expect("forwarding stalled");
 }
+
+#[tokio::test]
+async fn managed_command_bounds_each_stream_and_interrupts_on_stderr_overflow() {
+    for limit in [0, 2] {
+        let mut command = Pipeline::new(vec![program(&["err=abc", "hang"])]);
+        command.command_capture();
+        command.max_output_bytes = limit;
+        command.grace = Duration::ZERO;
+        let report = run(command).await;
+        assert_eq!(report.result, Outcome::OutputLimit);
+        assert!(report.cleanup);
+        let stderr = &report.stages[0].diagnostic;
+        assert_eq!(stderr.data, &b"abc"[..limit]);
+        assert_eq!(stderr.dropped, (3 - limit) as u64);
+        assert!(!stderr.complete);
+    }
+
+    let mut command = Pipeline::new(vec![program(&["out=xy", "err=ab"])]);
+    command.command_capture();
+    command.max_output_bytes = 2;
+    let report = run(command).await;
+    assert_eq!(report.result, Outcome::Success);
+    assert_eq!(report.output.expect("stdout").data, b"xy");
+    assert_eq!(report.stages[0].diagnostic.data, b"ab");
+    assert!(report.cleanup);
+}
+
+#[tokio::test]
+async fn pipeline_diagnostic_tail_never_triggers_the_command_capture_limit() {
+    let mut pipeline = Pipeline::new(vec![program(&["bytes=stderr:65537"])]);
+    pipeline.max_output_bytes = 0;
+    let report = run(pipeline).await;
+    assert_eq!(report.result, Outcome::Success);
+    assert!(report.cleanup);
+    let stderr = &report.stages[0].diagnostic;
+    assert_eq!(stderr.data.len(), 65536);
+    assert_eq!(stderr.dropped, 1);
+}

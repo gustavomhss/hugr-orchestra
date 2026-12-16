@@ -49,7 +49,9 @@ fabric session list
 The destination limit defaults to the parallelism available to the host.
 Mission budgets apply in addition to that limit. The reservation in this
 example keeps one of the three mission slots available for interactive
-requests. The CLI runs named commands as ordinary work. Closing the build
+requests. Named commands and pipelines use ordinary capacity by default.
+The local operator can use `--interactive` before `--` for a named request
+that needs the reserved capacity. Closing the build
 session leaves the review session and the mission intact.
 
 Keep the origin and request key before submitting work. A repeated key with

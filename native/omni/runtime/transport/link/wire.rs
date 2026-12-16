@@ -6,7 +6,7 @@ use crate::owner::{Error, Receipt, Report, Status};
 use hugr_fabric::Stream;
 use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 
-const VERSION: &[u8] = b"HuGR-Fabric/1";
+const VERSION: &[u8] = b"HuGR-Fabric/2";
 const MAX: usize = 1 << 20;
 
 fn hello(expected: &Reference, connection: u64, data: Option<(u64, u64)>) -> Result<Vec<u8>, Error> {
@@ -119,6 +119,7 @@ pub(super) async fn send_report<S: AsyncWrite + Unpin>(io: &mut S, report: Optio
     )
     .await?;
     io.write_u32(r.exit_code.unwrap_or_default()).await?;
+    io.write_u8(r.outcome_code() | (u8::from(r.live) << 3)).await?;
     Ok(())
 }
 
@@ -168,6 +169,12 @@ impl<S: AsyncRead + AsyncWrite + Unpin> Client<S> {
         r.cancelled = flags & 4 != 0;
         r.timed_out = flags & 8 != 0;
         r.exit_code = (flags & 16 != 0).then_some(io.read_u32().await?);
+        let decision = io.read_u8().await?;
+        r.live = decision & 8 != 0;
+        if decision >= 16 || (r.live && (!r.started || status != Status::Outstanding)) {
+            return Err(Error::Incompatible);
+        }
+        r.restore_outcome(Some(decision & 7))?;
         self.0 = Some(io);
         Ok(Some(r))
     }

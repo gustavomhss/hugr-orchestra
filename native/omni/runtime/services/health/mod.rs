@@ -188,7 +188,7 @@ pub(super) async fn drive(
     key: Key,
     d: Definition,
     handoff: Handoff,
-    deadline: Option<Instant>,
+    deadline: tokio::sync::watch::Receiver<Option<Instant>>,
 ) {
     let Handoff { custody, launch } = handoff;
     let target = EventTarget {
@@ -200,7 +200,7 @@ pub(super) async fn drive(
     let streams = custody.streams();
     let launched = tokio::task::spawn_blocking(move || {
         let p = probe::prepare(d, &streams)?;
-        if deadline.is_some_and(|t| Instant::now() >= t) {
+        if deadline.borrow().is_some_and(|t| Instant::now() >= t) {
             return Err(Failure::Expired);
         }
         let child = launch.spawn(&p.command).map_err(|_| Failure::Failed(key.1))?;

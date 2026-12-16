@@ -76,6 +76,14 @@ impl Journal {
             .ok_or(Error::Incompatible)?;
         attempt::initialize(&tx)?;
         balance::initialize(&tx)?;
+        // Additive migration. Older results retain their native facts, and
+        // purging any result also purges its aggregate decision.
+        tx.execute_batch(
+            "CREATE TABLE IF NOT EXISTS result_decision (
+                obligation INTEGER PRIMARY KEY REFERENCES result(obligation) ON DELETE CASCADE,
+                outcome INTEGER NOT NULL CHECK(outcome BETWEEN 0 AND 5)
+            ) STRICT;",
+        )?;
         // Immutable keys are retained. Gaps, incomplete scope sets or an older
         // owner's unresolved debit prevent any new dispatch until recovery.
         let incomplete: bool = tx.query_row(

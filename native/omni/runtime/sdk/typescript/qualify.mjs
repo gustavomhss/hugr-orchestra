@@ -34,7 +34,7 @@ async function consumer() {
   await assert.rejects(connect("unbound"), { code: "BINDING_REQUIRED" });
   const { agent } = await import("./agent.mjs");
   const calls = [];
-  const assistant = agent({ run }, { bytesPerStream: 4, measure: item => calls.push(item) });
+  const assistant = agent({ run, pipe }, { bytesPerStream: 4, measure: item => calls.push(item) });
   const summary = await assistant.run(fixture, ["out=abcdef", "err=bad", "exit=7"]);
   assert.deepEqual(summary, {
     state: "finished", success: false, reason: "exit", exitCode: 7,
@@ -45,6 +45,15 @@ async function consumer() {
   const missing = await assistant.run(resolve("missing-program"));
   assert.equal(missing.state, "not_started");
   assert.equal(missing.code, "NOT_FOUND");
+  const failed = await assistant.pipe([
+    { command: fixture, args: ["err=detail", "exit=7"] },
+    { command: fixture, args: ["cat"] },
+  ]);
+  assert.equal(failed.success, false);
+  assert.deepEqual(failed.stages.map(stage => stage.exitCode), [7, 0]);
+  assert.equal(failed.failure.position, 1);
+  assert.deepEqual(failed.failure.stderr, { text: "deta", omittedBytes: 2 });
+  assert.deepEqual(calls.map(c => c.action), ["run", "run", "pipe"]);
   console.log(JSON.stringify({ case: "c1_4j_installed", calls }));
   const child = spawn(fixture, ["cat"], { stdin: "pipe", text: false });
   try {

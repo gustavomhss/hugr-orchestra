@@ -17,6 +17,7 @@ class Stage:
     error: FabricError | None
     stderr: bytes | None
     lost_before: int | None
+    execution: str | None = None
 
 
 @dataclass(frozen=True)
@@ -47,6 +48,7 @@ def outcome(report):
             FabricError(name("ERROR", error.code), copy(error.message, True)) if error else None,
             copy(diagnostic.data) if diagnostic else None,
             diagnostic.lost_before if diagnostic else None,
+            copy(stage.execution_id.contents, True) if stage.execution_id else None,
         ))
     output, integrity = None, "unknown"
     if links.output:

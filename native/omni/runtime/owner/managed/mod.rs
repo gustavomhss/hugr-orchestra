@@ -8,6 +8,7 @@ mod tests;
 
 use super::{Error, Origin, Owner, PrivateStore, Receipt, Status, Worker};
 use crate::admission::budget::Budget;
+use crate::execution::pipeline::Outcome;
 use crate::storage::reference;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -30,6 +31,11 @@ pub struct Report {
     pub started: bool,
     /// False means the start remains unknown.
     pub start_known: bool,
+    /// An observed running position under this generation's current custody.
+    /// Never restored from the journal or inferred from a past start.
+    pub live: bool,
+    /// Aggregate decision, independent of native exit and output retention.
+    pub outcome: Outcome,
     /// Root code, when reported. No synthetic code for missing output.
     pub exit_code: Option<u32>,
     /// Capture of the last exposed output, never written into SQLite.
@@ -47,11 +53,46 @@ pub struct Report {
 }
 
 impl Report {
+    // These codes are shared by the private wire and the journal, independent
+    // of enum layout. A legacy root code cannot determine aggregate success.
+    pub(crate) fn outcome_code(&self) -> u8 {
+        match self.outcome {
+            Outcome::Unknown => 0,
+            Outcome::Success => 1,
+            Outcome::Failure => 2,
+            Outcome::Cancelled => 3,
+            Outcome::Timeout => 4,
+            Outcome::OutputLimit => 5,
+        }
+    }
+
+    pub(crate) fn restore_outcome(&mut self, code: Option<u8>) -> Result<(), Error> {
+        self.outcome = match code {
+            None if self.cancelled => Outcome::Cancelled,
+            None if self.timed_out => Outcome::Timeout,
+            None | Some(0) => Outcome::Unknown,
+            Some(1) => Outcome::Success,
+            Some(2) => Outcome::Failure,
+            Some(3) => Outcome::Cancelled,
+            Some(4) => Outcome::Timeout,
+            Some(5) => Outcome::OutputLimit,
+            _ => return Err(Error::Incompatible),
+        };
+        if self.cancelled != (self.outcome == Outcome::Cancelled)
+            || self.timed_out != (self.outcome == Outcome::Timeout)
+        {
+            return Err(Error::Incompatible);
+        }
+        Ok(())
+    }
+
     pub(crate) fn receipt_only(receipt: Receipt) -> Self {
         Self {
             receipt,
             started: false,
             start_known: receipt.status == Status::Prevented,
+            live: false,
+            outcome: Outcome::Unknown,
             exit_code: None,
             stdout: vec![],
             stderr: vec![],

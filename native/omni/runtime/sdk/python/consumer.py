@@ -118,7 +118,15 @@ def check_packet_lifetimes():
 
 def check_output_contract():
     from hugr_fabric._data import decode, packet
-    from hugr_fabric._request import blob
+    from hugr_fabric._pipeline import outcome
+    from hugr_fabric._request import blob, optional
+
+    # A managed pipeline must retain the identity needed to reopen stage output.
+    stage = packet(a.StageOutcome, launch=a.values["LAUNCH"]["STARTED"], execution_id=optional("exec-0"))
+    items = (c.POINTER(a.StageOutcome) * 1)(c.pointer(stage))
+    links = packet(a.StageLinks, items=items, count=1)
+    report = packet(a.PipelineOutcome, stages=c.pointer(links), result=a.values["REQUEST_RESULT"]["SUCCESS"])
+    assert outcome(report).stages[0].execution == "exec-0"
 
     # No host is needed to check typed wire selection or copied cursor positions.
     client = object.__new__(fabric.Origin)
@@ -147,6 +155,44 @@ def check_output_contract():
     assert chunk.next_position == b"opaque" and chunk.data == b"line" and chunk.stream == "pty"
 
 
+def check_host_link():
+    from io import BytesIO
+    from struct import pack
+    from hugr_fabric.link import HostLink
+
+    hello = b"HuGR-Fabric/2" + pack(">HcHcQB", 1, b"o", 1, b"k", 7, 0)
+    frame = pack(">I", len(hello)) + hello
+
+    def status(state, flags, detail):
+        source = BytesIO(frame + pack(">BQQBIB", state, 3, 2, flags, 0, detail))
+        sink = BytesIO()
+        client = HostLink(source, sink, "o", "k", 7)
+        try:
+            result = client.status()
+        except ValueError:
+            client.close()
+            assert sink.getvalue() == frame + bytes([1])
+            raise
+        client.close()
+        assert sink.getvalue() == frame + bytes([1, 0])
+        return result
+
+    for tag, label in enumerate(("unknown", "success", "failure", "cancelled", "timeout", "output_limit")):
+        flags = 3 | {3: 4, 4: 8}.get(tag, 0)
+        result = status(3, flags, tag)
+        assert result.outcome == label and not result.live
+    assert status(1, 3, 8).live
+    for invalid in [(1, 3, bit) for bit in (6, 7, 14, 15, 16, 255)] + [
+        (1, 2, 8), (3, 3, 8), (1, 3, 3), (1, 3, 4), (1, 7, 0), (1, 11, 0),
+    ]:
+        try:
+            status(*invalid)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Invalid control receipt was accepted")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Assertions must be enabled")
@@ -158,6 +204,7 @@ def main():
     reject_partial_success()
     check_packet_lifetimes()
     check_output_contract()
+    check_host_link()
     context = driver()
     try:
         synchronous()

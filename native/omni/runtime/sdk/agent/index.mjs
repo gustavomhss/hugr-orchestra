@@ -22,7 +22,10 @@ function capture(result, limit) {
   const stage = result.stages[index];
   const failure = stage && { position: index + 1, code: stage.error?.code ?? stage.exit?.exitCode ?? null,
     stderr: excerpt(stage.stderr, limit), lostBefore: stage.lostBefore?.toString() ?? null };
-  return { stdout, integrity: result.integrity, stages: result.stages.length, failure };
+  const stages = result.stages.map(s => ({
+    execution: s.execution, launch: s.launch, exitCode: s.exit?.exitCode, error: s.error?.code, cleanup: s.cleanup,
+  }));
+  return { stdout, integrity: result.integrity, stages, failure };
 }
 
 function summarize(ref, view, limit) {
@@ -30,12 +33,12 @@ function summarize(ref, view, limit) {
   if (!r || r.origin !== ref.origin || r.key !== ref.key) {
     return { ref, state: "unknown", read: r ? "mismatch" : view.read, gap: view.gap };
   }
-  return { ref, read: view.read, gap: view.gap, state: r.state, execution: r.execution,
+  return { ref, read: view.read, gap: view.gap, state: r.state, target: r.target, execution: r.execution,
     reason: r.reason, result: r.result, cleanup: r.cleanup, exitCode: r.exit?.exitCode,
     ...capture(r.capture, limit) };
 }
 
-export function agent(sdk, { bytesPerStream = 1024, measure } = {}) {
+export function agent(sdk, { bytesPerStream = 1024, measure, countTokens } = {}) {
   if (!Number.isSafeInteger(bytesPerStream) || bytesPerStream < 0) throw new RangeError("bytesPerStream");
 
   async function call(action, ref, invoke, project) {
@@ -44,17 +47,29 @@ export function agent(sdk, { bytesPerStream = 1024, measure } = {}) {
       answer = project(await invoke());
     } catch (error) {
       const code = error?.code ?? "UNAVAILABLE";
-      answer = { ref, state: action === "run" && beforeStart.has(code) ? "not_started" : "unknown", code,
+      answer = { ref, state: (action === "run" || action === "pipe") && beforeStart.has(code) ? "not_started" : "unknown", code,
         ...capture(error?.result, bytesPerStream) };
     }
     // Telemetry is optional. A broken meter must not turn an outcome into a retry.
-    try { await measure?.({ action, bytes: Buffer.byteLength(JSON.stringify(answer)), code: answer.code }); }
-    catch { /* A client owns its own measurement sink. */ }
+    try {
+      if (measure) {
+        const payload = JSON.stringify(answer);
+        const tokens = await countTokens?.(payload);
+        await measure({ action, bytes: Buffer.byteLength(payload), tokens, code: answer.code });
+      }
+    } catch { /* A client owns its own measurement sink. */ }
     return answer;
   }
 
-  function read(origin, ref, options) {
-    if (origin.origin !== ref.origin) throw new TypeError("wrong origin for this request");
+  function identify(client, reference) {
+    const ref = Object.freeze({ origin: reference.origin, key: reference.key });
+    if (!ref.origin || !ref.key) throw new TypeError("missing request identity");
+    if (client.origin !== ref.origin) throw new TypeError("wrong origin for this request");
+    return ref;
+  }
+
+  function read(origin, reference, options) {
+    const ref = identify(origin, reference);
     return call("read", ref, () => origin.status(ref.key, options), view => summarize(ref, view, bytesPerStream));
   }
 
@@ -65,12 +80,33 @@ export function agent(sdk, { bytesPerStream = 1024, measure } = {}) {
         ...capture(result, bytesPerStream),
       }));
     },
+    pipe(stages, options) {
+      return call("pipe", undefined, () => sdk.pipe(stages, options), result => ({
+        state: "finished", success: result.success, reason: result.reason, cleanup: result.cleanup,
+        ...capture(result, bytesPerStream),
+      }));
+    },
     // The caller retains this exact reference before calling submit. Losing the response only enables a read.
     submit(session, reference, command, args, options) {
-      const ref = Object.freeze({ origin: reference.origin, key: reference.key });
-      if (!ref.origin || !ref.key) throw new TypeError("missing request identity");
+      const ref = identify(session, reference);
       return call("submit", ref, () => session.run(ref.key, command, args, options),
         view => summarize(ref, view, bytesPerStream));
+    },
+    submitPipeline(session, reference, stages, options) {
+      const ref = identify(session, reference);
+      return call("submit", ref, () => session.pipe(ref.key, stages, options),
+        view => summarize(ref, view, bytesPerStream));
+    },
+    cancel(origin, reference) {
+      const ref = identify(origin, reference);
+      return call("cancel", ref, () => origin.cancel(ref.key), view => summarize(ref, view, bytesPerStream));
+    },
+    // The integration retains positions as opaque bytes and controls how much detail to read.
+    output(origin, observation, stream, { stage, ...options } = {}) {
+      identify(origin, observation.ref);
+      const execution = stage === undefined ? observation.execution : observation.stages?.[stage - 1]?.execution;
+      if (!execution || !observation.target) throw new TypeError("missing observed execution");
+      return origin.output({ target: observation.target, execution, stream }, options);
     },
     resume(origin, ref) { return read(origin, ref); },
     wait(origin, ref, waitMs, signal) { return read(origin, ref, { until: "final", waitMs, signal }); },

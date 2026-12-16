@@ -59,7 +59,10 @@ impl Journal {
             .duration_since(UNIX_EPOCH)
             .map_err(|_| Error::Unavailable)?
             .as_secs();
-        self.connection.execute(
+        let tx = self
+            .connection
+            .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+        tx.execute(
             "INSERT INTO result VALUES(?1,?2,?3,?4,?5,?6)",
             params![
                 report.receipt.obligation,
@@ -70,14 +73,21 @@ impl Journal {
                 finished
             ],
         )?;
+        tx.execute(
+            "INSERT INTO result_decision(obligation,outcome) VALUES(?1,?2)",
+            params![report.receipt.obligation, report.outcome_code()],
+        )?;
+        tx.commit()?;
         Ok(())
     }
 
     pub(crate) fn report(&self, receipt: Receipt) -> Result<Report, Error> {
         let mut report = Report::receipt_only(receipt);
-        self.connection
+        let decision: Option<u8> = self
+            .connection
             .query_row(
-                "SELECT started,exit_code,cancelled,timed_out FROM result WHERE obligation=?1",
+                "SELECT r.started,r.exit_code,r.cancelled,r.timed_out,d.outcome
+                FROM result r LEFT JOIN result_decision d USING(obligation) WHERE r.obligation=?1",
                 [receipt.obligation],
                 |r| {
                     let start: Option<bool> = r.get(0)?;
@@ -86,10 +96,12 @@ impl Journal {
                     report.exit_code = r.get(1)?;
                     report.cancelled = r.get(2)?;
                     report.timed_out = r.get(3)?;
-                    Ok(())
+                    r.get::<_, Option<u8>>(4)
                 },
             )
-            .optional()?;
+            .optional()?
+            .flatten();
+        report.restore_outcome(decision)?;
         if !report.started
             && self.connection.query_row(
                 "SELECT EXISTS(SELECT 1 FROM attempt WHERE obligation=?1)",

@@ -1,7 +1,9 @@
 //! Closing an independently supervised CLI must not close its observed task.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
-use fabric_runtime::owner::{Admission, Error, Gate, Item, Managed, PrivateStore, Status, Submission};
+use fabric_runtime::owner::{
+    Admission, Error, ExecOptions, Gate, Item, Managed, PrivateStore, RunOptions, Status, Submission,
+};
 use fabric_runtime::state::control::{Participant, Rights};
 use fabric_runtime::transport::link::serve_child;
 use fabric_runtime::transport::resume::Reference;
@@ -81,29 +83,22 @@ async fn exercise(dir: PathBuf) {
 
     let mut command = Command::new(binary("fabric"));
     command.args(["host-link", "status", "origin", "B3", "17"]);
-    let status = observe(&host, command, "cli", 17).await;
+    let status = observe(&host, "B3", command, "cli", 17).await;
     assert!(
         status.contains("B3 · ") && status.contains("cleanup unconfirmed"),
         "{status}"
     );
     // This workspace's integration gate requires Node 22+ and Python 3.10+
     // on PATH. Neither observer may change the owner or replace the task.
-    let mut node = Command::new("node");
-    node.arg(Path::new(env!("CARGO_MANIFEST_DIR")).join("sdk/typescript/observer.mjs"))
-        .args(["status", "origin", "B3", "18"]);
-    let report = observe(&host, node, "typescript", 18).await;
-    assert!(report.contains(r#""status":"outstanding""#), "{report}");
-    assert!(
-        report.contains(&format!(r#""obligation":"{}""#, receipt.obligation)),
-        "{report}"
-    );
-
-    let mut python = Command::new(if cfg!(windows) { "python" } else { "python3" });
-    python
-        .arg(Path::new(env!("CARGO_MANIFEST_DIR")).join("sdk/python/observer.py"))
-        .args(["status", "origin", "B3", "19"]);
-    let report = observe(&host, python, "python", 19).await;
-    assert!(report.contains(r#""status":"outstanding""#), "{report}");
+    for report in observers(&host, "B3", 18).await {
+        assert!(report.contains(r#""status":"outstanding""#), "{report}");
+        assert!(report.contains(r#""live":true"#), "{report}");
+        assert!(report.contains(r#""outcome":"unknown""#), "{report}");
+        assert!(
+            report.contains(&format!(r#""obligation":"{}""#, receipt.obligation)),
+            "{report}"
+        );
+    }
 
     assert_eq!(host.owner().lookup("B3").await.unwrap(), Some(receipt));
     target.write(b"after\n").await.unwrap();
@@ -123,15 +118,59 @@ async fn exercise(dir: PathBuf) {
     assert_eq!(attempts[0].position, 0);
     assert_eq!(attempts[0].tree, target.tree_id());
     assert!(attempts[0].stopped);
+    // Force stderr overflow in an independent managed run. Both IPC clients
+    // must observe the final collective outcome even after cleanup completed.
+    let mut command = Command::new(binary("omni-fixture"));
+    command.args(["err=x", "hang"]);
+    let report = host
+        .execute_with(
+            "overflow",
+            command,
+            b"fixture/err=x/hang",
+            RunOptions::default(),
+            None,
+            ExecOptions {
+                max_output_bytes: 0,
+                grace: Duration::ZERO,
+                ..ExecOptions::default()
+            },
+        )
+        .await
+        .unwrap();
+    assert_eq!(report.receipt.status, Status::Cleaned);
+    assert!(!report.output_complete);
+    assert!(report.stderr.is_empty());
+    for status in observers(&host, "overflow", 20).await {
+        assert!(status.contains(r#""status":"cleaned""#), "{status}");
+        assert!(status.contains(r#""live":false"#), "{status}");
+        assert!(status.contains(r#""outcome":"output_limit""#), "{status}");
+    }
     Arc::try_unwrap(host).ok().unwrap().close().await.unwrap();
 }
 
-async fn observe(host: &Arc<Managed>, command: Command, participant: &str, connection: u64) -> String {
+async fn observers(host: &Arc<Managed>, key: &str, connection: u64) -> [String; 2] {
+    let scripts = Path::new(env!("CARGO_MANIFEST_DIR")).join("sdk");
+    let mut node = Command::new("node");
+    node.arg(scripts.join("typescript/observer.mjs"))
+        .args(["status", "origin", key])
+        .arg(connection.to_string());
+    let mut python = Command::new(if cfg!(windows) { "python" } else { "python3" });
+    python
+        .arg(scripts.join("python/observer.py"))
+        .args(["status", "origin", key])
+        .arg((connection + 1).to_string());
+    [
+        observe(host, key, node, "typescript", connection).await,
+        observe(host, key, python, "python", connection + 1).await,
+    ]
+}
+
+async fn observe(host: &Arc<Managed>, key: &str, command: Command, participant: &str, connection: u64) -> String {
     let reply = serve_child(
         host.clone(),
         Reference {
             origin: "origin".into(),
-            key: "B3".into(),
+            key: key.into(),
         },
         Participant {
             id: participant.into(),

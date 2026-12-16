@@ -118,6 +118,8 @@ impl Services {
                 s.keep |= success;
                 if !s.keep && s.users.is_empty() {
                     s.stop();
+                } else {
+                    s.refresh_deadline();
                 }
             }
         }
@@ -179,7 +181,8 @@ impl Services {
             {
                 *s = Instance::new(g, d);
             }
-            s.users.insert(sequence);
+            s.users.insert(sequence, g.deadline);
+            s.refresh_deadline();
         }
         g.attached = true;
         Ok(true)
@@ -214,7 +217,7 @@ impl Services {
                     .iter()
                     .all(|scope| !protected.blocks(&w.ledger, scope, Demand::one(&d.reservation)))
             {
-                self.start(w, &id, Some((sequence, g.deadline)))?;
+                self.start(w, &id, Some(sequence))?;
             }
             let s = self.instances.get(&id).ok_or(Failure::Unavailable)?;
             if let Some(err) = &s.failure {
@@ -240,9 +243,7 @@ impl Services {
         Ok((views.len() == g.plan.0.len()).then_some(views))
     }
 
-    fn start(&mut self, w: &mut Worker, key: &Key, request: Option<(u64, Instant)>) -> Result<(), Failure> {
-        let deadline = request.map(|(_, d)| d);
-        let creator = request.map(|(id, _)| id);
+    fn start(&mut self, w: &mut Worker, key: &Key, creator: Option<u64>) -> Result<(), Failure> {
         let s = self.instances.get(key).ok_or(Failure::Unavailable)?;
         if s.view.state != ServiceState::Waiting {
             return Ok(());
@@ -284,7 +285,7 @@ impl Services {
                 let facts = custody.snapshot();
                 facts.root.is_some() || facts.cancel_requested
             }),
-            expired: deadline.is_some_and(|d| Instant::now() >= d),
+            expired: s.launch_deadline.borrow().is_some_and(|d| Instant::now() >= d),
         };
         use sha2::Digest;
         let receipt = match w.dispatch_reserved(
@@ -316,7 +317,7 @@ impl Services {
             key.clone(),
             effective,
             handoff,
-            deadline,
+            slot.launch_deadline.subscribe(),
         ));
         Ok(())
     }

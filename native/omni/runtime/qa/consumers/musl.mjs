@@ -1,5 +1,6 @@
 // Runs inside the existing native Alpine contract job. Never substitute the build host for a target.
 import assert from "node:assert/strict";
+import { packageArchive } from "./archive.mjs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -23,7 +24,9 @@ export function musl(ctx, out) {
   const digest = file => createHash("sha256").update(readFileSync(file)).digest("hex");
   const tools = inspect("rustc", ["-vV"]);
   assert.ok(tools.includes("host: " + triple));
-  const facts = { triple, tools, consumers: [] };
+  const producer = execFileSync("rustc", ["-vV"], { encoding: "utf8" });
+  assert.ok(producer.includes("host: " + triple));
+  const facts = { triple, producer, tools, consumers: [] };
   const verify = (path, name) => {
     const headers = inspect("readelf", ["-hldW", path]);
     assert.match(headers, triple.startsWith("x86") ? /X86-64/i : /AArch64/i);
@@ -40,7 +43,9 @@ export function musl(ctx, out) {
     run(process.execPath, [resolve("runtime/abi/catalog/generate.mjs"), "--write", installed]);
     const archive = "libfabric_runtime_abi.a";
     const provider = join(installed, archive);
-    copyFileSync(join(target, triple, "release", archive), provider);
+    const raw = join(target, triple, "release", archive);
+    facts.raw = { sha256: digest(raw), bytes: statSync(raw).size };
+    packageArchive(raw, provider, scratch, out);
     facts.archive = { sha256: digest(provider), bytes: statSync(provider).size };
     const relocated = join(scratch, "relocated");
     mkdirSync(relocated);
@@ -94,6 +99,7 @@ export function musl(ctx, out) {
       "-Wl,-Map=" + join(out, "c-client.map"), "-lpthread", "-ldl", "-lm", "-o", "client"]);
     execute("c-client", join(scratch, "client"));
     build("sdk", "");
+    build("abort", "", ["-C", "panic=abort"]);
     writeFileSync(join(scratch, "extra.c"), "unsigned independent_sum(unsigned a, unsigned b) { return a+b; }\n");
     run("cc", ["-c", "extra.c", "-o", "extra.o"]);
     run("ar", ["rcs", "libadditional_c.a", "extra.o"]);
@@ -102,7 +108,7 @@ export function musl(ctx, out) {
     run("rustc", ["--target", triple, "--crate-type", "staticlib", "extra.rs", "-o", "libadditional_rs.a"]);
     build("with-rust", "additional", ["-L", scratch, "-l", "static=additional_rs"]);
     build("transitive", "transitive");
-    assert.equal(facts.consumers.length, 6);
+    assert.equal(facts.consumers.length, 7);
   } finally {
     writeFileSync(join(out, "native-consumers.json"), JSON.stringify(facts, null, 2));
     rmSync(scratch, { recursive: true, force: true });

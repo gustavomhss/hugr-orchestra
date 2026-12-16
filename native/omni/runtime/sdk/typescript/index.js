@@ -118,6 +118,7 @@ function pipeline(reply, text) {
     integrity: ["unknown", "complete", "partial"][reply.integrity] ?? "unknown",
     cleanup: cleanups[reply.cleanup] ?? "unknown",
     stages: reply.stages.map(stage => ({
+      execution: stage.execution ?? null,
       launch: ["unknown", "started", "not_started"][stage.launch] ?? "unknown",
       cleanup: cleanups[stage.cleanup] ?? "unknown",
       exit: stage.root ? exit(stage.root) : null,
@@ -335,7 +336,7 @@ export async function connect(origin, { queryOnly = false, signal } = {}) {
       return receipt(response, text);
     };
     return Object.freeze({
-      id: session, name, mission: mission ?? null, version,
+      origin, id: session, name, mission: mission ?? null, version,
       ...sessionActions(client, { origin, session, version, mission, priority: 0 }),
       async run(key, command, args = [], options = {}) {
         return send(key, [program(command, args, options)], options, false);

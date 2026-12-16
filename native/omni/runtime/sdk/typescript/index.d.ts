@@ -50,6 +50,7 @@ export interface PipelineResult<D = string | Uint8Array> {
   integrity: "unknown" | "complete" | "partial";
   cleanup: Cleanup;
   stages: readonly {
+    execution: string | null;
     launch: "unknown" | "started" | "not_started";
     cleanup: Cleanup;
     exit: Exit | null;
@@ -111,6 +112,8 @@ export function spawn<O extends SpawnOptions = {}>(
 ): O extends { pty: NonNullable<SpawnOptions["pty"]> } ? PtyChild<SpawnData<O>> : PipeChild<SpawnData<O>>;
 
 export interface Receipt {
+  outcome: "unknown" | "success" | "failure" | "cancelled" | "timeout" | "output_limit";
+  live: boolean;
   status: "outstanding" | "prevented" | "cleaned";
   obligation: bigint;
   owner: bigint;
@@ -152,6 +155,7 @@ export interface ManagedOptions {
   waitMs?: number;
 }
 export interface Session {
+  readonly origin: string;
   readonly id: string;
   readonly name: string;
   readonly mission: string | null;

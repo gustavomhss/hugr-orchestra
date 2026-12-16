@@ -41,7 +41,7 @@ pub(super) async fn run(pipeline: Pipeline, launches: Vec<Launch>) -> Result<Rep
     for custody in &positions {
         custody.link_group(&cancel);
         let streams = custody.streams();
-        streams.limits(max_output_bytes, 16 << 20);
+        streams.limits(max_output_bytes, max_output_bytes);
         if !command_capture || positions.len() != 1 {
             streams.diagnostic_tail(64 << 10);
         }

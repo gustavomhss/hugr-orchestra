@@ -32,7 +32,10 @@ impl Reference {
     pub async fn resume(&self, host: &Managed, position: usize, offset: u64) -> Result<Recovered, Error> {
         self.verify(host)?;
         let report = host.lookup(&self.key).await?;
-        let cursor = host.streams(&self.key, position).await?.map(|s| s.cursor(offset));
+        let cursor = host
+            .streams(&self.key, position)
+            .await?
+            .and_then(|s| s.resume_cursor(offset));
         Ok(Recovered { report, cursor })
     }
 }

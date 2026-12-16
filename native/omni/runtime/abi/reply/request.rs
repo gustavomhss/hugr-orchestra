@@ -10,17 +10,13 @@ use fabric_runtime::{
     owner::{Report, Status},
 };
 
-fn decision(r: &Report) -> u32 {
-    if r.timed_out {
-        c::REQUEST_RESULT_TIMEOUT
-    } else if r.cancelled {
-        c::REQUEST_RESULT_CANCELLED
-    } else if r.output_available && !r.output_complete {
-        c::REQUEST_RESULT_FAILURE
-    } else {
-        match r.exit_code {
-            Some(0) => c::REQUEST_RESULT_SUCCESS,
-            Some(_) => c::REQUEST_RESULT_FAILURE,
+impl Request {
+    // The owner records the decision independently of capture retention,
+    // output authorization and the exit code of any individual stage.
+    pub(crate) fn result(&self) -> u32 {
+        match &self.report {
+            Some(report) => pipeline::outcome(report.outcome),
+            None if !self.services.is_empty() && self.state == c::REQUEST_STATE_FINISHED => c::REQUEST_RESULT_SUCCESS,
             None => c::REQUEST_RESULT_ABSENT,
         }
     }
@@ -95,12 +91,8 @@ impl Reply {
             _ => c::APPLIED_UNKNOWN,
         };
         let resources = self.evidence(&r.conditions, applied);
-        let mut result = r.report.as_ref().map_or(c::REQUEST_RESULT_ABSENT, decision);
-        if !r.services.is_empty() && r.report.is_none() && r.state == c::REQUEST_STATE_FINISHED {
-            result = c::REQUEST_RESULT_SUCCESS;
-        }
+        let result = r.result();
         let stages = if let Some(stage) = r.stages {
-            result = pipeline::outcome(stage.result);
             self.links(
                 stage,
                 r.binary,

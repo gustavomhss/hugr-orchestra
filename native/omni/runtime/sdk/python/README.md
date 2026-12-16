@@ -56,8 +56,8 @@ The host serializes changes. Keep the returned session when calling `bind`. Pass
 
 ## Resuming output
 
-Use `client.output(request, stream="stderr", after=position)` with an observed execution, or `client.output(terminal, stream="pty")` with a terminal key. Each chunk includes its own opaque `next_position`. Save it only after consuming the chunk. Keep separate positions per execution and stream. A positive `lost_before` counts bytes missing before that item.
+Use `client.output(request, stream="stderr", after=position)` with an observed execution, or `client.output(terminal, stream="pty")` with a terminal key. For a pipeline stage, pass `fabric.Execution(request.target, stage.execution)` when both identifiers are available. Each chunk includes its own opaque `next_position`. Save it only after consuming the chunk. Keep separate positions per execution and stream. A positive `lost_before` counts bytes missing before that item.
 
 ## Inherited observation
 
-A trusted host can supervise a Python child and bind its private pipes to one participant and request. The child uses `hugr_fabric.link.HostLink(sys.stdin.buffer, sys.stdout.buffer, origin, key, connection)`. The host authenticates these streams before protocol negotiation. Use `status()` for a read-only receipt and `close()` to detach. The host may separately authorize `stop()`. Its return value acknowledges the stop request only. After any transport error, obtain a new authenticated channel and look up the original key.
+A trusted host can supervise a Python child and bind its private pipes to one participant and request. The child uses `hugr_fabric.link.HostLink(sys.stdin.buffer, sys.stdout.buffer, origin, key, connection)`. The host authenticates these streams before protocol negotiation. Use `status()` for a read-only receipt and `close()` to detach. Protocol v2 reports `live` separately from cleanup and `outcome` (`unknown`, `success`, `failure`, `cancelled`, `timeout` or `output_limit`). The host may separately authorize `stop()`. Its return value acknowledges the stop request only. After any transport error, obtain a new authenticated channel and look up the original key.

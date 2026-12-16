@@ -93,6 +93,11 @@ if (process.platform !== "darwin") {
     assert.match(invoke(["status", ...origin, "042"]).out, /exit 0 .*tree stopped/);
     const pipeline = ["pipe", ...origin, "--name", "P7", "--session", a, "--", fixture, "out=ok", "::", fixture, "cat"];
     assert.equal(invoke(pipeline).out, "ok");
+    assert.match(invoke(["status", ...origin, "P7"]).out, /succeeded .*tree stopped/);
+    const failed = ["pipe", ...origin, "--name", "P8", "--session", a, "--interactive",
+      "--", fixture, "exit=7", "::", fixture, "cat"];
+    assert.match(invoke(failed, 1).err, /stage 1\/2 .*exit 7/);
+    assert.match(invoke(["status", ...origin, "P8"]).out, /failed .*tree stopped/);
     const repeated = invoke(pipeline, 2);
     assert.equal(repeated.out, "");
     assert.match(repeated.err, /no new dispatch/);

@@ -79,8 +79,9 @@ function nativeConsumers(ctx, dir) {
   assert.equal(facts.triple, ctx.triple);
   assert.equal(facts.supervisor.sha256, hash(ctx.paths.supervisor));
   assert.match(facts.archive.sha256, /^[0-9a-f]{64}$/);
-  assert.deepEqual(facts.consumers.map(c => c.name), ["source", "c-client", "sdk", "with-c", "with-rust", "transitive"]);
+  assert.deepEqual(facts.consumers.map(c => c.name), ["source", "c-client", "sdk", "abort", "with-c", "with-rust", "transitive"]);
   const evidence = { "native-consumers.json": hash(path), "supervisor.elf.txt": hash(join(dir, "supervisor.elf.txt")) };
+  for (const name of ["provider.map", "provider.symbols.txt"]) evidence[name] = hash(join(dir, name));
   for (const { name, sha256, bytes } of facts.consumers) {
     assert.match(sha256, /^[0-9a-f]{64}$/);
     assert.ok(Number.isSafeInteger(bytes) && bytes > 0);

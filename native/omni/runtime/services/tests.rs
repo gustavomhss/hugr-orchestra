@@ -95,6 +95,21 @@ async fn c1_2e_api_singleton() -> Result<(), Error> {
         (Some(true), Some(false)) | (Some(false), Some(true))
     ));
     assert_eq!(observed.state, ServiceState::Ready);
+    // State lookup must fall through to the group, while even a command
+    // matching the fence's placeholder fingerprint cannot reuse its key.
+    assert_eq!(owner.queue_status("A").await?, None);
+    let (target, rx) = mpsc::channel(1);
+    let duplicate = crate::owner::Submission {
+        key: "A".into(),
+        fingerprint: [0; 32],
+        version: "1".into(),
+        scopes: vec!["target".into()],
+    };
+    let admission = owner
+        .enqueue(duplicate, || crate::owner::Gate::live("1"), target, Default::default())
+        .await;
+    assert!(matches!(admission, Err(Error::Conflict)));
+    assert!(rx.is_empty());
     let a = owner.service_request("A").await?.ok_or(Error::Conflict)?;
     let b = owner.service_request("B").await?.ok_or(Error::Conflict)?;
     assert_ne!(a.started, b.started);
@@ -272,4 +287,52 @@ async fn a_failed_health_check_blocks_new_uses_without_erasing_startup_proof() -
     assert!(owner.stop_service_attempt("test", "api", id).await?);
     observed(&mut changes, ServiceState::Stopped).await?;
     owner.close().await
+}
+
+#[test]
+fn expired_creator_does_not_abort_a_shared_start() -> Result<(), Error> {
+    tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .max_blocking_threads(1)
+        .build()?
+        .block_on(async {
+            let (_dir, owner, program) = setup().await?;
+            let mut api = Definition::new("api".into(), program, vec!["ready".into(), "hang".into()]);
+            api.readiness = Some(Probe::Output {
+                stream: hugr_fabric::Stream::Stdout,
+                marker: b"READY".to_vec(),
+            });
+            let plan = Plan::new(vec![api]).map_err(|_| Error::Conflict)?;
+
+            // Hold native preparation until the first request has expired.
+            // The owner runs on its own thread, so it can attach both requests.
+            let (started, ready) = tokio::sync::oneshot::channel();
+            let (unblock, hold) = tokio::sync::oneshot::channel::<()>();
+            let blocker = tokio::task::spawn_blocking(move || {
+                let _ = started.send(());
+                let _ = hold.blocking_recv();
+            });
+            ready.await.map_err(|_| Error::Unavailable)?;
+            let deadline = Instant::now() + Duration::from_secs(2);
+            let first = async {
+                let outcome = owner.up("A", "test", plan.clone(), deadline).await;
+                let _ = unblock.send(());
+                outcome
+            };
+            let second = owner.up("B", "test", plan.clone(), deadline + Duration::from_secs(20));
+            let (expired, result) =
+                tokio::time::timeout(Duration::from_secs(30), async { tokio::join!(biased; first, second) })
+                    .await
+                    .map_err(|_| Error::Unavailable)?;
+            blocker.await.map_err(|_| Error::Unavailable)?;
+            assert_eq!(expired, Err(Failure::Expired));
+            let mut result = result.map_err(|_| Error::Unavailable)?;
+            let service = result.pop().ok_or(Error::Unavailable)?;
+            assert_eq!(service.state, ServiceState::Ready);
+            assert_eq!(service.created, Some(false));
+            let mut changes = owner.observe_service("test", "api").await?.ok_or(Error::Unavailable)?;
+            assert!(owner.stop_service_attempt("test", "api", service.attempt).await?);
+            observed(&mut changes, ServiceState::Stopped).await?;
+            owner.close().await
+        })
 }

@@ -21,7 +21,7 @@ test("042 · a lost reply is followed by observation only, waiting uses one subs
   let sends = 0;
   const calls = [];
   const tool = agent({});
-  const session = { run: async () => { sends++; throw new Error("lost reply"); } };
+  const session = { origin: ref.origin, run: async () => { sends++; throw new Error("lost reply"); } };
   const origin = { origin: ref.origin, async status(key, options) {
     calls.push({ key, options });
     return { read: "observed", gap: true, request: { ...ref, state: "finished", result: "success",
@@ -39,4 +39,33 @@ test("042 · a lost reply is followed by observation only, waiting uses one subs
   assert.equal(calls[1].options.until, "final");
   assert.equal(sends, 1);
   assert.throws(() => tool.resume(origin, { origin: "another", key: "042" }), /wrong origin/);
+});
+
+test("c1_4j_agent_outcome · a reference for another origin never reaches the host", () => {
+  const tool = agent({});
+  let calls = 0;
+  const other = { origin: "another", run: () => calls++, pipe: () => calls++, cancel: () => calls++ };
+  assert.throws(() => tool.submit(other, ref, "program"), /wrong origin/);
+  assert.throws(() => tool.submitPipeline(other, ref, []), /wrong origin/);
+  assert.throws(() => tool.cancel(other, ref), /wrong origin/);
+  assert.equal(calls, 0);
+});
+
+test("c1_4j_agent_outcome · detail uses the observed stage and counts only the delivered payload", async () => {
+  let measured;
+  const tool = agent({}, { countTokens: text => JSON.parse(text).ref.key === "042" ? 9 : 0,
+    measure: event => { measured = event; } });
+  const origin = {
+    origin: ref.origin,
+    status: async () => ({ read: "observed", request: { ...ref, state: "finished", target: "local",
+      execution: "81", capture: { stages: [{ execution: "81-1", launch: "started" }] } } }),
+    output: (source, options) => ({ source, options }),
+  };
+  const observation = await tool.resume(origin, ref);
+  assert.equal(measured.tokens, 9);
+  const after = Uint8Array.of(5);
+  assert.deepEqual(tool.output(origin, observation, "stderr", { stage: 1, after }), {
+    source: { target: "local", execution: "81-1", stream: "stderr" }, options: { after },
+  });
+  assert.throws(() => tool.output(origin, observation, "stderr", { stage: 2 }), /missing observed/);
 });

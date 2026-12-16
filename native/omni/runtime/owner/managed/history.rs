@@ -88,9 +88,10 @@ impl Managed {
                 let mut query = db.prepare(
                     "SELECT a.request,a.obligation,a.owner,a.status,
                     CASE WHEN EXISTS (SELECT 1 FROM attempt t WHERE t.obligation=a.obligation) THEN 1 ELSE r.started END,
-                    r.exit_code,r.cancelled,r.timed_out
+                    r.exit_code,r.cancelled,r.timed_out,d.outcome
                  FROM admission a JOIN queued q ON q.request=a.request
                  LEFT JOIN result r ON r.obligation=a.obligation
+                 LEFT JOIN result_decision d ON d.obligation=a.obligation
                  WHERE q.session=?1 AND a.obligation>?2 ORDER BY a.obligation LIMIT ?3",
                 )?;
                 let mut rows = query.query(params![id, after, limit])?;
@@ -114,6 +115,7 @@ impl Managed {
                     report.exit_code = row.get(5)?;
                     report.cancelled = row.get::<_, Option<bool>>(6)?.unwrap_or_default();
                     report.timed_out = row.get::<_, Option<bool>>(7)?.unwrap_or_default();
+                    report.restore_outcome(row.get(8)?)?;
                     worker.live_start(&mut report);
                     results.push((row.get(0)?, report));
                 }
@@ -127,13 +129,38 @@ impl Worker {
     // An individual root exit cannot prove the collective outcome, even
     // when the pipeline consists of a single position.
     pub(super) fn live_start(&self, report: &mut Report) {
-        if let Some((_, positions)) = self.active.get(&report.receipt.obligation)
-            && positions
-                .iter()
-                .any(|c| c.snapshot().creation == crate::execution::Creation::Started)
-        {
+        let receipt = report.receipt;
+        report.live = false;
+        if receipt.status != Status::Outstanding || receipt.owner != self.journal.generation {
+            return;
+        }
+        let Some((_, positions)) = self.active.get(&receipt.obligation) else {
+            return;
+        };
+        for (position, custody) in positions.iter().enumerate() {
+            let stage = custody.stage();
+            if stage.owner != receipt.owner
+                || stage.obligation != receipt.obligation
+                || stage.position as usize != position
+            {
+                continue;
+            }
+            let facts = custody.snapshot();
+            if facts.creation != crate::execution::Creation::Started {
+                continue;
+            }
             report.started = true;
             report.start_known = true;
+            if facts.tree_id.is_some()
+                && !facts.assembly_failed
+                && facts.start_failure.is_none()
+                && facts.root.is_none()
+                && facts.root_failure.is_none()
+                && facts.cleanup == crate::execution::Cleanup::Pending
+            {
+                report.live = true;
+                break;
+            }
         }
     }
 }

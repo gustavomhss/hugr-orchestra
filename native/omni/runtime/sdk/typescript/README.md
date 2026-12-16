@@ -87,7 +87,8 @@ aborting a local wait releases that observation. An authorized
 `origin.cancel(key)` requests cancellation of the managed work. Read the
 receipt for the cleanup state. Once `request.target` and `request.execution`
 are available, read `origin.output({ target, execution, stream: "stdout" })`.
-For a terminal, use `origin.output({ ...control, stream: "pty" })`.
+For a managed pipeline, pair the request target with the specific
+`stage.execution`. For a terminal, use `origin.output({ ...control, stream: "pty" })`.
 Resume the same attempt and stream with the previous block’s opaque
 `position` as the `after` option. Check `lostBefore` on every block, including
 an empty block that reports an entirely evicted suffix.
@@ -105,7 +106,9 @@ A process created by the Rust host through `serve_child` can call
 The host provides the connection number as a bigint and chooses the one
 permitted request. The client can query `status()`, request an authorized
 `stop()`, and `close()` the channel. A stop receipt acknowledges a request.
-Consult the subsequent status for cleanup. The host must keep stdout exclusively for wire bytes. See
+Protocol v2 reports the collective `outcome`, whether the owner still observes
+a live request (`live`), and its cleanup status separately. Consult the
+subsequent status for cleanup. Keep stdout exclusively for wire bytes. See
 `observer.mjs` for the child script. Use stderr for diagnostics.
 
 ## Qualification

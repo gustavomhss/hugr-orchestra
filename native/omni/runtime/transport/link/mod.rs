@@ -123,12 +123,12 @@ impl<S: AsyncRead + AsyncWrite + Unpin> Link<S> {
             result=async {
                 wire::negotiate(&mut self.channel,&self.target,self.participant.connection).await?;
                 let pump=async move{
+                    let mut reader = owner.streams(&target.key, position).await?
+                        .and_then(|s| s.resume_cursor(offset))
+                        .ok_or(Error::Unavailable)?;
                     wire::negotiate_data(&mut data,&target,connection,position,offset,false).await?;
-                    if let Some(stream)=owner.streams(&target.key,position).await?{
-                        let mut reader=stream.cursor(offset);
-                        while let Some(block)=reader.next().await {
-                            wire::send_block(&mut data,block).await?;
-                        }
+                    while let Some(block)=reader.next().await {
+                        wire::send_block(&mut data,block).await?;
                     }
                     data.shutdown().await?;
                     Ok::<(),Error>(())
@@ -139,7 +139,8 @@ impl<S: AsyncRead + AsyncWrite + Unpin> Link<S> {
                 tokio::select!{
                     biased;
                     result=&mut control=>result,
-                    _=&mut pump=>control.await,
+                    // A broken data channel cannot withdraw the host's control grant.
+                    delivery = &mut pump => control.await.and(delivery),
                 }
             }=>result,
         }

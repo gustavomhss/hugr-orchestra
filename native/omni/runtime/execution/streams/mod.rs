@@ -163,6 +163,9 @@ impl Streams {
             source.prefix.data.extend_from_slice(&data[..kept]);
             (data.len() - kept) as u64
         };
+        // A run bounds both prefixes. A pipeline's stderr is a diagnostic
+        // tail: rotating that budget never interrupts the chain.
+        let exceeded = extra != 0 && source.tail.is_none();
         source.prefix.dropped = source.prefix.dropped.saturating_add(extra);
         source.next = source.next.saturating_add(data.len() as u64);
         let ends = state.sources.each_ref().map(|item| item.next);
@@ -183,7 +186,7 @@ impl Streams {
             state.window.pop_front();
         }
         drop(state);
-        if extra != 0 && stream == Stream::Stdout {
+        if exceeded {
             self.0.limit.cancel();
         }
         self.0.changed.notify_waiters();
@@ -238,6 +241,11 @@ impl Streams {
             stream: None,
             position,
         }
+    }
+
+    /// A remote checkpoint must already belong to the observed byte range.
+    pub(crate) fn resume_cursor(&self, position: u64) -> Option<Cursor> {
+        (position <= self.state().next).then(|| self.cursor(position))
     }
 
     /// Subscribe to one source of this attempt. Reject positions beyond its

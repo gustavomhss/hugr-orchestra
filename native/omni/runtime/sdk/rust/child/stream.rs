@@ -20,9 +20,10 @@ pub struct Chunk {
 
 /// A single-consumer output reader.
 pub struct Cursor {
-    pub(crate) context: Arc<Context>,
-    pub(crate) id: u64,
-    pub(crate) managed: bool,
+    context: Arc<Context>,
+    id: u64,
+    managed: bool,
+    pending: Option<Operation>,
 }
 
 impl Drop for Cursor {
@@ -55,25 +56,33 @@ impl Child {
         if id == 0 {
             return Err(INVALID);
         }
-        Ok(Cursor {
-            context: self.context.clone(),
-            id,
-            managed: false,
-        })
+        Ok(Cursor::new(self.context.clone(), id, false))
     }
 }
 
 impl Cursor {
+    pub(crate) fn new(context: Arc<Context>, id: u64, managed: bool) -> Self {
+        Self {
+            context,
+            id,
+            managed,
+            pending: None,
+        }
+    }
+
     /// Wait for a block. Only a confirmed end yields None.
+    /// Dropping this future preserves the pending read for the next call.
     pub async fn next(&mut self) -> Result<Option<Chunk>, Error> {
-        let read = self.context.api.read_start.ok_or(INVALID)?;
-        let receipt = self
-            .context
-            .submit(|tag, op, err| {
+        if self.pending.is_none() {
+            let read = self.context.api.read_start.ok_or(INVALID)?;
+            self.pending = Some(self.context.submit(|tag, op, err| {
                 // SAFETY: this reader is exclusive and null selects default read options.
                 unsafe { read(self.context.id, tag, self.id, null(), op, err) }
-            })?
-            .await?;
+            })?);
+        }
+        let result = self.pending.as_mut().ok_or(INVALID)?.await;
+        self.pending = None;
+        let receipt = result?;
         if receipt.item.kind == c::KIND_END && receipt.item.code == 0 && receipt.item.result == 0 {
             return Ok(None);
         }

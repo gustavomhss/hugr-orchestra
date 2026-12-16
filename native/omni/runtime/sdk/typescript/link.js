@@ -2,7 +2,8 @@
 // identifiers bind the conversation to its request and grant no authority.
 import { Buffer } from "node:buffer";
 
-const version = Buffer.from("HuGR-Fabric/1");
+const version = Buffer.from("HuGR-Fabric/2");
+const outcomes = ["unknown", "success", "failure", "cancelled", "timeout", "output_limit"];
 
 function hello({ origin, key, connection }, fail) {
   const fields = [version];
@@ -85,14 +86,23 @@ export async function associate(target, input, output, FabricError) {
       }
       if (status === 0) return null;
       if (status > 3) fail("Unknown receipt status");
-      const data = await read(21);
+      const data = await read(22);
       const flags = data[16];
       if (flags >= 32 || (flags & 3) === 1) fail("Invalid start evidence");
+      const result = data[21];
+      const outcome = outcomes[result & 7];
+      const live = Boolean(result & 8);
+      const started = flags & 2 ? Boolean(flags & 1) : null;
+      const cancelled = Boolean(flags & 4);
+      const timedOut = Boolean(flags & 8);
+      if (result >= 16 || outcome === undefined || (live && (!started || status !== 1))
+        || cancelled !== (outcome === "cancelled") || timedOut !== (outcome === "timeout")) {
+        fail("Invalid Fabric outcome");
+      }
       return {
+        outcome, live, started, cancelled, timedOut,
         status: ["", "outstanding", "prevented", "cleaned"][status],
         obligation: data.readBigUInt64BE(0), owner: data.readBigUInt64BE(8),
-        started: flags & 2 ? Boolean(flags & 1) : null,
-        cancelled: Boolean(flags & 4), timedOut: Boolean(flags & 8),
         exitCode: flags & 16 ? data.readUInt32BE(17) : null,
       };
     } catch (cause) {

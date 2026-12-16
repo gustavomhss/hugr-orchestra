@@ -102,6 +102,8 @@ async fn replay_resumes_inside_one_source_without_recounting_other_sources() {
     streams.push(Stream::Stdout, b"def".as_slice().into());
     streams.finish(true);
 
+    assert!(streams.resume_cursor(15).is_some());
+    assert!(streams.resume_cursor(16).is_none());
     let mut first = streams.reader(Stream::Stdout, 0).expect("first");
     let block = first.next().await.expect("first data");
     assert!(Arc::ptr_eq(&block.data, &bytes));
@@ -137,7 +139,7 @@ async fn replay_reports_only_local_loss_including_an_entirely_evicted_suffix() {
         .expect("gap");
     assert_eq!((gap.position, gap.missing), (3, 2));
     assert!(gap.data.is_empty());
-    let mut behind = streams.reader(Stream::Stdout, 0).expect("behind");
+    let behind = streams.reader(Stream::Stdout, 0).expect("behind");
     streams.push(Stream::Stdout, b"de".as_slice().into());
     streams.finish(true);
     for (mut cursor, lost) in [(live, 0), (behind, 3)] {

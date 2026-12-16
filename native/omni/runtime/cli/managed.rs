@@ -5,6 +5,7 @@ use std::io;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
+use fabric_runtime::execution::pipeline::Outcome;
 use fabric_runtime::owner::{Error, Managed, Report, RunOptions, Status};
 
 use super::{Options, Reply, code, write};
@@ -59,7 +60,7 @@ pub(super) async fn run(options: Options, program: &OsStr, argv: &[OsString]) ->
     let options = RunOptions {
         session: options.session,
         timeout: options.timeout,
-        ..RunOptions::default()
+        interactive: options.interactive,
     };
     let host = Managed::open(dir, "local".into(), slots()?).await.map_err(explain)?;
     write(io::stderr(), format!("fabric: request {key}\n").as_bytes())?;
@@ -91,15 +92,24 @@ enum Destination {
 }
 
 fn render(key: &str, report: Report, destination: Destination) -> Reply {
-    let outcome = match report.receipt.status {
-        Status::Prevented => "not started".to_owned(),
-        _ if report.timed_out => "timed out".to_owned(),
-        _ if report.cancelled => "cancelled".to_owned(),
-        _ if !report.start_known => "start unconfirmed".to_owned(),
-        _ if !report.started => "not started".to_owned(),
-        _ => report
+    let outcome: String = match report.outcome {
+        Outcome::Cancelled => "cancelled".into(),
+        Outcome::Timeout => "timed out".into(),
+        Outcome::OutputLimit => "failed · output limit".into(),
+        Outcome::Success => report
             .exit_code
-            .map_or_else(|| "result unknown".to_owned(), |n| format!("exit {n}")),
+            .map_or_else(|| "succeeded".into(), |n| format!("exit {n}")),
+        Outcome::Failure if report.start_known && !report.started => "not started".into(),
+        Outcome::Failure => report
+            .exit_code
+            .map_or_else(|| "failed".into(), |n| format!("failed · exit {n}")),
+        Outcome::Unknown if report.receipt.status == Status::Prevented => "not started".into(),
+        Outcome::Unknown if report.timed_out => "timed out".into(),
+        Outcome::Unknown if report.cancelled => "cancelled".into(),
+        Outcome::Unknown if report.live => "active".into(),
+        Outcome::Unknown if !report.start_known => "start unconfirmed".into(),
+        Outcome::Unknown if !report.started => "not started".into(),
+        Outcome::Unknown => "result unknown".into(),
     };
     let cleanup = match report.receipt.status {
         Status::Outstanding => "cleanup unconfirmed",
@@ -126,12 +136,7 @@ fn render(key: &str, report: Report, destination: Destination) -> Reply {
         write(io::stderr(), &report.stderr)?;
         write(io::stderr(), line.as_bytes())?;
     }
-    let success = report.started
-        && report.start_known
-        && !report.cancelled
-        && !report.timed_out
-        && report.exit_code == Some(0)
-        && report.receipt.status == Status::Cleaned;
+    let success = report.outcome == Outcome::Success && report.receipt.status == Status::Cleaned;
     Ok(if query {
         ExitCode::SUCCESS
     } else {

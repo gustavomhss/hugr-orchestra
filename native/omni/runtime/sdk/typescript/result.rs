@@ -32,6 +32,7 @@ pub struct Exit {
 
 #[napi(object, object_from_js = false)]
 pub struct Stage {
+    pub execution: Option<String>,
     pub launch: u32,
     pub cleanup: u32,
     pub root: Option<Exit>,
@@ -166,6 +167,7 @@ impl Borrowed<'_> {
                 )
             };
             result.push(Stage {
+                execution: self.optional(stage.execution_id)?,
                 launch: stage.launch,
                 cleanup: stage.cleanup,
                 root: (!stage.root.is_null()).then(|| self.exit(stage.root)).transpose()?,

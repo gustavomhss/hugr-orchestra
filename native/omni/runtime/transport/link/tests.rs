@@ -57,3 +57,47 @@ async fn control_does_not_accept_a_data_hello_or_wrong_cursor() -> Result<(), Er
     }
     Ok(())
 }
+
+#[tokio::test]
+async fn control_separates_liveness_decision_and_exit() -> Result<(), Error> {
+    use crate::execution::pipeline::Outcome;
+    use crate::owner::{Receipt, Report, Status};
+    let target = Reference {
+        origin: "local".into(),
+        key: "R".into(),
+    };
+    let (mut server, client) = duplex(128);
+    let (accepted, connected) = tokio::join!(
+        wire::negotiate(&mut server, &target, 7),
+        Client::connect(client, &target, 7)
+    );
+    accepted?;
+    let mut client = connected?;
+    let mut report = Report::receipt_only(Receipt {
+        obligation: 4,
+        owner: 1,
+        status: Status::Outstanding,
+    });
+    report.started = true;
+    report.start_known = true;
+    report.live = true;
+    wire::send_report(&mut server, Some(&report)).await?;
+    let running = client.lookup().await?.ok_or(Error::Unavailable)?;
+    assert!(running.started && running.live);
+    assert_eq!(running.outcome, Outcome::Unknown);
+
+    report.live = false;
+    report.outcome = Outcome::OutputLimit;
+    report.exit_code = Some(0);
+    report.receipt.status = Status::Cleaned;
+    wire::send_report(&mut server, Some(&report)).await?;
+    let final_report = client.lookup().await?.ok_or(Error::Unavailable)?;
+    assert!(final_report.started && !final_report.live && !final_report.output_available);
+    assert_eq!(final_report.exit_code, Some(0));
+    assert_eq!(final_report.outcome, Outcome::OutputLimit);
+
+    report.live = true;
+    wire::send_report(&mut server, Some(&report)).await?;
+    assert!(matches!(client.lookup().await, Err(Error::Incompatible)));
+    Ok(())
+}

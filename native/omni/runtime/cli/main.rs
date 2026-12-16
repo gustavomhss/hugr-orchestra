@@ -20,8 +20,8 @@ Run one program or pipe programs together without a shell.
 
   fabric run [--timeout-ms N] -- PROGRAM [ARG ...]
   fabric pipe [--timeout-ms N] -- FIRST [ARG ...] :: SECOND [ARG ...]
-  fabric run --origin DIR --name KEY [--session ID] -- PROGRAM [ARG ...]
-  fabric pipe --origin DIR --name KEY [--session ID] -- FIRST :: SECOND
+  fabric run --origin DIR --name KEY [--session ID] [--interactive] -- PROGRAM [ARG ...]
+  fabric pipe --origin DIR --name KEY [--session ID] [--interactive] -- FIRST :: SECOND
   fabric status --origin DIR KEY
   fabric mission new NAME [--concurrency N [--reserve-interactive N]]
   fabric mission list | complete ID | cancel ID
@@ -42,6 +42,7 @@ A status query never repeats a command.";
 
 #[derive(Default)]
 struct Options {
+    interactive: bool,
     origin: Option<PathBuf>,
     name: Option<String>,
     session: Option<String>,
@@ -82,6 +83,14 @@ fn parse(mut words: &[OsString], query: bool) -> Result<(Options, &[OsString]), 
             return Ok((options, rest));
         }
         let flag = value(word)?;
+        if !query && flag == "--interactive" {
+            if options.interactive {
+                return Err("--interactive was supplied twice".into());
+            }
+            options.interactive = true;
+            words = rest;
+            continue;
+        }
         if query && !flag.starts_with('-') {
             return Ok((options, words));
         }
@@ -136,6 +145,9 @@ async fn dispatch(words: Vec<OsString>) -> Reply {
             return Err("status accepts exactly one request key".into());
         }
         return managed::status(options.origin, value(program)?).await;
+    }
+    if options.interactive && options.name.is_none() {
+        return Err("--interactive requires a named request".into());
     }
     if action == "pipe" {
         if options.name.is_some() || options.session.is_some() || options.origin.is_some() {

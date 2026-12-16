@@ -89,7 +89,7 @@ pub(super) async fn named(args: &[OsString], options: super::Options) -> Reply {
     let settings = RunOptions {
         session: options.session,
         timeout: options.timeout,
-        ..RunOptions::default()
+        interactive: options.interactive,
     };
     let host = Managed::open(directory(options.origin)?, "local".into(), slots()?)
         .await

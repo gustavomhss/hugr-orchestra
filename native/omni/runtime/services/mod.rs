@@ -172,7 +172,10 @@ struct Instance {
     definition: Definition,
     view: Service,
     changes: watch::Sender<Service>,
-    users: BTreeSet<u64>,
+    users: BTreeMap<u64, Instant>,
+    // This follows the current interests even while launch preparation is
+    // off the owner thread. None means the session now retains the service.
+    launch_deadline: watch::Sender<Option<Instant>>,
     keep: bool,
     creator: Option<u64>,
 
@@ -204,7 +207,8 @@ impl Instance {
         Self {
             owner: group.owner.clone(),
             definition: d.clone(),
-            users: BTreeSet::new(),
+            users: BTreeMap::new(),
+            launch_deadline: watch::channel(Some(group.deadline)).0,
             keep: false,
             creator: None,
 
@@ -215,6 +219,15 @@ impl Instance {
             changes: watch::channel(view.clone()).0,
             view,
         }
+    }
+
+    fn refresh_deadline(&self) {
+        let deadline = if self.keep {
+            None
+        } else {
+            Some(self.users.values().copied().max().unwrap_or_else(Instant::now))
+        };
+        self.launch_deadline.send_replace(deadline);
     }
 
     fn publish(&self) {
@@ -229,6 +242,7 @@ impl Instance {
 
     fn stop(&mut self) {
         self.keep = false;
+        self.launch_deadline.send_replace(Some(Instant::now()));
         if let Some(custody) = &self.custody {
             self.view.state = ServiceState::Stopping;
             custody.cancel();

@@ -235,7 +235,19 @@ impl Managed {
                 };
                 report.cancelled = !report.timed_out && custody.snapshot().cancel_requested;
                 let stopped = retained.stop(Some(limits.grace)).await.ok();
-                report.exit_code = root.or(stopped).and_then(|exit| exit.code);
+                let exit = root.or(stopped);
+                report.outcome = if report.timed_out {
+                    Outcome::Timeout
+                } else if report.cancelled {
+                    Outcome::Cancelled
+                } else {
+                    match exit.as_ref() {
+                        Some(exit) if exit.success() => Outcome::Success,
+                        Some(_) => Outcome::Failure,
+                        None => Outcome::Unknown,
+                    }
+                };
+                report.exit_code = exit.and_then(|exit| exit.code);
                 drop(retained);
                 let _ = custody.wait_cleanup().await;
                 let _ = commit(&owner, report).await;
@@ -252,7 +264,13 @@ async fn run(prepared: Prepared, command: Command, limits: ExecOptions) -> Resul
         let owner = prepared.owner.clone();
         let (receipt, result) = perform(prepared, vec![command], limits, true).await?;
         let Some(mut result) = result else {
-            return owner.call(move |w| w.journal.report(receipt)).await;
+            return owner
+                .call(move |w| {
+                    let mut report = w.journal.report(receipt)?;
+                    w.live_start(&mut report);
+                    Ok(report)
+                })
+                .await;
         };
         let mut report = summary(receipt, &result);
         if let Some(stage) = result.stages.first_mut() {
@@ -325,6 +343,7 @@ async fn perform(
 
 fn summary(receipt: Receipt, outcome: &pipeline::Report) -> Report {
     let mut report = Report::receipt_only(receipt);
+    report.outcome = outcome.result;
     report.cancelled = outcome.result == Outcome::Cancelled;
     report.timed_out = outcome.result == Outcome::Timeout;
     report.started = outcome

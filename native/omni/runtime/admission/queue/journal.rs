@@ -83,6 +83,11 @@ impl Journal {
         {
             return Err(Error::Conflict);
         }
+        // A service fence prevents a conflicting submission. A read-only
+        // lookup must continue to the service owner for the actual result.
+        if cause.as_deref() == Some("service") {
+            return Ok(None);
+        }
         Ok(Some(match cause.as_deref() {
             Some("cancelled") => Status::Denied(Denial::Cancelled),
             Some("expired") => Status::Denied(Denial::Expired),

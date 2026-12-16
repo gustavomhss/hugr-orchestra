@@ -3,6 +3,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 use fabric_runtime::admission::budget::Denial;
+use fabric_runtime::execution::pipeline::Outcome;
 use fabric_runtime::owner::{Admission, Error, Gate, Managed, Status, Submission};
 use hugr_fabric::{Command, Reason, Stream, binding};
 use std::fs;
@@ -62,6 +63,7 @@ async fn interrupted_owner(dir: &Path) {
         }
         tokio::task::yield_now().await;
     }
+    assert!(host.lookup("B3").await.unwrap().unwrap().live);
     println!("\n{MARKER} {}", child.pid());
     std::io::stdout().flush().unwrap();
     panic!("fixture ended before the external cut: {:?}", child.wait().await);
@@ -98,6 +100,8 @@ async fn observe_cut(dir: &Path) {
         let report = host.lookup("B3").await.unwrap().unwrap();
         assert_eq!(report.receipt.status, Status::Outstanding);
         assert!(report.started && report.start_known);
+        assert!(!report.live);
+        assert_eq!(report.outcome, Outcome::Unknown);
         assert!(report.exit_code.is_none() && !report.output_available);
         assert_eq!(report.receipt, *original.get_or_insert(report.receipt));
         let attempts = host.attempts("B3").await.unwrap();

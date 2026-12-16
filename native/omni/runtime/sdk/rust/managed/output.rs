@@ -76,10 +76,10 @@ impl Origin {
         if view.resource_kind != c::RESOURCE_CURSOR {
             return Err(INVALID);
         }
-        Ok(crate::child::Cursor {
-            context: self.handle.context.clone(),
-            id: receipt.claim(c::RESOURCE_CURSOR)?,
-            managed: true,
-        })
+        Ok(crate::child::Cursor::new(
+            self.handle.context.clone(),
+            receipt.claim(c::RESOURCE_CURSOR)?,
+            true,
+        ))
     }
 }
