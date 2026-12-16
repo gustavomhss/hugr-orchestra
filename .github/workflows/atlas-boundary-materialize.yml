@@ -38,7 +38,7 @@ jobs:
     steps:
       - name: Preserve Git source bytes
         run: git config --global core.autocrlf false
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -98,7 +98,7 @@ jobs:
       - name: Preserve Linux originals even on failure
         id: archive
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: atlas-boundary-generated-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
           path: ${{ runner.temp }}/atlas-boundary-linux-evidence/
@@ -121,7 +121,7 @@ jobs:
     steps:
       - name: Preserve Git source bytes before checkout
         run: git config --global core.autocrlf false
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -151,7 +151,7 @@ jobs:
           bun -e 'console.log(JSON.stringify({platform:process.platform,arch:process.arch,bun:process.versions.bun}))' > "$ATLAS_BOUNDARY_EVIDENCE/bun-runtime.json"
           node .github/scripts/atlas-boundary-materialize.mjs baseline 2>&1 | tee "$ATLAS_BOUNDARY_EVIDENCE/baseline.log"
       - name: Download the exact successful Linux artifact
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           artifact-ids: ${{ needs.linux.outputs.artifact-id }}
           path: ${{ runner.temp }}/atlas-boundary-linux-input/
@@ -185,7 +185,7 @@ jobs:
           node .github/scripts/atlas-boundary-materialize.mjs consumer 2>&1 | tee "$ATLAS_BOUNDARY_EVIDENCE/result.log"
       - name: Preserve Windows originals even on failure
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: atlas-boundary-windows-arm64-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
           path: ${{ runner.temp }}/atlas-boundary-windows-evidence/
