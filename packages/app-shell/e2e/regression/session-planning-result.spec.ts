@@ -203,6 +203,27 @@ test("an impossible cross-revision path stays generic", async ({ page }) => {
   await expect(card).toHaveCount(0)
 })
 
+for (const reason of ["removed", "added"]) {
+  test("a path through a task absent on the reported side stays generic: " + reason, async ({ page }) => {
+    const side = reason === "removed" ? "candidate" : "baseline"
+    const other = side === "candidate" ? "baseline" : "candidate"
+    const output = result({
+      ...revision,
+      direct: [{ id: "api", reasons: [reason] }, { id: "checkout", reasons: ["fingerprint"] }],
+      transitive: [{ id: "summary", seed: "checkout", via: "api", depth: 2, side }],
+      witnessTrees: {
+        [other]: { seeds: ["api", "checkout"], steps: [] },
+        [side]: { seeds: ["checkout"], steps: [
+          { id: "api", via: "checkout", depth: 1 }, { id: "summary", via: "api", depth: 2 },
+        ] },
+      },
+    })
+    const card = await show(page, "plan-revision-diff", output)
+    await expect(page.locator('[data-slot="basic-tool-tool-subtitle"]')).toHaveText("plan-revision-diff")
+    await expect(card).toHaveCount(0)
+  })
+}
+
 test("complete comparison separates preserved work from execution evidence", async ({ page }) => {
   const card = await show(page, "plan-revision-diff", result({ ...revision, preserved: ["billing"] }))
   await expect(card.getByText("Outside declared impact · 1", { exact: true })).toBeVisible()

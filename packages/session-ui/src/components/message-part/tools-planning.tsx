@@ -97,6 +97,9 @@ function revisionForests(value: typeof revision.Type) {
     if (side.seeds.some((key) => !direct.includes(key)) || side.steps.some((step) => !keys.includes(step.id))) return
   }
   for (const item of value.direct) {
+    // An absent task cannot be an intermediate hop either. A changed edge alone does not remove its task.
+    if (item.reasons.includes("added") && baseline.has(item.id)) return
+    if (item.reasons.includes("removed") && candidate.has(item.id)) return
     const before = item.reasons.some((reason) => reason !== "added" && reason !== "dependency_added")
     const after = item.reasons.some((reason) => reason !== "removed" && reason !== "dependency_removed")
     if (trees.baseline.seeds.includes(item.id) !== before || trees.candidate.seeds.includes(item.id) !== after) return
