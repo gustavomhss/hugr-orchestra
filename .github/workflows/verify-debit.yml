@@ -1,0 +1,106 @@
+name: Python contract without providers
+on:
+  push:
+    branches: [codex/debit-python-check-2]
+    paths: [.github/workflows/verify-debit.yml]
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    env:
+      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
+      ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: "1"
+      ORCHESTRA_DISABLE_MODELS_FETCH: "1"
+      ORCHESTRA_INHERIT_CREDENTIALS: "0"
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 4c3f8b0ec1621f9c12390cd42357aa0c617efd2e
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/ripgrep
+      - uses: ./.github/actions/omni-binaries
+      - name: Linux sandbox dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap socat
+      - name: Frozen command, permission, watcher and review regressions
+        run: python3 -m unittest discover -s script -p 'test_site_proof_*.py' -v
+      - name: Detect a stale Python instruction and restore
+        if: always()
+        run: |
+          sed -i 's/Run python3 -m unittest/Run python -m unittest/' script/site-debit-fixture.py
+          trap 'git show HEAD:script/site-debit-fixture.py > script/site-debit-fixture.py' EXIT
+          if python3 -B script/test_site_proof_commands.py CommandTests.test_frozen_python3_contract > "$RUNNER_TEMP/mutation" 2>&1; then exit 1; fi
+          grep -q AssertionError "$RUNNER_TEMP/mutation"
+          git show HEAD:script/site-debit-fixture.py > script/site-debit-fixture.py
+          git diff --exit-code
+          python3 -B script/test_site_proof_commands.py CommandTests.test_frozen_python3_contract
+      - name: Isolated direct test adapter, only frozen controls
+        if: always()
+        run: |
+          PYTHONPATH=script python3 - <<'PY'
+          from pathlib import Path
+          import tempfile,subprocess,hashlib,runpy
+          from site_debit_contract import TEST_ARGV,verify_baseline
+          TESTS = "2e19daece59a788703ed9ecc558b2cc724bfc373db380685752a398344363629"
+          PUBLIC = {"PATH": "/usr/bin:/bin", "HOME": "/nonexistent", "LANG": "C.UTF-8", "GIT_CONFIG_NOSYSTEM": "1"}
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          def check(path):
+              # Model output is data for the host. Execute only inside a fresh networkless,
+              # read-only fixture. No host checkout, credentials or .git directory mounted.
+              tests = path / "tests/test_debit.py"
+              if digest(tests.read_bytes()) != TESTS:
+                  raise ValueError("suite changed")
+              run = subprocess.run([
+                  "/usr/bin/bwrap", "--unshare-all", "--new-session", "--die-with-parent",
+                  "--ro-bind", "/usr", "/usr", "--symlink", "usr/lib", "/lib",
+                  "--symlink", "usr/lib64", "/lib64", "--symlink", "usr/bin", "/bin",
+                  "--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp",
+                  "--ro-bind", str(tests), "/work/tests/test_debit.py",
+                  "--ro-bind", str(path / "debit.py"), "/work/debit.py", "--chdir", "/work",
+                  *TEST_ARGV,
+              ], env={**PUBLIC, "PYTHONDONTWRITEBYTECODE": "1"}, capture_output=True, timeout=25, text=True)
+              log = run.stderr + run.stdout
+              return run.returncode, log
+          fixture=runpy.run_path('script/site-debit-fixture.py')
+          with tempfile.TemporaryDirectory() as t:
+              path=Path(t)
+              (path/'tests').mkdir()
+              (path/'tests/test_debit.py').write_text(fixture['TESTS'])
+              (path/'debit.py').write_text(fixture['INITIAL'])
+              code,log=check(path)
+              print(code,log[-100:])
+              verify_baseline(code,log,sorted(['test_failure_leaves_no_persisted_effect','test_failure_closes_writer_transaction','test_later_commit_cannot_publish_partial_debit','test_connection_reuse_after_failure_starts_clean']))
+              (path/'debit.py').write_text(fixture['POSITIVE_CONTROL'])
+              code,log=check(path)
+              print(code,log[-100:])
+              assert code==0 and 'Ran 7 tests' in log
+          PY
+      - name: Native process confinement, source and bundle
+        if: always()
+        run: |
+          python3 script/test_site_debit_sandbox.py -v
+          bun build --target=bun script/site-proof-sandbox.ts --outfile="$RUNNER_TEMP/site-proof-sandbox.js"
+          export DEBIT_PROBE_BUNDLE="$RUNNER_TEMP/site-proof-sandbox.js"
+          python3 script/test_site_debit_sandbox.py -v
+          mkdir "$RUNNER_TEMP/bin"
+          cp "$(which bun)" "$RUNNER_TEMP/bin/bun"
+          cp "$HUGR_OMNI_ADDON" "$RUNNER_TEMP/bin/hugr_omni.node"
+          cp "$HUGR_OMNI_SUPERVISOR" "$RUNNER_TEMP/bin/hugr-omni-supervisor"
+          unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
+          PATH="$RUNNER_TEMP/bin:/usr/bin:/bin" python3 script/test_site_debit_sandbox.py -v
+      - name: Review evidence
+        if: always()
+        run: cd modules/maestro/coordination && ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/lucy-session-tests.test.ts
+      - name: Core typecheck
+        if: always()
+        run: cd packages/core && bun typecheck
+      - name: Guards
+        if: always()
+        run: bun run check:guards --base origin/dev
