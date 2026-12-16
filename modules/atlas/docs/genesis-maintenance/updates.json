@@ -222,6 +222,17 @@
     "note": "The Maestro guide records cited context fields and a single same-session correction for missing citations within the Quick PR entry allowance. Native finish drafts preserve host binding and reviewer ownership of judgment, coverage and risks."
   },
   {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro"
+    ],
+    "sources": {
+      "modules/maestro/coordination/test/lucy-entry-citations.test.ts": "100644:7620278678c82dba000793e6d98f8328b8794a9f"
+    },
+    "note": "The integration guide and Maestro guide describe the native Quick PR citation correction, unchanged session budget, immutable context and explicit blockers. Scripted regression coverage is separate from live model validation."
+  },
+  {
     "decision": "retained",
     "documents": [
       "S2:s2.l1.desktop-web",
@@ -260,16 +271,5 @@
       "packages/core/test/preload.ts": "100644:ffab274e66d1cd5ebd9afcda8ff8804f557a566b"
     },
     "note": "Windows Core checks the PowerShell runtime before both full and focused test preloads. Each real ACL operation retains its deadline and emits separate timing."
-  },
-  {
-    "decision": "updated",
-    "documents": [
-      "S3:s3-l1-integrations",
-      "S3:s3-l1-maestro"
-    ],
-    "sources": {
-      "modules/maestro/coordination/test/lucy-entry-citations.test.ts": "100644:7620278678c82dba000793e6d98f8328b8794a9f"
-    },
-    "note": "The integration guide and Maestro guide describe the native Quick PR citation correction, unchanged session budget, immutable context and explicit blockers. Scripted regression coverage is separate from live model validation."
   }
 ]
