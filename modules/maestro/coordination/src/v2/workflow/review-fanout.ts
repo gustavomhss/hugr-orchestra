@@ -324,7 +324,7 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
     ...(profileNode ? [yield* ReviewFanoutSupportV2.deliver(input, leadScope, profileNode)] : []),
     `Routing record (host-chosen; you may confirm or decline its content overlays, add at most ${ReviewResultV2.CAPS.addedOverlays} overlays and raise the tier one step, each with a quote):\n${JSON.stringify(routed.record)}`,
     ...(open.length ? [ReviewFanoutSupportV2.data("open findings of the first round", JSON.stringify(open))] : []),
-    ...ReviewFanoutSupportV2.rules(input),
+    ...ReviewFanoutSupportV2.rules(input, compactPR),
     DATA_RULE,
     ReviewFanoutSupportV2.data("work card", input.facts.workCard),
     ...(input.facts.prText === undefined ? [] : [ReviewFanoutSupportV2.data("pr text", JSON.stringify(input.facts.prText).replaceAll("<", "\\u003c"))]),
@@ -332,7 +332,10 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
     "This turn returns only review-entry. The final review-result belongs to the finish turn. Use one exact JSON shape below, replacing placeholders with evidence. Omit absent optional fields. No extra keys or null values.",
     `Eligible shape: ${JSON.stringify(eligible)}`,
     `Blocked shape: ${JSON.stringify(blocked)}`,
-    'For intent, acceptance, invariants and assumptions, put even one statement in an array of {"text":"...","line":"path:line"}. The only allowed string is "nothing found" when the evidence is absent. Never invent a source. Cite the supplied work card or PR text when appropriate. Confirmed and added overlays use {"id":"...","quote":"..."}, declined overlays use {"id":"...","reason":"..."}. Use slices of {"id":"...","paths":["..."]} only when needed. An optional raise is {"tier":"...","quote":"..."}.',
+    compactPR
+      ? 'Use arrays for all four context fields. Each item must have both text and line. For a field with no evidence use an empty array, e.g. "assumptions":[]. Never put a placeholder inside an array. For each base rule cite its path and the number before | on the supporting line. The number is a citation aid, not part of the rule.'
+      : 'For intent, acceptance, invariants and assumptions, put even one statement in an array of {"text":"...","line":"path:line"}. The only allowed string is "nothing found" when the evidence is absent.',
+    'Never invent a source. Cite the supplied work card or PR text when appropriate. Confirmed and added overlays use {"id":"...","quote":"..."}, declined overlays use {"id":"...","reason":"..."}. Use slices of {"id":"...","paths":["..."]} only when needed. An optional raise is {"tier":"...","quote":"..."}.',
     `Reply with exactly one \`\`\`${TAGS.entry} block holding the entry record as JSON.`,
   ].join("\n\n")
   const entryReply = yield* runStage(lead, entryBrief, { key: "entry", finish: false })
@@ -345,7 +348,7 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
       const reply = yield* runStage(lead, [
         "Stage: entry. Correct missing citations once, using only the evidence already supplied. Do not call tools or hunt.",
         `Affected fields: ${missing.fields.map((field) => "context." + field).join(", ")}.`,
-        'For each affected field return [{"text":"<exact original statement>","line":"<source>:<positive line number>"}]. Keep every other value unchanged. If you cannot cite the statement, use the blocked entry shape.',
+        'For a misplaced "nothing found" marker return []. For each real statement return [{"text":"<exact original statement>","line":"<source>:<positive line number>"}]. Keep every other value unchanged. If you cannot cite the statement, use the blocked entry shape.',
         `Return the complete record in exactly one \`\`\`${TAGS.entry} block.`,
       ].join("\n\n"), { key: "entry-citations", finish: false })
       parsedEntry = missing.accept(ReviewFanoutSupportV2.block(reply, TAGS.entry))

@@ -12,7 +12,7 @@ Return card: review-result
 # Stages
 Every review runs these six stages. The brief names the stage or stages that are yours and delivers their entry node; do only those.
 1. Entry. Decide whether the work is reviewable: intent and acceptance stated, the artifact matches the context, the required checks can run, the diff can be sliced cleanly. Otherwise return `blocked` with the named blocker. Confirm or decline each suggested overlay with a quote, add one only with a quote, and raise the tier one step only with the line that justifies it. Do not hunt.
-2. Context. Extract the intent, acceptance criteria, invariants and assumptions, as four separate fields. Each uses an array of `{"text":"statement","line":"source:line"}` even for one statement. Use the exact string `"nothing found"` only for absent evidence. Pull more code only when a question needs it.
+2. Context. Extract the intent, acceptance criteria, invariants and assumptions, as four separate fields. Each uses an array of `{"text":"statement","line":"source:line"}` even for one statement. For absent evidence use `[]` in native PR reviews and the literal `"nothing found"` in other reviews. Never wrap an absence marker in an object. Pull more code only when a question needs it.
 3. Hypotheses. Hunt your lens's defect classes in your slice and items. Return anything outside your lens as an out-of-lens observation.
 4. Verification. For each candidate someone else raised, produce a concrete trigger and the strongest evidence, or drop it with the refutation.
 5. Dedup and rank. Merge by root cause. Rank by severity, then confidence.

@@ -347,16 +347,23 @@ export function parseEntry(value: unknown) {
   return Option.getOrUndefined(decodeEntry(value, decodeOptions))
 }
 
-// Only uncited context prose is repairable. The shape probe is never admitted as evidence.
+// A malformed draft is never an EntryRecord. Only isolated missing citations and
+// the absence marker wrapped as a single statement get a correction turn.
+function uncited(value: unknown) {
+  if (typeof value === "string") return value !== "nothing found" && value.trim() ? value : undefined
+  if (!Array.isArray(value) || value.length !== 1) return
+  const row: unknown = value[0]
+  if (!row || typeof row !== "object" || !("text" in row) || Object.keys(row).length !== 1) return
+  if (typeof row.text === "string" && row.text.trim()) return row.text
+}
+
 export function missingCitations(value: unknown) {
   if (!value || typeof value !== "object" || !("status" in value) || value.status !== "eligible" || !("context" in value)) return
-  const context = value.context
-  if (!context || typeof context !== "object" || Array.isArray(context)) return
-  const fields = ContextFields.filter((field) => {
-    const text: unknown = Object.getOwnPropertyDescriptor(context, field)?.value
-    return typeof text === "string" && text.trim() !== "" && text !== "nothing found"
-  })
+  if (!value.context || typeof value.context !== "object" || Array.isArray(value.context)) return
+  const context: Record<string, unknown> = { ...value.context }
+  const fields = ContextFields.filter((field) => uncited(context[field]) !== undefined)
   if (!fields.length) return
+  // The shape probe checks every other property and never reaches the review.
   const probe = Object.fromEntries(fields.map((field) => [field, []]))
   if (!parseEntry({ ...value, context: { ...context, ...probe } })) return
   return {
@@ -366,11 +373,15 @@ export function missingCitations(value: unknown) {
       if (next?.status !== "eligible") return next
       const original: Record<string, unknown> = { ...next.context }
       for (const field of fields) {
+        const text = uncited(context[field])
         const lines = next.context[field]
-        if (lines === "nothing found" || lines.length !== 1) return
-        const citation = lines[0]
-        if (!citation || !/^\S.*:[1-9]\d*$/.test(citation.line)) return
-        original[field] = citation.text
+        if (text === "nothing found") {
+          if (lines !== "nothing found" && lines.length !== 0) return
+        } else {
+          if (lines === "nothing found" || lines.length !== 1 || lines[0]?.text !== text) return
+          if (!lines[0] || !/^\S.*:[1-9]\d*$/.test(lines[0].line)) return
+        }
+        original[field] = context[field]
       }
       return isDeepStrictEqual({ ...next, context: original }, value) ? next : undefined
     },

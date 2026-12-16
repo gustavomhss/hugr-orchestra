@@ -46,9 +46,14 @@ function exercise(first: unknown, next: unknown, repair: boolean, hunt: boolean,
       }),
     })
     expect(turns).toEqual(repair ? ["entry", "entry-citations", "finish"] : ["entry", "finish"])
+    if (mode !== "governed") {
+      const opening = brief(h.briefs, "lead:entry")
+      expect(opening).toContain('"assumptions":[]')
+      expect(opening).toContain("1 | BASE RULE")
+    }
     if (repair) {
       const prompt = brief(h.briefs, "lead:entry-citations")
-      expect(prompt).toContain("context.invariants")
+      expect(prompt).toContain("Affected fields: context.")
       expect(prompt).not.toContain(entry.context.invariants)
       expect(h.turns[1]?.finish).toBe(false)
     }
@@ -88,4 +93,22 @@ test("the correction covers all missing fields together and keeps previously cit
   expect(repair?.accept(cited)).toBeUndefined()
   expect(repair?.accept({ ...complete, context: { ...complete.context, intent: "nothing found" } })).toBeUndefined()
   expect(repair?.accept({ ...complete, context: { ...complete.context, assumptions: [{ text: raw.context.assumptions, line: "AGENTS.md:0" }] } })).toBeUndefined()
+})
+
+const wrapped = { ...cited, context: { ...cited.context, assumptions: [{ text: "nothing found" }] } }
+test("a wrapped absence is rejected until Lucy returns an empty field", () => {
+  expect(ReviewResultV2.parseEntry(wrapped)).toBeUndefined()
+  return exercise(wrapped, { ...cited, context: { ...cited.context, assumptions: [] } }, true, true)
+})
+test("a misplaced absence marker cannot gain a fabricated source", () => {
+  const repair = ReviewResultV2.missingCitations(wrapped)
+  expect(repair?.fields).toEqual(["assumptions"])
+  expect(repair?.accept({ ...cited, context: { ...cited.context, assumptions: [{ text: "nothing found", line: "pr text:1" }] } })).toBeUndefined()
+  expect(ReviewResultV2.missingCitations({ ...cited, context: { ...cited.context, assumptions: [{ text: "nothing found", extra: 1 }] } })).toBeUndefined()
+})
+test("uncited statement objects require the original claim and a numbered source", () => {
+  const draft = { ...entry, context: { ...entry.context, invariants: [{ text: entry.context.invariants }] } }
+  const repair = ReviewResultV2.missingCitations(draft)
+  expect(repair?.accept(cited)).toEqual(cited)
+  expect(repair?.accept({ ...cited, context: { ...cited.context, invariants: [] } })).toBeUndefined()
 })

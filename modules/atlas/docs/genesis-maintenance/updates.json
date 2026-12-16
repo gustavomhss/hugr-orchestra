@@ -217,7 +217,7 @@
       "S3:s3-l1-maestro"
     ],
     "sources": {
-      "modules/maestro/coordination/src/seats/prompt/lucy.txt": "100644:db62c992106aedc69f9f05965219b7b240b66f65"
+      "modules/maestro/coordination/src/seats/prompt/lucy.txt": "100644:a8483943744412eeb6d4fe1cfbf0822b74c3ea4f"
     },
     "note": "The Maestro guide records cited context fields and a single same-session correction for missing citations within the Quick PR entry allowance. Native finish drafts preserve host binding and reviewer ownership of judgment, coverage and risks."
   },
@@ -268,7 +268,7 @@
       "S3:s3-l1-maestro"
     ],
     "sources": {
-      "modules/maestro/coordination/test/lucy-entry-citations.test.ts": "100644:fc84238ff3d11ede15dd0415c41415a7c8e7d864"
+      "modules/maestro/coordination/test/lucy-entry-citations.test.ts": "100644:7620278678c82dba000793e6d98f8328b8794a9f"
     },
     "note": "The integration guide and Maestro guide describe the native Quick PR citation correction, unchanged session budget, immutable context and explicit blockers. Scripted regression coverage is separate from live model validation."
   }
