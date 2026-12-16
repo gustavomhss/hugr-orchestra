@@ -77,32 +77,34 @@
   "baseline": "e9daeb27191678757a94a1a4ae026ef81b4e22e4",
   "capture": "c48b2807247707222e9e9854f43a08d7655b12fe",
   "archive_sha256": "626cf549fe05d445e4d17523f65a8bd0a4f6f81fa089fe1ca9b559a7b787f7b1",
-  "product": "b52d6bf6659f19a10395ea3754be86d96d858299",
-  "parent": "b96c846bb3c2d8aae7f7e56eb5d72312adf42d466cf55863fa9c3e247dd8a9fa",
-  "previous": "8816183efa6e3c2fafa908f624fd5fedb9f8d5df",
+  "product": "50c344e102810fad6abf46a4b67cddba26eadf6d",
+  "parent": "195185174c0f4e377f76f8dd15dbd0bbf1db0a74863e293ed32dc4040d2dc74e",
+  "previous": "b52d6bf6659f19a10395ea3754be86d96d858299",
   "principal": "/root",
   "decision": "RATIFY_EXACT_ISOLATED_SET",
   "changed": [
     "S1",
+    "S3",
+    "S4",
     "S5"
   ],
   "statement": "Coordinator authorization limited to these five verified bindings and one isolated Linux transition. No user installation or override.",
-  "recipient": "6544f41049a58330ba4b44f8fc51b6bcb7c2a4cb04641d0d991ef8dc32b4b622",
+  "recipient": "24f3cb052366e2fd8d04340814445a310c8eb9d75730a99af49371f26d2e88a8",
   "scopes": [
     {
       "lane": "S1",
       "scope": "orchestra.s1",
-      "candidate_id": "9ea380cdc258a4bde218932a84ac397ebeaf9c5c89e4fcfa48055e8f90b3b85a",
-      "candidate_sha256": "fcb30cbddeef2fe1fb9016f7e7a2eeddbde328d9f41345a3fd4cd7727e1b8c49",
-      "request_sha256": "f5541cc441f9551106a4b5762fb3f76bd999391ab0e31d068950ccb3d7de88c8",
-      "approval_sha256": "19c19804aefe50486ef17f28fbe4b8677f8462698641ba5059d869623a232e33",
-      "prior_manifest": "b1b938ab1791a721b8fb5eec831a03a0223452c9b85ab77995dbd2b43a9fe230",
-      "source": "b52d6bf6659f19a10395ea3754be86d96d858299",
-      "head": "b52d6bf6659f19a10395ea3754be86d96d858299",
+      "candidate_id": "591e7489d24dc802b44c1fe2c313f601281f900ca2cf6c93e861942e1241358b",
+      "candidate_sha256": "d288f60d696fae4b1be49f86898787261b9f6ff3f6e288a56e3a57df20db6f66",
+      "request_sha256": "16073722db4cf70dc4e48641d74e70e27014b456192a07fecf523f64a253d17a",
+      "approval_sha256": "d58bec968479a8c07ba505c42f3086fe78d44293107722b6d528b85146de7d3d",
+      "prior_manifest": "ccce2ff31502ee2f6dc558e9989acf5e1db87ee3fad68c6f431451bd33e6838c",
+      "source": "50c344e102810fad6abf46a4b67cddba26eadf6d",
+      "head": "50c344e102810fad6abf46a4b67cddba26eadf6d",
       "incremental": true,
       "reviewers": [
-        "review43a",
-        "review43b"
+        "review51a",
+        "review51b"
       ]
     },
     {
@@ -124,51 +126,51 @@
     {
       "lane": "S3",
       "scope": "orchestra.s3.agents",
-      "candidate_id": "0e2eeee1dc4b4e5aabbe8af88eb448daf9e43bbb64e28cec85baa1fa58bc842e",
-      "candidate_sha256": "7abddbf97b6b16f1a231c801b2551f414e73bb9e52dfe669eff6737657542dc2",
-      "request_sha256": "705c2a69307803fd380a0488bd9deb22e9431b37c4edea531671b907d6825fa4",
-      "approval_sha256": "beeebb257bb3efdf6846d42a25d92ca3be5d1142db194744da07987c1ff53ca2",
+      "candidate_id": "419596c6d582f3b479f1d8105263ae44ee74d59366afe43c8edcf66588514430",
+      "candidate_sha256": "745d8e4ca4fbb8f2f6370b63d519b47bb092e77b4a2def1dad86d93bea10eed8",
+      "request_sha256": "2885c23e97d58611777c343114543b87e8955ad4b87078cd0c8a219e36095b4a",
+      "approval_sha256": "84479e24eab2ab48f049dd939d84eeacb961234db88b11fb641b7e46d359de6b",
       "prior_manifest": "ed52055a1b04dd84761b120235f1dc9013983764be3a8404eefc906df831809e",
-      "source": "8816183efa6e3c2fafa908f624fd5fedb9f8d5df",
-      "head": "8816183efa6e3c2fafa908f624fd5fedb9f8d5df",
+      "source": "50c344e102810fad6abf46a4b67cddba26eadf6d",
+      "head": "50c344e102810fad6abf46a4b67cddba26eadf6d",
       "incremental": true,
       "reviewers": [
-        "review42a",
-        "review42b"
+        "review51a",
+        "review51b"
       ]
     },
     {
       "lane": "S4",
       "scope": "atlas-continuity-rag-genesis",
-      "candidate_id": "58038f76374582fdc32e0f82e8c761b637e5a32fba850519eda3b14431c84832",
-      "candidate_sha256": "faac2a21d79c97d32f27c31031e6eb9454e27acb791edf333ea28bfa6d0d5327",
-      "request_sha256": "8044f16546d90bb16bc7c05cfee140cb054a334df95a89a14a32a376bf3535cc",
-      "approval_sha256": "b2ee04928ac5d48de186f47ed9c5a79783d010ab9761809b475c608e8a4a9544",
+      "candidate_id": "44808600d04ecceef788188120313b87806379614c28dfb2fd98a1476d2ad307",
+      "candidate_sha256": "267b4b76e20573aaab4e9df6b07090f90eb42ab58663a42987764248ec99997d",
+      "request_sha256": "7b8e8fa81b0842c3dbf67eeefb0beec2832461b29b2c52005dad90dc73e06fc6",
+      "approval_sha256": "6e3170e2b5ac635093f3b8842a45678196335f125cd16f1e83c78bdb0eb238cc",
       "prior_manifest": "30ae42b27198ca8d25a877e5c9d8294c7618972055a98cfd207dadfd1a2fcda3",
-      "source": "5d65bc602d086c5e08649cdcf529df06e4a74802",
-      "head": "5d65bc602d086c5e08649cdcf529df06e4a74802",
+      "source": "50c344e102810fad6abf46a4b67cddba26eadf6d",
+      "head": "50c344e102810fad6abf46a4b67cddba26eadf6d",
       "incremental": true,
       "reviewers": [
-        "parecer37a",
-        "parecer37b"
+        "review51a",
+        "review51b"
       ]
     },
     {
       "lane": "S5",
       "scope": "s5-isolated-20261129",
-      "candidate_id": "06ede55f9b7eb9e011a2569a3e1b42d4e6dcc13f9ebd4d37e578968665fa698d",
-      "candidate_sha256": "72963cbc233b2aa84b08e44638889d0961ca28032b51596397f52260e370b901",
-      "request_sha256": "28ba09c6aeed99bffde64ef66a267619805658214190bedd132b241f8773bbf8",
-      "approval_sha256": "5998aab1be7384ba6ecdd8522add582bac890481e0be10a4c15f64cc743a01af",
-      "prior_manifest": "5d9c74654248e80059276b4d3c7390ad00d3ec259321f27c5ea4c1ea7abce799",
-      "source": "b52d6bf6659f19a10395ea3754be86d96d858299",
-      "head": "b52d6bf6659f19a10395ea3754be86d96d858299",
+      "candidate_id": "430bc50564f87325b948c35e5be80a9d133b0422bc1af7cf1ed2a3d318397bf9",
+      "candidate_sha256": "be291dd7d3427b36f7c2f397a71fef97dc5490fb81742e85f100951514c83c5e",
+      "request_sha256": "591ca61320a8944f2e8d360704160fc2bfd1dba12669754834eaf1c5844ecf29",
+      "approval_sha256": "45926dd44ea6079c22afba834363172d90708fecbfbbbfd0167c003bacfbbad6",
+      "prior_manifest": "741a6e4616926eae06a955908525ec680d5188fbf1f25f452d75aa023faaf631",
+      "source": "50c344e102810fad6abf46a4b67cddba26eadf6d",
+      "head": "50c344e102810fad6abf46a4b67cddba26eadf6d",
       "incremental": true,
       "reviewers": [
-        "review43a",
-        "review43b"
+        "review51a",
+        "review51b"
       ]
     }
   ],
-  "predecessor_sha256": "3416e8f3c85e0b2dce914128a33da0f021621881a8699755ab90907fdd5c9b62"
+  "predecessor_sha256": "c5a922398501081fd37d8c69a2274c5c88dd3d38eb54775b1456e23a7b06bb41"
 }

@@ -1,6 +1,6 @@
 {
   "blockers": [],
-  "candidate_id": "06ede55f9b7eb9e011a2569a3e1b42d4e6dcc13f9ebd4d37e578968665fa698d",
+  "candidate_id": "430bc50564f87325b948c35e5be80a9d133b0422bc1af7cf1ed2a3d318397bf9",
   "contract": "ef277f21bb3d897774223cf2735ed6d90b3eb1b10ca3019aa7fb2e2a330284c9",
   "criteria": [
     {
@@ -622,7 +622,7 @@
     {
       "inputs": "9ff1a4c12ffa4fc31d563b8c45f0db55823baebbf1a952733f3c5e34612e635a",
       "key": "s5.platform.hosted-ci.source-l1",
-      "result": "cb720c6d22d28e59249099588f8bb5dddef689f952b825622efc66e81e69c71d"
+      "result": "beb519e7b824174390621778615cc6e5f034c5d63b1ac445d94fb1225e59cb91"
     },
     {
       "inputs": "b737bf4276212edef875199b30f5f6a31fbc3292a4c4a0b5ce58b2855568577d",
@@ -632,7 +632,7 @@
     {
       "inputs": "939d4deb363cbfdb6aef291d3824f7ee1e12b77425c85acb7b85528686381e0e",
       "key": "s5.cli.source-l1.adopted",
-      "result": "685c8d2dc1eed661cefc956548c130f6c6e680a72d116ddcfbfad6144e5b6558"
+      "result": "0a77d9a18b143949a699589cd66826057fecdb4764467eab8d679de9f19a516d"
     },
     {
       "inputs": "31247fb5073f27280e699fb2dc356e200a9695551c40ae8f6e67d5764c10bff9",
@@ -655,9 +655,9 @@
       "result": "537ae3b866c119c90b2a08345dd271c4325addbdebabfff23abdd101e7eb7ad7"
     },
     {
-      "inputs": "27363c0c214928cdeb9c695d13b69fd7e6b14c71df1f15eef4ae2d670135efee",
+      "inputs": "3464dd9a17041db67c91edc422a7f554b20e6091e4e7f6da10a011cffae01a81",
       "key": "platform200:manifest",
-      "result": "be1bfc7afdac1893bca737ece79a889ad45b7287edb931d19a33c0c24bf60c98"
+      "result": "5e83a9774ab2450f75cbac2ee97b82abdefd4375547a3e425b2be2b620ed6c84"
     },
     {
       "inputs": "f5ed26c7d6f26b21e6bde967f2a1ab3559d76f51550e9f061ae560a3c211054a",
@@ -665,14 +665,14 @@
       "result": "c583c5e6a81cfb4f22fe4981db2cfa0933943fc46029ec36bb3cb8c5350f3690"
     },
     {
-      "inputs": "5cc95a6b378566504ad79fd0844fe6bf25cdcbd8f017d278a506fcb105932156",
+      "inputs": "4cb048f566a89df36deed0010b80df369126279f1e25c27531cb69b331bd56b3",
       "key": "platform200:a-02",
-      "result": "33dbf7134cd1293de86731ffa6a8f862d62028d6d144efc0179b1e538090c437"
+      "result": "bfa750a6eadd0fd5c87b6c22b4bf35e3c144f0e11714d0d12834ba48d52f6c6f"
     },
     {
-      "inputs": "3d7a03921ae4fd14520acdada7f7d898a03f8fdb96d566cba3247688552b1528",
+      "inputs": "6827d37765bc59f3bd01f27f4e6c78733772900d7ae7f046e7ff6330636fade0",
       "key": "platform200:a-03",
-      "result": "6e3af384be731d649a4c936f377abcf5ae2bf83224e93887bd987e8804322ebe"
+      "result": "bb1f3fb5b1a5b52683a9201ede073072ac13cb1d0b8eef54bb79758bc31c0c89"
     },
     {
       "inputs": "8663c7d5a8691f49c1b9abe13f0fe700f5bf93fde09099dd40f6a897950d2ec6",
@@ -697,7 +697,7 @@
     {
       "inputs": "6fd155a4ddd2f30d36faa226f768c6773d728339cc001e6e61f183fe2c99ea40",
       "key": "platform200:b-02",
-      "result": "f8f8cf162086b67d99a492ec254b835bf8167557c3560356f1088e2bb06518ae"
+      "result": "f3d5ddef173938760a5fc61d371484def7be778e00348afa70d0c461171cd268"
     },
     {
       "inputs": "e8503d8855d633709fce72546f15d3ad3dc08a9abe0c3f8a1b941e4be6926c30",
@@ -765,22 +765,22 @@
       "result": "bea9cebf874388afeeeb69b27d4788664b335444330d3d8493805de3981a2b17"
     },
     {
-      "inputs": "82ccc0629d1ef81fca64ff5508ac6213997b52cdf80a9094d1db8fabbd19c916",
+      "inputs": "af49b8c9be5051eb1344dbac41fe2b6bac7ac9b6e1a9ad14e6da219fc5bbb17f",
       "key": "platform200:relations",
       "result": "850b26fc3e20032e322443b0a3434ec0f6b9d8d7d3247314a16e96c1e0eea3c6"
     },
     {
-      "inputs": "a60921cf720b6fcc1c8beb65b8f314867b75624464b336a80a33b3fe2438b50a",
+      "inputs": "60dfae32301cf2d0b9c7ed50c6f200617901546b234a70177bc13b4bdae4066a",
       "key": "platform200:ownership",
       "result": "0e47d30ff1ddf7ddad3d76866b62b88537f46b4bf0c76a334e23056582e01ad0"
     },
     {
-      "inputs": "b622b74cadbd4c124bab3e6673cb439462a3dbcad639d6a5ac3f2c3973d04ff1",
+      "inputs": "368a6928da1e2377d89d9dd6b80f44ae32c23009adda50de83baaf8aafb19db1",
       "key": "platform200:maintenance",
       "result": "ca916ad7e83ea6eaf706400b82c84bf6acba6b21344891df719b67705a3ec29c"
     },
     {
-      "inputs": "17ae2e6b480a06947eade997fbaa29d1fc02a9a58a3cfa545900217715a21cc8",
+      "inputs": "eb03020b4e88104f9cb2df74dc50eb82c43021d2eca8e69b7e8a54dd5f23a2d3",
       "key": "platform200:entry",
       "result": "5373116a3e64a7a209c06b4d4548a582d673b0123dbec9520c1329dcc3835529"
     },
@@ -800,9 +800,9 @@
       "result": "ac90064b7441d3078c28db400ad84132c2b2edbe9ffd2dbe59a98f8bec4e960b"
     },
     {
-      "inputs": "ab429e9408ff8b3b6588f5cefc143ba97165d0701ac467d83c447979e777e828",
+      "inputs": "35853e97543d15f17593bef71a3e9b55740ae52554e2b60b901a75d4568f4318",
       "key": "omni393.surface.records-04",
-      "result": "db8c36fbe0f43b9e880fadc60ba44965243f9d7ad9a89e2d8955a7ec19ae0e93"
+      "result": "d912faf37f9717497e34b44050e0cfa5b5a3f47b11ce62cffbbb26d87420c549"
     },
     {
       "inputs": "01ecbc9a1b6aa411cd998be968624c4f42c22678edf5545d0e7b6f07b73e07b7",
@@ -830,9 +830,9 @@
       "result": "15603a1775c2217281ae8ddeebc9aefc0ac1c31441f13c1a703ddcb25b2b99c7"
     },
     {
-      "inputs": "c162813ffd78ad2a0f69055065d99e10bea3875efaf3bcee3dfbb9468780a0b8",
+      "inputs": "5275ff789fdbfec5ac0a0cdf5d562625df5962e06c50f40ba70a01c7b82abb9d",
       "key": "omni393.surface.records-10",
-      "result": "1d6f4698c1ba5ca098f6af0c68ba55b703655d9844e117c8af9ffa4e264ebdd1"
+      "result": "7a5590a00f261daad4cfc3ffe22e83f08648743af7a9d37186cdf4127e09971f"
     },
     {
       "inputs": "8ec1ef2243667a553ec9017ebc6e08ed4099e8bd19cbfd8ec8524f9c245f864c",
@@ -845,9 +845,9 @@
       "result": "993742be21a22a99c572fd956715fc474b2be7f0bea473ac1cc7f783aff7a332"
     },
     {
-      "inputs": "3a0f1fd0c72c0f08fcec90970a9a2f61e93215fd5044f5e43db9d42a96b01cc5",
+      "inputs": "acbc987bbf3b71cf86353580241d43338382aeda513f23f30799eb4ed079aa8d",
       "key": "omni393.surface.records-01",
-      "result": "0e7f80d73a1d933c3d13dbeb83db614cb5be674a5f46a6cf5ed0cb3c0912add5"
+      "result": "4c2352cb30eb415be5eb35ae2c15695ff0cb810439382cbb37cbd0ea4d99ff50"
     },
     {
       "inputs": "a617434679c1b753a500cae07f17258df0053c8f6832a3dcfc4d1d58e0d43a34",
@@ -915,34 +915,34 @@
       "result": "a08588055858fa70a30a4548f8f909d4227accbdbfd1bd9f0ea4e72ef175c141"
     },
     {
-      "inputs": "1b7bacd04299633d17dec2ae1dd8c016d9d8d2cf7d833002454aac242b100324",
+      "inputs": "78989a6170f7dc6927f24e008f7fe2cebbf2cd7856d4adb23c177b7347a18203",
       "key": "omni393.surface.records-05",
-      "result": "20705cfc8b488c72f800471763e432a33b2097ff6dbea20e8548b770251fe7ac"
+      "result": "4b87ccce7f5cb869e904fd2db9e1aee348313f66bde7c13a7077b3437bcb15a4"
     },
     {
-      "inputs": "6bba35e4e279ef874424a1a1fef801e11f99b786c3252022667dbbf01802f556",
+      "inputs": "29073e0f8ad3c3160fdf336aef956b226562999b655ca4283232686fd1150fcc",
       "key": "omni393.surface.records-06",
-      "result": "fa3da5837ed4390276880e65f03420bd82dc85e3d14d7d40341e1925e70bd33e"
+      "result": "b87be01a8f329f563bf3e660bd79adfc0f0b12f337e4af2214130b30abcf15e9"
     },
     {
-      "inputs": "2678912d75033bbca0faa453785ec69d04721d810c762943f5f87281070e43c7",
+      "inputs": "ec315c13aad0a4502a099194f52a6eb79ce932c1731c6f723c34e5a30a9be85c",
       "key": "omni393.surface.records-07",
-      "result": "49ba7f9da7c81b4341158aef0942fff89462cb5fe466b766d5c724e162e81601"
+      "result": "758cfc5e6aa11edeaa5284c96a3f017a415911f475b22af81cb870e08cd2cb2e"
     },
     {
       "inputs": "e80e36322090b967184298dfee39b9088f4325653426496401e5b511ba06a7bc",
       "key": "s5.operational.l2-cli",
-      "result": "d7f096bf1adff31fe2907a976d189885a866625c2d3af34b86df231d56368056"
+      "result": "02bc998fb1475fcd03836d659164ccd2bc497613a4dc61c7917658ab83142436"
     },
     {
       "inputs": "b5694b99cbec85f01701ada2fde7ee817d8286b22cf197bd498bb5da857fe14f",
       "key": "s5.operational.l3-cli-omni-impact",
-      "result": "4649aa00ade3160ba4bc3ecc182498675adb5dab8bba33e925a708b378641600"
+      "result": "cf6db927d741387b209febf903227fb8c339f97481fd35d55497576b8a318dc8"
     },
     {
       "inputs": "cd39186ed37c6ca754358e0979a5933da5379a29bb669e8e2870abe91b6300e8",
       "key": "s5.operational.l4-cli-omni-maintenance",
-      "result": "e934c32e53d655b89446003fffc829e5834b4d5d9138e8600ba4dc91778ee8ba"
+      "result": "ac949df967745ebb2884d88efa32954d5689add48576d9ad707f57f9fe8479c1"
     },
     {
       "inputs": "b5fcda2558aee12a5261008f2dfa2a31730d99e728f91830d77f1ca53cce03c3",
@@ -981,14 +981,14 @@
     }
   ],
   "limits": [
-    "Os critérios se aplicam à continuidade do vínculo documental. As referências de linha dos excertos pertencem aos respectivos cortes. O script de prontidão e o driver corroboram as notas sem ampliar o inventário histórico.",
-    "O preparo em Linux não demonstra execução Windows, coexistência em macOS, assinatura, instalação ou atualização. O diagnóstico opcional não autoriza promoção ou publicação.",
-    "O SHA-256 do pedido identifica os bytes examinados. Os pins da repetição nativa são referência separada. Sem requalificação de autoria, custódia ou decisões históricas."
+    "Critérios avaliados somente quanto ao vínculo incremental documental de #2043 a #2051. O material anterior é parcial. Sem nova qualificação histórica ou ativação.",
+    "Usei o relatório e os pins nativos fornecidos. Não recalculei o conteúdo privado dos candidatos.",
+    "Não consultei o registro externo nem executei pacotes ou workflows. Não requalifiquei a custódia histórica, o desempenho ou o direito de publicar."
   ],
   "purpose": "runtime-import-binding",
-  "reasoning": "As 82 tuplas conferem na ordem do mapa S5 e no pedido do push dev 49655529340. O contrato e os 141 critérios são estáveis. Contra a geração ativa, o plano contabiliza nove resultados alterados, quatro mudanças só por dependência e 69 tuplas estáveis. Os cinco resultados adicionais ao escopo direto do push correspondem à manutenção acumulada reaplicada pelo preparador. Conferi os quatro blobs das notas. No primeiro pai, hosted-ci incorpora o preflight focado de Core em Windows, coerente com a instrumentação do preload. A etapa dos shards no test.yml precede a execução e conserva os orçamentos existentes. O fluxo manual mac-owner exige mac_startup_only e um produtor informado. Separa a revisão do produto da revisão do observador. O driver confere o recibo, a origem e o PID do servidor externo, depois a identidade do processo e o registro após sair do Desktop. A nota preserva a distinção entre diagnóstico e recibos de release. Os resultados diretos de hosted-ci, manifest, a-02 e a-03 mudam com seus inputs. Relations, ownership, maintenance e entry recebem novos inputs com resultados preservados. O push mantém os corpos e a população histórica.",
-  "request_sha256": "28ba09c6aeed99bffde64ef66a267619805658214190bedd132b241f8773bbf8",
-  "reviewer": "review43b",
+  "reasoning": "As 82 tuplas conferem com o mapa. Há 15 resultados alterados, quatro mudanças apenas de dependência em relations, ownership, maintenance e entry e 63 tuplas intactas. A janela afeta nove resultados diretamente. Os outros seis mantêm os insumos e correspondem ao acumulado. Verifiquei os blobs de P030 e P034 e os cinco localizadores mantidos. O overlay conserva os registros históricos. A qualificação do Windows ARM64 usa pwsh sob as mesmas condições de K4 e o destino do espelho muda para hugr-fabric. O empacotamento aceita LF e CRLF e mantém a conferência dos membros. Nos nove registros da versão 0.1.0 os hashes declarados coincidem com os valores de lock registrados. O histórico preserva a CI cancelada da tag e restringe a exceção de desempenho àqueles arquivos. Baseio o vínculo de S5 no replay cumulativo 49844689522 que inclui #2049. A preparação isolada de #2051 não contém S5.",
+  "request_sha256": "591ca61320a8944f2e8d360704160fc2bfd1dba12669754834eaf1c5844ecf29",
+  "reviewer": "review51b",
   "scope": "s5-isolated-20261129",
   "verdict": "PASS"
 }

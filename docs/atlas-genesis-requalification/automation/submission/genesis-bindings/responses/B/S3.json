@@ -1,6 +1,6 @@
 {
   "blockers": [],
-  "candidate_id": "0e2eeee1dc4b4e5aabbe8af88eb448daf9e43bbb64e28cec85baa1fa58bc842e",
+  "candidate_id": "419596c6d582f3b479f1d8105263ae44ee74d59366afe43c8edcf66588514430",
   "contract": "9a242408e5f01bb3690036219a5d48f99416f84ff049383dd3b399376416f3f0",
   "criteria": [
     {
@@ -134,69 +134,70 @@
   ],
   "entries": [
     {
-      "inputs": "009b1659c2f2691f43a2a322c7b66966bbe8d28b8d678bdef897c3e1937a2a93",
+      "inputs": "1d4e74643b66e670077f183a206926079dafde6d8217561cb892a018d829b822",
       "key": "s3-l1-maestro",
-      "result": "71472d9bb779d71f76ff3bbe7637c9a9c6f30d84102edbf7364988fc477f67f4"
+      "result": "3e73cd7a163a99ec0b419805e9e2e203bcd171b696c07cf69b0b9ee3e321cd9d"
     },
     {
-      "inputs": "a6141810fb0a2af0e375637738aa5e396012226919ae0084623e9102a6036826",
+      "inputs": "ea30e1cee34451276ff35f8bb72ae1b7ba675f92f6de9fdd1fa4747bb6f96147",
       "key": "s3-l1-relay",
-      "result": "56a0f06fbb624c8194f7c4eaf1379e06f7f5da355fbdeb7305c6046c3abdb1d1"
+      "result": "77413f49710edfec2da19f4005bba9b1b496d9221ae5750eb0ad60d11089754e"
     },
     {
-      "inputs": "803f75d17c541fba226f08989d4c24630f3d908501be80561df985f30233315d",
+      "inputs": "2cc0ae7cff7e3d58228c64ddb7793f9ab53bc717bb600918fa3eb1d6bbe46393",
       "key": "s3-l1-integrations",
-      "result": "8b50edda02799c7dd05bd6c8e09358a2531762c0baa9ce3c222737134f31db6b"
+      "result": "887692907a8fb0d6d3ad9aff541a42defe851673d58b88889b1972dc2ec611ac"
     },
     {
-      "inputs": "d2fa7ad8da9c2b56fd6bbb638e5043139622f9e3b0b2b52bc5993a2d5451a617",
+      "inputs": "3b79020dfe6cbc97dbe5636ca028f52a698e4d45eebe8efda0ae2341659aafa7",
       "key": "s3-l2-maestro",
-      "result": "1156900801a04a4c955d5e04c0bd7f853e134502f4b085e8c3306a7c6dee1f2b"
+      "result": "a231ab3cfe5204eaee086e9fcc9830f46a6bb84255d9b87e2d36d7274b79d498"
     },
     {
-      "inputs": "99c99e8725e828c277a4a8b5bc2d5896db663d8fb18db9106673ad0c39a02b81",
+      "inputs": "14394f1eb2d88a3fd635b92a3b4c8fdfde34996eaa8b9fca206b39a57449436f",
       "key": "s3-l2-relay",
       "result": "1d01771a6d4481fe9494c0aaa0cd0aa4376e7e43e512b8e04fd26388c557d1c7"
     },
     {
-      "inputs": "82d5704f781dabbc00b181a42bedd289373803417fbfd629a7792a374d7de4ab",
+      "inputs": "1f52145d69de2205400397b437bc06ae33d4224b71a8f6a6ec049f39413a9734",
       "key": "s3-l2-integrations",
-      "result": "6b77893538d3b95f11b9136a78a9ba873e0b4e185007353c082af3bee46f21af"
+      "result": "f8d28111f2ef0f3479f1ca02205238d125ec99dc013af46b73887e363dd38ce9"
     },
     {
-      "inputs": "5a8364be8efee8d300e67ea7cced1caee9ce2b10d3fdd8eefbe60d4f93871f98",
+      "inputs": "fcc4d858d8d5401b7557fdb0ceb0817b6f2e58d9c0a20e86b0aabca594aabd35",
       "key": "s3-l3-flows",
-      "result": "710609f153f4a8302c520225101aae88d55539f5dc97e0279b2f5be0d48ed8aa"
+      "result": "760f609d3f69a2fe5527984a0e5124d7f79db90892ec42ec4ae6a1cdd6b2e92c"
     },
     {
-      "inputs": "c5ff5e4f544b538e924769d46e2dc5a887cefdf282ed0bd7a6a09079b770349b",
+      "inputs": "957a4fffa8eef86242b5ecfe16bd0a424c986444b8c58dca536de5e2d833dc7a",
       "key": "s3-l4-entry",
-      "result": "ccdd860df7ad64122b72642730f2f7ab9dbe6df5379a20493798c2ddbc7f9ef1"
+      "result": "6bd66bedf22f4afdc7b76fe8d3b98acb5ed8d29b463cb06586c117f50f42275a"
     },
     {
-      "inputs": "f4147bff3ab4fe768ea0e1102c67f97f9e9978a5bdc8be1b4a67560fcd53d71c",
+      "inputs": "1abda049c398fb830bdc145460421876791900d0b5d9ec32819cc40ec94ea43a",
       "key": "s3-l4-ownership",
-      "result": "2155993775294ef9a1e4f1f3b0e3f15a53533b24757901d7f86f7e389309fa1e"
+      "result": "a13d8de59ab6ead63290011c5c701b0913538e8387d46bf4510e239942eae025"
     },
     {
-      "inputs": "812c300732df208cd2562760a9de608ad7395df1d0ea62afcd2561585e44b0a8",
+      "inputs": "fc8e7463a26480d70c12775c3015cb2b3c842ba3b1e58c7ecff66eb026eb38c5",
       "key": "s3-l4-maintenance",
-      "result": "818aee0c043435f4a762386406ca378760b2e7a9582d691f6f7b1c225f4a21c4"
+      "result": "cbd8988aa25eeb6490776ac079316b22a7af8bcf7df2f69c3c71d31dc218c7db"
     },
     {
-      "inputs": "1270bd068fd2762ee188816ceffb2aa99d9fb1ad4cc9915b084d9a11187e747a",
+      "inputs": "7d69fd4262384cf30acdaafd8bd6642fd5987dbde44aae8a7efabd6ce0b65f93",
       "key": "s3-l4-operational",
-      "result": "254151693a8ae6b41dd5adb4ffe32fa930ca853e3989e745223776bd8b62eb45"
+      "result": "77ed8951b7be2ad67ada27a1b44fd2cb0a8b0718bb53e9153305f3a962fa8846"
     }
   ],
   "limits": [
-    "A referência à estabilidade do daemon no trecho de transporte diz respeito às chamadas existentes. A interface aceita parâmetros opcionais adicionais de banco. Não validei em execução seats, integrações, canais de host ou Relay.",
-    "Juízo restrito ao vínculo incremental documental. Os identificadores dos critérios preservam o contrato anterior. Não refiz a qualificação histórica, o replay nativo ou a verificação dos arquivos nativos pelos pins. Esta decisão não autoriza publicação nem ativação."
+    "Critérios avaliados somente quanto ao vínculo incremental documental de #2043 a #2051. O material anterior é parcial. Sem nova qualificação histórica ou ativação.",
+    "Usei o relatório e os pins nativos fornecidos. Não recalculei o conteúdo privado dos candidatos.",
+    "Revisão de fontes e cenários simulados. Não executei revisão com modelo real nem certifiquei resultados locais ou de CI do produto."
   ],
   "purpose": "runtime-import-binding",
-  "reasoning": "Conferi 11 tuplas. As notas de commands.ts e daemon.ts vinculam diretamente maestro e integrations de L1. O filtro opcional consulta registro, versão, banco e endereço local antes de verificar a saúde. O registro e o ciclo do serviço continuam na CLI. A mudança não altera a autoridade de escrita dos seats, o despacho Maestro ou a disponibilidade de um canal Dock. Os dois L2 dependem dos dois L1 e alimentam flows e as quatro entradas L4. A comparação acumulada mostra dez resultados atualizados e uma mudança de entrada em l2-relay por dependência de l1-relay. O push não introduz nova fonte Relay. Os vínculos de navegação e os limites de execução dos textos anteriores permanecem delimitados. O pedido coincide byte a byte com o artefato integrado para 8816183efa6e3c2fafa908f624fd5fedb9f8d5df. Comparei as chaves, resultados e entradas com o pedido neutro de e4187f20fb7b62261844508c83727fb27e811331, preservando contrato, escopo e ordem dos critérios. As diferenças de entradas coincidem com os impactos diretos e as dependências imediatas de resultados alterados.",
-  "request_sha256": "705c2a69307803fd380a0488bd9deb22e9431b37c4edea531671b907d6825fa4",
-  "reviewer": "review42b",
+  "reasoning": "As 11 tuplas preservam ordem, contrato e critérios. Os nove corpos alterados conferem com o índice. Dez resultados mudaram e apenas os insumos de s3-l2-relay mudaram por dependência de s3-l1-relay. A correção de citações na entrada rápida é única, na mesma sessão e sujeita ao orçamento. Os testes contemplam mudança de rota, texto e evidência, além de bloqueio explícito. O host vincula o candidato e as verificações ao parecer compacto. A Lucy continua responsável pelo julgamento, pelos riscos e pela cobertura. A coleta limita a busca a oito delegações e 32 chamadas por sessão, exige vínculo direto de backend e confere as duas capturas da árvore. Os fatos participam da identidade e da repetição. A separação entre observação local e controles obrigatórios permanece explícita. O pedido integrado de #2051 é idêntico em bytes.",
+  "request_sha256": "2885c23e97d58611777c343114543b87e8955ad4b87078cd0c8a219e36095b4a",
+  "reviewer": "review51b",
   "scope": "orchestra.s3.agents",
   "verdict": "PASS"
 }
