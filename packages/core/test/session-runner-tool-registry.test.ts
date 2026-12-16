@@ -1,4 +1,4 @@
-import { ToolDiscovery } from "@orchestra/core/tool/discovery"
+import { ToolDiscovery } from "../src/tool/discovery"
 import { describe, expect } from "bun:test"
 import { Tool } from "@orchestra/core/tool/tool"
 import { AgentV2 } from "@orchestra/core/agent"
