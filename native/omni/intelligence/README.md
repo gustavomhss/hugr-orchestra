@@ -199,3 +199,66 @@ Observe, mantendo o compartilhamento. As contagens medem entregas de ferramenta
 e leituras controladas. Chamadas reais de modelo e economia de tokens permanecem
 desconhecidas. O B5 deve medir o SDK, a drenagem e o controle reais da C1, assim
 como uma tentativa autorizada do GitHub e o custo do cliente existente.
+
+## B3 · Recorder
+
+**O cupom falhou na tentativa 81 e passou na 82.** Abra a cópia da 81 pelo par
+`(Key.copy, Key.attempt)`. O resumo mostra a saída da raiz e a limpeza da árvore.
+Se o gravador caiu durante o envio do relatório, o último fato pode ser a limpeza.
+A falta da referência deixa a produção do relatório em aberto.
+
+A [jornada completa](tests/b3/journey/mod.rs) usa duas tentativas, uma pessoa e um
+agente. O trecho abaixo abre a seleção do agente na cópia escolhida pelo catálogo.
+
+```rust
+let history = recording.open(&key, &reader)?;
+let (_, summary, validation) = history.summary(&reader)?;
+let point = Selection::new(&key.copy, 3, 3);
+history.select(&reader, &point, |view| show(view.citation, view.events))?;
+```
+
+### Cinco axiomas
+
+1. **Sucesso.** Voltar à tentativa certa sem executar o trabalho. Consultar cada leitor
+   com sua própria autoridade. O arquivo do relatório só é aberto sob demanda via
+   `Opening::deliver` do B1 e `History::artifact_access` a cada entrega.
+2. **Completude.** A origem fornece a política efetiva. `Budget::start` com `None`
+   fica desligado. `Policy::events` habilita apenas fatos. Cada `Output` adicional exige
+   canal autorizado e cota por ponta. A integração consulta `Capture::wants` antes de
+   obter bytes, fornece blocos já drenados e sinaliza o fim de cada fonte. Para revogar
+   use `revoke` ou `cancel`. Uma escrita já entregue ao sistema pode terminar.
+3. **Invariantes.** Uma drenagem na C1, cursores independentes na C2. O pedido, a
+   missão e a tentativa são os originais. A raiz, a árvore e a confirmação final são
+   fatos separados. `drained()` indica fim das fontes. Consulte também a adesão,
+   as lacunas e os cortes. O segundo argumento do callback de `fragment` manda
+   reiniciar o decodificador. Nunca interprete a saída como comandos de terminal.
+4. **Qualidade.** O host compartilha um orçamento e alterna uma chamada a `Writer::step`
+   por gravação em workers, inclusive ao vencerem 100 ms de espera. Os horários usam
+   milissegundos Unix. Cada lote tem até 64 KiB. A fila reserva dois lotes de eventos,
+   com até 4 KiB por fato e 8 MiB por histórico. Cada ponta admite até 4 MiB por canal.
+   Há até 1.024 segmentos por buffer, 2.048 lotes por fluxo e duas páginas por seleção.
+   São limites internos da versão. Saturação fica explícita. O índice compartilhado é
+   reconstruível na passagem de validação. A seleção retorna o contexto dos lotes lidos.
+   Para o resultado geral consulte o resumo.
+5. **Aceite.** A CI exige os casos de [captura](tests/b3/capture/mod.rs),
+   [pressão](tests/b3/buffer/mod.rs), [reabertura](tests/b3/store/mod.rs),
+   [falhas de disco e isolamento](tests/b3/store/faults.rs) e da jornada. Em cópias
+   descartáveis força gravação indevida, duplicação das pontas, fechamento na limpeza e
+   troca de tentativa. Compara custo desligado, eventos e texto com 256 e 2.560 blocos
+   de 4 KiB. Registra separadamente carga útil, memória reservada, RSS, escrita, espaço,
+   validação, índice e salto. Tempos do exemplo medem operações de software.
+
+### Responsabilidades da integração
+
+O catálogo confiável do host mantém uma entrada `Recording` por diretório privado
+exclusivo até a limpeza. Após reinício, reserva novamente as cópias com `Budget::retain`
+e a política original antes de admitir novas gravações. Não use um ID como caminho.
+O host verifica identidade, ação, conteúdo e vigência em `Authority` a cada chamada,
+interrompe a captura revogada e retenta `CleanupPending`. A retenção é da cópia.
+Uma autorização que exige contato com a origem devolve `Reconnect` quando offline.
+
+O formato local é privado. SHA-256 permite detectar danos em arquivos sob custódia do
+host. A garantia cobre queda do gravador com volume preservado. Perda do volume,
+adulteração por quem controla o armazenamento e queda de energia ficam fora desta prova.
+B3 usa fontes controladas. A drenagem, a parada e a liberação de vaga reais ficam para
+B5. A preservação da versão do relatório é do B4. A C3 mantém a entrada de inspeção de B1.

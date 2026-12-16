@@ -1,31 +1,8 @@
 //! Only the origin can report a binding or a mission change.
 use super::{Error, Grant, Stream};
-use crate::read::trace::Execution;
 use std::collections::HashMap;
 
-/// Producer identity, independent of reader and current mission.
-#[derive(Debug, Clone, Hash, PartialEq, Eq)]
-pub struct Attempt {
-    /// Installation.
-    pub origin: String,
-    /// Producer's execution target.
-    pub target: String,
-    /// Producer's original session.
-    pub session: String,
-    /// Original attempt.
-    pub execution: String,
-}
-impl Attempt {
-    /// Resolve an already-authorized execution without needing a request.
-    pub fn from_trace(origin: &str, x: &Execution) -> Self {
-        Self {
-            origin: origin.into(),
-            target: x.target.clone(),
-            session: x.session.clone(),
-            execution: x.id.clone(),
-        }
-    }
-}
+pub use crate::source::Attempt;
 /// Lifecycle reported by the origin, never reconstructed from process status.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum State {

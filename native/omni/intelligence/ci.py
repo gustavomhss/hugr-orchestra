@@ -1,4 +1,4 @@
-"""B1 and B2 gates. Called from native/omni by scripts/ci.mjs on all three runners."""
+"""B1, B2 and B3 gates. Called from native/omni by scripts/ci.mjs on all three runners."""
 import json
 import os
 from pathlib import Path
@@ -58,6 +58,27 @@ B2_REQUIRED = {
     "source::provider_budget_is_serial_and_respects_reset",
     "source::identical_ticket_cannot_authorize_another_attempt",
 }
+B3_REQUIRED = {
+    "buffer::edges_never_overlap",
+    "buffer::terminal_drop_once_and_unknown_gap_splits_markers",
+    "buffer::external_lag_never_charges_recorder",
+    "buffer::event_pressure_is_an_interruption",
+    "capture::off_events_and_one_channel",
+    "capture::revoke_pending_but_keep_events",
+    "capture::joins_are_local_and_refusal_releases_capacity",
+    "capture::shared_window_survives_detach",
+    "cost::bounded_recording_under_load",
+    "journey::original_attempt_after_retry",
+    "journey::per_reader_revocation_expiry_and_cleanup_retry",
+    "journey::partial_copy_preserves_the_hole",
+    "recorder::store::faults::full_volume_and_failed_sync_never_confirm",
+    "recorder::store::faults::blocked_a_does_not_serialize_b_or_control",
+    "store::cleanup_is_not_a_seal",
+    "store::before_first_batch_and_after_root",
+    "store::corruption_is_local_and_seek_rechecks_integrity",
+    "store::missing_and_divergent_index_are_advisory",
+}
+
 CONTROLS = [
     ("src/read/trace/parse.rs", "seq <= last", "seq < last",
      "trace::strict_sequence_even_when_both_events_are_samples"),
@@ -81,6 +102,20 @@ B2_CONTROLS = [
      "readers::pinned_point_survives_window_eviction"),
     ("src/live/source/actions/wire.rs", " || item.run_attempt != self.data.attempt", "",
      "source::actions_pin_and_isolate_attempts"),
+]
+
+
+B3_CONTROLS = [
+    ("src/recorder/capture/mod.rs", "outputs: policy.outputs.iter().copied().map(Buffer::new).collect(),",
+     "outputs: vec![Buffer::new(Output{channel:Channel::Stdout,edge:128,start:Some(0),dropped:Some(0)})],",
+     "capture::off_events_and_one_channel"),
+    ("src/recorder/buffer/mod.rs", "let remainder = &b.data[n..];", "let remainder = b.data;",
+     "buffer::edges_never_overlap"),
+    ("src/recorder/capture/mod.rs", "s.last = event.seq;",
+     "s.last = event.seq; if matches!(event.detail,crate::read::trace::Detail::TreeStopped){s.end=End::Complete;}",
+     "store::cleanup_is_not_a_seal"),
+    ("src/recorder/history/mod.rs", "if key != &self.policy().key {", "if false {",
+     "journey::original_attempt_after_retry"),
 ]
 
 
@@ -132,20 +167,21 @@ def suite():
         if not line.startswith("{"):
             continue
         record = json.loads(line)
-        if (record.get("reason") == "compiler-artifact" and record["target"]["name"] in ("b1", "b2")
+        if (record.get("reason") == "compiler-artifact" and record["target"]["name"] in ("b1", "b2", "b3")
                 and "test" in record["target"]["kind"] and record["executable"]):
             name = record["target"]["name"]
             require(name not in binaries, f"Ambiguous {name} program")
             binaries[name] = record["executable"]
     passed = re.findall(r"^test ([\w:]+) \.\.\. ok\r?$", output, re.MULTILINE)
-    require(len(binaries) == 2, "Missing test program")
+    require(len(binaries) == 3, "Missing test program")
     require(not re.search(r"\b[1-9]\d* (?:ignored|filtered out)", output), "Incomplete test selection")
     require(all(passed.count(case) == 1 for case in REQUIRED), f"Missing or duplicate case. Passed {passed}")
     require(all(passed.count(case) == 1 for case in B2_REQUIRED), f"Missing or duplicate B2 case. Passed {passed}")
+    require(all(passed.count(case) == 1 for case in B3_REQUIRED), f"Missing or duplicate B3 case. Passed {passed}")
     for case in sorted(passed):
-        print("B2 pass" if case in B2_REQUIRED else "B1 pass", case)
+        print("B3 pass" if case in B3_REQUIRED else "B2 pass" if case in B2_REQUIRED else "B1 pass", case)
     for line in output.splitlines():
-        if line.startswith(("B2-GET ", "B2-HOST ")):
+        if line.startswith(("B2-GET ", "B2-HOST ", "B3-SEEK ", "B3-DIAG ")):
             print(line)
     subprocess.run(["node", "--experimental-strip-types", "intelligence/tests/b1/trace/parity.mjs"],
                    input=output.encode("utf-8"), check=True, timeout=30)
@@ -184,11 +220,15 @@ def windows_sample(args, env, marker):
                 child.kill()
 
 
-def sample(binary, mode=None, blocks=0):
+def sample(binary, mode=None, blocks=0, recorder=False):
     case = "cost::bounded_delivery_under_load" if mode else JOURNEY
     marker = b"B2-LOAD " if mode else b"C2-JOURNEY "
     env = {**os.environ, "FABRIC_B1_SAMPLE_RSS": "1"}
-    if mode:
+    if recorder:
+        case = "cost::bounded_recording_under_load"
+        marker = b"B3-LOAD "
+        env.update(FABRIC_B3_MODE=mode, FABRIC_B3_BLOCKS=str(blocks))
+    elif mode:
         env.update(FABRIC_B2_MODE=mode, FABRIC_B2_BLOCKS=str(blocks))
     args = [binary, "--exact", case, "--nocapture", "--test-threads=1", "--color", "never"]
     if sys.platform == "win32":
@@ -206,7 +246,7 @@ def sample(binary, mode=None, blocks=0):
     require(peak > 0 and len(lines) == 1 and b"1 passed" in out, "Incomplete journey sample")
     result = {key: int(value) for key, value in re.findall(r"(\w+)=(\d+)", lines[0].decode("ascii"))}
     if mode:
-        require(result["blocks"] == blocks and result["residual"] == 0 and len(result) == 10, "Bad load sample")
+        require(result["blocks"] == blocks and result["residual"] == 0 and len(result) == (9 if recorder else 10), "Bad load sample")
         return {**result, "peak_rss_bytes": peak, "process_cpu_ns": cpu_ns}
     require(result["report_bytes"] == 5 and len(result) == 6, "Invalid measurement")
     return {**result, "peak_rss_bytes": peak}
@@ -224,6 +264,8 @@ def main():
     print("B2 source", head, sys.platform, MANIFEST, PACKAGE, flush=True)
     controls("b1", CONTROLS)
     controls("b2", B2_CONTROLS)
+    print("B3 source", head, sys.platform, MANIFEST, PACKAGE, flush=True)
+    controls("b3", B3_CONTROLS)
     binaries = suite()
     rows = []
     for i in range(30):
@@ -238,6 +280,11 @@ def main():
         for blocks in (256, 2560):
             print("B2 load", mode, json.dumps(sample(binaries["b2"], mode, blocks)))
     print("B2 verified", head, sys.platform, f"{len(B2_REQUIRED)} required cases, 5 controls, 8 release samples")
+
+    for mode in ("off", "events", "text"):
+        for blocks in (256, 2560):
+            print("B3 load", mode, json.dumps(sample(binaries["b3"], mode, blocks, recorder=True)))
+    print("B3 verified", head, sys.platform, f"{len(B3_REQUIRED)} required cases, 4 controls, 6 release samples")
 
 
 if __name__ == "__main__":

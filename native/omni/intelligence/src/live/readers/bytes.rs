@@ -5,45 +5,7 @@ use crate::{
 };
 use std::collections::HashMap;
 
-/// One source within the authorized attempt.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Channel {
-    /// Output pipe.
-    Stdout,
-    /// Error pipe.
-    Stderr,
-    /// Merged terminal stream.
-    Pty,
-}
-/// Explicit end state of this channel only.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum End {
-    /// No confirmation.
-    Unknown,
-    /// Source drained.
-    Complete,
-    /// Interrupted at source.
-    Interrupted,
-}
-/// Borrowed contiguous block in C1's authorized window, split at every source gap.
-pub struct Block<'a> {
-    /// Bound attempt.
-    pub attempt: &'a Attempt,
-    /// Producer channel.
-    pub channel: Channel,
-    /// Stable increasing block ordinal, including empty loss notices.
-    pub id: u64,
-    /// Offset of first available byte, excluding origin losses.
-    pub start: u64,
-    /// No copy per reader until explicitly queued.
-    pub data: &'a [u8],
-    /// Loss immediately before this block. None means unquantifiable.
-    pub lost_before: Option<u64>,
-    /// Cumulative loss through this block, if supplied.
-    pub dropped: Option<u64>,
-    /// Channel state after the last byte.
-    pub end: End,
-}
+pub use crate::source::{Block, Channel, End};
 /// At most one bounded answer per reader, dropped on interruption.
 #[derive(Debug)]
 pub struct Chunk {

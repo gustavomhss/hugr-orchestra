@@ -5,7 +5,7 @@ mod parse;
 use std::{fmt, io::Read};
 
 /// Metadata scoped to one execution. IDs never grant permission.
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Execution {
     /// Execution ID.
     pub id: String,
@@ -30,7 +30,7 @@ pub struct Execution {
 }
 
 /// Reference to one producer's bytes. The source supplies a separate binding.
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Artifact {
     /// Execution-relative opaque ID.
     pub id: String,
@@ -41,7 +41,7 @@ pub struct Artifact {
 }
 
 /// An observed process outcome, independent of later cleanup.
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Outcome {
     /// Closed v1 reason.
     pub reason: String,
@@ -59,7 +59,7 @@ impl Outcome {
 }
 
 /// Tree measurements. Absent metrics are unknown.
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Sample {
     /// Resident set size in bytes.
     pub rss_bytes: Option<u64>,
@@ -68,7 +68,7 @@ pub struct Sample {
 }
 
 /// Facts preserved from a v1 event.
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum Detail {
     /// Execution began.
     Started,
@@ -83,7 +83,7 @@ pub enum Detail {
 }
 
 /// An event in its owning trace. Execution identity is checked once on ingestion.
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Event {
     /// Original sequence, never renumbered.
     pub seq: u64,
