@@ -146,3 +146,7 @@ Na [tentativa 10](https://github.com/gustavomhss/hugr-orchestra/actions/runs/494
 ## Evidência local de testes na revisão de PR
 
 Na revisão nativa de PR, o Maestro inclui comprovantes locais de testes executados por ele e pelos seus filhos diretos de backend. O identificador da revisão inclui esses comprovantes. A mesma solicitação com evidência diferente ganha identidade própria. A repetição sem mudanças usa os fatos retidos. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]
+
+## Instruções do Maestro nativo
+
+O prompt padrão reúne regras permanentes, catálogos das capacidades anunciadas, procedimentos aplicáveis e estado do turno. A sessão preserva a base inteira. Uma solicitação sem ferramentas pode omitir equipe, guia e skills sem apagar essas fontes. O usuário pode continuar substituindo o prompt. Os motores hospedados conservam o caminho próprio de entrega.

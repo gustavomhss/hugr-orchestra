@@ -57,6 +57,7 @@ import { createJournalPublisher } from "./journal-publisher"
 import { validateHostedStream } from "./hosted-stream"
 import { Prompt } from "../prompt"
 import { ExecutionHost } from "./execution-host"
+import { instructionsForTurn } from "./maestro-instructions"
 import { toLLMMessages } from "./to-llm-message"
 import { SessionTitle } from "./title"
 import { ReadToolFileSystem } from "../../tool/read-filesystem"
@@ -246,8 +247,10 @@ const layer = Layer.effect(
           stepTools.advertises(tool.name) && (!scoped || scoped.scope.tools.includes(tool.name))),
       }
       const promptCacheKey = /^ses_[0-9a-f]{64}$/.test(session.id) ? session.id.slice(4) : session.id
-      const contextText = [system.baseline, workflow?.view.instructions].filter((part): part is string => !!part)
-      const systemText = agent.info?.system ? [agent.info.system, ...contextText] : contextText
+      const { system: systemText, context: contextText } = instructionsForTurn({
+        agent, system, tools: toolMaterialization?.definitions ?? [], history: context,
+        workflow: workflow?.view.instructions, terminal: isLastStep, recovery: attempt.terminal, hosted: !!host,
+      })
       // Only provider-model turns pass through the compaction transform; a hosted engine receives its history as is.
       const messages = model
         ? yield* compaction.transform({
