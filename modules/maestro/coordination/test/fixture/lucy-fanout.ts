@@ -26,6 +26,7 @@ export const run = <A, E>(
 export const NODES = [
   ["lucy-review", "lucy-review"],
   ["lucy-review/code", "lucy-review-code"],
+  ["lucy-review/pr", "lucy-review-pr"],
   ["lucy-review/rereview", "lucy-review-rereview"],
   ["lucy-review/release", "lucy-review-release"],
   ["lucy-review/prove", "lucy-review-prove"],

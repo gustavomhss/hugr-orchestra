@@ -13,7 +13,7 @@ import { ReviewOutcomes } from "@orchestra/core/review/outcomes"
 import { ReviewItem } from "@orchestra/core/review-toolkit/item"
 import { ReviewProbe } from "@orchestra/core/review-toolkit/probe"
 import type { SessionSchema, SessionStore } from "@orchestra/core/session"
-import type { SessionScope } from "@orchestra/core/session/scope"
+import { SessionScope } from "@orchestra/core/session/scope"
 import { SkillV2 } from "@orchestra/core/skill"
 import { Tool } from "@orchestra/core/tool/tool"
 import { ReviewResultV2 } from "../governance/review-result"
@@ -41,8 +41,8 @@ const eligible = {
   context: {
     intent: [{ text: "<intent>", line: "<source:line>" }],
     acceptance: [{ text: "<criterion>", line: "<source:line>" }],
-    invariants: "nothing found",
-    assumptions: "nothing found",
+    invariants: [{ text: "<constraint>", line: "<source:line>" }],
+    assumptions: [{ text: "<assumption>", line: "<source:line>" }],
   },
   overlays: { confirmed: [], declined: [], added: [] },
   slices: [],
@@ -332,11 +332,25 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
     "This turn returns only review-entry. The final review-result belongs to the finish turn. Use one exact JSON shape below, replacing placeholders with evidence. Omit absent optional fields. No extra keys or null values.",
     `Eligible shape: ${JSON.stringify(eligible)}`,
     `Blocked shape: ${JSON.stringify(blocked)}`,
-    'Each context field is an array of {"text":"...","line":"path:line"} or the literal "nothing found". Cite the supplied work card or PR text when appropriate. Confirmed and added overlays use {"id":"...","quote":"..."}, declined overlays use {"id":"...","reason":"..."}. Use slices of {"id":"...","paths":["..."]} only when needed. An optional raise is {"tier":"...","quote":"..."}.',
+    'For intent, acceptance, invariants and assumptions, put even one statement in an array of {"text":"...","line":"path:line"}. The only allowed string is "nothing found" when the evidence is absent. Never invent a source. Cite the supplied work card or PR text when appropriate. Confirmed and added overlays use {"id":"...","quote":"..."}, declined overlays use {"id":"...","reason":"..."}. Use slices of {"id":"...","paths":["..."]} only when needed. An optional raise is {"tier":"...","quote":"..."}.',
     `Reply with exactly one \`\`\`${TAGS.entry} block holding the entry record as JSON.`,
   ].join("\n\n")
   const entryReply = yield* runStage(lead, entryBrief, { key: "entry", finish: false })
-  const parsedEntry = ReviewResultV2.parseEntry(ReviewFanoutSupportV2.block(entryReply, TAGS.entry))
+  const rawEntry = ReviewFanoutSupportV2.block(entryReply, TAGS.entry)
+  let parsedEntry = ReviewResultV2.parseEntry(rawEntry)
+  const missing = !parsedEntry && quickPR && compactPR ? ReviewResultV2.missingCitations(rawEntry) : undefined
+  if (missing) {
+    const state = yield* input.store.scope(lead)
+    if (state?.prStage === "entry" && !SessionScope.exhausted(state)) {
+      const reply = yield* runStage(lead, [
+        "Stage: entry. Correct missing citations once, using only the evidence already supplied. Do not call tools or hunt.",
+        `Affected fields: ${missing.fields.map((field) => "context." + field).join(", ")}.`,
+        'For each affected field return [{"text":"<exact original statement>","line":"<source>:<positive line number>"}]. Keep every other value unchanged. If you cannot cite the statement, use the blocked entry shape.',
+        `Return the complete record in exactly one \`\`\`${TAGS.entry} block.`,
+      ].join("\n\n"), { key: "entry-citations", finish: false })
+      parsedEntry = missing.accept(ReviewFanoutSupportV2.block(reply, TAGS.entry))
+    }
+  }
   const scopedEntry = parsedEntry && authority ? ReviewFanoutSupportV2.scopeEntry(parsedEntry, authority) : undefined
   const returnedEntry = scopedEntry?.value ?? parsedEntry
   const capped = returnedEntry ? ReviewResultV2.capEntry(returnedEntry, lead) : undefined

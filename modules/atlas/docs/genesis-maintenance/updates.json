@@ -217,9 +217,9 @@
       "S3:s3-l1-maestro"
     ],
     "sources": {
-      "modules/maestro/coordination/src/seats/prompt/lucy.txt": "100644:35fc7cb01a5e8f7d718ee8195d140d822e6cebae"
+      "modules/maestro/coordination/src/seats/prompt/lucy.txt": "100644:db62c992106aedc69f9f05965219b7b240b66f65"
     },
-    "note": "The Maestro guide records native PR draft binding. The reviewer supplies judgment, coverage and explicit risks. The host assembles the recorded candidate facts. Review ownership and the published card contract are unchanged."
+    "note": "The Maestro guide records cited context fields and a single same-session correction for missing citations within the Quick PR entry allowance. Native finish drafts preserve host binding and reviewer ownership of judgment, coverage and risks."
   },
   {
     "decision": "retained",

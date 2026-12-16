@@ -1,5 +1,6 @@
 export * as ReviewResultV2 from "./review-result"
 
+import { isDeepStrictEqual } from "node:util"
 import { Option, Schema } from "effect"
 import { ReviewRouting } from "@orchestra/core/review/routing"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
@@ -344,6 +345,36 @@ const decodeVerifier = Schema.decodeUnknownOption(VerifierReturn)
 
 export function parseEntry(value: unknown) {
   return Option.getOrUndefined(decodeEntry(value, decodeOptions))
+}
+
+// Only uncited context prose is repairable. The shape probe is never admitted as evidence.
+export function missingCitations(value: unknown) {
+  if (!value || typeof value !== "object" || !("status" in value) || value.status !== "eligible" || !("context" in value)) return
+  const context = value.context
+  if (!context || typeof context !== "object" || Array.isArray(context)) return
+  const fields = ContextFields.filter((field) => {
+    const text: unknown = Object.getOwnPropertyDescriptor(context, field)?.value
+    return typeof text === "string" && text.trim() !== "" && text !== "nothing found"
+  })
+  if (!fields.length) return
+  const probe = Object.fromEntries(fields.map((field) => [field, []]))
+  if (!parseEntry({ ...value, context: { ...context, ...probe } })) return
+  return {
+    fields,
+    accept(reply: unknown) {
+      const next = parseEntry(reply)
+      if (next?.status !== "eligible") return next
+      const original: Record<string, unknown> = { ...next.context }
+      for (const field of fields) {
+        const lines = next.context[field]
+        if (lines === "nothing found" || lines.length !== 1) return
+        const citation = lines[0]
+        if (!citation || !/^\S.*:[1-9]\d*$/.test(citation.line)) return
+        original[field] = citation.text
+      }
+      return isDeepStrictEqual({ ...next, context: original }, value) ? next : undefined
+    },
+  }
 }
 
 export function parseLens(value: unknown) {
