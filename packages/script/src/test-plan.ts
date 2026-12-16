@@ -81,10 +81,12 @@ const UNTIMED_FLOOR = 1
 /** The bins `shard` prints. The floor lives here, so a test of this function is a test of the split CI runs. */
 export function plannedBins(timings: Timings, directory: string, platform: Platform) {
   if (directory === "apps/desktop") return desktopBins(timings, platform)
-  // Linux browser files use historical Windows weights until Linux cold reports supply their own.
+  // Linux keeps its historical estimator until a Linux cold report supplies real measurements.
   if (directory === "packages/app-shell") {
     const controls = browserControls(platform)
-    return balance(weigh(directory, timings.files[`${directory}:${platform}`] ?? timings.files[`${directory}:windows`] ?? {}, 0, UNTIMED_FLOOR), controls.length, controls)
+    const measured = timings.files[`${directory}:${platform}`]
+    const fallback = platform === "linux" ? timings.files[`${directory}:linux-estimate`] : undefined
+    return balance(weigh(directory, measured ?? fallback ?? {}, 0, UNTIMED_FLOOR), controls.length, controls)
   }
   if (directory === "modules/maestro/coordination" && platform === "windows") return maestroWindowsBins(timings)
   const weights = weigh(

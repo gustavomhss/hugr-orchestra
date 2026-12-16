@@ -164,9 +164,10 @@
       "S5:platform200:a-03"
     ],
     "sources": {
-      "packages/script/test/test-plan.test.ts": "100644:11b4202c0af46171972254d79f534598d49c2dad"
+      "packages/script/src/test-timings.json": "100644:4bfe424e9d7492d85d308cd6bb6c062b02ff2eed",
+      "packages/script/test/test-plan.test.ts": "100644:76d7603b2c7cbcb8f16f01abdd0b592c4ffa773c"
     },
-    "note": "P039 now records the separate Linux CLI, Server and client jobs verified by the planner tests. The six packages and eight-minute step limit are unchanged. The Windows grouping is unchanged. The four downstream documents retain the same inventory, ownership and maintenance boundaries. The Windows App browser adjustment adds a fourth anchored shard only. The planned groups preserve exact-once discovery, all Linux groups, existing native process controls, and the eight-minute step and ten-minute job limits. No canonical four-way execution or timing is established."
+    "note": "P039 now records the separate Linux CLI, Server and client jobs verified by the planner tests. The six packages and eight-minute step limit are unchanged. The Windows grouping is unchanged. The four downstream documents retain the same inventory, ownership and maintenance boundaries. The Windows App browser adjustment adds a fourth anchored shard only. The planned groups preserve exact-once discovery, all Linux groups, existing native process controls, and the eight-minute step and ten-minute job limits. The first canonical four-way run observed all 127 files and passed their assertions, but one job cancelled during teardown. Its per-file Windows measurements now rebalance the same four groups; the historical Linux estimate and prioritization of actual Linux reports are preserved. The refreshed groups have only a projected time budget until qualified through the canonical wrapper."
   },
   {
     "decision": "updated",

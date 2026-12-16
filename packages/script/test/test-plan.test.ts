@@ -161,7 +161,11 @@ describe("test shard planner", () => {
     expect(linuxBins.flatMap((bin) => bin.names).toSorted()).toEqual(files)
     expect(new Set(linuxBins.flatMap((bin) => bin.names)).size).toBe(files.length)
     for (const [index, bin] of linuxBins.entries()) expect(bin.names).toContain(appBrowserAnchors[index]!)
-    expect(linuxBins).toEqual(balance(weigh("packages/app-shell", timings.files["packages/app-shell:linux"] ?? timings.files["packages/app-shell:windows"] ?? {}, 0, 1), 3, appBrowserAnchors))
+    expect(linuxBins).toEqual(balance(weigh("packages/app-shell", timings.files["packages/app-shell:linux"] ?? timings.files["packages/app-shell:linux-estimate"] ?? {}, 0, 1), 3, appBrowserAnchors))
+    const fallback = timings.files["packages/app-shell:linux-estimate"]!
+    const refreshed = { ...timings, files: { ...timings.files, "packages/app-shell:linux": { ...fallback, "test-browser/lean-types.test.ts": 1000 } } }
+    expect(plannedBins(refreshed, "packages/app-shell", "linux")).not.toEqual(linuxBins)
+    expect(plannedBins(refreshed, "packages/app-shell", "windows")).toEqual(bins)
     expect(bins).toHaveLength(4)
     expect(bins.flatMap((bin) => bin.names).toSorted()).toEqual(files)
     expect(new Set(bins.flatMap((bin) => bin.names)).size).toBe(files.length)
