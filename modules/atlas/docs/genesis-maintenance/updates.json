@@ -350,10 +350,9 @@
       "S5:platform200:manifest"
     ],
     "sources": {
-      ".github/workflows/omni-artifacts.yml": "100644:bdec73e716126de6bc94a82e2b22088dc952eedf",
-      ".github/workflows/omni-mirror.yml": "100644:ddafb7c038f4f74e52e09123f13e48a47c09577b"
+      ".github/workflows/omni-artifacts.yml": "100644:bdec73e716126de6bc94a82e2b22088dc952eedf"
     },
-    "note": "Platform200 P030 runs the existing Windows ARM64 QA workload with pwsh. P034 syncs to the renamed hugr-fabric mirror. The A-03 Desktop guest selection, consumers, permissions, ownership and replay rules are unchanged."
+    "note": "Platform200 P030 runs the existing Windows ARM64 QA workload with pwsh. Desktop guest selection and consumer packaging remain unchanged."
   },
   {
     "decision": "updated",
@@ -363,11 +362,9 @@
       "S5:omni393.surface.records-05"
     ],
     "sources": {
-      "native/omni/.github/workflows/ci.yml": "100644:79cdc39f652604a3f15e75ffae039abe5f5259a5",
-      "native/omni/.github/workflows/release.yml": "100644:10a7ef3477fa0682b02cdd7b5a62f8da23081ace",
       "native/omni/bindings/node/npm/pack.mjs": "100644:31fb685833dcde0e6c61bd7175e2bf49e3aaa7e9"
     },
-    "note": "Mirror jobs use macOS 15. The packer reads exact tar member names with LF or CRLF, keeps the POSIX executable check and rejects unexpected files. The eight platform identities are unchanged."
+    "note": "The packer reads exact tar member names with LF or CRLF, keeps the POSIX executable check and rejects unexpected files. The eight platform identities are unchanged."
   },
   {
     "decision": "updated",
@@ -378,41 +375,11 @@
     ],
     "sources": {
       "native/omni/bindings/node/README.md": "100644:4cd3807144b0205918f168ccb3bb83d0aff4e1f7",
-      "native/omni/bindings/node/npm/README.md": "100644:c4c7a3fe28dfc36189ff4f9159bc260b7987a7b1",
       "native/omni/scripts/readme-check/blocks.mjs": "100644:49ea801e4917619eb46c70107411b826e32c93e8",
       "native/omni/scripts/readme-check/check.mjs": "100644:df3b1aeaf90329400a8fdc0db74db8f7d2e0155a",
-      "native/omni/scripts/readme-check/check.test.mjs": "100644:2db757ef2dcbaec2e6dce636ab0fdbd83ac288dc",
-      "native/omni/scripts/readme-check/run.mjs": "100644:b373b6a43c6b9785c72aa4c44788080e52b4e42c",
-      "native/omni/scripts/skill-check/foreign.txt": "100644:cd8562d9f05436a71e00243efac258b54d3ab96b"
+      "native/omni/scripts/readme-check/run.mjs": "100644:b373b6a43c6b9785c72aa4c44788080e52b4e42c"
     },
-    "note": "The README checks run the npm, Bun and Deno installs for published hugr-omni 0.1.0 in disposable projects. Remove the pre-release skip and its foreign identifier. Service commands still require their Linux receipts."
-  },
-  {
-    "decision": "updated",
-    "documents": [
-      "S5:omni393.surface.records-04",
-      "S5:omni393.surface.records-05",
-      "S5:omni393.surface.records-06",
-      "S5:omni393.surface.records-07",
-      "S5:omni393.surface.records-10"
-    ],
-    "sources": {
-      "native/omni/HANDOFF.md": "100644:af8ebda57259141cf0cd99ed9c52f79dff458046",
-      "native/omni/PLAN.md": "100644:ba3a2bf9e605229135c51004fd7320d415f83b9d",
-      "native/omni/skills/omni-release/SKILL.md": "100644:bc4280a21ca9eb0e9aa40eb8caa0392978b4dc6a",
-      "native/omni/skills/omni-release/references/mirror.md": "100644:4c8e6090c9c4a85e65be2b713edc07e855f85ced"
-    },
-    "note": "The release guide and handoff record the nine published 0.1.0 archives and renamed mirror. Performance is inconclusive and advisory only for those archives. Preserve the cancelled tag CI and verify publisher identity again before any future release."
-  },
-  {
-    "decision": "updated",
-    "documents": [
-      "S5:platform200:manifest"
-    ],
-    "sources": {
-      "modules/atlas/docs/genesis-maintenance/documents/s5/platform200-manifest.json": "100644:0162ba7da11bdf66eaf551b89f486993d43b1000"
-    },
-    "note": "The Platform200 overlay now locates P030 and P034 at b4fd6741 and preserves the historical records. All seven locators resolve at the same source. The downstream ownership, entry, maintenance and relations still apply."
+    "note": "The README checks exercise npm, Bun and Deno installs of published hugr-omni 0.1.0 in disposable projects. Service commands still require their Linux receipts."
   },
   {
     "decision": "updated",
@@ -487,5 +454,85 @@
       "packages/core/test/maestro-instructions.test.ts": "100644:2523137f6674990e032dd1b6787d7dd0748f28f0"
     },
     "note": "Native Maestro selects instructions from its permanent rules, effective tool catalogs, applicable procedures and turn state. Workflow instructions, approval, attribution, tool permissions, host delivery and historical baselines remain protected. Source spans allow request-only catalog omission. Trace usage remains inclusive. The guide, ownership notes and regressions document these boundaries."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S4:S4:L1:coverage-governance",
+      "S5:platform200:a-02",
+      "S5:platform200:b-04",
+      "S5:platform200:c-02",
+      "S5:platform200:manifest"
+    ],
+    "sources": {
+      ".github/workflows/fabric-sync.yml": "100644:ccd5977c1fe1f1dbc2543d122b9e1cb959148665",
+      ".github/workflows/omni-mirror.yml": "deleted",
+      ".github/workflows/omni-release-linux.yml": "deleted",
+      ".github/workflows/omni-service.yml": "deleted",
+      ".github/workflows/omni-session.yml": "deleted",
+      "packages/script/test/omni-mirror.test.ts": "deleted",
+      "script/omni-mirror.sh": "deleted",
+      "turbo.json": "100644:b97d2277abf0e3cb97806d89a4375b839abd254e"
+    },
+    "note": "Orchestra retired P034, its P192 exporter, replay tests and the associated Turbo input. The consumer workflow checks the source pin against Fabric main and proposes a downstream branch for review. Linux release qualification, service checks and session proofs now live in Fabric. The workflow inventory changes leave Atlas coverage policy intact."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.core.records-01",
+      "S5:omni393.core.records-02",
+      "S5:omni393.core.records-03",
+      "S5:omni393.core.records-04",
+      "S5:omni393.surface.records-01",
+      "S5:omni393.surface.records-04",
+      "S5:omni393.surface.records-05",
+      "S5:omni393.validation.records-04"
+    ],
+    "sources": {
+      "native/omni/.claude-plugin/plugin.json": "100644:a99be41b50ff64511e7e30a1e1966d734693cabc",
+      "native/omni/Cargo.toml": "100644:fef0b9f492ae56a1b21de82b87c3ec68415cae4a",
+      "native/omni/bindings/node/package.json": "100644:29af930212fba793f4e17496e98b9c9c71bb7529",
+      "native/omni/scripts/readme-check/check.test.mjs": "100644:19b220f443105f5e4d3ff51b99a6e12bbb26dbc7",
+      "native/omni/scripts/skill-check/foreign.txt": "100644:0cd704a0ee282d057b7044b3402c92bc23663ac3"
+    },
+    "note": "Cargo, plugin and Node metadata identify gustavomhss/hugr-fabric. The README test uses that repository URL and the skills dictionary drops the retired mirror key. The crate graph, public package names and runtime APIs remain unchanged."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.core.records-06",
+      "S5:omni393.surface.records-01",
+      "S5:omni393.surface.records-04",
+      "S5:omni393.surface.records-05",
+      "S5:omni393.surface.records-06",
+      "S5:omni393.surface.records-07",
+      "S5:omni393.surface.records-10"
+    ],
+    "sources": {
+      "native/omni/.github/workflows/ci.yml": "100644:c2efc111e470892aed08c2beea532e7385a43661",
+      "native/omni/.github/workflows/release.yml": "100644:9d3c1d7d78a69b4e0d36175cc11197cc12a837c3",
+      "native/omni/AGENTS.md": "100644:14c005642264cf696aa0fb57e408ebbad90b7c13",
+      "native/omni/HANDOFF.md": "100644:d48995dcb5bd6a168d6ae181760146b8f0f63c78",
+      "native/omni/PLAN.md": "100644:6f4cd7d12c032fe87fbd9c42a1d2d44d2e8836b8",
+      "native/omni/bindings/node/npm/README.md": "100644:593144915a5121a32909fcf4bcdb594dbf75040e",
+      "native/omni/skills/omni-core-change/SKILL.md": "100644:52494aede3c5bc02590d26ef3f35637cd588666b",
+      "native/omni/skills/omni-gates/SKILL.md": "100644:10e582d11fdd6aec4a41b3329670f414638fde93",
+      "native/omni/skills/omni-gates/references/ci-history.md": "100644:4b2635601edac19836ade40e5840cd535ceca930",
+      "native/omni/skills/omni-migrate/references/orchestra.md": "100644:bf8228e6f0f5a2d4aac5638a1a9f09b655fdaf5c",
+      "native/omni/skills/omni-release/SKILL.md": "100644:0981a7a8c656fd17eb8bf9c5651f09b85671b00b",
+      "native/omni/skills/omni-release/references/mirror.md": "100644:c531e6a63f8320bf9ece6ddfe62d0c738a309cfb"
+    },
+    "note": "Fabric a7eeae8fd6d251b0ff9c56b9aaaf165f3675da7b owns source review, PR checks and version tags. Fabric packaging reuses the same POSIX main archive across all eight native targets. The copied workflows under native/omni are reference files in Orchestra. The roadmap, handoff and release instructions preserve the nine published 0.1.0 archives and require separate approval and publisher verification for any future release."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:platform200:manifest"
+    ],
+    "sources": {
+      "modules/atlas/docs/genesis-maintenance/documents/s5/platform200-manifest.json": "100644:bc9c8ab88ab838bbf411cd79b9cab87392134495"
+    },
+    "note": "The Platform200 overlay records the successor to the removed P034 exporter at Orchestra 8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481. The seven locators use that revision and preserve the historical inventory. The relation, ownership, maintenance and navigation guides now distinguish Fabric release authority from Orchestra review of an imported tree."
   }
 ]
