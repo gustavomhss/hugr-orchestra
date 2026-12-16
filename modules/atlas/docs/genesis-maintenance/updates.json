@@ -118,6 +118,16 @@
     "note": "Patch matching now reports stale context as a typed failure during preparation. Session recovery can record the rejection before continuing. File mutation order, provider limits and the review requirement for unknown outcomes stay unchanged. The session guide records this boundary."
   },
   {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.subslice01.session-state-completion"
+    ],
+    "sources": {
+      "packages/core/test/session-runner.test.ts": "100644:b122e969da84497751c196548b3dad210036706e"
+    },
+    "note": "The default step ceiling test now isolates its provider and records the final request and count. The same 200 real runner turns, final tool prohibition, time limit and runtime contract remain in force."
+  },
+  {
     "decision": "updated",
     "documents": [
       "S3:s3-l1-maestro",
