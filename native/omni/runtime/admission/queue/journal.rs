@@ -22,6 +22,19 @@ impl Journal {
         Ok(())
     }
 
+    /// Fence service requests in the same namespace as command admissions.
+    /// The graph is not replayable. After a restart its key stays unavailable.
+    pub(crate) fn reserve_service_key(&self, key: &str, owner: &Session) -> Result<bool, Error> {
+        if self.lookup(key, None)?.is_some() {
+            return Ok(false);
+        }
+        Ok(self.connection.execute(
+            "INSERT INTO queued (request,fingerprint,session,mission,cause)
+             VALUES (?1,zeroblob(32),?2,?3,'service') ON CONFLICT(request) DO NOTHING",
+            params![key, owner.id, owner.mission],
+        )? == 1)
+    }
+
     pub(super) fn binding_at(&self, obligation: u64) -> Result<Option<Session>, Error> {
         Ok(self
             .connection
@@ -56,7 +69,9 @@ impl Journal {
         let Some((fingerprint, cause)) = row else {
             return Ok(None);
         };
-        if expected.is_some_and(|value| value.as_slice() != fingerprint.as_slice()) {
+        if expected
+            .is_some_and(|value| value.as_slice() != fingerprint.as_slice() || cause.as_deref() == Some("service"))
+        {
             return Err(Error::Conflict);
         }
         Ok(Some(match cause.as_deref() {

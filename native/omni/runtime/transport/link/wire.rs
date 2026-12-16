@@ -9,7 +9,7 @@ use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 const VERSION: &[u8] = b"HuGR-Fabric/1";
 const MAX: usize = 1 << 20;
 
-fn hello(expected: &Reference, connection: u64) -> Result<Vec<u8>, Error> {
+fn hello(expected: &Reference, connection: u64, data: Option<(u64, u64)>) -> Result<Vec<u8>, Error> {
     let mut bytes = Vec::from(VERSION);
     for s in [&expected.origin, &expected.key] {
         let len = u16::try_from(s.len()).map_err(|_| Error::Incompatible)?;
@@ -20,7 +20,72 @@ fn hello(expected: &Reference, connection: u64) -> Result<Vec<u8>, Error> {
         bytes.extend(s.as_bytes());
     }
     bytes.extend(connection.to_be_bytes());
+    bytes.push(u8::from(data.is_some()));
+    if let Some((position, offset)) = data {
+        bytes.extend(position.to_be_bytes());
+        bytes.extend(offset.to_be_bytes());
+    }
     Ok(bytes)
+}
+
+async fn check<S: AsyncRead + Unpin>(io: &mut S, expected: &[u8]) -> Result<(), Error> {
+    if io.read_u32().await? as usize != expected.len() {
+        return Err(Error::Incompatible);
+    }
+    let mut got = vec![0; expected.len()];
+    io.read_exact(&mut got).await?;
+    if got != expected {
+        return Err(Error::Incompatible);
+    }
+    Ok(())
+}
+
+async fn emit<S: AsyncWrite + Unpin>(io: &mut S, expected: &[u8]) -> Result<(), Error> {
+    io.write_u32(expected.len() as u32).await?;
+    io.write_all(expected).await?;
+    io.flush().await?;
+    Ok(())
+}
+
+async fn exchange<S: AsyncRead + AsyncWrite + Unpin>(io: &mut S, expected: &[u8], client: bool) -> Result<(), Error> {
+    // One stalled peer cannot indefinitely retain a half-open association.
+    tokio::time::timeout(std::time::Duration::from_secs(10), async {
+        if client {
+            emit(io, expected).await?;
+        }
+        check(io, expected).await?;
+        if !client {
+            emit(io, expected).await?;
+        }
+        Ok(())
+    })
+    .await
+    .map_err(|_| Error::Unavailable)?
+}
+
+pub(super) async fn negotiate_data<S: AsyncRead + AsyncWrite + Unpin>(
+    io: &mut S,
+    target: &Reference,
+    connection: u64,
+    position: usize,
+    offset: u64,
+    client: bool,
+) -> Result<(), Error> {
+    let expected = hello(target, connection, Some((position as u64, offset)))?;
+    exchange(io, &expected, client).await
+}
+
+/// Bind a second independently authenticated transport to this control
+/// connection and cursor before receiving any application bytes.
+pub async fn connect_data<S: AsyncRead + AsyncWrite + Unpin>(
+    mut io: S,
+    target: &Reference,
+    connection: u64,
+    position: usize,
+    offset: u64,
+) -> Result<S, Error> {
+    negotiate_data(&mut io, target, connection, position, offset, true).await?;
+    Ok(io)
 }
 
 pub(super) async fn negotiate<S: AsyncRead + AsyncWrite + Unpin>(
@@ -28,15 +93,8 @@ pub(super) async fn negotiate<S: AsyncRead + AsyncWrite + Unpin>(
     target: &Reference,
     connection: u64,
 ) -> Result<(), Error> {
-    let expected = hello(target, connection)?;
-    let mut got = vec![0; expected.len()];
-    io.read_exact(&mut got).await?;
-    if got != expected {
-        return Err(Error::Incompatible);
-    }
-    io.write_all(&expected).await?;
-    io.flush().await?;
-    Ok(())
+    let expected = hello(target, connection, None)?;
+    exchange(io, &expected, false).await
 }
 
 pub(super) async fn send_report<S: AsyncWrite + Unpin>(io: &mut S, report: Option<&Report>) -> Result<(), Error> {
@@ -71,14 +129,8 @@ pub struct Client<S>(Option<S>);
 impl<S: AsyncRead + AsyncWrite + Unpin> Client<S> {
     /// Bind an already privately authenticated channel from the trusted host.
     pub async fn connect(mut io: S, target: &Reference, connection: u64) -> Result<Self, Error> {
-        let expected = hello(target, connection)?;
-        io.write_all(&expected).await?;
-        io.flush().await?;
-        let mut response = vec![0; expected.len()];
-        io.read_exact(&mut response).await?;
-        if response != expected {
-            return Err(Error::Incompatible);
-        }
+        let expected = hello(target, connection, None)?;
+        exchange(&mut io, &expected, true).await?;
         Ok(Self(Some(io)))
     }
 

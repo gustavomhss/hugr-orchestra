@@ -1,0 +1,90 @@
+//! Read the binding at admission, never the current session binding.
+use super::{Error, Managed, Receipt, Report, Status, Worker};
+use rusqlite::{OptionalExtension, params};
+
+impl Managed {
+    /// Session ID, mission at admission and original binding version, if any.
+    pub async fn request_session(&self, key: &str) -> Result<Option<(String, Option<String>, String)>, Error> {
+        let key = key.to_owned();
+        self.owner
+            .call(move |worker| {
+                let db = &worker.journal.connection;
+                if !db.is_autocommit() {
+                    return Err(Error::RecoveryRequired);
+                }
+                Ok(db
+                    .query_row(
+                        "SELECT q.session,q.mission,a.version FROM queued q
+                 JOIN admission a ON a.request=q.request
+                 WHERE q.request=?1 AND q.session IS NOT NULL",
+                        [key],
+                        |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
+                    )
+                    .optional()?)
+            })
+            .await
+    }
+
+    /// Page admissions, ordered by monotone obligation. Pass zero initially
+    /// and the last receipt's obligation thereafter. Limit is 1 through 256.
+    pub async fn session_requests(&self, id: &str, after: u64, limit: u32) -> Result<Vec<(String, Report)>, Error> {
+        if id.is_empty() || !(1..=256).contains(&limit) || after > i64::MAX as u64 {
+            return Err(Error::Incompatible);
+        }
+        let id = id.to_owned();
+        self.owner
+            .call(move |worker| {
+                let db = &worker.journal.connection;
+                if !db.is_autocommit() {
+                    return Err(Error::RecoveryRequired);
+                }
+                let mut query = db.prepare(
+                    "SELECT a.request,a.obligation,a.owner,a.status,r.started,r.exit_code,r.cancelled,r.timed_out
+                 FROM admission a JOIN queued q ON q.request=a.request
+                 LEFT JOIN result r ON r.obligation=a.obligation
+                 WHERE q.session=?1 AND a.obligation>?2 ORDER BY a.obligation LIMIT ?3",
+                )?;
+                let mut rows = query.query(params![id, after, limit])?;
+                let mut results = Vec::new();
+                while let Some(row) = rows.next()? {
+                    let status = match row.get::<_, String>(3)?.as_str() {
+                        "open" => Status::Outstanding,
+                        "prevented" => Status::Prevented,
+                        "cleaned" => Status::Cleaned,
+                        _ => return Err(Error::Incompatible),
+                    };
+                    let receipt = Receipt {
+                        obligation: row.get(1)?,
+                        owner: row.get(2)?,
+                        status,
+                    };
+                    let mut report = Report::receipt_only(receipt);
+                    let started: Option<bool> = row.get(4)?;
+                    report.start_known |= started.is_some();
+                    report.started = started == Some(true);
+                    report.exit_code = row.get(5)?;
+                    report.cancelled = row.get::<_, Option<bool>>(6)?.unwrap_or_default();
+                    report.timed_out = row.get::<_, Option<bool>>(7)?.unwrap_or_default();
+                    worker.live_start(&mut report);
+                    results.push((row.get(0)?, report));
+                }
+                Ok(results)
+            })
+            .await
+    }
+}
+
+impl Worker {
+    // An individual root exit cannot prove the collective outcome, even
+    // when the pipeline consists of a single position.
+    pub(super) fn live_start(&self, report: &mut Report) {
+        if let Some((_, positions)) = self.active.get(&report.receipt.obligation)
+            && positions
+                .iter()
+                .any(|c| c.snapshot().creation == crate::execution::Creation::Started)
+        {
+            report.started = true;
+            report.start_known = true;
+        }
+    }
+}

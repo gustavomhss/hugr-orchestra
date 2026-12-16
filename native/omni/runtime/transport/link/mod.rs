@@ -1,9 +1,11 @@
 //! VINC1 only. The host supplies an already authenticated, private connection
 //! and vouches for both endpoints. A socket path or a local UID cannot do this.
+mod child;
 #[cfg(test)]
 mod tests;
 mod wire;
-pub use wire::{Client, read_block};
+pub use child::{ChildReply, serve_child};
+pub use wire::{Client, connect_data, read_block};
 
 use super::resume::Reference;
 use crate::owner::{Error, Managed};
@@ -99,7 +101,7 @@ impl<S: AsyncRead + AsyncWrite + Unpin> Link<S> {
 
     /// Consume the approved channel and its separately host-bound data stream.
     /// The data channel cannot extend the lifetime of a control connection.
-    pub async fn serve_with_data<D: AsyncWrite + Unpin>(
+    pub async fn serve_with_data<D: AsyncRead + AsyncWrite + Unpin>(
         mut self,
         mut data: D,
         position: usize,
@@ -108,7 +110,8 @@ impl<S: AsyncRead + AsyncWrite + Unpin> Link<S> {
         let _end = self.revoked.clone().drop_guard();
         let revoked = self.revoked.clone();
         let owner = self.owner.clone();
-        let key = self.target.key.clone();
+        let target = self.target.clone();
+        let connection = self.participant.connection;
         if !self.rights.observe {
             return Err(Error::Unavailable);
         }
@@ -118,7 +121,8 @@ impl<S: AsyncRead + AsyncWrite + Unpin> Link<S> {
             result=async {
                 wire::negotiate(&mut self.channel,&self.target,self.participant.connection).await?;
                 let pump=async move{
-                    if let Some(stream)=owner.streams(&key,position).await?{
+                    wire::negotiate_data(&mut data,&target,connection,position,offset,false).await?;
+                    if let Some(stream)=owner.streams(&target.key,position).await?{
                         let mut reader=stream.cursor(offset);
                         while let Some(block)=reader.next().await {
                             wire::send_block(&mut data,block).await?;
@@ -131,6 +135,7 @@ impl<S: AsyncRead + AsyncWrite + Unpin> Link<S> {
                 let control=self.commands();
                 tokio::pin!(control);
                 tokio::select!{
+                    biased;
                     result=&mut control=>result,
                     _=&mut pump=>control.await,
                 }

@@ -75,8 +75,11 @@ const steps = [
   // The suite on this OS.
   { name: "build", cmd: ["cargo", "build", "--workspace", "--bins"] },
   { name: "build addon", cmd: ["cargo", "build", "-p", "hugr-fabric-node"] },
-  { name: "Fabric native provider", cmd: ["cargo", "build", "--locked", "-p", "fabric-runtime-abi"] },
+  { name: "Fabric recovery evidence controls", cmd: ["node", "--test", "runtime/qa/evidence/controls.test.mjs"] },
+  { name: "Fabric native provider", cmd: ["cargo", "build", "--locked", "-p", "fabric-runtime-abi", "-p", "fabric-runtime-typescript"] },
   { name: "installed C consumer", on: ["linux", "darwin"], cmd: ["node", "runtime/qa/consumers/installed.mjs"] },
+  { name: "installed Python runtime", cmd: ["python3", "runtime/sdk/python/qualify.py", "--profile", resolve(target, "debug")] },
+  { name: "installed Node runtime", cmd: ["node", "runtime/sdk/typescript/qualify.mjs", "--profile", resolve(target, "debug")] },
   { name: "installed Fabric CLI", cmd: ["node", "--test", "runtime/qa/qualification/cli.test.mjs"] },
   // The teeth of the docs-block checker. Its run cases need the workspace binaries and the addon built above, and network
   // once for TypeScript; the lint lane already fetches TypeScript, so Linux only.
@@ -93,6 +96,13 @@ const steps = [
 
   { name: "quarantine (bun Windows)", on: ["windows"], cmd: bun("test", "bindings/node/test/quarantine-windows.test.ts"), env: checkoutSupervisor },
   { name: "selective stop (bun Windows)", on: ["windows"], cmd: bun("test", "bindings/node/test/selective-stop-windows.test.ts"), env: checkoutSupervisor },
+
+  // Isolate the unpublished cryptographic provider from ordinary builds.
+  ...(process.env.GITHUB_EVENT_NAME === "workflow_dispatch" && !filter.length ? [
+    { name: "Fabric LIB1 isolated provider", on: lint,
+      cmd: ["cargo", "test", "--locked", "--manifest-path", "runtime/transport/link/qualification/Cargo.toml",
+        "--target-dir", resolve(target, "link-qualification")] },
+  ] : []),
 
   // Release only.
   { name: "musl executables", on: ["linux"], release: true, cmd: ["cargo", "build", "--release", "-p", "fabric-supervisor", "-p", "fabric-service", "--target", "x86_64-unknown-linux-musl"] },

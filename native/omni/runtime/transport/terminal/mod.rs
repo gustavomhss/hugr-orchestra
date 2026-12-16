@@ -29,6 +29,16 @@ pub struct Keyboard {
 }
 
 impl Keyboard {
+    /// Monotone control version, required for every input or transfer.
+    pub fn version(&self) -> u64 {
+        self.control.version()
+    }
+
+    /// Current keyboard holder, if connected.
+    pub fn holder(&self) -> Option<&Participant> {
+        self.control.holder()
+    }
+
     /// Attach to one real terminal. Store this with its owner, never with a reader.
     pub fn attach(terminal: Arc<Terminal>) -> Self {
         let (keyboard, mut queue) = Self::open();

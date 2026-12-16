@@ -1,4 +1,5 @@
 //! Internal trusted host entry. No calls on the private path touch this module.
+mod history;
 mod prepared;
 mod run;
 pub use prepared::ExecOptions;
@@ -158,20 +159,7 @@ impl Managed {
                     return Ok(None);
                 };
                 let mut report = w.journal.report(receipt)?;
-                if let Some((_, positions)) = w.active.get(&receipt.obligation)
-                    && let Some(first) = positions.first()
-                {
-                    let state = first.snapshot();
-                    if state.creation == crate::execution::Creation::Started {
-                        report.started = true;
-                        report.start_known = true;
-                    }
-                    if positions.len() == 1
-                        && let Some(exit) = state.root
-                    {
-                        report.exit_code = exit.code;
-                    }
-                }
+                w.live_start(&mut report);
                 Ok(Some(report))
             })
             .await

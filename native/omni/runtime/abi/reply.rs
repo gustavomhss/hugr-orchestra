@@ -4,12 +4,17 @@ use std::{any::Any, ptr};
 
 use crate::raw as c;
 mod child;
+mod managed;
+mod pipeline;
+mod request;
 use hugr_fabric::{Data, Error, ErrorCode, Exit, Reason, RunOutput};
 
 pub(crate) struct Reply {
     pub(crate) code: u32,
     pub(crate) kind: u32,
     pub(crate) bytes: usize,
+    resource: Option<crate::access::Resource>,
+    resource_kind: u32,
     value: *const core::ffi::c_void,
     error: *const c::ErrorView,
     storage: Vec<Box<dyn Any>>,
@@ -39,6 +44,8 @@ impl Reply {
             code: c::ERROR_OK,
             kind,
             bytes: 0,
+            resource: None,
+            resource_kind: c::RESOURCE_NONE,
             value: ptr::null(),
             error: ptr::null(),
             storage: Vec::new(),
@@ -46,7 +53,14 @@ impl Reply {
     }
 
     pub(crate) fn needs_result(&self) -> bool {
-        self.code != c::ERROR_OK || !self.value.is_null()
+        self.code != c::ERROR_OK || !self.value.is_null() || self.resource.is_some()
+    }
+
+    pub(crate) fn claim(&mut self, expected: u32) -> crate::Call<crate::access::Resource> {
+        if self.resource_kind != expected || expected == c::RESOURCE_NONE {
+            return Err(c::STATUS_WRONG_TYPE);
+        }
+        self.resource.take().ok_or(c::STATUS_INVALID_REFERENCE)
     }
 
     // Internal only: records are assembled below from owned storage, never copied from the caller.
@@ -176,7 +190,7 @@ impl Reply {
         c::ResultView {
             struct_size: size_of::<c::ResultView>() as u32,
             kind: self.kind,
-            resource_kind: c::RESOURCE_NONE,
+            resource_kind: self.resource_kind,
             value: self.value,
             error: self.error,
         }

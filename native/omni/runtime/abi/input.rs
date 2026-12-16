@@ -62,6 +62,14 @@ impl Inputs {
         self.array(value.data, value.len)
     }
 
+    pub(crate) fn text(&self, value: c::Bytes) -> Call<String> {
+        let text = std::str::from_utf8(self.bytes(value)?).map_err(|_| BAD)?;
+        if text.contains('\0') {
+            return Err(BAD);
+        }
+        Ok(text.to_owned())
+    }
+
     fn string(&self, arg: c::Bytes, native: bool) -> Call<OsString> {
         let bytes = self.bytes(arg)?;
         if !native {
@@ -81,13 +89,11 @@ impl Inputs {
         #[cfg(windows)]
         {
             use std::os::windows::ffi::OsStringExt;
-            if !bytes.len().is_multiple_of(2) {
+            let (pairs, tail) = bytes.as_chunks::<2>();
+            if !tail.is_empty() {
                 return Err(BAD);
             }
-            let units: Vec<_> = bytes
-                .chunks_exact(2)
-                .map(|p| u16::from_le_bytes([p[0], p[1]]))
-                .collect();
+            let units: Vec<_> = pairs.iter().copied().map(u16::from_le_bytes).collect();
             if units.contains(&0) {
                 return Err(BAD);
             }

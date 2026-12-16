@@ -3,6 +3,21 @@ use super::{Reply, c};
 use hugr_fabric::{ControlMember, Data, FreezeOutcome, ProcessInfo, SelectiveStopOutcome, Stream};
 
 impl Reply {
+    pub(crate) fn positioned(stream: u32, bytes: Vec<u8>, lost_before: u64, position: u64) -> Self {
+        let mut reply = Self::empty(c::KIND_OUTPUT_ITEM);
+        let data = reply.buffer(bytes);
+        let next_position = reply.buffer(position.to_be_bytes().to_vec());
+        let base = c::OutputItem {
+            struct_size: size_of::<c::OutputItemJ6>() as u32,
+            stream,
+            format: c::ITEM_FORMAT_BINARY_CHUNK,
+            flags: if lost_before != 0 { c::OUTPUT_HAS_LOST_BEFORE } else { 0 },
+            lost_before,
+            data,
+        };
+        reply.value(c::OutputItemJ6 { base, next_position });
+        reply
+    }
     pub(crate) fn exited(exit: hugr_fabric::Exit) -> Self {
         let mut reply = Self::empty(c::KIND_EXIT);
         reply.value = reply.exit(exit).cast();

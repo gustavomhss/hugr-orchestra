@@ -66,7 +66,7 @@ pub(super) async fn run(options: Options, program: &OsStr, argv: &[OsString]) ->
     let result = host.run_with(&key, program, &args, options).await;
     let closed = host.close().await;
     let report = result.map_err(explain)?;
-    let exit = render(&key, report, false)?;
+    let exit = render(&key, report, Destination::Run)?;
     closed.map_err(explain)?;
     Ok(exit)
 }
@@ -81,10 +81,16 @@ pub(super) async fn status(origin: Option<PathBuf>, key: String) -> Reply {
         .map_err(explain)?
         .ok_or("no retained record. Start is unknown. No command was sent")?;
     closed.map_err(explain)?;
-    render(&key, report, true)
+    render(&key, report, Destination::Status)
 }
 
-fn render(key: &str, report: Report, query: bool) -> Reply {
+enum Destination {
+    Run,
+    Status,
+    Host,
+}
+
+fn render(key: &str, report: Report, destination: Destination) -> Reply {
     let outcome = match report.receipt.status {
         Status::Prevented => "not started".to_owned(),
         _ if report.timed_out => "timed out".to_owned(),
@@ -108,6 +114,11 @@ fn render(key: &str, report: Report, query: bool) -> Reply {
         ""
     };
     let line = format!("{key} · {outcome} · {cleanup}{quality}\n");
+    if matches!(destination, Destination::Host) {
+        write(io::stderr(), line.as_bytes())?;
+        return Ok(ExitCode::SUCCESS);
+    }
+    let query = matches!(destination, Destination::Status);
     if query {
         write(io::stdout(), line.as_bytes())?;
     } else {
@@ -126,4 +137,47 @@ fn render(key: &str, report: Report, query: bool) -> Reply {
     } else {
         code(report.exit_code, success)
     })
+}
+
+// Only used as a child of the trusted host. This process has no authority
+// over a local directory. The host controls the grant on its end of the pipe.
+pub(super) async fn host_link(args: &[OsString]) -> Reply {
+    use fabric_runtime::transport::{link::Client, resume::Reference};
+    use tokio::io::{join, stdin, stdout};
+
+    let [action, origin, key, connection] = args else {
+        return Err("expected host action, origin, request key and connection".into());
+    };
+    if action != "status" && action != "stop" {
+        return Err("unknown host action".into());
+    }
+    let reference = Reference {
+        origin: super::value(origin)?,
+        key: super::value(key)?,
+    };
+    let connection = super::value(connection)?
+        .parse::<u64>()
+        .map_err(|_| "invalid connection")?;
+    let mut client = Client::connect(join(stdin(), stdout()), &reference, connection)
+        .await
+        .map_err(explain)?;
+    if action == "stop" {
+        let accepted = client.stop().await.map_err(explain)?;
+        client.close().await.map_err(explain)?;
+        let message = if accepted {
+            "stop requested"
+        } else {
+            "no active request"
+        };
+        write(io::stderr(), format!("{} · {message}\n", reference.key).as_bytes())?;
+        Ok(ExitCode::SUCCESS)
+    } else {
+        let report = client.lookup().await.map_err(explain)?;
+        client.close().await.map_err(explain)?;
+        render(
+            &reference.key,
+            report.ok_or("no retained record. Start is unknown")?,
+            Destination::Host,
+        )
+    }
 }

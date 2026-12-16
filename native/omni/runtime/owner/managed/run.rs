@@ -76,7 +76,10 @@ impl Managed {
     ) -> Result<Report, Error> {
         let limits = ExecOptions::default();
         let prepared = self
-            .prepare(key, options, expected, &limits, |intent| intent.command(program, args))
+            .prepare(key, options, expected, &limits, |intent| {
+                intent.field("command.native.v1", &[]);
+                intent.command(program, args);
+            })
             .await?;
         let mut command = Command::new(program);
         command.args(args);
@@ -124,6 +127,7 @@ impl Managed {
         let limits = ExecOptions::default();
         let prepared = self
             .prepare(key, options, expected, &limits, |intent| {
+                intent.field("pipeline.native.v1", &(commands.len() as u64).to_be_bytes());
                 for (program, args) in commands {
                     intent.command(program, args);
                 }
@@ -231,7 +235,7 @@ impl Managed {
 async fn run(prepared: Prepared, command: Command, limits: ExecOptions) -> Result<Report, Error> {
     tokio::spawn(async move {
         let owner = prepared.owner.clone();
-        let (receipt, result) = perform(prepared, vec![command], limits).await?;
+        let (receipt, result) = perform(prepared, vec![command], limits, true).await?;
         let Some(mut result) = result else {
             return owner.call(move |w| w.journal.report(receipt)).await;
         };
@@ -255,12 +259,12 @@ async fn pipe(
     commands: Vec<Command>,
     limits: ExecOptions,
 ) -> Result<(Receipt, Option<pipeline::Report>), Error> {
-    if commands.len() < 2 {
+    if commands.is_empty() {
         return Err(Denial::Invalid.into());
     }
     tokio::spawn(async move {
         let owner = prepared.owner.clone();
-        let (receipt, result) = perform(prepared, commands, limits).await?;
+        let (receipt, result) = perform(prepared, commands, limits, false).await?;
         let Some(outcome) = result else {
             return Ok((receipt, None));
         };
@@ -278,13 +282,14 @@ async fn perform(
     prepared: Prepared,
     commands: Vec<Command>,
     limits: ExecOptions,
+    single_command: bool,
 ) -> Result<(Receipt, Option<pipeline::Report>), Error> {
     let owner = prepared.owner.clone();
     let deadline = prepared.options.deadline;
     let (receipt, work) = prepared.admit(commands.len()).await?;
     let Some(work) = work else { return Ok((receipt, None)) };
     let mut pipe = Pipeline::new(commands);
-    if work.len() == 1 {
+    if single_command {
         pipe.command_capture();
     }
     pipe.timeout = deadline.map(|d| d.saturating_duration_since(std::time::Instant::now()));

@@ -1,10 +1,17 @@
 //! Internal C ABI implementation. The complete v1 provider must pass CAP1 before publication.
 
+mod access;
 mod child;
+pub use access::Host;
 mod entries;
 mod input;
+mod intent;
+mod pipeline;
 mod queue;
 mod reply;
+mod requests;
+mod sessions;
+mod state;
 mod tree;
 
 use std::sync::LazyLock;

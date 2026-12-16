@@ -14,6 +14,9 @@ use std::sync::{Arc, Mutex};
 use tokio::sync::{Mutex as AsyncMutex, oneshot};
 
 const INVALID: u32 = c::STATUS_INVALID_ARGUMENT;
+mod managed;
+use managed::ManagedReader;
+pub(crate) use managed::open;
 
 pub(crate) struct Live {
     pub(crate) context: u64,
@@ -25,6 +28,7 @@ pub(crate) struct Live {
 }
 
 enum Reader {
+    Managed(Box<ManagedReader>),
     Chunks(hugr_fabric::Output),
     Lines(hugr_fabric::Lines),
 }
@@ -154,6 +158,7 @@ pub(crate) unsafe extern "C" fn output(
 
 async fn next(reader: &mut Reader) -> Reply {
     match reader {
+        Reader::Managed(owned) => owned.next().await,
         Reader::Chunks(chunks) => match chunks.next().await {
             None => Reply::empty(c::KIND_END),
             Some(Ok(chunk)) => Reply::chunk(chunk.stream, chunk.data, chunk.lost_before, None),

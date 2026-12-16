@@ -16,7 +16,7 @@ path = "main.rs"
 getrandom = "=0.3.4"
 fabric-runtime = { path = ".." }
 hugr-fabric = { path = "../../crates/hugr-fabric" }
-tokio = { workspace = true, features = ["rt", "time", "macros"] }
+tokio = { workspace = true, features = ["rt", "time", "macros", "io-std", "io-util"] }
 
 [lints]
 workspace = true

@@ -77,6 +77,10 @@ async fn c1_2e_api_singleton() -> Result<(), Error> {
     });
     let plan = Plan::new(vec![api]).map_err(|_| Error::Conflict)?;
     let deadline = Instant::now() + Duration::from_secs(30);
+    assert_eq!(
+        owner.up_bound("A", "test", "stale", plan.clone(), deadline).await,
+        Err(Failure::Binding)
+    );
     let (a, b) = tokio::join!(
         owner.up("A", "test", plan.clone(), deadline),
         owner.up("B", "test", plan, deadline)
@@ -154,6 +158,7 @@ async fn c1_2f_api_recovery() -> Result<(), Error> {
     owner.update_pressure(Pressure::Normal).await?;
     let second = observed(&mut changes, ServiceState::Ready).await?;
     assert_ne!(second.attempt, original);
+    assert!(!owner.stop_service_attempt("test", "api", original).await?);
     assert_eq!(
         owner.service_history("test").await?.first().map(|s| s.attempt),
         Some(original)

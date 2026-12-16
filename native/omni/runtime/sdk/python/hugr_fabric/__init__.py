@@ -1,0 +1,26 @@
+"""HuGR Fabric for Python. A command is always an argument sequence."""
+from ._child import Child
+from ._data import Chunk, CommandNotFoundError, Exit, FabricError, MemoryLimit, Output, ProcessInfo
+from ._driver import driver as _driver
+from ._pipeline import Pipeline, Stage, pipeline_start as _pipeline
+from ._request import run_start as _run
+from . import aio
+
+
+def run(argv, **options) -> Output:
+    """Run one private command. Durations are seconds. Use text=False for bytes."""
+    return _run(_driver(), argv, **options).result()
+
+
+def pipe(stages, **options) -> Pipeline:
+    """Run direct pipes and preserve every stage's status and diagnostics."""
+    return _pipeline(_driver(), stages, **options).result()
+
+
+def spawn(argv, **options) -> Child:
+    """Own a private child. Use 'with' for confirmed tree cleanup."""
+    return Child(argv, **options)
+
+
+__all__ = ["run", "pipe", "spawn", "aio", "Child", "Chunk", "CommandNotFoundError",
+           "Exit", "FabricError", "MemoryLimit", "Output", "Pipeline", "ProcessInfo", "Stage"]

@@ -17,6 +17,19 @@ pub(crate) fn table() -> c::ApiV1 {
         take: Some(take),
         operation_cancel: Some(operation_cancel),
         result_view: Some(result_view),
+        result_claim: Some(crate::access::claim),
+        origin_connect_start: Some(crate::access::connect),
+        mission_create_start: Some(crate::sessions::mission),
+        session_create_start: Some(crate::sessions::session),
+        session_mission_start: Some(crate::sessions::bind),
+        session_end_start: Some(crate::sessions::end),
+        mission_complete_start: Some(crate::sessions::complete),
+        mission_cancel_start: Some(crate::sessions::cancel),
+        link_approve_start: Some(crate::access::approve),
+        link_wait_start: Some(crate::access::wait),
+        link_confirm_start: Some(crate::access::confirm),
+        access_grant_start: Some(crate::access::grant),
+        access_revoke_start: Some(crate::access::revoke),
         release: Some(release),
         run_start: Some(run_start),
         spawn: Some(crate::child::spawn),
@@ -32,6 +45,10 @@ pub(crate) fn table() -> c::ApiV1 {
         control_members_start: Some(crate::tree::members),
         stop_selected_start: Some(crate::tree::selected),
         freeze_member_start: Some(crate::tree::freeze),
+        pipeline_start: Some(crate::pipeline::start),
+        request_cancel_start: Some(crate::requests::cancel),
+        state_read_start: Some(crate::state::read),
+        output_open_start: Some(crate::child::open),
         ..Default::default()
     }
 }
@@ -172,7 +189,11 @@ unsafe extern "C" fn run_start(
         initialize(operation, error)?;
         // SAFETY: run_start borrows all nested request regions until this call returns.
         let inputs = unsafe { Inputs::new() };
-        let mut command = inputs.run(inputs.prefix(request)?)?;
+        let request = inputs.prefix(request)?;
+        if request.flags & c::RUN_MANAGED != 0 {
+            return crate::requests::run(context, correlation, operation, &inputs, request);
+        }
+        let mut command = inputs.run(request)?;
         let op = queue::submit(context, correlation, |token| async move {
             if token.is_cancelled() {
                 return Reply::failure(c::ERROR_ABORTED, "Cancelled before launch.".into());

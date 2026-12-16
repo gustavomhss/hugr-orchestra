@@ -101,7 +101,6 @@ struct Executor {
 }
 
 struct Group {
-    key: String,
     owner: Session,
     plan: Plan,
     scopes: Vec<String>,
@@ -184,6 +183,8 @@ impl Instance {
 #[derive(Default)]
 pub(crate) struct Services {
     sequence: u64,
+    keys: BTreeMap<String, u64>,
+    active: BTreeSet<u64>,
     groups: BTreeMap<u64, Group>,
     instances: BTreeMap<Key, Instance>,
     history: Vec<Service>,
@@ -210,11 +211,15 @@ impl Services {
                 s.id == id
             }
         };
-        for group in self.groups.values() {
-            if matches(&group.owner) && group.outcome.borrow().is_none() {
+        self.active.retain(|seq| {
+            if let Some(group) = self.groups.get(seq)
+                && matches(&group.owner)
+            {
                 group.outcome.send_replace(Some(Err(Failure::Binding)));
+                return false;
             }
-        }
+            true
+        });
         let mut pending: BTreeSet<_> = self
             .instances
             .iter()
@@ -237,6 +242,7 @@ impl Services {
             }
             for key in next {
                 if let Some(s) = self.instances.get_mut(&key) {
+                    s.users.clear();
                     s.stop();
                 }
                 pending.remove(&key);

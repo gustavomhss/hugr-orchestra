@@ -19,6 +19,7 @@ Run one program or pipe programs together without a shell.
   fabric run [--timeout-ms N] -- PROGRAM [ARG ...]
   fabric pipe [--timeout-ms N] -- FIRST [ARG ...] :: SECOND [ARG ...]
   fabric run --origin DIR --name KEY [--session ID] -- PROGRAM [ARG ...]
+  fabric pipe --origin DIR --name KEY [--session ID] -- FIRST :: SECOND
   fabric status --origin DIR KEY
   fabric mission new NAME [--concurrency N [--reserve-interactive N]]
   fabric mission list | complete ID | cancel ID
@@ -105,6 +106,9 @@ async fn dispatch(words: Vec<OsString>) -> Reply {
     if action == "--help" || action == "-h" {
         return write(io::stdout(), USAGE.as_bytes()).map(|()| ExitCode::SUCCESS);
     }
+    if action == "host-link" {
+        return managed::host_link(rest).await;
+    }
     if action == "mission" || action == "session" || action == "resources" {
         return workspace::dispatch(&value(action)?, rest).await;
     }
@@ -123,7 +127,7 @@ async fn dispatch(words: Vec<OsString>) -> Reply {
     }
     if action == "pipe" {
         if options.name.is_some() || options.session.is_some() || options.origin.is_some() {
-            return Err("the pipe command requires a private pipeline".into());
+            return pipeline::named(args, options).await;
         }
         return pipeline::run(args, options.timeout).await;
     }

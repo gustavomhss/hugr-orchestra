@@ -137,6 +137,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "fabric-runtime-typescript"
+version = "0.1.0"
+dependencies = [
+ "fabric-runtime-sdk",
+ "napi",
+ "napi-build",
+ "napi-derive",
+]
+
+[[package]]
 name = "fabric-service"
 version = "0.1.0"
 dependencies = [

@@ -27,12 +27,7 @@ impl Worker {
                 }
             }
         }
-        let active: Vec<_> = services
-            .groups
-            .iter()
-            .filter(|(_, g)| g.outcome.borrow().is_none())
-            .map(|(sequence, _)| *sequence)
-            .collect();
+        let active = std::mem::take(&mut services.active);
         for sequence in active {
             let Some(mut group) = services.groups.remove(&sequence) else {
                 continue;
@@ -42,6 +37,8 @@ impl Worker {
                 let outcome = result.and_then(|state| state.ok_or(Failure::Unavailable));
                 services.detach(&group, sequence, outcome.is_ok());
                 group.outcome.send_replace(Some(outcome));
+            } else {
+                services.active.insert(sequence);
             }
             services.groups.insert(sequence, group);
         }

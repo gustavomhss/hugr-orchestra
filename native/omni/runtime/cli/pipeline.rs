@@ -5,7 +5,9 @@ use std::io::{self, Read, Write};
 use std::process::ExitCode;
 use std::time::Duration;
 
-use fabric_runtime::execution::pipeline::{Outcome, Pipeline};
+use super::managed::{directory, explain, slots};
+use fabric_runtime::execution::pipeline::{Outcome, Pipeline, Report};
+use fabric_runtime::owner::{Managed, RunOptions};
 use hugr_fabric::Command;
 
 use super::{Reply, write};
@@ -67,8 +69,51 @@ pub(super) async fn run(args: &[OsString], timeout: Option<Duration>) -> Reply {
         .await
         .map_err(|e| format!("invalid pipeline · {e:?}"))?;
     let forwarded = forwarding.await.map_err(|e| format!("stdout worker · {e}"))?;
+    forwarded.map_err(|e| format!("writing stdout · {e}"))?;
+    render(&report)
+}
+
+pub(super) async fn named(args: &[OsString], options: super::Options) -> Reply {
+    let key = options.name.ok_or("managed pipeline requires --name KEY")?;
+    let stages = split(args)?;
+    let mut commands = Vec::with_capacity(stages.len());
+    for stage in stages {
+        let mut words = stage
+            .into_iter()
+            .map(|word| word.to_str().map(str::to_owned))
+            .collect::<Option<Vec<_>>>()
+            .ok_or("managed pipelines require UTF-8 arguments")?
+            .into_iter();
+        commands.push((words.next().ok_or("missing program")?, words.collect()));
+    }
+    let settings = RunOptions {
+        session: options.session,
+        timeout: options.timeout,
+        ..RunOptions::default()
+    };
+    let host = Managed::open(directory(options.origin)?, "local".into(), slots()?)
+        .await
+        .map_err(explain)?;
+    let result = host.pipe(&key, &commands, settings).await;
+    let closed = host.close().await;
+    let (receipt, report) = result.map_err(explain)?;
+    closed.map_err(explain)?;
+    let report = report.ok_or_else(|| format!("{key} · existing pipeline · {:?} · no new dispatch", receipt.status))?;
+    if let Some(output) = &report.output {
+        write(io::stdout(), &output.data)?;
+        if !output.complete {
+            write(
+                io::stderr(),
+                format!("fabric: incomplete output · {} bytes dropped\n", output.dropped).as_bytes(),
+            )?;
+        }
+    }
+    render(&report)
+}
+
+fn render(report: &Report) -> Reply {
     for (index, stage) in report.stages.iter().enumerate() {
-        let label = format!("stage {}/{}", index + 1, stages.len());
+        let label = format!("stage {}/{}", index + 1, report.stages.len());
         let mut err = io::stderr().lock();
         write(&mut err, &stage.diagnostic.data)?;
         if !stage.diagnostic.complete && stage.diagnostic.dropped > 0 {
@@ -95,7 +140,6 @@ pub(super) async fn run(args: &[OsString], timeout: Option<Duration>) -> Reply {
             write(&mut err, format!("fabric: {label} · {reason}\n").as_bytes())?;
         }
     }
-    forwarded.map_err(|e| format!("writing stdout · {e}"))?;
     if !report.cleanup {
         return Err("tree cleanup unconfirmed".into());
     }

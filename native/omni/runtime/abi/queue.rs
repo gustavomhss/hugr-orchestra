@@ -16,7 +16,7 @@ static NEXT: AtomicU64 = AtomicU64::new(1);
 static HANDLES: LazyLock<Mutex<HashMap<u64, Entry>>> = LazyLock::new(Mutex::default);
 static EXECUTOR: OnceLock<Result<Runtime, std::io::Error>> = OnceLock::new();
 
-fn fresh() -> Call<u64> {
+pub(crate) fn fresh() -> Call<u64> {
     NEXT.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |key| key.checked_add(1))
         .map_err(|_| c::STATUS_BRIDGE_FAILURE)
 }
@@ -31,6 +31,56 @@ enum Entry {
     Result(Reply),
     Child(Arc<crate::child::Live>),
     Cursor(Arc<crate::child::Cursor>),
+    Resource(crate::access::Resource),
+}
+
+pub(crate) fn install(id: u64, binding: crate::access::Binding) -> Call<()> {
+    let table = lock(&HANDLES)?;
+    let local = context(&table, id)?;
+    let mut state = lock(&local.state)?;
+    if state.closed {
+        return Err(c::STATUS_CONTEXT_CLOSED);
+    }
+    if state.binding.is_some() {
+        return Err(c::STATUS_BUSY);
+    }
+    state.binding = Some(binding);
+    Ok(())
+}
+
+pub(crate) fn binding(id: u64) -> Call<Option<crate::access::Binding>> {
+    let table = lock(&HANDLES)?;
+    let local = context(&table, id)?;
+    let state = lock(&local.state)?;
+    if state.closed {
+        return Err(c::STATUS_CONTEXT_CLOSED);
+    }
+    Ok(state.binding.clone())
+}
+
+pub(crate) fn resource(id: u64) -> Call<crate::access::Resource> {
+    match lock(&HANDLES)?.get(&id) {
+        Some(Entry::Resource(value)) => Ok(value.clone()),
+        Some(_) => Err(c::STATUS_WRONG_TYPE),
+        None => Err(c::STATUS_INVALID_REFERENCE),
+    }
+}
+
+pub(crate) fn claim(result: u64, expected: u32) -> Call<u64> {
+    let mut table = lock(&HANDLES)?;
+    let id = fresh()?;
+    let reply = match table.get_mut(&result) {
+        Some(Entry::Result(reply)) => reply,
+        Some(_) => return Err(c::STATUS_WRONG_TYPE),
+        None => return Err(c::STATUS_INVALID_REFERENCE),
+    };
+    let resource = reply.claim(expected)?;
+    let entry = match resource {
+        crate::access::Resource::Cursor(cursor) => Entry::Cursor(cursor),
+        value => Entry::Resource(value),
+    };
+    table.insert(id, entry);
+    Ok(id)
 }
 
 pub(crate) fn shutdown(id: u64) -> Call<CancellationToken> {
@@ -79,6 +129,7 @@ struct Local {
 
 #[derive(Default)]
 struct State {
+    binding: Option<crate::access::Binding>,
     closed: bool,
     in_flight: HashMap<u64, CancellationToken>,
     ready: VecDeque<Done>,
@@ -156,10 +207,11 @@ pub(crate) fn release(id: u64) -> Call<()> {
             table.remove(&id);
             Ok(())
         }
-        Some(Entry::Result(_) | Entry::Child(_) | Entry::Cursor(_)) => {
+        Some(Entry::Result(_) | Entry::Child(_) | Entry::Cursor(_) | Entry::Resource(_)) => {
             let payload = table.remove(&id);
             drop(table);
             match &payload {
+                Some(Entry::Resource(resource)) => resource.disconnect(),
                 Some(Entry::Cursor(cursor)) => cursor.closed.cancel(),
                 Some(Entry::Child(child)) => child.cancel.cancel(),
                 _ => {}

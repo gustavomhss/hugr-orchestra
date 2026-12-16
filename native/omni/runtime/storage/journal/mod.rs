@@ -8,12 +8,14 @@ use crate::admission::budget::Debit;
 use crate::owner::{Error, Opening, Origin, Receipt, Status, Submission};
 
 mod progress;
+mod retention;
 mod sessions;
 
 const SQLITE_WAL_FIX: i32 = 3_051_003;
 
 pub(crate) struct Journal {
     pub(crate) connection: Connection,
+    retention: retention::Retention,
     boot: Option<crate::owner::Boot>,
     pub(crate) generation: u64,
     pub(crate) high_water: u64,
@@ -90,7 +92,9 @@ impl Journal {
             |row| row.get(0),
         )?;
         tx.commit()?;
+        let retention = retention::Retention::open(&connection)?;
         Ok(Self {
+            retention,
             connection,
             boot: None,
             generation,
@@ -142,6 +146,7 @@ impl Journal {
         let tx = self
             .connection
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        self.retention.maintain(&tx)?;
         let n = tx.execute(
             "UPDATE origin SET high_water=?1
              WHERE singleton=1 AND generation=?2 AND high_water=?1-1",
