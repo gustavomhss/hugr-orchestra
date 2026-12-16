@@ -407,5 +407,15 @@
       "native/omni/skills/omni-release/references/mirror.md": "100644:4c8e6090c9c4a85e65be2b713edc07e855f85ced"
     },
     "note": "The release guide and handoff record the nine published 0.1.0 archives and renamed mirror. Performance is inconclusive and advisory only for those archives. Preserve the cancelled tag CI and verify publisher identity again before any future release."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:platform200:manifest"
+    ],
+    "sources": {
+      "modules/atlas/docs/genesis-maintenance/documents/s5/platform200-manifest.json": "100644:0162ba7da11bdf66eaf551b89f486993d43b1000"
+    },
+    "note": "The Platform200 overlay now locates P030 and P034 at b4fd6741 and preserves the historical records. All seven locators resolve at the same source. The downstream ownership, entry, maintenance and relations still apply."
   }
 ]
