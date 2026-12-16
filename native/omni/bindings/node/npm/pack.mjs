@@ -178,10 +178,14 @@ function pack(json, files, executables = []) {
   // reads `C:\...` as a remote host.)
   const tgz = npmTarballName(json.name, json.version);
   const tar = (...args) => execFileSync("tar", args, { cwd: join(out, "tarballs"), encoding: "utf8" });
-  const listing = tar("-tvzf", tgz).trim().split("\n").map((l) => l.split(/\s+/));
-  assert.deepEqual(listing.map((l) => l.at(-1)).sort(), ["package.json", ...Object.keys(files)].map((n) => `package/${n}`).sort(), `${tgz}: unexpected contents`);
-  for (const name of process.platform === "win32" ? [] : executables) {
-    assert(listing.find((l) => l.at(-1) === `package/${name}`)[0].startsWith("-rwx"), `${name} lost its execute bit in ${tgz}`);
+  const names = tar("-tzf", tgz).replace(/\r?\n$/, "").split(/\r?\n/);
+  assert.deepEqual(names.sort(), ["package.json", ...Object.keys(files)].map((n) => `package/${n}`).sort(), `${tgz}: unexpected contents`);
+  if (process.platform !== "win32" && executables.length > 0) {
+    const listing = tar("-tvzf", tgz).split(/\r?\n/);
+    for (const name of executables) {
+      const entry = listing.find((line) => line.endsWith(` package/${name}`));
+      assert(entry?.startsWith("-rwx"), `${name} lost its execute bit in ${tgz}`);
+    }
   }
   assert.equal(JSON.parse(tar("-xzOf", tgz, "package/package.json")).scripts, undefined, `${tgz} has scripts`);
   console.log(`packed ${join(out, "tarballs", tgz)}`);

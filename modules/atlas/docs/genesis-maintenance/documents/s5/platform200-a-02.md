@@ -129,3 +129,9 @@ Para P030, a matriz de oito alvos descrita na baseline continua sendo o padrão.
 3. As demais chamadas usam os oito alvos, incluindo Linux musl. Os dois gatilhos deixam `desktop_guests` desligado por padrão.
 
 A seleção de alvos define o trabalho solicitado. O diff não comprova a execução de builds nativos nem amplia a cobertura de distribuição.
+
+## CI do Omni após a publicação da 0.1.0
+
+Em P030, [a qualificação nativa](https://github.com/gustavomhss/hugr-orchestra/blob/b4fd674131850905f70e30ece1435c198d414f02/.github/workflows/omni-artifacts.yml#L297-L305) executa o QA e o controle de órfãos do Windows ARM64 em PowerShell. A seleção de alvos, o comando, as condições de execução após o K4 e os artefatos consumidos pelo Desktop permanecem iguais.
+
+Em P034, [o destino SSH](https://github.com/gustavomhss/hugr-orchestra/blob/b4fd674131850905f70e30ece1435c198d414f02/.github/workflows/omni-mirror.yml#L34-L35) passa a apontar para o mesmo repositório com o nome atual, `gustavomhss/hugr-fabric`. O espelhamento preserva o avanço direto e as tags existentes. O pacote npm continua com o nome `hugr-omni`.
