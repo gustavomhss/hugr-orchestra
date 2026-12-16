@@ -1,0 +1,11 @@
+{
+  "at": "644fce9d3ad5d7bff3d292788cbbac1d3aed8fa316f3b71149414511a380cfd0",
+  "emitted": true,
+  "mount": {
+    "candidate": "d4e9dc069b0976dcfa7fda0f4c8a081fbfe16628e08e1600ad4d5497a47a9d70",
+    "manifest": "4248898ada3244eb05a7417a30dcb5a3f894c51c39b5987bbb75c80e13c8af38",
+    "root": "/home/runner/work/_temp/atlas-five/stores/orchestra.interfaces",
+    "scope": "orchestra.interfaces"
+  },
+  "publication_sha256": "cae1b0f0c2c29566c2023a413aef0272b66adee4a1af174bca11a692462c14b9"
+}

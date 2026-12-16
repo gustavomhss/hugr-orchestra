@@ -1,0 +1,172 @@
+{
+  "policies": {
+    "orchestra.s1": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "orchestra.s1": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "orchestra.interfaces": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "orchestra.interfaces": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "orchestra.s3.agents": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "orchestra.s3.agents": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "atlas-continuity-rag-genesis": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "atlas-continuity-rag-genesis": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "s5-isolated-20261129": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "s5-isolated-20261129": [
+            "/root"
+          ]
+        }
+      }
+    },
+    "genesis-root": {
+      "t0Heuristic": {
+        "keywords": []
+      },
+      "authz": {
+        "scopes": {
+          "genesis-root": [
+            "/root"
+          ]
+        }
+      }
+    }
+  },
+  "runtime": "34da8aa2aa2685324894aa3f8c52cfcf6d525b12",
+  "capture": "c48b2807247707222e9e9854f43a08d7655b12fe",
+  "archive_sha256": "626cf549fe05d445e4d17523f65a8bd0a4f6f81fa089fe1ca9b559a7b787f7b1",
+  "scopes": [
+    {
+      "lane": "S1",
+      "scope": "orchestra.s1",
+      "candidate_id": "591e7489d24dc802b44c1fe2c313f601281f900ca2cf6c93e861942e1241358b",
+      "candidate_sha256": "d288f60d696fae4b1be49f86898787261b9f6ff3f6e288a56e3a57df20db6f66",
+      "request_sha256": "16073722db4cf70dc4e48641d74e70e27014b456192a07fecf523f64a253d17a",
+      "approval_sha256": "d58bec968479a8c07ba505c42f3086fe78d44293107722b6d528b85146de7d3d",
+      "prior_manifest": "ccce2ff31502ee2f6dc558e9989acf5e1db87ee3fad68c6f431451bd33e6838c",
+      "source": "50c344e102810fad6abf46a4b67cddba26eadf6d",
+      "head": "50c344e102810fad6abf46a4b67cddba26eadf6d",
+      "incremental": true,
+      "reviewers": [
+        "review51a",
+        "review51b"
+      ],
+      "manifest": "78b4d8d99bbb9c3475e90df50043c4598dd7aef9c2d1d1496bbd110ff0279f13"
+    },
+    {
+      "lane": "S2",
+      "scope": "orchestra.interfaces",
+      "candidate_id": "d4e9dc069b0976dcfa7fda0f4c8a081fbfe16628e08e1600ad4d5497a47a9d70",
+      "candidate_sha256": "e790628e843c48bf87f7f25cb9d136eedf9c68919e758241ddaab47e71745e9c",
+      "request_sha256": "b24cb3005972bb3af9f043f642ef92ccd9c5b4585ee92e32a16ac5777a9a8f35",
+      "approval_sha256": "29773150059bde65915da99edf5c23041e4741faae492fb34579117c075e3ffe",
+      "prior_manifest": "4248898ada3244eb05a7417a30dcb5a3f894c51c39b5987bbb75c80e13c8af38",
+      "source": "8816183efa6e3c2fafa908f624fd5fedb9f8d5df",
+      "head": "8816183efa6e3c2fafa908f624fd5fedb9f8d5df",
+      "incremental": true,
+      "reviewers": [
+        "review42a",
+        "review42b"
+      ],
+      "manifest": "4248898ada3244eb05a7417a30dcb5a3f894c51c39b5987bbb75c80e13c8af38"
+    },
+    {
+      "lane": "S3",
+      "scope": "orchestra.s3.agents",
+      "candidate_id": "419596c6d582f3b479f1d8105263ae44ee74d59366afe43c8edcf66588514430",
+      "candidate_sha256": "745d8e4ca4fbb8f2f6370b63d519b47bb092e77b4a2def1dad86d93bea10eed8",
+      "request_sha256": "2885c23e97d58611777c343114543b87e8955ad4b87078cd0c8a219e36095b4a",
+      "approval_sha256": "84479e24eab2ab48f049dd939d84eeacb961234db88b11fb641b7e46d359de6b",
+      "prior_manifest": "ed52055a1b04dd84761b120235f1dc9013983764be3a8404eefc906df831809e",
+      "source": "50c344e102810fad6abf46a4b67cddba26eadf6d",
+      "head": "50c344e102810fad6abf46a4b67cddba26eadf6d",
+      "incremental": true,
+      "reviewers": [
+        "review51a",
+        "review51b"
+      ],
+      "manifest": "ff63b2891225552562f0562dcfb07ab15fece0d87ba60c4eb665427f66057dce"
+    },
+    {
+      "lane": "S4",
+      "scope": "atlas-continuity-rag-genesis",
+      "candidate_id": "44808600d04ecceef788188120313b87806379614c28dfb2fd98a1476d2ad307",
+      "candidate_sha256": "267b4b76e20573aaab4e9df6b07090f90eb42ab58663a42987764248ec99997d",
+      "request_sha256": "7b8e8fa81b0842c3dbf67eeefb0beec2832461b29b2c52005dad90dc73e06fc6",
+      "approval_sha256": "6e3170e2b5ac635093f3b8842a45678196335f125cd16f1e83c78bdb0eb238cc",
+      "prior_manifest": "30ae42b27198ca8d25a877e5c9d8294c7618972055a98cfd207dadfd1a2fcda3",
+      "source": "50c344e102810fad6abf46a4b67cddba26eadf6d",
+      "head": "50c344e102810fad6abf46a4b67cddba26eadf6d",
+      "incremental": true,
+      "reviewers": [
+        "review51a",
+        "review51b"
+      ],
+      "manifest": "42797601b8cc459a1ed1f2b5385b8e393010065c46634fd9e6ccf44c463a3813"
+    },
+    {
+      "lane": "S5",
+      "scope": "s5-isolated-20261129",
+      "candidate_id": "430bc50564f87325b948c35e5be80a9d133b0422bc1af7cf1ed2a3d318397bf9",
+      "candidate_sha256": "be291dd7d3427b36f7c2f397a71fef97dc5490fb81742e85f100951514c83c5e",
+      "request_sha256": "591ca61320a8944f2e8d360704160fc2bfd1dba12669754834eaf1c5844ecf29",
+      "approval_sha256": "45926dd44ea6079c22afba834363172d90708fecbfbbbfd0167c003bacfbbad6",
+      "prior_manifest": "741a6e4616926eae06a955908525ec680d5188fbf1f25f452d75aa023faaf631",
+      "source": "50c344e102810fad6abf46a4b67cddba26eadf6d",
+      "head": "50c344e102810fad6abf46a4b67cddba26eadf6d",
+      "incremental": true,
+      "reviewers": [
+        "review51a",
+        "review51b"
+      ],
+      "manifest": "2cb687dcb701155ce06e85f024a127a417cc6d84bcb6b4e8db88bf6d1a80e543"
+    }
+  ],
+  "baseline": "e9daeb27191678757a94a1a4ae026ef81b4e22e4",
+  "product": "50c344e102810fad6abf46a4b67cddba26eadf6d",
+  "archive": "7310b4cec5caabcfcb2898cf683cb530e87d7f6af30d1666e50f77dc7c4ae852",
+  "filename": "atlas-genesis-50c344e10281.zip",
+  "run": 49846379414,
+  "generation": "25ec325ab5a265c78c0ad1497f2ae843adb094a21b42103e845533ec43c26192"
+}
