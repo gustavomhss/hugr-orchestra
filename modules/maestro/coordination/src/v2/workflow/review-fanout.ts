@@ -468,10 +468,14 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
         `Scope: ${JSON.stringify(input.facts.scope)}`,
         compactPR ? [
           "Return the compact native PR draft in review-result. The host attaches routing, profile, tier, overlays, scope and checks for this candidate. Omit those metadata fields except the checks reference below.",
-          'Use exactly "candidate":"host" and "checks":"host". The host identifies the reviewed revision from this finish turn. Do not copy a digest. Replace the outcome and verdict placeholders with your own decision. For blocked reviews omit verdict. Copy all host blockers. Fill every array, including risks even when empty. Report only coverage you examined and explain gaps.',
+          'Use exactly "candidate":"host" and "checks":"host". The host identifies the reviewed revision from this finish turn. Do not copy a digest. Replace the outcome and verdict placeholders with your own decision. For blocked reviews omit verdict. Copy all host blockers. Fill every array, including risks even when empty. Replace coverage placeholders with actual evidence. coverage.examined contains strings. Each coverage.notExamined element MUST be an object with item and reason. Use [] when there are no gaps. Never put a string in notExamined.',
           "PR draft shape: " + JSON.stringify({
             candidate: "host", checks: "host", outcome: "<done or blocked>", verdict: "<APPROVE, FIX_FIRST or REJECT>",
-            findings: [], questions: [], coverage: { examined: [], notExamined: [] },
+            findings: [], questions: [],
+            coverage: {
+              examined: ["<observation>"],
+              notExamined: [{ item: "<unexamined item>", reason: "<why it was not examined>" }],
+            } satisfies ReviewResultV2.Card["coverage"],
             handoffs: [], blockers: checkFacts.blockers, risks: [], nextActions: [],
           }),
         ].join("\n") : cardOnly
@@ -485,7 +489,7 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
         `routingDigest: ${ReviewRouting.digest(sessionRecord)}`,
         `catalogDigest: ${sessionRecord.catalog}`,
         ...(compactPR && input.facts.sessionTests?.length ? [
-          "Report the session-test results by seat in coverage. These are prior local command results on this tree. Distinguish them from your own checks, missing evidence and independent CI.",
+          "In coverage.examined, report each session-test by seat as a prior local run on this tree. For any unverified CI use a coverage.notExamined object such as {"item":"Independent CI","reason":"No CI result supplied"}.",
         ] : []),
         (cardOnly ? 'Host check facts (use "checks":"host" and copy blockers verbatim):\n'
           : "Host check facts (embed these checks and blockers verbatim; host authority, not model text):\n") +

@@ -120,4 +120,4 @@ Este corpo cobre os quatro fluxos descritos, mas ainda exige dois novos parecere
 
 ## Evidência local de testes na revisão de PR
 
-O host envia as verificações locais na entrada da revisão de PR e nos fatos do parecer. O validador confere o cartão contra os mesmos fatos e mantém as verificações obrigatórias do catálogo. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]
+O host envia as verificações locais na entrada da revisão de PR e nos fatos do parecer. A cobertura separa as observações locais em texto das lacunas, cada uma com item e motivo. O validador confere o cartão contra os mesmos fatos e mantém as verificações obrigatórias do catálogo. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]

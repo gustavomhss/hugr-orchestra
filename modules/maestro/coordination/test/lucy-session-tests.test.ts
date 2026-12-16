@@ -111,4 +111,25 @@ if (process.platform !== "win32") {
       const rows = local((yield* review(ctx)).text)
       expect(rows?.map((row) => row.status)).toEqual(["check-unavailable", "check-unavailable"])
     }))))
+
+  test("the compact coverage example distinguishes local observations from an unverified CI run", () =>
+    Effect.runPromise(run(skills, {}, (ctx) => Effect.gen(function* () {
+      yield* record(ctx, 1, yield* tree(ctx))
+      const response = yield* review(ctx)
+      const card = ReviewResultV2.parse(response.text)
+      const prefix = "PR draft shape: "
+      const shape = ctx.touches.prompts.at(-1)?.split("\n").find((line) => line.startsWith(prefix))
+      if (!card || !shape) throw new Error("missing review or compact template")
+      const example = JSON.parse(shape.slice(prefix.length))
+      expect(example.coverage.examined).toEqual([expect.any(String)])
+      expect(example.coverage.notExamined).toEqual([{ item: expect.any(String), reason: expect.any(String) }])
+      const facts = { ...card, candidate: "a".repeat(64) }
+      const draft = (gap: unknown) => ["```review-result", JSON.stringify({
+        ...example, outcome: "done", verdict: "APPROVE",
+        coverage: { examined: ["Maestro local execution"], notExamined: [gap] },
+      }), "```"].join("\n")
+      const gap = { item: "Independent CI", reason: "Only local results supplied" }
+      expect(ReviewResultV2.parsePRDraft(draft(gap), facts)?.coverage.notExamined).toEqual([gap])
+      expect(ReviewResultV2.parsePRDraft(draft("Independent CI was not run"), facts)).toBeUndefined()
+    }))))
 }
