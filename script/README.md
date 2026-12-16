@@ -75,7 +75,7 @@ The original resolver wave limited verification to the new focused cases and pac
 
 `@orchestra/script/workspace-paths` discovers the physical source root from its root manifest and `script/module-registry.json`. `WorkspacePaths.make(start)` validates a snapshot of registered package manifests and returns absolute paths through `module(aliasOrName)`, `domain("omni" | "atlas")`, and `entries`. A relocated module changes its registered path, not its identity. Paths and manifests must remain physically inside the source root.
 
-`script/toolchain-registry.json` identifies Cargo Omni and npm Atlas separately from the Bun registry. In particular, `domain("omni")` is the native source root; `module("hugr-omni")` is its Node binding package. These checks validate paths and manifest identity, not Cargo dependency resolution.
+`script/toolchain-registry.json` identifies Cargo Omni and npm Atlas separately from the Bun registry. In particular, `domain("omni")` is the native source root; `module("hugr-fabric")` is its Node binding package. These checks validate paths and manifest identity, not Cargo dependency resolution.
 
 Importing the path helper or tree-sitter admission module does not discover a workspace. Source build operations perform discovery when called; packaged admission continues to use installed resource paths. Desktop staging, Electron packaging, CLI grammar preparation, and Script version/team readers use the registered source locations.
 
