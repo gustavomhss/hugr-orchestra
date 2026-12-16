@@ -449,7 +449,6 @@
       "modules/maestro/coordination/playbooks/maestro-orchestra/tools/context/SKILL.md": "100644:151738e1fd3936f56d97d2b6317449913ceeffb4",
       "modules/maestro/coordination/src/v2/guide-index-source.ts": "100644:8dd92b6eaead629897a3ca1da1e3d6305bec8347",
       "modules/maestro/coordination/src/v2/team-source.ts": "100644:baaa78891b36b1609fcec2ead15dad18c0b5921d",
-      "packages/core/src/session/runner/llm.ts": "100644:dbbba437c0bf1656626235b86630e2909dc78b1f",
       "packages/core/src/session/runner/maestro-instructions.ts": "100644:ad044410c4acab10a13cab568c5e33499f11e1c4",
       "packages/core/test/maestro-instructions.test.ts": "100644:2523137f6674990e032dd1b6787d7dd0748f28f0"
     },
@@ -534,5 +533,39 @@
       "modules/atlas/docs/genesis-maintenance/documents/s5/platform200-manifest.json": "100644:bc9c8ab88ab838bbf411cd79b9cab87392134495"
     },
     "note": "The Platform200 overlay records the successor to the removed P034 exporter at Orchestra 8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481. The seven locators use that revision and preserve the historical inventory. The relation, ownership, maintenance and navigation guides now distinguish Fabric release authority from Orchestra review of an imported tree."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.context",
+      "S1:s1.core.economy",
+      "S1:s1.core.security",
+      "S1:s1.core.session-admission",
+      "S1:s1.core.session-execution",
+      "S1:s1.core.tools",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.subslice02.tools-security-completion",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership",
+      "S4:S4:L1:host-boundaries"
+    ],
+    "sources": {
+      "modules/maestro/coordination/src/roster.ts": "100644:ce12726d063b4fcf1e1b94a1d21562a036d9075e",
+      "modules/maestro/coordination/test/v2-seats.test.ts": "100644:986bb1ebd1be48663c70c61f712743a31e3d62db",
+      "packages/core/src/session/runner/llm.ts": "100644:7174010f4977ee9ecb7936d03ab3ae9dccc0c6ee",
+      "packages/core/src/tool/discovery.ts": "100644:77234aa59e47215aa6264a3a827de0cb32753a44",
+      "packages/core/src/tool/registry.ts": "100644:5d319ab730020bf0be4e75745073066b4aba284b",
+      "packages/core/test/session-runner-tool-registry.test.ts": "100644:edf917ecac1a0ebbeb106867cfde838de45e3aeb"
+    },
+    "note": "Native per-input discovery projects seat shortcuts and eligible child paths. The registry preserves captured identities, on-demand exclusions, scope and original tool settlement. The runner preserves hosted, Relay and fixed budget surfaces. Regression tests exercise role grants, pagination, stale registrations and actual request transitions."
   }
 ]

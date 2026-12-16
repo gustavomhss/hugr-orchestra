@@ -748,7 +748,8 @@ describe("seat tool discovery", () => {
   it.effect("walks every eligible branch, including large extension catalogs, without opening deferred or denied tools", () =>
     Effect.gen(function* () {
       const registry = yield* ToolRegistry.Service
-      const ids = Array.from({ length: 81 }, (_, i) => "mcp_example_" + i)
+      // Ordinary extensions must not claim the reserved MCP namespace.
+      const ids = Array.from({ length: 81 }, (_, i) => "extension_example_" + i)
       yield* registry.register({
         ...wide,
         ...Object.fromEntries(ids.map((id) => [id, make()])),
@@ -762,7 +763,7 @@ describe("seat tool discovery", () => {
       expect(surface(first).toSorted()).toEqual(["board_issue", "board_project", "board_read", "discover_tools", "skill", "task"])
       expect(first.definition("reserved")).toBeDefined()
       expect(first.definition("secret")).toBeUndefined()
-      for (const invalid of ["secret", "outside", "reserved", "/../", "constructor", "mcp_example_999"]) {
+      for (const invalid of ["secret", "outside", "reserved", "/../", "constructor", "extension_example_999"]) {
         expect((yield* navigate(first, invalid)).result.type).toBe("error")
       }
       const pending = ["/"]
