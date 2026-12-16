@@ -9,6 +9,19 @@ use fabric_runtime::owner::{Error, Managed, Report, RunOptions, Status};
 
 use super::{Options, Reply, code, write};
 
+/// The operator sets the destination ceiling independently of any mission.
+/// Inspect the effective policy with 'fabric resources' in the same host.
+pub(super) fn slots() -> Result<u64, String> {
+    match std::env::var_os("HUGR_FABRIC_SLOTS") {
+        Some(raw) => raw
+            .to_str()
+            .and_then(|v| v.parse().ok())
+            .filter(|n| *n > 0)
+            .ok_or_else(|| "HUGR_FABRIC_SLOTS requires a positive integer".to_owned()),
+        None => Ok(std::thread::available_parallelism().map_or(1, |n| n.get() as u64)),
+    }
+}
+
 pub(super) fn directory(path: Option<PathBuf>) -> Result<PathBuf, String> {
     let dir = path
         .or_else(|| std::env::var_os("HUGR_FABRIC_ORIGIN").map(PathBuf::from))
@@ -48,7 +61,7 @@ pub(super) async fn run(options: Options, program: &OsStr, argv: &[OsString]) ->
         timeout: options.timeout,
         ..RunOptions::default()
     };
-    let host = Managed::open(dir, "local".into(), 1).await.map_err(explain)?;
+    let host = Managed::open(dir, "local".into(), slots()?).await.map_err(explain)?;
     write(io::stderr(), format!("fabric: request {key}\n").as_bytes())?;
     let result = host.run_with(&key, program, &args, options).await;
     let closed = host.close().await;
@@ -59,7 +72,7 @@ pub(super) async fn run(options: Options, program: &OsStr, argv: &[OsString]) ->
 }
 
 pub(super) async fn status(origin: Option<PathBuf>, key: String) -> Reply {
-    let host = Managed::reopen(directory(origin)?, "local".into(), 1)
+    let host = Managed::reopen(directory(origin)?, "local".into(), slots()?)
         .await
         .map_err(explain)?;
     let result = host.lookup(&key).await;

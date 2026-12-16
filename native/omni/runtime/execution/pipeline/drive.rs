@@ -15,6 +15,8 @@ pub(super) async fn run(pipeline: Pipeline, launches: Vec<Launch>) -> Result<Rep
     let started = Instant::now();
     let Pipeline {
         commands,
+        destination,
+        command_capture,
         mut input,
         timeout,
         grace,
@@ -30,10 +32,19 @@ pub(super) async fn run(pipeline: Pipeline, launches: Vec<Launch>) -> Result<Rep
     let Some(last) = positions.last() else {
         return Err(Invalid::Positions);
     };
+    let redirected = destination.is_some();
+    if let Some(writer) = destination {
+        stages.last_mut().ok_or(Invalid::Positions)?.ports.redirect(writer);
+    }
+    let cancel = cancel.child_token();
     let final_output = last.streams();
     for custody in &positions {
-        let max_diagnostic = if positions.len() == 1 { 16 << 20 } else { 64 << 10 };
-        custody.streams().limits(max_output_bytes, max_diagnostic);
+        custody.link_group(&cancel);
+        let streams = custody.streams();
+        streams.limits(max_output_bytes, 16 << 20);
+        if !command_capture || positions.len() != 1 {
+            streams.diagnostic_tail(64 << 10);
+        }
     }
     let mut errors = vec![None; positions.len()];
     let stop = CancellationToken::new();
@@ -49,10 +60,15 @@ pub(super) async fn run(pipeline: Pipeline, launches: Vec<Launch>) -> Result<Rep
             decision = Some(reason);
             break;
         }
+        if stop.is_cancelled() {
+            decision = Some(Outcome::Failure);
+            break;
+        }
         let gate = stop.clone();
+        let group = cancel.clone();
         let mut launch = tokio::task::spawn_blocking(move || {
             let Pending { launch, command, ports } = stage;
-            if gate.is_cancelled() {
+            if gate.is_cancelled() || group.is_cancelled() {
                 return None;
             }
             Some(launch.spawn_stage(&command, ports))
@@ -84,7 +100,15 @@ pub(super) async fn run(pipeline: Pipeline, launches: Vec<Launch>) -> Result<Rep
                 });
                 break;
             }
-            _ => {
+            Ok(None) => {
+                decision.get_or_insert(if cancel.is_cancelled() {
+                    Outcome::Cancelled
+                } else {
+                    Outcome::Failure
+                });
+                break;
+            }
+            Err(_) => {
                 decision.get_or_insert(Outcome::Unknown);
                 break;
             }
@@ -123,7 +147,7 @@ pub(super) async fn run(pipeline: Pipeline, launches: Vec<Launch>) -> Result<Rep
     if decision.is_none() {
         decision = interrupted(&cancel, deadline, &final_output);
     }
-    Ok(report(&positions, errors, decision))
+    Ok(report(&positions, errors, decision, redirected))
 }
 
 use crate::execution::streams::Streams;

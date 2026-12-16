@@ -53,13 +53,16 @@ impl Owner {
                 w.pump_queue();
                 let mut done = observer.clone();
                 executor.runtime.spawn(async move {
-                    tokio::select! {
-                        _=tokio::time::sleep_until(deadline.into())=>{
-                            if let Some(sender)=executor.jobs.upgrade(){
-                                let _=sender.send(Box::new(|worker|worker.pump_queue())).await;
-                            }
-                        }
-                        _=done.wait_for(Option::is_some)=>{}
+                    // Drop the borrowed watch value before awaiting the owner channel.
+                    let elapsed = tokio::time::timeout_at(deadline.into(), done.wait_for(Option::is_some))
+                        .await
+                        .is_err();
+                    if elapsed && let Some(sender) = executor.jobs.upgrade() {
+                        let _ = sender
+                            .send(Box::new(move |worker| {
+                                worker.pump_queue();
+                            }))
+                            .await;
                     }
                 });
                 Ok(Ok(observer))
@@ -86,6 +89,14 @@ impl Owner {
                 .collect())
         })
         .await
+    }
+
+    /// Subscribe to changes in one live instance, including a limited restart.
+    /// Leaving this subscription does not affect the service.
+    pub async fn observe_service(&self, session: &str, name: &str) -> Result<Option<watch::Receiver<Service>>, Error> {
+        let key = (session.to_owned(), name.to_owned());
+        self.call(move |w| Ok(w.services.instances.get(&key).map(|s| s.changes.subscribe())))
+            .await
     }
 
     /// Completed attempts retain their original dependency bindings.

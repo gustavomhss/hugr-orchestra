@@ -1,6 +1,6 @@
 //! Owner entry points. A weak wake-up job never extends owner lifetime.
 
-use super::{Entry, Options, Pressure, Reason, Status};
+use super::{Entry, Options, Pressure, Reason, Status, Target};
 use crate::admission::budget::Denial;
 use crate::owner::{Error, Gate, Handoff, Owner, Submission};
 use crate::state::identity::{Session, valid_id};
@@ -11,9 +11,35 @@ impl Owner {
     /// original deadline. Dropping a receiver only ends that observation.
     pub async fn enqueue(
         &self,
-        mut submission: Submission,
+        submission: Submission,
         gate: impl FnMut() -> Gate + Send + 'static,
         target: mpsc::Sender<Handoff>,
+        options: Options,
+    ) -> Result<watch::Receiver<Status>, Error> {
+        self.schedule(submission, gate, Target::Single(target), options).await
+    }
+
+    /// A pipeline costs one slot. All stage creation rights are transferred together.
+    pub async fn enqueue_pipeline(
+        &self,
+        submission: Submission,
+        gate: impl FnMut() -> Gate + Send + 'static,
+        target: mpsc::Sender<Vec<Handoff>>,
+        options: Options,
+        positions: u32,
+    ) -> Result<watch::Receiver<Status>, Error> {
+        if positions < 2 {
+            return Err(Denial::Invalid.into());
+        }
+        self.schedule(submission, gate, Target::Pipeline(positions, target), options)
+            .await
+    }
+
+    async fn schedule(
+        &self,
+        mut submission: Submission,
+        gate: impl FnMut() -> Gate + Send + 'static,
+        target: Target,
         options: Options,
     ) -> Result<watch::Receiver<Status>, Error> {
         let jobs = self.jobs.downgrade();
@@ -24,7 +50,8 @@ impl Owner {
                 return Err(Denial::Invalid.into());
             }
             if let Some(entry) = worker.queue.live.get(key) {
-                if entry.request.fingerprint != submission.fingerprint
+                if entry.target.positions() != target.positions()
+                    || entry.request.fingerprint != submission.fingerprint
                     || entry.options.session != options.session
                     || entry.options.interactive != options.interactive
                     || entry.request.version != submission.version
@@ -76,15 +103,21 @@ impl Owner {
             {
                 let mut done = receiver.clone();
                 runtime.spawn(async move {
-                    tokio::select! {
-                        _=tokio::time::sleep_until(deadline.into())=>{
-                            if let Some(sender)=jobs.upgrade() {
-                                let _ = sender.send(Box::new(move |worker|{
-                                    if worker.queue.live.contains_key(&key){worker.pump_queue();}
-                                })).await;
-                            }
-                        }
-                        _=done.wait_for(|state|!matches!(state,Status::Queued(_)))=>{}
+                    // Drop the borrowed watch value before awaiting the owner channel.
+                    let elapsed = tokio::time::timeout_at(
+                        deadline.into(),
+                        done.wait_for(|state| !matches!(state, Status::Queued(_))),
+                    )
+                    .await
+                    .is_err();
+                    if elapsed && let Some(sender) = jobs.upgrade() {
+                        let _ = sender
+                            .send(Box::new(move |worker| {
+                                if worker.queue.live.contains_key(&key) {
+                                    worker.pump_queue();
+                                }
+                            }))
+                            .await;
                     }
                 });
             }
@@ -109,20 +142,7 @@ impl Owner {
     /// original operation, which may have crossed the dispatch boundary.
     pub async fn cancel_queued(&self, key: &str) -> Result<bool, Error> {
         let key = key.to_owned();
-        self.call(move |worker| {
-            let Some(entry) = worker.queue.live.remove(&key) else {
-                return Ok(false);
-            };
-            worker.queue.order.retain(|k| k != &key);
-            if let Err(e) = worker.journal.finish_wait(&key, &Denial::Cancelled) {
-                entry.notify(Status::Unavailable);
-                return Err(e);
-            }
-            entry.notify(Status::Denied(Denial::Cancelled));
-            worker.pump_queue();
-            Ok(true)
-        })
-        .await
+        self.call(move |worker| worker.cancel_queued(&key)).await
     }
 
     /// Apply host pressure without disturbing already running tasks.
@@ -142,6 +162,20 @@ impl Owner {
 }
 
 impl crate::owner::Worker {
+    pub(crate) fn cancel_queued(&mut self, key: &str) -> Result<bool, Error> {
+        let Some(entry) = self.queue.live.remove(key) else {
+            return Ok(false);
+        };
+        self.queue.order.retain(|k| k != key);
+        if let Err(e) = self.journal.finish_wait(key, &Denial::Cancelled) {
+            entry.notify(Status::Unavailable);
+            return Err(e);
+        }
+        entry.notify(Status::Denied(Denial::Cancelled));
+        self.pump_queue();
+        Ok(true)
+    }
+
     pub(crate) fn stop_bound(&mut self, id: &str, mission: bool) -> Result<usize, Error> {
         let selected = |s: &Session| {
             if mission {
@@ -157,7 +191,7 @@ impl crate::owner::Worker {
             .filter(|(_, e)| e.binding.as_ref().is_some_and(selected))
             .map(|(k, _)| k.clone())
             .collect();
-        let mut count = 0;
+        let mut count = self.services.stop_bound(id, mission);
         for key in keys {
             self.journal.finish_wait(&key, &Denial::Cancelled)?;
             if let Some(entry) = self.queue.live.remove(&key) {

@@ -59,6 +59,8 @@ pub enum ServiceState {
     Ready,
     /// Last continuous health criterion failed after readiness.
     Unhealthy,
+    /// The root exited. Cleanup and any restart decision are still pending.
+    Exiting,
     /// Requested stop. Debit remains pending.
     Stopping,
     /// Definitive cleanup.
@@ -113,6 +115,7 @@ struct Instance {
     owner: Session,
     definition: Definition,
     view: Service,
+    changes: watch::Sender<Service>,
     users: BTreeSet<u64>,
     keep: bool,
     retries: u32,
@@ -124,6 +127,17 @@ struct Instance {
 
 impl Instance {
     fn new(group: &Group, d: &Definition) -> Self {
+        let view = Service {
+            session: group.owner.id.clone(),
+            mission: group.owner.mission.clone(),
+            name: d.name.clone(),
+            attempt: 0,
+            key: None,
+            address: None,
+            state: ServiceState::Waiting,
+            dependencies: BTreeMap::new(),
+            http_status: None,
+        };
         Self {
             owner: group.owner.clone(),
             definition: d.clone(),
@@ -134,18 +148,19 @@ impl Instance {
             executor: group.executor.clone(),
             scopes: group.scopes.clone(),
             failure: None,
-            view: Service {
-                session: group.owner.id.clone(),
-                mission: group.owner.mission.clone(),
-                name: d.name.clone(),
-                attempt: 0,
-                key: None,
-                address: None,
-                state: ServiceState::Waiting,
-                dependencies: BTreeMap::new(),
-                http_status: None,
-            },
+            changes: watch::channel(view.clone()).0,
+            view,
         }
+    }
+
+    fn publish(&self) {
+        self.changes.send_if_modified(|previous| {
+            if *previous == self.view {
+                return false;
+            }
+            *previous = self.view.clone();
+            true
+        });
     }
 
     fn stop(&mut self) {
@@ -156,6 +171,7 @@ impl Instance {
         } else {
             self.view.state = ServiceState::Stopped;
         }
+        self.publish();
     }
 
     fn ready_for(&self, ready: bool) -> bool {
@@ -180,5 +196,52 @@ impl Drop for Services {
                 custody.cancel();
             }
         }
+    }
+}
+
+impl Services {
+    /// Session closure and explicit mission cancellation affect the original
+    /// bindings only. Cancel dependents before prerequisites.
+    pub(crate) fn stop_bound(&mut self, id: &str, mission: bool) -> usize {
+        let matches = |s: &Session| {
+            if mission {
+                s.mission.as_deref() == Some(id)
+            } else {
+                s.id == id
+            }
+        };
+        for group in self.groups.values() {
+            if matches(&group.owner) && group.outcome.borrow().is_none() {
+                group.outcome.send_replace(Some(Err(Failure::Binding)));
+            }
+        }
+        let mut pending: BTreeSet<_> = self
+            .instances
+            .iter()
+            .filter(|(_, s)| matches(&s.owner))
+            .map(|(k, _)| k.clone())
+            .collect();
+        let count = pending.len();
+        while !pending.is_empty() {
+            let mut dependencies = BTreeSet::new();
+            for key in &pending {
+                if let Some(s) = self.instances.get(key) {
+                    for dep in &s.definition.dependencies {
+                        dependencies.insert((key.0.clone(), dep.name.clone()));
+                    }
+                }
+            }
+            let mut next: Vec<_> = pending.difference(&dependencies).cloned().collect();
+            if next.is_empty() {
+                next.extend(pending.iter().cloned());
+            }
+            for key in next {
+                if let Some(s) = self.instances.get_mut(&key) {
+                    s.stop();
+                }
+                pending.remove(&key);
+            }
+        }
+        count
     }
 }

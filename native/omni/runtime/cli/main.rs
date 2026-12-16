@@ -21,13 +21,14 @@ Run one program or pipe programs together without a shell.
   fabric run --origin DIR --name KEY [--session ID] -- PROGRAM [ARG ...]
   fabric status --origin DIR KEY
   fabric mission new NAME [--concurrency N [--reserve-interactive N]]
-  fabric mission list | complete ID
+  fabric mission list | complete ID | cancel ID
   fabric session new NAME [--mission ID]
   fabric session list | close ID | bind ID MISSION | detach ID
   fabric resources
 
 Managed commands accept --origin DIR or HUGR_FABRIC_ORIGIN.
 
+Set HUGR_FABRIC_SLOTS to cap the local target (default: available parallelism).
 Use --literal :: inside a pipeline to pass :: as an argument.
 A named run uses a private local directory. Check its status with the same key.
 A status query never repeats a command.";

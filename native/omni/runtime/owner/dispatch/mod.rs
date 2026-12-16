@@ -122,7 +122,7 @@ impl Worker {
         })
     }
 
-    fn dispatch(
+    pub(crate) fn dispatch(
         &mut self,
         request: Submission,
         mut gate: impl FnMut() -> Gate,

@@ -1,7 +1,7 @@
 //! A standalone :: separates stages. Every other word is passed directly to the Core.
 
 use std::ffi::OsString;
-use std::io;
+use std::io::{self, Read, Write};
 use std::process::ExitCode;
 use std::time::Duration;
 
@@ -33,6 +33,22 @@ fn split(args: &[OsString]) -> Result<Vec<Vec<&OsString>>, String> {
     Ok(stages)
 }
 
+fn forward(mut reader: io::PipeReader) -> io::Result<()> {
+    let mut stdout = io::stdout().lock();
+    let mut buf = [0; 32768];
+    loop {
+        match reader.read(&mut buf) {
+            Ok(0) => return Ok(()),
+            Ok(n) => {
+                stdout.write_all(&buf[..n])?;
+                stdout.flush()?;
+            }
+            Err(e) if e.kind() == io::ErrorKind::Interrupted => continue,
+            Err(e) => return Err(e),
+        }
+    }
+}
+
 pub(super) async fn run(args: &[OsString], timeout: Option<Duration>) -> Reply {
     let stages = split(args)?;
     let mut commands = Vec::with_capacity(stages.len());
@@ -43,16 +59,14 @@ pub(super) async fn run(args: &[OsString], timeout: Option<Duration>) -> Reply {
     }
     let mut pipeline = Pipeline::new(commands);
     pipeline.timeout = timeout;
-    let report = pipeline.run().await.map_err(|e| format!("invalid pipeline · {e:?}"))?;
-    if let Some(capture) = &report.output {
-        write(io::stdout().lock(), &capture.data)?;
-        if !capture.complete {
-            write(
-                io::stderr(),
-                format!("fabric: incomplete output · {} bytes dropped\n", capture.dropped).as_bytes(),
-            )?;
-        }
-    }
+    let (reader, writer) = io::pipe().map_err(|e| format!("opening stdout · {e}"))?;
+    let cancel = pipeline.cancel.clone();
+    let forwarding = tokio::task::spawn_blocking(move || forward(reader).inspect_err(|_| cancel.cancel()));
+    let report = pipeline
+        .run_streaming(writer)
+        .await
+        .map_err(|e| format!("invalid pipeline · {e:?}"))?;
+    let forwarded = forwarding.await.map_err(|e| format!("stdout worker · {e}"))?;
     for (index, stage) in report.stages.iter().enumerate() {
         let label = format!("stage {}/{}", index + 1, stages.len());
         let mut err = io::stderr().lock();
@@ -81,6 +95,7 @@ pub(super) async fn run(args: &[OsString], timeout: Option<Duration>) -> Reply {
             write(&mut err, format!("fabric: {label} · {reason}\n").as_bytes())?;
         }
     }
+    forwarded.map_err(|e| format!("writing stdout · {e}"))?;
     if !report.cleanup {
         return Err("tree cleanup unconfirmed".into());
     }

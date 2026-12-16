@@ -107,7 +107,14 @@ impl Worker {
                 expired: gate.expired,
             }
         };
-        match self.submit_with_priority(entry.request.clone(), check, entry.target.clone(), options.interactive) {
+        let target = entry.target.clone();
+        match self.dispatch(
+            entry.request.clone(),
+            check,
+            options.interactive,
+            target.positions(),
+            move |work| target.deliver(work),
+        ) {
             Ok(Admission::Forwarded(receipt) | Admission::Existing(receipt)) => Status::Admitted(receipt),
             Err(Error::Denied(Denial::Capacity(scope))) => Status::Queued(Reason::Capacity(scope)),
             Err(Error::Denied(why)) => Status::Denied(why),

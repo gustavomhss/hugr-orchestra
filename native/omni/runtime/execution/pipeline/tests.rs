@@ -118,3 +118,48 @@ async fn early_consumer_exit_never_invents_success_for_the_producer() {
     assert_eq!(result.stages[1].facts.root.as_ref().expect("consumer").code, Some(0));
     assert!(result.cleanup);
 }
+
+#[tokio::test]
+async fn owner_cancellation_during_handoff_prevents_the_first_send() {
+    let mut positions = Vec::new();
+    let mut launches = Vec::new();
+    for position in 0..2 {
+        let mut owner = Custody::new(Stage {
+            owner: 1,
+            obligation: 1,
+            position,
+        });
+        launches.push(owner.begin().expect("owner launch"));
+        positions.push(owner);
+    }
+    positions[0].cancel();
+    let pipeline = Pipeline::new(vec![program(&["hang"]), program(&["cat"])]);
+    let report = timeout(Duration::from_secs(30), pipeline.run_managed(launches))
+        .await
+        .expect("cancelled launch")
+        .expect("accepted");
+    assert_eq!(report.result, Outcome::Cancelled);
+    assert!(report.cleanup && positions.iter().all(|p| p.snapshot().creation == Creation::Prevented));
+}
+
+#[tokio::test]
+async fn native_forwarding_does_not_recapture_or_truncate_stdout() {
+    use std::io::Read;
+    let (mut reader, writer) = std::io::pipe().expect("pipe");
+    let mut pipeline = Pipeline::new(vec![program(&["bytes=stdout:2097152"]), program(&["cat"])]);
+    pipeline.max_output_bytes = 0;
+    let drain = tokio::task::spawn_blocking(move || {
+        let mut bytes = Vec::new();
+        reader.read_to_end(&mut bytes).expect("stdout");
+        bytes
+    });
+    timeout(Duration::from_secs(30), async {
+        let report = pipeline.run_streaming(writer).await.expect("report");
+        assert!(report.output.is_none());
+        assert!(report.cleanup);
+        assert_eq!(report.result, Outcome::Success);
+        assert_eq!(drain.await.expect("reader").len(), 2 << 20);
+    })
+    .await
+    .expect("forwarding stalled");
+}

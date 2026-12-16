@@ -32,26 +32,6 @@ fn reject_cycles_and_unprovable_dependencies_before_dispatch() {
     assert_eq!(Plan::new(vec![web, api]), Err(Failure::Cycle));
 }
 
-#[test]
-fn c1_2f_api_recovery() {
-    let mut instance = Service {
-        name: "api".into(),
-        session: "checkout".into(),
-        mission: Some("M42".into()),
-        attempt: 17,
-        key: Some("launch-17".into()),
-        state: ServiceState::Ready,
-        address: Some("127.0.0.1:1234".into()),
-        http_status: Some(200),
-        dependencies: BTreeMap::new(),
-    };
-    let historical = instance.clone();
-    instance.state = ServiceState::Unhealthy;
-    instance.http_status = Some(503);
-    assert_eq!(historical.state, ServiceState::Ready);
-    assert_ne!(historical, instance);
-}
-
 struct Directory(std::path::PathBuf);
 impl Drop for Directory {
     fn drop(&mut self) {
@@ -59,8 +39,7 @@ impl Drop for Directory {
     }
 }
 
-#[tokio::test]
-async fn c1_2e_api_singleton() -> Result<(), Error> {
+async fn setup() -> Result<(Directory, Owner, String), Error> {
     let exe = std::env::current_exe()?;
     let root = exe
         .parent()
@@ -85,6 +64,12 @@ async fn c1_2e_api_singleton() -> Result<(), Error> {
         .into_os_string()
         .into_string()
         .map_err(|_| Error::Incompatible)?;
+    Ok((dir, owner, program))
+}
+
+#[tokio::test]
+async fn c1_2e_api_singleton() -> Result<(), Error> {
+    let (_dir, owner, program) = setup().await?;
     let mut api = Definition::new("api".into(), program, vec!["ready".into(), "hang".into()]);
     api.readiness = Some(Probe::Output {
         stream: hugr_fabric::Stream::Stdout,
@@ -118,4 +103,65 @@ async fn c1_2e_api_singleton() -> Result<(), Error> {
     assert!(proof.is_some());
     owner.close().await?;
     Ok(())
+}
+
+async fn observed(changes: &mut watch::Receiver<Service>, state: ServiceState) -> Result<Service, Error> {
+    let current = tokio::time::timeout(Duration::from_secs(20), changes.wait_for(|value| value.state == state))
+        .await
+        .map_err(|_| Error::Unavailable)?
+        .map_err(|_| Error::Unavailable)?;
+    Ok(current.clone())
+}
+
+#[tokio::test]
+async fn c1_2f_api_recovery() -> Result<(), Error> {
+    use crate::admission::queue::{Pressure, Signal};
+    let (dir, owner, program) = setup().await?;
+    let fail = dir.0.join("exit");
+    let launches = dir.0.join("launches");
+    let mut api = Definition::new(
+        "api".into(),
+        program,
+        vec![
+            format!("pidlog={}", launches.display()),
+            "ready".into(),
+            format!("watch=stdout:1:{}", fail.display()),
+            "exit=1".into(),
+        ],
+    );
+    api.readiness = Some(Probe::Output {
+        stream: hugr_fabric::Stream::Stdout,
+        marker: b"READY".to_vec(),
+    });
+    api.restarts = 1;
+    let plan = Plan::new(vec![api]).map_err(|_| Error::Conflict)?;
+    let deadline = Instant::now() + Duration::from_secs(30);
+    let first = owner
+        .up("A", "test", plan, deadline)
+        .await
+        .map_err(|_| Error::Unavailable)?;
+    let original = first.first().ok_or(Error::Unavailable)?.attempt;
+    let mut changes = owner.observe_service("test", "api").await?.ok_or(Error::Unavailable)?;
+
+    // Hold the next admission until the first tree has released its obligation.
+    owner.update_pressure(Pressure::Critical(Signal::Memory)).await?;
+    std::fs::write(&fail, b"first\n")?;
+    let waiting = observed(&mut changes, ServiceState::Waiting).await?;
+    assert_eq!(waiting.attempt, 0);
+    assert_eq!(waiting.address, None);
+    assert_eq!(owner.resources().await?.first().map(|b| b.used), Some(0));
+    std::fs::remove_file(&fail)?;
+    owner.update_pressure(Pressure::Normal).await?;
+    let second = observed(&mut changes, ServiceState::Ready).await?;
+    assert_ne!(second.attempt, original);
+    assert_eq!(
+        owner.service_history("test").await?.first().map(|s| s.attempt),
+        Some(original)
+    );
+    std::fs::write(&fail, b"second\n")?;
+    let final_view = observed(&mut changes, ServiceState::Failed).await?;
+    assert_eq!(final_view.attempt, second.attempt);
+    assert_eq!(owner.resources().await?.first().map(|b| b.used), Some(0));
+    assert_eq!(std::fs::read_to_string(launches)?.lines().count(), 2);
+    owner.close().await
 }

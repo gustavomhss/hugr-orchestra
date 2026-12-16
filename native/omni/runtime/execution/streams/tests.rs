@@ -72,3 +72,21 @@ fn interrupted_observation_is_not_absence() {
     assert_eq!(marker.observed(), None);
     assert!(!streams.capture(Stream::Stdout).complete);
 }
+
+#[test]
+fn pipeline_diagnostic_keeps_only_the_tail_across_reads() {
+    let streams = Streams::new();
+    streams.diagnostic_tail(4);
+    streams.start();
+    for block in [b"ab".as_slice(), b"cd", b"ef"] {
+        streams.push(Stream::Stderr, block.into());
+    }
+    assert_eq!(streams.capture(Stream::Stderr).data, b"cdef");
+    streams.push(Stream::Stderr, b"12345678".as_slice().into());
+    streams.finish(true);
+    let tail = streams.capture(Stream::Stderr);
+    assert_eq!(tail.data, b"5678");
+    assert_eq!(tail.dropped, 10);
+    assert!(!tail.complete);
+    assert!(!streams.overflowed());
+}

@@ -7,7 +7,7 @@ use std::process::ExitCode;
 use fabric_runtime::admission::budget::Budget;
 use fabric_runtime::owner::{Managed, Owner};
 
-use super::managed::{directory, explain};
+use super::managed::{directory, explain, slots};
 use super::{Reply, set, value, write};
 
 #[derive(Default)]
@@ -70,9 +70,9 @@ pub(super) async fn dispatch(action: &str, args: &[OsString]) -> Reply {
         }
     }
     let host = if new && action != "resources" {
-        Managed::open(path, "local".into(), 1).await
+        Managed::open(path, "local".into(), slots()?).await
     } else {
-        Managed::reopen(path, "local".into(), 1).await
+        Managed::reopen(path, "local".into(), slots()?).await
     }
     .map_err(explain)?;
     let result = apply(host.owner(), action, &words, &args).await;
@@ -97,6 +97,10 @@ async fn apply(owner: &Owner, action: &str, words: &[&str], args: &Args) -> Resu
             }
             .map_err(explain)?;
             show(mission.id)
+        }
+        ("mission", ["cancel", key]) => {
+            let count = owner.cancel_mission(key).await.map_err(explain)?;
+            show(format!("{key} · cancellation requested for {count}"))
         }
         ("mission", ["complete", key]) => {
             owner.complete_mission(key).await.map_err(explain)?;

@@ -13,6 +13,7 @@ after(() => rmSync(dir, { recursive: true, force: true, maxRetries: 5 }));
 const env = { ...process.env };
 delete env.HUGR_FABRIC_SUPERVISOR;
 delete env.HUGR_FABRIC_ORIGIN;
+env.HUGR_FABRIC_SLOTS = "4";
 const digests = {};
 function install(name) {
   const file = name + (process.platform === "win32" ? ".exe" : "");
@@ -93,7 +94,9 @@ if (process.platform === "linux") {
     invoke(["session", "close", a, ...origin]);
     const list = invoke(["session", "list", ...origin]).out;
     assert.ok(list.split("\n").some(line => line.startsWith(b) && line.includes("open") && line.endsWith(mission)));
-    assert.match(invoke(["resources", ...origin]).out, /0\/3 in use .*1 reserved/);
+    const balances = invoke(["resources", ...origin]).out;
+    assert.match(balances, /0\/3 in use .*1 reserved/);
+    assert.match(balances, /target .*0\/4 in use/);
     assert.ok(invoke(["mission", "list", ...origin]).out.includes(mission));
   });
 }

@@ -20,10 +20,6 @@ fn a_spawn_with_a_large_environment_starts() {
         let out = cmd.run().await.expect("run");
         assert!(out.exit.success(), "{:?}", out.exit);
         let text = out.stdout.to_string();
-        assert!(
-            text.starts_with("FABRIC_BIG=\"xxx") && text.trim_end().len() == big.len() + 11,
-            "{}",
-            &text[..text.len().min(80)]
-        );
+        assert_eq!(text.trim_end(), format!("FABRIC_BIG={big:?}"));
     });
 }

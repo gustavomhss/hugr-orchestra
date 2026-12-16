@@ -17,6 +17,7 @@ pub use facts::{Cleanup, Creation, Failure, Proof, Snapshot, Stage};
 struct Record {
     snapshot: Snapshot,
     cancel: Option<CancellationToken>,
+    group: Option<CancellationToken>,
 }
 
 #[derive(Debug)]
@@ -40,6 +41,7 @@ impl Custody {
             record: Mutex::new(Record {
                 snapshot: Snapshot::default(),
                 cancel: None,
+                group: None,
             }),
             settled: CancellationToken::new(),
             streams: Streams::new(),
@@ -73,10 +75,22 @@ impl Custody {
         })
     }
 
+    // Bind all positions before the first send. Close the race with cancellation
+    // during queue transfer without a watcher task per stage.
+    pub(super) fn link_group(&self, group: &CancellationToken) {
+        let mut record = self.record();
+        if record.snapshot.cancel_requested {
+            drop(record);
+            group.cancel();
+        } else {
+            record.group = Some(group.clone());
+        }
+    }
+
     /// Call only after authorization by the owner. Before dispatch this precludes every send.
     /// Otherwise a late start must still be observed and stopped. This records intent, not outcome.
     pub fn cancel(&self) {
-        let (prevented, cancel) = {
+        let (prevented, cancel, group) = {
             let mut record = self.record();
             let facts = &mut record.snapshot;
             if facts.cancel_requested || facts.cleanup != Cleanup::Pending {
@@ -87,9 +101,12 @@ impl Custody {
             if prevented {
                 facts.prevent();
             }
-            (prevented, record.cancel.take())
+            (prevented, record.cancel.take(), record.group.take())
         };
         // Waking the Core or the owner is always outside the record lock.
+        if let Some(group) = group {
+            group.cancel();
+        }
         if prevented {
             self.0.streams.finish(false);
             self.0.settled.cancel();

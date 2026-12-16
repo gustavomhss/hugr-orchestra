@@ -66,9 +66,9 @@ impl Worker {
                     ServiceState::Unhealthy
                 };
             }
-            Event::RootExited if !stopping => s.view.state = ServiceState::Stopping,
+            Event::RootExited if !stopping => s.view.state = ServiceState::Exiting,
             Event::End { failure, confirmed } => {
-                let requested = s.custody.as_ref().is_some_and(|c| c.snapshot().cancel_requested);
+                let requested = stopping || s.custody.as_ref().is_some_and(|c| c.snapshot().cancel_requested);
                 let can_retry = confirmed
                     && !requested
                     && failure.is_none()
@@ -94,12 +94,16 @@ impl Worker {
                         s.view.address = None;
                         s.view.dependencies.clear();
                     }
+                    s.publish();
                     if !matches!(self.settle(attempt), Ok(true)) {
                         self.journal.recovery_required = true;
                     }
                 }
             }
             _ => return,
+        }
+        if let Some(instance) = self.services.instances.get(&key) {
+            instance.publish();
         }
         self.pump_queue();
     }

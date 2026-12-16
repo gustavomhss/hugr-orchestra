@@ -17,7 +17,7 @@ hmac = "=0.12.1"
 getrandom = "=0.3.4"
 tokio = { workspace = true, features = ["sync", "rt", "time", "macros", "net", "io-util"] }
 hugr-fabric = { path = "../crates/hugr-fabric" }
-rusqlite = { version = "=0.44.0", default-features = false, features = ["bundled"] }
+rusqlite = { version = "=0.44.0", default-features = false, features = ["bundled", "fallible_uint"] }
 
 [lints]
 workspace = true

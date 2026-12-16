@@ -30,10 +30,10 @@ pub struct Block {
     pub data: Arc<[u8]>,
 }
 
-/// Contiguous prefix of one source, independent of the cursor window.
+/// Contiguous capture of one source, independent of the cursor window.
 #[derive(Debug, Default, Clone)]
 pub struct Capture {
-    /// Bytes retained from offset zero of this source.
+    /// Prefix, or the tail for pipeline diagnostics.
     pub data: Vec<u8>,
     /// Count of observed bytes beyond the capture budget.
     pub dropped: u64,
@@ -44,6 +44,7 @@ pub struct Capture {
 #[derive(Debug, Default)]
 struct Source {
     prefix: Capture,
+    tail: Option<VecDeque<u8>>,
     limit: usize,
     failed: bool,
     marker: Option<Search>,
@@ -100,6 +101,13 @@ impl Streams {
         true
     }
 
+    pub(super) fn diagnostic_tail(&self, limit: usize) {
+        let mut state = self.state();
+        let source = &mut state.sources[index(Stream::Stderr)];
+        source.limit = limit;
+        source.tail = Some(VecDeque::new());
+    }
+
     /// Install at most one raw marker per source before launch.
     pub fn mark(&self, stream: Stream, pattern: &[u8]) -> Result<Marker, InvalidMarker> {
         let (search, marker) = Search::new(pattern)?;
@@ -124,10 +132,17 @@ impl Streams {
         if let Some(marker) = &mut source.marker {
             marker.accept(&data);
         }
-        let room = source.limit.saturating_sub(source.prefix.data.len());
-        let kept = data.len().min(room);
-        source.prefix.data.extend_from_slice(&data[..kept]);
-        let extra = (data.len() - kept) as u64;
+        let extra = if let Some(tail) = &mut source.tail {
+            let excess = (tail.len() + data.len()).saturating_sub(source.limit);
+            tail.drain(..excess.min(tail.len()));
+            tail.extend(&data[data.len().saturating_sub(source.limit)..]);
+            excess as u64
+        } else {
+            let room = source.limit.saturating_sub(source.prefix.data.len());
+            let kept = data.len().min(room);
+            source.prefix.data.extend_from_slice(&data[..kept]);
+            (data.len() - kept) as u64
+        };
         source.prefix.dropped = source.prefix.dropped.saturating_add(extra);
         let position = state.next;
         state.next = position.saturating_add(data.len() as u64);
@@ -183,9 +198,15 @@ impl Streams {
         self.state().next
     }
 
-    /// Capture includes the retained prefix even on a failure.
+    /// Capture includes the retained bytes even on a failure.
     pub fn capture(&self, stream: Stream) -> Capture {
-        self.state().sources[index(stream)].prefix.clone()
+        let state = self.state();
+        let source = &state.sources[index(stream)];
+        let mut result = source.prefix.clone();
+        if let Some(tail) = &source.tail {
+            result.data.extend(tail);
+        }
+        result
     }
 
     /// Subscribe from an exclusive byte offset (zero for the first byte).

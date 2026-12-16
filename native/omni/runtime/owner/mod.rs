@@ -9,7 +9,7 @@ mod managed;
 mod recovery;
 pub use crate::storage::reference::{Item, PrivateStore};
 pub(crate) use bootstrap::{Job, Worker};
-pub use managed::{Managed, Report, RunOptions};
+pub use managed::{ExecOptions, Managed, Report, RunOptions};
 pub use recovery::Boot;
 
 pub use bootstrap::{Opening, Origin, Owner};

@@ -1,5 +1,7 @@
 //! Internal trusted host entry. No calls on the private path touch this module.
+mod prepared;
 mod run;
+pub use prepared::ExecOptions;
 #[cfg(test)]
 mod tests;
 
@@ -83,19 +85,19 @@ impl Managed {
         Self::local(directory, name, slots, false).await
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos", windows))]
     async fn local(directory: PathBuf, name: String, slots: u64, create: bool) -> Result<Self, Error> {
         if name.is_empty() || slots == 0 || !directory.is_absolute() {
             return Err(Error::Incompatible);
         }
         let path = directory.clone();
-        let store = tokio::task::spawn_blocking(move || reference::linux::Directory::open(path, create))
+        let store = tokio::task::spawn_blocking(move || reference::Directory::open(path, create))
             .await
             .map_err(|_| Error::Unavailable)??;
         Self::with_store(directory, name, slots, store, create).await
     }
 
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(not(any(target_os = "linux", target_os = "macos", windows)))]
     async fn local(_: PathBuf, _: String, _: u64, _: bool) -> Result<Self, Error> {
         // No downgrade to plaintext files when Keychain or DPAPI is unavailable.
         Err(Error::Unavailable)

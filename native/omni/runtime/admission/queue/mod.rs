@@ -86,11 +86,31 @@ pub enum Status {
     Unavailable,
 }
 
+#[derive(Clone)]
+enum Target {
+    Single(mpsc::Sender<Handoff>),
+    Pipeline(u32, mpsc::Sender<Vec<Handoff>>),
+}
+impl Target {
+    fn positions(&self) -> u32 {
+        match self {
+            Self::Single(_) => 1,
+            Self::Pipeline(count, _) => *count,
+        }
+    }
+    fn deliver(self, mut work: Vec<Handoff>) -> bool {
+        match self {
+            Self::Single(tx) => work.pop().is_some_and(|launch| tx.try_send(launch).is_ok()),
+            Self::Pipeline(_, tx) => tx.try_send(work).is_ok(),
+        }
+    }
+}
+
 struct Entry {
     request: Submission,
     options: Options,
     gate: Box<dyn FnMut() -> Gate + Send>,
-    target: mpsc::Sender<Handoff>,
+    target: Target,
     status: watch::Sender<Status>,
     binding: Option<Session>,
 }

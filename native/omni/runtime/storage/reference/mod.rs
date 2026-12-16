@@ -4,7 +4,17 @@ use super::journal::Journal;
 use crate::owner::{Error, Opening, Origin};
 use sha2::{Digest, Sha256};
 #[cfg(target_os = "linux")]
-pub(crate) mod linux;
+mod linux;
+#[cfg(target_os = "linux")]
+pub(crate) use linux::Directory;
+#[cfg(target_os = "macos")]
+mod macos;
+#[cfg(windows)]
+mod windows;
+#[cfg(target_os = "macos")]
+pub(crate) use macos::Directory;
+#[cfg(windows)]
+pub(crate) use windows::Directory;
 
 /// Privately stored installation state. These bytes are not SDK options.
 /// The host must bind the store to this origin and current target.

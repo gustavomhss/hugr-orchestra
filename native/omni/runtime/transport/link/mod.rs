@@ -84,7 +84,11 @@ impl<S: AsyncRead + AsyncWrite + Unpin> Link<S> {
                     wire::send_report(&mut self.channel, report.as_ref()).await?;
                 }
                 2 if self.rights.stop => {
-                    let stopped = self.owner.stop(&self.target.key).await?;
+                    let stopped = self
+                        .owner
+                        .owner()
+                        .stop_granted(&self.target.key, self.revoked.clone())
+                        .await?;
                     self.channel.write_u8(u8::from(stopped)).await?;
                 }
                 _ => return Err(Error::Unavailable),

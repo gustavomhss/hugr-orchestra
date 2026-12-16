@@ -222,6 +222,7 @@ impl Services {
         slot.view.key = Some(request);
         slot.view.dependencies = dependencies;
         slot.custody = Some(handoff.custody.clone());
+        slot.publish();
         slot.executor.runtime.spawn(health::drive(
             slot.executor.jobs.clone(),
             key.clone(),

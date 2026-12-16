@@ -206,6 +206,11 @@ async fn rollback(life: Life, held: bool, observe: impl Fn(ManagedEvent)) {
 pub struct StagePorts(client::Link);
 
 impl StagePorts {
+    /// Transfer a native writer into the last position. The caller drains the reader.
+    pub fn redirect(&mut self, writer: std::io::PipeWriter) {
+        self.0.output = Some(writer.into());
+    }
+
     /// Prepare N-1 native pipes. Every endpoint is moved into exactly one stage.
     pub fn chain(count: usize) -> Result<Vec<Self>, Error> {
         Ok(client::Link::chain(count)?.into_iter().map(Self).collect())

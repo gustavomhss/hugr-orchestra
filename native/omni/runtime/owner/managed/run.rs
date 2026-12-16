@@ -1,34 +1,39 @@
-//! The executor lives with the host. Dropping a reply abandons a wait only.
-use super::{Managed, Report, RunOptions};
-use crate::admission::{
-    budget::Denial,
-    queue::{self, Options},
-};
+//! A request belongs to the host. Dropping a reply abandons a wait only.
+use super::{ExecOptions, Managed, Report, RunOptions, prepared::Prepared};
+use crate::admission::budget::Denial;
 use crate::execution::{
     Creation,
     pipeline::{self, Outcome, Pipeline},
+    terminal::Terminal,
 };
-use crate::owner::{Admission, Error, Gate, Handoff, Owner, Receipt, Submission};
-use crate::state::identity::Intent;
-use hugr_fabric::Command;
+use crate::owner::{Error, Owner, Receipt};
+use hugr_fabric::{CancellationToken, Command};
 use std::sync::Arc;
-use std::time::Instant;
-use tokio::sync::mpsc;
 
 impl Owner {
     /// Authorized explicit stop, distinct from releasing an observer.
     pub async fn stop(&self, key: &str) -> Result<bool, Error> {
-        if self.cancel_queued(key).await? {
-            return Ok(true);
-        }
+        self.stop_granted(key, CancellationToken::new()).await
+    }
+
+    pub(crate) async fn stop_granted(&self, key: &str, revoked: CancellationToken) -> Result<bool, Error> {
         let key = key.to_owned();
         self.call(move |w| {
+            if revoked.is_cancelled() {
+                return Err(Error::Unavailable);
+            }
+            if w.cancel_queued(&key)? {
+                return Ok(true);
+            }
             let Some(receipt) = w.journal.lookup(&key, None)? else {
                 return Ok(false);
             };
             let Some((_, stages)) = w.active.get(&receipt.obligation) else {
                 return Ok(false);
             };
+            if revoked.is_cancelled() {
+                return Err(Error::Unavailable);
+            }
             for stage in stages {
                 stage.cancel();
             }
@@ -49,7 +54,7 @@ impl Managed {
         self.run_with(key, program, args, RunOptions::default()).await
     }
 
-    /// Run under one total deadline. Reusing the key only consults the original.
+    /// Run under one total deadline. A retry with the same key observes the original.
     pub async fn run_with(
         &self,
         key: &str,
@@ -57,179 +62,238 @@ impl Managed {
         args: &[String],
         options: RunOptions,
     ) -> Result<Report, Error> {
-        let deadline = deadline(&options)?;
-        let submission = self.submission(key, &[(program, args)], &options).await?;
-        let owner = self.owner.clone();
-        let mut cmd = Command::new(program);
-        cmd.args(args);
-        // The channel belongs to this host task. A second observer of the
-        // same key receives the original status but never a launch.
-        tokio::spawn(async move {
-            let (tx, mut rx) = mpsc::channel(1);
-            let version = submission.version.clone();
-            let mut state = owner
-                .enqueue(
-                    submission,
-                    move || gate(&version, deadline),
-                    tx,
-                    Options {
-                        deadline,
-                        interactive: options.interactive,
-                        session: options.session,
-                    },
-                )
-                .await?;
-            let receipt = loop {
-                let status = state.borrow_and_update().clone();
-                match status {
-                    queue::Status::Admitted(r) => break r,
-                    queue::Status::Queued(_) => state.changed().await.map_err(|_| Error::Unavailable)?,
-                    queue::Status::Denied(reason) => return Err(Error::Denied(reason)),
-                    queue::Status::Unavailable => return Err(Error::Unavailable),
-                }
-            };
-            match rx.try_recv() {
-                Ok(handoff) => drive(owner, receipt, vec![handoff], vec![cmd], deadline).await,
-                Err(_) => owner.call(move |w| w.journal.report(receipt)).await,
-            }
-        })
-        .await
-        .map_err(|_| Error::Unavailable)?
+        self.run_bound(key, program, args, options, None).await
     }
 
-    /// One debit for the complete chain. Stage results retain declaration order.
-    /// A repeated key has no second execution or regenerated stage outputs.
+    /// Require an expected mission binding before accepting work.
+    pub async fn run_bound(
+        &self,
+        key: &str,
+        program: &str,
+        args: &[String],
+        options: RunOptions,
+        expected: Option<String>,
+    ) -> Result<Report, Error> {
+        let limits = ExecOptions::default();
+        let prepared = self
+            .prepare(key, options, expected, &limits, |intent| intent.command(program, args))
+            .await?;
+        let mut command = Command::new(program);
+        command.args(args);
+        run(prepared, command, limits).await
+    }
+
+    /// Trusted binding entry. Intent is a complete, stable canonical encoding
+    /// of the effective command including cwd, environment, and every option.
+    pub async fn execute_with(
+        &self,
+        key: &str,
+        command: Command,
+        intent: &[u8],
+        options: RunOptions,
+        expected: Option<String>,
+        limits: ExecOptions,
+    ) -> Result<Report, Error> {
+        if intent.is_empty() {
+            return Err(Denial::Invalid.into());
+        }
+        let prepared = self
+            .prepare(key, options, expected, &limits, |h| h.field("command.v1", intent))
+            .await?;
+        run(prepared, command, limits).await
+    }
+
+    /// Reserve one charge across an ordered chain of programs.
     pub async fn pipe(
         &self,
         key: &str,
         commands: &[(String, Vec<String>)],
         options: RunOptions,
     ) -> Result<(Receipt, Option<pipeline::Report>), Error> {
-        if options.interactive || options.session.is_some() || commands.len() < 2 {
-            return Err(Error::Denied(Denial::Invalid));
-        }
-        let positions = u32::try_from(commands.len()).map_err(|_| Error::Incompatible)?;
-        let deadline = deadline(&options)?;
-        let borrowed = commands
+        self.pipe_bound(key, commands, options, None).await
+    }
+
+    /// As for run_bound, with the same deadline and original binding.
+    pub async fn pipe_bound(
+        &self,
+        key: &str,
+        commands: &[(String, Vec<String>)],
+        options: RunOptions,
+        expected: Option<String>,
+    ) -> Result<(Receipt, Option<pipeline::Report>), Error> {
+        let limits = ExecOptions::default();
+        let prepared = self
+            .prepare(key, options, expected, &limits, |intent| {
+                for (program, args) in commands {
+                    intent.command(program, args);
+                }
+            })
+            .await?;
+        let commands = commands
             .iter()
-            .map(|(p, a)| (p.as_str(), a.as_slice()))
-            .collect::<Vec<_>>();
-        let request = self.submission(key, &borrowed, &options).await?;
-        let owner = self.owner.clone();
-        let cmds = commands
-            .iter()
-            .map(|(program, args)| {
-                let mut c = Command::new(program);
-                c.args(args);
+            .map(|(p, a)| {
+                let mut c = Command::new(p);
+                c.args(a);
                 c
             })
             .collect();
+        pipe(prepared, commands, limits).await
+    }
+
+    /// Trusted binding entry. The canonical intent covers every stage in order.
+    pub async fn pipe_with(
+        &self,
+        key: &str,
+        commands: Vec<Command>,
+        intent: &[u8],
+        options: RunOptions,
+        expected: Option<String>,
+        limits: ExecOptions,
+    ) -> Result<(Receipt, Option<pipeline::Report>), Error> {
+        if intent.is_empty() {
+            return Err(Denial::Invalid.into());
+        }
+        let prepared = self
+            .prepare(key, options, expected, &limits, |h| h.field("pipeline.v1", intent))
+            .await?;
+        pipe(prepared, commands, limits).await
+    }
+
+    /// Only a newly admitted request receives a terminal. A repeat cannot
+    /// regain keyboard authority by retrieving the same receipt.
+    pub async fn terminal(
+        &self,
+        key: &str,
+        command: Command,
+        intent: &[u8],
+        options: RunOptions,
+        expected: Option<String>,
+    ) -> Result<(Receipt, Option<Arc<Terminal>>), Error> {
+        if intent.is_empty() {
+            return Err(Denial::Invalid.into());
+        }
+        let prepared = self
+            .prepare(key, options, expected, &ExecOptions::default(), |h| {
+                h.field("terminal.v1", intent)
+            })
+            .await?;
         tokio::spawn(async move {
-            let (tx, mut rx) = mpsc::channel(1);
-            let version = request.version.clone();
-            let handoff = owner
-                .submit_pipeline(request, move || gate(&version, deadline), positions, tx)
-                .await?;
-            match handoff {
-                Admission::Existing(receipt) => Ok((receipt, None)),
-                Admission::Forwarded(receipt) => {
-                    let work = rx.recv().await.ok_or(Error::Unavailable)?;
-                    let outcome = perform(&owner, receipt, work, cmds, deadline).await?;
-                    let mut report = summary(receipt, &outcome);
-                    // Pipeline success is never inferred from the last exit.
-                    report.exit_code = None;
-                    let receipt = commit(&owner, report).await?.receipt;
-                    Ok((receipt, Some(outcome)))
-                }
-            }
+            let owner = prepared.owner.clone();
+            let deadline = prepared.options.deadline;
+            let (receipt, work) = prepared.admit(1).await?;
+            let Some(handoff) = work.and_then(|mut group| group.pop()) else {
+                return Ok((receipt, None));
+            };
+            let custody = handoff.custody;
+            let terminal = tokio::task::spawn_blocking(move || Terminal::open(handoff.launch, &command)).await;
+            let Ok(Ok(terminal)) = terminal else {
+                tokio::spawn(async move {
+                    if custody.wait_cleanup().await.is_some() {
+                        let _ = owner.settle(receipt.obligation).await;
+                    }
+                });
+                return Err(Error::Unavailable);
+            };
+            let terminal = Arc::new(terminal);
+            let retained = terminal.clone();
+            tokio::spawn(async move {
+                // Losing the opening reply must never drop the last terminal.
+                let mut report = Report::receipt_only(receipt);
+                report.start_known = true;
+                report.started = true;
+                let wait = retained.child().wait();
+                let root = if let Some(end) = deadline {
+                    match tokio::time::timeout_at(end.into(), wait).await {
+                        Ok(exit) => exit.ok(),
+                        Err(_) => {
+                            report.timed_out = true;
+                            custody.cancel();
+                            None
+                        }
+                    }
+                } else {
+                    wait.await.ok()
+                };
+                report.cancelled = !report.timed_out && custody.snapshot().cancel_requested;
+                let stopped = retained.stop(Some(std::time::Duration::from_secs(2))).await.ok();
+                report.exit_code = root.or(stopped).and_then(|exit| exit.code);
+                drop(retained);
+                let _ = custody.wait_cleanup().await;
+                let _ = commit(&owner, report).await;
+            });
+            Ok((receipt, Some(terminal)))
         })
         .await
         .map_err(|_| Error::Unavailable)?
     }
+}
 
-    async fn submission(
-        &self,
-        key: &str,
-        commands: &[(&str, &[String])],
-        options: &RunOptions,
-    ) -> Result<Submission, Error> {
-        let scopes = vec!["target".to_owned()];
-        let mut intent = Intent::new(&self.comparison)?;
-        for (program, args) in commands {
-            intent.command(program, args);
-        }
-        let version = if let Some(id) = &options.session {
-            let session = self
-                .owner
-                .session(id)
-                .await?
-                .filter(|s| s.open)
-                .ok_or(Error::Denied(Denial::MissionChanged))?;
-            intent.binding(&session);
-            session.version
-        } else {
-            "independent".into()
+async fn run(prepared: Prepared, command: Command, limits: ExecOptions) -> Result<Report, Error> {
+    tokio::spawn(async move {
+        let owner = prepared.owner.clone();
+        let (receipt, result) = perform(prepared, vec![command], limits).await?;
+        let Some(mut result) = result else {
+            return owner.call(move |w| w.journal.report(receipt)).await;
         };
-        intent.policy(options.timeout, options.interactive, &scopes);
-        Ok(Submission {
-            key: key.into(),
-            fingerprint: intent.finish(),
-            version,
-            scopes,
-        })
-    }
-}
-
-fn deadline(options: &RunOptions) -> Result<Option<Instant>, Error> {
-    options
-        .timeout
-        .map(|duration| {
-            Instant::now()
-                .checked_add(duration)
-                .ok_or(Error::Denied(Denial::Invalid))
-        })
-        .transpose()
-}
-
-fn gate(version: &str, deadline: Option<Instant>) -> Gate {
-    Gate {
-        expired: deadline.is_some_and(|d| Instant::now() >= d),
-        ..Gate::live(version)
-    }
-}
-
-async fn drive(
-    owner: Arc<Owner>,
-    receipt: Receipt,
-    work: Vec<Handoff>,
-    commands: Vec<Command>,
-    deadline: Option<Instant>,
-) -> Result<Report, Error> {
-    let mut result = perform(&owner, receipt, work, commands, deadline).await?;
-    let mut report = summary(receipt, &result);
-    if let Some(stage) = result.stages.first_mut() {
-        report.stderr = std::mem::take(&mut stage.diagnostic.data);
-        if let Some(output) = result.output {
-            report.stdout = output.data;
-            report.output_available = true;
-            report.output_complete = output.complete && stage.diagnostic.complete;
+        let mut report = summary(receipt, &result);
+        if let Some(stage) = result.stages.first_mut() {
+            report.stderr = std::mem::take(&mut stage.diagnostic.data);
+            if let Some(output) = result.output {
+                report.stdout = output.data;
+                report.output_available = true;
+                report.output_complete = output.complete && stage.diagnostic.complete;
+            }
         }
+        commit(&owner, report).await
+    })
+    .await
+    .map_err(|_| Error::Unavailable)?
+}
+
+async fn pipe(
+    prepared: Prepared,
+    commands: Vec<Command>,
+    limits: ExecOptions,
+) -> Result<(Receipt, Option<pipeline::Report>), Error> {
+    if commands.len() < 2 {
+        return Err(Denial::Invalid.into());
     }
-    commit(&owner, report).await
+    tokio::spawn(async move {
+        let owner = prepared.owner.clone();
+        let (receipt, result) = perform(prepared, commands, limits).await?;
+        let Some(outcome) = result else {
+            return Ok((receipt, None));
+        };
+        let mut report = summary(receipt, &outcome);
+        // Pipeline success is never inferred from a single exit code.
+        report.exit_code = None;
+        let receipt = commit(&owner, report).await?.receipt;
+        Ok((receipt, Some(outcome)))
+    })
+    .await
+    .map_err(|_| Error::Unavailable)?
 }
 
 async fn perform(
-    owner: &Owner,
-    receipt: Receipt,
-    work: Vec<Handoff>,
+    prepared: Prepared,
     commands: Vec<Command>,
-    deadline: Option<Instant>,
-) -> Result<pipeline::Report, Error> {
+    limits: ExecOptions,
+) -> Result<(Receipt, Option<pipeline::Report>), Error> {
+    let owner = prepared.owner.clone();
+    let deadline = prepared.options.deadline;
+    let (receipt, work) = prepared.admit(commands.len()).await?;
+    let Some(work) = work else { return Ok((receipt, None)) };
     let mut pipe = Pipeline::new(commands);
-    pipe.timeout = deadline.map(|d| d.saturating_duration_since(Instant::now()));
-    let launches = work.into_iter().map(|handoff| handoff.launch).collect();
+    if work.len() == 1 {
+        pipe.command_capture();
+    }
+    pipe.timeout = deadline.map(|d| d.saturating_duration_since(std::time::Instant::now()));
+    pipe.grace = limits.grace;
+    pipe.max_output_bytes = limits.max_output_bytes;
+    pipe.input = limits.input;
+    let launches = work.into_iter().map(|h| h.launch).collect();
     match pipe.run_managed(launches).await {
-        Ok(report) => Ok(report),
+        Ok(report) => Ok((receipt, Some(report))),
         Err(error) => {
             owner.settle(receipt.obligation).await?;
             Err(Error::InvalidPipeline(error))

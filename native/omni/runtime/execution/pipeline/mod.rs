@@ -52,7 +52,7 @@ pub enum Outcome {
 pub struct StageOutcome {
     /// Creation, native exit and cleanup facts for this position.
     pub facts: Snapshot,
-    /// Retained prefix of stderr, never mixed into stdout.
+    /// Retained tail of stderr for pipelines, never mixed into stdout.
     pub diagnostic: Capture,
     /// An input or stop error independent of creation or native exit.
     pub error: Option<Failure>,
@@ -74,6 +74,8 @@ pub struct Report {
 /// Composition input. Durations apply once to the entire group.
 pub struct Pipeline {
     commands: Vec<Command>,
+    destination: Option<std::io::PipeWriter>,
+    command_capture: bool,
     /// Bytes for the first command, followed by EOF.
     pub input: Option<Vec<u8>>,
     /// Remaining time after any prior wait at the origin.
@@ -91,12 +93,26 @@ impl Pipeline {
     pub fn new(commands: Vec<Command>) -> Self {
         Self {
             commands,
+            destination: None,
+            command_capture: false,
             input: None,
             timeout: None,
             grace: Duration::from_secs(2),
             max_output_bytes: 16 << 20,
             cancel: CancellationToken::new(),
         }
+    }
+
+    /// Forward the last stdout directly into a pipe instead of a capture.
+    /// Drain the reader concurrently. The output limit applies only to captures.
+    pub async fn run_streaming(mut self, writer: std::io::PipeWriter) -> Result<Report, Invalid> {
+        self.destination = Some(writer);
+        self.run().await
+    }
+
+    /// One managed command, as distinct from a one-stage pipeline.
+    pub fn command_capture(&mut self) {
+        self.command_capture = true;
     }
 
     /// No journal, IPC or shared admission. Zero identity is reserved for these local positions.
@@ -120,7 +136,7 @@ impl Pipeline {
     }
 }
 
-fn report(custodies: &[Custody], errors: Vec<Option<Failure>>, decision: Option<Outcome>) -> Report {
+fn report(custodies: &[Custody], errors: Vec<Option<Failure>>, decision: Option<Outcome>, redirected: bool) -> Report {
     let stages: Vec<_> = custodies
         .iter()
         .zip(errors)
@@ -134,7 +150,7 @@ fn report(custodies: &[Custody], errors: Vec<Option<Failure>>, decision: Option<
         .last()
         .filter(|last| {
             let status = last.snapshot();
-            status.creation == Creation::Started && !status.assembly_failed
+            !redirected && status.creation == Creation::Started && !status.assembly_failed
         })
         .map(|last| last.streams().capture(Stream::Stdout));
     let cleanup = custodies.iter().all(|item| item.proof().is_some());
@@ -147,7 +163,7 @@ fn report(custodies: &[Custody], errors: Vec<Option<Failure>>, decision: Option<
                 || stage.facts.root.as_ref().is_some_and(|exit| !exit.success())
         }) {
             Outcome::Failure
-        } else if !output.as_ref().is_some_and(|capture| capture.complete)
+        } else if (!redirected && !output.as_ref().is_some_and(|capture| capture.complete))
             || stages.iter().any(|stage| stage.facts.root.is_none())
         {
             Outcome::Unknown

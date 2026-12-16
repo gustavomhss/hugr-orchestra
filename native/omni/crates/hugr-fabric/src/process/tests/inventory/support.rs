@@ -346,9 +346,13 @@ fn own_supervisor() -> u32 {
             let entry = entry.ok()?;
             let pid = entry.file_name().to_str()?.parse::<u32>().ok()?;
             let stat = std::fs::read_to_string(entry.path().join("stat")).ok()?;
-            let (head, tail) = stat.rsplit_once(')')?;
+            let (_, tail) = stat.rsplit_once(')')?;
             let ppid = tail.split_whitespace().nth(1)?.parse::<u32>().ok()?;
-            (ppid == parent && head.contains("hugr-fabric-super")).then_some(pid)
+            if ppid != parent {
+                return None;
+            }
+            let exe = std::fs::read_link(entry.path().join("exe")).ok()?;
+            (exe.file_name()? == "hugr-fabric-supervisor").then_some(pid)
         })
         .collect();
     assert_eq!(pids.len(), 1, "only this isolated role's own supervisor: {pids:?}");

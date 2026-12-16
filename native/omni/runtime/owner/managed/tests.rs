@@ -171,3 +171,94 @@ async fn c1_3h_lost_reply() -> Result<(), Error> {
     assert!(host.lookup(&target.key).await?.is_none());
     host.close().await
 }
+
+#[cfg(unix)]
+async fn pair() -> Result<(tokio::net::UnixStream, tokio::net::UnixStream), Error> {
+    Ok(tokio::net::UnixStream::pair()?)
+}
+
+#[cfg(windows)]
+async fn pair() -> Result<
+    (
+        tokio::net::windows::named_pipe::NamedPipeServer,
+        tokio::net::windows::named_pipe::NamedPipeClient,
+    ),
+    Error,
+> {
+    use tokio::net::windows::named_pipe::{ClientOptions, ServerOptions};
+    let mut nonce = [0; 16];
+    getrandom::fill(&mut nonce).map_err(|_| Error::Unavailable)?;
+    let name = format!(r"\\.\pipe\fabric-ci-{:032x}", u128::from_be_bytes(nonce));
+    let server = ServerOptions::new()
+        .reject_remote_clients(true)
+        .first_pipe_instance(true)
+        .create(&name)?;
+    let client = ClientOptions::new().open(&name)?;
+    server.connect().await?;
+    Ok((server, client))
+}
+
+#[tokio::test]
+async fn host_owns_native_channel_and_read_grant_never_stops_work() -> Result<(), Error> {
+    use crate::state::control::{Participant, Rights};
+    use crate::transport::{
+        link::{Client, Link},
+        resume::Reference,
+    };
+    use hugr_fabric::CancellationToken;
+    let path = Private::new()?;
+    let owner = Arc::new(path.open(Store::default(), true).await?);
+    let (tx, mut rx) = mpsc::channel(1);
+    let request = Submission {
+        key: "B3".into(),
+        fingerprint: [1; 32],
+        version: "v1".into(),
+        scopes: vec!["target".into()],
+    };
+    let Admission::Forwarded(receipt) = owner.owner().submit(request, || Gate::live("v1"), tx).await? else {
+        return Err(Error::Unavailable);
+    };
+    let handoff = rx.try_recv().map_err(|_| Error::Unavailable)?;
+    let scenario = async {
+        for connection in 1..=2 {
+            let (server, client) = pair().await?;
+            let reference = Reference {
+                origin: "origin".into(),
+                key: "B3".into(),
+            };
+            let rights = Rights {
+                observe: true,
+                stop: connection == 2,
+                ..Default::default()
+            };
+            let actor = Participant {
+                id: format!("client-{connection}"),
+                connection,
+            };
+            let revoked = CancellationToken::new();
+            let link = Link::authorized(owner.clone(), reference.clone(), actor, rights, server, revoked.clone())?;
+            let service = tokio::spawn(link.serve());
+            let mut client = Client::connect(client, &reference, connection).await?;
+            let result = client.lookup().await?.ok_or(Error::Unavailable)?;
+            assert_eq!(result.receipt, receipt);
+            if connection == 1 {
+                assert!(client.stop().await.is_err());
+                assert!(service.await.map_err(|_| Error::Unavailable)?.is_err());
+                assert!(!handoff.custody.snapshot().cancel_requested);
+            } else {
+                assert!(client.stop().await?);
+                client.close().await?;
+                service.await.map_err(|_| Error::Unavailable)??;
+                assert!(handoff.custody.snapshot().cancel_requested);
+            }
+            assert!(revoked.is_cancelled());
+        }
+        Ok::<(), Error>(())
+    };
+    tokio::time::timeout(Duration::from_secs(10), scenario)
+        .await
+        .map_err(|_| Error::Unavailable)??;
+    drop(handoff);
+    assert!(owner.owner().settle(receipt.obligation).await?);
+    Arc::try_unwrap(owner).map_err(|_| Error::Occupied)?.close().await
+}
