@@ -45,20 +45,61 @@ const moonshot = (schema: JsonSchema): JsonSchema => {
   return isRecord(projected) ? projected : {}
 }
 
+const literalStrings = (field: JsonSchema) => {
+  if (typeof field.const === "string") return [field.const]
+  if (Array.isArray(field.enum) && field.enum.every((item) => typeof item === "string")) return field.enum
+}
+
+// Effect emits a local reference for named inputs, including discriminated
+// unions. OpenAI checks the resolved root of every function before selecting one.
+// Only inline references on the root path. Recursive properties keep their $defs.
+const openAIObject = (schema: JsonSchema, definitions: JsonSchema, path: readonly string[]): JsonSchema => {
+  const { $ref, ...siblings } = schema
+  const { anyOf, oneOf, allOf, ...base } = siblings
+  if (typeof $ref === "string" && $ref.startsWith("#/$defs/")) {
+    const name = $ref.slice(8).replaceAll("~1", "/").replaceAll("~0", "~")
+    const target = definitions[name]
+    if (Object.hasOwn(definitions, name) && isRecord(target) && !path.includes(name))
+      return openAIObject({ ...target, ...siblings }, definitions, [...path, name])
+  }
+  const union = anyOf ?? oneOf
+  const branches = union ?? allOf
+  if (!Array.isArray(branches)) return { ...schema, type: "object" }
+  const variants = branches.filter(isRecord).map((variant) => openAIObject(variant, definitions, path))
+  const properties = new Map<string, unknown>()
+  const required = new Set(Array.isArray(base.required) ? base.required.filter((key) => typeof key === "string") : [])
+  for (const variant of variants) {
+    if (Array.isArray(variant.required)) {
+      for (const key of variant.required) {
+        if (typeof key !== "string") continue
+        if (!union || variants.every((item) => Array.isArray(item.required) && item.required.includes(key)))
+          required.add(key)
+      }
+    }
+    if (!isRecord(variant.properties)) continue
+    for (const [key, field] of Object.entries(variant.properties)) {
+      const prior = properties.get(key)
+      if (!properties.has(key)) properties.set(key, field)
+      // Keep all discriminator values instead of advertising only the first action.
+      else if (union && isRecord(prior) && isRecord(field)) {
+        const before = literalStrings(prior)
+        const next = literalStrings(field)
+        if (before && next) properties.set(key, { type: "string", enum: [...new Set([...before, ...next])] })
+      }
+    }
+  }
+  // Branch-specific requirements are enforced by the native tool on execution.
+  return {
+    ...base,
+    type: "object",
+    properties: { ...Object.fromEntries(properties), ...(isRecord(base.properties) ? base.properties : {}) },
+    ...(required.size && { required: [...required] }),
+    additionalProperties: base.additionalProperties ?? false,
+  }
+}
+
 const openAI = (schema: JsonSchema): JsonSchema => {
-  const variants = Array.isArray(schema.anyOf) ? schema.anyOf.filter(isRecord) : []
-  const flattened =
-    variants.length === 0
-      ? { ...schema, type: "object" }
-      : {
-          ...Object.fromEntries(Object.entries(schema).filter(([key]) => key !== "anyOf")),
-          type: "object",
-          properties: variants.reduce(
-            (properties, variant) => ({ ...(isRecord(variant.properties) ? variant.properties : {}), ...properties }),
-            {},
-          ),
-          additionalProperties: false,
-        }
+  const flattened = openAIObject(schema, isRecord(schema.$defs) ? schema.$defs : {}, [])
   const normalized = removeNullSchemas(flattened)
   return isRecord(normalized) ? normalized : { type: "object" }
 }
