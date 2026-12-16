@@ -2967,7 +2967,9 @@ describe("SessionRunnerLLM", () => {
       last = request
     },
   })
-  ceiling.it.effect("forces a text response at the default step ceiling when an agent sets no steps", () =>
+  // This exercises the real journal and all turns. It needs neither a virtual clock
+  // nor per-effect diagnostic spans across the entire growing transcript.
+  ceiling.it.live("forces a text response at the default step ceiling when an agent sets no steps", () =>
     Effect.gen(function* () {
       yield* ceiling.setup
       const session = yield* SessionV2.Service
@@ -2989,7 +2991,7 @@ describe("SessionRunnerLLM", () => {
         role: "assistant",
         content: [{ type: "text", text: expect.stringContaining("MAXIMUM STEPS REACHED") }],
       })
-    }),
+    }).pipe(Effect.withTracerEnabled(false)),
   )
 
   it.effect("forces a text response on an agent's configured final step", () =>
