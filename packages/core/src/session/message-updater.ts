@@ -208,6 +208,8 @@ export function update(adapter: Adapter, event: SessionEvent.Event) {
   const updateOwnedAssistant = (messageID: SessionMessage.ID, recipe: (draft: DraftAssistant) => void) =>
     Effect.gen(function* () {
       const assistant = yield* adapter.getAssistant(messageID)
+      // A second settlement for the same provider turn must never count it twice.
+      if (event.type === SessionEvent.Step.Ended.type && assistant?.finish !== undefined) return
       if (assistant) yield* adapter.updateAssistant(produce(assistant, recipe))
     })
 
@@ -337,6 +339,7 @@ export function update(adapter: Adapter, event: SessionEvent.Event) {
           draft.tokens = event.data.tokens
           if (event.data.costSource !== undefined) draft.costSource = event.data.costSource
           if (event.data.usageKnown !== undefined) draft.usageKnown = event.data.usageKnown
+          if (event.data.attribution) draft.attribution = Array.from(event.data.attribution)
           if (event.data.snapshot || event.data.files)
             draft.snapshot = {
               ...draft.snapshot,

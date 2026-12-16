@@ -3,7 +3,7 @@ export * as SessionEvent from "./session-event"
 import { Schema } from "effect"
 import { optional } from "./schema"
 import { Event } from "./event"
-import { ProviderMetadata, ToolContent } from "./llm"
+import { ProviderMetadata, TokenComponent, ToolContent } from "./llm"
 import { Delivery } from "./session-delivery"
 import { Model } from "./model"
 import { DateTimeUtcFromMillis, NonNegativeInt, RelativePath } from "./schema"
@@ -228,6 +228,7 @@ export namespace Step {
       costSource: SessionMessage.CostSource.pipe(optional),
       /** Absent in historical events: billing availability was not captured. */
       usageKnown: Schema.Boolean.pipe(optional),
+      attribution: Schema.Array(TokenComponent).pipe(optional),
       tokens: Schema.Struct({
         input: Schema.Finite,
         output: Schema.Finite,

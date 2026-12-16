@@ -1,4 +1,5 @@
 import { Effect, Schema } from "effect"
+import { responseAttribution } from "./utils/response-attribution"
 import { Route } from "../route/client"
 import { Auth } from "../route/auth"
 import { Endpoint } from "../route/endpoint"
@@ -165,7 +166,12 @@ const encodeWebSocketMessage = Schema.encodeSync(Schema.fromJsonString(OpenAIRes
 
 const OpenAIResponsesUsage = Schema.Struct({
   input_tokens: Schema.optional(Schema.Number),
-  input_tokens_details: optionalNull(Schema.Struct({ cached_tokens: Schema.optional(Schema.Number) })),
+  input_tokens_details: optionalNull(Schema.Struct({
+    cached_tokens: Schema.optional(Schema.Number),
+    cache_write_tokens: optionalNull(Schema.Number),
+  })),
+  // Decode optional detail separately so malformed telemetry cannot fail an otherwise valid response.
+  attribution: Schema.optional(Schema.Unknown),
   output_tokens: Schema.optional(Schema.Number),
   output_tokens_details: optionalNull(Schema.Struct({ reasoning_tokens: Schema.optional(Schema.Number) })),
   total_tokens: Schema.optional(Schema.Number),
@@ -504,15 +510,20 @@ const mapUsage = (usage: OpenAIResponsesUsage | null | undefined) => {
   if (!usage) return undefined
   const cached = usage.input_tokens_details?.cached_tokens
   const reasoning = usage.output_tokens_details?.reasoning_tokens
-  const nonCached = ProviderShared.subtractTokens(usage.input_tokens, cached)
+  const written = usage.input_tokens_details?.cache_write_tokens ?? undefined
+  const nonCached = ProviderShared.subtractTokens(usage.input_tokens, (cached ?? 0) + (written ?? 0))
+  const { attribution, ...counters } = usage
+  const components = responseAttribution(attribution, usage.input_tokens, usage.output_tokens, cached, written)
   return new Usage({
     inputTokens: usage.input_tokens,
     outputTokens: usage.output_tokens,
     nonCachedInputTokens: nonCached,
     cacheReadInputTokens: cached,
+    ...(written !== undefined && { cacheWriteInputTokens: written }),
+    ...(components && { attribution: components }),
     reasoningTokens: reasoning,
     totalTokens: ProviderShared.totalTokens(usage.input_tokens, usage.output_tokens, usage.total_tokens),
-    providerMetadata: { openai: usage },
+    providerMetadata: { openai: counters },
   })
 }
 

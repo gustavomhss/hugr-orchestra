@@ -1354,6 +1354,20 @@ export type SessionsContextOutput = {
         readonly cost?: number
         readonly costSource?: "provider" | "catalog" | "unavailable"
         readonly usageKnown?: boolean
+        readonly attribution?: ReadonlyArray<{
+          readonly component:
+            | "instructions"
+            | "tools"
+            | "messages"
+            | "functionItems"
+            | "reasoning"
+            | "other"
+            | "unattributed"
+          readonly input: number
+          readonly output: number
+          readonly cacheRead: number
+          readonly cacheWrite: number
+        }>
         readonly tokens?: {
           readonly input: number
           readonly output: number
@@ -1649,6 +1663,20 @@ export type SessionsHistoryOutput = {
           readonly cost: number
           readonly costSource?: "provider" | "catalog" | "unavailable"
           readonly usageKnown?: boolean
+          readonly attribution?: ReadonlyArray<{
+            readonly component:
+              | "instructions"
+              | "tools"
+              | "messages"
+              | "functionItems"
+              | "reasoning"
+              | "other"
+              | "unattributed"
+            readonly input: number
+            readonly output: number
+            readonly cacheRead: number
+            readonly cacheWrite: number
+          }>
           readonly tokens: {
             readonly input: number
             readonly output: number
@@ -2106,6 +2134,20 @@ export type SessionsMessageOutput = {
         readonly cost?: number
         readonly costSource?: "provider" | "catalog" | "unavailable"
         readonly usageKnown?: boolean
+        readonly attribution?: ReadonlyArray<{
+          readonly component:
+            | "instructions"
+            | "tools"
+            | "messages"
+            | "functionItems"
+            | "reasoning"
+            | "other"
+            | "unattributed"
+          readonly input: number
+          readonly output: number
+          readonly cacheRead: number
+          readonly cacheWrite: number
+        }>
         readonly tokens?: {
           readonly input: number
           readonly output: number
@@ -2318,6 +2360,20 @@ export type MessagesListOutput = {
         readonly cost?: number
         readonly costSource?: "provider" | "catalog" | "unavailable"
         readonly usageKnown?: boolean
+        readonly attribution?: ReadonlyArray<{
+          readonly component:
+            | "instructions"
+            | "tools"
+            | "messages"
+            | "functionItems"
+            | "reasoning"
+            | "other"
+            | "unattributed"
+          readonly input: number
+          readonly output: number
+          readonly cacheRead: number
+          readonly cacheWrite: number
+        }>
         readonly tokens?: {
           readonly input: number
           readonly output: number
