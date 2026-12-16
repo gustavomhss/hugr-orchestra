@@ -1,9 +1,9 @@
-# CI: the same gate on Linux, macOS (arm64) and Windows, scripts/ci.mjs. This repository is a read-only mirror of
-# HuGR Orchestra's native/omni (skills/omni-release/references/mirror.md): day-to-day CI runs in Orchestra. The
-# mirror sync does not run a gate. Here it runs only on a v* tag, with the release checks, and by
-# hand (`release` adds them). A newer run of the same ref cancels the older one.
+# Fabric owns source validation. Only documentation, release tooling and metadata
+# can take the Linux-only PR path. Manual runs and tags always run all platforms.
 name: ci
 on:
+  pull_request:
+    branches: [main]
   push:
     tags: ["v*"]
   workflow_dispatch:
@@ -12,14 +12,79 @@ on:
       test_filter: { type: string, default: "", description: "Passed to cargo test" }
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      product: ${{ steps.scope.outputs.product }}
+      service: ${{ steps.scope.outputs.service }}
+      session: ${{ steps.scope.outputs.session }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Classify the complete merge diff against its first parent
+        id: scope
+        run: |
+          python3 - <<'PY'
+          import os
+          import subprocess
+
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+
+          def metadata(path):
+              if path.endswith(".md") or path.startswith(".github/workflows/"):
+                  return True
+              if path in {"scripts/stage-release.py", "scripts/test_stage_release.py", "scripts/skill-check/foreign.txt"}:
+                  return True
+              if path.startswith("docs/evidence/releases/") and path.endswith(".json"):
+                  return True
+              if path in {".claude-plugin/plugin.json", "Cargo.toml", "bindings/node/package.json",
+                          "bindings/node/npm/package.json", "scripts/readme-check/check.test.mjs"}:
+                  old = git("show", f"HEAD^1:{path}")
+                  return git("show", f"HEAD:{path}") == old.replace(
+                      b"github.com/gustavomhss/hugr-omni", b"github.com/gustavomhss/hugr-fabric")
+              return False
+
+          product = True
+          service = session = False
+          if os.environ["GITHUB_EVENT_NAME"] == "pull_request":
+              files = git("diff", "--no-renames", "--name-only", "-z", "HEAD^1", "HEAD").split(b"\0")
+              changed = [path for path in map(os.fsdecode, files) if path and not metadata(path)]
+              product = bool(changed)
+              service = any(path.startswith(("crates/omni-service/", "bindings/node/cli/", "bindings/node/npm/",
+                                             "scripts/session-ci.", "qa/session-")) or
+                            path in {"bindings/node/package.json", "scripts/service-ci.mjs", "scripts/build-artifacts.mjs",
+                                     "scripts/artifacts.node-smoke.mjs", "scripts/ci.mjs"} for path in changed)
+              session = any(path.startswith("qa/session-proof/") for path in changed)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              for name, value in (("product", product), ("service", service), ("session", session)):
+                  print(f"{name}={str(value).lower()}", file=output)
+          PY
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - name: Check workflows, release controls and documentation
+        run: |
+          ruby -ryaml -e 'ARGV.each { |file| YAML.parse_file(file) }' .github/workflows/*.yml
+          python3 scripts/file-size-guard.py
+          python3 scripts/plan-sections-check.py
+          test -s scripts/test_stage_release.py
+          python3 -m unittest discover -s scripts -p 'test_stage_release.py'
+          node scripts/readme-check/check.mjs --static
+          node scripts/skill-check/check.mjs
+
   gate:
+    needs: checks
+    if: needs.checks.outputs.product == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -33,8 +98,10 @@ jobs:
       TEST_FILTER: ${{ inputs.test_filter }}
       HUGR_PROOF_HEAD: ${{ github.sha }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 22 }
       - name: Rust toolchain (rust-toolchain.toml)
         shell: bash
@@ -42,10 +109,42 @@ jobs:
           rustup show active-toolchain || rustup toolchain install
           if [ "$RUNNER_OS" = Linux ] && [ -n "$RELEASE" ]; then rustup target add x86_64-unknown-linux-musl; fi
       # One cache per OS and lockfile. Only main saves it (a run by hand on main), so tags read it without filling the quota.
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Linux PID-reuse test needs unprivileged user namespaces
         if: runner.os == 'Linux'
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: node scripts/ci.mjs
+
+  service:
+    needs: checks
+    if: needs.checks.outputs.service == 'true'
+    uses: ./.github/workflows/service.yml
+
+  session:
+    needs: checks
+    if: needs.checks.outputs.session == 'true'
+    uses: ./.github/workflows/session.yml
+
+  required:
+    name: Fabric CI
+    if: always()
+    needs: [checks, gate, service, session]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require every applicable check
+        env:
+          CHECKS: ${{ needs.checks.result }}
+          PRODUCT: ${{ needs.checks.outputs.product }}/${{ needs.gate.result }}
+          SERVICE: ${{ needs.checks.outputs.service }}/${{ needs.service.result }}
+          SESSION: ${{ needs.checks.outputs.session }}/${{ needs.session.result }}
+        run: |
+          test "$CHECKS" = success
+          for result in "$PRODUCT" "$SERVICE" "$SESSION"; do
+            case "$result" in
+              true/success|false/skipped) continue ;;
+              *) exit 1 ;;
+            esac
+          done

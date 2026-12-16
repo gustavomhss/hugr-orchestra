@@ -80,7 +80,7 @@ A matriz smoke Linux/Windows/macOS depende desse produtor, registra o SHA do che
 
 Evidência: L3–45 — escopo e produtores; L46–105 — layout, versão, permissões e exportação; L107–163 — matriz e build; L165–194 — provas e retenção.
 
-## P034 — .github/workflows/omni-mirror.yml
+## P034 — .github/workflows/omni-mirror.yml (histórico)
 
 Blob Git: `b224f2ff544394bf914495b7efcfd27a7869af3e`. **Natureza:** workflow declarativo de publicação em espelho.
 
@@ -134,4 +134,10 @@ A seleção de alvos define o trabalho solicitado. O diff não comprova a execu�
 
 Em P030, [a qualificação nativa](https://github.com/gustavomhss/hugr-orchestra/blob/b4fd674131850905f70e30ece1435c198d414f02/.github/workflows/omni-artifacts.yml#L297-L305) executa o QA e o controle de órfãos do Windows ARM64 em PowerShell. A seleção de alvos, o comando, as condições de execução após o K4 e os artefatos consumidos pelo Desktop permanecem iguais.
 
-Em P034, [o destino SSH](https://github.com/gustavomhss/hugr-orchestra/blob/b4fd674131850905f70e30ece1435c198d414f02/.github/workflows/omni-mirror.yml#L34-L35) passa a apontar para o mesmo repositório com o nome atual, `gustavomhss/hugr-fabric`. O espelhamento preserva o avanço direto e as tags existentes. O pacote npm continua com o nome `hugr-omni`.
+Em P034, [o último destino SSH](https://github.com/gustavomhss/hugr-orchestra/blob/b4fd674131850905f70e30ece1435c198d414f02/.github/workflows/omni-mirror.yml#L34-L35) já usava o nome `gustavomhss/hugr-fabric`. A exportação terminou em `0e6fa104` no Fabric. As tags e os commits exportados conservam sua identidade.
+
+## Fabric como origem da cópia do Orchestra
+
+O [Fabric](https://github.com/gustavomhss/hugr-fabric/commit/a7eeae8fd6d251b0ff9c56b9aaaf165f3675da7b) mantém o código, a CI e as releases. O Orchestra consumiu a revisão `a7eeae8fd6d251b0ff9c56b9aaaf165f3675da7b` na transição. O [registro da origem](https://github.com/gustavomhss/hugr-orchestra/blob/8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481/native/omni-source.json) fixa a árvore `2ea84948dca21591b959d795a1f2370e40f1058e` para `native/omni`.
+
+O [workflow do consumidor](https://github.com/gustavomhss/hugr-orchestra/blob/8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481/.github/workflows/fabric-sync.yml) substitui o publicador P034. O [script de sincronização](https://github.com/gustavomhss/hugr-orchestra/blob/8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481/script/fabric-sync.sh) verifica a origem na `main` do Fabric e compara a árvore completa com a cópia do Orchestra. A rotina diária pode preparar uma branch de atualização no Orchestra para revisão. A integração depende da revisão dessa mudança no consumidor. O pacote npm permanece `hugr-omni`.

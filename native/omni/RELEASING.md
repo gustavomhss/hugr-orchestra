@@ -6,16 +6,17 @@ advisory for the nine locked 0.1.0 tarballs only. Its verdict remains inconclusi
 other requirement and the existing measurement thresholds. Do not restage, retag or republish.
 For other versions follow the full procedure below.
 
-The canonical source is Orchestra `native/omni`. The public `gustavomhss/hugr-fabric` repository is its read-only
-mirror. Follow [the mirror procedure](skills/omni-release/references/mirror.md); change and review source in
-Orchestra, then use the existing mirror workflow. [HANDOFF.md](HANDOFF.md) records current state, while
+Use [Fabric main](https://github.com/gustavomhss/hugr-fabric) for source, review, CI, package
+artifacts and release tags. Orchestra consumes a [pinned copy](skills/omni-release/references/mirror.md).
+Its sync schedule and consumer builds have no role in release approval.
+[HANDOFF.md](HANDOFF.md) records current state, while
 [CHANGELOG.md](CHANGELOG.md) describes released behavior for users.
 The [publisher procedure](docs/release-publisher.md) fixes the intended publishing repository and the evidence
 needed for npm authority. Confirm publisher identity again before a future release.
 
 ## 1. Establish the candidate and registry state
 
-Record the canonical commit SHA, the `native/omni` tree SHA and the intended version. Check consistency across
+Record the canonical commit SHA, the Fabric root tree SHA and the intended version. Check consistency across
 `Cargo.toml`, workspace crate entries in `Cargo.lock`, the private `bindings/node/package.json`, the public
 `bindings/node/npm/package.json` and its eight `optionalDependencies`, and `.claude-plugin/plugin.json`.
 The packer requires the two manifests' metadata to agree apart from private/source and public dependencies.
@@ -52,8 +53,8 @@ even after unpublish. See the official [npm publish rules](https://docs.npmjs.co
 
 ## 2. Qualify the permitted Linux work
 
-The candidate lane is Orchestra
-[`.github/workflows/omni-release-linux.yml`](https://github.com/gustavomhss/hugr-orchestra/blob/dev/.github/workflows/omni-release-linux.yml).
+Run [Fabric Linux qualification](.github/workflows/qualification.yml) manually on the candidate.
+Use [Fabric packaging](.github/workflows/release.yml) at that same revision for all eight platforms.
 Use its exact checkout SHA and record the run/job URLs. Its presence, dispatch or pending status does not qualify
 the candidate. Completed assertions and retained receipts establish what passed. The current
 [Linux contracts/full-workload report](docs/evidence/qualification-2026-12-03/README.md) tracks source suites,
@@ -165,7 +166,7 @@ At minimum the release record contains:
   WP-H and product K4. Record any owner disposition separately from the measurement. For 0.1.0 only,
   keep K4 as advisory evidence. Other missing or failed checks remain open.
 - Registry observations and separately established publisher authority, with no credentials recorded.
-- Canonical-to-mirror equality: canonical Omni tree, mirror commit/tree, `Orchestra-Commit` trailer and mirror run.
+- Fabric build commit, root tree and approved release commit containing the exact content lock.
 - User-facing changelog and the exact qualified support/limitations presented for approval.
 
 A candidate with only Linux evidence remains a partial release candidate for the current eight-platform
@@ -182,11 +183,10 @@ The publishing path must meet W21's trusted-publishing/no-long-lived-token requi
 publisher. The current qualification workflows establish neither that identity nor a publishing job. Keep that
 step open until its actual configuration and authority have been established.
 
-The published manifests identify `gustavomhss/hugr-omni`. The same mirror is now named
-`gustavomhss/hugr-fabric`. The existing `native/omni/.github/workflows/publish.yml` and its
-staging script were prepared for the earlier identity. Before any future release reconcile the
-manifest, repository checks and npm trusted publisher for every package. A redirect alone
-does not establish publisher authority. See the historical [publisher procedure](docs/release-publisher.md).
+The published 0.1.0 manifests identify `gustavomhss/hugr-omni`. Future builds identify
+`gustavomhss/hugr-fabric`. Confirm npm trusted publishing for all nine packages under that
+identity before using [publish.yml](.github/workflows/publish.yml). Follow the
+[publisher procedure](docs/release-publisher.md).
 Staging is also a registry write: for an absent package, npm staging creates a public placeholder. It is not a
 preparation dry-run and requires the separately authorized publication step.
 
@@ -196,9 +196,8 @@ After the exact release is approved:
 2. Publish the reviewed `hugr-omni` tarball last. Its optional-dependency contract still lists all eight packages;
    Deno resolves their packuments even when only one platform's binaries will be used.
 3. Retain publication results and run the authorized clean post-publication smoke against the registry versions.
-4. Tag the approved canonical release source on Orchestra `dev` as `omni-v<version>` through the documented mirror
-   route. The existing workflow creates `v<version>` in the mirror. Tags are never created directly on the mirror
-   or moved. This tag starts multi-OS CI, so it requires the appropriate execution scope as well as publication approval.
+4. With explicit tag approval, create `v<version>` on the approved Fabric source commit. Never move an
+   existing tag. The new tag triggers multi-OS CI and requires the appropriate execution scope.
 5. Keep the install examples executable in isolated projects. Pin each example to the published version
    and retain separate artifact evidence. Preserve the original source and artifact identities.
 
