@@ -38,6 +38,17 @@ fn bounded_recording_under_load() {
     if let Some((r, c, w)) = &mut session {
         send(r, c, &t.events()[2..]);
         c.end_events(Complete, None).unwrap();
+        // Include the final outcome, cleanup and reference before the first dequeue.
+        let pending = c.pending().unwrap();
+        let encoded = t
+            .events()
+            .iter()
+            .map(|e| serde_json::to_vec(e).unwrap().len() + 1)
+            .sum::<usize>();
+        assert_eq!(pending.events, encoded);
+        peak = peak.max(pending.events + pending.text + pending.writing);
+        assert_eq!(peak, encoded + if mode == "text" { M } else { 0 });
+        assert!(peak <= reserve.memory);
         for _ in 0..64 {
             let tick = Instant::now();
             match w.step(200).unwrap() {

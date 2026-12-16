@@ -6,7 +6,7 @@ pub(super) use read::{Index, events, scan};
 use sha2::{Digest, Sha256};
 use std::{
     fs::{self, File},
-    io::{Read, Write},
+    io::{Read, Seek, SeekFrom, Write},
 };
 
 type Hash = [u8; 32];
@@ -131,7 +131,14 @@ impl Writer {
                 }
                 let h = header(first, last, data.len(), gap);
                 let digest = hash(&[&tips[i], &h, &data]);
-                let mut file = File::options().create(true).append(true).open(dir.join(FILES[i]))?;
+                // One writer owns the stream. Append-only access cannot roll a failed sync
+                // back on Windows. Save the committed boundary before issuing any writes.
+                let mut file = File::options()
+                    .create(true)
+                    .truncate(false)
+                    .write(true)
+                    .open(dir.join(FILES[i]))?;
+                let prior = file.seek(SeekFrom::End(0))?;
                 if !self.shared.authorized(i)? {
                     self.shared.done()?;
                     return Ok(Step::Idle);
@@ -152,8 +159,8 @@ impl Writer {
                 #[cfg(not(test))]
                 let sync = file.sync_all();
                 if sync.is_err() {
-                    let prior = file.metadata()?.len().saturating_sub((data.len() + OVERHEAD) as u64);
-                    let _ = file.set_len(prior);
+                    file.set_len(prior)?;
+                    file.sync_all()?;
                     return Err(Error::Storage);
                 }
                 self.shared.done()?;
@@ -179,7 +186,8 @@ impl Writer {
                 seal.write_all(&bytes)?;
                 seal.write_all(&hash(&[&root(r)?, &bytes]))?;
                 if seal.sync_all().is_err() {
-                    let _ = seal.set_len(0);
+                    seal.set_len(0)?;
+                    seal.sync_all()?;
                     return Err(Error::Storage);
                 }
                 Ok(Step::Sealed)

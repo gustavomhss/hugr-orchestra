@@ -56,6 +56,37 @@ fn full_volume_and_failed_sync_never_confirm() -> Result<()> {
     Ok(())
 }
 #[test]
+fn rollback_preserves_confirmed_prefix() -> Result<()> {
+    let budget = pool();
+    let (r, mut c, mut w) = begin("prefix", &budget)?;
+    assert!(matches!(w.step(100)?, Step::Confirmed { through: 5, .. }));
+    let path = r.directory().join("events");
+    let confirmed = fs::read(&path)?;
+    let mut next = Trace::read(
+        &include_bytes!("../../../../contracts/fixtures/windows-failure.json")[..],
+        65536,
+    )
+    .map_err(|_| Error::Invalid)?
+    .events()[4]
+        .clone();
+    next.seq = 6;
+    c.event(&r.policy().key.attempt, &next, 101)?;
+    w.fault = Some(Box::new(|sync| {
+        if sync {
+            Err(std::io::Error::other("sync"))
+        } else {
+            Ok(())
+        }
+    }));
+    assert_eq!(w.step(201), Err(Error::Storage));
+    assert_eq!(fs::read(path)?, confirmed);
+    let idx = scan(&r)?;
+    assert_eq!((idx.summary.last, idx.summary.events), (Some(5), None));
+    assert!(!idx.validation.damaged[0]);
+    r.expire(9999)?;
+    Ok(())
+}
+#[test]
 fn blocked_a_does_not_serialize_b_or_control() -> Result<()> {
     let budget = pool();
     let (a, mut ca, mut wa) = begin("blocked", &budget)?;

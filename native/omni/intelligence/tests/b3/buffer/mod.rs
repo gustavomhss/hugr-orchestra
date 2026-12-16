@@ -124,3 +124,27 @@ fn event_pressure_is_an_interruption() {
     assert_eq!((s.events, s.last), (Some(Interrupted), Some(e.seq - 1)));
     assert!(!s.drained());
 }
+
+#[test]
+fn own_cursor_lag_is_not_source_loss_or_a_cut() {
+    let dir = Dir::new();
+    let (r, mut c, mut w) = setup(&dir, policy("own", 16));
+    c.block(&block(&r, 1, 0, b"first", Unknown), 0).unwrap();
+    let mut next = block(&r, 3, 100, b"last", Complete);
+    next.dropped = Some(10);
+    next.lost_before = Some(4);
+    c.block(&next, 1).unwrap();
+    c.end_events(Complete, None).unwrap();
+    finish(&mut w);
+    let h = history(&r);
+    let a = Reader::new();
+    let o = &h.summary(&a).unwrap().1.outputs[0];
+    assert_eq!((o.lag, o.lost, o.cut), (95, Some(10), 0));
+    assert_eq!(
+        h.fragment(&a, Stdout, 1, |at, gap, b| assert_eq!(
+            (at, gap, b),
+            (100, true, &b"last"[..])
+        )),
+        Ok(Some(2))
+    );
+}

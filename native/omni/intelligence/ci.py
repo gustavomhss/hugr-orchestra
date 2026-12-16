@@ -60,6 +60,7 @@ B2_REQUIRED = {
 }
 B3_REQUIRED = {
     "buffer::edges_never_overlap",
+    "buffer::own_cursor_lag_is_not_source_loss_or_a_cut",
     "buffer::terminal_drop_once_and_unknown_gap_splits_markers",
     "buffer::external_lag_never_charges_recorder",
     "buffer::event_pressure_is_an_interruption",
@@ -72,6 +73,7 @@ B3_REQUIRED = {
     "journey::per_reader_revocation_expiry_and_cleanup_retry",
     "journey::partial_copy_preserves_the_hole",
     "recorder::store::faults::full_volume_and_failed_sync_never_confirm",
+    "recorder::store::faults::rollback_preserves_confirmed_prefix",
     "recorder::store::faults::blocked_a_does_not_serialize_b_or_control",
     "store::cleanup_is_not_a_seal",
     "store::before_first_batch_and_after_root",
