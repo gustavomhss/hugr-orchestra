@@ -158,6 +158,7 @@ export type Stages = {
 }
 
 export type Input = {
+  readonly prCandidate?: string
   readonly completion?: "governed" | "card-only" | "report"
   /** New report admissions only; runs once before the final lead turn, under the original request lifetime. */
   readonly afterConfirmed?: (context: ReviewVariantsV2.Context, stages: ReviewVariantsV2.Stages) => Effect.Effect<ReviewVariantsV2.Result, Tool.Failure, Scope.Scope>
@@ -229,6 +230,8 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
   const report = input.completion === "report"
   if (report && input.repositoryFiles === undefined)
     return yield* new Tool.Failure({ message: "ReviewRequestRejected: engagement-source-unavailable. A report requires captured file authority." })
+  const candidate = cardOnly ? input.prCandidate : undefined
+  const routeLabel = candidate ? "Routing record (host reference only)" : "Routing record (embed it verbatim as the card's routing)"
   const standalone = cardOnly || report
   const authority = input.repositoryFiles === undefined ? undefined : new Set(input.repositoryFiles)
   const catalog = input.catalog
@@ -441,7 +444,15 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
           "Include humanDecisions, an array of at most 16 unresolved decisions. Each entry has status: pending, question (up to 240 characters) and reason (up to 480 characters). Use findingID only for an exact confirmed finding in this report. Use an empty array if there are no decisions. Keep unverified observations in questions.",
         ] : []),
         `Scope: ${JSON.stringify(input.facts.scope)}`,
-        cardOnly
+        candidate ? [
+          "Return the compact native PR draft in review-result. The host attaches routing, profile, tier, overlays, scope and checks for this candidate. Omit those metadata fields except the checks reference below.",
+          'Copy candidate and "checks":"host" exactly. Replace the outcome and verdict placeholders with your own decision. For blocked reviews omit verdict. Copy all host blockers. Fill every array, including risks even when empty. Report only coverage you examined and explain gaps.',
+          "PR draft shape: " + JSON.stringify({
+            candidate, checks: "host", outcome: "<done or blocked>", verdict: "<APPROVE, FIX_FIRST or REJECT>",
+            findings: [], questions: [], coverage: { examined: [], notExamined: [] },
+            handoffs: [], blockers: checkFacts.blockers, risks: [], nextActions: [],
+          }),
+        ].join("\n") : cardOnly
           ? 'In your review-result use exactly "checks":"host". The host attaches its checks for this PR. Copy scope, routing and blockers verbatim. Use profile and tier IDs and an array of overlay IDs. Omit absent optional fields instead of emitting null.'
           : "Copy the exact scope, routing, checks and blockers above or below. Keep every host field. Use profile and tier IDs and an array of overlay IDs. Omit absent optional fields instead of emitting null.",
         ...(report ? ["The report must omit the verdict property. Return no governed receipt or record call."] : []),
@@ -484,7 +495,7 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
         report ? "Stage: finish. The entry stage returned no eligible record; write a blocked report without a verdict."
           : cardOnly ? "Stage: finish. The entry stage returned no eligible record; write a blocked card." : "Stage: finish. The entry stage returned no eligible record; write a blocked card and do not call maestro_record_review.",
         `Blocker: ${JSON.stringify(blocker)}`,
-        `Routing record (embed it verbatim as the card's routing):\n${JSON.stringify(afterEntry)}`,
+        `${routeLabel}:\n${JSON.stringify(afterEntry)}`,
         ...(additional.notExamined.length ? [`Coverage the host recorded:\n${JSON.stringify({ examined: [], notExamined: additional.notExamined })}`] : []),
         `Reply with exactly one \`\`\`${ReviewResultV2.TAG} block.`,
       ],
@@ -539,7 +550,7 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
         ...running.map((lens) =>
           ReviewFanoutSupportV2.data(`analyzer items for ${lens.id} (${capItems(lens.id).length} shown, ${analysis.retained.unread[lens.id] ?? 0} more retained at ${analysis.retained.uri})`, JSON.stringify(capItems(lens.id))),
         ),
-        `Routing record (embed it verbatim as the card's routing):\n${JSON.stringify(afterEntry)}`,
+        `${routeLabel}:\n${JSON.stringify(afterEntry)}`,
         `Coverage the host recorded:\n${JSON.stringify({ examined: running.map((lens) => `lens:${lens.id}`), notExamined: [...notRun, ...additional.notExamined], unread: running.map((lens) => ({ lens: lens.id, count: analysis.retained.unread[lens.id] ?? 0 })) })}`,
         ...record,
         `Reply with exactly one \`\`\`${ReviewResultV2.TAG} block.`,
@@ -743,7 +754,7 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
     [
       report ? "Stage: finish. Rank the confirmed findings below, preserve every confirmed finding ID exactly once with open status and unchanged host identity and evidence, and write coverage and the independent report without a verdict. Keep questions separate from confirmed findings."
         : cardOnly ? "Stage: finish. Rank the confirmed findings below, preserve every confirmed finding ID exactly once with open status and unchanged host identity and evidence, apply the verdict rules, and write coverage and the card. Only these confirmed findings may carry a verdict; questions never do." : "Stage: finish. Merge the confirmed findings below by root cause, rank them, apply the verdict rules, write coverage and the card, then call maestro_record_review. Only these confirmed findings may carry a verdict; questions never do.",
-      `Routing record (embed it verbatim as the card's routing):\n${JSON.stringify(final)}`,
+      `${routeLabel}:\n${JSON.stringify(final)}`,
       ReviewFanoutSupportV2.data("confirmed findings, as the host merged them", JSON.stringify(confirmed)),
       ReviewFanoutSupportV2.data("questions", JSON.stringify(questions)),
       ...(open.length ? [ReviewFanoutSupportV2.data("open findings of the first round; mark each resolved or still open", JSON.stringify(open))] : []),

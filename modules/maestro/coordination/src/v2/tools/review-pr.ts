@@ -137,7 +137,7 @@ export const run = Effect.fn("ReviewPRRequestV2.run")(function* (params: Input, 
     const scope = { base: prepared.baseSHA, head: prepared.headSHA, files: prepared.changedPaths.length,
       changedLines: prepared.changes.reduce((sum, change) => sum + change.added.length + change.removed, 0) }
     const ran = yield* Effect.scoped(ReviewFanoutV2.run({
-      completion: "card-only", request: { stage: "code", profile: "pr", settings, ...(params.tier ? { tier: params.tier } : {}) },
+      completion: "card-only", prCandidate: candidate, request: { stage: "code", profile: "pr", settings, ...(params.tier ? { tier: params.tier } : {}) },
       base: { files: prepared.baseFiles }, head: { files: prepared.headFiles, changes: prepared.changes },
       catalog, stages: input.stages, skills: yield* input.services.atlas.skills.list(),
       fs: input.services.atlas.fs, store: input.services.store, verifierModel: "same", cache, reviewed: prepared.headSHA,
@@ -157,7 +157,7 @@ function output(reply: string, facts: ReviewPRFactsV2.Facts, prepared: ReviewPRE
   git: MaestroChainTools.Services["atlas"]["git"], project: string, services: MaestroChainTools.Services) {
   return Effect.gen(function* () {
     const card = yield* Effect.try({
-      try: () => ReviewCardV2.validatePRDraft(reply, { routing: facts.routing, scope: facts.scope, checkFacts: facts.checkFacts,
+      try: () => ReviewCardV2.validatePRDraft(reply, { candidate: facts.candidate, routing: facts.routing, scope: facts.scope, checkFacts: facts.checkFacts,
         ...(facts.budgetLimited ? { budgetLimited: true } : {}),
         ...(ReviewRouting.tier(facts.routing) === "quick" ? {} : { confirmed: facts.confirmed }) }),
       catch: (error) => failure("pr-card-invalid", String(error)),

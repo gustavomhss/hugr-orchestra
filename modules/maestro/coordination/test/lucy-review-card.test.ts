@@ -370,3 +370,47 @@ test("budget closure preserves the actual blockers and coverage of a valid block
   expect(result.coverage.notExamined[0]).toEqual({ item: "two", reason: "budget" })
   expect(result).not.toHaveProperty("verdict")
 })
+
+const candidate = "b".repeat(64)
+const compact = {
+  candidate, checks: "host", outcome: "done", verdict: "APPROVE",
+  findings: [], questions: [], coverage: { examined: ["duration.py"], notExamined: [] },
+  handoffs: [], blockers: [], risks: ["Only elapsed seconds were exercised."], nextActions: [],
+}
+
+test("a compact PR draft retains judgment and uses the bound candidate's complete metadata", () => {
+  const value = ReviewCardV2.validatePRDraft(reply(compact), { ...pr, candidate })
+  expect(value).toEqual({ ...draft, checks: [scan], risks: compact.risks, coverage: compact.coverage })
+  expect(ReviewCardV2.validate(reply(value), pr)).toEqual(value)
+  invalid(compact, "malformed-card", pr)
+  expect(() => ReviewCardV2.validatePRDraft(reply(compact), pr)).toThrow("malformed-card")
+  const raised = { ...routing, tier: { ...routing.tier, id: "quick", raise: { id: "standard", source: "model" as const, quote: "risk" } } }
+  const boundPR = { ...bound(raised, collected(raised)), candidate }
+  expect(ReviewCardV2.validatePRDraft(reply({ ...compact, verdict: "REJECT" }), boundPR)).toMatchObject({
+    verdict: "REJECT", tier: "standard", routing: raised,
+  })
+})
+
+test("a missing risks list stays invalid even with a complete host budget", () => {
+  const observed = reply({ ...draft, risks: undefined }).replace('"itemsPerLens":1', '"itemsPerLens":1,"itemsPerLens":1')
+  expect(() => ReviewCardV2.validatePRDraft(observed, { ...pr, candidate })).toThrow("malformed-card")
+  for (const patch of [
+    { candidate: "c".repeat(64) }, { candidate: undefined }, { risks: undefined }, { risks: null },
+    { coverage: undefined }, { checks: [] }, { checks: undefined }, { routing: quickPR }, { scope },
+    { profile: "pr" }, { tier: "quick" }, { overlays: [] }, { budget: {} },
+  ]) {
+    expect(() => ReviewCardV2.validatePRDraft(reply({ ...compact, ...patch }), { ...pr, candidate })).toThrow("malformed-card")
+  }
+  expect(() => ReviewCardV2.validatePRDraft(reply({ ...compact, verdict: undefined }), { ...pr, candidate })).toThrow("verdict-mismatch")
+})
+
+test("the compact draft cannot drop a required blocker or approve on a spent budget", () => {
+  const facts = collected(requiredRoute)
+  const target = { ...bound(requiredRoute, facts), candidate }
+  expect(() => ReviewCardV2.validatePRDraft(reply(compact), target)).toThrow("checks-blocked")
+  const blocked = { ...compact, outcome: "blocked", verdict: undefined, blockers: facts.blockers }
+  expect(ReviewCardV2.validatePRDraft(reply(blocked), target).blockers).toEqual(facts.blockers)
+  const limited = ReviewCardV2.validatePRDraft(reply(compact), { ...pr, candidate, budgetLimited: true })
+  expect(limited.outcome).toBe("blocked")
+  expect(limited.verdict).toBeUndefined()
+})
