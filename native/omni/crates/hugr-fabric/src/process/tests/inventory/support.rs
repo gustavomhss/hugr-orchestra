@@ -12,7 +12,7 @@ use crate::process::PipeChild;
 use crate::process::child::Inner;
 
 use super::super::deadline::{eventually, logged};
-use super::super::{LIMIT, alive, assert_dead, binary, use_supervisor};
+use super::super::{LIMIT, alive, assert_dead, binary, own_supervisor, use_supervisor};
 
 pub(super) const TIMEOUT: Duration = Duration::from_secs(6);
 pub(super) const MIB: u64 = 1 << 20;
@@ -336,21 +336,4 @@ fn stop_child(child: &PipeChild) -> Result<(), String> {
             .map(|_| ())
             .map_err(|e| e.to_string())
     })
-}
-
-fn own_supervisor() -> u32 {
-    let parent = std::process::id();
-    let pids: Vec<u32> = std::fs::read_dir("/proc")
-        .expect("OS process table")
-        .filter_map(|entry| {
-            let entry = entry.ok()?;
-            let pid = entry.file_name().to_str()?.parse::<u32>().ok()?;
-            let stat = std::fs::read_to_string(entry.path().join("stat")).ok()?;
-            let (head, tail) = stat.rsplit_once(')')?;
-            let ppid = tail.split_whitespace().nth(1)?.parse::<u32>().ok()?;
-            (ppid == parent && head.contains("hugr-fabric-super")).then_some(pid)
-        })
-        .collect();
-    assert_eq!(pids.len(), 1, "only this isolated role's own supervisor: {pids:?}");
-    pids[0]
 }

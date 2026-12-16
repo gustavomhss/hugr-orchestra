@@ -268,7 +268,8 @@ test("the regex table check can fail, and the engine is the subset (JS `u` flag,
   };
   const x64 = clean("x64");
   const arm64 = clean("arm64");
-  const env = (extra = "") => '{"FABRIC_ONLY":"1"' + extra + ',"SystemRoot":"C:/Windows"}\n';
+  // OMNI_ONLY is literal fixture data in both frozen C-ENV-01 scenarios.
+  const env = (extra = "") => '{"OMNI_ONLY":"1"' + extra + ',"SystemRoot":"C:/Windows"}\n';
   const architecture = ',"PROCESSOR_ARCHITECTURE":"ARM64"';
   assert.ok(x64.test(env()) && arm64.test(env()));
   assert.ok(!x64.test(env(architecture)) && arm64.test(env(architecture)));

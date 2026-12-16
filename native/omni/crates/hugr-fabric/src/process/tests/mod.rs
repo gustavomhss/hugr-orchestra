@@ -37,6 +37,30 @@ fn target_dir() -> PathBuf {
         .to_path_buf()
 }
 
+/// Linux truncates the name in /proc/<pid>/stat to 15 bytes. Match the full executable
+/// basename of a direct child and require exactly one match in this isolated test role.
+#[cfg(target_os = "linux")]
+fn own_supervisor() -> u32 {
+    let parent = std::process::id();
+    let pids: Vec<u32> = std::fs::read_dir("/proc")
+        .expect("OS process table")
+        .filter_map(|entry| {
+            let entry = entry.ok()?;
+            let pid = entry.file_name().to_str()?.parse::<u32>().ok()?;
+            let stat = std::fs::read_to_string(entry.path().join("stat")).ok()?;
+            let (_, tail) = stat.rsplit_once(')')?;
+            let ppid = tail.split_whitespace().nth(1)?.parse::<u32>().ok()?;
+            if ppid != parent {
+                return None;
+            }
+            let exe = std::fs::read_link(entry.path().join("exe")).ok()?;
+            exe.ends_with("hugr-fabric-supervisor").then_some(pid)
+        })
+        .collect();
+    assert_eq!(pids.len(), 1, "only this isolated role's own supervisor: {pids:?}");
+    pids[0]
+}
+
 fn binary(name: &str) -> PathBuf {
     let path = target_dir().join(format!("{name}{}", std::env::consts::EXE_SUFFIX));
     assert!(

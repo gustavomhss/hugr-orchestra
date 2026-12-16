@@ -4,6 +4,8 @@ use std::io::Read;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+#[cfg(target_os = "linux")]
+use super::super::own_supervisor;
 use super::*;
 use crate::process::tests::deadline::{eventually, pids_in, pipeless_member};
 use crate::types::Reason;
@@ -127,11 +129,12 @@ fn passes_alone(name: &str) {
 }
 
 /// This process's supervisor, as the OS lists it: its only child named `hugr-fabric-supervisor`.
+#[cfg(not(target_os = "linux"))]
 fn own_supervisor() -> u32 {
     let me = std::process::id();
     let mine: Vec<u32> = processes()
         .into_iter()
-        .filter(|(_, ppid, name)| *ppid == me && name.starts_with("hugr-fabric-super"))
+        .filter(|(_, ppid, name)| *ppid == me && name == "hugr-fabric-supervisor")
         .map(|(pid, ..)| pid)
         .collect();
     assert_eq!(mine.len(), 1, "this process's supervisors: {mine:?}");
