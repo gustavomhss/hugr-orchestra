@@ -1,7 +1,9 @@
+import { Effect } from "effect"
 import { AgentV2 } from "../../agent"
 import { AgentPrompt } from "../../agent/prompt"
 import { SkillGuidance } from "../../skill/guidance"
-import { SystemContext } from "../../system-context"
+import type { SystemContext } from "../../system-context"
+import { projectCatalogs } from "../../system-context/algebra"
 import type { SessionMessage } from "../message"
 import { GOVERNED_PLAYBOOK } from "./execution-host"
 
@@ -24,14 +26,14 @@ const sections = AgentPrompt.maestro.trimEnd().split(/\n\n(?=# )/).map((text) =>
 }))
 
 function available(tools: ReadonlySet<string>, system: SystemContext.Generation) {
-  return SystemContext.projectCatalogs(system, {
+  return projectCatalogs(system, {
     "maestro/team": () => tools.has("task") ? undefined : "",
     "maestro/guide": () => tools.has("skill") ? undefined : "",
     "core/skill-guidance": (text, value) => tools.has("skill") ? SkillGuidance.compact(text, value) : "",
   })
 }
 
-function layers(turn: Turn) {
+const layers = Effect.fnUntraced(function* (turn: Turn) {
   // Use exactly the definitions that survived permission, workflow, step and scope filtering.
   const tools = new Set(turn.terminal || turn.recovery ? [] : turn.tools.map((tool) => tool.name))
   const has = (name: string) => tools.has(name)
@@ -70,14 +72,14 @@ function layers(turn: Turn) {
   }
   if (turn.workflow) state.push(turn.workflow)
   // The existing terminal / recovery message remains in its original role, exactly once.
-  return [core.join("\n\n"), available(tools, turn.system), active.join("\n\n"), ...state].filter(Boolean)
-}
+  return [core.join("\n\n"), yield* available(tools, turn.system), active.join("\n\n"), ...state].filter(Boolean)
+})
 
-export function instructionsForTurn(turn: Turn) {
+export const instructionsForTurn = Effect.fnUntraced(function* (turn: Turn) {
   const context = [turn.system.baseline, turn.workflow].filter((text): text is string => !!text)
   const prompt = turn.agent.info?.system
   const system = !turn.hosted && turn.agent.id === AgentV2.defaultID && prompt === AgentPrompt.maestro
-    ? layers(turn)
+    ? yield* layers(turn)
     : prompt ? [prompt, ...context] : context
   return { context, system }
-}
+})

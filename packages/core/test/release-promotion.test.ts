@@ -174,6 +174,8 @@ linux(
     const result = await fixture.promote()
     expect(result.exitCode, `${result.step}: ${result.stderr.toString()}`).toBe(0)
     const state = await fixture.read()
+    expect(state.log.filter((entry) => entry.operation.startsWith("stability.")).map((entry) => entry.operation))
+      .toEqual(["stability.list:44", "stability.download:101"])
     expect(npmWrites(state).length).toBe(9)
     for (const tag of [`v${fixture.version}`, `desktop-v${fixture.version}`]) {
       expect(state.releases[tag].draft).toBe(false)
@@ -184,30 +186,38 @@ linux(
   },
 )
 
-for (const mismatch of ["catalog", "unstable", "missing-shard"]) {
+for (const mismatch of ["catalog", "unstable", "missing-shard", "inventory", "digest"]) {
   linux(`release promotion refuses ${mismatch} evidence before any publication mutation`, async () => {
     expectSpawn(import.meta.path)
     await using tmp = await tmpdir()
     const fixture = await releaseFixture(join(tmp.path, mismatch))
-    const env = await fixture.environment()
+    const env = await fixture.environment(mismatch === "unstable" ? "unstable" : "clean")
+    if (mismatch === "inventory" || mismatch === "digest")
+      await fixture.save({ ...(await fixture.read()), stabilityFault: mismatch })
     if (mismatch === "catalog") await writeFile(join(env.RUNNER_TEMP, "models-desktop/models-api.json"), '{"changed":true}')
-    const file = join(env.RUNNER_TEMP, "qualification/stability/e2e-stability-linux-1of1/stability.json")
-    if (mismatch === "unstable") {
-      const evidence = JSON.parse(await readFile(file, "utf8"))
-      evidence.origin.result = "unstable"
-      await writeFile(file, JSON.stringify(evidence))
-    }
     if (mismatch === "missing-shard") {
       const scope = join(env.RUNNER_TEMP, "qualification/test-scope.json")
       await writeFile(scope, JSON.stringify({ ...JSON.parse(await readFile(scope, "utf8")), e2eShards: 2 }))
     }
     let failed: string | undefined
+    let diagnostic = ""
     for (const step of (await workflow("release-promote")).jobs.promote.steps ?? []) {
       if (!step.run) continue
-      if ((await fixture.shell(step.run, env)).exitCode !== 0) { failed = step.name; break }
+      const result = await fixture.shell(step.run, env)
+      if (result.exitCode === 0) continue
+      failed = step.name
+      diagnostic = result.stderr.toString()
+      break
     }
-    expect(failed).toBe(mismatch === "catalog" ? "Verify the exact bytes approved by installed-app validation" : "Require complete clean E2E qualification")
-    expect(mutations(await fixture.read())).toEqual([])
+    const state = await fixture.read()
+    if (mismatch === "inventory" || mismatch === "digest") {
+      expect(failed).toBe("Download every E2E stability receipt from the full run")
+      expect(diagnostic).toContain(mismatch === "inventory" ? "Incomplete artifact inventory" : "sha256sum:")
+      expect(state.log.some((entry) => entry.operation === "stability.download:101")).toBe(mismatch === "digest")
+    } else {
+      expect(failed).toBe(mismatch === "catalog" ? "Verify the exact bytes approved by installed-app validation" : "Require complete clean E2E qualification")
+    }
+    expect(mutations(state)).toEqual([])
   })
 }
 
