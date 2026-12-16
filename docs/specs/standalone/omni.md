@@ -141,6 +141,10 @@ receipts for the four remaining targets.
 
 ## Finite worklist
 
+The [0.1.0 release record](../../../native/omni/docs/evidence/releases/0.1.0/current.md)
+supersedes earlier candidate status for that version. K4 remains inconclusive and is advisory
+only for the nine published 0.1.0 tarballs. All other evidence requirements remain in force.
+
 | ID | Work and acceptance | State |
 | --- | --- | --- |
 | OMN-01 | Reconcile canonical path, eight-package inventory, release version/registry ownership, WP-H status and named maintainer. Preserve mirror ownership and local licenses. Resolve the specific stale documentation above. | PARTIAL: canonical path, eight-package inventory, candidate 0.1.0 and Linux WP-H results reconciled; npm authority and full native WP-H remain open |
@@ -148,8 +152,8 @@ receipts for the four remaining targets.
 | OMN-03 | Build and pack the Linux candidate in Linux GitHub Actions with the existing scripts. Retain main/native tarballs, executable modes, hashes and file manifests. Keep Cargo, binding, optional packages and plugin versions consistent if a version change is needed. | PASS for all four permitted Linux variants at `eaef4498`; exact main plus four native artifacts and original receipts identified in the [qualification report][Q2] |
 | OMN-04 | Install the identified pair in an external Linux consumer with no Orchestra checkout. Exercise a finite command, output, typed spawn failure, timeout, streaming/tree stop and the documented PTY case. Run the existing applicable contract/release checks; retain logs and artifact identity. Execute the new guide's examples against the same source or packed entry. | PASS for four-target applicable source suites and installed SDK: 50 common cases, eight Node Worker controls and eight literal Node guide executions; full workloads are scoped to x64 glibc |
 | OMN-05 | Complete the current release support matrix using applicable existing receipts or later authorized jobs. Musl, macOS and Windows claims need their own artifacts and evidence. Record Node/Bun/Deno support separately; Deno has no musl build in the existing matrix. The owner authorized the four native macOS/Windows runners on 2026-12-03. | PARTIAL: four Linux contract/K9/SDK variants qualified; four non-Linux targets and remaining applicable native requirements remain open |
-| OMN-06 | Reconcile README, package descriptions, installation instructions and guarantees with the qualified artifact. Resolve the declared K4/WP-H requirements and prove the mirror matches the canonical candidate source. Freeze the release receipt and exact tarball list. | PARTIAL: bounded Linux evidence reconciled; full WP-H/KPI/eight-target requirements, final mirror identity for the full release and publication prerequisites remain open |
-| OMN-07 | Present the concrete version, package names, tarballs and CI receipts for the existing owner publication step. After approval, publish platform packages before the main package and use the canonical Orchestra tag route. This step is not executed by preparing or merging this document. | NOT_RUN: no registry upload or release tag |
+| OMN-06 | Reconcile README, package descriptions, installation instructions and guarantees with the qualified artifact. Resolve the declared K4/WP-H requirements and prove the mirror matches the canonical candidate source. Freeze the release receipt and exact tarball list. | PARTIAL: bounded Linux evidence reconciled; support documentation and applicable WP-H and platform evidence still require reconciliation. Tag tree equality verified for 0.1.0 |
+| OMN-07 | Present the concrete version, package names, tarballs and CI receipts for the existing owner publication step. After approval, publish platform packages before the main package and use the canonical Orchestra tag route. This step is not executed by preparing or merging this document. | 0.1.0 published and tagged. Tag CI incomplete. Preserve post-release follow-up. |
 
 OMN-01 and OMN-02 precede a frozen candidate. OMN-03/OMN-04 qualify the permitted Linux work; OMN-05 closes the
 remaining current-contract evidence; OMN-06 produces the reviewable release candidate. OMN-07 is the separate

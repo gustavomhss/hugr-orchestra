@@ -1,15 +1,17 @@
 # Preparing a hugr-omni release
 
-The current source version is **`0.1.0`, a candidate**. This runbook prepares a reviewable release; it does not
-publish packages, reserve npm names or create tags. All nine packages retain the same version and the main
-manifest retains its eight native optional dependencies.
+**0.1.0 was published on 2026-12-04.** The [release record](docs/evidence/releases/0.1.0/current.md)
+takes precedence over historical candidate notes. On 2026-12-16 the owner made product K4
+advisory for the nine locked 0.1.0 tarballs only. Its verdict remains inconclusive. Keep every
+other requirement and the existing measurement thresholds. Do not restage, retag or republish.
+For other versions follow the full procedure below.
 
 The canonical source is Orchestra `native/omni`. The public `gustavomhss/hugr-omni` repository is its read-only
 mirror. Follow [the mirror procedure](skills/omni-release/references/mirror.md); change and review source in
 Orchestra, then use the existing mirror workflow. [HANDOFF.md](HANDOFF.md) records current state, while
 [CHANGELOG.md](CHANGELOG.md) describes candidate behavior for users.
 The [publisher procedure](docs/release-publisher.md) fixes the intended publishing repository and the evidence
-needed for npm authority. That procedure is prepared; publisher authority and configuration remain **NOT_VERIFIED**.
+needed for npm authority. Confirm publisher identity again before a future release.
 
 ## 1. Establish the candidate and registry state
 
@@ -160,7 +162,8 @@ At minimum the release record contains:
 - Source commit/tree, version, canonical run/job URLs and exact target/OS/CPU/libc/runtime identities.
 - Nine tarball filenames, SHA-256 hashes, file manifests and executable modes, plus hashes for shipped binaries.
 - Results and raw evidence for required contract/release checks, installed SDK, applicable service/session claims,
-  WP-H and product K4. Mark N/A with the contractual reason; missing or failed checks remain open.
+  WP-H and product K4. Record any owner disposition separately from the measurement. For 0.1.0 only,
+  keep K4 as advisory evidence. Other missing or failed checks remain open.
 - Registry observations and separately established publisher authority, with no credentials recorded.
 - Canonical-to-mirror equality: canonical Omni tree, mirror commit/tree, `Orchestra-Commit` trailer and mirror run.
 - User-facing changelog and the exact qualified support/limitations presented for approval.

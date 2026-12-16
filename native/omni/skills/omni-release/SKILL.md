@@ -11,7 +11,9 @@ A release is one version for every artifact, proven per platform before anything
 [ADR-0004](../../docs/adr/0004-packaging.md) preserves the historical spike; its five-target matrix is not the
 current eight-package contract. The current state and owner decisions are in [HANDOFF.md](../../HANDOFF.md).
 
-The current preparation keeps `0.1.0` as a candidate and executes only in Linux GitHub Actions. Do not run local
+The [0.1.0 release record](../../docs/evidence/releases/0.1.0/current.md) confirms publication.
+The owner resolved K4 as advisory solely for that locked version. Keep its inconclusive result.
+The remaining procedure applies to future releases. Do not run local
 builds, tests or formatters, dispatch macOS/Windows jobs, activate the user's host, publish packages or push release
 tags as part of this preparation. Linux receipts cannot qualify other operating systems or establish npm publisher
 identity. Preserve all eight native optional packages even when a qualification run builds a subset.
@@ -48,7 +50,7 @@ identity. Preserve all eight native optional packages even when a qualification 
 
 ## 2. Bump the version, everywhere at once
 
-Keep one version for all artifacts. Do not bump the current `0.1.0` candidate merely to prepare it. If a release
+Keep one version for all artifacts. Never reuse the published 0.1.0 version. If a release
 version change is needed, change it in:
 
 - `Cargo.toml` (`[workspace.package] version`) and the workspace crate versions in `Cargo.lock`. The crates inherit
