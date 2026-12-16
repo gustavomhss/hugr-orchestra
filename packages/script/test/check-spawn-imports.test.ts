@@ -3,6 +3,12 @@ import { hits } from "../src/spawn-imports.ts"
 
 const name = ["Stdio", "Client", "Transport"].join("")
 
+test("detect direct Fabric imports and the retired Omni package independently", () => {
+  expect(hits("a.ts", 'import("hugr-fabric")')).toEqual(["hugr-fabric"])
+  expect(hits("a.ts", 'require("hugr-omni")')).toEqual(["hugr-omni"])
+  expect(hits("a.ts", 'import { Omni } from "@orchestra/core/omni"')).toEqual([])
+})
+
 test("the stdio transport hit is code: import, identifier or element-access key, by any import spelling", () => {
   expect(hits("a.ts", `import { ${name} } from "@modelcontextprotocol/sdk/client/stdio.js"\nnew ${name}({})\n`)).toEqual([name])
   // An aliased or namespace import still names the module.

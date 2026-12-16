@@ -218,12 +218,12 @@ def probe():
         if not bun or not shutil.which("bwrap") or not shutil.which("socat"):
             raise RuntimeError("Bun, bubblewrap and socat must be installed by the normal preparation actions")
         binaries = {}
-        for name in ("HUGR_OMNI_ADDON", "HUGR_OMNI_SUPERVISOR"):
+        for name in ("HUGR_FABRIC_ADDON", "HUGR_FABRIC_SUPERVISOR"):
             path = Path(os.environ.get(name, ""))
             if not path.is_absolute() or not path.is_file() or path.stat().st_size == 0:
                 raise RuntimeError("A prepared native Omni binary is required: " + name)
             binaries[name] = str(path.resolve())
-        if not os.access(binaries["HUGR_OMNI_SUPERVISOR"], os.X_OK):
+        if not os.access(binaries["HUGR_FABRIC_SUPERVISOR"], os.X_OK):
             raise RuntimeError("The native Omni supervisor is not executable")
         receipt["binarySHA256"] = {name: hashlib.sha256(Path(path).read_bytes()).hexdigest() for name, path in binaries.items()}
         # SRT adds Unix socket names below TMPDIR; keep this private root short.

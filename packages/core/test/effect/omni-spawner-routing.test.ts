@@ -84,28 +84,28 @@ describe.skipIf(mode === "off")("omni spawner", () => {
   )
 
   fx.live(
-    "9. AGENT=1 set through process.env reaches the child, HUGR_OMNI_* does not",
+    "9. AGENT=1 set through process.env reaches the child, HUGR_FABRIC_* does not",
     () =>
       Effect.gen(function* () {
         const svc = yield* Spawner
         const app = yield* AppProcess.Service
-        const saved = { agent: process.env.AGENT, probe: process.env.HUGR_OMNI_WP1_PROBE }
+        const saved = { agent: process.env.AGENT, probe: process.env.HUGR_FABRIC_WP1_PROBE }
         yield* Effect.addFinalizer(() =>
           Effect.sync(() => {
             if (saved.agent === undefined) delete process.env.AGENT
             else process.env.AGENT = saved.agent
-            if (saved.probe === undefined) delete process.env.HUGR_OMNI_WP1_PROBE
-            else process.env.HUGR_OMNI_WP1_PROBE = saved.probe
+            if (saved.probe === undefined) delete process.env.HUGR_FABRIC_WP1_PROBE
+            else process.env.HUGR_FABRIC_WP1_PROBE = saved.probe
           }),
         )
         process.env.AGENT = "1"
-        process.env.HUGR_OMNI_WP1_PROBE = "leak"
+        process.env.HUGR_FABRIC_WP1_PROBE = "leak"
         const probe = (opts?: ChildProcess.CommandOptions) =>
           ChildProcess.make(
             process.execPath,
             [
               "-e",
-              'process.stdout.write(JSON.stringify({ agent: process.env.AGENT, omni: Object.keys(process.env).filter((key) => key.toUpperCase().startsWith("HUGR_OMNI_")) }))',
+              'process.stdout.write(JSON.stringify({ agent: process.env.AGENT, omni: Object.keys(process.env).filter((key) => key.toUpperCase().startsWith("HUGR_FABRIC_")) }))',
             ],
             opts,
           )

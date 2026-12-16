@@ -32,11 +32,11 @@ posix("real mode000 archive parents restore top-down; malformed payload cleans s
   expect(await snapshotTree(path.join(prefix, `versions/${v2.version}-${target}`))).toEqual(expected2)
   const before = await snapshotTree(prefix)
   const malformed = await modeZeroArchive(await fixture(root, "3.0.0", (files) => {
-    delete files["bin/hugr-omni-supervisor"]
+    delete files["bin/hugr-fabric-supervisor"]
   }), directories)
   const refused = await install(prefix, malformed)
   expect(refused.code).toBe(1)
-  expect(refused.stderr).toContain("missing companion: bin/hugr-omni-supervisor")
+  expect(refused.stderr).toContain("missing companion: bin/hugr-fabric-supervisor")
   await expectClean(prefix)
   expect(await snapshotTree(prefix)).toEqual(before)
   await expectLauncher(prefix, "2.0.0")
@@ -94,7 +94,7 @@ posix("both complete versions and user modes survive refused admission, immutabl
   await chmod(path.join(prefix, "user"), 0o500)
   await chmod(path.join(prefix, `versions/${v1.version}-${target}/bin/tree-sitter`), 0o500)
   const before = await snapshotTree(prefix)
-  const invalid = await fixture(root, "3.0.0", (files) => { delete files["bin/hugr-omni-supervisor"] })
+  const invalid = await fixture(root, "3.0.0", (files) => { delete files["bin/hugr-fabric-supervisor"] })
   const conflict = await fixture(path.join(root, "conflict"), v1.version, (files) => { files["bin/extra data"] = "valid conflicting payload" })
   for (const [payload, diagnostic] of [
     [{ ...v2, digest: "0".repeat(64) }, "archive checksum mismatch"],
@@ -107,12 +107,12 @@ posix("both complete versions and user modes survive refused admission, immutabl
     expect(await snapshotTree(prefix)).toEqual(before)
     await expectLauncher(prefix, "2.0.0")
   }
-  await Bun.write(path.join(prefix, `versions/${v1.version}-${target}/bin/hugr_omni.node`), "tampered retained bytes")
+  await Bun.write(path.join(prefix, `versions/${v1.version}-${target}/bin/hugr_fabric.node`), "tampered retained bytes")
   const tampered = await snapshotTree(prefix)
   for (const operation of [() => rollback(prefix, v1.version), () => install(prefix, v1)]) {
     const result = await operation()
     expect(result.code).toBe(1)
-    expect(result.stderr).toContain("checksum mismatch: bin/hugr_omni.node")
+    expect(result.stderr).toContain("checksum mismatch: bin/hugr_fabric.node")
     await expectClean(prefix)
     expect(await snapshotTree(prefix)).toEqual(tampered)
     await expectLauncher(prefix, "2.0.0")

@@ -178,7 +178,7 @@ jobs:
         run: |
           set -euo pipefail
           # download-artifact transfers file bytes, not Unix execute bits; the CLI build refuses a non-executable supervisor.
-          for supervisor in "$OMNI_ARTIFACTS"/*/hugr-omni-supervisor; do
+          for supervisor in "$OMNI_ARTIFACTS"/*/hugr-fabric-supervisor; do
             chmod +x "$supervisor"
             [ -x "$supervisor" ] || { echo "::error::omni supervisor is not executable: $supervisor"; exit 1; }
           done
@@ -197,9 +197,9 @@ jobs:
             cp -R "$bin/ripgrep" "windows-cli/ripgrep-$target"
             mkdir -p "windows-cli/omni-$target"
             if [[ "$target" == windows-* ]]; then
-              cp "$bin/hugr_omni.node" "$bin/hugr-omni-supervisor.exe" "windows-cli/omni-$target/"
+              cp "$bin/hugr_fabric.node" "$bin/hugr-fabric-supervisor.exe" "windows-cli/omni-$target/"
             else
-              cp "$bin/hugr_omni.node" "$bin/hugr-omni-supervisor" "windows-cli/omni-$target/"
+              cp "$bin/hugr_fabric.node" "$bin/hugr-fabric-supervisor" "windows-cli/omni-$target/"
             fi
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -337,14 +337,14 @@ jobs:
           dir="$RUNNER_TEMP/omni-artifacts"
           mkdir -p "$dir/$OMNI_ID"
           if [[ "$RUNNER_OS" == Linux ]]; then
-            HUGR_OMNI_ADDON="$RUNNER_TEMP/portable-omni/hugr_omni.node"
-            HUGR_OMNI_SUPERVISOR="$RUNNER_TEMP/portable-omni/hugr-omni-supervisor"
-            chmod +x "$HUGR_OMNI_SUPERVISOR"
-            printf 'HUGR_OMNI_ADDON=%s\nHUGR_OMNI_SUPERVISOR=%s\n' "$HUGR_OMNI_ADDON" "$HUGR_OMNI_SUPERVISOR" >> "$GITHUB_ENV"
+            HUGR_FABRIC_ADDON="$RUNNER_TEMP/portable-omni/hugr_fabric.node"
+            HUGR_FABRIC_SUPERVISOR="$RUNNER_TEMP/portable-omni/hugr-fabric-supervisor"
+            chmod +x "$HUGR_FABRIC_SUPERVISOR"
+            printf 'HUGR_FABRIC_ADDON=%s\nHUGR_FABRIC_SUPERVISOR=%s\n' "$HUGR_FABRIC_ADDON" "$HUGR_FABRIC_SUPERVISOR" >> "$GITHUB_ENV"
           fi
           for target in "$dir/$OMNI_ID" "$dir"; do
-            cp "$HUGR_OMNI_ADDON" "$target/hugr_omni.node"
-            cp "$HUGR_OMNI_SUPERVISOR" "$target/$(basename "$HUGR_OMNI_SUPERVISOR")"
+            cp "$HUGR_FABRIC_ADDON" "$target/hugr_fabric.node"
+            cp "$HUGR_FABRIC_SUPERVISOR" "$target/$(basename "$HUGR_FABRIC_SUPERVISOR")"
           done
           echo "OMNI_ARTIFACTS=$dir" >> "$GITHUB_ENV"
 
@@ -441,13 +441,13 @@ jobs:
           dpkg-deb -x installers/orchestra-desktop-linux-amd64.deb "$extracted"
           resources="$extracted/opt/HuGR Orchestra/resources"
           for folder in "$resources/omni" "$resources/cli/omni-linux-x64-baseline"; do
-            cmp "$HUGR_OMNI_ADDON" "$folder/hugr_omni.node"
-            cmp "$HUGR_OMNI_SUPERVISOR" "$folder/hugr-omni-supervisor"
-            test -x "$folder/hugr-omni-supervisor"
+            cmp "$HUGR_FABRIC_ADDON" "$folder/hugr_fabric.node"
+            cmp "$HUGR_FABRIC_SUPERVISOR" "$folder/hugr-fabric-supervisor"
+            test -x "$folder/hugr-fabric-supervisor"
           done
-          floor=$(objdump -T "$resources/omni/hugr_omni.node" | grep -Eo 'GLIBC_([0-9]+\.)+[0-9]+' | sort -V | tail -1)
+          floor=$(objdump -T "$resources/omni/hugr_fabric.node" | grep -Eo 'GLIBC_([0-9]+\.)+[0-9]+' | sort -V | tail -1)
           test "$floor" = GLIBC_2.17
-          supervisor=$(readelf --wide --program-headers --dynamic "$resources/omni/hugr-omni-supervisor")
+          supervisor=$(readelf --wide --program-headers --dynamic "$resources/omni/hugr-fabric-supervisor")
           if grep -Eq '^[[:space:]]*INTERP[[:space:]]|\(NEEDED\)' <<< "$supervisor"; then
             echo "RELEASE_DESKTOP_OMNI_SUPERVISOR_NOT_STATIC" >&2
             exit 1

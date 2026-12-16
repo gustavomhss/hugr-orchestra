@@ -92,7 +92,7 @@
     "summary": "Looks at files the change adds or edits in matching files.",
     "positive": [
       "Cargo.toml",
-      "native/omni/crates/hugr-omni/Cargo.toml"
+      "native/omni/crates/hugr-fabric/Cargo.toml"
     ],
     "negative": [
       "native/omni/Cargo.lock",

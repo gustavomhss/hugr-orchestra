@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 // Spawn-import gate. Orchestra code spawns only through ChildProcessSpawner, Process or Process.interactive, and only
-// packages/core/src/omni.ts imports hugr-omni (AGENTS.md, "Spawning processes"). This gate fails when a file imports
-// a spawning module (cross-spawn, bun-pty, @lydell/node-pty, child_process, hugr-omni) or uses the MCP SDK's stdio client
+// packages/core/src/omni.ts imports hugr-fabric (AGENTS.md, "Spawning processes"). This gate fails when a file imports
+// a spawning module (cross-spawn, bun-pty, @lydell/node-pty, child_process, hugr-fabric, hugr-omni) or uses the MCP SDK's stdio client
 // transport, unless script/spawn-allowlist.json lists that file with that hit. A listed hit the file no longer has is
 // stale and fails too, so the list only shrinks.
 //

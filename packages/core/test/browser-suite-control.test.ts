@@ -92,7 +92,7 @@ function browserRun(kind: "spawn" | "plain" | "silent" | "delegation" | "failure
           XDG_DATA_HOME: path.join(root, "data"), XDG_STATE_HOME: path.join(root, "state"), XDG_CACHE_HOME: path.join(root, "cache"),
         }
         for (const [name, value] of Object.entries(process.env)) {
-          if (value !== undefined && (["HUGR_OMNI_ADDON", "HUGR_OMNI_SUPERVISOR"].includes(name) ||
+          if (value !== undefined && (["HUGR_FABRIC_ADDON", "HUGR_FABRIC_SUPERVISOR"].includes(name) ||
             (process.platform === "win32" && ["SYSTEMROOT", "WINDIR"].includes(name.toUpperCase())))) env[name] = value
         }
         const config = path.join(root, "bunfig.toml")

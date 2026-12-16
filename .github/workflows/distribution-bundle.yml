@@ -186,7 +186,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p ../../distribution-logs
-          cargo test --release -p omni-supervisor windows::tests -- --nocapture --test-threads=1 2>&1 | tee ../../distribution-logs/windows-native-job.log
+          cargo test --release -p fabric-supervisor windows::tests -- --nocapture --test-threads=1 2>&1 | tee ../../distribution-logs/windows-native-job.log
           bun ../../packages/core/test/distribution-bundle-gates.ts ../../distribution-logs/windows-native-job.log
       - name: Prove native POSIX ABI
         if: matrix.lane == 'regression' && matrix.package == 'cli' && matrix.platform != 'win32'

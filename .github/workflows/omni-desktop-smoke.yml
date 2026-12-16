@@ -113,7 +113,7 @@ jobs:
         run: |
           set -euo pipefail
           # download-artifact transfers file bytes, not Unix execute bits; the CLI build refuses a non-executable supervisor.
-          for supervisor in "$OMNI_ARTIFACTS"/*/hugr-omni-supervisor; do
+          for supervisor in "$OMNI_ARTIFACTS"/*/hugr-fabric-supervisor; do
             chmod +x "$supervisor"
             [ -x "$supervisor" ] || { echo "::error::omni supervisor is not executable: $supervisor"; exit 1; }
           done
@@ -134,9 +134,9 @@ jobs:
             cp -R "$bin/ripgrep" "windows-cli/ripgrep-$target"
             mkdir -p "windows-cli/omni-$target"
             if [[ "$target" == windows-* ]]; then
-              cp "$bin/hugr_omni.node" "$bin/hugr-omni-supervisor.exe" "windows-cli/omni-$target/"
+              cp "$bin/hugr_fabric.node" "$bin/hugr-fabric-supervisor.exe" "windows-cli/omni-$target/"
             else
-              cp "$bin/hugr_omni.node" "$bin/hugr-omni-supervisor" "windows-cli/omni-$target/"
+              cp "$bin/hugr_fabric.node" "$bin/hugr-fabric-supervisor" "windows-cli/omni-$target/"
             fi
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -216,7 +216,7 @@ jobs:
         working-directory: apps/desktop
         run: |
           # App must discover its own Resources/omni. Environment cannot rescue packaging.
-          unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
+          unset HUGR_FABRIC_ADDON HUGR_FABRIC_SUPERVISOR
           bun test/omni-smoke/packaged.ts --require main,shell,terminal --diagnose-main
 
       # Resources/cli/ripgrep-<target>: pinned (or validly signed) rg, refused when moved away, and the packaged CLI
@@ -242,7 +242,7 @@ jobs:
           git diff --exit-code "$WINDOWS_MONITOR_BASE" HEAD -- apps/desktop/src apps/cli packages modules native tooling
           export WINDOWS_MONITOR_BASE
           echo "WINDOWS_MONITOR_BASE=$WINDOWS_MONITOR_BASE" >> "$GITHUB_ENV"
-          unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
+          unset HUGR_FABRIC_ADDON HUGR_FABRIC_SUPERVISOR
           bun test/omni-smoke/windows-monitor.ts
 
       - name: Preserve exact unsigned Windows app for hosted retries
@@ -391,7 +391,7 @@ jobs:
           STARTUP_DRIVER_SHA256: ${{ steps.startup-driver.outputs.sha256 }}
         run: |
           set -euo pipefail
-          unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
+          unset HUGR_FABRIC_ADDON HUGR_FABRIC_SUPERVISOR
           BUN_BIN="$(command -v bun)" node test/omni-smoke/mac-startup.node.mjs --observe
       - name: Preserve timings on both sides of the five-second limit
         if: always()
@@ -433,7 +433,7 @@ jobs:
       - name: Run Lean on and off through the same native Bash tool
         working-directory: apps/desktop
         run: |
-          unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
+          unset HUGR_FABRIC_ADDON HUGR_FABRIC_SUPERVISOR
           bun test/omni-smoke/lean-global.ts
       - name: Preserve build and Lean receipts
         if: always()
@@ -517,7 +517,7 @@ jobs:
       - name: Prove Stop and Empty in the exact packaged Windows app
         working-directory: apps/desktop
         run: |
-          unset HUGR_OMNI_ADDON HUGR_OMNI_SUPERVISOR
+          unset HUGR_FABRIC_ADDON HUGR_FABRIC_SUPERVISOR
           bun test/omni-smoke/windows-monitor.ts
 
       - name: Preserve reused package proof and receipt
@@ -616,7 +616,7 @@ jobs:
           socket="/run/orchestra/omni/$uid.sock"
           sudo install -d -m 0755 -o root -g root /run/orchestra/omni /usr/local/libexec
           test ! -e "$socket"
-          sudo install -m 0755 -o root -g root "$HUGR_OMNI_SUPERVISOR" "$bin"
+          sudo install -m 0755 -o root -g root "$HUGR_FABRIC_SUPERVISOR" "$bin"
           sudo mkdir "$cg"
           {
             echo "ACTIVITY_DEMO_OMNI_UNIT=$unit"
@@ -642,10 +642,10 @@ jobs:
           StandardOutput=journal
           StandardError=journal
           NoNewPrivileges=yes
-          Environment=HUGR_OMNI_ISOLATION_ROOT=$cg
-          Environment=HUGR_OMNI_ISOLATION_UID=62000
-          Environment=HUGR_OMNI_ISOLATION_GID=62001
-          Environment=HUGR_OMNI_ISOLATION_EXECUTABLES=/usr/bin/sleep:/usr/bin/tail
+          Environment=HUGR_FABRIC_ISOLATION_ROOT=$cg
+          Environment=HUGR_FABRIC_ISOLATION_UID=62000
+          Environment=HUGR_FABRIC_ISOLATION_GID=62001
+          Environment=HUGR_FABRIC_ISOLATION_EXECUTABLES=/usr/bin/sleep:/usr/bin/tail
           EOF
           sudo systemctl daemon-reload
           sudo systemctl start "$unit.socket"
@@ -672,8 +672,8 @@ jobs:
           fi
           test -x "$cli_bin/orchestra-activity-custody"
           test -x "$cli_bin/orchestra"
-          cmp "$cli_bin/hugr_omni.node" "$resources/omni/hugr_omni.node"
-          cmp "$cli_bin/hugr-omni-supervisor" "$resources/omni/hugr-omni-supervisor"
+          cmp "$cli_bin/hugr_fabric.node" "$resources/omni/hugr_fabric.node"
+          cmp "$cli_bin/hugr-fabric-supervisor" "$resources/omni/hugr-fabric-supervisor"
           custody_sha="$(sha256sum "$cli_bin/orchestra-activity-custody" | cut -d ' ' -f 1)"
           jq --arg custodySha256 "$custody_sha" 'del(.sourceHashes, .bundleHashes) + {$custodySha256}' "$build" \
             > "$RUNNER_TEMP/activity-packaged/build.json"
@@ -689,7 +689,7 @@ jobs:
           test "$ACTIVITY_ARM_UID" -ne 0
           # The unprivileged Desktop receives the nested Wayland display. Weston and the fixture driver own outer X11.
           dbus-run-session -- timeout -k 10s 10m \
-            sudo --preserve-env=ACTIVITY_PACKAGED_DEMO,ACTIVITY_PACKAGED_EXECUTABLE,ACTIVITY_PACKAGED_EVIDENCE_DIR,ACTIVITY_CUSTODY_CLI,ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_MOVE_EVIDENCE_FILE,ACTIVITY_MOVE_SOURCE_SHA,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_OMNI_ADDON,HUGR_OMNI_SUPERVISOR \
+            sudo --preserve-env=ACTIVITY_PACKAGED_DEMO,ACTIVITY_PACKAGED_EXECUTABLE,ACTIVITY_PACKAGED_EVIDENCE_DIR,ACTIVITY_CUSTODY_CLI,ACTIVITY_ARM_UID,ACTIVITY_ARM_GID,ACTIVITY_MOVE_EVIDENCE_FILE,ACTIVITY_MOVE_SOURCE_SHA,CI,DBUS_SESSION_BUS_ADDRESS,HUGR_FABRIC_ADDON,HUGR_FABRIC_SUPERVISOR \
             xvfb-run -a -s '-screen 0 1280x920x24 -nolisten tcp' "$(command -v bun)" run ./test/activity-arm-electron.hosted.ts
 
       - name: Remove the runner's isolated Omni workload service

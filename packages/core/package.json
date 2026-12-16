@@ -666,7 +666,7 @@
     "gray-matter": "4.0.3",
     "htmlparser2": "8.0.2",
     "hugr-lean": "file:./vendor/hugr-lean-0.6.0-aa1535d9d925.tgz",
-    "hugr-omni": "workspace:*",
+    "hugr-fabric": "workspace:*",
     "ignore": "7.0.5",
     "immer": "11.1.4",
     "jsonc-parser": "3.3.1",

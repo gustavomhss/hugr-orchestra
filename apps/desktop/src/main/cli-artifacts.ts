@@ -12,7 +12,7 @@ export { signatureCheck, ripgrepSigning } from "@orchestra/script/cli-artifact-s
 // build ships them in bin/ from OMNI_ARTIFACTS; producers stage them in omni-<target>/ and the installer copies them
 // next to the installed binary.
 export function omniCompanions(target: string) {
-  return ["hugr_omni.node", target.startsWith("windows-") ? "hugr-omni-supervisor.exe" : "hugr-omni-supervisor"]
+  return ["hugr_fabric.node", target.startsWith("windows-") ? "hugr-fabric-supervisor.exe" : "hugr-fabric-supervisor"]
 }
 
 export class OmniPairMissingError extends Error {

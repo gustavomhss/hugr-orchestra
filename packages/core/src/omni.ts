@@ -1,6 +1,6 @@
 export * as Omni from "./omni.ts"
 
-// The only module in Orchestra that imports hugr-omni (D-L2), and only through a dynamic import(): nothing loads the
+// The only module in Orchestra that imports hugr-fabric (D-L2), and only through a dynamic import(): nothing loads the
 // native addon unless the omni flag is on and a caller asks for it. Every other module reaches omni through here.
 // It must also load under Node with --experimental-strip-types (the desktop server and the node test runner), so it
 // imports only node: builtins and types.
@@ -8,19 +8,19 @@ export * as Omni from "./omni.ts"
 import { existsSync, realpathSync } from "node:fs"
 import path from "node:path"
 
-type Binding = typeof import("hugr-omni")
-export type Child = import("hugr-omni").Child
+type Binding = typeof import("hugr-fabric")
+export type Child = import("hugr-fabric").Child
 export type Paths = { addon?: string; supervisor?: string }
 export type Found = { addon: string; supervisor: string }
 // WP-H adds configure() to the binding; until then it is feature-checked.
 type Configurable = Binding & { configure?: (paths: Found) => void }
 
-const SUPERVISOR = `hugr-omni-supervisor${process.platform === "win32" ? ".exe" : ""}`
+const SUPERVISOR = `hugr-fabric-supervisor${process.platform === "win32" ? ".exe" : ""}`
 // The shipped file name (D-L8) and the name Cargo gives the addon in a checkout.
-const SHIPPED_ADDON = "hugr_omni.node"
+const SHIPPED_ADDON = "hugr_fabric.node"
 const BUILT_ADDON =
-  ({ darwin: "libhugr_omni_node.dylib", win32: "hugr_omni_node.dll" } as Record<string, string>)[process.platform] ??
-  "libhugr_omni_node.so"
+  ({ darwin: "libhugr_fabric_node.dylib", win32: "hugr_fabric_node.dll" } as Record<string, string>)[process.platform] ??
+  "libhugr_fabric_node.so"
 
 let injected: Paths = {}
 let loading: Promise<Binding> | undefined
@@ -32,7 +32,7 @@ export function configure(paths: Paths) {
 }
 
 /**
- * Loads hugr-omni once. Rejects, loudly and with every place it looked, when the addon or the supervisor is
+ * Loads hugr-fabric once. Rejects, loudly and with every place it looked, when the addon or the supervisor is
  * missing; callers that asked for omni (the flag is on) must never fall back silently.
  */
 export function load() {
@@ -150,25 +150,25 @@ export async function quarantineBatch(): Promise<DisposeBatch | undefined> {
 
 async function open(): Promise<Binding> {
   const found = locate()
-  const binding: Configurable = await import("hugr-omni").catch((cause: unknown) => {
-    throw new Error(`hugr-omni could not load its native addon ${found.addon}: ${String(cause)}`, { cause })
+  const binding: Configurable = await import("hugr-fabric").catch((cause: unknown) => {
+    throw new Error(`hugr-fabric could not load its native addon ${found.addon}: ${String(cause)}`, { cause })
   })
   if (typeof binding.configure === "function") {
     binding.configure(found)
     return binding
   }
   // Without configure() the native side finds the supervisor next to the addon, or through a real (process-start)
-  // HUGR_OMNI_SUPERVISOR. A process.env write under Bun never reaches native code (H4), so nothing else works.
-  const native = process.env.HUGR_OMNI_SUPERVISOR
+  // HUGR_FABRIC_SUPERVISOR. A process.env write under Bun never reaches native code (H4), so nothing else works.
+  const native = process.env.HUGR_FABRIC_SUPERVISOR
   if (path.dirname(found.supervisor) === path.dirname(found.addon) || native === found.supervisor) return binding
   throw new Error(
-    `hugr-omni: the supervisor ${found.supervisor} is not next to the addon ${found.addon}, and this hugr-omni has no configure().`,
+    `hugr-fabric: the supervisor ${found.supervisor} is not next to the addon ${found.addon}, and this hugr-fabric has no configure().`,
   )
 }
 
 /**
- * Where the addon and the supervisor are, in this order: the paths given to configure(), then HUGR_OMNI_ADDON and
- * HUGR_OMNI_SUPERVISOR (CI). An explicit addon requires its sibling supervisor unless explicitly overridden; it
+ * Where the addon and the supervisor are, in this order: the paths given to configure(), then HUGR_FABRIC_ADDON and
+ * HUGR_FABRIC_SUPERVISOR (CI). An explicit addon requires its sibling supervisor unless explicitly overridden; it
  * never borrows a supervisor from another candidate. Otherwise look next to realpath(process.execPath) (the
  * CLI), then in ../omni from there (the desktop's CLI, run standalone from Resources/cli), then
  * process.resourcesPath/omni (the desktop), then this checkout's native/omni/target/{release,debug}.
@@ -176,20 +176,20 @@ async function open(): Promise<Binding> {
  */
 export function locate(given: Paths = injected): Found {
   const explicit = {
-    addon: given.addon ?? process.env.HUGR_OMNI_ADDON,
-    supervisor: given.supervisor ?? process.env.HUGR_OMNI_SUPERVISOR,
+    addon: given.addon ?? process.env.HUGR_FABRIC_ADDON,
+    supervisor: given.supervisor ?? process.env.HUGR_FABRIC_SUPERVISOR,
   }
   if (explicit.addon !== undefined) {
     const found = { addon: explicit.addon, supervisor: explicit.supervisor ?? sibling(explicit.addon, SUPERVISOR) }
     const missing = Object.entries(found).filter(([, file]) => !existsSync(file))
     if (missing.length > 0)
       throw new Error(
-        `hugr-omni: the configured ${missing.map(([kind, file]) => `${kind} ${file} does not exist`).join("; ")}.`,
+        `hugr-fabric: the configured ${missing.map(([kind, file]) => `${kind} ${file} does not exist`).join("; ")}.`,
       )
     return found
   }
   if (explicit.supervisor !== undefined && !existsSync(explicit.supervisor))
-    throw new Error(`hugr-omni: the configured supervisor ${explicit.supervisor} does not exist.`)
+    throw new Error(`hugr-fabric: the configured supervisor ${explicit.supervisor} does not exist.`)
   const resources = "resourcesPath" in process && typeof process.resourcesPath === "string" ? process.resourcesPath : ""
   const target = path.join(import.meta.dirname, "..", "..", "..", "native", "omni", "target")
   const binary = path.dirname(realpath(process.execPath))
@@ -212,9 +212,9 @@ export function locate(given: Paths = injected): Found {
   if (addon && supervisor) return { addon, supervisor }
   throw new Error(
     [
-      `hugr-omni is required (ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER) but its ${locations.some((entry) => existsSync(entry.addon)) ? "supervisor" : "addon"} was not found. Looked at:`,
+      `hugr-fabric is required (ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER) but its ${locations.some((entry) => existsSync(entry.addon)) ? "supervisor" : "addon"} was not found. Looked at:`,
       ...locations.map((entry) => `  ${entry.addon} + ${entry.supervisor}`),
-      "Build it with `bun run omni:build`, or set HUGR_OMNI_ADDON and HUGR_OMNI_SUPERVISOR.",
+      "Build it with `bun run omni:build`, or set HUGR_FABRIC_ADDON and HUGR_FABRIC_SUPERVISOR.",
     ].join("\n"),
   )
 }
@@ -261,7 +261,7 @@ export function verdict(mode: "off" | "on" | "strict", counts: { spawns: number;
 
 /**
  * The environment of an omni child (D-L3), always used with inheritEnv:false: `base` (process.env unless given), then
- * `extra`, with undefined values dropped and HUGR_OMNI_* removed from the final object. On Windows names are
+ * `extra`, with undefined values dropped and both HUGR_FABRIC_* and HUGR_OMNI_* removed from the final object. On Windows names are
  * case-insensitive: a later layer's `Path` replaces an earlier `PATH`, and only one key survives.
  */
 export function childEnv(extra?: Record<string, string | undefined>, base: Record<string, string | undefined> = process.env) {
@@ -273,7 +273,7 @@ export function childEnv(extra?: Record<string, string | undefined>, base: Recor
       const previous = names.get(folded)
       if (previous !== undefined) delete env[previous]
       names.delete(folded)
-      if (value === undefined || key.toUpperCase().startsWith("HUGR_OMNI_")) continue
+      if (value === undefined || /^HUGR_(?:FABRIC|OMNI)_/i.test(key)) continue
       names.set(folded, key)
       env[key] = value
     }

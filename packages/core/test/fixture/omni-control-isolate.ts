@@ -23,7 +23,7 @@ export function isolatedControl(positive: boolean) {
           XDG_STATE_HOME: path.join(root, "state"), XDG_CACHE_HOME: path.join(root, "cache"),
         }
         for (const [name, value] of Object.entries(process.env)) {
-          if (value !== undefined && (["HUGR_OMNI_ADDON", "HUGR_OMNI_SUPERVISOR"].includes(name) ||
+          if (value !== undefined && (["HUGR_FABRIC_ADDON", "HUGR_FABRIC_SUPERVISOR"].includes(name) ||
             (process.platform === "win32" && ["SYSTEMROOT", "WINDIR"].includes(name.toUpperCase())))) env[name] = value
         }
         const nestedEnv = Object.fromEntries(Object.entries(env).filter(([name]) => name !== "ORCHESTRA_OMNI_CONTROL_NONCE"))

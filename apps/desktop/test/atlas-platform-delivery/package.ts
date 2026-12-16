@@ -73,7 +73,7 @@ async function main() {
     const finalBuild = await writeJSON(path.join(output, "BUILD-RECEIPT.json"), {
       ...prepared, cellId, candidate: identity, finalPayloadRoot: payload, finalPayloadEntries: files.length,
       main: mainReceipt, cli: cliReceipt, appAsar: await fileReceipt(path.join(payload, paths.resources, "app.asar")),
-      omni: await Promise.all(["hugr_omni.node", target.platform === "win32" ? "hugr-omni-supervisor.exe" : "hugr-omni-supervisor"].map((name) => fileReceipt(path.join(payload, paths.resources, "omni", name)))),
+      omni: await Promise.all(["hugr_fabric.node", target.platform === "win32" ? "hugr-fabric-supervisor.exe" : "hugr-fabric-supervisor"].map((name) => fileReceipt(path.join(payload, paths.resources, "omni", name)))),
       signingFinishedBeforeHash: true, packageCollectedAt: new Date().toISOString(),
       appImageMetadataOnlyExtraction: format === "AppImage", qualification: "pending-independent-review",
       appImageFilesystemMetadata: format === "AppImage" ? await fileReceipt(path.join(evidence, "appimage-filesystem-metadata.json")) : null,
