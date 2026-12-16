@@ -11,17 +11,18 @@ fn a_spawn_with_a_large_environment_starts() {
     use_supervisor();
     let fixture = binary("omni-fixture");
     // 64 KiB: far above the 8 KiB socket buffer, under Linux's 128 KiB limit for one environment string.
+    let key = "FABRIC_BIG";
     let big = "x".repeat(64 * 1024);
     block(async {
         let mut cmd = Command::new(&fixture);
-        cmd.arg("getenv=FABRIC_BIG")
-            .env("FABRIC_BIG", &big)
+        cmd.arg(format!("getenv={key}"))
+            .env(key, &big)
             .timeout(Duration::from_secs(30));
         let out = cmd.run().await.expect("run");
         assert!(out.exit.success(), "{:?}", out.exit);
         let text = out.stdout.to_string();
         assert!(
-            text.starts_with("FABRIC_BIG=\"xxx") && text.trim_end().len() == big.len() + 11,
+            text.trim_end() == format!("{key}=\"{big}\""),
             "{}",
             &text[..text.len().min(80)]
         );
