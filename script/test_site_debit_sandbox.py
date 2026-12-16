@@ -25,8 +25,11 @@ class SandboxTests(unittest.TestCase):
             for name in ("site-debit-fixture.py", "site_debit_contract.py"):
                 shutil.copyfile(SCRIPT / name, root / "script" / name)
             fixture = root / "script/site-debit-fixture.py"
-            env = {k: os.environ[k] for k in ("PATH", "HOME", "XDG_CACHE_HOME") if k in os.environ}
-            env.update(PYTHONDONTWRITEBYTECODE="1", ORCHESTRA_DISABLE_MODELS_FETCH="1",
+            # From source the loader also searches the repo. A standalone bundle
+            # needs the provisioned pair beside Bun or both explicit paths.
+            keys = ("PATH", "HOME", "XDG_CACHE_HOME", "HUGR_OMNI_ADDON", "HUGR_OMNI_SUPERVISOR")
+            env = {k: os.environ[k] for k in keys if k in os.environ}
+            env.update(PYTHONDONTWRITEBYTECODE="1", ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD="1", ORCHESTRA_DISABLE_MODELS_FETCH="1",
                        ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER="1")
             subprocess.run([sys.executable, str(fixture)], env=env, check=True, timeout=90)
             receipt = json.loads((root / "site-task-evidence/fixture-qualification.json").read_text())
