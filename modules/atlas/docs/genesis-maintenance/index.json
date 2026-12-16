@@ -184,7 +184,7 @@
     {
       "id": "S1:s1.runtime.llm_providers.l1",
       "path": "documents/s1/s1.runtime.llm_providers.l1.md",
-      "git_blob": "41f642d1d2f9fb654ea333d7b43dea5ed34d4080",
+      "git_blob": "78641be36dacf696f3fa0fd0599f719147915a08",
       "disposition": "updated_body"
     },
     {
@@ -370,7 +370,7 @@
     {
       "id": "S3:s3-l1-maestro",
       "path": "documents/s3/s3-l1-maestro.md",
-      "git_blob": "4c38731c587271842870d04c002eb5854f099ccc",
+      "git_blob": "529cccd6c3e05a60fd1f68c43eba2359c9fc6b51",
       "disposition": "updated_body"
     },
     {

@@ -42,9 +42,12 @@ export function validate(reply: string, expected: Expected) {
   return validateCard(ReviewResultV2.parse(reply), expected)
 }
 
-export function validatePRDraft(reply: string, expected: Omit<Expected, "verdictRequired"> & { readonly budgetLimited?: boolean }) {
+export function validatePRDraft(reply: string, expected: Omit<Expected, "verdictRequired"> & { readonly budgetLimited?: boolean; readonly candidate?: string }) {
   if (expected.routing.profile.id !== "pr") throw new ValidationError("routing-mismatch")
-  const draft = ReviewResultV2.parsePRDraft(reply, expected.checkFacts.checks)
+  const draft = ReviewResultV2.parsePRDraft(reply, {
+    routing: expected.routing, scope: expected.scope, checks: expected.checkFacts.checks,
+    ...(expected.candidate ? { candidate: expected.candidate } : {}),
+  })
   const required = { ...expected, verdictRequired: true }
   if (!expected.budgetLimited) return validateCard(draft, required)
 

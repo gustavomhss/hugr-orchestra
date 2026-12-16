@@ -136,19 +136,36 @@ export function parse(text: string) {
   return decodeReply(text)
 }
 
-/** Only native PR drafts may reference checks held by the host for this candidate.
- * Explicit arrays go through unchanged so omissions and conflicts still fail validation. */
-export function parsePRDraft(text: string, checks: Card["checks"]) {
-  return decodeReply(text, checks)
+type PRFacts = Pick<Card, "routing" | "scope" | "checks"> & { readonly candidate?: string }
+
+/** A compact draft binds the model's judgments to one retained PR candidate.
+ * Full cards and legacy host-check references still undergo their original checks. */
+export function parsePRDraft(text: string, facts: PRFacts) {
+  return decodeReply(text, facts)
 }
 
-function decodeReply(text: string, checks?: Card["checks"]) {
+function decodeReply(text: string, facts?: PRFacts) {
   if (text.split("```" + TAG).length !== 2) return
   const block = new RegExp("```" + TAG + "[ \\t]*\\r?\\n([\\s\\S]*?)\\r?\\n```").exec(text)?.[1]
   if (block === undefined) return
   const json = Option.getOrUndefined(decodeJson(block))
-  if (checks && json && typeof json === "object" && "checks" in json && json.checks === "host") {
-    return Option.getOrUndefined(decodeCard({ ...json, checks }, decodeOptions))
+  if (facts && json && typeof json === "object" && "checks" in json && json.checks === "host") {
+    if ("candidate" in json) {
+      const { candidate, ...judgment } = json
+      if (!facts.candidate || !/^[a-f0-9]{64}$/.test(facts.candidate) || candidate !== "host" || facts.routing.profile.id !== "pr") return
+      // Reject mixed drafts. Never overwrite conflicting model claims with host values.
+      if (["routing", "scope", "profile", "tier", "overlays"].some((key) => Object.hasOwn(json, key))) return
+      return Option.getOrUndefined(decodeCard({
+        ...judgment,
+        checks: facts.checks,
+        routing: facts.routing,
+        scope: facts.scope,
+        profile: facts.routing.profile.id,
+        tier: ReviewRouting.tier(facts.routing),
+        overlays: facts.routing.overlays.map((overlay) => overlay.id),
+      }, decodeOptions))
+    }
+    return Option.getOrUndefined(decodeCard({ ...json, checks: facts.checks }, decodeOptions))
   }
   return Option.getOrUndefined(decodeCard(json, decodeOptions))
 }

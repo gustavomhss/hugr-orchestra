@@ -122,6 +122,8 @@ export const run = Effect.fn("ReviewPRRequestV2.run")(function* (params: Input, 
           yield* ReviewPREvidenceV2.recheck(git, worktree, prepared)
           first = false
         }
+        // Binding is established by the candidate-specific lead and finish prompt, never by a model echo.
+        if (turn.key === "finish" && child !== lead) return yield* failure("pr-finish-identity", "unexpected finish session")
         const prompt = promptID(child, turn.key)
         yield* sessions.prompt({ id: prompt, sessionID: child, prompt: { text: brief }, delivery: "queue", resume: false }).pipe(
           Effect.mapError(() => failure("pr-prompt-refused", "review prompt refused")))
@@ -145,6 +147,7 @@ export const run = Effect.fn("ReviewPRRequestV2.run")(function* (params: Input, 
         ...(params.prText === undefined ? {} : { prText: params.prText }), diff: prepared.diff, rules, scope, record: [] },
     }, port))
     if (ran.status !== "ran") return yield* failure("pr-unaddressed", "unexpected first-round state")
+    if (ran.lead !== lead) return yield* failure("pr-finish-identity", "unexpected review lead")
     const limited = (yield* input.services.store.scope(lead))?.prStage === "limited"
     const facts = { candidate, method: ran.method, routing: ran.routing, scope, confirmed: ran.confirmed, checkFacts: ran.checkFacts,
       outcomes: ran.outcomes, ...(limited ? { budgetLimited: true as const } : {}) }
@@ -157,7 +160,7 @@ function output(reply: string, facts: ReviewPRFactsV2.Facts, prepared: ReviewPRE
   git: MaestroChainTools.Services["atlas"]["git"], project: string, services: MaestroChainTools.Services) {
   return Effect.gen(function* () {
     const card = yield* Effect.try({
-      try: () => ReviewCardV2.validatePRDraft(reply, { routing: facts.routing, scope: facts.scope, checkFacts: facts.checkFacts,
+      try: () => ReviewCardV2.validatePRDraft(reply, { candidate: facts.candidate, routing: facts.routing, scope: facts.scope, checkFacts: facts.checkFacts,
         ...(facts.budgetLimited ? { budgetLimited: true } : {}),
         ...(ReviewRouting.tier(facts.routing) === "quick" ? {} : { confirmed: facts.confirmed }) }),
       catch: (error) => failure("pr-card-invalid", String(error)),

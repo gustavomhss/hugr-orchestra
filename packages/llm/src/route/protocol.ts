@@ -49,13 +49,19 @@ export interface ProtocolBody<Body> {
   readonly from: (request: LLMRequest) => Effect.Effect<Body, LLMError>
 }
 
+export interface StreamDiagnostics {
+  readonly httpStatus: number
+  readonly requestId?: string
+  readonly redact: (value: string) => string
+}
+
 export interface ProtocolStream<Frame, Event, State> {
   /** Schema for one decoded streaming event, decoded from a transport frame. */
   readonly event: Schema.Codec<Event, Frame>
   /** Initial parser state. Called once per response with the resolved request. */
   readonly initial: (request: LLMRequest) => State
   /** Translate one event into emitted `LLMEvent`s plus the next state. */
-  readonly step: (state: State, event: Event) => Effect.Effect<readonly [State, ReadonlyArray<LLMEvent>], LLMError>
+  readonly step: (state: State, event: Event, diagnostics?: StreamDiagnostics) => Effect.Effect<readonly [State, ReadonlyArray<LLMEvent>], LLMError>
   /** Optional request-completion signal for transports that do not end naturally. */
   readonly terminal?: (event: Event) => boolean
   /** Optional flush emitted when the framed stream ends. */
