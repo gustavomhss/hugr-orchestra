@@ -160,3 +160,10 @@ test("a seat's label comes from its variable, then configuration, else the defau
   expect(fromVariable).toEqual({ label: "Upstream Ana" })
   expect(MaestroSeatsV2.label("archie", "Default", "Configured", others)).toEqual({ label: "Configured" })
 })
+
+test("catalog navigation survives the seat floor without granting cross-seat operations", () => {
+  for (const id of ["backend", "archie", "lucy", "live"]) expect(effect(id, "discover_tools")).toBe("allow")
+  expect(effect("backend", "maestro_request_review")).toBe("deny")
+  expect(effect("lucy", "edit")).toBe("deny")
+  expect(effect("live", "bash")).toBe("deny")
+})

@@ -1,3 +1,4 @@
+import { ToolDiscovery } from "../src/tool/discovery"
 import { describe, expect } from "bun:test"
 import { Tool } from "@orchestra/core/tool/tool"
 import { AgentV2 } from "@orchestra/core/agent"
@@ -731,3 +732,165 @@ describe("SessionRunner with a scoped Session", () => {
     }),
   )
 })
+
+const inventory = [
+  "skill", "task", "read", "grep", "apply_patch", "bash", "board_read", "board_issue", "board_project",
+  "maestro_request_review", "maestro_read_review_evidence", "document_edit", "sheet_read", "sheet_edit",
+]
+const wide = Object.fromEntries(inventory.map((id) => [id, make()]))
+const surface = (view: ToolRegistry.Materialization) => view.definitions.map((tool) => tool.name)
+const navigate = (view: ToolRegistry.Materialization, path: string) => view.settle({
+  ...call(ToolDiscovery.name),
+  call: { type: "tool-call", name: ToolDiscovery.name, id: "open-" + path, input: { path } },
+})
+
+describe("seat tool discovery", () => {
+  it.effect("walks every eligible branch, including large extension catalogs, without opening deferred or denied tools", () =>
+    Effect.gen(function* () {
+      const registry = yield* ToolRegistry.Service
+      // Ordinary extensions must not claim the reserved MCP namespace.
+      const ids = Array.from({ length: 81 }, (_, i) => "extension_example_" + i)
+      yield* registry.register({
+        ...wide,
+        ...Object.fromEntries(ids.map((id) => [id, make()])),
+        reserved: Tool.withOnDemand(make()),
+        secret: Tool.withPermission(make(), "private"),
+        outside: make(),
+      })
+      const discovery = { seat: "maestro", cursor: ToolDiscovery.create(), accepts: (id: string) => id !== "outside" }
+      const project = () => registry.materialize([{ action: "private", resource: "*", effect: "deny" }], { discovery })
+      const first = yield* project()
+      expect(surface(first).toSorted()).toEqual(["board_issue", "board_project", "board_read", "discover_tools", "skill", "task"])
+      expect(first.definition("reserved")).toBeDefined()
+      expect(first.definition("secret")).toBeUndefined()
+      for (const invalid of ["secret", "outside", "reserved", "/../", "constructor", "extension_example_999"]) {
+        expect((yield* navigate(first, invalid)).result.type).toBe("error")
+      }
+      const pending = ["/"]
+      const leaves: string[] = []
+      while (pending.length) {
+        const before = yield* project()
+        const result = yield* navigate(before, pending.shift()!)
+        expect(result.result.type).not.toBe("error")
+        const page = result.output?.structured as { children: string[]; tools: string[] }
+        pending.push(...page.children)
+        expect(page.tools.length).toBeLessThanOrEqual(8)
+        const after = yield* project()
+        for (const id of page.tools) {
+          leaves.push(id)
+          expect(surface(after)).toContain(id)
+          expect(after.definition(id)).toBe(first.definition(id))
+        }
+      }
+      expect(leaves.toSorted()).toEqual([...inventory, ...ids].toSorted())
+    }),
+  )
+
+  it.effect("keeps parallel opens together, replaces focus, and forgets revoked, rebound or cross-seat selections", () =>
+    Effect.gen(function* () {
+      const registry = yield* ToolRegistry.Service
+      yield* registry.register(wide)
+      const cursor = ToolDiscovery.create()
+      const project = (seat = "maestro", deny = "") =>
+        registry.materialize([], { discovery: { seat, cursor, accepts: (id) => id !== deny } })
+      const first = yield* project()
+      yield* Effect.all([navigate(first, "document_edit"), navigate(first, "sheet_edit")], { concurrency: "unbounded" })
+      const next = yield* project()
+      expect(surface(next)).toContain("document_edit")
+      expect(surface(next)).toContain("sheet_edit")
+      expect(surface(yield* project("maestro", "sheet_edit"))).not.toContain("sheet_edit")
+      expect(surface(yield* project())).not.toContain("sheet_edit")
+      const before = yield* project()
+      yield* registry.register({ document_edit: make() })
+      expect((yield* before.settle(call("document_edit"))).result.type).toBe("error")
+      expect(surface(yield* project())).not.toContain("document_edit")
+      yield* navigate(yield* project(), "/content/sheets")
+      expect(surface(yield* project())).toContain("sheet_edit")
+      yield* navigate(yield* project(), "/review/decision")
+      expect(surface(yield* project())).not.toContain("sheet_edit")
+      expect(surface(yield* project("backend")).toSorted()).toEqual(["apply_patch", "bash", "discover_tools", "grep", "read", "skill"])
+      expect(surface(yield* project())).not.toContain("maestro_request_review")
+      const dispatch = yield* project()
+      yield* dispatch.settle(call("task"))
+      expect(surface(yield* project())).toContain("maestro_request_review")
+      cursor.reset()
+      expect(surface(yield* project())).not.toContain("maestro_request_review")
+    }),
+  )
+
+  it.effect("preserves exact projections, tool denies and live registration precedence", () =>
+    Effect.gen(function* () {
+      const registry = yield* ToolRegistry.Service
+      yield* registry.register(wide)
+      const discovery = { seat: "maestro", cursor: ToolDiscovery.create(), accepts: () => true }
+      const exact = yield* registry.materialize([], { discovery, advertisedNames: ["sheet_read"] })
+      expect(surface(exact)).toEqual(["sheet_read"])
+      const denied = yield* registry.materialize([{ action: "discover_tools", resource: "*", effect: "deny" }], { discovery })
+      expect(surface(denied)).toEqual(inventory)
+      const before = yield* registry.materialize([], { discovery })
+      yield* registry.register({ discover_tools: make() })
+      expect((yield* navigate(before, "sheet_edit")).result.type).toBe("error")
+      const after = yield* registry.materialize([], { discovery })
+      expect(surface(after)).toEqual([...inventory, "discover_tools"])
+      expect(after.definition("discover_tools")?.description).toBe("Echo text")
+    }),
+  )
+})
+
+const browsing = Harness.make({
+  ...runnerShared,
+  echo: Layer.effectDiscard(ToolRegistry.Service.use((registry) => registry.register(wide))),
+})
+const openTurn = (id: string, path: string) => [
+  LLMEvent.stepStart({ index: 0 }),
+  LLMEvent.toolCall({ id, name: "discover_tools", input: { path } }),
+  LLMEvent.stepFinish({ index: 0, reason: "tool-calls" }),
+  LLMEvent.finish({ reason: "tool-calls" }),
+]
+const offered = (i: number) => requests[i]!.tools.map((tool) => tool.name)
+
+browsing.effect("native runner discloses original functions only in the selected branch, then resets on a new prompt", () =>
+  Effect.gen(function* () {
+    requests.length = 0
+    yield* Harness.setup
+    responses = [openTurn("root", "/content"), openTurn("group", "/content/sheets"),
+      toolCallTurn(["use", "sheet_edit"]), finalTurn]
+    const session = yield* SessionV2.Service
+    yield* session.prompt({ sessionID: runnerSessionID, prompt: Prompt.make({ text: "Work" }), resume: false })
+    yield* session.resume(runnerSessionID)
+    expect(requests).toHaveLength(4)
+    expect(offered(0)).toContain("discover_tools")
+    expect(offered(1)).not.toContain("sheet_edit")
+    expect(offered(2)).toContain("sheet_edit")
+    expect(offered(2)).not.toContain("document_edit")
+    expect(offered(3)).toContain("sheet_read")
+    const messages = yield* session.context(runnerSessionID)
+    expect(messages.flatMap((m) => m.type === "assistant" ? m.content.flatMap((part) =>
+      part.type === "tool" && part.state.status === "completed" ? [part.name] : []) : []))
+      .toEqual(["discover_tools", "discover_tools", "sheet_edit"])
+    yield* session.prompt({ sessionID: runnerSessionID, prompt: Prompt.make({ text: "New" }), resume: false })
+    yield* session.resume(runnerSessionID)
+    expect(offered(4)).toEqual(offered(0))
+  }),
+)
+
+browsing.effect("charges navigation against an explicitly scoped session and never exposes an off-scope tool", () =>
+  Effect.gen(function* () {
+    requests.length = 0
+    yield* Harness.setup
+    const store = yield* SessionStore.Service
+    const tools = [...inventory.filter((id) => id !== "document_edit"), "discover_tools"]
+    yield* store.narrow(runnerSessionID, { ...scope, tools, budgets: { loads: 1, toolCalls: 3 } })
+    responses = [openTurn("refuse", "document_edit"), openTurn("allow", "sheet_read"),
+      toolCallTurn(["use", "sheet_read"]), finalTurn]
+    const session = yield* SessionV2.Service
+    yield* session.prompt({ sessionID: runnerSessionID, prompt: Prompt.make({ text: "Work" }), resume: false })
+    yield* session.resume(runnerSessionID)
+    expect(offered(0)).toContain("discover_tools")
+    expect(offered(1)).not.toContain("sheet_read")
+    expect(offered(2)).toContain("sheet_read")
+    expect(offered(3)).toEqual([])
+    expect(requests.every((r) => r.tools.every((t) => t.name !== "document_edit"))).toBe(true)
+    expect((yield* store.scope(runnerSessionID))?.toolCalls).toBe(3)
+  }),
+)
