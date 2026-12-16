@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { AgentV2 } from "@orchestra/core/agent"
 import { PermissionV2 } from "@orchestra/core/permission"
-import { nativeProfiles } from "../src/roster"
+import { nativeProfiles, roster, renderPrompt } from "../src/roster"
 import { MaestroSeatsV2 } from "../src/v2/seats"
 
 // A seat's native profile becomes its V2 permission floor: the profile's own order, so its `*` deny comes first and its
@@ -166,4 +166,20 @@ test("catalog navigation survives the seat floor without granting cross-seat ope
   expect(effect("backend", "maestro_request_review")).toBe("deny")
   expect(effect("lucy", "edit")).toBe("deny")
   expect(effect("live", "bash")).toBe("deny")
+})
+
+test("working cards defer only the shipped examples and retain the review and write boundaries", () => {
+  for (const id of ["backend", "lucy"]) {
+    const member = roster.find((item) => item.memberId === id)!
+    const original = renderPrompt(member, "Reviewer")!
+    const short = MaestroSeatsV2.workingPrompt(id, original)!
+    expect(short.length).toBeLessThan(original.length)
+    const [before, , after] = original.split("```")
+    expect(short.startsWith(before)).toBe(true)
+    expect(short.endsWith(after)).toBe(true)
+    expect(short).toContain("Forbidden:")
+    if (id === "lucy") expect(short).toContain("Never review work you produced")
+    else expect(short).toContain("checkId")
+  }
+  expect(MaestroSeatsV2.workingPrompt("other", "owner")).toBeUndefined()
 })

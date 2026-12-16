@@ -2,8 +2,7 @@ export * as ReviewSessionTests from "./review-session-tests"
 
 import path from "node:path"
 import { Effect } from "effect"
-import { SessionSchema, SessionStore } from "@orchestra/core/session"
-import { SessionRecovery } from "@orchestra/core/session/recovery"
+import { SessionRecoveryControl, SessionSchema, SessionStore } from "@orchestra/core/session"
 import type { SessionMessage } from "@orchestra/schema/session-message"
 import type { GovernanceEvidenceV2 } from "../governance/evidence"
 import { GovernanceRecordsV2 } from "../governance/records"
@@ -42,7 +41,7 @@ function observation(state: SessionMessage.ToolStateCompleted, directory: string
 
 // Read published tool results, rather than inferring execution from a command in a prompt or a worker's summary.
 const calls = Effect.fnUntraced(function* (services: Services, owner: SessionSchema.Info, name: "bash" | "task") {
-  const rows = yield* SessionRecovery.recentToolReceipts(services.db, owner.id, name, name === "task" ? 8 : 32)
+  const rows = yield* SessionRecoveryControl.recentToolReceipts(services.db, owner.id, name, name === "task" ? 8 : 32)
   const results = []
   for (const row of rows) {
     const stored = yield* services.store.message(row.messageID)

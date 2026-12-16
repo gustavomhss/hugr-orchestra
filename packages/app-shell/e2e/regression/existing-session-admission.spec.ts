@@ -133,6 +133,11 @@ test("existing empty Session retains first Send identity across canonical projec
     expect(await failed).toBe(sent)
     await expect(page.locator(admitting)).toHaveAttribute("data-prompt-admitting", "false")
     await expect(page.locator(editor)).toHaveText(text)
+    // The failed-send notification can cover Send while hovered. Dismiss it as a user would.
+    const failure = page.locator("li[data-sonner-toast]").filter({ has: page.getByText("Failed to send prompt", { exact: true }) })
+    await expect(failure).toBeVisible()
+    await failure.getByRole("button", { name: "Dismiss", exact: true }).click()
+    await expect(failure).toHaveCount(0)
     const retry = page.waitForResponse((response) => response.request().method() === "POST" && new URL(response.url()).pathname === promptPath)
     await page.locator(submit).click()
     const accepted = await retry

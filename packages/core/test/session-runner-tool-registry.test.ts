@@ -745,6 +745,43 @@ const navigate = (view: ToolRegistry.Materialization, path: string) => view.sett
 })
 
 describe("seat tool discovery", () => {
+  it.effect("opens instructions without granting tools, retaining phase only within the current seat and input", () =>
+    Effect.gen(function* () {
+      const registry = yield* ToolRegistry.Service
+      yield* registry.register(wide)
+      const cursor = ToolDiscovery.create()
+      const project = (seat = "maestro", instructions = true) =>
+        registry.materialize([], { discovery: { seat, cursor, instructions, accepts: (id) => id !== "sheet_edit" } })
+      const custom = yield* project("maestro", false)
+      expect((yield* navigate(custom, "/instructions")).result.type).toBe("error")
+      expect(cursor.guidance()).toBeUndefined()
+      const first = yield* project()
+      expect(cursor.guidance()).toBe("initial")
+      expect((yield* navigate(first, "/instructions/other")).result.type).toBe("error")
+      expect(cursor.guidance()).toBe("initial")
+      yield* navigate(first, "sheet_read")
+      const focused = yield* project()
+      expect(cursor.guidance()).toBe("working")
+      yield* navigate(focused, "/instructions")
+      const detailed = yield* project()
+      expect(surface(detailed)).toEqual(surface(focused))
+      expect(surface(detailed)).not.toContain("sheet_edit")
+      expect(cursor.guidance()).toBe("expanded")
+      yield* detailed.settle(call("task"))
+      const verify = yield* project()
+      expect(cursor.guidance()).toBe("verification")
+      yield* verify.settle(call("maestro_request_review"))
+      expect(cursor.guidance()).toBe("decision")
+      const backend = yield* project("backend")
+      expect(cursor.guidance()).toBe("initial")
+      yield* backend.settle(call("read"))
+      expect(cursor.guidance()).toBe("working")
+      yield* backend.settle(call("bash"))
+      expect(cursor.guidance()).toBe("verification")
+      cursor.reset()
+      expect(cursor.guidance()).toBeUndefined()
+    }))
+
   it.effect("walks every eligible branch, including large extension catalogs, without opening deferred or denied tools", () =>
     Effect.gen(function* () {
       const registry = yield* ToolRegistry.Service

@@ -62,9 +62,13 @@ const clip = (text: string) =>
 const summaries = Schema.is(Schema.Array(Summary))
 
 /** Only change the layout of the exact, admitted listing. Keep XML for ambiguous multi-line entries. */
-export function compact(text: string, value: Schema.Json) {
+export function compact(text: string, value: Schema.Json, index = false) {
   if (!summaries(value) || value.some((skill) => /[\r\n]/.test(skill.name + skill.description))) return
   if (render(value) !== text) return
+  if (index && value.length) return [
+    "Load matching skills by exact name with skill. Open /instructions with discover_tools for descriptions.",
+    ...value.map((entry) => "- " + entry.name),
+  ].join("\n")
   return render(value, true)
 }
 

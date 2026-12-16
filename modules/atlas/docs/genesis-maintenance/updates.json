@@ -269,7 +269,6 @@
       "S3:s3-l4-ownership"
     ],
     "sources": {
-      "modules/maestro/coordination/src/v2/workflow/review-session-tests.ts": "100644:a8e3717c1a844bda734b1a3ec796ee7d7df31911",
       "modules/maestro/coordination/test/lucy-session-tests.test.ts": "100644:8a0f251e9a291205deefed7e18dc31dba1d207b3"
     },
     "note": "The guides describe prior local test observations from runtime receipts on the reviewed tree, their candidate and replay binding, and the separate authority of existing analyzer checks."
@@ -448,9 +447,7 @@
       "docs/guides/maestro.md": "100644:985aec402c7e3ffd528057cc8992789dd4aaef45",
       "modules/maestro/coordination/playbooks/maestro-orchestra/tools/context/SKILL.md": "100644:151738e1fd3936f56d97d2b6317449913ceeffb4",
       "modules/maestro/coordination/src/v2/guide-index-source.ts": "100644:8dd92b6eaead629897a3ca1da1e3d6305bec8347",
-      "modules/maestro/coordination/src/v2/team-source.ts": "100644:baaa78891b36b1609fcec2ead15dad18c0b5921d",
-      "packages/core/src/session/runner/maestro-instructions.ts": "100644:ad044410c4acab10a13cab568c5e33499f11e1c4",
-      "packages/core/test/maestro-instructions.test.ts": "100644:2523137f6674990e032dd1b6787d7dd0748f28f0"
+      "modules/maestro/coordination/src/v2/team-source.ts": "100644:baaa78891b36b1609fcec2ead15dad18c0b5921d"
     },
     "note": "Native Maestro selects instructions from its permanent rules, effective tool catalogs, applicable procedures and turn state. Workflow instructions, approval, attribution, tool permissions, host delivery and historical baselines remain protected. Source spans allow request-only catalog omission. Trace usage remains inclusive. The guide, ownership notes and regressions document these boundaries."
   },
@@ -559,13 +556,98 @@
       "S4:S4:L1:host-boundaries"
     ],
     "sources": {
-      "modules/maestro/coordination/src/roster.ts": "100644:ce12726d063b4fcf1e1b94a1d21562a036d9075e",
-      "modules/maestro/coordination/test/v2-seats.test.ts": "100644:986bb1ebd1be48663c70c61f712743a31e3d62db",
-      "packages/core/src/session/runner/llm.ts": "100644:7174010f4977ee9ecb7936d03ab3ae9dccc0c6ee",
-      "packages/core/src/tool/discovery.ts": "100644:77234aa59e47215aa6264a3a827de0cb32753a44",
-      "packages/core/src/tool/registry.ts": "100644:5d319ab730020bf0be4e75745073066b4aba284b",
-      "packages/core/test/session-runner-tool-registry.test.ts": "100644:edf917ecac1a0ebbeb106867cfde838de45e3aeb"
+      "modules/maestro/coordination/src/roster.ts": "100644:ce12726d063b4fcf1e1b94a1d21562a036d9075e"
     },
     "note": "Native per-input discovery projects seat shortcuts and eligible child paths. The registry preserves captured identities, on-demand exclusions, scope and original tool settlement. The runner preserves hosted, Relay and fixed budget surfaces. Regression tests exercise role grants, pagination, stale registrations and actual request transitions."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.core.context",
+      "S1:s1.subslice01.session-state-completion"
+    ],
+    "sources": {
+      "packages/core/src/system-context/index.ts": "100644:11e13ee0eff8b175ca61e46555e047b8c567ba03"
+    },
+    "note": "The public SystemContext namespace retains its 14 runtime keys and canonical schema and error identities. Request-specific catalog projection belongs to the internal algebra, not the public facade. The snapshot schema and reconciliation outcomes are unchanged. Catalog-bearing observations now await a digest inside Effect."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S5:platform200:c-02",
+      "S5:platform200:manifest"
+    ],
+    "sources": {
+      ".gitattributes": "100644:5688d9d9302e73cd95c6bf88552cc79cd931e307"
+    },
+    "note": "P013 already describes LF transport for bundled prompts. The same rule now covers the bundled Maestro prompt: Windows checkouts preserve its LF-delimited section boundaries. The prompt blob, parser, merge drivers, historical inventory and source paths are unchanged."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "modules/maestro/coordination/src/v2/workflow/review-session-tests.ts": "100644:78a2e31026de20e93c813c60295783b7ec2bd802"
+    },
+    "note": "Review still reads published Task and shell receipts for the same session and candidate. SessionRecoveryControl now re-exports recentToolReceipts through the Session entry point; the implementation, limits and replay checks remain the same. This adds no authority to mutate attempts or certify a merge."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.subslice01.session-state-completion"
+    ],
+    "sources": {
+      "packages/core/test/system-context/index.test.ts": "100644:30b4aa9480e20cee219c03bf94c4fa19b07298dd"
+    },
+    "note": "The internal SystemContext algebra now uses Web Crypto inside Effect for SHA-256 of UTF-8 catalog spans; offsets still index JavaScript strings. The regression checks digest parity and interruption before the publication callback. It does not establish that SubtleCrypto stops or verify database persistence."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.context",
+      "S1:s1.core.economy",
+      "S1:s1.core.extensions",
+      "S1:s1.core.security",
+      "S1:s1.core.session-admission",
+      "S1:s1.core.session-execution",
+      "S1:s1.core.tools",
+      "S1:s1.runtime.guides_intent.l1",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.subslice02.tools-security-completion",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership",
+      "S4:S4:L1:host-boundaries"
+    ],
+    "sources": {
+      "docs/guides/agents.md": "100644:170c2bc25b4175cfe6352d474a9fd609fed369b9",
+      "modules/maestro/coordination/src/v2/seats.ts": "100644:a9c33bd6e2b2bc8b5283a2822d3d23c0e7aa5737",
+      "modules/maestro/coordination/test/v2-seats.test.ts": "100644:4acfdcb8decabf0879009ceb3372c6d0161072b8",
+      "packages/core/src/agent.ts": "100644:fc1a953e35fa1062bb57c512114447241355de2b",
+      "packages/core/src/session/runner/llm.ts": "100644:bbb51cf86e7d4bc8f9eef8537a02b21d6a801e4f",
+      "packages/core/src/session/runner/maestro-instructions.ts": "100644:67c371c30490e2725288853da3ae2f0f49d10998",
+      "packages/core/src/tool/discovery.ts": "100644:7e3af3af2afbdb23a43146212ca821301274e9f9",
+      "packages/core/src/tool/registry.ts": "100644:595699130290c0a96bd27a7dd6c735af97376069",
+      "packages/core/test/maestro-instructions.test.ts": "100644:253f4472cde8df0e9a0fbdad5105e3589de08119",
+      "packages/core/test/session-runner-tool-registry.test.ts": "100644:d856f9cba14dca02ad2102951c8fdbbb2f868951"
+    },
+    "note": "Progressive instructions select registered seat guidance by granted tools, successful discovery and host review stage. Regression coverage protects custom prompts, grant boundaries, expansion, overrides and input resets."
   }
 ]

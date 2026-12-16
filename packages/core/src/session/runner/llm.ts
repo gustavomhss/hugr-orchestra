@@ -58,7 +58,7 @@ import { createJournalPublisher } from "./journal-publisher"
 import { validateHostedStream } from "./hosted-stream"
 import { Prompt } from "../prompt"
 import { ExecutionHost } from "./execution-host"
-import { instructionsForTurn } from "./maestro-instructions"
+import { instructionsForTurn, supportsDiscovery } from "./maestro-instructions"
 import { toLLMMessages } from "./to-llm-message"
 import { SessionTitle } from "./title"
 import { ReadToolFileSystem } from "../../tool/read-filesystem"
@@ -250,7 +250,7 @@ const layer = Layer.effect(
       if (promoted || !browse) cursor.reset()
       const materialized = isLastStep || !orchestraTools ? undefined : yield* tools.materialize(
         [...effectiveRules, ...stepTools.hidden],
-        browse ? { discovery: { seat: agent.id, cursor, accepts: allowed } } : undefined,
+        browse ? { discovery: { seat: agent.id, cursor, accepts: allowed, instructions: supportsDiscovery(agent) } } : undefined,
       )
       // The scope narrows what is advertised; `settle` and `authorize` refuse the rest.
       const toolMaterialization = materialized && {
@@ -258,8 +258,8 @@ const layer = Layer.effect(
         definitions: materialized.definitions.filter((tool) => allowed(tool.name)),
       }
       const promptCacheKey = /^ses_[0-9a-f]{64}$/.test(session.id) ? session.id.slice(4) : session.id
-      const { system: systemText, context: contextText } = instructionsForTurn({
-        agent, system, tools: toolMaterialization?.definitions ?? [], history: context,
+      const { system: systemText, context: contextText } = yield* instructionsForTurn({
+        agent, system, phase: cursor.guidance(), prStage: scoped?.prStage, tools: toolMaterialization?.definitions ?? [], history: context,
         workflow: workflow?.view.instructions, terminal: isLastStep, recovery: attempt.terminal, hosted: !!host,
       })
       // Only provider-model turns pass through the compaction transform; a hosted engine receives its history as is.

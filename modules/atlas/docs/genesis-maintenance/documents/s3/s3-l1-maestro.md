@@ -154,3 +154,7 @@ O prompt padrão reúne regras permanentes, catálogos das capacidades anunciada
 ## Descoberta por seat
 
 O Maestro começa com as operações elegíveis de cartão, despacho e skills. Uma delegação concluída expõe os atalhos de verificação. O pedido de revisão abre os de evidência e decisão. Um especialista começa com o subconjunto autorizado de leitura, busca, skills, alteração e execução. A ferramenta discover_tools aceita uma raiz, um caminho ou um nome exato. A seleção só altera as definições anunciadas. As operações preservam os controles originais e o catálogo respeita as restrições da sessão.
+
+## Instruções progressivas por papel
+
+O Maestro mantém as regras permanentes e os limites de delegação. O índice de skills e os procedimentos acompanham as ferramentas do turno. Uma consulta a /instructions em discover_tools recupera a orientação detalhada do próprio papel. O registro local associa os exemplos aos prompts nativos instalados. Uma substituição personalizada mantém o texto do dono. O backend recupera o exemplo completo na verificação e a revisão rápida usa o cartão da etapa de entrada antes do parecer final.
