@@ -67,7 +67,12 @@ const base = (seat: string) => seat === "maestro"
 
 // One cursor per user input, owned by the drain. No session transcript, tool
 // output or provider-supplied text can impersonate an earlier successful open.
+export type InstructionPhase = "initial" | "working" | "verification" | "decision" | "expanded"
+
 export function create() {
+  let stage: InstructionPhase = "initial"
+  let expanded = false
+  let enabled = false
   let owner = ""
   let focus = new Map<string, object>()
   let phase: string[] = []
@@ -75,20 +80,31 @@ export function create() {
     owner = ""
     focus.clear()
     phase = []
+    stage = "initial"
+    expanded = false
+    enabled = false
   }
-  function project(seat: string, entries: Index) {
+  function project(seat: string, entries: Index, instructions = false) {
     if (owner !== seat) reset()
     owner = seat
+    enabled = instructions
+    if (!enabled) expanded = false
     const pages = index(entries)
+    if (enabled) {
+      pages.set("/instructions", { children: [], tools: [] })
+      pages.get("/")?.children.push("/instructions")
+    }
     const lookup = (path: string) => pages.get(path) ??
       (entries.has(path) ? { children: [], tools: [path] } : undefined)
     const retained = [...focus].filter(([id, token]) => entries.get(id)?.identity === token)
     focus = new Map(retained)
     const visible = new Set([...base(seat), ...phase, ...focus.keys()])
     const opened = new Set<string>()
+    let requested = false
     const tool = Tool.make({
       description: "Browse this seat's available tools. Use / for the root, a listed path for its children, or an exact tool name. Opening a group or name exposes its original functions next turn. Roots: " +
-        pages.get("/")?.children.sort().join(", "),
+        pages.get("/")?.children.sort().join(", ") +
+        (instructions ? ". Open /instructions for full guidance in the next prompt without changing available tools." : ""),
       input: Schema.Struct({ path: Schema.String }),
       inputParseOptions: { onExcessProperty: "error" },
       output: Schema.Struct({ children: Schema.Array(Schema.String), tools: Schema.Array(Schema.String) }),
@@ -100,6 +116,15 @@ export function create() {
     })
     // Called only after the registry has validated and settled the canonical call.
     function accepted(id: string, input: unknown) {
+      if (instructions && id === name && typeof input === "object" && input && "path" in input && input.path === "/instructions") {
+        requested = true
+        expanded = true
+        return
+      }
+      if (!requested && id !== name) expanded = false
+      if (stage === "initial") stage = "working"
+      if ((seat === "maestro" && id === "task") || (seat !== "maestro" && id === "bash")) stage = "verification"
+      if (seat === "maestro" && id === "maestro_request_review") stage = "decision"
       if (id === name && typeof input === "object" && input && "path" in input && typeof input.path === "string") {
         const page = lookup(input.path)
         if (!page) return
@@ -115,8 +140,9 @@ export function create() {
     }
     return { tool, visible, accepted }
   }
-  return { project, reset }
+  const guidance = (): InstructionPhase | undefined => enabled ? expanded ? "expanded" : stage : undefined
+  return { project, reset, guidance }
 }
 
 export type Cursor = ReturnType<typeof create>
-export type Request = { readonly seat: string; readonly cursor: Cursor; readonly accepts: (id: string) => boolean }
+export type Request = { readonly instructions?: boolean; readonly seat: string; readonly cursor: Cursor; readonly accepts: (id: string) => boolean }
