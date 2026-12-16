@@ -1,6 +1,7 @@
 import { Cause, Duration, Effect, Stream } from "effect"
 import { Headers, HttpClientRequest } from "effect/unstable/http"
 import { Auth } from "../auth"
+import { RequestExecutor } from "../executor"
 import { RequestAdmission } from "../admission"
 import { render as renderEndpoint } from "../endpoint"
 import { Framing, type Framing as FramingDef } from "../framing"
@@ -134,6 +135,9 @@ export const httpJson = <Body, Frame>(input: HttpJsonInput<Body, Frame>): HttpJs
       runtime.http
         .execute(prepared.request)
         .pipe(
+          Effect.tap((response) => Effect.sync(() =>
+            runtime.onResponse?.(RequestExecutor.streamDiagnostics(prepared.request, response)),
+          )),
           Effect.map((response) =>
             prepared.framing.frame(
               response.stream.pipe(
