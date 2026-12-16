@@ -178,6 +178,7 @@ export type Input = {
   // The tree or commit under review; a rereview whose tree equals the first round's is UNADDRESSED.
   readonly reviewed: string
   readonly facts: {
+    readonly sessionTests?: ReviewChecksV2.Facts["checks"]
     readonly workCard: string
     readonly prText?: string
     readonly diff: string
@@ -327,6 +328,10 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
     ...ReviewFanoutSupportV2.rules(input, compactPR),
     DATA_RULE,
     ReviewFanoutSupportV2.data("work card", input.facts.workCard),
+    ...(compactPR && input.facts.sessionTests?.length ? [
+      "Local test executions on this reviewed tree, recorded by the runtime. These are prior observations, not independent CI or tests you ran.",
+      ReviewFanoutSupportV2.data("session tests", JSON.stringify(input.facts.sessionTests)),
+    ] : []),
     ...(input.facts.prText === undefined ? [] : [ReviewFanoutSupportV2.data("pr text", JSON.stringify(input.facts.prText).replaceAll("<", "\\u003c"))]),
     report ? ReviewFanoutSupportV2.data("captured repository files", JSON.stringify(files)) : ReviewFanoutSupportV2.data("diff", input.facts.diff),
     "This turn returns only review-entry. The final review-result belongs to the finish turn. Use one exact JSON shape below, replacing placeholders with evidence. Omit absent optional fields. No extra keys or null values.",
@@ -415,6 +420,7 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
         catalog: input.catalog,
         routing: sessionRecord,
         checks: analysis.checks,
+        ...(compactPR ? { sessionTests: input.facts.sessionTests } : {}),
         settings: {
           review: {
             tier: input.request.settings.tier ?? null,
@@ -478,6 +484,9 @@ export const run = Effect.fn("ReviewFanoutV2.run")(function* (input: Input, port
         `reviewMethodVersion: ${method}`,
         `routingDigest: ${ReviewRouting.digest(sessionRecord)}`,
         `catalogDigest: ${sessionRecord.catalog}`,
+        ...(compactPR && input.facts.sessionTests?.length ? [
+          "Report the session-test results by seat in coverage. These are prior local command results on this tree. Distinguish them from your own checks, missing evidence and independent CI.",
+        ] : []),
         (cardOnly ? 'Host check facts (use "checks":"host" and copy blockers verbatim):\n'
           : "Host check facts (embed these checks and blockers verbatim; host authority, not model text):\n") +
           JSON.stringify({ checks: checkFacts.checks, blockers: checkFacts.blockers }),
