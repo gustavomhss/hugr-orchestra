@@ -76,8 +76,9 @@ def check(status):
         raise FabricError(label, f"Fabric ABI v1 returned {label}")
 
 
-def packet(kind, **fields):
-    return kind(struct_size=c.sizeof(kind), **fields)
+def packet(cls, /, **fields):
+    """The record type is positional. ABI fields such as kind remain independent."""
+    return cls(struct_size=c.sizeof(cls), **fields)
 
 
 def read(ptr):

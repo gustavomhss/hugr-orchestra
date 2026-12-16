@@ -2,7 +2,7 @@
 
 mod probe;
 
-use super::{Definition, Failure, Job, Key, ServiceState};
+use super::{CheckObservation, Definition, Failure, Job, Key, ServiceState};
 use crate::owner::{Handoff, Worker};
 use std::time::{Duration, Instant};
 use tokio::sync::mpsc;
@@ -49,6 +49,14 @@ impl Worker {
         if s.view.attempt != attempt || s.custody.is_none() {
             return;
         }
+        if let Some(seq) = s.creator
+            && let Some(creator) = self.services.groups.get_mut(&seq)
+            && s.custody
+                .as_ref()
+                .is_some_and(|custody| custody.snapshot().creation == crate::execution::Creation::Started)
+        {
+            creator.started = true;
+        }
         let stopping = s.view.state == ServiceState::Stopping;
         let ended = s.custody.as_ref().is_some_and(|c| c.snapshot().root.is_some());
         match event {
@@ -58,9 +66,30 @@ impl Worker {
             }
             Event::Observation { ready, status, initial } if !stopping && !ended => {
                 s.view.http_status = status;
+                let probe = if initial {
+                    &s.definition.readiness
+                } else {
+                    &s.definition.health
+                };
+                if let Some(probe) = probe
+                    && let Ok(now) = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)
+                    && let Ok(observed_at_ms) = u64::try_from(now.as_millis())
+                {
+                    let observation = CheckObservation {
+                        initial,
+                        probe: probe.clone(),
+                        positive: ready,
+                        observed_at_ms,
+                        http_status: status,
+                    };
+                    if initial && ready {
+                        s.view.ready_proof = Some(observation.clone());
+                    }
+                    s.view.last_check = Some(observation);
+                }
                 s.view.state = if ready && s.definition.readiness.is_some() {
                     ServiceState::Ready
-                } else if initial || s.definition.readiness.is_none() {
+                } else if initial || ready {
                     ServiceState::Running
                 } else {
                     ServiceState::Unhealthy
@@ -72,7 +101,7 @@ impl Worker {
                 let can_retry = confirmed
                     && !requested
                     && failure.is_none()
-                    && s.retries < s.definition.restarts
+                    && s.view.restarts_used < s.definition.restarts
                     && self.sessions.get(&key.0) == Some(&s.owner);
                 s.view.state = if !confirmed {
                     ServiceState::Unknown
@@ -86,7 +115,10 @@ impl Worker {
                 if confirmed {
                     s.custody = None;
                     if can_retry {
-                        s.retries += 1;
+                        s.view.restarts_used += 1;
+                        s.view.previous = Some(attempt);
+                        s.view.ready_proof = None;
+                        s.view.last_check = None;
                         s.view.state = ServiceState::Waiting;
                         s.view.http_status = None;
                         s.view.attempt = 0;
@@ -190,4 +222,17 @@ pub(super) async fn drive(
     };
     let confirmed = custody.wait_cleanup().await.is_some();
     target.emit(Event::End { failure, confirmed }).await;
+}
+
+#[cfg(test)]
+pub(super) fn sample(worker: &mut Worker, id: Key, attempt: u64, status: u16) {
+    worker.service_event(
+        id,
+        attempt,
+        Event::Observation {
+            ready: status == 200,
+            status: Some(status),
+            initial: false,
+        },
+    );
 }

@@ -1,9 +1,9 @@
 # Fabric ABI catalog · 4A
 
-The current increment covers the 44 mandatory function signatures, the separate negotiation symbol,
-all 23 result kinds, the private run path and context options. The remaining records in `types.incomplete`
-are opaque pointer targets. These declarations are internal review material. No provider, SDK support,
-negotiated table or platform compatibility is implied.
+The catalog covers the 44 mandatory function signatures, the negotiation symbol,
+all 23 result kinds and the record layouts for the six journeys. The provider
+and client adapters use the same declarations. The independent slot inventory
+and installed C consumer check the generated interface in CI.
 
 ## Review the contract
 
@@ -39,4 +39,4 @@ or incompatible major must stop negotiation before any process starts. Borrow th
 during `run_start`. On acceptance keep the operation until `take` consumes it or the caller
 abandons delivery. `wait` and `operation_cancel` do not consume it. After `result_view`, preserve
 partial output and diagnostics together. Release the owning result exactly once after the final
-borrow. Actual negotiation and execution with an installed consumer remain integration work.
+borrow. See [the C consumer](../../qa/consumers/client.c) for descriptor, context and release checks.

@@ -1,7 +1,11 @@
 //! Rust consumer of the versioned Fabric C ABI.
 
+pub mod child;
 mod driver;
+pub mod managed;
 mod output;
+pub mod pipeline;
+mod receipt;
 
 use std::{ptr, sync::Arc, time::Duration};
 
@@ -111,6 +115,15 @@ impl Client {
 
     /// Start one private command and return an independently cancellable future.
     pub fn run(&self, program: &str, args: &[&str], options: Options<'_>) -> Result<Run, Error> {
+        Self::run_request(program, args, options, |request| self.0.start(&request))
+    }
+
+    fn run_request<T>(
+        program: &str,
+        args: &[&str],
+        options: Options<'_>,
+        submit: impl FnOnce(raw::RunRequest) -> Result<T, Error>,
+    ) -> Result<T, Error> {
         let mut flags = 0;
         if options.binary {
             flags |= raw::COMMAND_BINARY_OUTPUT;
@@ -156,7 +169,7 @@ impl Client {
             max_output_bytes: options.max_output_bytes.unwrap_or_default() as u64,
             managed: ptr::null(),
         };
-        self.0.start(&request)
+        submit(request)
     }
 }
 

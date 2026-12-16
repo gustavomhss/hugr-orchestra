@@ -22,7 +22,14 @@ impl Retention {
                 obligation INTEGER UNIQUE NOT NULL REFERENCES result(obligation) ON DELETE CASCADE
             ) STRICT;
             CREATE TRIGGER IF NOT EXISTS remember_result AFTER INSERT ON result
-                BEGIN INSERT INTO completed_order(obligation) VALUES(new.obligation); END;",
+                BEGIN INSERT INTO completed_order(obligation) VALUES(new.obligation); END;
+            CREATE TRIGGER IF NOT EXISTS remember_cleanup AFTER UPDATE OF status ON admission
+             WHEN old.status='open' AND new.status!='open'
+               AND EXISTS(SELECT 1 FROM result WHERE obligation=new.obligation)
+             BEGIN
+               DELETE FROM completed_order WHERE obligation=new.obligation;
+               INSERT INTO completed_order(obligation) VALUES(new.obligation);
+             END;",
         )?;
         let newest = Self::watermark(db)?;
         Ok(Self {
@@ -102,6 +109,18 @@ mod tests {
         assert_eq!(count()?, 2);
         let survivors: i64 = tx.query_row("SELECT sum(obligation) FROM result", [], |r| r.get(0))?;
         assert_eq!(survivors, 5);
+
+        // A terminal outcome may precede cleanup by days. The proof advances
+        // the completion watermark, retaining it for a full interval again.
+        tx.execute("UPDATE admission SET status='cleaned' WHERE obligation=2", [])?;
+        clock.sweep(&tx, start + DAY * 2, wall)?;
+        assert_eq!(count()?, 1);
+        assert_eq!(
+            tx.query_row("SELECT obligation FROM result", [], |row| row.get::<_, i64>(0))?,
+            2
+        );
+        clock.sweep(&tx, start + DAY * 3, wall)?;
+        assert_eq!(count()?, 0);
         tx.commit()
     }
 }

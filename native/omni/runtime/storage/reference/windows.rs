@@ -44,11 +44,7 @@ impl Directory {
         let mut nonce = [0; 16];
         getrandom::fill(&mut nonce).map_err(|_| Error::Unavailable)?;
         let tmp = self.path.join(format!(".fabric-{:032x}", u128::from_be_bytes(nonce)));
-        let mut file = OpenOptions::new()
-            .create_new(true)
-            .write(true)
-            .share_mode(0)
-            .open(&tmp)?;
+        let mut file = bindings::temporary(&tmp)?;
         let result = (|| {
             bindings::validate(&file, false)?;
             file.write_all(&protected)?;
@@ -107,9 +103,10 @@ mod bindings {
     use super::*;
     use std::ffi::c_void;
     use std::io;
+    use std::os::windows::io::FromRawHandle;
     use std::os::windows::{ffi::OsStrExt, io::AsRawHandle};
     use std::ptr::{null, null_mut};
-    use windows_sys::Win32::Foundation::{CloseHandle, LocalFree};
+    use windows_sys::Win32::Foundation::{CloseHandle, GENERIC_READ, GENERIC_WRITE, INVALID_HANDLE_VALUE, LocalFree};
     use windows_sys::Win32::Security::{Authorization::*, Cryptography::*, *};
     use windows_sys::Win32::System::Threading::{GetCurrentProcess, OpenProcessToken};
 
@@ -174,10 +171,11 @@ mod bindings {
         }
     }
 
-    pub(super) fn create(path: &Path) -> Result<(), Error> {
-        let path = wide(path)?;
+    // An elevated token may default to the Administrators group as owner.
+    // Set the actual user at creation time for the directory and every file.
+    fn with_permissions<R>(action: impl FnOnce(&SECURITY_ATTRIBUTES) -> Result<R, Error>) -> Result<R, Error> {
         // SAFETY: SID is valid for this call. SDDL and descriptor remain live
-        // until directory creation completes. Both out strings use LocalFree.
+        // until creation completes. Both allocations use LocalFree.
         with_user(|user| unsafe {
             let mut text = null_mut();
             if ConvertSidToStringSidW(user, &mut text) == 0 {
@@ -203,7 +201,36 @@ mod bindings {
                 lpSecurityDescriptor: sd,
                 bInheritHandle: 0,
             };
-            if CreateDirectoryW(path.as_ptr(), &attributes) == 0 {
+            action(&attributes)
+        })
+    }
+
+    pub(super) fn temporary(path: &Path) -> Result<File, Error> {
+        let path = wide(path)?;
+        // SAFETY: the path is NUL-terminated, attributes are live, and a
+        // successful exclusive open transfers one owned handle into File.
+        with_permissions(|attributes| unsafe {
+            let handle = CreateFileW(
+                path.as_ptr(),
+                GENERIC_READ | GENERIC_WRITE,
+                0,
+                attributes,
+                CREATE_NEW,
+                FILE_ATTRIBUTE_NORMAL,
+                null_mut(),
+            );
+            if handle == INVALID_HANDLE_VALUE {
+                return Err(io::Error::last_os_error().into());
+            }
+            Ok(File::from_raw_handle(handle))
+        })
+    }
+
+    pub(super) fn create(path: &Path) -> Result<(), Error> {
+        let path = wide(path)?;
+        // SAFETY: attributes remain valid through creation and path is terminated.
+        with_permissions(|attributes| unsafe {
+            if CreateDirectoryW(path.as_ptr(), attributes) == 0 {
                 return Err(io::Error::last_os_error().into());
             }
             Ok(())
@@ -329,8 +356,13 @@ fn no_overwrite_and_no_cross_item_replay() -> Result<(), Error> {
     let store = Directory::open(path.clone(), false)?;
     assert_eq!(store.load(Item::Reference)?.as_deref(), Some(&active[..]));
     assert!(store.activate(&active).is_err());
-    std::fs::copy(store.path(Item::Reference), store.path(Item::Comparison))?;
-    assert!(store.load(Item::Comparison).is_err());
+    let protected = std::fs::read(store.path(Item::Reference))?;
+    assert_ne!(protected.as_slice(), &active[..]);
+    let mut duplicate = bindings::temporary(&store.path(Item::Comparison))?;
+    bindings::validate(&duplicate, false)?;
+    duplicate.write_all(&protected)?;
+    drop(duplicate);
+    assert!(matches!(store.load(Item::Comparison), Err(Error::Unavailable)));
     drop(store);
     std::fs::remove_dir_all(path)?;
     Ok(())

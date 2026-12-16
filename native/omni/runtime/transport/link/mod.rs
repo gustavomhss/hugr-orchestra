@@ -1,6 +1,8 @@
 //! VINC1 only. The host supplies an already authenticated, private connection
 //! and vouches for both endpoints. A socket path or a local UID cannot do this.
 mod child;
+mod handover;
+pub use handover::{Gesture, TerminalLink, terminal_request};
 #[cfg(test)]
 mod tests;
 mod wire;

@@ -165,3 +165,73 @@ async fn observer_drop_does_not_renew_deadline() -> Result<(), Error> {
     owner.close().await?;
     Ok(())
 }
+
+#[tokio::test]
+async fn session_policy_is_restored_and_constrains_every_debit() -> Result<(), Error> {
+    use crate::admission::budget::Reservation;
+    use crate::state::identity::SessionPolicy;
+    use std::num::NonZeroU64;
+    let store = temp()?;
+    let limits = vec![("host".into(), 4)];
+    let owner = Owner::open(store.0.clone(), Opening::Create, limits.clone()).await?;
+    let policy = SessionPolicy {
+        budget: Some(Budget {
+            slots: 3,
+            reserved_interactive: 1,
+            cpu_units: Some(4),
+            memory_bytes: Some(2048),
+        }),
+        interactive: Some(true),
+        independent: true,
+    };
+    let create = || ("checks".to_string(), "Checks".to_string());
+    let (id, name) = create();
+    assert!(matches!(
+        owner.create_session_with_policy(id, name, None, policy).await,
+        Err(Error::Denied(Denial::UnsupportedLimit))
+    ));
+    let (id, name) = create();
+    let session = owner
+        .create_persistent_session_with_policy(id, name, None, policy)
+        .await?;
+    owner.close().await?;
+    let owner = Owner::open(store.0.clone(), Opening::Reopen, limits).await?;
+    assert_eq!(owner.session_policy(&session.id).await?, Some(policy));
+    let opts = Options {
+        session: Some(session.id),
+        ..Options::default()
+    };
+    let charge = Reservation {
+        cpu: NonZeroU64::new(3),
+        memory: NonZeroU64::new(1024),
+        ..Reservation::default()
+    };
+    let (tx, mut rx) = mpsc::channel(2);
+    let first = owner
+        .enqueue_reserved(task("R1", &["host"]), gate, tx.clone(), opts.clone(), charge.clone())
+        .await?;
+    let Status::Admitted(receipt) = first.borrow().clone() else {
+        return Err(Error::Unavailable);
+    };
+    let second = owner
+        .enqueue_reserved(task("R2", &["host"]), gate, tx, opts, charge)
+        .await?;
+    assert_eq!(
+        *second.borrow(),
+        Status::Queued(Reason::Capacity("session.checks".into()))
+    );
+    for balance in owner.resources().await? {
+        assert_eq!((balance.used, balance.cpu_units, balance.memory_bytes), (1, 3, 1024));
+    }
+    assert!(owner.cancel_queued("R2").await?);
+    drop(rx.try_recv().map_err(|_| Error::Unavailable)?);
+    assert!(owner.settle(receipt.obligation).await?);
+    assert!(
+        owner
+            .resources()
+            .await?
+            .iter()
+            .all(|b| b.used == 0 && b.cpu_units == 0 && b.memory_bytes == 0)
+    );
+    owner.close().await
+}

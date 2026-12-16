@@ -14,6 +14,8 @@ mod services;
 mod sessions;
 mod state;
 mod terminal;
+#[cfg(all(test, target_os = "linux"))]
+mod tests;
 mod tree;
 
 use std::sync::LazyLock;

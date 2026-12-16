@@ -82,3 +82,64 @@ impl PrivateStore for Directory {
         self.publish(Item::Reference, bytes, true)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::owner::Managed;
+    use std::os::unix::fs::PermissionsExt;
+
+    struct Root(PathBuf);
+    impl Root {
+        fn new() -> Result<Self, Error> {
+            let mut bytes = [0; 16];
+            getrandom::fill(&mut bytes).map_err(|_| Error::Unavailable)?;
+            let path = std::env::temp_dir().join(format!("fabric-ref-{}", u128::from_be_bytes(bytes)));
+            fs::DirBuilder::new().mode(0o700).create(&path)?;
+            Ok(Self(path))
+        }
+    }
+    impl Drop for Root {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.0);
+        }
+    }
+
+    #[tokio::test]
+    async fn preparation_is_recovered_without_replacing_its_identity() -> Result<(), Error> {
+        let root = Root::new()?;
+        let path = root.0.join("origin");
+        let store = Directory::open(path.clone(), true)?;
+        let mut prepared = [42; 34];
+        prepared[..2].copy_from_slice(&[1, 1]);
+        store.create(Item::Reference, &prepared)?;
+        assert!(store.create(Item::Reference, &[0; 34]).is_err());
+        assert!(Managed::reopen(path.clone(), "local".into(), 1).await.is_err());
+        assert!(!path.join("runtime.sqlite3").exists());
+        Managed::open(path.clone(), "local".into(), 1).await?.close().await?;
+        prepared[1] = 2;
+        assert_eq!(store.load(Item::Reference)?.as_deref(), Some(prepared.as_slice()));
+        let key = store.path(Item::Comparison);
+        fs::set_permissions(&key, fs::Permissions::from_mode(0o640))?;
+        assert!(Managed::open(path.clone(), "local".into(), 1).await.is_err());
+        fs::set_permissions(&key, fs::Permissions::from_mode(0o600))?;
+        Managed::reopen(path, "local".into(), 1).await?.close().await
+    }
+
+    #[tokio::test]
+    async fn copied_database_or_missing_database_does_not_bootstrap_a_binding() -> Result<(), Error> {
+        let root = Root::new()?;
+        let path = root.0.join("original");
+        Managed::open(path.clone(), "local".into(), 1).await?.close().await?;
+        let copy = root.0.join("copy");
+        Directory::open(copy.clone(), true)?;
+        let database = path.join("runtime.sqlite3");
+        fs::copy(&database, copy.join("runtime.sqlite3"))?;
+        assert!(Managed::open(copy.clone(), "local".into(), 1).await.is_err());
+        assert!(!copy.join("installation.ref").exists());
+        fs::rename(&database, root.0.join("shelved"))?;
+        assert!(Managed::open(path.clone(), "local".into(), 1).await.is_err());
+        assert!(!database.exists());
+        Ok(())
+    }
+}

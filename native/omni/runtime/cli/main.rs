@@ -3,6 +3,7 @@
 mod managed;
 mod pipeline;
 mod service;
+mod terminal;
 mod workspace;
 
 use std::ffi::{OsStr, OsString};
@@ -113,6 +114,9 @@ async fn dispatch(words: Vec<OsString>) -> Reply {
     }
     if action == "up" {
         return service::up(rest).await;
+    }
+    if action == "host-terminal" {
+        return terminal::dispatch(rest).await;
     }
     if action == "host-link" {
         return managed::host_link(rest).await;

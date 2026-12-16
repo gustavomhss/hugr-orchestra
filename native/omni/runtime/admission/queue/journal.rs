@@ -35,6 +35,14 @@ impl Journal {
         )? == 1)
     }
 
+    pub(crate) fn service_key(&self, key: &str) -> Result<bool, Error> {
+        Ok(self.connection.query_row(
+            "SELECT EXISTS(SELECT 1 FROM queued WHERE request=?1 AND cause='service')",
+            [key],
+            |row| row.get(0),
+        )?)
+    }
+
     pub(super) fn binding_at(&self, obligation: u64) -> Result<Option<Session>, Error> {
         Ok(self
             .connection
@@ -81,6 +89,7 @@ impl Journal {
             Some("changed") => Status::Denied(Denial::MissionChanged),
             Some("unsupported") => Status::Denied(Denial::UnsupportedLimit),
             Some("invalid") => Status::Denied(Denial::Invalid),
+            Some("stale") => Status::Denied(Denial::Stale),
             Some(s) if s.starts_with("ceiling:") => Status::Denied(Denial::ExceedsBudget(s[8..].to_string())),
             _ => Status::Unavailable,
         }))
@@ -107,6 +116,7 @@ impl Journal {
             Denial::MissionChanged => "changed",
             Denial::UnsupportedLimit => "unsupported",
             Denial::Invalid => "invalid",
+            Denial::Stale => "stale",
             Denial::ExceedsBudget(scope) => &format!("ceiling:{scope}"),
             _ => "unknown",
         };

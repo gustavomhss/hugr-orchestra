@@ -26,11 +26,19 @@ pub async fn serve_child(
     target: Reference,
     actor: Participant,
     rights: Rights,
-    mut command: Command,
+    command: Command,
     revoked: CancellationToken,
 ) -> Result<ChildReply, Error> {
     let (server, client) = duplex(64 * 1024);
     let service = Link::authorized(owner, target, actor, rights, server, revoked)?;
+    bridge(command, client, service.serve()).await
+}
+
+pub(super) async fn bridge(
+    mut command: Command,
+    client: tokio::io::DuplexStream,
+    service: impl std::future::Future<Output = Result<(), Error>>,
+) -> Result<ChildReply, Error> {
     command
         .stdin(Stdin::Pipe)
         .merge_stderr(false)
@@ -55,7 +63,7 @@ pub async fn serve_child(
         Ok::<_, Error>(())
     };
     let output = copy_output(&child, &mut write);
-    let transfer = tokio::try_join!(service.serve(), input, output);
+    let transfer = tokio::try_join!(service, input, output);
     if let Err(error) = transfer {
         let _ = child.stop(Some(Duration::ZERO)).await;
         return Err(error);

@@ -8,6 +8,7 @@ import weakref
 from . import _abi as a
 from ._data import Exit, Output, check, copy, decode_exit, decode_run, invalid, name, read
 from ._pipeline import Pipeline, outcome
+from ._policy import Budget, Evidence, budget, evidence
 
 
 @dataclass(frozen=True)
@@ -16,6 +17,7 @@ class Mission:
     id: str
     name: str
     state: str
+    budget: Budget | None = None
 
 
 @dataclass(frozen=True)
@@ -26,6 +28,9 @@ class Session:
     state: str
     version: str
     mission: str | None
+    lifetime: str = "host"
+    priority: str = "default"
+    budget: Budget | None = None
 
 
 @dataclass(frozen=True)
@@ -59,6 +64,19 @@ class Service:
     health: str
     address: str | None
     relation: str | None
+    last_status: int | None
+
+
+@dataclass(frozen=True)
+class ServiceState:
+    origin: str
+    session: str
+    name: str
+    recovery: str
+    current: Service | None
+    previous: str | None
+    restarts_used: int | None
+    max_restarts: int | None
 
 
 @dataclass(frozen=True)
@@ -79,6 +97,8 @@ class Request:
     output: Output | None
     pipeline: Pipeline | None
     services: tuple[Service, ...]
+    resources: tuple[Evidence, ...]
+    priority: str
     position: bytes | None
 
 
@@ -134,7 +154,7 @@ class TerminalState:
 class Snapshot:
     origin: str
     status: str
-    rows: tuple[Mission | Session | Request | Resources | Service | TerminalState | Attention, ...]
+    rows: tuple[Mission | Session | Request | Resources | Service | ServiceState | TerminalState | Attention, ...]
     position: bytes | None
     gap: bool
     partial: bool
@@ -164,7 +184,7 @@ def label(domain, value):
 
 def mission(m):
     return Mission(text(m.identity.origin_id), text(m.identity.id), text(m.name),
-                   label("MISSION_STATE", m.state))
+                   label("MISSION_STATE", m.state), budget(m.budget))
 
 
 def session(s):
@@ -172,7 +192,8 @@ def session(s):
         raise invalid()
     binding = s.binding.contents
     return Session(text(s.identity.origin_id), text(s.identity.id), text(s.name),
-                   label("SESSION_STATE", s.state), text(binding.version), optional(binding.mission_id))
+                   label("SESSION_STATE", s.state), text(binding.version), optional(binding.mission_id),
+                   label("LIFETIME", s.lifetime), label("PRIORITY", s.priority), budget(s.budget))
 
 
 def resources(r):
@@ -188,7 +209,15 @@ def service(s, relation=None):
                    text(target.execution.target_id), text(target.execution.execution_id),
                    label("SERVICE_LIFECYCLE", s.lifecycle), label("READINESS", s.readiness),
                    label("HEALTH", s.health), text(read(s.endpoint).address) if s.endpoint else None,
-                   relation)
+                   relation, scalar(read(s.last_check).http_status) if s.last_check else None)
+
+
+def service_state(s):
+    what = read(s.subject)
+    return ServiceState(text(what.session.origin_id), text(what.session.id), text(what.service_id),
+                        label("RECOVERY", s.recovery), service(read(s.current)) if s.current else None,
+                        text(read(s.previous).execution.execution_id) if s.previous else None,
+                        scalar(s.restarts_used), read(s.restart_policy).max_restarts if s.restart_policy else None)
 
 
 def request(r):
@@ -210,7 +239,8 @@ def request(r):
                    label("CLEANUP", execution.cleanup) if execution else None,
                    decode_exit(read(execution.root)) if execution and execution.root else None,
                    decode_run(read(execution.outcome)) if execution and execution.outcome else None,
-                   report, services, copy(r.position.contents) if r.position else None)
+                   report, services, tuple(evidence(item) for item in array(r.resources, r.resource_count)),
+                   label("PRIORITY", r.priority), copy(r.position.contents) if r.position else None)
 
 
 def closure(report):
@@ -266,6 +296,7 @@ def snapshot(s):
         a.row["MISSION"]: (a.MissionState, mission),
         a.row["REQUEST"]: (a.RequestState, request),
         a.row["RESOURCES"]: (a.ResourceState, resources),
+        a.row["SERVICE"]: (a.ServiceState, service_state),
         a.row["SERVICE_INSTANCE"]: (a.ServiceInstance, service),
         a.row["TERMINAL"]: (a.TerminalState, terminal_state),
         a.row["ATTENTION"]: (a.AttentionState, attention),

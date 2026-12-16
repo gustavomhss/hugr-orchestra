@@ -95,6 +95,11 @@ async fn c1_2e_api_singleton() -> Result<(), Error> {
         (Some(true), Some(false)) | (Some(false), Some(true))
     ));
     assert_eq!(observed.state, ServiceState::Ready);
+    let a = owner.service_request("A").await?.ok_or(Error::Conflict)?;
+    let b = owner.service_request("B").await?.ok_or(Error::Conflict)?;
+    assert_ne!(a.started, b.started);
+    assert_eq!(a.outcome, Some(Ok(services.clone())));
+    assert_eq!(b.outcome, Some(Ok(joined.clone())));
     assert_eq!(owner.resources().await?.first().map(|b| b.used), Some(1));
     let id = observed.attempt;
     let tree = owner
@@ -158,12 +163,24 @@ async fn c1_2f_api_recovery() -> Result<(), Error> {
     std::fs::write(&fail, b"first\n")?;
     let waiting = observed(&mut changes, ServiceState::Waiting).await?;
     assert_eq!(waiting.attempt, 0);
+    assert_eq!(waiting.previous, Some(original));
+    assert!(waiting.ready_proof.is_none());
+    assert!(waiting.last_check.is_none());
     assert_eq!(waiting.address, None);
     assert_eq!(owner.resources().await?.first().map(|b| b.used), Some(0));
     std::fs::remove_file(&fail)?;
     owner.update_pressure(Pressure::Normal).await?;
     let second = observed(&mut changes, ServiceState::Ready).await?;
     assert_ne!(second.attempt, original);
+    assert_eq!(second.restarts_used, 1);
+    assert!(second.ready_proof.as_ref().is_some_and(|p| p.positive && p.initial));
+    owner
+        .call(move |w| {
+            health::sample(w, ("test".into(), "api".into()), original, 503);
+            Ok(())
+        })
+        .await?;
+    assert_eq!(owner.services("test").await?.first(), Some(&second));
     assert!(!owner.stop_service_attempt("test", "api", original).await?);
     assert_eq!(
         owner.service_history("test").await?.first().map(|s| s.attempt),
@@ -174,5 +191,85 @@ async fn c1_2f_api_recovery() -> Result<(), Error> {
     assert_eq!(final_view.attempt, second.attempt);
     assert_eq!(owner.resources().await?.first().map(|b| b.used), Some(0));
     assert_eq!(std::fs::read_to_string(launches)?.lines().count(), 2);
+    owner.close().await
+}
+
+#[tokio::test]
+async fn a_failed_health_check_blocks_new_uses_without_erasing_startup_proof() -> Result<(), Error> {
+    use crate::admission::{
+        budget::Reservation,
+        queue::{Options, Reason, Status},
+    };
+    use crate::owner::{Gate, Submission};
+    let (_dir, owner, program) = setup().await?;
+    let mut api = Definition::new("api".into(), program, vec!["ready".into(), "hang".into()]);
+    api.readiness = Some(Probe::Output {
+        stream: hugr_fabric::Stream::Stdout,
+        marker: b"READY".to_vec(),
+    });
+    api.port = Some(Port {
+        number: 0,
+        delivery: Delivery::Env("PORT".into()),
+        http: true,
+    });
+    api.health = Some(Probe::Http {
+        path: "/".into(),
+        status: 200,
+    });
+    api.interval = Duration::from_secs(3600);
+    let plan = Plan::new(vec![api]).map_err(|_| Error::Incompatible)?;
+    let ready = owner
+        .up("api-start", "test", plan, Instant::now() + Duration::from_secs(30))
+        .await
+        .map_err(|_| Error::Unavailable)?;
+    let id = ready.first().ok_or(Error::Unavailable)?.attempt;
+    owner
+        .call(move |w| {
+            health::sample(w, ("test".into(), "api".into()), id, 503);
+            Ok(())
+        })
+        .await?;
+    let api = owner.services("test").await?.pop().ok_or(Error::Unavailable)?;
+    assert_eq!(api.state, ServiceState::Unhealthy);
+    assert!(api.ready_proof.is_some_and(|p| p.initial && p.positive));
+    assert!(
+        api.last_check
+            .is_some_and(|p| !p.initial && !p.positive && p.http_status == Some(503))
+    );
+    let (tx, rx) = mpsc::channel(1);
+    let request = Submission {
+        key: "dependent".into(),
+        fingerprint: [3; 32],
+        version: "1".into(),
+        scopes: vec!["target".into()],
+    };
+    let options = Options {
+        session: Some("test".into()),
+        ..Options::default()
+    };
+    let required = Reservation {
+        services: vec![Requirement {
+            name: "api".into(),
+            ready: true,
+            attempt: Some(id),
+        }],
+        ..Reservation::default()
+    };
+    let status = owner
+        .enqueue_reserved(request, || Gate::live("1"), tx, options, required)
+        .await?;
+    assert_eq!(*status.borrow(), Status::Queued(Reason::Service("api".into())));
+    owner
+        .call(move |w| {
+            health::sample(w, ("test".into(), "api".into()), id, 200);
+            Ok(())
+        })
+        .await?;
+    assert_eq!(*status.borrow(), Status::Queued(Reason::Capacity("target".into())));
+    assert!(owner.cancel_queued("dependent").await?);
+    assert!(rx.is_empty());
+    let mut changes = owner.observe_service("test", "api").await?.ok_or(Error::Unavailable)?;
+    assert!(owner.stop_service_attempt("test", "api", id).await?);
+    observed(&mut changes, ServiceState::Stopped).await?;
     owner.close().await
 }

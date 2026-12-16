@@ -3,7 +3,7 @@
 use super::*;
 use fabric_runtime::{
     admission::budget::{Limit, Reservation},
-    services::{Requirement, Service, ServiceState},
+    services::{Requirement, Service},
 };
 use std::{collections::BTreeSet, num::NonZeroU64};
 
@@ -167,9 +167,7 @@ impl Policy {
                 .find(|s| s.name == usage.name && s.attempt != 0)
                 .cloned()
                 .ok_or_else(Reply::stale)?;
-            if usage.attempt.is_some_and(|a| a != service.attempt)
-                || (usage.ready && service.state != ServiceState::Ready)
-            {
+            if usage.attempt.is_some_and(|a| a != service.attempt) {
                 return Err(Reply::stale());
             }
             usage.attempt = Some(service.attempt);

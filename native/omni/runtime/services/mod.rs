@@ -38,6 +38,8 @@ pub enum Failure {
     TooLarge(String),
     /// The request expired before its prerequisites were proven.
     Expired,
+    /// The caller withdrew this outstanding request.
+    Cancelled,
     /// A dependency or launch failed.
     Failed(String),
     /// Host or underlying evidence was lost.
@@ -82,6 +84,36 @@ pub struct Requirement {
     pub attempt: Option<u64>,
 }
 
+/// The evidence for one particular service attempt.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CheckObservation {
+    /// Startup check when true, continuous health otherwise.
+    pub initial: bool,
+    /// Criterion supplied by the owner.
+    pub probe: Probe,
+    /// Whether the observation satisfied the criterion.
+    pub positive: bool,
+    /// Owner observation time, milliseconds since the Unix epoch.
+    pub observed_at_ms: u64,
+    /// Exact HTTP status, if the probe produced one.
+    pub http_status: Option<u16>,
+}
+
+/// Original service request in the current owner, independent of the observer.
+#[derive(Clone, Debug)]
+pub struct ServiceRequest {
+    /// Owning session at admission.
+    pub session: String,
+    /// Owning mission at admission.
+    pub mission: Option<String>,
+    /// Last result. Absence indicates the request is still pending.
+    pub outcome: Option<Result<Vec<Service>, Failure>>,
+    /// At least one new service was confirmed started for this request.
+    pub started: bool,
+    /// The owner accepted a withdrawal of this outstanding request.
+    pub cancel_requested: bool,
+}
+
 /// Read-only service facts. The owner never derives an application effect from these.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Service {
@@ -96,6 +128,16 @@ pub struct Service {
     /// Present only on a group result. True for the request that dispatched
     /// the observed attempt. False means the request joined another start.
     pub created: Option<bool>,
+    /// Previous attempt during a bounded recovery.
+    pub previous: Option<u64>,
+    /// Number of extra launches already requested.
+    pub restarts_used: u32,
+    /// Configured recovery ceiling.
+    pub max_restarts: u32,
+    /// Positive startup observation, retained if later health deteriorates.
+    pub ready_proof: Option<CheckObservation>,
+    /// Most recent observation for this attempt.
+    pub last_check: Option<CheckObservation>,
     /// Stable key for reading this attempt's logs.
     pub key: Option<String>,
     /// Present status.
@@ -122,6 +164,7 @@ struct Group {
     executor: Executor,
     outcome: watch::Sender<Option<ResultSet>>,
     attached: bool,
+    started: bool,
 }
 
 struct Instance {
@@ -132,7 +175,7 @@ struct Instance {
     users: BTreeSet<u64>,
     keep: bool,
     creator: Option<u64>,
-    retries: u32,
+
     custody: Option<Custody>,
     executor: Executor,
     scopes: Vec<String>,
@@ -147,6 +190,11 @@ impl Instance {
             name: d.name.clone(),
             attempt: 0,
             created: None,
+            previous: None,
+            restarts_used: 0,
+            max_restarts: d.restarts,
+            ready_proof: None,
+            last_check: None,
             key: None,
             address: None,
             state: ServiceState::Waiting,
@@ -159,7 +207,7 @@ impl Instance {
             users: BTreeSet::new(),
             keep: false,
             creator: None,
-            retries: 0,
+
             custody: None,
             executor: group.executor.clone(),
             scopes: group.scopes.clone(),

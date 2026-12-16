@@ -85,7 +85,11 @@ impl Request {
                 Status::Outstanding => return None,
             }
         } else {
-            match managed.owner().queue_status(key).await.ok()?? {
+            let Some(status) = managed.owner().queue_status(key).await.ok()? else {
+                let group = managed.owner().service_request(key).await.ok()??;
+                return Self::service_status(key, group);
+            };
+            match status {
                 Queue::Queued(r) => (c::REQUEST_STATE_QUEUED, reason(r)),
                 Queue::Denied(d) => (
                     c::REQUEST_STATE_NOT_STARTED,
@@ -131,6 +135,36 @@ impl Request {
             r.stderr.clear();
             r.output_available = false;
         }
+    }
+
+    fn service_status(key: &str, group: fabric_runtime::services::ServiceRequest) -> Option<Self> {
+        use fabric_runtime::services::Failure;
+        let mut r = Self::service(key.into(), group.session, group.mission);
+        r.cancel = group.cancel_requested;
+        match group.outcome {
+            Some(Ok(services)) => r.services = services,
+            None => {
+                r.state = if group.started {
+                    c::REQUEST_STATE_ACTIVE
+                } else {
+                    c::REQUEST_STATE_QUEUED
+                }
+            }
+            Some(Err(Failure::Unavailable)) => return None,
+            Some(Err(error)) => {
+                if !group.started {
+                    r.state = c::REQUEST_STATE_NOT_STARTED;
+                }
+                r.reason = match error {
+                    Failure::Cancelled => c::REQUEST_REASON_CANCELLED,
+                    Failure::Expired => c::REQUEST_REASON_EXPIRED,
+                    Failure::Conflict(_) => c::REQUEST_REASON_CONFLICT,
+                    Failure::Binding => c::REQUEST_REASON_MISSION_CHANGED,
+                    _ => c::REQUEST_REASON_REFUSED,
+                }
+            }
+        }
+        Some(r)
     }
 
     fn condition(&self, condition: u32) -> Option<u32> {

@@ -224,3 +224,77 @@ async fn failed_retirement_cannot_fund_a_second_launch() -> Result<(), Error> {
     assert!(rx.is_empty());
     owner.close().await
 }
+
+#[tokio::test]
+async fn c1_3b_sqlite_full_cannot_publish_a_partial_debit() -> Result<(), Error> {
+    let dir = PrivateDir::new()?;
+    let owner = dir.open(Opening::Create).await?;
+    // Exercise the SQLite pager's own FULL path without consuming the host
+    // disk. The fault fires inside a real debit transaction.
+    owner
+        .call(|worker| {
+            let db = &worker.journal.connection;
+            db.execute_batch(
+                "CREATE TABLE spill(data BLOB);
+             CREATE TEMP TRIGGER fill_after_debit AFTER INSERT ON main.debit
+             BEGIN INSERT INTO spill(data) VALUES(zeroblob(65536)); END;",
+            )?;
+            let pages: i64 = db.query_row("PRAGMA page_count", [], |r| r.get(0))?;
+            let cap: i64 = db.query_row(&format!("PRAGMA max_page_count={pages}"), [], |r| r.get(0))?;
+            assert_eq!(pages, cap);
+            Ok(())
+        })
+        .await?;
+    let (tx, rx) = mpsc::channel(1);
+    let result = owner.submit(request("full"), live, tx).await;
+    assert!(
+        matches!(result,Err(Error::Storage(error)) if error.sqlite_error_code()==Some(rusqlite::ErrorCode::DiskFull))
+    );
+    assert!(rx.is_empty());
+    owner.close().await?;
+    let reopened = dir.open(Opening::Reopen).await?;
+    assert!(reopened.lookup("full").await?.is_none());
+    assert_eq!(reopened.call(|worker| worker.journal.debit_count()).await?, 0);
+    reopened.close().await
+}
+
+#[tokio::test]
+async fn checkpoint_and_wal_reuse_keep_prior_obligations() -> Result<(), Error> {
+    let dir = PrivateDir::new()?;
+    let owner = dir.open(Opening::Create).await?;
+    let (tx, mut rx) = mpsc::channel(1);
+    let Admission::Forwarded(first) = owner.submit(request("before"), live, tx.clone()).await? else {
+        return Err(Error::Conflict);
+    };
+    drop(rx.try_recv().map_err(|_| Error::Unavailable)?);
+    assert!(owner.settle(first.obligation).await?);
+    owner
+        .call(|worker| {
+            let db = &worker.journal.connection;
+            let enabled: i64 = db.query_row("PRAGMA wal_autocheckpoint", [], |r| r.get(0))?;
+            assert!(enabled > 0);
+            let state: (i64, i64, i64) = db.query_row("PRAGMA wal_checkpoint(RESTART)", [], |r| {
+                Ok((r.get(0)?, r.get(1)?, r.get(2)?))
+            })?;
+            assert_eq!(state.0, 0);
+            assert!(state.1 > 0);
+            assert_eq!(state.1, state.2);
+            Ok(())
+        })
+        .await?;
+    let Admission::Forwarded(second) = owner.submit(request("after"), live, tx).await? else {
+        return Err(Error::Conflict);
+    };
+    assert!(second.obligation > first.obligation);
+    let pending = rx.try_recv().map_err(|_| Error::Unavailable)?;
+    owner.close().await?;
+    drop(pending);
+    let reopened = dir.open(Opening::Reopen).await?;
+    assert_eq!(
+        reopened.lookup("before").await?.map(|r| r.status),
+        Some(Status::Prevented)
+    );
+    assert_eq!(reopened.lookup("after").await?, Some(second));
+    assert!(!reopened.settle(second.obligation).await?);
+    reopened.close().await
+}

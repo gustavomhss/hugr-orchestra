@@ -214,7 +214,12 @@ impl crate::owner::Worker {
 
     pub(crate) fn cancel_queued(&mut self, key: &str) -> Result<bool, Error> {
         let Some(entry) = self.queue.live.remove(key) else {
-            return Ok(false);
+            if !self.services.withdraw(key) {
+                return Ok(false);
+            }
+            self.queue.order.retain(|k| k != key);
+            self.pump_queue();
+            return Ok(true);
         };
         self.queue.order.retain(|k| k != key);
         if let Err(e) = self.journal.finish_wait(key, &Denial::Cancelled) {

@@ -4,6 +4,62 @@ use crate::access::Link;
 use fabric_runtime::services::{Service, ServiceState as State};
 
 impl Reply {
+    fn observation(&mut self, item: Option<&fabric_runtime::services::CheckObservation>) -> *const c::CheckObservation {
+        use fabric_runtime::services::Probe;
+        let Some(item) = item else { return ptr::null() };
+        let mut criterion = c::ServiceCheck {
+            struct_size: size_of::<c::ServiceCheck>() as u32,
+            kind: 0,
+            criterion: c::Bytes {
+                data: ptr::null(),
+                len: 0,
+            },
+            expected_status: 0,
+            stream: c::STREAM_ABSENT,
+        };
+        let kind = match &item.probe {
+            Probe::Tcp => c::CHECK_KIND_TCP,
+            Probe::Http { path, status } => {
+                criterion.criterion = self.text(path);
+                criterion.expected_status = u32::from(*status);
+                c::CHECK_KIND_HTTP
+            }
+            Probe::File(path) => {
+                criterion.criterion = self.buffer(path.as_os_str().as_encoded_bytes().to_vec());
+                c::CHECK_KIND_FILE
+            }
+            Probe::Output { stream, marker } => {
+                criterion.criterion = self.buffer(marker.clone());
+                criterion.stream = match stream {
+                    hugr_fabric::Stream::Stdout => c::STREAM_STDOUT,
+                    hugr_fabric::Stream::Stderr => c::STREAM_STDERR,
+                    hugr_fabric::Stream::Pty => c::STREAM_PTY,
+                };
+                c::CHECK_KIND_OUTPUT
+            }
+        };
+        criterion.kind = kind;
+        let criterion = self.keep(criterion);
+        let http_status = item.http_status.map_or(ptr::null(), |s| self.keep(u32::from(s)));
+        self.keep(c::CheckObservation {
+            struct_size: size_of::<c::CheckObservation>() as u32,
+            phase: if item.initial {
+                c::CHECK_PHASE_READINESS
+            } else {
+                c::CHECK_PHASE_HEALTH
+            },
+            kind,
+            outcome: if item.positive {
+                c::CHECK_OUTCOME_SATISFIED
+            } else {
+                c::CHECK_OUTCOME_NOT_SATISFIED
+            },
+            observed_at_ms: item.observed_at_ms,
+            http_status,
+            criterion,
+            diagnostic: ptr::null(),
+        })
+    }
     pub(super) fn service_selector(
         &mut self,
         origin: &str,
@@ -90,24 +146,32 @@ impl Reply {
             .collect();
         let dependencies = self.list(dependencies);
         let mission_id = self.string_ptr(s.mission.as_deref());
+        let ready_proof = self.observation(s.ready_proof.as_ref());
+        let last_check = self.observation(s.last_check.as_ref());
         self.keep(c::ServiceInstance {
             struct_size: size_of::<c::ServiceInstance>() as u32,
             lifecycle,
             target,
             mission_id,
             endpoint,
-            readiness: if matches!(s.state, State::Ready | State::Unhealthy) {
+            readiness: if s.ready_proof.is_some() {
                 c::READINESS_READY
             } else {
                 c::READINESS_UNKNOWN
             },
             health: if s.state == State::Unhealthy {
                 c::HEALTH_UNHEALTHY
+            } else if s
+                .last_check
+                .as_ref()
+                .is_some_and(|check| !check.initial && check.positive)
+            {
+                c::HEALTH_HEALTHY
             } else {
                 c::HEALTH_UNKNOWN
             },
-            ready_proof: ptr::null(),
-            last_check: ptr::null(),
+            ready_proof,
+            last_check,
             dependencies,
             dependency_count: s.dependencies.len(),
             resources: ptr::null(),
@@ -153,14 +217,24 @@ impl Reply {
             };
         }
         let subject = self.service_selector(link.origin(), &s.session, &s.name, None).1.cast();
+        let previous = s.previous.map_or(ptr::null(), |attempt| {
+            self.service_selector(link.origin(), &s.session, &s.name, Some(attempt))
+                .1
+                .cast()
+        });
+        let restart_policy = self.keep(c::RestartPolicy {
+            struct_size: size_of::<c::RestartPolicy>() as u32,
+            max_restarts: s.max_restarts,
+        });
+        let restarts_used = self.keep(s.restarts_used);
         let state = self.keep(c::ServiceState {
             struct_size: size_of::<c::ServiceState>() as u32,
             subject,
             current,
             recovery: c::RECOVERY_UNKNOWN,
-            previous: ptr::null(),
-            restart_policy: ptr::null(),
-            restarts_used: ptr::null(),
+            previous,
+            restart_policy,
+            restarts_used,
             blocks: ptr::null(),
             block_count: 0,
         });

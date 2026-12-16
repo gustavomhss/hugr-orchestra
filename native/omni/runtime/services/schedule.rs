@@ -54,6 +54,22 @@ impl Worker {
 }
 
 impl Services {
+    pub(crate) fn withdraw(&mut self, key: &str) -> bool {
+        let Some(&id) = self.keys.get(key) else {
+            return false;
+        };
+        if !self.active.remove(&id) {
+            return false;
+        }
+        let Some(group) = self.groups.remove(&id) else {
+            return false;
+        };
+        self.detach(&group, id, false);
+        group.outcome.send_replace(Some(Err(Failure::Cancelled)));
+        self.groups.insert(id, group);
+        true
+    }
+
     pub(crate) fn requirements(&self, session: &Session, uses: &[Requirement]) -> Result<Option<String>, Denial> {
         let mut waiting = None;
         let mut names = BTreeSet::new();

@@ -233,3 +233,19 @@ pub async fn read_block<S: AsyncRead + Unpin>(io: &mut S) -> Result<Block, Error
         data: data.into(),
     })
 }
+
+/// Distinct from status and data. The host chose the exact gesture and
+/// version for this short-lived child, not merely a terminal reference.
+pub(super) async fn negotiate_keyboard<S: AsyncRead + AsyncWrite + Unpin>(
+    stream: &mut S,
+    reference: &Reference,
+    connection: u64,
+    gesture: u8,
+    version: u64,
+    client: bool,
+) -> Result<(), Error> {
+    let mut expected = hello(reference, connection, None)?;
+    expected.extend([2, gesture]);
+    expected.extend(version.to_be_bytes());
+    exchange(stream, &expected, client).await
+}

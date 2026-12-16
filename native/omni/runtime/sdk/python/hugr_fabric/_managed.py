@@ -10,7 +10,8 @@ from ._driver import driver
 from ._facts import Control, Endpoint, Mission, Resource, Service, Session, Terminal
 from ._pipeline import pipeline_start
 from ._request import blob, command, ns, number, optional, run_start
-from ._service import environment
+from ._service import environment, prerequisites
+from ._policy import budget_spec
 
 
 def enum(domain, label):
@@ -79,22 +80,17 @@ class Origin:
     async def _submit(self, op, spec):
         return await self._ctx.start(op, self._link.id, c.byref(spec)).wait()
 
-    async def mission(self, name, *, concurrency=None, reserve_interactive=0):
-        budget = None
-        if concurrency is not None:
-            flags = a.flags["BUDGET"]
-            budget = c.pointer(packet(a.BudgetSpec, slots=number(concurrency),
-                                      reserved_interactive=number(reserve_interactive),
-                                      flags=flags["HAS_SLOTS"] | flags["HAS_RESERVED_INTERACTIVE"]))
-        elif reserve_interactive:
-            raise FabricError("INVALID_ARGUMENT", "Set concurrency to reserve interactive capacity")
+    async def mission(self, name, *, concurrency=None, reserve_interactive=0, cpu_units=None, memory_bytes=None):
+        budget = budget_spec(concurrency, reserve_interactive, cpu_units, memory_bytes)
         return await self._submit(self._api.mission_create_start,
                                   packet(a.MissionSpec, name=blob(name), budget=budget))
 
-    async def session(self, name, *, mission: Mission | None = None):
-        return await self._submit(self._api.session_create_start,
-                                  packet(a.SessionSpec, name=blob(name),
-                                         mission=identity(mission) if mission else None))
+    async def session(self, name, *, mission: Mission | None = None, lifetime="host", priority="default",
+                      concurrency=None, reserve_interactive=0, cpu_units=None, memory_bytes=None):
+        budget = budget_spec(concurrency, reserve_interactive, cpu_units, memory_bytes)
+        opts = packet(a.SessionSpec, name=blob(name), mission=identity(mission) if mission else None,
+                      lifetime=enum("LIFETIME", lifetime), priority=enum("PRIORITY", priority), budget=budget)
+        return await self._submit(self._api.session_create_start, opts)
 
     async def bind(self, session: Session, mission: Mission | None):
         opts = packet(a.MissionChange, session=identity(session), expected=binding(session),
@@ -120,6 +116,15 @@ class Origin:
             kind, ptr = "MISSION", identity(value)
         elif isinstance(value, Session):
             kind, ptr = "SESSION", identity(value)
+        elif isinstance(value, Service):
+            kind = "SERVICE_INSTANCE"
+            ptr = c.pointer(packet(a.ServiceTarget, service_id=blob(value.name),
+                                   session=a.SessionId(blob(value.origin), blob(value.session)),
+                                   execution=a.ExecutionKey(blob(value.target), blob(value.execution))))
+        elif isinstance(value, tuple) and len(value) == 2 and isinstance(value[0], Session):
+            kind = "SERVICE"
+            ptr = c.pointer(packet(a.ServiceSubject, session=identity(value[0]).contents,
+                                   service_id=blob(value[1])))
         elif isinstance(value, Terminal):
             kind, ptr = "TERMINAL", target(value)
         else:
@@ -142,14 +147,14 @@ class Origin:
         return dict(key=self._key(key), session=identity(session), expected_binding=binding(session),
                     initial_wait_ns=deadline(wait), priority=enum("PRIORITY", priority))
 
-    async def run(self, session: Session, argv, *, key, wait=None, priority="default", **options):
+    async def run(self, session: Session, argv, *, key, wait=None, priority="default", uses=(), requirements=(), **options):
         spec = packet(a.ManagedRun, connection=self._link.id,
-                      **self._options(session, key, wait, priority))
+                      **self._options(session, key, wait, priority), **prerequisites(uses, requirements))
         return await run_start(self._ctx, argv, spec, **options).wait()
 
-    async def pipe(self, session: Session, stages, *, key, wait=None, priority="default", **options):
+    async def pipe(self, session: Session, stages, *, key, wait=None, priority="default", uses=(), requirements=(), **options):
         spec = packet(a.ManagedRun, connection=self._link.id,
-                      **self._options(session, key, wait, priority))
+                      **self._options(session, key, wait, priority), **prerequisites(uses, requirements))
         return await pipeline_start(self._ctx, stages, spec, **options).wait()
 
     async def up(self, session: Session, definitions, *, key, timeout, wait=None):
@@ -164,10 +169,10 @@ class Origin:
                          session=a.SessionId(blob(service.origin), blob(service.session)))
         return await self._submit(self._api.service_stop_start, request)
 
-    async def terminal(self, session: Session, argv, *, key, size, wait=None, **options):
+    async def terminal(self, session: Session, argv, *, key, size, wait=None, uses=(), requirements=(), **options):
         spec = command(argv, pty=size, **options)
         request = packet(a.TerminalRequest, command=c.pointer(spec),
-                         **self._options(session, key, wait, "interactive"))
+                         **self._options(session, key, wait, "interactive"), **prerequisites(uses, requirements))
         return await self._submit(self._api.terminal_start, request)
 
     async def attention(self, terminal: Terminal, notice, *, item=None, prompt=None, decision=None):

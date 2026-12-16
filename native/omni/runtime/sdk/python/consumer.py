@@ -95,6 +95,8 @@ def check_packet_lifetimes():
     from hugr_fabric._service import environment
     import gc
 
+    for record in (a.StateSubject, a.ServiceCheck, a.TreeTarget, a.InputTarget, a.BindingInput):
+        assert packet(record, kind=1).kind == 1
     cmd = command([fixture, "ready"], env={"LANG": "C"}, timeout=0.001)
     services = environment([fabric.Definition("api", [fixture, "ready", "hang"],
                                               ready=fabric.Check("output", b"READY", stream="stdout"))], 1)

@@ -208,6 +208,7 @@ impl Inputs {
 fn failure(e: Failure) -> Reply {
     let code = match e {
         Failure::Binding => return Reply::stale(),
+        Failure::Cancelled => c::ERROR_ABORTED,
         Failure::Conflict(_) | Failure::Occupied(_) => c::ERROR_CONFLICT,
         Failure::Invalid | Failure::Cycle | Failure::NoCheck(_) => c::ERROR_INVALID_ARGUMENT,
         Failure::Expired | Failure::Unavailable => return Reply::unavailable(),

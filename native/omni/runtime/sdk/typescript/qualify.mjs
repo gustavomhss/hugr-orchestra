@@ -50,7 +50,7 @@ async function consumer() {
   assert.deepEqual(JSON.parse((await run(fixture, ["argv", ...args])).stdout), args);
   const input = Uint8Array.from([0, 2, 128, 255]);
   const piped = await pipe([
-    { command: fixture, args: ["cat", "exit=7", "err=detail"] },
+    { command: fixture, args: ["cat", "err=detail", "exit=7"] },
     { command: fixture, args: ["cat"] },
   ], { input, text: false });
   assert.equal(piped.success, false);

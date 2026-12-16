@@ -23,6 +23,7 @@ pub enum InputError {
 
 /// One host-owned keyboard. Every decision and enqueue takes an exclusive borrow.
 pub struct Keyboard {
+    pub(super) tree: Option<String>,
     control: Control,
     target: mpsc::Sender<Entry>,
     pending: Option<String>,
@@ -41,9 +42,18 @@ impl Keyboard {
 
     /// Attach to one real terminal. Store this with its owner, never with a reader.
     pub fn attach(terminal: Arc<Terminal>) -> Self {
-        let (keyboard, mut queue) = Self::open();
+        let (mut keyboard, mut queue) = Self::open();
+        keyboard.tree = Some(terminal.child().tree_id());
         tokio::spawn(async move {
-            while let Some(entry) = queue.recv().await {
+            let ended = terminal.child().wait();
+            tokio::pin!(ended);
+            loop {
+                let next = tokio::select! {
+                    biased;
+                    _=&mut ended=>None,
+                    next=queue.recv()=>next,
+                };
+                let Some(entry) = next else { break };
                 let ok = terminal.write(&entry.bytes).await.is_ok();
                 let _ = entry.delivered.send(ok);
                 if !ok {
@@ -58,6 +68,7 @@ impl Keyboard {
         let (target, queue) = mpsc::channel(16);
         (
             Self {
+                tree: None,
                 control: Control::default(),
                 target,
                 pending: None,

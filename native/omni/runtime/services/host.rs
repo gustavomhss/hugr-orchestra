@@ -82,6 +82,7 @@ impl Owner {
                         executor: executor.clone(),
                         outcome,
                         attached: false,
+                        started: false,
                     },
                 );
                 w.pump_queue();
@@ -109,6 +110,30 @@ impl Owner {
             .map_err(|_| Failure::Unavailable)?
             .clone();
         result.ok_or(Failure::Unavailable)?
+    }
+
+    /// Observe the original group without starting work. Lost owner evidence
+    /// never permits an implicit re-submission of the durable key.
+    pub async fn service_request(&self, key: &str) -> Result<Option<ServiceRequest>, Error> {
+        let key = key.to_owned();
+        self.call(move |w| {
+            let Some(group) = w.services.keys.get(&key).and_then(|seq| w.services.groups.get(seq)) else {
+                return if w.journal.service_key(&key)? {
+                    Err(Error::Unavailable)
+                } else {
+                    Ok(None)
+                };
+            };
+            let outcome = group.outcome.borrow().clone();
+            Ok(Some(ServiceRequest {
+                session: group.owner.id.clone(),
+                mission: group.owner.mission.clone(),
+                started: group.started,
+                cancel_requested: matches!(outcome, Some(Err(Failure::Cancelled))),
+                outcome,
+            }))
+        })
+        .await
     }
 
     /// Inspect only, without triggering probes or starting a dependency.

@@ -77,10 +77,7 @@ const steps = [
   { name: "build addon", cmd: ["cargo", "build", "-p", "hugr-fabric-node"] },
   { name: "Fabric recovery evidence controls", cmd: ["node", "--test", "runtime/qa/evidence/controls.test.mjs", "runtime/sdk/agent/agent.test.mjs"] },
   { name: "Fabric native provider", cmd: ["cargo", "build", "--locked", "-p", "fabric-runtime-abi", "-p", "fabric-runtime-typescript"] },
-  { name: "installed C consumer", on: ["linux", "darwin"], cmd: ["node", "runtime/qa/consumers/installed.mjs"] },
-  { name: "installed Python runtime", cmd: [os === "windows" ? "python" : "python3", "runtime/sdk/python/qualify.py", "--profile", resolve(target, "debug"), "--require-complete"] },
-  { name: "installed Node runtime", cmd: ["node", "runtime/sdk/typescript/qualify.mjs", "--profile", resolve(target, "debug"), "--require-complete"] },
-  { name: "installed Fabric CLI", cmd: ["node", "--test", "runtime/qa/qualification/cli.test.mjs"] },
+  { name: "installed Fabric consumers", cmd: ["node", "runtime/qa/qualification/installed.mjs"] },
   // The teeth of the docs-block checker. Its run cases need the workspace binaries and the addon built above, and network
   // once for TypeScript; the lint lane already fetches TypeScript, so Linux only.
   { name: "readme-check teeth", on: lint, cmd: ["node", "--test", "scripts/readme-check/check.test.mjs"] },

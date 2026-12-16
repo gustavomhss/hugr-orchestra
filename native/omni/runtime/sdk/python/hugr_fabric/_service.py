@@ -7,6 +7,8 @@ from typing import Sequence
 
 from . import _abi as a
 from ._data import FabricError, packet
+from ._facts import Service
+from ._policy import Condition, conditions
 from ._request import blob, command, ns, number, optional
 
 
@@ -23,6 +25,7 @@ class Use:
     name: str
     ready: bool = True
     address_env: str | None = None
+    expected: Service | None = None
 
 
 @dataclass(frozen=True)
@@ -38,6 +41,7 @@ class Definition:
     restarts: int = 0
     env: dict[str, str] | None = None
     cwd: str | None = None
+    requirements: Sequence[Condition] = ()
 
 
 def probe(value):
@@ -54,7 +58,22 @@ def probe(value):
 
 def requirement(use):
     condition = a.values["SERVICE_USE"]["READY" if use.ready else "RUNNING"]
-    return a.ServiceUse(service_id=blob(use.name), condition=condition, address_env=optional(use.address_env))
+    expected = None
+    if use.expected is not None:
+        if use.expected.name != use.name:
+            raise FabricError("INVALID_ARGUMENT", "The requested attempt belongs to a different service")
+        expected = c.pointer(a.ExecutionKey(blob(use.expected.target), blob(use.expected.execution)))
+    return a.ServiceUse(service_id=blob(use.name), condition=condition, address_env=optional(use.address_env),
+                        expected=expected)
+
+
+def prerequisites(uses, requirements):
+    result = conditions(requirements)
+    if uses:
+        values = [requirement(use) for use in uses]
+        links = (a.ServiceUse * len(values))(*values)
+        result["services"] = c.pointer(packet(a.ServiceRequirements, uses=links, use_count=len(links)))
+    return result
 
 
 def definition(d):
@@ -71,7 +90,8 @@ def definition(d):
     return c.pointer(packet(a.ServiceDefinition, service_id=blob(d.name),
                             command=c.pointer(command(d.argv, env=d.env, cwd=d.cwd)),
                             uses=uses if d.uses else None, use_count=len(uses), port=port,
-                            ready=probe(d.ready), health=probe(d.health), restart=policy))
+                            ready=probe(d.ready), health=probe(d.health), restart=policy,
+                            **conditions(d.requirements)))
 
 
 def environment(definitions, timeout):
