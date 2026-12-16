@@ -153,10 +153,10 @@
       "modules/atlas/harness/gates/test_genesis_freshness.py": "100644:d9a3425b2db81f0f3c28cd8bf81bb03b753d41a5",
       ".github/workflows/atlas-freshness.yml": "100644:6990ee0b03a603791bc0f698d4a850103124b6e2",
       "modules/atlas/harness/gates/genesis_delta.py": "100644:9a1cb14ce72845c21cef3736bcfd8179931a72bf",
-      "modules/atlas/harness/gates/genesis_prepare.py": "100644:1f0cdcad30573182dce262f6c110baaa395b0144",
-      "modules/atlas/harness/gates/test_genesis_delta.py": "100644:51b47dfc48428c1910e60f7d37f2b1205352957d"
+      "modules/atlas/harness/gates/genesis_prepare.py": "100644:8697afa3d7c0fb7bad2055659b604401727d6484",
+      "modules/atlas/harness/gates/test_genesis_delta.py": "100644:dd8836cdacf2a8d86cef772429229dc0e27d5c6a"
     },
-    "note": "The required source check still verifies 190 entries, current dispositions, body pins and Platform200 locators. It now compares the push and the outstanding delta to the installed generation separately. Only dev can prepare neutral requests through the pinned runtime. Preparation requires identical repeated output and does not issue decisions, publish or activate."
+    "note": "The required source check still verifies 190 entries, current dispositions, body pins and Platform200 locators. It now compares the push and the outstanding delta to the installed generation separately. Only dev can prepare neutral requests through the pinned runtime. Preparation requires identical repeated output and does not issue decisions, publish or activate. Preparation accepts a documentary deletion only for a regular baseline blob verified absent at the target. A source reference or file input still requires transport review; the regression tests cover both bindings and mixed maintenance rows."
   },
   {
     "decision": "updated",
@@ -164,9 +164,9 @@
       "S5:platform200:a-03"
     ],
     "sources": {
-      "packages/script/test/test-plan.test.ts": "100644:59b38fa9678916c744f7556f5cda6e985d32f291"
+      "packages/script/test/test-plan.test.ts": "100644:35de3add7e93be300bff99f9ebf7b2742f519917"
     },
-    "note": "P039 now records the separate Linux CLI, Server and client jobs verified by the planner tests. The six packages and eight-minute step limit are unchanged. The Windows grouping is unchanged. The four downstream documents retain the same inventory, ownership and maintenance boundaries."
+    "note": "P039 now records the separate Linux CLI, Server and client jobs verified by the planner tests. The six packages and eight-minute step limit are unchanged. The Windows grouping is unchanged. The four downstream documents retain the same inventory, ownership and maintenance boundaries. The Windows App browser adjustment adds a fourth anchored shard only. The planned groups preserve exact-once discovery, all Linux groups, existing native process controls, and the eight-minute step and ten-minute job limits. No canonical four-way execution or timing is established."
   },
   {
     "decision": "updated",
@@ -791,5 +791,15 @@
       "packages/ui/src/context/i18n.tsx": "100644:cad21509ba9392243f40a572fd24e3f9df88dff9"
     },
     "note": "The shared UI exports typed English planning fallback copy. It does not replace locale files or alter terminal behavior. Existing translation, accessibility and direction checks remain necessary; no locale parity is inferred."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S3:s3-l1-integrations"
+    ],
+    "sources": {
+      "modules/app-dock/src/application-tools.test.ts": "100644:b52ce6edcaba4143a4716039afa14532aa292a63"
+    },
+    "note": "Two in-memory App Dock agent drafts now satisfy the required seatInstructions method and fail if the App Dock test unexpectedly calls it. This test-only fixture change leaves App Dock product behavior, authority and integration claims unchanged."
   }
 ]
