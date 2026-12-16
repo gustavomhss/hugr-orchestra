@@ -31,7 +31,7 @@ const patch = (id: string, lines: string) => [
   LLMEvent.stepFinish({ index: 0, reason: "tool-calls" }),
   LLMEvent.finish({ reason: "tool-calls" }),
 ]
-const script = [
+const script: LLMEvent[][] = [
   patch("mismatch", " class TestFormatDuration(unittest.TestCase):\n+    pass"),
   patch("corrected", " import unittest\n+class TestFormatDuration(unittest.TestCase):\n+    pass"),
   [
