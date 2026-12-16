@@ -262,3 +262,71 @@ host. A garantia cobre queda do gravador com volume preservado. Perda do volume,
 adulteração por quem controla o armazenamento e queda de energia ficam fora desta prova.
 B3 usa fontes controladas. A drenagem, a parada e a liberação de vaga reais ficam para
 B5. A preservação da versão do relatório é do B4. A C3 mantém a entrada de inspeção de B1.
+
+## B4 · Artifacts
+
+A tentativa 81 produziu um relatório de falha. A 82 já substituiu o arquivo de trabalho.
+Com a versão da 81 preservada, a pessoa abre aquela falha e o agente confere os mesmos
+bytes. Se alguém editar a entrega, o original continua disponível até a expiração da cópia.
+
+### Caminho da entrega
+
+A [jornada de referência](tests/b4/journey/mod.rs) usa uma origem controlada. O host
+fornece um diretório privado, o vínculo confirmado com a versão finalizada e a autorização
+do participante. Em um worker, o núcleo da operação é o seguinte.
+
+```rust
+let asset = depot.preserve(version, producer, retention, authority, &mut usage)?;
+let requested = [Output { name: "report.html", version, asset: &asset }];
+let ready = target.prepare(&requested, authority, &mut usage)?;
+let delivery = ready.publish(authority, acknowledge);
+```
+
+Para consultar a versão preservada, use `asset.read` com a referência original e a
+autoridade atual. Para recuperar o pedido, use apenas `origin.recover(key)`. Com duas
+saídas e uma edição concorrente na segunda, a resposta humana pode ser
+`105 · Failed · root 0 · 1/2 delivered. Destination occupied. Existing file preserved.`
+O agente recebe a mesma estrutura em JSON com `effects` igual a `["published","occupied"]`.
+O trabalho interno do conversor fica desconhecido até confirmação da própria ferramenta.
+
+### Cinco axiomas
+
+1. **Sucesso.** Entregar o arquivo completo em nome livre. Preservar uma edição mesmo
+   quando ela aparece entre o preparo e a publicação. Se o nome estiver ocupado antes
+   do início, abrir a versão histórica ou escolher outro destino com uma nova chave.
+2. **Completude.** [Preservação](src/artifacts/delivery/preserve/mod.rs) retém uma referência
+   estável sem cópia ou salva a versão transitória antes de perdê-la.
+   [Publicação](src/artifacts/delivery/publish/mod.rs) prepara o conjunto e publica por
+   arquivo. [Recuperação](src/artifacts/delivery/request/mod.rs) consulta o registro da C1.
+   A entrega funciona com o Recorder desligado. O Cache continua adiado.
+3. **Invariantes.** O host vincula a intenção ao produtor, versões, pasta e nomes exatos.
+   A C1 registra a intenção antes dos efeitos, protege a geração da missão, autoriza cada
+   publicação e confirma o resultado. Sem confirmação, consultar a chave original.
+   Um arquivo visível sozinho não comprova a entrega. Um código de saída zero pode
+   coexistir com falha de entrega. Um arquivo publicado nunca é apagado para reverter o lote.
+4. **Qualidade.** Compartilhar `Budget` com o Recorder. Até 32 saídas por pedido,
+   reserva do conjunto antes da cópia e SHA-256 em blocos de 16 KiB na mesma passagem.
+   Cada entrega usa um temporário independente em diretório privado no volume de destino.
+   A ligação física cria exclusivamente o nome final. A remoção posterior retira só o
+   nome privado. A pendência conserva a reserva até `depot.retry()` concluir a limpeza.
+5. **Aceite.** A CI exige os casos de [preservação](tests/b4/preserve/mod.rs),
+   [concorrência e limpeza](tests/b4/publish/mod.rs) e recuperação. Em cópias temporárias
+   aceita uma tentativa errada, força sobrescrita e admite um pedido repetido. Cada
+   regressão precisa derrubar o respectivo caso antes da suíte restaurada. A medição
+   usa um [relatório real da QA](../docs/evidence/qualification-2026-12-03/runs/27685c8a/full-qa/negative/report.md)
+   e um [produtor controlado](tests/b4/cost.rs) que escapa texto em HTML. A falha
+   intencional da QA continua registrada.
+
+### Onde a garantia vale
+
+O host só qualifica o destino quando controla os ancestrais, a pasta privada, as permissões
+efetivas e o volume local com suporte a ligações exclusivas. No Windows isso inclui as ACLs
+herdadas. A C2 verifica novamente as condições observáveis antes de publicar. Os metadados
+ajudam a detectar mudanças. A garantia depende da custódia exclusiva do temporário.
+Se faltar essa garantia ou o produtor não permitir saída privada, passar `None` a
+`submit` como destino qualificado. A operação termina antes do início.
+
+Mantenha o proprietário das cópias e o orçamento ativos até a limpeza. A retenção da
+versão pertence ao catálogo do host. Descarte o objeto expirado em um worker e confira
+as pendências. O adaptador da C1 deve fazer a admissão durável e a consulta autenticada.
+B5 qualifica o rustdoc supervisionado, o reinício da origem e a integração real.

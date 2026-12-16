@@ -21,3 +21,5 @@ pub enum Access {
 
 pub mod recorder;
 pub mod source;
+
+pub mod budget;

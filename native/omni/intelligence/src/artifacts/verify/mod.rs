@@ -11,7 +11,7 @@ use std::{
     path::Path,
 };
 
-const BLOCK: usize = 16 * 1024;
+pub(super) const BLOCK: usize = 16 * 1024;
 
 /// The producer association is supplied by a trusted host, separately from the trace.
 /// The artifact includes the opaque ID, length and digest of the finalized version.
@@ -30,7 +30,8 @@ pub struct Version<'a> {
 }
 
 /// Never include file content, paths or private IDs in user-facing errors.
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum Error {
     /// No binding for this version.
     Unbound,
@@ -66,7 +67,7 @@ impl fmt::Display for Error {
 impl std::error::Error for Error {}
 
 impl Access {
-    fn require(self) -> Result<(), Error> {
+    pub(super) fn require(self) -> Result<(), Error> {
         match self {
             Self::Allowed => Ok(()),
             Self::Denied => Err(Error::Denied),

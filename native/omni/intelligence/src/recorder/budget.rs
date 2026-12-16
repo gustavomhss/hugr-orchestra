@@ -1,82 +1,17 @@
-//! Fixed reservations. A transferred batch stays charged to its original lease.
+//! Recorder admission under the shared C2 caps.
 use super::*;
-use std::sync::atomic::{AtomicUsize, Ordering};
-
-/// C2 resources in use or allowed. Payload accounting is separate from process RSS.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct Usage {
-    /// Reserved buffer and index bytes.
-    pub memory: usize,
-    /// Reserved private file bytes.
-    pub disk: usize,
-    /// Active operations.
-    pub io: usize,
-}
-struct Counter {
-    limit: usize,
-    used: AtomicUsize,
-}
-impl Counter {
-    fn new(limit: usize) -> Arc<Self> {
-        Arc::new(Self {
-            limit,
-            used: AtomicUsize::new(0),
-        })
+impl From<crate::budget::Limit> for Error {
+    fn from(_: crate::budget::Limit) -> Self {
+        Self::Limit
     }
-    fn take(self: &Arc<Self>, n: usize) -> Result<Permit> {
-        self.used
-            .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |u| {
-                u.checked_add(n).filter(|x| *x <= self.limit)
-            })
-            .map_err(|_| Error::Limit)?;
-        Ok(Permit(self.clone(), n))
-    }
-    fn read(&self) -> usize {
-        self.used.load(Ordering::Relaxed)
-    }
-}
-pub(super) struct Permit(Arc<Counter>, usize);
-impl Drop for Permit {
-    fn drop(&mut self) {
-        self.0.used.fetch_sub(self.1, Ordering::Relaxed);
-    }
-}
-/// Share one budget across admissions and worker operations. No global disk lock.
-#[derive(Clone)]
-pub struct Budget {
-    memory: Arc<Counter>,
-    disk: Arc<Counter>,
-    io: Arc<Counter>,
 }
 impl Budget {
-    /// Configure all three limits before admitting producers.
-    pub fn new(limit: Usage) -> Self {
-        Self {
-            memory: Counter::new(limit.memory),
-            disk: Counter::new(limit.disk),
-            io: Counter::new(limit.io),
-        }
-    }
-    /// Current charges including work in transit.
-    pub fn usage(&self) -> Usage {
-        Usage {
-            memory: self.memory.read(),
-            disk: self.disk.read(),
-            io: self.io.read(),
-        }
-    }
-    pub(super) fn worker(&self) -> Result<Permit> {
-        self.io.take(1)
-    }
-    pub(super) fn memory(&self, n: usize) -> Result<Permit> {
-        self.memory.take(n)
-    }
     /// Reserve a catalog entry, including a retained copy after a restart.
     /// The trusted catalog supplies the original grant independently of the files.
     pub fn retain(&self, directory: PathBuf, policy: Policy) -> Result<Recording> {
         let edges = policy.check()?;
         // Event bytes, raw edges, maximum frame/fragment headers, index, metadata and seal.
-        let disk = self.disk.take(EVENT_BYTES + edges + 2 * 1024 * 1024)?;
+        let disk = self.disk(EVENT_BYTES + edges + 2 * 1024 * 1024)?;
         Ok(Recording(Arc::new(Entry {
             directory,
             policy,
@@ -95,7 +30,7 @@ impl Budget {
         if p.expires <= now {
             return Err(Error::Expired);
         }
-        if self.io.limit == 0 {
+        if !self.enabled() {
             return Err(Error::Limit);
         }
         let recording = self.retain(directory, p)?;

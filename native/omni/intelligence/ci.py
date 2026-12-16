@@ -1,4 +1,4 @@
-"""B1, B2 and B3 gates. Called from native/omni by scripts/ci.mjs on all three runners."""
+"""B1 through B4 gates. Called from native/omni by scripts/ci.mjs on all three runners."""
 import json
 import os
 from pathlib import Path
@@ -81,6 +81,29 @@ B3_REQUIRED = {
     "store::missing_and_divergent_index_are_advisory",
 }
 
+B4_REQUIRED = {
+    "cost::controlled_report_on_local_volume",
+    "journey::same_key_observes_pending_before_and_after_link",
+    "journey::no_start_without_durable_intent_mission_or_guarantees",
+    "journey::historical_open_and_fresh_destination",
+    "journey::root_success_and_delivery_failure_are_separate",
+    "journey::missing_ack_never_means_repeat",
+    "preserve::exact_attempt_survives_replacement",
+    "preserve::stable_needs_no_copy_and_no_quota",
+    "preserve::incomplete_or_unbound_never_becomes_a_copy",
+    "preserve::offline_authority_and_expiry_are_independent",
+    "preserve::revocation_mid_read_blocks_the_next_chunk",
+    "publish::concurrent_edit_survives",
+    "publish::two_requests_one_winner",
+    "publish::modified_temporary_is_refused",
+    "publish::batch_keeps_its_worker_until_release",
+    "publish::immutable_copy_is_not_the_editable_inode",
+    "publish::all_prepared_before_first_link",
+    "publish::partial_delivery_never_erases_first_effect",
+    "publish::qualified_directory_and_equivalent_names",
+    "publish::cleanup_retry_keeps_disk_charge_and_user_bytes",
+}
+
 CONTROLS = [
     ("src/read/trace/parse.rs", "seq <= last", "seq < last",
      "trace::strict_sequence_even_when_both_events_are_samples"),
@@ -121,6 +144,17 @@ B3_CONTROLS = [
 ]
 
 
+B4_CONTROLS = [
+    ("src/artifacts/delivery/preserve/mod.rs", "p.binding == version", "p.binding.artifact.id == version.artifact.id",
+     "preserve::exact_attempt_survives_replacement"),
+    ("src/artifacts/delivery/publish/mod.rs", "fs::hard_link(temp, &item.destination)",
+     "fs::copy(temp, &item.destination).map(|_| ())", "publish::concurrent_edit_survives"),
+    ("src/artifacts/delivery/request/mod.rs", "if let Some(existing) = origin.claim(request)? {",
+     "if let Some(existing) = origin.claim(request)?.filter(|_| false) {",
+     "journey::same_key_observes_pending_before_and_after_link"),
+]
+
+
 def require(condition, message):
     if not condition:
         raise RuntimeError(message)
@@ -158,6 +192,8 @@ def controls(block, mutations):
                     f"Expected a failed assertion for {case}, got exit {code}\n{output}")
             path.write_text(original, encoding="utf-8")
             label = f"WP0{i}" if i <= 4 else "Actions"
+            if block == "b4":
+                label = ("WP01", "WP03", "WP04")[i-1]
             print(f"{block.upper()} {label} detected and reverted {case}", flush=True)
 
 
@@ -169,19 +205,20 @@ def suite():
         if not line.startswith("{"):
             continue
         record = json.loads(line)
-        if (record.get("reason") == "compiler-artifact" and record["target"]["name"] in ("b1", "b2", "b3")
+        if (record.get("reason") == "compiler-artifact" and record["target"]["name"] in ("b1", "b2", "b3", "b4")
                 and "test" in record["target"]["kind"] and record["executable"]):
             name = record["target"]["name"]
             require(name not in binaries, f"Ambiguous {name} program")
             binaries[name] = record["executable"]
     passed = re.findall(r"^test ([\w:]+) \.\.\. ok\r?$", output, re.MULTILINE)
-    require(len(binaries) == 3, "Missing test program")
+    require(len(binaries) == 4, "Missing test program")
     require(not re.search(r"\b[1-9]\d* (?:ignored|filtered out)", output), "Incomplete test selection")
     require(all(passed.count(case) == 1 for case in REQUIRED), f"Missing or duplicate case. Passed {passed}")
     require(all(passed.count(case) == 1 for case in B2_REQUIRED), f"Missing or duplicate B2 case. Passed {passed}")
     require(all(passed.count(case) == 1 for case in B3_REQUIRED), f"Missing or duplicate B3 case. Passed {passed}")
+    require(all(passed.count(case) == 1 for case in B4_REQUIRED), f"Missing or duplicate B4 case. Passed {passed}")
     for case in sorted(passed):
-        print("B3 pass" if case in B3_REQUIRED else "B2 pass" if case in B2_REQUIRED else "B1 pass", case)
+        print("B4 pass" if case in B4_REQUIRED else "B3 pass" if case in B3_REQUIRED else "B2 pass" if case in B2_REQUIRED else "B1 pass", case)
     for line in output.splitlines():
         if line.startswith(("B2-GET ", "B2-HOST ", "B3-SEEK ", "B3-DIAG ")):
             print(line)
@@ -222,11 +259,15 @@ def windows_sample(args, env, marker):
                 child.kill()
 
 
-def sample(binary, mode=None, blocks=0, recorder=False):
+def sample(binary, mode=None, blocks=0, recorder=False, delivery=False):
     case = "cost::bounded_delivery_under_load" if mode else JOURNEY
     marker = b"B2-LOAD " if mode else b"C2-JOURNEY "
     env = {**os.environ, "FABRIC_B1_SAMPLE_RSS": "1"}
-    if recorder:
+    if delivery:
+        case = "cost::controlled_report_on_local_volume"
+        marker = b"B4-LOAD "
+        env.update(FABRIC_B4_SAMPLE="1")
+    elif recorder:
         case = "cost::bounded_recording_under_load"
         marker = b"B3-LOAD "
         env.update(FABRIC_B3_MODE=mode, FABRIC_B3_BLOCKS=str(blocks))
@@ -247,11 +288,42 @@ def sample(binary, mode=None, blocks=0, recorder=False):
     lines = re.findall(marker + rb"([^\r\n]+)", out)
     require(peak > 0 and len(lines) == 1 and b"1 passed" in out, "Incomplete journey sample")
     result = {key: int(value) for key, value in re.findall(r"(\w+)=(\d+)", lines[0].decode("ascii"))}
+    if delivery:
+        n = result["version_bytes"]
+        require(len(result) == 11 and n > 0 and result["residual"] == 0, "Bad delivery sample")
+        require(n == result["read_per_copy"] == result["written_per_copy"] and result["disk"] == n*2,
+                "Unexpected copy or disk accounting")
+        return {**result, "peak_rss_bytes": peak, "process_cpu_ns": cpu_ns}
     if mode:
         require(result["blocks"] == blocks and result["residual"] == 0 and len(result) == (9 if recorder else 10), "Bad load sample")
         return {**result, "peak_rss_bytes": peak, "process_cpu_ns": cpu_ns}
     require(result["report_bytes"] == 5 and len(result) == 6, "Invalid measurement")
     return {**result, "peak_rss_bytes": peak}
+
+
+def delivery_volume():
+    # Use the same runner directory for the probe, competing writers and load sample.
+    root = Path(tempfile.gettempdir()).resolve()
+    os.environ["FABRIC_B4_VOLUME"] = str(root)
+    with tempfile.TemporaryDirectory(dir=root) as temp:
+        original = Path(temp) / "private"
+        dest = Path(temp) / "editable"
+        original.write_bytes(b"original")
+        original.chmod(0o600)
+        os.link(original, dest)
+        require(os.path.samefile(original, dest), "Missing hard link support")
+        require(os.access(dest, os.R_OK | os.W_OK), "Delivery permissions missing")
+        try:
+            os.link(original, dest)
+        except FileExistsError:
+            pass
+        else:
+            raise RuntimeError("Volume did not refuse a second link")
+        original.unlink()
+        require(dest.read_bytes() == b"original", "Removal changed delivered bytes")
+        dest.write_bytes(b"edited")
+        require(dest.read_bytes() == b"edited", "Delivery is not editable")
+        print("B4 volume", sys.platform, root.stat().st_dev, "hard_link exclusive editable", flush=True)
 
 
 def main():
@@ -268,6 +340,9 @@ def main():
     controls("b2", B2_CONTROLS)
     print("B3 source", head, sys.platform, MANIFEST, PACKAGE, flush=True)
     controls("b3", B3_CONTROLS)
+    print("B4 source", head, sys.platform, MANIFEST, PACKAGE, flush=True)
+    delivery_volume()
+    controls("b4", B4_CONTROLS)
     binaries = suite()
     rows = []
     for i in range(30):
@@ -287,6 +362,9 @@ def main():
         for blocks in (256, 2560):
             print("B3 load", mode, json.dumps(sample(binaries["b3"], mode, blocks, recorder=True)))
     print("B3 verified", head, sys.platform, f"{len(B3_REQUIRED)} required cases, 4 controls, 6 release samples")
+
+    print("B4 load", json.dumps(sample(binaries["b4"], delivery=True)))
+    print("B4 verified", head, sys.platform, f"{len(B4_REQUIRED)} required cases, 3 controls, 1 release sample")
 
 
 if __name__ == "__main__":
