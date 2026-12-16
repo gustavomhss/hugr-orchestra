@@ -12,8 +12,7 @@
 // window; this check requires their exact source/package/file/block/command receipts and completed restoration on Linux.
 // On macOS/Windows only those recipes are explicitly N/A, never counted as run. All other blocks use run.mjs on every OS.
 // Release qualification requires the Linux execution receipts as well as the portable blocks on all three OSes.
-// Not run: `text` blocks (sample output) and, until the release publishes the package, exactly the
-// install line(s) of the Install block of the two READMEs (PRE_RELEASE_INSTALL), each printed as "not run (pre-release install)".
+// Text and TOML blocks supply example output and Rust dependencies.
 //
 //   node scripts/readme-check/check.mjs [--root <where the docs are>] [--repo <the checkout they run against>]
 //        [--timeout-ms <per block, default 120000>] [--static] [files...]
@@ -30,7 +29,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { commands, extract, isPreReleaseInstall, isRun, validate } from "./blocks.mjs";
+import { extract, isRun, validate } from "./blocks.mjs";
 import { Unrunnable, runBlocks } from "./run.mjs";
 import { LINUX_SERVICE_REASON, planServiceBlocks, requireServiceReceipt, serviceMode } from "./service.mjs";
 
@@ -115,7 +114,6 @@ function main() {
     try { serviceMode(block, root); } catch (error) { violations.push(error.message); }
   }
   const toRun = blocks.filter(isRun);
-  const skipped = blocks.filter(isPreReleaseInstall).flatMap((b) => commands(b.code).map((c) => c.line));
   let executed = false;
   let service = [];
   let notApplicable = [];
@@ -137,19 +135,18 @@ function main() {
     : staticOnly ? "none (static rules only)" : "none (validation failed)";
   const text = blocks.filter((b) => b.lang === "text").length;
   const toml = blocks.filter((b) => b.lang === "toml").length;
-  const note = `${blocks.length} blocks in ${docs.length} files; ran: ${ran}; service blocks with verified execution receipts ${service.length}; N/A Linux/systemd Bash recipes ${notApplicable.length}; not run: text ${text}, toml ${toml} (the rust blocks' dependencies), pre-release install lines ${skipped.length}`;
-  return { violations, note, skipped, notApplicable };
+  const note = `${blocks.length} blocks in ${docs.length} files; ran: ${ran}; service blocks with verified execution receipts ${service.length}; N/A Linux/systemd Bash recipes ${notApplicable.length}; not run: text ${text}, toml ${toml} (the rust blocks' dependencies)`;
+  return { violations, note, notApplicable };
 }
 
 try {
-  const { violations, note, skipped, notApplicable } = main();
+  const { violations, note, notApplicable } = main();
   const show = violations.length > 0 ? console.error : console.log;
   if (violations.length > 0) {
     for (const v of violations) console.error(`readme-check: FAIL ${v}`);
     console.error(`readme-check: ${violations.length} failure(s); ${note}`);
   } else console.log(`readme-check: OK, ${note}`);
   for (const block of notApplicable) show(`readme-check: N/A ${block.file}:${block.line}: ${LINUX_SERVICE_REASON}`);
-  for (const line of skipped) show(`readme-check: not run (pre-release install): ${line}`);
   if (violations.length > 0) process.exit(1);
 } catch (e) {
   console.error(`readme-check: CANNOT RUN ${e instanceof Unrunnable ? e.message : (e?.stack ?? e)}`);

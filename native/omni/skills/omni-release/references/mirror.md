@@ -1,6 +1,6 @@
 # The GitHub mirror
 
-The source of truth is HuGR Orchestra at **`native/omni`**. `github.com/gustavomhss/hugr-omni` is its read-only
+The source of truth is HuGR Orchestra at **`native/omni`**. `github.com/gustavomhss/hugr-fabric` is its read-only
 mirror. The [integration plan](../../../docs/orchestra-integration.md) records the original owner decision from
 2026-10-06, when the canonical path was `packages/omni`; that historical path is still valid when replaying old
 commits. New work belongs in `native/omni`.
@@ -79,7 +79,7 @@ The job names the reason in its error line.
 
 ```text
 ssh-keygen -t ed25519 -N "" -C "orchestra omni-mirror" -f omni-mirror-key
-gh repo deploy-key add omni-mirror-key.pub --repo gustavomhss/hugr-omni --title "orchestra omni-mirror" --allow-write
+gh repo deploy-key add omni-mirror-key.pub --repo gustavomhss/hugr-fabric --title "orchestra omni-mirror" --allow-write
 gh secret set OMNI_MIRROR_DEPLOY_KEY --repo gustavomhss/hugr-orchestra < omni-mirror-key
 rm omni-mirror-key omni-mirror-key.pub
 ```

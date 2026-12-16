@@ -1,6 +1,8 @@
 # npm publisher preparation
 
-Status: **PUBLISHER PREPARED; NPM TRUSTED CONFIGURATIONS NOT VERIFIED**.
+[0.1.0 is published](evidence/releases/0.1.0/current.md). K4 is advisory only for that locked
+release. This historical preparation record predates publication and the mirror rename. Recheck
+the repository and workflow identity for any future release.
 
 This procedure prepares W21's publication step. The [scoped content lock](evidence/releases/0.1.0/scoped-release-lock.json)
 fixes all nine tarballs and records their applicable evidence. [RELEASING.md](../RELEASING.md) owns the

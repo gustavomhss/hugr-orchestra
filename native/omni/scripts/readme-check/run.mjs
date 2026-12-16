@@ -5,6 +5,7 @@
 // sh    simple commands (blocks.mjs), run without a shell in the repository root, as in a checkout, with CARGO_TARGET_DIR
 //       pointing into this run's scratch directory: `cargo build --release -p omni-supervisor` in the README builds the
 //       supervisor there, and nothing already in target/ is relied on.
+//       The README install commands are alternative package managers. Each installs into its own fresh project.
 // ts    type-checked against bindings/node/index.d.ts and the Node 22 types (`@types/node`, as in a reader's project) and
 //       compiled by TypeScript 5 (npm installs both once into a cache dir; `await using` does not parse on Node 22
 //       otherwise), then run by the `node` that runs this script, with
@@ -28,6 +29,7 @@ import { commands } from "./blocks.mjs";
 
 const fixture = join(dirname(fileURLToPath(import.meta.url)), "fixture");
 const EXE = process.platform === "win32" ? ".exe" : "";
+const INSTALL_RUNTIMES = { bun: "bun@1.4.5", deno: "deno@2.9.6" };
 
 /** A tool or input the runner needs is missing: exit 2. */
 export class Unrunnable extends Error {}
@@ -121,14 +123,38 @@ function execute(block, cmd, args, cwd, env, ms, hint = "") {
   return null;
 }
 
-/** The `sh` blocks, one simple command at a time, in the repository root. */
+/** Keep each install independent of the checkout and the other package managers, even for absolute doc paths. */
+export function installProject(argv, work, env) {
+  const [program, action, ...args] = argv;
+  if (!(program === "npm" && action === "install") &&
+      !(Object.hasOwn(INSTALL_RUNTIMES, program) && action === "add")) return null;
+  const cwd = mkdtempSync(join(work, "consumer-"));
+  const home = join(cwd, "home");
+  mkdirSync(home);
+  writeFileSync(join(cwd, "package.json"), '{"name":"omni-docs-install","private":true}\n');
+  const local = Object.fromEntries(Object.entries(env).filter(([name]) =>
+    !/^(?:home|userprofile|npm_config_.*|npm_token|node_auth_token|bun_install.*|deno_dir|xdg_.*)$/i.test(name)));
+  Object.assign(local, {
+    HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: home, XDG_CACHE_HOME: join(work, "cache"),
+    npm_config_cache: join(work, "npm"), npm_config_userconfig: join(home, ".npmrc"),
+    npm_config_audit: "false", npm_config_fund: "false", BUN_INSTALL_CACHE_DIR: join(work, "bun"),
+    DENO_DIR: join(work, "deno"), DENO_NO_UPDATE_CHECK: "1",
+  });
+  const command = program === "npm" ? argv
+    : ["npm", "exec", "--yes", "--package", INSTALL_RUNTIMES[program], "--", program, action, ...args];
+  return { command, cwd, env: local };
+}
+
+/** Run simple commands in the checkout, except package installs in fresh consumer projects. */
 function runSh(blocks, work, env, ms, repo) {
   const out = [];
   const shEnv = { ...env, CARGO_TARGET_DIR: join(work, "target") };
   for (const b of blocks) {
     for (const c of commands(b.code)) {
-      const [program, ...args] = c.argv;
-      const r = sh(program, args, { cwd: repo, env: shEnv, timeout: Math.max(ms, 600_000), killSignal: "SIGKILL" });
+      const project = installProject(c.argv, work, shEnv);
+      const [bin, ...binArgs] = project?.command ?? c.argv;
+      const r = sh(bin, binArgs, { cwd: project?.cwd ?? repo, env: project?.env ?? shEnv,
+        timeout: Math.max(ms, 600_000), killSignal: "SIGKILL" });
       const failed =
         r.error?.code === "ETIMEDOUT" ? "did not finish in time (a hang is a failure)" : r.status !== 0 ? `exited ${r.status ?? r.signal}\n${tail(`${r.stdout}\n${r.stderr}`)}` : null;
       if (failed) {
