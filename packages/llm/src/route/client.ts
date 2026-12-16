@@ -9,7 +9,7 @@ import type { Framing } from "./framing"
 import { HttpTransport } from "./transport"
 import type { Transport, TransportRuntime } from "./transport"
 import { WebSocketExecutor } from "./transport"
-import type { Protocol } from "./protocol"
+import type { Protocol, StreamDiagnostics } from "./protocol"
 import { applyCachePolicy } from "../cache-policy"
 import * as ProviderShared from "../protocols/shared"
 import type { LLMError, PreparedRequestOf, ProtocolID, ProviderOptions } from "../schema"
@@ -281,18 +281,22 @@ function makeFromTransport<Body, Prepared, Frame, Event, State>(
         }),
       streamPrepared: (prepared: Prepared, request: LLMRequest, runtime: TransportRuntime) => {
         const route = `${request.model.provider}/${request.model.route.id}`
-        const events = routeInput.transport
-          .frames(prepared, request, runtime)
-          .pipe(
+        return Stream.suspend(() => {
+          // Each subscription owns its response context, even for a reused prepared request.
+          const response: { current?: StreamDiagnostics } = {}
+          const terminal = { seen: false }
+          return routeInput.transport.frames(prepared, request, {
+            ...runtime,
+            onResponse: (details) => {
+              response.current = details
+              runtime.onResponse?.(details)
+            },
+          }).pipe(
             Stream.mapEffect(decodeEvent(route)),
             protocol.stream.terminal ? Stream.takeUntil(protocol.stream.terminal) : (stream) => stream,
-          )
-        return Stream.suspend(() => {
-          const terminal = { seen: false }
-          return events.pipe(
             Stream.mapAccumEffect(
               () => protocol.stream.initial(request),
-              protocol.stream.step,
+              (state, event) => protocol.stream.step(state, event, response.current),
               protocol.stream.onHalt ? { onHalt: protocol.stream.onHalt } : undefined,
             ),
             Stream.tap((event) =>
