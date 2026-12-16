@@ -76,7 +76,7 @@ def failed(item):
 def compare(opener, child, url):
     # Both clients see the very same responses, including any intermediate failed job.
     start = time.monotonic_ns()
-    sha = decision = None
+    sha = decision = observed = None
     size = 0
     for n in range(1, LIMIT + 1):
         if n > 1:
@@ -93,8 +93,7 @@ def compare(opener, child, url):
         require(attempt["head_sha"] == sha, "Attempt SHA changed")
         ended = status == "completed"
         failure = failed(attempt) or any(failed(j) or any(map(failed, j.get("steps") or [])) for j in page["jobs"])
-        require(n != 1 or not failure, "Failure already present before arming the live wait")
-        if n > 1 and (failure or ended) and decision is None:
+        if (failure or ended) and decision is None:
             decision = n
         baseline = time.monotonic_ns() - received
         row = json.dumps([tick, attempt, page, failure], separators=(",", ":")).encode("ascii")
@@ -105,13 +104,16 @@ def compare(opener, child, url):
         match = re.search(rb"OBSERVE round=(\d+) updates=(\d+) delivered=(true|false) gets=(\d+) wakes=(\d+) processing_ns=(\d+)", line)
         require(match and int(match[1]) == n and int(match[4]) == 2*n and
                 (match[3] == b"true") == (decision is not None), "Host and Observe decisions differ")
+        if match[3] == b"true" and observed is None:
+            observed = n
         print(match[0].decode("ascii"), "status", status, "jobs", page["total_count"], "t_ms", tick,
               "host_ns", baseline, "with_ipc_ns", time.monotonic_ns() - received, flush=True)
         if ended:
             require(attempt["conclusion"] and all(j["status"] == "completed" for j in page["jobs"]),
                     "Missing final verdict or unfinished jobs")
             return dict(target=url, target_sha=sha, conclusion=attempt["conclusion"], rounds=n, pages=n, gets=2*n,
-                        bytes=size, host_delivery=decision, observe_delivery=decision, updates=int(match[2]),
+                        bytes=size, host_delivery=decision, observe_delivery=observed,
+                        initial_failure=decision == 1, updates=int(match[2]),
                         wakes=int(match[5]), cadence_s=CADENCE, elapsed_ms=tick, model_calls=None, tokens=None)
     raise RuntimeError("No terminal evidence within the observation budget")
 

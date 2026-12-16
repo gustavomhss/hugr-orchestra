@@ -31,6 +31,29 @@ fn follow_attempt_to_end() {
                 ]),
             ],
         );
+        // Admission may race a job failure. Report the known failure immediately,
+        // then require a later change and terminal evidence on the surviving reader.
+        let partial = page(1, vec![job(1, 1, Some("failure"))]);
+        follow(
+            &format!("{URL}/attempts/1"),
+            [
+                json!([0, running, partial, true]),
+                json!([6000, running, partial, true]),
+                json!([12000, run(1, "completed", Some("failure")), partial, true]),
+            ],
+        );
+        follow(
+            &format!("{URL}/attempts/1"),
+            [
+                json!([0, running, jobs, false]),
+                json!([
+                    6000,
+                    run(1, "completed", Some("success")),
+                    page(1, vec![job(1, 1, Some("success"))]),
+                    false
+                ]),
+            ],
+        );
     }
 }
 
@@ -96,9 +119,16 @@ fn follow(url: &str, rounds: impl IntoIterator<Item = Value>) {
         if index == 0 {
             let id = hub.join(url, G).unwrap();
             assert_eq!((hub.usage().0, hub.usage().1), (1, 2));
-            consume(&mut hub, id, now);
-            wait = Some(Wait::new(id, Goal::FailureOrEnd, now + 1_800_000, now + 30_000, 60));
-            subscription = Some(id);
+            let initial = consume(&mut hub, id, now);
+            if failed {
+                assert!(initial.contains("falha em") && initial.contains("resultado global desconhecido"));
+                delivered = true;
+                hub.leave(id);
+                assert_eq!(hub.usage().1, 1);
+            } else {
+                wait = Some(Wait::new(id, Goal::FailureOrEnd, now + 1_800_000, now + 30_000, 60));
+                subscription = Some(id);
+            }
         }
         let notify = index > 0 && !delivered && (failed || ended);
         if let Some(w) = wait.as_mut() {

@@ -55,6 +55,12 @@ def verdict(head, rows):
                       or not matches[0].get("binaries") or not matches[0].get("run")):
                     missing.append(key)
         result[group] = {"failed": failed, "pending": missing}
+    linked = [r for r in rows if r.get("system") in SYSTEMS and r.get("sha") == head]
+    targets = {(r.get("target"), r.get("target_sha"), r.get("conclusion"))
+               for r in linked if r.get("live_transition") == "passed"}
+    runs = {r.get("run") for r in linked if "suite" in r or "live_transition" in r}
+    if len(targets) != 1 or not all(next(iter(targets))) or len(runs) != 1:
+        result["external"]["pending"].append("matching run, target, revision and outcome")
     result["status"] = ("failed" if any(x["failed"] for x in result.values()) else
                         "pending" if any(x["pending"] for x in result.values()) else "approved")
     return result
@@ -62,16 +68,18 @@ def verdict(head, rows):
 
 def check_verdict():
     proof = {k: "passed" for keys in GROUPS.values() for k in keys}
+    proof.update(target="attempt1", target_sha="source", conclusion="success")
     rows = [dict(proof, system=s, sha="candidate", run="fixture", binaries="fixture") for s in SYSTEMS]
     require(verdict("candidate", rows)["status"] == "approved", "Complete fixture rejected")
     separate = []
     for row in rows:
         core = row.copy()
-        external = {field: core.pop(field) for field in GROUPS["external"]}
+        external = {field: core.pop(field) for field in (*GROUPS["external"], "target", "target_sha", "conclusion")}
         separate.extend([core, dict(external, system=row["system"], sha="candidate", run="fixture", binaries="fixture")])
     require(verdict("candidate", separate)["status"] == "approved", "Independent Observe job rejected")
     require(verdict("candidate", separate[:-1])["status"] == "pending", "Missing Observe job accepted")
-    for change in (None, {"sha": "old"}, {"K6": None}, {"binaries": None}, {"live_transition": None}):
+    for change in (None, {"sha": "old"}, {"K6": None}, {"binaries": None}, {"live_transition": None},
+                   {"target": "attempt2"}, {"target_sha": "wrong"}, {"run": "other"}, {"conclusion": "failure"}):
         copy = rows[:-1] if change is None else [*rows[:-1], {**rows[-1], **change}]
         answer = verdict("candidate", copy)
         require(answer["status"] == "pending", "Incomplete fixture accepted")
