@@ -1,7 +1,8 @@
 import { AgentV2 } from "../../agent"
 import { AgentPrompt } from "../../agent/prompt"
 import { SkillGuidance } from "../../skill/guidance"
-import { SystemContext } from "../../system-context"
+import type { SystemContext } from "../../system-context"
+import { projectCatalogs } from "../../system-context/algebra"
 import type { SessionMessage } from "../message"
 import { GOVERNED_PLAYBOOK } from "./execution-host"
 
@@ -24,7 +25,7 @@ const sections = AgentPrompt.maestro.trimEnd().split(/\n\n(?=# )/).map((text) =>
 }))
 
 function available(tools: ReadonlySet<string>, system: SystemContext.Generation) {
-  return SystemContext.projectCatalogs(system, {
+  return projectCatalogs(system, {
     "maestro/team": () => tools.has("task") ? undefined : "",
     "maestro/guide": () => tools.has("skill") ? undefined : "",
     "core/skill-guidance": (text, value) => tools.has("skill") ? SkillGuidance.compact(text, value) : "",
