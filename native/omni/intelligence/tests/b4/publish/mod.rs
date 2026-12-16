@@ -249,27 +249,26 @@ fn cleanup_retry_keeps_disk_charge_and_user_bytes() {
     let batch = target
         .prepare(&[output(&asset, "report")], &a, &mut Usage::default())
         .unwrap();
-    #[cfg(windows)]
-    let mut hold = None;
-    #[cfg(unix)]
-    let moved = area.root.join("paused");
+    // An open handle to the public link need not prevent unlinking another name.
+    // Obstruct the private leaf deterministically and verify cleanup refuses the substitute.
+    let private = fs::read_dir(&area.private).unwrap().next().unwrap().unwrap().path();
+    let moved = area.private.join("paused");
+    let marker = private.join("unrelated");
     let result = batch.publish(&a, |_, effect| {
         assert_eq!(effect, Effect::Published);
-        #[cfg(unix)]
-        fs::rename(&area.private, &moved).unwrap();
-        #[cfg(windows)]
-        {
-            use std::os::windows::fs::OpenOptionsExt;
-            hold = Some(fs::File::options().read(true).share_mode(0).open(&path).unwrap());
-        }
+        fs::rename(&private, &moved).unwrap();
+        fs::create_dir(&private).unwrap();
+        fs::write(&marker, b"untouched").unwrap();
         true
     });
     assert_eq!((result.pending, d.pending(), budget.usage().disk), (1, 1, 5));
     assert_eq!(result.effects, [Effect::Published]);
-    #[cfg(unix)]
-    fs::rename(&moved, &area.private).unwrap();
-    #[cfg(windows)]
-    drop(hold);
+    assert_eq!(d.retry(), Ok(1));
+    assert_eq!(budget.usage().disk, 5);
+    assert_eq!(fs::read(&marker).unwrap(), b"untouched");
+    fs::remove_file(marker).unwrap();
+    fs::remove_dir(&private).unwrap();
+    fs::rename(&moved, &private).unwrap();
     fs::write(&path, b"edited").unwrap();
     assert_eq!(d.retry(), Ok(0));
     assert_eq!(fs::read(path).unwrap(), b"edited");
@@ -323,4 +322,42 @@ fn batch_keeps_its_worker_until_release() {
     drop(batch);
     assert_eq!((area.count(), budget.usage()), (0, Caps::default()));
     assert_eq!(fs::read_dir(&area.public).unwrap().count(), 0);
+}
+
+#[test]
+fn open_recipient_does_not_change_delivery() {
+    let area = Area::new();
+    let budget = Budget::new(CAPS);
+    let d = area.depot(&budget);
+    let target = d.target(&area.public, true).unwrap();
+    let a = Auth::new();
+    let meta = artifact("report", b"hello");
+    let asset = stable(&d, version(&meta, "105"), &area.source);
+    let path = area.public.join("report");
+    let batch = target
+        .prepare(&[output(&asset, "report")], &a, &mut Usage::default())
+        .unwrap();
+    let mut hold = None;
+    let result = batch.publish(&a, |_, effect| {
+        assert_eq!(effect, Effect::Published);
+        let mut options = fs::File::options();
+        options.read(true);
+        #[cfg(windows)]
+        {
+            use std::os::windows::fs::OpenOptionsExt;
+            options.share_mode(0);
+        }
+        hold = Some(options.open(&path).unwrap());
+        true
+    });
+    assert_eq!(result.effects, [Effect::Published]);
+    let remaining = area.count();
+    assert_eq!(
+        (result.pending, d.pending(), budget.usage().disk),
+        (remaining, remaining, 5 * remaining)
+    );
+    drop(hold);
+    assert_eq!(d.retry(), Ok(0));
+    assert_eq!(fs::read(&path).unwrap(), b"hello");
+    assert_eq!((area.count(), budget.usage()), (0, Caps::default()));
 }

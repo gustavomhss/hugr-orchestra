@@ -102,6 +102,7 @@ B4_REQUIRED = {
     "publish::partial_delivery_never_erases_first_effect",
     "publish::qualified_directory_and_equivalent_names",
     "publish::cleanup_retry_keeps_disk_charge_and_user_bytes",
+    "publish::open_recipient_does_not_change_delivery",
 }
 
 CONTROLS = [
