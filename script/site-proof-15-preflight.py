@@ -59,7 +59,7 @@ PRESERVED = {
     ".github/actions/setup-bun/action.yml", ".github/actions/omni-binaries/action.yml",
     ".github/actions/ripgrep/action.yml", ".github/workflows/site-task-proof.yml",
     "packages/script/src/ci-install-inputs.ts", "packages/script/src/ci-install-lock.ts",
-    "script/spawn-allowlist.json", "script/site-debit-fixture.py",
+    "script/spawn-allowlist.json", "script/site-debit-fixture.py", "script/site_debit_contract.py",
     "script/site-task-proof-04.py", "script/site-task-proof-04.md",
     "script/site-proof-sandbox.ts", "packages/core/script/site-proof-sandbox.ts",
     "script/site-proof-05-preflight.py", "script/site-task-proof-05.py",

@@ -1,4 +1,5 @@
 """One finite native Orchestra task; every output is observed, including blocked runs."""
+from site_debit_contract import TEST_ARGV, TEST_COMMAND, verify_baseline, verify_probe
 from site_proof_watch import observe
 from site_proof_card import verify_card
 from site_proof_review import session_binding, verify_review
@@ -150,6 +151,7 @@ def main():
     qualification = json.loads(qualification_path.read_text()) if qualification_path.exists() else {}
     if (hashlib.sha256(initial.encode()).hexdigest() != "97bb60fe4e29d9d987b76c1cba2961b1abb7415b93a2e4a7db37e8d10c817a75"
             or hashlib.sha256(tests.encode()).hexdigest() != "2e19daece59a788703ed9ecc558b2cc724bfc373db380685752a398344363629"
+            or qualification.get("testCommand") != TEST_COMMAND
             or qualification.get("passed") is not True
             or qualification.get("testsSHA256") != hashlib.sha256(tests.encode()).hexdigest()):
         RECEIPT["status"] = "blocked-fixture-qualification"
@@ -173,12 +175,10 @@ def main():
     RECEIPT["testsSHA256Before"] = hashlib.sha256(tests.encode()).hexdigest()
     write("debit-before.py", initial)
     write("test_debit.py", tests)
-    baseline, _, failures = command([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], cwd=project, name="baseline")
+    baseline, _, failures = command(TEST_ARGV, cwd=project, name="baseline")
     RECEIPT["stages"]["baseline"] = baseline
-    if (baseline["exitCode"] != 1 or "Ran 7 tests " not in failures
-            or sorted(re.findall(r"^FAIL: (test_[a-z_]+) ", failures, re.MULTILINE))
-            != qualification["controls"][0]["expectedFailures"] or "ERROR:" in failures):
-        raise RuntimeError("The declared initial regression did not fail")
+    expected = qualification["controls"][0]["expectedFailures"]
+    verify_baseline(baseline["exitCode"], failures, expected)
 
     # The native server needs this provider key; unrelated runner credentials are not inherited.
     env = {name: value for name, value in os.environ.items()
@@ -206,8 +206,7 @@ def main():
             "api": {"id": MODEL_ID, "type": "aisdk", "package": "@openrouter/ai-sdk-provider",
                     "settings": {"generation": {"maxTokens": 4096}}}}}}},
         "permissions": [{"action": "bash", "resource": "*", "effect": "deny"},
-                        {"action": "bash", "resource": "python -m unittest discover -s tests -v", "effect": "allow"},
-                        {"action": "bash", "resource": "python3 -m unittest discover -s tests -v", "effect": "allow"},
+                        {"action": "bash", "resource": TEST_COMMAND, "effect": "allow"},
                         {"action": "bash", "resource": "git status --short", "effect": "allow"},
                         {"action": "bash", "resource": "git diff", "effect": "allow"},
                         {"action": "bash", "resource": "git diff -- debit.py", "effect": "allow"},
@@ -234,8 +233,8 @@ def main():
             RECEIPT["status"] = "blocked-review-dependency"
             checkpoint()
             return
-    sandbox, sandbox_output, _ = command(
-        ["bun", "--no-env-file", "--config=/dev/null", str(ROOT / "script/site-proof-sandbox.ts"), str(project)],
+    sandbox, sandbox_output, sandbox_errors = command(
+        ["bun", "--no-env-file", "--config=/dev/null", str(ROOT / "script/site-proof-sandbox.ts"), str(project), "--debit-tests"],
         env=probe_env, timeout=240, name="sandbox-preflight")
     RECEIPT["stages"]["sandboxPreflight"] = sandbox
     checkpoint()
@@ -244,7 +243,9 @@ def main():
         checkpoint()
         return
     sandbox_record = json.loads(sandbox_output.strip().splitlines()[-1])
-    if sandbox_record.get("status") != "ready" or sandbox_record.get("providerCalls") != 0:
+    try:
+        verify_probe(sandbox_record, sandbox_errors, expected)
+    except RuntimeError:
         RECEIPT["status"] = "blocked-sandbox-preflight-unverified"
         checkpoint()
         return
@@ -272,10 +273,10 @@ Prepare bookkeeping through the real tools, in this order:
 3. board_issue with {{"project":"DEBIT","title":"Make the debit atomic","body":"Implement the frozen debit transaction contract in debit.py only; reproduce and pass all seven existing checks, then return the actual patch and limits for independent review.","type":"bug","estimate":"s","seat":"backend","reason":"Track this single bounded implementation"}}. Read the real returned issue.number and issue.ref.
 4. Call board_read using only the card field. Copy the exact string from issue.ref returned in step 3 into card. Omit project and issue. Do not use the numeric board_read suggestion. Stop if the reference is missing. Match the returned page to issue.id, issue.number and issue.ref before dispatch. Stop immediately on any error.
 5. Immediately after the successful card read and identity check in step 4, your very next tool call must be task. Make no intervening tool calls, including read, searches or shell commands. The backend must inspect the files first. Call task with subagent_type="backend", card equal to the returned issue.ref, writePaths=["debit.py"], a short description and the assignment below. The card is mandatory. Do not call task without it. Do not create a new worktree: this repository is already isolated.
-Backend assignment: reproduce the frozen ledger-failure regression with python -m unittest discover -s tests -v; fix only debit.py using the Python standard library; run the same checks and return the actual change, commands, outcomes and remaining limits. The connection is initially outside a transaction and debit owns its transaction. Success commits both writes; failure rolls back and closes the writer transaction. A later commit or next debit on the same connection must not persist a partial earlier debit. Preserve invalid-amount and insufficient-funds behavior. Read AGENTS.md and the immutable tests. Do not change tests or AGENTS.md, commit, push, create a branch, install dependencies, inspect environment variables, access the network or any path outside this fixture.
+Backend assignment: reproduce the frozen ledger-failure regression with {TEST_COMMAND}; fix only debit.py using the Python standard library; run the same checks and return the actual change, commands, outcomes and remaining limits. The connection is initially outside a transaction and debit owns its transaction. Success commits both writes; failure rolls back and closes the writer transaction. A later commit or next debit on the same connection must not persist a partial earlier debit. Preserve invalid-amount and insufficient-funds behavior. Read AGENTS.md and the immutable tests. Do not change tests or AGENTS.md, commit, push, create a branch, install dependencies, inspect environment variables, access the network or any path outside this fixture.
 After the backend task returns, inspect its real result. If blocked, stop. Run the frozen checks yourself and bind the local result using the five bash calls below in order.
 Use exactly one command per bash call. Wait for exit code 0 before sending the next call. Never combine commands with &&, ||, pipes, semicolons or newlines. Do not run calls in parallel. On failure or refusal, stop and report it without retrying.
-Bash call 1: python -m unittest discover -s tests -v
+Bash call 1: {TEST_COMMAND}
 Bash call 2: git status --short
 Bash call 3: git diff -- debit.py
 Bash call 4: git add -- debit.py
@@ -352,7 +353,7 @@ Finally report implementation child identity, changed files, exact observed chec
     except (ValueError, TypeError, KeyError) as error:
         RECEIPT["cardBindingError"] = sanitized(str(error))
 
-    final, _, final_log = command([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], cwd=project, name="final-tests")
+    final, _, final_log = command(TEST_ARGV, cwd=project, name="final-tests")
     RECEIPT["stages"]["finalTests"] = final
     final_tests = (project / "tests/test_debit.py").read_bytes()
     RECEIPT["testsSHA256After"] = hashlib.sha256(final_tests).hexdigest()

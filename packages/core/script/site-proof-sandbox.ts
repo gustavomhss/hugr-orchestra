@@ -10,6 +10,10 @@ const directory = process.argv[2]
 if (!directory) throw new Error("Expected the isolated fixture directory")
 if (process.env.OPENROUTER_API_KEY) throw new Error("The sandbox probe must not receive a provider credential")
 
+// The generic diagnostic still uses true. Only the debit launcher requests
+// the known failing, immutable baseline through the same shell as the seat.
+const debit = process.argv[3] === "--debit-tests"
+const probe = debit ? "python3 -m unittest discover -s tests -v" : "/usr/bin/true"
 const runtime = await Effect.runPromise(ToolSafetySandboxRuntime.ready())
 if ("reason" in runtime) {
   console.log(JSON.stringify({ status: "blocked", reason: runtime.reason }))
@@ -17,8 +21,8 @@ if ("reason" in runtime) {
 } else {
   const result = await Effect.runPromise(Effect.scoped(Effect.gen(function* () {
     const confined = yield* ToolSafetySandbox.confine({
-      command: "/usr/bin/true",
-      args: [],
+      command: debit ? "/bin/sh" : probe,
+      args: debit ? ["-c", probe] : [],
       cwd: directory,
       env: process.env,
       acquire: false,
@@ -35,7 +39,10 @@ if ("reason" in runtime) {
   }).pipe(Effect.provide(LayerNode.compile(AppProcess.node)))))
   process.stdout.write(result.stdout)
   process.stderr.write(result.stderr)
-  console.log(JSON.stringify({ status: result.exitCode === 0 ? "ready" : "blocked", runtime: runtime.directory,
-    probe: "/usr/bin/true", providerCalls: 0, exitCode: result.exitCode, signal: null }))
-  process.exitCode = result.exitCode
+  // Exit 1 alone is insufficient. The launcher checks all four failure names
+  // and the seven-test summary before allowing a provider turn.
+  const ready = result.exitCode === (debit ? 1 : 0)
+  console.log(JSON.stringify({ status: ready ? "ready" : "blocked", runtime: runtime.directory,
+    probe, providerCalls: 0, exitCode: result.exitCode, signal: null }))
+  process.exitCode = ready ? 0 : result.exitCode || 1
 }
