@@ -345,5 +345,67 @@
       "packages/llm/test/tool-schema-projection.test.ts": "100644:694f6512c0ae7e08bef34484d4b4b1b0df3a9a92"
     },
     "note": "The OpenAI provider guide now describes root reference resolution, preservation of board actions and native input validation. Projection tests use the actual board schemas without changing recording policy."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:platform200:a-02",
+      "S5:platform200:a-03",
+      "S5:platform200:manifest"
+    ],
+    "sources": {
+      ".github/workflows/omni-artifacts.yml": "100644:bdec73e716126de6bc94a82e2b22088dc952eedf",
+      ".github/workflows/omni-mirror.yml": "100644:ddafb7c038f4f74e52e09123f13e48a47c09577b"
+    },
+    "note": "Platform200 P030 runs the existing Windows ARM64 QA workload with pwsh. P034 syncs to the renamed hugr-fabric mirror. The A-03 Desktop guest selection, consumers, permissions, ownership and replay rules are unchanged."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.surface.records-01",
+      "S5:omni393.surface.records-04",
+      "S5:omni393.surface.records-05"
+    ],
+    "sources": {
+      "native/omni/.github/workflows/ci.yml": "100644:79cdc39f652604a3f15e75ffae039abe5f5259a5",
+      "native/omni/.github/workflows/release.yml": "100644:10a7ef3477fa0682b02cdd7b5a62f8da23081ace",
+      "native/omni/bindings/node/npm/pack.mjs": "100644:31fb685833dcde0e6c61bd7175e2bf49e3aaa7e9"
+    },
+    "note": "Mirror jobs use macOS 15. The packer reads exact tar member names with LF or CRLF, keeps the POSIX executable check and rejects unexpected files. The eight platform identities are unchanged."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.surface.records-01",
+      "S5:omni393.surface.records-04",
+      "S5:omni393.surface.records-05"
+    ],
+    "sources": {
+      "native/omni/bindings/node/README.md": "100644:4cd3807144b0205918f168ccb3bb83d0aff4e1f7",
+      "native/omni/bindings/node/npm/README.md": "100644:c4c7a3fe28dfc36189ff4f9159bc260b7987a7b1",
+      "native/omni/scripts/readme-check/blocks.mjs": "100644:49ea801e4917619eb46c70107411b826e32c93e8",
+      "native/omni/scripts/readme-check/check.mjs": "100644:df3b1aeaf90329400a8fdc0db74db8f7d2e0155a",
+      "native/omni/scripts/readme-check/check.test.mjs": "100644:2db757ef2dcbaec2e6dce636ab0fdbd83ac288dc",
+      "native/omni/scripts/readme-check/run.mjs": "100644:b373b6a43c6b9785c72aa4c44788080e52b4e42c",
+      "native/omni/scripts/skill-check/foreign.txt": "100644:cd8562d9f05436a71e00243efac258b54d3ab96b"
+    },
+    "note": "The README checks run the npm, Bun and Deno installs for published hugr-omni 0.1.0 in disposable projects. Remove the pre-release skip and its foreign identifier. Service commands still require their Linux receipts."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.surface.records-04",
+      "S5:omni393.surface.records-05",
+      "S5:omni393.surface.records-06",
+      "S5:omni393.surface.records-07",
+      "S5:omni393.surface.records-10"
+    ],
+    "sources": {
+      "native/omni/HANDOFF.md": "100644:af8ebda57259141cf0cd99ed9c52f79dff458046",
+      "native/omni/PLAN.md": "100644:ba3a2bf9e605229135c51004fd7320d415f83b9d",
+      "native/omni/skills/omni-release/SKILL.md": "100644:bc4280a21ca9eb0e9aa40eb8caa0392978b4dc6a",
+      "native/omni/skills/omni-release/references/mirror.md": "100644:4c8e6090c9c4a85e65be2b713edc07e855f85ced"
+    },
+    "note": "The release guide and handoff record the nine published 0.1.0 archives and renamed mirror. Performance is inconclusive and advisory only for those archives. Preserve the cancelled tag CI and verify publisher identity again before any future release."
   }
 ]
