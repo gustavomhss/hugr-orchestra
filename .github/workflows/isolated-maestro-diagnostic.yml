@@ -1,0 +1,47 @@
+name: Isolated Maestro CLI diagnostic
+on:
+  push:
+    branches: [codex/luna-meter-146569e576]
+    paths: [.github/workflows/isolated-maestro-diagnostic.yml]
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.run_attempt == '1'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    env:
+      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
+      ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: "1"
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: 146569e576ff205f0f5f012a084e9f825e77eb2b
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      - uses: ./.github/actions/ripgrep
+      - uses: ./.github/actions/omni-binaries
+      - name: Check source guardrails
+        run: |
+          test "$(git rev-parse HEAD)" = 146569e576ff205f0f5f012a084e9f825e77eb2b
+          bun run check:guards --base origin/dev
+      - name: Package the unmodified CLI without credentials or project data
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/probe"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/source"
+          git diff --exit-code -- packages/core/src packages/llm/src
+          bun run apps/cli/script/build.ts --single --skip-install
+          cp -a apps/cli/dist/cli-linux-x64/bin "$dest/"
+          "$dest/bin/orchestra" --version
+          tar -C "$dest" -czf "$RUNNER_TEMP/maestro-probe.tgz" .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: isolated-maestro-146569e576
+          path: ${{ runner.temp }}/maestro-probe.tgz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
