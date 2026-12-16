@@ -164,7 +164,7 @@
       "S5:platform200:a-03"
     ],
     "sources": {
-      "packages/script/test/test-plan.test.ts": "100644:35de3add7e93be300bff99f9ebf7b2742f519917"
+      "packages/script/test/test-plan.test.ts": "100644:11b4202c0af46171972254d79f534598d49c2dad"
     },
     "note": "P039 now records the separate Linux CLI, Server and client jobs verified by the planner tests. The six packages and eight-minute step limit are unchanged. The Windows grouping is unchanged. The four downstream documents retain the same inventory, ownership and maintenance boundaries. The Windows App browser adjustment adds a fourth anchored shard only. The planned groups preserve exact-once discovery, all Linux groups, existing native process controls, and the eight-minute step and ten-minute job limits. No canonical four-way execution or timing is established."
   },
