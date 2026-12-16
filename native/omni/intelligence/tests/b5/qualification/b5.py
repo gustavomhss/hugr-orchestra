@@ -9,14 +9,13 @@ import subprocess
 import sys
 import tempfile
 import time
-from urllib import request, error
-from http.client import HTTPException
 
 P7 = "pipeline::diagnose_before_accepting_checkout"
 ACTIONS = "actions::one_terminal_snapshot_two_consumers"
+LIVE = "actions::live::follow_attempt_to_end"
 PRESSURE = "pressure::lag_loss_and_cut_survive_reopen"
 DELIVERY = "journey::delivery::historical_bytes_and_reconnect_after_edit"
-REQUIRED = {P7, ACTIONS, PRESSURE, DELIVERY, "pressure::combined_load",
+REQUIRED = {P7, ACTIONS, LIVE, PRESSURE, DELIVERY, "pressure::combined_load",
             "recorder::store::faults::blocked::control_and_delivery_while_writer_and_reader_stall"}
 CONTROLS = [
     ("tests/b5/pipeline/mod.rs", "codes.iter().all(|n| *n == 0)", "codes.last() == Some(&0)", P7),
@@ -46,7 +45,8 @@ def verdict(head, rows):
     for group, fields in GROUPS.items():
         missing, failed = [], []
         for system in SYSTEMS:
-            matches = [r for r in rows if r.get("system") == system and r.get("sha") == head]
+            matches = [r for r in rows if r.get("system") == system and r.get("sha") == head
+                       and any(key in r for key in fields)]
             for field in fields:
                 key = system + "/" + field
                 if any(r.get(field) == "failed" for r in matches):
@@ -64,6 +64,13 @@ def check_verdict():
     proof = {k: "passed" for keys in GROUPS.values() for k in keys}
     rows = [dict(proof, system=s, sha="candidate", run="fixture", binaries="fixture") for s in SYSTEMS]
     require(verdict("candidate", rows)["status"] == "approved", "Complete fixture rejected")
+    separate = []
+    for row in rows:
+        core = row.copy()
+        external = {field: core.pop(field) for field in GROUPS["external"]}
+        separate.extend([core, dict(external, system=row["system"], sha="candidate", run="fixture", binaries="fixture")])
+    require(verdict("candidate", separate)["status"] == "approved", "Independent Observe job rejected")
+    require(verdict("candidate", separate[:-1])["status"] == "pending", "Missing Observe job accepted")
     for change in (None, {"sha": "old"}, {"K6": None}, {"binaries": None}, {"live_transition": None}):
         copy = rows[:-1] if change is None else [*rows[:-1], {**rows[-1], **change}]
         answer = verdict("candidate", copy)
@@ -88,37 +95,6 @@ def replay(binary, case, key, path):
         if line.startswith("B5-"):
             print(line)
     return lines
-
-
-class RejectRedirect(request.HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
-
-
-def terminal(binary, root):
-    if (os.getenv("GITHUB_REPOSITORY"), os.getenv("GITHUB_REF_NAME"), os.getenv("GITHUB_EVENT_NAME")) != (
-            "gustavomhss/hugr-orchestra", "fabric-intelligence", "workflow_dispatch"):
-        return "pending"
-    opener = request.build_opener(RejectRedirect)
-    base = "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/runs/49713013265/attempts/1"
-    remaining = 1 << 20
-    for name, suffix in (("attempt", ""), ("jobs", "/jobs?per_page=100&page=1")):
-        start = time.monotonic_ns()
-        try:
-            with opener.open(request.Request(base + suffix, method="GET"), timeout=9) as response:
-                data = response.read(remaining + 1)
-        except (error.URLError, OSError, HTTPException) as e:
-            print("B5 external pending", name, type(e).__name__, getattr(e, "code", None))
-            return "pending"
-        elapsed = time.monotonic_ns() - start
-        print("B5 GET", name, len(data), elapsed, "ns")
-        if elapsed >= 10_000_000_000 or len(data) > remaining:
-            return "pending"
-        remaining -= len(data)
-        (root / name).write_bytes(data)
-    result = replay(binary, ACTIONS, "FABRIC_B5_GITHUB", root)
-    require("B5-B4 run=49713013265" in result, "Missing external evidence")
-    return "passed"
 
 
 def reference(binary, root):
@@ -149,11 +125,10 @@ def qualify(head, binaries, cases, sample):
         output = replay(binaries["b2"], P7, "FABRIC_B5_CASES", manifest)
         require(len(re.findall(r"B5-P7 controlled", output)) == 4, "Missing P7 comparison")
         reference(binaries["b4"], root)
-        external = terminal(binaries["b2"], root)
         receipt = dict(sha=head, system=sys.platform, arch=platform.machine(), volume=root.stat().st_dev,
                        run=os.getenv("GITHUB_RUN_ID"), attempt=os.getenv("GITHUB_RUN_ATTEMPT"),
                        binaries={k: digest(v) for k, v in binaries.items()}, profile="release",
-                       terminal=external, suite="passed", checkout="passed", pressure="passed", delivery="passed")
+                       suite="passed", checkout="passed", pressure="passed", delivery="passed")
     for mode in ("off", "observe", "events", "text"):
         pair = []
         for n in (256, 2560):
@@ -166,4 +141,4 @@ def qualify(head, binaries, cases, sample):
             require(pair[0] == (0, 0, 0), "Unexpected C2 work")
     receipt["load"] = "passed"
     print("B5 receipt", json.dumps(receipt, sort_keys=True))
-    print("B5 controlled verified", head, sys.platform, "6 cases, 3 controls, 8 samples, campaign pending")
+    print("B5 controlled verified", head, sys.platform, "7 cases, 3 controls, 8 samples, campaign pending")

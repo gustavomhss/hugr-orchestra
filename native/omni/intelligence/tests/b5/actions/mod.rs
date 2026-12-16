@@ -47,3 +47,5 @@ fn one_terminal_snapshot_two_consumers() {
         println!("B5-B4 run=49713013265 attempt=1 sha={SHA} jobs=5 requests=2 readers=2 transitions=0");
     }
 }
+
+mod live;

@@ -20,6 +20,10 @@ on:
         description: "Optional expected branch, tag or full SHA. Select the source with Run workflow or --ref."
         type: string
         default: ""
+      observe_attempt:
+        description: "Optional public GitHub Actions attempt URL for the read-only C2 proof"
+        type: string
+        default: ""
       desktop_linux_sidecar:
         description: Run opt-in Linux Desktop member-control proofs with a systemd-activated supervisor
         type: boolean
@@ -100,6 +104,38 @@ jobs:
 
       - name: Gate
         run: node scripts/ci.mjs
+
+  observe:
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'fabric-intelligence' && inputs.observe_attempt != '' && !inputs.desktop_linux_sidecar && !inputs.desktop_activity_arm
+    name: Observe (${{ matrix.os }})
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: native/omni/intelligence
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Build the same Observe tests
+        run: cargo test --locked --release --test b2 --no-run --message-format=json > "$RUNNER_TEMP/observe.jsonl"
+      - name: Verify terminal and live evidence
+        env:
+          OBSERVE_ATTEMPT: ${{ inputs.observe_attempt }}
+          OBSERVE_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ inputs.ref }}
+        run: |
+          if [[ "$RUNNER_OS" == Windows ]]; then python=python; else python=python3; fi
+          "$python" tests/b5/qualification/observe.py
 
   desktop-linux-sidecar:
     if: github.event_name == 'workflow_dispatch' && inputs.desktop_linux_sidecar

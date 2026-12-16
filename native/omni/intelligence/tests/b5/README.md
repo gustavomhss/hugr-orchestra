@@ -16,16 +16,35 @@ roda antes das medições. As reaberturas usam os binários release já identifi
 | Exemplo reproduzível na CI | Evidência esperada | Dependência para o aceite final |
 | --- | --- | --- |
 | [P7](pipeline/mod.rs) · 82 nomes de testes aprovados de B1 a B4, duas linhas de cabeçalho, alterações controladas no fluxo | `B5-P7` recusa 0/2/0, 1/0/0 e 10 de 82. Aceita 0/0/0 com cobertura total. A referência da 92 seleciona o evento 3. A 93 produz o relatório. | C1 fornece os IDs, a contagem, o diagnóstico autorizado e a execução dos três processos. |
-| [Actions](actions/mod.rs) · leitura terminal independente | Na execução manual de fabric-intelligence, dois GETs públicos da tentativa 1 do B4, limitados a 1 MiB no total. O coletor processa os corpos e confirma SHA, jobs e tentativa para os dois leitores. Só `B5-B4` confirma essa leitura. | Um alvo autorizado em andamento permite observar a mudança real. Se a rede faltar, `terminal` fica pendente. O ensaio de espera A–D de B2 é controlado. |
+| [Actions](actions/mod.rs) · leitura terminal e [espera real](actions/live.rs) | Dois GETs verificam a tentativa 1 do B4. Uma segunda tentativa independente deve estar ativa, mudar e terminar. Uma só coleta alimenta as duas leituras. | Os três jobs Observe precisam emitir `B5 external receipt` para a mesma tentativa autorizada. Uma recusa de acesso ou prazo vencido interrompe a prova. |
 | [Pressão](pressure/mod.rs) e [barreira de escrita](pressure/blocked.rs) | Em 3 MiB, separar atraso de 768 KiB, perda de 64 bytes e corte de 2 MiB. Reabrir após descartar os objetos, preservar a versão e revalidar acesso. Com uma escrita parada, o outro leitor e a entrega avançam. | C1 comprova a drenagem única, os bytes do SDK, a parada da árvore e a devolução da vaga uma vez. |
 | [Entrega](delivery/mod.rs) · pedido separado, sem Recorder | O runner converte o Markdown de QA negativo com rustdoc 1.98.0. O teste recebe o HTML e confere o hash, a versão 104 após substituição, destino ocupado, entrega da 105 e recuperação da mesma chave após edição. A QA continua negativa. | C1 supervisiona a conversão, persiste a intenção e comprova a recuperação após queda. O teste usa a origem em memória de B4. |
 
 ## 3. Invariantes
 
 Sem segunda drenagem, novo banco, Cache ou mudança de contrato. A C3 recebe a referência v1.
-A CI não inicia, cancela nem repete o workflow observado. O acesso usa só a tentativa fixa
-e a página de jobs, sem logs, credenciais ou redirecionamentos. Um teste offline não produz
-o comprovante externo. Os resultados controlados não são confirmações da C1.
+A CI não inicia, cancela nem repete o workflow observado. O job manual usa o token
+efêmero de leitura apenas no [transporte da prova](qualification/observe.py). O processo
+Rust recebe os metadados pelo canal de entrada. A API fica fixa em api.github.com,
+sem redirecionamentos, logs, artefatos ou escrita. Um 403 registra o código e os limites
+numéricos disponíveis. Falta de cabeçalhos deixa a causa indeterminada.
+
+### Como reproduzir a parte externa
+
+Em `omni.yml` na branch `fabric-intelligence`, fixe `ref` no SHA completo e informe
+`observe_attempt` como `https://github.com/OWNER/REPO/actions/runs/ID/attempts/N`.
+Use uma tentativa pública independente em andamento, sem falha inicial. Deixar o campo
+vazio mantém a suíte controlada e não concede crédito externo. A tentativa precisa ter
+até 100 jobs, cobertura completa e no máximo 1 MiB por rodada. O host consulta a tentativa
+e uma página em série, com limite de 10 s por GET, 15 s entre rodadas e até 80 rodadas.
+A fila do executor pode fazer a primeira leitura chegar tarde demais.
+
+O host C e o Observe D decidem sobre a mesma resposta. A pessoa vê mudanças enquanto
+o agente espera a primeira falha ou o fim. A saída do agente preserva o acompanhamento
+da pessoa. O fim exige conclusão global, todos os jobs terminados e nenhuma nova consulta.
+Compare as rodadas de entrega, o número de GETs, atualizações, despertares e tempos de
+processamento. Os tempos com comunicação entre processos incluem o transporte local.
+O roteiro A–D controlado segue em B2. Chamadas ao modelo e tokens permanecem desconhecidos.
 
 ## 4. Qualidade
 
@@ -51,7 +70,7 @@ derrubem os casos correspondentes. Confiar só na última etapa, atribuir atraso
 ou tentar publicar duas vezes, mesmo se a segunda tentativa falhar. O parecer também testa
 a retirada de uma plataforma, troca de SHA, perda de medição e falta de observação externa.
 
-O integrador confronta as três linhas de recibo com os jobs na revisão final. Uma violação
+O integrador confere os três recibos locais e os três externos na mesma revisão e execução. Uma violação
 confirmada reprova. Uma prova obrigatória ausente deixa o parecer pendente. Para aprovar,
 exigir também as três jornadas reais da C1, observação de mudança no GitHub, [K1–K8](../../../PLAN.md)
 nos três sistemas e ausência de regressões críticas. A CI de componentes não mede esses
