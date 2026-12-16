@@ -2,9 +2,9 @@
 //! Preserve free resources needed by a blocked older background request.
 
 use super::{Entry, Reason, Status};
-use crate::admission::budget::Denial;
+use crate::admission::budget::{Demand, Denial, Protection};
 use crate::owner::{Admission, Error, Worker};
-use std::collections::HashSet;
+
 use std::time::Instant;
 
 impl Worker {
@@ -14,11 +14,8 @@ impl Worker {
             return;
         }
         self.queue.pumping = true;
-        let mut protected = HashSet::new();
+        let mut protected = Protection::default();
         for interactive in [true, false] {
-            if !interactive {
-                protected = self.service_tick(self.queue.pressure.blocks(false));
-            }
             let count = self.queue.order.len();
             for _ in 0..count {
                 let Some(key) = self.queue.order.pop_front() else { break };
@@ -26,12 +23,15 @@ impl Worker {
                     .queue
                     .live
                     .get(&key)
-                    .is_some_and(|entry| entry.options.interactive != interactive)
+                    .map_or(interactive, |entry| entry.options.interactive != interactive)
                 {
                     self.queue.order.push_back(key);
                     continue;
                 }
                 let Some(mut entry) = self.queue.live.remove(&key) else {
+                    if self.progress_group(&key, self.queue.pressure.blocks(false), &mut protected) {
+                        self.queue.order.push_back(key);
+                    }
                     continue;
                 };
                 let mut status = self.consider(&mut entry, &protected);
@@ -45,13 +45,7 @@ impl Worker {
                 match status {
                     Status::Queued(reason) => {
                         if !interactive && matches!(reason, Reason::Capacity(_)) {
-                            // Leave free capacity untouched only on scopes shared
-                            // with the blocked request. Other scopes may progress.
-                            for scope in &entry.request.scopes {
-                                if self.ledger.available(scope) == Some(1) {
-                                    protected.insert(scope.clone());
-                                }
-                            }
+                            protected.preserve(&entry.request.scopes, Demand::one(&entry.reservation));
                         }
                         self.queue.live.insert(key.clone(), entry);
                         self.queue.order.push_back(key);
@@ -60,10 +54,13 @@ impl Worker {
                 }
             }
         }
+        if !self.queue.pressure.blocks(false) {
+            self.retry_services(&protected);
+        }
         self.queue.pumping = false;
     }
 
-    fn consider(&mut self, entry: &mut Entry, protected: &HashSet<String>) -> Status {
+    fn consider(&mut self, entry: &mut Entry, protected: &Protection) -> Status {
         if self.journal.recovery_required {
             return Status::Unavailable;
         }
@@ -85,10 +82,25 @@ impl Worker {
         {
             return Status::Denied(Denial::MissionChanged);
         }
+        if !entry.reservation.services.is_empty() {
+            let Some(session) = &entry.binding else {
+                return Status::Denied(Denial::Invalid);
+            };
+            match self.services.requirements(session, &entry.reservation.services) {
+                Ok(Some(name)) => return Status::Queued(Reason::Service(name)),
+                Err(reason) => return Status::Denied(reason),
+                Ok(None) => {}
+            }
+        }
         if self.queue.pressure.blocks(options.interactive) {
             return Status::Queued(Reason::Pressure(self.queue.pressure));
         }
-        if let Some(scope) = entry.request.scopes.iter().find(|s| protected.contains(*s)) {
+        if let Some(scope) = entry
+            .request
+            .scopes
+            .iter()
+            .find(|s| protected.blocks(&self.ledger, s, Demand::one(&entry.reservation)))
+        {
             return Status::Queued(Reason::Older(scope.clone()));
         }
 
@@ -108,11 +120,12 @@ impl Worker {
             }
         };
         let target = entry.target.clone();
-        match self.dispatch(
+        match self.dispatch_reserved(
             entry.request.clone(),
             check,
             options.interactive,
             target.positions(),
+            entry.reservation.clone(),
             move |work| target.deliver(work),
         ) {
             Ok(Admission::Forwarded(receipt) | Admission::Existing(receipt)) => Status::Admitted(receipt),

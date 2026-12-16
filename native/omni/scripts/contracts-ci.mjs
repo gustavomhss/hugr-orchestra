@@ -6,6 +6,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { context, fileIdentity, hash, inputManifest, json, sourceIdentity, success, writeJson } from "./contracts-ci/environment.mjs";
 import { qualifyJavaScript } from "./contracts-ci/javascript.mjs";
+import { musl } from "../runtime/qa/consumers/musl.mjs";
 import { qualifyRust } from "./contracts-ci/rust.mjs";
 import { judgeJavaScript, judgeMatrix, judgeRust, requiredModes, rustInventory } from "./contracts-ci/validation.mjs";
 
@@ -37,7 +38,10 @@ try {
   else writeFileSync(manifestPath, inputs.text);
   receipt.inputs = { file: "inputs.json", sha256: inputs.sha256, count: inputs.files.length };
   if (mode === "verify") verify(ctx, receipt, directory);
-  else if (mode === "rust") qualifyRust(ctx, receipt, out);
+  else if (mode === "rust") {
+    qualifyRust(ctx, receipt, out);
+    if (ctx.platform.libc === "musl") musl(ctx, out);
+  }
   else qualifyJavaScript(ctx, receipt, out);
   receipt.sourceAfter = sourceIdentity(root);
   assert.deepEqual(receipt.sourceAfter, receipt.source, "source changed during qualification");

@@ -290,6 +290,7 @@ function receipt(reply, text) {
     ...reading,
     request: {
       origin: record.origin, key: record.key, session: record.session, mission: record.mission ?? null,
+      services: record.services ?? null,
       state: requestStates[record.state] ?? "unknown", reason: causes[record.reason] ?? null,
       result: outcomes[record.outcome] ?? "unknown", execution: record.execution ?? null,
       cancelRequested: record.cancelState ? record.cancelState === 2 : null,

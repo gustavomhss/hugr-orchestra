@@ -10,7 +10,7 @@ Use a profile containing the workspace ABI library, supervisor and fixture. From
 python3 runtime/sdk/python/qualify.py --profile target/debug --require-complete
 ```
 
-This stages the wheel, installs it into an empty directory with pip offline, and runs a consumer in isolated mode. Omitting `--require-complete` also admits an explicit refusal from a development provider that has no v1 table. The consumer labels that result as incomplete. It fails on a missing binary, malformed descriptor, missing symbol or partially populated successful table.
+This stages the wheel, installs it into an empty directory with pip offline, and runs a consumer in isolated mode. The complete v1 table is mandatory. The consumer fails on a missing binary, malformed descriptor, missing symbol, refused negotiation or partially populated table.
 
 To retain the package for a local installation, stage into a fresh output directory and use pip in a clean environment.
 
@@ -52,3 +52,8 @@ async def workflow(origin, run_id):
 The host serializes changes. Keep the returned session when calling `bind`. Pass an explicit stable request key to `run`, `pipe`, `up` and `terminal`. Use that same key in `state` after a lost connection. A cancelled wait ends this client's observation. Request cancellation of the work with `cancel(key)`. Inspect the resulting state and cleanup evidence independently.
 
 `up` accepts `Definition` values with optional `Check` and `Use` declarations. `stop_service` addresses the attempt returned by the owner. Terminal control operations use the version from the last observed `Control`. A stale version requires another observation before an action. The provider may refuse unsupported operations explicitly.
+
+
+## Inherited observation
+
+A trusted host can supervise a Python child and bind its private pipes to one participant and request. The child uses `hugr_fabric.link.HostLink(sys.stdin.buffer, sys.stdout.buffer, origin, key, connection)`. The host authenticates these streams before protocol negotiation. Use `status()` for a read-only receipt and `close()` to detach. The host may separately authorize `stop()`. Its return value acknowledges the stop request only. After any transport error, obtain a new authenticated channel and look up the original key.

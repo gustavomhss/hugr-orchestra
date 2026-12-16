@@ -93,6 +93,10 @@ pub(super) struct Prepared {
 
 pub(super) fn prepare(mut d: Definition, streams: &Streams) -> Result<Prepared, Failure> {
     let mut command = Command::new(&d.program);
+    for limit in d.reservation.limits {
+        crate::execution::limits::apply(&mut command, limit, crate::admission::budget::Coverage::Tree)
+            .map_err(|_| Failure::Invalid)?;
+    }
     if let Some(cwd) = d.cwd {
         command.cwd(cwd);
     }

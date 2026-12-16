@@ -17,6 +17,7 @@ use hugr_fabric::Command;
 use std::{sync::Arc, time::Duration};
 
 const BAD: u32 = c::STATUS_INVALID_ARGUMENT;
+mod policy;
 
 pub(crate) fn execution(r: Receipt) -> String {
     format!("{}-{}", r.owner, r.obligation)
@@ -39,6 +40,7 @@ pub(crate) struct Job {
     intent: Intent,
     binary: bool,
     unsupported: bool,
+    policy: policy::Policy,
 }
 
 impl Job {
@@ -64,9 +66,9 @@ impl Job {
         let mut intent = Intent::default();
         intent.number(u64::from(s.priority));
         intent.optional(i, s.external_ref)?;
-        let unsupported = (!s.target_id.is_null() && i.text(i.fixed(s.target_id)?)? != link.target())
-            || s.requirement_count != 0
-            || !s.services.is_null();
+        let unsupported = !s.target_id.is_null() && i.text(i.fixed(s.target_id)?)? != link.target();
+        let mut limits = ExecOptions::default();
+        let policy = policy::Policy::parse(i, &link, s, &mut intent, &mut limits.reservation)?;
         Ok(Self {
             link,
             key,
@@ -75,7 +77,8 @@ impl Job {
             options,
             wait,
             intent,
-            limits: ExecOptions::default(),
+            limits,
+            policy,
             binary: false,
             unsupported,
         })
@@ -84,6 +87,13 @@ impl Job {
     pub(crate) fn command(&mut self, i: &Inputs, mut s: c::CommandSpec, pty: bool) -> Call<Command> {
         if pty == s.pty.is_null() {
             return Err(BAD);
+        }
+        if let Some(rss) = self.policy.monitor {
+            if s.flags & c::COMMAND_HAS_MAX_RSS != 0 && s.max_rss_bytes != rss {
+                return Err(BAD);
+            }
+            s.flags |= c::COMMAND_HAS_MAX_RSS;
+            s.max_rss_bytes = rss;
         }
         self.intent.command(i, s)?;
         if s.flags & c::COMMAND_HAS_TIMEOUT != 0 {
@@ -140,7 +150,7 @@ impl Job {
         })
     }
 
-    async fn execute(self, work: Work) -> Reply {
+    async fn execute(mut self, mut work: Work) -> Reply {
         let Some(session) = self.options.session.clone() else {
             return Reply::stale();
         };
@@ -152,11 +162,28 @@ impl Job {
         if self.unsupported {
             return Reply::unsupported();
         }
-        match managed.owner().session(&session).await {
-            Ok(Some(s)) if s.open && s.version == self.version && s.mission == self.mission => {}
+        let active = match managed.owner().session(&session).await {
+            Ok(Some(s)) if s.open && s.version == self.version && s.mission == self.mission => s,
             Err(e) => return Reply::owner_error(e),
             _ => return Reply::stale(),
+        };
+        if self.policy.priority == c::PRIORITY_DEFAULT {
+            self.options.interactive = active.policy.interactive.unwrap_or_default();
         }
+        let priority = if self.options.interactive {
+            c::PRIORITY_INTERACTIVE
+        } else {
+            c::PRIORITY_BACKGROUND
+        };
+        let conditions = self.policy.conditions.clone();
+        let services = match self
+            .policy
+            .bind(link, &active, &mut work, &mut self.intent, &mut self.limits.reservation)
+            .await
+        {
+            Ok(views) => views,
+            Err(reply) => return reply,
+        };
         if !link.permits(&Subject::Session(session), c::ACTION_START) {
             return denied();
         }
@@ -164,7 +191,10 @@ impl Job {
         let intent = self.intent.bytes();
         let version = Some(self.version);
         let result = match work {
-            Work::Terminal(command) => match managed.terminal(key, *command, intent, self.options, version).await {
+            Work::Terminal(command) => match managed
+                .terminal_with(key, *command, intent, self.options, version, self.limits)
+                .await
+            {
                 Ok((receipt, terminal)) => {
                     if let Some(terminal) = terminal {
                         crate::terminal::retain(link, key, receipt, terminal);
@@ -193,11 +223,23 @@ impl Job {
                     return Reply::unavailable();
                 };
                 request.stages = stages;
+                request.priority = priority;
+                request.conditions = conditions;
+                request.services = services;
                 request.binary = self.binary;
                 if !link.permits(&Subject::Request(key.clone()), c::ACTION_READ_OUTPUT) {
                     request.redact();
                 }
                 Reply::request(link, request)
+            }
+            Err(Error::Denied(denial)) => {
+                if let Some(mut request) = crate::state::Request::load(link, key, None).await {
+                    request.priority = priority;
+                    request.conditions = conditions;
+                    Reply::request(link, request)
+                } else {
+                    Reply::owner_error(Error::Denied(denial))
+                }
             }
             Err(e) => Reply::owner_error(e),
         }

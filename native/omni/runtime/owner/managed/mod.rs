@@ -126,8 +126,8 @@ impl Managed {
             let (mut journal, comparison) = reference::open(origin, &store, create)?;
             journal.tie_destination(store.boot())?;
             let mut worker = Worker::new(journal, vec![("target".into(), Budget::slots(slots))], lock)?;
-            for scopes in worker.journal.pending()? {
-                worker.ledger.restore_slots(&scopes)?;
+            for charge in worker.journal.pending()? {
+                worker.ledger.restore(&charge.scopes, charge.cpu, charge.memory)?;
             }
             worker.journal.recovery_required = false;
             Ok((worker, comparison))

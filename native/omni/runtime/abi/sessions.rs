@@ -105,21 +105,38 @@ pub(crate) unsafe extern "C" fn session(
         let spec = inputs.prefix(ptr)?;
         let name = inputs.text(spec.name)?;
         let mission = inputs.mission_option(&link, spec.mission)?;
-        let limited =
-            spec.lifetime != c::LIFETIME_HOST || !spec.budget.is_null() || spec.priority != c::PRIORITY_DEFAULT;
+        let policy = fabric_runtime::state::identity::SessionPolicy {
+            budget: inputs.budget(spec.budget)?,
+            interactive: match spec.priority {
+                c::PRIORITY_DEFAULT => None,
+                c::PRIORITY_BACKGROUND => Some(false),
+                c::PRIORITY_INTERACTIVE => Some(true),
+                _ => return Err(BAD),
+            },
+            independent: match spec.lifetime {
+                c::LIFETIME_HOST => false,
+                c::LIFETIME_INDEPENDENT => true,
+                _ => return Err(BAD),
+            },
+        };
         let key = identity('s')?;
         start(ctx, tag, op, |_| async move {
             let subject = mission.clone().map_or(Subject::Origin, Subject::Mission);
             if !link.permits(&subject, c::ACTION_START) {
                 return denied();
             }
-            if limited {
+            if policy.independent && !link.host.independent {
                 return Reply::unsupported();
             }
-            Reply::session(
-                link.origin(),
-                link.host.managed.owner().create_session(key, name, mission).await,
-            )
+            let owner = link.host.managed.owner();
+            let result = if policy.independent {
+                owner
+                    .create_persistent_session_with_policy(key, name, mission, policy)
+                    .await
+            } else {
+                owner.create_session_with_policy(key, name, mission, policy).await
+            };
+            Reply::session(link.origin(), result)
         })
     })
 }

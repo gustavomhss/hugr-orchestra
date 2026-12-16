@@ -29,6 +29,19 @@ pub enum Coverage {
     Pipeline,
 }
 
+/// The requested charge and proofs, excluding the one slot implicit in each launch.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Reservation {
+    /// Logical CPU units held until confirmed cleanup.
+    pub cpu: Option<NonZeroU64>,
+    /// Memory reservation in bytes. No runtime ceiling is implied.
+    pub memory: Option<NonZeroU64>,
+    /// Native conditions to prove before dispatch.
+    pub limits: Vec<Limit>,
+    /// Exact service attempts required at admission, if any.
+    pub services: Vec<crate::services::Requirement>,
+}
+
 /// One immutable charge across all scopes selected by the origin.
 ///
 /// A pipeline has many creation positions but consumes one slot. Reusing an
@@ -43,6 +56,7 @@ pub struct Request {
     pub(super) cpu: Option<NonZeroU64>,
     pub(super) memory: Option<NonZeroU64>,
     pub(super) limits: Vec<Limit>,
+    services: Vec<crate::services::Requirement>,
 }
 
 impl Request {
@@ -58,6 +72,7 @@ impl Request {
             cpu: None,
             memory: None,
             limits: Vec::new(),
+            services: Vec::new(),
         }
     }
 
@@ -88,6 +103,7 @@ impl Request {
             && self.cpu.is_none()
             && self.memory.is_none()
             && self.limits.is_empty()
+            && self.services.is_empty()
     }
 
     /// Bind a pipeline to all of its positions. An empty pipeline is invalid.
@@ -110,6 +126,25 @@ impl Request {
         self.cpu = cpu;
         self.memory = memory;
         self
+    }
+
+    /// Attach a complete normalized charge to this indivisible request.
+    pub fn reserve_with(mut self, reservation: Reservation) -> Self {
+        self.cpu = reservation.cpu;
+        self.memory = reservation.memory;
+        self.limits = reservation.limits;
+        self.services = reservation.services;
+        self
+    }
+
+    /// Exact charge captured by the receipt, including its prerequisites.
+    pub fn reservation(&self) -> Reservation {
+        Reservation {
+            cpu: self.cpu,
+            memory: self.memory,
+            limits: self.limits.clone(),
+            services: self.services.clone(),
+        }
     }
 
     /// A normalized native requirement. The origin supplies support independently.

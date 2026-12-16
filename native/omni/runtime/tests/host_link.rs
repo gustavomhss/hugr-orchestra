@@ -81,32 +81,30 @@ async fn exercise(dir: PathBuf) {
 
     let mut command = Command::new(binary("fabric"));
     command.args(["host-link", "status", "origin", "B3", "17"]);
-    let reply = serve_child(
-        host.clone(),
-        Reference {
-            origin: "origin".into(),
-            key: "B3".into(),
-        },
-        Participant {
-            id: "cli".into(),
-            connection: 17,
-        },
-        Rights {
-            observe: true,
-            ..Rights::default()
-        },
-        command,
-        CancellationToken::new(),
-    )
-    .await
-    .unwrap();
-    assert!(!reply.truncated);
-    let status = String::from_utf8(reply.stderr).unwrap();
-    assert!(reply.exit.success(), "{status}");
+    let status = observe(&host, command, "cli", 17).await;
     assert!(
         status.contains("B3 · ") && status.contains("cleanup unconfirmed"),
         "{status}"
     );
+    // This workspace's integration gate requires Node 22+ and Python 3.10+
+    // on PATH. Neither observer may change the owner or replace the task.
+    let mut node = Command::new("node");
+    node.arg(Path::new(env!("CARGO_MANIFEST_DIR")).join("sdk/typescript/observer.mjs"))
+        .args(["status", "origin", "B3", "18"]);
+    let report = observe(&host, node, "typescript", 18).await;
+    assert!(report.contains(r#""status":"outstanding""#), "{report}");
+    assert!(
+        report.contains(&format!(r#""obligation":"{}""#, receipt.obligation)),
+        "{report}"
+    );
+
+    let mut python = Command::new(if cfg!(windows) { "python" } else { "python3" });
+    python
+        .arg(Path::new(env!("CARGO_MANIFEST_DIR")).join("sdk/python/observer.py"))
+        .args(["status", "origin", "B3", "19"]);
+    let report = observe(&host, python, "python", 19).await;
+    assert!(report.contains(r#""status":"outstanding""#), "{report}");
+
     assert_eq!(host.owner().lookup("B3").await.unwrap(), Some(receipt));
     target.write(b"after\n").await.unwrap();
     assert_eq!(output.next().await.unwrap().unwrap().text, "after");
@@ -126,4 +124,32 @@ async fn exercise(dir: PathBuf) {
     assert_eq!(attempts[0].tree, target.tree_id());
     assert!(attempts[0].stopped);
     Arc::try_unwrap(host).ok().unwrap().close().await.unwrap();
+}
+
+async fn observe(host: &Arc<Managed>, command: Command, participant: &str, connection: u64) -> String {
+    let reply = serve_child(
+        host.clone(),
+        Reference {
+            origin: "origin".into(),
+            key: "B3".into(),
+        },
+        Participant {
+            id: participant.into(),
+            connection,
+        },
+        Rights {
+            observe: true,
+            ..Rights::default()
+        },
+        command,
+        CancellationToken::new(),
+    )
+    .await
+    .unwrap_or_else(|e| {
+        panic!("{participant} observer failed, requires the fabric binary, Node 22+ and Python 3.10+ on PATH: {e:?}")
+    });
+    assert!(!reply.truncated);
+    let status = String::from_utf8(reply.stderr).unwrap();
+    assert!(reply.exit.success(), "{status}");
+    status
 }

@@ -173,13 +173,28 @@ impl Managed {
         options: RunOptions,
         expected: Option<String>,
     ) -> Result<(Receipt, Option<Arc<Terminal>>), Error> {
-        if intent.is_empty() {
+        self.terminal_with(key, command, intent, options, expected, ExecOptions::default())
+            .await
+    }
+
+    /// Terminal with host-supplied service and reservation requirements.
+    /// Interactive input must go through the keyboard grant.
+    pub async fn terminal_with(
+        &self,
+        key: &str,
+        command: Command,
+        intent: &[u8],
+        options: RunOptions,
+        expected: Option<String>,
+        limits: ExecOptions,
+    ) -> Result<(Receipt, Option<Arc<Terminal>>), Error> {
+        let mut command = command;
+        limits.apply(std::slice::from_mut(&mut command))?;
+        if intent.is_empty() || limits.input.is_some() {
             return Err(Denial::Invalid.into());
         }
         let prepared = self
-            .prepare(key, options, expected, &ExecOptions::default(), |h| {
-                h.field("terminal.v1", intent)
-            })
+            .prepare(key, options, expected, &limits, |h| h.field("terminal.v1", intent))
             .await?;
         tokio::spawn(async move {
             let owner = prepared.owner.clone();
@@ -219,7 +234,7 @@ impl Managed {
                     wait.await.ok()
                 };
                 report.cancelled = !report.timed_out && custody.snapshot().cancel_requested;
-                let stopped = retained.stop(Some(std::time::Duration::from_secs(2))).await.ok();
+                let stopped = retained.stop(Some(limits.grace)).await.ok();
                 report.exit_code = root.or(stopped).and_then(|exit| exit.code);
                 drop(retained);
                 let _ = custody.wait_cleanup().await;
@@ -286,6 +301,8 @@ async fn perform(
 ) -> Result<(Receipt, Option<pipeline::Report>), Error> {
     let owner = prepared.owner.clone();
     let deadline = prepared.options.deadline;
+    let mut commands = commands;
+    limits.apply(&mut commands)?;
     let (receipt, work) = prepared.admit(commands.len()).await?;
     let Some(work) = work else { return Ok((receipt, None)) };
     let mut pipe = Pipeline::new(commands);

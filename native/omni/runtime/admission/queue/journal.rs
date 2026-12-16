@@ -50,6 +50,7 @@ impl Journal {
                         mission: row.get(2)?,
                         version: row.get(3)?,
                         open: true,
+                        policy: Default::default(),
                     })
                 },
             )

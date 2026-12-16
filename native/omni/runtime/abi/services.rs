@@ -65,7 +65,7 @@ impl Inputs {
 
     fn definition(&self, s: c::ServiceDefinition) -> Call<Definition> {
         let cmd = self.prefix(s.command)?;
-        if s.requirement_count != 0 || cmd.flags != 0 || !cmd.pty.is_null() || !cmd.windows_verbatim_args.is_null() {
+        if cmd.flags & !c::COMMAND_HAS_MAX_RSS != 0 || !cmd.pty.is_null() || !cmd.windows_verbatim_args.is_null() {
             return Err(BAD);
         }
         let args = self
@@ -74,6 +74,7 @@ impl Inputs {
             .map(|a| self.text(*a))
             .collect::<Call<_>>()?;
         let mut def = Definition::new(self.text(s.service_id)?, self.text(cmd.program)?, args);
+        self.service_limits(&mut def, s, cmd)?;
         def.cwd = self.optional_text(cmd.cwd)?.map(Into::into);
         if !cmd.environment.is_null() {
             let env = self.prefix(cmd.environment)?;
@@ -110,6 +111,9 @@ impl Inputs {
     }
 
     fn plan(&self, s: c::ServiceRequirements) -> Call<Plan> {
+        if s.definition_count == 0 {
+            return Err(BAD);
+        }
         let mut defs = BTreeMap::new();
         for &ptr in self.array(s.definitions, s.definition_count)? {
             let d = self.definition(self.prefix(ptr)?)?;
@@ -140,6 +144,44 @@ impl Inputs {
             return Err(BAD);
         }
         Plan::new(defs.into_values().collect()).map_err(|_| BAD)
+    }
+
+    fn service_limits(&self, d: &mut Definition, s: c::ServiceDefinition, cmd: c::CommandSpec) -> Call<()> {
+        use fabric_runtime::admission::budget::Limit;
+        use std::num::NonZeroU64;
+        let charge = &mut d.reservation;
+        let mut monitor = if cmd.flags & c::COMMAND_HAS_MAX_RSS != 0 {
+            Some(NonZeroU64::new(cmd.max_rss_bytes).ok_or(BAD)?)
+        } else {
+            None
+        };
+        for r in self.array(s.requirements, s.requirement_count)? {
+            let value = NonZeroU64::new(r.value).ok_or(BAD)?;
+            if r.mode == c::RESOURCE_MODE_RESERVE
+                && matches!(r.scope, c::SCOPE_SESSION | c::SCOPE_MISSION | c::SCOPE_MACHINE)
+            {
+                let slot = match r.metric {
+                    c::METRIC_SLOTS if r.value == 1 => continue,
+                    c::METRIC_CPU_UNITS => &mut charge.cpu,
+                    c::METRIC_MEMORY_BYTES => &mut charge.memory,
+                    _ => return Err(BAD),
+                };
+                if slot.replace(value).is_some_and(|v| v != value) {
+                    return Err(BAD);
+                }
+            } else if (r.mode, r.metric, r.scope) == (c::RESOURCE_MODE_MONITOR_STOP, c::METRIC_RSS_BYTES, c::SCOPE_TREE)
+            {
+                if monitor.replace(value).is_some_and(|v| v != value) {
+                    return Err(BAD);
+                }
+            } else {
+                return Err(BAD);
+            }
+        }
+        if let Some(limit) = monitor {
+            charge.limits.push(Limit::MonitorRss(limit));
+        }
+        Ok(())
     }
 
     fn duration(&self, p: *const u64) -> Call<Option<Duration>> {

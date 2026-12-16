@@ -36,6 +36,9 @@ pub(crate) unsafe extern "C" fn stop(
         // SAFETY: the caller keeps the target and optional stop options live for this invocation.
         let inputs = unsafe { Inputs::new() };
         let target = inputs.prefix(target)?;
+        if target.kind == c::TREE_TARGET_MANAGED_EXECUTION && target.child == 0 {
+            return managed_stop(context, tag, op, &inputs, target.managed, options);
+        }
         if target.kind != c::TREE_TARGET_PRIVATE_CHILD || !target.managed.is_null() {
             return Err(BAD);
         }
@@ -63,6 +66,51 @@ pub(crate) unsafe extern "C" fn stop(
                 .await
                 .map_or_else(Reply::from_error, Reply::exited)
         })
+    })
+}
+
+fn managed_stop(
+    ctx: u64,
+    tag: u64,
+    op: *mut u64,
+    i: &Inputs,
+    p: *const c::ManagedTree,
+    options: *const c::StopOptions,
+) -> crate::Call<()> {
+    use crate::access::{Subject, connection, denied};
+    let target = i.prefix(p)?;
+    let link = connection(ctx, target.connection)?;
+    if i.text(target.target_id)? != link.target() {
+        return Err(BAD);
+    }
+    let execution = i.text(target.execution_id)?;
+    let (owner, obligation) = execution.split_once('-').ok_or(BAD)?;
+    let owner = owner.parse::<u64>().map_err(|_| BAD)?;
+    let obligation = obligation.parse::<u64>().map_err(|_| BAD)?;
+    let flags = if options.is_null() { 0 } else { i.prefix(options)?.flags };
+    if flags & !c::STOP_HAS_GRACE != 0 {
+        return Err(BAD);
+    }
+    start(ctx, tag, op, |_| async move {
+        if flags != 0 {
+            return Reply::unsupported();
+        }
+        let managed = &link.host.managed;
+        let key = match managed.key_for_attempt(owner, obligation).await {
+            Ok(Some(key)) => key,
+            _ => return denied(),
+        };
+        let terminal = Subject::Terminal(link.target(), execution.clone(), format!("t{execution}"));
+        if !link.permits(&Subject::Request(key.clone()), c::ACTION_STOP_TREE)
+            && !link.permits(&terminal, c::ACTION_STOP_TREE)
+        {
+            return denied();
+        }
+        match managed.stop(&key).await {
+            Ok(true) => Reply::closing(),
+            Ok(false) => Reply::stale(),
+            Err(e) => Reply::owner_error(e),
+        }
     })
 }
 

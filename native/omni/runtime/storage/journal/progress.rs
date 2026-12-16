@@ -54,23 +54,6 @@ impl Journal {
         Ok(())
     }
 
-    pub(crate) fn pending(&self) -> Result<Vec<Vec<String>>, Error> {
-        let mut open = self
-            .connection
-            .prepare("SELECT obligation FROM admission WHERE status='open' ORDER BY obligation")?;
-        let ids = open.query_map([], |row| row.get::<_, u64>(0))?;
-        let mut fields = self.connection.prepare("SELECT scope FROM debit WHERE obligation=?1")?;
-        let mut groups = Vec::new();
-        for id in ids {
-            groups.push(
-                fields
-                    .query_map([id?], |row| row.get::<_, String>(0))?
-                    .collect::<Result<_, _>>()?,
-            );
-        }
-        Ok(groups)
-    }
-
     pub(crate) fn completed(&mut self, report: &Report) -> Result<(), Error> {
         let finished = SystemTime::now()
             .duration_since(UNIX_EPOCH)

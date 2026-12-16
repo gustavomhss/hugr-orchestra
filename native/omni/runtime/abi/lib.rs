@@ -57,9 +57,9 @@ pub unsafe extern "C" fn hugr_fabric_get_api_v1(major: u32, info: *mut raw::ApiI
         }
         input::region(info, 1)?;
         let table = review_table();
-        // The trusted in-process host supports only a subset of managed
-        // policies. A structurally full table is insufficient for CAP1.
-        let available = major == 1 && table.complete() && managed_policies_supported();
+        // Availability of individual managed targets and policies is checked
+        // by their authorized owner. Negotiation grants no authority.
+        let available = major == 1 && table.complete();
         let mut descriptor = raw::ApiInfoV1 {
             struct_size: size,
             abi_major: 1,
@@ -82,8 +82,4 @@ pub unsafe extern "C" fn hugr_fabric_get_api_v1(major: u32, info: *mut raw::ApiI
             Err(raw::STATUS_INCOMPATIBLE_ABI)
         }
     })
-}
-
-fn managed_policies_supported() -> bool {
-    false
 }

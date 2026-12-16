@@ -301,3 +301,71 @@ async fn history_uses_the_original_binding_across_reopen() -> Result<(), Error> 
     assert!(host.session_requests("S7", 0, 0).await.is_err());
     host.close().await
 }
+
+#[tokio::test]
+async fn unresolved_reservation_survives_reopen_in_full() -> Result<(), Error> {
+    use crate::admission::budget::{Limit, Reservation};
+    use std::num::NonZeroU64;
+    let path = Private::new()?;
+    let store = Store::default();
+    let host = path.open(store.clone(), true).await?;
+    let limits = ExecOptions {
+        reservation: Reservation {
+            cpu: NonZeroU64::new(3),
+            memory: NonZeroU64::new(u64::MAX),
+            limits: vec![Limit::ObserveRss],
+            ..Default::default()
+        },
+        ..Default::default()
+    };
+    let prepared = host
+        .prepare("reserved", RunOptions::default(), None, &limits, |h| {
+            h.field("test", &[])
+        })
+        .await?;
+    let (receipt, work) = prepared.admit(1).await?;
+    assert!(work.is_some());
+    assert!(host.key_for_attempt(receipt.owner, receipt.obligation).await?.is_none());
+    host.close().await?;
+    drop(work);
+    let reopened = path.open(store, false).await?;
+    reopened
+        .owner()
+        .call(|w| {
+            let balances = w.ledger.balances();
+            assert_eq!(balances.len(), 1);
+            assert_eq!(balances[0].used, 1);
+            assert_eq!(balances[0].cpu_units, 3);
+            assert_eq!(balances[0].memory_bytes, u64::MAX);
+            Ok(())
+        })
+        .await?;
+    reopened.close().await
+}
+
+#[tokio::test]
+async fn unsupported_guarantee_does_not_create_a_debit() -> Result<(), Error> {
+    use crate::admission::budget::{Denial, Limit, Reservation};
+    let path = Private::new()?;
+    let host = path.open(Store::default(), true).await?;
+    let options = ExecOptions {
+        reservation: Reservation {
+            limits: vec![Limit::ObserveCpuMs],
+            ..Default::default()
+        },
+        ..Default::default()
+    };
+    let result = host
+        .execute_with(
+            "unsupported",
+            hugr_fabric::Command::new("unused"),
+            b"unused",
+            RunOptions::default(),
+            None,
+            options,
+        )
+        .await;
+    assert!(matches!(result, Err(Error::Denied(Denial::UnsupportedLimit))));
+    assert!(host.lookup("unsupported").await?.is_none());
+    host.close().await
+}

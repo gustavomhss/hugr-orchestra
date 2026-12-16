@@ -89,8 +89,14 @@ impl Reply {
     }
 
     fn request_view(&mut self, link: &Link, r: Request) -> c::RequestState {
+        let applied = match &r.report {
+            Some(report) if report.started => c::APPLIED_YES,
+            _ if r.state == c::REQUEST_STATE_NOT_STARTED => c::APPLIED_NO,
+            _ => c::APPLIED_UNKNOWN,
+        };
+        let resources = self.evidence(&r.conditions, applied);
         let mut result = r.report.as_ref().map_or(c::REQUEST_RESULT_ABSENT, decision);
-        if !r.services.is_empty() {
+        if !r.services.is_empty() && r.report.is_none() && r.state == c::REQUEST_STATE_FINISHED {
             result = c::REQUEST_RESULT_SUCCESS;
         }
         let stages = if let Some(stage) = r.stages {
@@ -119,7 +125,7 @@ impl Reply {
             reason: r.reason,
             result,
             ended_at_ms: ptr::null(),
-            priority: c::PRIORITY_DEFAULT,
+            priority: r.priority,
             cancel_state: if r.cancel {
                 c::CANCEL_STATE_REQUESTED
             } else {
@@ -128,8 +134,8 @@ impl Reply {
             queued_ns: ptr::null(),
             remaining_ns: ptr::null(),
             queue: ptr::null(),
-            resources: ptr::null(),
-            resource_count: 0,
+            resources,
+            resource_count: r.conditions.len(),
             execution,
             interaction_execution_id: ptr::null(),
             services: self.service_links(link, &r.services),
@@ -146,11 +152,47 @@ impl Reply {
         reply
     }
 
-    fn resources(&mut self, link: &Link, balances: Vec<Balance>) -> c::ResourceState {
+    fn evidence(&mut self, conditions: &[c::ResourceCondition], applied: u32) -> *const c::ResourceEvidence {
+        let rows = conditions
+            .iter()
+            .map(|&condition| {
+                let support = match (condition.mode, condition.metric, condition.scope) {
+                    (
+                        c::RESOURCE_MODE_RESERVE,
+                        c::METRIC_SLOTS | c::METRIC_CPU_UNITS | c::METRIC_MEMORY_BYTES,
+                        c::SCOPE_MACHINE | c::SCOPE_SESSION | c::SCOPE_MISSION,
+                    ) => c::SUPPORT_SUPPORTED,
+                    (c::RESOURCE_MODE_MONITOR_STOP, c::METRIC_RSS_BYTES, c::SCOPE_TREE) => c::SUPPORT_SUPPORTED,
+                    _ => c::SUPPORT_UNSUPPORTED,
+                };
+                let applied = if applied == c::APPLIED_YES && support != c::SUPPORT_SUPPORTED {
+                    c::APPLIED_UNKNOWN
+                } else {
+                    applied
+                };
+                c::ResourceEvidence {
+                    condition,
+                    support,
+                    applied,
+                    maximum: ptr::null(),
+                }
+            })
+            .collect();
+        self.list(rows)
+    }
+
+    fn resources(
+        &mut self,
+        link: &Link,
+        balances: Vec<Balance>,
+        conditions: Vec<c::ResourceCondition>,
+    ) -> c::ResourceState {
         let mut rows = Vec::new();
         for b in balances {
             let (scope, id) = if let Some(m) = b.scope.strip_prefix("mission.") {
                 (c::SCOPE_MISSION, m.to_owned())
+            } else if let Some(s) = b.scope.strip_prefix("session.") {
+                (c::SCOPE_SESSION, s.to_owned())
             } else {
                 (c::SCOPE_MACHINE, link.target())
             };
@@ -182,8 +224,8 @@ impl Reply {
             struct_size: size_of::<c::ResourceState>() as u32,
             pressure: c::PRESSURE_UNKNOWN,
             target_id: self.text(&link.target()),
-            evidence: ptr::null(),
-            evidence_count: 0,
+            evidence: self.evidence(&conditions, c::APPLIED_NOT_APPLICABLE),
+            evidence_count: conditions.len(),
             balance_count: rows.len(),
             balances: self.list(rows),
             queued_count: ptr::null(),
@@ -220,8 +262,8 @@ impl Reply {
                 let value = reply.request_view(link, *r);
                 vec![reply.row(c::ROW_REQUEST, value)]
             }
-            Some(Rows::Resources(b)) => {
-                let value = reply.resources(link, b);
+            Some(Rows::Resources(b, conditions)) => {
+                let value = reply.resources(link, b, conditions);
                 vec![reply.row(c::ROW_RESOURCES, value)]
             }
             None => vec![],

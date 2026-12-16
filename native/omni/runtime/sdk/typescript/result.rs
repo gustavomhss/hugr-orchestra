@@ -190,7 +190,9 @@ impl Borrowed<'_> {
     }
 }
 
-pub(super) fn decode(api: &c::ApiV1, result: u64, item: Option<c::Completion>) -> Result<Answer> {
+// Claimed JS resources retain the negotiated static table, never the result
+// or any of its views. The result is released before the promise is settled.
+pub(super) fn decode(api: &'static c::ApiV1, result: u64, item: Option<c::Completion>) -> Result<Answer> {
     let mut answer = Answer::default();
     if result == 0
         && let Some(completion) = item

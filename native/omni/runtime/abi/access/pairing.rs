@@ -30,6 +30,13 @@ impl Inputs {
         let sel = subject.selector;
         match subject.kind {
             c::SUBJECT_ORIGIN if sel.is_null() => Ok(Subject::Origin),
+            c::SUBJECT_TARGET => {
+                let target = self.text(self.fixed(sel.cast())?)?;
+                if target != link.target() {
+                    return Err(BAD);
+                }
+                Ok(Subject::Target(target))
+            }
             c::SUBJECT_SESSION => self.session(link, sel.cast()).map(Subject::Session),
             c::SUBJECT_MISSION => self.mission(link, sel.cast()).map(Subject::Mission),
             c::SUBJECT_REQUEST => self.key(link, self.fixed(sel.cast())?).map(Subject::Request),

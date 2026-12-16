@@ -71,6 +71,17 @@ pub enum ServiceState {
     Unknown,
 }
 
+/// Dependency checked again by the owner at admission time.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Requirement {
+    /// Service within the same session.
+    pub name: String,
+    /// Require current readiness rather than evidence of start.
+    pub ready: bool,
+    /// Exact attempt when the command embeds an observed address.
+    pub attempt: Option<u64>,
+}
+
 /// Read-only service facts. The owner never derives an application effect from these.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Service {

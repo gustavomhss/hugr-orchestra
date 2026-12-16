@@ -5,6 +5,7 @@ mod command;
 mod handle;
 mod managed;
 mod result;
+mod services;
 mod terminal;
 
 use fabric_runtime_sdk::raw as c;

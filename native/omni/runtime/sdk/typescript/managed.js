@@ -61,8 +61,37 @@ export function terminalActions({ link, origin, check, submit, checked, literal 
 }
 
 export function sessionActions(client, binding) {
-  const { link, check, submit, checked, literal, program, dimension, receipt } = client;
+  const { link, check, submit, checked, literal, program, dimension, receipt, count, cleanups } = client;
+  function probe(options) {
+    if (options === undefined) return undefined;
+    const kind = [null, "http", "tcp", "file", "output"].indexOf(options.kind);
+    check(kind > 0, "Invalid service check");
+    const stream = options.stream === "stderr" ? 2 : 1;
+    check(options.stream === undefined || ["stdout", "stderr"].includes(options.stream), "Invalid service stream");
+    const criterion = kind === 2 ? "" : options.criterion;
+    check(typeof criterion === "string" || (kind === 4 && criterion instanceof Uint8Array), "Missing criterion");
+    return { kind, criterion: Buffer.from(criterion), stream: kind === 4 ? stream : 0,
+      status: kind === 1 ? count(options.status ?? 200, "HTTP status", 599) : 0 };
+  }
+  function describe(service) {
+    const { name, command, args, cwd, env, ready, health, port, dependencies = [], restarts } = service;
+    check(Array.isArray(dependencies), "Invalid dependencies");
+    return { name: literal(name, "service name"), program: program(command, args, { cwd, env }),
+      ready: probe(ready), health: probe(health), dependencies: Array.from(dependencies, d => literal(d, "dependency")),
+      port: port && count(port.number ?? 0, "port", 65535), portEnv: port?.env, http: Boolean(port?.http),
+      restarts: count(restarts, "restarts", 0xffffffff) };
+  }
   return {
+    async up(key, services, options = {}) {
+      check(literal(key, "key").length > 0 && Array.isArray(services) && services.length, "Expected services");
+      const owner = { ...binding, key, wait: count(options.waitMs, "waitMs", 0xffffffff) };
+      const plan = { owner, definitions: Array.from(services, describe), timeout: count(options.timeoutMs, "timeoutMs", 0xffffffff) };
+      return receipt(checked(await submit(options.signal, (api, id) => api.up(id, link, plan))), false);
+    },
+    async stopService(service) {
+      check(service.origin === binding.origin && service.session === binding.session, "Service belongs to another session");
+      return cleanups[checked(await submit(undefined, (api, id) => api.stopService(id, link, service))).cleanup] ?? "unknown";
+    },
     async terminal(key, command, args = [], options = {}) {
       check(literal(key, "key").length > 0, "A request key is required");
       const open = {

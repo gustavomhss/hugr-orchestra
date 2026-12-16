@@ -14,7 +14,7 @@ from stage import build
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", type=Path, required=True)
-    parser.add_argument("--require-complete", action="store_true")
+    parser.add_argument("--require-complete", action="store_true", help="Require all ABI slots (always enabled)")
     args = parser.parse_args()
     profile = args.profile.resolve()
     fixture = profile / ("omni-fixture.exe" if os.name == "nt" else "omni-fixture")
@@ -27,8 +27,6 @@ def main():
                        cwd=root, check=True, timeout=90)
         consumer = Path(__file__).resolve().with_name("consumer.py")
         command = [sys.executable, "-I", str(consumer), str(package), str(fixture)]
-        if args.require_complete:
-            command.append("--require-complete")
         subprocess.run(command, cwd=root, check=True, timeout=90)
 
 

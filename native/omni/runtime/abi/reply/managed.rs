@@ -40,6 +40,7 @@ impl Reply {
     pub(crate) fn owner_error(error: Error) -> Self {
         let (code, message) = match error {
             Error::Conflict => (c::ERROR_CONFLICT, "The identity belongs to a different request."),
+            Error::Denied(fabric_runtime::admission::budget::Denial::UnsupportedLimit) => return Self::unsupported(),
             Error::Denied(_) => (
                 c::ERROR_STALE_STATE,
                 "Admission refused. Check policy and session membership.",
@@ -115,6 +116,10 @@ impl Reply {
                 )
             }
             Subject::Terminal(t, e, k) => (c::SUBJECT_TERMINAL, self.term_key(t, e, k).cast()),
+            Subject::Target(t) => {
+                let id = self.text(t);
+                (c::SUBJECT_TARGET, self.keep(id).cast())
+            }
             Subject::Service(session, name, attempt) => self.service_selector(origin, session, name, *attempt),
         };
         let subject = self.keep(c::StateSubject {
@@ -165,6 +170,24 @@ impl Reply {
         reply
     }
 
+    fn budget(&mut self, b: Option<fabric_runtime::admission::budget::Budget>) -> *const c::BudgetSpec {
+        let Some(b) = b else { return ptr::null() };
+        let mut flags = c::BUDGET_HAS_SLOTS | c::BUDGET_HAS_RESERVED_INTERACTIVE;
+        if b.cpu_units.is_some() {
+            flags |= c::BUDGET_HAS_CPU_UNITS;
+        }
+        if b.memory_bytes.is_some() {
+            flags |= c::BUDGET_HAS_MEMORY_BYTES;
+        }
+        self.keep(c::BudgetSpec {
+            struct_size: size_of::<c::BudgetSpec>() as u32,
+            flags,
+            slots: b.slots,
+            reserved_interactive: b.reserved_interactive,
+            cpu_units: b.cpu_units.unwrap_or_default(),
+            memory_bytes: b.memory_bytes.unwrap_or_default(),
+        })
+    }
     pub(super) fn mission_view(&mut self, origin: &str, mission: &Mission) -> c::MissionState {
         c::MissionState {
             struct_size: size_of::<c::MissionState>() as u32,
@@ -178,7 +201,7 @@ impl Reply {
                 id: self.text(&mission.id),
             },
             name: self.text(&mission.name),
-            budget: ptr::null(),
+            budget: self.budget(mission.budget),
         }
     }
 
@@ -199,10 +222,18 @@ impl Reply {
             },
             name: self.text(&session.name),
             binding,
-            lifetime: c::LIFETIME_HOST,
-            priority: c::PRIORITY_DEFAULT,
+            lifetime: if session.policy.independent {
+                c::LIFETIME_INDEPENDENT
+            } else {
+                c::LIFETIME_HOST
+            },
+            priority: match session.policy.interactive {
+                Some(true) => c::PRIORITY_INTERACTIVE,
+                Some(false) => c::PRIORITY_BACKGROUND,
+                None => c::PRIORITY_DEFAULT,
+            },
             owner: ptr::null(),
-            budget: ptr::null(),
+            budget: self.budget(session.policy.budget),
         }
     }
 

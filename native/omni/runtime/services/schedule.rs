@@ -1,53 +1,89 @@
 //! Group eligibility, selective compensation and native handoff.
 
 use super::*;
+use crate::admission::budget::{Demand, Denial, Protection};
 use crate::owner::{Admission, Gate, Submission, Worker};
-use std::collections::HashSet;
 
 impl Worker {
-    pub(crate) fn service_tick(&mut self, blocked: bool) -> HashSet<String> {
-        let mut services = std::mem::take(&mut self.services);
-        let mut protected = HashSet::new();
-        // Retried launches are new obligations and must pass admission again.
-        if !blocked {
-            let retry: Vec<_> = services
-                .instances
-                .iter()
-                .filter(|(_, s)| s.keep && s.view.state == ServiceState::Waiting)
-                .map(|(key, _)| key.clone())
-                .collect();
-            for key in retry {
-                if let Some(s) = services.instances.get(&key)
-                    && self.sessions.get(&s.owner.id) == Some(&s.owner)
-                    && s.scopes
-                        .iter()
-                        .all(|scope| self.ledger.room(scope).is_some_and(|(_, free)| free > 0))
-                {
-                    let _ = services.start(self, &key, None);
-                }
-            }
+    /// A request for a group occupies its original FIFO position among other jobs.
+    pub(crate) fn progress_group(&mut self, key: &str, blocked: bool, protected: &mut Protection) -> bool {
+        let Some(&sequence) = self.services.keys.get(key) else {
+            return false;
+        };
+        if !self.services.active.contains(&sequence) {
+            return false;
         }
-        let active = std::mem::take(&mut services.active);
-        for sequence in active {
-            let Some(mut group) = services.groups.remove(&sequence) else {
-                continue;
-            };
-            let result = services.advance(self, &mut group, sequence, blocked, &mut protected);
-            if !matches!(&result, Ok(None)) {
-                let outcome = result.and_then(|state| state.ok_or(Failure::Unavailable));
-                services.detach(&group, sequence, outcome.is_ok());
-                group.outcome.send_replace(Some(outcome));
-            } else {
-                services.active.insert(sequence);
+        let Some(mut group) = self.services.groups.remove(&sequence) else {
+            return false;
+        };
+        let mut services = std::mem::take(&mut self.services);
+        let result = services.advance(self, &mut group, sequence, blocked, protected);
+        let waiting = matches!(&result, Ok(None));
+        if !waiting {
+            let outcome = result.and_then(|state| state.ok_or(Failure::Unavailable));
+            services.detach(&group, sequence, outcome.is_ok());
+            group.outcome.send_replace(Some(outcome));
+            services.active.remove(&sequence);
+        }
+        services.groups.insert(sequence, group);
+        self.services = services;
+        waiting
+    }
+
+    pub(crate) fn retry_services(&mut self, protected: &Protection) {
+        let mut services = std::mem::take(&mut self.services);
+        let retry: Vec<_> = services
+            .instances
+            .iter()
+            .filter(|(_, s)| s.keep && s.view.state == ServiceState::Waiting)
+            .map(|(key, _)| key.clone())
+            .collect();
+        for key in retry {
+            if let Some(s) = services.instances.get(&key)
+                && self.sessions.get(&s.owner.id) == Some(&s.owner)
+                && s.scopes.iter().all(|scope| {
+                    let demand = Demand::one(&s.definition.reservation);
+                    demand.fits(&self.ledger, scope) == Ok(true) && !protected.blocks(&self.ledger, scope, demand)
+                })
+            {
+                let _ = services.start(self, &key, None);
             }
-            services.groups.insert(sequence, group);
         }
         self.services = services;
-        protected
     }
 }
 
 impl Services {
+    pub(crate) fn requirements(&self, session: &Session, uses: &[Requirement]) -> Result<Option<String>, Denial> {
+        let mut waiting = None;
+        let mut names = BTreeSet::new();
+        for dep in uses {
+            if !names.insert(&dep.name) || dep.attempt == Some(0) {
+                return Err(Denial::Invalid);
+            }
+            let s = self
+                .instances
+                .get(&(session.id.clone(), dep.name.clone()))
+                .ok_or(Denial::Stale)?;
+            if s.owner != *session
+                || dep.attempt.is_some_and(|attempt| attempt != s.view.attempt)
+                || matches!(
+                    s.view.state,
+                    ServiceState::Stopping | ServiceState::Stopped | ServiceState::Failed | ServiceState::Unknown
+                )
+            {
+                return Err(Denial::Stale);
+            }
+            if dep.ready && s.definition.readiness.is_none() {
+                return Err(Denial::Invalid);
+            }
+            if !s.ready_for(dep.ready) || s.custody.as_ref().is_none_or(|c| c.snapshot().root.is_some()) {
+                waiting.get_or_insert_with(|| dep.name.clone());
+            }
+        }
+        Ok(waiting)
+    }
+
     fn detach(&mut self, g: &Group, sequence: u64, success: bool) {
         if !g.attached {
             return;
@@ -70,19 +106,21 @@ impl Services {
         g: &mut Group,
         sequence: u64,
         blocked: bool,
-        protected: &mut HashSet<String>,
+        protected: &mut Protection,
     ) -> Result<bool, Failure> {
-        let mut needed = 0;
+        let mut needed = Demand::default();
+        let mut all = Demand::default();
         for d in &g.plan.0 {
+            all.add(&d.reservation).map_err(|_| Failure::Invalid)?;
             let key = (g.owner.id.clone(), d.name.clone());
             match self.instances.get(&key) {
-                None => needed += 1,
+                None => needed.add(&d.reservation).map_err(|_| Failure::Invalid)?,
                 Some(s)
                     if s.users.is_empty()
                         && s.custody.is_none()
                         && matches!(s.view.state, ServiceState::Stopped | ServiceState::Failed) =>
                 {
-                    needed += 1
+                    needed.add(&d.reservation).map_err(|_| Failure::Invalid)?
                 }
                 Some(s) if s.owner != g.owner || s.definition != *d || s.scopes != g.scopes => {
                     return Err(Failure::Conflict(d.name.clone()));
@@ -90,17 +128,16 @@ impl Services {
                 _ => {}
             }
         }
-        let mut wait = blocked && needed > 0;
+        let mut wait = blocked && !needed.empty();
         for scope in &g.scopes {
-            let (total, free) = w.ledger.room(scope).ok_or(Failure::Invalid)?;
-            if total < g.plan.0.len() as u64 {
-                return Err(Failure::TooLarge(scope.clone()));
-            }
-            wait |= free < needed || (needed > 0 && protected.contains(scope));
+            all.fits(&w.ledger, scope)
+                .map_err(|_| Failure::TooLarge(scope.clone()))?;
+            wait |= !needed.fits(&w.ledger, scope).map_err(|_| Failure::Invalid)?
+                || protected.blocks(&w.ledger, scope, needed);
         }
         if wait {
             if !blocked {
-                protected.extend(g.scopes.iter().cloned());
+                protected.preserve(&g.scopes, needed);
             }
             return Ok(false);
         }
@@ -125,7 +162,7 @@ impl Services {
         g: &mut Group,
         sequence: u64,
         blocked: bool,
-        protected: &mut HashSet<String>,
+        protected: &mut Protection,
     ) -> Result<Option<Vec<Service>>, Failure> {
         if Instant::now() >= g.deadline {
             return Err(Failure::Expired);
@@ -140,9 +177,14 @@ impl Services {
             return Ok(None);
         }
         let mut views = Vec::new();
+        let mut remaining = Demand::default();
         for d in &g.plan.0 {
             let id = (g.owner.id.clone(), d.name.clone());
-            if !blocked {
+            if !blocked
+                && g.scopes
+                    .iter()
+                    .all(|scope| !protected.blocks(&w.ledger, scope, Demand::one(&d.reservation)))
+            {
                 self.start(w, &id, Some((sequence, g.deadline)))?;
             }
             let s = self.instances.get(&id).ok_or(Failure::Unavailable)?;
@@ -154,7 +196,7 @@ impl Services {
                     return Err(Failure::Failed(d.name.clone()));
                 }
                 ServiceState::Unknown => return Err(Failure::Unavailable),
-                ServiceState::Waiting => protected.extend(g.scopes.iter().cloned()),
+                ServiceState::Waiting => remaining.add(&d.reservation).map_err(|_| Failure::Invalid)?,
                 _ => {}
             }
             if s.ready_for(d.readiness.is_some()) {
@@ -162,6 +204,9 @@ impl Services {
                 view.created = Some(s.creator == Some(sequence));
                 views.push(view);
             }
+        }
+        if !blocked && !remaining.empty() {
+            protected.preserve(&g.scopes, remaining);
         }
         Ok((views.len() == g.plan.0.len()).then_some(views))
     }
@@ -208,7 +253,14 @@ impl Services {
             expired: deadline.is_some_and(|d| Instant::now() >= d),
         };
         use sha2::Digest;
-        let receipt = match w.submit_with_priority(submission, gate, target, false) {
+        let receipt = match w.dispatch_reserved(
+            submission,
+            gate,
+            false,
+            1,
+            s.definition.reservation.clone(),
+            move |mut work| work.pop().is_some_and(|handoff| target.try_send(handoff).is_ok()),
+        ) {
             Ok(Admission::Forwarded(r)) => r,
             Err(crate::owner::Error::Denied(crate::admission::budget::Denial::Capacity(_))) => return Ok(()),
             Err(crate::owner::Error::Denied(crate::admission::budget::Denial::Expired)) => {

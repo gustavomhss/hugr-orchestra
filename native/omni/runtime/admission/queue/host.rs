@@ -1,7 +1,7 @@
 //! Owner entry points. A weak wake-up job never extends owner lifetime.
 
 use super::{Entry, Options, Pressure, Reason, Status, Target};
-use crate::admission::budget::Denial;
+use crate::admission::budget::{Denial, Reservation};
 use crate::owner::{Error, Gate, Handoff, Owner, Submission};
 use crate::state::identity::{Session, valid_id};
 use tokio::sync::{mpsc, watch};
@@ -16,7 +16,21 @@ impl Owner {
         target: mpsc::Sender<Handoff>,
         options: Options,
     ) -> Result<watch::Receiver<Status>, Error> {
-        self.schedule(submission, gate, Target::Single(target), options).await
+        self.enqueue_reserved(submission, gate, target, options, Reservation::default())
+            .await
+    }
+
+    /// Enqueue one indivisible workload, preserving all conditions on retries.
+    pub async fn enqueue_reserved(
+        &self,
+        submission: Submission,
+        gate: impl FnMut() -> Gate + Send + 'static,
+        target: mpsc::Sender<Handoff>,
+        options: Options,
+        reservation: Reservation,
+    ) -> Result<watch::Receiver<Status>, Error> {
+        self.schedule(submission, gate, Target::Single(target), options, reservation)
+            .await
     }
 
     /// A pipeline costs one slot. All stage creation rights are transferred together.
@@ -28,11 +42,31 @@ impl Owner {
         options: Options,
         positions: u32,
     ) -> Result<watch::Receiver<Status>, Error> {
+        self.enqueue_pipeline_reserved(submission, gate, target, options, positions, Reservation::default())
+            .await
+    }
+
+    /// All pipeline positions share one reservation and one cleanup obligation.
+    pub async fn enqueue_pipeline_reserved(
+        &self,
+        submission: Submission,
+        gate: impl FnMut() -> Gate + Send + 'static,
+        target: mpsc::Sender<Vec<Handoff>>,
+        options: Options,
+        positions: u32,
+        reservation: Reservation,
+    ) -> Result<watch::Receiver<Status>, Error> {
         if positions < 2 {
             return Err(Denial::Invalid.into());
         }
-        self.schedule(submission, gate, Target::Pipeline(positions, target), options)
-            .await
+        self.schedule(
+            submission,
+            gate,
+            Target::Pipeline(positions, target),
+            options,
+            reservation,
+        )
+        .await
     }
 
     async fn schedule(
@@ -41,6 +75,7 @@ impl Owner {
         gate: impl FnMut() -> Gate + Send + 'static,
         target: Target,
         options: Options,
+        reservation: Reservation,
     ) -> Result<watch::Receiver<Status>, Error> {
         let jobs = self.jobs.downgrade();
         let runtime = tokio::runtime::Handle::try_current().ok();
@@ -51,6 +86,7 @@ impl Owner {
             }
             if let Some(entry) = worker.queue.live.get(key) {
                 if entry.target.positions() != target.positions()
+                    || entry.reservation != reservation
                     || entry.request.fingerprint != submission.fingerprint
                     || entry.options.session != options.session
                     || entry.options.interactive != options.interactive
@@ -88,6 +124,7 @@ impl Owner {
             let key = key.clone();
             let entry = Entry {
                 request: submission,
+                reservation,
                 options,
                 gate: Box::new(gate),
                 target,
@@ -157,11 +194,24 @@ impl Owner {
 
     /// Immutable original session binding for an admitted attempt in this host.
     pub async fn admitted_session(&self, obligation: u64) -> Result<Option<Session>, Error> {
-        self.call(move |worker| worker.journal.binding_at(obligation)).await
+        self.call(move |worker| {
+            let mut observed = worker.journal.binding_at(obligation)?;
+            if let Some(s) = &mut observed
+                && let Some(stored) = worker.sessions.get(&s.id)
+            {
+                s.policy = stored.policy;
+            }
+            Ok(observed)
+        })
+        .await
     }
 }
 
 impl crate::owner::Worker {
+    pub(crate) fn queue_group(&mut self, key: String) {
+        self.queue.order.push_back(key);
+    }
+
     pub(crate) fn cancel_queued(&mut self, key: &str) -> Result<bool, Error> {
         let Some(entry) = self.queue.live.remove(key) else {
             return Ok(false);

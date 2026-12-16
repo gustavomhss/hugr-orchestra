@@ -1,6 +1,6 @@
 //! Serialize a binding change through the same writer that authorizes dispatch.
 
-use super::{Mission, Session, valid_id, valid_name, valid_session};
+use super::{Mission, Session, valid_id, valid_name};
 use crate::admission::budget::Denial;
 use crate::owner::{Error, Owner, Worker};
 
@@ -33,6 +33,7 @@ impl Owner {
                 id,
                 name,
                 completed: false,
+                budget: None,
             })
         })
         .await
@@ -51,23 +52,8 @@ impl Owner {
 
     /// Create an independent session or bind it to an existing mission.
     pub async fn create_session(&self, id: String, name: String, mission: Option<String>) -> Result<Session, Error> {
-        self.call(move |worker| {
-            let session = Session {
-                id,
-                name,
-                mission,
-                version: "1".into(),
-                open: true,
-            };
-            if !valid_session(&session) || !worker.sessions.known(&session.mission) {
-                return Err(Denial::Invalid.into());
-            }
-            if worker.sessions.get(&session.id).is_some() {
-                return Err(Error::Conflict);
-            }
-            worker.persist_session(session)
-        })
-        .await
+        self.create_session_with_policy(id, name, mission, super::SessionPolicy::default())
+            .await
     }
 
     /// Bind with compare-and-swap semantics, or detach with a null mission.

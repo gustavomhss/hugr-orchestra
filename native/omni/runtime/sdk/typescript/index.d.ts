@@ -137,6 +137,7 @@ export interface Observation {
     mission: string | null;
     state: "unknown" | "queued" | "active" | "not_started" | "finished";
     reason: string | null;
+    services: readonly ServiceInstance[] | null;
     result: PipelineResult["reason"];
     execution: string | null;
     cancelRequested: boolean | null;
@@ -194,4 +195,36 @@ export interface Origin {
   write(state: Control, data: string | Uint8Array, notice?: string): Promise<void>;
   output(key: string, options?: {after?: Uint8Array; signal?: AbortSignal}):
     AsyncIterable<{stream: Stream; data: Uint8Array; position: Uint8Array; lostBefore?: bigint}>;
+}
+
+export type Check = {kind: "http"; criterion: string; status?: number}
+  | {kind: "tcp"} | {kind: "file"; criterion: string}
+  | {kind: "output"; criterion: string | Uint8Array; stream?: "stdout" | "stderr"};
+export interface ServiceDefinition {
+  name: string;
+  command: string;
+  args?: readonly string[];
+  cwd?: string;
+  env?: Readonly<Record<string, string>>;
+  ready?: Check;
+  health?: Check;
+  dependencies?: readonly string[];
+  port?: { number?: number; env?: string; http?: boolean };
+  restarts?: number;
+}
+export interface ServiceInstance {
+  origin: string;
+  session: string;
+  name: string;
+  target: string;
+  execution: string;
+  reused?: boolean;
+  address?: string;
+  ready?: boolean;
+  healthy?: boolean;
+}
+export interface Session {
+  up(key: string, services: readonly ServiceDefinition[],
+    options?: { waitMs?: number; timeoutMs?: number; signal?: AbortSignal }): Promise<Observation>;
+  stopService(service: ServiceInstance): Promise<Cleanup>;
 }

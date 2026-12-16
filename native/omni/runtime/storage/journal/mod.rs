@@ -8,6 +8,7 @@ use crate::admission::budget::Debit;
 use crate::owner::{Error, Opening, Origin, Receipt, Status, Submission};
 
 mod attempt;
+mod balance;
 mod progress;
 mod retention;
 mod sessions;
@@ -74,6 +75,7 @@ impl Journal {
             .optional()?
             .ok_or(Error::Incompatible)?;
         attempt::initialize(&tx)?;
+        balance::initialize(&tx)?;
         // Immutable keys are retained. Gaps, incomplete scope sets or an older
         // owner's unresolved debit prevent any new dispatch until recovery.
         let incomplete: bool = tx.query_row(
@@ -174,6 +176,7 @@ impl Journal {
                 insert.execute(params![debit.id(), scope])?;
             }
         }
+        balance::record(&tx, debit)?;
         if let Some(boot) = &self.boot {
             tx.execute(
                 "INSERT INTO boot VALUES(?1,?2,?3)",

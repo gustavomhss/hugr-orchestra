@@ -14,15 +14,25 @@ impl Journal {
                 slots INTEGER NOT NULL CHECK(slots>0),
                 protected INTEGER NOT NULL CHECK(protected>=0 AND protected<=slots),
                 cpu INTEGER, memory INTEGER
+            ) STRICT;
+            CREATE TABLE IF NOT EXISTS session_policy (
+                session TEXT PRIMARY KEY REFERENCES session(id),
+                priority INTEGER CHECK(priority IN (0,1)),
+                independent INTEGER NOT NULL CHECK(independent IN (0,1)),
+                slots INTEGER CHECK(slots>0),
+                protected INTEGER CHECK(protected>=0 AND protected<=slots),
+                cpu INTEGER, memory INTEGER
             ) STRICT;",
         )?;
         let mut statement = self
             .connection
-            .prepare("SELECT mission,slots,protected,cpu,memory FROM mission_budget ORDER BY mission")?;
+            .prepare("SELECT 'mission.' || mission,slots,protected,cpu,memory FROM mission_budget
+                      UNION ALL SELECT 'session.' || session,slots,protected,cpu,memory FROM session_policy WHERE slots IS NOT NULL
+                      ORDER BY 1")?;
         let rows = statement.query_map([], |row| {
             let id: String = row.get(0)?;
             Ok((
-                format!("mission.{id}"),
+                id,
                 Budget {
                     slots: row.get(1)?,
                     reserved_interactive: row.get(2)?,
@@ -58,6 +68,12 @@ impl Journal {
 impl Worker {
     /// Charge the binding captured by the origin, never a mission name supplied by a caller.
     pub(crate) fn scopes(&self, session: &Session, scopes: &mut Vec<String>) {
+        if session.policy.budget.is_some() {
+            let scope = format!("session.{}", session.id);
+            if !scopes.contains(&scope) {
+                scopes.push(scope);
+            }
+        }
         if let Some(id) = &session.mission {
             let scope = format!("mission.{id}");
             if self.ledger.available(&scope).is_some() && !scopes.contains(&scope) {
@@ -90,6 +106,7 @@ impl Owner {
                 id,
                 name,
                 completed: false,
+                budget: Some(budget),
             };
             worker.journal.save_budget_mission(&mission, budget)?;
             worker.ledger.add_budget(scope, budget)?;

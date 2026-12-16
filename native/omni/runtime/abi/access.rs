@@ -19,6 +19,7 @@ pub(crate) use pairing::{Pending, approve, confirm, grant, revoke, wait};
 /// Keep one instance per owner. None of these trusted methods are exported as C symbols.
 #[derive(Clone)]
 pub struct Host {
+    pub(crate) independent: bool,
     pub(crate) managed: Arc<Managed>,
     pub(crate) state: Arc<Mutex<Participants>>,
 }
@@ -42,6 +43,7 @@ pub(crate) struct Grant {
 #[derive(Clone, PartialEq, Eq)]
 pub(crate) enum Subject {
     Origin,
+    Target(String),
     Session(String),
     Mission(String),
     Request(String),
@@ -72,8 +74,18 @@ impl Host {
     /// The caller remains responsible for proving installation and destination continuity.
     pub fn new(managed: Arc<Managed>) -> Self {
         Self {
+            independent: false,
             managed,
             state: Arc::default(),
+        }
+    }
+
+    /// A persistent host that retains this owner independently of SDK clients.
+    /// The host is responsible for its lifetime and for continuity after reconnects.
+    pub fn independent(managed: Arc<Managed>) -> Self {
+        Self {
+            independent: true,
+            ..Self::new(managed)
         }
     }
 

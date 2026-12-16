@@ -19,6 +19,8 @@ use fabric_runtime::{
 use std::time::{Duration, Instant};
 
 pub(crate) struct Request {
+    pub priority: u32,
+    pub conditions: Vec<c::ResourceCondition>,
     pub key: String,
     pub session: String,
     pub mission: Option<String>,
@@ -46,6 +48,8 @@ fn reason(cause: Reason) -> u32 {
 impl Request {
     pub(crate) fn service(key: String, session: String, mission: Option<String>) -> Self {
         Self {
+            priority: c::PRIORITY_DEFAULT,
+            conditions: Vec::new(),
             key,
             session,
             mission,
@@ -105,6 +109,8 @@ impl Request {
             r.output_available = false;
         }
         Some(Self {
+            priority: c::PRIORITY_DEFAULT,
+            conditions: Vec::new(),
             key: key.into(),
             session,
             mission,
@@ -155,7 +161,7 @@ pub(crate) enum Rows {
     Sessions(Vec<Session>),
     Missions(Vec<Mission>),
     Request(Box<Request>),
-    Resources(Vec<Balance>),
+    Resources(Vec<Balance>, Vec<c::ResourceCondition>),
     Services(Vec<fabric_runtime::services::Service>, bool),
 }
 
@@ -177,7 +183,7 @@ pub(crate) unsafe extern "C" fn read(
         let mode = q.mode;
         let projection = q.projection;
         let condition = q.condition;
-        let constraints = q.condition_count != 0;
+        let conditions = i.array(q.conditions, q.condition_count)?.to_vec();
         let wait = (!q.wait_ns.is_null())
             .then(|| i.fixed(q.wait_ns).map(Duration::from_nanos))
             .transpose()?;
@@ -200,8 +206,11 @@ pub(crate) unsafe extern "C" fn read(
                 if !link.permits(&subject, c::ACTION_READ_STATE) {
                     return denied();
                 }
-                if constraints {
-                    return Reply::unsupported();
+                if !conditions.is_empty() && projection != c::PROJECTION_RESOURCES {
+                    return Reply::failure(
+                        c::ERROR_INVALID_ARGUMENT,
+                        "Conditions require resource projection.".into(),
+                    );
                 }
                 let rows = match (&subject, projection) {
                     (Subject::Service(session, name, attempt), _) => {
@@ -223,7 +232,14 @@ pub(crate) unsafe extern "C" fn read(
                     }
                     (Subject::Origin, c::PROJECTION_SESSIONS) => owner.sessions().await.map(Rows::Sessions),
                     (Subject::Origin, c::PROJECTION_MISSIONS) => owner.missions().await.map(Rows::Missions),
-                    (Subject::Origin, c::PROJECTION_RESOURCES) => owner.resources().await.map(Rows::Resources),
+                    (Subject::Origin | Subject::Target(_), c::PROJECTION_RESOURCES) => {
+                        owner.resources().await.map(|mut rows| {
+                            if matches!(&subject, Subject::Target(_)) {
+                                rows.retain(|b| b.scope == "target");
+                            }
+                            Rows::Resources(rows, conditions.clone())
+                        })
+                    }
                     (Subject::Session(id), _) => {
                         owner.session(id).await.map(|s| Rows::Sessions(s.into_iter().collect()))
                     }

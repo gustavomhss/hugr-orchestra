@@ -3,6 +3,30 @@ use super::{Error, Managed, Receipt, Report, Status, Worker};
 use rusqlite::{OptionalExtension, params};
 
 impl Managed {
+    /// Resolve the exact owner generation and obligation in this origin.
+    /// Only admitted attempts with a confirmed creation are addressable.
+    pub async fn key_for_attempt(&self, owner: u64, obligation: u64) -> Result<Option<String>, Error> {
+        if owner == 0 || obligation == 0 || owner > i64::MAX as u64 || obligation > i64::MAX as u64 {
+            return Err(Error::Incompatible);
+        }
+        self.owner
+            .call(move |worker| {
+                let db = &worker.journal.connection;
+                if !db.is_autocommit() {
+                    return Err(Error::RecoveryRequired);
+                }
+                Ok(db
+                    .query_row(
+                        "SELECT request FROM admission a WHERE a.owner=?1 AND a.obligation=?2
+                 AND EXISTS(SELECT 1 FROM attempt t WHERE t.obligation=a.obligation)",
+                        params![owner, obligation],
+                        |r| r.get(0),
+                    )
+                    .optional()?)
+            })
+            .await
+    }
+
     /// Session ID, mission at admission and original binding version, if any.
     pub async fn request_session(&self, key: &str) -> Result<Option<(String, Option<String>, String)>, Error> {
         let key = key.to_owned();

@@ -71,6 +71,8 @@ pub enum Reason {
     Pressure(Pressure),
     /// A viable older request needs this same free slot.
     Older(String),
+    /// A required service lacks a current readiness proof.
+    Service(String),
 }
 
 /// One observed admission decision. Forwarding alone does not prove execution.
@@ -108,6 +110,7 @@ impl Target {
 
 struct Entry {
     request: Submission,
+    reservation: super::budget::Reservation,
     options: Options,
     gate: Box<dyn FnMut() -> Gate + Send>,
     target: Target,

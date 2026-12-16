@@ -1,4 +1,4 @@
-//! Exercise the private slice internally while keeping public negotiation fail-closed.
+//! Qualify negotiated calls and refusal of incompatible providers.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 use super::*;
@@ -32,12 +32,22 @@ fn finish(run: Run) -> Result<Output, Error> {
 }
 
 #[test]
-fn all_slots_are_present_but_unqualified_managed_behavior_blocks_negotiation() {
+fn negotiate_only_a_complete_compatible_provider() {
     assert!(fabric_runtime_abi::review_table().complete());
-    assert!(matches!(
-        Client::connect(),
-        Err(Error::Status(raw::STATUS_INCOMPATIBLE_ABI))
-    ));
+    assert!(negotiate().expect("complete table").complete());
+    let mut info = raw::ApiInfoV1 {
+        struct_size: size_of::<raw::ApiInfoV1>() as u32,
+        abi_major: 0,
+        abi_minor: 0,
+        capabilities: 0,
+        table_size: 0,
+        table: ptr::null(),
+    };
+    // SAFETY: the producer may initialize this complete descriptor on a refused major.
+    let status = unsafe { raw::hugr_fabric_get_api_v1(2, &mut info) };
+    assert_eq!(status, raw::STATUS_INCOMPATIBLE_ABI);
+    assert!(info.table.is_null());
+    assert_eq!(info.table_size, 0);
 }
 
 #[test]
@@ -51,11 +61,7 @@ fn private_slice_delivers_bytes_direct_error_and_partial_in_one_context() {
     let supervisor = binary("hugr-fabric-supervisor");
     let fixture = binary("omni-fixture");
     let fixture = fixture.to_str().expect("fixture path");
-    let client = Client::open(
-        fabric_runtime_abi::review_table(),
-        Some(supervisor.to_str().expect("supervisor path")),
-    )
-    .expect("context");
+    let client = Client::with_supervisor(supervisor.to_str().expect("supervisor path")).expect("context");
     let run = client
         .run(
             fixture,

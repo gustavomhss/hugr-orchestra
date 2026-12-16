@@ -78,8 +78,8 @@ const steps = [
   { name: "Fabric recovery evidence controls", cmd: ["node", "--test", "runtime/qa/evidence/controls.test.mjs", "runtime/sdk/agent/agent.test.mjs"] },
   { name: "Fabric native provider", cmd: ["cargo", "build", "--locked", "-p", "fabric-runtime-abi", "-p", "fabric-runtime-typescript"] },
   { name: "installed C consumer", on: ["linux", "darwin"], cmd: ["node", "runtime/qa/consumers/installed.mjs"] },
-  { name: "installed Python runtime", cmd: ["python3", "runtime/sdk/python/qualify.py", "--profile", resolve(target, "debug")] },
-  { name: "installed Node runtime", cmd: ["node", "runtime/sdk/typescript/qualify.mjs", "--profile", resolve(target, "debug")] },
+  { name: "installed Python runtime", cmd: [os === "windows" ? "python" : "python3", "runtime/sdk/python/qualify.py", "--profile", resolve(target, "debug"), "--require-complete"] },
+  { name: "installed Node runtime", cmd: ["node", "runtime/sdk/typescript/qualify.mjs", "--profile", resolve(target, "debug"), "--require-complete"] },
   { name: "installed Fabric CLI", cmd: ["node", "--test", "runtime/qa/qualification/cli.test.mjs"] },
   // The teeth of the docs-block checker. Its run cases need the workspace binaries and the addon built above, and network
   // once for TypeScript; the lint lane already fetches TypeScript, so Linux only.
@@ -99,6 +99,11 @@ const steps = [
 
   // Isolate the unpublished cryptographic provider from ordinary builds.
   ...(process.env.GITHUB_EVENT_NAME === "workflow_dispatch" && !filter.length ? [
+    { name: "Fabric LIB1 protobuf compiler", on: lint, run: () => {
+      if (spawnSync("protoc", ["--version"], { stdio: "inherit" }).status === 0) return null;
+      const setup = spawnSync("sudo", ["apt-get", "install", "-y", "protobuf-compiler"], { stdio: "inherit" });
+      return setup.status === 0 ? null : "protoc is required to qualify the isolated provider";
+    } },
     { name: "Fabric LIB1 isolated provider", on: lint,
       cmd: ["cargo", "test", "--locked", "--manifest-path", "runtime/transport/link/qualification/Cargo.toml",
         "--target-dir", resolve(target, "link-qualification")] },

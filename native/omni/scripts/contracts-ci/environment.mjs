@@ -39,7 +39,7 @@ export function sourceIdentity(root) {
 
 export function inputManifest(root) {
   const paths = read("git", ["ls-files", "-z", "--", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", ".cargo",
-    "crates", "conformance", "bindings/node", "scripts/contracts-ci.mjs", "scripts/contracts-ci", "scripts/contracts-ci.test.mjs"], root)
+    "crates", "runtime", "conformance", "bindings/node", "scripts/contracts-ci.mjs", "scripts/contracts-ci", "scripts/contracts-ci.test.mjs"], root)
     .split("\0").filter(Boolean).sort();
   assert(paths.length > 0, "empty input manifest");
   const files = paths.map((path) => ({ path, sha256: hash(join(root, path)) }));

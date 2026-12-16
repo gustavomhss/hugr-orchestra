@@ -119,7 +119,7 @@ impl Pending {
     ) -> Result<(Confirmation, Vec<u8>), Rejected> {
         checked(|| {
             valid(self.deadline, &binding)?;
-            if !authorize(&self.check, &binding) {
+            if !authorize(&self.check, &binding) || Instant::now() >= self.deadline {
                 return Err(Rejected);
             }
             let context = self.state.to_connection_context().map_err(|_| Rejected)?;
@@ -139,7 +139,10 @@ impl Confirmation {
     /// Verify peer confirmation on this D2D channel and recheck current
     /// authority at acceptance. This consumes the pending grant exactly once.
     pub fn accept(mut self, peer: &[u8], consume: impl FnOnce(&[u8]) -> bool) -> Result<Channel, Rejected> {
-        if self.0.open(peer)? != b"HuGR-Fabric/link/1/confirm" || Instant::now() >= self.1 || !consume(&self.0.binding)
+        if self.0.open(peer)? != b"HuGR-Fabric/link/1/confirm"
+            || Instant::now() >= self.1
+            || !consume(&self.0.binding)
+            || Instant::now() >= self.1
         {
             return Err(Rejected);
         }

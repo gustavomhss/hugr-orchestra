@@ -8,6 +8,7 @@ fn checkout(id: &str) -> Session {
         version: "1".into(),
         mission: Some("M42".into()),
         open: true,
+        policy: SessionPolicy::default(),
     }
 }
 fn missions() -> Vec<Mission> {
@@ -15,6 +16,7 @@ fn missions() -> Vec<Mission> {
         id: "M42".into(),
         name: "mobile".into(),
         completed: false,
+        budget: None,
     }]
 }
 

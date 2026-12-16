@@ -9,7 +9,7 @@ import sys
 sys.path.insert(0, sys.argv[1])
 import hugr_fabric as fabric
 from hugr_fabric import _abi as a
-from hugr_fabric._driver import IncompleteProvider, driver, negotiate
+from hugr_fabric._driver import driver, negotiate
 
 fixture = sys.argv[2]
 
@@ -124,13 +124,7 @@ def main():
     assert c.sizeof(a.RunRequest) == 40
     reject_partial_success()
     check_packet_lifetimes()
-    try:
-        context = driver()
-    except IncompleteProvider as exc:
-        if exc.code != "INCOMPATIBLE_ABI" or "--require-complete" in sys.argv:
-            raise
-        print("Python wheel installed. ABI v1 refused. Runtime parity remains unproven.")
-        return
+    context = driver()
     try:
         synchronous()
         asyncio.run(asyncio.wait_for(asynchronous(), 40))

@@ -13,10 +13,29 @@ use std::{
 
 type Response = Result<Output, Error>;
 
+pub(crate) struct Receipt {
+    pub(crate) api: &'static c::ApiV1,
+    pub(crate) item: c::Completion,
+}
+
+impl Drop for Receipt {
+    fn drop(&mut self) {
+        release(self.api, self.item.result);
+    }
+}
+
+impl Receipt {
+    pub(crate) fn run(mut self) -> Response {
+        let item = self.item;
+        self.item.result = 0;
+        decode(self.api, item.result, Some(item))
+    }
+}
+
 #[derive(Default)]
 struct Delivery {
     waker: Option<Waker>,
-    response: Option<Response>,
+    response: Option<Receipt>,
 }
 
 #[derive(Default)]
@@ -33,8 +52,8 @@ fn acquire(calls: &Calls) -> MutexGuard<'_, Pending> {
 }
 
 pub(crate) struct Context {
-    api: &'static c::ApiV1,
-    id: u64,
+    pub(crate) api: &'static c::ApiV1,
+    pub(crate) id: u64,
     pending: Arc<Calls>,
     started: OnceLock<bool>,
 }
@@ -85,8 +104,19 @@ impl Context {
     }
 
     pub(crate) fn start(self: &Arc<Self>, request: &c::RunRequest) -> Result<Run, Error> {
-        self.ensure_waiter()?;
         let submit = self.api.run_start.ok_or(INVALID)?;
+        self.submit(|tag, op, error| {
+            // SAFETY: all nested input is borrowed until return. Both output slots are writable.
+            unsafe { submit(self.id, tag, request, op, error) }
+        })
+        .map(Run)
+    }
+
+    pub(crate) fn submit(
+        self: &Arc<Self>,
+        send: impl FnOnce(u64, *mut u64, *mut u64) -> u32,
+    ) -> Result<Operation, Error> {
+        self.ensure_waiter()?;
         let tag = {
             let mut pending = acquire(&self.pending);
             if pending.closed {
@@ -98,8 +128,7 @@ impl Context {
             tag
         };
         let (mut operation, mut diagnostic) = (0, 0);
-        // SAFETY: all nested input is borrowed until return. Both output slots are writable.
-        let status = unsafe { submit(self.id, tag, request, &mut operation, &mut diagnostic) };
+        let status = send(tag, &mut operation, &mut diagnostic);
         if status != c::STATUS_OK || operation == 0 {
             acquire(&self.pending).calls.remove(&tag);
             return Err(if status == c::STATUS_OK {
@@ -108,7 +137,7 @@ impl Context {
                 rejected(self.api, status, diagnostic)
             });
         }
-        Ok(Run {
+        Ok(Operation {
             context: self.clone(),
             tag,
             operation,
@@ -138,7 +167,7 @@ fn rejected(api: &c::ApiV1, status: u32, diagnostic: u64) -> Error {
     }
 }
 
-fn drain(api: &c::ApiV1, id: u64, calls: &Calls) -> Result<(), Error> {
+fn drain(api: &'static c::ApiV1, id: u64, calls: &Calls) -> Result<(), Error> {
     let wait = api.wait.ok_or(INVALID)?;
     let take = api.take.ok_or(INVALID)?;
     let mut batch = [c::Completion {
@@ -169,7 +198,7 @@ fn drain(api: &c::ApiV1, id: u64, calls: &Calls) -> Result<(), Error> {
             return Err(INVALID);
         }
         for &item in &batch[..count] {
-            let response = decode(api, item.result, Some(item));
+            let response = Receipt { api, item };
             let waker = {
                 let mut pending = acquire(calls);
                 let Some(delivery) = pending.calls.get_mut(&item.correlation) else {
@@ -186,13 +215,29 @@ fn drain(api: &c::ApiV1, id: u64, calls: &Calls) -> Result<(), Error> {
 }
 
 /// A private command pending completion. Dropping it abandons delivery.
-pub struct Run {
+pub struct Run(Operation);
+
+impl Run {
+    /// Request cancellation. Await the original future for the outcome of the race.
+    pub fn cancel(&self) -> Result<(), Error> {
+        self.0.cancel()
+    }
+}
+
+impl Future for Run {
+    type Output = Response;
+    fn poll(mut self: Pin<&mut Self>, cx: &mut Task<'_>) -> Poll<Response> {
+        Pin::new(&mut self.0).poll(cx).map(|r| r.and_then(Receipt::run))
+    }
+}
+
+pub(crate) struct Operation {
     context: Arc<Context>,
     tag: u64,
     operation: u64,
 }
 
-impl Run {
+impl Operation {
     /// Request cancellation. Await the original future for the outcome of the race.
     pub fn cancel(&self) -> Result<(), Error> {
         let cancel = self.context.api.operation_cancel.ok_or(INVALID)?;
@@ -206,9 +251,9 @@ impl Run {
     }
 }
 
-impl Future for Run {
-    type Output = Response;
-    fn poll(self: Pin<&mut Self>, cx: &mut Task<'_>) -> Poll<Response> {
+impl Future for Operation {
+    type Output = Result<Receipt, Error>;
+    fn poll(self: Pin<&mut Self>, cx: &mut Task<'_>) -> Poll<Self::Output> {
         let proposed = cx.waker().clone();
         let mut pending = acquire(&self.context.pending);
         let closed = pending.closed;
@@ -217,7 +262,7 @@ impl Future for Run {
         };
         if let Some(response) = delivery.response.take() {
             pending.calls.remove(&self.tag);
-            return Poll::Ready(response);
+            return Poll::Ready(Ok(response));
         }
         if closed {
             return Poll::Ready(Err(INVALID));
@@ -229,7 +274,7 @@ impl Future for Run {
     }
 }
 
-impl Drop for Run {
+impl Drop for Operation {
     fn drop(&mut self) {
         let delivery = acquire(&self.context.pending).calls.remove(&self.tag);
         if delivery.is_some_and(|d| d.response.is_none()) {

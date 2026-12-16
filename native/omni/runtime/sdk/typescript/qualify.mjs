@@ -1,17 +1,13 @@
 // c1_4f_ts_parity. Exercise the relocated candidate from an independent consumer.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const windows = process.platform === "win32";
 const exe = name => windows ? name + ".exe" : name;
-const library = windows ? "fabric_runtime_typescript.dll" :
-  "libfabric_runtime_typescript." + (process.platform === "darwin" ? "dylib" : "so");
-
 async function consumer() {
   const { run, pipe, spawn, connect, FabricError } = await import("hugr-fabric");
   const fixture = resolve(exe("omni-fixture"));
@@ -87,32 +83,27 @@ async function consumer() {
   console.log(JSON.stringify({ case: "c1_4f_ts_parity", negotiation: "accepted", parity: "J1/J4", ticks }));
 }
 
-function install() {
+async function install() {
+  const { stage } = await import("./stage.mjs");
   const args = process.argv.slice(2);
   assert.equal(args[0], "--profile");
   const profile = resolve(args[1]);
   const temp = mkdtempSync(join(tmpdir(), "Fabric TS "));
   try {
     const dest = join(temp, "node_modules", "hugr-fabric");
-    mkdirSync(dest, { recursive: true });
-    for (const file of ["index.js", "link.js", "managed.js", "index.d.ts", "package.json"]) {
-      copyFileSync(new URL(file, import.meta.url), join(dest, file));
-    }
-    const files = [
-      [library, join(dest, "fabric.node")],
-      [exe("hugr-fabric-supervisor"), join(dest, exe("hugr-fabric-supervisor"))],
-      [exe("omni-fixture"), join(temp, exe("omni-fixture"))],
-    ];
-    for (const [name, path] of files) {
-      copyFileSync(join(profile, name), path);
-      const digest = createHash("sha256").update(readFileSync(path)).digest("hex");
-      console.log(JSON.stringify({ name, digest, platform: process.platform, arch: process.arch }));
-    }
+    mkdirSync(join(temp, "node_modules"));
+    stage(profile, dest);
+    const fixture = exe("omni-fixture");
+    copyFileSync(join(profile, fixture), join(temp, fixture));
     copyFileSync(fileURLToPath(import.meta.url), join(temp, "consumer.mjs"));
     const env = { ...process.env };
     if (args.includes("--require-complete")) env.FABRIC_REQUIRE_V1 = "1";
     for (const key of ["HUGR_FABRIC_ADDON", "HUGR_FABRIC_SUPERVISOR", "NODE_PATH", "NODE_OPTIONS"]) delete env[key];
-    const result = spawnSync(process.execPath, ["consumer.mjs", "--installed"], {
+    const host = args.includes("--host") ? args[args.indexOf("--host") + 1] : "node";
+    assert.ok(["node", "bun", "deno"].includes(host), "Unsupported host");
+    const command = host === "node" ? process.execPath : host;
+    const flags = host === "deno" ? ["run", "--node-modules-dir=manual", "--allow-read", "--allow-env", "--allow-ffi"] : [];
+    const result = spawnSync(command, [...flags, "consumer.mjs", "--installed"], {
       cwd: temp, env, stdio: "inherit", timeout: 60_000, windowsHide: true,
     });
     assert.ifError(result.error);
@@ -124,4 +115,4 @@ function install() {
 }
 
 if (process.argv[2] === "--installed") await consumer();
-else install();
+else await install();

@@ -68,6 +68,7 @@ impl Owner {
                     return Ok(Err(Failure::Conflict(key)));
                 }
                 w.services.sequence = sequence;
+                w.queue_group(key.clone());
                 w.services.keys.insert(key, sequence);
                 w.services.active.insert(sequence);
                 let (outcome, observer) = watch::channel(None);

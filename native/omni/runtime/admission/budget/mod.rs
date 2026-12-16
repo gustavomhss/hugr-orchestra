@@ -5,12 +5,14 @@
 //! No method here starts work, writes a record, or creates an execution ID.
 
 mod capacity;
+mod demand;
+pub(crate) use demand::{Demand, Protection};
 mod request;
 #[cfg(test)]
 mod tests;
 
 pub use capacity::{Balance, Budget};
-pub use request::{Check, Coverage, Debit, Limit, Request};
+pub use request::{Check, Coverage, Debit, Limit, Request, Reservation};
 
 use crate::state::settlement::{Evidence, Progress};
 use capacity::Account;
@@ -120,6 +122,16 @@ impl Ledger {
     /// Restore one unresolved prior-owner charge without granting a launch
     /// right. Recovery must deduplicate journal rows by obligation first.
     pub fn restore_slots(&mut self, scopes: &[String]) -> Result<(), Denial> {
+        self.restore(scopes, None, None)
+    }
+
+    /// Restore all historical charges together. No new launch right is created.
+    pub fn restore(
+        &mut self,
+        scopes: &[String],
+        cpu: Option<std::num::NonZeroU64>,
+        memory: Option<std::num::NonZeroU64>,
+    ) -> Result<(), Denial> {
         if scopes.is_empty() {
             return Err(Denial::Invalid);
         }
@@ -128,7 +140,11 @@ impl Ledger {
             if scopes[..i].contains(scope) {
                 return Err(Denial::Invalid);
             }
-            let next = self.accounts.get(scope).ok_or(Denial::Invalid)?.recover(scope)?;
+            let next = self.accounts.get(scope).ok_or(Denial::Invalid)?.recover(
+                scope,
+                cpu.map(std::num::NonZeroU64::get),
+                memory.map(std::num::NonZeroU64::get),
+            )?;
             updates.push((scope, next));
         }
         for (scope, next) in updates {

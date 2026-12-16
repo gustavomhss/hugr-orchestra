@@ -25,6 +25,7 @@ impl Identity {
 
 #[napi(object, object_from_js = false)]
 pub struct State {
+    pub services: Option<Vec<ServiceInstance>>,
     pub origin: String,
     pub key: String,
     pub session: String,
@@ -60,6 +61,9 @@ impl Borrowed<'_> {
             answer.outcome = Some(item.result);
         }
         answer.request = Some(State {
+            services: (!item.services.is_null())
+                .then(|| self.services(self.read(item.services)?))
+                .transpose()?,
             origin: self.text(item.key.origin_id)?,
             key: self.text(item.key.request_id)?,
             session: self.text(item.session_id)?,
@@ -123,5 +127,55 @@ impl Borrowed<'_> {
             _ => return Err(incompatible()),
         }
         Ok(())
+    }
+}
+
+#[napi(object, object_from_js = false)]
+pub struct ServiceInstance {
+    pub origin: String,
+    pub session: String,
+    pub name: String,
+    pub target: String,
+    pub execution: String,
+    pub reused: Option<bool>,
+    pub address: Option<String>,
+    pub ready: Option<bool>,
+    pub healthy: Option<bool>,
+}
+
+impl Borrowed<'_> {
+    fn services(&self, item: c::ServiceLinks) -> Result<Vec<ServiceInstance>> {
+        let mut result = Vec::new();
+        for link in self.slice(item.items, item.count)? {
+            let instance = self.read(link.instance)?;
+            let target = self.read(instance.target)?;
+            let address = (!instance.endpoint.is_null())
+                .then(|| self.text(self.read(instance.endpoint)?.address))
+                .transpose()?;
+            result.push(ServiceInstance {
+                origin: self.text(target.session.origin_id)?,
+                session: self.text(target.session.id)?,
+                name: self.text(target.service_id)?,
+                target: self.text(target.execution.target_id)?,
+                execution: self.text(target.execution.execution_id)?,
+                reused: match link.relation {
+                    c::RELATION_CREATED => Some(false),
+                    c::RELATION_REUSED => Some(true),
+                    _ => None,
+                },
+                address,
+                ready: match instance.readiness {
+                    c::READINESS_NOT_READY => Some(false),
+                    c::READINESS_READY => Some(true),
+                    _ => None,
+                },
+                healthy: match instance.health {
+                    c::HEALTH_HEALTHY => Some(true),
+                    c::HEALTH_UNHEALTHY => Some(false),
+                    _ => None,
+                },
+            });
+        }
+        Ok(result)
     }
 }

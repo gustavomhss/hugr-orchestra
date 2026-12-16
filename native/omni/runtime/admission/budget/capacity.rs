@@ -56,10 +56,15 @@ impl Account {
         self.budget.slots - self.used.slots
     }
 
-    pub(super) fn recover(&self, scope: &str) -> Result<Usage, Denial> {
-        if self.budget.cpu_units.is_some() || self.budget.memory_bytes.is_some() {
-            return Err(Denial::Invalid);
-        }
+    pub(super) fn recover(&self, scope: &str, cpu: Option<u64>, memory: Option<u64>) -> Result<Usage, Denial> {
+        let total = |used: u64, charge: Option<u64>, limit: Option<u64>| {
+            if limit.is_some() && charge.is_none() {
+                return Err(Denial::Invalid);
+            }
+            used.checked_add(charge.unwrap_or_default())
+                .filter(|value| limit.is_none_or(|max| *value <= max))
+                .ok_or_else(|| Denial::Capacity(scope.to_owned()))
+        };
         if self.available() == 0 {
             return Err(Denial::Capacity(scope.to_owned()));
         }
@@ -68,7 +73,8 @@ impl Account {
         Ok(Usage {
             slots: self.used.slots + 1,
             background: self.used.background + 1,
-            ..self.used
+            cpu: total(self.used.cpu, cpu, self.budget.cpu_units)?,
+            memory: total(self.used.memory, memory, self.budget.memory_bytes)?,
         })
     }
 

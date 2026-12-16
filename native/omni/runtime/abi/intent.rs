@@ -12,7 +12,7 @@ impl Intent {
     pub(crate) fn number(&mut self, n: u64) {
         self.0.extend_from_slice(&n.to_be_bytes());
     }
-    fn field(&mut self, data: &[u8]) {
+    pub(crate) fn field(&mut self, data: &[u8]) {
         self.number(data.len() as u64);
         self.0.extend_from_slice(data);
     }

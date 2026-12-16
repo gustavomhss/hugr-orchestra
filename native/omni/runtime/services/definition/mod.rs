@@ -86,6 +86,8 @@ pub struct Definition {
     pub health: Option<Probe>,
     /// Interval between subsequent checks.
     pub interval: Duration,
+    /// CPU, memory and supported native conditions per actual attempt.
+    pub reservation: crate::admission::budget::Reservation,
     /// Maximum extra launches after confirmed unexpected failure.
     pub restarts: u32,
 }
@@ -105,10 +107,14 @@ impl Definition {
             health: None,
             interval: Duration::from_secs(1),
             restarts: 0,
+            reservation: Default::default(),
         }
     }
 
     fn valid(&self) -> bool {
+        if !self.reservation.services.is_empty() {
+            return false;
+        }
         if !valid_id(&self.name) || self.program.is_empty() || self.interval.is_zero() {
             return false;
         }

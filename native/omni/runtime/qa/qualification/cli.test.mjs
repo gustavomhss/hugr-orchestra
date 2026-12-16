@@ -1,6 +1,6 @@
 // Exercise a relocated candidate and the real supervisor. No checkout defaults.
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -91,6 +91,11 @@ if (process.platform === "linux") {
     assert.equal(invoke(run).out, "");
     assert.match(invoke([...run, "exit=1"], 2).err, /different request/);
     assert.match(invoke(["status", ...origin, "042"]).out, /exit 0 .*tree stopped/);
+    const pipeline = ["pipe", ...origin, "--name", "P7", "--session", a, "--", fixture, "out=ok", "::", fixture, "cat"];
+    assert.equal(invoke(pipeline).out, "ok");
+    const repeated = invoke(pipeline, 2);
+    assert.equal(repeated.out, "");
+    assert.match(repeated.err, /no new dispatch/);
     invoke(["session", "close", a, ...origin]);
     const list = invoke(["session", "list", ...origin]).out;
     assert.ok(list.split("\n").some(line => line.startsWith(b) && line.includes("open") && line.endsWith(mission)));
@@ -98,5 +103,41 @@ if (process.platform === "linux") {
     assert.match(balances, /0\/3 in use .*1 reserved/);
     assert.match(balances, /target .*0\/4 in use/);
     assert.ok(invoke(["mission", "list", ...origin]).out.includes(mission));
+  });
+}
+
+if (process.platform === "linux") {
+  test("J3 · HTTP readiness, on-demand logs and explicit stop belong to one service attempt", async () => {
+    const origin = ["--origin", join(dir, "service")];
+    const session = invoke(["session", "new", "Checkout", ...origin]).out.trim();
+    const program = [
+      "const server = require('node:http').createServer((request, response) => {",
+      "  response.writeHead(request.url === '/health' ? 200 : 404); response.end('ok');",
+      "});",
+      "process.stdout.write('service-marker\\n', () => server.listen(Number(process.env.PORT), '127.0.0.1'));",
+    ].join("\n");
+    const child = spawn(cli, ["up", "api", ...origin, "--session", session, "--ready", "/health",
+      "--timeout-ms", "15000", "--", process.execPath, "-e", program], { cwd: dir, env, timeout: 30_000 });
+    let out = "";
+    let err = "";
+    let ready = false;
+    child.stdout.setEncoding("utf8").on("data", data => {
+      out += data;
+      if (!ready && out.includes("api · ready")) {
+        ready = true;
+        child.stdin.end("logs\nstop\n");
+      }
+    });
+    child.stderr.setEncoding("utf8").on("data", data => { err += data; });
+    const status = await new Promise((resolve, reject) => {
+      child.once("error", reject);
+      child.stdin.once("error", reject);
+      child.once("close", (code, signal) => resolve({ code, signal }));
+    });
+    assert.deepEqual(status, { code: 0, signal: null }, out + "\n" + err);
+    assert.match(out, /api · ready · http:\/\/127\.0\.0\.1:\d+ .*attempt [1-9]/);
+    assert.match(err, /service-marker/);
+    assert.match(out, /api · stopped/);
+    assert.match(invoke(["resources", ...origin]).out, /target · 0\/4 in use/);
   });
 }

@@ -33,6 +33,7 @@ impl Journal {
                     id: r.get(0)?,
                     name: r.get(1)?,
                     completed: r.get(2)?,
+                    budget: None,
                 })
             })?
             .collect::<Result<Vec<_>, _>>()?;
@@ -46,9 +47,10 @@ impl Journal {
                     mission: r.get(2)?,
                     version: r.get(3)?,
                     open: r.get(4)?,
+                    policy: Default::default(),
                 })
             })?
             .collect::<Result<Vec<_>, _>>()?;
-        Sessions::restore(missions, sessions)
+        Sessions::restore(missions, sessions)?.with_policies(self)
     }
 }

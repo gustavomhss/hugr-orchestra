@@ -2,8 +2,10 @@
 
 mod host;
 mod intent;
+mod policy;
 mod resources;
 pub use intent::Intent;
+pub use policy::SessionPolicy;
 #[cfg(test)]
 mod tests;
 
@@ -24,6 +26,8 @@ pub struct Session {
     pub version: String,
     /// Closing fences new work immediately. It does not prove tree cleanup.
     pub open: bool,
+    /// Original session policy, immutable across binding changes.
+    pub policy: SessionPolicy,
 }
 
 /// Mission membership is derived from sessions. No second membership list.
@@ -35,6 +39,8 @@ pub struct Mission {
     pub name: String,
     /// Explicit declaration by a participant. No implicit stop or test result.
     pub completed: bool,
+    /// Original budget, if the origin enforces one.
+    pub budget: Option<crate::admission::budget::Budget>,
 }
 
 /// Session data visible to a C0 consumer. Owner lifetime comes from the trusted host.

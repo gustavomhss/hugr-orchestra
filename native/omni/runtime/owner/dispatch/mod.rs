@@ -4,7 +4,7 @@
 mod attempt;
 use super::bootstrap::Worker;
 use super::{Error, Owner, Receipt, Status};
-use crate::admission::budget::{Check, Denial, Request};
+use crate::admission::budget::{Check, Coverage, Denial, Request, Reservation};
 use crate::execution::{Custody, Launch, Stage};
 use crate::state::settlement::Evidence;
 pub use attempt::Attempt;
@@ -127,9 +127,21 @@ impl Worker {
     pub(crate) fn dispatch(
         &mut self,
         request: Submission,
+        gate: impl FnMut() -> Gate,
+        interactive: bool,
+        positions: u32,
+        send: impl FnOnce(Vec<Handoff>) -> bool,
+    ) -> Result<Admission, Error> {
+        self.dispatch_reserved(request, gate, interactive, positions, Reservation::default(), send)
+    }
+
+    pub(crate) fn dispatch_reserved(
+        &mut self,
+        request: Submission,
         mut gate: impl FnMut() -> Gate,
         interactive: bool,
         positions: u32,
+        reservation: Reservation,
         send: impl FnOnce(Vec<Handoff>) -> bool,
     ) -> Result<Admission, Error> {
         if request.key.is_empty() || positions == 0 {
@@ -149,7 +161,21 @@ impl Worker {
         if positions > 1 {
             charge = charge.pipeline(positions)?;
         }
-        let debit = self.ledger.reserve(charge, gate().check())?;
+        let coverage = if positions > 1 {
+            Coverage::Pipeline
+        } else {
+            Coverage::Tree
+        };
+        self.ledger.set_supported_limits(
+            reservation
+                .limits
+                .iter()
+                .copied()
+                .filter(|limit| crate::execution::limits::supports(*limit, coverage))
+                .map(|limit| (coverage, limit))
+                .collect(),
+        );
+        let debit = self.ledger.reserve(charge.reserve_with(reservation), gate().check())?;
         // Uncertain receipts fence further dispatch even if enqueue catches the error.
         let receipt = match self.journal.record(&request, &debit) {
             Ok(receipt) => receipt,
