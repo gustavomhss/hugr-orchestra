@@ -197,6 +197,8 @@ it("rejects a bootstrap catalog and a missing graph decision; binds a disposable
   commit()
   expect(buildOwnExport(tmp, legOf(), [unit], options)).toMatchObject({ ok: false, reason: expect.stringContaining("relations.json") })
   const blobs = { [path]: git("hash-object", path) }
+  const witness = "packages/a/src/x.ts"
+  const witnesses = { [witness]: git("hash-object", witness) }
   const claim = "The fixture exports the constant b."
   const derivedAt = git("rev-parse", "HEAD")
   const leg: OwnLeg = () => ({
@@ -211,7 +213,7 @@ it("rejects a bootstrap catalog and a missing graph decision; binds a disposable
     factsDigest: ownFactDigest(original.pack, original.trace!),
     id: unit, catalogVersion: catalog.catalogVersion,
     membersDigest: createHash("sha256").update(JSON.stringify(blobs)).digest("hex"),
-    dependencies: [], consumers: [], rationale: "Fixture only exports a literal without consumers.",
+    dependencies: [], consumers: [], witnesses, rationale: "Fixture only exports a literal without consumers.",
   }
   const record = dir + "/decisions/b.json"
   save(record, review)
@@ -220,11 +222,23 @@ it("rejects a bootstrap catalog and a missing graph decision; binds a disposable
   expect(buildOwnExport(tmp, legOf(), [unit], options)).toMatchObject({ ok: false, reason: expect.stringContaining("missing store lineage") })
   const result = buildOwnExport(tmp, leg, [unit], options)
   if (!result.ok) throw new Error(result.reason)
-  expect(result.snapshot.units[0]?.sourceBlobs).toEqual(blobs)
+  expect(result.snapshot.units[0]?.sourceBlobs).toEqual({ ...blobs, ...witnesses })
   expect(result).toEqual(buildOwnExport(tmp, leg, [unit], options))
   expect(parseOwnSnapshot(JSON.stringify(result.snapshot).replace("test-seat", "other"))).toBeUndefined()
   expect(materializeStaticOwnSnapshot(result.snapshot).skills[0]?.content).toContain(claim)
   verifyHostReview(tmp, project, result.snapshot)
+  const output = materializeStaticOwnSnapshot(result.snapshot)
+  const context = {
+    projectId: project, catalog, snapshotContent: JSON.stringify(result.snapshot),
+    files: [...output.skills, output.coverage], currentBlobs: { ...blobs, ...witnesses },
+  }
+  expect(verifyHostContext(context).status).toBe("READY")
+  expect(verifyHostContext({ ...context, catalog: catalogFor("packages/**") }).status).toBe("HOLD")
+  expect(verifyHostContext({ ...context, currentBlobs: { ...blobs, [witness]: "0".repeat(40) } }).status).toBe("HOLD")
+  writeFileSync(join(tmp, witness), "export const a = 2\n")
+  commit()
+  expect(() => verifyHostReview(tmp, project, result.snapshot)).toThrow("witness")
+  writeFileSync(join(tmp, witness), "export const a = 1\n")
   save("unrelated.json", { changed: true })
   commit()
   verifyHostReview(tmp, project, result.snapshot)

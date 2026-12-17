@@ -53,5 +53,21 @@ list="$out/structural.json"
 status=0
 node modules/atlas/scripts/own-inventory.mjs "${args[@]}" --worklist "$list" --check || status=$?
 if [[ "$status" != 0 ]]; then errors=1; fi
-node modules/atlas/scripts/own-ci.mjs "$out" "$base" "$head" "$projection" "$mode" "$errors"
+review_root=$PWD
+# Only a stale-only post-merge result can enter historical verification. Use the CURRENT compiled
+# verifier against data at the previous source commit. Never run a program from the historical checkout.
+if [[ $mode == worklist && $projection == host && $errors == 0 ]] &&
+   node --input-type=module - "$out/host-worklist.json" <<'NODE'
+import { readFileSync } from "node:fs"
+process.exit(JSON.parse(readFileSync(process.argv[2], "utf8")).units.length ? 0 : 1)
+NODE
+then
+  revision=$(node -p 'JSON.parse(require("node:fs").readFileSync("OWN-SNAPSHOT.json", "utf8")).sourceRevision')
+  [[ $revision =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]] || exit 1
+  git --no-replace-objects merge-base --is-ancestor "$revision" "$head"
+  review_root="$tmp/original"
+  git --no-replace-objects worktree add --detach "$review_root" "$revision"
+  trap 'git worktree remove "$review_root"' EXIT
+fi
+node modules/atlas/scripts/own-ci.mjs "$out" "$base" "$head" "$projection" "$mode" "$errors" "$review_root"
 exit "$errors"

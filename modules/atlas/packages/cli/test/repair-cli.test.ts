@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
@@ -253,7 +253,7 @@ describe("repair-cli", () => {
   })
 })
 
-it.runIf(process.platform === "linux")("repairs a stale unit in a detached checkout against a disposable bare origin", () => {
+it.runIf(process.platform === "linux")("verifies pre-merge and post-merge repair against a disposable Git fixture", () => {
   const repo = join(tmp, "repo")
   const remote = join(tmp, "origin.git")
   const atlasRoot = fileURLToPath(new URL("../../../", import.meta.url))
@@ -290,12 +290,46 @@ it.runIf(process.platform === "linux")("repairs a stale unit in a detached check
   writeFileSync(reviewed, JSON.stringify(snapshot()))
   const initial = runTool(process.execPath, ["scripts/materialize-own-snapshot.mjs", reviewed], repo)
   expect(initial.ok, initial.output).toBe(true)
+  git("add", "OWN-SNAPSHOT.json", ".orchestra/skills/own")
+  git("commit", "-m", "commit the initial projection")
+  git("checkout", "-b", "fixture-source-pr")
   writeFileSync(join(repo, anchor), "after\n")
-  git("add", ".")
+  git("add", anchor)
   git("commit", "-m", "make the projection stale")
+  const prHead = git("rev-parse", "HEAD")
+  const guard = "harness/gates/own-snapshot-guard.mjs"
+  const stalePR = runTool(process.execPath, [guard], repo)
+  expect(stalePR.ok).toBe(false)
+  expect(stalePR.output).toContain("source blob drift")
+  // Synthetic reviewed fixture only; no live authority or source facts are claimed by this test.
+  const reviewedPR = join(tmp, "reviewed-pr.json")
+  const input = snapshot()
+  expect(input.sourceRevision).toBe(prHead)
+  writeFileSync(reviewedPR, JSON.stringify(input))
+  const ownBytes = (dir: string): [string, Buffer][] =>
+    readdirSync(join(repo, dir), { withFileTypes: true }).flatMap<[string, Buffer]>((entry) => {
+      const path = join(dir, entry.name)
+      return entry.isDirectory() ? ownBytes(path) : [[path, readFileSync(join(repo, path))]]
+    }).sort(([a], [b]) => a.localeCompare(b))
+  const materializePR = () => {
+    const materialized = runTool(process.execPath, ["scripts/materialize-own-snapshot.mjs", reviewedPR], repo)
+    expect(materialized.ok, materialized.output).toBe(true)
+    const freshPR = runTool(process.execPath, [guard], repo)
+    expect(freshPR.ok, freshPR.output).toBe(true)
+    return [readFileSync(join(repo, "OWN-SNAPSHOT.json")), ownBytes(".orchestra/skills/own")]
+  }
+  const firstProjection = materializePR()
+  expect(materializePR()).toEqual(firstProjection)
+  git("add", "OWN-SNAPSHOT.json", ".orchestra/skills/own")
+  git("commit", "-m", "repair Own on the source PR")
+  const verifiedPR = runTool(process.execPath, [guard], repo)
+  expect(verifiedPR.ok, verifiedPR.output).toBe(true)
+
+  // Exercise the fallback where a source change reached dev without the repair.
+  git("checkout", "dev")
+  git("cherry-pick", prHead)
   git("push", "origin", "dev")
   const worklist = join(tmp, "stale.json")
-  const guard = "harness/gates/own-snapshot-guard.mjs"
   expect(runTool(process.execPath, [guard, "--worklist", worklist], repo).ok).toBe(false)
   expect(JSON.parse(readFileSync(worklist, "utf8"))).toEqual({ units: [{ unit: "packages/genesis", stale: [anchor] }] })
   const base = git("rev-parse", "HEAD")
@@ -336,4 +370,4 @@ it.runIf(process.platform === "linux")("repairs a stale unit in a detached check
   git("checkout", "--detach", "origin/atlas-repair-" + base.slice(0, 12))
   const final = runTool(process.execPath, [guard], repo)
   expect(final.ok, final.output).toBe(true)
-})
+}, 30_000)

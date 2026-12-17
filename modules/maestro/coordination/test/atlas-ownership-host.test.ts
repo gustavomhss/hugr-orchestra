@@ -1,5 +1,7 @@
 import { afterAll, expect, test } from "bun:test"
+import { createHash } from "node:crypto"
 import fs from "node:fs/promises"
+import { createRequire } from "node:module"
 import os from "node:os"
 import path from "node:path"
 import { publishTerritoryCatalog } from "@orchestra/atlas-boundary"
@@ -43,30 +45,34 @@ const daemon = "apps/cli/src/services/daemon.ts"
 const guide = "docs/guides/desktop-startup.md"
 const files = [main, "apps/desktop/src/main/background-cli.ts", daemon, guide]
 
+const gitEffect = (args: string[]) =>
+  Effect.gen(function* () {
+    const cli = yield* GitCli.Service
+    const result = yield* cli.run(
+      ["-c", "user.email=atlas@example.com", "-c", "user.name=Atlas", "-c", "commit.gpgsign=false", ...args],
+      { cwd: directory },
+    )
+    if (result.exitCode !== 0) throw new Error(`git ${args.join(" ")}: ${result.stderr.toString()}`)
+    return result.text().trim()
+  })
+
+const gitLayer = AppNodeBuilder.build(GitCli.node) as Layer.Layer<GitCli.Service>
+const git = (args: string[]) => Effect.runPromise(gitEffect(args).pipe(Effect.provide(gitLayer)))
+
 async function history() {
   for (const file of files) {
     await fs.mkdir(path.dirname(path.join(directory, file)), { recursive: true })
     await fs.copyFile(path.join(repo, file), path.join(directory, file))
   }
-  const git = (args: string[]) =>
-    Effect.gen(function* () {
-      const cli = yield* GitCli.Service
-      const result = yield* cli.run(
-        ["-c", "user.email=atlas@example.com", "-c", "user.name=Atlas", "-c", "commit.gpgsign=false", ...args],
-        { cwd: directory },
-      )
-      if (result.exitCode !== 0) throw new Error(`git ${args.join(" ")}: ${result.stderr.toString()}`)
-      return result.text().trim()
-    })
   return Effect.runPromise(
     Effect.gen(function* () {
-      yield* git(["init", "-q"])
-      yield* git(["commit", "-q", "--allow-empty", "-m", "before sources"])
-      const before = yield* git(["rev-parse", "HEAD"])
-      yield* git(["add", "--", ...files])
-      yield* git(["commit", "-q", "-m", "real source copies"])
-      return { before, revision: yield* git(["rev-parse", "HEAD"]) }
-    }).pipe(Effect.provide(AppNodeBuilder.build(GitCli.node) as Layer.Layer<GitCli.Service>)),
+      yield* gitEffect(["init", "-q"])
+      yield* gitEffect(["commit", "-q", "--allow-empty", "-m", "before sources"])
+      const before = yield* gitEffect(["rev-parse", "HEAD"])
+      yield* gitEffect(["add", "--", ...files])
+      yield* gitEffect(["commit", "-q", "-m", "real source copies"])
+      return { before, revision: yield* gitEffect(["rev-parse", "HEAD"]) }
+    }).pipe(Effect.provide(gitLayer)),
   )
 }
 
@@ -268,4 +274,113 @@ test("#2042: verify the CLI custody decision via atlas_context and withdraw it o
   expect((await call("maestro", request)).body.reason).toBe("source-revision-blob-mismatch")
   await install(revision)
   expect((await call("maestro", request)).receipt).toEqual(app.receipt)
+
+  // Standalone catalog and unit worked above. Any rollout inventory witnesses an opted-in provider,
+  // including an untracked inventory before the first merge and a tracked one deleted in the worktree.
+  const inventory = "docs/atlas-ownership/inventory.json"
+  await fs.mkdir(path.join(directory, "docs/atlas-ownership"), { recursive: true })
+  await Bun.write(path.join(directory, inventory), "{}")
+  expect((await call("maestro", query)).body.reason).toBe("reviewed-own-required")
+  expect((await call("archie", proposal)).body.reason).toBe("reviewed-own-required")
+  await git(["add", "--", inventory])
+  await git(["commit", "-q", "-m", "require reviewed Own"])
+  await fs.unlink(path.join(directory, inventory))
+  const downgrade = await call("maestro", request)
+  expect(downgrade.body).toEqual({ status: "held", notRun: true, reason: "reviewed-own-required", evidence: [] })
+  expect(downgrade.receipt).toMatchObject({ sourceIdentity: null, coverage: { state: "held" } })
+  expect(JSON.stringify(downgrade)).not.toContain("owner-live")
+
+  // Reviewed fixture: do not copy these non-authoritative records into the product tree.
+  // The host workspace declares Noble v1 for building the boundary. The Atlas source workspace
+  // has a separate install; never import it from a Maestro CI test.
+  const requireBoundary = createRequire(path.join(repo, "modules/atlas/boundary/package.json"))
+  const { blake3 } = requireBoundary("@noble/hashes/blake3") as { blake3: (input: Uint8Array) => Uint8Array }
+  const digest = (object: unknown) => createHash("sha256").update(JSON.stringify(object)).digest("hex")
+  const seed = parseOwnSnapshot(JSON.stringify(pilot.pilotSnapshot(directory, revision)))?.units.find((row) => row.unit.id === desktop)
+  if (!seed) throw new Error("missing #2042 desktop fixture")
+  const relationsPath = "docs/atlas-ownership/relations.json"
+  const decisionPath = "docs/atlas-ownership/decisions/desktop.json"
+  const catalogPath = "TERRITORY-CATALOG.json"
+  const reviewedCatalog = publishTerritoryCatalog(projectID, [
+    { name: "fixture-desktop", owner: "fixture-only", tier: "T1", globs: ["apps/desktop/**"] },
+  ])
+  const sourceBlobs = Object.fromEntries(Object.keys(seed.sourceBlobs).filter((file) => file.startsWith(desktop + "/")).sort()
+    .map((file) => [file, seed.sourceBlobs[file]]))
+  const membersDigest = digest(sourceBlobs)
+  const facts = [{
+    id: "test:desktop:definition", contentHash: "0".repeat(64), anchor: main, derivedAt: revision,
+    tier: "T1", freshness: "FRESH", attributed: true, authority: true, definition: true,
+  }]
+  const edges = { dependents: [], dependencies: [] }
+  const shape = { contents: Object.keys(sourceBlobs) }
+  const pack = {
+    ...seed.pack, shape, edges, advisory: [],
+    invariants: [{ nodeId: facts[0].id, claim: seed.pack.unit, tier: "T1", freshness: "FRESH" }],
+  }
+  const reviewedRelation = {
+    id: desktop, catalogVersion: reviewedCatalog.catalogVersion, membersDigest, factsDigest: digest({ pack, trace: facts }),
+    dependencies: [], consumers: [], rationale: "Fixture for stale decision withdrawal", witnesses: {},
+  }
+  await fs.mkdir(path.dirname(path.join(directory, decisionPath)), { recursive: true })
+  await Bun.write(path.join(directory, inventory), JSON.stringify({ version: 1, units: [{ id: desktop, members: Object.keys(sourceBlobs), dependencies: [], relationScope: "partial" }] }))
+  await Bun.write(path.join(directory, catalogPath), JSON.stringify(reviewedCatalog))
+  const record = JSON.stringify(reviewedRelation)
+  await Bun.write(path.join(directory, decisionPath), record)
+  const decision = { path: decisionPath, blob: await git(["hash-object", "--", decisionPath]) }
+  await Bun.write(path.join(directory, relationsPath), JSON.stringify({ version: 1, units: [{ ...reviewedRelation, decision }] }))
+  await git(["add", "--", inventory, relationsPath, decisionPath, catalogPath])
+  await git(["commit", "-q", "-m", "fixture reviewed inputs"])
+  const sourceRevision = await git(["rev-parse", "HEAD"])
+  const reviewedUnits = [{
+    unit: { ...seed.unit, grounding: membersDigest },
+    sourceBlobs, pack: { ...pack, shape: { ...shape, owner: "fixture-only", tier: "T1" } },
+    review: {
+      catalogVersion: reviewedCatalog.catalogVersion, facts,
+      nativeEdges: edges, relations: { ...reviewedRelation, decision },
+    },
+  }]
+  const snapshotFile = "OWN-SNAPSHOT.json"
+  // For this one-string envelope, JSON.stringify gives the canonical preimage after NFC.
+  // The real boundary parser still checks the seal and rejects any mismatch.
+  const envelope = JSON.stringify({ payload: JSON.stringify(reviewedUnits).normalize("NFC") })
+  const seal = Buffer.from(blake3(new TextEncoder().encode(envelope))).toString("hex")
+  const parsed = parseOwnSnapshot(JSON.stringify({
+    schemaVersion: 1, sourceRevision, units: reviewedUnits,
+    snapshot: "atlas-own-reviewed:" + sourceRevision + ":" + seal,
+  }))
+  if (!parsed) throw new Error("invalid reviewed test snapshot")
+  await Bun.write(path.join(directory, snapshotFile), JSON.stringify(parsed))
+  const projection = materializeStaticOwnSnapshot(parsed)
+  const generated = [...projection.skills, projection.coverage]
+  for (const file of generated) {
+    await fs.mkdir(path.dirname(path.join(directory, file.path)), { recursive: true })
+    await Bun.write(path.join(directory, file.path), file.content)
+  }
+  expect((await call("maestro", request)).body.status).toBe("held")
+  await git(["add", "--", snapshotFile, ...generated.map((file) => file.path)])
+  await git(["commit", "-q", "-m", "fixture reviewed projection"])
+  expect((await call("maestro", request)).body.coverage.freshness).toBe("FRESH")
+  for (const file of [decisionPath, relationsPath, inventory, catalogPath, snapshotFile]) {
+    const absolute = path.join(directory, file)
+    const original = await fs.readFile(absolute)
+    await fs.appendFile(absolute, "\n")
+    const held = await call("maestro", request)
+    expect(held.body.status).toBe("held")
+    expect(held.receipt?.sourceIdentity).toBe(null)
+    await fs.writeFile(absolute, original)
+  }
+  // A working-copy rollback of the revoked decision must not hide the current committed bytes.
+  await Bun.write(path.join(directory, decisionPath), "{}")
+  await git(["add", "--", decisionPath])
+  await git(["commit", "-q", "-m", "fixture decision revoked"])
+  await Bun.write(path.join(directory, decisionPath), record)
+  expect((await call("maestro", request)).body.status).toBe("held")
+
+  // A valid reviewed seal must not silently downgrade when the project removes its inventory.
+  await fs.unlink(path.join(directory, inventory))
+  await git(["add", "--", inventory])
+  await git(["commit", "-q", "-m", "fixture rollout marker removed"])
+  const orphan = await call("maestro", request)
+  expect(orphan.body).toEqual({ status: "held", notRun: true, reason: "review-inventory-required", evidence: [] })
+  expect(orphan.receipt?.sourceIdentity).toBe(null)
 }, 120_000)

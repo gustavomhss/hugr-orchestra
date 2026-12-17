@@ -6,6 +6,7 @@ import type { Territory } from "@atlas/contracts"
 import { createTerritoryCatalog, parseTerritoryCatalog } from "@atlas/index"
 import type { TerritoryCatalog } from "@atlas/index"
 import { id } from "@atlas/kernel"
+import { requireOwnReview } from "./host-review.js"
 import { OWN_CAP } from "./own.js"
 import { parseOwnSnapshot, verifyStaticOwnSnapshot } from "./own-snapshot.js"
 import { OWN_COVERAGE_PATH } from "./own-coverage.js"
@@ -102,6 +103,7 @@ export function verifyHostContext(input: HostContextInput): HostContextResult {
       return { status: "HOLD", reason: "artifacts-invalid", evidence: verification.issues }
     }
     const units = snapshot.units.map((entry): VerifiedOwnUnit => {
+      if (snapshot.snapshot.startsWith("atlas-own-reviewed:")) requireOwnReview(entry, catalog)
       const path = staticOwnArtifactPath(entry.unit.id)
       const file = input.files.find((candidate) => candidate.path === path)
       const receipt = file ? parseStaticOwnReceipt(file.content) : undefined

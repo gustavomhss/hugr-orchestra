@@ -4,6 +4,7 @@ import { Buffer } from "node:buffer"
 import { createHash } from "node:crypto"
 import path from "node:path"
 import { inspectOwnSnapshot, OWN_CAP, verifyHostContext } from "@orchestra/atlas-boundary"
+import { parseOwnSnapshot } from "@orchestra/atlas-boundary/materialize"
 import type { VerifiedHostContext, VerifiedOwnUnit } from "@orchestra/atlas-boundary"
 import { Config } from "@orchestra/core/config"
 import { ConfigMarkdown } from "@orchestra/core/config/markdown"
@@ -59,6 +60,8 @@ export type Services = {
   readonly skills: SkillV2.Interface
 }
 
+const rolloutInventory = "docs/atlas-ownership/inventory.json"
+const reviewedPrefix = "atlas-own-reviewed:"
 const gitHash = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/
 
 /** Bounded unit and territory metadata of the verified Own catalog; bodies are verified but never returned. */
@@ -160,6 +163,19 @@ export const read = Effect.fn("MaestroAtlasV2.read")(
     const head = yield* services.git.run(["rev-parse", "--verify", "HEAD^{commit}"], { cwd: repository })
     if (head.exitCode !== 0 || head.truncated || !gitHash.test(head.text().trim()))
       return yield* held("repository-head-invalid", [repository])
+    const inventoryPath = path.resolve(directory, rolloutInventory)
+    const committedInventory = yield* services.git.run(
+      ["--no-replace-objects", "--literal-pathspecs", "ls-tree", "-z", head.text().trim(), "--",
+        path.relative(repository, inventoryPath).split(path.sep).join("/")],
+      { cwd: repository },
+    )
+    if (committedInventory.exitCode !== 0 || committedInventory.truncated)
+      return yield* held("inventory-revision-unavailable", [])
+    const reviewed = inspection.snapshot.startsWith(reviewedPrefix)
+    const rollout = !!committedInventory.text() || (yield* services.fs.exists(inventoryPath))
+    if (!reviewed && rollout)
+      return yield* held("reviewed-own-required", [])
+    if (reviewed && !rollout) return yield* held("review-inventory-required", [])
     const ancestor = yield* services.git.run(
       ["--no-replace-objects", "merge-base", "--is-ancestor", inspection.sourceRevision, head.text().trim()],
       { cwd: repository },
@@ -182,13 +198,17 @@ export const read = Effect.fn("MaestroAtlasV2.read")(
     if (verified.status === "HOLD") return yield* held(verified.reason, verified.evidence)
     if (!verified.context.units.length) return yield* held("context-empty", [directory])
     yield* verifyRevision(services.git, repository, sourceDirectory, inspection.sourceRevision, batches, currentBlobs)
+    const staticFiles = [
+      { path: "TERRITORY-CATALOG.json", content: catalogContent },
+      { path: "OWN-SNAPSHOT.json", content: snapshotContent },
+      ...files,
+    ]
+    const review = reviewed
+      ? yield* verifyReviewFiles(services, repository, directory, inspection.sourceRevision, head.text().trim(), staticFiles, snapshotContent)
+      : undefined
     // A read cannot authorize a mix of old snapshot/artifact bytes and newer source bytes.
     yield* Effect.forEach(
-      [
-        { path: "TERRITORY-CATALOG.json", content: catalogContent },
-        { path: "OWN-SNAPSHOT.json", content: snapshotContent },
-        ...files,
-      ],
+      staticFiles,
       Effect.fnUntraced(function* (file) {
         if ((yield* readStatic(services.fs, directory, file.path)) !== file.content)
           return yield* held("static-data-changed-during-read", [file.path])
@@ -197,6 +217,11 @@ export const read = Effect.fn("MaestroAtlasV2.read")(
     const after = yield* readBlobs(services, repository, sourceDirectory, batches)
     const changed = inspection.sourcePaths.find((file) => currentBlobs[file] !== after[file])
     if (changed !== undefined) return yield* held("source-changed-during-read", [changed])
+    if (review) {
+      const after = yield* readBlobs(services, repository, directory, review.batches)
+      if (Object.keys(review.blobs).some((file) => review.blobs[file] !== after[file]))
+        return yield* held("review-evidence-changed-during-read", [])
+    }
     const currentHead = yield* services.git.run(["rev-parse", "--verify", "HEAD^{commit}"], { cwd: repository })
     const currentProvider = yield* configured(services.config)
     if (
@@ -210,6 +235,7 @@ export const read = Effect.fn("MaestroAtlasV2.read")(
       (yield* fencedPath(services.fs, repository, provider.sourceDirectory ?? ".", "Directory")) !== sourceDirectory
     )
       return yield* held("provider-changed-during-read", [directory])
+    if (!reviewed && (yield* services.fs.exists(inventoryPath))) return yield* held("reviewed-own-required", [])
     return {
       directory,
       identityHash: sha256(
@@ -362,6 +388,53 @@ const verifyRevision = Effect.fn("MaestroAtlasV2.verifyRevision")(function* (
     const missing = batch.find((file, index) => tree.get(paths[index]) !== current[file])
     if (missing !== undefined) return yield* held("source-revision-blob-mismatch", [revision, missing])
   }
+})
+
+// Committed review inputs must still be current; newly rebuilt Own outputs belong to HEAD,
+// not necessarily to the earlier commit from which their source facts were exported.
+const verifyReviewFiles = Effect.fn("MaestroAtlasV2.verifyReviewFiles")(function* (
+  services: Services,
+  repository: string,
+  directory: string,
+  revision: string,
+  head: string,
+  staticFiles: readonly { path: string; content: string }[],
+  snapshotContent: string,
+) {
+  const snapshot = parseOwnSnapshot(snapshotContent)
+  if (!snapshot) return yield* held("review-projection-invalid", [])
+  const decisions = new Map<string, string>()
+  for (const unit of snapshot.units) {
+    const review = "review" in unit ? unit.review : undefined
+    const relations = review && typeof review === "object" && "relations" in review ? review.relations : undefined
+    const decision = relations && typeof relations === "object" && "decision" in relations ? relations.decision : undefined
+    if (!decision || typeof decision !== "object" || !("path" in decision) || typeof decision.path !== "string" ||
+        !/^docs\/atlas-ownership\/decisions\/[a-zA-Z0-9_-]+\.json$/.test(decision.path) ||
+        !("blob" in decision) || typeof decision.blob !== "string" || !gitHash.test(decision.blob) ||
+        (decisions.has(decision.path) && decisions.get(decision.path) !== decision.blob))
+      return yield* held("review-projection-invalid", [])
+    decisions.set(decision.path, decision.blob)
+  }
+  const reviewPaths = [rolloutInventory, "docs/atlas-ownership/relations.json", ...decisions.keys()]
+  const batches = sourceBatches(directory, reviewPaths)
+  const blobs = yield* readBlobs(services, repository, directory, batches)
+  if ([...decisions].some(([file, blob]) => blobs[file] !== blob)) return yield* held("review-decision-changed", [])
+  // Bind the exact bytes already parsed, not a second independent read of the artifact files.
+  const algorithm = head.length === 40 ? "sha1" : "sha256"
+  const projection = Object.fromEntries(staticFiles.map(({ path, content }) => [
+    path, createHash(algorithm).update(`blob ${Buffer.byteLength(content, "utf8")}\0`).update(content, "utf8").digest("hex"),
+  ]))
+  yield* verifyRevision(
+    services.git, repository, directory, head,
+    sourceBatches(directory, [...reviewPaths, ...staticFiles.map((file) => file.path)]),
+    { ...blobs, ...projection },
+  )
+  if (revision !== head) yield* verifyRevision(
+    services.git, repository, directory, revision,
+    sourceBatches(directory, [...reviewPaths, "TERRITORY-CATALOG.json"]),
+    { ...blobs, "TERRITORY-CATALOG.json": projection["TERRITORY-CATALOG.json"] },
+  )
+  return { batches, blobs }
 })
 
 function complete(unit: VerifiedOwnUnit) {

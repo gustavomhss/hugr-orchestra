@@ -141,7 +141,7 @@ export function reviewedHostExport(
       pack.advisory.some((item) => item.tier !== "T2")) throw new Error("misclassified ownership band: " + id)
     const expected = [...facts.map((f) => String(f.nodeId)), ...pack.gotchas.map((f) => String(f.id))].sort()
     if (new Set(expected).size !== expected.length || JSON.stringify(value.trace.map((t) => t.id)) !== JSON.stringify(expected)) throw new Error("untraced claim: " + id)
-    if (!value.trace.some((t) => t.definition && pack.invariants.some((f) =>
+    if (!value.trace.some((t) => t.definition === true && pack.invariants.some((f) =>
       f.nodeId === t.id && f.claim.split("\n")[0]?.trim() === pack.unit)))
       throw new Error("missing governing definition: " + id)
     for (const row of value.trace) {
@@ -174,7 +174,7 @@ export function reviewedHostExport(
       [...new Set([...known, ...nodes])].sort().slice(0, EDGE_CAP) as NodeKey[]
     const entry = {
       unit: { level: "module" as const, id, grounding: createHash("sha256").update(JSON.stringify(sourceBlobs)).digest("hex") },
-      sourceBlobs,
+      sourceBlobs: { ...sourceBlobs, ...review.witnesses },
       pack: {
         ...pack, shape: { ...pack.shape, owner: territory.owner, tier: territory.tier },
         edges: {
@@ -203,12 +203,13 @@ interface Review {
   readonly dependencies: readonly string[]
   readonly consumers: readonly string[]
   readonly rationale: string
+  readonly witnesses: Readonly<Record<string, string>>
 }
 
 // docs/atlas-ownership/relations.json: {version:1,units:[{id:"<unit>",catalogVersion:"<catalog digest>",
-// membersDigest:"<digest>",factsDigest:"<ownFactDigest>",dependencies:["<unit>"],consumers:[],rationale:"<scope and evidence>",
+// membersDigest:"<digest>",factsDigest:"<ownFactDigest>",dependencies:["<unit>"],consumers:[],rationale:"<scope and evidence>",witnesses:{"<path>":"<blob>"},
 // decision:{path:"docs/atlas-ownership/decisions/<name>.json",blob:"<git blob>"}}]}.
-// The decision blob must contain the same seven fields, excluding the decision pointer. membersDigest is
+// The decision blob must contain the same eight fields, excluding the decision pointer. membersDigest is
 // SHA-256 of UTF-8 JSON.stringify(Object.fromEntries(sortedPaths.map(path => [path, gitBlobId]))).
 // This binds the human review to bytes; it neither authenticates a reviewer nor authorizes publication.
 function readReviews(
@@ -238,9 +239,19 @@ function readReviews(
       !dependencies.get(item.id)?.every((dep) => item.dependencies.includes(dep)) ||
       [...dependencies].some(([from, deps]) => deps.includes(item.id) && !item.consumers.includes(from)))
       throw new Error("stale or incomplete relation review: " + item.id)
+    const witnesses: unknown = item.witnesses
+    if (!witnesses || typeof witnesses !== "object" || Array.isArray(witnesses))
+      throw new Error("missing relation witness map: " + item.id)
+    const sources: Record<string, string> = Object.create(null)
+    for (const [file, blob] of Object.entries(witnesses).sort(([a], [b]) => a < b ? -1 : 1)) {
+      if (unit.has(file) || !Object.hasOwn(blobs, file) || blobs[file] !== blob ||
+        /(^|\/)(?:\.atlas|\.git|\.orchestra|docs\/atlas-ownership)(?:\/|$)|(^|\/)(?:OWN-SNAPSHOT|TERRITORY-CATALOG)\.json$/.test(file) ||
+        /[\\:\x00-\x1f]/.test(file)) throw new Error("invalid or changed witness: " + file)
+      sources[file] = blob
+    }
     const review: Review = {
       id: item.id, catalogVersion: version, membersDigest: digest, factsDigest: item.factsDigest,
-      dependencies: item.dependencies, consumers: item.consumers, rationale: item.rationale,
+      dependencies: item.dependencies, consumers: item.consumers, rationale: item.rationale, witnesses: sources,
     }
     if (!decision || typeof decision !== "object" || Object.keys(decision).length !== Object.keys(review).length ||
       Object.entries(review).some(([key, value]) => JSON.stringify(Reflect.get(decision, key)) !== JSON.stringify(value)))

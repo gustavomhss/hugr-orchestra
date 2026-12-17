@@ -15,7 +15,7 @@ function write(path, data) {
 // The separate snapshot guard verifies ancestry, every Git blob, current bytes and byte-for-byte recomposition.
 // Recheck the canonical catalog before accepting even a structurally correct snapshot. This is an integrity
 // check, NOT a claim about ratification or access by a session: Maestro binds the actual project at read time.
-async function checkCatalog(report) {
+async function checkCatalog(report, reviewRoot) {
   const { territoryCatalog } = await import("../packages/retrieval/dist/src/host-context.js")
   const input = JSON.parse(read("TERRITORY-CATALOG.json"))
   const catalog = territoryCatalog(input.projectId, input)
@@ -24,7 +24,7 @@ async function checkCatalog(report) {
   const { parseOwnSnapshot } = await import("../packages/retrieval/dist/src/own-snapshot.js")
   const snapshot = parseOwnSnapshot(read("OWN-SNAPSHOT.json"))
   if (!snapshot) throw new Error("Host snapshot is malformed")
-  verifyHostReview(process.cwd(), catalog.projectId, snapshot)
+  verifyHostReview(reviewRoot, catalog.projectId, snapshot)
 }
 
 export function validateReport(report, base, head) {
@@ -63,7 +63,7 @@ export function repairQueue(report, source) {
   }
 }
 
-async function main([out, base, head, mode, operation, errors]) {
+async function main([out, base, head, mode, operation, errors, reviewRoot]) {
   const report = JSON.parse(read(join(out, "structural.json")))
   validateReport(report, base, head)
   for (const key of ["affected", "removed", "dependents", "missing", "extra", "unanchored", "orphaned"])
@@ -81,7 +81,7 @@ async function main([out, base, head, mode, operation, errors]) {
   // need review; even a valid queue then cannot certify a publishable refresh of this tree.
   // Do not recompute decisions over new bytes to validate an old projection. Record review inputs first.
   try {
-    await checkCatalog(report)
+    await checkCatalog(report, reviewRoot)
   } catch (error) {
     write(join(out, "host-review.json"), queue)
     throw error
