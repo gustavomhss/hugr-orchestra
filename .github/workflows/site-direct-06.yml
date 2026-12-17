@@ -1,0 +1,54 @@
+name: Paired debit 06 direct agent
+on:
+  push:
+    branches: [codex/debit-direct, codex/debit-direct-06-live]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: debit-direct-06
+  cancel-in-progress: false
+
+jobs:
+  direct:
+    if: github.run_attempt == '1' && (github.ref == 'refs/heads/codex/debit-direct' || (github.event.created && github.ref == 'refs/heads/codex/debit-direct-06-live'))
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the paired source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git diff --name-only bb503fc413e8356a83b57f2595d553df0b8a9ebf HEAD)" = "$(printf '%s\n' .github/workflows/site-direct-06.yml script/site-direct-06.py)"
+          if [[ "$GITHUB_REF" = refs/heads/codex/debit-direct-06-live ]]; then
+            test "$(git rev-parse origin/codex/debit-direct)" = "$GITHUB_SHA"
+          fi
+      - name: Qualify the frozen suite and install bubblewrap
+        run: |
+          python3 script/site-debit-fixture.py
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+      - name: Check the isolated test runner without a model
+        if: github.ref == 'refs/heads/codex/debit-direct'
+        run: python3 script/site-direct-06.py
+      - name: Run one direct agent
+        if: github.ref == 'refs/heads/codex/debit-direct-06-live' && github.event.created
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python3 script/site-direct-06.py
+      - name: Record the experiment
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: direct-06-${{ github.run_id }}
+          path: site-task-evidence/
+          if-no-files-found: error
+          retention-days: 30
