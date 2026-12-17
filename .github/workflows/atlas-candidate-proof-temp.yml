@@ -1,0 +1,372 @@
+name: Atlas Ownership synthetic proof
+on:
+  push:
+    branches: ['atlas-own-proof-62-*']
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      PIN: 34da8aa2aa2685324894aa3f8c52cfcf6d525b12
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify synthetic transport and check out candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ $GITHUB_REF =~ ^refs/heads/atlas-own-proof-62-[a-z0-9-]+$ && $(git rev-parse HEAD) == "$GITHUB_SHA" ]]
+          f=.github/atlas-candidate-proof-temp.json
+          [[ -f "$f" && ! -L "$f" ]]
+          jq -e 'type == "object" and keys == ["base","candidate","mode","tree"] and ([.base,.candidate,.tree] | all(type == "string" and test("^[0-9a-f]{40}$"))) and .mode == "combined"' "$f" >/dev/null
+          cand=$(jq -r .candidate "$f"); base=$(jq -r .base "$f"); tree=$(jq -r .tree "$f")
+          [[ $(git show -s --format=%P HEAD) == "$cand" && $(git rev-parse "$cand^{tree}") == "$tree" ]]
+          git merge-base --is-ancestor "$base" "$cand"
+          diff -u <(printf '%s\n' .github/atlas-candidate-proof-temp.json .github/workflows/atlas-candidate-proof-temp.yml) <(git diff --name-only "$cand" HEAD | LC_ALL=C sort)
+          jq -r 'to_entries[] | "\(.key)=\(.value)"' "$f" >> "$GITHUB_ENV"
+          git checkout --detach "$cand"
+          [[ $(git rev-parse HEAD) == "$cand" && $(git rev-parse 'HEAD^{tree}') == "$tree" && -z $(git status --porcelain) ]]
+      - uses: ./.github/actions/setup-bun
+      - name: Generate twice in clean Linux worktrees
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          [[ $(git rev-parse HEAD) == "$candidate" && $(git rev-parse 'HEAD^{tree}') == "$tree" && $(bun --version) == 1.3.14 ]]
+          w=$(mktemp -d "$RUNNER_TEMP/atlas-proof.XXXXXXXX")
+          out="$RUNNER_TEMP/atlas-receipt"
+          mkdir "$out" "$out/boundary"
+          if ! git cat-file -e "$PIN^{commit}"; then
+            GIT_TERMINAL_PROMPT=0 git -c credential.helper= fetch --no-tags origin "$PIN"
+            [[ $(git rev-parse FETCH_HEAD) == "$PIN" ]]
+          fi
+          [[ $(git rev-parse "$PIN^{commit}") == "$PIN" ]]
+          input_ok() {
+            [[ $(git -C "$1" rev-parse HEAD) == "$PIN" && -z $(git -C "$1" status --porcelain=v1 --untracked-files=all --ignored=matching) ]]
+          }
+          cat > "$w/envelope.ts" <<'TS'
+          import { createHash } from "node:crypto"
+          import Module, { createRequire } from "node:module"
+          import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync } from "node:fs"
+          import { dirname, isAbsolute, join, relative, sep } from "node:path"
+          const [frozen, envelope, verify] = process.argv.slice(2)
+          const product = process.cwd(), graph = realpathSync(frozen!), scratch = realpathSync(envelope!)
+          const boundary = join(product,"modules/atlas/boundary"), core = join(product,"packages/core")
+          const adapter = join(graph,"modules/atlas/packages/adapter-io/src")
+          const kernel = join(graph,"modules/atlas/packages/kernel/src")
+          const expected = {
+            "@noble/hashes": ["1.8.0","jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A=="],
+            "@c4312/scip": ["0.1.0","V1VIq3rB1tIj7n3NHIg+VgbKEYl75O+yM30GD4K5wQgdgC7taOsJU7itQdMvtkKhyCWHHuR3WZ0ijUUqPELR3g=="],
+            "@bufbuild/protobuf": ["2.12.0","B/XlCaFIP8LOwzo+bz5uFzATYokcwCKQcghqnlfwSmM5eX/qTkvDBnDPs+gXtX/RyjxJ4DRikECcPJbyALA8FA=="],
+            "web-tree-sitter": ["0.23.2","BMZtm7sKtnmTGO7L4pcFOBidVlBxL+aUxm0O5yr3nKf5Fqz8RyvTOSjWFtqmzScyak/YFq9f5PSMRdhg2WXAJQ=="],
+            "tree-sitter-typescript": ["0.23.2","e04JUUKxTT53/x3Uq1zIL45DoYKVfHH4CZqwgZhPg5qYROl5nQjV+85ruFzFGZxu+QeFVbRTPDRnqL9UbU4VeA=="],
+          } as const
+          type Pkg = keyof typeof expected
+          const assets = {
+            "web-tree-sitter": {
+              "tree-sitter.js": "4e80bf2b79a6e6623d809708ee65f105d8930a03793df964386f36b159615888",
+              "tree-sitter.wasm": "77eb6a2fc5a6f826cf81f5467dcd77cfb527d201996e534a026af6a5be63eae1",
+            },
+            "tree-sitter-typescript": {
+              "tree-sitter-typescript.wasm": "778025db5a8be0e70f8ccc3671e486dfeddd048c25d9e8a70c26de2e1bf6f97d",
+              "tree-sitter-tsx.wasm": "79e5da75ea62855a0cd67177685f0164eac87d5f630b3cbe1e0a099751ad30f8",
+            },
+          } as const
+          const stop = (code:string):never => { throw Error(code) }
+          const safe = <T>(code:string, work:()=>T):T => { try { return work() } catch { return stop(code) } }
+          const inside = (root:string,file:string) => {
+            const rel=relative(root,file)
+            return !!rel && !isAbsolute(rel) && rel !== ".." && !rel.startsWith(".."+sep)
+          }
+          const present = (p:string) => {
+            try { lstatSync(p); return true } catch (e) {
+              if ((e as NodeJS.ErrnoException).code === "ENOENT") return false
+              return stop("E_ENVELOPE_PATH_PROBE")
+            }
+          }
+          const digest = (p:string) => createHash("sha256").update(readFileSync(p)).digest("hex")
+          const ownJson = (p:string) => {
+            if (!lstatSync(p).isFile() || realpathSync(p)!==p || lstatSync(p).size>1048576) return stop("E_PACKAGE_METADATA")
+            return JSON.parse(readFileSync(p,"utf8"))
+          }
+          if (graph !== join(scratch,"reference") || inside(product,scratch) || inside(scratch,product) ||
+              process.env.NODE_PATH !== "") stop("E_ENVELOPE_LOCATION")
+          for (let dir = graph; ; dir = dirname(dir)) {
+            if (dir !== scratch && present(join(dir,"node_modules"))) stop("E_ENVELOPE_AMBIENT_ANCESTRY")
+            if (dirname(dir) === dir) break
+          }
+          if (!Array.isArray(Module.globalPaths)) stop("E_ENVELOPE_GLOBAL_PATHS_UNAVAILABLE")
+          for (const dir of Module.globalPaths) if (present(dir)) stop("E_ENVELOPE_GLOBAL_LOOKUP")
+          const install = realpathSync(join(product,"node_modules"))
+          const lock = readFileSync(join(product,"bun.lock"),"utf8").split(/\r?\n/)
+          const boundaryPkg=ownJson(join(boundary,"package.json")), corePkg=ownJson(join(core,"package.json"))
+          for (const name of Object.keys(expected) as Pkg[]) {
+            const [version,sri]=expected[name]
+            const rows=lock.filter(row=>row.startsWith('    "'+name+'": ["'+name+'@'+version+'",'))
+            if (rows.length!==1 || !rows[0]!.endsWith('"sha512-'+sri+'"],')) stop("E_LOCK_IDENTITY_"+name)
+            const pkg = name==="tree-sitter-typescript" ? corePkg : boundaryPkg
+            if (pkg.dependencies?.[name]!==version && pkg.devDependencies?.[name]!==version) stop("E_WORKSPACE_PIN_"+name)
+          }
+          const bunResolve = (spec:string, from:string) => realpathSync(Bun.resolveSync(spec,from))
+          const locate = (name:Pkg, file:string) => {
+            const prefix="/node_modules/"+name+"/", at=file.lastIndexOf(prefix)
+            if (at<0) return stop("E_SOURCE_PACKAGE_PATH_"+name)
+            const root=file.slice(0,at+prefix.length-1)
+            if (!inside(install,root) || !inside(root,file) || realpathSync(root)!==root) stop("E_SOURCE_PACKAGE_ANCESTRY_"+name)
+            const meta=ownJson(join(root,"package.json"))
+            if (meta.name!==name || meta.version!==expected[name][0]) stop("E_SOURCE_PACKAGE_IDENTITY_"+name)
+            return root
+          }
+          const grammar = "tree-sitter-typescript"
+          const gramRequire=createRequire(join(core,"package.json"))
+          const entries={
+            "@noble/hashes":bunResolve("@noble/hashes/blake3",boundary),
+            "@c4312/scip":bunResolve("@c4312/scip",boundary),
+            "@bufbuild/protobuf":bunResolve("@bufbuild/protobuf",boundary),
+            "web-tree-sitter":bunResolve("web-tree-sitter",boundary),
+            "tree-sitter-typescript":realpathSync(gramRequire.resolve(grammar+"/tree-sitter-typescript.wasm")),
+          }
+          const source={} as Record<Pkg,string>, target={} as Record<Pkg,string>
+          const storeRoot=join(scratch,"node_modules")
+          if (verify) {
+            const prior=ownJson(verify)
+            const seen:Array<[string,string]>=[]
+            const scan=(root:string) => {
+              for (const f of readdirSync(root).sort()) {
+                const p=join(root,f), st=lstatSync(p)
+                if(st.isDirectory()) scan(p)
+                else {
+                  if(!st.isFile()||realpathSync(p)!==p) stop("E_ENVELOPE_MUTATION_TYPE")
+                  seen.push([relative(storeRoot,p),digest(p)])
+                }
+              }
+            }
+            scan(storeRoot)
+            seen.sort(([a],[b])=>a<b?-1:a>b?1:0)
+            if (JSON.stringify(seen)!==JSON.stringify(prior.files)) stop("E_ENVELOPE_MUTATION")
+            process.exit(0)
+          }
+          if (present(storeRoot)) stop("E_ENVELOPE_PREEXISTING")
+          const copied:Record<string,string>={}
+          const copy = (name:Pkg, root:string, src:string, dest:string) => {
+            const stat=lstatSync(src)
+            if (stat.isDirectory()) {
+              mkdirSync(dest,{recursive:true})
+              for(const item of readdirSync(src).sort()) {
+                if (item==="node_modules" || item===".git") stop("E_COPY_NESTED_DEP_"+name)
+                copy(name,root,join(src,item),join(dest,item))
+              }
+            } else {
+              if (!stat.isFile() || !inside(root,src) || realpathSync(src)!==src) stop("E_COPY_UNSAFE_"+name)
+              mkdirSync(dirname(dest),{recursive:true})
+              copyFileSync(src,dest)
+              const hash=digest(src)
+              if (hash!==digest(dest) || realpathSync(dest)!==dest) stop("E_COPY_BYTES_"+name)
+              copied[name+"/"+relative(root,src)]=hash
+            }
+          }
+          for (const name of Object.keys(expected) as Pkg[]) {
+            source[name]=locate(name,entries[name])
+            target[name]=join(storeRoot,name)
+            if(name===grammar) {
+              for(const leaf of ["package.json",...Object.keys(assets[grammar])]) {
+                copy(name,source[name],join(source[name],leaf),join(target[name],leaf))
+              }
+            } else copy(name,source[name],source[name],target[name])
+          }
+          const noble=source["@noble/hashes"]
+          const marker=join(noble,"esm/package.json")
+          if (lstatSync(marker).size!==147 ||
+             digest(marker)!=="bd389eb8cfe61883bac2f31e1369498979fe1039c19d960088e863ef5d822b4d") stop("E_NOBLE_MARKER_ARCHIVE")
+          for (const [name, files] of Object.entries(assets)) {
+            for (const [file,hash] of Object.entries(files)) {
+              if(copied[name+"/"+file]!==hash) stop("E_ASSET_ARCHIVE_"+file)
+            }
+          }
+          const exact = (specifier:string, name:Pkg, sourceFrom:string, frozenFrom:string) => {
+            const a=safe("E_CANDIDATE_EDGE_"+specifier,()=>bunResolve(specifier,sourceFrom))
+            const b=safe("E_FROZEN_EDGE_"+specifier,()=>bunResolve(specifier,frozenFrom))
+            if(!inside(source[name],a)||!inside(target[name],b)||
+                relative(source[name],a)!==relative(target[name],b)||
+                copied[name+"/"+relative(target[name],b)]!==digest(b)) stop("E_EDGE_MISMATCH_"+specifier)
+            return {source:a,frozen:b}
+          }
+          for(const id of ["blake3","utils"]) {
+            const spec="@noble/hashes/"+id
+            const exp=ownJson(join(source["@noble/hashes"],"package.json")).exports?.["./"+id]
+            if(exp?.import!=="./esm/"+id+".js" || exp?.require!=="./"+id+".js") stop("E_NOBLE_EXPORT_"+id)
+            const edge=exact(spec,"@noble/hashes",boundary,kernel)
+            if(!["esm/"+id+".js",id+".js"].includes(relative(source["@noble/hashes"],edge.source))) stop("E_NOBLE_TARGET_"+id)
+          }
+          for(const origin of [adapter,join(adapter,"escape")]) exact("@c4312/scip","@c4312/scip",boundary,origin)
+          for(const origin of [adapter,join(adapter,"escape")]) {
+            const edge=exact("web-tree-sitter","web-tree-sitter",boundary,origin)
+            if(relative(target["web-tree-sitter"],edge.frozen)!=="tree-sitter.js") stop("E_WEB_LOADER_TARGET")
+          }
+          for (const [file,spec] of [["index.js","@bufbuild/protobuf"],["scip_pb.js","@bufbuild/protobuf/codegenv1"]]) {
+            const name="@bufbuild/protobuf"
+            const a=safe("E_CANDIDATE_CJS_"+spec,()=>realpathSync(createRequire(join(source["@c4312/scip"],file!)).resolve(spec!)))
+            const b=safe("E_FROZEN_CJS_"+spec,()=>realpathSync(createRequire(join(target["@c4312/scip"],file!)).resolve(spec!)))
+            if(!inside(source[name],a)||!inside(target[name],b)||
+                relative(source[name],a)!==relative(target[name],b)||
+                copied[name+"/"+relative(target[name],b)]!==digest(b)) stop("E_CJS_EDGE_MISMATCH_"+spec)
+          }
+          const need=createRequire(join(adapter,"ast.ts"))
+          for(const file of Object.keys(assets[grammar])) {
+            const spec=grammar+"/"+file
+            if(realpathSync(gramRequire.resolve(spec))!==join(source[grammar],file) ||
+               realpathSync(need.resolve(spec))!==join(target[grammar],file)) stop("E_GRAMMAR_ASSET_"+file)
+          }
+          if (!inside(install,bunResolve("typescript",boundary))) stop("E_AMBIENT_NEGATIVE_SETUP")
+          let found=false
+          try { Bun.resolveSync("typescript",adapter); found=true } catch {}
+          if(found) stop("E_AMBIENT_FALLBACK")
+          const files=Object.entries(copied).sort(([a],[b])=>a<b?-1:a>b?1:0)
+          console.log(JSON.stringify({packages:expected,assets,files,scope:"frozen build dependencies; no AST warmup"}))
+          TS
+          p=apps/cli/script/genesis
+          b=modules/atlas/boundary/src/generated
+          for i in 1 2; do
+            git worktree add --detach "$w/product-$i" "$candidate"
+            (
+              cd "$w/product-$i"
+              test -z "$(git status --porcelain=v1 --untracked-files=all)"
+              bun install --frozen-lockfile
+              envelope="$w/envelope-$i"
+              mkdir "$envelope" "$envelope/home"
+              input="$envelope/reference"
+              git worktree add --detach "$input" "$PIN"
+              input_ok "$input"
+              run_closed() {
+                NODE_PATH="" HOME="$envelope/home" BUN_INSTALL_CACHE_DIR="$envelope/bun-cache" BUN_RUNTIME_TRANSPILER_CACHE_PATH=0 \
+                  bun --no-install --no-env-file "$@"
+              }
+              printf 'ATLAS_PHASE copy=%s phase=envelope state=begin\n' "$i"
+              [[ $(run_closed --version) == 1.3.14 ]]
+              run_closed "$w/envelope.ts" "$input" "$envelope" > "$out/envelope-$i.json"
+              chmod -R a-w "$envelope/node_modules"
+              printf 'ATLAS_PHASE copy=%s phase=envelope state=pass\n' "$i"
+              printf 'ATLAS_PHASE copy=%s phase=runtime state=begin\n' "$i"
+              run_closed "$p/generate.ts" "$input"
+              run_closed "$w/envelope.ts" "$input" "$envelope" "$out/envelope-$i.json"
+              input_ok "$input"
+              printf 'ATLAS_PHASE copy=%s phase=runtime state=pass\n' "$i"
+              printf 'ATLAS_PHASE copy=%s phase=boundary state=begin\n' "$i"
+              product_root=$(pwd -P)
+              (
+                cd modules/atlas/boundary
+                [[ $(pwd -P) == "$product_root/modules/atlas/boundary" ]]
+                bun run generate
+                bun run check:generated
+              )
+              for f in "$b/genesis-own-candidate.js" "$b/genesis-own-candidate.d.ts"; do
+                [[ -s "$f" && ! -L "$f" ]]
+              done
+              printf 'ATLAS_PHASE copy=%s phase=boundary state=pass\n' "$i"
+              raw=$(gzip -dc "$p/runtime.js.gz" | sha256sum | cut -d' ' -f1)
+              jq -e --arg r "$PIN" --arg h "$raw" '.revision == $r and .sha256 == $h' "$p/runtime.json" >/dev/null
+              while IFS= read -r -d '' f; do
+                case "$f" in "$p/runtime.js.gz"|"$p/runtime.json"|"$b/"*.js|"$b/"*.d.ts) ;; *) echo 'Unexpected generated path'; exit 1;; esac
+                [[ -f "$f" && ! -L "$f" ]]
+              done < <(git diff --name-only -z; git ls-files --others --exclude-standard -z)
+              test -z "$(find "$b" -mindepth 1 \( -type l -o ! -type f \) -print -quit)"
+              test -z "$(find "$b" -mindepth 1 -type f ! -name '*.js' ! -name '*.d.ts' -print -quit)"
+            )
+            input_ok "$w/envelope-$i/reference"
+          done
+          for f in runtime.js.gz runtime.json; do cmp "$w/product-1/$p/$f" "$w/product-2/$p/$f"; done
+          diff -r "$w/product-1/$b" "$w/product-2/$b"
+          cmp "$out/envelope-1.json" "$out/envelope-2.json"
+          (
+            cd "$w/product-1"
+            sha256sum "$p/runtime.js.gz" "$p/runtime.json"
+            find "$b" -maxdepth 1 -type f \( -name '*.js' -o -name '*.d.ts' \) -print0 | sort -z | xargs -0 sha256sum
+          ) > "$out/generated.sha256"
+          install -m 0644 "$w/product-1/$p/runtime.js.gz" "$w/product-1/$p/runtime.json" "$out/"
+          find "$w/product-1/$b" -maxdepth 1 -type f \( -name '*.js' -o -name '*.d.ts' \) -exec cp -t "$out/boundary" -- {} +
+          printf 'candidate=%s\ntree=%s\nbase=%s\ninput=%s\ninput_tree=%s\nrun=%s\nattempt=%s\nmode=combined\n' "$candidate" "$tree" "$base" "$PIN" "$(git rev-parse "$PIN^{tree}")" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$out/pins.txt"
+          printf 'envelope_sha256=%s\n' "$(sha256sum "$out/envelope-1.json" | cut -d' ' -f1)" >> "$out/pins.txt"
+          printf 'ATLAS_PRODUCT=%s\n' "$w/product-1" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Test synthetic Atlas checker, Core and Maestro on regenerated artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/atlas-receipt"
+          cd "$ATLAS_PRODUCT"
+          [[ $(git rev-parse HEAD) == "$candidate" && $(git rev-parse 'HEAD^{tree}') == "$tree" ]]
+          sha256sum -c "$out/generated.sha256"
+          bun apps/desktop/test/omni-smoke/genesis-runtime-binding.ts "$(jq -er .sha256 "$out/runtime.json")" > "$out/producer.json"
+          jq -e --arg digest "$(jq -er .sha256 "$out/runtime.json")" --arg pin "$PIN" '.runtimeRevision == $pin and .runtimeSha256 == $digest and .scopes == 5 and .cases == ["legacy-no-binding","exact-request-digest","verified-mounts","reserialized-request","wrong-candidate","wrong-root","wrong-manifest","query-binding-refused"]' "$out/producer.json" >/dev/null
+          (cd modules/atlas && npm ci && npm test -- --reporter=junit --outputFile="$out/atlas.xml" packages/adapter-io/test/own-genesis-candidate.test.ts)
+          (cd packages/core && bun test --reporter=junit --reporter-outfile "$out/core.xml" test/atlas-genesis-candidate.test.ts)
+          (cd modules/maestro/coordination && bun test --reporter=junit --reporter-outfile "$out/maestro.xml" test/v2-atlas.test.ts)
+          sha256sum -c "$out/generated.sha256"
+          python3 - "$out" <<'PY'
+          from pathlib import Path
+          import json, sys
+          import xml.etree.ElementTree as ET
+          out = Path(sys.argv[1])
+          from collections import Counter
+          expected = {
+              "atlas": [
+                  'reviews a committed input without publishing private text',
+                  'rejects malformed receipt: same reviewer',
+                  'rejects malformed receipt: wrong binding',
+                  'rejects malformed receipt: duplicate input',
+                  'rejects drift and ambiguous refs',
+              ],
+              "core": [
+                  'attested candidate fails closed for missing, stale or mismatched operator binding',
+              ],
+              "maestro": [
+                  'attested candidate stays outside the real Maestro catalog and writes nothing',
+                  'Maestro reads the verified catalog and an exact unit, asserting its own member',
+                  'only the upstream seat anchors, binding exact verified bodies to its actual call',
+                  'the Atlas Memory seats keep their reads',
+                  'the native review seat reads catalog and unit and cannot anchor',
+                  'foreign agents and unknown agents are refused',
+                  'a missing Session placement, a denied permission and closed input fail explicitly',
+                  'degraded sources are holds, never absence claims',
+                  'an output inside the limits is unchanged',
+                  'an oversized body becomes an explicit budget hold, an unavailable result stays unavailable',
+                  'a native upstream seat anchor resolves; any change to its call, author or bytes holds',
+                  'an anchor whose units no longer load unchanged from the source drifts',
+              ],
+          }
+          counts = {}
+          for name in ("atlas", "core", "maestro"):
+              cases = list(ET.parse(out / (name + ".xml")).iter("testcase"))
+              if not cases or any(c.find(f) is not None for c in cases for f in ("skipped", "error", "failure")):
+                  raise SystemExit(f"{name}: no cases or nonpassing cases")
+              observed = [c.attrib["name"] for c in cases]
+              if Counter(observed) != Counter(expected[name]):
+                  raise SystemExit(f"{name}: exact testcase names do not match fixture contract")
+              counts[name] = len(cases)
+          (out / "test-counts.json").write_text(json.dumps(counts, sort_keys=True) + "\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-synthetic-combined-${{ env.candidate }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/atlas-receipt/pins.txt
+            ${{ runner.temp }}/atlas-receipt/generated.sha256
+            ${{ runner.temp }}/atlas-receipt/runtime.js.gz
+            ${{ runner.temp }}/atlas-receipt/runtime.json
+            ${{ runner.temp }}/atlas-receipt/boundary/*.js
+            ${{ runner.temp }}/atlas-receipt/boundary/*.d.ts
+            ${{ runner.temp }}/atlas-receipt/atlas.xml
+            ${{ runner.temp }}/atlas-receipt/core.xml
+            ${{ runner.temp }}/atlas-receipt/maestro.xml
+            ${{ runner.temp }}/atlas-receipt/test-counts.json
+            ${{ runner.temp }}/atlas-receipt/producer.json
+            ${{ runner.temp }}/atlas-receipt/envelope-1.json
+          if-no-files-found: error
+          retention-days: 7
