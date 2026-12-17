@@ -13,7 +13,7 @@ import { join } from "node:path"
 import { exportOwnSnapshot, OWN_SNAPSHOT_PATH, parseOwnSnapshot } from "@atlas/retrieval"
 import type { OwnPackPlus, OwnSnapshot, OwnSnapshotUnit, OwnUnit } from "@atlas/retrieval"
 import type { OwnLeg } from "./own-source.js"
-import { reviewedHostExport } from "./own-review.js"
+import { prepareHostReview, reviewedHostExport } from "./own-review.js"
 import { headSha, runGit } from "./run-git.js"
 
 export type OwnExport =
@@ -24,6 +24,30 @@ export type OwnExport =
       readonly carried: readonly string[]
     }
   | { readonly ok: false; readonly reason: string }
+
+export type OwnReviewPreparation =
+  | { readonly ok: true; readonly preparation: ReturnType<typeof prepareHostReview> }
+  | { readonly ok: false; readonly reason: string }
+
+/** Prepare metadata only. Never read relation decisions or produce a materializer input. */
+export function buildOwnReviewPreparation(
+  repoPath: string, own: OwnLeg, units: readonly string[], projectId: string,
+): OwnReviewPreparation {
+  const head = headSha(repoPath)
+  if (head === undefined) return { ok: false, reason: "no readable HEAD commit" }
+  try {
+    const priorEntry = runGit(repoPath, ["ls-tree", head, "--", OWN_SNAPSHOT_PATH])
+    const prior = /^100(?:644|755) blob /.test(priorEntry)
+      ? parseOwnSnapshot(runGit(repoPath, ["show", `${head}:${OWN_SNAPSHOT_PATH}`]))
+      : undefined
+    if (priorEntry !== "" && prior === undefined) return { ok: false, reason: "malformed prior Own snapshot at HEAD" }
+    const preparation = prepareHostReview(repoPath, head, projectId, own, units, prior?.units ?? [], blobsAt(repoPath, head, "."))
+    if (headSha(repoPath) !== head) return { ok: false, reason: "ownership HEAD moved during preparation" }
+    return { ok: true, preparation }
+  } catch {
+    return { ok: false, reason: "cannot verify the host territory catalog or inventory at HEAD; verify the project id and committed inputs" }
+  }
+}
 
 /** Build the reviewed snapshot for `units` (repository paths relative to `repoPath`). Writes nothing.
  * A host publication includes the actual advertised drill closure, bounded to its 999 skill-file limit. */

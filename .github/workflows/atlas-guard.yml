@@ -87,4 +87,4 @@ jobs:
           npm run typecheck
           npm run own-snapshot-guard
           node --test scripts/materialize-own-snapshot.test.mjs scripts/own-ci.test.mjs scripts/own-inventory.test.mjs
-          npm test -- own- repair-
+          npm test -- own- repair- knowledge-publication

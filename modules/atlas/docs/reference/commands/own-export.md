@@ -9,6 +9,24 @@ it does not replace `OWN-SNAPSHOT.json` or the skills. Review the export before 
 
 Run from the repository root with the Atlas project and store available.
 
+Before a first export, prepare evidence for the independent review:
+
+```sh
+atlas own-export apps/cli apps/desktop --project <id> --prepare-review --out <new-preparation-file>
+```
+
+The preparation uses only the already hydrated governed facts: it does not recover pending publication or replay the knowledge log. Hydrate the store separately using its normal governed workflow if needed. The preparation requires a new file in an existing directory outside the repository and outside `.atlas/`, `.git/`, and `.orchestra/`. Symlinks cannot route it back into the checkout. The preparation JSON has `publication: HOLD` and cannot be materialized. It reads the same live Own packs and
+checks the same committed inventory, territory, source and freshness requirements as final export. Prior coverage comes from the snapshot at HEAD, never an untracked or edited output. The preview is not a certificate for working-tree bytes; materialization revalidates those bytes. Preparation does not
+read or create relation decisions. For each unit it reports either a concrete gap or the exact `membersDigest`
+and `factsDigest` a reviewer can bind to an independent, committed decision. It never includes fact bodies,
+store contents, or credentials. `minimumDependencies`, `minimumConsumers`, and
+`minimumReciprocalReviewUnits` identify the inventory-derived lower bound for reciprocal review. The preparation
+does not compose every unit of this lower bound or prove that the graph is complete. Review actual facts and
+external witnesses via their governed paths. A SHA or digest does not grant authority. If evidence changes,
+prepare again; the final export independently recomputes and validates the decision.
+
+After the required decisions are approved and committed, run the separate final export:
+
 ```sh
 atlas own-export apps/cli apps/desktop --project <id> --out <new-file>
 ATLAS_SOURCE_ROOT=. node modules/atlas/scripts/materialize-own-snapshot.mjs <reviewed-file>
@@ -57,7 +75,7 @@ without verifiable authority or evidence must not be turned into generated cover
 
 | Code | Meaning |
 | --- | --- |
-| `0` | The reviewed snapshot was written to `--out`. |
+| `0` | The reviewed snapshot or explicitly requested preparation was written to `--out`. Preparation still reports HOLD. |
 | `1` | Invalid invocation, missing required flags, an invalid output location, or no composed runtime. |
 | `2` | Snapshot export refused, for example because there is no readable HEAD, a fact is stale, or authority cannot be verified. |
 

@@ -158,7 +158,13 @@ export function gitUserEmail(repoPath: string): string | undefined {
  * actor and the world-readable policy both become live vulnerabilities and this seam MUST be replaced with a
  * real identity before that transport ships. Pinned by `test/actor-is-unauthenticated.test.ts`.
  */
-export function composeRuntime(repoPath: string): ComposedRuntime {
+type OwnPreparationRuntime = Pick<ComposedRuntime, "own" | "readRefusal">
+
+export function composeRuntime(repoPath: string, options: { readonly purpose: "own-preparation" }): OwnPreparationRuntime
+export function composeRuntime(repoPath: string): ComposedRuntime
+export function composeRuntime(
+  repoPath: string, options?: { readonly purpose: "own-preparation" },
+): ComposedRuntime | OwnPreparationRuntime {
   // Resolve the KNOW-11 write actor at the composition root: ATLAS_ACTOR (env) wins; else the LOCAL git
   // identity (`git config user.email`); else empty (fail-closed ⇒ every write denied). Passed EXPLICITLY to
   // the assembler below (no global env write).
@@ -256,7 +262,7 @@ export function composeRuntime(repoPath: string): ComposedRuntime {
   // serve re-prove proven test-vacuities (#249); reused below so producer + BOTH replay sites scan ONE `testUnitsOf` (#186/N10).
   const tvFeed = buildTestVacuityFeed(rawTree, axes)
   // A clone REPLAYS the logged commits of `store` here (`knowledge-replay.ts`): trusted store only, before drift.
-  if (provenance() === "trusted") {
+  if (options === undefined && provenance() === "trusted") {
     try {
       recoverKnowledgeExports(repoPath, disk)
     } catch (error) {
@@ -269,10 +275,6 @@ export function composeRuntime(repoPath: string): ComposedRuntime {
     replayKnowledge(repoPath, disk, policy, (node, fact) =>
       reverifyStore([{ node, fact }], verifyFactLeg, docExists, scopeHasDocs, tvFeed.replay).reProven === 1)
   }
-  // `driftPairs` carries each fact ALONGSIDE its own `CurrentNode` (`reverify` needs `node.primaryAnchor` for
-  // the anchor-binding check, #199); `driftFacts` is the same pairing's `.fact` projection — ONE store read.
-  const driftPairs = driftPairsOf(store)
-  const driftFacts = driftPairs.map((p) => p.fact)
   // THE READ-SIDE ANSWER (TRAVEL-BY-REPROOF, `read-access.ts`): what every read leg below is allowed to see.
   // `trusted` ⇒ `store` verbatim, no new cost. `tracked-staging` ⇒ a refusal, unchanged in kind. `tracked-
   // provable` ⇒ a raw re-read filtered to the facts that replay `re-proven` against `verifyFactLeg` — the
@@ -290,6 +292,17 @@ export function composeRuntime(repoPath: string): ComposedRuntime {
     replay: tvFeed.replay,
   })
 
+  if (options?.purpose === "own-preparation") {
+    return {
+      own: createOwnLeg({ axes, store: readAccess.store, policy }),
+      ...(readAccess.refusal !== undefined ? { readRefusal: readAccess.refusal } : {}),
+    }
+  }
+
+  // `driftPairs` carries each fact ALONGSIDE its own `CurrentNode` (`reverify` needs `node.primaryAnchor` for
+  // the anchor-binding check, #199); `driftFacts` is the same pairing's `.fact` projection — ONE store read.
+  const driftPairs = driftPairsOf(store)
+  const driftFacts = driftPairs.map((p) => p.fact)
   // WP-D3B-B.USE-OR-SEAL (ARCH-D3b item 2, INV-AUTH-16) — the ONE served-use ledger, bound here (the
   // composition root) and injected into the WIRE server seam. `atlas query`'s serve path
   // (`projection-query-index.cover`) calls `logHit` per advisory node it delivers, so a real query MOVES the

@@ -809,10 +809,10 @@
       "S4:S4:L1:coverage-governance"
     ],
     "sources": {
-      ".github/workflows/atlas-guard.yml": "100644:08d7a5ce5a0080fd9ce8fdb0dc51feca88c396ae",
+      ".github/workflows/atlas-guard.yml": "100644:0b061f911d8af2883d5b354889bf8876fa6ddfbc",
       ".github/workflows/atlas-worklist.yml": "100644:752dcdfaa2119abc9b9d739c9f4c86c750cb078e"
     },
-    "note": "Atlas Ownership rollout #2064, source a3a65c16d85a5d70360d23278bb0ff14c8510e02: D25 now compares the PR merge tree and base, including new or removed files beyond the previous anchor set, while preserving the standalone module guard. D24 reports stale and structural Own worklists tied to the merged revision. Linux jobs do not possess the store or admit facts. S4 enforcement and operational consumers must distinguish a bootstrap with no host snapshot from measured host coverage, and stale-source repair from refusal on malformed or unauthorized evidence. No branch-protection or Genesis workflow change is implied."
+    "note": "Atlas Ownership rollout #2064, source a3a65c16d85a5d70360d23278bb0ff14c8510e02: D25 now compares the PR merge tree and base, including new or removed files beyond the previous anchor set, while preserving the standalone module guard. D24 reports stale and structural Own worklists tied to the merged revision. Linux jobs do not possess the store or admit facts. S4 enforcement and operational consumers must distinguish a bootstrap with no host snapshot from measured host coverage, and stale-source repair from refusal on malformed or unauthorized evidence. No branch-protection or Genesis workflow change is implied. Review preparation (#2064): The Atlas Linux job explicitly includes knowledge-publication alongside own- and repair- to select the pending-publication control. Selection is not a test result."
   },
   {
     "decision": "updated",
@@ -827,9 +827,9 @@
       "S5:platform200:relations"
     ],
     "sources": {
-      "modules/atlas/packages/adapter-io/src/own-review.ts": "100644:7e7dd5700fb75ca687faca001c3269c472991a2a"
+      "modules/atlas/packages/adapter-io/src/own-review.ts": "100644:4309d1524bb27156dabfa0def96ebca58ba4ba49"
     },
-    "note": "Atlas Ownership rollout #2064, source a3a65c16d85a5d70360d23278bb0ff14c8510e02: Reviewed host Own now uses exact committed inventory membership, one coherent territory and source-bound claim and relationship evidence. Digests bind claims and member blobs; paths, witness freshness, declarations and advisory authority remain independently checked. This changes the S4 Own export/review boundary, not Genesis fact admission or native publication. The S5 relations distinction between observing an inventory and proving a preserved or recoverable artifact remains in force; the New Own inventory does not claim to archive or restore the Platform200 corpus."
+    "note": "Atlas Ownership rollout #2064, source a3a65c16d85a5d70360d23278bb0ff14c8510e02: Reviewed host Own now uses exact committed inventory membership, one coherent territory and source-bound claim and relationship evidence. Digests bind claims and member blobs; paths, witness freshness, declarations and advisory authority remain independently checked. This changes the S4 Own export/review boundary, not Genesis fact admission or native publication. The S5 relations distinction between observing an inventory and proving a preserved or recoverable artifact remains in force; the New Own inventory does not claim to archive or restore the Platform200 corpus. Review preparation (#2064): Own preparation can compute the membership and fact digests before a relation decision, using the export composition and governed sources. Its HOLD metadata and minimum reciprocal review set are neither a snapshot nor a ratification. It adds no facts or authority and does not prove complete relations or change S5 preservation claims."
   },
   {
     "decision": "updated",
@@ -907,5 +907,16 @@
       "modules/maestro/coordination/test/atlas-ownership-host.test.ts": "100644:d7452b0e9cb5cb23f0eab9b74fd2d68d96512828"
     },
     "note": "Atlas Ownership rollout #2064, source 46f433e58b42f76177c0acbd6db76164aebd01dc: The disposable native-reader fixture exercises positive provenance and refusal with stale anchors or changed review metadata. It also asserts a review-inventory-required hold with no source identity after the project removes its committed inventory. The fixture now resolves the already declared Noble BLAKE3 dependency from the host boundary workspace instead of importing the separately installed Atlas source workspace. The real parser still checks the reviewed seal; the revised fixture awaits Linux requalification. It does not ratify the fixture, extend the role registry, exercise a production installed store, or supply a production adoption verdict. S3 evidence limits remain unchanged."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S4:S4:L1:atlas-host-genesis"
+    ],
+    "sources": {
+      "modules/atlas/packages/adapter-io/src/compose.ts": "100644:d7711ee19d9ae5441b0efcccb6d945ada87878c8",
+      "modules/atlas/packages/cli/src/bin.ts": "100644:e7b718fd0619ff0b666c9fa814b0ce208bd101ac"
+    },
+    "note": "Atlas Ownership rollout #2064: The CLI intercepts Own review preparation before normal startup. This composition exposes only the Own read leg and any read refusal, without pending publication recovery or knowledge replay. A fresh output outside the checkout is review evidence only. Normal startup and Genesis admission, publication and activation are unchanged."
   }
 ]

@@ -93,10 +93,11 @@ function substantive(claim: string) {
   return new Set(words).size >= 4 && !/^(?:todo|tbd|placeholder|lorem ipsum|this (?:unit|module) owns its files)\b/i.test(claim.trim())
 }
 
-export function reviewedHostExport(
-  repo: string, head: string, projectId: string, own: OwnLeg, requested: readonly string[],
-  prior: readonly OwnSnapshotUnit[], blobs: Readonly<Record<string, string>>,
-) {
+function membersDigest(blobs: Readonly<Record<string, string>>) {
+  return createHash("sha256").update(JSON.stringify(blobs)).digest("hex")
+}
+
+function hostInputs(repo: string, head: string, projectId: string) {
   const catalog = territoryCatalog(projectId, committed(repo, head, TERRITORY_CATALOG_FILE))
   const match = compileTerritoryIndex(catalog)
   // A single catch-all created automatically by Genesis is not a product territory decision.
@@ -110,70 +111,141 @@ export function reviewedHostExport(
     const parent = ids.filter((key) => key !== "." && id.startsWith(key + "/")).sort((a, b) => b.length - a.length)[0] ?? (membership.has(".") ? "." : undefined)
     if (parent !== undefined) children.set(parent, [...(children.get(parent) ?? []), id])
   }
-  const reviews = readReviews(repo, head, catalog.catalogVersion, membership, dependencies, blobs)
+  return { catalog, match, membership, dependencies, children }
+}
+
+class ReviewGap extends Error {}
+
+function* composedHostUnits(
+  repo: string, head: string, own: OwnLeg, requested: readonly string[],
+  prior: readonly OwnSnapshotUnit[], blobs: Readonly<Record<string, string>>, input: ReturnType<typeof hostInputs>,
+  preparing = false,
+) {
+  const { catalog, match, membership, children } = input
   const selected = new Set(requested)
   const all = new Set([...selected, ...prior.map((item) => item.unit.id)])
   const checked = new Set<string>()
   const cited = new Set<string>()
-  const units: OwnSnapshotUnit[] = []
   for (const id of all) {
-    if (all.size > 999) throw new Error("ownership drill closure exceeds 999 units")
-    const members = membership.get(id)
-    if (!members) throw new Error("not in ownership inventory: " + id)
-    const roles = new Set([...members].map((path) => match(path)))
-    const index = [...roles][0]
-    const territory = index == null ? undefined : catalog.territories[index]
-    if (roles.size !== 1 || !territory?.owner.trim()) throw new Error("missing or split territory decision: " + id)
-    const sourceBlobs = Object.fromEntries([...members].sort().map((path) => {
-      const hash = blobs[path]
-      if (!Object.hasOwn(blobs, path) || !hash) throw new Error("untracked ownership member: " + path)
-      return [path, hash]
-    }))
-    const value = own(id, { members, children: children.get(id) ?? [] })
-    const pack = value.pack
-    if (!value.trace) throw new Error("missing store lineage: " + id)
-    const facts = [...pack.invariants, ...pack.advisory]
-    if (!pack.invariants.length && !pack.gotchas.length) throw new Error("no governing facts: " + id)
-    if (facts.some((item) => !substantive(item.claim)) ||
-      pack.gotchas.some((item) => item.kind !== "predicate" && (item.kind !== "advisory" || !substantive(item.claimNorm))))
-      throw new Error("generic ownership content: " + id)
-    if (pack.invariants.some((item) => item.tier === "T2") || pack.gotchas.some((item) => item.tier === "T2") ||
-      pack.advisory.some((item) => item.tier !== "T2")) throw new Error("misclassified ownership band: " + id)
-    const expected = [...facts.map((f) => String(f.nodeId)), ...pack.gotchas.map((f) => String(f.id))].sort()
-    if (new Set(expected).size !== expected.length || JSON.stringify(value.trace.map((t) => t.id)) !== JSON.stringify(expected)) throw new Error("untraced claim: " + id)
-    if (!value.trace.some((t) => t.definition === true && pack.invariants.some((f) =>
-      f.nodeId === t.id && f.claim.split("\n")[0]?.trim() === pack.unit)))
-      throw new Error("missing governing definition: " + id)
-    for (const row of value.trace) {
-      const source = facts.find((item) => item.nodeId === row.id) ?? pack.gotchas.find((item) => item.id === row.id)
-      if (source?.tier !== row.tier || source?.freshness !== "FRESH" ||
-        !/^[a-f0-9]{64}$/.test(row.contentHash) || !members.has(row.anchor) || row.attributed !== true || row.authority !== true || row.freshness !== "FRESH" ||
-        !/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(row.derivedAt))
-        throw new Error("unverified authority, source or freshness: " + id + " " + row.id)
-      if (!checked.has(row.derivedAt)) {
-        runGit(repo, ["merge-base", "--is-ancestor", row.derivedAt, head])
-        checked.add(row.derivedAt)
+    try {
+      if (all.size > 999) throw new ReviewGap("ownership drill closure exceeds 999 units")
+      const members = membership.get(id)
+      if (!members) throw new ReviewGap("not in ownership inventory")
+      const roles = new Set([...members].map((path) => match(path)))
+      const index = [...roles][0]
+      const territory = index == null ? undefined : catalog.territories[index]
+      if (roles.size !== 1 || !territory?.owner.trim()) throw new ReviewGap("missing or split territory decision: " + id)
+      const sourceBlobs = Object.fromEntries([...members].sort().map((path) => {
+        const hash = blobs[path]
+        if (!Object.hasOwn(blobs, path) || !hash) throw new ReviewGap("untracked ownership member: " + path)
+        return [path, hash]
+      }))
+      const value = own(id, { members, children: children.get(id) ?? [] })
+      const pack = value.pack
+      if (!value.trace) throw new ReviewGap("missing store lineage: " + id)
+      const facts = [...pack.invariants, ...pack.advisory]
+      if (!pack.invariants.length && !pack.gotchas.length) throw new ReviewGap("no governing facts: " + id)
+      if (facts.some((item) => !substantive(item.claim)) ||
+        pack.gotchas.some((item) => item.kind !== "predicate" && (item.kind !== "advisory" || !substantive(item.claimNorm))))
+        throw new ReviewGap("generic ownership content: " + id)
+      if (pack.invariants.some((item) => item.tier === "T2") || pack.gotchas.some((item) => item.tier === "T2") ||
+        pack.advisory.some((item) => item.tier !== "T2")) throw new ReviewGap("misclassified ownership band: " + id)
+      const expected = [...facts.map((f) => String(f.nodeId)), ...pack.gotchas.map((f) => String(f.id))].sort()
+      if (new Set(expected).size !== expected.length || JSON.stringify(value.trace.map((t) => t.id)) !== JSON.stringify(expected)) throw new ReviewGap("untraced claim: " + id)
+      if (!value.trace.some((t) => t.definition === true && pack.invariants.some((f) =>
+        f.nodeId === t.id && f.claim.split("\n")[0]?.trim() === pack.unit)))
+        throw new ReviewGap("missing governing definition: " + id)
+      for (const row of value.trace) {
+        const source = facts.find((item) => item.nodeId === row.id) ?? pack.gotchas.find((item) => item.id === row.id)
+        if (source?.tier !== row.tier || source?.freshness !== "FRESH" ||
+          !/^[a-f0-9]{64}$/.test(row.contentHash) || !members.has(row.anchor) || row.attributed !== true || row.authority !== true || row.freshness !== "FRESH" ||
+          !/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(row.derivedAt))
+          throw new ReviewGap("unverified authority, source or freshness: " + id)
+        if (!checked.has(row.derivedAt)) {
+          try { runGit(repo, ["merge-base", "--is-ancestor", row.derivedAt, head]) }
+          catch (error) {
+            if (!preparing) throw error
+            throw new ReviewGap("fact revision is not an available ancestor")
+          }
+          checked.add(row.derivedAt)
+        }
+        const key = row.derivedAt + ":" + row.anchor
+        if (!cited.has(key)) {
+          const witness = runGit(repo, ["--literal-pathspecs", "ls-tree", row.derivedAt, "--", row.anchor])
+          if (!witness.startsWith("100644 blob " + sourceBlobs[row.anchor] + "\t") &&
+            !witness.startsWith("100755 blob " + sourceBlobs[row.anchor] + "\t"))
+            throw new ReviewGap("source differs from derivedAt: " + row.anchor)
+          cited.add(key)
+        }
       }
-      const key = row.derivedAt + ":" + row.anchor
-      if (!cited.has(key)) {
-        const witness = runGit(repo, ["--literal-pathspecs", "ls-tree", row.derivedAt, "--", row.anchor])
-        if (!witness.startsWith("100644 blob " + sourceBlobs[row.anchor] + "\t") &&
-          !witness.startsWith("100755 blob " + sourceBlobs[row.anchor] + "\t"))
-          throw new Error("source differs from derivedAt: " + row.anchor)
-        cited.add(key)
+      for (const unit of pack.drill.finer) {
+        if (all.size >= 999 && !all.has(unit.id)) throw new ReviewGap("ownership drill closure exceeds 999 units")
+        all.add(unit.id)
+        if (!prior.some((p) => p.unit.id === unit.id)) selected.add(unit.id)
       }
+
+      yield { id, ready: true as const, picked: selected.has(id), territory, sourceBlobs, pack, trace: value.trace }
+    } catch (error) {
+      if (!preparing) throw error
+      // Unexpected source/store failures must not copy raw exceptions into a portable artifact.
+      yield { id, ready: false as const, gap: error instanceof ReviewGap ? error.message : "could not verify current unit evidence" }
     }
-    for (const unit of pack.drill.finer) {
-      all.add(unit.id)
-      if (!prior.some((p) => p.unit.id === unit.id)) selected.add(unit.id)
-    }
+  }
+}
+
+export function prepareHostReview(
+  repo: string, head: string, projectId: string, own: OwnLeg, requested: readonly string[],
+  prior: readonly OwnSnapshotUnit[], blobs: Readonly<Record<string, string>>,
+) {
+  const input = hostInputs(repo, head, projectId)
+  const priorIds = new Set(prior.map((item) => item.unit.id))
+  const ordered = [...composedHostUnits(repo, head, own, [...requested].sort(), prior, blobs, input, true)]
+    .sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+  // Reviews require both endpoints of each inventory edge, recursively. Report
+  // that lower bound without composing the other endpoint's governed facts.
+  const closure = new Set(ordered.map((unit) => unit.id).filter((id) => input.membership.has(id)))
+  for (const id of closure) {
+    for (const dependency of input.dependencies.get(id) ?? []) closure.add(dependency)
+    for (const [consumer, dependencies] of input.dependencies) if (dependencies.includes(id)) closure.add(consumer)
+  }
+  return {
+    minimumReciprocalReviewUnits: [...closure].sort(),
+    kind: "atlas-own-review-preparation", version: 1, publication: "HOLD",
+    sourceRevision: head, projectId, catalogVersion: input.catalog.catalogVersion,
+    units: ordered.map((unit) => ({
+      id: unit.id,
+      previouslyExported: priorIds.has(unit.id),
+      minimumDependencies: [...(input.dependencies.get(unit.id) ?? [])].sort(),
+      minimumConsumers: [...input.dependencies].filter(([, deps]) => deps.includes(unit.id)).map(([id]) => id).sort(),
+      ...(unit.ready ? {
+        membersDigest: membersDigest(unit.sourceBlobs),
+        factsDigest: ownFactDigest(unit.pack, unit.trace),
+        gaps: ["independent relation and witness review required for these digests"],
+      } : { gaps: [unit.gap] }),
+    })),
+  }
+}
+
+export function reviewedHostExport(
+  repo: string, head: string, projectId: string, own: OwnLeg, requested: readonly string[],
+  prior: readonly OwnSnapshotUnit[], blobs: Readonly<Record<string, string>>,
+) {
+  const input = hostInputs(repo, head, projectId)
+  const { catalog, membership, dependencies } = input
+  const reviews = readReviews(repo, head, catalog.catalogVersion, membership, dependencies, blobs)
+  const units: OwnSnapshotUnit[] = []
+  const rebuilt: string[] = []
+  const carried: string[] = []
+  for (const result of composedHostUnits(repo, head, own, requested, prior, blobs, input)) {
+    if (!result.ready) throw new Error(result.gap)
+    const { id, picked, territory, sourceBlobs, pack, trace } = result
     const review = reviews.get(id)
     if (!review) throw new Error("missing relation review: " + id)
-    if (review.factsDigest !== ownFactDigest(pack, value.trace)) throw new Error("changed fact evidence: " + id)
+    if (review.factsDigest !== ownFactDigest(pack, trace)) throw new Error("changed fact evidence: " + id)
     const band = (nodes: readonly string[], known: readonly string[]) =>
       [...new Set([...known, ...nodes])].sort().slice(0, EDGE_CAP) as NodeKey[]
     const entry = {
-      unit: { level: "module" as const, id, grounding: createHash("sha256").update(JSON.stringify(sourceBlobs)).digest("hex") },
+      unit: { level: "module" as const, id, grounding: membersDigest(sourceBlobs) },
       sourceBlobs: { ...sourceBlobs, ...review.witnesses },
       pack: {
         ...pack, shape: { ...pack.shape, owner: territory.owner, tier: territory.tier },
@@ -183,16 +255,18 @@ export function reviewedHostExport(
         },
       },
       review: {
-        catalogVersion: catalog.catalogVersion, facts: value.trace, nativeEdges: pack.edges, relations: review,
+        catalogVersion: catalog.catalogVersion, facts: trace, nativeEdges: pack.edges, relations: review,
       },
     }
     const original = prior.find((item) => item.unit.id === id)
-    if (!selected.has(id) && JSON.stringify(original) !== JSON.stringify(entry))
+    if (!picked && JSON.stringify(original) !== JSON.stringify(entry))
       throw new Error("carried unit needs review: " + id)
+    if (picked) rebuilt.push(id)
+    else carried.push(id)
     units.push(entry)
   }
   units.sort((a, b) => a.unit.id < b.unit.id ? -1 : a.unit.id > b.unit.id ? 1 : 0)
-  return { units, rebuilt: [...selected].sort(), carried: [...all].filter((id) => !selected.has(id)).sort() }
+  return { units, rebuilt: rebuilt.sort(), carried: carried.sort() }
 }
 
 interface Review {
@@ -227,9 +301,7 @@ function readReviews(
     if (typeof path !== "string" || !/^docs\/atlas-ownership\/decisions\/[a-zA-Z0-9_-]+\.json$/.test(path) ||
       blobs[path] !== item.decision?.blob || !Object.hasOwn(blobs, path)) throw new Error("unbound relation decision: " + item.id)
     const decision = committed(repo, head, path)
-    const digest = createHash("sha256").update(JSON.stringify(
-      Object.fromEntries([...unit].sort().map((member) => [member, blobs[member]])),
-    )).digest("hex")
+    const digest = membersDigest(Object.fromEntries([...unit].sort().map((member) => [member, blobs[member]!])))
     const list = (values: unknown): values is string[] =>
       Array.isArray(values) && values.every((id) => members.has(id) && id !== item.id) &&
       values.length === new Set(values).size

@@ -1,5 +1,5 @@
 import { id } from "@atlas/kernel"
-import { ownFactDigest, verifyHostReview } from "../src/own-review.js"
+import { verifyHostReview } from "../src/own-review.js"
 import { createHash } from "node:crypto"
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
 import { execFileSync } from "node:child_process"
@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { materializeStaticOwnSnapshot, parseOwnSnapshot, publishTerritoryCatalog, verifyHostContext } from "@atlas/retrieval"
-import { buildOwnExport } from "../src/own-export.js"
+import { buildOwnExport, buildOwnReviewPreparation } from "../src/own-export.js"
 import type { OwnLeg } from "../src/own-source.js"
 import { initAst } from "../src/ast.js"
 import { composeRuntime } from "../src/compose.js"
@@ -208,9 +208,21 @@ it("rejects a bootstrap catalog and a missing graph decision; binds a disposable
       authority: true, attributed: true, definition: true, derivedAt,
     }],
   })
-  const original = leg(unit)
+  const preview = buildOwnReviewPreparation(tmp, leg, [unit], project)
+  if (!preview.ok) throw new Error(preview.reason)
+  const preparation = preview.preparation
+  expect(preparation).toMatchObject({
+    kind: "atlas-own-review-preparation", publication: "HOLD",
+    minimumReciprocalReviewUnits: [unit], catalogVersion: catalog.catalogVersion,
+    units: [{ id: unit, minimumDependencies: [], minimumConsumers: [], gaps: [expect.stringContaining("review")] }],
+  })
+  const encoded = JSON.stringify(preparation)
+  expect(encoded).not.toContain(claim)
+  expect(parseOwnSnapshot(encoded)).toBeUndefined()
+  const candidate = preparation.units[0]!
+  expect(candidate.membersDigest).toBe(createHash("sha256").update(JSON.stringify(blobs)).digest("hex"))
   const review = {
-    factsDigest: ownFactDigest(original.pack, original.trace!),
+    factsDigest: candidate.factsDigest,
     id: unit, catalogVersion: catalog.catalogVersion,
     membersDigest: createHash("sha256").update(JSON.stringify(blobs)).digest("hex"),
     dependencies: [], consumers: [], witnesses, rationale: "Fixture only exports a literal without consumers.",
@@ -220,6 +232,25 @@ it("rejects a bootstrap catalog and a missing graph decision; binds a disposable
   save(dir + "/relations.json", { version: 1, units: [{ ...review, decision: { path: record, blob: git("hash-object", record) } }] })
   commit()
   expect(buildOwnExport(tmp, legOf(), [unit], options)).toMatchObject({ ok: false, reason: expect.stringContaining("missing store lineage") })
+  const changed: OwnLeg = (scope, partition) => {
+    const previous = leg(scope, partition)
+    const claim = "The authoritative fixture exports constant b with additional context."
+    return {
+      ...previous,
+      pack: {
+        ...previous.pack, unit: claim,
+        invariants: previous.pack.invariants.map((row) => ({ ...row, claim })),
+      },
+      trace: previous.trace!.map((row) => ({ ...row, contentHash: "c".repeat(64) })),
+    }
+  }
+  const changedPreparation = buildOwnReviewPreparation(tmp, changed, [unit], project)
+  if (!changedPreparation.ok) throw new Error(changedPreparation.reason)
+  expect(changedPreparation.preparation.units[0]?.membersDigest).toBe(candidate.membersDigest)
+  expect(changedPreparation.preparation.units[0]?.factsDigest).not.toBe(candidate.factsDigest)
+  expect(buildOwnExport(tmp, changed, [unit], options)).toMatchObject({
+    ok: false, reason: expect.stringContaining("changed fact evidence"),
+  })
   const result = buildOwnExport(tmp, leg, [unit], options)
   if (!result.ok) throw new Error(result.reason)
   expect(result.snapshot.units[0]?.sourceBlobs).toEqual({ ...blobs, ...witnesses })
@@ -249,5 +280,42 @@ it("rejects a bootstrap catalog and a missing graph decision; binds a disposable
   writeFileSync(join(tmp, path), "export const b = 2\n")
   commit()
   expect(() => verifyHostReview(tmp, project, result.snapshot)).toThrow("stale")
+  expect(buildOwnReviewPreparation(tmp, leg, [unit], project)).toMatchObject({
+    ok: true, preparation: { publication: "HOLD", units: [{ gaps: [expect.stringContaining("source differs from derivedAt")] }] },
+  })
   expect(buildOwnExport(tmp, leg, [unit], options)).toMatchObject({ ok: false, reason: expect.stringContaining("stale") })
+})
+
+it("reports the reciprocal lower bound without composing adjacent or disconnected units", () => {
+  const directory = "docs/atlas-ownership"
+  mkdirSync(join(tmp, directory), { recursive: true })
+  const requested = "packages/a"
+  const adjacent = "packages/b"
+  const disconnected = "packages/c"
+  mkdirSync(join(tmp, disconnected), { recursive: true })
+  writeFileSync(join(tmp, disconnected, "z.ts"), "export const z = 1\n")
+  const catalog = publishTerritoryCatalog("closure-fixture", [
+    { name: "fixture", owner: "test-seat", tier: "T1", globs: ["packages/**"] },
+  ])
+  writeFileSync(join(tmp, "TERRITORY-CATALOG.json"), JSON.stringify(catalog))
+  writeFileSync(join(tmp, directory, "inventory.json"), JSON.stringify({
+    version: 1, units: [
+      { id: requested, members: [requested + "/src/x.ts"], dependencies: [], relationScope: "partial" },
+      { id: adjacent, members: [adjacent + "/src/y.ts"], dependencies: [requested], relationScope: "partial" },
+      { id: disconnected, members: [disconnected + "/z.ts"], dependencies: [], relationScope: "partial" },
+    ],
+  }))
+  git("add", ".")
+  git("-c", "user.name=Own", "-c", "user.email=own@test.invalid", "commit", "-m", "fixture partition")
+  writeFileSync(join(tmp, "OWN-SNAPSHOT.json"), "untracked prior must not be read")
+  const calls: string[] = []
+  const preparation = buildOwnReviewPreparation(tmp, (unit) => {
+    calls.push(unit)
+    return legOf()(unit)
+  }, [requested], "closure-fixture")
+  expect(calls).toEqual([requested])
+  expect(preparation).toMatchObject({
+    ok: true, preparation: { minimumReciprocalReviewUnits: [requested, adjacent],
+      units: [{ id: requested, previouslyExported: false, minimumConsumers: [adjacent], gaps: ["missing store lineage: " + requested] }] },
+  })
 })
