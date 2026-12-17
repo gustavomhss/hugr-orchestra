@@ -1,10 +1,6 @@
 name: atlas-guard
 
-# R10 (specs/atlas-ui/build/DECISIONS.md D25): a PR that changes code under an Own unit without refreshing it must not
-# merge. This runs the Own snapshot guard on every pull request whose diff touches a file the committed
-# OWN-SNAPSHOT.json anchors (`sourceBlobs`), the snapshot itself, or the static Own skills. A deliberate, light
-# exception to the per-epic CI cadence (AGENTS.md "CI Cadence"): for any other diff the job stops after one
-# `git diff` and passes. Making it required is a branch-protection setting the owner turns on.
+# D25: include previously unseen paths and renames. Denominators are measured before looking at generated skills.
 on:
   pull_request:
     types: [opened, synchronize, reopened]
@@ -24,56 +20,71 @@ jobs:
     name: atlas own-snapshot guard
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: modules/atlas
     steps:
-      - name: Checkout repository
+      - name: Checkout the PR merge with both parents
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
-          # The diff needs the base commit; the guard needs history back to the snapshot's sourceRevision.
           fetch-depth: 0
-
-      - name: Detect Own-anchored changes
-        id: scope
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          set -euo pipefail
-          # Repository-root paths, like `git diff --name-only` prints them.
-          changed=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
-          # Every anchored source path of the snapshot at the PR's merge commit. A missing or unparsable snapshot
-          # lists none; the snapshot path itself is always watched, so deleting or breaking it still runs the guard.
-          anchors=$(node -e 'try { const s = JSON.parse(require("node:fs").readFileSync("OWN-SNAPSHOT.json", "utf8")); for (const u of s.units ?? []) for (const p of Object.keys(u.sourceBlobs ?? {})) console.log(`modules/atlas/${p}`) } catch {}')
-          watched=$(printf '%s\n' "$anchors" "modules/atlas/OWN-SNAPSHOT.json" | grep -v '^$' || true)
-          hits=$(printf '%s\n' "$changed" | grep -Fx -f <(printf '%s\n' "$watched") || true)
-          skills=$(printf '%s\n' "$changed" | grep -E '^modules/atlas/\.orchestra/skills/own/' || true)
-          if [ -z "$hits$skills" ]; then
-            echo "relevant=false" >> "$GITHUB_OUTPUT"
-            echo "No Own-anchored path changed; nothing to guard."
-            exit 0
-          fi
-          echo "relevant=true" >> "$GITHUB_OUTPUT"
-          printf 'Own-anchored paths changed:\n%s\n%s\n' "$hits" "$skills"
-
+          persist-credentials: false
       - name: Setup Node
-        if: steps.scope.outputs.relevant == 'true'
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "24"
           cache: npm
           cache-dependency-path: modules/atlas/package-lock.json
-
       - name: Install Atlas dependencies
-        if: steps.scope.outputs.relevant == 'true'
+        working-directory: modules/atlas
         run: npm ci
-
-      # The guard loads the compiled Own snapshot contract (packages/retrieval/dist/src/own-snapshot.js).
       - name: Build the Own snapshot contract
-        if: steps.scope.outputs.relevant == 'true'
-        run: npx tsc -b packages/retrieval
+        working-directory: modules/atlas
+        run: |
+          npx tsc -b packages/retrieval
+          if [[ -f ../../OWN-SNAPSHOT.json ]]; then npx tsc -b packages/adapter-io; fi
+      - name: Verify bootstrap, host and independent inventory
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: bash modules/atlas/scripts/own-ci.sh guard "$RUNNER_TEMP/own" "$BASE_SHA"
+      - name: Publish repair inputs even when the snapshot is stale
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: atlas-pr-worklists
+          path: ${{ runner.temp }}/own/*.json
+          if-no-files-found: error
+          retention-days: 7
 
-      - name: Run the Own snapshot guard
-        if: steps.scope.outputs.relevant == 'true'
-        run: npm run own-snapshot-guard
+  qualification:
+    name: atlas ownership Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scope qualification to changes in the implementation
+        id: changes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --quiet "$BASE_SHA" HEAD -- modules/atlas .github/workflows/atlas-{guard,worklist}.yml docs/atlas-ownership; then
+            echo 'needed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'needed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Setup Node
+        if: steps.changes.outputs.needed == 'true'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: modules/atlas/package-lock.json
+      - name: Typecheck and exercise Atlas entry points
+        if: steps.changes.outputs.needed == 'true'
+        working-directory: modules/atlas
+        run: |
+          npm ci
+          npm run typecheck
+          npm run own-snapshot-guard
+          node --test scripts/materialize-own-snapshot.test.mjs scripts/own-ci.test.mjs scripts/own-inventory.test.mjs
+          npm test -- own- repair-

@@ -22,7 +22,10 @@ import { MaestroSeats } from "../seats-service"
 export const name = "atlas_context"
 
 const closed = { parseOptions: { onExcessProperty: "error" } } as const
-const Catalog = Schema.Struct({ action: Schema.Literal("catalog") }).annotate(closed)
+const Catalog = Schema.Struct({
+  action: Schema.Literal("catalog"),
+  file: Schema.optional(Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(4096))),
+}).annotate(closed)
 const Unit = Schema.Struct({
   action: Schema.Literal("unit"),
   unit: Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(256)),
@@ -60,7 +63,7 @@ export type Result = { readonly title: string; readonly output: string; readonly
 export const Output = Schema.Struct({ title: Schema.String, output: Schema.String, atlasContext: Schema.Unknown })
 
 export const description =
-  'Read verified Atlas Knowledge/Own context: {"action":"catalog"} returns bounded unit/territory metadata, not bodies; {"action":"unit","unit":"exact ID"} loads complete, fresh, current verified bytes. The native review seat may catalog and unit only. The upstream seat may anchor exact selected units to proposed work: {"action":"anchor","target":{"kind":"assignment|work-package","id":"work ID"},"units":["exact ID"]}. A hold is not-run with its reason, never an absence claim. Return reference binds verified bodies to this actual call; no approval or Knowledge promotion. No nearest-name selection or owner/root arguments. Holds block only claims dependent on missing context.'
+  'Read verified Atlas Knowledge/Own context: {"action":"catalog"} returns bounded unit/territory metadata, not bodies. Add "file":"exact/source/path" to select units that cite that file, not owner assignments; {"action":"unit","unit":"exact ID"} loads complete, fresh, current verified bytes. The native review seat may catalog and unit only. The upstream seat may anchor exact selected units to proposed work: {"action":"anchor","target":{"kind":"assignment|work-package","id":"work ID"},"units":["exact ID"]}. A hold is not-run with its reason, never an absence claim. Return reference binds verified bodies to this actual call; no approval or Knowledge promotion. No nearest-name selection or owner/root arguments. Holds block only claims dependent on missing context.'
 
 const layer = Layer.effectDiscard(
   Effect.gen(function* () {
@@ -119,7 +122,7 @@ const layer = Layer.effectDiscard(
                       }),
                     )
                   : input.action === "catalog"
-                    ? yield* Effect.result(MaestroAtlasSourceV2.catalog(services, placement))
+                    ? yield* Effect.result(MaestroAtlasSourceV2.catalog(services, placement, input.file))
                     : yield* Effect.result(MaestroAtlasSourceV2.unit(services, placement, input.unit))
               if (result._tag === "Failure")
                 return {

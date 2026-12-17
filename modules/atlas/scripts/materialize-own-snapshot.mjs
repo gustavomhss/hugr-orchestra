@@ -5,13 +5,13 @@ import { lstatSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, w
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { randomUUID } from "node:crypto"
-import { atlasRevisionSource } from "./git-source-root.mjs"
+import { ownAnchorFile, ownPathKind, ownRevisionBlob, ownRevisionSource } from "./git-source-root.mjs"
 
 const ROOT = process.cwd()
 const SNAPSHOT_TARGET = join(ROOT, "OWN-SNAPSHOT.json")
 const SKILLS_TARGET = join(ROOT, ".orchestra", "skills", "own")
 const IMPLEMENTATION =
-  process.env.OWN_SNAPSHOT_MATERIALIZE_IMPL ?? join(ROOT, "packages", "retrieval", "dist", "src", "own-snapshot.js")
+  process.env.OWN_SNAPSHOT_MATERIALIZE_IMPL ?? fileURLToPath(new URL("../packages/retrieval/dist/src/own-snapshot.js", import.meta.url))
 const OWN_ROOT = ".orchestra/skills/own/"
 
 function fail(message) {
@@ -98,17 +98,9 @@ function git(args) {
   })
 }
 
-function revisionBlob(source, path) {
-  try {
-    return git(["rev-parse", `${source.revision}:${source.prefix ? `${source.prefix}/` : ""}${path}`]).trim()
-  } catch {
-    return undefined
-  }
-}
-
 function currentBlob(path) {
   try {
-    return git(["hash-object", "--", path]).trim()
+    return git(["hash-object", "--no-filters", "--", path]).trim()
   } catch {
     return undefined
   }
@@ -169,6 +161,7 @@ async function main() {
     fail(`sourceRevision is not an immutable lowercase full Git OID: ${snapshot.sourceRevision}`)
   }
 
+  const head = git(["rev-parse", "HEAD"]).trim()
   try {
     git(["cat-file", "-e", `${snapshot.sourceRevision}^{commit}`])
     git(["merge-base", "--is-ancestor", snapshot.sourceRevision, "HEAD"])
@@ -178,7 +171,7 @@ async function main() {
 
   // ATLAS_SOURCE_ROOT=. materializes a snapshot of the HOST repository (run from its root, anchors root-relative);
   // unset, the source is Atlas's own placement, as before.
-  const source = atlasRevisionSource(snapshot.sourceRevision, git, { root: process.env.ATLAS_SOURCE_ROOT === "." })
+  const source = ownRevisionSource(snapshot.sourceRevision, git)
   const anchorIssues = []
   for (const entry of snapshot.units) {
     for (const [path, blob] of Object.entries(entry.sourceBlobs)) {
@@ -187,7 +180,7 @@ async function main() {
         continue
       }
       try {
-        if (!lstatSync(join(ROOT, path)).isFile()) {
+        if (!ownAnchorFile(ROOT, path)) {
           anchorIssues.push(`source anchor is not a regular file: ${entry.unit.id} -> ${path}`)
           continue
         }
@@ -195,7 +188,7 @@ async function main() {
         anchorIssues.push(`source anchor is not a regular file: ${entry.unit.id} -> ${path}`)
         continue
       }
-      if (revisionBlob(source, path) !== blob) {
+      if (ownRevisionBlob(source, path, git) !== blob) {
         anchorIssues.push(`snapshot revision blob mismatch: ${entry.unit.id} -> ${path}`)
       }
       if (currentBlob(path) !== blob) {
@@ -221,31 +214,46 @@ async function main() {
       fail("compiled Own snapshot contract produced invalid output path or content")
     }
     const suffix = file.path.slice(OWN_ROOT.length)
-    if (suffix.length === 0 || suffix.split("/").some((part) => part === "" || part === "." || part === "..")) {
+    if (/[\\:\0]/.test(suffix) || suffix.length === 0 || suffix.split("/").some((part) => part === "" || part === "." || part === "..")) {
       fail(`compiled Own snapshot contract produced unsafe output path: ${file.path}`)
     }
     if (seen.has(file.path)) fail(`compiled Own snapshot contract produced duplicate output path: ${file.path}`)
     seen.add(file.path)
   }
 
+  const lock = join(ROOT, ".OWN-SNAPSHOT.lock")
   const nonce = `${process.pid}-${randomUUID()}`
   const snapshotTemp = join(dirname(SNAPSHOT_TARGET), `.OWN-SNAPSHOT.json.tmp-${nonce}`)
   const snapshotBackup = join(dirname(SNAPSHOT_TARGET), `.OWN-SNAPSHOT.json.bak-${nonce}`)
   const skillsParent = dirname(SKILLS_TARGET)
   const skillsTemp = join(skillsParent, `.own.tmp-${nonce}`)
   const skillsBackup = join(skillsParent, `.own.bak-${nonce}`)
+  let stagedSkills = false
+  let stagedSnapshot = false
   let transactionError
   let cleanupWarnings = []
 
   try {
+    mkdirSync(lock)
+  } catch (error) {
+    fail(`cannot acquire exclusive Own snapshot lock: ${error.message}`)
+  }
+  try {
+    if (!["file", "missing"].includes(ownPathKind(ROOT, "OWN-SNAPSHOT.json")) ||
+        !["directory", "missing"].includes(ownPathKind(ROOT, ".orchestra/skills/own")))
+      throw new Error("refusing symlink or invalid Own destination")
     mkdirSync(skillsParent, { recursive: true })
     writeFileSync(snapshotTemp, snapshotBytes, { flag: "wx" })
+    stagedSnapshot = true
     mkdirSync(skillsTemp)
+    stagedSkills = true
     for (const file of files) {
       const destination = join(skillsTemp, ...file.path.slice(OWN_ROOT.length).split("/"))
       mkdirSync(dirname(destination), { recursive: true })
       writeFileSync(destination, file.content, { flag: "wx" })
     }
+    if (git(["rev-parse", "HEAD"]).trim() !== head)
+      throw new Error("HEAD changed during materialization")
     cleanupWarnings = replaceOwnTargets({
       snapshotTarget: SNAPSHOT_TARGET,
       skillsTarget: SKILLS_TARGET,
@@ -257,8 +265,9 @@ async function main() {
   } catch (error) {
     transactionError = error instanceof Error ? error.message : String(error)
   } finally {
-    rmSync(snapshotTemp, { recursive: true, force: true })
-    rmSync(skillsTemp, { recursive: true, force: true })
+    if (stagedSnapshot) rmSync(snapshotTemp, { force: true })
+    if (stagedSkills) rmSync(skillsTemp, { recursive: true, force: true })
+    rmSync(lock, { recursive: true, force: true })
   }
 
   if (transactionError !== undefined) fail(transactionError)

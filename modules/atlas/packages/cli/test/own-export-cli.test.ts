@@ -90,3 +90,18 @@ describe("own-export-cli", () => {
     expect(typeof OPS_COMMANDS["own-export"]).toBe("function")
   })
 })
+
+it("does not replace a previously reviewed export or silently ignore --project", () => {
+  const out = "candidate.json"
+  writeFileSync(join(tmp, out), "previous")
+  const target: OwnExportPorts = {
+    repoPath: tmp,
+    exportUnits: (_, project) => {
+      expect(project).toBe("fixture")
+      return OK
+    },
+  }
+  expect(runOwnExport(target, ["apps/cli"], { out, project: "fixture" }).exitCode).toBe(2)
+  expect(readFileSync(join(tmp, out), "utf8")).toBe("previous")
+  expect(runOwnExport(target, ["apps/cli"], { out, project: "true" }).exitCode).toBe(1)
+})

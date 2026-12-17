@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Invoke from the monorepo root with the Atlas workspace compiled. Worklists contain no store data.
+set -euo pipefail
+mode=${1:?expected guard or worklist}
+out=${2:?expected an unused temporary directory}
+base=${3:?expected a base revision}
+[[ "$mode" == guard || "$mode" == worklist ]] || exit 2
+mkdir -- "$out"
+base=$(git --no-replace-objects rev-parse --verify --end-of-options "$base^{commit}")
+head=$(git --no-replace-objects rev-parse --verify HEAD)
+printf 'Own comparison: %s -> %s\n' "$base" "$head"
+gate=modules/atlas/harness/gates/own-snapshot-guard.mjs
+contract="$PWD/modules/atlas/packages/retrieval/dist/src/own-snapshot.js"
+errors=0
+check_projection() {
+  local root=$1 queue=$2 status=0
+  OWN_SNAPSHOT_GUARD_STATUS=classify OWN_SNAPSHOT_GUARD_ROOT="$PWD/$root" OWN_SNAPSHOT_GUARD_IMPL="$contract" \
+    node "$gate" --worklist "$out/$queue.json" || status=$?
+  # A queue alone does not certify a valid snapshot. Recomposition or ancestry can fail after the file is written.
+  if ! node --input-type=module - "$out/$queue.json" "$status" <<'NODE'
+import { readFileSync } from "node:fs"
+const { units } = JSON.parse(readFileSync(process.argv[2], "utf8"))
+if (!Array.isArray(units) || units.some(row => !row.unit || !Array.isArray(row.stale) || !row.stale.length))
+  throw new Error("Invalid Own repair queue")
+console.log("Own guard status %s; %d stale unit(s)", process.argv[3], units.length)
+if ((process.argv[3] === "0" && units.length) || (process.argv[3] === "3" && !units.length))
+  throw new Error("Verdict contradicts queue")
+NODE
+  then errors=1; fi
+  if [[ $status != 0 && ! ( $mode == worklist && $status == 3 ) ]]; then errors=1; fi
+}
+
+# Always verify the small independent bootstrap; a rename can otherwise evade a destination-only path filter.
+check_projection modules/atlas atlas-worklist
+if [[ -e OWN-SNAPSHOT.json || -L OWN-SNAPSHOT.json || -e .orchestra/skills/own || -L .orchestra/skills/own ]] ||
+   git cat-file -e "$base:OWN-SNAPSHOT.json" 2>/dev/null; then
+  projection=host
+  ATLAS_SOURCE_ROOT=. check_projection . host-worklist
+else
+  projection=bootstrap
+fi
+
+inventory=docs/atlas-ownership/inventory.json
+tmp=$(mktemp -d)
+git --no-replace-objects ls-tree -r -z "$base" > "$tmp/before"
+git --no-replace-objects ls-tree -r -z "$head" > "$tmp/after"
+args=(--head "$head" --base "$base" --tree "$tmp/after" --before-tree "$tmp/before")
+if git cat-file -e "$base:$inventory" 2>/dev/null; then
+  git --no-replace-objects show "$base:$inventory" > "$tmp/inventory.json"
+  args+=(--before-inventory "$tmp/inventory.json")
+fi
+list="$out/structural.json"
+status=0
+node modules/atlas/scripts/own-inventory.mjs "${args[@]}" --worklist "$list" --check || status=$?
+if [[ "$status" != 0 ]]; then errors=1; fi
+node modules/atlas/scripts/own-ci.mjs "$out" "$base" "$head" "$projection" "$mode" "$errors"
+exit "$errors"

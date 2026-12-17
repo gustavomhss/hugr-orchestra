@@ -11,11 +11,11 @@ const IMPLEMENTATION = join(ROOT, "packages", "retrieval", "dist", "src", "own-s
 const contract = await import(pathToFileURL(IMPLEMENTATION).href)
 let root
 
-function runGate(args = []) {
+function runGate(args = [], overrides = {}) {
   try {
     const out = execFileSync(process.execPath, [GATE, ...args], {
       encoding: "utf8",
-      env: { ...process.env, OWN_SNAPSHOT_GUARD_ROOT: root, OWN_SNAPSHOT_GUARD_IMPL: IMPLEMENTATION },
+      env: { ...process.env, OWN_SNAPSHOT_GUARD_ROOT: root, OWN_SNAPSHOT_GUARD_IMPL: IMPLEMENTATION, ...overrides },
       stdio: ["ignore", "pipe", "pipe"],
     })
     return { code: 0, out }
@@ -95,6 +95,28 @@ afterEach(() => rmSync(root, { recursive: true, force: true }))
 
 describe("own-snapshot-guard", () => {
   it("passes clean snapshot projection", () => expect(runGate()).toMatchObject({ code: 0 }))
+  it("verifies the host root with an embedded Atlas module, using the script's built contract", () => {
+    write("modules/atlas/package.json", '{"name":"atlas"}')
+    execFileSync("git", ["-C", root, "add", "modules"])
+    execFileSync("git", ["-C", root, "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-m", "embed"])
+    materialize(snapshot())
+    expect(runGate([], { ATLAS_SOURCE_ROOT: ".", OWN_SNAPSHOT_GUARD_IMPL: undefined }).code).toBe(0)
+    expect(runGate().code).toBe(1)
+  })
+  it("classifies only stale regular files, never simultaneous skill corruption", () => {
+    const opts = { OWN_SNAPSHOT_GUARD_STATUS: "classify" }
+    const skill = contract.materializeStaticOwnSnapshot(snapshot()).skills[0].path
+    write("packages/genesis/src/index.ts", "changed")
+    expect(runGate([], opts).code).toBe(3)
+    write(skill, "bad")
+    expect(runGate([], opts).code).toBe(1)
+  })
+  it("refuses stale facts before classifying blob drift", () => {
+    const value = snapshot()
+    value.units[0].pack.invariants[0].freshness = "STALE"
+    write("OWN-SNAPSHOT.json", JSON.stringify(value))
+    expect(runGate([], { OWN_SNAPSHOT_GUARD_STATUS: "classify" }).out).toContain("not FRESH")
+  })
   it("fails missing snapshot", () => {
     rmSync(join(root, "OWN-SNAPSHOT.json"))
     expect(runGate().out).toMatch(/missing OWN-SNAPSHOT.json/)

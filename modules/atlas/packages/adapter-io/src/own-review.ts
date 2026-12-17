@@ -1,0 +1,312 @@
+import { createHash } from "node:crypto"
+import { lstatSync, readFileSync } from "node:fs"
+import { join } from "node:path"
+import { compileTerritoryIndex } from "@atlas/index"
+import type { NodeKey } from "@atlas/contracts"
+import { EDGE_CAP, parseOwnSnapshot, territoryCatalog } from "@atlas/retrieval"
+import type { OwnPackPlus, OwnSnapshot, OwnSnapshotUnit } from "@atlas/retrieval"
+import type { Row, RowFreshness } from "./own-bands.js"
+import type { OwnLeg } from "./own-source.js"
+import { headSha, runGit } from "./run-git.js"
+import { TERRITORY_CATALOG_FILE } from "./territory-write.js"
+
+const inventory = "docs/atlas-ownership/inventory.json"
+
+export interface OwnPartition {
+  readonly members: ReadonlySet<string>
+  readonly children: readonly string[]
+}
+
+export function memberRows(rows: readonly Row[], partition: OwnPartition): readonly Row[] {
+  return rows.filter(({ node }) => partition.members.has(node.primaryAnchor?.split("::")[0] ?? ""))
+}
+
+// Keep CAS lineage without serializing provenance bodies, policy actors or the store itself.
+// The source watermark belongs to this row, not to the last publication of the store.
+export function traceOwnFacts(rows: readonly Row[], pack: OwnPackPlus, freshness: RowFreshness) {
+  const facts = [...pack.invariants, ...pack.advisory]
+  return rows.flatMap(({ node, fact }) => {
+    const gotcha = pack.gotchas.some((item) => item.id === fact.id)
+    if (!gotcha && !facts.some((item) => item.nodeId === node.nodeKey)) return []
+    const anchor = node.primaryAnchor?.split("::")[0]
+    const evidence = "provenance" in fact ? fact.provenance : undefined
+    const attributed = node.claims.length > 0 && node.claims.every((claim) => {
+      const origin = node.provenanceByClaim?.[claim] ?? (node.claims.length === 1 ? evidence : undefined)
+      return !!origin?.source?.trim() && (fact.tier === "T2" || origin.trusted === true)
+    })
+    return [{
+      id: String(gotcha ? fact.id : node.nodeKey), contentHash: node.contentHash,
+      anchor: anchor ?? "", derivedAt: node.derivedAt ?? "", tier: fact.tier,
+      freshness: freshness(fact), attributed,
+      authority: node.tier === fact.tier && !!node.scope?.trim(),
+      definition: (node.slot ?? ("predicateSlot" in fact ? fact.predicateSlot : undefined)) === "definition",
+    }]
+  }).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+}
+
+export type OwnTrace = ReturnType<typeof traceOwnFacts>
+
+
+function committed(repo: string, head: string, path: string): unknown {
+  if (!/^100(?:644|755) blob /.test(runGit(repo, ["ls-tree", head, "--", path]))) throw new Error("missing " + path)
+  const file = path.split("/").reduce((dir, segment) => {
+    const next = join(dir, segment)
+    if (lstatSync(next).isSymbolicLink()) throw new Error("symlink in " + path)
+    return next
+  }, repo)
+  const content = runGit(repo, ["show", head + ":" + path])
+  if (readFileSync(file, "utf8") !== content) throw new Error("uncommitted " + path)
+  return JSON.parse(content)
+}
+
+function readMembers(input: unknown) {
+  if (!input || typeof input !== "object" || !("version" in input) || input.version !== 1 || !("units" in input) || !Array.isArray(input.units))
+    throw new Error("invalid ownership inventory")
+  const members = new Map<string, Set<string>>()
+  const seen = new Set<string>()
+  const dependencies = new Map<string, string[]>()
+  const pathOk = (value: string) => typeof value === "string" && !/[\\:\x00-\x1f]/.test(value) &&
+    !value.split("/").some((part) => ["", ".", "..", ".atlas", ".git"].includes(part))
+  for (const item of input.units) {
+    if (!item || (item.id !== "." && !pathOk(item.id)) || members.has(item.id) ||
+      !Array.isArray(item.members) || !item.members.length) throw new Error("invalid ownership unit")
+    for (const path of item.members) {
+      if (!pathOk(path) || seen.has(path) || path === inventory || path === TERRITORY_CATALOG_FILE ||
+        /(^|\/)OWN-SNAPSHOT\.json$|(^|\/)\.orchestra\/skills\/own\//.test(path) ||
+        (item.id !== "." && path !== item.id && !path.startsWith(item.id + "/")))
+        throw new Error("invalid, duplicate or recursive ownership member: " + path)
+      seen.add(path)
+    }
+    if (!Array.isArray(item.dependencies) || item.relationScope !== "partial")
+      throw new Error("unknown inventory relations: " + item.id)
+    dependencies.set(item.id, item.dependencies)
+    members.set(item.id, new Set<string>(item.members))
+  }
+  for (const paths of dependencies.values()) {
+    if (!paths.every((id) => members.has(id))) throw new Error("unresolved dependency in inventory")
+  }
+  return { members, dependencies }
+}
+
+function substantive(claim: string) {
+  const words = claim.toLowerCase().match(/[\p{L}\p{N}_]+/gu) ?? []
+  return new Set(words).size >= 4 && !/^(?:todo|tbd|placeholder|lorem ipsum|this (?:unit|module) owns its files)\b/i.test(claim.trim())
+}
+
+export function reviewedHostExport(
+  repo: string, head: string, projectId: string, own: OwnLeg, requested: readonly string[],
+  prior: readonly OwnSnapshotUnit[], blobs: Readonly<Record<string, string>>,
+) {
+  const catalog = territoryCatalog(projectId, committed(repo, head, TERRITORY_CATALOG_FILE))
+  const match = compileTerritoryIndex(catalog)
+  // A single catch-all created automatically by Genesis is not a product territory decision.
+  if (catalog.territories.length === 1 && catalog.territories[0]?.globs.some((g) => ["**", "**/*", "*"].includes(g)))
+    throw new Error("bootstrap catalog is not a product territory decision")
+  const { members: membership, dependencies } = readMembers(committed(repo, head, inventory))
+  const ids = [...membership.keys()].sort()
+  const children = new Map<string, string[]>()
+  for (const id of ids) {
+    if (id === ".") continue
+    const parent = ids.filter((key) => key !== "." && id.startsWith(key + "/")).sort((a, b) => b.length - a.length)[0] ?? (membership.has(".") ? "." : undefined)
+    if (parent !== undefined) children.set(parent, [...(children.get(parent) ?? []), id])
+  }
+  const reviews = readReviews(repo, head, catalog.catalogVersion, membership, dependencies, blobs)
+  const selected = new Set(requested)
+  const all = new Set([...selected, ...prior.map((item) => item.unit.id)])
+  const checked = new Set<string>()
+  const cited = new Set<string>()
+  const units: OwnSnapshotUnit[] = []
+  for (const id of all) {
+    if (all.size > 999) throw new Error("ownership drill closure exceeds 999 units")
+    const members = membership.get(id)
+    if (!members) throw new Error("not in ownership inventory: " + id)
+    const roles = new Set([...members].map((path) => match(path)))
+    const index = [...roles][0]
+    const territory = index == null ? undefined : catalog.territories[index]
+    if (roles.size !== 1 || !territory?.owner.trim()) throw new Error("missing or split territory decision: " + id)
+    const sourceBlobs = Object.fromEntries([...members].sort().map((path) => {
+      const hash = blobs[path]
+      if (!Object.hasOwn(blobs, path) || !hash) throw new Error("untracked ownership member: " + path)
+      return [path, hash]
+    }))
+    const value = own(id, { members, children: children.get(id) ?? [] })
+    const pack = value.pack
+    if (!value.trace) throw new Error("missing store lineage: " + id)
+    const facts = [...pack.invariants, ...pack.advisory]
+    if (!pack.invariants.length && !pack.gotchas.length) throw new Error("no governing facts: " + id)
+    if (facts.some((item) => !substantive(item.claim)) ||
+      pack.gotchas.some((item) => item.kind !== "predicate" && (item.kind !== "advisory" || !substantive(item.claimNorm))))
+      throw new Error("generic ownership content: " + id)
+    if (pack.invariants.some((item) => item.tier === "T2") || pack.gotchas.some((item) => item.tier === "T2") ||
+      pack.advisory.some((item) => item.tier !== "T2")) throw new Error("misclassified ownership band: " + id)
+    const expected = [...facts.map((f) => String(f.nodeId)), ...pack.gotchas.map((f) => String(f.id))].sort()
+    if (new Set(expected).size !== expected.length || JSON.stringify(value.trace.map((t) => t.id)) !== JSON.stringify(expected)) throw new Error("untraced claim: " + id)
+    if (!value.trace.some((t) => t.definition && pack.invariants.some((f) =>
+      f.nodeId === t.id && f.claim.split("\n")[0]?.trim() === pack.unit)))
+      throw new Error("missing governing definition: " + id)
+    for (const row of value.trace) {
+      const source = facts.find((item) => item.nodeId === row.id) ?? pack.gotchas.find((item) => item.id === row.id)
+      if (source?.tier !== row.tier || source?.freshness !== "FRESH" ||
+        !/^[a-f0-9]{64}$/.test(row.contentHash) || !members.has(row.anchor) || row.attributed !== true || row.authority !== true || row.freshness !== "FRESH" ||
+        !/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(row.derivedAt))
+        throw new Error("unverified authority, source or freshness: " + id + " " + row.id)
+      if (!checked.has(row.derivedAt)) {
+        runGit(repo, ["merge-base", "--is-ancestor", row.derivedAt, head])
+        checked.add(row.derivedAt)
+      }
+      const key = row.derivedAt + ":" + row.anchor
+      if (!cited.has(key)) {
+        const witness = runGit(repo, ["--literal-pathspecs", "ls-tree", row.derivedAt, "--", row.anchor])
+        if (!witness.startsWith("100644 blob " + sourceBlobs[row.anchor] + "\t") &&
+          !witness.startsWith("100755 blob " + sourceBlobs[row.anchor] + "\t"))
+          throw new Error("source differs from derivedAt: " + row.anchor)
+        cited.add(key)
+      }
+    }
+    for (const unit of pack.drill.finer) {
+      all.add(unit.id)
+      if (!prior.some((p) => p.unit.id === unit.id)) selected.add(unit.id)
+    }
+    const review = reviews.get(id)
+    if (!review) throw new Error("missing relation review: " + id)
+    if (review.factsDigest !== ownFactDigest(pack, value.trace)) throw new Error("changed fact evidence: " + id)
+    const band = (nodes: readonly string[], known: readonly string[]) =>
+      [...new Set([...known, ...nodes])].sort().slice(0, EDGE_CAP) as NodeKey[]
+    const entry = {
+      unit: { level: "module" as const, id, grounding: createHash("sha256").update(JSON.stringify(sourceBlobs)).digest("hex") },
+      sourceBlobs,
+      pack: {
+        ...pack, shape: { ...pack.shape, owner: territory.owner, tier: territory.tier },
+        edges: {
+          dependencies: band(pack.edges.dependencies, review.dependencies),
+          dependents: band(pack.edges.dependents, review.consumers),
+        },
+      },
+      review: {
+        catalogVersion: catalog.catalogVersion, facts: value.trace, nativeEdges: pack.edges, relations: review,
+      },
+    }
+    const original = prior.find((item) => item.unit.id === id)
+    if (!selected.has(id) && JSON.stringify(original) !== JSON.stringify(entry))
+      throw new Error("carried unit needs review: " + id)
+    units.push(entry)
+  }
+  units.sort((a, b) => a.unit.id < b.unit.id ? -1 : a.unit.id > b.unit.id ? 1 : 0)
+  return { units, rebuilt: [...selected].sort(), carried: [...all].filter((id) => !selected.has(id)).sort() }
+}
+
+interface Review {
+  readonly id: string
+  readonly catalogVersion: string
+  readonly membersDigest: string
+  readonly factsDigest: string
+  readonly dependencies: readonly string[]
+  readonly consumers: readonly string[]
+  readonly rationale: string
+}
+
+// docs/atlas-ownership/relations.json: {version:1,units:[{id:"<unit>",catalogVersion:"<catalog digest>",
+// membersDigest:"<digest>",factsDigest:"<ownFactDigest>",dependencies:["<unit>"],consumers:[],rationale:"<scope and evidence>",
+// decision:{path:"docs/atlas-ownership/decisions/<name>.json",blob:"<git blob>"}}]}.
+// The decision blob must contain the same seven fields, excluding the decision pointer. membersDigest is
+// SHA-256 of UTF-8 JSON.stringify(Object.fromEntries(sortedPaths.map(path => [path, gitBlobId]))).
+// This binds the human review to bytes; it neither authenticates a reviewer nor authorizes publication.
+function readReviews(
+  repo: string, head: string, version: string, members: ReadonlyMap<string, Set<string>>,
+  dependencies: ReadonlyMap<string, string[]>, blobs: Readonly<Record<string, string>>,
+) {
+  const input = committed(repo, head, "docs/atlas-ownership/relations.json")
+  if (!input || typeof input !== "object" || !("version" in input) || input.version !== 1 ||
+    !("units" in input) || !Array.isArray(input.units)) throw new Error("invalid relation review")
+  const reviews = new Map<string, Review & { decision: { path: string; blob: string } }>()
+  for (const item of input.units) {
+    const unit = members.get(item?.id)
+    if (!unit || reviews.has(item.id)) throw new Error("unknown or duplicate relation review")
+    const path = item.decision?.path
+    if (typeof path !== "string" || !/^docs\/atlas-ownership\/decisions\/[a-zA-Z0-9_-]+\.json$/.test(path) ||
+      blobs[path] !== item.decision?.blob || !Object.hasOwn(blobs, path)) throw new Error("unbound relation decision: " + item.id)
+    const decision = committed(repo, head, path)
+    const digest = createHash("sha256").update(JSON.stringify(
+      Object.fromEntries([...unit].sort().map((member) => [member, blobs[member]])),
+    )).digest("hex")
+    const list = (values: unknown): values is string[] =>
+      Array.isArray(values) && values.every((id) => members.has(id) && id !== item.id) &&
+      values.length === new Set(values).size
+    if (item.membersDigest !== digest || item.catalogVersion !== version || !/^[0-9a-f]{64}$/.test(item.factsDigest) ||
+      typeof item.rationale !== "string" || !substantive(item.rationale) ||
+      !list(item.dependencies) || !list(item.consumers) ||
+      !dependencies.get(item.id)?.every((dep) => item.dependencies.includes(dep)) ||
+      [...dependencies].some(([from, deps]) => deps.includes(item.id) && !item.consumers.includes(from)))
+      throw new Error("stale or incomplete relation review: " + item.id)
+    const review: Review = {
+      id: item.id, catalogVersion: version, membersDigest: digest, factsDigest: item.factsDigest,
+      dependencies: item.dependencies, consumers: item.consumers, rationale: item.rationale,
+    }
+    if (!decision || typeof decision !== "object" || Object.keys(decision).length !== Object.keys(review).length ||
+      Object.entries(review).some(([key, value]) => JSON.stringify(Reflect.get(decision, key)) !== JSON.stringify(value)))
+      throw new Error("decision mismatch: " + item.id)
+    reviews.set(item.id, { ...review, decision: { path, blob: item.decision.blob } })
+  }
+  for (const row of reviews.values()) {
+    if (!row.dependencies.every((id) => reviews.get(id)?.consumers.includes(row.id)) ||
+      !row.consumers.every((id) => reviews.get(id)?.dependencies.includes(row.id)))
+      throw new Error("missing reciprocal relation review: " + row.id)
+  }
+  return reviews
+}
+
+// The recorded decision carries the digest of the exact composed pack BEFORE territory and
+// relation projection, plus the redacted CAS trace. Approval of that file is external to this
+// reader. Never interpret an internally consistent snapshot as proof of store admission.
+export function ownFactDigest(pack: OwnPackPlus, trace: OwnTrace): string {
+  const { owner, tier, ...shape } = pack.shape
+  return createHash("sha256").update(JSON.stringify({ pack: { ...pack, shape }, trace })).digest("hex")
+}
+
+function gitBlobs(repo: string, revision: string) {
+  const files: Record<string, string> = Object.create(null)
+  for (const row of runGit(repo, ["ls-tree", "-rz", revision]).split("\0")) {
+    const match = /^100(?:644|755) blob ([0-9a-f]+)\t(.+)$/s.exec(row)
+    if (match?.[1] && match[2]) files[match[2]] = match[1]
+  }
+  return files
+}
+
+/** CI without a store: recheck product, review, lineage and exact decision bytes, never mint a fact. */
+export function verifyHostReview(repo: string, projectId: string, input: OwnSnapshot): void {
+  const snapshot = parseOwnSnapshot(JSON.stringify(input))
+  if (!snapshot?.snapshot.startsWith("atlas-own-reviewed:")) throw new Error("missing or invalid host review")
+  const head = headSha(repo)
+  if (!head) throw new Error("missing host HEAD")
+  runGit(repo, ["merge-base", "--is-ancestor", snapshot.sourceRevision, head])
+  const at = gitBlobs(repo, snapshot.sourceRevision)
+  const now = snapshot.sourceRevision === head ? at : gitBlobs(repo, head)
+  const entries = new Map(snapshot.units.map((entry) => [entry.unit.id, entry]))
+  const stable = (path: string) => {
+    if (!Object.hasOwn(at, path) || at[path] !== now[path]) throw new Error("changed host evidence: " + path)
+  }
+  stable(inventory)
+  stable(TERRITORY_CATALOG_FILE)
+  stable("docs/atlas-ownership/relations.json")
+  const projection: OwnLeg = (id) => {
+    const entry = entries.get(id)
+    if (!entry || !("review" in entry) || !entry.review || typeof entry.review !== "object")
+      throw new Error("missing host review: " + id)
+    const facts: unknown = Reflect.get(entry.review, "facts")
+    const relations = Reflect.get(entry.review, "relations")
+    const edges = Reflect.get(entry.review, "nativeEdges")
+    if (!Array.isArray(facts) || typeof relations?.decision?.path !== "string" ||
+      !Array.isArray(edges?.dependencies) || !Array.isArray(edges?.dependents))
+      throw new Error("invalid host review: " + id)
+    stable(relations.decision.path)
+    for (const path of Object.keys(entry.sourceBlobs)) stable(path)
+    for (const row of facts) {
+      if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(row?.derivedAt)) throw new Error("invalid fact revision")
+      runGit(repo, ["merge-base", "--is-ancestor", row.derivedAt, snapshot.sourceRevision])
+    }
+    return { tool: "own", pack: { ...entry.pack, edges }, trace: facts }
+  }
+  const result = reviewedHostExport(repo, head, projectId, projection, [...entries.keys()], [], now)
+  if (JSON.stringify(result.units) !== JSON.stringify(snapshot.units)) throw new Error("host review metadata drift")
+  if (headSha(repo) !== head) throw new Error("ownership HEAD moved during verification")
+}
