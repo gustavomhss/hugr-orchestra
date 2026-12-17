@@ -1,0 +1,182 @@
+name: Atlas Ownership synthetic proof
+on:
+  push:
+    branches: ['atlas-own-proof-62-*']
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      PIN: 34da8aa2aa2685324894aa3f8c52cfcf6d525b12
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify synthetic transport and check out candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ $GITHUB_REF =~ ^refs/heads/atlas-own-proof-62-[a-z0-9-]+$ && $(git rev-parse HEAD) == "$GITHUB_SHA" ]]
+          f=.github/atlas-candidate-proof-temp.json
+          [[ -f "$f" && ! -L "$f" ]]
+          jq -e 'type == "object" and keys == ["base","candidate","mode","tree"] and ([.base,.candidate,.tree] | all(type == "string" and test("^[0-9a-f]{40}$"))) and .mode == "combined"' "$f" >/dev/null
+          cand=$(jq -r .candidate "$f"); base=$(jq -r .base "$f"); tree=$(jq -r .tree "$f")
+          [[ $(git show -s --format=%P HEAD) == "$cand" && $(git rev-parse "$cand^{tree}") == "$tree" ]]
+          git merge-base --is-ancestor "$base" "$cand"
+          diff -u <(printf '%s\n' .github/atlas-candidate-proof-temp.json .github/workflows/atlas-candidate-proof-temp.yml) <(git diff --name-only "$cand" HEAD | LC_ALL=C sort)
+          jq -r 'to_entries[] | "\(.key)=\(.value)"' "$f" >> "$GITHUB_ENV"
+          git checkout --detach "$cand"
+          [[ $(git rev-parse HEAD) == "$cand" && $(git rev-parse 'HEAD^{tree}') == "$tree" && -z $(git status --porcelain) ]]
+      - uses: ./.github/actions/setup-bun
+      - name: Generate twice in clean Linux worktrees
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          [[ $(git rev-parse HEAD) == "$candidate" && $(git rev-parse 'HEAD^{tree}') == "$tree" && $(bun --version) == 1.3.14 ]]
+          w=$(mktemp -d "$RUNNER_TEMP/atlas-proof.XXXXXXXX")
+          out="$RUNNER_TEMP/atlas-receipt"
+          mkdir "$out" "$out/boundary"
+          if ! git cat-file -e "$PIN^{commit}"; then
+            GIT_TERMINAL_PROMPT=0 git -c credential.helper= fetch --no-tags origin "$PIN"
+            [[ $(git rev-parse FETCH_HEAD) == "$PIN" ]]
+          fi
+          [[ $(git rev-parse "$PIN^{commit}") == "$PIN" ]]
+          input_ok() {
+            [[ $(git -C "$1" rev-parse HEAD) == "$PIN" && -z $(git -C "$1" status --porcelain=v1 --untracked-files=all --ignored=matching) ]]
+          }
+          p=apps/cli/script/genesis
+          b=modules/atlas/boundary/src/generated
+          for i in 1 2; do
+            git worktree add --detach "$w/product-$i" "$candidate"
+            (
+              cd "$w/product-$i"
+              test -z "$(git status --porcelain=v1 --untracked-files=all)"
+              bun install --frozen-lockfile
+              input="$PWD/node_modules/.atlas-genesis-reference"
+              git check-ignore --quiet -- "$input"
+              git worktree add --detach "$input" "$PIN"
+              input_ok "$input"
+              ATLAS_FROZEN="$input" bun -e '
+                import { realpathSync } from "node:fs";
+                import { isAbsolute, join, relative } from "node:path";
+                const root = process.cwd(), installedRoot = realpathSync(join(root, "node_modules"));
+                for (const id of ["@noble/hashes/blake3", "@noble/hashes/utils"]) {
+                  const installed = realpathSync(Bun.resolveSync(id, join(root, "modules/atlas/boundary")));
+                  const resolved = realpathSync(Bun.resolveSync(id, join(process.env.ATLAS_FROZEN!,"modules/atlas/packages/kernel/src")));
+                  const rel = relative(installedRoot, installed);
+                  if (installed !== resolved || !rel || rel === ".." || rel.startsWith("../") || isAbsolute(rel)) {
+                    throw Error("Unexpected frozen import resolution: " + id);
+                  }
+                }'
+              bun "$p/generate.ts" "$input"
+              input_ok "$input"
+              bun --cwd modules/atlas/boundary run generate
+              bun --cwd modules/atlas/boundary run check:generated
+              for f in "$b/genesis-own-candidate.js" "$b/genesis-own-candidate.d.ts"; do
+                test -s "$f" && test ! -L "$f"
+              done
+              raw=$(gzip -dc "$p/runtime.js.gz" | sha256sum | cut -d' ' -f1)
+              jq -e --arg r "$PIN" --arg h "$raw" '.revision == $r and .sha256 == $h' "$p/runtime.json" >/dev/null
+              while IFS= read -r -d '' f; do
+                case "$f" in "$p/runtime.js.gz"|"$p/runtime.json"|"$b/"*.js|"$b/"*.d.ts) ;; *) echo 'Unexpected generated path'; exit 1;; esac
+                test -f "$f" && test ! -L "$f"
+              done < <(git diff --name-only -z; git ls-files --others --exclude-standard -z)
+              test -z "$(find "$b" -mindepth 1 \( -type l -o ! -type f \) -print -quit)"
+              test -z "$(find "$b" -mindepth 1 -type f ! -name '*.js' ! -name '*.d.ts' -print -quit)"
+            )
+            input_ok "$w/product-$i/node_modules/.atlas-genesis-reference"
+          done
+          for f in runtime.js.gz runtime.json; do cmp "$w/product-1/$p/$f" "$w/product-2/$p/$f"; done
+          diff -r "$w/product-1/$b" "$w/product-2/$b"
+          (
+            cd "$w/product-1"
+            sha256sum "$p/runtime.js.gz" "$p/runtime.json"
+            find "$b" -maxdepth 1 -type f \( -name '*.js' -o -name '*.d.ts' \) -print0 | sort -z | xargs -0 sha256sum
+          ) > "$out/generated.sha256"
+          install -m 0644 "$w/product-1/$p/runtime.js.gz" "$w/product-1/$p/runtime.json" "$out/"
+          find "$w/product-1/$b" -maxdepth 1 -type f \( -name '*.js' -o -name '*.d.ts' \) -exec cp -t "$out/boundary" -- {} +
+          printf 'candidate=%s\ntree=%s\nbase=%s\ninput=%s\ninput_tree=%s\nrun=%s\nattempt=%s\nmode=combined\n' "$candidate" "$tree" "$base" "$PIN" "$(git rev-parse "$PIN^{tree}")" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$out/pins.txt"
+          printf 'frozen_imports=@noble/hashes/blake3,@noble/hashes/utils\n' >> "$out/pins.txt"
+          printf 'ATLAS_PRODUCT=%s\n' "$w/product-1" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Test synthetic Atlas checker, Core and Maestro on regenerated artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/atlas-receipt"
+          cd "$ATLAS_PRODUCT"
+          [[ $(git rev-parse HEAD) == "$candidate" && $(git rev-parse 'HEAD^{tree}') == "$tree" ]]
+          sha256sum -c "$out/generated.sha256"
+          bun apps/desktop/test/omni-smoke/genesis-runtime-binding.ts "$(jq -er .sha256 "$out/runtime.json")" > "$out/producer.json"
+          jq -e --arg digest "$(jq -er .sha256 "$out/runtime.json")" --arg pin "$PIN" '.runtimeRevision == $pin and .runtimeSha256 == $digest and .scopes == 5 and .cases == ["legacy-no-binding","exact-request-digest","verified-mounts","reserialized-request","wrong-candidate","wrong-root","wrong-manifest","query-binding-refused"]' "$out/producer.json" >/dev/null
+          (cd modules/atlas && npm ci && npm test -- --reporter=junit --outputFile="$out/atlas.xml" packages/adapter-io/test/own-genesis-candidate.test.ts)
+          (cd packages/core && bun test --reporter=junit --reporter-outfile "$out/core.xml" test/atlas-genesis-candidate.test.ts)
+          (cd modules/maestro/coordination && bun test --reporter=junit --reporter-outfile "$out/maestro.xml" test/v2-atlas.test.ts)
+          sha256sum -c "$out/generated.sha256"
+          python3 - "$out" <<'PY'
+          from pathlib import Path
+          import json, sys
+          import xml.etree.ElementTree as ET
+          out = Path(sys.argv[1])
+          from collections import Counter
+          expected = {
+              "atlas": [
+                  'reviews a committed input without publishing private text',
+                  'rejects malformed receipt: same reviewer',
+                  'rejects malformed receipt: wrong binding',
+                  'rejects malformed receipt: duplicate input',
+                  'rejects drift and ambiguous refs',
+              ],
+              "core": [
+                  'attested candidate fails closed for missing, stale or mismatched operator binding',
+              ],
+              "maestro": [
+                  'attested candidate stays outside the real Maestro catalog and writes nothing',
+                  'Maestro reads the verified catalog and an exact unit, asserting its own member',
+                  'only the upstream seat anchors, binding exact verified bodies to its actual call',
+                  'the Atlas Memory seats keep their reads',
+                  'the native review seat reads catalog and unit and cannot anchor',
+                  'foreign agents and unknown agents are refused',
+                  'a missing Session placement, a denied permission and closed input fail explicitly',
+                  'degraded sources are holds, never absence claims',
+                  'an output inside the limits is unchanged',
+                  'an oversized body becomes an explicit budget hold, an unavailable result stays unavailable',
+                  'a native upstream seat anchor resolves; any change to its call, author or bytes holds',
+                  'an anchor whose units no longer load unchanged from the source drifts',
+              ],
+          }
+          counts = {}
+          for name in ("atlas", "core", "maestro"):
+              cases = list(ET.parse(out / (name + ".xml")).iter("testcase"))
+              if not cases or any(c.find(f) is not None for c in cases for f in ("skipped", "error", "failure")):
+                  raise SystemExit(f"{name}: no cases or nonpassing cases")
+              observed = [c.attrib["name"] for c in cases]
+              if Counter(observed) != Counter(expected[name]):
+                  raise SystemExit(f"{name}: exact testcase names do not match fixture contract")
+              counts[name] = len(cases)
+          (out / "test-counts.json").write_text(json.dumps(counts, sort_keys=True) + "\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-synthetic-combined-${{ env.candidate }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/atlas-receipt/pins.txt
+            ${{ runner.temp }}/atlas-receipt/generated.sha256
+            ${{ runner.temp }}/atlas-receipt/runtime.js.gz
+            ${{ runner.temp }}/atlas-receipt/runtime.json
+            ${{ runner.temp }}/atlas-receipt/boundary/*.js
+            ${{ runner.temp }}/atlas-receipt/boundary/*.d.ts
+            ${{ runner.temp }}/atlas-receipt/atlas.xml
+            ${{ runner.temp }}/atlas-receipt/core.xml
+            ${{ runner.temp }}/atlas-receipt/maestro.xml
+            ${{ runner.temp }}/atlas-receipt/test-counts.json
+            ${{ runner.temp }}/atlas-receipt/producer.json
+          if-no-files-found: error
+          retention-days: 7
