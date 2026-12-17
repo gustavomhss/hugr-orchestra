@@ -1,5 +1,5 @@
 {
-  "name": "hugr-omni",
+  "name": "hugr-fabric",
   "version": "0.1.0",
   "description": "Run processes and terminals with identical, tested behavior on Windows, macOS and Linux.",
   "keywords": ["process", "spawn", "child_process", "pty", "terminal", "process-tree", "cross-platform", "agents"],
@@ -14,7 +14,7 @@
   "type": "commonjs",
   "main": "index.js",
   "types": "index.d.ts",
-  "bin": { "omni": "cli/main.cjs" },
+  "bin": { "hugr-fabric": "cli/main.cjs" },
   "files": [
     "index.js", "index.d.ts", "npm-names.cjs",
     "cli/main.cjs", "cli/paths.cjs", "cli/client.cjs",

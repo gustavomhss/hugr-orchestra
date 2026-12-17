@@ -1,7 +1,7 @@
 # Guarantees
 
-What hugr-omni promises on each OS, and the evidence for it. A row is **planned** until its scenario or KPI is green
-on that OS in CI; then it links the run. Historical `run 37509111310` refers to the hugr-omni mirror.
+What hugr-fabric promises on each OS, and the evidence for it. A row is **planned** until its scenario or KPI is green
+on that OS in CI; then it links the run. Historical `run 37509111310` refers to the hugr-fabric mirror.
 The previous [Linux release run][r9] and the current [r22 qualification run][qualified-run] retain separate source
 identities. A promise without evidence on an OS is not made on that OS (INV-09).
 The promises themselves are `docs/api-contract.md`; the items are `docs/acceptance.md`.
@@ -32,8 +32,8 @@ Clean installed K9/SDK proofs passed for ten consumers: Node 22 and Bun on all f
 They cover 50 common SDK cases, eight Node Worker controls and eight literal Node guide executions.
 Installed Node 22 evidence remains distinct from Node 24 source-suite coverage.
 
-Full QA-A..E/K6 passed in Rust and TypeScript on Linux x64 glibc: 20 invocations, 1,302 Omni tasks, 1,292 stdlib
-tasks and two 1,000-task soaks. The separate negative control detected exactly ten injected Omni orphans.
+Full QA-A..E/K6 passed in Rust and TypeScript on Linux x64 glibc: 20 invocations, 1,302 Fabric tasks, 1,292 stdlib
+tasks and two 1,000-task soaks. The separate negative control detected exactly ten injected Fabric orphans.
 Product K4 passed both original metrics in Rust and Node. C-TMO-01/02 scenario results remain distinct from
 the full-workload K2 measurement; these workload/KPI receipts do not qualify another CPU/libc or OS.
 

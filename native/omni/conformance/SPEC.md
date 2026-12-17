@@ -1,7 +1,7 @@
 # Contract scenarios
 
 One JSON file per scenario in `conformance/scenarios/`, written once (W01). The same file runs through every
-runner (Rust: `crates/hugr-omni/tests/`, TS: `bindings/node/test/`; Python in v0.2). A runner only reads
+runner (Rust: `crates/hugr-fabric/tests/`, TS: `bindings/node/test/`; Python in v0.2). A runner only reads
 scenarios; it never adds or skips one (`skipped` counts as a failure). The idiom items (C-TS-01, C-RS-01, C-PY-01,
 C-HOST-01) are written per language beside the runner, not here.
 

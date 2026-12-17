@@ -13,8 +13,8 @@ async function runNative(binary, args, run) {
     : response.exitCode !== 0 ? response.stderr : response.stdout;
   let reply;
   try { reply = JSON.parse(frame); }
-  catch { throw fail("PROTOCOL", "The native session command returned invalid JSON. Install matching Omni packages."); }
-  if (!reply || reply.v !== 2 || typeof reply.ok !== "boolean") throw fail("PROTOCOL", "The native session protocol is incompatible. Install matching Omni packages.");
+  catch { throw fail("PROTOCOL", "The native session command returned invalid JSON. Install matching Fabric packages."); }
+  if (!reply || reply.v !== 2 || typeof reply.ok !== "boolean") throw fail("PROTOCOL", "The native session protocol is incompatible. Install matching Fabric packages.");
   if (!reply.ok) {
     if (typeof reply.error?.code !== "string" || typeof reply.error?.message !== "string") throw fail("PROTOCOL", "The native session command returned an invalid error.");
     const error = fail(reply.error.code, reply.error.message);
@@ -52,7 +52,7 @@ function describeStatus(value) {
   const lines = [value.enabled ? "Automatic Bash sessions are configured for new interactive terminals." : "Automatic Bash sessions are disabled."];
   if (value.profilePath) lines.push("Login profile: " + value.profilePath);
   if (value.probe?.inside) lines.push("This command is inside verified session " + value.probe.sessionId + ".");
-  if (value.probe?.exitCode === 20) lines.push("Session runtime unavailable: " + (value.probe.reason ?? "run omni doctor for details"));
+  if (value.probe?.exitCode === 20) lines.push("Session runtime unavailable: " + (value.probe.reason ?? "run hugr-fabric doctor for details"));
   lines.push(...value.diagnostics.map((message) => "Needs attention: " + message));
   return lines.map(safe).join("\n");
 }
@@ -92,7 +92,7 @@ async function sessions(args, options) {
     if (response.exitCode !== 0 || !response.success || response.result.id !== args.sessionId || response.result.outcome !== "stopped") throw fail("PROTOCOL", "The native command did not confirm that the requested session stopped.");
     return { result: response.result, exitCode: 0, message: "Session " + args.sessionId + " stopped; its cgroup is empty or absent." };
   }
-  throw fail("INVALID_ARGUMENT", "Use omni sessions enable|disable|status|list|stop. Stop requires a full session ID from omni sessions list.");
+  throw fail("INVALID_ARGUMENT", "Use hugr-fabric sessions enable|disable|status|list|stop. Stop requires a full session ID from hugr-fabric sessions list.");
 }
 
 module.exports = { sessions, probe, runNative, configuredStatus };

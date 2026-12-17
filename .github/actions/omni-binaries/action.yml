@@ -1,7 +1,7 @@
 name: "omni binaries"
 description: >-
-  The hugr-omni addon and supervisor, release build, from the omni binary cache; built with cargo only on a miss.
-  Exports HUGR_OMNI_ADDON and HUGR_OMNI_SUPERVISOR. Linux caches are isolated by observed image and glibc ABI.
+  The hugr-fabric addon and supervisor, release build, from the omni binary cache; built with cargo only on a miss.
+  Exports HUGR_FABRIC_ADDON and HUGR_FABRIC_SUPERVISOR. Linux caches are isolated by observed image and glibc ABI.
 inputs:
   save:
     description: "Save after a miss (cache-warm on dev, or the isolated fix-omni-cache regression push)"
@@ -57,8 +57,8 @@ runs:
       uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
         path: |
-          native/omni/target/release/*hugr_omni_node.*
-          native/omni/target/release/hugr-omni-supervisor*
+          native/omni/target/release/*hugr_fabric_node.*
+          native/omni/target/release/hugr-fabric-supervisor*
         key: ${{ steps.identity.outputs.key }}
 
     - name: Build omni binaries (cache miss)
@@ -68,15 +68,15 @@ runs:
       run: |
         # The toolchain pinned by native/omni/rust-toolchain.toml.
         rustup show active-toolchain || rustup toolchain install
-        cargo build --release -p hugr-omni-node -p omni-supervisor
+        cargo build --release -p hugr-fabric-node -p fabric-supervisor
 
     - name: Save omni binaries
       if: inputs.artifact == '' && inputs.save == 'true' && steps.restore.outputs.cache-hit != 'true'
       uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
         path: |
-          native/omni/target/release/*hugr_omni_node.*
-          native/omni/target/release/hugr-omni-supervisor*
+          native/omni/target/release/*hugr_fabric_node.*
+          native/omni/target/release/hugr-fabric-supervisor*
         key: ${{ steps.restore.outputs.cache-primary-key }}
 
     - name: Export omni paths
@@ -84,9 +84,9 @@ runs:
       run: |
         dir="$GITHUB_WORKSPACE/native/omni/target/release"
         case "$RUNNER_OS" in
-          Linux) addon=libhugr_omni_node.so; supervisor=hugr-omni-supervisor ;;
-          macOS) addon=libhugr_omni_node.dylib; supervisor=hugr-omni-supervisor ;;
-          Windows) addon=hugr_omni_node.dll; supervisor=hugr-omni-supervisor.exe ;;
+          Linux) addon=libhugr_fabric_node.so; supervisor=hugr-fabric-supervisor ;;
+          macOS) addon=libhugr_fabric_node.dylib; supervisor=hugr-fabric-supervisor ;;
+          Windows) addon=hugr_fabric_node.dll; supervisor=hugr-fabric-supervisor.exe ;;
           *) echo "::error::unsupported omni runner: $RUNNER_OS"; exit 1 ;;
         esac
         for file in "$dir/$addon" "$dir/$supervisor"; do
@@ -97,5 +97,5 @@ runs:
           chmod +x "$dir/$supervisor"
           [ -x "$dir/$supervisor" ] || { echo "::error::omni supervisor is not executable"; exit 1; }
         fi
-        echo "HUGR_OMNI_ADDON=$dir/$addon" >> "$GITHUB_ENV"
-        echo "HUGR_OMNI_SUPERVISOR=$dir/$supervisor" >> "$GITHUB_ENV"
+        echo "HUGR_FABRIC_ADDON=$dir/$addon" >> "$GITHUB_ENV"
+        echo "HUGR_FABRIC_SUPERVISOR=$dir/$supervisor" >> "$GITHUB_ENV"

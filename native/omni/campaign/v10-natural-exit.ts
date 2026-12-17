@@ -17,12 +17,12 @@ export async function run(input: { mutation?: "timer" } = {}) {
   const native = `omni-natural-output-${tree.nonce.slice(10)}`
   const node = Bun.which("node")
   if (!node) throw new Error("Natural proof requires a direct Node executable, not a Windows .cmd wrapper")
-  const addon = process.env.HUGR_OMNI_ADDON
-  const supervisor = process.env.HUGR_OMNI_SUPERVISOR
-  if (!addon || !supervisor || !existsSync(addon) || !existsSync(supervisor)) throw new Error("Natural proof needs release HUGR_OMNI_ADDON and HUGR_OMNI_SUPERVISOR at child start")
+  const addon = process.env.HUGR_FABRIC_ADDON
+  const supervisor = process.env.HUGR_FABRIC_SUPERVISOR
+  if (!addon || !supervisor || !existsSync(addon) || !existsSync(supervisor)) throw new Error("Natural proof needs release HUGR_FABRIC_ADDON and HUGR_FABRIC_SUPERVISOR at child start")
   const disposed = path.join(scratch.home, "disposed.json")
   const env = {
-    ...scratch.env, HUGR_OMNI_ADDON: addon, HUGR_OMNI_SUPERVISOR: supervisor, ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict",
+    ...scratch.env, HUGR_FABRIC_ADDON: addon, HUGR_FABRIC_SUPERVISOR: supervisor, ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict",
     NATURAL_NODE: node, NATURAL_NATIVE_NONCE: native, NATURAL_TREE: JSON.stringify({ command: tree.command, args: tree.args }),
     NATURAL_DISPOSED: disposed, NATURAL_MUTATION: input.mutation ?? "none",
   }

@@ -105,6 +105,10 @@ O [planejador](https://github.com/gustavomhss/hugr-orchestra/blob/1f22d55028e53b
 
 Na [execução focada](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49436334172), os três grupos Linux executaram os seis pacotes. No [grupo de clientes do Windows](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49436334172/job/152174984122), a seleção inicial listou quatro pacotes e o Turbo executou apenas a TUI. A cobertura de [Client](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49441519125), [SDK Next](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49441518240) e [Session UI](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49441517737) no Windows vem de execuções individuais.
 
+### Consumo do Fabric na C1
+
+Em [P036](https://github.com/gustavomhss/hugr-orchestra/blob/f80c65ce2fa8a406a1244aa31be52fe8a7b0c73c/.github/workflows/release-cli.yml) e [P037](https://github.com/gustavomhss/hugr-orchestra/blob/f80c65ce2fa8a406a1244aa31be52fe8a7b0c73c/.github/workflows/release-desktop.yml), a CLI e o Desktop consomem o par `hugr_fabric.node` e `hugr-fabric-supervisor[.exe]` nos artefatos Omni. O empacotamento preserva os nomes dos canais de distribuição e as condições de assinatura e publicação.
+
 ## Partição dos testes de navegador do App no Windows
 
 O planejador passa a distribuir os testes de navegador do App em quatro grupos no Windows. Na verificação estática, os mesmos 127 arquivos apareceram uma vez cada, em grupos de 23, 34, 36 e 34, com um teste que declara a prova de execução nativa em cada grupo. Os três grupos Linux e as demais entradas da matriz ficaram idênticos. O wrapper, a preparação do Omni e os limites de oito minutos por etapa e dez por job não mudaram.

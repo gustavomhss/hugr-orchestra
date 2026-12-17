@@ -49,7 +49,7 @@ printf '%s\\n' "$actual"
 `
 
 // Linux CLIs are omni builds: their preflight needs this addon and supervisor next to the binary.
-export const omniCompanions = ["hugr_omni.node", "hugr-omni-supervisor"] as const
+export const omniCompanions = ["hugr_fabric.node", "hugr-fabric-supervisor"] as const
 
 // Verify bytes before the first execution, and version before the only replacement. The staged binary runs next to
 // its staged companions, so validation exercises the same omni pair that is installed. Its tree-sitter directory is

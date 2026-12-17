@@ -78,7 +78,7 @@ type Position = { step: number; offset: number }
 
 function restoreOffset(step: Step) {
   const run = step.run
-  if (!run?.includes("chmod +x") || !run.includes("hugr-omni-supervisor")) return undefined
+  if (!run?.includes("chmod +x") || !run.includes("hugr-fabric-supervisor")) return undefined
   return run.indexOf("chmod +x")
 }
 

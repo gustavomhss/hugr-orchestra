@@ -11,9 +11,9 @@ import { LINUX_SERVICE_REASON, planServiceBlocks, requireServiceReceipt, service
 const here = dirname(fileURLToPath(import.meta.url));
 const HASH = "a".repeat(64);
 const NODE = "b".repeat(64);
-const block = { file: "README.md", line: 3, heading: "Service", lang: "sh", code: "omni install\nomni sessions enable --shell bash" };
+const block = { file: "README.md", line: 3, heading: "Service", lang: "sh", code: "hugr-fabric install\nhugr-fabric sessions enable --shell bash" };
 const sourceCode = [
-  "cargo build --locked --release -p omni-service -p omni-supervisor -p hugr-omni-node",
+  "cargo build --locked --release -p fabric-service -p fabric-supervisor -p hugr-fabric-node",
   "node bindings/node/cli/main.cjs install",
   "node bindings/node/cli/main.cjs sessions enable --shell bash",
 ].join("\n");
@@ -22,23 +22,23 @@ function pair() {
   const expected = {
     source: { head: "1".repeat(40), omniTree: "2".repeat(40) },
     documents: { "README.md": HASH, "bindings/node/README.md": HASH, "docs/guide/service.md": HASH },
-    package: { name: "hugr-omni", version: "0.1.0", manifestSha256: HASH, k9ReceiptSha256: HASH,
-      tarballs: [{ name: "hugr-omni", sha256: HASH }, { name: "hugr-omni-linux-x64-gnu", sha256: HASH }], serviceSha256: HASH },
+    package: { name: "hugr-fabric", version: "0.1.0", manifestSha256: HASH, k9ReceiptSha256: HASH,
+      tarballs: [{ name: "hugr-fabric", sha256: HASH }, { name: "hugr-fabric-linux-x64-gnu", sha256: HASH }], serviceSha256: HASH },
     cli: { "main.cjs": HASH, "sessions.cjs": HASH }, loaderSha256: HASH, nodeSha256: NODE,
     execution: { sourceCwd: "/trusted/source", nodeExecutable: "/trusted/node", cargoExecutable: "/trusted/cargo" },
-    installedContext: { cwd: "/trusted/consumer", executable: "/trusted/consumer/node_modules/hugr-omni/cli/main.cjs" },
+    installedContext: { cwd: "/trusted/consumer", executable: "/trusted/consumer/node_modules/hugr-fabric/cli/main.cjs" },
     blocks: [{ file: "README.md", line: 3, heading: "Service", mode: "installed", fileSha256: HASH,
-      blockSha256: HASH, commands: [["omni", "install"], ["omni", "sessions", "enable", "--shell", "bash"]] },
+      blockSha256: HASH, commands: [["hugr-fabric", "install"], ["hugr-fabric", "sessions", "enable", "--shell", "bash"]] },
     { file: "docs/guide/service.md", line: 10, heading: "Source checkout", mode: "source", fileSha256: HASH,
       blockSha256: HASH, commands: sourceCode.split("\n").map((line) => line.split(" ")) }],
   };
   const startup = { ".bashrc": { sha256: HASH, bytes: 1, mode: 0o644, uid: 1001, gid: 1001 },
     ".bash_profile": null, ".bash_login": null, ".profile": null };
-  const receipt = { schema: "hugr-omni-service-docs-v1", status: "pass", platform: "linux", arch: "x64",
+  const receipt = { schema: "hugr-fabric-service-docs-v1", status: "pass", platform: "linux", arch: "x64",
     ...structuredClone(expected), installedCli: structuredClone(expected.cli), sourceCli: structuredClone(expected.cli),
     cleanup: { pass: true, errors: [], startupRestored: true, unitAbsent: true, managerActive: true },
     startupBefore: structuredClone(startup), startupAfter: structuredClone(startup),
-    sourceArtifact: { path: "/controlled/source/target/debug/hugr-omni-service", sha256: HASH },
+    sourceArtifact: { path: "/controlled/source/target/debug/hugr-fabric-service", sha256: HASH },
     blocks: expected.blocks.map(({ commands, ...identity }) => ({ ...identity, status: "pass", commands: commands.map((argv) => ({
       argv, exitCode: 0, signal: null, stdoutSha256: HASH, stderrSha256: HASH,
       executableSha256: argv[0] === "node" ? NODE : HASH,
@@ -55,11 +55,11 @@ test("only the known service documents and closed command recipes delegate", () 
   assert.equal(serviceMode({ ...block, file: "docs/guide/service.md", code: sourceCode }), "source");
   assert.equal(serviceMode({ ...block, code: "node --version" }), null);
   assert.throws(() => serviceMode({ ...block, file: "docs/guide/other.md" }), /recognized service document/);
-  assert.throws(() => serviceMode({ ...block, code: "omni install\nnode --version" }), /unsupported or mixed/);
-  assert.throws(() => serviceMode({ ...block, code: "omni no-such-command" }), /unsupported or mixed/);
-  assert.throws(() => serviceMode({ ...block, code: "omni install" }), /unsupported or mixed/);
-  assert.throws(() => serviceMode({ ...block, code: "omni sessions enable --shell bash\nomni install" }), /unsupported or mixed/);
-  assert.throws(() => serviceMode({ ...block, code: "omni install\nomni install\nomni sessions enable --shell bash" }), /unsupported or mixed/);
+  assert.throws(() => serviceMode({ ...block, code: "hugr-fabric install\nnode --version" }), /unsupported or mixed/);
+  assert.throws(() => serviceMode({ ...block, code: "hugr-fabric no-such-command" }), /unsupported or mixed/);
+  assert.throws(() => serviceMode({ ...block, code: "hugr-fabric install" }), /unsupported or mixed/);
+  assert.throws(() => serviceMode({ ...block, code: "hugr-fabric sessions enable --shell bash\nhugr-fabric install" }), /unsupported or mixed/);
+  assert.throws(() => serviceMode({ ...block, code: "hugr-fabric install\nhugr-fabric install\nhugr-fabric sessions enable --shell bash" }), /unsupported or mixed/);
   assert.throws(() => serviceMode({ ...block, file: "docs/guide/service.md", code: sourceCode.replace("--locked ", "") }), /unsupported or mixed/);
 });
 
@@ -72,7 +72,7 @@ for (const platform of ["linux", "darwin", "win32"]) {
       { ...block, code: "node --version" },
     ];
     const service = [block, { ...block, file: "docs/guide/service.md", code: sourceCode },
-      { ...block, code: "omni sessions status\nomni sessions list\nomni status\nomni ps" }];
+      { ...block, code: "hugr-fabric sessions status\nhugr-fabric sessions list\nhugr-fabric status\nhugr-fabric ps" }];
     const plan = planServiceBlocks([...portable, ...service], { platform });
     assert.deepEqual(plan.portable, portable);
     assert.deepEqual(plan.required, platform === "linux" ? service : []);
@@ -83,7 +83,7 @@ for (const platform of ["linux", "darwin", "win32"]) {
       assert.deepEqual(requireServiceReceipt(plan.required, { root: "/missing", repo: "/missing" }), []);
       assert.equal(LINUX_SERVICE_REASON, "Linux/systemd Bash only; a release still requires the Linux execution receipt");
     }
-    for (const code of ["omni install", "omni unknown", "omni install\nnode --version"]) {
+    for (const code of ["hugr-fabric install", "hugr-fabric unknown", "hugr-fabric install\nnode --version"]) {
       assert.throws(() => planServiceBlocks([{ ...block, code }], { platform }), /unsupported or mixed/);
     }
     assert.throws(() => planServiceBlocks([{ ...block, file: "docs/guide/other.md" }], { platform }), /recognized service document/);
@@ -107,7 +107,7 @@ for (const [name, mutate] of [
   ["block bytes", (r) => { r.blocks[0].blockSha256 = "c".repeat(64); }],
   ["block missing", (r) => { r.blocks.pop(); }],
   ["command missing", (r) => { r.blocks[0].commands.pop(); }],
-  ["command changed", (r) => { r.blocks[0].commands[0].argv = ["omni", "status"]; }],
+  ["command changed", (r) => { r.blocks[0].commands[0].argv = ["hugr-fabric", "status"]; }],
   ["command failure", (r) => { r.blocks[0].commands[0].exitCode = 1; }],
   ["command timeout", (r) => { r.blocks[0].commands[0].signal = "SIGKILL"; }],
   ["wrong executable", (r) => { r.blocks[0].commands[0].executableSha256 = NODE; }],
@@ -135,8 +135,8 @@ test("service execution requires an explicit receipt before reading any package 
   assert.throws(() => requireServiceReceipt([block], { root: "/fixture", repo: "/fixture", receiptPath: "relative.json" }), /absolute/);
 });
 
-test("static checking needs no receipt; execution without one fails before invoking omni", () => {
-  const root = mkdtempSync(join(tmpdir(), "omni-service-docs-control-"));
+test("static checking needs no receipt; execution without one fails before invoking fabric", () => {
+  const root = mkdtempSync(join(tmpdir(), "fabric-service-docs-control-"));
   try {
     const guide = join(root, "docs/guide/service.md");
     const bin = join(root, "bin");
@@ -144,7 +144,7 @@ test("static checking needs no receipt; execution without one fails before invok
     mkdirSync(dirname(guide), { recursive: true });
     mkdirSync(bin);
     writeFileSync(guide, `# Service\n\n\`\`\`sh\n${block.code}\n\`\`\`\n`);
-    writeFileSync(join(bin, "omni"), `#!${process.execPath}\nrequire('node:fs').writeFileSync(${JSON.stringify(marker)}, 'ran');\n`, { mode: 0o755 });
+    writeFileSync(join(bin, "hugr-fabric"), `#!${process.execPath}\nrequire('node:fs').writeFileSync(${JSON.stringify(marker)}, 'ran');\n`, { mode: 0o755 });
     const env = { ...process.env, PATH: `${bin}:${process.env.PATH}` };
     delete env.HUGR_SERVICE_DOCS_RECEIPT;
     const args = [join(here, "check.mjs"), "--root", root, "--repo", resolve(here, "../.."), "docs/guide/service.md"];

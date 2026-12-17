@@ -1,6 +1,6 @@
-# Working in hugr-omni
+# Working in hugr-fabric
 
-hugr-omni runs processes and terminals with identical, tested behavior on Windows, macOS and Linux. It is a Rust
+hugr-fabric runs processes and terminals with identical, tested behavior on Windows, macOS and Linux. It is a Rust
 core with a TypeScript package (Python and Rust packages in v0.2). Every child is created by a supervisor process
 (ADR-0005).
 
@@ -18,22 +18,22 @@ path. Read it; never copy it wholesale. It is throwaway code, with files above t
 
 | Where | What | May use |
 |---|---|---|
-| `crates/hugr-omni/src/binding` | hidden language adapter: numeric validation, supervisor configuration, Env run custody | `api`, `process` (only the non-owning `RunHandle`), `error`, `client` (only `configure_supervisor` and the low-priority installed-package `default_supervisor`) |
-| `crates/hugr-omni/src/api` | public surface (frozen) | everything below |
-| `crates/hugr-omni/src/process` | `Child`, timeout/cancel, `run` | `pty`, `client`, `io`, `spawn`, `error`, `types` |
-| `crates/hugr-omni/src/pty` | host side of terminals | `client`, `io`, `error`, `types` |
-| `crates/hugr-omni/src/client` | supervisor lifecycle and channel | `omni-proto`, `spawn` (the `Spec` type), `error` |
-| `crates/hugr-omni/src/io` | output pumps, decoding, lines, stdin | `error`, `types` |
-| `crates/hugr-omni/src/spawn` | validation, resolution, env (pure) | `error`, `types` |
-| `crates/hugr-omni/src/error` | `Error`, `ErrorCode`, messages | `types` |
-| `crates/hugr-omni/src/types` | public value types (frozen) | – |
-| `crates/omni-proto` | messages + codec | – |
-| `crates/omni-supervisor/src/{unix,windows,pty_unix,pty_windows}` | the supervisor | `omni-proto` |
+| `crates/hugr-fabric/src/binding` | hidden language adapter: numeric validation, supervisor configuration, Env run custody | `api`, `process` (only the non-owning `RunHandle`), `error`, `client` (only `configure_supervisor` and the low-priority installed-package `default_supervisor`) |
+| `crates/hugr-fabric/src/api` | public surface (frozen) | everything below |
+| `crates/hugr-fabric/src/process` | `Child`, timeout/cancel, `run` | `pty`, `client`, `io`, `spawn`, `error`, `types` |
+| `crates/hugr-fabric/src/pty` | host side of terminals | `client`, `io`, `error`, `types` |
+| `crates/hugr-fabric/src/client` | supervisor lifecycle and channel | `fabric-proto`, `spawn` (the `Spec` type), `error` |
+| `crates/hugr-fabric/src/io` | output pumps, decoding, lines, stdin | `error`, `types` |
+| `crates/hugr-fabric/src/spawn` | validation, resolution, env (pure) | `error`, `types` |
+| `crates/hugr-fabric/src/error` | `Error`, `ErrorCode`, messages | `types` |
+| `crates/hugr-fabric/src/types` | public value types (frozen) | – |
+| `crates/fabric-proto` | messages + codec | – |
+| `crates/fabric-supervisor/src/{unix,windows,pty_unix,pty_windows}` | the supervisor | `fabric-proto` |
 | `crates/omni-fixture` | test program | – |
 
 Rules for the layers:
 - Imports only point down the table (INV-15).
-- The supervisor never depends on `hugr-omni`.
+- The supervisor never depends on `hugr-fabric`.
 - `lib.rs` re-exports only `api` and `error`.
 
 **Seams.** Items under a `SEAM (frozen in W00)` module doc are frozen. Their names, signatures and docs change only
@@ -55,9 +55,9 @@ by a lead decision. Their bodies and every private item belong to the module's o
   inside your module before you reach it.
 - **Tests assert.** A timeout or an incomplete observation is a failure. Synchronize on fixture markers, never on
   `sleep`.
-- **Contract scenarios** (`conformance/scenarios`, `crates/hugr-omni/tests`) are read-only for implementers
+- **Contract scenarios** (`conformance/scenarios`, `crates/hugr-fabric/tests`) are read-only for implementers
   (INV-13).
-- **Error texts** live in `crates/hugr-omni/src/error/messages/` as `pub(crate)` `Error` constructors, one
+- **Error texts** live in `crates/hugr-fabric/src/error/messages/` as `pub(crate)` `Error` constructors, one
   submodule per WP (`messages/<wp>.rs`; shared helpers in `messages/mod.rs`). They are append-only: each WP adds
   its own `impl Error` blocks at the end of its own submodule (a new WP adds a new one), and never edits another
   WP's texts.
@@ -77,18 +77,16 @@ cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo clippy --workspace --all-targets --target x86_64-pc-windows-msvc -- -D warnings
 cargo build --workspace --bins
+cargo build --locked -p fabric-runtime-abi -p fabric-runtime-typescript
 cargo test --workspace
 ```
 
-`cargo test` alone never builds another package's binaries (`omni-fixture`, `hugr-omni-supervisor`); the contract
-runner fails loudly without them.
+The workspace tests consume the built CLI, fixture, supervisor and both native libraries from the same
+Cargo profile. The installed observer test also needs Node 22 with npm and Python 3.10+ with pip.
+The `--bins` step alone leaves both shared libraries out. Keep the build order in sync with `scripts/ci.mjs`.
 
-**Linux, in Docker** (any Docker host; the target dir is a volume, not your worktree):
-
-```bash
-docker run --rm -v "$PWD":/w -w /w -v omni-cargo:/usr/local/cargo/registry -v omni-target:/w/target \
-  -v omni-rustup:/usr/local/rustup rust:1.98 cargo test --workspace
-```
+**Linux, in Docker**. Run the same sequence in a Rust 1.98 CI container with the prerequisites above.
+Mount the repository at `/w` and use a separate volume for `/w/target` across all three Cargo steps.
 
 - **Supervisor tests in Docker** need `--privileged`: the Linux PID-reuse test steers `ns_last_pid`, and it fails
   rather than skips without it.

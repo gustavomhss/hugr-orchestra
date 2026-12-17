@@ -154,7 +154,7 @@ const fixture = serveForever({
       selected: { file: selected.file, recordID: selected.recordID, pid: Number(selected.handle.pid), member: selectedControl.member },
       sibling: { file: sibling.file, recordID: sibling.recordID, pid: Number(sibling.handle.pid) },
       uid: process.getuid?.(),
-      inheritedOmniVariables: Object.keys(process.env).filter((key) => key.toUpperCase().startsWith("HUGR_OMNI_")),
+      inheritedOmniVariables: Object.keys(process.env).filter((key) => key.toUpperCase().startsWith("HUGR_FABRIC_")),
     })))
     yield* Effect.addFinalizer(() => Effect.promise(() => new Promise<void>((resolve) => control.close(() => resolve()))))
   }),

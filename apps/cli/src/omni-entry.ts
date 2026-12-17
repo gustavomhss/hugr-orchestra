@@ -1,5 +1,5 @@
-// Compiled CLI only: load hugr-omni before the command graph, so a binary shipped without its addon and supervisor
-// fails at once, unless the invocation cannot spawn (--version, --help, db path; see omni-preflight.ts). Omni.locate() resolves them (HUGR_OMNI_*, next to the binary, then ../omni for the desktop's CLI).
+// Compiled CLI only: load hugr-fabric before the command graph, so a binary shipped without its addon and supervisor
+// fails at once, unless the invocation cannot spawn (--version, --help, db path; see omni-preflight.ts). Omni.locate() resolves them (HUGR_FABRIC_*, next to the binary, then ../omni for the desktop's CLI).
 // OMNI_ENABLED=false (a target without an omni build) and the flag off stay lazy.
 import { DesktopExpectedCLIVersionEnv, InstallationVersion } from "@orchestra/core/installation/version"
 import { desktopOwnedServePort, needsOmni } from "./omni-preflight"
@@ -55,7 +55,7 @@ async function main(args: string[]) {
       trace?.("omni-ready")
     } catch (error) {
       console.error(
-        `hugr-omni CLI preflight failed: ${error instanceof Error ? error.message : String(error)}\nReinstall this CLI with its addon and supervisor, or set HUGR_OMNI_ADDON and HUGR_OMNI_SUPERVISOR to matching files.`,
+        `hugr-fabric CLI preflight failed: ${error instanceof Error ? error.message : String(error)}\nReinstall this CLI with its addon and supervisor, or set HUGR_FABRIC_ADDON and HUGR_FABRIC_SUPERVISOR to matching files.`,
       )
       process.exit(1)
     }

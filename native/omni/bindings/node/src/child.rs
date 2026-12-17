@@ -15,7 +15,7 @@ use napi::Env;
 use napi::bindgen_prelude::{Either, Object};
 use napi_derive::napi;
 
-use hugr_omni::{Child, Chunk, Line, Lines, Output, PipeChild, PtyChild, PtySize, binding};
+use hugr_fabric::{Child, Chunk, Line, Lines, Output, PipeChild, PtyChild, PtySize, binding};
 
 use crate::convert::{self, Bytes, Cancel, ChunkJs, DroppedJs, Js, LineJs};
 use crate::{error, exec};
@@ -56,7 +56,7 @@ pub fn spawn(
         true => cmd.spawn_pty().map(Kid::Pty),
         false => cmd.spawn().map(Kid::Pipe),
     };
-    let kid = Arc::new(kid.map_err(|e| error::omni(&env, &e))?);
+    let kid = Arc::new(kid.map_err(|e| error::fabric(&env, &e))?);
     if let Some(owned) = error::owned(&env) {
         owned.add(&kid); // stopped when this JS environment goes away (H1)
     }
@@ -102,7 +102,7 @@ impl NativeChild {
             true => self.kid.lines().map(Reader::Lines),
             false => self.kid.output().map(Reader::Chunks),
         };
-        let reader = reader.map_err(|e| error::omni(&env, &e))?;
+        let reader = reader.map_err(|e| error::fabric(&env, &e))?;
         Ok(NativeStream {
             kid: Arc::clone(&self.kid),
             reader: Arc::new(Mutex::new(Some(reader))),
@@ -148,7 +148,7 @@ impl NativeChild {
             let (cols, rows) = (binding::pty_side("cols", cols)?, binding::pty_side("rows", rows)?);
             child.resize(PtySize { cols, rows })
         };
-        resize().map_err(|e| error::omni(&env, &e))
+        resize().map_err(|e| error::fabric(&env, &e))
     }
 
     /// Resolves at the root's exit. `index.js` calls it once, at spawn, and hands out that promise: while it is
@@ -190,11 +190,14 @@ impl NativeChild {
         let kid = Arc::clone(&self.kid);
         exec::promise(
             env,
-            async move { kid.freeze_member(hugr_omni::ControlMember { pid, birth }, paused).await },
+            async move {
+                kid.freeze_member(hugr_fabric::ControlMember { pid, birth }, paused)
+                    .await
+            },
             |outcome| match outcome {
-                hugr_omni::FreezeOutcome::Changed => "changed",
-                hugr_omni::FreezeOutcome::Refused => "refused",
-                hugr_omni::FreezeOutcome::Unknown => "unknown",
+                hugr_fabric::FreezeOutcome::Changed => "changed",
+                hugr_fabric::FreezeOutcome::Refused => "refused",
+                hugr_fabric::FreezeOutcome::Unknown => "unknown",
             },
         )
     }
@@ -233,7 +236,7 @@ impl NativeChild {
                 let (pid, birth) = token.split_once(':')?;
                 let pid = pid.parse::<u32>().ok()?;
                 let birth = birth.parse::<u64>().ok()?;
-                (token == format!("{pid}:{birth}")).then_some(hugr_omni::ControlMember { pid, birth })
+                (token == format!("{pid}:{birth}")).then_some(hugr_fabric::ControlMember { pid, birth })
             })
             .collect::<Option<Vec<_>>>()
             .ok_or_else(|| napi::Error::new(napi::Status::InvalidArg, "invalid control member token"))?;
@@ -242,8 +245,8 @@ impl NativeChild {
             outcomes
                 .into_iter()
                 .map(|outcome| match outcome {
-                    hugr_omni::SelectiveStopOutcome::Exited => "exited".to_string(),
-                    hugr_omni::SelectiveStopOutcome::Unknown => "unknown".to_string(),
+                    hugr_fabric::SelectiveStopOutcome::Exited => "exited".to_string(),
+                    hugr_fabric::SelectiveStopOutcome::Unknown => "unknown".to_string(),
                 })
                 .collect::<Vec<_>>()
         })
@@ -310,7 +313,7 @@ pub struct NativeStream {
     kid: Arc<Kid>,
     reader: Arc<Mutex<Option<Reader>>>,
     /// An error met after other items of a batch: the next `next()` rejects with it.
-    failed: Arc<Mutex<Option<hugr_omni::Error>>>,
+    failed: Arc<Mutex<Option<hugr_fabric::Error>>>,
 }
 
 #[napi]
@@ -371,7 +374,7 @@ impl NativeStream {
 }
 
 impl Reader {
-    async fn next(&mut self) -> Option<Result<Item, hugr_omni::Error>> {
+    async fn next(&mut self) -> Option<Result<Item, hugr_fabric::Error>> {
         match self {
             Reader::Chunks(output) => output.next().await.map(|r| r.map(Item::Chunk)),
             Reader::Lines(lines) => lines.next().await.map(|r| r.map(Item::Line)),

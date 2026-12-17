@@ -30,16 +30,16 @@ export async function build() {
   const files = git("ls-files", "-z").split("\0").filter((file) => /^(apps\/|packages\/|modules\/|native\/|tooling\/|assets\/|script\/|patches\/|bun.lock$|package.json$|\.github\/actions\/)/.test(file))
   if (!files.includes("native/omni/Cargo.lock") || !files.includes("modules/capability-assets/src/catalog.ts")) throw new Error("source manifest incomplete")
   const sourceHashes = Object.fromEntries(files.map((file) => [file, digest(path.join(ROOT, file))]))
-  const addon = process.env.HUGR_OMNI_ADDON
-  const supervisor = process.env.HUGR_OMNI_SUPERVISOR
+  const addon = process.env.HUGR_FABRIC_ADDON
+  const supervisor = process.env.HUGR_FABRIC_SUPERVISOR
   if (!addon || !supervisor || [addon, supervisor].some((file) => !existsSync(file) || !path.resolve(file).startsWith(path.join(ROOT, "native/omni/target/release") + path.sep))) throw new Error("desktop needs exact-source release native artifacts")
   const platform = win ? "win32-x64-msvc" : `${process.platform}-${process.arch}${process.platform === "linux" ? "-gnu" : ""}`
   const native = path.join(logs, "native", platform)
   mkdirSync(native, { recursive: true })
-  copyFileSync(addon, path.join(native, "hugr_omni.node"))
+  copyFileSync(addon, path.join(native, "hugr_fabric.node"))
   copyFileSync(supervisor, path.join(native, path.basename(supervisor)))
   // CLI builds resolve <root>/<platform>; Desktop staging also accepts the pair directly under <root>.
-  copyFileSync(addon, path.join(path.dirname(native), "hugr_omni.node"))
+  copyFileSync(addon, path.join(path.dirname(native), "hugr_fabric.node"))
   copyFileSync(supervisor, path.join(path.dirname(native), path.basename(supervisor)))
   // A Windows bundle's CLIs come prebuilt from a Linux producer (omni-desktop-smoke.yml windows-cli).
   if (win && !process.env.ORCHESTRA_CLI_PREBUILT_DIR) throw new Error("a Windows desktop needs ORCHESTRA_CLI_PREBUILT_DIR with its produced CLIs")
@@ -57,7 +57,7 @@ export async function build() {
   const bundle = process.platform === "darwin" ? path.join(unpacked, "HuGR Orchestra Beta.app/Contents") : unpacked
   const resources = path.join(bundle, process.platform === "darwin" ? "Resources" : "resources")
   const executable = path.join(bundle, process.platform === "darwin" ? "MacOS/HuGR Orchestra Beta" : win ? "HuGR Orchestra Beta.exe" : "ai.hugr.orchestra.beta")
-  if (!existsSync(executable) || digest(path.join(resources, "omni/hugr_omni.node")) !== digest(addon) || digest(path.join(resources, "omni", path.basename(supervisor))) !== digest(supervisor)) throw new Error("packaged Resources/omni differs from release inputs")
+  if (!existsSync(executable) || digest(path.join(resources, "omni/hugr_fabric.node")) !== digest(addon) || digest(path.join(resources, "omni", path.basename(supervisor))) !== digest(supervisor)) throw new Error("packaged Resources/omni differs from release inputs")
   const require = createRequire(createRequire(import.meta.url).resolve("electron-builder"))
   const asar = require("@electron/asar") as { extractFile(archive: string, file: string): Buffer }
   const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)])
@@ -83,7 +83,7 @@ export async function build() {
 
 export function provenance() {
   const manifest = JSON.parse(readFileSync(path.join(logs, "build.json"), "utf8")) as Awaited<ReturnType<typeof build>>
-  if (manifest.sourceSHA !== (process.env.DESKTOP_PR_HEAD || process.env.GITHUB_SHA) || digest(manifest.executable) !== manifest.executableSha256 || digest(path.join(manifest.resources, "app.asar")) !== manifest.archiveSha256 || digest(path.join(manifest.resources, "omni/hugr_omni.node")) !== manifest.addonSha256 || digest(path.join(manifest.resources, "omni", win ? "hugr-omni-supervisor.exe" : "hugr-omni-supervisor")) !== manifest.supervisorSha256) throw new Error("actual app provenance mismatch")
+  if (manifest.sourceSHA !== (process.env.DESKTOP_PR_HEAD || process.env.GITHUB_SHA) || digest(manifest.executable) !== manifest.executableSha256 || digest(path.join(manifest.resources, "app.asar")) !== manifest.archiveSha256 || digest(path.join(manifest.resources, "omni/hugr_fabric.node")) !== manifest.addonSha256 || digest(path.join(manifest.resources, "omni", win ? "hugr-fabric-supervisor.exe" : "hugr-fabric-supervisor")) !== manifest.supervisorSha256) throw new Error("actual app provenance mismatch")
   return manifest
 }
 

@@ -1,5 +1,5 @@
 /// <reference lib="esnext.disposable" />
-// hugr-omni — public TypeScript surface. Copy of docs/api-contract.md §1 (W00), with one typing addition (W18b, lead
+// hugr-fabric — public TypeScript surface. Copy of docs/api-contract.md §1 (W00), with one typing addition (W18b, lead
 // decision): the type of the output follows `text`. `string` unless `text: false`, then `Uint8Array`; no runtime change.
 
 /**
@@ -17,7 +17,7 @@ export function run(command: string, args?: readonly string[], options?: RunOpti
 
 /**
  * Starts a program and returns at once; stream its output, write to it, wait for it, stop its whole tree.
- * Startup failures (not found, bad cwd, invalid option) are thrown synchronously as `OmniError`.
+ * Startup failures (not found, bad cwd, invalid option) are thrown synchronously as `FabricError`.
  *
  * @example
  * await using server = spawn("npm", ["run", "dev"]);
@@ -37,17 +37,17 @@ export function spawn(command: string, args?: readonly string[], options?: Spawn
  * Where the native addon and the supervisor are (amendment WP-H). Optional: by default the addon is the installed
  * platform package and the supervisor sits next to it. Call it before the first `run()` or `spawn()`; it loads the
  * addon at once. Afterwards it throws `INVALID_ARGUMENT`. Resolution: `configure()`'s paths, then the variables
- * `HUGR_OMNI_ADDON` / `HUGR_OMNI_SUPERVISOR` as `process.env` holds them, then the platform package; a checkout's own
+ * `HUGR_FABRIC_ADDON` / `HUGR_FABRIC_SUPERVISOR` as `process.env` holds them, then the platform package; a checkout's own
  * build only when no path was given at all.
  *
  * @example
- * configure({ addon: "/opt/app/hugr_omni.node", supervisor: "/opt/app/hugr-omni-supervisor" });
+ * configure({ addon: "/opt/app/hugr_fabric.node", supervisor: "/opt/app/hugr-fabric-supervisor" });
  */
 export function configure(options: ConfigureOptions): void;
 export interface ConfigureOptions {
   /** Full path of the `.node` addon to load. */
   addon?: string;
-  /** Full path of `hugr-omni-supervisor` (`.exe` on Windows); the same for every JS environment of this process. */
+  /** Full path of `hugr-fabric-supervisor` (`.exe` on Windows); the same for every JS environment of this process. */
   supervisor?: string;
 }
 
@@ -181,7 +181,7 @@ export interface RunResult<D = string | Uint8Array> extends Exit {
   /** Complete; empty for a terminal and with `mergeStderr`. */
   stderr: D;
 }
-export class OmniError extends Error {
+export class FabricError extends Error {
   readonly code: "NOT_FOUND" | "NOT_EXECUTABLE" | "INVALID_CWD" | "INVALID_ARGUMENT"
                | "ABORTED" | "OUTPUT_LIMIT" | "CLOSED" | "IO";
   /** What `run()` collected, on `ABORTED` / `OUTPUT_LIMIT` / `IO`. */

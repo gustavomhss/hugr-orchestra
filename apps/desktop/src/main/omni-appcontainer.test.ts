@@ -17,8 +17,8 @@ const { OmniHost } = await import("./omni-host")
 test.skipIf(process.platform !== "win32")("the desktop server's sandboxed shell commands launch through its omni supervisor in AppContainer mode", async () => {
   // The owned `orchestra serve` child starts with this env; its loader then resolves its files.
   const env = OmniHost.sidecarEnv()
-  expect(env.HUGR_OMNI_SUPERVISOR).toBeTruthy()
-  expect(Omni.locate().supervisor).toBe(env.HUGR_OMNI_SUPERVISOR)
+  expect(env.HUGR_FABRIC_SUPERVISOR).toBeTruthy()
+  expect(Omni.locate().supervisor).toBe(env.HUGR_FABRIC_SUPERVISOR)
   const pwsh = Bun.which("pwsh")
   if (!pwsh) throw new Error("BLOCKED: pwsh unavailable")
   const directory = process.cwd()
@@ -30,7 +30,7 @@ test.skipIf(process.platform !== "win32")("the desktop server's sandboxed shell 
     Effect.runPromise,
   )
   if (command._tag !== "StandardCommand") throw new Error("expected one command")
-  expect(command.command).toBe(env.HUGR_OMNI_SUPERVISOR)
+  expect(command.command).toBe(env.HUGR_FABRIC_SUPERVISOR)
   expect(command.args.slice(0, 1)).toEqual(["--appcontainer"])
   expect(command.args.slice(command.args.indexOf("--app"), command.args.indexOf("--app") + 2)).toEqual(["--app", pwsh])
 })

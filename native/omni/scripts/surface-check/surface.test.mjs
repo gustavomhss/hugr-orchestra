@@ -28,9 +28,9 @@ export interface Child {
   stop(options?: { graceMs?: number }): Promise<void>;
 }
 `,
-  "crates/hugr-omni/src/lib.rs": `//! docs\nmod api;\nmod types;\n#[doc(hidden)]\npub mod binding;\n\npub use api::*;\n`,
-  "crates/hugr-omni/src/api/mod.rs": `mod command;\n\npub use crate::types::Child;\npub use command::Command;\n`,
-  "crates/hugr-omni/src/api/command.rs": `/// A command.
+  "crates/hugr-fabric/src/lib.rs": `//! docs\nmod api;\nmod types;\n#[doc(hidden)]\npub mod binding;\n\npub use api::*;\n`,
+  "crates/hugr-fabric/src/api/mod.rs": `mod command;\n\npub use crate::types::Child;\npub use command::Command;\n`,
+  "crates/hugr-fabric/src/api/command.rs": `/// A command.
 pub struct Command {
     req: u8,
 }
@@ -52,7 +52,7 @@ impl Command {
     pub(crate) fn helper(&self) {}
 }
 `,
-  "crates/hugr-omni/src/types.rs": `/// A child.
+  "crates/hugr-fabric/src/types.rs": `/// A child.
 pub struct Child {
     /// Pid.
     pub pid: u32,
@@ -77,8 +77,8 @@ Child | Child, Child.pid, Child.stop, Child.stop.graceMs | Child, Child.pid, Chi
 `,
   "bindings/node/index.js": `"use strict";\nconst { existsSync } = require("node:fs");\nmodule.exports = { run: () => existsSync(".") };\n`,
   "bindings/node/npm-names.cjs": readFileSync(join(here, "../../bindings/node/npm-names.cjs"), "utf8"),
-  "bindings/node/src/lib.rs": `//! binding\nuse hugr_omni::Command;\npub fn make() -> Command {\n    Command::new()\n}\n`,
-  "bindings/node/Cargo.toml": `[package]\nname = "x"\nversion = "0.0.0"\nedition = "2024"\n\n[dependencies]\n# a comment\nhugr-omni = "0.0.0"\nnapi = "3"\nnapi-derive = "3"\n\n[dev-dependencies]\ntokio = "1"\n\n[build-dependencies]\nnapi-build = "2"\n`,
+  "bindings/node/src/lib.rs": `//! binding\nuse hugr_fabric::Command;\npub fn make() -> Command {\n    Command::new()\n}\n`,
+  "bindings/node/Cargo.toml": `[package]\nname = "x"\nversion = "0.0.0"\nedition = "2024"\n\n[dependencies]\n# a comment\nhugr-fabric = "0.0.0"\nnapi = "3"\nnapi-derive = "3"\n\n[dev-dependencies]\ntokio = "1"\n\n[build-dependencies]\nnapi-build = "2"\n`,
 };
 
 /** A repository in a temp directory: CLEAN with `edits` applied (`path -> (text) => text`, or a string, or null to delete). */
@@ -123,11 +123,11 @@ test("parity: an option added to the TypeScript surface only fails and names it"
 });
 
 test("parity: a method added to the Rust API only fails and names it", () => {
-  expects(parity({ "crates/hugr-omni/src/api/command.rs": (t) => t.replace("    pub(crate) fn", "    /// d\n    pub fn detach(&self) {}\n\n    pub(crate) fn") }), 1, "Rust public item `Command::detach`");
+  expects(parity({ "crates/hugr-fabric/src/api/command.rs": (t) => t.replace("    pub(crate) fn", "    /// d\n    pub fn detach(&self) {}\n\n    pub(crate) fn") }), 1, "Rust public item `Command::detach`");
 });
 
 test("parity: a field added to an exported Rust struct fails and names it", () => {
-  expects(parity({ "crates/hugr-omni/src/types.rs": (t) => t.replace("    pub pid: u32,", "    pub pid: u32,\n    pub extra: u32,") }), 1, "`Child.extra`");
+  expects(parity({ "crates/hugr-fabric/src/types.rs": (t) => t.replace("    pub pid: u32,", "    pub pid: u32,\n    pub extra: u32,") }), 1, "`Child.extra`");
 });
 
 test("parity: a map entry for an item that does not exist fails and names it", () => {
@@ -161,7 +161,7 @@ test("parity: a name the glossary cites but no item carries fails and names it",
 
 test("parity: an excluded capability in either language fails and names the word", () => {
   expects(parity({ "bindings/node/index.d.ts": (t) => t.replace("cwd?: string", "cwd?: string; shell?: boolean") }), 1, 'excluded word "shell"');
-  expects(parity({ "crates/hugr-omni/src/api/command.rs": (t) => t.replace("    pub(crate) fn", "    pub fn use_shell(&self) {}\n\n    pub(crate) fn") }), 1, 'excluded word "shell"');
+  expects(parity({ "crates/hugr-fabric/src/api/command.rs": (t) => t.replace("    pub(crate) fn", "    pub fn use_shell(&self) {}\n\n    pub(crate) fn") }), 1, 'excluded word "shell"');
 });
 
 test("parity: an item placed in two concepts fails and names it", () => {
@@ -176,32 +176,32 @@ test("parity: an input that cannot be read exits 2 and names the file or the con
   expects(parity({ "docs/api-contract.md": "# no glossary here\n" }), 2, "Glossary");
   expects(parity({ "scripts/surface-check/parity.txt": null }), 2, "parity.txt");
   expects(parity({ "scripts/surface-check/parity.txt": "[excluded]\nshell | x\n" }), 2, "[parity]");
-  expects(parity({ "crates/hugr-omni/src/lib.rs": null }), 2, "lib.rs");
-  expects(parity({ "crates/hugr-omni/src/api/mod.rs": (t) => `${t}pub use crate::types::Ghost;\n` }), 2, "`Ghost` is exported but defined nowhere");
-  expects(parity({ "crates/hugr-omni/src/lib.rs": (t) => `${t}pub mod extra;\n` }), 2, "pub mod extra", "does not understand");
+  expects(parity({ "crates/hugr-fabric/src/lib.rs": null }), 2, "lib.rs");
+  expects(parity({ "crates/hugr-fabric/src/api/mod.rs": (t) => `${t}pub use crate::types::Ghost;\n` }), 2, "`Ghost` is exported but defined nowhere");
+  expects(parity({ "crates/hugr-fabric/src/lib.rs": (t) => `${t}pub mod extra;\n` }), 2, "pub mod extra", "does not understand");
 });
 
 test("parity: a glob re-export other than `pub use api::*` is refused, so a type it would export cannot hide", () => {
-  const extra = { "crates/hugr-omni/src/types.rs": (t) => `${t}\n/// Extra.\npub struct Extra {\n    pub x: u32,\n}\n` };
-  expects(parity({ ...extra, "crates/hugr-omni/src/api/mod.rs": (t) => `${t}pub use crate::types::*;\n` }), 2, "is a glob", "api/mod.rs");
-  expects(parity({ ...extra, "crates/hugr-omni/src/lib.rs": (t) => `${t}pub use crate::types::*;\n` }), 2, "is a glob", "lib.rs");
-  expects(parity({ "crates/hugr-omni/src/api/mod.rs": (t) => `${t}pub use api::*;\n` }), 2, "is a glob");
+  const extra = { "crates/hugr-fabric/src/types.rs": (t) => `${t}\n/// Extra.\npub struct Extra {\n    pub x: u32,\n}\n` };
+  expects(parity({ ...extra, "crates/hugr-fabric/src/api/mod.rs": (t) => `${t}pub use crate::types::*;\n` }), 2, "is a glob", "api/mod.rs");
+  expects(parity({ ...extra, "crates/hugr-fabric/src/lib.rs": (t) => `${t}pub use crate::types::*;\n` }), 2, "is a glob", "lib.rs");
+  expects(parity({ "crates/hugr-fabric/src/api/mod.rs": (t) => `${t}pub use api::*;\n` }), 2, "is a glob");
 });
 
 test("parity: public syntax the Rust reader does not understand is refused, not skipped", () => {
-  const inImpl = (line) => ({ "crates/hugr-omni/src/api/command.rs": (t) => t.replace("    pub(crate) fn", `    ${line}\n\n    pub(crate) fn`) });
+  const inImpl = (line) => ({ "crates/hugr-fabric/src/api/command.rs": (t) => t.replace("    pub(crate) fn", `    ${line}\n\n    pub(crate) fn`) });
   expects(parity(inImpl('pub extern "C" fn ffi(&self) {}')), 2, "does not understand", "impl Command");
   expects(parity(inImpl("pub const LIMIT: u32 = 1;")), 2, "pub const LIMIT");
   expects(parity(inImpl("pub type Out = u32;")), 2, "pub type Out");
-  expects(parity({ "crates/hugr-omni/src/lib.rs": (t) => `${t}pub extern "C" fn ffi() {}\n` }), 2, "pub extern");
-  expects(parity({ "crates/hugr-omni/src/lib.rs": (t) => `${t}pub static GLOBAL: u32 = 1;\n` }), 2, "pub static");
-  expects(parity({ "crates/hugr-omni/src/types.rs": (t) => `${t}\n#[macro_export]\nmacro_rules! m {\n    () => {};\n}\n` }), 2, "exported macro");
-  expects(parity({ "crates/hugr-omni/src/types.rs": (t) => t.replace("pub struct Child {\n    /// Pid.\n    pub pid: u32,\n}", "pub struct Child(pub u32);") }), 2, "tuple struct Child has a public field");
-  expects(parity({ "crates/hugr-omni/src/types.rs": (t) => t.replace("    pub pid: u32,", "    pub pid: u32,\n    pub unsafe fn nope() {}") }), 2, "in struct Child");
+  expects(parity({ "crates/hugr-fabric/src/lib.rs": (t) => `${t}pub extern "C" fn ffi() {}\n` }), 2, "pub extern");
+  expects(parity({ "crates/hugr-fabric/src/lib.rs": (t) => `${t}pub static GLOBAL: u32 = 1;\n` }), 2, "pub static");
+  expects(parity({ "crates/hugr-fabric/src/types.rs": (t) => `${t}\n#[macro_export]\nmacro_rules! m {\n    () => {};\n}\n` }), 2, "exported macro");
+  expects(parity({ "crates/hugr-fabric/src/types.rs": (t) => t.replace("pub struct Child {\n    /// Pid.\n    pub pid: u32,\n}", "pub struct Child(pub u32);") }), 2, "tuple struct Child has a public field");
+  expects(parity({ "crates/hugr-fabric/src/types.rs": (t) => t.replace("    pub pid: u32,", "    pub pid: u32,\n    pub unsafe fn nope() {}") }), 2, "in struct Child");
 });
 
 test("parity: a method added through a qualified impl is seen; one the reader cannot place is refused", () => {
-  const append = (text) => ({ "crates/hugr-omni/src/api/command.rs": (t) => `${t}\n${text}\n` });
+  const append = (text) => ({ "crates/hugr-fabric/src/api/command.rs": (t) => `${t}\n${text}\n` });
   expects(parity(append("impl crate::api::Command {\n    pub fn shell(&self) {}\n}")), 1, "`Command::shell`");
   expects(parity(append("impl api::Command {\n    pub fn shell(&self) {}\n}")), 1, "`Command::shell`");
   expects(parity(append("impl<T> crate::api::Command<T> {\n    pub fn extra(&self) {}\n}")), 1, "`Command::extra`");
@@ -215,34 +215,34 @@ test("parity: a method added through a qualified impl is seen; one the reader ca
 });
 
 test("parity: code pulled in by include!, #[path] or a non-.rs file is refused, since the reader would not see it", () => {
-  const append = (text) => ({ "crates/hugr-omni/src/api/command.rs": (t) => `${t}\n${text}\n` });
+  const append = (text) => ({ "crates/hugr-fabric/src/api/command.rs": (t) => `${t}\n${text}\n` });
   const ext = "impl Command {\n    pub fn shell(self) -> Self {\n        self\n    }\n}\n";
-  expects(parity({ ...append('include!("command_ext.in");'), "crates/hugr-omni/src/api/command_ext.in": ext }), 2, "command_ext.in", "not .rs");
+  expects(parity({ ...append('include!("command_ext.in");'), "crates/hugr-fabric/src/api/command_ext.in": ext }), 2, "command_ext.in", "not .rs");
   expects(parity(append('include!("command_ext.rs");')), 2, "pulls in code this reader does not see");
   expects(parity(append('const S: &str = include_str!("data.txt");')), 2, "include! and #[path] are refused");
   expects(parity(append('include_bytes!("data.bin");')), 2, "pulls in code");
   expects(parity(append('#[path = "elsewhere.rs"]\nmod elsewhere;')), 2, "#[path]");
   expects(parity(append('#[cfg_attr(unix, path = "unix.rs")]\nmod platform;')), 2, "#[path]");
-  expects(parity({ "crates/hugr-omni/src/api/notes.md": "# a note\n" }), 2, "notes.md", "not .rs");
+  expects(parity({ "crates/hugr-fabric/src/api/notes.md": "# a note\n" }), 2, "notes.md", "not .rs");
   expects(parity(append('fn helper() {\n    let _path = "x";\n}')), 0);
 });
 
 test("parity: a module named tests is skipped only under #[cfg(test)]; otherwise it is library code and is read", () => {
   const ext = "impl Command {\n    /// Shell.\n    pub fn shell(&mut self) -> &mut Self {\n        self\n    }\n}\n";
-  const declared = (attr) => ({ "crates/hugr-omni/src/api/mod.rs": (t) => `${t}${attr}mod tests;\n`, "crates/hugr-omni/src/api/tests.rs": ext });
+  const declared = (attr) => ({ "crates/hugr-fabric/src/api/mod.rs": (t) => `${t}${attr}mod tests;\n`, "crates/hugr-fabric/src/api/tests.rs": ext });
   expects(parity(declared("")), 1, "`Command::shell`");
   expects(parity(declared("#[allow(dead_code)]\n")), 1, "`Command::shell`");
-  expects(parity({ "crates/hugr-omni/src/api/mod.rs": (t) => `${t}mod tests;\n`, "crates/hugr-omni/src/api/tests/mod.rs": "mod more;\n", "crates/hugr-omni/src/api/tests/more.rs": ext }), 1, "`Command::shell`");
+  expects(parity({ "crates/hugr-fabric/src/api/mod.rs": (t) => `${t}mod tests;\n`, "crates/hugr-fabric/src/api/tests/mod.rs": "mod more;\n", "crates/hugr-fabric/src/api/tests/more.rs": ext }), 1, "`Command::shell`");
   expects(parity(declared("#[cfg(test)]\n")), 0);
   expects(parity(declared("#[cfg(test)]\n#[allow(dead_code)]\n")), 0);
-  expects(parity({ "crates/hugr-omni/src/api/mod.rs": (t) => `${t}#[cfg(test)]\nmod tests;\n`, "crates/hugr-omni/src/api/tests/mod.rs": "mod more;\n", "crates/hugr-omni/src/api/tests/more.rs": ext, "crates/hugr-omni/src/api/tests/data.txt": "x" }), 0);
+  expects(parity({ "crates/hugr-fabric/src/api/mod.rs": (t) => `${t}#[cfg(test)]\nmod tests;\n`, "crates/hugr-fabric/src/api/tests/mod.rs": "mod more;\n", "crates/hugr-fabric/src/api/tests/more.rs": ext, "crates/hugr-fabric/src/api/tests/data.txt": "x" }), 0);
 });
 
 test("parity: an impl header wrapped onto a where clause is still read, and an impl of another type that mentions an exported one is not mistaken for it", () => {
   const wrapped = (t) =>
     t.replace("impl Child {\n    /// Stops.\n    pub fn stop(&self) {}\n}", "impl Child\nwhere\n    Self: Sized,\n{\n    /// Stops.\n    pub fn stop(&self) {}\n\n    /// More.\n    pub fn extra(&self) {}\n}");
-  expects(parity({ "crates/hugr-omni/src/types.rs": wrapped }), 1, "`Child::extra`");
-  expects(parity({ "crates/hugr-omni/src/types.rs": (t) => `${t}\nstruct Other;\n\nimpl Other {\n    pub fn holds(&self, _c: Child) {}\n}\n` }), 0);
+  expects(parity({ "crates/hugr-fabric/src/types.rs": wrapped }), 1, "`Child::extra`");
+  expects(parity({ "crates/hugr-fabric/src/types.rs": (t) => `${t}\nstruct Other;\n\nimpl Other {\n    pub fn holds(&self, _c: Child) {}\n}\n` }), 0);
 });
 
 test("binding: the clean tree passes", () => {
@@ -299,7 +299,7 @@ test("binding: every spelling of a std path reaching process fails, written out 
   expects(binding(rs("use std::{process::Command")), 2, "never closed by `;`");
   expects(binding(rs("use std::{process::Command;")), 2, "cannot read the use declaration");
   expects(binding(rs("use std::{process::Command, ?};")), 2, "cannot read the use declaration");
-  expects(binding(rs("use std::{sync::Arc, time::Duration, collections::HashMap};\nuse std::io::Write;\nuse hugr_omni::Command as Core;")), 0);
+  expects(binding(rs("use std::{sync::Arc, time::Duration, collections::HashMap};\nuse std::io::Write;\nuse hugr_fabric::Command as Core;")), 0);
   expects(binding({ "bindings/node/build.rs": 'fn main() { std::process::exit(0); }\n' }), 1, "bindings/node/build.rs:1");
   expects(binding({ "bindings/node/build.rs": "fn main() {}\n" }), 0);
 });
@@ -334,7 +334,7 @@ test("binding: JavaScript run through Node-API is refused: run_script, and the J
   expects(binding(rs('const SCRIPT: &str = "setTimeout(() => child.stop(), 5)";')), 1, "setTimeout");
   expects(binding(rs('const SCRIPT: &str = "process.getBuiltinModule(\'node:os\')";')), 1, "getBuiltinModule");
   expects(binding({ "bindings/node/index.js": (t) => `${t}const cp = process.getBuiltinModule("node:child_process");\n` }), 1, "index.js:4");
-  expects(binding(rs('const NAME: &str = "hugr-omni";')), 0);
+  expects(binding(rs('const NAME: &str = "hugr-fabric";')), 0);
 });
 
 test("binding: more JavaScript process and timer APIs fail, and a require or import with a computed argument is refused", () => {

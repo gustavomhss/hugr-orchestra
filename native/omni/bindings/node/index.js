@@ -40,9 +40,9 @@ function linuxLibc() {
 /** This process's key in PLATFORMS: `<platform>-<arch>`, plus `-<libc>` on Linux. */
 const platformKey = () => `${process.platform}-${process.arch}${process.platform === "linux" ? `-${linuxLibc()}` : ""}`;
 
-/** This checkout's Cargo build (`cargo build -p hugr-omni-node`), or `undefined`. */
+/** This checkout's Cargo build (`cargo build -p hugr-fabric-node`), or `undefined`. */
 function checkoutBuild() {
-  const file = { darwin: "libhugr_omni_node.dylib", win32: "hugr_omni_node.dll" }[process.platform] ?? "libhugr_omni_node.so";
+  const file = { darwin: "libhugr_fabric_node.dylib", win32: "hugr_fabric_node.dll" }[process.platform] ?? "libhugr_fabric_node.so";
   const target = process.env.CARGO_TARGET_DIR ?? join(__dirname, "..", "..", "target");
   return ["debug", "release"].map((profile) => join(target, profile, file)).find((path) => existsSync(path));
 }
@@ -59,28 +59,28 @@ function platformPackage(id) {
 const given = (path) => (typeof path === "string" && path !== "" ? path : undefined);
 
 /**
- * The addon, in this order (frozen, WP-H): `configure({ addon })`; `HUGR_OMNI_ADDON` as JS sees it; the installed platform
+ * The addon, in this order (frozen, WP-H): `configure({ addon })`; `HUGR_FABRIC_ADDON` as JS sees it; the installed platform
  * package; this checkout's Cargo build, only when nothing explicit was given (no `configure()` path, no variable), so a
  * bundle that baked a checkout's `__dirname` never picks that checkout up.
  */
 function addonLocation() {
-  const explicit = given(config.addon) ?? given(process.env.HUGR_OMNI_ADDON);
+  const explicit = given(config.addon) ?? given(process.env.HUGR_FABRIC_ADDON);
   if (explicit !== undefined) return { path: explicit };
   const platform = platformKey();
   const id = PLATFORMS[platform];
   const installed = platformPackage(id);
   if (installed !== undefined) {
-    return { path: installed, supervisor: join(dirname(installed), `hugr-omni-supervisor${process.platform === "win32" ? ".exe" : ""}`) };
+    return { path: installed, supervisor: join(dirname(installed), `hugr-fabric-supervisor${process.platform === "win32" ? ".exe" : ""}`) };
   }
   const built = config.explicit ? undefined : checkoutBuild();
   if (built !== undefined) return { path: built };
   if (id === undefined) {
-    throw new Error(`hugr-omni: ${platform} is not supported. Supported: ${Object.values(PLATFORMS).join(", ")}.`);
+    throw new Error(`hugr-fabric: ${platform} is not supported. Supported: ${Object.values(PLATFORMS).join(", ")}.`);
   }
   throw new Error(
-    `hugr-omni: the package ${nativePackageName(id)} (the native addon for ${platform}) is not installed. Reinstall hugr-omni with optional ` +
+    `hugr-fabric: the package ${nativePackageName(id)} (the native addon for ${platform}) is not installed. Reinstall hugr-fabric with optional ` +
       `dependencies enabled (no --omit=optional / --no-optional). ` +
-      "In a checkout, run `cargo build -p hugr-omni-node`; configure({ addon }) or HUGR_OMNI_ADDON sets the path.",
+      "In a checkout, run `cargo build -p hugr-fabric-node`; configure({ addon }) or HUGR_FABRIC_ADDON sets the path.",
   );
 }
 /** What `configure()` was given; `explicit`: it was given a path, so the checkout fallback is off. */
@@ -98,18 +98,18 @@ function load() {
     process.dlopen(addon, path);
   } catch (e) {
     // Windows' LoadLibrary message does not name the file; say which one, whatever the OS.
-    throw new Error(`hugr-omni could not load its native addon ${path}: ${e instanceof Error ? e.message : e}`, { cause: e });
+    throw new Error(`hugr-fabric could not load its native addon ${path}: ${e instanceof Error ? e.message : e}`, { cause: e });
   }
-  addon.exports.setup(OmniError); // the addon throws and rejects with this class
+  addon.exports.setup(FabricError); // the addon throws and rejects with this class
   [native, loadedFrom] = [addon.exports, path];
   // Caller paths win over the installed package's supervisor. A custom/extracted addon grants no sibling trust.
-  const supervisor = given(config.supervisor) ?? given(process.env.HUGR_OMNI_SUPERVISOR);
+  const supervisor = given(config.supervisor) ?? given(process.env.HUGR_FABRIC_SUPERVISOR);
   if (supervisor !== undefined) native.configure(supervisor);
   else if (packagedSupervisor !== undefined) native.configureDefault(packagedSupervisor);
   return native;
 }
 /** `INVALID_ARGUMENT` from this file (the addon may not be loaded yet). */
-const refused = (message) => new OmniError("INVALID_ARGUMENT", `INVALID_ARGUMENT: ${message}`);
+const refused = (message) => new FabricError("INVALID_ARGUMENT", `INVALID_ARGUMENT: ${message}`);
 
 /** Where the addon and the supervisor are (WP-H); only before the first `run()` or `spawn()`. Loads the addon now. */
 function configure(options) {
@@ -130,10 +130,10 @@ function configure(options) {
   if (native === undefined) load();
   else if (options.supervisor !== undefined) native.configure(options.supervisor);
 }
-class OmniError extends Error {
+class FabricError extends Error {
   constructor(code, message, result) {
     super(message);
-    this.name = "OmniError";
+    this.name = "FabricError";
     this.code = code;
     if (result != null) this.result = result;
   }
@@ -381,7 +381,7 @@ module.exports = {
   quarantineProtectedAvailable, quarantineProtectedRename, quarantineProtectedRestore, quarantineProtectedRestoreAvailable,
   quarantineProtectedDisposeBatch, quarantineProtectedDisposeBatchAvailable,
   quarantineDisposeAvailable, quarantineDisposeBatchAvailable, quarantineRenameExclusiveAvailable,
-  run, spawn, configure, OmniError, protectProcessMemory, socketPeerIdentity, socketPeerAvailable,
+  run, spawn, configure, FabricError, protectProcessMemory, socketPeerIdentity, socketPeerAvailable,
 };
 module.exports.protectedBlobIdentity = quarantineOperation("protectedBlobIdentity");
 module.exports.protectedBlobRead = protectedBlobReader("protectedBlobRead", "Protected blob primitive unavailable");

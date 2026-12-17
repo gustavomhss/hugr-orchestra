@@ -22,7 +22,7 @@ const fixtureCLI = join(desktopRoot, "../cli/test/activity-freeze-sidecar.fixtur
 let childStage = "entry"
 
 function requireHostedEnvironment() {
-  const required = ["ORCHESTRA_ACTIVITY_SIDECAR_CI", "HUGR_OMNI_ADDON", "HUGR_OMNI_SUPERVISOR", "ORCHESTRA_ACTIVITY_SIDECAR_WORKLOAD_UID"]
+  const required = ["ORCHESTRA_ACTIVITY_SIDECAR_CI", "HUGR_FABRIC_ADDON", "HUGR_FABRIC_SUPERVISOR", "ORCHESTRA_ACTIVITY_SIDECAR_WORKLOAD_UID"]
   const missing = required.filter((key) => !process.env[key])
   if (process.platform !== "linux" || missing.length || process.env.ORCHESTRA_ACTIVITY_SIDECAR_CI !== "1" || process.env.CI !== "true" ||
     process.env.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER !== "strict" || process.getuid?.() === 0)

@@ -7,7 +7,7 @@ other requirement and the existing measurement thresholds. Do not restage, retag
 For other versions follow the full procedure below.
 
 Use [Fabric main](https://github.com/gustavomhss/hugr-fabric) for source, review, CI, package
-artifacts and release tags. Orchestra consumes a [pinned copy](skills/omni-release/references/mirror.md).
+artifacts and release tags. Orchestra consumes a [pinned copy](skills/fabric-release/references/mirror.md).
 Its sync schedule and consumer builds have no role in release approval.
 [HANDOFF.md](HANDOFF.md) records current state, while
 [CHANGELOG.md](CHANGELOG.md) describes released behavior for users.

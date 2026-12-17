@@ -40,8 +40,8 @@ export async function denoInstalledProbe(
   const runtimeBinary = await executableHeader(executable, process.platform, nativeCPU)
   const bin = await realpath(join(payload, "bin"))
   const paths = {
-    addon: join(bin, "hugr_omni.node"),
-    supervisor: join(bin, `hugr-omni-supervisor${process.platform === "win32" ? ".exe" : ""}`),
+    addon: join(bin, "hugr_fabric.node"),
+    supervisor: join(bin, `hugr-fabric-supervisor${process.platform === "win32" ? ".exe" : ""}`),
   }
   const host = { os: process.platform, cpu: nativeCPU, machine: nativeMachine,
     ...(hardware ? { hardware: { query: "hw.cputype", value: hardware.stdout.trim() } } : {}) }
@@ -148,7 +148,7 @@ try {
 } catch (error) {
   console.error("INSTALLED_DENO_COMPANION_PROBE_FAILED: " + JSON.stringify({ stage, paths, identity,
     identityValidated, configured, expectedVersion, observed, error: String(error),
-    nativeError: !!omni && error instanceof omni.OmniError,
+    nativeError: !!omni && error instanceof omni.FabricError,
     errorName: error?.name ?? null, errorCode: error?.code ?? null,
     errorMessage: error instanceof Error ? error.message : String(error) }))
   Deno.exitCode = 1
@@ -197,15 +197,15 @@ try {
     const identity = (value: Record<string, unknown>) => Object.fromEntries(Object.entries(value)
       .filter(([key]) => !["pid", "denoDir"].includes(key)))
     // Addon dlopen errors are wrapped before setup(); supervisor errors must be
-    // actual native OmniError/IO during spawn, after identity and configure succeed.
+    // actual native FabricError/IO during spawn, after identity and configure succeed.
     const companionFailure = (failure: Record<string, unknown>, member: "addon" | "supervisor") =>
       failure.stage === (member === "addon" ? "configure" : "spawn") &&
       failure.identityValidated === true && failure.expectedVersion === "2.9.7" &&
       failure.configured === (member === "supervisor") && typeof failure.errorMessage === "string" &&
       (member === "addon" ? failure.nativeError === false && failure.errorName === "Error" &&
-        failure.errorMessage.startsWith(`hugr-omni could not load its native addon ${paths.addon}:`)
-        : failure.nativeError === true && failure.errorName === "OmniError" && failure.errorCode === "IO" &&
-          /^IO: (cannot start the hugr-omni supervisor: |the hugr-omni supervisor \(generation \d+\) did not start: )/.test(failure.errorMessage))
+        failure.errorMessage.startsWith(`hugr-fabric could not load its native addon ${paths.addon}:`)
+        : failure.nativeError === true && failure.errorName === "FabricError" && failure.errorCode === "IO" &&
+          /^IO: (cannot start the hugr-fabric supervisor: |the hugr-fabric supervisor \(generation \d+\) did not start: )/.test(failure.errorMessage))
     const receipt = positive(first)
     const wrongVersion = await admission("2.9.6")
     const versionFailure = negative(wrongVersion)

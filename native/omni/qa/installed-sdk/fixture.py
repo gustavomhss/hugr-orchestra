@@ -136,8 +136,8 @@ def tree(registry, depth, notify=None, ready=None):
         os.close(notify)
     else:
         event = {"event": "tree-ready", "members": members}
-        print("OMNI_READY " + json.dumps(event), flush=True)
-        print("OMNI_TREE_STDERR", file=sys.stderr, flush=True)
+        print("FABRIC_READY " + json.dumps(event), flush=True)
+        print("FABRIC_TREE_STDERR", file=sys.stderr, flush=True)
         if ready:
             pending = ready + ".pending"
             Path(pending).write_text(json.dumps(event))
@@ -153,7 +153,7 @@ def tty(registry):
     def on_resize(number, _frame):
         size = os.get_terminal_size(0)
         event = {"signal": signal.Signals(number).name, "cols": size.columns, "rows": size.lines}
-        data = ("OMNI_RESIZED " + json.dumps(event) + "\n").encode()
+        data = ("FABRIC_RESIZED " + json.dumps(event) + "\n").encode()
         # Avoid re-entering Python's buffered stdout from a signal handler.
         if os.write(1, data) != len(data):
             raise RuntimeError("Incomplete PTY resize marker")
@@ -162,14 +162,14 @@ def tty(registry):
     size = os.get_terminal_size(0)
     event = {"event": "pty-ready", "members": [member], "tty": [os.isatty(fd) for fd in (0, 1, 2)],
              "cols": size.columns, "rows": size.lines}
-    print("OMNI_READY " + json.dumps(event), flush=True)
+    print("FABRIC_READY " + json.dumps(event), flush=True)
     for line in sys.stdin:
         command = line.rstrip("\r\n")
         if command == "ping-installed-sdk":
-            print("OMNI_PONG installed-sdk", flush=True)
+            print("FABRIC_PONG installed-sdk", flush=True)
         elif command == "size":
             size = os.get_terminal_size(0)
-            print("OMNI_SIZE " + json.dumps({"cols": size.columns, "rows": size.lines}), flush=True)
+            print("FABRIC_SIZE " + json.dumps({"cols": size.columns, "rows": size.lines}), flush=True)
         else:
             raise RuntimeError("Unexpected PTY input: " + command)
 

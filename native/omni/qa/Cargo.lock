@@ -15,6 +15,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
+name = "fabric-proto"
+version = "0.1.0"
+
+[[package]]
+name = "fabric-qa"
+version = "0.0.0"
+dependencies = [
+ "hugr-fabric",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "futures-core"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -27,11 +41,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1944426bf7d03f1d14f708785e4b33efd750b36d48a157b836b3efc15ede8e1d"
 
 [[package]]
-name = "hugr-omni"
+name = "hugr-fabric"
 version = "0.1.0"
 dependencies = [
+ "fabric-proto",
  "libc",
- "omni-proto",
  "sysinfo",
  "tokio",
  "tokio-util",
@@ -93,20 +107,6 @@ checksum = "33fafba39597d6dc1fb709123dfa8289d39406734be322956a69f0931c73bb15"
 dependencies = [
  "libc",
  "objc2-core-foundation",
-]
-
-[[package]]
-name = "omni-proto"
-version = "0.1.0"
-
-[[package]]
-name = "omni-qa"
-version = "0.0.0"
-dependencies = [
- "hugr-omni",
- "serde",
- "serde_json",
- "tokio",
 ]
 
 [[package]]

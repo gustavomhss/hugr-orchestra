@@ -12,10 +12,10 @@ const { enable } = require("../shell.cjs");
 // The separate installed acceptance proves real systemd sessions and terminal behavior.
 assert.equal(process.platform, "linux", "run shell guard tests in the Actions Linux gate");
 const quote = (value) => "'" + value.replaceAll("'", "'\\''") + "'";
-const READY = "OMNI_GUARD_READY";
+const READY = "FABRIC_GUARD_READY";
 
 async function fixture(t, { profile = false } = {}) {
-  const root = await fs.mkdtemp(join(tmpdir(), "omni-guard-"));
+  const root = await fs.mkdtemp(join(tmpdir(), "fabric-guard-"));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const home = join(root, "home ' $ literal");
   const stateDir = join(root, "state ' $ literal");
@@ -24,18 +24,18 @@ async function fixture(t, { profile = false } = {}) {
   await fs.writeFile(binary, [
     "#!/bin/sh",
     "set -eu",
-    'printf "%s\\n" "$1" >> "$OMNI_GUARD_CALLS"',
+    'printf "%s\\n" "$1" >> "$FABRIC_GUARD_CALLS"',
     'case "$1" in',
-    '  session-probe) exit "${OMNI_GUARD_PROBE:-0}" ;;',
+    '  session-probe) exit "${FABRIC_GUARD_PROBE:-0}" ;;',
     "  session)",
     "    shift",
     '    [ "$1" = --state-dir ] || exit 98',
-    '    [ "$2" = "$OMNI_GUARD_STATE" ] || exit 97',
+    '    [ "$2" = "$FABRIC_GUARD_STATE" ] || exit 97',
     "    shift 2",
     '    [ "$1" = -- ] || exit 96',
     "    shift",
-    '    if [ "${OMNI_GUARD_SESSION_EXIT+x}" = x ]; then exit "$OMNI_GUARD_SESSION_EXIT"; fi',
-    "    export OMNI_GUARD_PROBE=10",
+    '    if [ "${FABRIC_GUARD_SESSION_EXIT+x}" = x ]; then exit "$FABRIC_GUARD_SESSION_EXIT"; fi',
+    "    export FABRIC_GUARD_PROBE=10",
     '    exec "$@"',
     "    ;;",
     "  *) exit 95 ;;",
@@ -43,8 +43,8 @@ async function fixture(t, { profile = false } = {}) {
     "",
   ].join("\n"), { mode: 0o700 });
   await fs.writeFile(join(home, ".bashrc"), [
-    'printf "%s\\n" startup >> "$OMNI_GUARD_USER"',
-    'printf "%s\\n" "$-" >> "$OMNI_GUARD_FLAGS"',
+    'printf "%s\\n" startup >> "$FABRIC_GUARD_USER"',
+    'printf "%s\\n" "$-" >> "$FABRIC_GUARD_FLAGS"',
     profile ? '. "$HOME/.bash_profile"' : ":",
     'printf "%s\\n" ' + READY,
     "",
@@ -53,10 +53,10 @@ async function fixture(t, { profile = false } = {}) {
   await enable({ home, stateDir, binary, probe: { supported: true } });
   const env = {
     ...process.env, HOME: home, SHELL: "/bin/sh", TERM: "dumb", PS1: "", PS2: "",
-    OMNI_GUARD_CALLS: join(root, "calls"), OMNI_GUARD_USER: join(root, "user"),
-    OMNI_GUARD_FLAGS: join(root, "flags"), OMNI_GUARD_STATE: stateDir,
+    FABRIC_GUARD_CALLS: join(root, "calls"), FABRIC_GUARD_USER: join(root, "user"),
+    FABRIC_GUARD_FLAGS: join(root, "flags"), FABRIC_GUARD_STATE: stateDir,
   };
-  for (const name of ["_HUGR_OMNI_ATTEMPT_PID", "BASH_ENV", "ENV", "SHELLOPTS", "BASHOPTS", "BASH_EXECUTION_STRING", "PROMPT_COMMAND"]) delete env[name];
+  for (const name of ["_HUGR_FABRIC_ATTEMPT_PID", "BASH_ENV", "ENV", "SHELLOPTS", "BASHOPTS", "BASH_EXECUTION_STRING", "PROMPT_COMMAND"]) delete env[name];
   return { root, home, binary, env };
 }
 
@@ -69,7 +69,7 @@ async function lines(path) {
 
 async function terminal(f, { flags = ["-i"], forged = false, env = {}, ready = true, tty = true } = {}) {
   const wrapper = join(f.root, "entry");
-  await fs.writeFile(wrapper, "#!/bin/sh\n" + (forged ? "export _HUGR_OMNI_ATTEMPT_PID=$$\n" : "")
+  await fs.writeFile(wrapper, "#!/bin/sh\n" + (forged ? "export _HUGR_FABRIC_ATTEMPT_PID=$$\n" : "")
     + "exec /bin/bash " + flags.map(quote).join(" ") + "\n", { mode: 0o700 });
   // script allocates a controlling PTY; input stays OPEN until the shell exits.
   // Only an observed readiness marker causes the explicit exit command.
@@ -106,48 +106,48 @@ test("eligible interactive entry executes user startup once and preserves invoca
   const f = await fixture(t);
   const result = await terminal(f, { flags: ["-ieu"] });
   assert.equal(result.code, 0, result.output);
-  assert.deepEqual(await lines(f.env.OMNI_GUARD_CALLS), ["session-probe", "session", "session-probe"]);
-  assert.deepEqual(await lines(f.env.OMNI_GUARD_USER), ["startup"]);
-  const flags = await lines(f.env.OMNI_GUARD_FLAGS);
+  assert.deepEqual(await lines(f.env.FABRIC_GUARD_CALLS), ["session-probe", "session", "session-probe"]);
+  assert.deepEqual(await lines(f.env.FABRIC_GUARD_USER), ["startup"]);
+  const flags = await lines(f.env.FABRIC_GUARD_FLAGS);
   assert.equal(flags.length, 1);
   for (const option of ["i", "e", "u"]) assert.ok(flags[0].includes(option), flags[0]);
 });
 
 test("an exported forged attempt marker with the same PID still performs native verification", async (t) => {
   const f = await fixture(t);
-  const result = await terminal(f, { forged: true, env: { OMNI_SESSION_ID: "f".repeat(32) } });
+  const result = await terminal(f, { forged: true, env: { FABRIC_SESSION_ID: "f".repeat(32) } });
   assert.equal(result.code, 0, result.output);
-  assert.deepEqual(await lines(f.env.OMNI_GUARD_CALLS), ["session-probe", "session", "session-probe"]);
-  assert.deepEqual(await lines(f.env.OMNI_GUARD_USER), ["startup"]);
+  assert.deepEqual(await lines(f.env.FABRIC_GUARD_CALLS), ["session-probe", "session", "session-probe"]);
+  assert.deepEqual(await lines(f.env.FABRIC_GUARD_USER), ["startup"]);
 });
 
 test("an unavailable probe falls through once across both startup files even with errexit and nounset", async (t) => {
   const f = await fixture(t, { profile: true });
-  const result = await terminal(f, { flags: ["-ieu"], env: { OMNI_GUARD_PROBE: "20" } });
+  const result = await terminal(f, { flags: ["-ieu"], env: { FABRIC_GUARD_PROBE: "20" } });
   assert.equal(result.code, 0, result.output);
-  assert.deepEqual(await lines(f.env.OMNI_GUARD_CALLS), ["session-probe"]);
-  assert.deepEqual(await lines(f.env.OMNI_GUARD_USER), ["startup"]);
+  assert.deepEqual(await lines(f.env.FABRIC_GUARD_CALLS), ["session-probe"]);
+  assert.deepEqual(await lines(f.env.FABRIC_GUARD_USER), ["startup"]);
   assert.equal(result.output.split("automatic Bash session unavailable").length - 1, 1);
 });
 
 test("verified membership continues the current shell without another launcher", async (t) => {
   const f = await fixture(t);
-  const result = await terminal(f, { env: { OMNI_GUARD_PROBE: "10" } });
+  const result = await terminal(f, { env: { FABRIC_GUARD_PROBE: "10" } });
   assert.equal(result.code, 0, result.output);
-  assert.deepEqual(await lines(f.env.OMNI_GUARD_CALLS), ["session-probe"]);
+  assert.deepEqual(await lines(f.env.FABRIC_GUARD_CALLS), ["session-probe"]);
 });
 
 test("command strings, noninteractive shells and non-TTY startup never enter a session", async (t) => {
   const f = await fixture(t);
   const command = await terminal(f, { flags: ["-i", "-c", ""], ready: false });
   assert.equal(command.code, 0, command.output);
-  assert.deepEqual(await lines(f.env.OMNI_GUARD_CALLS), []);
+  assert.deepEqual(await lines(f.env.FABRIC_GUARD_CALLS), []);
   const noTerminal = await terminal(f, { tty: false });
   assert.equal(noTerminal.code, 0, noTerminal.output);
-  assert.deepEqual(await lines(f.env.OMNI_GUARD_CALLS), []);
+  assert.deepEqual(await lines(f.env.FABRIC_GUARD_CALLS), []);
   await promisify(execFile)("/bin/sh", ["-eu", "-c", '. "$1"', "sh", join(f.home, ".bash_profile")], { env: f.env, timeout: 10000 });
   await promisify(execFile)("/bin/bash", ["-eu", "-c", '. "$1"', "bash", join(f.home, ".bashrc")], { env: f.env, timeout: 10000 });
-  assert.deepEqual(await lines(f.env.OMNI_GUARD_CALLS), []);
+  assert.deepEqual(await lines(f.env.FABRIC_GUARD_CALLS), []);
 });
 
 test("a disappeared native binary continues startup, while failure after exec never reopens Bash", async (t) => {
@@ -156,11 +156,11 @@ test("a disappeared native binary continues startup, while failure after exec ne
   const missing = await terminal(f);
   assert.equal(missing.code, 0, missing.output);
   assert.match(missing.output, /automatic Bash session unavailable/);
-  assert.deepEqual(await lines(f.env.OMNI_GUARD_CALLS), []);
+  assert.deepEqual(await lines(f.env.FABRIC_GUARD_CALLS), []);
   await fs.rename(f.binary + ".moved", f.binary);
-  await fs.unlink(f.env.OMNI_GUARD_USER);
-  const failed = await terminal(f, { env: { OMNI_GUARD_SESSION_EXIT: "1" }, ready: false });
+  await fs.unlink(f.env.FABRIC_GUARD_USER);
+  const failed = await terminal(f, { env: { FABRIC_GUARD_SESSION_EXIT: "1" }, ready: false });
   assert.equal(failed.code, 1, failed.output);
-  assert.deepEqual(await lines(f.env.OMNI_GUARD_CALLS), ["session-probe", "session"]);
-  assert.deepEqual(await lines(f.env.OMNI_GUARD_USER), []);
+  assert.deepEqual(await lines(f.env.FABRIC_GUARD_CALLS), ["session-probe", "session"]);
+  assert.deepEqual(await lines(f.env.FABRIC_GUARD_USER), []);
 });

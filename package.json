@@ -23,7 +23,7 @@
     "random": "echo 'Random script'",
     "translate:app": "bun run packages/app-shell/script/translate-app.ts",
     "test": "echo 'do not run tests from root' && exit 1",
-    "omni:build": "cargo build --manifest-path native/omni/Cargo.toml -p hugr-omni-node -p omni-supervisor",
+    "omni:build": "cargo build --manifest-path native/omni/Cargo.toml -p hugr-fabric-node -p fabric-supervisor",
     "test:ci": "bun run script/test-ci.ts"
   },
   "workspaces": {

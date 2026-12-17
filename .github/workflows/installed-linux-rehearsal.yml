@@ -78,10 +78,10 @@ jobs:
           rustup toolchain install --no-self-update
           rustup target add x86_64-unknown-linux-musl
           node scripts/build-artifacts.mjs linux-x64-gnu --out "$dir"
-          cp "$dir"/linux-x64-gnu/{hugr_omni.node,hugr-omni-supervisor} "$dir/"
+          cp "$dir"/linux-x64-gnu/{hugr_fabric.node,hugr-fabric-supervisor} "$dir/"
           echo "OMNI_ARTIFACTS=$dir" >> "$GITHUB_ENV"
-          echo "HUGR_OMNI_ADDON=$dir/hugr_omni.node" >> "$GITHUB_ENV"
-          echo "HUGR_OMNI_SUPERVISOR=$dir/hugr-omni-supervisor" >> "$GITHUB_ENV"
+          echo "HUGR_FABRIC_ADDON=$dir/hugr_fabric.node" >> "$GITHUB_ENV"
+          echo "HUGR_FABRIC_SUPERVISOR=$dir/hugr-fabric-supervisor" >> "$GITHUB_ENV"
       - name: Build only the unsigned production-channel DEB
         working-directory: apps/desktop
         env:
@@ -109,9 +109,9 @@ jobs:
           dpkg-deb -x "$deb" "$RUNNER_TEMP/extracted"
           resources="$RUNNER_TEMP/extracted/opt/HuGR Orchestra/resources"
           for folder in "$resources/omni" "$resources/cli/omni-linux-x64-baseline"; do
-            cmp "$HUGR_OMNI_ADDON" "$folder/hugr_omni.node"
-            cmp "$HUGR_OMNI_SUPERVISOR" "$folder/hugr-omni-supervisor"
-            test -x "$folder/hugr-omni-supervisor"
+            cmp "$HUGR_FABRIC_ADDON" "$folder/hugr_fabric.node"
+            cmp "$HUGR_FABRIC_SUPERVISOR" "$folder/hugr-fabric-supervisor"
+            test -x "$folder/hugr-fabric-supervisor"
           done
           sha256sum "$deb" > SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

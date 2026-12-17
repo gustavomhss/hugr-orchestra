@@ -69,7 +69,7 @@ function main() {
   const receiptPath = join(out, "receipt.json");
   assert(!existsSync(receiptPath), "a previous QA receipt cannot be overwritten");
   mkdirSync(out, { recursive: true });
-  const receipt = { schema: "hugr-omni-full-qa-ci-v1", status: "error", started: new Date().toISOString(),
+  const receipt = { schema: "hugr-fabric-full-qa-ci-v1", status: "error", started: new Date().toISOString(),
     scope: native.id + " full QA-A..E and K1/K2/K3/K5/K6/K7, Rust and Node; K4 is measured separately",
     target: native.id, k8: windows ? "PENDING_QA_AND_SEPARATE_K4" : "N/A",
     hosts: { rust: "QA executable with the core statically linked; staged npm supervisor",
@@ -87,7 +87,7 @@ function main() {
     receipt.host = { platform: process.platform, arch: process.arch, kernel: release(), availableCpus: availableParallelism(),
       cpus: cpus().map(({ model, speed }) => ({ model, speedMHz: speed })), node: process.version, rustc: checked("rustc", ["-vV"], root) };
     const { artifactProof, ...staged } = stagedArtifact(root, native);
-    const binaries = { qa: join(target, "release/omni-qa" + native.suffix),
+    const binaries = { qa: join(target, "release/fabric-qa" + native.suffix),
       fixture: join(target, "release/omni-fixture" + native.suffix), node: process.execPath, ...staged };
     const paths = inputs(root, binaries, artifactProof);
     receipt.identityBefore = identities(paths);
@@ -119,7 +119,7 @@ function main() {
     if (windows) receipt.k8 = receipt.status === "pass" ? "PENDING_SEPARATE_K4" : "NOT_QUALIFIED_QA_FAILED";
     receipt.finished = new Date().toISOString();
     writeFileSync(receiptPath, JSON.stringify(receipt, null, 2) + "\n");
-    console.log("OMNI_FULL_QA_RECEIPT=" + JSON.stringify(receipt));
+    console.log("FABRIC_FULL_QA_RECEIPT=" + JSON.stringify(receipt));
     process.exitCode = receipt.status === "pass" ? 0 : 1;
   }
 }

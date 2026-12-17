@@ -1,6 +1,8 @@
 # Omni
 
-Agents start many processes: test runners, dev servers, language servers, package managers, shells. When an agent or the app dies, the usual result is orphans holding ports and memory. Omni is a Rust layer that starts child processes for Orchestra and owns each one's whole process tree.
+Orchestra loads the `hugr-fabric` workspace from the [pinned Fabric revision](../../native/omni-source.json). The Orchestra adapter, configuration flags and diagram keep the original Omni name. Only `packages/core/src/omni.ts` imports the binding.
+
+Agents start many processes: test runners, dev servers, language servers, package managers, shells. When an agent or the app dies, the usual result is orphans holding ports and memory. Fabric is the Rust layer that starts child processes for Orchestra and owns each one's whole process tree.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../images/readme/omni-dark.png">
@@ -12,7 +14,7 @@ Release scope and remaining distribution work are tracked in the [standalone pre
 
 ## How it works
 
-The app loads omni as a native addon (`hugr_omni.node`). On first use the addon starts a separate supervisor process with the app's process id (`--host-pid`) and talks to it over a private channel (length-prefixed frames of at most 1 MiB). Every spawn goes to the supervisor, which owns up to 4,096 process trees.
+The app loads Fabric as a native addon (`hugr_fabric.node`). On first use the addon starts `hugr-fabric-supervisor` with the app's process id (`--host-pid`) and talks to it over a private channel (length-prefixed frames of at most 1 MiB). Every spawn goes to the supervisor, which owns up to 4,096 process trees.
 
 | | Unix | Windows |
 | --- | --- | --- |
@@ -44,6 +46,6 @@ A build without omni for its platform also uses the older spawner.
 ## Limits
 
 - A process that calls `setsid` itself leaves its session on Unix and escapes the tree. If the supervisor itself is killed, Unix trees keep running.
-- Only one module may import omni; a parser-based check fails on any other process-spawning import. 66 sites still spawn outside omni, listed in an allowlist that only shrinks.
+- Only Core’s adapter may import `hugr-fabric`. A parser checks process-spawning imports against the [allowlist](../../script/spawn-allowlist.json).
 - A conformance suite of 45 scenarios defines the guarantees; a guarantee counts only once its scenario is green in CI. CI also checks that tests really spawn through omni.
 - Early macOS measurements from one machine: no orphans where Node's `child_process` left four; a 95th-percentile stop 23 ms longer than the grace. Omni is pre-release (0.1).

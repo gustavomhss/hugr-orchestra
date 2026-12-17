@@ -3,7 +3,7 @@ export * as DesktopOmni from "./omni-process"
 // The desktop main process's spawn sites, through omni (integration plan §4 WP4), behind
 // ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER. Each site keeps its legacy code as the default and swaps in one of the three
 // adapters below, shaped like what it used before: execFile, a ChildProcess with piped stdio, a node-pty terminal.
-// The binding comes from core's loader (the only importer of hugr-omni, D-L2); every spawn here is counted there.
+// The binding comes from core's loader (the only importer of hugr-fabric, D-L2); every spawn here is counted there.
 // No electron import: these modules also run under bun test and in the Linux access proof (Electron as Node).
 
 import { EventEmitter, once } from "node:events"
@@ -12,7 +12,7 @@ import { PassThrough, type Readable, Writable } from "node:stream"
 import { omniSpawner } from "@orchestra/core/flag/flag"
 import { Omni } from "@orchestra/core/omni"
 
-// The binding's pipe child, through core's loader (no import of hugr-omni here, D-L2).
+// The binding's pipe child, through core's loader (no import of hugr-fabric here, D-L2).
 type PipeChild = Extract<ReturnType<Awaited<ReturnType<typeof Omni.load>>["spawn"]>, { closeStdin: unknown }>
 
 // D-L6: after the root exits, its output gets this long to end before the rest of the tree is stopped.
@@ -27,15 +27,11 @@ type Env = Record<string, string | undefined>
 
 /**
  * D-L3 with legacy semantics kept: no `env` inherits process.env (core's childEnv), an explicit `env` replaces it,
- * as it does for child_process. Either way HUGR_OMNI_* never reaches a child, and the binding gets inheritEnv:false.
+ * as it does for child_process. Neither Fabric nor legacy Omni overrides reach a child, and the binding gets inheritEnv:false.
  */
 function environment(env?: Env) {
   if (!env) return Omni.childEnv()
-  return Object.fromEntries(
-    Object.entries(env).filter(
-      (entry): entry is [string, string] => entry[1] !== undefined && !entry[0].toUpperCase().startsWith("HUGR_OMNI_"),
-    ),
-  )
+  return Omni.childEnv(env, {})
 }
 
 /** A startup failure as child_process reports it (`code: "ENOENT"`), so the sites' error checks keep working. */

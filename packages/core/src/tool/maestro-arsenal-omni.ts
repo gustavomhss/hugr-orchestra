@@ -19,7 +19,7 @@ export function loadArsenal() {
 export async function omniRunner(request: ProcessRequest): Promise<ProcessResult> {
   const binding = await Omni.load()
   const [command, ...args] = request.argv
-  const env = Object.fromEntries(Object.entries(request.env).filter(([key]) => !/^HUGR_OMNI_/i.test(key)))
+  const env = Omni.childEnv(request.env, {})
   const pending = binding.run(command, args, {
     cwd: request.cwd,
     inheritEnv: false,

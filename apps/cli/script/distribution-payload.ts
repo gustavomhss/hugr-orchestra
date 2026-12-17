@@ -206,11 +206,11 @@ function requirePayload(captured: Captured, target: string, version: string) {
   const omni = omniTargets[target]
   if (!omni) throw new Error("Missing omni target row")
   const executable = `bin/orchestra${tuple.os === "win32" ? ".exe" : ""}`
-  const supervisor = `bin/hugr-omni-supervisor${tuple.os === "win32" ? ".exe" : ""}`
+  const supervisor = `bin/hugr-fabric-supervisor${tuple.os === "win32" ? ".exe" : ""}`
   const genesis = `bin/orchestra-genesis${tuple.os === "win32" ? ".exe" : ""}`
   const executables = [executable, ...(omni.enabled ? [supervisor] : []), ...(metadata.orchestraGenesis === true ? [genesis] : [])]
   const bundle = treeSitterBundle(tuple).map((file) => `bin/tree-sitter/${file}`)
-  const required = [...executables, ...bundle, ...(omni.enabled ? ["bin/hugr_omni.node"] : [])]
+  const required = [...executables, ...bundle, ...(omni.enabled ? ["bin/hugr_fabric.node"] : [])]
   required.forEach((file) => {
     if (!captured.has(file)) throw new Error(`Missing distribution companion: ${file}`)
   })
@@ -219,7 +219,7 @@ function requirePayload(captured: Captured, target: string, version: string) {
   if (metadata.orchestraGenesis === true && !nativeHeader(captured.get(genesis)!.bytes, tuple.os, NATIVE_MACHINES[`${tuple.os}-${tuple.arch}`]!))
     throw new Error("Genesis companion target mismatch")
   for (const [file, value] of captured) {
-    if (file.startsWith("bin/hugr") && (!omni.enabled || !["bin/hugr_omni.node", supervisor].includes(file)))
+    if (file.startsWith("bin/hugr") && (!omni.enabled || !["bin/hugr_fabric.node", supervisor].includes(file)))
       throw new Error(`Unexpected omni companion: ${file}`)
     if (file.startsWith("bin/tree-sitter/") && !bundle.includes(file)) throw new Error(`Unexpected tree-sitter companion: ${file}`)
     if (file.endsWith(".node") && !nativeHeader(value.bytes, tuple.os, NATIVE_MACHINES[`${tuple.os}-${tuple.arch}`]!))

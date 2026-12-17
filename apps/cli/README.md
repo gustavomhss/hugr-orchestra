@@ -60,7 +60,7 @@ Tests run on CI from the repository root: `bun run test:ci cli [test files]`.
 ## Packaging
 
 The build stages beside the executable, so a packaged CLI fetches nothing at run time: the Omni addon
-(`hugr_omni.node`) and supervisor when enabled, tree-sitter native files under `bin/tree-sitter`, and the pinned
+(`hugr_fabric.node`) and supervisor when enabled, tree-sitter native files under `bin/tree-sitter`, and the pinned
 ripgrep and its license under `bin/ripgrep`. Release Omni inputs come from `OMNI_ARTIFACTS`; `--single` can use this
 checkout's Omni build. Source runs find ripgrep on `PATH`, in a previous download, or through the pinned download
 that Core provides.

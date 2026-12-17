@@ -11,7 +11,7 @@ const { enable, disable, status } = require("../shell.cjs");
 const { apply, snapshot, replace } = require("../shell-files.cjs");
 
 async function fixture(t) {
-  const root = await fs.mkdtemp(join(tmpdir(), "omni-bash-"));
+  const root = await fs.mkdtemp(join(tmpdir(), "fabric-bash-"));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const home = join(root, "home ' $ quoted");
   await fs.mkdir(home, { mode: 0o700 });
@@ -107,13 +107,24 @@ test("unsafe startup files, links and foreign blocks are never overwritten", asy
     if (kind === "symlink") await fs.symlink(outside, rc);
     if (kind === "hardlink") await fs.link(outside, rc);
     if (kind === "permissions") { await fs.writeFile(rc, "preserve\n"); await fs.chmod(rc, 0o666); }
-    if (kind === "foreign") await fs.writeFile(rc, "# >>> hugr-omni bash sessions v9 >>>\n");
+    if (kind === "foreign") await fs.writeFile(rc, "# >>> hugr-fabric bash sessions v9 >>>\n");
     const content = await fs.readFile(rc);
     await assert.rejects(enable(f), { code: kind === "foreign" ? "FOREIGN_HOOK" : "UNSAFE_FILE" });
     assert.deepEqual(await fs.readFile(rc), content);
     assert.equal(await fs.readFile(outside, "utf8"), "preserve\n");
     await assert.rejects(fs.stat(join(f.home, ".bash_profile")), { code: "ENOENT" });
   }
+});
+
+test("Fabric refuses a previous Omni integration without editing either startup file", async (t) => {
+  const f = await fixture(t);
+  const profile = join(f.home, ".bash_profile");
+  const original = "# >>> hugr-omni bash sessions v1 >>>\n# <<< hugr-omni bash sessions v1 <<<\n";
+  await fs.writeFile(profile, original, { mode: 0o600 });
+  await assert.rejects(enable(f), { code: "FOREIGN_HOOK", message: /omni sessions disable/ });
+  assert.equal(await fs.readFile(profile, "utf8"), original);
+  await assert.rejects(fs.stat(join(f.home, ".bashrc")), { code: "ENOENT" });
+  await assert.rejects(fs.stat(join(f.stateDir, "shell.json")), { code: "ENOENT" });
 });
 
 test("an unavailable preflight does not create startup files or installation state", async (t) => {

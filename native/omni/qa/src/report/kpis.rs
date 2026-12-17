@@ -1,4 +1,4 @@
-//! From the runners' records to K1–K7 per language and arm, and omni's verdict (`judge`), with no I/O.
+//! From the runners' records to K1–K7 per language and arm, and fabric's verdict (`judge`), with no I/O.
 
 use std::time::Instant;
 
@@ -172,40 +172,42 @@ pub fn kpis(run: &Run, lang: &str, arm: &str) -> Kpis {
     k
 }
 
-/// omni's verdict on K1–K7 (`None` = not measured, which fails).
-pub fn verdicts(omni: &Kpis, std: &Kpis) -> [Option<bool>; 7] {
+/// fabric's verdict on K1–K7 (`None` = not measured, which fails).
+pub fn verdicts(fabric: &Kpis, std: &Kpis) -> [Option<bool>; 7] {
     let k4 = |o: Option<f64>, s: Option<f64>| o.zip(s).map(|(o, s)| o <= (1.25 * s).max(s + 300.0));
     [
-        Some(omni.k1_orphans == 0 && omni.k1_incomplete == 0 && omni.k1_unobserved == 0),
-        Some(omni.k2_hung == 0),
-        omni.k3_p95_over_grace_ms
-            .map(|p| p <= 500 && omni.k3_trees_survived == 0),
-        k4(omni.k4_pid_p50_us, std.k4_pid_p50_us)
-            .zip(k4(omni.k4_round_trip_p50_us, std.k4_round_trip_p50_us))
+        Some(fabric.k1_orphans == 0 && fabric.k1_incomplete == 0 && fabric.k1_unobserved == 0),
+        Some(fabric.k2_hung == 0),
+        fabric
+            .k3_p95_over_grace_ms
+            .map(|p| p <= 500 && fabric.k3_trees_survived == 0),
+        k4(fabric.k4_pid_p50_us, std.k4_pid_p50_us)
+            .zip(k4(fabric.k4_round_trip_p50_us, std.k4_round_trip_p50_us))
             .map(|(a, b)| a && b),
-        Some(omni.k5_lost_bytes == 0),
+        Some(fabric.k5_lost_bytes == 0),
         // The supervisor's figures are part of the soak: missing on either side, K6 is not measured.
-        omni.k6_host_fds_delta
-            .zip(omni.k6_rss_growth_kb)
-            .zip(omni.k6_supervisor_fds_delta)
+        fabric
+            .k6_host_fds_delta
+            .zip(fabric.k6_rss_growth_kb)
+            .zip(fabric.k6_supervisor_fds_delta)
             .map(|((fds, rss), sup)| fds <= 0 && sup <= 0 && rss <= 10 * 1024),
-        Some(omni.k7_crashes == 0),
+        Some(fabric.k7_crashes == 0),
     ]
 }
 
-/// Per language: its omni and std figures and omni's verdicts.
+/// Per language: its fabric and std figures and fabric's verdicts.
 pub type PerLang = (String, Kpis, Kpis, [Option<bool>; 7]);
 
-/// The run's verdict: every language's omni meets K1–K7 (K4 left out with `--no-k4`), no omni check failed, the
+/// The run's verdict: every language's fabric meets K1–K7 (K4 left out with `--no-k4`), no fabric check failed, the
 /// controls passed, and on Windows K8 holds.
 pub fn judge(run: &Run, os: &str) -> (Vec<PerLang>, Option<bool>, bool) {
     let per: Vec<PerLang> = run
         .langs
         .iter()
         .map(|lang| {
-            let (omni, std) = (kpis(run, lang, "omni"), kpis(run, lang, "std"));
-            let v = verdicts(&omni, &std);
-            (lang.clone(), omni, std, v)
+            let (fabric, std) = (kpis(run, lang, "fabric"), kpis(run, lang, "std"));
+            let v = verdicts(&fabric, &std);
+            (lang.clone(), fabric, std, v)
         })
         .collect();
     let k_ok = |i: usize| (run.no_k4 && i == 3) || per.iter().all(|p| p.3[i] == Some(true));

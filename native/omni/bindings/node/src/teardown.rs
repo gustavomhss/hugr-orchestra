@@ -15,7 +15,7 @@ use std::sync::mpsc;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError, Weak};
 use std::time::{Duration, Instant};
 
-use hugr_omni::binding::RunHandle;
+use hugr_fabric::binding::RunHandle;
 
 use crate::child::Kid;
 use crate::exec;

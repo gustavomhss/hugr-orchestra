@@ -1,29 +1,29 @@
 # QA harness (QA-01, PLAN §4.2)
 
-Real workloads run through hugr-omni and through each language's stdlib, measured as the KPIs K1–K8. One command:
+Real workloads run through hugr-fabric and through each language's stdlib, measured as the KPIs K1–K8. One command:
 
 ```bash
 qa/run --quick            # ≤ 5 min on a laptop: every workload once, the KPI table
 qa/run --full             # ≤ 30 min per OS: more repetitions, 600 agent commands, 1000 K4 samples
 qa/run --quick --lang rust          # one language only (v0.1 has rust and ts)
-qa/run --quick --inject-orphan      # K1's teeth: the first omni task of each runner leaves a process behind
+qa/run --quick --inject-orphan      # K1's teeth: the first fabric task of each runner leaves a process behind
 qa/run --quick --no-k4              # leaves K4 out, said so in the report (K4 is judged on quiet CI release builds)
 ```
 
 On Windows: `.\qa\run.ps1 --quick`. It writes `qa/out/report.md` (also printed), `qa/out/report.json` and each runner's
-stderr in `qa/out/logs/`. Exit 0 only when omni meets every target below, the oracle's control passed and no omni
+stderr in `qa/out/logs/`. Exit 0 only when fabric meets every target below, the oracle's control passed and no fabric
 check failed; exit 1 otherwise; exit 2 when the harness could not run (build, fetch).
 
 Needs: the Rust toolchain of the repository, Node 22+ with npm, git, and network on the first run of each OS (to fetch
-the pinned workloads). The TS arm also builds the Node addon (`cargo build --release -p hugr-omni-node`); a missing
+the pinned workloads). The TS arm also builds the Node addon (`cargo build --release -p hugr-fabric-node`); a missing
 addon or Node stops the run (exit 2), it never skips the arm. The report prints the load average at the start and
 the end: K4 is a latency, decided on quiet CI release builds per OS (Linux the reference), and a loaded machine's
 figure is reported, not decisive (PLAN, decision log).
 
 ## What runs
 
-Each workload runs in two arms: **omni** (`hugr_omni` in Rust, the `hugr-omni` package in TS) and **std**
-(`std::process` in Rust; `child_process` in TS), written the way a caller without hugr-omni writes them: collect the
+Each workload runs in two arms: **fabric** (`hugr_fabric` in Rust, the `hugr-fabric` package in TS) and **std**
+(`std::process` in Rust; `child_process` in TS), written the way a caller without hugr-fabric writes them: collect the
 output until the pipes close, a timeout or a cancellation kills the root (Rust std's only stop; Node: SIGTERM, then
 SIGKILL after the grace), Node's stdin left open as its default. The only addition to the std arm: on Unix its root
 starts its own process group, which changes nothing about what `kill` reaches but lets the oracle find its
@@ -31,13 +31,13 @@ descendants.
 
 | Workload | Tasks |
 |---|---|
-| QA-A real suites | `cargo test` of [semver](https://github.com/dtolnay/semver) 1.0.26 (`3e64fdb`) and `npm test` of [commander](https://github.com/tj/commander.js) 14.0.1 (`bd4ae26`: jest and its workers, then tsd and tsc), each to the end (expected to pass; `--quick` runs this part through omni only, it takes most of the time) and cut by a timeout midway |
+| QA-A real suites | `cargo test` of [semver](https://github.com/dtolnay/semver) 1.0.26 (`3e64fdb`) and `npm test` of [commander](https://github.com/tj/commander.js) 14.0.1 (`bd4ae26`: jest and its workers, then tsd and tsc), each to the end (expected to pass; `--quick` runs this part through fabric only, it takes most of the time) and cut by a timeout midway |
 | QA-B dev server | Vite 6.4.5 through `npm run dev` (npm → sh → node → esbuild): wait for `ready`, fetch `/@vite/client`, stop |
-| QA-C terminal | bash, zsh, PowerShell, pwsh, the Node and Python REPLs, whichever the OS has (`workloads/shells.json`): a command, Ctrl-C on a 30 s command, `exit`. omni only: the stdlib has no terminal |
+| QA-C terminal | bash, zsh, PowerShell, pwsh, the Node and Python REPLs, whichever the OS has (`workloads/shells.json`): a command, Ctrl-C on a 30 s command, `exit`. fabric only: the stdlib has no terminal |
 | QA-D misbehaving | a root that exits leaving a descendant holding the output; a tree that ignores SIGTERM / CTRL_BREAK; 32 MiB through `run()`; 100 000 lines read as they come; `git commit` opening an editor that waits for input; a prompt answered through stdin; a short-lived leftover beside a longer task in one batch |
 | QA-E agent loop | 200 commands (git, `git grep`, cargo build and test, node, npm ls and install; `workloads/agent.json`), 10 at a time, every 4th cancelled at a fixed pseudo-random moment within 500 ms |
 | K4 | `omni-fixture exit=0` through both arms, interleaved, timed to the pid and to the exit seen |
-| K6 | 1000 omni tasks in one host (a run, a tree spawned and stopped, a run in a terminal, in turn) |
+| K6 | 1000 fabric tasks in one host (a run, a tree spawned and stopped, a run in a terminal, in turn) |
 
 The workloads are pinned: the two repositories by commit, their dependencies by `pins/semver-workspace.lock` and
 commander's own `package-lock.json`, Vite by `vite/package-lock.json`. They are fetched once per OS into
@@ -46,7 +46,7 @@ gets `CARGO_NET_OFFLINE=true` and `npm_config_offline=true`.
 
 ## KPIs
 
-| KPI | Measured as | omni target |
+| KPI | Measured as | fabric target |
 |---|---|---|
 | K1 orphans | processes of the task the OS still lists once the task returned (below): proven, plus incomplete observations | 0 and 0 |
 | K2 hangs | tasks that did not return within their timeout + grace + 10 s, and runners that did not finish within their limit | 0 |
@@ -57,19 +57,19 @@ gets `CARGO_NET_OFFLINE=true` and `npm_config_offline=true`.
 | K7 host crashes | runners that died (a signal, a panic, an uncaught exception: any exit but 0 or 3) | 0 |
 | K8 Windows parity | K1–K7 on Windows | the same targets |
 
-The std arm runs the same tasks and is reported next to omni, not judged: its K1/K2 is what hugr-omni removes.
+The std arm runs the same tasks and is reported next to fabric, not judged: its K1/K2 is what hugr-fabric removes.
 K9–K11 are not this harness's (W14, Q2, the design partners).
 
 ### Linux release K4 gate
 
 `node scripts/k4-ci.mjs` runs only the existing Rust and Node K4 measurements from this harness, sequentially,
 on Linux GitHub Actions. Each measures `omni-fixture exit=0` with 30 warm-up spawns and 1000 measured samples per
-arm, alternating Omni and the language's stdlib. Each fixture must exit with code zero; status checks happen after
+arm, alternating Fabric and the language's stdlib. Each fixture must exit with code zero; status checks happen after
 the measured elapsed time is captured. Both the time to the PID and the time to observed exit must satisfy
 the unchanged target above. A missing arm, incomplete run, malformed measurement or failure record cannot pass.
 The separate echo-supervisor regression measures IPC; it is not this product K4 measurement.
 
-Build prerequisites, from the Omni root, using the same target directory for all three commands:
+Build prerequisites, from the Fabric root, using the same target directory for all three commands:
 
 ```bash
 cargo build --release --workspace --bins
@@ -80,7 +80,7 @@ node scripts/k4-ci.mjs
 
 `CARGO_TARGET_DIR` may choose another target directory; pass that same directory to the QA build's `--target-dir`.
 The gate selects the native release QA runner and fixture, and requires the staged distribution binaries at
-`dist/omni/linux-x64-gnu/{hugr_omni.node,hugr-omni-supervisor}`. Their hashes, build source commit and source trees
+`dist/omni/linux-x64-gnu/{hugr_fabric.node,hugr-fabric-supervisor}`. Their hashes, build source commit and source trees
 must match `proof.json` from `build-artifacts.mjs` and this checkout. It never substitutes a native host build or
 an earlier debug addon. Rust measures the core statically linked into the QA host with the distribution supervisor;
 Node measures the distribution addon and supervisor through the checkout JS binding. The Node arm uses the current
@@ -88,7 +88,7 @@ Node executable (22+). It runs Rust once, then Node once, with a 180 s bound for
 no pinned workload downloads or orphan-oracle queries.
 
 The receipt is `qa/out/k4-ci/receipt.json`, beside the runners' raw stdout and stderr; `HUGR_K4_OUT` can choose
-another output directory. It retains the checked-out source commit and Omni tree, SHA-256 hashes of the measured
+another output directory. It retains the checked-out source commit and Fabric tree, SHA-256 hashes of the measured
 binaries and measurement sources before and after the run, runtime versions, raw records and each metric's verdict.
 Tracked source changes and identity changes during measurement fail qualification. This receipt covers the
 distribution's native bytes; packing and clean installed-package qualification remain separate gates.
@@ -127,7 +127,7 @@ are checked again after each. Fetch uses the network; measured tasks retain thei
 Full qualification requires the existing judge to pass and all 20 Rust/TS invocations to be complete: QA-A/D have
 their three repetitions, QA-B has ten rounds, QA-E has 600 commands per arm and K6 records 1000 measured tasks
 after its 50 warmups. The negative control must exit 1, retain valid oracle controls and show the injected orphan
-in each Omni QA-A..E invocation of both languages; an unrelated failure cannot stand in for those observations.
+in each Fabric QA-A..E invocation of both languages; an unrelated failure cannot stand in for those observations.
 K4 is explicitly not run here and retains its separate quiet release gate. Linux cannot establish K8 Windows
 parity, and this x64 glibc workload proof does not qualify other native targets.
 
@@ -152,7 +152,7 @@ That diagnostic is not a passing workload measurement. The frozen commands in `w
 their computed-output assertions, Ctrl-C, exit checks and all original KPI thresholds remain the acceptance test.
 
 **Limits.** The measured part of a run (controls, runners, report; not the builds and the one-time fetch) has a
-budget: 6 minutes for `--quick` (the card's 5 plus a margin; 18 on Windows, where omni's `run()` tasks are checked
+budget: 6 minutes for `--quick` (the card's 5 plus a margin; 18 on Windows, where fabric's `run()` tasks are checked
 one at a time and quick runs in CI), 30 for `--full` (on Windows with 200 agent commands instead of 600). Each runner
 gets its own limit within what is left (`src/plan.rs`); past it, it is ended and counted as hung (K2) with the records
 it printed, and a runner the budget cannot fit is reported as not run. Inside the runners, K4 and K6 end themselves
@@ -186,8 +186,8 @@ positive evidence, observed during the run:
   does.
   Proven = the recorded links lead to one of the task's roots (a child of the runner or of its supervisor with the
   root's pid, created inside its spawn window, give or take the 15.6 ms clock tick Windows stamps creations with). A
-  root of omni's `run()` is known only as the supervisor's child (`run()` does not tell its pid), so on Windows the
-  omni arm runs every task as a batch of its own: what leads to such a root is the task's, checked as soon as it
+  root of fabric's `run()` is known only as the supervisor's child (`run()` does not tell its pid), so on Windows the
+  fabric arm runs every task as a batch of its own: what leads to such a root is the task's, checked as soon as it
   returns.
 
 A process tied to the task's roots only by a link nobody observed (the root had exited, and its pid could have been
@@ -246,19 +246,19 @@ be taken, stops the run with exit 2 (once the processes it would have covered ha
   reach a process outside the run.
 - Unix kill race: see **Killing** above.
 
-**Teeth:** `--inject-orphan` makes the first omni task of every runner leave an `omni-fixture hang` behind, and K1
+**Teeth:** `--inject-orphan` makes the first fabric task of every runner leave an `omni-fixture hang` behind, and K1
 (and the run) must fail. QA-D's `short-leftover` (a descendant that outlives a root-only stop by 2 s, beside a 4 s
-task) shows the per-task check: the std arms count it, omni has none.
+task) shows the per-task check: the std arms count it, fabric has none.
 
 ## Runners and their protocol
 
-`omni-qa` (this crate, `src/`) is the orchestrator and the Rust runner; `node/` is the TS runner. Python joins in v0.2
+`fabric-qa` (this crate, `src/`) is the orchestrator and the Rust runner; `node/` is the TS runner. Python joins in v0.2
 as one more runner speaking the same protocol, listed in `LANGS` (`src/plan.rs`):
 
-- started as `<runner> <QA-A|QA-B|QA-C|QA-D|QA-E|K4|K6> <omni|std>` with `HUGR_QA_ROOT`, `HUGR_QA_FIXTURE`,
+- started as `<runner> <QA-A|QA-B|QA-C|QA-D|QA-E|K4|K6> <fabric|std>` with `HUGR_QA_ROOT`, `HUGR_QA_FIXTURE`,
   `HUGR_QA_CACHE`, `HUGR_QA_RUN`, `HUGR_QA_MODE`, `HUGR_QA_SIZES` (how many of each), `HUGR_QA_TASK_ENV` (every
-  task's environment), `HUGR_QA_INJECT_ORPHAN`, `HUGR_QA_BOUND_MS` (its limit), `HUGR_OMNI_SUPERVISOR`,
-  `HUGR_OMNI_ADDON`;
+  task's environment), `HUGR_QA_INJECT_ORPHAN`, `HUGR_QA_BOUND_MS` (its limit), `HUGR_FABRIC_SUPERVISOR`,
+  `HUGR_FABRIC_ADDON`;
 - prints one JSON record per line on stdout (`src/record.rs`), then `{"kind":"end"}`, and exits 0; exit 3 is an
   error it reports itself (on stderr); any other end is a crash (K7);
 - asks the oracle on the same stdout
@@ -271,8 +271,8 @@ as one more runner speaking the same protocol, listed in `LANGS` (`src/plan.rs`)
 Linux, from the repository root on any Docker host (the cache lands in the worktree, `qa/.cache/linux-x86_64`):
 
 ```bash
-docker run --rm -v "$PWD":/w -w /w -v omni-cargo:/usr/local/cargo/registry -v omni-target:/w/target \
-  -v omni-rustup:/usr/local/rustup rust:1.96 sh -c '
+docker run --rm -v "$PWD":/w -w /w -v fabric-cargo:/usr/local/cargo/registry -v fabric-target:/w/target \
+  -v fabric-rustup:/usr/local/rustup rust:1.96 sh -c '
     apt-get update -qq && apt-get install -y -qq xz-utils zsh > /dev/null &&
     curl -fsSL https://nodejs.org/dist/v22.20.0/node-v22.20.0-linux-x64.tar.xz | tar -xJ -C /opt &&
     export PATH=/opt/node-v22.20.0-linux-x64/bin:$PATH && qa/run --quick'

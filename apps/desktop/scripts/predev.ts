@@ -28,14 +28,14 @@ await stageOmni("dev")
 await buildCliToResources()
 
 async function borrowOmni() {
-  const supervisor = `hugr-omni-supervisor${process.platform === "win32" ? ".exe" : ""}`
-  const addon = ({ darwin: "libhugr_omni_node.dylib", win32: "hugr_omni_node.dll" } as Record<string, string>)[
+  const supervisor = `hugr-fabric-supervisor${process.platform === "win32" ? ".exe" : ""}`
+  const addon = ({ darwin: "libhugr_fabric_node.dylib", win32: "hugr_fabric_node.dll" } as Record<string, string>)[
     process.platform
-  ] ?? "libhugr_omni_node.so"
+  ] ?? "libhugr_fabric_node.so"
   const found = [
     ...["release", "debug"].map((profile) => ({ directory: join(paths.omni, "target", profile), addon })),
     ...(process.platform === "darwin"
-      ? [{ directory: "/Applications/HuGR Orchestra.app/Contents/Resources/omni", addon: "hugr_omni.node" }]
+      ? [{ directory: "/Applications/HuGR Orchestra.app/Contents/Resources/omni", addon: "hugr_fabric.node" }]
       : []),
   ].find((source) => existsSync(join(source.directory, source.addon)) && existsSync(join(source.directory, supervisor)))
   if (!found) return
@@ -43,7 +43,7 @@ async function borrowOmni() {
   const artifacts = join(paths.desktop, "node_modules/.cache/omni-artifacts")
   const target = join(artifacts, `${process.platform}-${process.arch}`)
   await mkdir(target, { recursive: true })
-  await copyFile(join(found.directory, found.addon), join(target, "hugr_omni.node"))
+  await copyFile(join(found.directory, found.addon), join(target, "hugr_fabric.node"))
   await copyFile(join(found.directory, supervisor), join(target, supervisor))
   if (process.platform !== "win32") await chmod(join(target, supervisor), 0o755)
   console.log(`predev: omni from ${found.directory}`)
