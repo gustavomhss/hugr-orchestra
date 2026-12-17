@@ -16,22 +16,22 @@ const LANGS: [&str; 2] = ["rust", "ts"];
 /// Each runner invocation: a workload and an arm. QA-C has no std arm (no terminal in the stdlib), K4 measures both
 /// arms in one process (interleaved), K6 measures the library only.
 const INVOCATIONS: [(&str, &str); 11] = [
-    ("QA-A", "omni"),
+    ("QA-A", "fabric"),
     ("QA-A", "std"),
-    ("QA-B", "omni"),
+    ("QA-B", "fabric"),
     ("QA-B", "std"),
-    ("QA-C", "omni"),
-    ("QA-D", "omni"),
+    ("QA-C", "fabric"),
+    ("QA-D", "fabric"),
     ("QA-D", "std"),
-    ("QA-E", "omni"),
+    ("QA-E", "fabric"),
     ("QA-E", "std"),
-    ("K4", "omni"),
-    ("K6", "omni"),
+    ("K4", "fabric"),
+    ("K6", "fabric"),
 ];
 
 /// The measured part of a run (from the controls to the report; the builds and the one-time fetch are not in it):
 /// the card's limits, quick at most 5 minutes on a laptop (plus a margin for a loaded machine) and full 30 minutes
-/// per OS. Windows' quick gets 18: there omni's `run()` tasks are checked one at a time (a PowerShell snapshot each),
+/// per OS. Windows' quick gets 18: there fabric's `run()` tasks are checked one at a time (a PowerShell snapshot each),
 /// and quick is a laptop's loop, Windows runs in CI. What does not fit is reported as not run.
 fn budget(mode: Mode) -> Duration {
     Duration::from_secs(match mode {
@@ -109,7 +109,7 @@ fn plan(args: &[String]) -> Result<bool, String> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
     let root = root.canonicalize().map_err(|e| format!("{}: {e}", root.display()))?;
     let me = std::env::current_exe().map_err(|e| e.to_string())?;
-    let release = me.parent().ok_or("omni-qa has no directory")?.to_path_buf();
+    let release = me.parent().ok_or("fabric-qa has no directory")?.to_path_buf();
     build(&root, &release, langs.iter().any(|l| l == "ts"))?;
     let cache = fetch::cache_dir(&root);
     fetch::ensure(&root, &cache)?;
@@ -140,8 +140,8 @@ fn plan(args: &[String]) -> Result<bool, String> {
         for lang in &langs {
             let early_soak = early_node_soak && lang == "ts";
             let order = INVOCATIONS.into_iter().map(|invocation| match invocation {
-                ("QA-B", "std") if early_soak => ("K6", "omni"),
-                ("K6", "omni") if early_soak => ("QA-B", "std"),
+                ("QA-B", "std") if early_soak => ("K6", "fabric"),
+                ("K6", "fabric") if early_soak => ("QA-B", "std"),
                 other => other,
             });
             for (workload, arm) in order.filter(|(w, _)| !(no_k4 && *w == "K4")) {
@@ -164,14 +164,14 @@ fn plan(args: &[String]) -> Result<bool, String> {
                 // Private CI inputs select the exact staged distribution; ordinary QA keeps its source build.
                 let supervisor = std::env::var_os("HUGR_QA_SUPERVISOR")
                     .map(PathBuf::from)
-                    .unwrap_or_else(|| release.join(exe("hugr-omni-supervisor")));
+                    .unwrap_or_else(|| release.join(exe("hugr-fabric-supervisor")));
                 let addon = std::env::var_os("HUGR_QA_ADDON")
                     .map(PathBuf::from)
                     .unwrap_or_else(|| release.join(addon()));
                 cmd.envs(own.to_env())
                     .env_remove(PHASE_OUT)
-                    .env("HUGR_OMNI_SUPERVISOR", supervisor)
-                    .env("HUGR_OMNI_ADDON", addon);
+                    .env("HUGR_FABRIC_SUPERVISOR", supervisor)
+                    .env("HUGR_FABRIC_ADDON", addon);
                 let bound = cap(workload, mode).min(left);
                 let prefix = format!("{}-", own.run);
                 invocations.push(invoke(lang, workload, arm, &mut cmd, &log, (bound, &prefix))?);
@@ -211,12 +211,12 @@ fn runner(lang: &str, me: &Path, root: &Path, workload: &str, arm: &str) -> Comm
     cmd
 }
 
-/// `cargo build --release` of the fixture and the supervisor (and the Node addon for TS) into omni-qa's target dir.
+/// `cargo build --release` of the fixture and the supervisor (and the Node addon for TS) into fabric-qa's target dir.
 fn build(root: &Path, release: &Path, ts: bool) -> Result<(), String> {
     let target = release.parent().ok_or("no target dir")?;
     let mut builds = vec![vec!["build", "--release", "--workspace", "--bins"]];
     if ts {
-        builds.push(vec!["build", "--release", "-p", "hugr-omni-node"]);
+        builds.push(vec!["build", "--release", "-p", "hugr-fabric-node"]);
     }
     for args in builds {
         eprintln!("qa/run: cargo {}", args.join(" "));
@@ -252,8 +252,8 @@ fn exe(name: &str) -> String {
 /// The Node addon's file name in the target dir (what `bindings/node/index.js` loads).
 fn addon() -> PathBuf {
     PathBuf::from(match crate::os_name() {
-        "macos" => "libhugr_omni_node.dylib",
-        "windows" => "hugr_omni_node.dll",
-        _ => "libhugr_omni_node.so",
+        "macos" => "libhugr_fabric_node.dylib",
+        "windows" => "hugr_fabric_node.dll",
+        _ => "libhugr_fabric_node.so",
     })
 }

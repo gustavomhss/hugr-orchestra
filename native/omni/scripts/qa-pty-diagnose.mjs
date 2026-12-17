@@ -11,12 +11,12 @@ assert.equal(process.platform, "linux");
 assert.equal(process.arch, "x64");
 assert.equal(process.argv.length, 3, "adapter requires its generated config path");
 const config = JSON.parse(readFileSync(process.argv[2], "utf8"));
-const omni = createRequire(import.meta.url)(join(config.root, "bindings/node/index.js"));
+const fabric = createRequire(import.meta.url)(join(config.root, "bindings/node/index.js"));
 const emit = (value) => process.stdout.write(JSON.stringify(value) + "\n");
-const child = omni.spawn(config.program, config.args, {
+const child = fabric.spawn(config.program, config.args, {
   cwd: config.cwd, env: config.env, pty: { cols: 100, rows: 30 }, text: false,
 });
-emit({ type: "ready", pid: child.pid, transport: "omni", node: process.version });
+emit({ type: "ready", pid: child.pid, transport: "fabric", node: process.version });
 const input = createInterface({ input: process.stdin });
 const timer = setTimeout(() => {
   emit({ type: "error", error: "adapter exceeded 95 seconds" });
@@ -57,7 +57,7 @@ try {
   let cleanup;
   try {
     await Promise.race([child.stop({ graceMs: 1000 }), new Promise((_, reject) => {
-      cleanup = setTimeout(() => reject(new Error("Omni cleanup exceeded four seconds")), 4000);
+      cleanup = setTimeout(() => reject(new Error("Fabric cleanup exceeded four seconds")), 4000);
     })]);
   } catch (error) {
     emit({ type: "error", error: error.message });

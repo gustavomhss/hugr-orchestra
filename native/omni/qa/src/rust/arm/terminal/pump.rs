@@ -3,7 +3,7 @@
 use std::future::Future;
 use std::time::Instant;
 
-use hugr_omni::{Child, Output};
+use hugr_fabric::{Child, Output};
 
 use super::{Seen, Terminal};
 

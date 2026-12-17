@@ -1,5 +1,5 @@
 // The contract suite (C-TS-02): every scenario of `conformance/scenarios` meant for this OS and for TS, run through the
-// public TS API of `bindings/node`, the same files and the same rules as the Rust runner (`crates/hugr-omni/tests/`).
+// public TS API of `bindings/node`, the same files and the same rules as the Rust runner (`crates/hugr-fabric/tests/`).
 // One line per scenario, then `contract: N passed, M pending, K failed`; only K > 0 fails (exit 1). Items listed in
 // `conformance/pending.txt` cannot pass yet: their product failures are `pending`. `skipped` does not exist.
 //

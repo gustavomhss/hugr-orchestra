@@ -7,8 +7,8 @@ in a terminal. TypeScript first; the Rust option names are the same (see the end
 
 Every block here is run by CI (`scripts/readme-check`) on each OS, inside a small project with an `npm run dev` that
 prints `ready` and an `npm test` that passes (the one Unix-only block, the shell, says so). To adapt one, change the
-command. They are written as ES modules; from CommonJS, `require("hugr-omni")` gives the same `run`, `spawn` and
-`OmniError`.
+command. They are written as ES modules; from CommonJS, `require("hugr-fabric")` gives the same `run`, `spawn` and
+`FabricError`.
 
 In a fresh Node project (`npm init -y` makes it CommonJS), run `npm pkg set type=module` (or name your files `.mts`)
 before using top-level `await`, and add `npm i -D @types/node` when you type-check with TypeScript.
@@ -31,7 +31,7 @@ you want to read as it goes, write to it, or stop it.
 holding the port. `stop()` ends all of them, and `await using` calls it when the scope ends, even if the code throws.
 
 ```ts
-import { spawn } from "hugr-omni";
+import { spawn } from "hugr-fabric";
 
 // timeoutMs is the budget of the whole session: when it is spent, the tree is stopped.
 await using server = spawn("npm", ["run", "dev"], { timeoutMs: 10 * 60_000 });
@@ -64,7 +64,7 @@ A test run that hangs (a worker that never exits, a prompt nobody answers) must 
 far.
 
 ```ts
-import { run } from "hugr-omni";
+import { run } from "hugr-fabric";
 
 const result = await run("npm", ["test"], { timeoutMs: 5 * 60_000, graceMs: 5_000 });
 
@@ -80,7 +80,7 @@ console.log("tests passed");
 What a hang looks like, with a deadline short enough to try:
 
 ```ts
-import { run } from "hugr-omni";
+import { run } from "hugr-fabric";
 
 const hung = await run("node", ["-e", "setInterval(() => {}, 1000)"], { timeoutMs: 1_000, graceMs: 500 });
 console.log(hung.reason, hung.success); // timeout false
@@ -97,7 +97,7 @@ Some programs only talk to a terminal: prompts, REPLs, `git rebase -i`. With `pt
 (openpty on Unix, ConPTY on Windows) of the size you ask for.
 
 ```ts
-import { spawn } from "hugr-omni";
+import { spawn } from "hugr-fabric";
 
 const program = `process.stdout.write("name? "); process.stdin.once("data", (d) => { console.log("hello " + String(d).trim()); setInterval(() => {}, 1000); });`;
 await using term = spawn("node", ["-e", program], { pty: { cols: 100, rows: 30 } });
@@ -131,7 +131,7 @@ Cancelling stops the whole tree first, and then tells you. For a `spawn()`, `wai
 `reason: "aborted"`:
 
 ```ts
-import { spawn } from "hugr-omni";
+import { spawn } from "hugr-fabric";
 
 const controller = new AbortController();
 const child = spawn("node", ["-e", "console.log('working'); setInterval(() => {}, 1000)"], { signal: controller.signal });
@@ -145,12 +145,12 @@ console.log((await child.wait()).reason); // aborted
 For a `run()`, the promise rejects with `ABORTED`, and `error.result` holds what was collected:
 
 ```ts
-import { OmniError, run } from "hugr-omni";
+import { FabricError, run } from "hugr-fabric";
 
 try {
   await run("node", ["-e", "console.log('partial'); setInterval(() => {}, 1000)"], { signal: AbortSignal.timeout(2_000) });
 } catch (e) {
-  if (!(e instanceof OmniError) || e.code !== "ABORTED") throw e;
+  if (!(e instanceof FabricError) || e.code !== "ABORTED") throw e;
   console.log("cancelled, the tree is stopped; output so far:", e.result?.stdout);
 }
 ```
@@ -158,7 +158,7 @@ try {
 Without `await using` (plain Node), `finally` does the same:
 
 ```ts
-import { spawn } from "hugr-omni";
+import { spawn } from "hugr-fabric";
 
 const server = spawn("npm", ["run", "dev"]);
 try {
@@ -170,19 +170,19 @@ try {
 ```
 
 - When your own process ends, by any means (a normal end, `process.exit()`, an uncaught exception, SIGINT, SIGTERM,
-  even SIGKILL), the supervisor stops every tree it started, within its grace. hugr-omni installs no signal handler
+  even SIGKILL), the supervisor stops every tree it started, within its grace. hugr-fabric installs no signal handler
   and no exit hook in your process, so there is nothing to register. What holds on each OS, and the one thing that
   escapes on purpose (`setsid`), is in [GUARANTEES.md](../../GUARANTEES.md).
 - `stop()` after the tree is gone returns the same result again. It is always safe to call twice.
 
 ## 5. Environment and working directory
 
-`env` merges over your own environment, and a `null` value removes a variable. With `inheritEnv: false`, Omni
+`env` merges over your own environment, and a `null` value removes a variable. With `inheritEnv: false`, Fabric
 passes only `env` and, on Windows, `SystemRoot` unless explicitly set or removed. Native Windows ARM64 may also
 supply `PROCESSOR_ARCHITECTURE=ARM64`. See [the environment contract](../api-contract.md#3-starting-a-process).
 
 ```ts
-import { run } from "hugr-omni";
+import { run } from "hugr-fabric";
 
 const show = "console.log(process.env.GREETING ?? 'unset', Boolean(process.env.PATH))";
 
@@ -208,7 +208,7 @@ path, such as `./tool`, is looked up inside `cwd`.
 
 ```ts
 import { tmpdir } from "node:os";
-import { run } from "hugr-omni";
+import { run } from "hugr-fabric";
 
 const where = await run("node", ["-p", "process.cwd()"], { cwd: tmpdir() });
 console.log(where.stdout.trim()); // the temporary directory, as the system names it
@@ -223,7 +223,7 @@ console.log(where.stdout.trim()); // the temporary directory, as the system name
 `run()` takes its whole input at once: `input` is written, then stdin is closed.
 
 ```ts
-import { run } from "hugr-omni";
+import { run } from "hugr-fabric";
 
 const echoed = await run("node", ["-e", "process.stdin.pipe(process.stdout)"], { input: "hello\n" });
 console.log(echoed.stdout); // hello
@@ -234,7 +234,7 @@ often as you like, and `closeStdin()` ends the input, which is how a program tha
 may finish.
 
 ```ts
-import { spawn } from "hugr-omni";
+import { spawn } from "hugr-fabric";
 
 await using cat = spawn("node", ["-e", "process.stdin.pipe(process.stdout)"], { stdin: "pipe" });
 await cat.write("hello\n");
@@ -256,7 +256,7 @@ console.log((await cat.wait()).reason); // exit
 stdout pipe at the operating-system level: `stdout` holds both, in the order they were written, and `stderr` is empty.
 
 ```ts
-import { run } from "hugr-omni";
+import { run } from "hugr-fabric";
 
 const program = "console.log('out'); console.error('err')";
 
@@ -277,7 +277,7 @@ Every way a program can end is a result you read, not an exception. `reason` say
 only for `reason: "exit"` with `exitCode` 0.
 
 ```ts
-import { run, spawn } from "hugr-omni";
+import { run, spawn } from "hugr-fabric";
 
 const hang = "setInterval(() => {}, 1000)";
 
@@ -313,7 +313,7 @@ console.log((await stopped.stop()).reason); // killed
   still `success: false`. On Windows `signal` is always `null`.
 - `stdout` and `stderr` are strings. With `text: false` they are `Uint8Array`, byte for byte, and TypeScript knows it:
   `r.stdout.trim()` compiles by default, and is an error with `text: false` (the same goes for `chunk.data`).
-- A failure to start is not a result: `spawn()` throws `OmniError` at once (`NOT_FOUND`, `INVALID_CWD`, ...), and
+- A failure to start is not a result: `spawn()` throws `FabricError` at once (`NOT_FOUND`, `INVALID_CWD`, ...), and
   `run()` rejects with it.
 
 ## 9. Unix: drive bash in a terminal
@@ -333,14 +333,14 @@ and an echo of their own, so print a transcript of your shell before you pick it
 like the next prompt.
 
 ```ts
-import { spawn } from "hugr-omni";
+import { spawn } from "hugr-fabric";
 
 if (process.platform === "win32") process.exit(0); // bash and stty are Unix tools
 
 // --norc and --noprofile keep your own startup files out, so PS1 is the prompt we chose.
 await using term = spawn("bash", ["--noediting", "--norc", "--noprofile"], {
   pty: { cols: 100, rows: 30 },
-  env: { PS1: "omni> " },
+  env: { PS1: "fabric> " },
 });
 
 const output = term.output[Symbol.asyncIterator](); // the one claim; every step below reads from it
@@ -362,11 +362,11 @@ async function until(marker: string): Promise<string> {
 /** Types a command, waits for the next prompt, and returns what the command printed. */
 async function enter(command: string): Promise<string> {
   await term.write(`${command}\r`); // \r is Enter
-  const reply = await until("omni> "); // "echo hi\r\nhi\r\nomni> "
+  const reply = await until("fabric> "); // "echo hi\r\nhi\r\nfabric> "
   return reply.split("\r\n").slice(1, -1).join("\n"); // without the echo of the command and the prompt
 }
 
-await until("omni> "); // the first prompt: bash is ready
+await until("fabric> "); // the first prompt: bash is ready
 console.log(await enter("echo hi")); // hi
 console.log(await enter("stty size")); // 30 100: rows first, then columns
 

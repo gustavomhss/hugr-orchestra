@@ -1,8 +1,8 @@
 {
-  "name": "hugr-omni",
-  "displayName": "hugr-omni",
+  "name": "hugr-fabric",
+  "displayName": "HuGR - Fabric",
   "version": "0.1.0",
-  "description": "Skills for using hugr-omni (processes and terminals with the same, tested behavior on Windows, macOS and Linux) and for maintaining it: gates, core changes, OS traps, conformance, release.",
+  "description": "Skills for using hugr-fabric (processes and terminals with the same, tested behavior on Windows, macOS and Linux) and for maintaining it: gates, core changes, OS traps, conformance, release.",
   "author": { "name": "Gustavo Schneiter" },
   "homepage": "https://github.com/gustavomhss/hugr-fabric",
   "repository": "https://github.com/gustavomhss/hugr-fabric",

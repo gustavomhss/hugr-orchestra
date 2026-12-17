@@ -1,12 +1,14 @@
-# hugr-omni
+# HuGR - Fabric
+
+Moving from `hugr-omni`? Read the [migration notes](docs/migration.md) before enabling Bash sessions.
 
 Run processes and terminals from TypeScript (Node, Bun, Deno), with a native supervisor that owns their
 lifecycle. Enable automatic Linux Bash work sessions for ordinary commands and agents. The standalone service
 requires no Orchestra installation. Platform and runtime qualification follows the identified artifact receipts
 in [RELEASING.md](RELEASING.md).
 
-The TypeScript package [hugr-omni 0.1.0](https://www.npmjs.com/package/hugr-omni/v/0.1.0) is available on npm.
-The Rust core is available from this repository. Python and crates.io packages are planned for v0.2.
+> **Status: pre-release.** v0.1 (TypeScript) is not published yet. The Rust core is usable from this repository;
+> Python and the crates.io package come in v0.2.
 
 - `run` / `spawn` resolve `npm` the same way everywhere, never use a shell, and stop the **whole process tree** on
   stop, timeout, cancel or scope exit.
@@ -15,19 +17,18 @@ The Rust core is available from this repository. Python and crates.io packages a
 
 ## Standalone service and work sessions (preview)
 
-The [installation](#install) includes the `omni` CLI. For optional Linux Bash sessions, make sure the
-installed CLI is on your PATH. A local npm install puts it in `node_modules/.bin`. Run these commands once.
+The package also includes `hugr-fabric`. Activate the process observer and the Linux Bash integration once:
 
 ```sh
-omni install
-omni sessions enable --shell bash
+hugr-fabric install
+hugr-fabric sessions enable --shell bash
 ```
 
 Open a new interactive Bash terminal, then run your programs and agents as usual. The session starts in a
 systemd user service, and its descendants inherit the same cgroup. When the root shell exits or crashes,
 systemd stops the remaining session processes. No per-command prefix, agent adapter or SDK import is required.
-`omni ps` distinguishes verified **managed** session members from other **observed** processes;
-`omni sessions list` lists the sessions, and `omni sessions stop <id>` stops one explicitly.
+`hugr-fabric ps` distinguishes verified **managed** session members from other **observed** processes;
+`hugr-fabric sessions list` lists the sessions, and `hugr-fabric sessions stop <id>` stops one explicitly.
 
 The first managed boundary is a new interactive Bash work session on Linux with systemd >=254 and cgroup v2.
 A child agent exiting while its parent shell stays alive does not end that session. Existing processes and work
@@ -37,28 +38,28 @@ disconnect is distinct from root exit and does not guarantee cleanup by itself.
 The existing SDK below retains its own managed-child guarantees. macOS discovery and LaunchAgent installation
 are experimental. Managed sessions currently require Linux; Windows service activation is unavailable. See the
 [service guide](docs/guide/service.md) for installation, disable, privacy, platform evidence and precise limits.
+This is pre-release source: the change does not publish a package or activate anything on your machine.
 
 ## Install
 
-Choose the command for your runtime from your project directory.
-
 ```sh
-npm install --save-exact hugr-omni@0.1.0  # Node
-bun add --exact hugr-omni@0.1.0           # Bun
-deno add npm:hugr-omni@0.1.0              # Deno
+npm install hugr-fabric     # Node
+bun add hugr-fabric         # Bun
+deno add npm:hugr-fabric    # Deno
 ```
 
 The distribution declares Node 22+, Bun and Deno on Windows (x64, arm64), macOS (arm64, x64) and Linux
-(x64 and arm64 with glibc, plus musl for Node and Bun on Alpine). Keep optional dependencies enabled so
-the package manager can install the native package for your platform. Installing the package leaves
-the observer and automatic sessions disabled. K4 performance qualification remains inconclusive for 0.1.0.
+(x64, arm64; glibc, plus musl for Node and Bun on Alpine). Candidate qualification is tracked per artifact and
+runtime; Linux evidence does not qualify another OS. There is no lifecycle install script that compiles code or
+downloads executables outside the package manager. Before publication, use the identified main/native tarballs
+in the release runbook; the registry commands above describe the intended published installation.
 
 ## Quickstart
 
 In a project that has an `npm run dev`:
 
 ```ts quickstart
-import { run, spawn } from "hugr-omni";
+import { run, spawn } from "hugr-fabric";
 
 const r = await run("git", ["status", "--short"], { timeoutMs: 10_000 });
 console.log(r.success, r.stdout);
@@ -70,10 +71,10 @@ console.log(await server.processes()); // every process the server started, with
 ```
 
 `run` finishes and returns everything (`stdout` and `stderr` are strings; `text: false` gives bytes); `spawn` streams,
-writes, waits and stops. A non-zero exit is a result, not an exception; every failure to start is an `OmniError` with a
+writes, waits and stops. A non-zero exit is a result, not an exception; every failure to start is a `FabricError` with a
 `code`.
 
-CommonJS works too: `const { run, spawn } = require("hugr-omni")`. `await using` needs Node 24+, Bun, Deno, or TypeScript
+CommonJS works too: `const { run, spawn } = require("hugr-fabric")`. `await using` needs Node 24+, Bun, Deno, or TypeScript
 5.2+ compiling for Node 22; elsewhere write `try { ... } finally { await server.stop(); }`.
 
 The [recipes for agents](docs/guide/recipes.md) are runnable code for a dev server, tests with a timeout, an interactive
@@ -87,23 +88,23 @@ with git, plus `tokio` with the features `#[tokio::main]` needs:
 
 ```toml
 [dependencies]
-hugr-omni = { git = "https://github.com/gustavomhss/hugr-fabric" }
+hugr-fabric = { git = "https://github.com/gustavomhss/hugr-fabric" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
 Cargo does not build another crate's binary, and the supervisor creates every child, so build it in a checkout:
 
 ```sh
-cargo build --release -p omni-supervisor
+cargo build --release -p fabric-supervisor
 ```
 
-Then put `target/release/hugr-omni-supervisor` next to your executable, or point `HUGR_OMNI_SUPERVISOR` at it.
+Then put `target/release/hugr-fabric-supervisor` next to your executable, or point `HUGR_FABRIC_SUPERVISOR` at it.
 
 ```rust quickstart
-use hugr_omni::Command;
+use hugr_fabric::Command;
 
 #[tokio::main]
-async fn main() -> Result<(), hugr_omni::Error> {
+async fn main() -> Result<(), hugr_fabric::Error> {
     let out = Command::new("git").args(["status", "--short"]).run().await?;
     println!("{} {}", out.exit.success(), out.stdout);
     Ok(())
@@ -112,7 +113,7 @@ async fn main() -> Result<(), hugr_omni::Error> {
 
 ## How it compares with the standard library
 
-`qa/run` runs the same real workloads through hugr-omni and through each language's standard library (test suites of
+`qa/run` runs the same real workloads through hugr-fabric and through each language's standard library (test suites of
 real projects, a Vite dev server, misbehaving programs, a 200-command agent loop) and reports processes left running,
 hangs, stop latency and lost output. See [qa/README.md](qa/README.md) for how to run it and
 [docs/acceptance.md](docs/acceptance.md) for the KPIs the first release is judged on. Numbers are per OS and come from
@@ -120,7 +121,8 @@ CI, not from this file.
 
 ## Working on it
 
-[HuGR Fabric](https://github.com/gustavomhss/hugr-fabric) is the source repository for `hugr-omni`.
+[HuGR Fabric](https://github.com/gustavomhss/hugr-fabric) owns development and releases. The published 0.1.0 package remains `hugr-omni`.
+This development branch uses candidate package names for local qualification only.
 Send pull requests to its `main` branch. [Fabric CI](.github/workflows/ci.yml) checks each PR and runs
 `node scripts/ci.mjs` on Linux, Windows and macOS for product changes. Fabric also owns
 [Linux qualification](.github/workflows/qualification.yml), [packaging](.github/workflows/release.yml)

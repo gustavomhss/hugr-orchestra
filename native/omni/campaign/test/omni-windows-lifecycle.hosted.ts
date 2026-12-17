@@ -14,8 +14,8 @@ test("Windows compiled CLI V1 adoption, V2 serve and attached-TUI crash, V10 ser
   expect(process.platform).toBe("win32")
   expect(process.env.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER).toBe("1")
   process.env.OMNI_CAMPAIGN_BUILD_SHA = process.env.GITHUB_SHA
-  expect(existsSync(process.env.HUGR_OMNI_ADDON ?? "")).toBe(true)
-  expect(existsSync(process.env.HUGR_OMNI_SUPERVISOR ?? "")).toBe(true)
+  expect(existsSync(process.env.HUGR_FABRIC_ADDON ?? "")).toBe(true)
+  expect(existsSync(process.env.HUGR_FABRIC_SUPERVISOR ?? "")).toBe(true)
   const { Effect, ChildProcess } = await effectModules()
   const { AppProcess } = await import("@orchestra/core/process")
   const runtime = await appRuntime()
@@ -33,8 +33,8 @@ test("Windows compiled CLI V1 adoption, V2 serve and attached-TUI crash, V10 ser
   }
   const artifacts = path.join(CLI_APP, "dist-lifecycle-artifacts")
   mkdirSync(path.join(artifacts, "win32-x64-msvc"), { recursive: true })
-  copyFileSync(process.env.HUGR_OMNI_ADDON!, path.join(artifacts, "win32-x64-msvc", "hugr_omni.node"))
-  copyFileSync(process.env.HUGR_OMNI_SUPERVISOR!, path.join(artifacts, "win32-x64-msvc", "hugr-omni-supervisor.exe"))
+  copyFileSync(process.env.HUGR_FABRIC_ADDON!, path.join(artifacts, "win32-x64-msvc", "hugr_fabric.node"))
+  copyFileSync(process.env.HUGR_FABRIC_SUPERVISOR!, path.join(artifacts, "win32-x64-msvc", "hugr-fabric-supervisor.exe"))
   const build = Bun.spawn([process.execPath, "script/build.ts", "--single", "--skip-install"], {
     cwd: CLI_APP, stdout: "inherit", stderr: "inherit", timeout: 240_000,
     env: { ...process.env, OMNI_ARTIFACTS: artifacts, ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "0" },

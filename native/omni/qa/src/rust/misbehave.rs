@@ -100,7 +100,7 @@ async fn daemon(arm: arm::Arm, ctx: Ctx) -> Result<Outcome, String> {
     spec.timeout = Some(TIMEOUT);
     spec.grace = GRACE;
     let ran = arm::run(arm, spec, &ctx).await?;
-    omni_ends(arm, ran.how)?;
+    fabric_ends(arm, ran.how)?;
     Ok(Outcome::default())
 }
 
@@ -167,7 +167,7 @@ async fn editor(arm: arm::Arm, ctx: Ctx) -> Result<Outcome, String> {
     spec.env.extend(git_env(&repo));
     let ran = arm::run(arm, spec, &ctx).await;
     let _ = std::fs::remove_dir_all(&repo);
-    omni_ends(arm, ran?.how)?;
+    fabric_ends(arm, ran?.how)?;
     Ok(Outcome::default())
 }
 
@@ -185,18 +185,18 @@ async fn prompt(arm: arm::Arm, ctx: Ctx) -> Result<Outcome, String> {
     }
 }
 
-/// omni's run ends with the root's own exit (contract §6: descendants get the grace, then the tree is stopped);
+/// fabric's run ends with the root's own exit (contract §6: descendants get the grace, then the tree is stopped);
 /// the std arm's outcome is whatever std gives, and only measured.
-fn omni_ends(arm: arm::Arm, how: How) -> Result<(), String> {
+fn fabric_ends(arm: arm::Arm, how: How) -> Result<(), String> {
     match (arm, how) {
-        (arm::Arm::Omni, how) if how != How::Exit => Err(format!("ended as {how:?}, not by the root's exit")),
+        (arm::Arm::Fabric, how) if how != How::Exit => Err(format!("ended as {how:?}, not by the root's exit")),
         _ => Ok(()),
     }
 }
 
 /// A repository with one staged file, configured only by its own files (no user or system git config).
 fn scratch_repo(ctx: &Ctx) -> Result<std::path::PathBuf, String> {
-    let repo = std::env::temp_dir().join(format!("omni-qa-{}", ctx.tag));
+    let repo = std::env::temp_dir().join(format!("fabric-qa-{}", ctx.tag));
     std::fs::create_dir_all(&repo).map_err(|e| format!("{}: {e}", repo.display()))?;
     std::fs::write(repo.join("a.txt"), "a\n").map_err(|e| e.to_string())?;
     for args in [&["init", "-q"][..], &["add", "a.txt"]] {

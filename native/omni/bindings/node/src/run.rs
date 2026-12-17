@@ -4,7 +4,7 @@ use napi::Env;
 use napi::bindgen_prelude::Object;
 use napi_derive::napi;
 
-use hugr_omni::binding;
+use hugr_fabric::binding;
 
 use crate::convert::{self, Cancel, Js};
 use crate::{error, exec};

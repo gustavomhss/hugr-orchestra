@@ -49,7 +49,7 @@ const WHO: Who = Who { host: 5, me: 4 };
 
 fn supervisor(pid: u32, ppid: u32, pgid: u32, created: u64) -> Proc {
     Proc {
-        name: "hugr-omni-supervisor".into(),
+        name: "hugr-fabric-supervisor".into(),
         ..proc(pid, ppid, pgid, created, None)
     }
 }
@@ -151,7 +151,7 @@ fn windows_proves_links_observed_while_alive_and_nothing_through_a_reused_pid() 
     let during = [
         proc(10, 5, 0, 210, None), // the task's root
         proc(11, 10, 0, 220, None),
-        proc(15, 7, 0, 230, None), // a root of omni's `run()` (pid unknown to the task)
+        proc(15, 7, 0, 230, None), // a root of fabric's `run()` (pid unknown to the task)
         proc(16, 15, 0, 240, None),
         proc(19, 5, 0, 250, None), // the root of another task of the batch
         proc(80, 5, 0, 260, None), // the host's own child, no task's root
@@ -177,7 +177,7 @@ fn windows_proves_links_observed_while_alive_and_nothing_through_a_reused_pid() 
         rules::windows(&after, &hist, &task, None, WHO),
         found(&[11, 12, 14], &[13], &[])
     );
-    // Last check of the batch: omni's root and its child are the batch's, not the other task's root 19.
+    // Last check of the batch: fabric's root and its child are the batch's, not the other task's root 19.
     let named = BTreeSet::from([10, 19]);
     let last = rules::windows(&after, &hist, &task, Some((200, &named)), WHO);
     assert_eq!(last, found(&[11, 12, 14], &[13], &[16]));
@@ -210,7 +210,7 @@ fn windows_missing_parent_birth_must_allow_the_unresolved_child() {
     assert_eq!(rules::windows(&snap, &hist, &task, None, WHO), expected);
 }
 
-/// Windows, a `run()` task as a batch of its own (how the omni arm runs them there): its root (the supervisor's child)
+/// Windows, a `run()` task as a batch of its own (how the fabric arm runs them there): its root (the supervisor's child)
 /// leaves a short-lived descendant and exits. Checked at once, on the task's return, the chain observed while the
 /// root lived proves it; a check that waited for a longer task of the same batch would find nothing left to count.
 #[test]
@@ -277,11 +277,11 @@ fn windows_a_process_reusing_the_runner_s_pid_is_never_its_anchor() {
 fn leftovers_after_a_runner_ended_are_its_marked_processes_or_its_observed_descendants() {
     let unix = [
         proc(4, 1, 4, 0, None),
-        proc(20, 1, 20, 0, Some("q1i3-omni-4-")),  // a task of this runner
-        proc(21, 1, 20, 0, None),                  // in its group, environment hidden
-        proc(22, 21, 22, 0, None),                 // a child of that one
-        proc(30, 1, 30, 0, Some("q1i33-omni-1-")), // another runner's (its prefix only looks alike)
-        proc(40, 1, 40, 0, None),                  // a stranger
+        proc(20, 1, 20, 0, Some("q1i3-fabric-4-")),  // a task of this runner
+        proc(21, 1, 20, 0, None),                    // in its group, environment hidden
+        proc(22, 21, 22, 0, None),                   // a child of that one
+        proc(30, 1, 30, 0, Some("q1i33-fabric-1-")), // another runner's (its prefix only looks alike)
+        proc(40, 1, 40, 0, None),                    // a stranger
     ];
     assert_eq!(
         rules::leftovers(&unix, &History::default(), "q1i3-", WHO, false),

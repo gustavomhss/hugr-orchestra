@@ -29,7 +29,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const TESTS = ["crates/hugr-omni/src", "crates/hugr-omni/tests", "bindings/node/test"];
+const TESTS = ["crates/hugr-fabric/src", "crates/hugr-fabric/tests", "bindings/node/test"];
 const ITEM = /C-[A-Z]+-(\d\d)(?:\.\.(\d\d))?/g;
 const ID = /C-[A-Z]+-\d\d/g;
 

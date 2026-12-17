@@ -9,7 +9,7 @@ import { closeWithinDeadline } from "../v8-windows.ts"
 
 const host = { ProcessId: process.pid, ParentProcessId: 1, CommandLine: "campaign host", StartTime: "100", SessionId: 1 }
 const kernel = { ProcessId: 72, ParentProcessId: 4, CommandLine: null, StartTime: "134358940677579360", SessionId: 0 }
-const supervisor = { ProcessId: 700002, ParentProcessId: process.pid, CommandLine: '"C:/bin/hugr-omni-supervisor.exe"', StartTime: "200", SessionId: 1 }
+const supervisor = { ProcessId: 700002, ParentProcessId: process.pid, CommandLine: '"C:/bin/hugr-fabric-supervisor.exe"', StartTime: "200", SessionId: 1 }
 
 test("CIM preserves unknown kernel identity; owner scope never calls it nonce-negative", () => {
   const rows = decodeWindowsTable([host, kernel], 700099)

@@ -40,7 +40,7 @@ function restore(home, before) {
     const path = join(home, name);
     if (JSON.stringify(summary({ file: current[name] })) === JSON.stringify(summary({ file: before[name] }))) continue;
     if (!before[name]) { rmSync(path, { force: true }); continue; }
-    const temporary = path + `.omni-docs-restore-${process.pid}`;
+    const temporary = path + `.fabric-docs-restore-${process.pid}`;
     writeFileSync(temporary, before[name].data, { flag: "wx", mode: 0o600 });
     try {
       chownSync(temporary, before[name].uid, before[name].gid);
@@ -67,7 +67,7 @@ function command(argv, env, cwd, records, timeout = 30_000) {
 
 export function runServiceDocs({ project, proofRoot, environment, node, receiptPath }) {
   assert(receiptPath && isAbsolute(receiptPath), "HUGR_SERVICE_DOCS_RECEIPT must be an absolute output path");
-  const receipt = { schema: "hugr-omni-service-docs-v1", status: "error", started: new Date().toISOString(),
+  const receipt = { schema: "hugr-fabric-service-docs-v1", status: "error", started: new Date().toISOString(),
     platform: process.platform, arch: process.arch, blocks: [], cleanup: { pass: false, errors: [], commands: [] } };
   const errors = receipt.cleanup.errors;
   let before;
@@ -75,7 +75,7 @@ export function runServiceDocs({ project, proofRoot, environment, node, receiptP
   let failure;
   let expected;
   const home = environment.HOME;
-  const unit = join(home, ".config/systemd/user/hugr-omni.service");
+  const unit = join(home, ".config/systemd/user/hugr-fabric.service");
   const attempt = (label, action) => {
     try { action(); return true; } catch (error) { errors.push(`${label}: ${error.message}`); return false; }
   };
@@ -85,7 +85,7 @@ export function runServiceDocs({ project, proofRoot, environment, node, receiptP
   const managerActive = () => assert.equal(systemctl("show", "default.target", "--property=ActiveState", "--value"), "active");
   function unitAbsent() {
     assert(!present(unit) && !present(unit + ".d"), "documentation left service configuration behind");
-    const result = spawnSync("systemctl", ["--user", "show", "hugr-omni.service", "--property=LoadState,FragmentPath,ActiveState"],
+    const result = spawnSync("systemctl", ["--user", "show", "hugr-fabric.service", "--property=LoadState,FragmentPath,ActiveState"],
       { env: environment, encoding: "utf8", timeout: 10_000 });
     assert(!result.error, result.error?.message);
     const fields = Object.fromEntries(result.stdout.trim().split("\n").map((line) => line.split("=")));
@@ -115,14 +115,14 @@ export function runServiceDocs({ project, proofRoot, environment, node, receiptP
     assert(expected.blocks.some(({ mode }) => mode === "installed"), "installed service blocks are missing");
     assert.equal(expected.blocks.filter(({ mode }) => mode === "source").length, 1, "one source-checkout recipe is required");
     assert.equal(expected.blocks.at(-1).mode, "source", "source flow must follow installed flow");
-    const main = createRequire(join(project, "package.json")).resolve("hugr-omni");
-    const addon = createRequire(main).resolve("hugr-omni-linux-x64-gnu");
+    const main = createRequire(join(project, "package.json")).resolve("hugr-fabric");
+    const addon = createRequire(main).resolve("hugr-fabric-linux-x64-gnu");
     const cliDir = join(dirname(main), "cli");
-    const installedCli = realpathSync(join(project, "node_modules/.bin/omni"));
+    const installedCli = realpathSync(join(project, "node_modules/.bin/hugr-fabric"));
     assert.equal(installedCli, realpathSync(join(cliDir, "main.cjs")));
     assert.deepEqual(cliHashes(cliDir), expected.cli, "installed CLI must match this candidate");
     assert.equal(fileHash(main), expected.loaderSha256, "installed loader differs from source");
-    assert.equal(fileHash(join(dirname(addon), "hugr-omni-service")), expected.package.serviceSha256);
+    assert.equal(fileHash(join(dirname(addon), "hugr-fabric-service")), expected.package.serviceSha256);
     const packageJson = JSON.parse(readFileSync(join(dirname(main), "package.json"), "utf8"));
     assert.equal(packageJson.name, expected.package.name);
     assert.equal(packageJson.version, expected.package.version);
@@ -132,22 +132,22 @@ export function runServiceDocs({ project, proofRoot, environment, node, receiptP
     // The context's cli is an input identity; the receipt names installed and source identities separately.
     delete receipt.cli;
     before = startup(home);
-    for (const file of Object.values(before)) if (file) assert(!file.data.includes("# >>> hugr-omni bash sessions"), "pre-existing shell integration");
+    for (const file of Object.values(before)) if (file) assert(!file.data.includes("# >>> hugr-fabric bash sessions"), "pre-existing shell integration");
     receipt.startupBefore = summary(before);
     managerActive();
     unitAbsent();
     for (const mode of ["installed", "source"]) {
       const state = join(proofRoot, `docs-${mode}-state`);
       assert(!present(state), "documentation state must start absent");
-      const env = { ...environment, HUGR_OMNI_STATE_DIR: state, LC_ALL: "C", SYSTEMD_COLORS: "0" };
+      const env = { ...environment, HUGR_FABRIC_STATE_DIR: state, LC_ALL: "C", SYSTEMD_COLORS: "0" };
       const cwd = realpathSync(mode === "installed" ? project : root);
-      const cli = mode === "installed" ? ["omni"] : ["node", "bindings/node/cli/main.cjs"];
+      const cli = mode === "installed" ? ["hugr-fabric"] : ["node", "bindings/node/cli/main.cjs"];
       env.PATH = mode === "installed" ? join(project, "node_modules/.bin") + ":" + environment.PATH : dirname(node) + ":" + process.env.PATH;
       if (mode === "source") {
         env.CARGO_TARGET_DIR = join(root, "target");
         for (const key of ["CARGO_HOME", "RUSTUP_HOME"]) if (process.env[key]) env[key] = process.env[key];
       }
-      assert.equal(executable(mode === "installed" ? "omni" : "node", env), mode === "installed" ? installedCli : realpathSync(node));
+      assert.equal(executable(mode === "installed" ? "hugr-fabric" : "node", env), mode === "installed" ? installedCli : realpathSync(node));
       active = { mode, state, env, cwd, cli };
       for (const [index, block] of expected.blocks.entries()) {
         if (block.mode !== mode) continue;
@@ -184,7 +184,7 @@ export function runServiceDocs({ project, proofRoot, environment, node, receiptP
     receipt.finished = new Date().toISOString();
     mkdirSync(dirname(receiptPath), { recursive: true });
     writeFileSync(receiptPath, JSON.stringify(receipt, null, 2) + "\n");
-    process.stdout.write("OMNI_SERVICE_DOCS_RECEIPT=" + JSON.stringify(receipt) + "\n");
+    process.stdout.write("FABRIC_SERVICE_DOCS_RECEIPT=" + JSON.stringify(receipt) + "\n");
   }
   if (receipt.status !== "pass") throw Object.assign(new Error(receipt.error ?? "service documentation cleanup failed"),
     { docsRestorationFailed: !receipt.cleanup.pass });

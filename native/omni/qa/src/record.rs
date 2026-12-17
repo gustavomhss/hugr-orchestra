@@ -11,7 +11,7 @@ pub struct Record {
     pub kind: String,
     pub workload: String,
     pub name: String,
-    /// `omni` or `std`.
+    /// `fabric` or `std`.
     pub arm: String,
     pub ms: u64,
     /// K2: the task did not return within its bound.
@@ -61,7 +61,7 @@ impl Record {
     pub fn emit(&self) {
         match serde_json::to_string(self) {
             Ok(line) => println!("{line}"),
-            Err(e) => eprintln!("omni-qa: unprintable record {self:?}: {e}"),
+            Err(e) => eprintln!("fabric-qa: unprintable record {self:?}: {e}"),
         }
     }
 }

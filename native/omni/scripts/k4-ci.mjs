@@ -49,7 +49,7 @@ export function judge(records) {
     assert.equal(record.kind, "k4", "only K4 measurements may precede the end marker");
     assert.equal(record.workload, "K4");
     assert.equal(record.name, "spawn-exit");
-    assert(["omni", "std"].includes(record.arm), "K4 requires omni and std arms");
+    assert(["fabric", "std"].includes(record.arm), "K4 requires fabric and std arms");
     assert(!arms.has(record.arm), `duplicate ${record.arm} arm`);
     assert.equal(record.samples, SAMPLES, "K4 requires 1000 measured samples per arm");
     for (const key of CRITERION.metrics) {
@@ -58,13 +58,13 @@ export function judge(records) {
     assert(record.rt_p50_us >= record.pid_p50_us, "exit cannot precede the PID measurement");
     arms.set(record.arm, record);
   }
-  assert(arms.has("omni") && arms.has("std"), "both K4 arms must be present");
+  assert(arms.has("fabric") && arms.has("std"), "both K4 arms must be present");
   const metrics = Object.fromEntries(CRITERION.metrics.map((key) => {
-    const omni = arms.get("omni")[key];
+    const fabric = arms.get("fabric")[key];
     const std = arms.get("std")[key];
     // This is the predicate in qa/src/report/kpis.rs: <= 1.25x std OR <= +300 us. Neither target is relaxed.
     const limit = Math.max(CRITERION.ratio * std, std + CRITERION.additionalUs);
-    return [key, { omniUs: omni, stdUs: std, limitUs: limit, additionalUs: omni - std, ratio: std > 0 ? omni / std : null, pass: omni <= limit }];
+    return [key, { fabricUs: fabric, stdUs: std, limitUs: limit, additionalUs: fabric - std, ratio: std > 0 ? fabric / std : null, pass: fabric <= limit }];
   }));
   return { pass: Object.values(metrics).every((metric) => metric.pass), metrics };
 }
@@ -88,9 +88,9 @@ export function stagedArtifact(root, target) {
   const packedProof = process.env.HUGR_PROOF_K9_RECEIPT;
   return {
     artifactProof: join(directory, "proof.json"),
-    addon: join(directory, "hugr_omni.node"),
-    supervisor: join(directory, "hugr-omni-supervisor" + target.suffix),
-    service: join(directory, "hugr-omni-service" + target.suffix),
+    addon: join(directory, "hugr_fabric.node"),
+    supervisor: join(directory, "hugr-fabric-supervisor" + target.suffix),
+    service: join(directory, "hugr-fabric-service" + target.suffix),
     ...(target.host.os === "win32" ? Object.fromEntries(
       Object.entries(CONPTY_FILES).map(([key, name]) => [key, join(directory, name)]),
     ) : {}),
@@ -111,9 +111,9 @@ export function verifyArtifact(proof, source, files, id = DEFAULT_TARGET, packed
     assert.equal(packed.id, id, "installed package target does not match the build");
     assert.deepEqual({ os: packed.identity?.os, cpu: packed.identity?.cpu }, host, "installed runtime host does not match the build");
   }
-  const required = [["hugr_omni.node", "addon"], ["hugr-omni-supervisor" + suffix, "supervisor"]];
+  const required = [["hugr_fabric.node", "addon"], ["hugr-fabric-supervisor" + suffix, "supervisor"]];
   // Older Linux diagnostic receipts did not identify the service binary.
-  if (files.service || packed || id !== DEFAULT_TARGET) required.push(["hugr-omni-service" + suffix, "service"]);
+  if (files.service || packed || id !== DEFAULT_TARGET) required.push(["hugr-fabric-service" + suffix, "service"]);
   if (host.os === "win32") {
     const vendor = proof.checks?.vendorConpty;
     assert(vendor?.scope === "windows-distribution" && vendor.cpu === host.cpu, "artifact does not identify the packaged Microsoft ConPTY");
@@ -142,7 +142,7 @@ function source(root) {
   const git = (...args) => checked("git", args, root);
   const prefix = git("rev-parse", "--show-prefix").replace(/\/$/, "");
   const dirty = git("status", "--porcelain", "--untracked-files=no", "--", ".");
-  assert.equal(dirty, "", "K4 qualification requires an unchanged tracked Omni source tree");
+  assert.equal(dirty, "", "K4 qualification requires an unchanged tracked Fabric source tree");
   const head = git("rev-parse", "HEAD");
   if (process.env.HUGR_PROOF_HEAD) assert.equal(head, process.env.HUGR_PROOF_HEAD, "the requested source must be checked out");
   return { head, tree: git("rev-parse", "HEAD^{tree}"), omniTree: git("rev-parse", prefix ? `HEAD:${prefix}` : "HEAD^{tree}"), prefix };
@@ -201,7 +201,7 @@ function main() {
   const target = resolve(root, process.env.CARGO_TARGET_DIR ?? "target");
   const out = resolve(root, process.env.HUGR_K4_OUT ?? "qa/out/k4-ci");
   mkdirSync(out, { recursive: true });
-  const receipt = { schema: "hugr-omni-k4-ci-v1", status: "error", started: new Date().toISOString(),
+  const receipt = { schema: "hugr-fabric-k4-ci-v1", status: "error", started: new Date().toISOString(),
     scope: native.id + " release SDK using the staged npm supervisor/addon; existing QA K4 measurement only",
     target: native.id, criterion: CRITERION,
     hosts: { rust: "QA executable with the core statically linked; staged npm supervisor",
@@ -215,7 +215,7 @@ function main() {
     receipt.host = { platform: process.platform, arch: process.arch, kernel: release(), availableCpus: availableParallelism(),
       cpus: cpus().map(({ model, speed }) => ({ model, speedMHz: speed })),
       node: process.version, napi: process.versions.napi, rustc: checked("rustc", ["-vV"], root) };
-    const binaries = { qa: join(target, "release/omni-qa" + native.suffix),
+    const binaries = { qa: join(target, "release/fabric-qa" + native.suffix),
       fixture: join(target, "release/omni-fixture" + native.suffix), node: process.execPath, ...stagedArtifact(root, native) };
     const measuredSources = ["scripts/k4-ci.mjs", "qa/Cargo.toml", "qa/Cargo.lock", "qa/src/rust/perf.rs", "qa/src/setup.rs",
       "qa/src/record.rs", "qa/src/report/kpis.rs", "qa/node/perf.mjs", "qa/node/qa.mjs", "qa/node/runner.mjs", "bindings/node/index.js"];
@@ -226,14 +226,14 @@ function main() {
     verifyArtifact(receipt.artifact, receipt.source, receipt.identityBefore, native.id, receipt.packedArtifact);
     const cache = join(out, "cache");
     mkdirSync(cache, { recursive: true });
-    const runnerEnvironment = { HUGR_OMNI_SUPERVISOR: binaries.supervisor, HUGR_OMNI_ADDON: binaries.addon,
+    const runnerEnvironment = { HUGR_FABRIC_SUPERVISOR: binaries.supervisor, HUGR_FABRIC_ADDON: binaries.addon,
       HUGR_QA_ROOT: root, HUGR_QA_FIXTURE: binaries.fixture, HUGR_QA_CACHE: cache, HUGR_QA_MODE: "full",
       HUGR_QA_RUN: `k4-${randomBytes(16).toString("hex")}`, HUGR_QA_INJECT_ORPHAN: "0", HUGR_QA_TASK_ENV: "{}",
       HUGR_QA_SIZES: JSON.stringify({ samples: SAMPLES, k4Warm: WARM }), HUGR_QA_BOUND_MS: String(boundMs) };
     const env = { ...process.env, ...runnerEnvironment };
     receipt.runnerEnvironment = runnerEnvironment;
-    receipt.runs.push(measure("rust", binaries.qa, ["runner", "K4", "omni"], root, env, out, boundMs));
-    receipt.runs.push(measure("node", binaries.node, [join(root, "qa/node/qa.mjs"), "K4", "omni"], root, env, out, boundMs));
+    receipt.runs.push(measure("rust", binaries.qa, ["runner", "K4", "fabric"], root, env, out, boundMs));
+    receipt.runs.push(measure("node", binaries.node, [join(root, "qa/node/qa.mjs"), "K4", "fabric"], root, env, out, boundMs));
     receipt.identityAfter = identity(paths);
     assert.deepEqual(receipt.identityAfter, receipt.identityBefore, "a measured binary or source changed during K4");
     assert.deepEqual(source(root), receipt.source, "the source identity changed during K4");
@@ -243,7 +243,7 @@ function main() {
   } finally {
     receipt.finished = new Date().toISOString();
     writeFileSync(join(out, "receipt.json"), JSON.stringify(receipt, null, 2) + "\n");
-    console.log("OMNI_K4_RECEIPT=" + JSON.stringify(receipt));
+    console.log("FABRIC_K4_RECEIPT=" + JSON.stringify(receipt));
     process.exitCode = receipt.status === "pass" ? 0 : 1;
   }
 }

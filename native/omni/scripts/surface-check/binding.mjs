@@ -56,7 +56,7 @@ const JS_DENIED = [
 const JS_COMPUTED = /\b(?:require|import)\s*\(\s*(?!["'])/;
 const JS_LOCAL = /(?:require\(\s*|\bfrom\s+|\bimport\(\s*)["'`]\.{1,2}\//;
 const RUST_DENIED = ["tokio::process", "libc", "nix::", "windows_sys", ".kill(", "run_script"];
-const ALLOWED_DEPS = { normal: ["hugr-omni", "napi", "napi-derive"], build: ["napi-build"] };
+const ALLOWED_DEPS = { normal: ["hugr-fabric", "napi", "napi-derive"], build: ["napi-build"] };
 
 const read = (root, path) => {
   try {

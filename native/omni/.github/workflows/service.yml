@@ -50,8 +50,8 @@ jobs:
       - name: Check service compilation for other platforms on Linux
         run: |
           rustup target add x86_64-pc-windows-msvc aarch64-apple-darwin
-          cargo check -p omni-service --target x86_64-pc-windows-msvc
-          cargo check -p omni-service --target aarch64-apple-darwin
+          cargo check -p fabric-service --target x86_64-pc-windows-msvc
+          cargo check -p fabric-service --target aarch64-apple-darwin
 
   installed-linux:
     name: Installed service (Linux x64 only)

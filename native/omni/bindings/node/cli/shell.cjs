@@ -6,9 +6,9 @@ const { join } = require("node:path");
 const { absolute } = require("./paths.cjs");
 const { directory, snapshot, apply, locked, digest, fail } = require("./shell-files.cjs");
 
-const FORMAT = "hugr-omni-bash-sessions-v1";
-const OPEN = "# >>> hugr-omni bash sessions";
-const CLOSE = "# <<< hugr-omni bash sessions";
+const FORMAT = "hugr-fabric-bash-sessions-v1";
+const OPEN = "# >>> hugr-fabric bash sessions";
+const CLOSE = "# <<< hugr-fabric bash sessions";
 const PROFILES = [".bash_profile", ".bash_login", ".profile"];
 const quote = (value) => "'" + value.replaceAll("'", "'\\''") + "'";
 
@@ -17,22 +17,22 @@ function context(options) {
   if (options.shell && options.shell !== "bash") throw fail("UNSUPPORTED_SHELL", "Only Bash startup integration is supported; use --shell bash.");
   const home = absolute(options.home ?? homedir(), "home");
   const stateDir = absolute(options.stateDir, "stateDir");
-  if (stateDir === "/" || stateDir === home) throw fail("INVALID_PATH", "Use a dedicated private Omni state directory.");
+  if (stateDir === "/" || stateDir === home) throw fail("INVALID_PATH", "Use a dedicated private Fabric state directory.");
   return { ...options, home, stateDir, uid: process.getuid(), manifestPath: join(stateDir, "shell.json") };
 }
 
 function hook({ binary, stateDir, bashPath }) {
   const probe = quote(binary) + " session-probe --state-dir " + quote(stateDir) + " --json";
   const launch = "exec " + quote(binary) + " session --state-dir " + quote(stateDir) + " -- " + quote(bashPath);
-  const warning = "printf '%s\\n' " + quote("omni: automatic Bash session unavailable; continuing this shell. Run omni sessions status --state-dir " + quote(stateDir) + ".") + " >&2";
+  const warning = "printf '%s\\n' " + quote("hugr-fabric: automatic Bash session unavailable; continuing this shell. Run hugr-fabric sessions status --state-dir " + quote(stateDir) + ".") + " >&2";
   return [
     OPEN + " v1 >>>",
     'if [ -n "${BASH_VERSION-}" ] && [ "${BASH_EXECUTION_STRING+x}" != x ]; then',
     "  case $- in",
     "    *i*)",
-    '      if [ -t 0 ] && [ -t 1 ] && [ -t 2 ] && command -v shopt >/dev/null 2>&1 && [ "$(declare -p _HUGR_OMNI_ATTEMPT_PID 2>/dev/null)" != "declare -- _HUGR_OMNI_ATTEMPT_PID=\\"$$\\"" ]; then',
-    "        _HUGR_OMNI_ATTEMPT_PID=$$",
-    "        export -n _HUGR_OMNI_ATTEMPT_PID",
+    '      if [ -t 0 ] && [ -t 1 ] && [ -t 2 ] && command -v shopt >/dev/null 2>&1 && [ "$(declare -p _HUGR_FABRIC_ATTEMPT_PID 2>/dev/null)" != "declare -- _HUGR_FABRIC_ATTEMPT_PID=\\"$$\\"" ]; then',
+    "        _HUGR_FABRIC_ATTEMPT_PID=$$",
+    "        export -n _HUGR_FABRIC_ATTEMPT_PID",
     "        if ! shopt -q restricted_shell; then",
     "          if [ -x " + quote(binary) + " ] && [ -x " + quote(bashPath) + " ]; then",
     "            if " + probe + " >/dev/null 2>&1; then",
@@ -86,7 +86,7 @@ function removeBlock(data, block, path) {
   if (start < 0 || data.indexOf(block, start + 1) >= 0 || data.indexOf(OPEN) !== start
     || data.indexOf(OPEN, start + OPEN.length) >= 0 || data.indexOf(CLOSE) !== endMarker
     || data.indexOf(CLOSE, endMarker + CLOSE.length) >= 0) {
-    throw fail("FOREIGN_HOOK", "The startup block in " + path + " was edited, duplicated or replaced; review it before changing Omni integration.");
+    throw fail("FOREIGN_HOOK", "The startup block in " + path + " was edited, duplicated or replaced; review it before changing Fabric integration.");
   }
   return { position: start, data: Buffer.concat([data.subarray(0, start), data.subarray(start + Buffer.byteLength(block))]) };
 }
@@ -124,7 +124,7 @@ async function status(options) {
     for (const name of [".bashrc", ...PROFILES]) {
       try {
         const file = await snapshot(join(ctx.home, name), ctx.uid);
-        if (file && (file.data.includes(OPEN) || file.data.includes(CLOSE))) result.diagnostics.push("Unowned Omni block found in " + join(ctx.home, name) + ".");
+        if (file && (file.data.includes(OPEN) || file.data.includes(CLOSE))) result.diagnostics.push("Unowned Fabric block found in " + join(ctx.home, name) + ".");
       } catch (error) { result.diagnostics.push(error.message); }
     }
     return result;
@@ -142,7 +142,7 @@ async function status(options) {
   for (const file of manifest.files) {
     try {
       const current = await snapshot(file.path, ctx.uid);
-      if (removeBlock(current?.data, manifest.block, file.path).position !== 0) result.diagnostics.push("The Omni block is no longer first in " + file.path + "; startup content may run twice.");
+      if (removeBlock(current?.data, manifest.block, file.path).position !== 0) result.diagnostics.push("The Fabric block is no longer first in " + file.path + "; startup content may run twice.");
     } catch (error) { result.diagnostics.push(error.message); }
   }
   return result;
@@ -158,7 +158,7 @@ async function enable(options) {
   return locked(ctx.stateDir, ctx.uid, async () => {
     const prior = await load(ctx);
     const chosen = await profile(ctx);
-    if (prior.manifest && chosen.path !== prior.manifest.profilePath) throw fail("PROFILE_CHANGED", "Bash profile priority changed. Run omni sessions status, then disable and enable again after reviewing the profiles.");
+    if (prior.manifest && chosen.path !== prior.manifest.profilePath) throw fail("PROFILE_CHANGED", "Bash profile priority changed. Run hugr-fabric sessions status, then disable and enable again after reviewing the profiles.");
     const block = hook({ binary, stateDir: ctx.stateDir, bashPath });
     const paths = [join(ctx.home, ".bashrc"), chosen.path];
     const records = [];
@@ -166,12 +166,16 @@ async function enable(options) {
     for (const [index, path] of paths.entries()) {
       const before = index ? chosen.before : await snapshot(path, ctx.uid);
       let body = before?.data ?? Buffer.alloc(0);
+      // Never nest two releases' automatic session wrappers or take ownership of an older block.
+      if (body.includes("# >>> hugr-omni bash sessions") || body.includes("# <<< hugr-omni bash sessions")) {
+        throw fail("FOREIGN_HOOK", "Existing hugr-omni startup block in " + path + ". Run omni sessions disable before enabling HuGR - Fabric.");
+      }
       if (prior.manifest) {
         const removed = removeBlock(body, prior.manifest.block, path);
-        if (removed.position !== 0) throw fail("CONFIG_DRIFT", "The Omni block moved in " + path + ". Disable and enable again to preserve startup order.");
+        if (removed.position !== 0) throw fail("CONFIG_DRIFT", "The Fabric block moved in " + path + ". Disable and enable again to preserve startup order.");
         body = removed.data;
       } else if (body.includes(OPEN) || body.includes(CLOSE)) {
-        throw fail("FOREIGN_HOOK", "An unowned Omni block exists in " + path + "; it was preserved.");
+        throw fail("FOREIGN_HOOK", "An unowned Fabric block exists in " + path + "; it was preserved.");
       }
       records.push({ path, created: prior.manifest ? prior.manifest.files[index].created : before === null });
       changes.push({ path, before, after: Buffer.concat([Buffer.from(block), body]), mode: 0o600 });

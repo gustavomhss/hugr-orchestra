@@ -8,7 +8,7 @@ installed product acceptance and the native gate passed at `1a0139b2e87d38dec9f8
 ## Goal and first supported boundary
 
 A user enables a generic shell integration once. New supported interactive Bash sessions run under a
-systemd user service. Programs and agents inside them keep their normal commands; no per-command Omni prefix,
+systemd user service. Programs and agents inside them keep their normal commands; no per-command Fabric prefix,
 provider adapter or SDK import is required. The first supported boundary is a work session, not the whole machine.
 
 The session root is the unit's MainPID. If the root is Bash, a child agent exiting does not end Bash's session.
@@ -26,12 +26,12 @@ Use a transient user **service**, with Type=exec, ExitType=main, KillMode=contro
 TimeoutStopSec=2s, Restart=no, RemainAfterExit=no and Delegate=no. Systemd creates the root in its cgroup;
 descendants inherit membership when created. Neither setsid nor reparenting establishes a new ownership scope.
 
-A scope unit or ExitType=cgroup does not provide the same root lifetime. Omni does not move arbitrary observed
+A scope unit or ExitType=cgroup does not provide the same root lifetime. Fabric does not move arbitrary observed
 PIDs into a group, reconstruct ownership from PPID, or write directly to manager-owned cgroup files.
 Systemd remains the sole manager. The product needs a working unprivileged user manager, cgroup v2 and systemd
 254 or later for literal argv via --expand-environment=no. No sudo is used by the product.
 
-The native session launcher belongs to the separate omni-service executable. It may replace itself with
+The native session launcher belongs to the separate fabric-service executable. It may replace itself with
 systemd-run using argv directly and inherit the real terminal. The existing SDK and its supervisor protocol
 remain unchanged. No new Rust or Node dependency is approved or required.
 
@@ -54,14 +54,14 @@ exit code. An explicit stop confirms its postcondition even when the manager com
 
 ## One-time shell integration
 
-The onboarding is `omni sessions enable --shell bash`, with matching disable/status operations.
+The onboarding is `hugr-fabric sessions enable --shell bash`, with matching disable/status operations.
 It records an absolute real Bash path and adds an owned early startup block, rather than changing chsh,
 global SHELL or an agent configuration. Bash login and non-login startup selection are handled explicitly.
 
 Only interactive sessions with a real terminal and no command string are eligible for automatic entry.
 A nested shell already in a verified managed unit continues in the same unit. An environment marker alone is
 never proof; stale or forged markers must not bypass verification or cause recursion.
-Being inside a candidate Omni cgroup with a missing/inconsistent receipt or an unavailable manager is
+Being inside a candidate Fabric cgroup with a missing/inconsistent receipt or an unavailable manager is
 uncertain, never eligible for another automatic entry. The candidate name prevents recursion but does not
 grant managed status. The hook also records a local attempt per shell PID across startup files.
 
@@ -80,7 +80,7 @@ values in the launcher's arguments; no import into the manager's global environm
 The root helper clears the manager's environment and restores only the caller's approved keys, preserving
 absence as well as values. Systemd activation variables are excluded. Invalid environment keys and non-UTF-8
 transport values are diagnosed before entry rather than dropped silently.
-Environment values are never copied into Omni's inventory, session records, logs or evidence. Session records
+Environment values are never copied into Fabric's inventory, session records, logs or evidence. Session records
 are private and contain only unit/activation identity, native root identity, validated cgroup and lifecycle metadata.
 
 A root helper validates its actual MainPID, InvocationID, ControlGroup and effective properties, writes a
@@ -92,7 +92,7 @@ alone are insufficient. Reused units, mismatched activations, degraded checks an
 
 1. A small Actions proof demonstrates creation-time membership, normal root exit, SIGKILL, resistant
    descendants including setsid/double-fork, preservation of an external sentinel, and a negative cleanup control.
-2. The installed Omni package provides the same mechanism and private attribution.
+2. The installed Fabric package provides the same mechanism and private attribution.
 3. Normal Bash startup after one-time enable enters the managed session automatically; nested shells,
    forged markers, startup-file preservation, input/job control/resize and failure fallback are exercised.
 4. Observer crash/restart and bridge disconnection are tested separately from root exit.

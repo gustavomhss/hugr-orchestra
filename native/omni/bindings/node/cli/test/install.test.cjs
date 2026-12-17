@@ -13,13 +13,13 @@ const { SIGNATURE, systemdUnit, launchAgent } = require('../units.cjs')
 // These tests never invoke a host service manager. Linux CI separately exercises
 // the actual installed service; launchd coverage here is rendering and protocol only.
 async function fixture(t, platform = 'linux') {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'omni-install-'))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'fabric-install-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const home = path.join(root, 'home')
   const configHome = path.join(home, '.config')
   const stateDir = path.join(root, 'state')
   const binary = path.join(root, 'native service')
-  const unitPath = platform === 'linux' ? path.join(configHome, 'systemd/user/hugr-omni.service') : path.join(home, 'Library/LaunchAgents/io.hugr.omni.plist')
+  const unitPath = platform === 'linux' ? path.join(configHome, 'systemd/user/hugr-fabric.service') : path.join(home, 'Library/LaunchAgents/io.hugr.fabric.plist')
   await fs.writeFile(binary, 'fixture binary: never executed', { mode: 0o700 })
   const manager = { loaded: false, active: false, enabled: '', foreign: '', failure: null, pid: 12345, calls: [] }
   const run = async (command, args) => {
@@ -65,23 +65,23 @@ async function listener(t, stateDir, pid) {
 }
 
 test('systemd renders literal paths and no shell or inherited environment', () => {
-  const unit = systemdUnit({ binary: '/opt/space $% "quote"/omni', stateDir: '/home/test/%h/$USER/back\\slash' })
-  assert.ok(unit.includes('ExecStart=:"/opt/space $%% \\"quote\\"/omni" "serve" "--state-dir" "/home/test/%%h/$USER/back\\\\slash"'))
+  const unit = systemdUnit({ binary: '/opt/space $% "quote"/fabric', stateDir: '/home/test/%h/$USER/back\\slash' })
+  assert.ok(unit.includes('ExecStart=:"/opt/space $%% \\"quote\\"/fabric" "serve" "--state-dir" "/home/test/%%h/$USER/back\\\\slash"'))
   assert.ok(unit.includes('Restart=on-failure\nRestartSec=2\nUMask=0077\n'))
   assert.ok(!unit.includes('Environment='))
   assert.ok(!unit.includes('/bin/sh'))
-  assert.throws(() => systemdUnit({ binary: '/opt/omni\nExecStart=/evil', stateDir: '/state' }), { code: 'INVALID_PATH' })
+  assert.throws(() => systemdUnit({ binary: '/opt/fabric\nExecStart=/evil', stateDir: '/state' }), { code: 'INVALID_PATH' })
   assert.throws(() => systemdUnit({ binary: 'relative', stateDir: '/state' }), { code: 'INVALID_PATH' })
 })
 
 test('launchd renders XML-safe argv and a user agent', () => {
-  const unit = launchAgent({ binary: '/opt/a&b/omni', stateDir: '/home/<user>/"state"' })
-  assert.ok(unit.includes('<string>/opt/a&amp;b/omni</string>'))
+  const unit = launchAgent({ binary: '/opt/a&b/fabric', stateDir: '/home/<user>/"state"' })
+  assert.ok(unit.includes('<string>/opt/a&amp;b/fabric</string>'))
   assert.ok(unit.includes('<string>/home/&lt;user&gt;/&quot;state&quot;</string>'))
-  assert.ok(unit.includes('<key>Label</key><string>io.hugr.omni</string>'))
+  assert.ok(unit.includes('<key>Label</key><string>io.hugr.fabric</string>'))
   assert.ok(unit.includes('<key>Umask</key><integer>63</integer>'))
   assert.ok(!unit.includes('EnvironmentVariables'))
-  assert.throws(() => launchAgent({ binary: '/omni', stateDir: '/state\u0000evil' }), { code: 'INVALID_PATH' })
+  assert.throws(() => launchAgent({ binary: '/fabric', stateDir: '/state\u0000evil' }), { code: 'INVALID_PATH' })
 })
 
 test('Linux install is idempotent and uninstall retains unrelated state', async t => {
@@ -117,7 +117,7 @@ test('foreign unit, including a copied signature, is preserved', async t => {
 test('a loaded unit from another systemd search path is never replaced', async t => {
   const f = await fixture(t)
   f.manager.loaded = true
-  f.manager.foreign = '/etc/systemd/user/hugr-omni.service'
+  f.manager.foreign = '/etc/systemd/user/hugr-fabric.service'
   await assert.rejects(install(f.options), { code: 'FOREIGN_SERVICE' })
   assert.equal(f.manager.calls.length, 1)
   await assert.rejects(fs.stat(f.unitPath), { code: 'ENOENT' })
@@ -218,7 +218,7 @@ test('failed fresh activation rolls back only owned service files', async t => {
   await assert.rejects(fs.stat(f.unitPath), { code: 'ENOENT' })
   await assert.rejects(fs.stat(f.manifestPath), { code: 'ENOENT' })
   await assert.rejects(fs.stat(path.join(f.options.stateDir, 'install.lock')), { code: 'ENOENT' })
-  assert.ok(f.manager.calls.some(call => call.join(' ') === 'systemctl --user disable --now hugr-omni.service'))
+  assert.ok(f.manager.calls.some(call => call.join(' ') === 'systemctl --user disable --now hugr-fabric.service'))
 })
 
 test('failed upgrade restores the exact receipt, unit, and active service', async t => {
@@ -247,7 +247,7 @@ for (const platform of ['linux', 'darwin']) {
     assert.equal((await install(f.options)).changed, false)
     assert.equal(await fs.readFile(f.unitPath, 'utf8'), unit)
     assert.equal(await fs.readFile(f.manifestPath, 'utf8'), manifest)
-    const reload = platform === 'linux' ? ['systemctl', '--user', 'restart', 'hugr-omni.service'] : ['launchctl', 'kickstart', '-k', `gui/${process.getuid()}/io.hugr.omni`]
+    const reload = platform === 'linux' ? ['systemctl', '--user', 'restart', 'hugr-fabric.service'] : ['launchctl', 'kickstart', '-k', `gui/${process.getuid()}/io.hugr.fabric`]
     assert.deepEqual(f.manager.calls.filter(call => call.includes('restart') || call.includes('kickstart')), [reload])
     assert.ok(!f.manager.calls.some(call => call.includes('bootstrap') || call.includes('bootout')))
     assert.equal(f.manager.active, true)
@@ -290,7 +290,7 @@ test('launchd protocol installs, repeats, and removes only its own user agent', 
   assert.equal((await install(f.options)).changed, false)
   assert.equal(f.manager.calls.filter(call => call[1] === 'bootstrap').length, 1)
   assert.equal((await uninstall(f.options)).changed, true)
-  assert.ok(f.manager.calls.some(call => call.join(' ') === `launchctl bootout gui/${process.getuid()}/io.hugr.omni`))
+  assert.ok(f.manager.calls.some(call => call.join(' ') === `launchctl bootout gui/${process.getuid()}/io.hugr.fabric`))
   await assert.rejects(fs.stat(f.unitPath), { code: 'ENOENT' })
 })
 

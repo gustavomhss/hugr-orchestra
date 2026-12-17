@@ -40,7 +40,7 @@ class Case:
         self.env = {**settings["environment"], "HOME": str(self.home),
                     "XDG_CONFIG_HOME": str(self.home / ".config"),
                     "XDG_STATE_HOME": str(self.home / ".local/state"),
-                    "TERM": "xterm-256color", "OMNI_TEST_LITERAL": LITERAL}
+                    "TERM": "xterm-256color", "FABRIC_TEST_LITERAL": LITERAL}
         self.binary, self.cli, self.node = (settings[key] for key in ("binary", "cli", "node"))
         self.fixture = str(Path(__file__).with_name("fixture.py"))
         self.python = "/usr/bin/python3"
@@ -80,7 +80,7 @@ class Case:
         return terminal
 
     def bind(self, root, children=()):
-        match = re.search(r"/(hugr-omni-session-([0-9a-f]{32})\.service)$", root["cgroup"])
+        match = re.search(r"/(hugr-fabric-session-([0-9a-f]{32})\.service)$", root["cgroup"])
         if not match:
             raise AssertionError("The target was not born in a product session cgroup")
         unit, session_id = match[1], match[2]

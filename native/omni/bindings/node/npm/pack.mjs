@@ -1,4 +1,4 @@
-// Assembles and packs the nine npm packages of hugr-omni (ADR-0004, W14) from prebuilt artifacts. Pack the canonical
+// Assembles and packs the nine npm packages of hugr-fabric (ADR-0004, W14) from prebuilt artifacts. Pack the canonical
 // main and POSIX platform packages on a POSIX host to preserve executable modes in the tarballs.
 //
 //   node bindings/node/npm/pack.mjs <out-dir> [platform ... | --main-only]
@@ -27,14 +27,14 @@ const target = process.env.CARGO_TARGET_DIR ?? join(root, "target");
  * Node or Bun can dlopen it.
  */
 export const PLATFORMS = {
-  "win32-x64-msvc": { os: "win32", cpu: "x64", addon: "x86_64-pc-windows-msvc", supervisor: "x86_64-pc-windows-msvc", lib: "hugr_omni_node.dll" },
-  "win32-arm64-msvc": { os: "win32", cpu: "arm64", addon: "aarch64-pc-windows-msvc", supervisor: "aarch64-pc-windows-msvc", lib: "hugr_omni_node.dll" },
-  "darwin-arm64": { os: "darwin", cpu: "arm64", addon: "aarch64-apple-darwin", supervisor: "aarch64-apple-darwin", lib: "libhugr_omni_node.dylib" },
-  "darwin-x64": { os: "darwin", cpu: "x64", addon: "x86_64-apple-darwin", supervisor: "x86_64-apple-darwin", lib: "libhugr_omni_node.dylib" },
-  "linux-x64-gnu": { os: "linux", cpu: "x64", libc: "glibc", addon: "x86_64-unknown-linux-gnu", supervisor: "x86_64-unknown-linux-musl", lib: "libhugr_omni_node.so" },
-  "linux-arm64-gnu": { os: "linux", cpu: "arm64", libc: "glibc", addon: "aarch64-unknown-linux-gnu", supervisor: "aarch64-unknown-linux-musl", lib: "libhugr_omni_node.so" },
-  "linux-x64-musl": { os: "linux", cpu: "x64", libc: "musl", addon: "x86_64-unknown-linux-musl", supervisor: "x86_64-unknown-linux-musl", lib: "libhugr_omni_node.so" },
-  "linux-arm64-musl": { os: "linux", cpu: "arm64", libc: "musl", addon: "aarch64-unknown-linux-musl", supervisor: "aarch64-unknown-linux-musl", lib: "libhugr_omni_node.so" },
+  "win32-x64-msvc": { os: "win32", cpu: "x64", addon: "x86_64-pc-windows-msvc", supervisor: "x86_64-pc-windows-msvc", lib: "hugr_fabric_node.dll" },
+  "win32-arm64-msvc": { os: "win32", cpu: "arm64", addon: "aarch64-pc-windows-msvc", supervisor: "aarch64-pc-windows-msvc", lib: "hugr_fabric_node.dll" },
+  "darwin-arm64": { os: "darwin", cpu: "arm64", addon: "aarch64-apple-darwin", supervisor: "aarch64-apple-darwin", lib: "libhugr_fabric_node.dylib" },
+  "darwin-x64": { os: "darwin", cpu: "x64", addon: "x86_64-apple-darwin", supervisor: "x86_64-apple-darwin", lib: "libhugr_fabric_node.dylib" },
+  "linux-x64-gnu": { os: "linux", cpu: "x64", libc: "glibc", addon: "x86_64-unknown-linux-gnu", supervisor: "x86_64-unknown-linux-musl", lib: "libhugr_fabric_node.so" },
+  "linux-arm64-gnu": { os: "linux", cpu: "arm64", libc: "glibc", addon: "aarch64-unknown-linux-gnu", supervisor: "aarch64-unknown-linux-musl", lib: "libhugr_fabric_node.so" },
+  "linux-x64-musl": { os: "linux", cpu: "x64", libc: "musl", addon: "x86_64-unknown-linux-musl", supervisor: "x86_64-unknown-linux-musl", lib: "libhugr_fabric_node.so" },
+  "linux-arm64-musl": { os: "linux", cpu: "arm64", libc: "musl", addon: "aarch64-unknown-linux-musl", supervisor: "aarch64-unknown-linux-musl", lib: "libhugr_fabric_node.so" },
 };
 const FORMAT = { win32: "pe", darwin: "macho", linux: "elf" };
 const licenses = Object.fromEntries(["LICENSE-MIT", "LICENSE-APACHE"].map((name) => [name, join(root, name)]));
@@ -193,10 +193,10 @@ function pack(json, files, executables = []) {
 
 for (const id of ids) {
   const p = PLATFORMS[id];
-  const exe = `hugr-omni-supervisor${p.os === "win32" ? ".exe" : ""}`;
-  const serviceExe = `hugr-omni-service${p.os === "win32" ? ".exe" : ""}`;
+  const exe = `hugr-fabric-supervisor${p.os === "win32" ? ".exe" : ""}`;
+  const serviceExe = `hugr-fabric-service${p.os === "win32" ? ".exe" : ""}`;
   const staged = conptyMode(id) ? readConptyArtifact(id) : undefined;
-  const addon = staged ? join(staged.directory, "hugr_omni.node") : join(target, p.addon, "release", p.lib);
+  const addon = staged ? join(staged.directory, "hugr_fabric.node") : join(target, p.addon, "release", p.lib);
   const supervisor = staged ? join(staged.directory, exe) : join(target, p.supervisor, "release", exe);
   const service = staged ? join(staged.directory, serviceExe) : join(target, p.supervisor, "release", serviceExe);
   const extras = staged ? Object.fromEntries(conptyFiles.map((name) => [name, join(staged.directory, name)])) : {};
@@ -206,7 +206,7 @@ for (const id of ids) {
     {
       name: nativePackageName(id),
       version: main.version,
-      description: `The native addon, supervisor and service of hugr-omni for ${id}. Install hugr-omni, not this package.`,
+      description: `The native addon, supervisor and service of hugr-fabric for ${id}. Install hugr-fabric, not this package.`,
       license: main.license,
       repository: main.repository,
       homepage: main.homepage,
@@ -214,11 +214,11 @@ for (const id of ids) {
       os: [p.os],
       cpu: [p.cpu],
       ...(p.libc && { libc: [p.libc] }),
-      main: "hugr-omni.node",
-      files: ["hugr-omni.node", exe, serviceExe, ...Object.keys(licenses), ...Object.keys(extras)],
+      main: "hugr-fabric.node",
+      files: ["hugr-fabric.node", exe, serviceExe, ...Object.keys(licenses), ...Object.keys(extras)],
       engines: main.engines,
     },
-    { "hugr-omni.node": addon, [exe]: supervisor, [serviceExe]: service, ...licenses, ...extras },
+    { "hugr-fabric.node": addon, [exe]: supervisor, [serviceExe]: service, ...licenses, ...extras },
     [exe, serviceExe],
   );
 }

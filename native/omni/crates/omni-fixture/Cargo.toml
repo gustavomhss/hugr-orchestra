@@ -1,6 +1,6 @@
 [package]
 name = "omni-fixture"
-description = "Test program for the hugr-omni contract scenarios and QA (conformance/FIXTURE.md)."
+description = "Test program for the hugr-fabric contract scenarios and QA (conformance/FIXTURE.md)."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

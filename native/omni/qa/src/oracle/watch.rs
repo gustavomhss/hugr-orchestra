@@ -225,7 +225,7 @@ fn pin(hist: &mut History, snap: &[Proc], fixture: Root, until: Instant) -> Resu
         return Err("the console identity verification exceeded its deadline".into());
     }
     hist.pin_console(supervisor, console);
-    eprintln!("omni-qa: verified private_console={console:?} supervisor={supervisor:?} fixture={fixture:?}");
+    eprintln!("fabric-qa: verified private_console={console:?} supervisor={supervisor:?} fixture={fixture:?}");
     Ok(())
 }
 

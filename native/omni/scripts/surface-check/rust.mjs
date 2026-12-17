@@ -1,4 +1,4 @@
-// Reads the public API of the core crate (crates/hugr-omni): what `lib.rs` and `api/mod.rs` re-export with `pub use`,
+// Reads the public API of the core crate (crates/hugr-fabric): what `lib.rs` and `api/mod.rs` re-export with `pub use`,
 // then, for each exported type, its public fields and the `pub fn`s of its inherent `impl` blocks.
 //
 // Scope: these checks catch honest drift by our own contributors (a renamed option, a forgotten README update, a binding
@@ -34,7 +34,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join, posix } from "node:path";
 import { Unreadable } from "./dts.mjs";
 
-const SRC = "crates/hugr-omni/src";
+const SRC = "crates/hugr-fabric/src";
 
 const read = (path) => {
   try {

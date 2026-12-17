@@ -1,9 +1,9 @@
-//! `omni-qa`, the QA harness of hugr-omni (PLAN §4.2; how to run it and what it measures: `qa/README.md`).
+//! `fabric-qa`, the QA harness of hugr-fabric (PLAN §4.2; how to run it and what it measures: `qa/README.md`).
 //!
 //! - `qa/run --quick|--full [--lang rust,ts] [--inject-orphan] [--no-k4]`: builds, fetches the pinned workloads
-//!   once, checks the orphan oracle, runs every workload against omni and the stdlib in each language, and writes
-//!   `qa/out/report.json` and `qa/out/report.md` (exit 0 only if omni meets every KPI target).
-//! - `omni-qa runner <workload> <omni|std>`: the Rust runner (one workload, one arm), started by `qa/run`.
+//!   once, checks the orphan oracle, runs every workload against fabric and the stdlib in each language, and writes
+//!   `qa/out/report.json` and `qa/out/report.md` (exit 0 only if fabric meets every KPI target).
+//! - `fabric-qa runner <workload> <fabric|std>`: the Rust runner (one workload, one arm), started by `qa/run`.
 
 mod bounded;
 mod control;
