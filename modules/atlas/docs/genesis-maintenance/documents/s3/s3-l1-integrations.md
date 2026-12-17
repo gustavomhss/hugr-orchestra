@@ -160,3 +160,7 @@ O login no navegador registra o Orchestra por instalação e exige permissão de
 ## Evidência local de testes na revisão de PR
 
 O Core localiza chamadas locais concluídas pelo runtime. A coordenação cruza os identificadores de sessão, mensagem e chamada com o resultado estruturado. Só entram comandos de teste reconhecidos, individuais e em primeiro plano na raiz do projeto. A Lucy recebe executor, ferramenta de teste, árvore, resultado e, quando reconhecida, a contagem. Argumentos, saída bruta e conversa ficam fora do resumo. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]
+
+## Skills de planejamento do Archie (#2019, `93942453`)
+
+A árvore em `modules/specialists/archie/skills/` mantém quatro raízes e passa de 11 para 22 arquivos `SKILL.md`. Dos 22, 17 estão em `archie-plan`. Os novos nós orientam, entre outras decisões, quando comparar alternativas, rever uma dependência ou ligar um critério de aceite ao trabalho proposto. A contagem é de arquivos, não de permissões ou ferramentas. `modules/specialists/archie/README.md` distingue a leitura no código-fonte do empacotamento por caminho e bytes exatos. A presença do arquivo não prova o carregamento no turno.

@@ -158,3 +158,9 @@ O Maestro começa com as operações elegíveis de cartão, despacho e skills. U
 ## Instruções progressivas por papel
 
 O Maestro mantém as regras permanentes e os limites de delegação. O índice de skills e os procedimentos acompanham as ferramentas do turno. Uma consulta a /instructions em discover_tools recupera a orientação detalhada do próprio papel. O registro local associa os exemplos aos prompts nativos instalados. Uma substituição personalizada mantém o texto do dono. O backend recupera o exemplo completo na verificação e a revisão rápida usa o cartão da etapa de entrada antes do parecer final.
+
+## Operações de planejamento (#2019, `93942453`)
+
+`modules/maestro/arsenal/src/registry.ts` registra cinco operações com efeitos declarados vazios e imports explícitos. `plan-wind-tunnel` calcula impacto no grafo fornecido. `plan-revision-diff` preserva os caminhos de cada revisão separadamente. `plan-option-core` procura um conjunto mínimo de restrições que bloqueie todas as opções declaradas; uma matriz parcial não certifica o bloqueio. `plan-handoff` compõe uma proposta para Task ou Relay e `plan-proof-map` compara instruções e verificações com os critérios fornecidos, sem executá-las.
+
+A lista de autoria em `packages/core/src/tool/upstream-arsenal.ts` passa de 13 para 18 operações. O host em `packages/core/src/tool/maestro-arsenal.ts` confere o resultado serializado das cinco novas operações contra os limites de linhas e bytes UTF-8 antes de chamar `afterExecute`. Se não couber, recusa o resultado em vez de admitir uma versão truncada.
