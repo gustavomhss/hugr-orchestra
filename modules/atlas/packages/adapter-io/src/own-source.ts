@@ -58,6 +58,8 @@ import type { Axes, AxisForest, IndexNode } from "@atlas/index"
 import { currentNodes, isRetired, tierRank } from "@atlas/knowledge"
 import type { GroundedFact } from "@atlas/knowledge"
 import type { Freshness, Hash, NodeKey, Tier } from "@atlas/contracts"
+import { memberRows, traceOwnFacts } from "./own-review.js"
+import type { OwnPartition, OwnTrace } from "./own-review.js"
 import { underScope } from "./anchor-scope.js"
 // The two bands + their row shaping — `own-bands.ts`, which owns WHICH stored facts a briefing may show.
 import { advisoryBand, governingGotchas, governingInvariants } from "./own-bands.js"
@@ -73,11 +75,12 @@ import type { DiskStore } from "./store.js"
 export interface OwnDispatch {
   readonly tool: string
   readonly pack: OwnPackPlus
+  readonly trace?: OwnTrace
 }
 
 /** The composition-root leg: a scope path → its `own_<leaf>` briefing. TOTAL (RETR-9 — a scope that names
  *  no index unit yields an empty briefing, never a throw). */
-export type OwnLeg = (scope: string) => OwnDispatch
+export type OwnLeg = (scope: string, partition?: OwnPartition) => OwnDispatch
 
 /** Atlas availability for post-Genesis Own materialization. Every listed ID is structural, canonical, and exact. */
 export function availableOwnUnits(axes: Axes): readonly OwnUnit[] {
@@ -250,7 +253,7 @@ export interface OwnSourceDeps {
  * the ADVISORY band is added beside it. A laxer bound would still be a route around the first door — this
  * is the SAME bound as the first door, reached through the same `@atlas/tools` predicates.
  */
-export function buildOwnSources(deps: OwnSourceDeps): OwnSources {
+export function buildOwnSources(deps: OwnSourceDeps, partition?: OwnPartition): OwnSources {
   const { axes, store, policy } = deps
   const forest: AxisForest = { spatial: axes.spatial, territory: axes.territory, dependency: axes.dependency }
   // This feed's per-fact freshness oracle (ADR-0013). Bound HERE rather than injected because `axes` is
@@ -260,7 +263,11 @@ export function buildOwnSources(deps: OwnSourceDeps): OwnSources {
   const freshnessOf = (fact: GroundedFact): Freshness => resolveFreshness((f) => driftDetect(f.grounding, axes), fact)
 
   /** The rows under one unit's scope, off ONE live read of the projection. */
-  const scopeRows = (unit: OwnUnit): readonly Row[] => underScopeRows(allRows(store), unit.id)
+  const scopeRows = (unit: OwnUnit): readonly Row[] => partition
+    ? memberRows(allRows(store), partition) : underScopeRows(allRows(store), unit.id)
+  const children = (node?: IndexNode) => partition
+    ? partition.children.flatMap((id) => findByKey(axes.spatial, id) ?? [])
+    : node?.children ?? []
 
   return {
     role: (unit) => {
@@ -296,7 +303,7 @@ export function buildOwnSources(deps: OwnSourceDeps): OwnSources {
       return {
         // The scope's IMMEDIATE structural children out of the spatial axis — the terrain's contents, sorted
         // for byte-stability. A scope that is not an index unit contributes none.
-        contents: (node?.children ?? []).map((c) => asNodeKey(c.key)).sort(),
+        contents: children(node).map((c) => asNodeKey(c.key)).sort(),
         owner: terrainOwner(policy, unit.id),
         // The `atLeastT1` pre-filter that used to sit here is GONE, and its removal moves no output byte.
         // Measured rather than assumed: `terrainTier` starts at `'T2'` and only ever LOWERS, and `tierRank`
@@ -312,10 +319,10 @@ export function buildOwnSources(deps: OwnSourceDeps): OwnSources {
       const rows = allRows(store) // ONE live read: the scoped half and the whole-store index off the same pass
       const byContentHash = new Map<string, Row>(rows.map((r) => [r.node.contentHash, r] as const))
       const model = buildRetrievalModel(axes, store) // the SAME feed `atlas query --by dependency` serves from
-      return relationSetFor(unit.id, underScopeRows(rows, unit.id), model.blastRadius, byContentHash)
+      return relationSetFor(unit.id, partition ? memberRows(rows, partition) : underScopeRows(rows, unit.id), model.blastRadius, byContentHash)
     },
 
-    gotchas: (unit): readonly SizedGotcha[] => governingGotchas(scopeRows(unit)),
+    gotchas: (unit): readonly SizedGotcha[] => governingGotchas(scopeRows(unit), freshnessOf),
 
     // L6 memory has no production instance; `OwnPack.memory` is `unknown` so retrieval never names a memory
     // type. `null` is the honest pointer bag, not a placeholder for one that exists elsewhere.
@@ -323,7 +330,7 @@ export function buildOwnSources(deps: OwnSourceDeps): OwnSources {
 
     finer: (unit): readonly OwnUnit[] => {
       const node = findByKey(axes.spatial, unit.id)
-      return (node?.children ?? [])
+      return children(node)
         .map((c) => ({ level: "module" as const, id: c.key, grounding: String(c.subtreeHash) }))
         .sort((a, b) => (a.id < b.id ? -1 : 1))
     },
@@ -333,7 +340,7 @@ export function buildOwnSources(deps: OwnSourceDeps): OwnSources {
       // whose `digest` is the INDEX-SUPPLIED `subtreeHash` of that unit — a real content identity, so no
       // `sim:` flag is needed (own.ts reserves that prefix for a locally synthesized one).
       const node = findByKey(axes.spatial, unit.id)
-      return (node?.children ?? [])
+      return children(node)
         .map((c) => {
           const name = ownToolName({ level: "module", id: c.key, grounding: undefined })
           return {
@@ -363,8 +370,13 @@ export function buildOwnSources(deps: OwnSourceDeps): OwnSources {
  */
 export function createOwnLeg(deps: OwnSourceDeps): OwnLeg {
   const facet: OwnFacet = createOwn(buildOwnSources(deps))
-  return (scope: string): OwnDispatch => {
+  return (scope, partition): OwnDispatch => {
     const node = findByKey(deps.axes.spatial, scope)
-    return facet.dispatch({ level: "module", id: scope, grounding: node?.subtreeHash })
+    const unit = { level: "module" as const, id: scope, grounding: node?.subtreeHash }
+    if (!partition) return facet.dispatch(unit)
+    const output = createOwn(buildOwnSources(deps, partition)).dispatch(unit)
+    const trace = traceOwnFacts(memberRows(allRows(deps.store), partition), output.pack, (fact) =>
+      resolveFreshness((f) => driftDetect(f.grounding, deps.axes), fact))
+    return { ...output, trace }
   }
 }

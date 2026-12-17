@@ -182,3 +182,16 @@ describe("REQ-RETR-12m — the `own` briefing is two separately bounded bands", 
     expect(miss.invariants).toEqual([])
   })
 })
+
+it("does not repackage a stored FRESH gotcha when live grounding is unavailable", () => {
+  const leg = legOver([{ key: "k:gotcha", tier: "T1", slot: "gotcha", claim: "Avoid stale runtime facts." }])
+  expect(leg(ANCHOR).pack.gotchas.map((item) => item.freshness)).toEqual(["DRIFTED"])
+})
+
+it("partitions the actual store by exact member and surfaces missing provenance", () => {
+  const leg = legOver(LATTICE)
+  const result = leg("src", { members: new Set([ANCHOR]), children: [] })
+  expect(result.trace).toHaveLength(4)
+  expect(result.trace?.every((row) => row.anchor === ANCHOR && !row.attributed && row.freshness === "DRIFTED")).toBe(true)
+  expect(leg("src", { members: new Set(["src/not-this-file.ts"]), children: [] }).trace).toEqual([])
+})

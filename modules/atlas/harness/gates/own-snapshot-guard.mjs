@@ -4,21 +4,22 @@
 // and files outside snapshot projection. It does not judge fact quality.
 // `--worklist <file>` (R9, D24) also writes the deterministic stale-source worklist — {units: [{unit, stale: [path]}]},
 // sorted — as soon as the snapshot parses, so a repair run (`atlas repair --worklist`) has its input even when the
-// gate then fails. The verdict and exit code are the same with or without it.
+// gate then fails. Set OWN_SNAPSHOT_GUARD_STATUS=classify to distinguish stale-only refusal (3) from invalid projection (1).
 
 import { execFileSync } from "node:child_process"
 import { existsSync, lstatSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join, relative, resolve } from "node:path"
 import { pathToFileURL, fileURLToPath } from "node:url"
-import { atlasRevisionSource } from "../../scripts/git-source-root.mjs"
+import { ownAnchorFile, ownPathKind, ownRevisionBlob, ownRevisionSource } from "../../scripts/git-source-root.mjs"
 
-const ROOT = process.env.OWN_SNAPSHOT_GUARD_ROOT ?? join(fileURLToPath(new URL("../..", import.meta.url)))
+const ROOT = process.env.OWN_SNAPSHOT_GUARD_ROOT ??
+  (process.env.ATLAS_SOURCE_ROOT === "." ? process.cwd() : fileURLToPath(new URL("../..", import.meta.url)))
 const SNAPSHOT_REL = "OWN-SNAPSHOT.json"
 const SKILLS_REL = join(".orchestra", "skills", "own")
 const SNAPSHOT = join(ROOT, SNAPSHOT_REL)
 const SKILLS = join(ROOT, SKILLS_REL)
 const IMPLEMENTATION =
-  process.env.OWN_SNAPSHOT_GUARD_IMPL ?? join(ROOT, "packages", "retrieval", "dist", "src", "own-snapshot.js")
+  process.env.OWN_SNAPSHOT_GUARD_IMPL ?? fileURLToPath(new URL("../../packages/retrieval/dist/src/own-snapshot.js", import.meta.url))
 
 function files(dir) {
   if (!existsSync(dir)) return []
@@ -44,24 +45,16 @@ function git(args) {
 
 function currentBlob(path) {
   try {
-    return git(["hash-object", "--", path]).trim()
+    return git(["hash-object", "--no-filters", "--", path]).trim()
   } catch {
     return undefined
   }
 }
 
-function revisionBlob(source, path) {
-  try {
-    return git(["rev-parse", `${source.revision}:${source.prefix ? `${source.prefix}/` : ""}${path}`]).trim()
-  } catch {
-    return undefined
-  }
-}
-
-function fail(issues) {
+function fail(issues, code = 1) {
   console.error("own-snapshot-guard: FAIL\n")
   for (const issue of issues) console.error(`  ✗ ${issue}`)
-  process.exit(1)
+  process.exit(code)
 }
 
 // The only argument form: none, or exactly `--worklist <file>`. Anything else is a usage failure, not ignored.
@@ -71,15 +64,9 @@ if (!(argv.length === 0 || (argv.length === 2 && argv[0] === "--worklist" && arg
 }
 const WORKLIST = argv.length === 2 ? resolve(process.cwd(), argv[1]) : undefined
 
-function regularFile(path) {
-  try {
-    return lstatSync(join(ROOT, path)).isFile()
-  } catch {
-    return false
-  }
-}
-
-if (!existsSync(SNAPSHOT)) fail([`missing ${SNAPSHOT_REL}; no static Own projection oracle exists`])
+if (ownPathKind(ROOT, SNAPSHOT_REL) !== "file") fail(["missing OWN-SNAPSHOT.json or unsafe snapshot path"])
+if (!["directory", "missing"].includes(ownPathKind(ROOT, ".orchestra/skills/own")))
+  fail(["static Own tree contains symlink or special entry"])
 if (!existsSync(IMPLEMENTATION))
   fail([
     `missing compiled Own snapshot contract: ${relative(ROOT, IMPLEMENTATION)}; run npm run typecheck before this gate`,
@@ -97,18 +84,19 @@ if (snapshot === undefined) fail([`${SNAPSHOT_REL} is malformed, empty, or has i
 if (!/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(snapshot.sourceRevision))
   fail([`snapshot sourceRevision is not an immutable lowercase full Git OID: ${snapshot.sourceRevision}`])
 
+contract.exportOwnSnapshot({ snapshot: snapshot.snapshot, sourceRevision: snapshot.sourceRevision, units: snapshot.units })
 if (WORKLIST !== undefined) {
   const units = snapshot.units
     .map((entry) => ({
       unit: entry.unit.id,
       stale: Object.entries(entry.sourceBlobs)
-        .filter(([path, blob]) => !regularFile(path) || currentBlob(path) !== blob)
+        .filter(([path, blob]) => !ownAnchorFile(ROOT, path) || currentBlob(path) !== blob)
         .map(([path]) => path)
         .sort(),
     }))
     .filter((entry) => entry.stale.length > 0)
     .sort((a, b) => (a.unit < b.unit ? -1 : a.unit > b.unit ? 1 : 0))
-  writeFileSync(WORKLIST, `${JSON.stringify({ units }, null, 2)}\n`)
+  writeFileSync(WORKLIST, `${JSON.stringify({ units }, null, 2)}\n`, { flag: "wx" })
   console.log(`own-snapshot-guard: worklist — ${units.length} stale unit(s) written to ${WORKLIST}`)
 }
 
@@ -119,12 +107,12 @@ try {
   fail([`snapshot sourceRevision is not a Git commit reachable from HEAD: ${snapshot.sourceRevision}`])
 }
 
-const source = atlasRevisionSource(snapshot.sourceRevision, git)
+const source = ownRevisionSource(snapshot.sourceRevision, git)
 const revisionIssues = []
 for (const entry of snapshot.units) {
   for (const [path, blob] of Object.entries(entry.sourceBlobs)) {
     try {
-      if (!lstatSync(join(ROOT, path)).isFile()) {
+      if (!ownAnchorFile(ROOT, path)) {
         revisionIssues.push(`source anchor is not a regular file: ${entry.unit.id} -> ${path}`)
         continue
       }
@@ -132,16 +120,31 @@ for (const entry of snapshot.units) {
       revisionIssues.push(`source anchor is not a regular file: ${entry.unit.id} -> ${path}`)
       continue
     }
-    if (revisionBlob(source, path) !== blob) {
+    if (ownRevisionBlob(source, path, git) !== blob) {
       revisionIssues.push(`snapshot revision blob drift: ${entry.unit.id} -> ${path}`)
     }
   }
 }
 if (revisionIssues.length > 0) fail(revisionIssues)
 
-const result = contract.verifyStaticOwnSnapshot(snapshot, files(SKILLS), currentBlob)
-if (result.status === "HOLD") fail(result.issues)
+const projection = files(SKILLS)
+const hashes = new Map()
+const observed = (path) => {
+  if (!hashes.has(path)) hashes.set(path, currentBlob(path))
+  return hashes.get(path)
+}
+const result = contract.verifyStaticOwnSnapshot(snapshot, projection, observed)
+if (result.status === "HOLD") {
+  // Exit 3 is opt-in and never a pass. A structural error, a read failure or
+  // simultaneous skill drift must not be misreported as repairable blob drift.
+  const staleOnly = process.env.OWN_SNAPSHOT_GUARD_STATUS === "classify" &&
+    result.issues.length > 0 && result.issues.every((issue) => issue.startsWith("source blob drift: ")) &&
+    [...hashes.values()].every((hash) => typeof hash === "string" && /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(hash))
+  fail(result.issues, staleOnly ? 3 : 1)
+}
+
+if (result.status !== "READY") fail(["unexpected verification result"])
 
 console.log(
-  `own-snapshot-guard: OK — ${snapshot.units.length} Genesis unit(s), ${files(SKILLS).length} static Own file(s), source blobs fresh. Snapshot facts/units/blobs exactly recompose committed skills.`,
+  `own-snapshot-guard: OK — ${snapshot.units.length} Genesis unit(s), ${projection.length} static Own file(s), source blobs fresh. Snapshot facts/units/blobs exactly recompose committed skills.`,
 )

@@ -73,16 +73,17 @@ export function governingInvariants(rows: readonly Row[], freshnessOf: RowFreshn
 }
 
 /**
- * The GOVERNING gotchas: the gotcha/rationale slots at `tier≥T1`. The tier test runs over a shaped row with
- * a NON-READING `'FRESH'` placeholder, because `SizedGotcha` carries the whole `GroundedFact` and no
- * freshness field of this row is ever served — paying a drift re-derivation to answer a TIER question would
- * be cost with no reader.
+ * Gotchas travel into export as whole facts. The stored watermark is not a live drift
+ * verdict. Conservatively fold advisory STALE into the knowledge model's DRIFTED.
  */
-export function governingGotchas(rows: readonly Row[]): readonly SizedGotcha[] {
+export function governingGotchas(rows: readonly Row[], freshnessOf: RowFreshness = (fact) => fact.freshness): readonly SizedGotcha[] {
   return rows
     .filter(isGotchaSlot)
     .filter((r) => atLeastT1(factToInvariant(r.node, r.fact, "FRESH")))
-    .map((r) => ({ fact: r.fact, cost: r.node.claims.join("; ").length }))
+    .map((r) => ({
+      fact: freshnessOf(r.fact) === "FRESH" ? r.fact : { ...r.fact, freshness: "DRIFTED" as const },
+      cost: r.node.claims.join("; ").length,
+    }))
 }
 
 /**

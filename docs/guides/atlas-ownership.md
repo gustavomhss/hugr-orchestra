@@ -94,3 +94,29 @@ separate from the source revision recorded by the original reading.
 An unavailable briefing is reported for the selected object. It does not replace the selected object with an
 older briefing or turn its declaration, policy access or readable document into proof of publication or
 delivery to an agent. Coverage can remain unknown while those separate sources are readable.
+
+## Ask Maestro which briefings cite a file
+
+The native `atlas_context` tool reads a project's configured, verified Own snapshot. Opening the
+Responsibilities panel does not configure this provider or prove a tool call.
+
+1. Ask Maestro to call `{"action":"catalog","file":"apps/cli/src/services/daemon.ts"}`, replacing
+   the example with an exact path relative to the configured source root. Use forward slashes,
+   without a leading slash or `./`. There is no pattern or nearest-name search.
+2. Check `coverage.anchoredFile` and the returned unit IDs. Multiple units may cite one file.
+   The territory list is separate and is not filtered by this path. A citation does not assign an
+   owner, grant access or promote advice to a rule.
+3. For each relevant ID, request `{"action":"unit","unit":"<exact id>"}`. Check that the project
+   and source identity still match the catalog. Cite the unit receipt's fact IDs, source revision
+   and file hashes with your decision. Only the authorized upstream seat can anchor units to work.
+
+Without `file`, the catalog lists units across the verified snapshot. Each list (units and
+territories) has its own limit of 50 rows and 6 KiB of row data. Filtering happens **before**
+that limit. With a file, `coverage.units.total` counts all matching units, not all eligible units
+in the repository. Compare it with `coverage.units.returned`; `coverage.catalogUnits` gives the
+unfiltered snapshot count. A partial result is not an exhaustive list.
+
+`file-not-anchored` means the verified snapshot has no citation for that exact path. It does not
+mean the file has no owner. If current bytes drift, or Git cannot prove the same file bytes at
+the declared ancestor, the read holds. Recheck the source root and history and refresh the
+reviewed snapshot when needed. Do not rely on the previous briefing for the affected decision.
