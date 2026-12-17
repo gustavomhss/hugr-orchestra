@@ -13,10 +13,7 @@
 // must say what it is, so none hides from the runner.
 //
 // A `sh` block holds simple commands, one per line (`program arg arg`, optional `# comment`): no shell is involved, so no
-// pipe, variable, quote or redirect. It is checked here and run by run.mjs, with one exception, which the lead removes at
-// the release: the install line(s) of the `## Install` block of README.md and bindings/node/README.md may stay
-// unexecuted while the package is not published (PRE_RELEASE_INSTALL, matched literally; any other line in that block
-// makes the whole block run).
+// pipe, variable, quote or redirect. It is checked here and run by run.mjs.
 //
 // So that every fence-shaped line of a document is accounted for, a line that looks like a fence is either an extracted
 // opener, an extracted closer, or a violation: outside a block, one that is not a valid opener (in a blockquote or on a
@@ -27,8 +24,6 @@
 export const RUNNABLE = new Set(["ts", "rust"]);
 const LANGS = new Set(["ts", "rust", "sh", "toml", "text"]);
 export const QUICKSTART_LINES = 10;
-/** The only `sh` lines allowed not to run (README.md, under `## Install`) until the release publishes the package. */
-export const PRE_RELEASE_INSTALL = ["npm install hugr-omni", "bun add hugr-omni", "deno add npm:hugr-omni"];
 
 /** The commands of a `sh` block: each non-blank line without its `# comment`, as `{ line, argv }`; `argv` is null when
  *  the line is not a simple command (it holds a character a shell would interpret). */
@@ -44,15 +39,8 @@ export function commands(code) {
     });
 }
 
-/** Is `b` the pre-release install block: README.md or bindings/node/README.md, under `## Install`, with no line but the literal install lines? */
-export function isPreReleaseInstall(b) {
-  const readme = b.file === "README.md" || b.file === "bindings/node/README.md";
-  const lines = b.lang === "sh" ? commands(b.code) : [];
-  return readme && b.heading === "Install" && lines.length > 0 && lines.every((c) => PRE_RELEASE_INSTALL.includes(c.line));
-}
-
-/** The blocks run.mjs runs: `ts`, `rust`, and every `sh` block that is not the pre-release install. */
-export const isRun = (b) => RUNNABLE.has(b.lang) || (b.lang === "sh" && !isPreReleaseInstall(b));
+/** The block languages that run.mjs executes. */
+export const isRun = (b) => RUNNABLE.has(b.lang) || b.lang === "sh";
 
 const OPENER = /^ {0,3}(`{3,}|~{3,})(.*)$/;
 const CLOSER = /^ {0,3}(`{3,}|~{3,}) *$/;
@@ -137,7 +125,7 @@ export function validate(blocks, files, readme, repository) {
       if (b.deps === null || b.deps === undefined) out.push(`${where}: a rust block needs a toml block before it that gives its [dependencies]`);
       else for (const problem of dependencyProblems(b.deps, repository)) out.push(`${where}: the toml block before it ${problem}`);
     }
-    if (b.lang === "sh" && !isPreReleaseInstall(b)) {
+    if (b.lang === "sh") {
       for (const c of commands(b.code)) {
         if (c.argv === null) out.push(`${where}: \`${c.line}\` is not a simple command; a sh block runs one \`program arg arg\` per line, with no shell`);
       }

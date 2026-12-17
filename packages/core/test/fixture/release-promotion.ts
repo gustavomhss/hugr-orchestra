@@ -21,6 +21,7 @@ export type State = {
   log: { operation: string; mutation: boolean; args: string[] }[]
   fault?: { operation: string; remaining: number; status?: number }
   hold?: string
+  stabilityFault?: "inventory" | "digest"
   badDigest?: { tag: string; name: string; afterUpload?: boolean }
 }
 export type Step = { name: string; run?: string; uses?: string; if?: string; env?: Record<string, string> }
@@ -178,7 +179,7 @@ export async function releaseFixture(directory: string, version = "0.3.6") {
     )
     await chmod(file, 0o700)
   }
-  const environment = async () => {
+  const environment = async (stability: "clean" | "unstable" = "clean") => {
     const temporary = join(directory, `attempt-${randomUUID()}`)
     await mkdir(join(temporary, "validated"), { recursive: true })
     for (const path of ["cli", "desktop", "feed"])
@@ -186,18 +187,17 @@ export async function releaseFixture(directory: string, version = "0.3.6") {
     await mkdir(join(temporary, "qualification"))
     await writeFile(join(temporary, "qualification", "test-scope.json"), JSON.stringify({ sourceSha, packages: "", runId: 44, runAttempt: 1, e2eShards: 1, e2ePlatforms: ["linux"] }))
     const identity = { sourceSha, runId: 44, runAttempt: 1, shard: "e2e-linux-1of1" }
-    const origin = { schemaVersion: 1, ...identity, result: "clean", admitted: true, executed: 1, skipped: 0, flaky: 0, retried: 0, attempts: 1,
+    const origin = { schemaVersion: 1, ...identity, result: stability, admitted: true, executed: 1, skipped: 0, flaky: 0, retried: 0, attempts: 1,
       unapproved: [], cases: [{ id: "fixture", file: "fixture.spec.ts", title: "fixture", critical: true, outcome: "expected", attempts: 1 }] }
-    const evidence = join(temporary, "qualification/stability/e2e-stability-linux-1of1")
-    await mkdir(evidence, { recursive: true })
-    await writeFile(join(evidence, "stability.json"), JSON.stringify({ schemaVersion: 1, ...identity, inputKey: "", reused: false, origin }))
+    // Serve the upstream artifact, never pre-seed the qualification directory the workflow verifies.
+    await writeFile(join(temporary, "stability.json"), JSON.stringify({ schemaVersion: 1, ...identity, inputKey: "", reused: false, origin }))
     for (const name of ["models-cli", "models-desktop"]) {
       await mkdir(join(temporary, name))
       await writeFile(join(temporary, name, "models-api.json"), catalog)
       await writeFile(join(temporary, name, "models-inputs.json"), JSON.stringify(models))
     }
     await mkdir(join(temporary, "home"))
-    return {
+    const env = {
       PATH: `${bin}:${process.env.PATH ?? "/usr/bin:/bin"}`,
       HOME: join(temporary, "home"),
       TMPDIR: temporary,
@@ -222,6 +222,9 @@ export async function releaseFixture(directory: string, version = "0.3.6") {
       GH_HOST: "fixture.invalid",
       CI: "true",
     }
+    const packed = await shell('zip -Xjq "$RUNNER_TEMP/stability.zip" "$RUNNER_TEMP/stability.json"', env)
+    if (packed.exitCode !== 0) throw new Error(`FIXTURE_STABILITY_ZIP_FAILED: ${packed.stderr.toString()}`)
+    return env
   }
   const shell = async (script: string, env: Record<string, string>) => {
     const file = join(env.RUNNER_TEMP, `step-${randomUUID()}.sh`)

@@ -36,6 +36,10 @@ H CLI compõe MaestroSeatsV2, Continuity, Claude e Dock condicional; Maestro reg
 
 Fontes da tabela: [C:roster; C:seats/index; C:seats/backend; C:seats/archie; C:seats/jimmy; C:seats/lucy; C:seats/live; C:seats/patty; C:seats/billy; C:seats/rosie; C:seats/frankie].
 
+**Fontes na entrada da revisão.** A Lucy indica o texto e a linha de origem de cada intenção, critério, invariante e premissa. Na entrada nativa de PR, as regras da base chegam com linhas numeradas e um campo sem evidência usa uma lista vazia. Na revisão rápida de PR, se o único erro for texto sem referência ou um marcador de ausência dentro de um objeto e ainda houver orçamento de entrada, o Maestro pede as fontes uma vez à mesma sessão. A correção precisa preservar o texto, o restante do contexto e a rota proposta. A Lucy pode declarar um bloqueio. Uma resposta ainda inválida impede o parecer. [C:src/seats/prompt/lucy.txt, C:src/v2/governance/review-result.ts, C:src/v2/workflow/review-fanout.ts]
+
+**Revisão nativa de PR, parecer compacto.** A Lucy pode devolver um parecer compacto com as referências `"candidate":"host"` e `"checks":"host"`. O Maestro identifica a revisão pela sessão e pela mensagem final vinculadas ao candidato. Ele incorpora escopo, perfil, nível efetivo, sobreposições, roteamento e verificações do registro daquela revisão. A Lucy informa o que examinou, os riscos, os bloqueios e o parecer. A lista de riscos é obrigatória mesmo quando vazia. Um bloqueio impede a aprovação. A validação dos cartões completos continua em vigor. [C:src/seats/prompt/lucy.txt, C:src/v2/governance/review-result.ts, C:src/v2/workflow/review-card.ts, C:src/v2/tools/review-pr.ts]
+
 Há nove definições mais o conductor. Ausência de `staffed` significa disponível, e no máximo um seat pode declarar cada papel `research`, `planner`, `approves`. Um dispatch novo para seat não staffed é recusado; uma continuação reservada, workflow ou resume pode atravessar essa barreira, preservando trabalho retido. Estar no roster não prova qualificação nem disponibilidade de runtime instalado: falha de carregamento deixa a Location abrir com warning, sem seats nativos e com denials. [C:seats/index; C:v2/governance; C:v2/seats-service; C:v2/seats]
 
 **Identidade de autoridade.** A spec ratificada define `ComposedActor = projectId + sessionId + memberId`; label, modelo e Task ID não substituem essa identidade. A implementação percorre Sessions persistidas até a raiz, recusa ciclo, ausência, falha de leitura e projeto diferente. `LogicalTaskV2` mantém identidade `tsk_` ao lado da Session; no resume estrito exige trabalho retido do mesmo projeto/member e filho direto do caller. Compatibilidade histórica lê autoridade antiga do pai imediato sem reescrever o evento. [B:docs/specs/hugr-maestro/actor-identity-contract.md — intenção; C:session-authority; C:v2/governance/logical-task — observação]
@@ -138,3 +142,25 @@ With [#2024](https://github.com/gustavomhss/hugr-orchestra/pull/2024), Maestro c
 ## Entrada e encerramento da revisão da Lucy
 
 Na [tentativa 10](https://github.com/gustavomhss/hugr-orchestra/actions/runs/49458243905), a resposta de entrada não pôde ser interpretada e o cartão bloqueado continha um veredito nulo. O [PR #2031](https://github.com/gustavomhss/hugr-orchestra/pull/2031) inclui nas instruções de entrada os dois formatos válidos de `review-entry`. No encerramento, o host fornece o escopo exato e os resultados das verificações. Um cartão `blocked` precisa descrever o impedimento e omitir o campo `verdict`. A validação permanece estrita.
+
+## Evidência local de testes na revisão de PR
+
+Na revisão nativa de PR, o Maestro inclui comprovantes locais de testes executados por ele e pelos seus filhos diretos de backend. O identificador da revisão inclui esses comprovantes. A mesma solicitação com evidência diferente ganha identidade própria. A repetição sem mudanças usa os fatos retidos. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]
+
+## Instruções do Maestro nativo
+
+O prompt padrão reúne regras permanentes, catálogos das capacidades anunciadas, procedimentos aplicáveis e estado do turno. A sessão preserva a base inteira. Uma solicitação sem ferramentas pode omitir equipe, guia e skills sem apagar essas fontes. O usuário pode continuar substituindo o prompt. Os motores hospedados conservam o caminho próprio de entrega.
+
+## Descoberta por seat
+
+O Maestro começa com as operações elegíveis de cartão, despacho e skills. Uma delegação concluída expõe os atalhos de verificação. O pedido de revisão abre os de evidência e decisão. Um especialista começa com o subconjunto autorizado de leitura, busca, skills, alteração e execução. A ferramenta discover_tools aceita uma raiz, um caminho ou um nome exato. A seleção só altera as definições anunciadas. As operações preservam os controles originais e o catálogo respeita as restrições da sessão.
+
+## Instruções progressivas por papel
+
+O Maestro mantém as regras permanentes e os limites de delegação. O índice de skills e os procedimentos acompanham as ferramentas do turno. Uma consulta a /instructions em discover_tools recupera a orientação detalhada do próprio papel. O registro local associa os exemplos aos prompts nativos instalados. Uma substituição personalizada mantém o texto do dono. O backend recupera o exemplo completo na verificação e a revisão rápida usa o cartão da etapa de entrada antes do parecer final.
+
+## Operações de planejamento (#2019, `93942453`)
+
+`modules/maestro/arsenal/src/registry.ts` registra cinco operações com efeitos declarados vazios e imports explícitos. `plan-wind-tunnel` calcula impacto no grafo fornecido. `plan-revision-diff` preserva os caminhos de cada revisão separadamente. `plan-option-core` procura um conjunto mínimo de restrições que bloqueie todas as opções declaradas; uma matriz parcial não certifica o bloqueio. `plan-handoff` compõe uma proposta para Task ou Relay e `plan-proof-map` compara instruções e verificações com os critérios fornecidos, sem executá-las.
+
+A lista de autoria em `packages/core/src/tool/upstream-arsenal.ts` passa de 13 para 18 operações. O host em `packages/core/src/tool/maestro-arsenal.ts` confere o resultado serializado das cinco novas operações contra os limites de linhas e bytes UTF-8 antes de chamar `afterExecute`. Se não couber, recusa o resultado em vez de admitir uma versão truncada.

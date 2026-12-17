@@ -86,3 +86,31 @@ test.skipIf(process.platform === "win32")("a native PR budget stop stays blocked
     expect(ctx.touches.resumes).toBe(calls)
   })))
 })
+
+test.skipIf(process.platform === "win32")("the native PR brief produces a candidate-bound draft on first delivery and replay", () =>
+  Effect.runPromise(run(skills, {
+    finishCard: (text, brief) => {
+      const prefix = "PR draft shape: "
+      const line = brief.split("\n").find((item) => item.startsWith(prefix))
+      const card = ReviewResultV2.parse(text)
+      if (!line || !card) throw new Error("missing draft shape or fixture")
+      expect(brief).not.toContain("embed it verbatim as the card's routing")
+      const shape = JSON.parse(line.slice(prefix.length))
+      expect(shape.risks).toEqual([])
+      expect(shape.checks).toBe("host")
+      expect(shape.candidate).toBe("host")
+      const result = { ...shape, outcome: card.outcome, verdict: card.verdict, coverage: card.coverage }
+      return ["```review-result", JSON.stringify(result), "```"].join("\n")
+    },
+  }, (ctx) => Effect.gen(function* () {
+    const input = request(ctx.base, ctx.head)
+    const first = yield* ctx.invoke("maestro", input)
+    const card = ReviewResultV2.parse(first.text)
+    expect(card?.profile).toBe("pr")
+    expect(card?.routing.profile.id).toBe("pr")
+    expect(card?.risks).toEqual([])
+    expect(first.text).not.toContain('"checks":"host"')
+    const resumes = ctx.touches.resumes
+    expect((yield* ctx.invoke("maestro", input)).text).toBe(first.text)
+    expect(ctx.touches.resumes).toBe(resumes)
+  }))))

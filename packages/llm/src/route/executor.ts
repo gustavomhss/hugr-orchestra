@@ -195,6 +195,16 @@ const redactBody = (body: string, request: HttpClientRequest.HttpClientRequest) 
     body.replace(REDACT_JSON_FIELD, `$1"${REDACTED}"`).replace(REDACT_QUERY_FIELD, `$1${REDACTED}`),
   )
 
+// Keep credentials and raw headers outside the protocol and the durable event.
+export const streamDiagnostics = (
+  request: HttpClientRequest.HttpClientRequest,
+  response: HttpClientResponse.HttpClientResponse,
+) => ({
+  httpStatus: response.status,
+  requestId: response.headers["x-request-id"] ?? response.headers["request-id"],
+  redact: (value: string) => redactBody(value, request),
+})
+
 const responseBody = (body: string | void, request: HttpClientRequest.HttpClientRequest) => {
   if (body === undefined) return {}
   const redacted = redactBody(body, request)

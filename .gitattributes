@@ -18,6 +18,7 @@ packages/app-shell/src/pages/session/orchestra-evidence-fixtures/** -text
 # All packaged skill-tree text uses LF, including companions; Git leaves detected binary files byte-exact.
 modules/specialists/*/skills/** text=auto eol=lf
 modules/maestro/coordination/src/seats/prompt/*.txt text eol=lf
+packages/core/src/agent/prompt/maestro.txt text eol=lf
 # Bundled playbooks ship too; a CRLF checkout breaks their SKILL.md frontmatter.
 modules/maestro/coordination/playbooks/** text=auto eol=lf
 # Generated Atlas boundary: the contract is its bytes. A CRLF checkout would also add a carriage return to the line

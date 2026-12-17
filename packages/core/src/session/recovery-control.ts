@@ -1,4 +1,6 @@
 export * as SessionRecoveryControl from "./recovery-control"
+// Review reads published receipt IDs only. Keep attempt mutation inside Session.
+export { recentToolReceipts } from "./recovery"
 
 import { SessionRecovery } from "./recovery"
 import { and, eq, isNull } from "drizzle-orm"

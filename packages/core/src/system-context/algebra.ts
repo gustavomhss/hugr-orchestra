@@ -1,4 +1,4 @@
-import { Effect, Option, Schema } from "effect"
+import { Effect, Encoding, Option, Schema } from "effect"
 
 /**
  * Models privileged system context as independently refreshable typed sources.
@@ -29,6 +29,8 @@ export type Unavailable = typeof unavailable
 /** Defines one typed source before its value type is hidden by `make`. */
 export interface Source<A> {
   readonly key: Key
+  /** Catalogs may be omitted from an individual request without changing the durable generation. */
+  readonly catalog?: true
   readonly codec: Schema.Codec<A, Schema.Json, never, never>
   readonly load: Effect.Effect<A | Unavailable>
   readonly baseline: (current: A) => string
@@ -46,6 +48,7 @@ export interface SystemContext {
 /** Durable comparison state for one admitted source. */
 export const SourceSnapshot = Schema.Struct({
   value: Schema.Json,
+  catalogSpan: Schema.optional(Schema.Struct({ start: Schema.Int, end: Schema.Int, digest: Schema.String })),
   removed: Schema.optional(Schema.NonEmptyString),
 })
 export type SourceSnapshot = typeof SourceSnapshot.Type
@@ -105,6 +108,7 @@ interface Loaded {
 }
 
 interface Rendered {
+  readonly catalog?: true
   readonly text: string
   readonly snapshot: SourceSnapshot
 }
@@ -146,6 +150,7 @@ export function make<A>(source: Source<A>): SystemContext {
           })
           return {
             baseline: (): Rendered => ({
+              catalog: source.catalog,
               text: requireText(source.key, "baseline", source.baseline(value)),
               snapshot: snapshot(),
             }),
@@ -198,26 +203,66 @@ export function initialize(value: SystemContext): Effect.Effect<Generation, Init
     Effect.flatMap((entries) => {
       const unavailable = entries.flatMap((entry) => (entry._tag === "Unavailable" ? [entry.key] : []))
       if (unavailable.length > 0) return new InitializationBlocked({ keys: unavailable })
-      return Effect.succeed(initializeObservation(entries))
+      return initializeObservation(entries)
     }),
   )
 }
 
-function initializeObservation(entries: ReadonlyArray<Entry>): Generation {
+const initializeObservation = Effect.fnUntraced(function* (entries: ReadonlyArray<Entry>) {
   const available = entries.filter((entry): entry is AvailableEntry => entry._tag === "Available")
   const rendered = available.map((entry) => [entry.key, entry.baseline()] as const)
-  return {
-    baseline: render(rendered.map(([, result]) => result.text)),
-    snapshot: Object.fromEntries(rendered.map(([key, result]) => [key, result.snapshot])),
+  const snapshot: [Key, SourceSnapshot][] = []
+  let offset = 0
+  for (const [key, result] of rendered) {
+    // Offsets address JS strings; only the digest uses UTF-8 bytes.
+    const start = offset
+    const end = start + result.text.length
+    offset = end + separator.length
+    const source = result.catalog
+      ? { ...result.snapshot, catalogSpan: { start, end, digest: yield* digest(result.text) } }
+      : result.snapshot
+    snapshot.push([key, source])
   }
-}
+  return { baseline: render(rendered.map(([, result]) => result.text)), snapshot: Object.fromEntries(snapshot) }
+})
+
+const separator = "\n\n"
+const digest = (text: string) =>
+  Effect.promise(() => crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))).pipe(
+    Effect.map((bytes) => Encoding.encodeHex(new Uint8Array(bytes))),
+  )
+
+/** Project only source-owned ranges. Never identify privileged sections by matching text in a repository file.
+ * Historical generations and changed sources without their original coordinates keep their complete baseline.
+ */
+export const projectCatalogs = Effect.fnUntraced(function* (
+  { baseline, snapshot }: Generation,
+  projections: Readonly<Record<string, (text: string, value: Schema.Json) => string | undefined>>,
+) {
+  const ranges = Object.entries(projections).flatMap(([key, project]) => {
+    const source = snapshot[key]
+    return source?.catalogSpan ? [{ ...source.catalogSpan, project, value: source.value }] : []
+  }).sort((a, b) => b.start - a.start)
+  let text = baseline
+  for (const { start, end, digest: expected, project, value } of ranges) {
+    if (start < 0 || start >= end || end > text.length) return baseline
+    if ((yield* digest(text.slice(start, end))) !== expected) return baseline
+    if (start > 0 && text.slice(start - separator.length, start) !== separator) return baseline
+    if (end < text.length && text.slice(end, end + separator.length) !== separator) return baseline
+    const replacement = project(text.slice(start, end), value)
+    if (replacement === undefined) continue
+    if (replacement) text = text.slice(0, start) + replacement + text.slice(end)
+    else text = start === 0 ? text.slice(end + separator.length) : text.slice(0, start - separator.length) + text.slice(end)
+  }
+  return text
+})
 
 /** Reconciles current source values with one active generation. */
 export function reconcile(value: SystemContext, previous: Snapshot): Effect.Effect<ReconcileResult> {
   return observe(value).pipe(
-    Effect.map((entries): ReconcileResult => {
+    Effect.flatMap((entries): Effect.Effect<ReconcileResult> => {
       const result = reconcileObservation(entries, previous)
-      if (result._tag === "Unchanged" || result._tag === "Updated") return result
+      if (result._tag === "Unchanged" || result._tag === "Updated") return Effect.succeed(result)
       return replaceObservation(entries, previous)
     }),
   )
@@ -279,13 +324,15 @@ function reconcileObservation(
 
 /** Creates a complete replacement generation or blocks while admitted context is unavailable. */
 export function replace(value: SystemContext, previous: Snapshot): Effect.Effect<ReplacementResult> {
-  return observe(value).pipe(Effect.map((entries) => replaceObservation(entries, previous)))
+  return observe(value).pipe(Effect.flatMap((entries) => replaceObservation(entries, previous)))
 }
 
-function replaceObservation(entries: ReadonlyArray<Entry>, previous: Snapshot): ReplacementResult {
+function replaceObservation(entries: ReadonlyArray<Entry>, previous: Snapshot): Effect.Effect<ReplacementResult> {
   if (entries.some((entry) => entry._tag === "Unavailable" && getSnapshot(previous, entry.key) !== undefined))
-    return { _tag: "ReplacementBlocked" }
-  return { _tag: "ReplacementReady", generation: initializeObservation(entries) }
+    return Effect.succeed({ _tag: "ReplacementBlocked" })
+  return initializeObservation(entries).pipe(
+    Effect.map((generation): ReplacementReady => ({ _tag: "ReplacementReady", generation })),
+  )
 }
 
 function context(sources: ReadonlyArray<PackedSource>): SystemContext {
@@ -293,7 +340,7 @@ function context(sources: ReadonlyArray<PackedSource>): SystemContext {
 }
 
 function render(parts: ReadonlyArray<string>) {
-  return parts.join("\n\n")
+  return parts.join(separator)
 }
 
 function getSnapshot(snapshot: Snapshot, key: Key) {

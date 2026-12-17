@@ -1,5 +1,6 @@
 export * as ReviewResultV2 from "./review-result"
 
+import { isDeepStrictEqual } from "node:util"
 import { Option, Schema } from "effect"
 import { ReviewRouting } from "@orchestra/core/review/routing"
 import { MaestroEvent } from "@orchestra/schema/maestro-event"
@@ -136,19 +137,36 @@ export function parse(text: string) {
   return decodeReply(text)
 }
 
-/** Only native PR drafts may reference checks held by the host for this candidate.
- * Explicit arrays go through unchanged so omissions and conflicts still fail validation. */
-export function parsePRDraft(text: string, checks: Card["checks"]) {
-  return decodeReply(text, checks)
+type PRFacts = Pick<Card, "routing" | "scope" | "checks"> & { readonly candidate?: string }
+
+/** A compact draft binds the model's judgments to one retained PR candidate.
+ * Full cards and legacy host-check references still undergo their original checks. */
+export function parsePRDraft(text: string, facts: PRFacts) {
+  return decodeReply(text, facts)
 }
 
-function decodeReply(text: string, checks?: Card["checks"]) {
+function decodeReply(text: string, facts?: PRFacts) {
   if (text.split("```" + TAG).length !== 2) return
   const block = new RegExp("```" + TAG + "[ \\t]*\\r?\\n([\\s\\S]*?)\\r?\\n```").exec(text)?.[1]
   if (block === undefined) return
   const json = Option.getOrUndefined(decodeJson(block))
-  if (checks && json && typeof json === "object" && "checks" in json && json.checks === "host") {
-    return Option.getOrUndefined(decodeCard({ ...json, checks }, decodeOptions))
+  if (facts && json && typeof json === "object" && "checks" in json && json.checks === "host") {
+    if ("candidate" in json) {
+      const { candidate, ...judgment } = json
+      if (!facts.candidate || !/^[a-f0-9]{64}$/.test(facts.candidate) || candidate !== "host" || facts.routing.profile.id !== "pr") return
+      // Reject mixed drafts. Never overwrite conflicting model claims with host values.
+      if (["routing", "scope", "profile", "tier", "overlays"].some((key) => Object.hasOwn(json, key))) return
+      return Option.getOrUndefined(decodeCard({
+        ...judgment,
+        checks: facts.checks,
+        routing: facts.routing,
+        scope: facts.scope,
+        profile: facts.routing.profile.id,
+        tier: ReviewRouting.tier(facts.routing),
+        overlays: facts.routing.overlays.map((overlay) => overlay.id),
+      }, decodeOptions))
+    }
+    return Option.getOrUndefined(decodeCard({ ...json, checks: facts.checks }, decodeOptions))
   }
   return Option.getOrUndefined(decodeCard(json, decodeOptions))
 }
@@ -327,6 +345,47 @@ const decodeVerifier = Schema.decodeUnknownOption(VerifierReturn)
 
 export function parseEntry(value: unknown) {
   return Option.getOrUndefined(decodeEntry(value, decodeOptions))
+}
+
+// A malformed draft is never an EntryRecord. Only isolated missing citations and
+// the absence marker wrapped as a single statement get a correction turn.
+function uncited(value: unknown) {
+  if (typeof value === "string") return value !== "nothing found" && value.trim() ? value : undefined
+  if (!Array.isArray(value) || value.length !== 1) return
+  const row: unknown = value[0]
+  if (!row || typeof row !== "object" || !("text" in row) || Object.keys(row).length !== 1) return
+  if (typeof row.text === "string" && row.text.trim()) return row.text
+}
+
+export function missingCitations(value: unknown) {
+  if (!value || typeof value !== "object" || !("status" in value) || value.status !== "eligible" || !("context" in value)) return
+  if (!value.context || typeof value.context !== "object" || Array.isArray(value.context)) return
+  const context: Record<string, unknown> = { ...value.context }
+  const fields = ContextFields.filter((field) => uncited(context[field]) !== undefined)
+  if (!fields.length) return
+  // The shape probe checks every other property and never reaches the review.
+  const probe = Object.fromEntries(fields.map((field) => [field, []]))
+  if (!parseEntry({ ...value, context: { ...context, ...probe } })) return
+  return {
+    fields,
+    accept(reply: unknown) {
+      const next = parseEntry(reply)
+      if (next?.status !== "eligible") return next
+      const original: Record<string, unknown> = { ...next.context }
+      for (const field of fields) {
+        const text = uncited(context[field])
+        const lines = next.context[field]
+        if (text === "nothing found") {
+          if (lines !== "nothing found" && lines.length !== 0) return
+        } else {
+          if (lines === "nothing found" || lines.length !== 1 || lines[0]?.text !== text) return
+          if (!lines[0] || !/^\S.*:[1-9]\d*$/.test(lines[0].line)) return
+        }
+        original[field] = context[field]
+      }
+      return isDeepStrictEqual({ ...next, context: original }, value) ? next : undefined
+    },
+  }
 }
 
 export function parseLens(value: unknown) {

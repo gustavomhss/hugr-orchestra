@@ -11,6 +11,11 @@ import type { WpWrites } from "./tools/conflict-semantics"
 import { acquisitionDescriptors } from "./engine/descriptors"
 import { governanceToolDescriptors } from "./governance/descriptors"
 import { captureContext } from "./context"
+import { windTunnelSchema } from "./wind-tunnel"
+import { proofMapSchema } from "./proof-map"
+import { handoffSchema } from "./handoff"
+import { revisionDiffSchema } from "./revision-diff"
+import { optionCoreDescriptor } from "./option-core"
 
 const exactSites = { ...stringsSchema, description: "Exact POSIX paths or inclusive :Lstart-end ranges. Unescaped * or ? yields PATTERN_SCOPE_UNRESOLVED/HOLD until expanded via repo-mapper. Escape literal *, ? and backslash with a backslash; brackets are literal filename characters." }
 const paths = { id: stringSchema, writes: exactSites, reads: exactSites, appendOnly: exactSites }
@@ -26,11 +31,15 @@ const definitions: [string, string, JsonSchema, Effect[]][] = [
   ["enrich-plan", "Attach accountable dispatch metadata without changing frozen Plan structure or drift hash.", objectSchema({ plan: planSchema, dispatch: objectSchema({ wave: objectSchema(waveDispatchProperties), perModule: { type: "object", additionalProperties: objectSchema(moduleDispatchProperties), maxProperties: 4096 } }) }, ["plan", "dispatch"]), []],
   ["plan-check", "Validate acceptance ownership, dangling/orphan work, atomicity and write partition; does not run tests.", objectSchema({ items: arraySchema(objectSchema({ id: stringSchema, test: stringSchema, judged: booleanSchema }, ["id", "test"]), 1), wps: arraySchema(objectSchema({ ...paths, covers: arraySchema(stringSchema, 1) }, ["id", "covers"]), 1), maxItemsPerWp: positiveCount }, ["items", "wps"]), []],
   ["plan-compiler", "Assemble symbol conservation, helper relocation, imports, cycles and drift hash from supplied edges; no acquisition.", partitionSchema, []],
+  ["plan-handoff", "Compose a proposed Task or Relay sprint with exact proof links. Optional Relay scenarios trace declared inputs to affected acceptance IDs in this proposal only. No execution or authorization.", handoffSchema, []],
+  ["plan-proof-map", "Trace declared acceptance to exact Task or work-package instruction and oracle references, without validating or running them.", proofMapSchema, []],
+  ["plan-revision-diff", "Compare two declared dependency revisions and report separate reachability witnesses without adopting or executing either.", revisionDiffSchema, []],
   ["plan-to-barrel", "Generate re-export source proposal and report declared frozen-surface parity; does not write or merge.", planInput, []],
   ["plan-to-briefs", "Project Plan into bounded per-slice dispatch packets using declared imports and output mode.", objectSchema({ plan: planSchema, gates: arraySchema(stringSchema, 1), returnShape: stringSchema, externalImports: { type: "object", additionalProperties: stringSchema }, maxChars: { ...positiveCount, maximum: 262144 } }, ["plan", "gates", "returnShape"]), []],
   ["plan-to-dag", "Compute provider-first dependency layers with actual cycle diagnostics; scheduling advice only.", planInput, []],
   ["plan-to-gates", "Propose declarative scope, contract and completion checks for host binding; never executes or certifies checks.", objectSchema({ plan: planSchema, scopeDir: stringSchema, workdir: stringSchema, worktreeRoot: stringSchema, typecheckCmd: stringSchema, testCmd: stringSchema }, ["plan", "scopeDir", "workdir"]), []],
   ["plan-to-policy", "Propose scoped write resources from Plan; host permissions remain sole authority.", objectSchema({ plan: planSchema, scopeDir: stringSchema, barrelFile: stringSchema }, ["plan", "scopeDir", "barrelFile"]), []],
+  ["plan-wind-tunnel", "Compare bounded hypothetical changes over declared task dependencies. Returns direct and transitive impact with witnesses, never execution or authority.", windTunnelSchema, []],
   ["seam-checker", "Compare supplied signatures/kinds with frozen Contract; no AST acquisition or execution receipt.", objectSchema({ contract: contractSchema, impl: arraySchema(surfaceSchema), parity: booleanSchema }, ["contract", "impl"]), []],
   ["sliceability", "Measure connected-component collapse under hub lifting; graph-based decomposition advice.", objectSchema({ symbols: arraySchema(stringSchema, 1), edges: arraySchema({ type: "array", items: [stringSchema, stringSchema], minItems: 2, maxItems: 2, additionalItems: false }), k: positiveCount, maxHubs: { ...countSchema, maximum: 4096 } }, ["symbols", "edges", "k"]), []],
   ["stub-gen", "Return TypeScript scaffold text for declared Contract; never silently writes files.", objectSchema({ contract: contractSchema }, ["contract"]), []],
@@ -39,6 +48,7 @@ const entries = new Map([
   ...definitions.map(([name, description, inputSchema, effects]) => ({ name, description, inputSchema, effects })),
   ...Object.values(acquisitionDescriptors),
   ...Object.values(governanceToolDescriptors),
+  optionCoreDescriptor,
 ].map((descriptor) => [descriptor.name, { descriptor, modulePath: `./tools/${descriptor.name}.ts` }]))
 
 export function descriptor(name: string): Descriptor {
@@ -75,7 +85,17 @@ export async function execute(name: string, args: unknown, context?: ArsenalCont
   }
   // Modules request exact path/command permission at their root-bound I/O boundary, before every side effect.
   const load = async (): Promise<Tool> => {
-    const module = await import(entry.modulePath)
+    const module = name === "plan-wind-tunnel"
+      ? await import("./tools/plan-wind-tunnel")
+      : name === "plan-proof-map"
+        ? await import("./tools/plan-proof-map")
+        : name === "plan-revision-diff"
+          ? await import("./tools/plan-revision-diff")
+          : name === "plan-handoff"
+            ? await import("./tools/plan-handoff")
+            : name === "plan-option-core"
+              ? await import("./tools/plan-option-core")
+              : await import(entry.modulePath)
     return module.default as Tool
   }
   return load().then(async (tool) => {

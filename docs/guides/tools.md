@@ -118,7 +118,7 @@ Implementation, scoped CI, model evaluation and the remaining operational limits
 
 | Group | What it holds |
 | --- | --- |
-| Planning arsenal | 26 deterministic tools with validated schemas and declared effects: compile a plan, build its dependency graph, map file conflicts between work packages, freeze shared contracts and generate stubs, judge sliceability, map a repository, check symbol flow, schedule waves, keep a wave ledger. Side effects need explicit authorization. Also served as a standalone MCP server. |
+| Planning arsenal | Deterministic planning tools with validated schemas and declared effects. Archie's native authoring surface exposes a scoped set of 18 effect-free operations, including scenario impact, revision comparison, option blockers, acceptance links and Task/Relay proposal composition. The broader Maestro and standalone MCP surfaces have separate permissions; do not substitute them for Archie's scoped session. |
 | Governance | Results accepted only on evidence from the real session events, with red-then-green acceptance for tests. Spending metered in token budgets; a model with an unknown price stops the work and asks. |
 | Board tools | Read and change projects, epics, issues, steps, questions, decisions and settings; run checks and the merge queue. |
 | Decision records | Admissions, plan revisions, approvals, reviews, validations and result decisions as structured records; approvals appear as cards in the chat. |

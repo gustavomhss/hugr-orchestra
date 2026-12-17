@@ -117,3 +117,11 @@ Janitor é scanner/read-only: identifica candidatos/órfãos e entrega report a 
 ## 7. Limites desta adoção
 
 Este corpo cobre os quatro fluxos descritos, mas ainda exige dois novos pareceres independentes sobre seus bytes; o produtor não concede PASS. O aceite dos predecessores L2-v2 não libera este L3. Nenhuma Session do produto, provider, workflow, build, cache, Dock, Janitor, CI, importação, publicação ou leitura Atlas foi executada por esta adoção: runtime `NOT_RUN`. Os originais históricos superiores e seus prompts/aceites completos não foram recuperados. O alternativo anterior permanece preservado como input; esta nova autoria registra somente a adoção/correção realizada, sem usar alegação histórica como release. P: os três candidatos L2 propagam os deltas estáticos; preservam oracle H e as lacunas de runtime/delegação, inclusive equivalência atual não demonstrada de verification-plan e comparação direcionada de host/serve/MCP. Nenhuma decisão nova foi emitida. Todos os 263 grupos foram roteados, o que não é revisão exaustiva de cada claim. J1/J2, binding, publicação, leitura e ativação continuam pendentes.
+
+## Evidência local de testes na revisão de PR
+
+O host envia as verificações locais na entrada da revisão de PR e nos fatos do parecer. A cobertura separa as observações locais em texto das lacunas, cada uma com item e motivo. O validador confere o cartão contra os mesmos fatos e mantém as verificações obrigatórias do catálogo. [C:modules/maestro/coordination/src/v2/workflow/review-session-tests.ts, C:modules/maestro/coordination/test/lucy-session-tests.test.ts]
+
+## Da proposta à admissão (#2019, `93942453`)
+
+`modules/maestro/arsenal/test/planning-decision-progression.test.ts` acompanha uma mudança de dependência até a proposta de Relay. Alterar o comando de um passo muda a identidade do artefato e a correspondência com o critério de aceite. Em `modules/maestro/coordination/test/`, `v2-upstream-journey.test.ts` distingue devolver uma proposta de despachá-la; `v2-upstream-relay-admission.test.ts` verifica a preservação dos controles por passo e a rejeição de uma proposta ainda legível, mas sem o comando exigido. São contratos de teste distintos. A admissão do rascunho não demonstra execução do fluxo.

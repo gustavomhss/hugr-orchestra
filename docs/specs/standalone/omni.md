@@ -1,15 +1,20 @@
 # Omni standalone release preparation
 
-Final-head status: **r23 Rust PID K4 FAIL.** The [original run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615) on `27685c8ac3e9cc22296782bc61f603cfb3f410e3`
-recorded 492.515 µs against the 467.452 µs limit. Canonical merge and mirror verification remain blocked.
+**Published on 2026-12-04.** The [0.1.0 release record](../../../native/omni/docs/evidence/releases/0.1.0/current.md)
+supersedes earlier candidate status for that version. K4 remains inconclusive and is advisory
+only for the nine published 0.1.0 tarballs. All other evidence requirements remain in force.
+
+## Historical qualification checkpoints
+
+**r23 Rust PID K4 FAIL.** The [original run](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615) on `27685c8ac3e9cc22296782bc61f603cfb3f410e3`
+recorded 492.515 µs against the 467.452 µs limit. This result blocked that revision.
 
 Status: **r22 Linux qualification PASS** at `eaef44988c90092278da85c0a33ea86c9eb4946c`, candidate `0.1.0`, in
 [run 47162167799][Q4]. The [qualification report][Q2] identifies source suites and installed SDK for all four
 Linux targets, plus full QA and original K4 on x64 glibc. r19 PASS, r20 Rust PID K4 FAIL, r21 rustfmt FAIL
 with K4 NOT_RUN and the earlier `dae64039` [release evidence][R2] retain their original scopes.
 
-Full W14/W21 and the eight-native-package release remain **PARTIAL**. Non-Linux qualification,
-npm publisher authority and the owner publication step remain open. [PR #1843][Q3] records final head,
+At that point W14/W21 and eight-target qualification were partial. [PR #1843][Q3] records final head,
 canonical integration and exact mirror verification.
 
 Earlier baseline: standalone service and automatic Linux Bash sessions implemented; installed observer and
@@ -58,11 +63,11 @@ cgroup escape or recreation is outside the containment guarantee.
 | --- | --- | --- |
 | Main npm package is `hugr-omni`, version `0.1.0`, CommonJS with TypeScript declarations; Node `>=22` | [Node manifest][O1] | SOURCE_VERIFIED |
 | Main manifest pins eight native optional packages to the same version | [Node manifest][O1], [packaging guide][O2] | SOURCE_VERIFIED |
-| Source lives in Orchestra `native/omni`; `gustavomhss/hugr-omni` is its existing read-only mirror | [mirror workflow][O3] | SOURCE_VERIFIED |
+| Source lives in Orchestra `native/omni`; `gustavomhss/hugr-fabric` is its read-only mirror | [mirror workflow][O3] | SOURCE_VERIFIED |
 | Mirror `main` at `f5c8a8fbace3937e06d35236ba0cd36acf54e859` and the source subtree share tree `45807f26ee19e7b3e61dcc5053fb4b3c3b1af89b` | [mirror commit][O4], [source subtree][O5] | SOURCE_VERIFIED at inspection; recheck for the candidate |
 | `pending.txt` contains comments and no pending contract entries | [pending list][O6] | SOURCE_VERIFIED; does not itself prove a green run |
 | Guarantees distinguish four-target Linux source contracts and installed SDK evidence while retaining historical OS rows | [current GUARANTEES](../../../native/omni/GUARANTEES.md), [qualification report][Q2] | PASS at `eaef4498` for the recorded Linux scope; non-Linux remains open |
-| README labels the TypeScript distribution pre-release and not yet published | [README][O8], [release report][R2] | Public registry observation is retained separately; npm publisher is NOT_VERIFIED |
+| README installs the published 0.1.0 with npm, Bun or Deno | [README](../../../native/omni/README.md), [release record](../../../native/omni/docs/evidence/releases/0.1.0/current.md) | Nine registry hashes match the lock |
 | Existing packaging/build/verify scripts produce the main package and four Linux native packages | [packaging guide][O2], [r22 run][Q4], [qualification report][Q2] | Build, pack, K9 and installed SDK PASS at `eaef4498` for four Linux variants; full release open |
 
 ### Artifact inventory
@@ -141,6 +146,8 @@ receipts for the four remaining targets.
 
 ## Finite worklist
 
+The qualification rows retain their original scope. OMN-06 and OMN-07 also record the published release.
+
 | ID | Work and acceptance | State |
 | --- | --- | --- |
 | OMN-01 | Reconcile canonical path, eight-package inventory, release version/registry ownership, WP-H status and named maintainer. Preserve mirror ownership and local licenses. Resolve the specific stale documentation above. | PARTIAL: canonical path, eight-package inventory, candidate 0.1.0 and Linux WP-H results reconciled; npm authority and full native WP-H remain open |
@@ -148,8 +155,8 @@ receipts for the four remaining targets.
 | OMN-03 | Build and pack the Linux candidate in Linux GitHub Actions with the existing scripts. Retain main/native tarballs, executable modes, hashes and file manifests. Keep Cargo, binding, optional packages and plugin versions consistent if a version change is needed. | PASS for all four permitted Linux variants at `eaef4498`; exact main plus four native artifacts and original receipts identified in the [qualification report][Q2] |
 | OMN-04 | Install the identified pair in an external Linux consumer with no Orchestra checkout. Exercise a finite command, output, typed spawn failure, timeout, streaming/tree stop and the documented PTY case. Run the existing applicable contract/release checks; retain logs and artifact identity. Execute the new guide's examples against the same source or packed entry. | PASS for four-target applicable source suites and installed SDK: 50 common cases, eight Node Worker controls and eight literal Node guide executions; full workloads are scoped to x64 glibc |
 | OMN-05 | Complete the current release support matrix using applicable existing receipts or later authorized jobs. Musl, macOS and Windows claims need their own artifacts and evidence. Record Node/Bun/Deno support separately; Deno has no musl build in the existing matrix. The owner authorized the four native macOS/Windows runners on 2026-12-03. | PARTIAL: four Linux contract/K9/SDK variants qualified; four non-Linux targets and remaining applicable native requirements remain open |
-| OMN-06 | Reconcile README, package descriptions, installation instructions and guarantees with the qualified artifact. Resolve the declared K4/WP-H requirements and prove the mirror matches the canonical candidate source. Freeze the release receipt and exact tarball list. | PARTIAL: bounded Linux evidence reconciled; full WP-H/KPI/eight-target requirements, final mirror identity for the full release and publication prerequisites remain open |
-| OMN-07 | Present the concrete version, package names, tarballs and CI receipts for the existing owner publication step. After approval, publish platform packages before the main package and use the canonical Orchestra tag route. This step is not executed by preparing or merging this document. | NOT_RUN: no registry upload or release tag |
+| OMN-06 | Reconcile README, package descriptions, installation instructions and guarantees with the qualified artifact. Resolve the declared K4/WP-H requirements and prove the mirror matches the canonical candidate source. Freeze the release receipt and exact tarball list. | PARTIAL: bounded Linux evidence reconciled; support documentation and applicable WP-H and platform evidence still require reconciliation. Tag tree equality verified for 0.1.0 |
+| OMN-07 | Present the concrete version, package names, tarballs and CI receipts for the existing owner publication step. After approval, publish platform packages before the main package and use the canonical Orchestra tag route. This step is not executed by preparing or merging this document. | 0.1.0 published and tagged. Tag CI incomplete. Preserve post-release follow-up. |
 
 OMN-01 and OMN-02 precede a frozen candidate. OMN-03/OMN-04 qualify the permitted Linux work; OMN-05 closes the
 remaining current-contract evidence; OMN-06 produces the reviewable release candidate. OMN-07 is the separate
@@ -158,8 +165,8 @@ publication action. A candidate is complete at OMN-06; a published release is co
 The service's finite SERVICE work package has a narrower acceptance boundary than OMN-01 through OMN-07.
 The subsequent SESSION package adds automatic Bash onboarding and a separately evidenced ownership boundary;
 it does not close the broader release matrix or authorize registry publication.
-SDK, SERVICE and SESSION receipts do not supply the product K4 measurement. Its current result belongs to
-the independent receipt in [the qualification report][Q2]; the earlier dae64039 result remains historical.
+SDK, SERVICE and SESSION receipts do not supply the product K4 measurement. The measurements in
+[the qualification report][Q2] belong to their original candidates.
 The fast gate's client/echo-supervisor roundtrip is a transport regression. Full native-platform WP-H and
 release requirements remain separate from the Linux results.
 
@@ -171,7 +178,7 @@ publication, release tags or a multi-OS workflow dispatch.
 
 The observer demonstration is:
 
-1. Install the identified candidate package and run `omni install` once.
+1. Install the published 0.1.0 package and run `omni install` once.
 2. Start a process normally from an unrelated terminal, without an Omni prefix or SDK import.
 3. Run `omni ps` and see its `observed` status and native identity; inspect `omni doctor` coverage.
 4. Uninstall the observer and confirm the independent process remains running.

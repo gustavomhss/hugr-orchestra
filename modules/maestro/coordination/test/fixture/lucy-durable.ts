@@ -216,7 +216,7 @@ function unexpected(brief: string): string {
   throw new Error(`unexpected review stage: ${brief.slice(0, 96)}`)
 }
 
-const ROUTING = "Routing record (embed it verbatim as the card's routing):\n"
+const ROUTING = "Routing record (host reference only):\n"
 const HOST_CHECK_FACTS = 'Host check facts (use "checks":"host" and copy blockers verbatim):\n'
 
 function hostCheckFacts(brief: string) {

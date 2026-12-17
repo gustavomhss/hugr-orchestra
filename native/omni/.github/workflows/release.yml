@@ -1,7 +1,5 @@
-# Release: builds the eight platform packages, each on its own OS and CPU (scripts/build-artifacts.mjs, which Orchestra's
-# omni-artifacts workflow also calls), packs each with the main package and proves a clean install with npm, Bun and
-# Deno (K9; on musl, npm and Bun under Alpine: Deno has no musl build). Tarballs and receipts are retained; publishing is
-# the lead's, by hand, with the owner's yes (platform packages first, hugr-omni last). Started by hand.
+# Build the Fabric candidate and verify the same POSIX main tarball with all
+# eight native packages. This manual workflow retains proofs and never publishes.
 name: release
 on:
   workflow_dispatch:
@@ -10,7 +8,30 @@ permissions:
   contents: read
 
 jobs:
+  main:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      sha256: ${{ steps.pack.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - name: Pack once on Linux
+        id: pack
+        run: |
+          node bindings/node/npm/pack.mjs dist/main --main-only
+          echo "sha256=$(sha256sum dist/main/tarballs/*.tgz | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: npm-main
+          path: dist/main/tarballs/*.tgz
+          if-no-files-found: error
+          retention-days: 30
   package:
+    needs: main
     strategy:
       fail-fast: false
       matrix:
@@ -21,7 +42,7 @@ jobs:
           - { id: linux-arm64-gnu, os: ubuntu-24.04-arm, build: zig, runtimes: node bun deno }
           - { id: linux-x64-musl, os: ubuntu-24.04, build: alpine, runtimes: node bun }
           - { id: linux-arm64-musl, os: ubuntu-24.04-arm, build: alpine, runtimes: node bun }
-          - { id: darwin-arm64, os: macos-14, build: native, runtimes: node bun deno }
+          - { id: darwin-arm64, os: macos-15, build: native, runtimes: node bun deno }
           - { id: darwin-x64, os: macos-15-intel, build: native, runtimes: node bun deno }
           - { id: win32-x64-msvc, os: windows-2022, build: native, runtimes: node bun deno }
           - { id: win32-arm64-msvc, os: windows-11-arm, build: native, runtimes: node bun deno }
@@ -34,8 +55,10 @@ jobs:
       HUGR_PROOF_ID: ${{ matrix.id }}
       HUGR_PROOF_HEAD: ${{ github.sha }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 22 }
       # The musl rows build inside rust:alpine (scripts/build-artifacts.mjs), with the toolchain rust-toolchain.toml names.
       # An image without rustup (windows-11-arm may be one) gets it here; build-artifacts.mjs installs the toolchain.
@@ -50,15 +73,15 @@ jobs:
             printf '%s\n' "$USERPROFILE\.cargo\bin" >> "$GITHUB_PATH"
           fi
       - if: matrix.build != 'alpine'
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           key: release-${{ matrix.id }}
           save-if: false
       # glibc Linux builds with zig and cargo-zigbuild.
       - if: matrix.build == 'zig'
-        uses: mlugg/setup-zig@v2
+        uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2
       - if: matrix.build == 'zig'
-        uses: taiki-e/install-action@v2
+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
         with: { tool: cargo-zigbuild }
       # The addon and the supervisor, with the checks of each build (glibc floor, musl linking, static C runtime).
       - name: Build (${{ matrix.build }})
@@ -67,6 +90,25 @@ jobs:
       - name: Pack
         shell: bash
         run: node bindings/node/npm/pack.mjs dist/npm ${{ matrix.id }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: npm-main
+          path: dist/main
+      - name: Use the same Linux-built main on each target
+        shell: bash
+        env:
+          MAIN_SHA256: ${{ needs.main.outputs.sha256 }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { createHash } from 'node:crypto';
+          import { copyFileSync, readFileSync } from 'node:fs';
+          const { version } = JSON.parse(readFileSync('bindings/node/npm/package.json'));
+          const name = `hugr-omni-${version}.tgz`;
+          const source = `dist/main/${name}`;
+          assert.equal(createHash('sha256').update(readFileSync(source)).digest('hex'), process.env.MAIN_SHA256);
+          copyFileSync(source, `dist/npm/tarballs/${name}`);
+          JS
       - name: Clean install and run (${{ matrix.runtimes }})
         if: matrix.build != 'alpine'
         shell: bash

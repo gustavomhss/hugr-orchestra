@@ -31,6 +31,7 @@ import { SystemContextRegistry } from "../../system-context/registry"
 import { SkillGuidance } from "../../skill/guidance"
 import { ReferenceGuidance } from "../../reference/guidance"
 import { MeetingContext } from "../meeting-context"
+import { ToolDiscovery } from "../../tool/discovery"
 import { ToolRegistry } from "../../tool/registry"
 import { ToolSafety } from "../../tool-safety"
 import { TaskGovernance } from "../../tool/task-governance"
@@ -57,6 +58,7 @@ import { createJournalPublisher } from "./journal-publisher"
 import { validateHostedStream } from "./hosted-stream"
 import { Prompt } from "../prompt"
 import { ExecutionHost } from "./execution-host"
+import { instructionsForTurn, supportsDiscovery } from "./maestro-instructions"
 import { toLLMMessages } from "./to-llm-message"
 import { SessionTitle } from "./title"
 import { ReadToolFileSystem } from "../../tool/read-filesystem"
@@ -166,6 +168,7 @@ const layer = Layer.effect(
       promotion: SessionInput.Delivery | undefined,
       step: number,
       attempt: SessionRecovery.Handle,
+      cursor: ToolDiscovery.Cursor,
       recoverOverflow?: typeof compaction.compactAfterOverflow,
     ) {
       const session = yield* getSession(sessionID)
@@ -238,16 +241,27 @@ const layer = Layer.effect(
       const terminalPrompt = attempt.terminal ? RECOVERY_SUMMARY_PROMPT : limitPrompt(scoped?.prStage)
       if (!isLastStep && orchestraTools) yield* mcp.ready()
       const stepTools = narrowStepTools(workflow?.view.tools, workflow?.view.tools?.mcp ? yield* mcp.toolIds() : {})
-      const materialized = isLastStep || !orchestraTools ? undefined : yield* tools.materialize([...effectiveRules, ...stepTools.hidden])
+      // A fixed call budget or a Relay settlement per response cannot pay an
+      // extra navigation turn. Hosts also own their native tool surface.
+      const allowed = (id: string) => stepTools.advertises(id) && (!scoped || scoped.scope.tools.includes(id))
+      const browse = !host && !workflow && !isLastStep && allowed(ToolDiscovery.name) &&
+        (!scoped || (!scoped.prStage && scoped.toolCalls + 1 < scoped.scope.budgets.toolCalls)) &&
+        currentStep + 1 < (agent.info?.steps ?? DEFAULT_MAX_STEPS)
+      if (promoted || !browse) cursor.reset()
+      const materialized = isLastStep || !orchestraTools ? undefined : yield* tools.materialize(
+        [...effectiveRules, ...stepTools.hidden],
+        browse ? { discovery: { seat: agent.id, cursor, accepts: allowed, instructions: supportsDiscovery(agent) } } : undefined,
+      )
       // The scope narrows what is advertised; `settle` and `authorize` refuse the rest.
       const toolMaterialization = materialized && {
         ...materialized,
-        definitions: materialized.definitions.filter((tool) =>
-          stepTools.advertises(tool.name) && (!scoped || scoped.scope.tools.includes(tool.name))),
+        definitions: materialized.definitions.filter((tool) => allowed(tool.name)),
       }
       const promptCacheKey = /^ses_[0-9a-f]{64}$/.test(session.id) ? session.id.slice(4) : session.id
-      const contextText = [system.baseline, workflow?.view.instructions].filter((part): part is string => !!part)
-      const systemText = agent.info?.system ? [agent.info.system, ...contextText] : contextText
+      const { system: systemText, context: contextText } = yield* instructionsForTurn({
+        agent, system, phase: cursor.guidance(), prStage: scoped?.prStage, tools: toolMaterialization?.definitions ?? [], history: context,
+        workflow: workflow?.view.instructions, terminal: isLastStep, recovery: attempt.terminal, hosted: !!host,
+      })
       // Only provider-model turns pass through the compaction transform; a hosted engine receives its history as is.
       const messages = model
         ? yield* compaction.transform({
@@ -531,8 +545,8 @@ const layer = Layer.effect(
             yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
               "orchestra.usage.known": stepSettlement.usageKnown,
               ...(stepSettlement.usageKnown ? {
-                "gen_ai.usage.input_tokens": stepSettlement.tokens.input,
-                "gen_ai.usage.output_tokens": stepSettlement.tokens.output,
+                "gen_ai.usage.input_tokens": stepSettlement.tokens.input + stepSettlement.tokens.cache.read + stepSettlement.tokens.cache.write,
+                "gen_ai.usage.output_tokens": stepSettlement.tokens.output + stepSettlement.tokens.reasoning,
                 "orchestra.usage.reasoning_tokens": stepSettlement.tokens.reasoning,
                 "orchestra.usage.cache_read_tokens": stepSettlement.tokens.cache.read,
                 "orchestra.usage.cache_write_tokens": stepSettlement.tokens.cache.write,
@@ -560,6 +574,7 @@ const layer = Layer.effect(
                 costSource,
                 tokens: stepSettlement.tokens,
                 usageKnown: stepSettlement.usageKnown,
+                attribution: stepSettlement.attribution,
                 snapshot: endSnapshot,
                 files,
               }),
@@ -595,8 +610,8 @@ const layer = Layer.effect(
       )
     }, Effect.scoped)
     const runTurnAttempt = (sessionID: SessionSchema.ID, promotion: SessionInput.Delivery | undefined, step: number,
-      recoverOverflow?: typeof compaction.compactAfterOverflow) => SessionRecovery.track(db, sessionID, step,
-        (attempt) => runTurnBody(sessionID, promotion, step, attempt, recoverOverflow).pipe(
+      cursor: ToolDiscovery.Cursor, recoverOverflow?: typeof compaction.compactAfterOverflow) => SessionRecovery.track(db, sessionID, step,
+        (attempt) => runTurnBody(sessionID, promotion, step, attempt, cursor, recoverOverflow).pipe(
           Effect.provideService(RequestAdmission.Caller, sessionID),
         ))
     type TurnResult =
@@ -606,31 +621,32 @@ const layer = Layer.effect(
       sessionID: SessionSchema.ID,
       promotion: SessionInput.Delivery | undefined,
       step: number,
+      cursor: ToolDiscovery.Cursor,
     ) => Effect.Effect<TurnResult, RunError>
 
-    const runAfterOverflowCompaction: RunTurn = Effect.fnUntraced(function* (sessionID, promotion, step) {
-      return yield* runTurnAttempt(sessionID, promotion, step).pipe(
+    const runAfterOverflowCompaction: RunTurn = Effect.fnUntraced(function* (sessionID, promotion, step, cursor) {
+      return yield* runTurnAttempt(sessionID, promotion, step, cursor).pipe(
         Effect.catchDefect(
           Effect.fnUntraced(function* (defect) {
             if (!(defect instanceof TurnTransitionError)) return yield* Effect.die(defect)
             if (defect.transition._tag === "ContinueAfterOverflowCompaction")
               return yield* Effect.die("Post-compaction provider attempt cannot recover another overflow")
             yield* Effect.yieldNow
-            return yield* runAfterOverflowCompaction(sessionID, undefined, defect.transition.step)
+            return yield* runAfterOverflowCompaction(sessionID, undefined, defect.transition.step, ToolDiscovery.create())
           }),
         ),
       )
     })
 
-    const runTurn: RunTurn = Effect.fnUntraced(function* (sessionID, promotion, step) {
-      return yield* runTurnAttempt(sessionID, promotion, step, compaction.compactAfterOverflow).pipe(
+    const runTurn: RunTurn = Effect.fnUntraced(function* (sessionID, promotion, step, cursor) {
+      return yield* runTurnAttempt(sessionID, promotion, step, cursor, compaction.compactAfterOverflow).pipe(
         Effect.catchDefect(
           Effect.fnUntraced(function* (defect) {
             if (!(defect instanceof TurnTransitionError)) return yield* Effect.die(defect)
             yield* Effect.yieldNow
             if (defect.transition._tag === "ContinueAfterOverflowCompaction")
-              return yield* runAfterOverflowCompaction(sessionID, undefined, defect.transition.step)
-            return yield* runTurn(sessionID, undefined, defect.transition.step)
+              return yield* runAfterOverflowCompaction(sessionID, undefined, defect.transition.step, ToolDiscovery.create())
+            return yield* runTurn(sessionID, undefined, defect.transition.step, ToolDiscovery.create())
           }),
         ),
       )
@@ -652,11 +668,12 @@ const layer = Layer.effect(
       let shouldRun = input.force || continuation !== undefined || hasSteer || hasQueue
       let resumedStep = continuation?.step ?? 1
       while (shouldRun) {
+        const cursor = ToolDiscovery.create()
         let needsContinuation = true
         let step = resumedStep
         resumedStep = 1
         while (needsContinuation) {
-          const result = yield* runTurn(input.sessionID, promotion, step)
+          const result = yield* runTurn(input.sessionID, promotion, step, cursor)
           if (continuation?.terminal) {
             if (execution && (yield* SessionRecovery.hasWake(db, input.sessionID))) yield* execution.wake(input.sessionID)
             return

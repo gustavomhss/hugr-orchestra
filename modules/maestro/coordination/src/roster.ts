@@ -39,6 +39,7 @@ Object.values(Seats.all).forEach((seat) => {
 export const baseProfiles = Object.freeze({
   execution: Object.freeze({
     "*": "deny",
+    discover_tools: "allow",
     read: envRead("deny"),
     glob: "allow",
     grep: "allow",
@@ -49,6 +50,7 @@ export const baseProfiles = Object.freeze({
   // also covers bash and edit, so only this profile, which holds neither, gets it; the others get no saved-file hint.
   review: Object.freeze({
     "*": "deny",
+    discover_tools: "allow",
     read: envRead("deny"),
     glob: "allow",
     grep: "allow",
@@ -59,6 +61,7 @@ export const baseProfiles = Object.freeze({
   // are seat grants (seatProfile), so the base leaves them out.
   discovery: Object.freeze({
     "*": "deny" as const,
+    discover_tools: "allow" as const,
     ...Object.fromEntries([...ResearchSeatTools.OWN, ...ResearchSeatTools.LOOP]
       .filter((id) => id !== "skill" && id !== "atlas_memory_recall" && id !== "atlas_memory_emit")
       .map((id) => [id, "allow" as const])),
@@ -71,6 +74,7 @@ export const baseProfiles = Object.freeze({
   // request and messages Maestro; it never edits, runs commands or dispatches.
   direct: Object.freeze({
     "*": "deny",
+    discover_tools: "allow",
     read: envRead("deny"),
     glob: "allow",
     grep: "allow",

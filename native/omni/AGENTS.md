@@ -92,11 +92,12 @@ docker run --rm -v "$PWD":/w -w /w -v omni-cargo:/usr/local/cargo/registry -v om
 
 - **Supervisor tests in Docker** need `--privileged`: the Linux PID-reuse test steers `ns_last_pid`, and it fails
   rather than skips without it.
-- **CI** is one script, `node scripts/ci.mjs` (the fast gate; `--release` adds the release checks). The source of truth
-   is Orchestra's `native/omni`; Orchestra's `.github/workflows/omni.yml` runs it on Ubuntu 24.04, macOS 15 arm64 and
-   Windows Server 2022 for epic-labeled pull requests that touch `native/omni`, and by hand (`ref`,
-  `test_filter`). `omni-mirror.yml` publishes the folder to the read-only mirror; the mirror's own `ci.yml` runs only on
-  tags and by hand. Only the lead pushes.
+- **CI** runs in `gustavomhss/hugr-fabric`. The lead opens integration PRs against `main` there.
+  `.github/workflows/ci.yml` checks PRs and runs `node scripts/ci.mjs` on Linux, macOS and Windows for product
+  changes. It also runs on manual dispatch and on `v*` tags. See [RELEASING.md](RELEASING.md) for the separate
+  qualification, packaging and publication workflows. Tags and publication require explicit owner approval.
+- Orchestra consumes an exact Fabric tree at `native/omni`. Its `fabric-sync.yml` checks the revision recorded in
+  `native/omni-source.json`. Make all upstream changes in Fabric and update Orchestra through a separate PR.
 - **First time:** `rustup target add x86_64-pc-windows-msvc --toolchain 1.98.0`.
 - **Disk is limited:** at most 2 heavy Rust builds at once on this machine. Delete your worktree's `target/` when
   you stop.

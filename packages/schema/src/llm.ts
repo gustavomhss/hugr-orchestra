@@ -1,7 +1,7 @@
 export * as LLM from "./llm"
 
 import { Schema } from "effect"
-import { optional } from "./schema"
+import { NonNegativeInt, optional } from "./schema"
 
 export class GenerationOptions extends Schema.Class<GenerationOptions>("LLM.GenerationOptions")({
   maxTokens: Schema.optional(Schema.Number),
@@ -28,6 +28,16 @@ export const ProviderMetadata = Schema.Record(Schema.String, Schema.Record(Schem
   identifier: "LLM.ProviderMetadata",
 })
 export type ProviderMetadata = Schema.Schema.Type<typeof ProviderMetadata>
+
+/** Inclusive per-component counters. Cache counts are subsets of input, not extra tokens. */
+export const TokenComponent = Schema.Struct({
+  component: Schema.Literals(["instructions", "tools", "messages", "functionItems", "reasoning", "other", "unattributed"]),
+  input: NonNegativeInt,
+  output: NonNegativeInt,
+  cacheRead: NonNegativeInt,
+  cacheWrite: NonNegativeInt,
+}).annotate({ identifier: "LLM.TokenComponent" })
+export type TokenComponent = typeof TokenComponent.Type
 
 export interface ToolTextContent extends Schema.Schema.Type<typeof ToolTextContent> {}
 export const ToolTextContent = Schema.Struct({

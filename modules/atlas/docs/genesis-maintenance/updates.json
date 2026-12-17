@@ -20,7 +20,6 @@
     ],
     "sources": {
       "modules/maestro/coordination/test/v2-atlas.test.ts": "100644:5318a2a76b24428da5aa6ba8f798c757efe73846",
-      "packages/core/src/session/runner/llm.ts": "100644:64035767824776ef4efaa1129512a359c4a92d11",
       "packages/core/src/session/runner/max-steps.ts": "100644:de5f73cf0d95a0aaf3c48cc585ab6179ffcf5a78",
       "packages/core/src/session/store.ts": "100644:ac3c63f1fdb25852d335c50245cdecabcee82295",
       "packages/core/test/session-runner-review-budget.test.ts": "100644:e0971e51426936e24a85fa8b7c6a7f5435d89510"
@@ -105,6 +104,31 @@
   {
     "decision": "updated",
     "documents": [
+      "S1:s1.core.tools",
+      "S1:s1.subslice01.config-project-supplement",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion"
+    ],
+    "sources": {
+      "packages/core/src/patch.ts": "100644:bfbeb62276e06ca4346ce6e99553a25ee5414689",
+      "packages/core/src/tool/apply-patch.ts": "100644:50608f7da974c3845273f1820d6c5602030295a4",
+      "packages/core/test/session-runner-patch.test.ts": "100644:3811b50f4ae568c2e5c85423389f2b60eda1d682"
+    },
+    "note": "Patch matching now reports stale context as a typed failure during preparation. Session recovery can record the rejection before continuing. File mutation order, provider limits and the review requirement for unknown outcomes stay unchanged. The session guide records this boundary."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.subslice01.session-state-completion"
+    ],
+    "sources": {
+      "packages/core/test/session-runner.test.ts": "100644:eabecfe154f2f725a311772ccf23e806b24e3a6e"
+    },
+    "note": "The default step ceiling test now isolates its provider and records the final request and count with a live clock and no test-local diagnostic spans. The same 200 real runner turns, final tool prohibition, time limit and runtime contract remain in force."
+  },
+  {
+    "decision": "updated",
+    "documents": [
       "S3:s3-l1-maestro",
       "S3:s3-l1-integrations",
       "S5:s5.cli.source-l1.adopted",
@@ -129,10 +153,10 @@
       "modules/atlas/harness/gates/test_genesis_freshness.py": "100644:d9a3425b2db81f0f3c28cd8bf81bb03b753d41a5",
       ".github/workflows/atlas-freshness.yml": "100644:6990ee0b03a603791bc0f698d4a850103124b6e2",
       "modules/atlas/harness/gates/genesis_delta.py": "100644:9a1cb14ce72845c21cef3736bcfd8179931a72bf",
-      "modules/atlas/harness/gates/genesis_prepare.py": "100644:1f0cdcad30573182dce262f6c110baaa395b0144",
-      "modules/atlas/harness/gates/test_genesis_delta.py": "100644:51b47dfc48428c1910e60f7d37f2b1205352957d"
+      "modules/atlas/harness/gates/genesis_prepare.py": "100644:8697afa3d7c0fb7bad2055659b604401727d6484",
+      "modules/atlas/harness/gates/test_genesis_delta.py": "100644:dd8836cdacf2a8d86cef772429229dc0e27d5c6a"
     },
-    "note": "The required source check still verifies 190 entries, current dispositions, body pins and Platform200 locators. It now compares the push and the outstanding delta to the installed generation separately. Only dev can prepare neutral requests through the pinned runtime. Preparation requires identical repeated output and does not issue decisions, publish or activate."
+    "note": "The required source check still verifies 190 entries, current dispositions, body pins and Platform200 locators. It now compares the push and the outstanding delta to the installed generation separately. Only dev can prepare neutral requests through the pinned runtime. Preparation requires identical repeated output and does not issue decisions, publish or activate. Preparation accepts a documentary deletion only for a regular baseline blob verified absent at the target. A source reference or file input still requires transport review; the regression tests cover both bindings and mixed maintenance rows."
   },
   {
     "decision": "updated",
@@ -140,9 +164,10 @@
       "S5:platform200:a-03"
     ],
     "sources": {
-      "packages/script/test/test-plan.test.ts": "100644:59b38fa9678916c744f7556f5cda6e985d32f291"
+      "packages/script/src/test-timings.json": "100644:4bfe424e9d7492d85d308cd6bb6c062b02ff2eed",
+      "packages/script/test/test-plan.test.ts": "100644:76d7603b2c7cbcb8f16f01abdd0b592c4ffa773c"
     },
-    "note": "P039 now records the separate Linux CLI, Server and client jobs verified by the planner tests. The six packages and eight-minute step limit are unchanged. The Windows grouping is unchanged. The four downstream documents retain the same inventory, ownership and maintenance boundaries."
+    "note": "P039 now records the separate Linux CLI, Server and client jobs verified by the planner tests. The six packages and eight-minute step limit are unchanged. The Windows grouping is unchanged. The four downstream documents retain the same inventory, ownership and maintenance boundaries. The Windows App browser adjustment adds a fourth anchored shard only. The planned groups preserve exact-once discovery, all Linux groups, existing native process controls, and the eight-minute step and ten-minute job limits. The first canonical four-way run observed all 127 files and passed their assertions, but one job cancelled during teardown. Its per-file Windows measurements now rebalance the same four groups; the historical Linux estimate and prioritization of actual Linux reports are preserved. The refreshed groups have only a projected time budget until qualified through the canonical wrapper."
   },
   {
     "decision": "updated",
@@ -184,8 +209,7 @@
       "packages/core/src/plugin/provider/chatgpt-plan.ts": "100644:dedc24fb427b93ff7d2fc69ada8aa03fd41527e1",
       "packages/core/src/plugin/provider/openai.ts": "100644:7a654dfbf67a13fc1930bb3d1d8b908f3dcf8ebe",
       "packages/core/src/session/runner/model.ts": "100644:28c22e07269b39ce15bb449b92ef207a22e95a91",
-      "packages/core/test/session-runner-model.test.ts": "100644:76d0c0666373244ae7bede7cdf0bd32290279fc6",
-      "packages/llm/src/protocols/openai-responses.ts": "100644:50d4b842bb6a27b50c6e48fd410736f26c00716f"
+      "packages/core/test/session-runner-model.test.ts": "100644:76d0c0666373244ae7bede7cdf0bd32290279fc6"
     },
     "note": "ChatGPT plan authorization uses per-host registration, validated identity and explicit inference consent. The active account narrows available models and uses the streaming, non-stored plan contract. API keys retain their own limits and cost handling. The provider boundary changes without transferring execution ownership from Maestro or changing Relay decisions."
   },
@@ -196,9 +220,9 @@
       "S5:platform200:manifest"
     ],
     "sources": {
-      ".github/workflows/test.yml": "100644:7c1c26f51ba4cab8b0e20f37502b6a9508a434c9"
+      ".github/workflows/test.yml": "100644:ecec142d764e822779caeaea5283b90a866a6195"
     },
-    "note": "The Windows dependency producer and unit jobs pin the same Node release and share frozen dependency files during cold qualification. Test result reuse, time limits and platform ownership remain unchanged."
+    "note": "The Windows dependency producer and unit jobs pin the same Node release and share frozen dependency files during cold qualification. Test result reuse, time limits and platform ownership remain unchanged. Windows Core checks the PowerShell runtime before both full and focused test preloads. Each real ACL operation retains its deadline and emits separate timing."
   },
   {
     "decision": "retained",
@@ -210,6 +234,45 @@
       "apps/cli/test/daemon-port.test.ts": "100644:6f86da31e55d95ea8cc7e4796f5ad6901f35be72"
     },
     "note": "The optional same-database status check filters registered local services by database and version before reporting health. The CLI service still owns registration and listener lifetime."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-maestro"
+    ],
+    "sources": {
+      "modules/maestro/coordination/src/seats/prompt/lucy.txt": "100644:a8483943744412eeb6d4fe1cfbf0822b74c3ea4f"
+    },
+    "note": "The Maestro guide records cited context fields and a single same-session correction for missing citations within the Quick PR entry allowance. Native finish drafts preserve host binding and reviewer ownership of judgment, coverage and risks."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro"
+    ],
+    "sources": {
+      "modules/maestro/coordination/test/lucy-entry-citations.test.ts": "100644:be62bb9ddc8eb91eb0f340d5dfef100243799644"
+    },
+    "note": "The integration guide and Maestro guide describe the native Quick PR citation correction, unchanged session budget, immutable context and explicit blockers. Scripted regression coverage is separate from live model validation."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "modules/maestro/coordination/test/lucy-session-tests.test.ts": "100644:8a0f251e9a291205deefed7e18dc31dba1d207b3"
+    },
+    "note": "The guides describe prior local test observations from runtime receipts on the reviewed tree, their candidate and replay binding, and the separate authority of existing analyzer checks."
   },
   {
     "decision": "retained",
@@ -226,5 +289,518 @@
       "docs/guides/desktop-startup.md": "100644:4913425ce65ca24ff0c08b44d5204b661c38aa89"
     },
     "note": "Default packaged macOS startup can connect to a verified CLI owner after an exclusive database refusal. Explicit sidecar modes and activity custody remain separate. The existing Desktop startup and troubleshooting entries still apply."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S5:platform200:a-02",
+      "S5:platform200:a-03",
+      "S5:platform200:manifest"
+    ],
+    "sources": {
+      ".github/workflows/omni-desktop-smoke.yml": "100644:00d4262c434d988f94cccf3b4d42ceb02ab0860c"
+    },
+    "note": "The optional macOS coexistence observer verifies a pre-existing CLI across Desktop launch and quit with separate product and observer identities. Normal release receipts remain independent."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S5:s5.platform.hosted-ci.source-l1",
+      "S1:s1.subslice03.support"
+    ],
+    "sources": {
+      ".github/workflows/test-ci.yml": "100644:e86dd9a2db001c315c3dcf5f226b71f409cb8ce9",
+      "packages/core/test/preload.ts": "100644:ffab274e66d1cd5ebd9afcda8ff8804f557a566b"
+    },
+    "note": "Windows Core checks the PowerShell runtime before both full and focused test preloads. Each real ACL operation retains its deadline and emits separate timing."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.runtime.llm_providers.l1",
+      "S1:s1.runtime.llm_recording.l1",
+      "S1:s1.runtime.llm_turns.l1"
+    ],
+    "sources": {
+      "packages/llm/src/route/client.ts": "100644:f8e3b135a5c952086a621276e2566c767194ceda",
+      "packages/llm/src/route/executor.ts": "100644:16c994a58fd8537c5e85820dc30a122e9f2addb5",
+      "packages/llm/src/route/protocol.ts": "100644:0769b5c14a0d7959b52b50ea18513150ab994677",
+      "packages/llm/src/route/transport/http.ts": "100644:84e519134c3ca8580012cec8a864f9c0d80ca3b2",
+      "packages/llm/src/route/transport/index.ts": "100644:811a13bbc3982e3eaf3621478a9d003e7649ee52"
+    },
+    "note": "The provider guide describes per-stream HTTP correlation, redaction and error envelope precedence. The turn and recording contracts retain their existing failure and capture policies. No retries or raw recordings are added."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.runtime.llm_providers.l1",
+      "S1:s1.runtime.llm_recording.l1"
+    ],
+    "sources": {
+      "packages/llm/src/protocols/utils/tool-schema.ts": "100644:650148ef3046d74aab6a616749ec4b4b9d905b7c",
+      "packages/llm/test/tool-schema-projection.test.ts": "100644:694f6512c0ae7e08bef34484d4b4b1b0df3a9a92"
+    },
+    "note": "The OpenAI provider guide now describes root reference resolution, preservation of board actions and native input validation. Projection tests use the actual board schemas without changing recording policy."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:platform200:a-02",
+      "S5:platform200:a-03",
+      "S5:platform200:manifest"
+    ],
+    "sources": {
+      ".github/workflows/omni-artifacts.yml": "100644:bdec73e716126de6bc94a82e2b22088dc952eedf"
+    },
+    "note": "Platform200 P030 runs the existing Windows ARM64 QA workload with pwsh. Desktop guest selection and consumer packaging remain unchanged."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.surface.records-01",
+      "S5:omni393.surface.records-04",
+      "S5:omni393.surface.records-05"
+    ],
+    "sources": {
+      "native/omni/bindings/node/npm/pack.mjs": "100644:31fb685833dcde0e6c61bd7175e2bf49e3aaa7e9"
+    },
+    "note": "The packer reads exact tar member names with LF or CRLF, keeps the POSIX executable check and rejects unexpected files. The eight platform identities are unchanged."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.surface.records-01",
+      "S5:omni393.surface.records-04",
+      "S5:omni393.surface.records-05"
+    ],
+    "sources": {
+      "native/omni/bindings/node/README.md": "100644:4cd3807144b0205918f168ccb3bb83d0aff4e1f7",
+      "native/omni/scripts/readme-check/blocks.mjs": "100644:49ea801e4917619eb46c70107411b826e32c93e8",
+      "native/omni/scripts/readme-check/check.mjs": "100644:df3b1aeaf90329400a8fdc0db74db8f7d2e0155a",
+      "native/omni/scripts/readme-check/run.mjs": "100644:b373b6a43c6b9785c72aa4c44788080e52b4e42c"
+    },
+    "note": "The README checks exercise npm, Bun and Deno installs of published hugr-omni 0.1.0 in disposable projects. Service commands still require their Linux receipts."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.api.client-projection",
+      "S1:s1.api.codegen",
+      "S1:s1.api.schema-contracts",
+      "S1:s1.api.stream-contract",
+      "S1:s1.api.surface-disposition",
+      "S1:s1.core.context",
+      "S1:s1.core.security",
+      "S1:s1.core.session-admission",
+      "S1:s1.core.session-execution",
+      "S1:s1.runtime.llm_providers.l1",
+      "S1:s1.runtime.llm_recording.l1",
+      "S1:s1.runtime.llm_turns.l1",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.subslice02.tools-security-completion",
+      "S1:s1.subslice04.domains",
+      "S1:s1.subslice04.local-contracts",
+      "S4:S4:L1:host-boundaries"
+    ],
+    "sources": {
+      "packages/client/src/generated/types.ts": "100644:48071860d9334ca6653cfd3867e961233a20efe2",
+      "packages/core/src/session/message-updater.ts": "100644:e7a24e997c0b530c8dde4bfd7e07a7fc078e8218",
+      "packages/core/src/session/projector.ts": "100644:7c17010d30df08c59075f524ee917e0eaeb6cd6a",
+      "packages/core/src/session/runner/publish-llm-event.ts": "100644:4977e4d08d7759aaad5da78039af734daffee4e6",
+      "packages/core/test/session-projector.test.ts": "100644:9c8af221ed52b4e141c4a0e74e4e2a447c742f95",
+      "packages/llm/src/protocols/openai-responses.ts": "100644:8d7e1e5c8aacf805c84d60df709e971f41c8101d",
+      "packages/llm/src/schema/events.ts": "100644:f785badf09b244a8debeca463be1d9abba67fc11",
+      "packages/llm/test/provider/openai-responses.test.ts": "100644:2c6fc0878a8c58b26f404600bb07ff33a6671088",
+      "packages/schema/src/llm.ts": "100644:50a9dbf93903d2018cf90d075a68f0a3def2c307",
+      "packages/schema/src/session-event.ts": "100644:0b750c171ed59d6a56dc99a067c66c9060348780",
+      "packages/schema/src/session-message.ts": "100644:679f2fed82a7a6afde76c5f18573f488c054ce11"
+    },
+    "note": "OpenAI Responses retains explicit cache writes and optional component totals without item IDs or nested subtotals. The session checks inclusive totals, projects each known settlement once, and exposes optional attribution on the step, assistant and generated client. Diagnostics group counts by model and mark uncovered tokens. Trace input includes cache and trace output includes reasoning. This changes no provider authorization, tool permissions, routing or historical acceptance."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.context",
+      "S1:s1.core.economy",
+      "S1:s1.core.security",
+      "S1:s1.core.session-admission",
+      "S1:s1.core.session-execution",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.subslice02.tools-security-completion",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership",
+      "S4:S4:L1:host-boundaries"
+    ],
+    "sources": {
+      ".orchestra/skills/maestro-maintenance/SKILL.md": "100644:850b377b7f4c43d7fdc697b612d414d0d90b016b",
+      ".orchestra/skills/maestro-ownership/SKILL.md": "100644:84a002b7953a05cddaec3e73bb8459f9ef293a8b",
+      ".orchestra/skills/maestro-usage/SKILL.md": "100644:582eeeb1de4e4fdffc8dc286b1f6faf0051fba16",
+      "modules/maestro/coordination/playbooks/maestro-orchestra/tools/context/SKILL.md": "100644:151738e1fd3936f56d97d2b6317449913ceeffb4",
+      "modules/maestro/coordination/src/v2/guide-index-source.ts": "100644:8dd92b6eaead629897a3ca1da1e3d6305bec8347",
+      "modules/maestro/coordination/src/v2/team-source.ts": "100644:baaa78891b36b1609fcec2ead15dad18c0b5921d"
+    },
+    "note": "Native Maestro selects instructions from its permanent rules, effective tool catalogs, applicable procedures and turn state. Workflow instructions, approval, attribution, tool permissions, host delivery and historical baselines remain protected. Source spans allow request-only catalog omission. Trace usage remains inclusive. The guide, ownership notes and regressions document these boundaries."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S4:S4:L1:coverage-governance",
+      "S5:platform200:a-02",
+      "S5:platform200:b-04",
+      "S5:platform200:c-02",
+      "S5:platform200:manifest"
+    ],
+    "sources": {
+      ".github/workflows/fabric-sync.yml": "100644:ccd5977c1fe1f1dbc2543d122b9e1cb959148665",
+      ".github/workflows/omni-mirror.yml": "deleted",
+      ".github/workflows/omni-release-linux.yml": "deleted",
+      ".github/workflows/omni-service.yml": "deleted",
+      ".github/workflows/omni-session.yml": "deleted",
+      "packages/script/test/omni-mirror.test.ts": "deleted",
+      "script/omni-mirror.sh": "deleted",
+      "turbo.json": "100644:b97d2277abf0e3cb97806d89a4375b839abd254e"
+    },
+    "note": "Orchestra retired P034, its P192 exporter, replay tests and the associated Turbo input. The consumer workflow checks the source pin against Fabric main and proposes a downstream branch for review. Linux release qualification, service checks and session proofs now live in Fabric. The workflow inventory changes leave Atlas coverage policy intact."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.core.records-01",
+      "S5:omni393.core.records-02",
+      "S5:omni393.core.records-03",
+      "S5:omni393.core.records-04",
+      "S5:omni393.surface.records-01",
+      "S5:omni393.surface.records-04",
+      "S5:omni393.surface.records-05",
+      "S5:omni393.validation.records-04"
+    ],
+    "sources": {
+      "native/omni/.claude-plugin/plugin.json": "100644:a99be41b50ff64511e7e30a1e1966d734693cabc",
+      "native/omni/Cargo.toml": "100644:fef0b9f492ae56a1b21de82b87c3ec68415cae4a",
+      "native/omni/bindings/node/package.json": "100644:29af930212fba793f4e17496e98b9c9c71bb7529",
+      "native/omni/scripts/readme-check/check.test.mjs": "100644:19b220f443105f5e4d3ff51b99a6e12bbb26dbc7",
+      "native/omni/scripts/skill-check/foreign.txt": "100644:0cd704a0ee282d057b7044b3402c92bc23663ac3"
+    },
+    "note": "Cargo, plugin and Node metadata identify gustavomhss/hugr-fabric. The README test uses that repository URL and the skills dictionary drops the retired mirror key. The crate graph, public package names and runtime APIs remain unchanged."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:omni393.core.records-06",
+      "S5:omni393.surface.records-01",
+      "S5:omni393.surface.records-04",
+      "S5:omni393.surface.records-05",
+      "S5:omni393.surface.records-06",
+      "S5:omni393.surface.records-07",
+      "S5:omni393.surface.records-10"
+    ],
+    "sources": {
+      "native/omni/.github/workflows/ci.yml": "100644:c2efc111e470892aed08c2beea532e7385a43661",
+      "native/omni/.github/workflows/release.yml": "100644:9d3c1d7d78a69b4e0d36175cc11197cc12a837c3",
+      "native/omni/AGENTS.md": "100644:14c005642264cf696aa0fb57e408ebbad90b7c13",
+      "native/omni/HANDOFF.md": "100644:d48995dcb5bd6a168d6ae181760146b8f0f63c78",
+      "native/omni/PLAN.md": "100644:6f4cd7d12c032fe87fbd9c42a1d2d44d2e8836b8",
+      "native/omni/bindings/node/npm/README.md": "100644:593144915a5121a32909fcf4bcdb594dbf75040e",
+      "native/omni/skills/omni-core-change/SKILL.md": "100644:52494aede3c5bc02590d26ef3f35637cd588666b",
+      "native/omni/skills/omni-gates/SKILL.md": "100644:10e582d11fdd6aec4a41b3329670f414638fde93",
+      "native/omni/skills/omni-gates/references/ci-history.md": "100644:4b2635601edac19836ade40e5840cd535ceca930",
+      "native/omni/skills/omni-migrate/references/orchestra.md": "100644:bf8228e6f0f5a2d4aac5638a1a9f09b655fdaf5c",
+      "native/omni/skills/omni-release/SKILL.md": "100644:0981a7a8c656fd17eb8bf9c5651f09b85671b00b",
+      "native/omni/skills/omni-release/references/mirror.md": "100644:c531e6a63f8320bf9ece6ddfe62d0c738a309cfb"
+    },
+    "note": "Fabric a7eeae8fd6d251b0ff9c56b9aaaf165f3675da7b owns source review, PR checks and version tags. Fabric packaging reuses the same POSIX main archive across all eight native targets. The copied workflows under native/omni are reference files in Orchestra. The roadmap, handoff and release instructions preserve the nine published 0.1.0 archives and require separate approval and publisher verification for any future release."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S5:platform200:manifest"
+    ],
+    "sources": {
+      "modules/atlas/docs/genesis-maintenance/documents/s5/platform200-manifest.json": "100644:bc9c8ab88ab838bbf411cd79b9cab87392134495"
+    },
+    "note": "The Platform200 overlay records the successor to the removed P034 exporter at Orchestra 8b7a3301a7ad6efd1d2d4e36c997f1df4c1e3481. The seven locators use that revision and preserve the historical inventory. The relation, ownership, maintenance and navigation guides now distinguish Fabric release authority from Orchestra review of an imported tree."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.context",
+      "S1:s1.core.economy",
+      "S1:s1.core.security",
+      "S1:s1.core.session-admission",
+      "S1:s1.core.session-execution",
+      "S1:s1.core.tools",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.subslice02.tools-security-completion",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership",
+      "S4:S4:L1:host-boundaries"
+    ],
+    "sources": {
+      "modules/maestro/coordination/src/roster.ts": "100644:ce12726d063b4fcf1e1b94a1d21562a036d9075e"
+    },
+    "note": "Native per-input discovery projects seat shortcuts and eligible child paths. The registry preserves captured identities, on-demand exclusions, scope and original tool settlement. The runner preserves hosted, Relay and fixed budget surfaces. Regression tests exercise role grants, pagination, stale registrations and actual request transitions."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.core.context",
+      "S1:s1.subslice01.session-state-completion"
+    ],
+    "sources": {
+      "packages/core/src/system-context/index.ts": "100644:11e13ee0eff8b175ca61e46555e047b8c567ba03"
+    },
+    "note": "The public SystemContext namespace retains its 14 runtime keys and canonical schema and error identities. Request-specific catalog projection belongs to the internal algebra, not the public facade. The snapshot schema and reconciliation outcomes are unchanged. Catalog-bearing observations now await a digest inside Effect."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S5:platform200:c-02",
+      "S5:platform200:manifest"
+    ],
+    "sources": {
+      ".gitattributes": "100644:5688d9d9302e73cd95c6bf88552cc79cd931e307"
+    },
+    "note": "P013 already describes LF transport for bundled prompts. The same rule now covers the bundled Maestro prompt: Windows checkouts preserve its LF-delimited section boundaries. The prompt blob, parser, merge drivers, historical inventory and source paths are unchanged."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "modules/maestro/coordination/src/v2/workflow/review-session-tests.ts": "100644:78a2e31026de20e93c813c60295783b7ec2bd802"
+    },
+    "note": "Review still reads published Task and shell receipts for the same session and candidate. SessionRecoveryControl now re-exports recentToolReceipts through the Session entry point; the implementation, limits and replay checks remain the same. This adds no authority to mutate attempts or certify a merge."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.subslice01.session-state-completion"
+    ],
+    "sources": {
+      "packages/core/test/system-context/index.test.ts": "100644:30b4aa9480e20cee219c03bf94c4fa19b07298dd"
+    },
+    "note": "The internal SystemContext algebra now uses Web Crypto inside Effect for SHA-256 of UTF-8 catalog spans; offsets still index JavaScript strings. The regression checks digest parity and interruption before the publication callback. It does not establish that SubtleCrypto stops or verify database persistence."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.core.context",
+      "S1:s1.core.economy",
+      "S1:s1.core.extensions",
+      "S1:s1.core.security",
+      "S1:s1.core.session-admission",
+      "S1:s1.core.session-execution",
+      "S1:s1.core.tools",
+      "S1:s1.runtime.guides_intent.l1",
+      "S1:s1.subslice01.runtime-models-economy-completion",
+      "S1:s1.subslice01.session-state-completion",
+      "S1:s1.subslice02.tools-security-completion",
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro",
+      "S3:s3-l1-relay",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership",
+      "S4:S4:L1:host-boundaries"
+    ],
+    "sources": {
+      "docs/guides/agents.md": "100644:170c2bc25b4175cfe6352d474a9fd609fed369b9",
+      "modules/maestro/coordination/src/v2/seats.ts": "100644:a9c33bd6e2b2bc8b5283a2822d3d23c0e7aa5737",
+      "modules/maestro/coordination/test/v2-seats.test.ts": "100644:4acfdcb8decabf0879009ceb3372c6d0161072b8",
+      "packages/core/src/agent.ts": "100644:fc1a953e35fa1062bb57c512114447241355de2b",
+      "packages/core/src/session/runner/llm.ts": "100644:bbb51cf86e7d4bc8f9eef8537a02b21d6a801e4f",
+      "packages/core/src/session/runner/maestro-instructions.ts": "100644:67c371c30490e2725288853da3ae2f0f49d10998",
+      "packages/core/src/tool/discovery.ts": "100644:7e3af3af2afbdb23a43146212ca821301274e9f9",
+      "packages/core/src/tool/registry.ts": "100644:595699130290c0a96bd27a7dd6c735af97376069",
+      "packages/core/test/maestro-instructions.test.ts": "100644:253f4472cde8df0e9a0fbdad5105e3589de08119",
+      "packages/core/test/session-runner-tool-registry.test.ts": "100644:d856f9cba14dca02ad2102951c8fdbbb2f868951"
+    },
+    "note": "Progressive instructions select registered seat guidance by granted tools, successful discovery and host review stage. Regression coverage protects custom prompts, grant boundaries, expansion, overrides and input resets."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.runtime.guides_intent.l1"
+    ],
+    "sources": {
+      "docs/guides/tools.md": "100644:70480e8707511619c2e5dc2f43783d5ed3346465"
+    },
+    "note": "The Tools guide now distinguishes Archie's 18 scoped authoring operations from the broader Maestro and standalone MCP catalogs. This describes the intended surface, not a live permission receipt."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-maestro",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "docs/guides/maestro.md": "100644:df3b179d7f13243d2c9a844ff98f6913008229be",
+      "modules/maestro/coordination/playbooks/maestro-plan/SKILL.md": "100644:c6758f6371b9eb87f10d12f224c3851b50736fdf",
+      "modules/maestro/coordination/src/seats/prompt/archie.txt": "100644:8aa419308d17a5ba87cc18cc4d119ac1d412eb9d"
+    },
+    "note": "The Maestro guide and planning instructions distinguish a bounded dependency scenario, an unresolved choice and a proposed Task or Relay handoff from actual adoption. The native catalog still depends on the effective tools for that turn; no change to approval or dispatch authority."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-maestro",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "modules/maestro/arsenal/src/handoff.ts": "100644:8186c5b544c9e7ffa26140a11751ee865f39b0a2",
+      "modules/maestro/arsenal/src/option-core.ts": "100644:fe6ae04063a89021d98752bfa041a4ee271bf10c",
+      "modules/maestro/arsenal/src/proof-map.ts": "100644:35073c574ab9a33c35ffc5a68fe8528567776668",
+      "modules/maestro/arsenal/src/registry.ts": "100644:77341534b61d9eeb95165a183ddb6a2578327a35",
+      "modules/maestro/arsenal/src/revision-diff.ts": "100644:8ee8e3ba4304f04c64c3e88d35b87daf2c2b988b",
+      "modules/maestro/arsenal/src/tools/plan-handoff.ts": "100644:1abdcd5a01b48f0b4a83b00c3cad6a76aba512a8",
+      "modules/maestro/arsenal/src/tools/plan-option-core.ts": "100644:aea0efa75a4da5009de2772ef07ec8040340bf16",
+      "modules/maestro/arsenal/src/tools/plan-proof-map.ts": "100644:f46281cf173ab90b704d284a3847c64cfab2a8d0",
+      "modules/maestro/arsenal/src/tools/plan-revision-diff.ts": "100644:b893c93a9b372daaed9cdb29b1af54e3c4154567",
+      "modules/maestro/arsenal/src/tools/plan-wind-tunnel.ts": "100644:aa97608633d7dd71c96ba77d6c4eafa3f5d65b9b",
+      "modules/maestro/arsenal/src/wind-tunnel.ts": "100644:2d64188bcf343c1b35918e4025428f42bb49f0e0",
+      "modules/maestro/arsenal/test/plan-handoff.test.ts": "100644:663821c56caf2673c2f56cc0cee584ea57f839fc",
+      "modules/maestro/arsenal/test/plan-option-core.test.ts": "100644:073b5a03e86b032ad073552ee24b830b13afad54",
+      "modules/maestro/arsenal/test/plan-proof-map.test.ts": "100644:c8b5e3f3b8b4563a00e28571559f6687f7a60d6d",
+      "modules/maestro/arsenal/test/plan-revision-diff.test.ts": "100644:f5986099311dfe06c063af7dad85640556b5739a",
+      "modules/maestro/arsenal/test/plan-wind-tunnel.test.ts": "100644:fe458be5e0bd54b981079e134534fa86bcb700ae",
+      "modules/maestro/arsenal/test/planning-decision-progression.test.ts": "100644:4578e3da9ced6ca48c33cf438fe7940c0a6b12ce",
+      "modules/maestro/arsenal/test/registry.test.ts": "100644:495dccf4147abec5dbb8476422f4aee76ddaf14f",
+      "packages/core/src/tool/maestro-arsenal.ts": "100644:ca436492ffe55c7f811385ab6974212a1668c3df"
+    },
+    "note": "Five new operations cover dependency impact, revision comparison, constraints blocking every option, acceptance links and draft composition. Task proof matching rejects ambiguous labels, and Relay composition rejects colliding state keys or a trailing dot. The registry loads the five handlers explicitly. The host refuses an oversized result rather than admitting a truncated answer. The operational and ownership boundaries remain the same: no implied permissions, live dependency discovery or test execution."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro"
+    ],
+    "sources": {
+      "modules/maestro/coordination/test/v2-upstream-journey.test.ts": "100644:952cd516852d0ffd396ed2bed9171ac961227b25",
+      "modules/maestro/coordination/test/v2-upstream-relay-admission.test.ts": "100644:1dfee094a27df7cdd95bb4fe7c48a37e6803ce8a"
+    },
+    "note": "The planning journey and Relay admission tests separate returning a proposal from executing it. They distinguish a changed digest from missing step controls. They are not live-provider or downstream execution receipts."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "modules/specialists/archie/README.md": "100644:88df3ea2fc389a1dc234114901a486df927720c0",
+      "modules/specialists/archie/skills/archie-plan/SKILL.md": "100644:b37bd5c9d76d2b600a72ba1e99033ed28557bbfb",
+      "modules/specialists/archie/skills/archie-plan/alternatives/SKILL.md": "100644:1c90d9c6ba1552fa39fbdfab51b120153f4092e1",
+      "modules/specialists/archie/skills/archie-plan/briefs/SKILL.md": "100644:96083e72382ffdeb4a276c7102ba898dbd4fdc85",
+      "modules/specialists/archie/skills/archie-plan/briefs/handoff/SKILL.md": "100644:a84ae6e08c90257c8ecc63781ad9419d5151ba2a",
+      "modules/specialists/archie/skills/archie-plan/capability-routing/SKILL.md": "100644:b42a2bc7b54d7fec29deb7c4689c751775475f5e",
+      "modules/specialists/archie/skills/archie-plan/evidence-ledger/SKILL.md": "100644:e681d48791eb491ec3ab0b76e2b57190d3d6f8db",
+      "modules/specialists/archie/skills/archie-plan/evidence-ledger/proof-map/SKILL.md": "100644:fd6630574f670ac95abe3c5ea01ce4613f205a84",
+      "modules/specialists/archie/skills/archie-plan/evidence-ledger/revision-diff/SKILL.md": "100644:5cd90812513bae014d95b442bb27ea4f77c2c39b",
+      "modules/specialists/archie/skills/archie-plan/product-design-spec/SKILL.md": "100644:3a9622cfdcfd40d649ebec237d1dd9006b13f9a7",
+      "modules/specialists/archie/skills/archie-plan/product-design-spec/behavioral-contract/SKILL.md": "100644:797a9b568450a3ac23315ca0a884ba7dd8d811ce",
+      "modules/specialists/archie/skills/archie-plan/product-design-spec/constraint-change/SKILL.md": "100644:62aa0442f3743b063aa7373184eb01defa80996a",
+      "modules/specialists/archie/skills/archie-plan/product-design-spec/decision-fork/SKILL.md": "100644:fec6779722a9e12b805215a2225c75aaab778434",
+      "modules/specialists/archie/skills/archie-plan/replan/SKILL.md": "100644:e13d73544cf99956574421fe6416a2f24b9d0ea4",
+      "modules/specialists/archie/skills/archie-plan/wind-tunnel/SKILL.md": "100644:c8ab80ab1e00aee1721ecd2e0918c93134ee0504"
+    },
+    "note": "Archie retains four skill roots. Eleven new nodes under archie-plan bring the tree to 22 SKILL.md files, including handoff, evidence and replanning guidance. Assets still ship by exact path and bytes. The seat's authority does not come from the asset tree."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.subslice03.support"
+    ],
+    "sources": {
+      "packages/core/test/maestro-arsenal.test.ts": "100644:93cef497a3d2876fd30e65e4c1b12dabc6d8f7b6",
+      "packages/core/test/upstream-arsenal.test.ts": "100644:7cd0a53806de3c87606120a9cd05a24e71eeb16d"
+    },
+    "note": "The new Core fixtures exercise native identity, permission refusal, a host hold, capability receipts and complete output budgets. They extend negative coverage without changing the historical support boundary or proving that a live model exercised it."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S2:s2.l1.app-session"
+    ],
+    "sources": {
+      "packages/app-shell/src/context/language.tsx": "100644:9b540fb009d1ccfd45eb2884c2f6eea573ac9637",
+      "packages/session-ui/src/components/message-part.tsx": "100644:6ac5dde6bd40b5376d82c784ebe5eb23fa7e0394"
+    },
+    "note": "The session message registry renders supported planning reports with raw disclosure and a generic fallback. The app base includes the shared labels. These views project supplied reports and do not confer authority, establish a current plan or change desktop delivery."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S2:s2.l1.design-tui",
+      "S2:s2.l2.design-tui",
+      "S2:s2.l3.design-tui",
+      "S2:s2.l4.design-tui"
+    ],
+    "sources": {
+      "packages/ui/package.json": "100644:906442efe73c7ad709dbd55f61b0ce8f272beade",
+      "packages/ui/src/context/i18n.tsx": "100644:cad21509ba9392243f40a572fd24e3f9df88dff9"
+    },
+    "note": "The shared UI exports typed English planning fallback copy. It does not replace locale files or alter terminal behavior. Existing translation, accessibility and direction checks remain necessary; no locale parity is inferred."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S3:s3-l1-integrations"
+    ],
+    "sources": {
+      "modules/app-dock/src/application-tools.test.ts": "100644:b52ce6edcaba4143a4716039afa14532aa292a63"
+    },
+    "note": "Two in-memory App Dock agent drafts now satisfy the required seatInstructions method and fail if the App Dock test unexpectedly calls it. This test-only fixture change leaves App Dock product behavior, authority and integration claims unchanged."
   }
 ]

@@ -15,6 +15,7 @@ import { Wildcard } from "../util/wildcard"
 import { ApplicationTools } from "./application-tools"
 import { definition, isOnDemand, permission, settle, validateName, type AnyTool, RegistrationError } from "./tool"
 import { Tools } from "./tools"
+import { ToolDiscovery } from "./discovery"
 import { FileReads } from "./file-reads"
 import { ReadEvidence } from "./read-evidence"
 import { ReadReferences } from "./read-references"
@@ -43,7 +44,7 @@ export interface Interface {
   readonly currentRegistrationIdentity: (name: string) => object | undefined
   readonly materialize: (
     permissions?: PermissionV2.Ruleset,
-    options?: { readonly advertisedNames?: readonly string[] },
+    options?: { readonly advertisedNames?: readonly string[]; readonly discovery?: ToolDiscovery.Request },
   ) => Effect.Effect<Materialization>
   /** Internal registration capability exposed publicly only through Tools.Service. */
   readonly registerMcp: Tools.Interface["registerMcp"]
@@ -111,7 +112,7 @@ const registryLayer = Layer.effect(
         ? Cause.die(reason.error).reasons.map((next) => next.annotate(Context.makeUnsafe(new Map(reason.annotations)))) : [reason]),
     ))
 
-    const settleWith = Effect.fn("ToolRegistry.settle")(function* (input: ExecuteInput, advertised?: object) {
+    const settleWith = Effect.fn("ToolRegistry.settle")(function* (input: ExecuteInput, advertised?: object, navigator?: Registration) {
       yield* Effect.annotateCurrentSpan(SessionTrace.attributes({
         "session.id": input.sessionID, "gen_ai.conversation.id": input.sessionID,
         "orchestra.agent.id": input.agent, "orchestra.message.id": input.assistantMessageID,
@@ -119,7 +120,7 @@ const registryLayer = Layer.effect(
         "gen_ai.provider.name": input.model?.providerID, "gen_ai.request.model": input.model?.id,
       }))
       const registration =
-        local.get(input.call.name)?.at(-1)?.registration ?? applications.entries().get(input.call.name)
+        local.get(input.call.name)?.at(-1)?.registration ?? applications.entries().get(input.call.name) ?? navigator
       if (!registration)
         return {
           result: {
@@ -375,17 +376,30 @@ const registryLayer = Layer.effect(
           const registration = entries.at(-1)?.registration
           if (registration) registrations.set(name, registration)
         }
+        const collision = registrations.has(ToolDiscovery.name)
         for (const [name, registration] of registrations)
           if (whollyDisabled(permission(registration.tool, name), permissions)) registrations.delete(name)
-        const definitions = new Map(
-          Array.from(registrations, ([name, registration]) => [name, definition(name, registration.tool)] as const),
-        )
         const advertised = options?.advertisedNames === undefined ? undefined : new Set(options.advertisedNames)
+        const request = options?.discovery
+        const eligible = new Map([...registrations].filter(([name, registration]) =>
+          advertised ? advertised.has(name) : !isOnDemand(registration.tool) && (!request || request.accepts(name))))
+        // Exact host projections, small sets and name collisions keep their original surface.
+        const browser = request && !advertised && eligible.size > 8 && !collision &&
+          !whollyDisabled(ToolDiscovery.name, permissions) ? request.cursor.project(request.seat, eligible, request.instructions) : undefined
+        if (!browser) request?.cursor.reset()
+        const navigator = browser ? { identity: {}, tool: browser.tool } : undefined
+        if (navigator) registrations.set(ToolDiscovery.name, navigator)
+        const lookup = (name: string) => {
+          const entry = registrations.get(name)
+          return entry && definition(name, entry.tool)
+        }
         const materialization: Materialization = {
-          definitions: Array.from(registrations, ([name, registration]) =>
-            (advertised === undefined ? !isOnDemand(registration.tool) : advertised.has(name)) ? definitions.get(name) : undefined,
-          ).filter((definition): definition is ToolDefinition => definition !== undefined),
-          definition: (name) => definitions.get(name),
+          definitions: [
+            ...[...eligible].flatMap(([name, entry]) =>
+              !browser || browser.visible.has(name) ? [definition(name, entry.tool)] : []),
+            ...(navigator ? [definition(ToolDiscovery.name, navigator.tool)] : []),
+          ],
+          definition: lookup,
           registrationIdentity: (name) => registrations.get(name)?.identity,
           settle: (input) => Effect.suspend(() => {
             const observation: FileReads.Observation = { sessionID: input.sessionID, callID: input.call.id, closed: false }
@@ -393,9 +407,11 @@ const registryLayer = Layer.effect(
             const referenceInvocation = ReadReferences.invocation({ sessionID: input.sessionID, callID: input.call.id })
             return Effect.gen(function* () {
               const registration = registrations.get(input.call.name)
-              const settlement: Settlement = registration ? yield* settleWith(input, registration.identity)
+              const settlement: Settlement = registration ? yield* settleWith(input, registration.identity,
+                registration === navigator ? navigator : undefined)
                 : { result: { type: "error", value: `Unknown tool: ${input.call.name}` } }
               if (settlement.result.type !== "error") {
+                browser?.accepted(input.call.name, input.call.input)
                 const receipt = settlement.output ? ReadEvidence.receipt(readObservation, settlement.output) : undefined
                 if (!receipt || !settlement.output) return settlement
                 const native = settlement.output.structured

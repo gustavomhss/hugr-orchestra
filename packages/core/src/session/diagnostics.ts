@@ -2,6 +2,7 @@ export * as SessionDiagnostics from "./diagnostics"
 
 import { and, eq, isNull, sql } from "drizzle-orm"
 import { Effect, Schema } from "effect"
+import { TokenComponent } from "@orchestra/schema/llm"
 import { Database } from "../database/database"
 import type { Location } from "../location"
 import { SessionSchema } from "./schema"
@@ -11,8 +12,11 @@ import { INTERRUPTED_TURN } from "./runner/index"
 export const LIMITS = { sessions: 32, turns: 256, tools: 512, groups: 8 } as const
 export type Scope = { readonly projectID: Location.Info["project"]["id"] } & Location.Ref
 
+const components = Schema.Array(TokenComponent)
+const decodeComponents = Schema.decodeUnknownOption(Schema.fromJsonString(components))
 const Accounting = Schema.Struct({
   knownUsageTurns: Schema.Number,
+  attribution: Schema.optional(components),
   unknownUsageTurns: Schema.Number,
   tokens: Schema.Struct({ input: Schema.Number, output: Schema.Number, reasoning: Schema.Number,
     cacheRead: Schema.Number, cacheWrite: Schema.Number }),
@@ -72,7 +76,7 @@ export const children = Effect.fn("SessionDiagnostics.children")(function* (
 
 type Turn = {
   id: string; providerID: unknown; modelID: unknown; created: unknown; completed: unknown
-  failed: number; interrupted: number; usageKnown: unknown; input: unknown; output: unknown
+  failed: number; interrupted: number; usageKnown: unknown; attribution: unknown; input: unknown; output: unknown
   reasoning: unknown; cacheRead: unknown; cacheWrite: unknown; cost: unknown; costSource: unknown
 }
 type ToolRow = { name: unknown; status: unknown; started: unknown; completed: unknown }
@@ -93,6 +97,8 @@ export const collect = Effect.fn("SessionDiagnostics.collect")(function* (input:
       json_extract(m.data, '$.time.created') AS created, json_extract(m.data, '$.time.completed') AS completed,
       CASE WHEN json_type(m.data, '$.error') = 'object' THEN 1 ELSE 0 END AS failed,
       CASE WHEN json_extract(m.data, '$.error.message') = ${INTERRUPTED_TURN} THEN 1 ELSE 0 END AS interrupted,
+      CASE WHEN json_array_length(m.data, '$.attribution') BETWEEN 1 AND 7
+        THEN substr(json_extract(m.data, '$.attribution'), 1, 2048) END AS attribution,
       json_extract(m.data, '$.usageKnown') AS usageKnown, json_extract(m.data, '$.tokens.input') AS input,
       json_extract(m.data, '$.tokens.output') AS output, json_extract(m.data, '$.tokens.reasoning') AS reasoning,
       json_extract(m.data, '$.tokens.cache.read') AS cacheRead, json_extract(m.data, '$.tokens.cache.write') AS cacheWrite,
@@ -177,7 +183,7 @@ function summarize(target: { sessionID: SessionSchema.ID; parentID: SessionSchem
 }
 
 function emptyAccounting() {
-  return { knownUsageTurns: 0, unknownUsageTurns: 0, tokens: { input: 0, output: 0, reasoning: 0, cacheRead: 0, cacheWrite: 0 },
+  return { attribution: undefined as TokenComponent[] | undefined, knownUsageTurns: 0, unknownUsageTurns: 0, tokens: { input: 0, output: 0, reasoning: 0, cacheRead: 0, cacheWrite: 0 },
     costUSD: { provider: 0, catalog: 0, unknownTurns: 0 } }
 }
 
@@ -191,11 +197,46 @@ function addAccounting(accounting: ReturnType<typeof emptyAccounting>, turn: Tur
     accounting.tokens.reasoning += Number(turn.reasoning)
     accounting.tokens.cacheRead += Number(turn.cacheRead)
     accounting.tokens.cacheWrite += Number(turn.cacheWrite)
+    addComponents(accounting, turn)
   } else accounting.unknownUsageTurns++
   const cost = finite(turn.cost)
   if (cost !== undefined && (turn.costSource === "provider" || (turn.costSource === "catalog" && known)))
     accounting.costUSD[turn.costSource] += cost
   else accounting.costUSD.unknownTurns++
+}
+
+// Validate each stored row against its own turn before adding it to any aggregate.
+// This keeps corrupt detail from borrowing tokens from a different turn.
+function addComponents(accounting: ReturnType<typeof emptyAccounting>, turn: Turn) {
+  const decoded = decodeComponents(turn.attribution)
+  if (decoded._tag === "None" && !accounting.attribution) return
+  const { input, output, reasoning, cacheRead, cacheWrite } = accounting.tokens
+  const remainder = { component: "unattributed" as const, input: input + cacheRead + cacheWrite,
+    output: output + reasoning, cacheRead, cacheWrite }
+  const groups = new Map<string, TokenComponent>()
+  const add = (row: TokenComponent) => {
+    if (row.component === "unattributed") return
+    const previous = groups.get(row.component)
+    groups.set(row.component, { component: row.component, input: row.input + (previous?.input ?? 0),
+      output: row.output + (previous?.output ?? 0), cacheRead: row.cacheRead + (previous?.cacheRead ?? 0),
+      cacheWrite: row.cacheWrite + (previous?.cacheWrite ?? 0) })
+    remainder.input -= row.input
+    remainder.output -= row.output
+    remainder.cacheRead -= row.cacheRead
+    remainder.cacheWrite -= row.cacheWrite
+  }
+  accounting.attribution?.forEach(add)
+  if (decoded._tag === "Some") {
+    const sums = decoded.value.reduce((sum, row) => ({
+      input: sum.input + row.input - row.cacheRead - row.cacheWrite, output: sum.output + row.output,
+      read: sum.read + row.cacheRead, write: sum.write + row.cacheWrite,
+    }), { input: 0, output: 0, read: 0, write: 0 })
+    if (sums.input === turn.input && sums.output === Number(turn.output) + Number(turn.reasoning)
+      && sums.read === turn.cacheRead && sums.write === turn.cacheWrite
+      && decoded.value.every((row) => row.cacheRead + row.cacheWrite <= row.input)) decoded.value.forEach(add)
+  }
+  if (remainder.input || remainder.output) groups.set(remainder.component, remainder)
+  accounting.attribution = [...groups.values()]
 }
 
 function finite(value: unknown) {

@@ -7,7 +7,7 @@ description: "Procedure for running hugr-omni's gates and triaging red or flaky 
 
 [AGENTS.md](../../AGENTS.md#gates-run-all-before-you-push) is the rule source: which gates exist, and that all of them
 run before a push. This skill is the procedure around them. If the two disagree, AGENTS.md wins. Work from the
-package root (`packages/omni` inside Orchestra): `scripts/ci.mjs` uses paths relative to it.
+Fabric repository root: `scripts/ci.mjs` uses paths relative to it.
 
 ## When to use
 
@@ -49,7 +49,7 @@ node scripts/ci.mjs
 `node scripts/ci.mjs` is the one CI script. GitHub Actions runs it on Linux, macOS and Windows, and so does anyone by
 hand. Read its header for the authoritative step list.
 
-| | Fast (every push to main, bundle/**, PRs) | `--release` (a `v*` tag, `RELEASE=1`, or by hand) |
+| | Fast (product PRs or manual dispatch) | `--release` (a `v*` tag, `RELEASE=1`, or by hand) |
 |---|---|---|
 | Static checks (Linux only) | file size, plan sections, rustfmt, surface parity, binding surface, guarantees ledger, docs blocks (static), tsc | plus the surface and guarantees checks' own tests |
 | Rust | clippy, build, `cargo test --workspace` | plus the musl supervisor (static), the supervisor suite on musl, K4 on a release build |
@@ -59,8 +59,8 @@ hand. Read its header for the authoritative step list.
 
 - The script stops at the first failing step and prints how long each step took.
 - `TEST_FILTER` is passed to `cargo test`, for example `TEST_FILTER=stopped_arrives node scripts/ci.mjs`. On GitHub,
-  start Orchestra's `omni.yml` by hand with the `ref` and `test_filter` inputs. Use it to rerun one suspect test on the OS where it
-  failed, several times, before you change anything.
+  dispatch Fabric's `ci.yml` on the intended revision with the `test_filter` input for a focused investigation.
+  Record the original failure and diagnose it before requesting a new run.
 
 ## Linux in Docker
 
@@ -73,7 +73,7 @@ docker run --rm --privileged -v "$PWD":/w -w /w -v omni-cargo:/usr/local/cargo/r
 - `--privileged` is required for the supervisor tests. The Linux PID-reuse test steers `ns_last_pid`, and without
   privilege it fails rather than skips.
 - GitHub's Ubuntu runner also needs unprivileged user namespaces (`kernel.apparmor_restrict_unprivileged_userns=0`).
-  `omni.yml` sets this.
+  Fabric's `ci.yml` sets this.
 - Use your own target volume per work package (`omni-target-<WP>`), so parallel agents do not share a build.
 
 ## Triage: is the product wrong or the test?

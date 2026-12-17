@@ -27,6 +27,7 @@ const layer = Layer.effectDiscard(
           key,
           codec: Schema.toCodecJson(Schema.String),
           load: Effect.succeed(text),
+          catalog: true,
           baseline: (text) => text,
           update: (_previous, text) => text,
           removed: () => "<orchestra-guide>The Orchestra guide is not available.</orchestra-guide>",

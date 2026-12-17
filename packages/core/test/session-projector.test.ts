@@ -630,13 +630,19 @@ describe("SessionProjector", () => {
         .pipe(Effect.orDie)
 
       const service = yield* EventV2.Service
-      yield* service.publish(SessionEvent.Step.Ended, {
+      const settlement = {
         sessionID,
         timestamp: DateTime.makeUnsafe(1),
         assistantMessageID: SessionMessage.ID.make("msg_assistant_2"),
         finish: "stop",
         cost: 0,
-        tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
+        usageKnown: true,
+        tokens: { input: 7, output: 6, reasoning: 5, cache: { read: 4, write: 3 } },
+      }
+      yield* service.publish(SessionEvent.Step.Ended, settlement)
+      yield* service.publish(SessionEvent.Step.Ended, settlement)
+      expect(yield* db.select().from(SessionTable).where(eq(SessionTable.id, sessionID)).get()).toMatchObject({
+        tokens_input: 7, tokens_output: 6, tokens_reasoning: 5, tokens_cache_read: 4, tokens_cache_write: 3,
       })
 
       const rows = yield* db
