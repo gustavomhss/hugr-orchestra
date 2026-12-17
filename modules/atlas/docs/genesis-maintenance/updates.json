@@ -164,9 +164,10 @@
       "S5:platform200:a-03"
     ],
     "sources": {
-      "packages/script/test/test-plan.test.ts": "100644:59b38fa9678916c744f7556f5cda6e985d32f291"
+      "packages/script/src/test-timings.json": "100644:4bfe424e9d7492d85d308cd6bb6c062b02ff2eed",
+      "packages/script/test/test-plan.test.ts": "100644:76d7603b2c7cbcb8f16f01abdd0b592c4ffa773c"
     },
-    "note": "P039 now records the separate Linux CLI, Server and client jobs verified by the planner tests. The six packages and eight-minute step limit are unchanged. The Windows grouping is unchanged. The four downstream documents retain the same inventory, ownership and maintenance boundaries."
+    "note": "P039 now records the separate Linux CLI, Server and client jobs verified by the planner tests. The six packages and eight-minute step limit are unchanged. The Windows grouping is unchanged. The four downstream documents retain the same inventory, ownership and maintenance boundaries. The Windows App browser adjustment adds a fourth anchored shard only. The planned groups preserve exact-once discovery, all Linux groups, existing native process controls, and the eight-minute step and ten-minute job limits. The first canonical four-way run observed all 127 files and passed their assertions, but one job cancelled during teardown. Its per-file Windows measurements now rebalance the same four groups; the historical Linux estimate and prioritization of actual Linux reports are preserved. The refreshed groups have only a projected time budget until qualified through the canonical wrapper."
   },
   {
     "decision": "updated",
@@ -444,7 +445,6 @@
       ".orchestra/skills/maestro-maintenance/SKILL.md": "100644:850b377b7f4c43d7fdc697b612d414d0d90b016b",
       ".orchestra/skills/maestro-ownership/SKILL.md": "100644:84a002b7953a05cddaec3e73bb8459f9ef293a8b",
       ".orchestra/skills/maestro-usage/SKILL.md": "100644:582eeeb1de4e4fdffc8dc286b1f6faf0051fba16",
-      "docs/guides/maestro.md": "100644:985aec402c7e3ffd528057cc8992789dd4aaef45",
       "modules/maestro/coordination/playbooks/maestro-orchestra/tools/context/SKILL.md": "100644:151738e1fd3936f56d97d2b6317449913ceeffb4",
       "modules/maestro/coordination/src/v2/guide-index-source.ts": "100644:8dd92b6eaead629897a3ca1da1e3d6305bec8347",
       "modules/maestro/coordination/src/v2/team-source.ts": "100644:baaa78891b36b1609fcec2ead15dad18c0b5921d"
@@ -649,6 +649,149 @@
       "packages/core/test/session-runner-tool-registry.test.ts": "100644:d856f9cba14dca02ad2102951c8fdbbb2f868951"
     },
     "note": "Progressive instructions select registered seat guidance by granted tools, successful discovery and host review stage. Regression coverage protects custom prompts, grant boundaries, expansion, overrides and input resets."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S1:s1.runtime.guides_intent.l1"
+    ],
+    "sources": {
+      "docs/guides/tools.md": "100644:70480e8707511619c2e5dc2f43783d5ed3346465"
+    },
+    "note": "The Tools guide now distinguishes Archie's 18 scoped authoring operations from the broader Maestro and standalone MCP catalogs. This describes the intended surface, not a live permission receipt."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-maestro",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "docs/guides/maestro.md": "100644:df3b179d7f13243d2c9a844ff98f6913008229be",
+      "modules/maestro/coordination/playbooks/maestro-plan/SKILL.md": "100644:c6758f6371b9eb87f10d12f224c3851b50736fdf",
+      "modules/maestro/coordination/src/seats/prompt/archie.txt": "100644:8aa419308d17a5ba87cc18cc4d119ac1d412eb9d"
+    },
+    "note": "The Maestro guide and planning instructions distinguish a bounded dependency scenario, an unresolved choice and a proposed Task or Relay handoff from actual adoption. The native catalog still depends on the effective tools for that turn; no change to approval or dispatch authority."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-maestro",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "modules/maestro/arsenal/src/handoff.ts": "100644:8186c5b544c9e7ffa26140a11751ee865f39b0a2",
+      "modules/maestro/arsenal/src/option-core.ts": "100644:fe6ae04063a89021d98752bfa041a4ee271bf10c",
+      "modules/maestro/arsenal/src/proof-map.ts": "100644:35073c574ab9a33c35ffc5a68fe8528567776668",
+      "modules/maestro/arsenal/src/registry.ts": "100644:77341534b61d9eeb95165a183ddb6a2578327a35",
+      "modules/maestro/arsenal/src/revision-diff.ts": "100644:8ee8e3ba4304f04c64c3e88d35b87daf2c2b988b",
+      "modules/maestro/arsenal/src/tools/plan-handoff.ts": "100644:1abdcd5a01b48f0b4a83b00c3cad6a76aba512a8",
+      "modules/maestro/arsenal/src/tools/plan-option-core.ts": "100644:aea0efa75a4da5009de2772ef07ec8040340bf16",
+      "modules/maestro/arsenal/src/tools/plan-proof-map.ts": "100644:f46281cf173ab90b704d284a3847c64cfab2a8d0",
+      "modules/maestro/arsenal/src/tools/plan-revision-diff.ts": "100644:b893c93a9b372daaed9cdb29b1af54e3c4154567",
+      "modules/maestro/arsenal/src/tools/plan-wind-tunnel.ts": "100644:aa97608633d7dd71c96ba77d6c4eafa3f5d65b9b",
+      "modules/maestro/arsenal/src/wind-tunnel.ts": "100644:2d64188bcf343c1b35918e4025428f42bb49f0e0",
+      "modules/maestro/arsenal/test/plan-handoff.test.ts": "100644:663821c56caf2673c2f56cc0cee584ea57f839fc",
+      "modules/maestro/arsenal/test/plan-option-core.test.ts": "100644:073b5a03e86b032ad073552ee24b830b13afad54",
+      "modules/maestro/arsenal/test/plan-proof-map.test.ts": "100644:c8b5e3f3b8b4563a00e28571559f6687f7a60d6d",
+      "modules/maestro/arsenal/test/plan-revision-diff.test.ts": "100644:f5986099311dfe06c063af7dad85640556b5739a",
+      "modules/maestro/arsenal/test/plan-wind-tunnel.test.ts": "100644:fe458be5e0bd54b981079e134534fa86bcb700ae",
+      "modules/maestro/arsenal/test/planning-decision-progression.test.ts": "100644:4578e3da9ced6ca48c33cf438fe7940c0a6b12ce",
+      "modules/maestro/arsenal/test/registry.test.ts": "100644:495dccf4147abec5dbb8476422f4aee76ddaf14f",
+      "packages/core/src/tool/maestro-arsenal.ts": "100644:ca436492ffe55c7f811385ab6974212a1668c3df"
+    },
+    "note": "Five new operations cover dependency impact, revision comparison, constraints blocking every option, acceptance links and draft composition. Task proof matching rejects ambiguous labels, and Relay composition rejects colliding state keys or a trailing dot. The registry loads the five handlers explicitly. The host refuses an oversized result rather than admitting a truncated answer. The operational and ownership boundaries remain the same: no implied permissions, live dependency discovery or test execution."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l1-maestro"
+    ],
+    "sources": {
+      "modules/maestro/coordination/test/v2-upstream-journey.test.ts": "100644:952cd516852d0ffd396ed2bed9171ac961227b25",
+      "modules/maestro/coordination/test/v2-upstream-relay-admission.test.ts": "100644:1dfee094a27df7cdd95bb4fe7c48a37e6803ce8a"
+    },
+    "note": "The planning journey and Relay admission tests separate returning a proposal from executing it. They distinguish a changed digest from missing step controls. They are not live-provider or downstream execution receipts."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S3:s3-l1-integrations",
+      "S3:s3-l2-integrations",
+      "S3:s3-l2-maestro",
+      "S3:s3-l3-flows",
+      "S3:s3-l4-entry",
+      "S3:s3-l4-maintenance",
+      "S3:s3-l4-operational",
+      "S3:s3-l4-ownership"
+    ],
+    "sources": {
+      "modules/specialists/archie/README.md": "100644:88df3ea2fc389a1dc234114901a486df927720c0",
+      "modules/specialists/archie/skills/archie-plan/SKILL.md": "100644:b37bd5c9d76d2b600a72ba1e99033ed28557bbfb",
+      "modules/specialists/archie/skills/archie-plan/alternatives/SKILL.md": "100644:1c90d9c6ba1552fa39fbdfab51b120153f4092e1",
+      "modules/specialists/archie/skills/archie-plan/briefs/SKILL.md": "100644:96083e72382ffdeb4a276c7102ba898dbd4fdc85",
+      "modules/specialists/archie/skills/archie-plan/briefs/handoff/SKILL.md": "100644:a84ae6e08c90257c8ecc63781ad9419d5151ba2a",
+      "modules/specialists/archie/skills/archie-plan/capability-routing/SKILL.md": "100644:b42a2bc7b54d7fec29deb7c4689c751775475f5e",
+      "modules/specialists/archie/skills/archie-plan/evidence-ledger/SKILL.md": "100644:e681d48791eb491ec3ab0b76e2b57190d3d6f8db",
+      "modules/specialists/archie/skills/archie-plan/evidence-ledger/proof-map/SKILL.md": "100644:fd6630574f670ac95abe3c5ea01ce4613f205a84",
+      "modules/specialists/archie/skills/archie-plan/evidence-ledger/revision-diff/SKILL.md": "100644:5cd90812513bae014d95b442bb27ea4f77c2c39b",
+      "modules/specialists/archie/skills/archie-plan/product-design-spec/SKILL.md": "100644:3a9622cfdcfd40d649ebec237d1dd9006b13f9a7",
+      "modules/specialists/archie/skills/archie-plan/product-design-spec/behavioral-contract/SKILL.md": "100644:797a9b568450a3ac23315ca0a884ba7dd8d811ce",
+      "modules/specialists/archie/skills/archie-plan/product-design-spec/constraint-change/SKILL.md": "100644:62aa0442f3743b063aa7373184eb01defa80996a",
+      "modules/specialists/archie/skills/archie-plan/product-design-spec/decision-fork/SKILL.md": "100644:fec6779722a9e12b805215a2225c75aaab778434",
+      "modules/specialists/archie/skills/archie-plan/replan/SKILL.md": "100644:e13d73544cf99956574421fe6416a2f24b9d0ea4",
+      "modules/specialists/archie/skills/archie-plan/wind-tunnel/SKILL.md": "100644:c8ab80ab1e00aee1721ecd2e0918c93134ee0504"
+    },
+    "note": "Archie retains four skill roots. Eleven new nodes under archie-plan bring the tree to 22 SKILL.md files, including handoff, evidence and replanning guidance. Assets still ship by exact path and bytes. The seat's authority does not come from the asset tree."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S1:s1.subslice03.support"
+    ],
+    "sources": {
+      "packages/core/test/maestro-arsenal.test.ts": "100644:93cef497a3d2876fd30e65e4c1b12dabc6d8f7b6",
+      "packages/core/test/upstream-arsenal.test.ts": "100644:7cd0a53806de3c87606120a9cd05a24e71eeb16d"
+    },
+    "note": "The new Core fixtures exercise native identity, permission refusal, a host hold, capability receipts and complete output budgets. They extend negative coverage without changing the historical support boundary or proving that a live model exercised it."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S2:s2.l1.app-session"
+    ],
+    "sources": {
+      "packages/app-shell/src/context/language.tsx": "100644:9b540fb009d1ccfd45eb2884c2f6eea573ac9637",
+      "packages/session-ui/src/components/message-part.tsx": "100644:6ac5dde6bd40b5376d82c784ebe5eb23fa7e0394"
+    },
+    "note": "The session message registry renders supported planning reports with raw disclosure and a generic fallback. The app base includes the shared labels. These views project supplied reports and do not confer authority, establish a current plan or change desktop delivery."
+  },
+  {
+    "decision": "updated",
+    "documents": [
+      "S2:s2.l1.design-tui",
+      "S2:s2.l2.design-tui",
+      "S2:s2.l3.design-tui",
+      "S2:s2.l4.design-tui"
+    ],
+    "sources": {
+      "packages/ui/package.json": "100644:906442efe73c7ad709dbd55f61b0ce8f272beade",
+      "packages/ui/src/context/i18n.tsx": "100644:cad21509ba9392243f40a572fd24e3f9df88dff9"
+    },
+    "note": "The shared UI exports typed English planning fallback copy. It does not replace locale files or alter terminal behavior. Existing translation, accessibility and direction checks remain necessary; no locale parity is inferred."
   },
   {
     "decision": "retained",

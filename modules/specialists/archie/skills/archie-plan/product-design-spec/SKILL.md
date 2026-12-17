@@ -9,6 +9,12 @@ not-when: "Only splitting accepted work into slices: that is decomposition."
 
 Read when the assignment asks what/why, technical design, a specification, a roadmap or a plan revision. This is an authoring procedure; ratification, durable records and authority remain with their actual owners.
 
+Open only the branch that changes the proposed behavior:
+
+- [Decision fork](decision-fork/SKILL.md): show the smallest case where two readings disagree and ask the owner one question.
+- [Behavioral contract](behavioral-contract/SKILL.md): trace an observed producer/consumer boundary to independent acceptance and refusal examples.
+- [Constraint change](constraint-change/SKILL.md): isolate what a single changed rule invalidates before preparing the complete successor.
+
 ## Inputs and source discipline
 
 Start with verbatim demand, supplied current scope/baseline, stakeholder constraints, observed behavior/source, existing requirements/design/acceptance and host evidence. Use the claim labels in archie-plan (`archie-plan`). Cite each factual field to a bounded source identity; do not treat a design document's proposed tool or state machine as installed runtime.

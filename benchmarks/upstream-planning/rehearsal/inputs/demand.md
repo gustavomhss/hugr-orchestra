@@ -1,0 +1,1 @@
+Finance sees extra cents on some FX refunds and duplicate rows when the same event arrives again. Customers can also receive two partial refunds on one receipt. Fix the ledger without breaking the CSV import our older customers still use. Specify what must change, what must stay the same and how we can tell. Ask when a policy choice is missing. Include tests in the plan.

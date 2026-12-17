@@ -70,3 +70,7 @@ A sessão do Maestro delimita a busca. Um retorno de task precisa apontar para u
 ## Disponibilidade e autoridade
 
 A lista anunciada após as restrições do turno determina os procedimentos apresentados. Texto de projeto não seleciona seções. A ausência de catálogo não concede acesso. O procedimento de registro durável acompanha o fluxo ativo ou o carregamento do playbook governado com a ferramenta de registro disponível. A atribuição real, a análise independente e a autorização seguem obrigatórias.
+
+## Do cenário à decisão (#2019, `93942453`)
+
+Quando a pergunta é o que muda se uma dependência falhar, o playbook `maestro-plan` pede o cenário anterior e a alteração delimitada. O prompt de `archie` pede um caminho concreto, os limites da análise e a próxima decisão. Um item fora do impacto declarado não está comprovadamente livre de risco. Um `upstream-result` com `outcome: done` indica que a proposta foi produzida. A adoção, a aprovação e o despacho continuam separados. Fontes: `modules/maestro/coordination/playbooks/maestro-plan/SKILL.md` e `modules/maestro/coordination/src/seats/prompt/archie.txt`.
