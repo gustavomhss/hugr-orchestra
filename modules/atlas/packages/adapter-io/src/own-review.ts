@@ -59,7 +59,7 @@ function committed(repo: string, head: string, path: string): unknown {
   return JSON.parse(content)
 }
 
-function readMembers(input: unknown) {
+export function readMembers(input: unknown) {
   if (!input || typeof input !== "object" || !("version" in input) || input.version !== 1 || !("units" in input) || !Array.isArray(input.units))
     throw new Error("invalid ownership inventory")
   const members = new Map<string, Set<string>>()

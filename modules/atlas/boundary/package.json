@@ -24,6 +24,10 @@
       "types": "./src/generated/surface.d.ts",
       "default": "./src/generated/surface.js"
     },
+    "./genesis-own-candidate": {
+      "types": "./src/generated/genesis-own-candidate.d.ts",
+      "default": "./src/generated/genesis-own-candidate.js"
+    },
     "./genesis-knowledge": {
       "types": "./src/generated/genesis-knowledge.d.ts",
       "default": "./src/generated/genesis-knowledge.js"

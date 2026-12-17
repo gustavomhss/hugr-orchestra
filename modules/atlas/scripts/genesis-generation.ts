@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto"
 import { basename, dirname, isAbsolute, join, resolve } from "node:path"
 import { asNodeKey, id } from "../packages/kernel/src/index.ts"
 import type { Hash } from "../packages/contracts/src/index.ts"
@@ -29,7 +30,8 @@ type Disk = ReturnType<typeof createDiskStore>
 
 export function runGenesisGeneration(root: string, revision: string, args: string[]) {
   const [operation, requestPath, ...extra] = args
-  if (!operation || !operations.includes(operation) || !requestPath || extra.length) {
+  const binding = operation === "generation-read" && extra.length === 1 && extra[0] === "--request-binding"
+  if (!operation || !operations.includes(operation) || !requestPath || (extra.length && !binding)) {
     throw new Error("Usage: orchestra genesis generation-{status,stage,activate,read,rollback} <carrier> <request.json>")
   }
   const sidecar = nativeRoot(join(root, ".atlas"))
@@ -38,7 +40,8 @@ export function runGenesisGeneration(root: string, revision: string, args: strin
   }
   const store = createDiskStore(nativeRoot(join(sidecar, "cas")))
   const path = resolve(requestPath)
-  const request = nativeRecord(JSON.parse(decodeNativeUtf8(readNativeFile(nativeRoot(dirname(path)), basename(path)))), "generation request")
+  const requestBytes = readNativeFile(nativeRoot(dirname(path)), basename(path))
+  const request = nativeRecord(JSON.parse(decodeNativeUtf8(requestBytes)), "generation request")
   const trusted = gitSidecarTrust(root)
   const active = () => {
     const state = readSidecarSet(sidecar, "projection", trusted)
@@ -63,7 +66,18 @@ export function runGenesisGeneration(root: string, revision: string, args: strin
     nativeKeys(request, ["mounts", ...(request.query === undefined ? [] : ["query"])], "generation read")
     if (!current) throw new Error("No active Genesis generation")
     const selection = readSelection(store, current, revision)
-    if (request.query === undefined) return { kind: "generation", generation: current, scopes: inspect(selection, mounts) }
+    if (request.query === undefined) {
+      const scopes = inspect(selection, mounts)
+      const response = { kind: "generation", generation: current, scopes }
+      if (!binding) return response
+      requirePredecessor(current, active())
+      return { ...response, requestBinding: {
+        schema: "atlas-generation-request-binding/v1",
+        requestSha256: createHash("sha256").update(requestBytes).digest("hex"),
+        mounts: scopes.map(({ scope }) => ({ ...mounts.get(scope)! })),
+      } }
+    }
+    if (binding) throw new Error("Request binding requires a full generation read")
     const query = validateNativeReadQuery(request.query)
     if (query.historical) throw new Error("Genesis generation read requires a live query")
     checkMounts(selection, mounts)

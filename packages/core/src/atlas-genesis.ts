@@ -1,5 +1,6 @@
 import { lstat, realpath } from "node:fs/promises"
 import { basename, isAbsolute } from "node:path"
+import { readRefreshEvidence } from "@orchestra/atlas-boundary/genesis-own-candidate"
 import { readGenesisJSON, readGenesisKnowledge } from "@orchestra/atlas-boundary/genesis-knowledge"
 import {
   AtlasGenesisDigest,
@@ -44,6 +45,20 @@ const Generation = Schema.Struct({
   })).check(Schema.isMinLength(5), Schema.isMaxLength(5)),
 })
 
+const RequestBinding = Schema.Struct({
+  schema: Schema.Literal("atlas-generation-request-binding/v1"),
+  requestSha256: AtlasGenesisDigest,
+  mounts: Schema.Array(Schema.Struct({
+    root: AbsolutePath,
+    scope: AtlasGenesisScope,
+    manifest: AtlasGenesisDigest,
+    candidate: AtlasGenesisDigest,
+  })).check(Schema.isMinLength(5), Schema.isMaxLength(5)),
+})
+const decodeAttestedGeneration = Schema.decodeUnknownEffect(
+  Schema.fromJsonString(Schema.Struct({ ...Generation.fields, requestBinding: RequestBinding })),
+)
+
 const decodeConfigurationFile = Schema.decodeUnknownEffect(ConfigurationFile)
 const decodeGeneration = Schema.decodeUnknownEffect(Schema.fromJsonString(Generation))
 
@@ -83,7 +98,11 @@ export const resolveAtlasGenesisConfiguration = Effect.fn("Atlas.genesisConfigur
 const readGeneration = Effect.fn("Atlas.readGenesisGeneration")(function* (
   configuration: GenesisConfiguration,
   processes: AppProcess.Interface,
+  attestRequest = false,
 ) {
+  if (attestRequest && configuration.executableSha256 === undefined) {
+    return yield* new Unavailable({ message: "Attested Genesis reading requires executable integrity verification" })
+  }
   const executable = basename(configuration.executable)
   if (executable !== "orchestra-genesis" && executable !== "orchestra-genesis.exe") {
     return yield* new Unavailable({ message: "Invalid Genesis reader executable" })
@@ -97,7 +116,7 @@ const readGeneration = Effect.fn("Atlas.readGenesisGeneration")(function* (
   }
   // Only the operator's configuration supplies paths. This route can execute only the governed read operation.
   const result = yield* processes.run(
-    ChildProcess.make(configuration.executable, ["generation-read", configuration.carrier, configuration.request], {
+    ChildProcess.make(configuration.executable, ["generation-read", configuration.carrier, configuration.request, ...(attestRequest ? ["--request-binding"] : [])], {
       cwd: configuration.carrier,
       extendEnv: true,
       stdin: "ignore",
@@ -106,7 +125,8 @@ const readGeneration = Effect.fn("Atlas.readGenesisGeneration")(function* (
   ).pipe(Effect.mapError(() => new Unavailable({ message: "Genesis reader failed" })))
   if (result.exitCode !== 0) return yield* new Unavailable({ message: "Genesis generation could not be read" })
 
-  const generation = yield* decodeGeneration(result.stdout.toString("utf8")).pipe(
+  const response = result.stdout.toString("utf8")
+  const generation = yield* (attestRequest ? decodeAttestedGeneration(response) : decodeGeneration(response)).pipe(
     Effect.mapError(() => new Unavailable({ message: "Invalid Genesis generation response" })),
   )
   if (generation.generation !== configuration.generation) {
@@ -114,6 +134,15 @@ const readGeneration = Effect.fn("Atlas.readGenesisGeneration")(function* (
   }
   if (new Set(generation.scopes.map((scope) => scope.scope)).size !== generation.scopes.length) {
     return yield* new Unavailable({ message: "Genesis generation has duplicate scopes" })
+  }
+  if (attestRequest) {
+    if (!("requestBinding" in generation))
+      return yield* new Unavailable({ message: "Genesis request binding missing" })
+    const mounts = generation.requestBinding.mounts
+    if (new Set(mounts.map((mount) => mount.scope)).size !== mounts.length ||
+      generation.scopes.some((scope) => !mounts.some((mount) =>
+        mount.scope === scope.scope && mount.manifest === scope.manifest)))
+      return yield* new Unavailable({ message: "Genesis request binding mismatches active scopes" })
   }
   return generation
 })
@@ -149,6 +178,27 @@ export const readConfiguredGenesisKnowledge = Effect.fn("Atlas.configuredGenesis
     Effect.flatMap((documents) => decodeKnowledge({ kind: "knowledge", generation: active.generation, documents })),
     Effect.mapError(() => new Unavailable({ message: "Genesis knowledge failed verification against the active generation" })),
   )
+})
+
+/** Internal-only review preparation. Does not write files, register skills or expose a route. */
+export const prepareAtlasGenesisRefreshCandidate = Effect.fn("Atlas.prepareGenesisRefreshCandidate")(function* (
+  project: string,
+  processes: AppProcess.Interface,
+) {
+  const unavailable = () => new Unavailable({ message: "Genesis review candidate unavailable" })
+  const configuration = yield* resolveAtlasGenesisConfiguration(project)
+  if (!configuration) return yield* unavailable()
+  const active = yield* readGeneration(configuration, processes, true)
+  if (!("requestBinding" in active)) return yield* unavailable()
+  const binding = active.requestBinding
+  const evidence = yield* Effect.tryPromise(() => readRefreshEvidence(configuration.project, active, binding.mounts))
+    .pipe(Effect.mapError(unavailable))
+  const selected = binding.mounts.find((mount) => mount.scope === evidence.scope && mount.manifest === evidence.manifest)
+  if (!selected) return yield* unavailable()
+  return {
+    skillMarkdown: "---\nname: atlas-genesis-refresh-candidate\ndescription: Unpublished review procedure\n---\nCheck the committed CLI source against the evidence references in the receipt. This is not a grant of Ownership.\n",
+    receipt: { ...evidence, status: "candidate" as const, requestSha256: binding.requestSha256, intakeCandidate: selected.candidate },
+  }
 })
 
 /** Explicit operator install. The same governed reader used by Desktop must accept the private copy before the registry changes. */

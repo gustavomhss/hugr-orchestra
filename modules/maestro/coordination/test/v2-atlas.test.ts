@@ -5,6 +5,9 @@ import os from "node:os"
 import path from "node:path"
 import { publishTerritoryCatalog } from "@orchestra/atlas-boundary"
 import { materializeStaticOwnSnapshot, parseOwnSnapshot } from "@orchestra/atlas-boundary/materialize"
+import { id as casId } from "../../../atlas/packages/kernel/src/canonical"
+import { prepareAtlasGenesisRefreshCandidate } from "../../../../packages/core/src/atlas-genesis"
+import type { AppProcess } from "../../../../packages/core/src/process"
 import { AgentV2 } from "@orchestra/core/agent"
 import { Config } from "@orchestra/core/config"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
@@ -40,6 +43,9 @@ const state = {
   assertions: [] as PermissionV2.AssertInput[],
 }
 
+const reviewSource="apps/cli/src/commands/handlers/genesis-refresh.ts"
+const reviewBytes=Buffer.from("export const synthetic = true\n")
+
 async function fixture() {
   const directory = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "maestro-atlas-v2-")))
   const git = (args: string[]) =>
@@ -55,10 +61,16 @@ async function fixture() {
   await fs.mkdir(path.join(directory, "src"), { recursive: true })
   await fs.writeFile(path.join(directory, "src/alpha.ts"), "export const alpha = 1\n")
   await fs.writeFile(path.join(directory, "src/beta.ts"), "export const beta = 2\n")
+  await fs.mkdir(path.dirname(path.join(directory,reviewSource)),{recursive:true})
+  await fs.writeFile(path.join(directory,reviewSource),reviewBytes)
+  await fs.mkdir(path.join(directory,"docs/atlas-ownership"),{recursive:true})
+  await fs.writeFile(path.join(directory,"docs/atlas-ownership/inventory.json"),JSON.stringify({
+    version:1,units:[{id:"apps/cli",members:[reviewSource],dependencies:[],relationScope:"partial"}],
+  }))
   const [revision, blobs] = await Effect.runPromise(
     Effect.gen(function* () {
       yield* git(["init", "-q"])
-      yield* git(["add", "src"])
+      yield* git(["add", "src", "docs", "apps"])
       yield* git(["commit", "-q", "-m", "source fixture"])
       return [
         yield* git(["rev-parse", "HEAD"]),
@@ -219,7 +231,76 @@ function reset() {
   state.assertions = []
 }
 
+async function dossierFiles(root:string):Promise<unknown> {
+  return Promise.all((await fs.readdir(root,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name)).map(async item=>{
+    const abs=path.join(root,item.name)
+    return [item.name,item.isDirectory()?await dossierFiles(abs):item.isFile()?createHash("sha256").update(await fs.readFile(abs)).digest("hex"):await fs.readlink(abs)]
+  }))
+}
+
 describe("V2 atlas_context", () => {
+  test("attested candidate stays outside the real Maestro catalog and writes nothing", async () => {
+    reset()
+    const carrier=await fs.mkdtemp(path.join(os.tmpdir(),"maestro-genesis-candidate-"))
+    const prior=process.env.ORCHESTRA_ATLAS_GENESIS_CONFIG
+    try {
+      const generation="a".repeat(64)
+      const key="s5.operational.l2-cli"
+      const scopeNames=["orchestra.s1","orchestra.interfaces","orchestra.s3.agents","atlas-continuity-rag-genesis","s5-isolated-20261129"]
+      const mounts=[],scopes=[]
+      for(const scope of scopeNames) {
+        const root=path.join(carrier,scope)
+        const put=async (object:Parameters<typeof casId>[0])=>{
+          const hash=casId(object)
+          const prefix=path.join(root,".atlas","cas",hash.slice(0,2))
+          await fs.mkdir(prefix,{recursive:true})
+          await fs.writeFile(path.join(prefix,hash),JSON.stringify(object))
+          return hash
+        }
+        const doc=scope===scopeNames[4]?key:"synthetic."+scope
+        const input={key:`file:${reviewSource}`,version:casId({kind:"ownership-source",version:1,bytes:Array.from(reviewBytes)})}
+        const inputs=[input],dependencies:string[]=[]
+        const contract=await put({kind:"ownership-contract",version:1,criteria:[]})
+        const body=await put({kind:"ownership-body",version:1,bytes:Array.from(Buffer.from("opaque-synthetic-body"))})
+        const result=await put({kind:"ownership-result",version:1,validity:"supported",body,authority:{basis:"synthetic"},evidence:[],gaps:[]})
+        const reviews=await Promise.all(["synthetic-a","synthetic-b"].map(reviewer=>put({
+          kind:"ownership-review",version:1,reviewer,result,contract,inputs:casId({inputs,dependencies}),verdict:"pass",provenance:"synthetic",
+        })))
+        const receipt=await put({kind:"ownership-receipt",version:1,contract,inputs,dependencies,reviews})
+        const artifact=await put({kind:"ownership-artifact",version:1,key:doc,scope,title:"Synthetic",layer:2,result,receipt})
+        const manifest=await put({kind:"ownership-manifest",version:1,scope,entries:[{key:doc,artifact}]})
+        scopes.push({scope,manifest,entry:doc,result,artifacts:1})
+        mounts.push({root,scope,manifest,candidate:"c".repeat(64)})
+      }
+      const executable=path.join(carrier,"orchestra-genesis")
+      const configuration=path.join(carrier,"operator.json")
+      await fs.writeFile(executable,"synthetic reader")
+      await fs.writeFile(configuration,JSON.stringify({project:directory,carrier,executable,
+        executableSha256:createHash("sha256").update("synthetic reader").digest("hex"),
+        request:path.join(carrier,"not-readable-by-core.json"),generation,
+      }))
+      process.env.ORCHESTRA_ATLAS_GENESIS_CONFIG=configuration
+      const processes={run:()=>Effect.succeed({exitCode:0,stdout:Buffer.from(JSON.stringify({kind:"generation",generation,scopes,
+        requestBinding:{schema:"atlas-generation-request-binding/v1",requestSha256:"d".repeat(64),mounts},
+      }))})} as unknown as AppProcess.Interface
+      const before=(await call("maestro",{action:"catalog"})).body
+      const files=await Promise.all([dossierFiles(directory),dossierFiles(carrier)])
+      const candidate=await Effect.runPromise(prepareAtlasGenesisRefreshCandidate(directory,processes))
+      expect(candidate.receipt).toMatchObject({generation,status:"candidate",key})
+      expect(JSON.stringify(candidate)).not.toContain("opaque-synthetic-body")
+      expect(await Promise.all([dossierFiles(directory),dossierFiles(carrier)])).toEqual(files)
+      expect((await call("maestro",{action:"catalog"})).body).toEqual(before)
+      expect((await call("maestro",{action:"unit",unit:"apps/cli"})).body).toMatchObject({
+        status:"held",reason:"unit-missing-or-ambiguous",
+      })
+    } finally {
+      if(prior===undefined) delete process.env.ORCHESTRA_ATLAS_GENESIS_CONFIG
+      else process.env.ORCHESTRA_ATLAS_GENESIS_CONFIG=prior
+      await fs.rm(carrier,{recursive:true,force:true})
+      reset()
+    }
+  })
+
   test("Maestro reads the verified catalog and an exact unit, asserting its own member", async () => {
     reset()
     const catalog = await call("maestro", { action: "catalog" })

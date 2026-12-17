@@ -123,17 +123,21 @@ async function availablePort() {
   return port
 }
 
-export async function proveGovernedFixture(input: { home: string; userData: string; project: string; binary: string; cacheReader: string; packagedDigest: string; runtimeRevision: string; env: Record<string, string>; run: Run }) {
-  const home = await realpath(input.home)
+type StageInput = { runtimeRevision: string; env: Record<string, string>; run: Run }
+
+async function fixtureHome(input: string) {
+  const home = await realpath(input)
   check(home.startsWith("/tmp/") || home.startsWith("/home/runner/") || home.startsWith("/var/tmp/"), "Fixture must use a disposable hosted temporary root")
+  return home
+}
+
+async function stageFixture(home: string, input: StageInput, afterCarrier?: () => Promise<void>) {
   const control = path.join(home, "synthetic-control")
   const bundle = path.join(home, "synthetic-bundle")
   const carrier = path.join(bundle, "carrier")
   await mkdir(control)
   await init(carrier, input.env, "genesis-root", true)
-  await init(input.project, input.env, "synthetic-project", false)
-  const unrelated = path.join(home, "unrelated-project")
-  await init(unrelated, input.env, "synthetic-unrelated-project", false)
+  await afterCarrier?.()
   const stores = []
   for (const [index, scope] of scopes.entries())
     stores.push(await store(path.join(bundle, "stores", scope), scope, index, control, input.run, input.env))
@@ -147,6 +151,58 @@ export async function proveGovernedFixture(input: { home: string; userData: stri
   const activate = await putJSON(control, "activate.json", { mounts, generation: staged.generation })
   const activated = await json<{ kind: string; generation: string }>(input.run, ["generation-activate", carrier, activate], fixtureEnv)
   check(activated.kind === "active" && activated.generation === staged.generation, "Synthetic generation was not activated")
+  return { control, bundle, carrier, stores, mounts, domains, activated }
+}
+
+async function verifyRequestBinding(
+  { control, carrier, mounts, activated }: Awaited<ReturnType<typeof stageFixture>>, runReader: Run,
+) {
+  // Operates only on the disposable five-store fixture above, never the campaign corpus.
+  const probe = await putJSON(control, "binding-read.json", { mounts })
+  const args = ["generation-read", carrier, probe]
+  const legacy = await json<Record<string, unknown>>(runReader, args)
+  check(!("requestBinding" in legacy), "Legacy generation-read leaked binding")
+  type Bound = { generation: string; requestBinding: { schema: string; requestSha256: string; mounts: typeof mounts } }
+  const readBound = () => json<Bound>(runReader, [...args, "--request-binding"])
+  const bound = await readBound()
+  check(bound.generation === activated.generation && bound.requestBinding.schema === "atlas-generation-request-binding/v1"
+    && bound.requestBinding.requestSha256 === sha(await readFile(probe)), "Receipt did not bind exact request")
+  check(bound.requestBinding.mounts.length === mounts.length && mounts.every(expected => {
+    const got = bound.requestBinding.mounts.find(m => m.scope === expected.scope)
+    return got && got.root === expected.root && got.manifest === expected.manifest && got.candidate === expected.candidate
+  }), "Receipt did not bind verified mounts")
+  await writeFile(probe, JSON.stringify({ mounts }))
+  const changed = await readBound()
+  check(changed.requestBinding.requestSha256 !== bound.requestBinding.requestSha256 &&
+    changed.requestBinding.requestSha256 === sha(await readFile(probe)), "Request bytes not distinguished")
+  for (const corrupt of [
+    { ...mounts[0]!, candidate: "0".repeat(64) },
+    { ...mounts[0]!, root: control },
+    { ...mounts[0]!, manifest: "0".repeat(64) },
+  ]) {
+    await writeFile(probe, JSON.stringify({ mounts: [corrupt, ...mounts.slice(1)] }))
+    const refusal = await runReader([...args, "--request-binding"])
+    check(refusal.exit !== 0 && !refusal.stdout.trim(), "Invalid request emitted a binding")
+  }
+  await writeFile(probe, JSON.stringify({ mounts, query: {} }))
+  check((await runReader([...args, "--request-binding"])).exit !== 0, "Unexpected query binding")
+  return ["legacy-no-binding", "exact-request-digest", "verified-mounts", "reserialized-request",
+    "wrong-candidate", "wrong-root", "wrong-manifest", "query-binding-refused"] as const
+}
+
+export async function proveGeneratedRuntimeBinding(input: StageInput & { home: string }) {
+  const fixture = await stageFixture(await fixtureHome(input.home), input)
+  return { scopes: fixture.mounts.length, cases: await verifyRequestBinding(fixture, input.run) }
+}
+
+export async function proveGovernedFixture(input: { home: string; userData: string; project: string; binary: string; cacheReader: string; packagedDigest: string; runtimeRevision: string; env: Record<string, string>; run: Run }) {
+  const home = await fixtureHome(input.home)
+  const unrelated = path.join(home, "unrelated-project")
+  const fixture = await stageFixture(home, input, async () => {
+    await init(input.project, input.env, "synthetic-project", false)
+    await init(unrelated, input.env, "synthetic-unrelated-project", false)
+  })
+  const { bundle, stores, domains, activated } = fixture
   await putJSON(bundle, "bundle.json", { schema: "orchestra-atlas-genesis-bundle/v1", generation: activated.generation, mounts: domains })
   const installed = await json<{ kind: string; registry: string; generation: string }>(
     input.run, ["install-bundle", input.project, bundle, input.userData])
