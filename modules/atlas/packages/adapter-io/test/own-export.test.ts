@@ -219,7 +219,11 @@ it("rejects a bootstrap catalog and a missing graph decision; binds a disposable
   const encoded = JSON.stringify(preparation)
   expect(encoded).not.toContain(claim)
   expect(parseOwnSnapshot(encoded)).toBeUndefined()
-  const candidate = preparation.units[0]!
+  const candidate = preparation.units[0]
+  if (!candidate || !("membersDigest" in candidate) || !("factsDigest" in candidate)) {
+    throw new Error("Expected review digests for the original fixture")
+  }
+  expect(candidate.factsDigest).toMatch(/^[0-9a-f]{64}$/)
   expect(candidate.membersDigest).toBe(createHash("sha256").update(JSON.stringify(blobs)).digest("hex"))
   const review = {
     factsDigest: candidate.factsDigest,
@@ -246,8 +250,13 @@ it("rejects a bootstrap catalog and a missing graph decision; binds a disposable
   }
   const changedPreparation = buildOwnReviewPreparation(tmp, changed, [unit], project)
   if (!changedPreparation.ok) throw new Error(changedPreparation.reason)
-  expect(changedPreparation.preparation.units[0]?.membersDigest).toBe(candidate.membersDigest)
-  expect(changedPreparation.preparation.units[0]?.factsDigest).not.toBe(candidate.factsDigest)
+  const changedCandidate = changedPreparation.preparation.units[0]
+  if (!changedCandidate || !("membersDigest" in changedCandidate) || !("factsDigest" in changedCandidate)) {
+    throw new Error("Expected review digests for the changed fixture")
+  }
+  expect(changedCandidate.membersDigest).toBe(candidate.membersDigest)
+  expect(changedCandidate.factsDigest).toMatch(/^[0-9a-f]{64}$/)
+  expect(changedCandidate.factsDigest).not.toBe(candidate.factsDigest)
   expect(buildOwnExport(tmp, changed, [unit], options)).toMatchObject({
     ok: false, reason: expect.stringContaining("changed fact evidence"),
   })
