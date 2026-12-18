@@ -1,0 +1,12 @@
+{
+  "parent": "e8a1a8f6a935f2586b0541ed692bfe213a008a27",
+  "draftCommit": "bc9bd664",
+  "files": {
+    "docs/atlas-ownership/candidates/apps/cli/skill-draft.md": "f9f2ff5b91ecca69f8302b6e29b05b609fd89f27",
+    "docs/atlas-ownership/candidates/packages/schema/skill-draft.md": "dca11103a6979e0bcc3f2dc7c06303f1242dfdd1",
+    "docs/atlas-ownership/candidates/packages/server/skill-draft.md": "4727d5806efb01ca98eb7eefdf1bdcc1795206ab",
+    "docs/atlas-ownership/candidates/modules/engine-adapters/glm/skill-draft.md": "0caf5da57707117f6c977299c81a4bb95e0c8ce3",
+    "docs/atlas-ownership/candidates/modules/relay/skill-draft.md": "693255c8aa6b1db83aaf038b21879e172e12d7c5",
+    "docs/atlas-ownership/candidates/native/omni/bindings/node/skill-draft.md": "de184f24e4b0ab87eef7d768e3f64dd2ea1dff00"
+  }
+}
