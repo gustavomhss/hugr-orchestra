@@ -802,5 +802,22 @@
       "modules/app-dock/src/application-tools.test.ts": "100644:b52ce6edcaba4143a4716039afa14532aa292a63"
     },
     "note": "Two in-memory App Dock agent drafts now satisfy the required seatInstructions method and fail if the App Dock test unexpectedly calls it. This test-only fixture change leaves App Dock product behavior, authority and integration claims unchanged."
+  },
+  {
+    "decision": "retained",
+    "documents": [
+      "S4:S4:L1:atlas-host-genesis",
+      "S4:S4:L1:native-runtime-delta",
+      "S4:S4:L1:ownership-boundaries",
+      "S4:S4:L4:entry",
+      "S4:S4:L4:maintenance",
+      "S4:S4:L4:operational"
+    ],
+    "sources": {
+      "modules/atlas/scripts/prepare-candidate-preview.mjs": "100644:f1942922358a178c6bc3b3c42d559eb1410b8b18",
+      "modules/atlas/scripts/prepare-candidate-preview.test.mjs": "100644:077fbf4e1df25977fc9f091e7d8c0947507be706",
+      "modules/atlas/scripts/render-ownership-candidates.mjs": "100644:d56e8819dbfa8d355405f2e01eec24226c3339e2"
+    },
+    "note": "A developer-invoked preview stages six Git-blob-pinned draft bodies in a newly created temporary registry. A separate offline renderer produces Git-versioned HOLD candidates and an index from supplied evidence; it does not attach to Atlas or alter Genesis inputs. Neither path changes atlas_context, host discovery, reviewer authority, native publication or activation. Existing Genesis and ownership contracts stay unchanged."
   }
 ]

@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "e4d7566d3ad59ed2620f9d8fa38ea832441142b2",
+  "publication": "HOLD",
+  "ratified": false,
+  "consumption": "NOT_MEASURED",
+  "denominator": 92,
+  "counts": {
+    "preserved": 6,
+    "generated": 86,
+    "exception": 0
+  },
+  "entries": [
+    {
+      "id": ".",
+      "status": "generated",
+      "path": "bulk/2e/skill-draft.md",
+      "sha256": "3f32d09cf9fe22b1f44ae10ccc464a01d88b4dcacc05927a0a3fdfc4ffae920c",
+      "facts": 3
+    },
+    {
+      "id": ".claude",
+      "status": "generated",
+      "path": "bulk/2e636c61756465/skill-draft.md",
+      "sha256": "0207609113b5110290a275edf4ad762f48e4d229950abe42963d1fa767a57e9e",
+      "facts": 3
+    },
+    {
+      "id": ".github",
+      "status": "generated",
+      "path": "bulk/2e676974687562/skill-draft.md",
+      "sha256": "0a8a8061e5f21bdf95678963d051a0594e38520d32cfdd0c4186bc5ffc3653b4",
+      "facts": 1
+    },
+    {
+      "id": ".github/workflows",
+      "status": "generated",
+      "path": "bulk/2e6769746875622f776f726b666c6f7773/skill-draft.md",
+      "sha256": "ea0e2824330e6b04f8cbcca96875e8ae7149e0b122db3862a75e0ea2176d72bb",
+      "facts": 1
+    },
+    {
+      "id": ".orchestra",
+      "status": "generated",
+      "path": "bulk/2e6f7263686573747261/skill-draft.md",
+      "sha256": "ea2ae4984a572c1e01ea9d371b1006d325e3dc827a36092020e810d299b0fbbf",
+      "facts": 3
+    },
+    {
+      "id": ".vscode",
+      "status": "generated",
+      "path": "bulk/2e7673636f6465/skill-draft.md",
+      "sha256": "b33a21e0b1ec508fac0dc1dac6a8522e4d464f4fda680e6cfcbb1dc8b915b77c",
+      "facts": 1
+    },
+    {
+      "id": ".zed",
+      "status": "generated",
+      "path": "bulk/2e7a6564/skill-draft.md",
+      "sha256": "5d74ac85d4d01bbe040872d1318ff0714c6ebb2899b1c6c9b5740a89a10dd4a8",
+      "facts": 1
+    },
+    {
+      "id": "apps/cli",
+      "status": "preserved",
+      "path": "apps/cli/skill-draft.md",
+      "gitBlob": "f9f2ff5b91ecca69f8302b6e29b05b609fd89f27"
+    },
+    {
+      "id": "apps/desktop",
+      "status": "generated",
+      "path": "bulk/617070732f6465736b746f70/skill-draft.md",
+      "sha256": "60dfba7ec9e6b424f6f6dfdd2b98200c71b328c41db5d24f9b9144dc84a39566",
+      "facts": 5
+    },
+    {
+      "id": "apps/storybook",
+      "status": "generated",
+      "path": "bulk/617070732f73746f7279626f6f6b/skill-draft.md",
+      "sha256": "5996e4ed85010100a1a1432ae3f4935630b514ea8e64adb3b49807cf595c8239",
+      "facts": 3
+    },
+    {
+      "id": "apps/web",
+      "status": "generated",
+      "path": "bulk/617070732f776562/skill-draft.md",
+      "sha256": "4ccc3db2990f14d3974f9a44ce55120da4bbba1d8ab97686f816196e15d26d7a",
+      "facts": 4
+    },
+    {
+      "id": "assets",
+      "status": "generated",
+      "path": "bulk/617373657473/skill-draft.md",
+      "sha256": "0971a153b364f822caaae8490954bd5cb6c7170d3a65dcf7db9ab63404e599ab",
+      "facts": 1
+    },
+    {
+      "id": "benchmarks",
+      "status": "generated",
+      "path": "bulk/62656e63686d61726b73/skill-draft.md",
+      "sha256": "c6ca7ae7285ef2b153a11af8fe53af1c7de43215f459ad8758467fc8273446d3",
+      "facts": 1
+    },
+    {
+      "id": "docs",
+      "status": "generated",
+      "path": "bulk/646f6373/skill-draft.md",
+      "sha256": "9ca434a0f11e25d30cd07e3877e591d72f758395584c99f43675bc0a37960824",
+      "facts": 1
+    },
+    {
+      "id": "modules/app-dock",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f6170702d646f636b/skill-draft.md",
+      "sha256": "961367b5460a3c3b7401dbfb7223d04661c89bc7f2b3bee20d132381e5e124d0",
+      "facts": 5
+    },
+    {
+      "id": "modules/atlas",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f61746c6173/skill-draft.md",
+      "sha256": "a3b55f7a323752aa3eed2c094e7820e46296940d7a5ae51c19c6fa6cdf755690",
+      "facts": 5
+    },
+    {
+      "id": "modules/atlas/boundary",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f61746c61732f626f756e64617279/skill-draft.md",
+      "sha256": "6cbc1b6cb19857715bca3854294b15ea599f70f0c1dc124b5fad271fd5c7427e",
+      "facts": 6
+    },
+    {
+      "id": "modules/atlas/harness",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f61746c61732f6861726e657373/skill-draft.md",
+      "sha256": "05ff552de41dae3a182c598cab261ad979e9d272dba0c122ec4d54966d8ea043",
+      "facts": 3
+    },
+    {
+      "id": "modules/atlas/packages/adapter-io",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f61746c61732f7061636b616765732f616461707465722d696f/skill-draft.md",
+      "sha256": "c6fcfb46b010d129f6c8dfe029fa37d49b5577dd4cfdd1e901196024f6f4b4e4",
+      "facts": 4
+    },
+    {
+      "id": "modules/atlas/packages/cli",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f61746c61732f7061636b616765732f636c69/skill-draft.md",
+      "sha256": "caf3a540178d52cb5f7fd2c1452eaa61dea57c1d1b3cc0aefcbbcb32890a1602",
+      "facts": 4
+    },
+    {
+      "id": "modules/atlas/packages/contracts",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f61746c61732f7061636b616765732f636f6e747261637473/skill-draft.md",
+      "sha256": "1c3e95683a07d2b5f1ba329a33842bf8fb095cf70b6d08bfc355b151d188eb19",
+      "facts": 4
+    },
+    {
+      "id": "modules/atlas/packages/e2e",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f61746c61732f7061636b616765732f653265/skill-draft.md",
+      "sha256": "63acb000c3622cd58e60c705c50ea45f0d59a4e4b1ef30cfdb7a94c1eb2a7e49",
+      "facts": 4
+    },
+    {
+      "id": "modules/atlas/packages/e2e-blackbox",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f61746c61732f7061636b616765732f6532652d626c61636b626f78/skill-draft.md",
+      "sha256": "689f82d1c335db6168900d6f31e2473e5a56252582a51561f0e87c6fc75a31a2",
+      "facts": 4
+    },
+    {
+      "id": "modules/atlas/packages/genesis",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f61746c61732f7061636b616765732f67656e65736973/skill-draft.md",
+      "sha256": "e22c8131e16346952d4504a1f8a7de4d7a3f895e7f670c81d5539cb60bbaed67",
+      "facts": 4
+    },
+    {
+      "id": "modules/atlas/packages/grounding",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f61746c61732f7061636b616765732f67726f756e64696e67/skill-draft.md",
+      "sha256": "aaaf38270c8774240ce9eaae09e78b06ab2731698652ad88d263441c33121f34",
+      "facts": 4
+    },
+    {
+      "id": "modules/atlas/packages/index",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f61746c61732f7061636b616765732f696e646578/skill-draft.md",
+      "sha256": "4ab454219a64abd61be5b6ae7c7d539cc5c72f1db9250558cd88e45885ecd187",
+      "facts": 4
+    },
+    {
+      "id": "modules/atlas/packages/kernel",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f61746c61732f7061636b616765732f6b65726e656c/skill-draft.md",
+      "sha256": "f6db8a7a6115168c738159d0233e443c327127668a9660a9bcb28d7f7575cb53",
+      "facts": 4
+    },
+    {
+      "id": "modules/atlas/packages/knowledge",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f61746c61732f7061636b616765732f6b6e6f776c65646765/skill-draft.md",
+      "sha256": "34dd396241de65dd6c3447c84dbf6f20c9bd251cc0ae1cde94094cbe52838397",
+      "facts": 4
+    },
+    {
+      "id": "modules/atlas/packages/mcp-server",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f61746c61732f7061636b616765732f6d63702d736572766572/skill-draft.md",
+      "sha256": "bec85f738122f72ab2af61ab21447daa4657f9236bc1bbc1689e6a2f9c2e0b74",
+      "facts": 4
+    },
+    {
+      "id": "modules/atlas/packages/memory",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f61746c61732f7061636b616765732f6d656d6f7279/skill-draft.md",
+      "sha256": "2aeaa8e3fab63547451971d0a8b00ea5dbfbc9e3d01b27b9446b8f767657c26d",
+      "facts": 4
+    },
+    {
+      "id": "modules/atlas/packages/persist",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f61746c61732f7061636b616765732f70657273697374/skill-draft.md",
+      "sha256": "a5299ad83cde0be29a9f546e95aa1ce0ff5bdd1e0894b82053fbb02d4d2a57c1",
+      "facts": 4
+    },
+    {
+      "id": "modules/atlas/packages/retrieval",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f61746c61732f7061636b616765732f72657472696576616c/skill-draft.md",
+      "sha256": "b28b5aef1fa6fee9e4ecf4b809b3c57fa61bc558bde86f129bc6f3ca5859ad52",
+      "facts": 4
+    },
+    {
+      "id": "modules/atlas/packages/tools",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f61746c61732f7061636b616765732f746f6f6c73/skill-draft.md",
+      "sha256": "1f974bdd1d5b41c8ae84e0e79fe2142719514b31f2b47a797637ea5f9540eaea",
+      "facts": 4
+    },
+    {
+      "id": "modules/capability-assets",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f6361706162696c6974792d617373657473/skill-draft.md",
+      "sha256": "edafdedb15916d4de17033eb07ad4689a4a9be8275c87daa5e8355d14d002dae",
+      "facts": 5
+    },
+    {
+      "id": "modules/continuity",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f636f6e74696e75697479/skill-draft.md",
+      "sha256": "2145b74dd433749a2884bcfaf703ee75c53b911652a13a903f306d770bb30360",
+      "facts": 5
+    },
+    {
+      "id": "modules/engine-adapters/claude-code",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f656e67696e652d61646170746572732f636c617564652d636f6465/skill-draft.md",
+      "sha256": "2bc1f641a465f49ffffb462821af03fe35a53cd452003e06d2de70ddd1b5700d",
+      "facts": 5
+    },
+    {
+      "id": "modules/engine-adapters/common",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f656e67696e652d61646170746572732f636f6d6d6f6e/skill-draft.md",
+      "sha256": "70229e2c6f668d9f65566e7383623a3fb939497474d445ce643f1f0dae216cef",
+      "facts": 5
+    },
+    {
+      "id": "modules/engine-adapters/gemini",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f656e67696e652d61646170746572732f67656d696e69/skill-draft.md",
+      "sha256": "47fef9f7285d90a8b0639002ca853bd36565272c821da15f860cef53731bb520",
+      "facts": 5
+    },
+    {
+      "id": "modules/engine-adapters/glm",
+      "status": "preserved",
+      "path": "modules/engine-adapters/glm/skill-draft.md",
+      "gitBlob": "0caf5da57707117f6c977299c81a4bb95e0c8ce3"
+    },
+    {
+      "id": "modules/janitor",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f6a616e69746f72/skill-draft.md",
+      "sha256": "fef00d86e90a7b710d12a508c15ac3768475c59b2ccc483124a046a9889df50b",
+      "facts": 5
+    },
+    {
+      "id": "modules/maestro/arsenal",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f6d61657374726f2f617273656e616c/skill-draft.md",
+      "sha256": "d3e8e85182e70fd552437b66a95bd35adf1bbb8e02653343b481da4b9e7ac40b",
+      "facts": 5
+    },
+    {
+      "id": "modules/maestro/coordination",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f6d61657374726f2f636f6f7264696e6174696f6e/skill-draft.md",
+      "sha256": "fdc7575d1c92a13d36f85fbdf4153614279dc544fd0e1dbe3da9dc71560fec66",
+      "facts": 5
+    },
+    {
+      "id": "modules/rag-studio",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f7261672d73747564696f/skill-draft.md",
+      "sha256": "41af2f3a2889470f2532dd80cdec1b60941e3a8c756ee016595db74d2b78c829",
+      "facts": 5
+    },
+    {
+      "id": "modules/relay",
+      "status": "preserved",
+      "path": "modules/relay/skill-draft.md",
+      "gitBlob": "693255c8aa6b1db83aaf038b21879e172e12d7c5"
+    },
+    {
+      "id": "modules/relay/lib/orchestra_relay",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f72656c61792f6c69622f6f72636865737472615f72656c6179/skill-draft.md",
+      "sha256": "46141a89fe49c58f1a59fccab646e8324758a6b7e937295a5a5d0f3d98fc33c4",
+      "facts": 3
+    },
+    {
+      "id": "modules/specialists/archie",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f7370656369616c697374732f617263686965/skill-draft.md",
+      "sha256": "0ae7e5424a79655756c2e3cffc7dea762311d94906d8be32073ab3b1575d92e4",
+      "facts": 3
+    },
+    {
+      "id": "modules/specialists/backend",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f7370656369616c697374732f6261636b656e64/skill-draft.md",
+      "sha256": "6711f2c4180b250e28d979a43cff540608c766ae33ae039db5ec4d42018ec124",
+      "facts": 3
+    },
+    {
+      "id": "modules/specialists/billy",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f7370656369616c697374732f62696c6c79/skill-draft.md",
+      "sha256": "7a0667ecc3aa09694a2b1c41c94e5637a7a0ebcb6165a642d8b18e82812b4513",
+      "facts": 2
+    },
+    {
+      "id": "modules/specialists/frankie",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f7370656369616c697374732f6672616e6b6965/skill-draft.md",
+      "sha256": "c1cb733e91f8ccb7bf6190eca9c9e0e9d1dac5b7a02cf518d834fbc41043a0f3",
+      "facts": 2
+    },
+    {
+      "id": "modules/specialists/jimmy",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f7370656369616c697374732f6a696d6d79/skill-draft.md",
+      "sha256": "0778b2c9f500e58cf469b72e5857bdd736a824a938f3714f5f9a6c1c465277d2",
+      "facts": 3
+    },
+    {
+      "id": "modules/specialists/lucy",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f7370656369616c697374732f6c756379/skill-draft.md",
+      "sha256": "68b7264e2394187485aa733cf1d8fbc5ee555eb0bf3f05e0203505c51f115a90",
+      "facts": 2
+    },
+    {
+      "id": "modules/specialists/patty",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f7370656369616c697374732f7061747479/skill-draft.md",
+      "sha256": "3cc6c161268bbc35fdcf76f1f2192c9c6cbddf17e7af7d43fbc5777c7de473f6",
+      "facts": 3
+    },
+    {
+      "id": "modules/specialists/rosie",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f7370656369616c697374732f726f736965/skill-draft.md",
+      "sha256": "324937be4fb73af501ce8c3b6a8d1324a93e21a72b5c61e500285ac3bc699e9a",
+      "facts": 3
+    },
+    {
+      "id": "modules/specialists/team",
+      "status": "generated",
+      "path": "bulk/6d6f64756c65732f7370656369616c697374732f7465616d/skill-draft.md",
+      "sha256": "74f3878116c4b02d476f86d8613a804ee8752ac2db80f9484b243bec3b292425",
+      "facts": 3
+    },
+    {
+      "id": "native",
+      "status": "generated",
+      "path": "bulk/6e6174697665/skill-draft.md",
+      "sha256": "db07a1b1598fd31544911e5d3216c563c3cb991b264316489a639b9473e28c25",
+      "facts": 1
+    },
+    {
+      "id": "native/omni",
+      "status": "generated",
+      "path": "bulk/6e61746976652f6f6d6e69/skill-draft.md",
+      "sha256": "7585f448c4b32409282647e33f9e2af368e14d56dbaf37660c4c901119f599a5",
+      "facts": 3
+    },
+    {
+      "id": "native/omni/bindings/node",
+      "status": "preserved",
+      "path": "native/omni/bindings/node/skill-draft.md",
+      "gitBlob": "de184f24e4b0ab87eef7d768e3f64dd2ea1dff00"
+    },
+    {
+      "id": "native/omni/bindings/node/npm",
+      "status": "generated",
+      "path": "bulk/6e61746976652f6f6d6e692f62696e64696e67732f6e6f64652f6e706d/skill-draft.md",
+      "sha256": "09502556f9e4f67267878d71ee056e5532068bd3bfc04b7ec095a5167617a325",
+      "facts": 3
+    },
+    {
+      "id": "native/omni/campaign",
+      "status": "generated",
+      "path": "bulk/6e61746976652f6f6d6e692f63616d706169676e/skill-draft.md",
+      "sha256": "431bee179a1baea94f8858a4e975e12134245a0c513b3b1d13e08f9e9874a4b6",
+      "facts": 4
+    },
+    {
+      "id": "native/omni/crates/hugr-omni",
+      "status": "generated",
+      "path": "bulk/6e61746976652f6f6d6e692f6372617465732f687567722d6f6d6e69/skill-draft.md",
+      "sha256": "f2c5b3237bb22a4cc2d7e86aa76698b23ca03274d5d9cd686c40ecb4a26d83ab",
+      "facts": 3
+    },
+    {
+      "id": "native/omni/crates/omni-fixture",
+      "status": "generated",
+      "path": "bulk/6e61746976652f6f6d6e692f6372617465732f6f6d6e692d66697874757265/skill-draft.md",
+      "sha256": "7c3a2241760e5e5c88e872fa24ca78bd00adf03b6d8245437161f3d2ebde30ea",
+      "facts": 1
+    },
+    {
+      "id": "native/omni/crates/omni-proto",
+      "status": "generated",
+      "path": "bulk/6e61746976652f6f6d6e692f6372617465732f6f6d6e692d70726f746f/skill-draft.md",
+      "sha256": "0fef2058665c758029c8eb54e5a7e5e2efb6d5de585de8c3f73a6062ceed6756",
+      "facts": 3
+    },
+    {
+      "id": "native/omni/crates/omni-service",
+      "status": "generated",
+      "path": "bulk/6e61746976652f6f6d6e692f6372617465732f6f6d6e692d73657276696365/skill-draft.md",
+      "sha256": "77b4b42a32147678cf28bae7ac6c00d15fd6f50d13eae19e5947b1ce5573869c",
+      "facts": 1
+    },
+    {
+      "id": "native/omni/crates/omni-supervisor",
+      "status": "generated",
+      "path": "bulk/6e61746976652f6f6d6e692f6372617465732f6f6d6e692d73757065727669736f72/skill-draft.md",
+      "sha256": "105c3b767bff9599d2ff014bea01a8817d9aed71b7c02b3ccdf6c05de9c56730",
+      "facts": 3
+    },
+    {
+      "id": "native/omni/qa",
+      "status": "generated",
+      "path": "bulk/6e61746976652f6f6d6e692f7161/skill-draft.md",
+      "sha256": "31a616fd990bd7b3c55c96ca85b9266acbc3931ed609e95981a45901d034921f",
+      "facts": 3
+    },
+    {
+      "id": "native/omni/qa/vite",
+      "status": "generated",
+      "path": "bulk/6e61746976652f6f6d6e692f71612f76697465/skill-draft.md",
+      "sha256": "6100267e492d6535cd95b63391682558102eef52e1f13203c2f1e12922b842ab",
+      "facts": 3
+    },
+    {
+      "id": "nix",
+      "status": "generated",
+      "path": "bulk/6e6978/skill-draft.md",
+      "sha256": "f41736d90894650f2f5413b742c2883d63769e43de5539709a4a61ce809a8a90",
+      "facts": 1
+    },
+    {
+      "id": "packages/app-shell",
+      "status": "generated",
+      "path": "bulk/7061636b616765732f6170702d7368656c6c/skill-draft.md",
+      "sha256": "a7d0a1742e3004556cc0bda213831cf284e221884029b6577375764ba1f0f53a",
+      "facts": 5
+    },
+    {
+      "id": "packages/client",
+      "status": "generated",
+      "path": "bulk/7061636b616765732f636c69656e74/skill-draft.md",
+      "sha256": "24706bc69f947b94b69437d117aabefb7ee7b249418aa7a14b48f9965ec61ccd",
+      "facts": 8
+    },
+    {
+      "id": "packages/codemode",
+      "status": "generated",
+      "path": "bulk/7061636b616765732f636f64656d6f6465/skill-draft.md",
+      "sha256": "380bee692cf3d8e0c944bb95453cbb9e660a1ae756f6abdfb452e26c13998665",
+      "facts": 5
+    },
+    {
+      "id": "packages/core",
+      "status": "generated",
+      "path": "bulk/7061636b616765732f636f7265/skill-draft.md",
+      "sha256": "59db43ad568cbac5737a25a3b6a11e1c8a13172626383a00724dd59225bd042e",
+      "facts": 5
+    },
+    {
+      "id": "packages/core/src/session",
+      "status": "generated",
+      "path": "bulk/7061636b616765732f636f72652f7372632f73657373696f6e/skill-draft.md",
+      "sha256": "dc5401b933a8977e401db8358453764b46785ad990a828ce212187ddaa5cf47f",
+      "facts": 3
+    },
+    {
+      "id": "packages/effect-drizzle-sqlite",
+      "status": "generated",
+      "path": "bulk/7061636b616765732f6566666563742d6472697a7a6c652d73716c697465/skill-draft.md",
+      "sha256": "e2056a609a76dd5ed6da81fd818294f7f17bffb14302cf767a5f5d516ce5cb18",
+      "facts": 5
+    },
+    {
+      "id": "packages/effect-sqlite-node",
+      "status": "generated",
+      "path": "bulk/7061636b616765732f6566666563742d73716c6974652d6e6f6465/skill-draft.md",
+      "sha256": "903c77a7f5fd249dcecf44040c829f8fbca9c4f90f93cfe530ceb65eb09249fa",
+      "facts": 4
+    },
+    {
+      "id": "packages/llm",
+      "status": "generated",
+      "path": "bulk/7061636b616765732f6c6c6d/skill-draft.md",
+      "sha256": "f595fb52c2cfc427f04ee56fb728dadf646687538bf8fe446ac841394d79872b",
+      "facts": 5
+    },
+    {
+      "id": "packages/plugin",
+      "status": "generated",
+      "path": "bulk/7061636b616765732f706c7567696e/skill-draft.md",
+      "sha256": "78e7420a29a54f6db013387e061793a205674f6ab948e75c0f413bfef63a72ca",
+      "facts": 5
+    },
+    {
+      "id": "packages/protocol",
+      "status": "generated",
+      "path": "bulk/7061636b616765732f70726f746f636f6c/skill-draft.md",
+      "sha256": "b43466e10a168c5d412ba4609b3b016563087bf28ba1dd57ca847ef7e3387481",
+      "facts": 5
+    },
+    {
+      "id": "packages/schema",
+      "status": "preserved",
+      "path": "packages/schema/skill-draft.md",
+      "gitBlob": "dca11103a6979e0bcc3f2dc7c06303f1242dfdd1"
+    },
+    {
+      "id": "packages/script",
+      "status": "generated",
+      "path": "bulk/7061636b616765732f736372697074/skill-draft.md",
+      "sha256": "8b763a83d49ab2e97b30addd9795d504bb39fb3a95df791bf2c26fad27fdcd20",
+      "facts": 5
+    },
+    {
+      "id": "packages/sdk-next",
+      "status": "generated",
+      "path": "bulk/7061636b616765732f73646b2d6e657874/skill-draft.md",
+      "sha256": "355d241005427f0da7a60276334c9985feb191393766d7e34caab1b0c4829c75",
+      "facts": 5
+    },
+    {
+      "id": "packages/server",
+      "status": "preserved",
+      "path": "packages/server/skill-draft.md",
+      "gitBlob": "4727d5806efb01ca98eb7eefdf1bdcc1795206ab"
+    },
+    {
+      "id": "packages/session-ui",
+      "status": "generated",
+      "path": "bulk/7061636b616765732f73657373696f6e2d7569/skill-draft.md",
+      "sha256": "68144ac61e00867b13f5c1a0fef5f4ede9ab0528fcc3c808905de2b5426ace73",
+      "facts": 5
+    },
+    {
+      "id": "packages/tui",
+      "status": "generated",
+      "path": "bulk/7061636b616765732f747569/skill-draft.md",
+      "sha256": "1003d438a850da5cfd5d740a67306432f48f54c18cb53e09084ed29ba5765c18",
+      "facts": 5
+    },
+    {
+      "id": "packages/ui",
+      "status": "generated",
+      "path": "bulk/7061636b616765732f7569/skill-draft.md",
+      "sha256": "be6b71e961a18a61f4728a1c6e4e1ca5cdf5415efceeb5ce5f3da33ad4be6df4",
+      "facts": 5
+    },
+    {
+      "id": "patches",
+      "status": "generated",
+      "path": "bulk/70617463686573/skill-draft.md",
+      "sha256": "1632cfe3b8d3827b74306b1fcf3eb35d8d5879be4bd5b23cbf6038da2ef23b48",
+      "facts": 1
+    },
+    {
+      "id": "perf",
+      "status": "generated",
+      "path": "bulk/70657266/skill-draft.md",
+      "sha256": "de4c50c13035ada6d4829841db3e8f161ecfeabd87b8c12c75fcc60ff138fd9d",
+      "facts": 1
+    },
+    {
+      "id": "schema",
+      "status": "generated",
+      "path": "bulk/736368656d61/skill-draft.md",
+      "sha256": "d2cb29b2c6dfe97df3baaf3f1b72afd906727f392c1f347a39dd1aed581fb69a",
+      "facts": 1
+    },
+    {
+      "id": "script",
+      "status": "generated",
+      "path": "bulk/736372697074/skill-draft.md",
+      "sha256": "069ea94b49ae59bcd77aed9507725b2b1929bd679248369ec78feb3edd3b4642",
+      "facts": 3
+    },
+    {
+      "id": "script/guards",
+      "status": "generated",
+      "path": "bulk/7363726970742f677561726473/skill-draft.md",
+      "sha256": "a7197226d96c52612a8c76fff00b7a5331d456f83882d07a56ccd7849829b6a6",
+      "facts": 3
+    },
+    {
+      "id": "specs",
+      "status": "generated",
+      "path": "bulk/7370656373/skill-draft.md",
+      "sha256": "440c20d5d81f5c1320e9ed75db0fcfe4aebace00a4935c84de40fcbd91dbc22c",
+      "facts": 1
+    },
+    {
+      "id": "tooling/http-recorder",
+      "status": "generated",
+      "path": "bulk/746f6f6c696e672f687474702d7265636f72646572/skill-draft.md",
+      "sha256": "63b396f1a87139e3360d94819f70e02ae62075d7ca501cc163bc2d384abb4664",
+      "facts": 6
+    },
+    {
+      "id": "tooling/httpapi-codegen",
+      "status": "generated",
+      "path": "bulk/746f6f6c696e672f687474706170692d636f646567656e/skill-draft.md",
+      "sha256": "3ef2b0ddbb62093d3ed5d19bec54996a2715b87d085438ffc4a65ff7554bccf7",
+      "facts": 6
+    }
+  ]
+}
