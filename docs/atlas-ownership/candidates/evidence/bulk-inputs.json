@@ -1,0 +1,3193 @@
+{
+  "sourceRevision": "e4d7566d3ad59ed2620f9d8fa38ea832441142b2",
+  "units": [
+    {
+      "id": ".",
+      "facts": [
+        {
+          "text": "The root uses Bun 1.3.14. Start the CLI with bun run dev; the separate desktop, web and Storybook scripts select different workspaces.",
+          "sourceKind": "git",
+          "sourcePath": "package.json",
+          "sourceBlob": "5675b69d884bec39d1d33a3c0a066e99d64122c4",
+          "lineStart": 7,
+          "lineEnd": 12
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'bun turbo typecheck'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "package.json",
+          "sourceBlob": "5675b69d884bec39d1d33a3c0a066e99d64122c4",
+          "lineStart": 19,
+          "lineEnd": 19
+        },
+        {
+          "text": "The package-local 'test' script maps to \"echo 'do not run tests from root' && exit 1\". This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "package.json",
+          "sourceBlob": "5675b69d884bec39d1d33a3c0a066e99d64122c4",
+          "lineStart": 25,
+          "lineEnd": 25
+        }
+      ]
+    },
+    {
+      "id": ".claude",
+      "facts": [
+        {
+          "text": "> Orchestra's visual language and the rules that keep it refined: the three glass materials (chrome, float, content), radius, type and motion scales, spacing and layout metrics, color tokens and contrast, palettes, and the craft checklist the owner judges by (\"glass that looks like real glass\", \"impecável\"). Use before designing or changing any Orchestra screen, component, CSS or token in packages/app-shell, when auditing UI polish, or when someone says the UI looks cheap, flat, unfinished or \"just transparency\".",
+          "sourceKind": "git",
+          "sourcePath": ".claude/skills/orchestra-design-system/SKILL.md",
+          "sourceBlob": "ee1c5f77b226bf9af98322a112975267a758e201",
+          "lineStart": 3,
+          "lineEnd": 8
+        },
+        {
+          "text": "The specification is `packages/app-shell/src/orchestra/DESIGN.md`: read it first. It holds every value (blur, tint, rim, sheen, grain, shadows, fills, color roles per scheme, radius/type/motion scales, spacing and layout metrics, component rules and the visual e2e specs). The stylesheets (`theme.css`, `session.css`, `chapters/kit.css`) are the source of truth; when you change a value, update DESIGN.md in the same change. Pair with `orchestra-visual-qa` to see and verify the result.",
+          "sourceKind": "git",
+          "sourcePath": ".claude/skills/orchestra-design-system/SKILL.md",
+          "sourceBlob": "ee1c5f77b226bf9af98322a112975267a758e201",
+          "lineStart": 13,
+          "lineEnd": 17
+        },
+        {
+          "text": "**Three materials, never glass on glass.** Chrome glass (panels), float glass (popovers, menus, dialogs, the strongest), content base (session, near-opaque). Inside a panel, depth comes from fill steps and hairlines.",
+          "sourceKind": "git",
+          "sourcePath": ".claude/skills/orchestra-design-system/SKILL.md",
+          "sourceBlob": "ee1c5f77b226bf9af98322a112975267a758e201",
+          "lineStart": 21,
+          "lineEnd": 22
+        }
+      ]
+    },
+    {
+      "id": ".github",
+      "facts": [
+        {
+          "text": "The scoped CI receipt action requires the declared request, workflow filename and request-input identifier to prove effective scope.",
+          "sourceKind": "git",
+          "sourcePath": ".github/actions/ci-receipt/action.yml",
+          "sourceBlob": "dca5a104afdaa14c4745adc59a1e602777834e68",
+          "lineStart": 1,
+          "lineEnd": 12
+        }
+      ]
+    },
+    {
+      "id": ".github/workflows",
+      "facts": [
+        {
+          "text": "artifact-native is change-scoped native ABI proof: each lane must exercise its entrypoint; it does not certify the whole CLI or Nix outputs.",
+          "sourceKind": "git",
+          "sourcePath": ".github/workflows/artifact-native.yml",
+          "sourceBlob": "52a992f10d41f6255669e74d72ce2f85dbbab268",
+          "lineStart": 1,
+          "lineEnd": 10
+        }
+      ]
+    },
+    {
+      "id": ".orchestra",
+      "facts": [
+        {
+          "text": "Use this folder for locale-specific translation guidance that supplements `.orchestra/agent/translator.md`.",
+          "sourceKind": "git",
+          "sourcePath": ".orchestra/glossary/README.md",
+          "sourceBlob": "41d0a367afe70f835f766d28e9d3dd5ef2018646",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "The global glossary in `translator.md` remains the source of truth for shared do-not-translate terms (commands, code, paths, product names, etc.). These locale files capture community learnings about phrasing and terminology preferences.",
+          "sourceKind": "git",
+          "sourcePath": ".orchestra/glossary/README.md",
+          "sourceBlob": "41d0a367afe70f835f766d28e9d3dd5ef2018646",
+          "lineStart": 5,
+          "lineEnd": 5
+        },
+        {
+          "text": "Use lowercase locale slugs that match docs locales when possible (for example, `zh-cn.md`, `zh-tw.md`)",
+          "sourceKind": "git",
+          "sourcePath": ".orchestra/glossary/README.md",
+          "sourceBlob": "41d0a367afe70f835f766d28e9d3dd5ef2018646",
+          "lineStart": 10,
+          "lineEnd": 10
+        }
+      ]
+    },
+    {
+      "id": ".vscode",
+      "facts": [
+        {
+          "text": "The Bun debugger attaches to an existing process at ws://localhost:6499/; this configuration does not launch the process.",
+          "sourceKind": "git",
+          "sourcePath": ".vscode/launch.example.json",
+          "sourceBlob": "744ce92aabfdafa29799f26f0a247b754cad1ad8",
+          "lineStart": 5,
+          "lineEnd": 9
+        }
+      ]
+    },
+    {
+      "id": ".zed",
+      "facts": [
+        {
+          "text": "Format-on-save invokes bunx prettier with the buffer path passed via --stdin-filepath.",
+          "sourceKind": "git",
+          "sourcePath": ".zed/settings.json",
+          "sourceBlob": "a3a5e1e2b219b4e8389b1d0f43ba3d3aba55c6e3",
+          "lineStart": 1,
+          "lineEnd": 9
+        }
+      ]
+    },
+    {
+      "id": "apps/cli",
+      "facts": [
+        {
+          "text": "The `orchestra` executable. It composes Core, the server, the TUI and the engine adapters into one command: it launches the terminal UI, runs one-off prompts, manages the background server, and hosts the API server that the desktop app and the web interface connect to. It is published to npm as a thin shim (`bin/orchestra.cjs`) that launches the native executable built from this package.",
+          "sourceKind": "git",
+          "sourcePath": "apps/cli/README.md",
+          "sourceBlob": "d3f47eb33f03a56d25d872ac2ec0da2ca048354f",
+          "lineStart": 3,
+          "lineEnd": 6
+        },
+        {
+          "text": "People, through the `orchestra` command and the npm package.",
+          "sourceKind": "git",
+          "sourcePath": "apps/cli/README.md",
+          "sourceBlob": "d3f47eb33f03a56d25d872ac2ec0da2ca048354f",
+          "lineStart": 10,
+          "lineEnd": 10
+        },
+        {
+          "text": "`apps/desktop`, which stages the compiled binary under `resources/cli` and runs it as its server (see [desktop startup](../../docs/guides/desktop-startup.md)). By default it is the app's own `orchestra serve` child; with `ORCHESTRA_SIDECAR=shared` it is the shared background service, managed through `orchestra service` commands.",
+          "sourceKind": "git",
+          "sourcePath": "apps/cli/README.md",
+          "sourceBlob": "d3f47eb33f03a56d25d872ac2ec0da2ca048354f",
+          "lineStart": 11,
+          "lineEnd": 13
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "apps/cli/package.json",
+          "sourceBlob": "043cf791886fafcd1ca555b58f09d79553ae2c9a",
+          "lineStart": 17,
+          "lineEnd": 17
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun run script/test.ts'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "apps/cli/package.json",
+          "sourceBlob": "043cf791886fafcd1ca555b58f09d79553ae2c9a",
+          "lineStart": 16,
+          "lineEnd": 16
+        }
+      ]
+    },
+    {
+      "id": "apps/desktop",
+      "facts": [
+        {
+          "text": "The Electron host for the shared Solid application in `@orchestra/app` (`packages/app-shell`). It owns the Electron main, preload and renderer processes, platform adapters, desktop drafts and settings, bundled resources, and packaging.",
+          "sourceKind": "git",
+          "sourcePath": "apps/desktop/README.md",
+          "sourceBlob": "e924f35cebc03a3733f7a0ee495cc3c7f59bdd41",
+          "lineStart": 3,
+          "lineEnd": 4
+        },
+        {
+          "text": "The main process owns native lifecycle and privileged services. The preload exposes the narrow `window.api` bridge; the renderer calls only that bridge and composes the shared app package rather than importing main-process modules. The renderer also owns desktop-specific navigation, initialization and styles.",
+          "sourceKind": "git",
+          "sourcePath": "apps/desktop/README.md",
+          "sourceBlob": "e924f35cebc03a3733f7a0ee495cc3c7f59bdd41",
+          "lineStart": 6,
+          "lineEnd": 8
+        },
+        {
+          "text": "People, through the installed app. It runs the compiled `apps/cli` binary (staged in `resources/cli`) as its server, and bundles Omni and Claude Code resources. Startup failures and what the user sees are described in [desktop startup](../../docs/guides/desktop-startup.md).",
+          "sourceKind": "git",
+          "sourcePath": "apps/desktop/README.md",
+          "sourceBlob": "e924f35cebc03a3733f7a0ee495cc3c7f59bdd41",
+          "lineStart": 12,
+          "lineEnd": 14
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo -b'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "apps/desktop/package.json",
+          "sourceBlob": "54ab5af31203ac5fbed3ab9adc031f8d79cabd20",
+          "lineStart": 14,
+          "lineEnd": 14
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun run test:bun && bun run test:node && bun run test:browser'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "apps/desktop/package.json",
+          "sourceBlob": "54ab5af31203ac5fbed3ab9adc031f8d79cabd20",
+          "lineStart": 15,
+          "lineEnd": 15
+        }
+      ]
+    },
+    {
+      "id": "apps/storybook",
+      "facts": [
+        {
+          "text": "Storybook workbench for the ui, session-ui and app components.",
+          "sourceKind": "git",
+          "sourcePath": "apps/storybook/README.md",
+          "sourceBlob": "fa19e05cb1aa8596441b2132e9d46c60a4d6176e",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "Loads the `*.stories.*` files that live beside the components in `packages/ui`, `packages/session-ui` and `packages/app-shell`; this app holds no stories of its own.",
+          "sourceKind": "git",
+          "sourcePath": "apps/storybook/README.md",
+          "sourceBlob": "fa19e05cb1aa8596441b2132e9d46c60a4d6176e",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "`apps/storybook/.storybook/main.ts` lists the story globs and aliases app-shell's `@/context/*` modules to mocks, so app components render without a server.",
+          "sourceKind": "git",
+          "sourcePath": "apps/storybook/README.md",
+          "sourceBlob": "fa19e05cb1aa8596441b2132e9d46c60a4d6176e",
+          "lineStart": 8,
+          "lineEnd": 8
+        }
+      ]
+    },
+    {
+      "id": "apps/web",
+      "facts": [
+        {
+          "text": "The browser entry and Vite build of the Orchestra interface. It is a thin shell: `src/entry.tsx` builds the web `Platform` (browser draft store, notifications, external links, default server URL kept in `localStorage`), optional Sentry setup and the initial locale, then renders `AppInterface` from `@orchestra/app` (`packages/app-shell`), the same shared UI that Desktop hosts. All UI, contexts, platform contracts and public assets live in `packages/app-shell`.",
+          "sourceKind": "git",
+          "sourcePath": "apps/web/README.md",
+          "sourceBlob": "5e685ac4857d022624d22f8c8741f6219490cac7",
+          "lineStart": 3,
+          "lineEnd": 6
+        },
+        {
+          "text": "`orchestra web` and `orchestra serve` in `apps/cli` serve the built output. They look for it in `ORCHESTRA_WEB_UI_DIR`, then a `web` folder beside the executable, then `apps/web/dist`.",
+          "sourceKind": "git",
+          "sourcePath": "apps/web/README.md",
+          "sourceBlob": "5e685ac4857d022624d22f8c8741f6219490cac7",
+          "lineStart": 10,
+          "lineEnd": 11
+        },
+        {
+          "text": "Developers, through the Vite dev server.",
+          "sourceKind": "git",
+          "sourcePath": "apps/web/README.md",
+          "sourceBlob": "5e685ac4857d022624d22f8c8741f6219490cac7",
+          "lineStart": 12,
+          "lineEnd": 12
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo -b'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "apps/web/package.json",
+          "sourceBlob": "e63f6bb31e454f1cae299f551eea1335b89e7592",
+          "lineStart": 8,
+          "lineEnd": 8
+        }
+      ]
+    },
+    {
+      "id": "assets",
+      "facts": [
+        {
+          "text": "Keep the canonical brand assets byte-for-byte and preserve their file modes. Desktop icons and UI logos are separate assets.",
+          "sourceKind": "git",
+          "sourcePath": "assets/brand/README.md",
+          "sourceBlob": "e820361c4a0c4ab6786c01194fb283d4ef0f070c",
+          "lineStart": 3,
+          "lineEnd": 13
+        }
+      ]
+    },
+    {
+      "id": "benchmarks",
+      "facts": [
+        {
+          "text": "Rehearsal scenarios are isolated from the holdout and excluded from scoring; do not quote them as a ranked result.",
+          "sourceKind": "git",
+          "sourcePath": "benchmarks/upstream-planning/rehearsal/README.md",
+          "sourceBlob": "c0522913c6743ef098b7e9b0a314908e1b8ecaf9",
+          "lineStart": 3,
+          "lineEnd": 11
+        }
+      ]
+    },
+    {
+      "id": "docs",
+      "facts": [
+        {
+          "text": "The phase 70c edge-analysis script resolves exact domain patterns before wildcards and prefixes, then chooses the longest match. This is historical analysis, not a runtime authority.",
+          "sourceKind": "git",
+          "sourcePath": "docs/architecture/phase-plans/70c/edges.py",
+          "sourceBlob": "3b9b7a038de4bef72dfbd11f164cf4dcf42853e4",
+          "lineStart": 4,
+          "lineEnd": 19
+        }
+      ]
+    },
+    {
+      "id": "modules/app-dock",
+      "facts": [
+        {
+          "text": "MCP Dock and Linux workspace tools: the hooks that let an agent read and operate desktop apps over the Electron main channel.",
+          "sourceKind": "git",
+          "sourcePath": "modules/app-dock/README.md",
+          "sourceBlob": "4733021c4c76e5fdd3ffdd2d9c8fa6749b654714",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`createAppDockHooks` (`src/app-dock.ts`) and `createLinuxWorkspaceHooks` (`src/linux-workspace.ts`) take a `Transport` (`src/transport.ts`) to Electron main.",
+          "sourceKind": "git",
+          "sourcePath": "modules/app-dock/README.md",
+          "sourceBlob": "4733021c4c76e5fdd3ffdd2d9c8fa6749b654714",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "`AppDockTools.contribution` (`src/application-tools.ts`) registers both as core Tools on V2 and, through its `app-dock/linux-reaper` node, sends `linux.session.close` when a Session is deleted.",
+          "sourceKind": "git",
+          "sourcePath": "modules/app-dock/README.md",
+          "sourceBlob": "4733021c4c76e5fdd3ffdd2d9c8fa6749b654714",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/app-dock/package.json",
+          "sourceBlob": "86a5b92da8a1f099308b70c2ab30b8a44069ff11",
+          "lineStart": 18,
+          "lineEnd": 18
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 30000'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/app-dock/package.json",
+          "sourceBlob": "86a5b92da8a1f099308b70c2ab30b8a44069ff11",
+          "lineStart": 17,
+          "lineEnd": 17
+        }
+      ]
+    },
+    {
+      "id": "modules/atlas",
+      "facts": [
+        {
+          "text": "Atlas is a shared, grounded knowledge layer for a codebase. It lets an AI coding agent or a person ask _what is true about this code, and is it still true?_ and get a deterministic, drift-checked answer. It is content-addressed and git-native: a hashed structural index (BLAKE3 Merkle CAS) is read by scope, dependency blast radius and trigger. There are no embeddings and no RAG. The user guide is [docs/guides/atlas.md](../../docs/guides/atlas.md); this page is for people who change the code.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/README.md",
+          "sourceBlob": "9852e48a76c541cf4c530e6262fef1d3160edf2e",
+          "lineStart": 3,
+          "lineEnd": 7
+        },
+        {
+          "text": "Atlas keeps its own npm workspace (Node 20+, `package-lock.json`) inside the Orchestra repository and never depends on Orchestra code.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/README.md",
+          "sourceBlob": "9852e48a76c541cf4c530e6262fef1d3160edf2e",
+          "lineStart": 9,
+          "lineEnd": 10
+        },
+        {
+          "text": "`modules/maestro/coordination` consumes Atlas through `@orchestra/atlas-boundary` ([modules/atlas/boundary](./boundary/README.md)), the generated bundles that expose `.`, `./materialize`, `./native-header` and `./native-memory`. The Maestro context tool, the running-turn header and the memory tools are built on it (`src/v2/atlas-source.ts`, `src/v2/atlas-header-source.ts`, `src/v2/tools/atlas-memory.ts`).",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/README.md",
+          "sourceBlob": "9852e48a76c541cf4c530e6262fef1d3160edf2e",
+          "lineStart": 14,
+          "lineEnd": 17
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsc -b'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/package.json",
+          "sourceBlob": "49cf8584beca5e4c4a4a79e7f5e5468c506817d4",
+          "lineStart": 12,
+          "lineEnd": 12
+        },
+        {
+          "text": "The package-local 'test' script maps to 'vitest run'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/package.json",
+          "sourceBlob": "49cf8584beca5e4c4a4a79e7f5e5468c506817d4",
+          "lineStart": 13,
+          "lineEnd": 13
+        }
+      ]
+    },
+    {
+      "id": "modules/atlas/boundary",
+      "facts": [
+        {
+          "text": "Generated bundles that expose Atlas to Orchestra.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/boundary/README.md",
+          "sourceBlob": "8e6ed7004d0a19f627cb31571f8fe4511901cd6d",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "Generated JavaScript and `.d.ts` bundles built from the Atlas sources in `modules/atlas/packages`, which are not owned here.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/boundary/README.md",
+          "sourceBlob": "8e6ed7004d0a19f627cb31571f8fe4511901cd6d",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "Only `modules/atlas/boundary/script/build.ts` and the generated output live in this package.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/boundary/README.md",
+          "sourceBlob": "8e6ed7004d0a19f627cb31571f8fe4511901cd6d",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/boundary/package.json",
+          "sourceBlob": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+          "lineStart": 51,
+          "lineEnd": 51
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 30000'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/boundary/package.json",
+          "sourceBlob": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+          "lineStart": 52,
+          "lineEnd": 52
+        },
+        {
+          "text": "The package-local 'check:generated' script maps to 'bun script/build.ts --check'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/boundary/package.json",
+          "sourceBlob": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+          "lineStart": 50,
+          "lineEnd": 50
+        }
+      ]
+    },
+    {
+      "id": "modules/atlas/harness",
+      "facts": [
+        {
+          "text": "The gates, gate libraries and probes that keep Atlas's code, specs and docs honest. It is not part of the Atlas product: it reads the tree from the outside and fails the build when a claim and the code disagree. It lives inside the Orchestra repository with Atlas, and the product depends on the harness only as dev tooling.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/harness/README.md",
+          "sourceBlob": "245d641672331e9f41b03f6f6d22e4e9e3e10871",
+          "lineStart": 3,
+          "lineEnd": 5
+        },
+        {
+          "text": "`modules/atlas/package.json` exposes each gate as an npm script (`npm run layer-guard`, and so on).",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/harness/README.md",
+          "sourceBlob": "245d641672331e9f41b03f6f6d22e4e9e3e10871",
+          "lineStart": 9,
+          "lineEnd": 9
+        },
+        {
+          "text": "The `atlas` job in `.github/workflows/test.yml` runs them all on every change under `modules/atlas`, and `atlas-guard.yml` and `atlas-worklist.yml` run `own-snapshot-guard`. `modules/atlas/.github/workflows/ci.yml` is the standalone contract the host job mirrors.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/harness/README.md",
+          "sourceBlob": "245d641672331e9f41b03f6f6d22e4e9e3e10871",
+          "lineStart": 10,
+          "lineEnd": 12
+        }
+      ]
+    },
+    {
+      "id": "modules/atlas/packages/adapter-io",
+      "facts": [
+        {
+          "text": "The composition root: the raw adapters (filesystem, SCIP, AST, git, LLM command client and the durable on-disk store) and the governed doors, wired into one runtime. Nothing in the core imports it.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/adapter-io/README.md",
+          "sourceBlob": "99ad64782349771c09b52d169279ba571f6e0beb",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`src/index.ts` is a large barrel: `walkFileTree`, `readScip`, `createDiskStore`, the git sources (`git-history.ts`, `git-drift.ts`, `git-forge.ts`), `createCommandClient` and `loadModelConfig` (`llm.ts`, `model-config.ts`).",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/adapter-io/README.md",
+          "sourceBlob": "99ad64782349771c09b52d169279ba571f6e0beb",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "`src/compose.ts` builds the `ComposedRuntime`; `governed-emit*.ts` and `governed-link*.ts` are the write doors.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/adapter-io/README.md",
+          "sourceBlob": "99ad64782349771c09b52d169279ba571f6e0beb",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsc -b'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/adapter-io/package.json",
+          "sourceBlob": "a18f668a4aa10741bc8d9244425cf2c210423336",
+          "lineStart": 31,
+          "lineEnd": 31
+        }
+      ]
+    },
+    {
+      "id": "modules/atlas/packages/cli",
+      "facts": [
+        {
+          "text": "The `atlas` command line: a total argv parser that never throws, a dispatch to the wired handler, and a rendered verdict. It also holds the CLI-only drivers (mine, promote, review, ratify, ops and OKF export and import).",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/cli/README.md",
+          "sourceBlob": "23292013d378a9dbe9fb4a6ece7a90f2da71cc90",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`src/bin.ts` is the executable; `package.json` maps `bin.atlas` to `dist/src/bin.js`.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/cli/README.md",
+          "sourceBlob": "23292013d378a9dbe9fb4a6ece7a90f2da71cc90",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "`src/cli.ts` exports `main`; `src/map.ts` holds `COMMANDS` and the exit codes; `src/parse.ts`, `src/help.ts` and `src/render.ts` handle input and output.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/cli/README.md",
+          "sourceBlob": "23292013d378a9dbe9fb4a6ece7a90f2da71cc90",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsc -b'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/cli/package.json",
+          "sourceBlob": "a7fe61cdbb50429cd107b55c6f2458013fae0902",
+          "lineStart": 34,
+          "lineEnd": 34
+        }
+      ]
+    },
+    {
+      "id": "modules/atlas/packages/contracts",
+      "facts": [
+        {
+          "text": "The layer-0 vocabulary of Atlas: the shared types every other package builds on. It holds types only and no runtime logic, so it can be frozen before anything above it is written.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/contracts/README.md",
+          "sourceBlob": "43ad6c18303f7435d54b589836c3f406268e4871",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "Every other Atlas package, always through `import type`, which the compiler erases. That is why `wiring-guard` lists it as unreached by design. Nothing outside Atlas imports it.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/contracts/README.md",
+          "sourceBlob": "43ad6c18303f7435d54b589836c3f406268e4871",
+          "lineStart": 11,
+          "lineEnd": 11
+        },
+        {
+          "text": "Tests run on GitHub Actions, not locally. From the repository root: `bun run test:ci atlas [files]`.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/contracts/README.md",
+          "sourceBlob": "43ad6c18303f7435d54b589836c3f406268e4871",
+          "lineStart": 15,
+          "lineEnd": 15
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsc -b'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/contracts/package.json",
+          "sourceBlob": "4e89aca093bd8cd739fbd12f107d01fb5220268e",
+          "lineStart": 16,
+          "lineEnd": 16
+        }
+      ]
+    },
+    {
+      "id": "modules/atlas/packages/e2e",
+      "facts": [
+        {
+          "text": "The story-driven, in-process end-to-end suite. It has no `src/`: each test composes the real wired packages across their seams and asserts a user-level story (move-in, genesis mining, the truth gate, drift, write governance, retrieval budget, memory scoping, transport parity). Tests only.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/e2e/README.md",
+          "sourceBlob": "59888538fdc126b9cb00123c863ffed0e0597c72",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`test/s01-move-in.e2e.test.ts` through the other `test/s*.e2e.test.ts` stories.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/e2e/README.md",
+          "sourceBlob": "59888538fdc126b9cb00123c863ffed0e0597c72",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "Tests run on GitHub Actions, not locally. From the repository root: `bun run test:ci atlas [files]`.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/e2e/README.md",
+          "sourceBlob": "59888538fdc126b9cb00123c863ffed0e0597c72",
+          "lineStart": 15,
+          "lineEnd": 15
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsc -b'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/e2e/package.json",
+          "sourceBlob": "e192f8bffb060e9584b680da0d60a74ead303c57",
+          "lineStart": 9,
+          "lineEnd": 9
+        }
+      ]
+    },
+    {
+      "id": "modules/atlas/packages/e2e-blackbox",
+      "facts": [
+        {
+          "text": "The black-box suite. It drives the built `atlas` binary as a subprocess and the `atlas-mcp` server over real MCP stdio against temporary git repositories, with no in-process shortcut, so it needs the packages built first. Tests only.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/e2e-blackbox/README.md",
+          "sourceBlob": "80048be9c7470d4e19c6dd17617b3abfc6866c24",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`src/harness.ts` holds the subprocess, SCIP fixture and MCP client plumbing.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/e2e-blackbox/README.md",
+          "sourceBlob": "80048be9c7470d4e19c6dd17617b3abfc6866c24",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "`test/*.blackbox.test.ts` are the stories; it runs under its own vitest config (see the note in `modules/atlas/vitest.config.ts`).",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/e2e-blackbox/README.md",
+          "sourceBlob": "80048be9c7470d4e19c6dd17617b3abfc6866c24",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsc -b'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/e2e-blackbox/package.json",
+          "sourceBlob": "5e7425adbb29116606daf98a79f7b678567ef3a3",
+          "lineStart": 9,
+          "lineEnd": 9
+        }
+      ]
+    },
+    {
+      "id": "modules/atlas/packages/genesis",
+      "facts": [
+        {
+          "text": "The one-time cold-start miner, layer 8. It seeds Atlas onto an existing repository: a deterministic no-LLM scan and rank, a budgeted grounded proposal, mechanical admission, and candidate-only writes. The model enters at one step only, and a person ratifies the contested facts.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/genesis/README.md",
+          "sourceBlob": "f09b31764d3911ea5875e6fb16dc29c01c4ad42f",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`src/index.ts` exports `extract`, the admission legs (`admit-harness.ts`, `admit-transition.ts`, `admit-test-vacuity.ts`, `admit-negation.ts`, `admit-relation.ts`), `rank`, `run-controller`, `seed` and the types in `types.ts`.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/genesis/README.md",
+          "sourceBlob": "f09b31764d3911ea5875e6fb16dc29c01c4ad42f",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "The `verify-*` modules implement the `verify-fact` oracles.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/genesis/README.md",
+          "sourceBlob": "f09b31764d3911ea5875e6fb16dc29c01c4ad42f",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsc -b'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/genesis/package.json",
+          "sourceBlob": "7a2a4b5d55d149d988a34e32f010df65a4ca8c8e",
+          "lineStart": 23,
+          "lineEnd": 23
+        }
+      ]
+    },
+    {
+      "id": "modules/atlas/packages/grounding",
+      "facts": [
+        {
+          "text": "The trust primitive, layer 3. A fact is grounded only when it is anchored to a real structural unit. Drift is subtree-hash equality (`FRESH` or `DRIFTED`, never line ranges), and the truth gate holds only when a fact is grounded and fresh, failing closed.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/grounding/README.md",
+          "sourceBlob": "2cbdddf04ad7efe45ab1f17210cc926f9ff5b61d",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`src/index.ts` exports the gate (`gate.ts`), the emit guard (`emit-guard.ts`), `subtreeHash` (`subtree.ts`), spans (`span.ts`), drift detection (`drift.ts`), transitive freshness (`freshness.ts`) and the anchor builder `ground()` (`ground.ts`).",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/grounding/README.md",
+          "sourceBlob": "2cbdddf04ad7efe45ab1f17210cc926f9ff5b61d",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "`knowledge`, `tools` and `adapter-io`. Only Atlas's own packages use it.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/grounding/README.md",
+          "sourceBlob": "2cbdddf04ad7efe45ab1f17210cc926f9ff5b61d",
+          "lineStart": 11,
+          "lineEnd": 11
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsc -b'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/grounding/package.json",
+          "sourceBlob": "5e4d273e2b29e1ba719ffb4af899506b12227803",
+          "lineStart": 21,
+          "lineEnd": 21
+        }
+      ]
+    },
+    {
+      "id": "modules/atlas/packages/index",
+      "facts": [
+        {
+          "text": "The structural index, layer 2: a deterministic, no-LLM build of the file tree plus SCIP output into three axis views (spatial, territory, dependency), a Merkle rollup, the dependency blast radius (reverse closure) and the standing T0 coverage gate. Objects land in the content-addressed store.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/index/README.md",
+          "sourceBlob": "af43f00b286ce30a0685edb8fd2ba024cce1b68c",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`src/index.ts` re-exports `build` (`build.ts`), the dependency graph (`depgraph.ts`), `rollup`, `fold`, `resolve`, `territory` and `territory-catalog`, the `unit-*` readers, `own-impact` and the CAS index (`cas.ts`).",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/index/README.md",
+          "sourceBlob": "af43f00b286ce30a0685edb8fd2ba024cce1b68c",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "`grounding`, `knowledge`, `retrieval`, `genesis` and `adapter-io`. Only Atlas's own packages use it.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/index/README.md",
+          "sourceBlob": "af43f00b286ce30a0685edb8fd2ba024cce1b68c",
+          "lineStart": 11,
+          "lineEnd": 11
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsc -b'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/index/package.json",
+          "sourceBlob": "e4b2304524e68731eb396e5efd8ee6fa1600122b",
+          "lineStart": 20,
+          "lineEnd": 20
+        }
+      ]
+    },
+    {
+      "id": "modules/atlas/packages/kernel",
+      "facts": [
+        {
+          "text": "The sealed identity seam, layer 1. All hashing in Atlas goes through it: the BLAKE3 content address (`id`, `canonicalForm`), the single content-addressed store, the append-only event log and the convergent fold and merge.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/kernel/README.md",
+          "sourceBlob": "89cf753db8403bda08535e113c74c04bc7b53669",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`src/index.ts` exports `createStore`, `id`, `canonicalForm`, the default encoder (`encoder.ts`), the event log (`log.ts`), `fold` and merge (`fold.ts`), the open-JSON export and import (`portable.ts`) and the JSONL log form (`jsonl.ts`).",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/kernel/README.md",
+          "sourceBlob": "89cf753db8403bda08535e113c74c04bc7b53669",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "`src/brand.ts` holds the only sanctioned casts for `Hash`, `SubtreeHash` and `NodeKey`.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/kernel/README.md",
+          "sourceBlob": "89cf753db8403bda08535e113c74c04bc7b53669",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsc -b'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/kernel/package.json",
+          "sourceBlob": "1799fc90de0718d074ea15e054ab3d4ea280e213",
+          "lineStart": 19,
+          "lineEnd": 19
+        }
+      ]
+    },
+    {
+      "id": "modules/atlas/packages/knowledge",
+      "facts": [
+        {
+          "text": "The Knowledge kind of Atlas, layer 4: the shared, project-level truth. It owns the fact lifecycle: grounded emit, status recompute, drift reconcile, write routing (every write is an upsert), authorization, tier ratification and `sameAs` links.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/knowledge/README.md",
+          "sourceBlob": "d7937932e881ba5c8d5626ff0e53e8135dc0844e",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`src/types.ts` holds the fact data model; `negation-types.ts`, `transition-types.ts` and `test-vacuity-types.ts` define the extra fact families.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/knowledge/README.md",
+          "sourceBlob": "d7937932e881ba5c8d5626ff0e53e8135dc0844e",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "`retrieval`, `memory`, `tools`, `genesis`, `adapter-io` and `cli`. Only Atlas's own packages use it.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/knowledge/README.md",
+          "sourceBlob": "d7937932e881ba5c8d5626ff0e53e8135dc0844e",
+          "lineStart": 12,
+          "lineEnd": 12
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsc -b'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/knowledge/package.json",
+          "sourceBlob": "0e706f1c80b6481c92520ca0e7d2870adb990fe5",
+          "lineStart": 22,
+          "lineEnd": 22
+        }
+      ]
+    },
+    {
+      "id": "modules/atlas/packages/mcp-server",
+      "facts": [
+        {
+          "text": "The `atlas-mcp` bin: a standalone MCP server over stdio for the Atlas product surface. It composes the Atlas runtime for the repository at the working directory and serves its tools to any MCP client.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/mcp-server/README.md",
+          "sourceBlob": "e6a314a6362010c0ae3f82c1e8a105367308912b",
+          "lineStart": 3,
+          "lineEnd": 4
+        },
+        {
+          "text": "Orchestra consumes Atlas in-process, not through `atlas-mcp`. Its native tools run inside the Orchestra process: `atlas_context` (`catalog` and `unit`) reads through `modules/maestro/coordination/src/v2/tools/atlas.ts`, and `atlas_memory_recall` / `atlas_memory_emit` use the generated `@orchestra/atlas-boundary` bundles (`modules/atlas/boundary`, exports `./native-memory` and `./native-header`). No Orchestra source starts or connects to the `atlas-mcp` bin.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/mcp-server/README.md",
+          "sourceBlob": "e6a314a6362010c0ae3f82c1e8a105367308912b",
+          "lineStart": 8,
+          "lineEnd": 12
+        },
+        {
+          "text": "The Atlas e2e harness (`modules/atlas/packages/e2e-blackbox`) runs the built `atlas-mcp` bin over real MCP stdio against temporary git repositories.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/mcp-server/README.md",
+          "sourceBlob": "e6a314a6362010c0ae3f82c1e8a105367308912b",
+          "lineStart": 16,
+          "lineEnd": 17
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsc -b'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/mcp-server/package.json",
+          "sourceBlob": "5a5b4a3cc091992016b1f359e8d62a6c88756add",
+          "lineStart": 30,
+          "lineEnd": 30
+        }
+      ]
+    },
+    {
+      "id": "modules/atlas/packages/memory",
+      "facts": [
+        {
+          "text": "The Memory kind of Atlas, layer 6: per-seat, scoped memory, kept apart from Knowledge by a fail-closed partition. It injects only a seat's own memory, ranks project rules, keeps the orchestrator logbook and builds the Awareness and Orientation slabs.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/memory/README.md",
+          "sourceBlob": "92a9395bd923ec816304e18a90386e17c1f1f87d",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`src/index.ts` exports inject and recall (`inject.ts`), the partition gate (`kinds.ts`), `awareness.ts`, `orient.ts`, `rules.ts`, `logbook.ts`, `template.ts` (templated writes), `portable.ts` (export with the scan gate) and `respawn.ts`.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/memory/README.md",
+          "sourceBlob": "92a9395bd923ec816304e18a90386e17c1f1f87d",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "`tools`, `genesis`, `adapter-io`, `cli` and `mcp-server`. Only Atlas's own packages use it.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/memory/README.md",
+          "sourceBlob": "92a9395bd923ec816304e18a90386e17c1f1f87d",
+          "lineStart": 11,
+          "lineEnd": 11
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsc -b'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/memory/package.json",
+          "sourceBlob": "2a8781c17f14b1a3f951e10d2cd9e87e44e4d22c",
+          "lineStart": 22,
+          "lineEnd": 22
+        }
+      ]
+    },
+    {
+      "id": "modules/atlas/packages/persist",
+      "facts": [
+        {
+          "text": "The durable side of Atlas, layer 2: git-native durability, provenance and re-spawn. It assembles the portable store source, rebuilds state from git history, scrubs secrets before anything is written, meters usage and shows read-only version diffs.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/persist/README.md",
+          "sourceBlob": "13e7969c2842bd2499e4c4fb8f37627be819b5b9",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`src/index.ts` exports the portable source (`clone`, `exportStore`, `importStore`, `src/source.ts`) and reconstruction and rewind (`reconstruct`, `replayEvents`, `rewind`, `archive`, `src/reconstruct.ts`).",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/persist/README.md",
+          "sourceBlob": "13e7969c2842bd2499e4c4fb8f37627be819b5b9",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "Also `scrub.ts` (secret scrub), `provenance.ts`, `metering.ts`, `transcript-store.ts`, `host-adapter.ts` and `diff.ts`.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/persist/README.md",
+          "sourceBlob": "13e7969c2842bd2499e4c4fb8f37627be819b5b9",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsc -b'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/persist/package.json",
+          "sourceBlob": "9c4c657b599d6e067247e63259230033e9354100",
+          "lineStart": 20,
+          "lineEnd": 20
+        }
+      ]
+    },
+    {
+      "id": "modules/atlas/packages/retrieval",
+      "facts": [
+        {
+          "text": "Bounded context assembly, layer 5. Relevance comes from the hashed structural index, never from embeddings: a deterministic `relate()`, a capped pack (T0 first, then T1 by rank), the per-unit Own pack, the injection-ceiling drop order and the off-atlas miss oracle.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/retrieval/README.md",
+          "sourceBlob": "6763f50301432dae47543a5867ba7211bd890a42",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`src/index.ts` exports `relate`, the pack (`pack.ts`), `OwnPack` (`own.ts`), the Own artifact, coverage and snapshot modules, `poke`, `drop`, the hits ledger (`ledger.ts`) and `offatlas`.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/retrieval/README.md",
+          "sourceBlob": "6763f50301432dae47543a5867ba7211bd890a42",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "`src/host-context.ts` is also bundled into the Orchestra boundary (`modules/atlas/boundary`).",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/retrieval/README.md",
+          "sourceBlob": "6763f50301432dae47543a5867ba7211bd890a42",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsc -b'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/retrieval/package.json",
+          "sourceBlob": "f59d414ae65ceec9b744d84b487aad260a08c7fa",
+          "lineStart": 22,
+          "lineEnd": 22
+        }
+      ]
+    },
+    {
+      "id": "modules/atlas/packages/tools",
+      "facts": [
+        {
+          "text": "The governed public surface, layer 7. One pure, total handler serves the governance tools (`atlas-init`, `atlas-query`, `atlas-emit`, `atlas-reconcile`, `atlas-link`) plus the read-only views. Every write passes one of the two governed doors, `atlas-emit` or `atlas-link`.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/tools/README.md",
+          "sourceBlob": "9e337004e5800ad72f744f4f9de18e263c8ce97b",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`src/handler.ts` holds the handler and the frozen `WRITE_PATHS`, `GOVERNANCE_SURFACE` and `READ_SURFACE` constants.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/tools/README.md",
+          "sourceBlob": "9e337004e5800ad72f744f4f9de18e263c8ce97b",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "`src/index.ts` also exports `emit`, `query`, `reconcile`, `doctor`, `draft`, `check`, `anchors`, `slots`, `push` and the transport types.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/tools/README.md",
+          "sourceBlob": "9e337004e5800ad72f744f4f9de18e263c8ce97b",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsc -b'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/atlas/packages/tools/package.json",
+          "sourceBlob": "9d0d62b42e43f56afb1352c6ae31450ca2aab060",
+          "lineStart": 25,
+          "lineEnd": 25
+        }
+      ]
+    },
+    {
+      "id": "modules/capability-assets",
+      "facts": [
+        {
+          "text": "Data-only source packages for Orchestra's built-in capabilities. It records, for each capability asset that was adapted from an upstream project (Hermes and OpenClaw, both MIT), where it came from, which native tool names it maps to, and where its adapted content lives. It is not a runtime package: nothing registers tools from it.",
+          "sourceKind": "git",
+          "sourcePath": "modules/capability-assets/README.md",
+          "sourceBlob": "c0c1f947e9ced6e7c67e5b113927272e2b2ec849",
+          "lineStart": 3,
+          "lineEnd": 5
+        },
+        {
+          "text": "`src/catalog.ts` exports `CapabilityAssetCatalog.all`, the closed list of 32 entries: A01 to A12 skills, A13 to A24 provider packs, A25 to A32 native sources. Each entry has its upstream repository, pinned SHA, source paths, `nativeNames` (the tool IDs it maps to, such as the shared `service_*` tools) and a package-relative `destination`.",
+          "sourceKind": "git",
+          "sourcePath": "modules/capability-assets/README.md",
+          "sourceBlob": "c0c1f947e9ced6e7c67e5b113927272e2b2ec849",
+          "lineStart": 9,
+          "lineEnd": 11
+        },
+        {
+          "text": "`src/providers.ts` holds the provider endpoint, transport, auth kind and default tool-exclusion presets for A13 to A24.",
+          "sourceKind": "git",
+          "sourcePath": "modules/capability-assets/README.md",
+          "sourceBlob": "c0c1f947e9ced6e7c67e5b113927272e2b2ec849",
+          "lineStart": 12,
+          "lineEnd": 12
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/capability-assets/package.json",
+          "sourceBlob": "af6ad590fbda4072e1ec499bd763f47773c20321",
+          "lineStart": 12,
+          "lineEnd": 12
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 30000 --only-failures'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/capability-assets/package.json",
+          "sourceBlob": "af6ad590fbda4072e1ec499bd763f47773c20321",
+          "lineStart": 13,
+          "lineEnd": 13
+        }
+      ]
+    },
+    {
+      "id": "modules/continuity",
+      "facts": [
+        {
+          "text": "Engine-neutral continuity helpers: transcript aliases, archive search, dry transport, raw payloads, request sources and masking.",
+          "sourceKind": "git",
+          "sourcePath": "modules/continuity/README.md",
+          "sourceBlob": "b88849de23124fe819fd63d73325856eae5f3bfe",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`src/v2` holds the V2 strategy: it replaces core Session compaction (`ContinuityStrategy`) and adds the `context_recall` and `context_compact` tools (`ContinuityTools`). `alias.ts`, `archive.ts` and `masking.ts` support them.",
+          "sourceKind": "git",
+          "sourcePath": "modules/continuity/README.md",
+          "sourceBlob": "b88849de23124fe819fd63d73325856eae5f3bfe",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "`src/archive-search.ts` ranks archived chunks by lexical match; `src/masking-rules.ts` holds the rules for which tool output stays verbatim.",
+          "sourceKind": "git",
+          "sourcePath": "modules/continuity/README.md",
+          "sourceBlob": "b88849de23124fe819fd63d73325856eae5f3bfe",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/continuity/package.json",
+          "sourceBlob": "bb466f5945a5cbe08473925bbf9f2eb351abe8e3",
+          "lineStart": 14,
+          "lineEnd": 14
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 30000'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/continuity/package.json",
+          "sourceBlob": "bb466f5945a5cbe08473925bbf9f2eb351abe8e3",
+          "lineStart": 15,
+          "lineEnd": 15
+        }
+      ]
+    },
+    {
+      "id": "modules/engine-adapters/claude-code",
+      "facts": [
+        {
+          "text": "The Claude Code engine adapter: SDK process lifetime, executable lookup, transcripts and host options.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/claude-code/README.md",
+          "sourceBlob": "111123be6912dd354673f00a9cd3a54cd9e69643",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`src/sdk.ts` is the single spawn seam (`processLifetime`) and keeps the `claude_code` preset. `src/executable.ts` finds the executable and reads the SDK pin from this manifest. `src/transcript.ts` and `src/host/options.ts` cover transcripts and host options.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/claude-code/README.md",
+          "sourceBlob": "111123be6912dd354673f00a9cd3a54cd9e69643",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "`src/v2/host.ts` is the V2 `ExecutionHost`: Orchestra runs on Claude Code as a meta-harness (short preset append, context through the `UserPromptSubmit` hook, seats dispatched through Orchestra's `task` as child Sessions, as in normal mode). `src/v2/account.ts` and `src/v2/login.ts` handle the account and login.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/claude-code/README.md",
+          "sourceBlob": "111123be6912dd354673f00a9cd3a54cd9e69643",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/claude-code/package.json",
+          "sourceBlob": "6d01691f6d9879e3eaaede46293cffa91b56012a",
+          "lineStart": 19,
+          "lineEnd": 19
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 30000'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/claude-code/package.json",
+          "sourceBlob": "6d01691f6d9879e3eaaede46293cffa91b56012a",
+          "lineStart": 18,
+          "lineEnd": 18
+        }
+      ]
+    },
+    {
+      "id": "modules/engine-adapters/common",
+      "facts": [
+        {
+          "text": "Shared ACP transport for Plugin Mode: connection negotiation, exact session resume, configuration selection, cancellation and the scoped byte-stream bridge over AppProcess/Omni. Not an ExecutionHost and does not register, install, authenticate or qualify any provider.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/common/README.md",
+          "sourceBlob": "c8d1b021b867fd7573e960d0cdd15f319e4f8194",
+          "lineStart": 5,
+          "lineEnd": 5
+        },
+        {
+          "text": "`./acp-session`: one native conversation over caller-owned byte streams; the adapter chooses exact model/thought-level/mode values and receives native notifications. Optional qualified permission decisions are correlated to the raw envelope and the same active native Session.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/common/README.md",
+          "sourceBlob": "c8d1b021b867fd7573e960d0cdd15f319e4f8194",
+          "lineStart": 9,
+          "lineEnd": 9
+        },
+        {
+          "text": "`./acp-process`: ACP setup and use over an internal protocol-neutral NDJSON subprocess bridge, with a resolved executable, fixed trusted arguments and caller-owned environment. The bridge enforces a 4 MiB per-line byte budget in each direction, independent of the SDK, and fails the owning scope when the budget or input pipe fails.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/common/README.md",
+          "sourceBlob": "c8d1b021b867fd7573e960d0cdd15f319e4f8194",
+          "lineStart": 10,
+          "lineEnd": 10
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/common/package.json",
+          "sourceBlob": "2cd2b1cde88891a1c940755d620af07780e89bca",
+          "lineStart": 21,
+          "lineEnd": 21
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 30000'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/common/package.json",
+          "sourceBlob": "2cd2b1cde88891a1c940755d620af07780e89bca",
+          "lineStart": 20,
+          "lineEnd": 20
+        }
+      ]
+    },
+    {
+      "id": "modules/engine-adapters/gemini",
+      "facts": [
+        {
+          "text": "Gemini Plugin Mode runs the standalone Antigravity CLI `agy` through its ACP subprocess protocol. The CLI owns cached native authentication, its prompt components, model requests and native conversation. Orchestra keeps the existing Core Session, canonical project context, offered tools, authorization, execution/settlement and durable delivery. The [production record](../../../docs/specs/plugin-mode/production-delivery.md) records the supported configuration and exact evidence; the [setup guide](../../../docs/guides/gemini-plugin-mode.md) describes installation and use.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/gemini/README.md",
+          "sourceBlob": "090de0dbc388d7bcbef5601c4050682cf8c532d0",
+          "lineStart": 5,
+          "lineEnd": 5
+        },
+        {
+          "text": "The [host](src/host.ts) uses one [global runtime owner](src/product-runtime.ts), captures the installed executable/environment and binds each turn to its own native workspace and the canonical Core Session. The supported CLI version is **1.5.29**. Native auto-update is disabled for the owned invocation; executable identity drift refuses another handoff. The current model policy uses exact Google catalog ID/native selector equality and variantless requests; there are no inferred aliases or API option translations.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/gemini/README.md",
+          "sourceBlob": "090de0dbc388d7bcbef5601c4050682cf8c532d0",
+          "lineStart": 9,
+          "lineEnd": 9
+        },
+        {
+          "text": "An installed host may attempt its actual managed ACP setup while authentication is unknown. The UI preserves that observed status rather than manufacturing a sign-in. Only the same bound Session's successful setup or its typed authentication-required error updates authentication. Ordinary account polling does not start ACP sessions. Native sign-in remains an external official CLI operation, and setup success is not proof of current subscription entitlement or model inference.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/gemini/README.md",
+          "sourceBlob": "090de0dbc388d7bcbef5601c4050682cf8c532d0",
+          "lineStart": 11,
+          "lineEnd": 11
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/gemini/package.json",
+          "sourceBlob": "e911b69c2b719aaccc5f41e17685ada3506dc9ab",
+          "lineStart": 17,
+          "lineEnd": 17
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 30000'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/gemini/package.json",
+          "sourceBlob": "e911b69c2b719aaccc5f41e17685ada3506dc9ab",
+          "lineStart": 16,
+          "lineEnd": 16
+        }
+      ]
+    },
+    {
+      "id": "modules/engine-adapters/glm",
+      "facts": [
+        {
+          "text": "The [CLI product composition](../../../apps/cli/src/host.ts) registers `glm` through `ZCodeHost`. The host has a global installed-runtime/account owner and executes through Orchestra's pinned composition of the standalone ZCode CLI. See [GLM installation and setup](../../../docs/guides/plugin-mode.md) for the complete source-build route, server environment, native sign-in and model selection.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/glm/README.md",
+          "sourceBlob": "bc175cf814afb5ea14ee6087a37219111a2d2d14",
+          "lineStart": 5,
+          "lineEnd": 5
+        },
+        {
+          "text": "This source integration was merged in [PR #2003](https://github.com/gustavomhss/hugr-orchestra/pull/2003). The [production delivery record](../../../docs/specs/plugin-mode/production-delivery.md) contains the applicable validation receipts and release scope. The archived receipts below retain their original scope. No authenticated real-service turn or live subscription entitlement is claimed.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/glm/README.md",
+          "sourceBlob": "bc175cf814afb5ea14ee6087a37219111a2d2d14",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "[The runtime](src/runtime.ts) captures the server owner's environment and uses trusted absolute executable discovery. `ORCHESTRA_ZCODE_EXECUTABLE` selects the wrapper; `ORCHESTRA_ZCODE_CLI_EXECUTABLE` selects the stock CLI for doctor/login. `ORCHESTRA_ZCODE_ACCOUNT_TYPE` selects `zai` or `bigmodel`, with `zai` as the default. Both native paths retain one persistent `ZCODE_DATA_BASE_DIR`, defaulting to the server user's home. Orchestra does not read native credential files.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/glm/README.md",
+          "sourceBlob": "bc175cf814afb5ea14ee6087a37219111a2d2d14",
+          "lineStart": 11,
+          "lineEnd": 11
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/glm/package.json",
+          "sourceBlob": "f86869a2017603790e61f5ee0edc2258cd69c9d7",
+          "lineStart": 14,
+          "lineEnd": 14
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 30000'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/engine-adapters/glm/package.json",
+          "sourceBlob": "f86869a2017603790e61f5ee0edc2258cd69c9d7",
+          "lineStart": 13,
+          "lineEnd": 13
+        }
+      ]
+    },
+    {
+      "id": "modules/janitor",
+      "facts": [
+        {
+          "text": "Janitor scans the data directory for growth, keeps the latest report and hands each report to a host-supplied sink.",
+          "sourceKind": "git",
+          "sourcePath": "modules/janitor/README.md",
+          "sourceBlob": "98c7e605b2bc954f39eef51a97a18fa077ee7a3f",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "The scan (`src/scan.ts`) reads only: it runs an allowlist of read-only commands (`ps`, `df`, `du`, `lsof`, `docker`, `git`, and a few platform ones) and never deletes or kills anything.",
+          "sourceKind": "git",
+          "sourcePath": "modules/janitor/README.md",
+          "sourceBlob": "98c7e605b2bc954f39eef51a97a18fa077ee7a3f",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "`src/scheduler.ts` and `src/thresholds.ts` decide when to scan and how severe a finding is; `src/report-state.ts` keeps the latest report; `src/bootstrap.ts` starts the loop.",
+          "sourceKind": "git",
+          "sourcePath": "modules/janitor/README.md",
+          "sourceBlob": "98c7e605b2bc954f39eef51a97a18fa077ee7a3f",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/janitor/package.json",
+          "sourceBlob": "2ceb95ef74f2ef9ac716b48c472cac0d15575b16",
+          "lineStart": 14,
+          "lineEnd": 14
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 30000'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/janitor/package.json",
+          "sourceBlob": "2ceb95ef74f2ef9ac716b48c472cac0d15575b16",
+          "lineStart": 13,
+          "lineEnd": 13
+        }
+      ]
+    },
+    {
+      "id": "modules/maestro/arsenal",
+      "facts": [
+        {
+          "text": "The tool catalog Maestro uses to plan and govern work: decomposition, conflict maps, contract freezing, wave scheduling, repository onboarding, and governance checks (acceptance, usage and cost, repository hygiene, completion contracts). Each tool is a bounded, schema-validated operation with declared effects (`read`, `write`, `process`). Results are advice: the host owns permissions, process execution and completion evaluation.",
+          "sourceKind": "git",
+          "sourcePath": "modules/maestro/arsenal/README.md",
+          "sourceBlob": "681342baea6566dc438f3ba1393f593cbfbdd8c2",
+          "lineStart": 3,
+          "lineEnd": 6
+        },
+        {
+          "text": "`packages/core/src/tool/maestro-arsenal.ts` exposes it to the native Maestro seat as `maestro_arsenal_catalog`, `maestro_arsenal_describe` and `maestro_arsenal_execute`, loading the package lazily (`maestro-arsenal-omni.ts`). It binds the context, authorization and process runner.",
+          "sourceKind": "git",
+          "sourcePath": "modules/maestro/arsenal/README.md",
+          "sourceBlob": "681342baea6566dc438f3ba1393f593cbfbdd8c2",
+          "lineStart": 10,
+          "lineEnd": 12
+        },
+        {
+          "text": "`modules/maestro/coordination` supplies the host observations and native bindings (`modules/maestro/coordination/src/arsenal-native.ts` and `arsenal-observations.ts`). How Maestro uses the tools is in [the Maestro guide](../../../docs/guides/maestro.md).",
+          "sourceKind": "git",
+          "sourcePath": "modules/maestro/arsenal/README.md",
+          "sourceBlob": "681342baea6566dc438f3ba1393f593cbfbdd8c2",
+          "lineStart": 13,
+          "lineEnd": 14
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/maestro/arsenal/package.json",
+          "sourceBlob": "a50f9b80bcd1b29248857274d2a277141404156c",
+          "lineStart": 13,
+          "lineEnd": 13
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 30000'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/maestro/arsenal/package.json",
+          "sourceBlob": "a50f9b80bcd1b29248857274d2a277141404156c",
+          "lineStart": 12,
+          "lineEnd": 12
+        }
+      ]
+    },
+    {
+      "id": "modules/maestro/coordination",
+      "facts": [
+        {
+          "text": "Maestro coordination: the seat roster and seats, governance records and the Arsenal native safety contribution.",
+          "sourceKind": "git",
+          "sourcePath": "modules/maestro/coordination/README.md",
+          "sourceBlob": "6e5c80ad400e4aa811a90605a98b50a34600b542",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "Seats are named by id, never by display name. `src/roster.ts` is the roster; `src/seats` defines each seat (`archie`, `backend`, `billy`, `frankie`, `jimmy`, `live`, `lucy`, `patty`, `rosie`) with its prompt in `src/seats/prompt`.",
+          "sourceKind": "git",
+          "sourcePath": "modules/maestro/coordination/README.md",
+          "sourceBlob": "6e5c80ad400e4aa811a90605a98b50a34600b542",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "`src/v2` holds the V2 tools, seats service, workflow and governance code; `src/arsenal-*.ts` is the Arsenal contribution; `src/governed-task.ts`, `src/approval.ts` and `src/work-contract.ts` define governed work.",
+          "sourceKind": "git",
+          "sourcePath": "modules/maestro/coordination/README.md",
+          "sourceBlob": "6e5c80ad400e4aa811a90605a98b50a34600b542",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/maestro/coordination/package.json",
+          "sourceBlob": "d694791971ce0d0be02d2cfe441c28395b7e644a",
+          "lineStart": 34,
+          "lineEnd": 34
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 30000'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/maestro/coordination/package.json",
+          "sourceBlob": "d694791971ce0d0be02d2cfe441c28395b7e644a",
+          "lineStart": 33,
+          "lineEnd": 33
+        }
+      ]
+    },
+    {
+      "id": "modules/rag-studio",
+      "facts": [
+        {
+          "text": "Admitted-document studio. Word search, the cut, and the four lights. Embedding stays off. Project source stays out.",
+          "sourceKind": "git",
+          "sourcePath": "modules/rag-studio/README.md",
+          "sourceBlob": "aee5b1f3b6f12e2f998f1a7b82f4ecd28bdf7a0d",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "Behavior lives in `modules/rag-studio/src`, one file per work package in `docs/specs/rag-studio/work-packages.md`.",
+          "sourceKind": "git",
+          "sourcePath": "modules/rag-studio/README.md",
+          "sourceBlob": "aee5b1f3b6f12e2f998f1a7b82f4ecd28bdf7a0d",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "`src/context.ts` is the lead-owned store. Work packages import it and do not edit it.",
+          "sourceKind": "git",
+          "sourcePath": "modules/rag-studio/README.md",
+          "sourceBlob": "aee5b1f3b6f12e2f998f1a7b82f4ecd28bdf7a0d",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/rag-studio/package.json",
+          "sourceBlob": "420603033b4159579b36d926e72d5d61d10328fc",
+          "lineStart": 14,
+          "lineEnd": 14
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 30000'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/rag-studio/package.json",
+          "sourceBlob": "420603033b4159579b36d926e72d5d61d10328fc",
+          "lineStart": 13,
+          "lineEnd": 13
+        }
+      ]
+    },
+    {
+      "id": "modules/relay",
+      "facts": [
+        {
+          "text": "Relay evaluates ordered work-package checklists at agent stop boundaries or through `bin/relay-gate`. Deterministic commands decide acceptance; a hash-chained ledger records controls and outcomes. Acceptance covers what those commands check. It exists so an agent cannot declare a work package done: the checklist commands decide, and the ledger lets anyone audit the result afterwards. The user guide is [docs/guides/relay.md](https://github.com/gustavomhss/hugr-orchestra/blob/dev/docs/guides/relay.md).",
+          "sourceKind": "git",
+          "sourcePath": "modules/relay/README.md",
+          "sourceBlob": "cd560185711063570400578596daa387f98c841f",
+          "lineStart": 5,
+          "lineEnd": 9
+        },
+        {
+          "text": "Orchestra core wraps it in `packages/core/src/relay*.ts` (workflow binding, step evaluation, hook install and recovery).",
+          "sourceKind": "git",
+          "sourcePath": "modules/relay/README.md",
+          "sourceBlob": "cd560185711063570400578596daa387f98c841f",
+          "lineStart": 13,
+          "lineEnd": 14
+        },
+        {
+          "text": "The server exposes it through the `relay-run`, `relay-document` and `relay-hook` handlers in `packages/server/src/handlers/`.",
+          "sourceKind": "git",
+          "sourcePath": "modules/relay/README.md",
+          "sourceBlob": "cd560185711063570400578596daa387f98c841f",
+          "lineStart": 15,
+          "lineEnd": 16
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/relay/package.json",
+          "sourceBlob": "6365d9a29d5d708a8286b63afed8971674277d90",
+          "lineStart": 39,
+          "lineEnd": 39
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 30000'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "modules/relay/package.json",
+          "sourceBlob": "6365d9a29d5d708a8286b63afed8971674277d90",
+          "lineStart": 38,
+          "lineEnd": 38
+        }
+      ]
+    },
+    {
+      "id": "modules/relay/lib/orchestra_relay",
+      "facts": [
+        {
+          "text": "Verifiable gates for LangGraph graphs, in one line. A gated node gets an optional human approval before it runs, a check after it, a bounded retry, and a hash-chained ledger that `relay verify` checks.",
+          "sourceKind": "git",
+          "sourcePath": "modules/relay/lib/orchestra_relay/README.md",
+          "sourceBlob": "1e6f48baf325fa79fd440dc45a45f59005c5d8a9",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "A runnable version is in [examples/quickstart.py](examples/quickstart.py).",
+          "sourceKind": "git",
+          "sourcePath": "modules/relay/lib/orchestra_relay/README.md",
+          "sourceBlob": "1e6f48baf325fa79fd440dc45a45f59005c5d8a9",
+          "lineStart": 29,
+          "lineEnd": 29
+        },
+        {
+          "text": "`check`: a shell command run from the project root; exit code 0 passes. A failure retries the node until `retries` (default 3) attempts are used, then the run escalates and ends.",
+          "sourceKind": "git",
+          "sourcePath": "modules/relay/lib/orchestra_relay/README.md",
+          "sourceBlob": "1e6f48baf325fa79fd440dc45a45f59005c5d8a9",
+          "lineStart": 37,
+          "lineEnd": 37
+        }
+      ]
+    },
+    {
+      "id": "modules/specialists/archie",
+      "facts": [
+        {
+          "text": "Authored skill trees for the native `archie` seat (product, architecture, specification and planning): `archie-plan`, `archie-work-package`, `archie-workflow`, and `archie-hook`, each a tree of `SKILL.md` nodes. This is an asset module, not a published package, and holds no code.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/archie/README.md",
+          "sourceBlob": "88df3ea2fc389a1dc234114901a486df927720c0",
+          "lineStart": 3,
+          "lineEnd": 5
+        },
+        {
+          "text": "`Seats.skillSource(\"archie\")` (`modules/maestro/coordination/src/seats/seat.ts`) resolves `skills/` here. The seat definition in `modules/maestro/coordination/src/seats/archie.ts` lists the four roots in `seat.skills`.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/archie/README.md",
+          "sourceBlob": "88df3ea2fc389a1dc234114901a486df927720c0",
+          "lineStart": 9,
+          "lineEnd": 10
+        },
+        {
+          "text": "Source runs read the tree in place. Compiled builds embed it through `seatSkillsModule` (`modules/maestro/coordination/src/seat-skills-module.ts`), and `modules/maestro/coordination/src/seat-skill-root.ts` extracts it at run time. Relative file names and exact UTF-8 bytes define the payload and its cache digest, so do not normalize or trim files.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/archie/README.md",
+          "sourceBlob": "88df3ea2fc389a1dc234114901a486df927720c0",
+          "lineStart": 11,
+          "lineEnd": 13
+        }
+      ]
+    },
+    {
+      "id": "modules/specialists/backend",
+      "facts": [
+        {
+          "text": "Authored skill trees for the native `backend` seat (backend execution): seven roots, `backend-implement`, `backend-api`, `backend-data`, `backend-concurrency`, `backend-refactor`, `backend-check` and `backend-codegen`, each a tree of `SKILL.md` nodes. The language and framework tree is the shared `team-stack` in `modules/specialists/team`. This is an asset module, not a published package, and holds no code.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/backend/README.md",
+          "sourceBlob": "dfb91ee3a2cd2b2b308a14864677d9141140919f",
+          "lineStart": 3,
+          "lineEnd": 6
+        },
+        {
+          "text": "`Seats.skillSource(\"backend\")` (`modules/maestro/coordination/src/seats/seat.ts`) resolves `skills/` here. The seat definition in `modules/maestro/coordination/src/seats/backend.ts` lists the roots in `seat.skills`.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/backend/README.md",
+          "sourceBlob": "dfb91ee3a2cd2b2b308a14864677d9141140919f",
+          "lineStart": 10,
+          "lineEnd": 11
+        },
+        {
+          "text": "Source runs read the tree in place. Compiled builds embed it through `seatSkillsModule` (`modules/maestro/coordination/src/seat-skills-module.ts`), and `modules/maestro/coordination/src/seat-skill-root.ts` extracts it at run time. Relative file names and exact UTF-8 bytes define the payload and its cache digest, so do not normalize or trim files.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/backend/README.md",
+          "sourceBlob": "dfb91ee3a2cd2b2b308a14864677d9141140919f",
+          "lineStart": 12,
+          "lineEnd": 14
+        }
+      ]
+    },
+    {
+      "id": "modules/specialists/billy",
+      "facts": [
+        {
+          "text": "Compare the documented safeguards of a change with its supplied implementation and test evidence.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/billy/skills/billy-controls/SKILL.md",
+          "sourceBlob": "1e3844cbbd68815c2c7778ab714a4a0cb8328389",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "Review only the supplied change, intended safeguards and available evidence. Identify what data the change handles, whose authority is expected and what must be protected. Do not probe systems, collect credentials or reproduce attacks. For each requested safeguard, cite the policy and where it is applied. Record evidence of allowed and refused behavior separately. Distinguish a missing check from missing proof. Redact private data. Summarize the result as supported, gaps found or insufficient evidence. Give the expected control, source reference, impact and a defensive correction for each gap.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/billy/skills/billy-controls/SKILL.md",
+          "sourceBlob": "1e3844cbbd68815c2c7778ab714a4a0cb8328389",
+          "lineStart": 6,
+          "lineEnd": 8
+        }
+      ]
+    },
+    {
+      "id": "modules/specialists/frankie",
+      "facts": [
+        {
+          "text": "Trace a decision to the exact revision, approvals and receipts that support it.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/frankie/skills/frankie-evidence/SKILL.md",
+          "sourceBlob": "6e776c4d26b98ef0750e49b45a17c20b300edeba",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "Start with the question, the applicable process and its required records. Inspect supplied evidence in the project. Trace each claim to an actor, revision, action, scope and outcome. Keep the original result distinct from later retries. Match approvals and receipts to the exact work and time they cover. Mark a missing, stale, contradictory or skipped item explicitly. A successful run on a different revision needs independent justification. Summarize the result as supported, gaps found or insufficient evidence. For each gap cite the record, the unmet criterion and the next evidence required. Leave the ledger untouched.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/frankie/skills/frankie-evidence/SKILL.md",
+          "sourceBlob": "6e776c4d26b98ef0750e49b45a17c20b300edeba",
+          "lineStart": 6,
+          "lineEnd": 8
+        }
+      ]
+    },
+    {
+      "id": "modules/specialists/jimmy",
+      "facts": [
+        {
+          "text": "Optional calibration doctrine for the research seat. Load before you report that something is absent, unused or clean, give a count, or rely on a gate, test or CI result. internal: true",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/jimmy/skills/jimmy-calibration/SKILL.md",
+          "sourceBlob": "77823850be86ad39aa328bd93247f7d422d120f1",
+          "lineStart": 3,
+          "lineEnd": 4
+        },
+        {
+          "text": "An empty or green result has two causes: nothing is there, or the instrument cannot see. They look the same until a control separates them.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/jimmy/skills/jimmy-calibration/SKILL.md",
+          "sourceBlob": "77823850be86ad39aa328bd93247f7d422d120f1",
+          "lineStart": 9,
+          "lineEnd": 9
+        },
+        {
+          "text": "Run the same operation, scope and revision against a witness you know exists. If the witness does not come back, the negative is inconclusive, not weaker. A returned witness proves the search can see that kind of input, not that it saw everything.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/jimmy/skills/jimmy-calibration/SKILL.md",
+          "sourceBlob": "77823850be86ad39aa328bd93247f7d422d120f1",
+          "lineStart": 13,
+          "lineEnd": 13
+        }
+      ]
+    },
+    {
+      "id": "modules/specialists/lucy",
+      "facts": [
+        {
+          "text": "Audit engagement techniques and scoped compliance review; not a certification.\" internal: true",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/lucy/skills/lucy-audit/SKILL.md",
+          "sourceBlob": "50cb0c3c869a8285520e6918ee2e55674ae09495",
+          "lineStart": 3,
+          "lineEnd": 4
+        },
+        {
+          "text": "Scope an engagement to its stated subject, evidence and limits. Separate observations, supported findings, questions and not-examined areas. Do not infer an audit passed from missing evidence. Open `lucy-audit-compliance` only for a routed compliance concern; the privacy leaf also serves a scoped processing-change review. No audit technique grants additional tools or authority.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/lucy/skills/lucy-audit/SKILL.md",
+          "sourceBlob": "50cb0c3c869a8285520e6918ee2e55674ae09495",
+          "lineStart": 9,
+          "lineEnd": 9
+        }
+      ]
+    },
+    {
+      "id": "modules/specialists/patty",
+      "facts": [
+        {
+          "text": "Implement a scoped UI change and report interaction and visual evidence.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/patty/skills/patty-interface/SKILL.md",
+          "sourceBlob": "7ed392996d4ac3a4a64396db800dffb5c81f711a",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "Work from the accepted UI behavior and the dispatch write paths. Identify the existing component, style, localization and test conventions before editing. If behavior, ownership or scope is unclear, report what the caller must resolve. Cover loading, empty, failure and recovery states where applicable. Preserve focus order, keyboard operation and accessible names. Keep user text in the existing localization system. Distinguish code inspection from a rendered observation. Cite the actual viewport, interaction and capture reference for any visual claim. If required visual evidence is unavailable, mark it blocked.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/patty/skills/patty-interface/SKILL.md",
+          "sourceBlob": "7ed392996d4ac3a4a64396db800dffb5c81f711a",
+          "lineStart": 6,
+          "lineEnd": 8
+        },
+        {
+          "text": "Use only the assigned write paths. Without them, stay read-only. Respect project checks and platform restrictions. Run only authorized checks. Stop on a permission denial or safety hold. Never install dependencies, commit, push, open a pull request or merge. Include changed paths and the status of each check. Report unavailable evidence and the next responsible action.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/patty/skills/patty-interface/SKILL.md",
+          "sourceBlob": "7ed392996d4ac3a4a64396db800dffb5c81f711a",
+          "lineStart": 10,
+          "lineEnd": 11
+        }
+      ]
+    },
+    {
+      "id": "modules/specialists/rosie",
+      "facts": [
+        {
+          "text": "Update docs against existing behavior and cite the evidence for each changed claim.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/rosie/skills/rosie-document/SKILL.md",
+          "sourceBlob": "a1617622ac2436b04e95fbccf128e2c733b6fec7",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "Identify the audience, entry point and exact behavior in the assigned revision. Cite implementation, tests or an approved contract. If they disagree, report the discrepancy for a decision. Change only documentation. Follow the existing terminology, examples, format and navigation. Keep prerequisites, expected results and recovery steps together. Use placeholders for private values. Report each changed document with the source behind its claims. Distinguish reviewed examples from commands actually run.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/rosie/skills/rosie-document/SKILL.md",
+          "sourceBlob": "a1617622ac2436b04e95fbccf128e2c733b6fec7",
+          "lineStart": 6,
+          "lineEnd": 8
+        },
+        {
+          "text": "Use only the assigned write paths. Without them, stay read-only. Respect project checks and platform restrictions. Run only authorized checks. Stop on a permission denial or safety hold. Never install dependencies, commit, push, open a pull request or merge. Include changed paths and the status of each check. Report unavailable evidence and the next responsible action.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/rosie/skills/rosie-document/SKILL.md",
+          "sourceBlob": "a1617622ac2436b04e95fbccf128e2c733b6fec7",
+          "lineStart": 10,
+          "lineEnd": 11
+        }
+      ]
+    },
+    {
+      "id": "modules/specialists/team",
+      "facts": [
+        {
+          "text": "Skill trees that more than one seat uses, authored once. Every root here is named `team-<topic>`, and a seat grants one by listing it in `seat.skills`. Today that is `team-stack`, the language and framework tree, which the backend seat lists. This is an asset module, not a separately published package.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/team/README.md",
+          "sourceBlob": "79b1cf87ce0eeb2e4436f0ab4c305491f594d14d",
+          "lineStart": 3,
+          "lineEnd": 5
+        },
+        {
+          "text": "Orchestra's `Seats.sharedSource()` resolves `skills/` here. Compiled builds embed it with the seat trees (`seatSkillsModule` in `modules/maestro/coordination/src/seat-skills-module.ts`). The tree rules (node names, `when` and `not-when`, depth and fan-out) are in [docs/specs/seat-framework/skill-tree.md](../../../docs/specs/seat-framework/skill-tree.md).",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/team/README.md",
+          "sourceBlob": "79b1cf87ce0eeb2e4436f0ab4c305491f594d14d",
+          "lineStart": 7,
+          "lineEnd": 10
+        },
+        {
+          "text": "Keep documentation outside `skills/`; every companion enters the shipped payload.",
+          "sourceKind": "git",
+          "sourcePath": "modules/specialists/team/README.md",
+          "sourceBlob": "79b1cf87ce0eeb2e4436f0ab4c305491f594d14d",
+          "lineStart": 12,
+          "lineEnd": 12
+        }
+      ]
+    },
+    {
+      "id": "native",
+      "facts": [
+        {
+          "text": "The embedded Omni source is pinned to a specific upstream Git commit and tree; use those pins, not an npm version, when tracing the vendored source.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni-source.json",
+          "sourceBlob": "6b3295cb0fd3621466f6b9f8b23d9b3035d6036f",
+          "lineStart": 1,
+          "lineEnd": 5
+        }
+      ]
+    },
+    {
+      "id": "native/omni",
+      "facts": [
+        {
+          "text": "Run processes and terminals from TypeScript (Node, Bun, Deno), with a native supervisor that owns their lifecycle. Enable automatic Linux Bash work sessions for ordinary commands and agents. The standalone service requires no Orchestra installation. Platform and runtime qualification follows the identified artifact receipts in [RELEASING.md](RELEASING.md).",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/README.md",
+          "sourceBlob": "ee9136d528df433491d850edb6aa230b06432687",
+          "lineStart": 3,
+          "lineEnd": 6
+        },
+        {
+          "text": "The TypeScript package [hugr-omni 0.1.0](https://www.npmjs.com/package/hugr-omni/v/0.1.0) is available on npm. The Rust core is available from this repository. Python and crates.io packages are planned for v0.2.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/README.md",
+          "sourceBlob": "ee9136d528df433491d850edb6aa230b06432687",
+          "lineStart": 8,
+          "lineEnd": 9
+        },
+        {
+          "text": "`run` / `spawn` resolve `npm` the same way everywhere, never use a shell, and stop the **whole process tree** on stop, timeout, cancel or scope exit.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/README.md",
+          "sourceBlob": "ee9136d528df433491d850edb6aa230b06432687",
+          "lineStart": 11,
+          "lineEnd": 12
+        }
+      ]
+    },
+    {
+      "id": "native/omni/bindings/node",
+      "facts": [
+        {
+          "text": "Run processes and terminals from TypeScript (Node, Bun, Deno), or enable automatic Linux Bash sessions for ordinary commands and agents. The SDK owns the processes it starts and stops their supervised tree on stop, timeout, cancel or scope exit, within the documented platform limits. The standalone service needs no Orchestra installation or agent adapter. [Version 0.1.0 is available on npm](https://www.npmjs.com/package/hugr-omni/v/0.1.0). See the [release runbook](https://github.com/gustavomhss/hugr-fabric/blob/main/RELEASING.md) for qualification details.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/bindings/node/README.md",
+          "sourceBlob": "4cd3807144b0205918f168ccb3bb83d0aff4e1f7",
+          "lineStart": 3,
+          "lineEnd": 7
+        },
+        {
+          "text": "For optional Linux sessions, put the installed CLI on your PATH. A local npm installation places it in `node_modules/.bin`. Run `omni install` and `omni sessions enable --shell bash` once, then open a new interactive Bash terminal. Commands and agents launched there inherit its managed session, without a per-command prefix or SDK import. `omni sessions list`, `omni ps` and `omni doctor` show the actual sessions, process coverage and capabilities. Installing the npm package itself activates neither feature.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/bindings/node/README.md",
+          "sourceBlob": "4cd3807144b0205918f168ccb3bb83d0aff4e1f7",
+          "lineStart": 11,
+          "lineEnd": 15
+        },
+        {
+          "text": "Automatic sessions require Linux, cgroup v2 and a systemd user manager version 254 or newer. Bash owns the session: its exit or crash cleans remaining members. Exiting a child agent while Bash stays open does not end that session. Observer restart preserves workloads. Existing processes and launches outside the enabled Bash boundary remain **observed**, with no tree containment or captured output. `omni sessions disable` removes onboarding for future terminals; `omni uninstall` removes the observer and preserves running workloads.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/bindings/node/README.md",
+          "sourceBlob": "4cd3807144b0205918f168ccb3bb83d0aff4e1f7",
+          "lineStart": 17,
+          "lineEnd": 21
+        }
+      ]
+    },
+    {
+      "id": "native/omni/bindings/node/npm",
+      "facts": [
+        {
+          "text": "Nine packages, one version. `hugr-omni` carries `index.js`, `index.d.ts`, and the `omni` CLI, with no native file or lifecycle scripts. Its eight `optionalDependencies` carry `hugr-omni.node`, `hugr-omni-supervisor`, and `hugr-omni-service` (`.exe` on Windows). Both executables are static musl builds on Linux. The platform packages declare `os`/`cpu`/`libc`. Installation resolves packaged files without compiling or starting a background service; `omni install` explicitly activates the service. The CLI tests remain in the repository. Nothing here publishes.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/bindings/node/npm/README.md",
+          "sourceBlob": "593144915a5121a32909fcf4bcdb594dbf75040e",
+          "lineStart": 3,
+          "lineEnd": 7
+        },
+        {
+          "text": "The checkout package at `bindings/node/package.json` is private and uses native binaries built from this source; installing its workspace does not download published platform packages. Its public distribution manifest is `bindings/node/npm/package.json`. `pack.mjs` checks that all metadata agrees except the checkout's `private` field and the public manifest's eight optional dependencies, which it independently checks against the build matrix. Keep both manifests coherent when changing metadata or the version. Payload paths still start at `bindings/node`. Create public tarballs with `pack.mjs` as below. A raw `npm pack` from `bindings/node` produces a private source archive, not the public distribution; it still requires the owned Cargo artifacts or explicit native paths.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/bindings/node/npm/README.md",
+          "sourceBlob": "593144915a5121a32909fcf4bcdb594dbf75040e",
+          "lineStart": 9,
+          "lineEnd": 15
+        },
+        {
+          "text": "[0.1.0 was published](../../../docs/evidence/releases/0.1.0/current.md) on 2026-12-04. Preserve those archives and hashes. For a new version follow [RELEASING.md](../../../RELEASING.md) and collect native GitHub Actions evidence for each row below.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/bindings/node/npm/README.md",
+          "sourceBlob": "593144915a5121a32909fcf4bcdb594dbf75040e",
+          "lineStart": 17,
+          "lineEnd": 19
+        }
+      ]
+    },
+    {
+      "id": "native/omni/campaign",
+      "facts": [
+        {
+          "text": "These scripts exercise real Orchestra callers and compiled binaries. They are evidence producers for WP10 in [`orchestra-integration.md`](../docs/orchestra-integration.md), not a completed acceptance certificate.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/campaign/README.md",
+          "sourceBlob": "873e6bf1494004f72d72511c14efcab77856a6ce",
+          "lineStart": 3,
+          "lineEnd": 4
+        },
+        {
+          "text": "Every local run requires `ORCHESTRA_LOCAL_TESTS=1`, the owner-authorized exception for this campaign. Hosts use temporary HOME/XDG directories and empty credentials. Do not point a scenario at a running user server. Process queries fail on incomplete observations; scenario teardown is separate from the asserted cleanup observation.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/campaign/README.md",
+          "sourceBlob": "873e6bf1494004f72d72511c14efcab77856a6ce",
+          "lineStart": 6,
+          "lineEnd": 8
+        },
+        {
+          "text": "`OMNI_CAMPAIGN_CLI` can select an already-built CLI. Record its build revision and binary hashes: a verdict from an older binary does not prove the current source. `logs/` is ignored because it holds local paths and raw process observations. Preserve the JSON verdicts, negative controls and command logs when writing an acceptance report.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/campaign/README.md",
+          "sourceBlob": "873e6bf1494004f72d72511c14efcab77856a6ce",
+          "lineStart": 20,
+          "lineEnd": 22
+        },
+        {
+          "text": "The package-local 'test' script maps to 'ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/campaign/package.json",
+          "sourceBlob": "b3da731a621865b196d854a42eaf8c4cce37b45d",
+          "lineStart": 8,
+          "lineEnd": 8
+        }
+      ]
+    },
+    {
+      "id": "native/omni/crates/hugr-omni",
+      "facts": [
+        {
+          "text": "The Rust core of [Omni](../../README.md): it runs processes and terminals with the same behavior on Windows, macOS and Linux. Callers build a `Command` (timeout, grace, cancel, pty and the rest) and call `run` or `spawn`. The crate never creates a child itself: it asks the supervisor process to, so stopping a child ends its whole process tree.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/crates/hugr-omni/README.md",
+          "sourceBlob": "945f24792c30a37d3d445a28c029a5ec905793cc",
+          "lineStart": 3,
+          "lineEnd": 5
+        },
+        {
+          "text": "`src/api`: the public `Command` builder and the functions that start a child.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/crates/hugr-omni/README.md",
+          "sourceBlob": "945f24792c30a37d3d445a28c029a5ec905793cc",
+          "lineStart": 9,
+          "lineEnd": 9
+        },
+        {
+          "text": "`src/client`: starts the supervisor lazily and talks to it over `omni-proto` messages.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/crates/hugr-omni/README.md",
+          "sourceBlob": "945f24792c30a37d3d445a28c029a5ec905793cc",
+          "lineStart": 10,
+          "lineEnd": 10
+        }
+      ]
+    },
+    {
+      "id": "native/omni/crates/omni-fixture",
+      "facts": [
+        {
+          "text": "The fixture parses every command-line step before executing the first one. A malformed step produces FIXTURE-ERROR and exit 99 before any action.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/crates/omni-fixture/src/main.rs",
+          "sourceBlob": "5777954b1631d4c392c690be9551300056aa3ece",
+          "lineStart": 1,
+          "lineEnd": 5
+        }
+      ]
+    },
+    {
+      "id": "native/omni/crates/omni-proto",
+      "facts": [
+        {
+          "text": "The wire protocol between the `hugr-omni` host and `hugr-omni-supervisor`, as Rust types plus a codec. It is internal and not published. Requests such as `Spawn`, `Stop`, `Resize` and `List` go from the host to the supervisor; replies such as `Spawned`, `Stopped` and `Processes` come back, each echoing the request id. Strings that come from the OS (argv, environment, paths) travel as bytes: raw on Unix, WTF-8 on Windows.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/crates/omni-proto/README.md",
+          "sourceBlob": "7ac4a9ed6a74b3b0073efe2ba1d3604223246b86",
+          "lineStart": 3,
+          "lineEnd": 6
+        },
+        {
+          "text": "`src/lib.rs`: `Spawn`, the message enum, `Slot`, `VERSION` (2), `MAX_FRAME` (1 MiB, length prefix excluded; a bigger or malformed frame ends the connection) and the `INFO_*` bits of `Ready`.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/crates/omni-proto/README.md",
+          "sourceBlob": "7ac4a9ed6a74b3b0073efe2ba1d3604223246b86",
+          "lineStart": 10,
+          "lineEnd": 11
+        },
+        {
+          "text": "`src/codec/wire.rs`: the byte layout. `src/codec/mod.rs`: `encode` and `decode`. `src/codec/tests.rs`: codec tests.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/crates/omni-proto/README.md",
+          "sourceBlob": "7ac4a9ed6a74b3b0073efe2ba1d3604223246b86",
+          "lineStart": 12,
+          "lineEnd": 12
+        }
+      ]
+    },
+    {
+      "id": "native/omni/crates/omni-service",
+      "facts": [
+        {
+          "text": "omni-service is the unpublished crate for per-user observation and managed Linux work sessions; its binary target is hugr-omni-service.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/crates/omni-service/Cargo.toml",
+          "sourceBlob": "361079f0435b7f28daa00eafaadbb4e72ff5233c",
+          "lineStart": 1,
+          "lineEnd": 12
+        }
+      ]
+    },
+    {
+      "id": "native/omni/crates/omni-supervisor",
+      "facts": [
+        {
+          "text": "The `hugr-omni-supervisor` binary. The host starts it once per host process, on first use, and it creates, contains, stops and reaps every managed child (ADR-0005). That is what lets a stop end a whole process tree, and it stops every tree when the host dies. It is started as `hugr-omni-supervisor --host-pid <pid> [--pipe <name>]`: on Unix the channel is the socket on fd 0, on Windows a named pipe the host created. Exit code 0 after a clean shutdown, 2 for a bad command line, 1 for anything else.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/crates/omni-supervisor/README.md",
+          "sourceBlob": "dbd8cc7803fc60e8d43309fe0a6381c4a5b8fc62",
+          "lineStart": 3,
+          "lineEnd": 7
+        },
+        {
+          "text": "`src/main.rs`: argument parsing and the platform entry.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/crates/omni-supervisor/README.md",
+          "sourceBlob": "dbd8cc7803fc60e8d43309fe0a6381c4a5b8fc62",
+          "lineStart": 11,
+          "lineEnd": 11
+        },
+        {
+          "text": "`src/unix`: process groups, spawn, stop, watching the host and sweeping trees. `src/pty_unix`: terminals.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/crates/omni-supervisor/README.md",
+          "sourceBlob": "dbd8cc7803fc60e8d43309fe0a6381c4a5b8fc62",
+          "lineStart": 12,
+          "lineEnd": 12
+        }
+      ]
+    },
+    {
+      "id": "native/omni/qa",
+      "facts": [
+        {
+          "text": "On Windows: `.\\qa\\run.ps1 --quick`. It writes `qa/out/report.md` (also printed), `qa/out/report.json` and each runner's stderr in `qa/out/logs/`. Exit 0 only when omni meets every target below, the oracle's control passed and no omni check failed; exit 1 otherwise; exit 2 when the harness could not run (build, fetch).",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/qa/README.md",
+          "sourceBlob": "aa397779c3bd63e6478e440f965470546dbd323f",
+          "lineStart": 13,
+          "lineEnd": 15
+        },
+        {
+          "text": "Needs: the Rust toolchain of the repository, Node 22+ with npm, git, and network on the first run of each OS (to fetch the pinned workloads). The TS arm also builds the Node addon (`cargo build --release -p hugr-omni-node`); a missing addon or Node stops the run (exit 2), it never skips the arm. The report prints the load average at the start and the end: K4 is a latency, decided on quiet CI release builds per OS (Linux the reference), and a loaded machine's figure is reported, not decisive (PLAN, decision log).",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/qa/README.md",
+          "sourceBlob": "aa397779c3bd63e6478e440f965470546dbd323f",
+          "lineStart": 17,
+          "lineEnd": 21
+        },
+        {
+          "text": "Each workload runs in two arms: **omni** (`hugr_omni` in Rust, the `hugr-omni` package in TS) and **std** (`std::process` in Rust; `child_process` in TS), written the way a caller without hugr-omni writes them: collect the output until the pipes close, a timeout or a cancellation kills the root (Rust std's only stop; Node: SIGTERM, then SIGKILL after the grace), Node's stdin left open as its default. The only addition to the std arm: on Unix its root starts its own process group, which changes nothing about what `kill` reaches but lets the oracle find its descendants.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/qa/README.md",
+          "sourceBlob": "aa397779c3bd63e6478e440f965470546dbd323f",
+          "lineStart": 25,
+          "lineEnd": 30
+        }
+      ]
+    },
+    {
+      "id": "native/omni/qa/vite",
+      "facts": [
+        {
+          "text": "A pinned Vite project that serves as the dev-server workload of the [QA harness](../README.md). It holds a `package.json` (a `dev` script that runs `vite`, with Vite as the only dev dependency) and a `package-lock.json` that fixes the dependency tree. It has no source files of its own.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/qa/vite/README.md",
+          "sourceBlob": "67b1253c0e3951727f660c6040321a2517694bcd",
+          "lineStart": 3,
+          "lineEnd": 5
+        },
+        {
+          "text": "`qa/src/fetch.rs` copies these two files into the per-OS cache (`qa/.cache/<os>-<arch>/vite`) and installs from the lock.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/qa/vite/README.md",
+          "sourceBlob": "67b1253c0e3951727f660c6040321a2517694bcd",
+          "lineStart": 9,
+          "lineEnd": 9
+        },
+        {
+          "text": "QA-B starts `npm run dev` there (npm, sh, node, esbuild), waits for `ready`, fetches `/@vite/client` and stops it. Runners: `qa/src/rust/suites.rs` and `qa/node/workloads.mjs`.",
+          "sourceKind": "git",
+          "sourcePath": "native/omni/qa/vite/README.md",
+          "sourceBlob": "67b1253c0e3951727f660c6040321a2517694bcd",
+          "lineStart": 10,
+          "lineEnd": 11
+        }
+      ]
+    },
+    {
+      "id": "nix",
+      "facts": [
+        {
+          "text": "The native toolchain gate covers the locked Bun and Electron toolchains. It checks Rust drift statically, not a native Rust build or a full CLI or desktop closure.",
+          "sourceKind": "git",
+          "sourcePath": "nix/check-toolchain.sh",
+          "sourceBlob": "863317d61348f73aa43566fec9fadb5ad7e31566",
+          "lineStart": 2,
+          "lineEnd": 7
+        }
+      ]
+    },
+    {
+      "id": "packages/app-shell",
+      "facts": [
+        {
+          "text": "The shared Solid application library behind Orchestra's UI: routing, providers, server state, settings, commands, localization and platform-neutral behavior. The desktop renderer and the browser bootstrap both import it, so the UI is written once. The package directory is `packages/app-shell`; the package name is `@orchestra/app`. For the product picture see [architecture](../../docs/guides/architecture.md).",
+          "sourceKind": "git",
+          "sourcePath": "packages/app-shell/README.md",
+          "sourceBlob": "040a5b1389951c4e25791f9021d73f446b3fae36",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`apps/desktop` (renderer) and `apps/web` (browser bootstrap and web build).",
+          "sourceKind": "git",
+          "sourcePath": "packages/app-shell/README.md",
+          "sourceBlob": "040a5b1389951c4e25791f9021d73f446b3fae36",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "Host behavior sits behind the `Platform` contract and providers. `apps/web` supplies browser storage, notifications, navigation and server URL; `apps/desktop` supplies native integrations through its preload API.",
+          "sourceKind": "git",
+          "sourcePath": "packages/app-shell/README.md",
+          "sourceBlob": "040a5b1389951c4e25791f9021d73f446b3fae36",
+          "lineStart": 11,
+          "lineEnd": 11
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'bun run typecheck:e2e && tsgo -b'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/app-shell/package.json",
+          "sourceBlob": "b5266fb977d601b2b89615cb9023677be544ad6a",
+          "lineStart": 28,
+          "lineEnd": 28
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun run test:unit && bun run test:benchmark-transport && bun run test:browser'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/app-shell/package.json",
+          "sourceBlob": "b5266fb977d601b2b89615cb9023677be544ad6a",
+          "lineStart": 30,
+          "lineEnd": 30
+        }
+      ]
+    },
+    {
+      "id": "packages/client",
+      "facts": [
+        {
+          "text": "Network client for the Orchestra HTTP API, generated from the Effect `HttpApi` contract in Protocol. It owns the generated transport code and a small client-local projection of the API; Server owns the handlers and Core owns execution.",
+          "sourceKind": "git",
+          "sourcePath": "packages/client/README.md",
+          "sourceBlob": "fb3e4ba5c2ee79adb82a9fd088f80b5e769f1db7",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "Client may depend on Schema and Protocol, never on Core or Server. [`sdk-next`](../sdk-next/README.md) composes Client with Core and Server for in-process use.",
+          "sourceKind": "git",
+          "sourcePath": "packages/client/README.md",
+          "sourceBlob": "fb3e4ba5c2ee79adb82a9fd088f80b5e769f1db7",
+          "lineStart": 5,
+          "lineEnd": 5
+        },
+        {
+          "text": "`@orchestra/client`: Promise client over `fetch`, with no Effect runtime dependency.",
+          "sourceKind": "git",
+          "sourcePath": "packages/client/README.md",
+          "sourceBlob": "fb3e4ba5c2ee79adb82a9fd088f80b5e769f1db7",
+          "lineStart": 13,
+          "lineEnd": 13
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/client/package.json",
+          "sourceBlob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+          "lineStart": 16,
+          "lineEnd": 16
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 5000'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/client/package.json",
+          "sourceBlob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+          "lineStart": 15,
+          "lineEnd": 15
+        },
+        {
+          "text": "The package-local 'check:generated' script maps to 'bun run generate && git diff --exit-code -- src/generated src/generated-effect'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/client/package.json",
+          "sourceBlob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+          "lineStart": 14,
+          "lineEnd": 14
+        },
+        {
+          "text": "Keep redirect handling manual for hand-written transfer requests; do not automatically forward caller credentials to a provider redirect target.",
+          "sourceKind": "git",
+          "sourcePath": "packages/client/src/actions-transfer.ts",
+          "sourceBlob": "0d8607699a560ae9fb671f8bc37bc9d1b473424e",
+          "lineStart": 173,
+          "lineEnd": 173,
+          "genesisMatch": {
+            "key": "s1.api.client-projection",
+            "sha256": "089304921b004984de3b15b75af18fea3c7ebf15191f3874e9f668066569d478",
+            "ref": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.api.client-projection.md",
+            "blob": "07576b1077c203d689684ad0e5b9927204b1e623",
+            "line": 25,
+            "scope": "orchestra.s1",
+            "generation": "25ec325ab5a265c78c0ad1497f2ae843adb094a21b42103e845533ec43c26192",
+            "readback": {
+              "blob": "74166608fc2b2f18658b1062520b55b2f5ceb455",
+              "path": "docs/atlas-genesis-requalification/automation/releases/50c344e102810fad6abf46a4b67cddba26eadf6d/readback.json",
+              "ref": "e88f0512cd19bd44882df2355ab59a3fc4fb0748",
+              "sha256": "64df7b69880fbc5a1cdceadecb52b97da94f1ef6c36ee065f0f81c2d776bd917"
+            }
+          }
+        },
+        {
+          "text": "After changing the public HttpApi contract, regenerate both client outputs and check their diffs rather than hand-editing generated clients.",
+          "sourceKind": "git",
+          "sourcePath": "packages/client/package.json",
+          "sourceBlob": "4cd0244e98ff18b5e65d3c2808196705095b6691",
+          "lineStart": 13,
+          "lineEnd": 14,
+          "genesisMatch": {
+            "key": "s1.api.codegen",
+            "sha256": "2ec55afad54a871de673a252b6b7c604a8ecdb648cc1df9c80128d83a3f8e270",
+            "ref": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.api.codegen.md",
+            "blob": "b88989e670070ff151107ed9b9b3bf9d8e739240",
+            "line": 7,
+            "scope": "orchestra.s1",
+            "generation": "25ec325ab5a265c78c0ad1497f2ae843adb094a21b42103e845533ec43c26192",
+            "readback": {
+              "blob": "74166608fc2b2f18658b1062520b55b2f5ceb455",
+              "path": "docs/atlas-genesis-requalification/automation/releases/50c344e102810fad6abf46a4b67cddba26eadf6d/readback.json",
+              "ref": "e88f0512cd19bd44882df2355ab59a3fc4fb0748",
+              "sha256": "64df7b69880fbc5a1cdceadecb52b97da94f1ef6c36ee065f0f81c2d776bd917"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "packages/codemode",
+      "facts": [
+        {
+          "text": "Confined code execution over explicit, schema-described tools. A model writes a small JavaScript program that can call only the tools the host supplies; it can sequence calls, branch, loop and run calls in parallel, with no ambient filesystem, process, network or module access. It interprets a bounded JavaScript subset without `eval`.",
+          "sourceKind": "git",
+          "sourcePath": "packages/codemode/README.md",
+          "sourceBlob": "cd942137cf06212e22e82626b390cdd866aaecd8",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "Core supplies an optional isolated native regular-expression executor through `@orchestra/core/codemode-native-regex`. Hosts select it explicitly; adding the dependency does not automatically enable it for a production caller.",
+          "sourceKind": "git",
+          "sourcePath": "packages/codemode/README.md",
+          "sourceBlob": "cd942137cf06212e22e82626b390cdd866aaecd8",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "`CodeMode.execute({ tools, code, limits })` runs once; `CodeMode.make(options)` returns a reusable runtime with `execute(code)`, `catalog()` and `instructions()` (the model-facing syntax and tool guide).",
+          "sourceKind": "git",
+          "sourcePath": "packages/codemode/README.md",
+          "sourceBlob": "cd942137cf06212e22e82626b390cdd866aaecd8",
+          "lineStart": 28,
+          "lineEnd": 28
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/codemode/package.json",
+          "sourceBlob": "7604e321d35bcb4ea337398b1e8e8568b0348c6e",
+          "lineStart": 14,
+          "lineEnd": 14
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/codemode/package.json",
+          "sourceBlob": "7604e321d35bcb4ea337398b1e8e8568b0348c6e",
+          "lineStart": 15,
+          "lineEnd": 15
+        }
+      ]
+    },
+    {
+      "id": "packages/core",
+      "facts": [
+        {
+          "text": "Platform and domain services for Orchestra: v2 Session admission, storage and local execution; Location-scoped capabilities; provider, tool, configuration and plugin services; and the SQLite database with its migrations. Server exposes these services over HTTP, and the CLI, desktop app and product modules compose them. See [architecture](../../docs/guides/architecture.md) for the product-level picture.",
+          "sourceKind": "git",
+          "sourcePath": "packages/core/README.md",
+          "sourceBlob": "1a6e172a496160d180ff50e81177e7d6750ae837",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "Dependencies run Schema -> Core and Protocol -> Server. Core never imports Client or Server.",
+          "sourceKind": "git",
+          "sourcePath": "packages/core/README.md",
+          "sourceBlob": "1a6e172a496160d180ff50e81177e7d6750ae837",
+          "lineStart": 5,
+          "lineEnd": 5
+        },
+        {
+          "text": "`packages/server` (handlers), `packages/app-shell`, `apps/cli`, `apps/desktop`, `packages/tui`, `packages/session-ui`, `packages/sdk-next`, and the `modules/maestro`, `modules/continuity` and `modules/engine-adapters` packages.",
+          "sourceKind": "git",
+          "sourcePath": "packages/core/README.md",
+          "sourceBlob": "1a6e172a496160d180ff50e81177e7d6750ae837",
+          "lineStart": 9,
+          "lineEnd": 9
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/core/package.json",
+          "sourceBlob": "f0c735d90694189958acb6c20927285c4fcd65b0",
+          "lineStart": 13,
+          "lineEnd": 13
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 30000 --only-failures'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/core/package.json",
+          "sourceBlob": "f0c735d90694189958acb6c20927285c4fcd65b0",
+          "lineStart": 12,
+          "lineEnd": 12
+        }
+      ]
+    },
+    {
+      "id": "packages/core/src/session",
+      "facts": [
+        {
+          "text": "V2 Session core: the `packages/core/src/session.ts` facade, `packages/core/src/session/input.ts` (admission and retry identity), the projector, `packages/core/src/session/execution.ts` (process-global execution port; concrete provider in `packages/core/src/host/session-execution.ts`) and `packages/core/src/session/runner` (the Location-scoped runner, exported as `@orchestra/core/session/runner`).",
+          "sourceKind": "git",
+          "sourcePath": "packages/core/src/session/README.md",
+          "sourceBlob": "4e24b3ce891ac4a31c860a1923a31b7b2917753a",
+          "lineStart": 5,
+          "lineEnd": 5
+        },
+        {
+          "text": "Orientation only; the rules are in AGENTS.md and the `session-core-maintenance` and `session-store-maintenance` skills. Re-list the directory before relying on this.",
+          "sourceKind": "git",
+          "sourcePath": "packages/core/src/session/README.md",
+          "sourceBlob": "4e24b3ce891ac4a31c860a1923a31b7b2917753a",
+          "lineStart": 9,
+          "lineEnd": 9
+        },
+        {
+          "text": "`input.ts`: `session_input` admission, retry identity, lifecycle conflicts.",
+          "sourceKind": "git",
+          "sourcePath": "packages/core/src/session/README.md",
+          "sourceBlob": "4e24b3ce891ac4a31c860a1923a31b7b2917753a",
+          "lineStart": 13,
+          "lineEnd": 13
+        }
+      ]
+    },
+    {
+      "id": "packages/effect-drizzle-sqlite",
+      "facts": [
+        {
+          "text": "Adapter that lets Drizzle's SQLite query builders run as Effects: yieldable selects, inserts, updates, deletes, raw queries and transactions, with Drizzle's schema and query APIs unchanged. Core uses it for the Orchestra database.",
+          "sourceKind": "git",
+          "sourcePath": "packages/effect-drizzle-sqlite/README.md",
+          "sourceBlob": "ba4516baec21d94e1fb3d63d3738a1d31bff0f2c",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "It builds on the generic `effect/unstable/sql/SqlClient` service. It does not open a database or pick a native driver; the host provides a SQLite `SqlClient` (Core picks the Bun or Node one per runtime).",
+          "sourceKind": "git",
+          "sourcePath": "packages/effect-drizzle-sqlite/README.md",
+          "sourceBlob": "ba4516baec21d94e1fb3d63d3738a1d31bff0f2c",
+          "lineStart": 5,
+          "lineEnd": 5
+        },
+        {
+          "text": "`@orchestra/effect-drizzle-sqlite`: `EffectDrizzleSqlite` (`make`, `makeWithDefaults`, `migrate`), `EffectSQLiteDatabase`, `EffectLogger`, session exports.",
+          "sourceKind": "git",
+          "sourcePath": "packages/effect-drizzle-sqlite/README.md",
+          "sourceBlob": "ba4516baec21d94e1fb3d63d3738a1d31bff0f2c",
+          "lineStart": 13,
+          "lineEnd": 13
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/effect-drizzle-sqlite/package.json",
+          "sourceBlob": "6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727",
+          "lineStart": 10,
+          "lineEnd": 10
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 30000 --only-failures'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/effect-drizzle-sqlite/package.json",
+          "sourceBlob": "6cb1e7d7c4f9eeb2978c7d6af0dc83a466e78727",
+          "lineStart": 9,
+          "lineEnd": 9
+        }
+      ]
+    },
+    {
+      "id": "packages/effect-sqlite-node",
+      "facts": [
+        {
+          "text": "Effect SQLite client for Node runtimes that nothing in the repository imports.",
+          "sourceKind": "git",
+          "sourcePath": "packages/effect-sqlite-node/README.md",
+          "sourceBlob": "5b1aa3d802989d35580a1f9fc970d9a3b3958892",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "One module, `packages/effect-sqlite-node/src/index.ts`, exporting `NodeSqliteClient`: `make`, `layer`, and the `SqliteClient` service and config types. It wraps `node:sqlite` as an Effect `SqlClient`.",
+          "sourceKind": "git",
+          "sourcePath": "packages/effect-sqlite-node/README.md",
+          "sourceBlob": "5b1aa3d802989d35580a1f9fc970d9a3b3958892",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "Nothing uses it today. Core opens its database through `packages/core/src/database/sqlite.node.ts`, which carries its own `node:sqlite` client.",
+          "sourceKind": "git",
+          "sourcePath": "packages/effect-sqlite-node/README.md",
+          "sourceBlob": "5b1aa3d802989d35580a1f9fc970d9a3b3958892",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/effect-sqlite-node/package.json",
+          "sourceBlob": "9d761d16b59bc62abaad776389c6fa02c18d72f9",
+          "lineStart": 9,
+          "lineEnd": 9
+        }
+      ]
+    },
+    {
+      "id": "packages/llm",
+      "facts": [
+        {
+          "text": "Schema-first LLM core. One typed request, response, event and tool language; provider differences live in adapters (protocols, routes, providers), not in calling code. Core's Session runner uses it for every model turn. For the product view of models and providers see [models](../../docs/guides/models.md).",
+          "sourceKind": "git",
+          "sourcePath": "packages/llm/README.md",
+          "sourceBlob": "a3ccf1f4a07fac6d567bcd35e131e590987b984a",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`packages/core` (Session runner, tool safety), `modules/maestro`, `modules/continuity`, `modules/engine-adapters` and `packages/server`.",
+          "sourceKind": "git",
+          "sourcePath": "packages/llm/README.md",
+          "sourceBlob": "a3ccf1f4a07fac6d567bcd35e131e590987b984a",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "Use `LLMClient.stream(request)` for incremental `LLMEvent`s; the event shape is the same across all protocols. Provide `WebSocketExecutor.layer` as well for WebSocket routes. `example/tutorial.ts` is a longer walkthrough.",
+          "sourceKind": "git",
+          "sourcePath": "packages/llm/README.md",
+          "sourceBlob": "a3ccf1f4a07fac6d567bcd35e131e590987b984a",
+          "lineStart": 27,
+          "lineEnd": 27
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/llm/package.json",
+          "sourceBlob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+          "lineStart": 11,
+          "lineEnd": 11
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 30000 --only-failures'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/llm/package.json",
+          "sourceBlob": "44778fe89942ba8a70dbd6b97c3da656e1e22ac0",
+          "lineStart": 10,
+          "lineEnd": 10
+        }
+      ]
+    },
+    {
+      "id": "packages/plugin",
+      "facts": [
+        {
+          "text": "Public authoring contracts and helpers for Orchestra plugins: the `tool()` helper, TUI plugins and V2 server plugins. Hosts own plugin loading and runtime authority; this package only defines what an author imports. It is not the server client (see [`client`](../client/README.md)).",
+          "sourceKind": "git",
+          "sourcePath": "packages/plugin/README.md",
+          "sourceBlob": "9ad221cdb96752e2fdcdfd08f13828eb74f599dc",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`packages/tui` (TUI plugin host), `packages/core` (V2 plugin loader and `Hooks`), `modules/app-dock` (`src/application-tools.ts` registers MCP Dock tools through `tool()`), and `apps/desktop`. For the user side see the [hooks guide](../../docs/guides/hooks.md).",
+          "sourceKind": "git",
+          "sourcePath": "packages/plugin/README.md",
+          "sourceBlob": "9ad221cdb96752e2fdcdfd08f13828eb74f599dc",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "Exports are explicit; unlisted deep paths are not public.",
+          "sourceKind": "git",
+          "sourcePath": "packages/plugin/README.md",
+          "sourceBlob": "9ad221cdb96752e2fdcdfd08f13828eb74f599dc",
+          "lineStart": 11,
+          "lineEnd": 11
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/plugin/package.json",
+          "sourceBlob": "3f696f1b3b6543ba659ca95b6c4880eccf04a3dc",
+          "lineStart": 9,
+          "lineEnd": 9
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test ./test --preload ../../script/test-guard.ts --timeout 30000 --only-failures'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/plugin/package.json",
+          "sourceBlob": "3f696f1b3b6543ba659ca95b6c4880eccf04a3dc",
+          "lineStart": 11,
+          "lineEnd": 11
+        }
+      ]
+    },
+    {
+      "id": "packages/protocol",
+      "facts": [
+        {
+          "text": "The public Effect `HttpApi` contract for Orchestra's instance routes under `/api`: route schemas, errors, middleware requirements and API composition. It declares routes; it does not implement them.",
+          "sourceKind": "git",
+          "sourcePath": "packages/protocol/README.md",
+          "sourceBlob": "5fb1c3e9af475baad9684d0162b1316466d79bf7",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "Dependencies run Schema -> Core and Protocol -> Server. Protocol depends on `@orchestra/schema` and `effect`.",
+          "sourceKind": "git",
+          "sourcePath": "packages/protocol/README.md",
+          "sourceBlob": "5fb1c3e9af475baad9684d0162b1316466d79bf7",
+          "lineStart": 5,
+          "lineEnd": 5
+        },
+        {
+          "text": "`packages/server` builds the API and implements the handlers. `packages/client` generates typed client code from it. `packages/sdk-next`, `packages/plugin` and `packages/app-shell` import types from it.",
+          "sourceKind": "git",
+          "sourcePath": "packages/protocol/README.md",
+          "sourceBlob": "5fb1c3e9af475baad9684d0162b1316466d79bf7",
+          "lineStart": 9,
+          "lineEnd": 9
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/protocol/package.json",
+          "sourceBlob": "3cc21997dfb0b33d011af7c7da765363ccd2bd44",
+          "lineStart": 71,
+          "lineEnd": 71
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test ./test --preload ../../script/test-guard.ts --timeout 30000 --only-failures'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/protocol/package.json",
+          "sourceBlob": "3cc21997dfb0b33d011af7c7da765363ccd2bd44",
+          "lineStart": 70,
+          "lineEnd": 70
+        }
+      ]
+    },
+    {
+      "id": "packages/schema",
+      "facts": [
+        {
+          "text": "Browser-safe, serializable wire and storage contracts shared across Orchestra: shapes, codecs and stable identity schemas. Domain packages own services and runtime behavior; this package owns only the definitions.",
+          "sourceKind": "git",
+          "sourcePath": "packages/schema/README.md",
+          "sourceBlob": "06259dbc79256b312144e96629e578725a6c2622",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "Dependencies run Schema -> Core and Protocol -> Server. The only runtime dependency is `effect`; do not add Core, Protocol, Server, filesystem or host-runtime imports.",
+          "sourceKind": "git",
+          "sourcePath": "packages/schema/README.md",
+          "sourceBlob": "06259dbc79256b312144e96629e578725a6c2622",
+          "lineStart": 5,
+          "lineEnd": 5
+        },
+        {
+          "text": "Almost everything: `packages/core`, `packages/app-shell`, `modules/maestro`, `modules/relay`, `packages/protocol`, `packages/server`, `packages/session-ui`, `packages/client`, `packages/sdk-next` and `packages/plugin`.",
+          "sourceKind": "git",
+          "sourcePath": "packages/schema/README.md",
+          "sourceBlob": "06259dbc79256b312144e96629e578725a6c2622",
+          "lineStart": 9,
+          "lineEnd": 9
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/schema/package.json",
+          "sourceBlob": "d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d",
+          "lineStart": 146,
+          "lineEnd": 146
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test ./test --preload ../../script/test-guard.ts --timeout 30000 --only-failures'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/schema/package.json",
+          "sourceBlob": "d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d",
+          "lineStart": 145,
+          "lineEnd": 145
+        }
+      ]
+    },
+    {
+      "id": "packages/script",
+      "facts": [
+        {
+          "text": "Build, CI and repository tooling library.",
+          "sourceKind": "git",
+          "sourcePath": "packages/script/README.md",
+          "sourceBlob": "444c4e4f211746fdb7cc7585ce9bc4b6b52b3a6a",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "`src/index.ts` computes the release channel, version and team list (`Script`) for the build scripts in `apps/cli` and `apps/desktop`.",
+          "sourceKind": "git",
+          "sourcePath": "packages/script/README.md",
+          "sourceBlob": "444c4e4f211746fdb7cc7585ce9bc4b6b52b3a6a",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "`src/workspace-paths.ts`, `src/module-catalog.ts` and `src/module-resolver.ts` find the repository root and resolve workspace modules from `script/module-registry.json`.",
+          "sourceKind": "git",
+          "sourcePath": "packages/script/README.md",
+          "sourceBlob": "444c4e4f211746fdb7cc7585ce9bc4b6b52b3a6a",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/script/package.json",
+          "sourceBlob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 5000'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/script/package.json",
+          "sourceBlob": "2d54ec54a3374a1d2e059e4ff8c677df72e0bd9b",
+          "lineStart": 7,
+          "lineEnd": 7
+        }
+      ]
+    },
+    {
+      "id": "packages/sdk-next",
+      "facts": [
+        {
+          "text": "Effect-native, in-process Orchestra host for embedded applications. It composes Client, Core and Server and runs Server's assembled HTTP router in memory: no listener, no network I/O, and the same routing, middleware, handlers, codecs and errors as the network client. Provider calls, tools and durable storage can still perform I/O.",
+          "sourceKind": "git",
+          "sourcePath": "packages/sdk-next/README.md",
+          "sourceBlob": "00a9aedf6f858019cf4d5e5a093a9b5685063ff2",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "This package is the only place that composes Client with Core and Server; Client itself never depends on them.",
+          "sourceKind": "git",
+          "sourcePath": "packages/sdk-next/README.md",
+          "sourceBlob": "00a9aedf6f858019cf4d5e5a093a9b5685063ff2",
+          "lineStart": 5,
+          "lineEnd": 5
+        },
+        {
+          "text": "Nothing else in the workspace imports it yet; it is the embedding entry point for outside consumers.",
+          "sourceKind": "git",
+          "sourcePath": "packages/sdk-next/README.md",
+          "sourceBlob": "00a9aedf6f858019cf4d5e5a093a9b5685063ff2",
+          "lineStart": 9,
+          "lineEnd": 9
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/sdk-next/package.json",
+          "sourceBlob": "7b96125b9aa768181cc99c19028659e6d9e72da3",
+          "lineStart": 12,
+          "lineEnd": 12
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 5000'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/sdk-next/package.json",
+          "sourceBlob": "7b96125b9aa768181cc99c19028659e6d9e72da3",
+          "lineStart": 11,
+          "lineEnd": 11
+        }
+      ]
+    },
+    {
+      "id": "packages/server",
+      "facts": [
+        {
+          "text": "Adapts Orchestra's typed Protocol API to Effect HTTP. Handlers translate request context and declared errors at the HTTP edge and delegate to Core services. Relay authoring goes through `@orchestra/relay` (`src/relay-documents.ts`).",
+          "sourceKind": "git",
+          "sourcePath": "packages/server/README.md",
+          "sourceBlob": "3a5c6c9bff2c861abf6bcdff990ca4354ca54318",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "Dependencies run Schema -> Core and Protocol -> Server.",
+          "sourceKind": "git",
+          "sourcePath": "packages/server/README.md",
+          "sourceBlob": "3a5c6c9bff2c861abf6bcdff990ca4354ca54318",
+          "lineStart": 5,
+          "lineEnd": 5
+        },
+        {
+          "text": "The export map names modules directly, for example `@orchestra/server/routes`.",
+          "sourceKind": "git",
+          "sourcePath": "packages/server/README.md",
+          "sourceBlob": "3a5c6c9bff2c861abf6bcdff990ca4354ca54318",
+          "lineStart": 13,
+          "lineEnd": 13
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/server/package.json",
+          "sourceBlob": "24d03614559dd2592d2aeca8f948df3becd38410",
+          "lineStart": 36,
+          "lineEnd": 36
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 30000 --only-failures'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/server/package.json",
+          "sourceBlob": "24d03614559dd2592d2aeca8f948df3becd38410",
+          "lineStart": 34,
+          "lineEnd": 34
+        }
+      ]
+    },
+    {
+      "id": "packages/session-ui",
+      "facts": [
+        {
+          "text": "Solid components that render Sessions: messages, parts, diffs and review.",
+          "sourceKind": "git",
+          "sourcePath": "packages/session-ui/README.md",
+          "sourceBlob": "bd247353daaf42ca5ca586c5ffa77d6e09b1a793",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "Components for transcript rendering (`packages/session-ui/src/components`: message parts, markdown, files, diffs, session review, line comments), their shared context (`packages/session-ui/src/context`) and the transcript model (`packages/session-ui/src/transcript-model.ts`).",
+          "sourceKind": "git",
+          "sourcePath": "packages/session-ui/README.md",
+          "sourceBlob": "bd247353daaf42ca5ca586c5ffa77d6e09b1a793",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "The v2 components, including the prompt input, live in `packages/session-ui/src/v2/components`.",
+          "sourceKind": "git",
+          "sourcePath": "packages/session-ui/README.md",
+          "sourceBlob": "bd247353daaf42ca5ca586c5ffa77d6e09b1a793",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/session-ui/package.json",
+          "sourceBlob": "dc611664018c80d39589c7055dc33ee00b6dc4d6",
+          "lineStart": 45,
+          "lineEnd": 45
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test src --only-failures && bun run test:browser'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/session-ui/package.json",
+          "sourceBlob": "dc611664018c80d39589c7055dc33ee00b6dc4d6",
+          "lineStart": 46,
+          "lineEnd": 46
+        }
+      ]
+    },
+    {
+      "id": "packages/tui",
+      "facts": [
+        {
+          "text": "The terminal app (OpenTUI and Solid): `packages/tui/src/app.tsx`, routes, prompt, dialogs, keymap, themes, and the feature plugins and plugin slots under `packages/tui/src/feature-plugins` and `packages/tui/src/plugin`.",
+          "sourceKind": "git",
+          "sourcePath": "packages/tui/README.md",
+          "sourceBlob": "783e4d37a488a7c0455eebfadeeb6175fdde7853",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "`apps/cli` starts it with `run` from `@orchestra/tui`.",
+          "sourceKind": "git",
+          "sourcePath": "packages/tui/README.md",
+          "sourceBlob": "783e4d37a488a7c0455eebfadeeb6175fdde7853",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "Explicit `exports` keys: `.` (`run`), `./config`, `./builtins`, `./runtime`, `./keymap`, the `./context/*` providers and `./plugin/*`.",
+          "sourceKind": "git",
+          "sourcePath": "packages/tui/README.md",
+          "sourceBlob": "783e4d37a488a7c0455eebfadeeb6175fdde7853",
+          "lineStart": 12,
+          "lineEnd": 12
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/tui/package.json",
+          "sourceBlob": "ee9779beac7326bd2a018fff2a11221d2490b9b1",
+          "lineStart": 10,
+          "lineEnd": 10
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 30000 --only-failures'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/tui/package.json",
+          "sourceBlob": "ee9779beac7326bd2a018fff2a11221d2490b9b1",
+          "lineStart": 9,
+          "lineEnd": 9
+        }
+      ]
+    },
+    {
+      "id": "packages/ui",
+      "facts": [
+        {
+          "text": "Solid component library with themes, i18n, fonts, audio and Tailwind styles.",
+          "sourceKind": "git",
+          "sourcePath": "packages/ui/README.md",
+          "sourceBlob": "803da150b9978122a4cd6751aa4774a009660570",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "Base components (`packages/ui/src/components`), hooks and context, the theme system (`packages/ui/src/theme`, with JSON themes), locale files (`packages/ui/src/i18n`), fonts, audio and icon sprites (`packages/ui/src/assets`), and the Tailwind and v2 styles. The v1 and v2 components are both current.",
+          "sourceKind": "git",
+          "sourcePath": "packages/ui/README.md",
+          "sourceBlob": "803da150b9978122a4cd6751aa4774a009660570",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "Every Solid screen builds on it; `packages/session-ui` and `packages/app-shell` add the session and app layers.",
+          "sourceKind": "git",
+          "sourcePath": "packages/ui/README.md",
+          "sourceBlob": "803da150b9978122a4cd6751aa4774a009660570",
+          "lineStart": 8,
+          "lineEnd": 8
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/ui/package.json",
+          "sourceBlob": "906442efe73c7ad709dbd55f61b0ce8f272beade",
+          "lineStart": 202,
+          "lineEnd": 202
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test src --only-failures'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "packages/ui/package.json",
+          "sourceBlob": "906442efe73c7ad709dbd55f61b0ce8f272beade",
+          "lineStart": 203,
+          "lineEnd": 203
+        }
+      ]
+    },
+    {
+      "id": "patches",
+      "facts": [
+        {
+          "text": "The Anthropic adapter patch adds error and drop_block as alternatives for blockBinding.prefixMismatchBehavior.",
+          "sourceKind": "git",
+          "sourcePath": "patches/@ai-sdk%2Fanthropic@3.0.111.patch",
+          "sourceBlob": "82003f9c2088ee1add1c71cdfda788fe61bc68f7",
+          "lineStart": 9,
+          "lineEnd": 18
+        }
+      ]
+    },
+    {
+      "id": "perf",
+      "facts": [
+        {
+          "text": "The test-suite profiling notes use historical monolith paths; map the paths to the current package layout before using those commands.",
+          "sourceKind": "git",
+          "sourcePath": "perf/test-suite.md",
+          "sourceBlob": "13431efda72d29798a4dc93622d575d8d85e2138",
+          "lineStart": 3,
+          "lineEnd": 22
+        }
+      ]
+    },
+    {
+      "id": "schema",
+      "facts": [
+        {
+          "text": "A theme must specify name, id, light and dark; validate the id against the schema pattern before adding a theme.",
+          "sourceKind": "git",
+          "sourcePath": "schema/theme.json",
+          "sourceBlob": "bc4355057aedee530665d4835384fb6d14047ec3",
+          "lineStart": 7,
+          "lineEnd": 21
+        }
+      ]
+    },
+    {
+      "id": "script",
+      "facts": [
+        {
+          "text": "Root tooling owns CI requests, repository-wide checks and maintenance commands. It is not product runtime. Run tools from the repository root unless a command states another directory.",
+          "sourceKind": "git",
+          "sourcePath": "script/README.md",
+          "sourceBlob": "951383859a60bafab8e3177e1ecf4eb92aedb8dd",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "Use the [module registry](module-registry.json) to find the owning package and its `<alias>`. The [contribution checklist](../CONTRIBUTING.md#adding-a-feature-or-module) and [CI cadence](../AGENTS.md#ci-cadence) govern current changes. Tests run in GitHub Actions; follow the linked CI cadence and the active change contract for package typechecks. The historical qualification instructions below retain their original scope.",
+          "sourceKind": "git",
+          "sourcePath": "script/README.md",
+          "sourceBlob": "951383859a60bafab8e3177e1ecf4eb92aedb8dd",
+          "lineStart": 7,
+          "lineEnd": 7
+        },
+        {
+          "text": "The CLI reads immutable Git objects at the requested revision (`HEAD` by default), ignoring replacement refs. It prints a JSON receipt containing source revision/tree, producer hash and fingerprint. Store receipts outside the source tree.",
+          "sourceKind": "git",
+          "sourcePath": "script/README.md",
+          "sourceBlob": "951383859a60bafab8e3177e1ecf4eb92aedb8dd",
+          "lineStart": 27,
+          "lineEnd": 27
+        }
+      ]
+    },
+    {
+      "id": "script/guards",
+      "facts": [
+        {
+          "text": "Small declarative CI rules over the lines and paths a change adds. Run with `bun run check:guards [--base origin/dev]`.",
+          "sourceKind": "git",
+          "sourcePath": "script/guards/README.md",
+          "sourceBlob": "976ef08a11156cb9ac18d3d1a717e02737886b8a",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "A rule is one TOML file in `rules/`; the file name is its id. A rule without positive and negative samples does not load, and the test runs every rule against its own samples.",
+          "sourceKind": "git",
+          "sourcePath": "script/guards/README.md",
+          "sourceBlob": "976ef08a11156cb9ac18d3d1a717e02737886b8a",
+          "lineStart": 5,
+          "lineEnd": 5
+        },
+        {
+          "text": "`on = \"added-lines\"` rules read only lines the change adds, so old code never fails. `on = \"changed-paths\"` rules fire on a changed path.",
+          "sourceKind": "git",
+          "sourcePath": "script/guards/README.md",
+          "sourceBlob": "976ef08a11156cb9ac18d3d1a717e02737886b8a",
+          "lineStart": 6,
+          "lineEnd": 6
+        }
+      ]
+    },
+    {
+      "id": "specs",
+      "facts": [
+        {
+          "text": "The Atlas UI lane stops unless RESULT: DONE appears within the final five lines of the task result.",
+          "sourceKind": "git",
+          "sourcePath": "specs/atlas-ui/build/run-lane.sh",
+          "sourceBlob": "f55b8a910a9efb36436707cf0afc0baa09fe6ffc",
+          "lineStart": 8,
+          "lineEnd": 14
+        }
+      ]
+    },
+    {
+      "id": "tooling/http-recorder",
+      "facts": [
+        {
+          "text": "Record real Effect HTTP and WebSocket traffic once, then replay it from deterministic JSON cassettes.",
+          "sourceKind": "git",
+          "sourcePath": "tooling/http-recorder/README.md",
+          "sourceBlob": "1fe7d52fbc4154b211945f4935809532db9dff88",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "Use it for provider integrations, retries, polling, multi-step flows, and any test where hand-written HTTP mocks hide too much of the real request shape.",
+          "sourceKind": "git",
+          "sourcePath": "tooling/http-recorder/README.md",
+          "sourceBlob": "1fe7d52fbc4154b211945f4935809532db9dff88",
+          "lineStart": 5,
+          "lineEnd": 5
+        },
+        {
+          "text": "The repository package manifest currently declares `effect@4.0.0-beta.83` as its peer dependency. The `@beta` install tag is independently published and may refer to a different package revision; this guide does not claim a published beta matches this checkout.",
+          "sourceKind": "git",
+          "sourcePath": "tooling/http-recorder/README.md",
+          "sourceBlob": "1fe7d52fbc4154b211945f4935809532db9dff88",
+          "lineStart": 9,
+          "lineEnd": 9
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "tooling/http-recorder/package.json",
+          "sourceBlob": "cbee51daaf63a3bf771afb7e0d3ec23acb24e015",
+          "lineStart": 31,
+          "lineEnd": 31
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 30000 --only-failures'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "tooling/http-recorder/package.json",
+          "sourceBlob": "cbee51daaf63a3bf771afb7e0d3ec23acb24e015",
+          "lineStart": 30,
+          "lineEnd": 30
+        },
+        {
+          "text": "In auto mode a truthy CI flag forces replay (empty, false and 0 do not). Outside CI, a missing cassette switches auto mode to recording; do not assume offline replay.",
+          "sourceKind": "git",
+          "sourcePath": "tooling/http-recorder/src/recorder.ts",
+          "sourceBlob": "c58afde4633ce7c77939650dce276b8710fe6955",
+          "lineStart": 6,
+          "lineEnd": 17,
+          "genesisMatch": {
+            "key": "s1.runtime.http_recorder.l1",
+            "sha256": "4857371404625869016238e6ac23fbf7aad5ab0c7538f64df2ebfe91f1935fe7",
+            "ref": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.runtime.http_recorder.l1.md",
+            "blob": "afb78fd7a79594d4721b86a80397d5e6a7922ab0",
+            "line": 5,
+            "scope": "orchestra.s1",
+            "generation": "25ec325ab5a265c78c0ad1497f2ae843adb094a21b42103e845533ec43c26192",
+            "readback": {
+              "blob": "74166608fc2b2f18658b1062520b55b2f5ceb455",
+              "path": "docs/atlas-genesis-requalification/automation/releases/50c344e102810fad6abf46a4b67cddba26eadf6d/readback.json",
+              "ref": "e88f0512cd19bd44882df2355ab59a3fc4fb0748",
+              "sha256": "64df7b69880fbc5a1cdceadecb52b97da94f1ef6c36ee065f0f81c2d776bd917"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tooling/httpapi-codegen",
+      "facts": [
+        {
+          "text": "Build-time source generation for domain-oriented Promise and Effect APIs derived directly from `HttpApi` and Effect Schema contracts.",
+          "sourceKind": "git",
+          "sourcePath": "tooling/httpapi-codegen/README.md",
+          "sourceBlob": "4672df986e776957af40a5368352221d99641f3c",
+          "lineStart": 3,
+          "lineEnd": 3
+        },
+        {
+          "text": "The package is private while its API is explored. Its tests are the executable specification for the generator. It must remain independent of Orchestra Core and use synthetic `HttpApi` fixtures.",
+          "sourceKind": "git",
+          "sourcePath": "tooling/httpapi-codegen/README.md",
+          "sourceBlob": "4672df986e776957af40a5368352221d99641f3c",
+          "lineStart": 5,
+          "lineEnd": 5
+        },
+        {
+          "text": "Reflect one authoritative `HttpApi` into a shared contract with `compile(Api)`.",
+          "sourceKind": "git",
+          "sourcePath": "tooling/httpapi-codegen/README.md",
+          "sourceBlob": "4672df986e776957af40a5368352221d99641f3c",
+          "lineStart": 9,
+          "lineEnd": 9
+        },
+        {
+          "text": "The package-local 'typecheck' script maps to 'tsgo --noEmit'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "tooling/httpapi-codegen/package.json",
+          "sourceBlob": "df532cc32b5b3f4dd263829de12b90c527423d36",
+          "lineStart": 11,
+          "lineEnd": 11
+        },
+        {
+          "text": "The package-local 'test' script maps to 'bun test --timeout 5000 --only-failures'. This is the declared recipe, not a recorded pass.",
+          "sourceKind": "git",
+          "sourcePath": "tooling/httpapi-codegen/package.json",
+          "sourceBlob": "df532cc32b5b3f4dd263829de12b90c527423d36",
+          "lineStart": 10,
+          "lineEnd": 10
+        },
+        {
+          "text": "To omit an endpoint, pass its name in compile options instead of editing generated clients. The compiler skips endpoint.name when it is present in omitEndpoints.",
+          "sourceKind": "git",
+          "sourcePath": "tooling/httpapi-codegen/src/index.ts",
+          "sourceBlob": "bc1fb010eb8b6856a1dee1720caf3b142395db4f",
+          "lineStart": 75,
+          "lineEnd": 89,
+          "genesisMatch": {
+            "key": "s1.api.codegen",
+            "sha256": "2ec55afad54a871de673a252b6b7c604a8ecdb648cc1df9c80128d83a3f8e270",
+            "ref": "6ebae221780d84218c9c3490207b31d4d4d9c745",
+            "path": "modules/atlas/docs/design/genesis-chatgpt-results/20261111-v3-fresh/s1/resume-20261128/selected/bodies/s1.api.codegen.md",
+            "blob": "b88989e670070ff151107ed9b9b3bf9d8e739240",
+            "line": 11,
+            "scope": "orchestra.s1",
+            "generation": "25ec325ab5a265c78c0ad1497f2ae843adb094a21b42103e845533ec43c26192",
+            "readback": {
+              "blob": "74166608fc2b2f18658b1062520b55b2f5ceb455",
+              "path": "docs/atlas-genesis-requalification/automation/releases/50c344e102810fad6abf46a4b67cddba26eadf6d/readback.json",
+              "ref": "e88f0512cd19bd44882df2355ab59a3fc4fb0748",
+              "sha256": "64df7b69880fbc5a1cdceadecb52b97da94f1ef6c36ee065f0f81c2d776bd917"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
