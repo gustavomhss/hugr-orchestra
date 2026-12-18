@@ -1,4 +1,5 @@
 import { readSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
 
 const DEV = '0bd38d75de14573af074d1fa05457e7341f1c5ea'
 const IDS = Array.from({ length: 92 }, (_, i) => 'unit-' + String(i).padStart(2, '0'))
@@ -24,12 +25,15 @@ function inputFromStdin() {
     total += size
   }
   if (total > MAX_INPUT) throw Error('E_SIZE')
-  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(0, total)))
+  return bytes.subarray(0, total)
 }
 
-try {
-  if (process.argv.length !== 3 || process.argv[2] !== '--synthetic-fixture') throw Error('E_FLAGS')
-  const input = inputFromStdin()
+export function preview(bytes, args) {
+  if (args.length !== 1 || args[0] !== '--synthetic-fixture') throw Error('E_FLAGS')
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength > MAX_INPUT) throw Error('E_SIZE')
+  let input
+  try { input = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)) }
+  catch { throw Error('E_INPUT') }
   exact(input, ['revision', 'synthetic', 'rows'])
   if (input.revision !== DEV || input.synthetic !== true) throw Error('E_SCOPE')
   if (!Array.isArray(input.rows) || input.rows.length !== IDS.length) throw Error('E_COVERAGE')
@@ -49,9 +53,17 @@ try {
           STATEMENTS.get(row.statement), ''].join('\n') })
     }
   }
-  process.stdout.write(JSON.stringify({ revision: DEV, synthetic: true, publication: 'HOLD',
-    rows: IDS.map(id => rows.get(id)) }, null, 2) + '\n')
-} catch (e) {
-  process.stderr.write((ERRORS.has(e?.message) ? e.message : 'E_INPUT') + '\n')
-  process.exitCode = 1
+  return JSON.stringify({ revision: DEV, synthetic: true, publication: 'HOLD',
+    rows: IDS.map(id => rows.get(id)) }, null, 2) + '\n'
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  try {
+    const args = process.argv.slice(2)
+    if (args.length !== 1 || args[0] !== '--synthetic-fixture') throw Error('E_FLAGS')
+    process.stdout.write(preview(inputFromStdin(), args))
+  } catch (e) {
+    process.stderr.write((ERRORS.has(e?.message) ? e.message : 'E_INPUT') + '\n')
+    process.exitCode = 1
+  }
 }
