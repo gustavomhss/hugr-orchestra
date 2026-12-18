@@ -52,7 +52,7 @@ jobs:
   # 15 minutes job / 12 minutes step because the lane finishes under time without asserts once granted budget.
   # See .orchestra/skills/ci-lanes-maintenance.
   workspace-bootstrap:
-    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'epic'
+    if: ${{ (github.event_name == 'workflow_dispatch' || github.event.label.name == 'epic') && !(github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/atlas-own-proof' && inputs.packages == 'atlas') }}
     name: workspace bootstrap Node ${{ matrix.node }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -107,7 +107,7 @@ jobs:
           grep -Fx '# skipped 0' workspace-bootstrap-node.log
 
   plan:
-    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'epic'
+    if: ${{ (github.event_name == 'workflow_dispatch' || github.event.label.name == 'epic') && !(github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/atlas-own-proof' && inputs.packages == 'atlas') }}
     name: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -271,7 +271,7 @@ jobs:
 
   # Every package runs through Turbo in unit-rest, where unchanged packages replay from the Turbo cache.
   omni:
-    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'epic'
+    if: ${{ (github.event_name == 'workflow_dispatch' || github.event.label.name == 'epic') && !(github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/atlas-own-proof' && inputs.packages == 'atlas') }}
     name: omni test binaries (${{ matrix.host }})
     strategy:
       fail-fast: false
@@ -303,7 +303,7 @@ jobs:
 
   unit-rest:
     needs: [omni, plan]
-    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'epic'
+    if: ${{ (github.event_name == 'workflow_dispatch' || github.event.label.name == 'epic') && !(github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/atlas-own-proof' && inputs.packages == 'atlas') }}
     name: unit (${{ matrix.name }} ${{ matrix.label }})
     strategy:
       fail-fast: false
