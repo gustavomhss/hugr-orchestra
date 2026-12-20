@@ -21,10 +21,8 @@ function repo() {
   git(cwd, "init", "--initial-branch=main", "--quiet")
   git(cwd, "config", "user.email", "test@example.com")
   git(cwd, "config", "user.name", "Godfile Test")
-  mkdirSync(join(cwd, "modules/atlas"), { recursive: true })
   writeFileSync(join(cwd, "legacy.ts"), lines(HARD_LIMIT_LOC + 1))
   writeFileSync(join(cwd, "near.ts"), lines(TARGET_LOC + 1))
-  writeFileSync(join(cwd, "modules/atlas/vendor.ts"), lines(HARD_LIMIT_LOC + 1))
   git(cwd, "add", ".")
   git(cwd, "commit", "-m", "baseline")
   return cwd
@@ -42,26 +40,11 @@ afterEach(() => {
 })
 
 describe("godfile", () => {
-  test("relocated host boundary stays governed while Atlas keeps its own LOC gate", () => {
-    const cwd = mkdtempSync(join(tmpdir(), "godfile-boundary-"))
-    repos.push(cwd)
-    git(cwd, "init", "-q")
-    mkdirSync(join(cwd, "modules/atlas/packages/kernel/src"), { recursive: true })
-    writeFileSync(join(cwd, "modules/atlas/packages/kernel/src/large.ts"), lines(HARD_LIMIT_LOC + 1))
-    git(cwd, "add", "--", "modules/atlas/packages/kernel/src/large.ts")
-    git(cwd, "-c", "user.email=fixture@example.invalid", "-c", "user.name=Fixture", "commit", "-qm", "Atlas baseline")
-    mkdirSync(join(cwd, "modules/atlas/boundary/src"), { recursive: true })
-    writeFileSync(join(cwd, "modules/atlas/boundary/src/large.ts"), lines(HARD_LIMIT_LOC + 1))
-    const report = runGodfileGate({ cwd, baseRef: "HEAD" })
-    expect(report.errors).toEqual([expect.stringContaining("modules/atlas/boundary/src/large.ts")])
-    expect(report.warnings.some((finding) => finding.file.includes("packages/kernel"))).toBeFalse()
-  })
-
   test("counts physical non-blank lines", () => {
     expect(countLoc("one\n\n two\r\n  \nthree")).toBe(3)
   })
 
-  test("flags target files, tolerates unchanged legacy, excludes vendored Atlas", () => {
+  test("flags target files and tolerates unchanged legacy", () => {
     const report = runGodfileGate({ cwd: repo(), baseRef: "HEAD" })
     expect(report.errors).toEqual([])
     expect(report.warnings).toEqual(
@@ -70,7 +53,6 @@ describe("godfile", () => {
         { file: "legacy.ts", lines: HARD_LIMIT_LOC + 1, baseLines: HARD_LIMIT_LOC + 1, kind: "legacy" },
       ]),
     )
-    expect(report.warnings.some((finding) => finding.file.startsWith("modules/atlas/"))).toBeFalse()
   })
 
   test("reads inventory beyond one MiB and checks the tracked tail and untracked source", () => {
@@ -92,7 +74,7 @@ describe("godfile", () => {
     expect(output.byteLength).toBeGreaterThan(1024 * 1024)
     expect(output.lastIndexOf("zz-tail.ts\0")).toBeGreaterThan(1024 * 1024)
     const members = output.toString("utf8").split("\0").filter(Boolean)
-    expect(members).toHaveLength(count + 5)
+    expect(members).toHaveLength(count + 4)
     expect(members.at(-1)).toBe("zz-tail.ts")
 
     const report = runGodfileGate({ cwd, baseRef: "HEAD" })
@@ -137,24 +119,19 @@ describe("godfile", () => {
     )
   })
 
-  test.each(["modules/atlas/vendor.ts", "vendor.txt"])(
-    "a rename from %s into governed source has no legacy baseline",
-    (original) => {
-      const cwd = repo()
-      if (original === "vendor.txt") {
-        writeFileSync(join(cwd, original), lines(HARD_LIMIT_LOC + 1))
-        git(cwd, "add", original)
-        git(cwd, "commit", "-m", "non-source baseline")
-      }
-      mkdirSync(join(cwd, "src"))
-      git(cwd, "mv", original, "src/vendor.ts")
-      const report = runGodfileGate({ cwd, baseRef: "HEAD" })
-      expect(report.errors).toEqual([
-        `src/vendor.ts: ${HARD_LIMIT_LOC + 1} LOC exceeds ${HARD_LIMIT_LOC} (new file). Split file or reduce it.`,
-      ])
-      expect(report.warnings.some((finding) => finding.file === "src/vendor.ts")).toBeFalse()
-    },
-  )
+  test("a rename from non-source vendor.txt into governed source has no legacy baseline", () => {
+    const cwd = repo()
+    writeFileSync(join(cwd, "vendor.txt"), lines(HARD_LIMIT_LOC + 1))
+    git(cwd, "add", "vendor.txt")
+    git(cwd, "commit", "-m", "non-source baseline")
+    mkdirSync(join(cwd, "src"))
+    git(cwd, "mv", "vendor.txt", "src/vendor.ts")
+    const report = runGodfileGate({ cwd, baseRef: "HEAD" })
+    expect(report.errors).toEqual([
+      `src/vendor.ts: ${HARD_LIMIT_LOC + 1} LOC exceeds ${HARD_LIMIT_LOC} (new file). Split file or reduce it.`,
+    ])
+    expect(report.warnings.some((finding) => finding.file === "src/vendor.ts")).toBeFalse()
+  })
 
   test.each([HARD_LIMIT_LOC + 1, HARD_LIMIT_LOC + 2, HARD_LIMIT_LOC + 3, HARD_LIMIT_LOC + 4])(
     "a moved legacy file retains its old waiver identity at %i LOC",

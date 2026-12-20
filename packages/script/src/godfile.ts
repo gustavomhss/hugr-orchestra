@@ -2,7 +2,7 @@
 
 import { execFileSync } from "node:child_process"
 import { existsSync, readFileSync } from "node:fs"
-import { basename, dirname, resolve } from "node:path"
+import { basename, dirname, isAbsolute, relative, resolve, sep } from "node:path"
 import ts from "typescript"
 
 export const TARGET_LOC = 500
@@ -10,7 +10,10 @@ export const HARD_LIMIT_LOC = 750
 
 const SOURCE_EXTENSIONS = new Set(["ts", "tsx", "js", "jsx", "mjs", "cjs"])
 const IGNORED_SEGMENTS = new Set([".git", "node_modules", "dist", "build", "coverage", ".next", ".sst", ".turbo"])
-const EXCLUDED_PREFIXES = ["modules/atlas/"]
+const ATLAS_PREFIX = "modules/atlas/"
+const ATLAS_BOUNDARY_PREFIX = "modules/atlas/boundary/"
+const ATLAS_MANIFEST = "modules/atlas/package.json"
+const ATLAS_GUARD_SCRIPT = "godfile-guard"
 const CODEGEN_MANIFEST = ".httpapi-codegen.json"
 const LOCALE_ORACLE = "packages/app-shell/src/i18n/desktop-native.ts"
 
@@ -33,9 +36,85 @@ function git(cwd: string, args: string[]) {
 }
 
 function sourceFile(file: string) {
-  if (EXCLUDED_PREFIXES.some((prefix) => file.startsWith(prefix)) && !file.startsWith("modules/atlas/boundary/")) return false
   if (file.split("/").some((segment) => IGNORED_SEGMENTS.has(segment))) return false
   return SOURCE_EXTENSIONS.has(file.split(".").at(-1) ?? "")
+}
+
+// Atlas keeps its own LOC gate, covering packages/**/*.ts (not .d.ts) and harness/**/*.mjs.
+// This host gate governs the rest of modules/atlas/ plus boundary. When a delegated file is skipped,
+// the Atlas guard is executed, so a missing, malformed or failing delegate fails this gate closed.
+function atlasDelegated(file: string) {
+  if (!file.startsWith(ATLAS_PREFIX) || file.startsWith(ATLAS_BOUNDARY_PREFIX)) return false
+  if (file.startsWith("modules/atlas/packages/")) return file.endsWith(".ts") && !file.endsWith(".d.ts")
+  return file.startsWith("modules/atlas/harness/") && file.endsWith(".mjs")
+}
+
+function delegationError(error: unknown) {
+  const failure = typeof error === "object" && error !== null ? (error as Record<string, unknown>) : {}
+  const output = [failure.stderr, failure.stdout]
+    .map((value) => (value === undefined || value === null ? "" : String(value).trim()))
+    .find((value) => value.length > 0)
+  if (output) return output.split(/\r?\n/)[0]!
+  if (typeof failure.status === "number") return `exit ${failure.status}`
+  return "unknown failure"
+}
+
+function checkAtlasDelegation(cwd: string): { ok: true } | { error: string } {
+  const manifest = resolve(cwd, ATLAS_MANIFEST)
+  if (!existsSync(manifest)) {
+    return { error: `${ATLAS_MANIFEST}: missing Atlas package manifest; cannot delegate modules/atlas LOC gate.` }
+  }
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(readFileSync(manifest, "utf8"))
+  } catch {
+    return { error: `${ATLAS_MANIFEST}: invalid JSON; cannot delegate modules/atlas LOC gate.` }
+  }
+  const scripts =
+    typeof parsed === "object" && parsed !== null && !Array.isArray(parsed)
+      ? (parsed as { scripts?: unknown }).scripts
+      : undefined
+  const command =
+    typeof scripts === "object" && scripts !== null && !Array.isArray(scripts)
+      ? (scripts as Record<string, unknown>)[ATLAS_GUARD_SCRIPT]
+      : undefined
+  if (typeof command !== "string" || command.trim() === "") {
+    return {
+      error: `${ATLAS_MANIFEST}: missing "${ATLAS_GUARD_SCRIPT}" script; cannot delegate modules/atlas LOC gate.`,
+    }
+  }
+  const tokens = command.trim().split(/\s+/)
+  if (tokens.length !== 2 || (tokens[0] !== "node" && tokens[0] !== "bun")) {
+    return {
+      error: `${ATLAS_MANIFEST}: "${ATLAS_GUARD_SCRIPT}" must run one script path with node or bun; cannot delegate modules/atlas LOC gate.`,
+    }
+  }
+  const atlasRoot = resolve(cwd, "modules/atlas")
+  const script = resolve(atlasRoot, tokens[1]!)
+  const scriptPath = relative(atlasRoot, script)
+  if (
+    scriptPath === "" ||
+    scriptPath === ".." ||
+    scriptPath.startsWith(`..${sep}`) ||
+    isAbsolute(scriptPath)
+  ) {
+    return { error: `${ATLAS_MANIFEST}: "${ATLAS_GUARD_SCRIPT}" script escapes modules/atlas; cannot delegate modules/atlas LOC gate.` }
+  }
+  if (!existsSync(script)) {
+    return { error: `${ATLAS_MANIFEST}: delegated godfile-guard script ${tokens[1]} is missing.` }
+  }
+  try {
+    execFileSync(process.execPath, [script], {
+      cwd,
+      env: { ...process.env, GODFILE_GUARD_ROOT: atlasRoot },
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+      maxBuffer: 64 * 1024 * 1024,
+    })
+    return { ok: true }
+  } catch (error) {
+    return { error: `${ATLAS_MANIFEST}: delegated Atlas godfile-guard failed: ${delegationError(error)}` }
+  }
 }
 
 type ManifestLedger = {
@@ -271,9 +350,15 @@ export function runGodfileGate(input: { cwd: string; baseRef: string }): Report 
     return oracle
   }
   const files: string[] = []
+  let delegation: { ok: true } | { error: string } | undefined
 
   for (const file of listing) {
     if (!existsSync(resolve(input.cwd, file)) || !sourceFile(file)) continue
+    if (atlasDelegated(file)) {
+      if (delegation === undefined) delegation = checkAtlasDelegation(input.cwd)
+      if ("error" in delegation && !errors.includes(delegation.error)) errors.push(delegation.error)
+      continue
+    }
     const manifest = manifestFor(file, manifests.ledgers)
     if (manifest) {
       if (manifest.ledger.files === null) continue
@@ -306,7 +391,11 @@ export function runGodfileGate(input: { cwd: string; baseRef: string }): Report 
   }
 
   const warnings: Finding[] = []
-  const moved = renamedFrom(input.cwd, base, (file) => sourceFile(file) && !generatedPath(file, manifests.ledgers))
+  const moved = renamedFrom(
+    input.cwd,
+    base,
+    (file) => sourceFile(file) && !atlasDelegated(file) && !generatedPath(file, manifests.ledgers),
+  )
   const waiverLedger = waivers(input.cwd)
   errors.push(...waiverLedger.errors)
   const seenWaivers = new Set<string>()

@@ -231,7 +231,7 @@ O inventário de limpeza é exaustivo: as áreas desta tabela priorizam, não de
 | `test-ci-upload.ts` / `test-ci.yml` | Snapshot, ignore rules, limites e exact-tree receipt | Rename não omite arquivo nem importa WIP; digest e leitura correspondem |
 | `turbo.json:12–41` | `^transit`, Rust root/campaign inputs, outputs | Cache invalida quando assets/dependências mudam; outputs reais incluídos |
 | `setup-bun/action.yml` | Installed-tree cache e profundidade dos node_modules | OS/CPU/toolchain/hooks/cwd corretos; sem usar cache como prova de runtime |
-| `script/godfile.ts` | Exclui Atlas; waivers e legacy oversize por caminho | Preservar alcance; não usar LOC gate como prova de cleanup documental |
+| `script/godfile.ts` | Delega ao guard do Atlas só `modules/atlas/packages/**/*.ts` e `harness/**/*.mjs` (fail-closed); governa boundary/resto; waivers, legacy e proveniência de gerados por caminho | Manter alcance e delegação verificada; não usar LOC gate como prova de cleanup documental |
 | `check-spawn-imports.ts` | Scan delimitado + allowlist por site | Retarget exato, stale entries falham; não ampliar exclusões para esconder movimento |
 | `script/omni-mirror.sh:17–19,45–61,77–84` | Prefix fixo, first-parent/history/tag-tree equality | Resolução old/new por revisão antes da relocação |
 | Core/CLI/Desktop Omni loaders/copiers | `hugr_omni.node` producer versus `hugr-omni.node` npm; supervisor adjacente | Pair/filename/ABI/resources/realpath preservados |
