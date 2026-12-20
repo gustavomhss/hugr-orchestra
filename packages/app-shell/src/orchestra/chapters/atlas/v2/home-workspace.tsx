@@ -113,7 +113,10 @@ export function AtlasHomeWorkspace(props: {
           />
         </div>
       </header>
-      <section class="athome-attention" aria-label={language.t("orchestra.atlas.home.attention")}>
+      <Show
+        when={props.model.curationCount() + props.model.stats().drifted + props.model.stats().candidates > 0}
+      >
+        <section class="athome-attention" aria-label={language.t("orchestra.atlas.home.attention")}>
         <button
           type="button"
           class="athome-attention-item"
@@ -143,7 +146,8 @@ export function AtlasHomeWorkspace(props: {
           </strong>
           <Icon name="arrow" />
         </button>
-      </section>
+        </section>
+      </Show>
       <div class="athome-main">
         <section class="athome-intents">
           <h2>{language.t("orchestra.atlas.home.choose")}</h2>
