@@ -2,7 +2,8 @@
 
 import { execFileSync } from "node:child_process"
 import { existsSync, readFileSync } from "node:fs"
-import { resolve } from "node:path"
+import { basename, dirname, resolve } from "node:path"
+import ts from "typescript"
 
 export const TARGET_LOC = 500
 export const HARD_LIMIT_LOC = 750
@@ -10,6 +11,8 @@ export const HARD_LIMIT_LOC = 750
 const SOURCE_EXTENSIONS = new Set(["ts", "tsx", "js", "jsx", "mjs", "cjs"])
 const IGNORED_SEGMENTS = new Set([".git", "node_modules", "dist", "build", "coverage", ".next", ".sst", ".turbo"])
 const EXCLUDED_PREFIXES = ["modules/atlas/"]
+const CODEGEN_MANIFEST = ".httpapi-codegen.json"
+const LOCALE_ORACLE = "packages/app-shell/src/i18n/desktop-native.ts"
 
 export type Finding = {
   file: string
@@ -35,6 +38,139 @@ function sourceFile(file: string) {
   return SOURCE_EXTENSIONS.has(file.split(".").at(-1) ?? "")
 }
 
+type ManifestLedger = {
+  path: string
+  files: Set<string> | null
+}
+
+type LocaleOracle = {
+  locales: Set<string>
+} | {
+  error: string
+}
+
+function codegenManifests(cwd: string, listing: string[]) {
+  const ledgers = new Map<string, ManifestLedger>()
+  const errors: string[] = []
+
+  for (const path of listing) {
+    if (basename(path) !== CODEGEN_MANIFEST) continue
+    const directory = dirname(path)
+    const full = resolve(cwd, path)
+    if (!existsSync(full)) {
+      errors.push(`${path}: generated-file manifest is missing; restore it or remove the generated directory.`)
+      ledgers.set(directory, { path, files: null })
+      continue
+    }
+    let parsed: unknown
+    try {
+      parsed = JSON.parse(readFileSync(full, "utf8"))
+    } catch {
+      errors.push(`${path}: invalid JSON in generated-file manifest.`)
+      ledgers.set(directory, { path, files: null })
+      continue
+    }
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      errors.push(`${path}: expected a non-empty JSON array of generated file names.`)
+      ledgers.set(directory, { path, files: null })
+      continue
+    }
+    const entries: unknown[] = parsed
+    if (
+      entries.some(
+        (entry) =>
+          typeof entry !== "string" ||
+          entry.length === 0 ||
+          entry === "." ||
+          entry === ".." ||
+          entry === CODEGEN_MANIFEST ||
+          entry.includes("/") ||
+          entry.includes("\\"),
+      ) ||
+      new Set(entries).size !== entries.length
+    ) {
+      errors.push(`${path}: generated file entries must be unique safe file names in the manifest directory.`)
+      ledgers.set(directory, { path, files: null })
+      continue
+    }
+    ledgers.set(directory, {
+      path,
+      files: new Set(entries.filter((entry): entry is string => typeof entry === "string")),
+    })
+  }
+
+  return { ledgers, errors }
+}
+
+function manifestFor(file: string, ledgers: Map<string, ManifestLedger>) {
+  let directory = dirname(file)
+  while (true) {
+    const ledger = ledgers.get(directory)
+    if (ledger) return { directory, ledger }
+    const parent = dirname(directory)
+    if (parent === directory) return undefined
+    directory = parent
+  }
+}
+
+function localeDictionary(file: string) {
+  const segments = file.split("/")
+  if (segments.at(-2) !== "i18n") return undefined
+  const name = segments.at(-1) ?? ""
+  if (!/^[a-z]{2,3}\.ts$/.test(name)) return undefined
+  return name.slice(0, -3)
+}
+
+function generatedPath(file: string, ledgers: Map<string, ManifestLedger>) {
+  return manifestFor(file, ledgers) !== undefined || localeDictionary(file) !== undefined || file.endsWith(".gen.ts")
+}
+
+function readLocaleOracle(cwd: string): LocaleOracle {
+  const full = resolve(cwd, LOCALE_ORACLE)
+  if (!existsSync(full)) {
+    return { error: `${LOCALE_ORACLE}: locale oracle is missing; cannot classify i18n dictionaries.` }
+  }
+  const source = ts.createSourceFile(full, readFileSync(full, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
+  const declarations: ts.VariableDeclaration[] = []
+  const visit = (node: ts.Node) => {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.name.text === "DESKTOP_NATIVE_LOCALES")
+      declarations.push(node)
+    ts.forEachChild(node, visit)
+  }
+  visit(source)
+  const declaration = declarations[0]
+  if (declarations.length !== 1 || !declaration?.initializer) {
+    return { error: `${LOCALE_ORACLE}: expected one DESKTOP_NATIVE_LOCALES declaration with an array literal.` }
+  }
+  let initializer = declaration.initializer
+  while (
+    ts.isAsExpression(initializer) ||
+    ts.isSatisfiesExpression(initializer) ||
+    ts.isParenthesizedExpression(initializer)
+  )
+    initializer = initializer.expression
+  if (!ts.isArrayLiteralExpression(initializer)) {
+    return { error: `${LOCALE_ORACLE}: DESKTOP_NATIVE_LOCALES must be initialized by an array literal.` }
+  }
+  const locales = new Set<string>()
+  for (const element of initializer.elements) {
+    if (!ts.isStringLiteral(element) && !ts.isNoSubstitutionTemplateLiteral(element)) {
+      return { error: `${LOCALE_ORACLE}: DESKTOP_NATIVE_LOCALES must contain only string literal entries.` }
+    }
+    if (!/^[a-z]{2,3}$/.test(element.text)) {
+      return { error: `${LOCALE_ORACLE}: invalid locale entry "${element.text}" in DESKTOP_NATIVE_LOCALES.` }
+    }
+    if (locales.has(element.text)) {
+      return { error: `${LOCALE_ORACLE}: duplicate locale "${element.text}" in DESKTOP_NATIVE_LOCALES.` }
+    }
+    locales.add(element.text)
+  }
+  if (locales.size === 0) {
+    return { error: `${LOCALE_ORACLE}: DESKTOP_NATIVE_LOCALES extracted EMPTY; refusing to classify i18n dictionaries.` }
+  }
+  return { locales }
+}
+
 export function countLoc(text: string) {
   return text.split(/\r\n|\r|\n/).filter((line) => line.trim().length > 0).length
 }
@@ -50,12 +186,11 @@ function baseFileLoc(cwd: string, base: string, file: string) {
 
 // Only moves within the governed source set retain the old path's baseline and waiver standing.
 // -l0 lifts the rename limit, so a whole-package move still pairs every file.
-function renamedFrom(cwd: string, base: string) {
+function renamedFrom(cwd: string, base: string, governed: (file: string) => boolean) {
   const fields = git(cwd, ["diff", "--name-status", "-z", "-M", "-l0", "--diff-filter=R", base]).split("\0")
   const map = new Map<string, string>()
   for (let index = 0; index + 2 < fields.length; index += 3) {
-    if (sourceFile(fields[index + 1]!) && sourceFile(fields[index + 2]!))
-      map.set(fields[index + 2]!, fields[index + 1]!)
+    if (governed(fields[index + 1]!) && governed(fields[index + 2]!)) map.set(fields[index + 2]!, fields[index + 1]!)
   }
   return map
 }
@@ -126,18 +261,52 @@ export function runGodfileGate(input: { cwd: string; baseRef: string }): Report 
     }
   }
 
-  const files = git(input.cwd, ["ls-files", "-co", "--exclude-standard", "-z"])
-    .split("\0")
-    .filter((file) => existsSync(resolve(input.cwd, file)))
-    .filter(sourceFile)
+  const listing = git(input.cwd, ["ls-files", "-co", "--exclude-standard", "-z"]).split("\0").filter(Boolean)
+  const manifests = codegenManifests(input.cwd, listing)
+  const errors = [...manifests.errors]
+  let loadedOracle: LocaleOracle | undefined
+  const localeOracle = () => {
+    const oracle = loadedOracle ?? (loadedOracle = readLocaleOracle(input.cwd))
+    if ("error" in oracle && !errors.includes(oracle.error)) errors.push(oracle.error)
+    return oracle
+  }
+  const files: string[] = []
+
+  for (const file of listing) {
+    if (!existsSync(resolve(input.cwd, file)) || !sourceFile(file)) continue
+    const manifest = manifestFor(file, manifests.ledgers)
+    if (manifest) {
+      if (manifest.ledger.files === null) continue
+      if (manifest.directory === dirname(file) && manifest.ledger.files.has(basename(file))) continue
+      errors.push(
+        `${file}: source file in generated directory is not listed in ${manifest.ledger.path}; regenerate it or move it out of the generated directory.`,
+      )
+      continue
+    }
+    const locale = localeDictionary(file)
+    if (locale !== undefined) {
+      const oracle = localeOracle()
+      if ("error" in oracle) continue
+      if (!oracle.locales.has(locale)) {
+        errors.push(`${file}: locale dictionary "${locale}" is not declared in ${LOCALE_ORACLE} DESKTOP_NATIVE_LOCALES.`)
+        continue
+      }
+      continue
+    }
+    if (file.endsWith(".gen.ts")) continue
+    files.push(file)
+  }
 
   if (files.length === 0) {
-    return { checked: 0, warnings: [], errors: ["Godfile gate discovered zero source files; refusing vacuous pass."] }
+    return {
+      checked: 0,
+      warnings: [],
+      errors: [...errors, "Godfile gate discovered zero source files; refusing vacuous pass."],
+    }
   }
 
   const warnings: Finding[] = []
-  const errors: string[] = []
-  const moved = renamedFrom(input.cwd, base)
+  const moved = renamedFrom(input.cwd, base, (file) => sourceFile(file) && !generatedPath(file, manifests.ledgers))
   const waiverLedger = waivers(input.cwd)
   errors.push(...waiverLedger.errors)
   const seenWaivers = new Set<string>()

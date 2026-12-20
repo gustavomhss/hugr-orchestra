@@ -30,6 +30,13 @@ function repo() {
   return cwd
 }
 
+function manifestRepo(content: string) {
+  const cwd = repo()
+  mkdirSync(join(cwd, "packages/client/src/generated"), { recursive: true })
+  writeFileSync(join(cwd, "packages/client/src/generated/.httpapi-codegen.json"), content)
+  return cwd
+}
+
 afterEach(() => {
   while (repos.length > 0) rmSync(repos.pop()!, { recursive: true, force: true })
 })
@@ -381,6 +388,151 @@ describe("godfile", () => {
     expect(runGodfileGate({ cwd: empty, baseRef: "HEAD" }).errors).toEqual(
       expect.arrayContaining([expect.stringContaining("zero source files")]),
     )
+  })
+
+  test("exempts generated files declared by manifest, naming, and locale oracle", () => {
+    const cwd = manifestRepo(JSON.stringify(["types.ts"]))
+    writeFileSync(join(cwd, "packages/client/src/generated/types.ts"), lines(HARD_LIMIT_LOC + 10))
+    mkdirSync(join(cwd, "packages/core/src/database"), { recursive: true })
+    writeFileSync(join(cwd, "packages/core/src/database/schema.gen.ts"), lines(HARD_LIMIT_LOC + 10))
+    mkdirSync(join(cwd, "packages/app-shell/src/i18n"), { recursive: true })
+    writeFileSync(
+      join(cwd, "packages/app-shell/src/i18n/desktop-native.ts"),
+      'export const DESKTOP_NATIVE_LOCALES = ["en", "fr"] as const\n',
+    )
+    writeFileSync(join(cwd, "packages/app-shell/src/i18n/fr.ts"), lines(HARD_LIMIT_LOC + 10))
+    mkdirSync(join(cwd, "packages/ui/src/i18n"), { recursive: true })
+    writeFileSync(join(cwd, "packages/ui/src/i18n/en.ts"), lines(HARD_LIMIT_LOC + 10))
+
+    const report = runGodfileGate({ cwd, baseRef: "HEAD" })
+    expect(report.errors).toEqual([])
+    expect(report.checked).toBe(3)
+    expect(report.warnings.every((finding) => ["near.ts", "legacy.ts"].includes(finding.file))).toBeTrue()
+  })
+
+  test("fails a source file in a generated directory that its manifest does not list", () => {
+    const cwd = manifestRepo(JSON.stringify(["types.ts"]))
+    writeFileSync(join(cwd, "packages/client/src/generated/types.ts"), lines(HARD_LIMIT_LOC + 10))
+    writeFileSync(join(cwd, "packages/client/src/generated/extra.ts"), lines(10))
+
+    const report = runGodfileGate({ cwd, baseRef: "HEAD" })
+    expect(report.errors).toEqual([
+      "packages/client/src/generated/extra.ts: source file in generated directory is not listed in packages/client/src/generated/.httpapi-codegen.json; regenerate it or move it out of the generated directory.",
+    ])
+    expect(report.checked).toBe(2)
+  })
+
+  test.each([
+    ["malformed", "{", "packages/client/src/generated/.httpapi-codegen.json: invalid JSON in generated-file manifest."],
+    [
+      "non-array",
+      "{}",
+      "packages/client/src/generated/.httpapi-codegen.json: expected a non-empty JSON array of generated file names.",
+    ],
+    [
+      "empty",
+      "[]",
+      "packages/client/src/generated/.httpapi-codegen.json: expected a non-empty JSON array of generated file names.",
+    ],
+    [
+      "unsafe",
+      JSON.stringify(["../escape.ts"]),
+      "packages/client/src/generated/.httpapi-codegen.json: generated file entries must be unique safe file names in the manifest directory.",
+    ],
+  ])("fails a %s codegen manifest", (_, content, expected) => {
+    const cwd = manifestRepo(content)
+    expect(runGodfileGate({ cwd, baseRef: "HEAD" }).errors).toEqual([expected])
+  })
+
+  test("fails a deleted tracked codegen manifest as missing", () => {
+    const cwd = manifestRepo(JSON.stringify(["types.ts"]))
+    writeFileSync(join(cwd, "packages/client/src/generated/types.ts"), lines(HARD_LIMIT_LOC + 10))
+    git(cwd, "add", "packages/client/src/generated")
+    git(cwd, "commit", "-m", "track generated baseline")
+    rmSync(join(cwd, "packages/client/src/generated/.httpapi-codegen.json"))
+
+    const report = runGodfileGate({ cwd, baseRef: "HEAD" })
+    expect(report.errors).toEqual([
+      "packages/client/src/generated/.httpapi-codegen.json: generated-file manifest is missing; restore it or remove the generated directory.",
+    ])
+    expect(report.checked).toBe(2)
+  })
+
+  test("fails closed on the locale oracle and rejects undeclared i18n dictionaries", () => {
+    const cwd = repo()
+    mkdirSync(join(cwd, "packages/app-shell/src/i18n"), { recursive: true })
+    const oracle = join(cwd, "packages/app-shell/src/i18n/desktop-native.ts")
+    const dictionary = join(cwd, "packages/app-shell/src/i18n/fr.ts")
+    writeFileSync(dictionary, lines(HARD_LIMIT_LOC + 10))
+
+    expect(runGodfileGate({ cwd, baseRef: "HEAD" }).errors).toEqual([
+      "packages/app-shell/src/i18n/desktop-native.ts: locale oracle is missing; cannot classify i18n dictionaries.",
+    ])
+
+    writeFileSync(oracle, 'export const DESKTOP_NATIVE_LOCALES = "fr"\n')
+    expect(runGodfileGate({ cwd, baseRef: "HEAD" }).errors).toEqual([
+      "packages/app-shell/src/i18n/desktop-native.ts: DESKTOP_NATIVE_LOCALES must be initialized by an array literal.",
+    ])
+
+    writeFileSync(oracle, 'export const DESKTOP_NATIVE_LOCALES = ["en", fr] as const\n')
+    expect(runGodfileGate({ cwd, baseRef: "HEAD" }).errors).toEqual([
+      "packages/app-shell/src/i18n/desktop-native.ts: DESKTOP_NATIVE_LOCALES must contain only string literal entries.",
+    ])
+
+    writeFileSync(oracle, "export const DESKTOP_NATIVE_LOCALES = [] as const\n")
+    expect(runGodfileGate({ cwd, baseRef: "HEAD" }).errors).toEqual([
+      "packages/app-shell/src/i18n/desktop-native.ts: DESKTOP_NATIVE_LOCALES extracted EMPTY; refusing to classify i18n dictionaries.",
+    ])
+
+    writeFileSync(oracle, 'export const DESKTOP_NATIVE_LOCALES = ["en"] as const\n')
+    expect(runGodfileGate({ cwd, baseRef: "HEAD" }).errors).toEqual([
+      'packages/app-shell/src/i18n/fr.ts: locale dictionary "fr" is not declared in packages/app-shell/src/i18n/desktop-native.ts DESKTOP_NATIVE_LOCALES.',
+    ])
+
+    writeFileSync(oracle, 'export const DESKTOP_NATIVE_LOCALES = ["en", "fr"] as const\n')
+    const report = runGodfileGate({ cwd, baseRef: "HEAD" })
+    expect(report.errors).toEqual([])
+    expect(report.checked).toBe(3)
+    expect(report.warnings.some((finding) => finding.file === "packages/app-shell/src/i18n/fr.ts")).toBeFalse()
+  })
+
+  test("fails a waiver kept for a generated file as stale", () => {
+    const cwd = repo()
+    const file = "packages/core/src/database/schema.gen.ts"
+    mkdirSync(join(cwd, "packages/core/src/database"), { recursive: true })
+    writeFileSync(join(cwd, file), lines(HARD_LIMIT_LOC + 10))
+    writeFileSync(
+      join(cwd, "godfile-waivers.json"),
+      JSON.stringify({
+        waivers: {
+          [file]: {
+            maximumLines: HARD_LIMIT_LOC + 20,
+            reason: "Legacy generated-file waiver",
+            authorizedBy: "stakeholder",
+            authorizedAt: "2026-09-08",
+          },
+        },
+      }),
+    )
+
+    const report = runGodfileGate({ cwd, baseRef: "HEAD" })
+    expect(report.errors).toEqual([
+      `godfile-waivers.json: stale waiver for ${file}; reduce/remove it or restore the named legacy file.`,
+    ])
+    expect(report.warnings.some((finding) => finding.file === file)).toBeFalse()
+  })
+
+  test("a generated file moved into governed source has no legacy baseline", () => {
+    const cwd = repo()
+    mkdirSync(join(cwd, "packages/core/src/database"), { recursive: true })
+    writeFileSync(join(cwd, "packages/core/src/database/schema.gen.ts"), lines(HARD_LIMIT_LOC + 1))
+    git(cwd, "add", "packages/core/src/database/schema.gen.ts")
+    git(cwd, "commit", "-m", "generated baseline")
+    git(cwd, "mv", "packages/core/src/database/schema.gen.ts", "packages/core/src/database/schema.ts")
+
+    expect(runGodfileGate({ cwd, baseRef: "HEAD" }).errors).toEqual([
+      `packages/core/src/database/schema.ts: ${HARD_LIMIT_LOC + 1} LOC exceeds ${HARD_LIMIT_LOC} (new file). Split file or reduce it.`,
+    ])
   })
 
   test("reports every warning and error with its file", () => {
