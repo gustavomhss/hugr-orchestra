@@ -290,7 +290,7 @@ export function createCaptureHarness(page: Page, testInfo: TestInfo, fixture: Sy
       "memory",
       "facts",
       "ownership",
-      "code-map",
+      "explore",
     ])
     expect(layout.primaryNavigation.active, "One Atlas destination is current").toHaveLength(1)
     if (layout.perspectiveNavigation) {

@@ -178,7 +178,7 @@ test("Atlas distinguishes preview A, next target B and current reading C @produc
     await refresh.click()
     await expect(h.workspace).toHaveAttribute("data-manifest-id", currentRead)
     await expect(refresh).toBeEnabled()
-    await page.locator('[data-atlas-destination="code-map"]').click()
+    await page.locator('[data-atlas-destination="explore"]').click()
     await expect(h.surface("explorer").getByRole("searchbox", { name: "Buscar em atlas", exact: true })).toBeEditable()
     await expect(inspector).toHaveAttribute("data-selected-id", SYNTHETIC.component)
     h.identities({ object: SYNTHETIC.component, target: SYNTHETIC.anchor, prepare: SYNTHETIC.scope, preparedRead: SYNTHETIC.manifest })
