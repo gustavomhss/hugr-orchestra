@@ -11,6 +11,7 @@ import { useModels } from "@/context/models"
 import { useSync } from "@/context/sync"
 import { agentKey } from "@/context/agent-identity"
 import { Btn } from "../kit/controls"
+import { PathText } from "../kit/text"
 import { Icon, useAtlasWords } from "../kit/chips"
 import type { AtlasMemberId } from "../atlas-model"
 import type { AtlasWorkspaceAPI } from "./workspace-api"
@@ -448,7 +449,9 @@ export function AtlasHostPreparation(props: {
           {language.t(props.input.kind === "resume" ? "orchestra.atlas.host.taskTarget" : "orchestra.atlas.host.scopeTarget")}
         </span>
         <h3>{targetName()}</h3>
-        <code class="ath-target-path">{target()}</code>
+        <code class="ath-target-path">
+          <PathText text={target()} />
+        </code>
         <Show when={state.draft?.preview.member}>
           {(member) => (
             <div class="ath-member">

@@ -81,8 +81,11 @@ export function AtlasReadingLibrary() {
               </Match>
               <Match when={unavailable()}>
                 <p role="alert">{language.t("orchestra.atlas.genesis.knowledge.unavailable")}</p>
-                <p>{unavailable()?.message}</p>
                 <p>{language.t("orchestra.atlas.genesis.knowledge.verificationBlocked")}</p>
+                <details>
+                  <summary>{language.t("orchestra.atlas.genesis.knowledge.errorDetail")}</summary>
+                  <p>{unavailable()?.message}</p>
+                </details>
                 <Btn
                   label={language.t("orchestra.atlas.v2.retry")}
                   icon="refresh"
@@ -90,7 +93,9 @@ export function AtlasReadingLibrary() {
                 />
               </Match>
             </Switch>
-            <LibraryOrientation />
+            <Show when={result()?.kind === "not-configured"}>
+              <LibraryOrientation />
+            </Show>
           </div>
         }
       >

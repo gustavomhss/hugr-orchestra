@@ -32,6 +32,20 @@ export function Rich(props: { text: string }) {
   )
 }
 
+// A path breaks after each slash, never inside a segment.
+export function PathText(props: { text: string }) {
+  const segments = () => props.text.split("/")
+  return (
+    <For each={segments()}>
+      {(segment, index) => (
+        <Show when={index() < segments().length - 1} fallback={segment}>
+          {segment}/<wbr />
+        </Show>
+      )}
+    </For>
+  )
+}
+
 // A link to another Atlas page (the mock's href="#/..."): a real href for open-in-new-tab, navigation through the
 // Atlas context on a plain click.
 export function AtlasLink(props: { href: string; class?: string; replace?: boolean; current?: boolean; children: JSX.Element }) {

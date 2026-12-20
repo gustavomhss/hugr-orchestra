@@ -876,6 +876,8 @@
   justify-self: stretch;
 }
 .atlas-v2 .atv-inspector-heading h2 {
+  justify-self: start;
+  max-inline-size: 100%;
   font: 600 var(--orchestra-font-size-2xl) / 1.35 var(--mx-emphasis);
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;

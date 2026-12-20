@@ -320,6 +320,7 @@
   margin-block-end: var(--atm-space-xl);
 }
 .atlas-v2 .atk-memory-record h2 {
+  justify-self: start;
   font: 600 var(--orchestra-font-size-2xl) / 1.4 var(--mx-emphasis);
   overflow-wrap: anywhere;
 }
