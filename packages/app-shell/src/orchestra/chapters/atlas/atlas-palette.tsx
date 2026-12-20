@@ -18,6 +18,7 @@ const MEMBERS: AtlasMemberId[] = ["backend", "jimmy", "archie", "maestro"]
 const CHORDS: Record<string, string | undefined> = {
   o: atlasHref("overview"),
   e: atlasHref("explore", "", atlasExploreQuery("map")),
+  f: atlasHref("facts"),
   n: atlasHref("genesis"),
   w: atlasHref("how"),
   k: atlasHref("explore", "", atlasExploreQuery("knowledge")),
@@ -41,13 +42,10 @@ export function AtlasPalette(props: { prefix: string; onClose: () => void }) {
       [
         ["orchestra.atlas.frame.palette.page.home", atlasHref("overview"), "home"],
         ["orchestra.atlas.reading.nav", atlasHref("explore", "", atlasExploreQuery("knowledge")), "fact"],
-        ["orchestra.atlas.frame.palette.page.graph", atlasHref("explore", "", atlasExploreQuery("map")), "graph"],
         ["orchestra.atlas.frame.palette.page.map", atlasHref("explore", "", atlasExploreQuery("map")), "stack"],
         ["orchestra.atlas.frame.palette.page.list", atlasHref("explore", "", atlasExploreQuery("list")), "list"],
         ["orchestra.atlas.frame.palette.page.genesis", atlasHref("genesis"), "sparkle"],
-        ["orchestra.atlas.frame.palette.page.architecture", atlasHref("architecture"), "stack"],
         ["orchestra.atlas.frame.palette.page.ownership", atlasHref("ownership"), "territory"],
-        ["orchestra.atlas.frame.palette.page.how", atlasHref("how"), "fact"],
         ["orchestra.atlas.frame.palette.page.changed", atlasHref("review", "", { tab: "changed" }), "drift"],
         ["orchestra.atlas.frame.palette.page.mined", atlasHref("review", "", { tab: "mined" }), "sparkle"],
         ["orchestra.atlas.frame.palette.page.ratify", atlasHref("review", "", { tab: "ratify" }), "shield"],
@@ -230,6 +228,8 @@ export function AtlasShortcuts(props: { onClose: () => void }) {
         <div />
         <h5>{language.t("orchestra.atlas.frame.keys.goto")}</h5>
         {row(language.t("orchestra.atlas.frame.keys.overview"), ["g", "o"])}
+        {row(language.t("orchestra.atlas.frame.keys.explore"), ["g", "e"])}
+        {row(language.t("orchestra.atlas.frame.keys.facts"), ["g", "f"])}
         {row(language.t("orchestra.atlas.frame.keys.knowledge"), ["g", "k"])}
         {row(language.t("orchestra.atlas.frame.keys.review"), ["g", "r"])}
         {row(language.t("orchestra.atlas.frame.keys.activity"), ["g", "a"])}

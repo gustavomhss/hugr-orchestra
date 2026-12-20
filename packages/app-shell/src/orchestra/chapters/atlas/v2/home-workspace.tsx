@@ -113,6 +113,37 @@ export function AtlasHomeWorkspace(props: {
           />
         </div>
       </header>
+      <section class="athome-attention" aria-label={language.t("orchestra.atlas.home.attention")}>
+        <button
+          type="button"
+          class="athome-attention-item"
+          onClick={() => atlas.go(investigationHref(props.route, "review"))}
+        >
+          <Icon name="inbox" />
+          <strong>{language.t("orchestra.atlas.home.reviewCount", { count: props.model.curationCount() })}</strong>
+          <Icon name="arrow" />
+        </button>
+        <button
+          type="button"
+          class="athome-attention-item"
+          onClick={() => atlas.go(investigationHref(props.route, "facts", { factState: "drifted" }))}
+        >
+          <Icon name="drift" />
+          <strong>{language.t("orchestra.atlas.home.driftedCount", { count: props.model.stats().drifted })}</strong>
+          <Icon name="arrow" />
+        </button>
+        <button
+          type="button"
+          class="athome-attention-item"
+          onClick={() => atlas.go(investigationHref(props.route, "facts", { factState: "candidate" }))}
+        >
+          <Icon name="fact" />
+          <strong>
+            {language.t("orchestra.atlas.home.candidatesCount", { count: props.model.stats().candidates })}
+          </strong>
+          <Icon name="arrow" />
+        </button>
+      </section>
       <div class="athome-main">
         <section class="athome-intents">
           <h2>{language.t("orchestra.atlas.home.choose")}</h2>
@@ -136,31 +167,6 @@ export function AtlasHomeWorkspace(props: {
           </For>
         </section>
         <aside class="athome-aside">
-          <section class="athome-learning">
-            <span class="athome-learning-mark">
-              <Icon name="workflow" />
-            </span>
-            <h2>{language.t("orchestra.atlas.home.learnTitle")}</h2>
-            <p>{language.t("orchestra.atlas.home.learnDescription")}</p>
-            <Btn
-              label={language.t("orchestra.atlas.home.learn")}
-              icon="arrow"
-              onClick={() =>
-                atlas.go(
-                  investigationHref(props.route, "explore", { surface: "flows", flow: undefined, step: undefined }),
-                )
-              }
-            />
-            <button
-              type="button"
-              class="athome-screen-link"
-              onClick={() => atlas.go(investigationHref(props.route, "explore", { surface: "screens" }))}
-            >
-              <Icon name="dock" />
-              {language.t("orchestra.atlas.home.screens")}
-              <Icon name="arrow" />
-            </button>
-          </section>
           <section class="athome-read">
             <span class="atw-eyebrow">{language.t("orchestra.atlas.home.reading")}</span>
             <div>
@@ -180,13 +186,6 @@ export function AtlasHomeWorkspace(props: {
                   : language.t("orchestra.atlas.workspace.unknown")}
               </dd>
             </dl>
-            <Show when={props.model.curationCount() > 0}>
-              <button type="button" onClick={() => atlas.go(investigationHref(props.route, "review"))}>
-                <Icon name="inbox" />
-                {language.t("orchestra.atlas.home.reviewCount", { count: props.model.curationCount() })}
-                <Icon name="arrow" />
-              </button>
-            </Show>
           </section>
         </aside>
       </div>

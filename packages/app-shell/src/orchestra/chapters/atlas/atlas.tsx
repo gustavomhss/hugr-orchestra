@@ -175,9 +175,7 @@ function AtlasProject(props: { server: ServerSDK; directory: string }) {
     if (!current) return
     if (!current.R.catalog || current.R.catalog.manifestId !== current.R.readManifest?.manifestId) return current
   })
-  const libraryView = () =>
-    knowledgeView() ||
-    (controller.state.empty && route().view === "overview" && !genesisKnowledge.loading && genesisKnowledge()?.kind === "knowledge")
+  const libraryView = () => knowledgeView()
   // Keep the standalone reading mounted if an optional projection arrives after opening it.
   const directLibrary = () =>
     libraryView() &&
@@ -313,9 +311,13 @@ function AtlasProject(props: { server: ServerSDK; directory: string }) {
           </Show>
           <Show when={!libraryView() && controller.state.error}>
             {(error) => (
-              <p class="mx-error" role="alert">
-                {error()}
-              </p>
+              <div class="mx-error" role="alert">
+                <p>{language.t("orchestra.atlas.v2.read.error")}</p>
+                <details>
+                  <summary>{language.t("orchestra.atlas.frame.errorDetail")}</summary>
+                  <p>{error()}</p>
+                </details>
+              </div>
             )}
           </Show>
           <Switch

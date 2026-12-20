@@ -71,37 +71,8 @@ html[data-color-scheme="dark"] .atv-explorer {
   min-block-size: var(--atw-context-height);
   padding-block: var(--atw-context-padding);
 }
-.atw-workspace[data-map-canvas="true"] .atw-investigation-bar > :is(.atw-project, .atw-target) {
+.atw-workspace[data-map-canvas="true"] .atw-investigation-bar > .atw-project {
   display: none;
-}
-.atw-workspace[data-map-canvas="true"] .atw-investigation-bar > .atw-context-compact {
-  display: block;
-  min-inline-size: 0;
-  margin-inline-start: auto;
-}
-.atw-workspace[data-map-canvas="true"] .atw-context-compact > summary {
-  min-block-size: var(--atw-map-control);
-  gap: var(--atw-context-padding);
-}
-.atw-workspace[data-map-canvas="true"] .atw-context-labels {
-  gap: 0;
-}
-.atw-workspace[data-map-canvas="true"] .atw-context-labels > strong {
-  max-inline-size: var(--atw-map-target);
-  font-size: var(--orchestra-font-size-md);
-}
-.atw-workspace[data-map-canvas="true"] .atw-prepare {
-  min-block-size: var(--atw-map-control);
-  padding-block: var(--atw-context-padding);
-  font-size: var(--orchestra-font-size-md);
-}
-.atw-workspace[data-map-canvas="true"] .atw-prepare-copy > small {
-  position: absolute;
-  inline-size: var(--atw-map-line);
-  block-size: var(--atw-map-line);
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 .atw-map-scope {
   display: flex;
@@ -1236,33 +1207,6 @@ html[data-color-scheme="dark"] .atv-explorer {
   .atw-map-breadcrumb > summary h1 {
     max-inline-size: var(--atw-map-compact-scope);
     font-size: var(--orchestra-font-size-lg);
-  }
-  .atw-workspace[data-map-canvas="true"] .atw-context-compact > summary {
-    min-block-size: var(--atw-map-control);
-  }
-  .atw-workspace[data-map-canvas="true"] .atw-context-labels > strong {
-    max-inline-size: var(--atw-map-compact-target);
-    font-size: var(--orchestra-font-size-sm);
-    overflow: visible;
-    text-overflow: clip;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-  .atw-workspace[data-map-canvas="true"] .atw-context-target-label {
-    display: block;
-  }
-  .atw-workspace[data-map-canvas="true"] .atw-prepare {
-    flex-basis: 100%;
-    min-inline-size: var(--atw-map-control);
-    max-inline-size: 100%;
-    justify-content: flex-start;
-    padding: var(--atw-map-inline);
-  }
-  .atw-workspace[data-map-canvas="true"] .atw-prepare-copy {
-    min-inline-size: 0;
-    max-inline-size: 100%;
-    white-space: normal;
-    overflow-wrap: anywhere;
   }
 }
 
