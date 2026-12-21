@@ -497,7 +497,10 @@ describe("structural read through canonical settlement", () => {
       expect(selection(expanded).content).toBe(parts[0])
       expect(receipt(expanded).revision.digest).toBe(createHash("sha256").update(source).digest("hex"))
       const literal = yield* settleTool(registry, call({ path: "large.ts", offset: 1 }, "auto-literal"))
-      expect(nativeText(literal)).toBe(source.trimEnd())
+      const literalText = nativeText(literal)
+      // The literal page keeps its ordinary contract and now also opens with the baseline receipt line.
+      expect(literalText).toMatch(/^Baseline lines 1–183 \(positions\): readbase_[a-f0-9]{32}\n/)
+      expect(literalText.slice(literalText.indexOf("\n") + 1)).toBe(source.trimEnd())
       expect(indexCalls).toHaveLength(1)
     }), {
       inspect: (_file, text) => Effect.succeed({
@@ -543,10 +546,14 @@ describe("structural read through canonical settlement", () => {
         "export function only() { return 1 }\n"
       yield* Effect.promise(() => Bun.write(path.join(root, "single.ts"), source))
       const single = yield* settleTool(registry, call({ path: "single.ts" }, "auto-single"))
-      expect(nativeText(single)).toBe(source)
+      const singleText = nativeText(single)
+      expect(singleText).toMatch(/^Baseline file: readbase_[a-f0-9]{32}\n/)
+      expect(singleText.slice(singleText.indexOf("\n") + 1)).toBe(source)
       yield* Effect.promise(() => Bun.write(path.join(root, "notes.txt"), source))
       const notes = yield* settleTool(registry, call({ path: "notes.txt" }, "auto-notes"))
-      expect(nativeText(notes)).toBe(source)
+      const notesText = nativeText(notes)
+      expect(notesText).toMatch(/^Baseline file: readbase_[a-f0-9]{32}\n/)
+      expect(notesText.slice(notesText.indexOf("\n") + 1)).toBe(source)
       expect(indexCalls).toHaveLength(1)
       yield* Effect.promise(() => Bun.write(path.join(root, "small.ts"),
         "export function one() { return 1 }\nexport function two() { return 2 }\n"))
