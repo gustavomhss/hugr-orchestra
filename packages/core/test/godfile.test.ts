@@ -473,6 +473,21 @@ describe("godfile", () => {
     expect(report.warnings.some((finding) => finding.file === "packages/app-shell/src/i18n/fr.ts")).toBeFalse()
   })
 
+  test("rejects a nested DESKTOP_NATIVE_LOCALES declaration in the locale oracle", () => {
+    const cwd = repo()
+    mkdirSync(join(cwd, "packages/app-shell/src/i18n"), { recursive: true })
+    writeFileSync(
+      join(cwd, "packages/app-shell/src/i18n/desktop-native.ts"),
+      'if (false) { const DESKTOP_NATIVE_LOCALES = ["zz"] }\nexport const real = true\n',
+    )
+    mkdirSync(join(cwd, "src/i18n"), { recursive: true })
+    writeFileSync(join(cwd, "src/i18n/zz.ts"), lines(HARD_LIMIT_LOC + 10))
+
+    expect(runGodfileGate({ cwd, baseRef: "HEAD" }).errors).toEqual([
+      "packages/app-shell/src/i18n/desktop-native.ts: expected one DESKTOP_NATIVE_LOCALES declaration with an array literal.",
+    ])
+  })
+
   test("fails a waiver kept for a generated file as stale", () => {
     const cwd = repo()
     const file = "packages/core/src/database/schema.gen.ts"

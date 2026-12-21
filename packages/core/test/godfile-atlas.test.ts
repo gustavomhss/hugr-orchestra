@@ -82,6 +82,37 @@ describe("godfile Atlas delegation", () => {
     expect(readFileSync(guardRuns(cwd), "utf8").trim().split(/\r?\n/)).toEqual(["ran"])
   })
 
+  test("enforces generated-file and locale provenance before skipping delegated Atlas files", () => {
+    const cwd = repo()
+    writeManifest(cwd, JSON.stringify({ scripts: { "godfile-guard": "node harness/gates/godfile-guard.mjs" } }))
+    writeGuard(cwd, PASSING_GUARD)
+    writeFile(
+      cwd,
+      "modules/atlas/packages/kernel/generated/.httpapi-codegen.json",
+      JSON.stringify(["listed.ts"]),
+    )
+    writeFile(cwd, "modules/atlas/packages/kernel/generated/listed.ts", "export const listed = true\n")
+    writeFile(cwd, "modules/atlas/packages/kernel/generated/unlisted.ts", "export const unlisted = true\n")
+    writeFile(cwd, "modules/atlas/packages/kernel/generated/unlisted.gen.ts", "export const generated = true\n")
+    writeFile(cwd, "modules/atlas/packages/kernel/src/valid.gen.ts", "export const generated = true\n")
+    writeFile(
+      cwd,
+      "packages/app-shell/src/i18n/desktop-native.ts",
+      'export const DESKTOP_NATIVE_LOCALES = ["en"] as const\n',
+    )
+    writeFile(cwd, "modules/atlas/packages/kernel/src/i18n/en.ts", "export const locale = true\n")
+    writeFile(cwd, "modules/atlas/packages/kernel/src/i18n/fr.ts", "export const locale = true\n")
+
+    const report = runGodfileGate({ cwd, baseRef: "HEAD" })
+    expect(report.errors).toEqual([
+      "modules/atlas/packages/kernel/generated/unlisted.gen.ts: source file in generated directory is not listed in modules/atlas/packages/kernel/generated/.httpapi-codegen.json; regenerate it or move it out of the generated directory.",
+      "modules/atlas/packages/kernel/generated/unlisted.ts: source file in generated directory is not listed in modules/atlas/packages/kernel/generated/.httpapi-codegen.json; regenerate it or move it out of the generated directory.",
+      'modules/atlas/packages/kernel/src/i18n/fr.ts: locale dictionary "fr" is not declared in packages/app-shell/src/i18n/desktop-native.ts DESKTOP_NATIVE_LOCALES.',
+    ])
+    expect(report.checked).toBe(2)
+    expect(readFileSync(guardRuns(cwd), "utf8").trim().split(/\r?\n/)).toEqual(["ran"])
+  })
+
   test("keeps boundary and uncovered Atlas paths under host governance", () => {
     const cwd = repo()
     writeManifest(cwd, JSON.stringify({ scripts: { "godfile-guard": "node harness/gates/godfile-guard.mjs" } }))

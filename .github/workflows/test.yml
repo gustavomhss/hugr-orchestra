@@ -259,7 +259,7 @@ jobs:
           BASE="${{ github.event.pull_request.base.sha }}"
           HEAD="${{ github.event.pull_request.head.sha }}"
           CHANGED=$(git diff --name-only "$BASE" "$HEAD")
-          if echo "$CHANGED" | grep -qE '^(modules/atlas/(packages/|harness/|\.github/|scripts/|\.orchestra/)|modules/atlas/(package\.json|package-lock\.json|vitest\.config\.ts|tsconfig[^/]*\.json|OWN-SNAPSHOT\.json)$|\.github/workflows/test\.yml$)'; then
+          if echo "$CHANGED" | grep -qE '^(modules/atlas/(packages/|harness/|\.github/|scripts/|\.orchestra/|docs/)|modules/atlas/(package\.json|package-lock\.json|vitest\.config\.ts|tsconfig[^/]*\.json|OWN-SNAPSHOT\.json|\.gitattributes|\.gitignore)$|\.github/workflows/test\.yml$)'; then
             echo "touches_code=true" >> "$GITHUB_OUTPUT"
           else
             echo "touches_code=false" >> "$GITHUB_OUTPUT"

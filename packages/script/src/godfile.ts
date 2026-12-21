@@ -210,13 +210,14 @@ function readLocaleOracle(cwd: string): LocaleOracle {
     return { error: `${LOCALE_ORACLE}: locale oracle is missing; cannot classify i18n dictionaries.` }
   }
   const source = ts.createSourceFile(full, readFileSync(full, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
-  const declarations: ts.VariableDeclaration[] = []
-  const visit = (node: ts.Node) => {
-    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.name.text === "DESKTOP_NATIVE_LOCALES")
-      declarations.push(node)
-    ts.forEachChild(node, visit)
-  }
-  visit(source)
+  const declarations = source.statements.flatMap((statement) =>
+    ts.isVariableStatement(statement)
+      ? statement.declarationList.declarations.filter(
+          (declaration) =>
+            ts.isIdentifier(declaration.name) && declaration.name.text === "DESKTOP_NATIVE_LOCALES",
+        )
+      : [],
+  )
   const declaration = declarations[0]
   if (declarations.length !== 1 || !declaration?.initializer) {
     return { error: `${LOCALE_ORACLE}: expected one DESKTOP_NATIVE_LOCALES declaration with an array literal.` }
@@ -354,10 +355,10 @@ export function runGodfileGate(input: { cwd: string; baseRef: string }): Report 
 
   for (const file of listing) {
     if (!existsSync(resolve(input.cwd, file)) || !sourceFile(file)) continue
-    if (atlasDelegated(file)) {
+    const delegated = atlasDelegated(file)
+    if (delegated) {
       if (delegation === undefined) delegation = checkAtlasDelegation(input.cwd)
       if ("error" in delegation && !errors.includes(delegation.error)) errors.push(delegation.error)
-      continue
     }
     const manifest = manifestFor(file, manifests.ledgers)
     if (manifest) {
@@ -379,6 +380,7 @@ export function runGodfileGate(input: { cwd: string; baseRef: string }): Report 
       continue
     }
     if (file.endsWith(".gen.ts")) continue
+    if (delegated) continue
     files.push(file)
   }
 
