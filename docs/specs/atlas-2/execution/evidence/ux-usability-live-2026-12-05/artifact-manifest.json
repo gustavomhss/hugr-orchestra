@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "artifacts": [
+    {
+      "participantId": "P01",
+      "profile": "negócio",
+      "runId": 47578175283,
+      "artifactId": 15958326773,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47578175283/artifacts/15958326773",
+      "archive": "evidence/usability-r1-47578175283/P01/artifact.zip",
+      "bytes": 13442700,
+      "sha256": "5408bde352190414340057cc6e2470a4d2b886f0eab76c667ed78108abae1d91",
+      "revision": "991a4f30bd3cc48a2c86998e3d89e4e4ced566f3",
+      "manifestId": "8d84a129451c9ff50af02c3f01586590f8f186b82a361c55c54c5d8efbdcb4e5",
+      "locale": "br",
+      "taskOrder": [
+        "T1",
+        "T2"
+      ],
+      "indexedDocuments": 10913,
+      "catalogObjects": 28214,
+      "catalogEdges": 91202,
+      "facts": 0,
+      "nativeCleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "publicSession": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-session.json",
+        "sha256": "9c804f6e13322ce28155ae89d52b464d94ad531455e9368ade43079ec3a93f66"
+      },
+      "binding": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-binding.json",
+        "sha256": "545bd86bd3a5b40ed3d4a8ecd34506bcba6a4caceadfbd7513ce49b39932982a"
+      }
+    },
+    {
+      "participantId": "P02",
+      "profile": "desenvolvimento",
+      "runId": 47578175283,
+      "artifactId": 15958097060,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47578175283/artifacts/15958097060",
+      "archive": "evidence/usability-r1-47578175283/P02/artifact.zip",
+      "bytes": 13774349,
+      "sha256": "34e3e4f59f1286ef45c2a8449300ff111464ca5bf52c5bd261877fbe5888349d",
+      "revision": "991a4f30bd3cc48a2c86998e3d89e4e4ced566f3",
+      "manifestId": "8d84a129451c9ff50af02c3f01586590f8f186b82a361c55c54c5d8efbdcb4e5",
+      "locale": "br",
+      "taskOrder": [
+        "T2",
+        "T1"
+      ],
+      "indexedDocuments": 10913,
+      "catalogObjects": 28214,
+      "catalogEdges": 91202,
+      "facts": 0,
+      "nativeCleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "publicSession": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-session.json",
+        "sha256": "6ae64e41954a6839b3bf69a4282d3f1e2f251a2b68f5eec69d32c46ccc568a7c"
+      },
+      "binding": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-binding.json",
+        "sha256": "99fcf6a10827a9580ee0107cca69c062d38525ade7ac548740e8df0e9c609904"
+      }
+    },
+    {
+      "participantId": "P03",
+      "profile": "liderança técnica",
+      "runId": 47578175283,
+      "artifactId": 15957912398,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47578175283/artifacts/15957912398",
+      "archive": "evidence/usability-r1-47578175283/P03/artifact.zip",
+      "bytes": 11584441,
+      "sha256": "639c4459b9bfdec91b37489d11f3c51b3736e88373911716b9c974f0b1737763",
+      "revision": "991a4f30bd3cc48a2c86998e3d89e4e4ced566f3",
+      "manifestId": "8d84a129451c9ff50af02c3f01586590f8f186b82a361c55c54c5d8efbdcb4e5",
+      "locale": "br",
+      "taskOrder": [
+        "T1",
+        "T2"
+      ],
+      "indexedDocuments": 10913,
+      "catalogObjects": 28214,
+      "catalogEdges": 91202,
+      "facts": 0,
+      "nativeCleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "publicSession": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-session.json",
+        "sha256": "ea0adeb0b4d6e57863181e67ef40ab8221f55e44ccf75e03af012a578467fea3"
+      },
+      "binding": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-binding.json",
+        "sha256": "506fde7ecb86bce03ad96ec37a92311d8bbb27daa4d2dda012b674a6859d4dd8"
+      }
+    },
+    {
+      "participantId": "P04",
+      "profile": "teclado e legibilidade",
+      "runId": 47581571283,
+      "artifactId": 15959028746,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47581571283/artifacts/15959028746",
+      "archive": "evidence/usability-r1-47581571283/P04/artifact.zip",
+      "bytes": 14030500,
+      "sha256": "1b03d37c383f6f61df997b1142ae68a00e758d283646191c2474cdef0d85dc3c",
+      "revision": "8b033eb20f8588e7146e067b9a9070eeef4fec73",
+      "manifestId": "4428c6df6010d272e3ace32e43b0b4b65eec8b75414040c763728705b36d5527",
+      "locale": "br",
+      "taskOrder": [
+        "T2",
+        "T1"
+      ],
+      "indexedDocuments": 10913,
+      "catalogObjects": 28214,
+      "catalogEdges": 91202,
+      "facts": 0,
+      "nativeCleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "publicSession": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-session.json",
+        "sha256": "b7debf5ed015f2994b2fe11cec88400e64efccae862079701e6326f702d3587e"
+      },
+      "binding": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-binding.json",
+        "sha256": "81b855a36fcf793c9473df4a1c1ab15df194b22220e89a9504ec5e8f4c5b7c47"
+      }
+    },
+    {
+      "participantId": "P05",
+      "profile": "desenvolvimento em inglês",
+      "runId": 47581571283,
+      "artifactId": 15959547605,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47581571283/artifacts/15959547605",
+      "archive": "evidence/usability-r1-47581571283/P05/artifact.zip",
+      "bytes": 15525911,
+      "sha256": "b4368a3ea79037070f7f44c963665ca5c096d3ab79135079cc0d3a827dd709c6",
+      "revision": "8b033eb20f8588e7146e067b9a9070eeef4fec73",
+      "manifestId": "4428c6df6010d272e3ace32e43b0b4b65eec8b75414040c763728705b36d5527",
+      "locale": "en",
+      "taskOrder": [
+        "T1",
+        "T2"
+      ],
+      "indexedDocuments": 10913,
+      "catalogObjects": 28214,
+      "catalogEdges": 91202,
+      "facts": 0,
+      "nativeCleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "publicSession": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-session.json",
+        "sha256": "c7ba6886a0cc6d41706a674b7df7669943025c7d0f14d077cad4894905381c44"
+      },
+      "binding": {
+        "path": "test-results/orchestra-atlas-agent-usab-85e03--session-production-channel-chromium/atlas-usability-binding.json",
+        "sha256": "c8fa57c44e66dfe585cb8b3d5878540c04cfddeebccbbbea07475b7fc5ba97cd"
+      }
+    }
+  ]
+}

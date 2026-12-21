@@ -1,0 +1,3835 @@
+{
+  "schemaVersion": 2,
+  "status": "COMPLETE_DOCUMENTARY_COMPILATION",
+  "generatedAt": "2026-12-05T03:16:30.858133+00:00",
+  "repository": "gustavomhss/hugr-orchestra",
+  "productSources": {
+    "C3": {
+      "commit": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/55e204e7d6107d675be3dc1f7ddd941f99bcd167"
+    },
+    "C3UnitHarnessOnly": {
+      "commit": "fcf1121cb17af562aafd00aa9a331d5663cd1dc8",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/fcf1121cb17af562aafd00aa9a331d5663cd1dc8"
+    },
+    "C5": {
+      "commit": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/2ce994f4ef27cf4924e67df0c6d595f580ffa749"
+    },
+    "C6": {
+      "commit": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/168e818b7be9ce0ecef67f03d2bfde4b3f498956"
+    }
+  },
+  "candidateBinding": {
+    "source": {
+      "commit": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/commit/168e818b7be9ce0ecef67f03d2bfde4b3f498956"
+    },
+    "tree": "5becbddbed0fcb0fc1527e2fbf898f375cd2e4f6",
+    "parent": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+    "verifiedChangedPaths": 4,
+    "changedPaths": [
+      "packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts",
+      "packages/app-shell/e2e/orchestra/atlas-v2-capture.journeys.ts",
+      "packages/app-shell/e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts"
+    ],
+    "candidate": {
+      "path": "candidate-c6.original.json",
+      "sha256": "256703c09a9437f098ec2b42c1f12f72e4b8ebaa05880031c5220c2725770919",
+      "bytes": 306,
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/candidate-c6.json",
+      "transformed": false
+    },
+    "verification": {
+      "path": "candidate-c6.remote-verification.original.json",
+      "sha256": "8337592136b83042ac5902c89747cdb93c6c2c9291624c9fd626b928e27b5ddd",
+      "bytes": 955,
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/candidate-c6-remote-verification.json",
+      "transformed": false
+    }
+  },
+  "historicalCandidateBindings": {
+    "C5": {
+      "source": {
+        "commit": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+        "url": "https://github.com/gustavomhss/hugr-orchestra/commit/2ce994f4ef27cf4924e67df0c6d595f580ffa749"
+      },
+      "tree": "0df08a5b9a26f0c51944487bf1465027b5e422d4",
+      "parent": "fcf1121cb17af562aafd00aa9a331d5663cd1dc8",
+      "verifiedChangedPaths": 35,
+      "changedPaths": [
+        "packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts",
+        "packages/app-shell/e2e/orchestra/atlas-ownership-native.spec.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-capture.journeys.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-english.spec.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-execution-feedback.spec.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-memory-navigation.spec.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-ownership-flow.spec.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-receipt-refresh.spec.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-screen-route.spec.ts",
+        "packages/app-shell/src/i18n/orchestra-chapters/atlas-home-v2.ts",
+        "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+        "packages/app-shell/src/i18n/orchestra-chapters/atlas-impact-v2.ts",
+        "packages/app-shell/src/i18n/orchestra-chapters/atlas-knowledge-v2.ts",
+        "packages/app-shell/src/i18n/orchestra-chapters/atlas-memory.ts",
+        "packages/app-shell/src/i18n/orchestra-chapters/atlas-ownership.ts",
+        "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-receipts.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-identity.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.css",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/host-action-summary.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.css",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-history.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-witness.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/impact-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/impact.css",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-operations.css",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/memory-workspace.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership.css"
+      ],
+      "candidate": {
+        "path": "candidate-c5.original.json",
+        "sha256": "7f7a6f4619c7b11b2a32ff8d9919c9d10a809a0ac0b988958ee5d0a345c3959c",
+        "bytes": 267,
+        "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/candidate-c5.json",
+        "transformed": false
+      },
+      "verification": {
+        "path": "candidate-c5.remote-verification.original.json",
+        "sha256": "964891228fe11ec82c26cb64465b9c45b92c4bac31c867658270efd7158109f3",
+        "bytes": 6470,
+        "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/candidate-c5-remote-verification.json",
+        "transformed": false
+      }
+    }
+  },
+  "guards": {
+    "sourceHead": {
+      "status": "PASS",
+      "head": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+      "runs": [
+        {
+          "name": "guards",
+          "id": 47469467302,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47469467302",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "atlas-guard",
+          "id": 47469467211,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47469467211",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "evidence": {
+        "path": "source-guards.c6.original.json",
+        "sha256": "428773100f0ee3e35c270421083bdc80b333707461e67349804393fe360cf4d3",
+        "bytes": 381,
+        "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/candidate-c6-guards.json",
+        "transformed": false
+      },
+      "appliesToFinalDocumentationHead": false
+    },
+    "C5HistoricalSourceHead": {
+      "status": "PASS",
+      "head": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+      "runs": [
+        {
+          "name": "atlas-guard",
+          "id": 47467844341,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47467844341",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "guards",
+          "id": 47467844374,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47467844374",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "evidence": {
+        "path": "source-guards.c5.original.json",
+        "sha256": "7da3d4d7e2b2378e53c83c71e4387999d755c42a3c1ff98aa38a97b09b340531",
+        "bytes": 715,
+        "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/candidate-c5-guards.json",
+        "transformed": false
+      },
+      "appliesToFinalDocumentationHead": false
+    },
+    "finalDocumentationHead": {
+      "status": "RECORDED_IN_PR_METADATA",
+      "recordingScope": "External PR metadata and final receipt, after the documentation commit exists",
+      "resultClaimedByCompiler": false,
+      "selfReferentialCommitShaEmbedded": false,
+      "owner": "root"
+    }
+  },
+  "qualification": {
+    "C3": [
+      {
+        "lane": "c3-ui",
+        "category": "ui",
+        "status": "PASS",
+        "source": {
+          "commit": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/55e204e7d6107d675be3dc1f7ddd941f99bcd167"
+        },
+        "snapshot": {
+          "commit": "9bfe283a2253ce465d811b2f0ce30fe52c81ec86",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/9bfe283a2253ce465d811b2f0ce30fe52c81ec86"
+        },
+        "run": {
+          "id": 47462555535,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47462555535",
+          "conclusion": null
+        },
+        "counts": {
+          "selectedSpecs": 23,
+          "selectedCases": 55,
+          "executed": 55,
+          "passed": 55,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "retried": 0
+        },
+        "artifact": {
+          "id": 15907897914,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15907897914",
+          "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15907897914/zip",
+          "sha256": "f1dc4af5153a24b5abd34f047e2e05be1b0162c72d565a2468a346a453d5127f",
+          "bytes": 234303172,
+          "zipIncluded": false,
+          "verification": "qualification/c3-ui/zip-verification.json",
+          "verified": true
+        },
+        "primaryReceipt": "qualification/c3-ui/qualification.json",
+        "evidence": [
+          {
+            "path": "qualification/c3-ui/artifacts.json",
+            "sha256": "e13f33c71df49978f5519e320ed674ae416f57cbc6a1663a3175b3e220795f2b",
+            "bytes": 870,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/artifacts.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-ui/cases.json",
+            "sha256": "439352ce724be225c9ba314ae6bc264d41fe0df952482e9829db32c125f6ab15",
+            "bytes": 24275,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/cases.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-ui/jobs.final.json",
+            "sha256": "1399b618e2ff291fdf12d7ca2edf85150d0abdd75e108a1aab529d6c1ad2cfeb",
+            "bytes": 5949,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/jobs.final.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-ui/keyboard-geometry.json",
+            "sha256": "5851e452bcb78b3c549b530e683f0215828f7df1711d45ebac6b34225b55d14d",
+            "bytes": 6638,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/keyboard-geometry.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-ui/map-geometry.json",
+            "sha256": "b9c0d0d2d4d50ce2a474a160fc2923e756e586ed89a1bcfe4b6b011042d7190e",
+            "bytes": 6099,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/map-geometry.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-ui/native-evidence-summary.json",
+            "sha256": "30696152e729a9cf5e56a837f57c59649dda1ed02d942215cbf1180aae2d7bdd",
+            "bytes": 1623,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/native-evidence-summary.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-ui/priority-evidence.json",
+            "sha256": "d4aa3578fa21f9fad6ae850e40f3be9b7f3014921abe681913d006db93bb988a",
+            "bytes": 18238,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/priority-evidence.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-ui/qualification.json",
+            "sha256": "c39a70572d5bc0b2bbb481719573417dbdf3e061438693352cdcff87b87e0013",
+            "bytes": 21204,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/qualification.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-ui/receipt.md",
+            "sha256": "35adb5b912975587fc2fb747fa50100d835972de91129ad684b12075fa4cc5b8",
+            "bytes": 7439,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/receipt.md",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-ui/run.final.json",
+            "sha256": "1d8a20e1c9fd23d0135a3d279464204810a72fd6ec525a9231f0d6990628c901",
+            "bytes": 422,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/run.final.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-ui/source-snapshot.compare.json",
+            "sha256": "ea3c65a877371973e3a65d5e551511942d9ff9e12a2e62eed6c5c5d61a51c887",
+            "bytes": 1077,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/source-snapshot.compare.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-ui/zip-verification.json",
+            "sha256": "b5c791954d2bceb3d9136468092f5f5cdf80d1cc88f8fdcd49bf1ab55d89117a",
+            "bytes": 602,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-ui/zip-verification.json",
+            "transformed": false
+          }
+        ],
+        "recordedDetails": {
+          "requestMatches": true,
+          "checkoutMatchesSnapshot": true,
+          "captureCount": 374,
+          "firstReadingCount": 8,
+          "geometryViolationCount": 0,
+          "unexpectedEndpointCount": 0,
+          "allProvenanceCompleted": true,
+          "allMatrixJourneysCompleted": null,
+          "relationGeometryRecords": null
+        },
+        "localProductExecutionByCompiler": false,
+        "qualificationMode": "DIRECT_EXECUTION"
+      },
+      {
+        "lane": "c3-native",
+        "category": "native",
+        "status": "PASS",
+        "source": {
+          "commit": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/55e204e7d6107d675be3dc1f7ddd941f99bcd167"
+        },
+        "snapshot": {
+          "commit": "5150c98cd3353cbaa5aba9522f83a5bd60d9c53f",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/5150c98cd3353cbaa5aba9522f83a5bd60d9c53f"
+        },
+        "run": {
+          "id": 47462559780,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47462559780",
+          "conclusion": "success"
+        },
+        "counts": {
+          "selected": 3,
+          "executed": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "retried": 0
+        },
+        "artifact": {
+          "id": 15907882645,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15907882645",
+          "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15907882645/zip",
+          "sha256": "b198b65e30220ce3da756c4169133593ae51e2806f2727195b2e1c62bf56572f",
+          "bytes": 24645119,
+          "zipIncluded": false
+        },
+        "primaryReceipt": "qualification/c3-native/receipt.json",
+        "evidence": [
+          {
+            "path": "qualification/c3-native/artifact-integrity.json",
+            "sha256": "1a75be6b2d0d59362c7687d831274b41fb0e05070ee11aa384e4cbbc2a1d276c",
+            "bytes": 45169,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/artifact-integrity.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-native/artifacts.json",
+            "sha256": "a7952c25d4d6bb008f9c71bc6ebea2aa348c0489597883fb8d5a21f849eaeaf7",
+            "bytes": 946,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/artifacts.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-native/frozen-c3-handoff.json",
+            "sha256": "bdc77be9b331e6387a47a3ec1044c109b057141a830b019323232519555e962c",
+            "bytes": 394,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/frozen-c3-handoff.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-native/jobs.json",
+            "sha256": "d0f05b412fa567e76631397b9da8d8cfb87d6d8203ecd93e38dc23bb09706ccc",
+            "bytes": 11307,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/jobs.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-native/log-integrity.json",
+            "sha256": "357075634087af340248435671b7edfabd2af428868f30a66d3b77907726edaa",
+            "bytes": 303,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/log-integrity.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-native/original-png-index.json",
+            "sha256": "c99172fd74b0e213fbebe7032cea499f80d6e0600525ae136e84cc821378459d",
+            "bytes": 13598,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/original-png-index.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-native/receipt.json",
+            "sha256": "421c6a0a38a957a3ad2f2aa339e891d28a8adbe003adc488a85bff89335b1fd6",
+            "bytes": 13165,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/receipt.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-native/receipt.md",
+            "sha256": "ee57bb530d80b6810c0917d505c414c2391d3a6b4baa2f16fd64702c96780888",
+            "bytes": 5545,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/receipt.md",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-native/run.json",
+            "sha256": "74245e456c9ad6b5dee65cb11b365957843b807f5d5552e8f351592595b76f8a",
+            "bytes": 14144,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/run.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-native/source-compare.json",
+            "sha256": "b4d96c106873b573b87ebe777b7051f1dd374452379d5d7fdc94386e909d91bc",
+            "bytes": 14247,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/source-compare.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-native/source-content-integrity.json",
+            "sha256": "7d9d27e7d186f01e07315c4bb097d7a2b136a340358b1adcfafa509890dd0a03",
+            "bytes": 2030,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-native/source-content-integrity.json",
+            "transformed": false
+          }
+        ],
+        "recordedDetails": {
+          "sourceBinding": {
+            "checkoutConfirmedFromJobLog": true,
+            "runtimeCommitMatches": true,
+            "snapshotDeltaFromProduct": [
+              ".ci-run.json"
+            ],
+            "compareEvidence": "source-compare.json",
+            "executableProductUnchangedInSnapshot": true
+          },
+          "purpose": {
+            "state": "search-and-source-path-executable-without-purpose-declaration",
+            "sourceDeclarations": 0,
+            "declarationDisplayed": false,
+            "visibleFallback": "Finalidade não registrada",
+            "sourceAction": "Investigar na fonte",
+            "sourceBytes": 10123,
+            "sourceSha256": "81d0a257cf0fdfcdbfd346f9b3979241d48a3f4d257e2d32a6486339412ad44b",
+            "inventedFacts": false
+          },
+          "sectionImplementation": {
+            "state": "CURRENT_SOURCE_BINDINGS_OBSERVED",
+            "section": "ownership",
+            "renderer": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+            "adapter": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+            "sourceKind": "working-tree",
+            "catalogueManifestId": "3b38615bb3177c931071a0633e7fbec0f1ed587b805054558c5fd93da2f0b3c7",
+            "limitation": "Literal import and JSX/call observations in the selected native project. No running-build or historical-revision attestation; no backend call chain inferred."
+          },
+          "taskAcceptance": {
+            "T1": "NOT_VERIFIABLE",
+            "T2": "NOT_VERIFIABLE",
+            "individualSuccess": null,
+            "individualTimeSeconds": null
+          },
+          "limits": [
+            "Automated isolated native/derived corpora, not production data or installed Desktop.",
+            "T1/T2 individual task outcomes and times remain NOT_VERIFIABLE. No 4/5 threshold or 240-second outcome is inferred.",
+            "Current source bindings attest literal imports and JSX/calls in the selected working tree, not historical bytes or the running bundle.",
+            "The 3 passing cases do not change the failed C1 finding or failed C2 UI lane.",
+            "Screenshot dimensions are recorded; these native captures do not supply a separate first-viewport geometry audit."
+          ]
+        },
+        "localProductExecutionByCompiler": false,
+        "qualificationMode": "DIRECT_EXECUTION"
+      },
+      {
+        "lane": "c3-types",
+        "category": "types",
+        "status": "PASS",
+        "source": {
+          "commit": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/55e204e7d6107d675be3dc1f7ddd941f99bcd167"
+        },
+        "snapshot": {
+          "commit": "20d772d84aa1ab0e1ef179d9fdcc9fc944b3376b",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/20d772d84aa1ab0e1ef179d9fdcc9fc944b3376b"
+        },
+        "run": {
+          "id": 47462565121,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47462565121",
+          "conclusion": "success"
+        },
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "expectCalls": null,
+          "files": 1,
+          "executed": 1,
+          "observedAutomationDuration": "111.02s",
+          "packages": 7,
+          "filteredOut": 2,
+          "appE2ETypesIncluded": true
+        },
+        "artifact": null,
+        "primaryReceipt": "qualification/c3-types/receipt.json",
+        "evidence": [
+          {
+            "path": "qualification/c3-types/artifacts.json",
+            "sha256": "d3ad979d01443a9d7342e7fbe39064b41ebdb340029293f1b099bcfb6c493c42",
+            "bytes": 33,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-types/artifacts.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-types/jobs.json",
+            "sha256": "2bc982c89d58d7d13c40268aca4407dc5011d191c38f123bf0be2902578376ad",
+            "bytes": 7541,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-types/jobs.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-types/log-integrity.json",
+            "sha256": "7882e1b579a327a55cc51783e3239a6fda03a2082c3ed06d63e5aeeb66f370f2",
+            "bytes": 404,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-types/log-integrity.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-types/receipt.json",
+            "sha256": "8d9196ffb29212371184cdcaf01f06d7ea6055646d20cbd77225762e79918571",
+            "bytes": 2364,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-types/receipt.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-types/request-source.json",
+            "sha256": "e517460395625a52ca9116b4da9df7bc40228e323249894b0004e49ebe3286fd",
+            "bytes": 533,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-types/request-source.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-types/request.json",
+            "sha256": "10cd73e73bcf7e89ae8f08475ab5c657748529b1024865ecaaf08132383c7a5e",
+            "bytes": 301,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-types/request.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-types/run.json",
+            "sha256": "5e7d2db3d2efcd3b5e052fd8cbf81f95d0c61f16aa3b8758937ba24d1ef8b0da",
+            "bytes": 12813,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-types/run.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-types/source-compare.json",
+            "sha256": "78c91aa4a1c6b3615f539311bc402dcef303cb8cc2cd05971d77d7a52e842ea6",
+            "bytes": 14149,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-types/source-compare.json",
+            "transformed": false
+          }
+        ],
+        "recordedDetails": {
+          "sourceComparison": {
+            "base": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+            "totalCommits": 1,
+            "changedPaths": [
+              ".ci-run.json"
+            ],
+            "productDelta": false
+          },
+          "checkout": {
+            "fromLog": "20d772d84aa1ab0e1ef179d9fdcc9fc944b3376b",
+            "matchesSnapshot": true
+          },
+          "logSha256": null,
+          "logIntegrity": null,
+          "artifactCount": 0,
+          "diagnosis": null,
+          "inputHashesMatch": null,
+          "generatedOutputs": null,
+          "generation": null,
+          "previousInfrastructureFailure": null
+        },
+        "localProductExecutionByCompiler": false,
+        "qualificationMode": "DIRECT_EXECUTION"
+      },
+      {
+        "lane": "c4-unit",
+        "category": "unit",
+        "status": "PASS",
+        "source": {
+          "commit": "fcf1121cb17af562aafd00aa9a331d5663cd1dc8",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/fcf1121cb17af562aafd00aa9a331d5663cd1dc8"
+        },
+        "snapshot": {
+          "commit": "707788c01bb9d908c54c7d8146b957993846dbf1",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/707788c01bb9d908c54c7d8146b957993846dbf1"
+        },
+        "run": {
+          "id": 47463078115,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47463078115",
+          "conclusion": "success"
+        },
+        "counts": {
+          "passed": 43,
+          "failed": 0,
+          "expectCalls": 1408,
+          "files": 5,
+          "executed": 43,
+          "observedAutomationDuration": "741.00ms",
+          "tests": 43,
+          "byFile": {
+            "model.test.ts": 6,
+            "exploration.test.ts": 15,
+            "screen-data.test.ts": 7,
+            "original-content-translation-data.test.ts": 8,
+            "parity.test.ts": 7
+          }
+        },
+        "artifact": null,
+        "primaryReceipt": "qualification/c4-unit/receipt.json",
+        "evidence": [
+          {
+            "path": "qualification/c4-unit/artifacts.json",
+            "sha256": "d3ad979d01443a9d7342e7fbe39064b41ebdb340029293f1b099bcfb6c493c42",
+            "bytes": 33,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c4-unit/artifacts.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c4-unit/jobs.json",
+            "sha256": "71670fe0e00cfe5690a8b8ba1f618ef1b3610fa6397318b07bc1e30ffd761054",
+            "bytes": 7539,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c4-unit/jobs.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c4-unit/log-integrity.json",
+            "sha256": "a51bf2951b7a24d1e9b7521339d1fee1c0334b6f5d43dc7c933b56e1b09c0fc1",
+            "bytes": 404,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c4-unit/log-integrity.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c4-unit/receipt.json",
+            "sha256": "f10a2dd38ea8da8c8635b5bc2dbd6872f992053af3db21b1a13b9d761fcb3f49",
+            "bytes": 2861,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c4-unit/receipt.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c4-unit/request-source.json",
+            "sha256": "ee44cb354a201d91ce5f45498eb57da713549947e30f440b157aa1e3cfc68c44",
+            "bytes": 694,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c4-unit/request-source.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c4-unit/request.json",
+            "sha256": "cc3a96417f7465b8aca826c650ee1ce518ac22df254e3c15abd01c5f23df50b5",
+            "bytes": 468,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c4-unit/request.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c4-unit/run.json",
+            "sha256": "4f40ffe24dafa418c60c7ec3952776b246d053a1ac50707974301f68d9de110f",
+            "bytes": 12842,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c4-unit/run.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c4-unit/source-compare.json",
+            "sha256": "9e6fbe393c0d4570a73f061ec5e23eef4bbce7bdca7b0a818960ad74f13011ec",
+            "bytes": 14307,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c4-unit/source-compare.json",
+            "transformed": false
+          }
+        ],
+        "recordedDetails": {
+          "sourceComparison": {
+            "base": "fcf1121cb17af562aafd00aa9a331d5663cd1dc8",
+            "totalCommits": 1,
+            "changedPaths": [
+              ".ci-run.json"
+            ],
+            "productDelta": false
+          },
+          "checkout": {
+            "fromLog": "707788c01bb9d908c54c7d8146b957993846dbf1",
+            "matchesSnapshot": true
+          },
+          "logSha256": null,
+          "logIntegrity": [
+            {
+              "job": 145493090713,
+              "file": "job-145493090713.log",
+              "bytes": 73954,
+              "sha256": "33de6ac309d1763a6e04a02fd5d99c24c3713381d4b471b421e4b5a58026142e",
+              "decodedUtf8Exact": true
+            },
+            {
+              "job": 145493467756,
+              "file": "job-145493467756.log",
+              "bytes": 2300,
+              "sha256": "27886c4998b2cb8bfa7490945683ea0a283d82ec49e8a8402544b62aaf2c56d1",
+              "decodedUtf8Exact": true
+            }
+          ],
+          "artifactCount": 0,
+          "diagnosis": {
+            "proof": "../../translation-bun-matcher-deadlock.json",
+            "correction": "../../translation-test-provider-order.json",
+            "scope": "Only the provider-failure unit harness changed from C3; no product change.",
+            "providerFailureCasePassed": true,
+            "providerFailureCaseDurationMs": 0.37,
+            "oldRunsUsedForQualification": false
+          },
+          "inputHashesMatch": null,
+          "generatedOutputs": null,
+          "generation": null,
+          "previousInfrastructureFailure": null
+        },
+        "localProductExecutionByCompiler": false,
+        "qualificationMode": "DIRECT_EXECUTION"
+      },
+      {
+        "lane": "c3-palette",
+        "category": "palette",
+        "status": "PASS",
+        "source": {
+          "commit": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/55e204e7d6107d675be3dc1f7ddd941f99bcd167"
+        },
+        "snapshot": {
+          "commit": "22759bcd857283f04915463650634c0ad3e83277",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/22759bcd857283f04915463650634c0ad3e83277"
+        },
+        "run": {
+          "id": 47462580437,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47462580437",
+          "conclusion": "success"
+        },
+        "counts": {
+          "passed": 16,
+          "failed": 0,
+          "expectCalls": 100,
+          "files": null,
+          "executed": null,
+          "observedAutomationDuration": null
+        },
+        "artifact": null,
+        "primaryReceipt": "qualification/c3-palette/receipt.json",
+        "evidence": [
+          {
+            "path": "qualification/c3-palette/artifacts.json",
+            "sha256": "f7417e1fb877d3f5934f143cc38ad9e2905476e8f5ac6776507d09441efcd6f6",
+            "bytes": 42,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-palette/artifacts.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-palette/receipt.json",
+            "sha256": "658817cfa0420644def6e8fd905ac8ddbd1a649c168bc0c21397faeb508c8b9f",
+            "bytes": 932,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-palette/receipt.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-palette/receipt.md",
+            "sha256": "e37ac5442dffa9b78936d9e5910a12ce3c4ae3583837fc6061f76b47ce66e613",
+            "bytes": 528,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-palette/receipt.md",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-palette/request-source.json",
+            "sha256": "36afc33bd7cd44338c713155f11ad1058894a7533057f2561bd3b69258e651e5",
+            "bytes": 461,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-palette/request-source.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-palette/run.json",
+            "sha256": "0c9a21a4e7d01d3b9f3f80a6d37824d4a3bafbe070f3f99d2edeb71f5671c0e5",
+            "bytes": 14147,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-palette/run.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-palette/source-compare.json",
+            "sha256": "31a448a2d83906a1c4c48ce7d33feaa2faf705d01d5c4daa6a0bb1ec77b5310b",
+            "bytes": 14079,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-palette/source-compare.json",
+            "transformed": false
+          }
+        ],
+        "recordedDetails": {
+          "sourceComparison": {
+            "changedPaths": [
+              ".ci-run.json"
+            ]
+          },
+          "checkout": null,
+          "logSha256": "79b88bb5aea7c65ddcfbb0d0a532bb1ef67ee1f24ca67f7402ab7053656ad8e3",
+          "logIntegrity": null,
+          "artifactCount": 0,
+          "diagnosis": null,
+          "inputHashesMatch": null,
+          "generatedOutputs": null,
+          "generation": null,
+          "previousInfrastructureFailure": null
+        },
+        "localProductExecutionByCompiler": false,
+        "qualificationMode": "DIRECT_EXECUTION"
+      },
+      {
+        "lane": "c3-collector-infra2",
+        "category": "collector",
+        "status": "PASS",
+        "source": {
+          "commit": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/55e204e7d6107d675be3dc1f7ddd941f99bcd167"
+        },
+        "snapshot": {
+          "commit": "1d8117894f6ac9ee70231b9242bc2168575456a7",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/1d8117894f6ac9ee70231b9242bc2168575456a7"
+        },
+        "run": {
+          "id": 47462744977,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47462744977",
+          "conclusion": "success"
+        },
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "expectCalls": 1,
+          "files": null,
+          "executed": null,
+          "observedAutomationDuration": null,
+          "inputHashes": 12,
+          "generatedOutputs": 7
+        },
+        "artifact": null,
+        "primaryReceipt": "qualification/c3-collector-infra2/receipt.json",
+        "evidence": [
+          {
+            "path": "qualification/c3-collector-infra2/artifacts.json",
+            "sha256": "f7417e1fb877d3f5934f143cc38ad9e2905476e8f5ac6776507d09441efcd6f6",
+            "bytes": 42,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-collector-infra2/artifacts.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-collector-infra2/jobs.json",
+            "sha256": "dc604ddee8bcb44af8de06880b8bfd9101f0c17e5aa2fe1c81379e2f9dabea2d",
+            "bytes": 5789,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-collector-infra2/jobs.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-collector-infra2/receipt.json",
+            "sha256": "14e3f32ea3cc385d0568cbd649d53284f386564e8d2519b3b4fdfd60c894ffcc",
+            "bytes": 4014,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-collector-infra2/receipt.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-collector-infra2/receipt.md",
+            "sha256": "9fd49c129ebc09d453fb177e4ef18269084404f8bef2241913cddc3de7a50f65",
+            "bytes": 614,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-collector-infra2/receipt.md",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-collector-infra2/request-source.json",
+            "sha256": "4d073593b790c6c66273b48431ffad14e32ede624ef72bb00752280edd6aa0f2",
+            "bytes": 469,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-collector-infra2/request-source.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-collector-infra2/run.json",
+            "sha256": "d8ab2353df5d2bfb99cee835e80131e8ebd8d6e40e300149d6a58b38e71306f1",
+            "bytes": 14160,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-collector-infra2/run.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c3-collector-infra2/source-compare.json",
+            "sha256": "db2467a6ee47e1d997e5d38d57c35681b83cd2aa635a48d1aba5c2b9c4ead535",
+            "bytes": 16455,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c3-collector-infra2/source-compare.json",
+            "transformed": false
+          }
+        ],
+        "recordedDetails": {
+          "sourceComparison": {
+            "changedPaths": [
+              ".ci-run.json",
+              "packages/app-shell/test-browser/atlas-usability-palettes.test.ts"
+            ]
+          },
+          "checkout": null,
+          "logSha256": "7dc23dd5539e94c8a2ab38d5baecf52804af80742499cb53ae25a819e00f7fb7",
+          "logIntegrity": null,
+          "artifactCount": 0,
+          "diagnosis": null,
+          "inputHashesMatch": true,
+          "generatedOutputs": [
+            {
+              "file": "first-paint.css",
+              "sha256": "28ff180262deeb9fa5f17e0899b57c77402f9a0f6615659e6ed087860bf8558d",
+              "bytes": 4410
+            },
+            {
+              "file": "palette-amoled.css",
+              "sha256": "402489a6a551148a4c45114f06542ea604c2052a4c2d642a99af6c8ce87cbc3b",
+              "bytes": 193122
+            },
+            {
+              "file": "palette-github.css",
+              "sha256": "522aee7545689a5e73f8499002090eba5cbadc0d882e2021f6db52e5e19aef93",
+              "bytes": 194907
+            },
+            {
+              "file": "palette-graphite.css",
+              "sha256": "cc7d3734fa22e133d0ca48a465b274912be03667216d861ab27d9a2500ee88f7",
+              "bytes": 195794
+            },
+            {
+              "file": "palette-gruvbox.css",
+              "sha256": "7a1744516cf554ee72375288e3d0b8f84470c44a50985ff54f150544ad0a19f4",
+              "bytes": 194595
+            },
+            {
+              "file": "palette-nord.css",
+              "sha256": "234c864a07ab78136303a87ccc08e9ef9a0499a2a03b0130aaf31197bd9825f1",
+              "bytes": 190461
+            },
+            {
+              "file": "swatches.css",
+              "sha256": "7a8a41aeb57c782a8f600b04a949e7910bf274ce26ad41f42cefd5ac4d53bc18",
+              "bytes": 2492
+            }
+          ],
+          "generation": null,
+          "previousInfrastructureFailure": {
+            "run": 47462575130,
+            "job": 145491438457,
+            "testExecutionReached": false,
+            "reason": "apt could not locate bubblewrap and socat",
+            "sameSnapshotRepeated": true
+          }
+        },
+        "localProductExecutionByCompiler": false,
+        "qualificationMode": "DIRECT_EXECUTION"
+      }
+    ],
+    "C5": [
+      {
+        "lane": "c5-ui",
+        "category": "ui",
+        "status": "FAIL",
+        "source": {
+          "commit": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/2ce994f4ef27cf4924e67df0c6d595f580ffa749"
+        },
+        "snapshot": {
+          "commit": "994b780f48312539087014d8cad137b6104120f6",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/994b780f48312539087014d8cad137b6104120f6"
+        },
+        "run": {
+          "id": 47467879136,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47467879136",
+          "conclusion": "failure"
+        },
+        "counts": {
+          "selectedSpecs": 23,
+          "selectedCases": 57,
+          "executed": 57,
+          "passed": 50,
+          "failed": 7,
+          "skipped": 0,
+          "flaky": 0,
+          "retried": 0
+        },
+        "artifact": {
+          "id": 15910695748,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15910695748",
+          "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15910695748/zip",
+          "sha256": "6f71cdd9efda05e379d59b99e11a4521e51f904398bced18667c82fe50b83894",
+          "bytes": 148103287,
+          "zipIncluded": false,
+          "verification": "qualification/c5-ui/zip-verification.json",
+          "verified": true
+        },
+        "primaryReceipt": "qualification/c5-ui/qualification.json",
+        "evidence": [
+          {
+            "path": "qualification/c5-ui/artifacts.json",
+            "sha256": "f4b3b28ba6eab9a1082d50170701d1927c3df4f2b92c7683127f47bb0e9459dc",
+            "bytes": 943,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-ui/artifacts.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-ui/cases.json",
+            "sha256": "b1a1b7f14e2f9fa7741e7a0675f83152a5208a22ae4a1206c068b6e4fe7d9a9b",
+            "bytes": 37131,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-ui/cases.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-ui/failure-evidence.json",
+            "sha256": "524a0b1b060e283344b2c1227d36037b30deafdbd5f9a87de5d8b19e1b7d154b",
+            "bytes": 35697,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-ui/failure-evidence.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-ui/jobs.final.json",
+            "sha256": "de1fadcf08e01e17451a449398fdd4973c3129552e05bb1e3e09fbec084b6fc6",
+            "bytes": 11299,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-ui/jobs.final.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-ui/keyboard-geometry.json",
+            "sha256": "2f8efefd7020dd1aa5065ec8b760cdef3d41b4a85e5c91b115f6c294ca52c9f8",
+            "bytes": 6638,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-ui/keyboard-geometry.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-ui/log-integrity.json",
+            "sha256": "6f1015c82922742a8ae39322b1f14d2ce9f359eae9db965ba2fb127727735dbd",
+            "bytes": 672,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-ui/log-integrity.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-ui/map-geometry.json",
+            "sha256": "4d3953caba64a163a4557f49ec2572b876d49bf8f2f0289c627153be107b41fd",
+            "bytes": 6099,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-ui/map-geometry.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-ui/native-evidence-summary.json",
+            "sha256": "c5d102696d3e969c574b2d5174bf0f5204ba57c09ee126fb3127b6e797db7f25",
+            "bytes": 1623,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-ui/native-evidence-summary.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-ui/priority-evidence.json",
+            "sha256": "4ae79993de233e0ca86c233bc36ec34e7023b2ad39a6b639c779a92e75e971a1",
+            "bytes": 79071,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-ui/priority-evidence.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-ui/qualification.json",
+            "sha256": "92dfa38113f349a46ba11421ea11abf70df23c30905262d05d0d0a5160deddd7",
+            "bytes": 38824,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-ui/qualification.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-ui/receipt.md",
+            "sha256": "fe817b357e542caaef52925817fc73d1e0e0031ebdfd63ff480618eae8346e92",
+            "bytes": 8626,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-ui/receipt.md",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-ui/relation-failure-diagnosis.json",
+            "sha256": "49f9191e9f499ba688a254291b5a43e393a3a26c6124017b590c7c1dfc604aaa",
+            "bytes": 6341,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-ui/relation-failure-diagnosis.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-ui/run.final.json",
+            "sha256": "cbedfb2536073c8267f08d6765a9ef47558c14f3560ad573519f7bcaa3b5c886",
+            "bytes": 14102,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-ui/run.final.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-ui/screen-integrity.json",
+            "sha256": "fc7314ea4994f28a5336f2cd50f218489449f508ac4b026e9e28eec7c2dd6a74",
+            "bytes": 164,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-ui/screen-integrity.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-ui/source-snapshot.compare.json",
+            "sha256": "647361ce13e046a886650db3abc36c609dca9d9766f92739eade7356a48fafb6",
+            "bytes": 15184,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-ui/source-snapshot.compare.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-ui/zip-verification.json",
+            "sha256": "33b8b3b2d4c20efdc742b90363fb0de401cd96a1541aee5c4ca409fd231d16bb",
+            "bytes": 663,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-ui/zip-verification.json",
+            "transformed": false
+          }
+        ],
+        "recordedDetails": {
+          "requestMatches": true,
+          "checkoutMatchesSnapshot": true,
+          "captureCount": 116,
+          "firstReadingCount": 4,
+          "geometryViolationCount": 0,
+          "unexpectedEndpointCount": 0,
+          "allProvenanceCompleted": false,
+          "allMatrixJourneysCompleted": null,
+          "relationGeometryRecords": null
+        },
+        "localProductExecutionByCompiler": false,
+        "qualificationMode": "DIRECT_EXECUTION"
+      },
+      {
+        "lane": "c5-native",
+        "category": "native",
+        "status": "PASS",
+        "source": {
+          "commit": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/2ce994f4ef27cf4924e67df0c6d595f580ffa749"
+        },
+        "snapshot": {
+          "commit": "9d28a5af34d90da77d37aeaa05b18c653e5353d2",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/9d28a5af34d90da77d37aeaa05b18c653e5353d2"
+        },
+        "run": {
+          "id": 47467885425,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47467885425",
+          "conclusion": "success"
+        },
+        "counts": {
+          "selected": 3,
+          "executed": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "retried": 0
+        },
+        "artifact": {
+          "id": 15910188516,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15910188516",
+          "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15910188516/zip",
+          "sha256": "4f2237e894117263761bbe23c29811f15727ef6392e8871bd6582228a4f07b43",
+          "bytes": 24204406,
+          "zipIncluded": false
+        },
+        "primaryReceipt": "qualification/c5-native/receipt.json",
+        "evidence": [
+          {
+            "path": "qualification/c5-native/artifact-integrity.json",
+            "sha256": "d7b6b01e9e69a27d1b027e328b4d34d263db5d7580f8983fb769061e42ec0187",
+            "bytes": 45015,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-native/artifact-integrity.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-native/artifacts.json",
+            "sha256": "844e9bbdd2f7daab67521cf67a2980332c6704423cd824b80515927aeade0ddc",
+            "bytes": 946,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-native/artifacts.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-native/jobs.json",
+            "sha256": "57c14e436a27a93feefc807f6c46da48542f44fa28d4a8ee5c3f8f629b658e71",
+            "bytes": 11307,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-native/jobs.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-native/log-integrity.json",
+            "sha256": "9b31f20985067ab68faa64bd2ea08434ad94f701f55c684b74d4b110482c70fd",
+            "bytes": 361,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-native/log-integrity.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-native/original-png-index.json",
+            "sha256": "d14dae23da938984165b6d2a90938cc4a7d9c284ec6de2ff56f70318c0029c99",
+            "bytes": 13589,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-native/original-png-index.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-native/priority-captures.json",
+            "sha256": "2fa714b939166fbccd74894165ceefaba78400a121f900345cf2c401ece0ed3f",
+            "bytes": 4212,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-native/priority-captures.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-native/receipt.json",
+            "sha256": "19771639ac645fc697f9729a4030ee386f7c85a33fa59fac6aac6d7c3631b1ec",
+            "bytes": 22847,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-native/receipt.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-native/receipt.md",
+            "sha256": "079ddf8d696ef1f9c6ba1c6a61ed01bc46f2d71d36c59950292873d43127d33d",
+            "bytes": 8637,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-native/receipt.md",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-native/run.json",
+            "sha256": "2aa58b6b962ad0c9ca50b2f2b7d4b12d60695f2c3efdd743cea7551d33bd9ca9",
+            "bytes": 14114,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-native/run.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-native/source-compare.json",
+            "sha256": "4b10bb2f7925c20b75e7675fb9f6bfbb1ee2e8be1547d35f6c1453097be9d4c3",
+            "bytes": 1077,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-native/source-compare.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-native/source-content-integrity.json",
+            "sha256": "9de8a05aa48ef34d9962a4d80d097e0cb91850336bc3bf76bd9a23677e3feb11",
+            "bytes": 4538,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-native/source-content-integrity.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-native/technical-checks.json",
+            "sha256": "0e4a4b962febd74a4f74c5c4dc382dce0a224988f4b7c8c1a5a84e6ee99da4cb",
+            "bytes": 44103,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-native/technical-checks.json",
+            "transformed": false
+          }
+        ],
+        "recordedDetails": {
+          "sourceBinding": {
+            "checkoutConfirmedFromJobLog": true,
+            "runtimeCommitMatches": true,
+            "snapshotDeltaFromProduct": [
+              ".ci-run.json"
+            ],
+            "compareEvidence": "source-compare.json",
+            "canonicalRequestVerified": true,
+            "executableProductUnchangedInSnapshot": true
+          },
+          "purpose": {
+            "state": "search-and-source-path-executable-without-purpose-declaration",
+            "sourceDeclarations": 0,
+            "declarationDisplayed": false,
+            "visibleFallback": "Finalidade não registrada",
+            "sourceAction": "Investigar na fonte",
+            "sourceBytes": 10123,
+            "sourceSha256": "81d0a257cf0fdfcdbfd346f9b3979241d48a3f4d257e2d32a6486339412ad44b",
+            "inventedFacts": false
+          },
+          "sectionImplementation": {
+            "state": "CURRENT_SOURCE_BINDINGS_OBSERVED",
+            "section": "ownership",
+            "renderer": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+            "adapter": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+            "sourceKind": "working-tree",
+            "catalogueManifestId": "1a0228341cc73f215401e9915d7050c82b1dbb2933a74e400428d814db51c208",
+            "limitation": "Literal import and JSX/call observations in the selected native project. No running-build or historical-revision attestation; no backend call chain inferred.",
+            "taskAcceptance": "NOT_GRANTED",
+            "chain": [
+              "packages/app-shell/src/orchestra/chapter-route.tsx",
+              "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+              "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+              "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+              "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx"
+            ],
+            "traversed": [
+              {
+                "from": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+                "to": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+                "relation": "depends-on",
+                "source": "code-index",
+                "pages": [
+                  "1–6 de 24"
+                ]
+              },
+              {
+                "from": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+                "to": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+                "relation": "depends-on",
+                "source": "code-index",
+                "pages": [
+                  "1–6 de 28"
+                ]
+              },
+              {
+                "from": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+                "to": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+                "relation": "depends-on",
+                "source": "code-index",
+                "pages": []
+              }
+            ],
+            "finalSelection": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx"
+          },
+          "taskAcceptance": {
+            "T1": "NOT_VERIFIABLE",
+            "T2": "NOT_VERIFIABLE",
+            "individualSuccess": null,
+            "individualTimeSeconds": null
+          },
+          "limits": [
+            "Automated isolated native or derived corpora, not production data or installed Desktop.",
+            "T1/T2 individual task outcomes and times remain NOT_VERIFIABLE. Automation durations are not participant task times. No 4/5 threshold or 240-second outcome is inferred.",
+            "Current source bindings attest literal imports and JSX/calls in the selected working tree, not historical bytes, the running bundle or a backend call chain.",
+            "Native PASS does not change C5 UI failures or any prior failed lane.",
+            "Screenshot dimensions are recorded; these captures do not supply a full first-viewport geometry or computed-font audit. Targeted full-destination and operation-ID viewport assertions passed in the native test.",
+            "No local product, test, build, typecheck, generator or browser execution was performed during qualification. Read-only MCP metadata/artifact retrieval and local data inspection only."
+          ]
+        },
+        "localProductExecutionByCompiler": false,
+        "qualificationMode": "DIRECT_EXECUTION"
+      },
+      {
+        "lane": "c5-types",
+        "category": "types",
+        "status": "PASS",
+        "source": {
+          "commit": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/2ce994f4ef27cf4924e67df0c6d595f580ffa749"
+        },
+        "snapshot": {
+          "commit": "993283ac5c545efe84f0c20753ac117a95aa1856",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/993283ac5c545efe84f0c20753ac117a95aa1856"
+        },
+        "run": {
+          "id": 47467890727,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47467890727",
+          "conclusion": "success"
+        },
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "expectCalls": null,
+          "files": 1,
+          "executed": 1,
+          "observedAutomationDuration": "96.93s",
+          "packages": 7,
+          "filteredOut": 2,
+          "appE2ETypesIncluded": true
+        },
+        "artifact": null,
+        "primaryReceipt": "qualification/c5-types/receipt.json",
+        "evidence": [
+          {
+            "path": "qualification/c5-types/artifacts.json",
+            "sha256": "fb09a9699b26ad536855bb4263ff01baa31a107d9af48b348e96cb4a9eb2b8d9",
+            "bytes": 22,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-types/artifacts.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-types/compare.json",
+            "sha256": "a38bec533ec65de2c7ac83af9fc6568ce56c4e2a9988ba13a30adbe60bb249ce",
+            "bytes": 1077,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-types/compare.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-types/jobs.json",
+            "sha256": "3c19eda230ae296d64f5b8cf9852656150bbec808d679066c8697e6b70fb9ef5",
+            "bytes": 7540,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-types/jobs.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-types/receipt.json",
+            "sha256": "62bf8da03b90454ad35853ef92645b88a0907396c3136a2cc6f4361951d13600",
+            "bytes": 12997,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-types/receipt.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-types/receipt.md",
+            "sha256": "7a96325a5e43e68c500a73ace8b9b5c5cc260cbc11ed8d1171fab8d5716aca93",
+            "bytes": 2191,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-types/receipt.md",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-types/request-source.json",
+            "sha256": "dc41ee366db6eeca7abad51cf1ea5fc11a22ced0774cbe89d5d7af9368ef0a0c",
+            "bytes": 247,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-types/request-source.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-types/run.json",
+            "sha256": "90654b6da05b6843070313597dda873e93a4e2a726e58c9628e8ef747268065d",
+            "bytes": 12782,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-types/run.json",
+            "transformed": false
+          }
+        ],
+        "recordedDetails": {
+          "sourceComparison": {
+            "base": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+            "totalCommits": 1,
+            "changedPaths": [
+              ".ci-run.json"
+            ],
+            "productDelta": false
+          },
+          "checkout": {
+            "fromLog": "993283ac5c545efe84f0c20753ac117a95aa1856",
+            "matchesSnapshot": true
+          },
+          "logSha256": null,
+          "logIntegrity": [
+            {
+              "job": 145509125155,
+              "file": "job-145509125155.log",
+              "bytes": 67591,
+              "sha256": "3a89fa7f75272fd1b4d07e23efdd1062458f951c807d5a3863eaa2acf856f55c",
+              "decodedUtf8Exact": true
+            },
+            {
+              "job": 145510192026,
+              "file": "job-145510192026.log",
+              "bytes": 2301,
+              "sha256": "6fe495a49e8be70ba23a6abc98b3efa85e52dba147c0eec80be26c7e323a1bd3",
+              "decodedUtf8Exact": true
+            }
+          ],
+          "artifactCount": 0,
+          "diagnosis": null,
+          "inputHashesMatch": null,
+          "generatedOutputs": null,
+          "generation": null,
+          "previousInfrastructureFailure": null
+        },
+        "localProductExecutionByCompiler": false,
+        "qualificationMode": "DIRECT_EXECUTION"
+      },
+      {
+        "lane": "c5-unit",
+        "category": "unit",
+        "status": "PASS",
+        "source": {
+          "commit": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/2ce994f4ef27cf4924e67df0c6d595f580ffa749"
+        },
+        "snapshot": {
+          "commit": "c7cbb332f6c7ca893c3fca053f738d9d4cb9c1f3",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/c7cbb332f6c7ca893c3fca053f738d9d4cb9c1f3"
+        },
+        "run": {
+          "id": 47467897508,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47467897508",
+          "conclusion": "success"
+        },
+        "counts": {
+          "passed": 43,
+          "failed": 0,
+          "expectCalls": 1408,
+          "files": 5,
+          "executed": 43,
+          "observedAutomationDuration": "685.00ms",
+          "tests": 43,
+          "byFile": {
+            "src/orchestra/chapters/atlas/v2/model.test.ts": 6,
+            "src/orchestra/chapters/atlas/v2/exploration.test.ts": 15,
+            "src/orchestra/chapters/atlas/v2/screen-data.test.ts": 7,
+            "src/orchestra/chapters/atlas/v2/original-content-translation-data.test.ts": 8,
+            "src/i18n/parity.test.ts": 7
+          }
+        },
+        "artifact": null,
+        "primaryReceipt": "qualification/c5-unit/receipt.json",
+        "evidence": [
+          {
+            "path": "qualification/c5-unit/artifacts.json",
+            "sha256": "fb09a9699b26ad536855bb4263ff01baa31a107d9af48b348e96cb4a9eb2b8d9",
+            "bytes": 22,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-unit/artifacts.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-unit/compare.json",
+            "sha256": "e1b84ab55047e14a761d334e30796e0bbf63a39957bd3862ce6f228d59c5a020",
+            "bytes": 1077,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-unit/compare.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-unit/jobs.json",
+            "sha256": "72a6361fd20179cb9f595748c160ce23a9f67362f6724abb42496d7170cc1956",
+            "bytes": 7538,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-unit/jobs.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-unit/receipt.json",
+            "sha256": "d3109e1a28ed3d19915429a204a50d0a9f7b6f7e03801a2066df4ef4b0d5d048",
+            "bytes": 12153,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-unit/receipt.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-unit/receipt.md",
+            "sha256": "0daa7e0c7553c70c833874bd45b1eac63e6f6177278cb7367d34b6e3bc693020",
+            "bytes": 1727,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-unit/receipt.md",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-unit/request-source.json",
+            "sha256": "79f404df69940417a8c72f2b8e66268ff178f300b8e299bde2ebbff30d738211",
+            "bytes": 404,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-unit/request-source.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-unit/run.json",
+            "sha256": "a0f7118154f9df0da26f53c68fd0c283404ffd2662b66da32c710b8f7d9a1462",
+            "bytes": 12779,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-unit/run.json",
+            "transformed": false
+          }
+        ],
+        "recordedDetails": {
+          "sourceComparison": {
+            "base": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+            "totalCommits": 1,
+            "changedPaths": [
+              ".ci-run.json"
+            ],
+            "productDelta": false
+          },
+          "checkout": {
+            "fromLog": "c7cbb332f6c7ca893c3fca053f738d9d4cb9c1f3",
+            "matchesSnapshot": true
+          },
+          "logSha256": null,
+          "logIntegrity": [
+            {
+              "job": 145509145436,
+              "file": "job-145509145436.log",
+              "bytes": 73360,
+              "sha256": "ab94822bef6b2e3529724abea93110f496217f30b117acd2c3393981cea74efb",
+              "decodedUtf8Exact": true
+            },
+            {
+              "job": 145509559364,
+              "file": "job-145509559364.log",
+              "bytes": 2302,
+              "sha256": "379ce9ee241fe35fc1b3e03305824b31930b59bb82f936bdc8490a224d78519e",
+              "decodedUtf8Exact": true
+            }
+          ],
+          "artifactCount": 0,
+          "diagnosis": null,
+          "inputHashesMatch": null,
+          "generatedOutputs": null,
+          "generation": null,
+          "previousInfrastructureFailure": null
+        },
+        "localProductExecutionByCompiler": false,
+        "qualificationMode": "DIRECT_EXECUTION"
+      },
+      {
+        "lane": "c5-palette",
+        "category": "palette",
+        "status": "PASS",
+        "source": {
+          "commit": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/2ce994f4ef27cf4924e67df0c6d595f580ffa749"
+        },
+        "snapshot": {
+          "commit": "703f8c31fdd44a54b05e5a0f0f488c0a475cda2e",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/703f8c31fdd44a54b05e5a0f0f488c0a475cda2e"
+        },
+        "run": {
+          "id": 47467910733,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47467910733",
+          "conclusion": "success"
+        },
+        "counts": {
+          "passed": 16,
+          "failed": 0,
+          "expectCalls": 100,
+          "files": 1,
+          "executed": null,
+          "observedAutomationDuration": "579.00ms"
+        },
+        "artifact": null,
+        "primaryReceipt": "qualification/c5-palette/receipt.json",
+        "evidence": [
+          {
+            "path": "qualification/c5-palette/receipt.json",
+            "sha256": "e5ea04b239a8a9217316174013588de433b9ac54bdbad4f753217314e4059925",
+            "bytes": 8293,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-palette/receipt.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-palette/receipt.md",
+            "sha256": "f643e435bbc19c1f7b41aee665748d02727edd0966e3d534b07f4805a8967ea5",
+            "bytes": 740,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-palette/receipt.md",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-palette/source-compare-initial.json",
+            "sha256": "2d40883342149a5f3df96d20ef4b9fd586aa3933815f933d0657a9d6987b2d79",
+            "bytes": 264,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-palette/source-compare-initial.json",
+            "transformed": false
+          }
+        ],
+        "recordedDetails": {
+          "sourceComparison": {
+            "base": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+            "snapshot": "703f8c31fdd44a54b05e5a0f0f488c0a475cda2e",
+            "status": "ahead",
+            "aheadBy": 1,
+            "behindBy": 0,
+            "files": [
+              {
+                "path": ".ci-run.json",
+                "sha": "4f33df7c9b368c3c939b48eccd78487740ed03f5",
+                "status": "added"
+              }
+            ],
+            "verified": true
+          },
+          "checkout": null,
+          "logSha256": null,
+          "logIntegrity": [
+            {
+              "file": "job.log",
+              "bytes": 68645,
+              "sha256": "f1fc26c85705a00e3c4e27f0bb43a77222882e6e47d771690d3c13a0a4d68643"
+            },
+            {
+              "file": "cleanup-job.log",
+              "bytes": 2303,
+              "sha256": "3a4e0cc0bfd04b3def4507cea0929980d8016724782fe0fe1b47c8c97e70de10"
+            }
+          ],
+          "artifactCount": null,
+          "diagnosis": null,
+          "inputHashesMatch": null,
+          "generatedOutputs": null,
+          "generation": null,
+          "previousInfrastructureFailure": null
+        },
+        "localProductExecutionByCompiler": false,
+        "qualificationMode": "DIRECT_EXECUTION"
+      },
+      {
+        "lane": "c5-collector",
+        "category": "collector",
+        "status": "PASS",
+        "source": {
+          "commit": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/2ce994f4ef27cf4924e67df0c6d595f580ffa749"
+        },
+        "snapshot": {
+          "commit": "fde5a69d3e7eb2af09f510982d601079a92cbbba",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/fde5a69d3e7eb2af09f510982d601079a92cbbba"
+        },
+        "run": {
+          "id": 47467903938,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47467903938",
+          "conclusion": "success"
+        },
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "expectCalls": 1,
+          "files": 1,
+          "executed": null,
+          "observedAutomationDuration": "290.00ms",
+          "inputHashes": 12,
+          "generatedOutputs": 7
+        },
+        "artifact": null,
+        "primaryReceipt": "qualification/c5-collector/receipt.json",
+        "evidence": [
+          {
+            "path": "qualification/c5-collector/generation-integrity.json",
+            "sha256": "8fc270566b14208de75c1c626052378a035d097b78087a04b85188531d25f8a9",
+            "bytes": 2846,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-collector/generation-integrity.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-collector/receipt.json",
+            "sha256": "5f857c8b983eb4637ca264f527a0b4828661e7b30831d244d45d433e75e9ddb7",
+            "bytes": 11360,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-collector/receipt.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-collector/receipt.md",
+            "sha256": "1e9df623ba1c4f5d7576591bedca3c62eac290767d2a0a89d5b96f09f31b72b3",
+            "bytes": 770,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-collector/receipt.md",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-collector/source-compare-initial.json",
+            "sha256": "33819ab4653d7bc4c2f46ae50b6da02831e79920f27b78f3e175d4ca5573be8a",
+            "bytes": 406,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-collector/source-compare-initial.json",
+            "transformed": false
+          }
+        ],
+        "recordedDetails": {
+          "sourceComparison": {
+            "base": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+            "snapshot": "fde5a69d3e7eb2af09f510982d601079a92cbbba",
+            "status": "ahead",
+            "aheadBy": 1,
+            "behindBy": 0,
+            "files": [
+              {
+                "path": ".ci-run.json",
+                "sha": "58c8d8d0f1c826026fdea9923e480c11ebdfcf42",
+                "status": "added"
+              },
+              {
+                "path": "packages/app-shell/test-browser/atlas-usability-palettes.test.ts",
+                "sha": "b636d70a5041749daf7edf6cc6ac4acd90a7266a",
+                "status": "added"
+              }
+            ],
+            "verified": true
+          },
+          "checkout": null,
+          "logSha256": null,
+          "logIntegrity": [
+            {
+              "file": "job.log",
+              "bytes": 207664,
+              "sha256": "3ac461d9a241cb6fc1b454d7961fb9abb164bb136217a9de22a8fe2ffc0abd1c"
+            },
+            {
+              "file": "cleanup-job.log",
+              "bytes": 2305,
+              "sha256": "392ae766918c75919dd55f9ba2d0faafbcba839f6a0c6071d69265eb7f98f0f9"
+            }
+          ],
+          "artifactCount": null,
+          "diagnosis": null,
+          "inputHashesMatch": true,
+          "generatedOutputs": [
+            {
+              "file": "first-paint.css",
+              "bytes": 4410,
+              "sha256": "28ff180262deeb9fa5f17e0899b57c77402f9a0f6615659e6ed087860bf8558d",
+              "equalToC3": true
+            },
+            {
+              "file": "palette-amoled.css",
+              "bytes": 193122,
+              "sha256": "402489a6a551148a4c45114f06542ea604c2052a4c2d642a99af6c8ce87cbc3b",
+              "equalToC3": true
+            },
+            {
+              "file": "palette-github.css",
+              "bytes": 194907,
+              "sha256": "522aee7545689a5e73f8499002090eba5cbadc0d882e2021f6db52e5e19aef93",
+              "equalToC3": true
+            },
+            {
+              "file": "palette-graphite.css",
+              "bytes": 195794,
+              "sha256": "cc7d3734fa22e133d0ca48a465b274912be03667216d861ab27d9a2500ee88f7",
+              "equalToC3": true
+            },
+            {
+              "file": "palette-gruvbox.css",
+              "bytes": 194595,
+              "sha256": "7a1744516cf554ee72375288e3d0b8f84470c44a50985ff54f150544ad0a19f4",
+              "equalToC3": true
+            },
+            {
+              "file": "palette-nord.css",
+              "bytes": 190461,
+              "sha256": "234c864a07ab78136303a87ccc08e9ef9a0499a2a03b0130aaf31197bd9825f1",
+              "equalToC3": true
+            },
+            {
+              "file": "swatches.css",
+              "bytes": 2492,
+              "sha256": "7a8a41aeb57c782a8f600b04a949e7910bf274ce26ad41f42cefd5ac4d53bc18",
+              "equalToC3": true
+            }
+          ],
+          "generation": {
+            "source": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+            "snapshot": "fde5a69d3e7eb2af09f510982d601079a92cbbba",
+            "inputs": {
+              "atlas-v2.css": "639c9934671b52f74acbbb8194418c64917515c57af2215507f731e6f2e64312",
+              "exploration.css": "386b463bc23ffbbafb8c09b0f8753629a6a58269962252546fe62164a856db25",
+              "host-preparation.css": "371d0d27570d17a01774388317915e9369f1d1c7b863e0241199c48cde68d1db",
+              "impact.css": "c5cace1ca95b4600f2917662c19458c1b8e47681b7ba23b6ecfdaa0684ba63c2",
+              "knowledge-detail.css": "222c51bf3a495bff77f9b270a4f36cf6c2027ad17724db0731df1b565b37135c",
+              "knowledge-memory.css": "1268a25382beef154ec46f2768fa4d6c97c622a266a83eabb1125a22e2837b87",
+              "knowledge-operations.css": "bbc3996127fcaad7f35c53303bdddc82d19f5fba92e28cc67e16b136bb90a35f",
+              "knowledge.css": "44164d566c58ab3453beae2670b9d6357b60bef324412abfeebc454b5bfb1d80",
+              "ownership.css": "be77851868ff1f76753a0ddb1ff31d906bb10c1cede229825273470c56ddd6ff",
+              "query-workspace.css": "135e469eec8b716bb7d4e73274b4bb730f951f11fb3aab18b0aa2b28d465fa87",
+              "screen-workspace.css": "3fec7690e368e94f47ffa39e0f05468015f563957ced7b41158c3046b851d0b8",
+              "workspace.css": "d0f3ead992d091cc8fae9ea90c57d555c2a21b9547c182885d8f35f6e52565ca"
+            },
+            "inputCount": 12,
+            "inputsMatchFrozenC5": true,
+            "outputs": [
+              {
+                "file": "first-paint.css",
+                "bytes": 4410,
+                "sha256": "28ff180262deeb9fa5f17e0899b57c77402f9a0f6615659e6ed087860bf8558d",
+                "equalToC3": true
+              },
+              {
+                "file": "palette-amoled.css",
+                "bytes": 193122,
+                "sha256": "402489a6a551148a4c45114f06542ea604c2052a4c2d642a99af6c8ce87cbc3b",
+                "equalToC3": true
+              },
+              {
+                "file": "palette-github.css",
+                "bytes": 194907,
+                "sha256": "522aee7545689a5e73f8499002090eba5cbadc0d882e2021f6db52e5e19aef93",
+                "equalToC3": true
+              },
+              {
+                "file": "palette-graphite.css",
+                "bytes": 195794,
+                "sha256": "cc7d3734fa22e133d0ca48a465b274912be03667216d861ab27d9a2500ee88f7",
+                "equalToC3": true
+              },
+              {
+                "file": "palette-gruvbox.css",
+                "bytes": 194595,
+                "sha256": "7a1744516cf554ee72375288e3d0b8f84470c44a50985ff54f150544ad0a19f4",
+                "equalToC3": true
+              },
+              {
+                "file": "palette-nord.css",
+                "bytes": 190461,
+                "sha256": "234c864a07ab78136303a87ccc08e9ef9a0499a2a03b0130aaf31197bd9825f1",
+                "equalToC3": true
+              },
+              {
+                "file": "swatches.css",
+                "bytes": 2492,
+                "sha256": "7a8a41aeb57c782a8f600b04a949e7910bf274ce26ad41f42cefd5ac4d53bc18",
+                "equalToC3": true
+              }
+            ],
+            "outputsByteEqualToC3": true,
+            "officialGeneratorBlob": "5ae361b9caca40324140d3cbd402f29ddcaf9c3c",
+            "collectorBlob": "b636d70a5041749daf7edf6cc6ac4acd90a7266a",
+            "generationRanLocally": false,
+            "logSha256": "3ac461d9a241cb6fc1b454d7961fb9abb164bb136217a9de22a8fe2ffc0abd1c"
+          },
+          "previousInfrastructureFailure": null
+        },
+        "localProductExecutionByCompiler": false,
+        "qualificationMode": "DIRECT_EXECUTION"
+      }
+    ],
+    "C6": [
+      {
+        "lane": "c6-ui",
+        "category": "ui",
+        "status": "PASS",
+        "source": {
+          "commit": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/168e818b7be9ce0ecef67f03d2bfde4b3f498956"
+        },
+        "snapshot": {
+          "commit": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/1f325835ad5c6090775d1c23eba5800c5f468b4a"
+        },
+        "run": {
+          "id": 47469483592,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47469483592",
+          "conclusion": "success"
+        },
+        "counts": {
+          "selectedSpecs": 23,
+          "selectedCases": 57,
+          "executed": 57,
+          "passed": 57,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "retried": 0
+        },
+        "artifact": {
+          "id": 15911626345,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+          "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+          "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+          "bytes": 236429460,
+          "zipIncluded": false,
+          "verification": "qualification/c6-ui/zip-verification.json",
+          "verified": true
+        },
+        "primaryReceipt": "qualification/c6-ui/qualification.json",
+        "evidence": [
+          {
+            "path": "qualification/c6-ui/artifacts.json",
+            "sha256": "2b5dd9b970f8efe9578a8f6c5aeaca92a313930015ece22039b5c2fcf7683210",
+            "bytes": 943,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/artifacts.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-ui/cases.json",
+            "sha256": "22f82b3dc81f20d12ba2909b40a073fa639a7f5e33ba1c2fe0bda0b5c6f26f98",
+            "bytes": 25283,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/cases.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-ui/failure-evidence.json",
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "bytes": 3,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/failure-evidence.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-ui/jobs.final.json",
+            "sha256": "b8d058dd21f07af3a6f1d99e6e4040ce8891216aa56bcd6200f2875570a8284e",
+            "bytes": 11299,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/jobs.final.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-ui/keyboard-geometry.json",
+            "sha256": "581e35d491a3436f93c553003d6a8d5dc4e3c4dbc3b48ecc4441ba8c5b8b1301",
+            "bytes": 6638,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/keyboard-geometry.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-ui/log-integrity.json",
+            "sha256": "05057de79996f5eaa8f43df2668c3657f7916ad26419651941151bb206734943",
+            "bytes": 702,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/log-integrity.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-ui/map-geometry.json",
+            "sha256": "add07416476c86cd3d61e5d51ace57f547840340eb8d5cb10accf8c0dd175898",
+            "bytes": 6099,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/map-geometry.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-ui/matrix-journeys.json",
+            "sha256": "4618d46d969fa63c0de764f7b65713e2bfb71c3e589557fd97f75e4f003bf163",
+            "bytes": 170118,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/matrix-journeys.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-ui/native-evidence-summary.json",
+            "sha256": "c7ea78286fad4e1b3fc867fc6566e110ee4e2efab4fedcfaf5a38d67d0345b69",
+            "bytes": 1623,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/native-evidence-summary.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-ui/ownership-first-rule-reading.json",
+            "sha256": "d7a54e91d33998193e36de86d34cb84a63e91a8316c8adb21b0604bef5882e37",
+            "bytes": 563,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/ownership-first-rule-reading.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-ui/priority-evidence.json",
+            "sha256": "cb30db8efe2eace9a10ff78404ac2102aefac48ada3a234083814906d79060c1",
+            "bytes": 142327,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/priority-evidence.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-ui/qualification.json",
+            "sha256": "41acdaba07d0cc1f8e6d2d87cadafe6b82a777f3b735b8187accd155ba9b6e44",
+            "bytes": 23057,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/qualification.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-ui/receipt.md",
+            "sha256": "17af34d08f3a68fb82e586fc5036806458048fa644f36710365d3a751603b7d5",
+            "bytes": 11437,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/receipt.md",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-ui/relation-name-geometry.json",
+            "sha256": "98f5993733d2ca0597ddb753d638ebc4ab4de6af16fefd1ccf7fcda456306861",
+            "bytes": 22799,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/relation-name-geometry.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-ui/run.final.json",
+            "sha256": "08fcdd905d0b40190e55ca4f6374c36d35404141fb3a4ede73bca6865e6e3d78",
+            "bytes": 14102,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/run.final.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-ui/screen-integrity.json",
+            "sha256": "f7c3726e4f1fc02e23e76e33f6c973a2985dce5feb4079a2dae3ddc960e3de96",
+            "bytes": 164,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/screen-integrity.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-ui/source-snapshot.compare.json",
+            "sha256": "b5083868e64748dd2c7d860b32b46d128d76c3f90505560ce017c921ef10cd65",
+            "bytes": 15186,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/source-snapshot.compare.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-ui/zip-verification.json",
+            "sha256": "ac37dbcc43eaff80128fd119080e2e12349b30ed078bae3540c168bcd9e30faf",
+            "bytes": 664,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-ui/zip-verification.json",
+            "transformed": false
+          }
+        ],
+        "recordedDetails": {
+          "requestMatches": true,
+          "checkoutMatchesSnapshot": true,
+          "captureCount": 378,
+          "firstReadingCount": 8,
+          "geometryViolationCount": 0,
+          "unexpectedEndpointCount": 0,
+          "allProvenanceCompleted": true,
+          "allMatrixJourneysCompleted": true,
+          "relationGeometryRecords": 6
+        },
+        "localProductExecutionByCompiler": false,
+        "qualificationMode": "DIRECT_EXECUTION"
+      },
+      {
+        "lane": "c6-native",
+        "category": "native",
+        "status": "PASS",
+        "source": {
+          "commit": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/168e818b7be9ce0ecef67f03d2bfde4b3f498956"
+        },
+        "snapshot": {
+          "commit": "61e90dc3e61b07e2ebb862debbf9880164fb41ad",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/61e90dc3e61b07e2ebb862debbf9880164fb41ad"
+        },
+        "run": {
+          "id": 47469483697,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47469483697",
+          "conclusion": "success"
+        },
+        "counts": {
+          "selected": 3,
+          "executed": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "flaky": 0,
+          "retried": 0
+        },
+        "artifact": {
+          "id": 15912015908,
+          "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15912015908",
+          "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15912015908/zip",
+          "sha256": "1f8a07078d91c0f0d94c9bf290c51b574ad4c8119833bc4890679677cb3082e3",
+          "bytes": 24199421,
+          "zipIncluded": false
+        },
+        "primaryReceipt": "qualification/c6-native/receipt.json",
+        "evidence": [
+          {
+            "path": "qualification/c6-native/artifact-integrity.json",
+            "sha256": "2b4cef0ef3143735a20e2bed2307677d3d8244e9bcb50c617c9d98c209bc71c3",
+            "bytes": 45015,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/artifact-integrity.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-native/artifacts.json",
+            "sha256": "7531d76fc246db3af5c5ea64b6d316666d09716377254aed06f3630081141a10",
+            "bytes": 946,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/artifacts.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-native/frozen-c6-source-inputs.json",
+            "sha256": "659c6aca72942116ce14e0a7e70ffafe2a598b8c6309d8e65a0f10d0b784f690",
+            "bytes": 1119,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/frozen-c6-source-inputs.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-native/frozen-native-contracts.json",
+            "sha256": "7c80068cd32d1203d07c17fb100ad2d3841807c17c9e9ed84e84dc92b6200044",
+            "bytes": 821,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/frozen-native-contracts.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-native/jobs.json",
+            "sha256": "77496c6509461567e2790c9861d1b6ae590fdca40eb771f75403af66d554b788",
+            "bytes": 11307,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/jobs.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-native/log-integrity.json",
+            "sha256": "aba01a194f38fa3cab35b63feb65597bf966441d4550721b7b04217153cb0dcb",
+            "bytes": 361,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/log-integrity.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-native/original-png-index.json",
+            "sha256": "f5f51c88edfbc8c83caa2f0e0effd075b278d8dc3c0e62d58ab92b6de7b7f5e1",
+            "bytes": 13589,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/original-png-index.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-native/priority-captures.json",
+            "sha256": "30d3f08f2f5c52ff7fe4c7bfb7a89b6c3f6ee7c5b8f9d8c3af68e621c1d39107",
+            "bytes": 4212,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/priority-captures.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-native/receipt.json",
+            "sha256": "c67f543d159a506da51132c1d1cfdee0fd2c3cab7b69cd9af0abee4e5a2e672c",
+            "bytes": 22480,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/receipt.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-native/receipt.md",
+            "sha256": "db1751c80624edeceb58d6b3d0cb8ec5a742120cd0db94a6a33497279db98a7f",
+            "bytes": 8659,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/receipt.md",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-native/run.json",
+            "sha256": "e4b65fb470bd21ccb1db83674ab5489fd5625c913ccb10c3a879e777165359b0",
+            "bytes": 14114,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/run.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-native/source-compare.json",
+            "sha256": "a8df61c10b9445ef16191dc29fe32704c595d9a9339dab0f604de3319a7c09bb",
+            "bytes": 1077,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/source-compare.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-native/source-content-integrity.json",
+            "sha256": "894ff8712e25499b91443e58d2a7b2e56b81b636d765cbeb9b49cb7823a509d6",
+            "bytes": 4538,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/source-content-integrity.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-native/technical-checks.json",
+            "sha256": "ac1699666ac878c91cfb58f297c40b229f258e51c1b42998d43bee5acc41081a",
+            "bytes": 43642,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-native/technical-checks.json",
+            "transformed": false
+          }
+        ],
+        "recordedDetails": {
+          "sourceBinding": {
+            "checkoutConfirmedFromJobLog": true,
+            "runtimeCommitMatches": true,
+            "snapshotDeltaFromProduct": [
+              ".ci-run.json"
+            ],
+            "compareEvidence": "source-compare.json",
+            "canonicalRequestVerified": true,
+            "executableProductUnchangedInSnapshot": true
+          },
+          "purpose": {
+            "state": "search-and-source-path-executable-without-purpose-declaration",
+            "sourceDeclarations": 0,
+            "declarationDisplayed": false,
+            "visibleFallback": "Finalidade não registrada",
+            "sourceAction": "Investigar na fonte",
+            "sourceBytes": 10123,
+            "sourceSha256": "81d0a257cf0fdfcdbfd346f9b3979241d48a3f4d257e2d32a6486339412ad44b",
+            "inventedFacts": false
+          },
+          "sectionImplementation": {
+            "state": "CURRENT_SOURCE_BINDINGS_OBSERVED",
+            "section": "ownership",
+            "renderer": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+            "adapter": "packages/app-shell/src/orchestra/chapters/atlas/v2/model.ts",
+            "sourceKind": "working-tree",
+            "catalogueManifestId": "6d688c85917f36c2ddc3e53396879a8984c36a898549b7b2ac8e082eb0f59cf5",
+            "limitation": "Literal import and JSX/call observations in the selected native project. No running-build or historical-revision attestation; no backend call chain inferred.",
+            "taskAcceptance": "NOT_GRANTED",
+            "chain": [
+              "packages/app-shell/src/orchestra/chapter-route.tsx",
+              "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+              "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+              "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+              "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx"
+            ],
+            "traversed": [
+              {
+                "from": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+                "to": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+                "relation": "depends-on",
+                "source": "code-index",
+                "pages": [
+                  "1–6 de 24"
+                ]
+              },
+              {
+                "from": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+                "to": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+                "relation": "depends-on",
+                "source": "code-index",
+                "pages": [
+                  "1–6 de 28"
+                ]
+              },
+              {
+                "from": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+                "to": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+                "relation": "depends-on",
+                "source": "code-index",
+                "pages": []
+              }
+            ],
+            "finalSelection": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx"
+          },
+          "taskAcceptance": {
+            "T1": "NOT_VERIFIABLE",
+            "T2": "NOT_VERIFIABLE",
+            "individualSuccess": null,
+            "individualTimeSeconds": null
+          },
+          "limits": [
+            "Automated isolated native or derived corpora, not production data or installed Desktop.",
+            "T1/T2 participant task outcomes and times remain NOT_VERIFIABLE. Automation durations are not participant times.",
+            "Current source bindings attest literal imports and JSX/calls, not historical bytes, the running bundle or a backend call chain.",
+            "Native PASS does not change any failed lane or establish acceptance by the five profiles.",
+            "Native PNGs have no complete first-viewport geometry or computed-font audit; targeted full destination and operation-ID viewport assertions passed.",
+            "No local product, tests, builds, typechecks, generators or browser execution during qualification. Read-only MCP retrieval and data inspection only."
+          ]
+        },
+        "localProductExecutionByCompiler": false,
+        "qualificationMode": "DIRECT_EXECUTION"
+      },
+      {
+        "lane": "c6-types",
+        "category": "types",
+        "status": "PASS",
+        "source": {
+          "commit": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/168e818b7be9ce0ecef67f03d2bfde4b3f498956"
+        },
+        "snapshot": {
+          "commit": "0ec33d8cfacbc30bb1d81a093c381fc9cb74f53a",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/0ec33d8cfacbc30bb1d81a093c381fc9cb74f53a"
+        },
+        "run": {
+          "id": 47469488689,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47469488689",
+          "conclusion": "success"
+        },
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "expectCalls": null,
+          "files": 1,
+          "executed": 1,
+          "observedAutomationDuration": "96.68s",
+          "packages": 7,
+          "filteredOut": 2,
+          "appE2ETypesIncluded": true
+        },
+        "artifact": null,
+        "primaryReceipt": "qualification/c6-types/receipt.json",
+        "evidence": [
+          {
+            "path": "qualification/c6-types/artifacts.json",
+            "sha256": "fb09a9699b26ad536855bb4263ff01baa31a107d9af48b348e96cb4a9eb2b8d9",
+            "bytes": 22,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-types/artifacts.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-types/compare.json",
+            "sha256": "05bb081fea8d8435e1a74db217c22796166a0d32d4a855e183df7d0c1546f8d5",
+            "bytes": 1077,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-types/compare.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-types/jobs.json",
+            "sha256": "b2f1ff81776b9f5504c5ad0931b744f4e75b7ae38bfc43335b86b55abe49e027",
+            "bytes": 7540,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-types/jobs.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-types/receipt.json",
+            "sha256": "87f6e623af90ee847a9226ae2cae89f0c3fc3b8b9c80ef011c2e0eb25c33729c",
+            "bytes": 12997,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-types/receipt.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-types/receipt.md",
+            "sha256": "05a3f13806a6f7b7d4c7c4a702408b7fae8919023f25f3101589521d22ffc7d4",
+            "bytes": 1920,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-types/receipt.md",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-types/request-source.json",
+            "sha256": "dc41ee366db6eeca7abad51cf1ea5fc11a22ced0774cbe89d5d7af9368ef0a0c",
+            "bytes": 247,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-types/request-source.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-types/run.json",
+            "sha256": "52c608ca1cef1c0b9059d10362a987275cefcde067f3ed1b0309a7053989e01d",
+            "bytes": 12782,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-types/run.json",
+            "transformed": false
+          }
+        ],
+        "recordedDetails": {
+          "sourceComparison": {
+            "base": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+            "totalCommits": 1,
+            "changedPaths": [
+              ".ci-run.json"
+            ],
+            "productDelta": false
+          },
+          "checkout": {
+            "fromLog": "0ec33d8cfacbc30bb1d81a093c381fc9cb74f53a",
+            "matchesSnapshot": true
+          },
+          "logSha256": null,
+          "logIntegrity": [
+            {
+              "job": 145514338431,
+              "file": "job-145514338431.log",
+              "bytes": 67202,
+              "sha256": "fe9779d4985a80e89f2796edbdbe5fbdac929a58db7377649457f8e1457b70ae",
+              "decodedUtf8Exact": true
+            },
+            {
+              "job": 145515221196,
+              "file": "job-145515221196.log",
+              "bytes": 2300,
+              "sha256": "8da463edf35bb00263133c8a971bc6d22f4f7115b224a03dd33617675155805f",
+              "decodedUtf8Exact": true
+            }
+          ],
+          "artifactCount": 0,
+          "diagnosis": null,
+          "inputHashesMatch": null,
+          "generatedOutputs": null,
+          "generation": null,
+          "previousInfrastructureFailure": null
+        },
+        "localProductExecutionByCompiler": false,
+        "qualificationMode": "DIRECT_EXECUTION"
+      },
+      {
+        "lane": "c6-unit",
+        "category": "unit",
+        "status": "PASS",
+        "source": {
+          "commit": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/168e818b7be9ce0ecef67f03d2bfde4b3f498956"
+        },
+        "snapshot": {
+          "commit": "b82984135ff2de01c3ad61f978c7c6d97f74d14c",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/b82984135ff2de01c3ad61f978c7c6d97f74d14c"
+        },
+        "run": {
+          "id": 47469493463,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47469493463",
+          "conclusion": "success"
+        },
+        "counts": {
+          "passed": 43,
+          "failed": 0,
+          "expectCalls": 1408,
+          "files": 5,
+          "executed": 43,
+          "observedAutomationDuration": "646.00ms",
+          "tests": 43,
+          "byFile": {
+            "src/orchestra/chapters/atlas/v2/model.test.ts": 6,
+            "src/orchestra/chapters/atlas/v2/exploration.test.ts": 15,
+            "src/orchestra/chapters/atlas/v2/screen-data.test.ts": 7,
+            "src/orchestra/chapters/atlas/v2/original-content-translation-data.test.ts": 8,
+            "src/i18n/parity.test.ts": 7
+          }
+        },
+        "artifact": null,
+        "primaryReceipt": "qualification/c6-unit/receipt.json",
+        "evidence": [
+          {
+            "path": "qualification/c6-unit/artifacts.json",
+            "sha256": "fb09a9699b26ad536855bb4263ff01baa31a107d9af48b348e96cb4a9eb2b8d9",
+            "bytes": 22,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-unit/artifacts.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-unit/compare.json",
+            "sha256": "2f97486d4b952b4321d8b596a8228bbea908e65c13947e8676d8f90834a75720",
+            "bytes": 1077,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-unit/compare.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-unit/jobs.json",
+            "sha256": "178beb34b774d5a929a3ed87f994094eeb382e7a20bacfdc04cc17f3d9372943",
+            "bytes": 7538,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-unit/jobs.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-unit/receipt.json",
+            "sha256": "216e9604d5fc6b2576aa51250982bacbc61087bb4d00a299f048c36426d13dbe",
+            "bytes": 12229,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-unit/receipt.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-unit/receipt.md",
+            "sha256": "4adc40995e80d8cd85d895991904745e0556e92a42af2e9e9d11f395d145c5d8",
+            "bytes": 1658,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-unit/receipt.md",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-unit/request-source.json",
+            "sha256": "79f404df69940417a8c72f2b8e66268ff178f300b8e299bde2ebbff30d738211",
+            "bytes": 404,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-unit/request-source.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c6-unit/run.json",
+            "sha256": "4e9a84b67f7cfb4c807262bc994e376a0089aa3644346e6f39674cd4d6325d0d",
+            "bytes": 12779,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c6-unit/run.json",
+            "transformed": false
+          }
+        ],
+        "recordedDetails": {
+          "sourceComparison": {
+            "base": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+            "totalCommits": 1,
+            "changedPaths": [
+              ".ci-run.json"
+            ],
+            "productDelta": false
+          },
+          "checkout": {
+            "fromLog": "b82984135ff2de01c3ad61f978c7c6d97f74d14c",
+            "matchesSnapshot": true
+          },
+          "logSha256": null,
+          "logIntegrity": [
+            {
+              "job": 145514354374,
+              "file": "job-145514354374.log",
+              "bytes": 74167,
+              "sha256": "a241fc544ef74ae65f2b45452afd32f21cef71349405f262dfefa471f78dbd81",
+              "decodedUtf8Exact": true
+            },
+            {
+              "job": 145514853916,
+              "file": "job-145514853916.log",
+              "bytes": 2300,
+              "sha256": "58e01002ce6ffa1ad6ae312f040a46d8246d0e8e205e67ef3887a95636c24132",
+              "decodedUtf8Exact": true
+            }
+          ],
+          "artifactCount": 0,
+          "diagnosis": null,
+          "inputHashesMatch": null,
+          "generatedOutputs": null,
+          "generation": null,
+          "previousInfrastructureFailure": null
+        },
+        "localProductExecutionByCompiler": false,
+        "qualificationMode": "DIRECT_EXECUTION"
+      },
+      {
+        "lane": "c5-palette",
+        "category": "palette",
+        "status": "REUSED_PASS",
+        "source": {
+          "commit": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/2ce994f4ef27cf4924e67df0c6d595f580ffa749"
+        },
+        "snapshot": {
+          "commit": "703f8c31fdd44a54b05e5a0f0f488c0a475cda2e",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/703f8c31fdd44a54b05e5a0f0f488c0a475cda2e"
+        },
+        "run": {
+          "id": 47467910733,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47467910733",
+          "conclusion": "success"
+        },
+        "counts": {
+          "passed": 16,
+          "failed": 0,
+          "expectCalls": 100,
+          "files": 1,
+          "executed": null,
+          "observedAutomationDuration": "579.00ms"
+        },
+        "artifact": null,
+        "primaryReceipt": "qualification/c5-palette/receipt.json",
+        "evidence": [
+          {
+            "path": "qualification/c5-palette/receipt.json",
+            "sha256": "e5ea04b239a8a9217316174013588de433b9ac54bdbad4f753217314e4059925",
+            "bytes": 8293,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-palette/receipt.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-palette/receipt.md",
+            "sha256": "f643e435bbc19c1f7b41aee665748d02727edd0966e3d534b07f4805a8967ea5",
+            "bytes": 740,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-palette/receipt.md",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-palette/source-compare-initial.json",
+            "sha256": "2d40883342149a5f3df96d20ef4b9fd586aa3933815f933d0657a9d6987b2d79",
+            "bytes": 264,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-palette/source-compare-initial.json",
+            "transformed": false
+          }
+        ],
+        "recordedDetails": {
+          "sourceComparison": {
+            "base": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+            "snapshot": "703f8c31fdd44a54b05e5a0f0f488c0a475cda2e",
+            "status": "ahead",
+            "aheadBy": 1,
+            "behindBy": 0,
+            "files": [
+              {
+                "path": ".ci-run.json",
+                "sha": "4f33df7c9b368c3c939b48eccd78487740ed03f5",
+                "status": "added"
+              }
+            ],
+            "verified": true
+          },
+          "checkout": null,
+          "logSha256": null,
+          "logIntegrity": [
+            {
+              "file": "job.log",
+              "bytes": 68645,
+              "sha256": "f1fc26c85705a00e3c4e27f0bb43a77222882e6e47d771690d3c13a0a4d68643"
+            },
+            {
+              "file": "cleanup-job.log",
+              "bytes": 2303,
+              "sha256": "3a4e0cc0bfd04b3def4507cea0929980d8016724782fe0fe1b47c8c97e70de10"
+            }
+          ],
+          "artifactCount": null,
+          "diagnosis": null,
+          "inputHashesMatch": null,
+          "generatedOutputs": null,
+          "generation": null,
+          "previousInfrastructureFailure": null
+        },
+        "localProductExecutionByCompiler": false,
+        "qualificationMode": "C5_EXECUTION_REUSED_FOR_UNCHANGED_C6_SCOPE",
+        "qualifiedCandidate": {
+          "commit": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/168e818b7be9ce0ecef67f03d2bfde4b3f498956"
+        },
+        "executedSource": {
+          "commit": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/2ce994f4ef27cf4924e67df0c6d595f580ffa749"
+        },
+        "reuseProof": {
+          "path": "c6-palette-reuse.original.json",
+          "sha256": "fd9caef8424013e00dac2a053444761eaad0116153a3f675c2b4ce634428e13e",
+          "bytes": 4942,
+          "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/c6-palette-reuse.json",
+          "transformed": false
+        },
+        "rerunClaimed": false
+      },
+      {
+        "lane": "c5-collector",
+        "category": "collector",
+        "status": "REUSED_PASS",
+        "source": {
+          "commit": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/2ce994f4ef27cf4924e67df0c6d595f580ffa749"
+        },
+        "snapshot": {
+          "commit": "fde5a69d3e7eb2af09f510982d601079a92cbbba",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/fde5a69d3e7eb2af09f510982d601079a92cbbba"
+        },
+        "run": {
+          "id": 47467903938,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47467903938",
+          "conclusion": "success"
+        },
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "expectCalls": 1,
+          "files": 1,
+          "executed": null,
+          "observedAutomationDuration": "290.00ms",
+          "inputHashes": 12,
+          "generatedOutputs": 7
+        },
+        "artifact": null,
+        "primaryReceipt": "qualification/c5-collector/receipt.json",
+        "evidence": [
+          {
+            "path": "qualification/c5-collector/generation-integrity.json",
+            "sha256": "8fc270566b14208de75c1c626052378a035d097b78087a04b85188531d25f8a9",
+            "bytes": 2846,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-collector/generation-integrity.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-collector/receipt.json",
+            "sha256": "5f857c8b983eb4637ca264f527a0b4828661e7b30831d244d45d433e75e9ddb7",
+            "bytes": 11360,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-collector/receipt.json",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-collector/receipt.md",
+            "sha256": "1e9df623ba1c4f5d7576591bedca3c62eac290767d2a0a89d5b96f09f31b72b3",
+            "bytes": 770,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-collector/receipt.md",
+            "transformed": false
+          },
+          {
+            "path": "qualification/c5-collector/source-compare-initial.json",
+            "sha256": "33819ab4653d7bc4c2f46ae50b6da02831e79920f27b78f3e175d4ca5573be8a",
+            "bytes": 406,
+            "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/qualification/c5-collector/source-compare-initial.json",
+            "transformed": false
+          }
+        ],
+        "recordedDetails": {
+          "sourceComparison": {
+            "base": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+            "snapshot": "fde5a69d3e7eb2af09f510982d601079a92cbbba",
+            "status": "ahead",
+            "aheadBy": 1,
+            "behindBy": 0,
+            "files": [
+              {
+                "path": ".ci-run.json",
+                "sha": "58c8d8d0f1c826026fdea9923e480c11ebdfcf42",
+                "status": "added"
+              },
+              {
+                "path": "packages/app-shell/test-browser/atlas-usability-palettes.test.ts",
+                "sha": "b636d70a5041749daf7edf6cc6ac4acd90a7266a",
+                "status": "added"
+              }
+            ],
+            "verified": true
+          },
+          "checkout": null,
+          "logSha256": null,
+          "logIntegrity": [
+            {
+              "file": "job.log",
+              "bytes": 207664,
+              "sha256": "3ac461d9a241cb6fc1b454d7961fb9abb164bb136217a9de22a8fe2ffc0abd1c"
+            },
+            {
+              "file": "cleanup-job.log",
+              "bytes": 2305,
+              "sha256": "392ae766918c75919dd55f9ba2d0faafbcba839f6a0c6071d69265eb7f98f0f9"
+            }
+          ],
+          "artifactCount": null,
+          "diagnosis": null,
+          "inputHashesMatch": true,
+          "generatedOutputs": [
+            {
+              "file": "first-paint.css",
+              "bytes": 4410,
+              "sha256": "28ff180262deeb9fa5f17e0899b57c77402f9a0f6615659e6ed087860bf8558d",
+              "equalToC3": true
+            },
+            {
+              "file": "palette-amoled.css",
+              "bytes": 193122,
+              "sha256": "402489a6a551148a4c45114f06542ea604c2052a4c2d642a99af6c8ce87cbc3b",
+              "equalToC3": true
+            },
+            {
+              "file": "palette-github.css",
+              "bytes": 194907,
+              "sha256": "522aee7545689a5e73f8499002090eba5cbadc0d882e2021f6db52e5e19aef93",
+              "equalToC3": true
+            },
+            {
+              "file": "palette-graphite.css",
+              "bytes": 195794,
+              "sha256": "cc7d3734fa22e133d0ca48a465b274912be03667216d861ab27d9a2500ee88f7",
+              "equalToC3": true
+            },
+            {
+              "file": "palette-gruvbox.css",
+              "bytes": 194595,
+              "sha256": "7a1744516cf554ee72375288e3d0b8f84470c44a50985ff54f150544ad0a19f4",
+              "equalToC3": true
+            },
+            {
+              "file": "palette-nord.css",
+              "bytes": 190461,
+              "sha256": "234c864a07ab78136303a87ccc08e9ef9a0499a2a03b0130aaf31197bd9825f1",
+              "equalToC3": true
+            },
+            {
+              "file": "swatches.css",
+              "bytes": 2492,
+              "sha256": "7a8a41aeb57c782a8f600b04a949e7910bf274ce26ad41f42cefd5ac4d53bc18",
+              "equalToC3": true
+            }
+          ],
+          "generation": {
+            "source": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+            "snapshot": "fde5a69d3e7eb2af09f510982d601079a92cbbba",
+            "inputs": {
+              "atlas-v2.css": "639c9934671b52f74acbbb8194418c64917515c57af2215507f731e6f2e64312",
+              "exploration.css": "386b463bc23ffbbafb8c09b0f8753629a6a58269962252546fe62164a856db25",
+              "host-preparation.css": "371d0d27570d17a01774388317915e9369f1d1c7b863e0241199c48cde68d1db",
+              "impact.css": "c5cace1ca95b4600f2917662c19458c1b8e47681b7ba23b6ecfdaa0684ba63c2",
+              "knowledge-detail.css": "222c51bf3a495bff77f9b270a4f36cf6c2027ad17724db0731df1b565b37135c",
+              "knowledge-memory.css": "1268a25382beef154ec46f2768fa4d6c97c622a266a83eabb1125a22e2837b87",
+              "knowledge-operations.css": "bbc3996127fcaad7f35c53303bdddc82d19f5fba92e28cc67e16b136bb90a35f",
+              "knowledge.css": "44164d566c58ab3453beae2670b9d6357b60bef324412abfeebc454b5bfb1d80",
+              "ownership.css": "be77851868ff1f76753a0ddb1ff31d906bb10c1cede229825273470c56ddd6ff",
+              "query-workspace.css": "135e469eec8b716bb7d4e73274b4bb730f951f11fb3aab18b0aa2b28d465fa87",
+              "screen-workspace.css": "3fec7690e368e94f47ffa39e0f05468015f563957ced7b41158c3046b851d0b8",
+              "workspace.css": "d0f3ead992d091cc8fae9ea90c57d555c2a21b9547c182885d8f35f6e52565ca"
+            },
+            "inputCount": 12,
+            "inputsMatchFrozenC5": true,
+            "outputs": [
+              {
+                "file": "first-paint.css",
+                "bytes": 4410,
+                "sha256": "28ff180262deeb9fa5f17e0899b57c77402f9a0f6615659e6ed087860bf8558d",
+                "equalToC3": true
+              },
+              {
+                "file": "palette-amoled.css",
+                "bytes": 193122,
+                "sha256": "402489a6a551148a4c45114f06542ea604c2052a4c2d642a99af6c8ce87cbc3b",
+                "equalToC3": true
+              },
+              {
+                "file": "palette-github.css",
+                "bytes": 194907,
+                "sha256": "522aee7545689a5e73f8499002090eba5cbadc0d882e2021f6db52e5e19aef93",
+                "equalToC3": true
+              },
+              {
+                "file": "palette-graphite.css",
+                "bytes": 195794,
+                "sha256": "cc7d3734fa22e133d0ca48a465b274912be03667216d861ab27d9a2500ee88f7",
+                "equalToC3": true
+              },
+              {
+                "file": "palette-gruvbox.css",
+                "bytes": 194595,
+                "sha256": "7a1744516cf554ee72375288e3d0b8f84470c44a50985ff54f150544ad0a19f4",
+                "equalToC3": true
+              },
+              {
+                "file": "palette-nord.css",
+                "bytes": 190461,
+                "sha256": "234c864a07ab78136303a87ccc08e9ef9a0499a2a03b0130aaf31197bd9825f1",
+                "equalToC3": true
+              },
+              {
+                "file": "swatches.css",
+                "bytes": 2492,
+                "sha256": "7a8a41aeb57c782a8f600b04a949e7910bf274ce26ad41f42cefd5ac4d53bc18",
+                "equalToC3": true
+              }
+            ],
+            "outputsByteEqualToC3": true,
+            "officialGeneratorBlob": "5ae361b9caca40324140d3cbd402f29ddcaf9c3c",
+            "collectorBlob": "b636d70a5041749daf7edf6cc6ac4acd90a7266a",
+            "generationRanLocally": false,
+            "logSha256": "3ac461d9a241cb6fc1b454d7961fb9abb164bb136217a9de22a8fe2ffc0abd1c"
+          },
+          "previousInfrastructureFailure": null
+        },
+        "localProductExecutionByCompiler": false,
+        "qualificationMode": "C5_EXECUTION_REUSED_FOR_UNCHANGED_C6_SCOPE",
+        "qualifiedCandidate": {
+          "commit": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/168e818b7be9ce0ecef67f03d2bfde4b3f498956"
+        },
+        "executedSource": {
+          "commit": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+          "url": "https://github.com/gustavomhss/hugr-orchestra/commit/2ce994f4ef27cf4924e67df0c6d595f580ffa749"
+        },
+        "reuseProof": {
+          "path": "c6-palette-reuse.original.json",
+          "sha256": "fd9caef8424013e00dac2a053444761eaad0116153a3f675c2b4ce634428e13e",
+          "bytes": 4942,
+          "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/c6-palette-reuse.json",
+          "transformed": false
+        },
+        "rerunClaimed": false
+      }
+    ]
+  },
+  "qualificationReuse": {
+    "path": "c6-palette-reuse.original.json",
+    "sha256": "fd9caef8424013e00dac2a053444761eaad0116153a3f675c2b4ce634428e13e",
+    "bytes": 4942,
+    "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/c6-palette-reuse.json",
+    "transformed": false
+  },
+  "reviews": {
+    "C3": {
+      "status": "COMPLETED",
+      "profileCount": 5,
+      "expectedProfileCount": 5,
+      "findingCount": 36,
+      "findingCounts": {
+        "RESOLVED_IN_SAMPLE": 24,
+        "PARTIALLY_RESOLVED": 12
+      },
+      "profiles": [
+        {
+          "profileId": "P01",
+          "agent": "/root/atlas_profile_business",
+          "label": "Negócio",
+          "reviewMode": "informed_static_followup",
+          "productSource": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+          "openedImageIds": [
+            "R02",
+            "R07",
+            "R08",
+            "R84",
+            "R50",
+            "R85",
+            "R86",
+            "R87",
+            "R06",
+            "R43",
+            "R68",
+            "R69",
+            "R42",
+            "R45",
+            "R46",
+            "R57",
+            "R20",
+            "R22",
+            "R24",
+            "R70",
+            "R47",
+            "R72",
+            "R27",
+            "R56",
+            "R11",
+            "R12",
+            "R13",
+            "R16",
+            "R33",
+            "R37",
+            "R76",
+            "R64"
+          ],
+          "openedImageCount": 32,
+          "files": [
+            {
+              "path": "reviews/c3/P01.json",
+              "sha256": "73403ced6c2e31e85eb043aeead411305d0e1f8d77c04257920a633ec3eb6094",
+              "bytes": 15995,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles/P01.json",
+              "transformed": false
+            },
+            {
+              "path": "reviews/c3/P01.md",
+              "sha256": "9e711f3d864f8355ed055032d5c2093b5e502927f2448fa50e97a12dd3bfd289",
+              "bytes": 16770,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles/P01.md",
+              "transformed": false
+            }
+          ],
+          "findingCounts": {
+            "RESOLVED_IN_SAMPLE": 4,
+            "PARTIALLY_RESOLVED": 3
+          },
+          "taskClaims": {
+            "T1": "NOT_VERIFIABLE",
+            "T2": "NOT_VERIFIABLE",
+            "individualSuccess": null,
+            "individualTimeSeconds": null
+          },
+          "newResidues": [],
+          "limitations": [
+            "Segunda leitura informada do mesmo agente e perfil; não é nova primeira impressão.",
+            "Inspeção de PNGs e de recibos/dados previamente produzidos; sem interação ao vivo.",
+            "Sem executar produto, teste ou build; sem Browser, Desktop Commander, GitHub ou edição do produto.",
+            "Os 55/55 casos UI e 3/3 nativos são resultados de automação dos recibos, não aceite visual deste perfil.",
+            "R57 e R84–R87 são evidência nativa em corpora isolados; as demais imagens abertas usam cenários sintéticos declarados.",
+            "Vínculos da seção sustentam fonte atual do projeto, sem atestar revisão histórica ou bytes do bundle em execução.",
+            "Nenhum sucesso, tempo individual ou atendimento do limiar de 4/5 agentes em 240 segundos foi inferido para T1/T2.",
+            "Nenhuma certificação de contraste, leitor de tela ou zoom nativo foi inferida das imagens.",
+            "Problema com conteúdo sintético genérico não foi generalizado para todos os dados nativos.",
+            "Relatórios originais preservados; nenhum voto, consenso ou aceite do responsável foi produzido."
+          ]
+        },
+        {
+          "profileId": "P02",
+          "agent": "/root/atlas_profile_developer",
+          "label": "Desenvolvedor",
+          "reviewMode": "informed_static_followup",
+          "productSource": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+          "openedImageIds": [
+            "R02",
+            "R07",
+            "R08",
+            "R09",
+            "R13",
+            "R84",
+            "R16",
+            "R50",
+            "R68",
+            "R69",
+            "R76",
+            "R85",
+            "R86",
+            "R87",
+            "R58",
+            "R59",
+            "R14",
+            "R60",
+            "R61",
+            "R62",
+            "R63",
+            "R06",
+            "R42",
+            "R43",
+            "R45",
+            "R46",
+            "R57",
+            "R47",
+            "R72",
+            "R20",
+            "R22",
+            "R24",
+            "R25",
+            "R70",
+            "R71",
+            "R73",
+            "R28"
+          ],
+          "openedImageCount": 37,
+          "files": [
+            {
+              "path": "reviews/c3/P02.json",
+              "sha256": "cbe299621a436b3002e9182505cfe4115309a8c6c6f509c0d0264e536167af08",
+              "bytes": 21608,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles/P02.json",
+              "transformed": false
+            },
+            {
+              "path": "reviews/c3/P02.md",
+              "sha256": "e54bd543c16d1d80b911f5799b99ef2b4d9c829e0b513cf95aad6bc7d126ba40",
+              "bytes": 21764,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles/P02.md",
+              "transformed": false
+            }
+          ],
+          "findingCounts": {
+            "RESOLVED_IN_SAMPLE": 5,
+            "PARTIALLY_RESOLVED": 2
+          },
+          "taskClaims": {
+            "T1": "NOT_VERIFIABLE",
+            "T2": "NOT_VERIFIABLE",
+            "individualSuccess": null,
+            "individualTimeSeconds": null
+          },
+          "newResidues": [],
+          "limitations": [
+            "Segunda leitura informada do mesmo perfil; não é nova primeira impressão nem ensaio de descoberta sem orientação.",
+            "Somente leitura de arquivos/recibos, parsing, hashes e abertura de PNGs. Não executei produto, testes ou build; não usei navegador, Desktop Commander ou GitHub.",
+            "Os resultados UI 55/55 e native 3/3 foram lidos como qualificação automatizada, sem equivaler a fechamento visual ou aceite.",
+            "PNGs sintéticos e corpus nativo isolado são distinguidos. Nenhum deles equivale a sessão de usuário no ambiente de produção.",
+            "A revisão nativa de fonte trata de bytes atuais; não atesta revisão histórica ou bundle em execução.",
+            "Não medi sucesso, tempo, limiar de 4/5 agentes ou conclusão em 240 segundos. T1/T2 individuais permanecem NOT_VERIFIABLE; sucesso e tempo são null.",
+            "Dados de CSS zoom2 não equivalem a zoom nativo ou leitor de tela; cobertura estreita a 200% não foi demonstrada. Não emito certificação de acessibilidade.",
+            "Os dois resíduos são dos achados originais e não criam automaticamente novos critérios de aceite. Não há votação, consenso forçado, sexta persona ou aceite do responsável."
+          ]
+        },
+        {
+          "profileId": "P03",
+          "agent": "/root/atlas_profile_lead",
+          "label": "Liderança técnica",
+          "reviewMode": "informed_static_followup",
+          "productSource": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+          "openedImageIds": [
+            "R02",
+            "R07",
+            "R08",
+            "R13",
+            "R84",
+            "R85",
+            "R86",
+            "R87",
+            "R47",
+            "R72",
+            "R20",
+            "R24",
+            "R37",
+            "R33",
+            "R50",
+            "R76",
+            "R14",
+            "R60",
+            "R62",
+            "R39",
+            "R40",
+            "R57",
+            "R68",
+            "R70",
+            "R22"
+          ],
+          "openedImageCount": 25,
+          "files": [
+            {
+              "path": "reviews/c3/P03.json",
+              "sha256": "ce86c4d3f691a47516295d3f1735996b5248fd6b005cac7aa6feec46c48c3f1f",
+              "bytes": 30792,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles/P03.json",
+              "transformed": false
+            },
+            {
+              "path": "reviews/c3/P03.md",
+              "sha256": "7c89a129f464757420385cdf20e878f584826b07d0b78c5784286d4a391208fd",
+              "bytes": 17380,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles/P03.md",
+              "transformed": false
+            }
+          ],
+          "findingCounts": {
+            "RESOLVED_IN_SAMPLE": 5,
+            "PARTIALLY_RESOLVED": 1
+          },
+          "taskClaims": {
+            "T1": "NOT_VERIFIABLE",
+            "T2": "NOT_VERIFIABLE",
+            "individualSuccess": null,
+            "individualTimeSeconds": null
+          },
+          "newResidues": [],
+          "limitations": [
+            "Segunda leitura informada pelo mesmo P03, não uma nova primeira impressão nem sessão de descoberta independente.",
+            "Foram abertas 25 das 87 imagens da galeria R: 20 de fixture sintética e 5 do corpus nativo isolado. Os IDs efetivamente abertos estão enumerados.",
+            "Os PNGs são evidência visual estática. As transições e identidades técnicas citadas são evidência dos recibos lidos, não ações executadas por este agente.",
+            "Não houve execução do produto, testes, build, navegador, Desktop Commander ou GitHub. Houve apenas leitura, cálculo de hashes e escrita destes dois novos relatórios.",
+            "A primeira impressão e os arquivos originais foram preservados. Seus hashes são registrados; não foram reescritos.",
+            "Todos os PNGs abertos coincidem em hash e tamanho com o manifesto. Isso confirma identidade dos arquivos, sem converter metadados do manifesto em prova de comportamento.",
+            "Vínculos de seção correspondem ao código atual da árvore de trabalho. Não atestam os bytes da revisão histórica indicada pelo catálogo nem o bundle em execução.",
+            "A lane nativa trabalha em corpus isolado; dados do projeto corpus em R57 não são confundidos com a mesma operação das fixtures sintéticas.",
+            "Os 55/55 casos UI e 3/3 nativos documentados não substituem os julgamentos individuais dos seis achados. Outros números técnicos recebidos não foram usados como instrução para encerrá-los.",
+            "Não houve medição de contraste, zoom nativo, leitor de tela, êxito ou tempo humano. CSS200, onde documentado nos recibos, não equivale a essas validações.",
+            "Sem votação, sem aceite do responsável e sem declaração de atendimento do desempenho individual de T1/T2."
+          ]
+        },
+        {
+          "profileId": "P04",
+          "agent": "/root/atlas_profile_accessibility",
+          "label": "Acessibilidade",
+          "reviewMode": "informed_static_followup",
+          "productSource": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+          "openedImageIds": [
+            "R16",
+            "R18",
+            "R42",
+            "R45",
+            "R11",
+            "R12",
+            "R13",
+            "R25",
+            "R37",
+            "R41",
+            "R60",
+            "R61",
+            "R62",
+            "R63",
+            "R39",
+            "R40",
+            "R72",
+            "R47",
+            "R46",
+            "R27",
+            "R64",
+            "R65",
+            "R66",
+            "R67",
+            "R68",
+            "R69",
+            "R73",
+            "R20",
+            "R28",
+            "R29",
+            "R58",
+            "R59",
+            "R08",
+            "R09",
+            "R70",
+            "R71",
+            "R83",
+            "R57",
+            "R87",
+            "R84",
+            "R02",
+            "R04",
+            "R06",
+            "R56"
+          ],
+          "openedImageCount": 44,
+          "files": [
+            {
+              "path": "reviews/c3/P04.json",
+              "sha256": "1bd69120d95d0080230d5760e35cafda6a1d141d2a59ffd0f856251edee51868",
+              "bytes": 75171,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles/P04.json",
+              "transformed": false
+            },
+            {
+              "path": "reviews/c3/P04.md",
+              "sha256": "f70f3a4ac82bc8d7dffc441ea85f407ed8c335f4862e1985f4b88cbc0585113c",
+              "bytes": 29061,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles/P04.md",
+              "transformed": false
+            }
+          ],
+          "findingCounts": {
+            "PARTIALLY_RESOLVED": 5,
+            "RESOLVED_IN_SAMPLE": 3
+          },
+          "taskClaims": {
+            "T1": "NOT_VERIFIABLE",
+            "T2": "NOT_VERIFIABLE",
+            "individualSuccess": null,
+            "individualTimeSeconds": null
+          },
+          "newResidues": [],
+          "limitations": [
+            "Segunda leitura informada pelo mesmo agente/perfil; não é nova primeira utilização, participante humano ou voto.",
+            "44 PNGs efetivamente abertos: 41 synthetic-ui-fixture e 3 native-isolated-host. Não foram abertas todas as 87 imagens.",
+            "Não houve execução local do produto, navegação pessoal, Browser/Desktop Commander, edição do produto ou operação no GitHub.",
+            "Recibos e JSONs foram lidos como dados. Aprovação técnica de 55 casos não foi convertida automaticamente em fechamento visual.",
+            "A lane nativa usa host/corpus isolado; a integração derivada de onze fontes no resumo c3-ui é uma amostra diferente. Nenhuma delas é produção.",
+            "P04 abriu R57/R84/R87 nativos e leu o recibo de integridade; não repetiu a comparação dos seis arquivos.",
+            "Contraste por elemento não foi medido por P04. Os 16 testes de paleta não constituem WCAG completo.",
+            "Ampliação disponível: 1440 CSS zoom2. 390 CSS zoom2 ausente; zoom nativo e leitor de tela não testados.",
+            "firstReadings sem ajuste do capturador não significa conteúdo substantivo garantido; Consulta registra scrollTop=5 e Responsabilidades mede o caminho do arquivo.",
+            "Não há medição de T1/T2 individuais: sucesso e tempo null; não há afirmação de 4/5 agentes ou 240 segundos atendidos.",
+            "Sem aceite visual do usuário/responsável. O parecer é específico da fonte C3 e não aprova qualquer commit posterior."
+          ]
+        },
+        {
+          "profileId": "P05",
+          "agent": "/root/atlas_profile_international",
+          "label": "Internacional",
+          "reviewMode": "informed_static_followup",
+          "productSource": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+          "openedImageIds": [
+            "R53",
+            "R54",
+            "R55",
+            "R56",
+            "R77",
+            "R78",
+            "R79",
+            "R80",
+            "R81",
+            "R82",
+            "R07",
+            "R08",
+            "R13",
+            "R16",
+            "R20",
+            "R22",
+            "R43",
+            "R47",
+            "R72",
+            "R74",
+            "R75",
+            "R11",
+            "R29",
+            "R02",
+            "R76",
+            "R84",
+            "R85",
+            "R86",
+            "R87",
+            "R57",
+            "R70",
+            "R06",
+            "R50"
+          ],
+          "openedImageCount": 33,
+          "files": [
+            {
+              "path": "reviews/c3/P05.json",
+              "sha256": "16babffd4f189aadb2c98941e36f4f65e9a897cd106149255ca0e38d45cae29a",
+              "bytes": 19961,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles/P05.json",
+              "transformed": false
+            },
+            {
+              "path": "reviews/c3/P05.md",
+              "sha256": "2920879688f7b060726daf70adcb1cb539e0cc6e41b4b19899f886c4b18a5c0a",
+              "bytes": 21827,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles/P05.md",
+              "transformed": false
+            }
+          ],
+          "findingCounts": {
+            "RESOLVED_IN_SAMPLE": 7,
+            "PARTIALLY_RESOLVED": 1
+          },
+          "taskClaims": {
+            "T1": "NOT_VERIFIABLE",
+            "T2": "NOT_VERIFIABLE",
+            "individualSuccess": null,
+            "individualTimeSeconds": null
+          },
+          "newResidues": [],
+          "limitations": [
+            "Segunda leitura informada pelo mesmo agente P05; não constitui nova primeira impressão nem repetição independente de descoberta.",
+            "Foram efetivamente abertos 33 PNGs finais originais. O relatório identifica exatamente esses IDs; outros estados não foram tratados como observados visualmente.",
+            "Produto avaliado: C3 55e204e7d6107d675be3dc1f7ddd941f99bcd167. C4 fcf1121cb17af562aafd00aa9a331d5663cd1dc8 altera apenas o harness de um teste unitário, conforme composição e recibo; não atribuí novas telas a C4.",
+            "Não executei produto, builds, testes, typecheck, Browser, DesktopCommander, GitHub ou código de artefatos. Fiz apenas leitura/parsing de dados, inspeção de PNGs e escrita dos relatórios.",
+            "R01–R56/R58–R83 pertencem ao corpus sintético da UI; os R57/R84–R87 aqui usados são nativos de host isolado. Não representam dados de produção ou uso humano.",
+            "Resultados de testes foram lidos como evidência automatizada. Não são minhas interações nem votos de aceite visual.",
+            "T1 e T2 individuais permanecem NOT_VERIFIABLE; individualSuccess e individualTimeSeconds são null. Não foi inferido atendimento de 4/5 agentes ou de 240 segundos.",
+            "A cadeia nativa demonstra vínculos literais nos arquivos atuais selecionados, sem atestar revisão histórica, bundle em execução ou cadeia de chamadas de backend.",
+            "Tradução: três E2E e oito unitários reais com respostas sintéticas; nenhuma qualidade linguística de modelo real foi medida. Original/referência permanecem distintos do resultado temporário e do hash do texto enviado.",
+            "Não foi feita auditoria de acessibilidade. CSS zoom2 citado no recibo não equivale a zoom nativo ou leitor de tela; 390 a 200% não está coberto.",
+            "Os relatórios originais da P05 foram preservados. Este parecer C3 não concede aceite do responsável nem agrega votos de outros perfis."
+          ]
+        }
+      ]
+    },
+    "C5": {
+      "status": "NOT_PERFORMED",
+      "profileCount": 0,
+      "findingCount": 0,
+      "profiles": [],
+      "reason": "C5 failed UI qualification before the five-author review. The final comparison is C3 to C6."
+    },
+    "C6": {
+      "status": "COMPLETED",
+      "profileCount": 5,
+      "expectedProfileCount": 5,
+      "findingCount": 36,
+      "findingCounts": {
+        "RESOLVED_IN_SAMPLE": 36
+      },
+      "profiles": [
+        {
+          "profileId": "P01",
+          "agent": "/root/atlas_profile_business",
+          "label": "Negócio",
+          "reviewMode": "informed_static_followup",
+          "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+          "openedImageIds": [
+            "R02",
+            "R11",
+            "R45",
+            "R88",
+            "R47",
+            "R72",
+            "R89",
+            "R90",
+            "R07",
+            "R08",
+            "R13",
+            "R84",
+            "R06",
+            "R16",
+            "R42",
+            "R43",
+            "R50",
+            "R85",
+            "R86",
+            "R87",
+            "R20",
+            "R22",
+            "R24",
+            "R70",
+            "R12",
+            "R64",
+            "R68",
+            "R76",
+            "R33",
+            "R57",
+            "R46",
+            "R27"
+          ],
+          "openedImageCount": 32,
+          "files": [
+            {
+              "path": "reviews/c6/P01.json",
+              "sha256": "aff84fecd618982a0ea9d774f113d1ea36c476afd20216db896fc1530913fafb",
+              "bytes": 40936,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P01.json",
+              "transformed": false
+            },
+            {
+              "path": "reviews/c6/P01.md",
+              "sha256": "c037278ae411d6e8de4552d992979c24c2b4e785b2edd93821108d5b5f7c9b43",
+              "bytes": 19523,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P01.md",
+              "transformed": false
+            }
+          ],
+          "findingCounts": {
+            "RESOLVED_IN_SAMPLE": 7
+          },
+          "taskClaims": {
+            "T1": "NOT_VERIFIABLE",
+            "T2": "NOT_VERIFIABLE",
+            "individualSuccess": null,
+            "individualTimeSeconds": null
+          },
+          "newResidues": [],
+          "limitations": [
+            "Revisão estática informada pelo mesmo agente/perfil; não é nova primeira impressão nem sessão de usabilidade cronometrada.",
+            "32 PNGs abertos de fato. Os 90 hashes conferidos não equivalem a inspeção visual de todas as imagens.",
+            "Não houve interação própria, participante humano, execução local de produto, teste, build, typecheck, gerador, browser ou código de artefato; não houve mutação remota nem edição de produto.",
+            "UI 57/57, nativo 3/3, unidade 43/43 e gate de tipos são resultados dos recibos, não critérios automáticos do parecer visual.",
+            "R57 e R84–R87 são capturas nativas/derivadas isoladas; os demais estados abertos são cenários sintéticos declarados. Não se qualifica o Desktop instalado nem o store de produção.",
+            "A cadeia da seção refere-se à árvore atual e às observações literais registradas, sem provar revisão histórica, bundle em execução ou cadeia do backend.",
+            "T1/T2 individuais permanecem NOT_VERIFIABLE; sucesso e tempo são null. Não foi medido o requisito de 4/5 agentes em até 240 segundos sem orientação.",
+            "CSS200 é ampliação por CSS, não zoom nativo. Não houve leitor de tela, certificação WCAG completa ou inferência de tamanho mínimo universal de fonte.",
+            "Paletas/coletor reutilizados de C5 para bytes idênticos não são descritos como nova execução C6 e não decidiram este parecer.",
+            "O resultado falho C5 50/57 permanece histórico. Nenhuma falha adicional executada foi inventada a partir de ajuste estático.",
+            "Aceite visual do usuário USER_REJECTED / OPEN; global NOT_GRANTED. C05 CLOSED; engenharia de desempenho CLOSED / NOT_CERTIFIED; meta de 2s PENDING_ACCEPTANCE. Sem release ou deploy.",
+            "Relatórios original e C3 preservados; nenhum voto, consenso ou aceite do usuário foi emitido."
+          ]
+        },
+        {
+          "profileId": "P02",
+          "agent": "/root/atlas_profile_developer",
+          "label": "Desenvolvedor",
+          "reviewMode": "informed_static_followup",
+          "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+          "openedImageIds": [
+            "R02",
+            "R07",
+            "R08",
+            "R09",
+            "R13",
+            "R84",
+            "R42",
+            "R45",
+            "R88",
+            "R89",
+            "R90",
+            "R16",
+            "R68",
+            "R76",
+            "R85",
+            "R86",
+            "R87",
+            "R60",
+            "R61",
+            "R62",
+            "R63",
+            "R59",
+            "R46",
+            "R57",
+            "R47",
+            "R72",
+            "R20",
+            "R24",
+            "R25",
+            "R70",
+            "R71",
+            "R06",
+            "R58"
+          ],
+          "openedImageCount": 33,
+          "files": [
+            {
+              "path": "reviews/c6/P02.json",
+              "sha256": "f1e0d37db118b8ea69c378e76efb6da99902d098f76050f824fffae35956fa54",
+              "bytes": 70821,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P02.json",
+              "transformed": false
+            },
+            {
+              "path": "reviews/c6/P02.md",
+              "sha256": "e2dd8a369bf55ea1b6fdac54ccc0e5868bd61ceeee13f59ef4006f4cdb87c01f",
+              "bytes": 37095,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P02.md",
+              "transformed": false
+            }
+          ],
+          "findingCounts": {
+            "RESOLVED_IN_SAMPLE": 7
+          },
+          "taskClaims": {
+            "T1": "NOT_VERIFIABLE",
+            "T2": "NOT_VERIFIABLE",
+            "individualSuccess": null,
+            "individualTimeSeconds": null
+          },
+          "newResidues": [],
+          "limitations": [
+            "Revisão estática informada do mesmo P02; a primeira impressão original foi preservada, sem nova sessão de descoberta.",
+            "Somente leitura de arquivos e recibos, parsing, hashes, visualização dos PNGs e escrita destes relatórios. Não executei produto, testes, build, typecheck, gerador, navegador, Desktop Commander ou código de artefatos; não fiz mutação remota.",
+            "33 PNGs C6 foram efetivamente inspecionados. Nenhuma imagem de C3/C5 foi tratada como captura C6 e nenhuma alegação visual vem apenas dos metadados.",
+            "UI 57/57 e native 3/3 são resultados automatizados lidos nos recibos, usados apenas com a evidência específica. Não são critérios de fechamento de UX nem aceite. Unidade 43/43 e tipos foram informados pelo coordenador, sem execução ou revalidação por este perfil.",
+            "Fixtures sintéticas e corpus nativo isolado/derivado não equivalem a dados de produção ou Desktop instalado.",
+            "Os vínculos nativos tratam dos bytes atuais da árvore de trabalho, sem atestar revisão histórica, bundle executado ou cadeia backend. Os seis pares locais indicados pelo recibo foram comparados por SHA-256, sem execução de conteúdo.",
+            "Tempos de automação não são tempos individuais. T1 e T2 continuam NOT_VERIFIABLE, com sucesso e tempo null; o limiar de 4/5 agentes em 240 segundos não foi medido.",
+            "CSS200 é ampliação CSS, sem prova de zoom nativo, leitor de tela, cobertura estreita a 200% ou certificação WCAG. A prova específica ≥14px de Memória não é um mínimo universal; há override local de 13px para identidades abertas no host.",
+            "O histórico C5 permanece 50/57 com sete falhas: duas perdas reais de foco, quatro expectativas erradas de objeto após relação e um disclosure antigo de Memória. O helper de Impacto foi ajustado a partir de análise estática, sem oitava falha executada.",
+            "Paletas/coletor são execuções C5 reaproveitadas apenas para bytes idênticos, conforme o protocolo, e não novas execuções C6. Não usei esse reaproveitamento como prova dos sete fechamentos.",
+            "Não há voto, consenso forçado, novo critério de aceite, aceite do usuário, release ou deploy. Aceite visual USER_REJECTED / OPEN e global NOT_GRANTED permanecem."
+          ]
+        },
+        {
+          "profileId": "P03",
+          "agent": "/root/atlas_profile_lead",
+          "label": "Liderança técnica",
+          "reviewMode": "informed_static_followup",
+          "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+          "openedImageIds": [
+            "R39",
+            "R40",
+            "R57",
+            "R02",
+            "R07",
+            "R08",
+            "R13",
+            "R84",
+            "R85",
+            "R86",
+            "R87",
+            "R68",
+            "R76",
+            "R47",
+            "R72",
+            "R37",
+            "R33",
+            "R50",
+            "R20",
+            "R24",
+            "R70",
+            "R60",
+            "R62"
+          ],
+          "openedImageCount": 23,
+          "files": [
+            {
+              "path": "reviews/c6/P03.json",
+              "sha256": "12b1197702f112374773000ea3767e840eed3854034214241c77a251a90c8958",
+              "bytes": 27454,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P03.json",
+              "transformed": false
+            },
+            {
+              "path": "reviews/c6/P03.md",
+              "sha256": "2a511a7784c1ce4a9fff257db10429d4ae093b960842f86db2b6df7f59d4351c",
+              "bytes": 33019,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P03.md",
+              "transformed": false
+            }
+          ],
+          "findingCounts": {
+            "RESOLVED_IN_SAMPLE": 6
+          },
+          "taskClaims": {
+            "T1": "NOT_VERIFIABLE",
+            "T2": "NOT_VERIFIABLE",
+            "individualSuccess": null,
+            "individualTimeSeconds": null
+          },
+          "newResidues": [],
+          "limitations": [
+            "Segunda leitura informada C6 por agente, sobre capturas e recibos. A primeira impressão original é preservada; não há nova primeira impressão ou participante humano.",
+            "Abri 23 PNGs C6 por view_image. Não reivindico inspeção visual dos outros 67 PNGs, de recortes fora do enquadramento nem do Desktop instalado.",
+            "T1/T2 individuais não foram medidos; sucesso e tempo permanecem null. O requisito de 4/5 agentes em até 240 segundos não é aferido por esta revisão.",
+            "Não executei produto, teste, build, typecheck, navegador, Desktop Commander, código ou HTML de artefato; não consultei GitHub nem editei o produto.",
+            "As fontes de UI são sintéticas e o corpus nativo é isolado. Leitura de working tree não atesta revisão histórica, cadeia de backend ou build em uso.",
+            "Os resumos de resultados automatizados não constituem aceite visual, conformidade completa de acessibilidade ou aprovação global.",
+            "CSS200 é ampliação por CSS no desktop registrado, sem zoom nativo, leitor de tela ou qualificação estreita em 200%. Não afirmo WCAG completa nem mínimo universal de 14px.",
+            "Paletas e coletor são execução C5 reaproveitada por identidade de bytes conforme instruções; não os tratei como nova execução C6 nem usei essa reutilização como julgamento visual.",
+            "O histórico C5 continua 50/57 falho: duas perdas reais de foco, quatro expectativas incorretas de seleção de objeto após relação e um disclosure antigo de Memória. O helper de Impacto foi ajustado a partir de inspeção estática, sem oitava falha executada.",
+            "A decisão é RESOLVED_IN_SAMPLE para os seis aspectos originais observados. Aceite do usuário USER_REJECTED / OPEN, global NOT_GRANTED, C05 CLOSED, engenharia CLOSED / NOT_CERTIFIED e meta de 2s PENDING_ACCEPTANCE permanecem intactos; sem voto, release ou deploy."
+          ]
+        },
+        {
+          "profileId": "P04",
+          "agent": "/root/atlas_profile_accessibility",
+          "label": "Acessibilidade",
+          "reviewMode": "informed_static_followup",
+          "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+          "openedImageIds": [
+            "R04",
+            "R06",
+            "R09",
+            "R11",
+            "R12",
+            "R18",
+            "R25",
+            "R28",
+            "R29",
+            "R37",
+            "R39",
+            "R40",
+            "R41",
+            "R42",
+            "R45",
+            "R46",
+            "R47",
+            "R56",
+            "R57",
+            "R58",
+            "R59",
+            "R60",
+            "R61",
+            "R62",
+            "R63",
+            "R64",
+            "R65",
+            "R66",
+            "R67",
+            "R68",
+            "R70",
+            "R71",
+            "R72",
+            "R73",
+            "R75",
+            "R83",
+            "R84",
+            "R85",
+            "R86",
+            "R87",
+            "R88",
+            "R89",
+            "R90"
+          ],
+          "openedImageCount": 43,
+          "files": [
+            {
+              "path": "reviews/c6/P04.json",
+              "sha256": "66150ece7e4f68c02fab80a8124b03e2c1cf5e61823be6fe139dece881bcca29",
+              "bytes": 72078,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P04.json",
+              "transformed": false
+            },
+            {
+              "path": "reviews/c6/P04.md",
+              "sha256": "faae0bb5e85dd2ac7ffe518e29fce8ade2bf766553495be90d0298adccce8d3c",
+              "bytes": 53669,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P04.md",
+              "transformed": false
+            }
+          ],
+          "findingCounts": {
+            "RESOLVED_IN_SAMPLE": 8
+          },
+          "taskClaims": {
+            "T1": "NOT_VERIFIABLE",
+            "T2": "NOT_VERIFIABLE",
+            "individualSuccess": null,
+            "individualTimeSeconds": null,
+            "criterionNotMeasured": "Pelo menos 4/5 agentes por tarefa em até 240 s, objeto/evidência corretos e sem orientação."
+          },
+          "newResidues": [],
+          "limitations": [
+            "Revisão estática informada por um agente, não interação humana ou nova primeira impressão.",
+            "Apenas 43 PNGs abertos e estados/JSONs citados; não houve execução local de produto, testes, build, typecheck, gerador, navegador ou HTML de artefato.",
+            "RESOLVED_IN_SAMPLE classifica o aspecto original nos estados examinados; não certifica integralmente todos os cenários dos grupos de critérios.",
+            "A amostra UI é sintética; R57 e R84–R87 têm origem native isolada. Fonte atual não comprova bytes históricos, bundle em execução ou cadeia de backend.",
+            "Os dois casos exclusivos de teclado usam eventos após deep link. Testes pontuais de Memória, fonte, filtro, relação e cópia também usam pointer/focus() e não são percursos completos somente por teclado.",
+            "CSS200 refere-se a CSS zoom=2 em 1440×900. Não houve 390CSS200, zoom nativo, leitor de tela ou certificação WCAG completa.",
+            "A ação em CSS200 cabe no corpo do painel; o grupo inteiro é mais alto que esse corpo. Não se afirma que toda a decisão esteja simultaneamente visível.",
+            "Fonte >=14px é afirmação localizada em Memória; há identidades abertas do host a 13 px. Não foi auditado um mínimo universal.",
+            "Paletas/contraste e coletor foram executados em C5 e reaproveitados somente por equivalência de bytes; não foram rerodados em C6.",
+            "R57 native não coletou clipboard round-trip e não possui auditoria completa de primeira leitura/fonte computada. Acesso aos destinos e foco têm asserções específicas registradas.",
+            "T1/T2 e o critério 4/5 em 240 s não foram medidos. Durações de automação não representam tempos individuais.",
+            "O aceite visual permanece USER_REJECTED / OPEN; global NOT_GRANTED. Não houve release ou deploy."
+          ]
+        },
+        {
+          "profileId": "P05",
+          "agent": "/root/atlas_profile_international",
+          "label": "Internacional",
+          "reviewMode": "informed_static_followup",
+          "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+          "openedImageIds": [
+            "R02",
+            "R53",
+            "R54",
+            "R55",
+            "R56",
+            "R77",
+            "R78",
+            "R79",
+            "R80",
+            "R81",
+            "R82",
+            "R07",
+            "R08",
+            "R13",
+            "R06",
+            "R84",
+            "R85",
+            "R86",
+            "R87",
+            "R16",
+            "R76",
+            "R50",
+            "R68",
+            "R20",
+            "R22",
+            "R24",
+            "R70",
+            "R43",
+            "R47",
+            "R72",
+            "R74",
+            "R75",
+            "R11",
+            "R29",
+            "R25",
+            "R69"
+          ],
+          "openedImageCount": 36,
+          "files": [
+            {
+              "path": "reviews/c6/P05.json",
+              "sha256": "161c12d563bcdf1f1ee52b57a1ca18a303b427c3cd9a8c3219cce1e76b19a84f",
+              "bytes": 63194,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P05.json",
+              "transformed": false
+            },
+            {
+              "path": "reviews/c6/P05.md",
+              "sha256": "6c225d4550bdd16fc8a233d911bb75657b54c174ba71ad92e0d5ee1532a71105",
+              "bytes": 24522,
+              "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P05.md",
+              "transformed": false
+            }
+          ],
+          "findingCounts": {
+            "RESOLVED_IN_SAMPLE": 8
+          },
+          "taskClaims": {
+            "T1": "NOT_VERIFIABLE",
+            "T2": "NOT_VERIFIABLE",
+            "individualSuccess": null,
+            "individualTimeSeconds": null
+          },
+          "newResidues": [],
+          "limitations": [
+            "Revisão estática informada pelo mesmo perfil P05; não é nova primeira impressão, participante humano, navegação ao vivo, voto ou aceite. A primeira impressão original permanece preservada.",
+            "Foram realmente abertos 36 PNGs C6 com view_image e seus bytes SHA-256 foram conferidos contra o manifesto. Os outros 54 PNGs não foram inspecionados visualmente por este perfil.",
+            "Nenhum produto, teste, build, typecheck, gerador, navegador, código de artefato ou HTML foi executado; não houve edição de produto, mutação remota ou subagentes.",
+            "Os testes e as jornadas citados foram executados remotamente por outras tarefas. Esta P05 leu seus recibos e dados; verde automatizado não substituiu o juízo visual.",
+            "T1 e T2 continuam NOT_VERIFIABLE, com sucesso e tempo individual null. O critério anterior de 4/5 agentes por tarefa em até 240 segundos, objeto/evidência corretos e sem orientação não foi medido.",
+            "As capturas misturam fixtures sintéticas e corpora nativos/derivados isolados; não validam o store de produção nem o Desktop instalado.",
+            "Os três E2E e oito testes unitários de tradução C6 usam respostas sintéticas. Não houve avaliação de qualidade linguística de modelo real; isso não reabre o defeito de distinção entre interface e fonte já atendido na amostra.",
+            "Tradução é temporária e não é fato, autoridade nem evidência nativa. O SHA-256 do texto enviado é separado de digest, revisão e manifesto. A geração não usa ferramentas nem grava mensagens; a sessão técnica pode executar ações de início configuradas e tem arquivamento solicitado, não exclusão. Cancelar suprime saída local sem garantir interrupção do provedor ou de cobrança.",
+            "Vínculos da seção atestam arquivos atuais, imports e usos JSX/calls no projeto selecionado; não comprovam revisão histórica, bundle em execução nem cadeia de backend.",
+            "R25 não está com todos os detalhes abertos. A referência integral, cópia e mínimo de 14px de Memória são verificações específicas documentadas; não estabelecem mínimo universal, pois há override de 13px nas identidades abertas do host.",
+            "CSS200% é ampliação por CSS, não zoom nativo. Não houve leitor de tela nem certificação WCAG completa por esta revisão.",
+            "Aceite visual do usuário permanece USER_REJECTED / OPEN; global NOT_GRANTED. C05 permanece CLOSED; engenharia de desempenho CLOSED / NOT_CERTIFIED; meta de 2s PENDING_ACCEPTANCE. Nenhum release ou deploy é aprovado.",
+            "O histórico C5 de 50/57 continua falho: dois casos de perda real de foco, quatro expectativas erradas de seleção de objeto após relação e um disclosure antigo de Memória. O helper de Impacto foi corrigido a partir de leitura estática; não é uma oitava falha executada. Não houve parecer coletivo de cinco perfis C5.",
+            "Paletas e coletor foram executados em C5 e reutilizados para bytes idênticos conforme a instrução C6; esta revisão não os requalifica nem os descreve como nova execução C6."
+          ]
+        }
+      ]
+    }
+  },
+  "reviewProtocols": {
+    "C3": "review-protocol.c3.original.json",
+    "C6": {
+      "path": "review-protocol.c6.original.json",
+      "sha256": "2433ce572442c47053b770471cd9b93268467457b682d07341f2743e111fba1b",
+      "bytes": 52070,
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review-protocol-c6.json",
+      "transformed": false
+    }
+  },
+  "galleryIndexes": {
+    "C3": {
+      "status": "COMPLETE",
+      "count": 87,
+      "index": "captures/c3/index.json",
+      "source": "55e204e7d6107d675be3dc1f7ddd941f99bcd167"
+    },
+    "C6": {
+      "status": "COMPLETE",
+      "count": 90,
+      "index": "captures/c6/index.json",
+      "source": "168e818b7be9ce0ecef67f03d2bfde4b3f498956"
+    }
+  },
+  "findingMatrix": "finding-status.json",
+  "negativeHistory": {
+    "path": "negative-history.json",
+    "sha256": "fc2f091201065252c1d8487cf1e73941a9bc7450599660e0e7946b550d35920f",
+    "reclassified": false,
+    "C5Supplement": "negative-history.c5.json"
+  },
+  "taskAcceptance": {
+    "status": "NOT_VERIFIABLE",
+    "individualSuccess": null,
+    "individualTimeSeconds": null,
+    "retainedCriterion": {
+      "profiles": 5,
+      "minimumSuccessPerTask": 4,
+      "maximumSecondsPerTask": 240,
+      "unassisted": true,
+      "correctObjectAndEvidenceRequired": true
+    },
+    "humanRecruitmentRequirementActive": false,
+    "staticInformedReviewIsMeasurement": false
+  },
+  "acceptance": {
+    "ownerVisual": "USER_REJECTED / OPEN",
+    "global": "NOT_GRANTED",
+    "C05": "CLOSED",
+    "performanceEngineering": "CLOSED / NOT_CERTIFIED",
+    "twoSecondTarget": "PENDING_ACCEPTANCE",
+    "release": false,
+    "deployment": false
+  },
+  "compiler": {
+    "role": "evidence_and_documentation_compiler",
+    "sixthProfile": false,
+    "newVisualReview": false,
+    "productExecuted": false,
+    "testsOrBuildExecuted": false,
+    "artifactCodeExecuted": false,
+    "remoteMutation": false
+  },
+  "pendingInputs": [],
+  "reviewEvidence": {
+    "index": "review-evidence-index.json",
+    "P04PortableSummary": {
+      "path": "reviews/c6/P04-evidence-ui-steps-summary.json",
+      "sha256": "ee1612c555323ccfa9329129fd692529865a41c907ca3092fae69d33e344e227",
+      "bytes": 73614,
+      "originalLocation": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P04-evidence-ui-steps-summary.json",
+      "transformed": false
+    },
+    "provenanceIndex": "qualification/c6-ui/capture-provenance-index.json",
+    "referenceCount": 49,
+    "unmappedLocalReferences": []
+  },
+  "reviewSummary": "reviews/c6/summary.json",
+  "reportContentReadByCompiler": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ]
+}

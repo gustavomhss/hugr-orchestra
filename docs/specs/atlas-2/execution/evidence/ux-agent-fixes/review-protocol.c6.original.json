@@ -1,0 +1,1723 @@
+{
+  "schemaVersion": 1,
+  "status": "FINAL_C6_CAPTURE_INDEX_READY_FOR_FIVE_PROFILE_FOLLOWUP",
+  "purpose": "Revisão informada das correções dos 36 achados estáticos pelos mesmos cinco perfis",
+  "counts": {
+    "profiles": 5,
+    "findings": 36,
+    "changes": 15,
+    "captureStates": 18
+  },
+  "baseline": {
+    "matrix": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/matrix.json",
+    "matrixSha256": "1b466f266f305036156adf26a3a7fc902cec63d7ffbd6ea641856f071a196b62",
+    "gallery": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/manifest.json",
+    "galleryProductSource": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+    "galleryReviewedMerge": "6cdc9b1ed5c7d3a391fd31c2ae5e95ed528e9b34"
+  },
+  "finalCandidate": {
+    "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+    "captureIndex": "/workspace/scratch/aad0c8c8c61c/atlas-reviewed-gallery-final/manifest.json",
+    "imageBindings": [
+      {
+        "stateId": "V01",
+        "imageIds": [
+          "R02",
+          "R04",
+          "R06"
+        ]
+      },
+      {
+        "stateId": "V02",
+        "imageIds": [
+          "R07",
+          "R08",
+          "R10",
+          "R13",
+          "R58",
+          "R59",
+          "R84"
+        ]
+      },
+      {
+        "stateId": "V03",
+        "imageIds": [
+          "R50",
+          "R68",
+          "R69",
+          "R76",
+          "R85",
+          "R86",
+          "R87"
+        ]
+      },
+      {
+        "stateId": "V04",
+        "imageIds": [
+          "R06",
+          "R43",
+          "R68",
+          "R69"
+        ]
+      },
+      {
+        "stateId": "V05",
+        "imageIds": [
+          "R27",
+          "R42",
+          "R45",
+          "R46",
+          "R57",
+          "R88",
+          "R89",
+          "R90"
+        ]
+      },
+      {
+        "stateId": "V06",
+        "imageIds": [
+          "R20",
+          "R22",
+          "R24",
+          "R25",
+          "R70",
+          "R71"
+        ]
+      },
+      {
+        "stateId": "V07",
+        "imageIds": [
+          "R47",
+          "R56",
+          "R72"
+        ]
+      },
+      {
+        "stateId": "V08",
+        "imageIds": [
+          "R08",
+          "R09",
+          "R58",
+          "R59"
+        ]
+      },
+      {
+        "stateId": "V09",
+        "imageIds": [
+          "R14",
+          "R60",
+          "R61",
+          "R62",
+          "R63"
+        ]
+      },
+      {
+        "stateId": "V10",
+        "imageIds": [
+          "R11",
+          "R12",
+          "R13",
+          "R15",
+          "R25",
+          "R33",
+          "R36",
+          "R64",
+          "R65",
+          "R66",
+          "R67"
+        ]
+      },
+      {
+        "stateId": "V11",
+        "imageIds": [
+          "R37",
+          "R38",
+          "R39",
+          "R40",
+          "R41",
+          "R57"
+        ]
+      },
+      {
+        "stateId": "V12",
+        "imageIds": [
+          "R07",
+          "R10",
+          "R33",
+          "R36",
+          "R37",
+          "R38",
+          "R39",
+          "R40",
+          "R41",
+          "R50",
+          "R66",
+          "R67",
+          "R76"
+        ]
+      },
+      {
+        "stateId": "V13",
+        "imageIds": [
+          "R28",
+          "R64",
+          "R65",
+          "R66",
+          "R67",
+          "R68",
+          "R73"
+        ]
+      },
+      {
+        "stateId": "V14",
+        "imageIds": [
+          "R28",
+          "R29"
+        ]
+      },
+      {
+        "stateId": "V15",
+        "imageIds": [
+          "R53",
+          "R54",
+          "R55",
+          "R56"
+        ]
+      },
+      {
+        "stateId": "V16",
+        "imageIds": [
+          "R74",
+          "R75"
+        ]
+      },
+      {
+        "stateId": "V17",
+        "imageIds": [
+          "R45",
+          "R70",
+          "R71",
+          "R83"
+        ]
+      },
+      {
+        "stateId": "V18",
+        "imageIds": [
+          "R77",
+          "R78",
+          "R79",
+          "R80",
+          "R81",
+          "R82"
+        ]
+      }
+    ],
+    "sourceTree": "5becbddbed0fcb0fc1527e2fbf898f375cd2e4f6",
+    "nativeSnapshot": "61e90dc3e61b07e2ebb862debbf9880164fb41ad",
+    "nativeRunId": 47469483697,
+    "unitHarnessHead": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+    "uiSnapshot": "1f325835ad5c6090775d1c23eba5800c5f468b4a",
+    "uiRunId": 47469483592
+  },
+  "provenance": {
+    "coordinatorAttestation": "O coordenador atestou que os cinco agentes originais foram criados por spawn_agent com fork_turns none. Esta origem é atestação dos pedidos do coordenador, não metadado lido nos JSONs individuais.",
+    "reuseOriginalAgents": true,
+    "newProfileCount": 0,
+    "compilerIsSixthProfile": false
+  },
+  "workflow": [
+    "Coordenador vincula os estados a PNGs reais do produto C6: ID final, path, hash, viewport/tema/idioma, run/artifact e source/snapshot; snapshots distintos precisam do recibo de composição compatível.",
+    "Reabrir os mesmos cinco agentes com o próprio relatório original, seus IDs e imagens. Segunda leitura informada; não nova primeira impressão.",
+    "Abrir os PNGs finais pertinentes, registrar exatamente os IDs abertos e decidir por achado. Captura ausente é evidência insuficiente, não defeito provado nem fechamento.",
+    "Comportamento exige recibo/trace/log de interação, lido como dados. Não rodar produto nem código/HTML de artefato. Distinguir fixture sintética de fonte nativa e revisão visual de validação funcional.",
+    "Produzir Pxx.json/md separados, enumerando todos os IDs próprios; preservar originais. Consolidar os 36 sem votação, sexta persona ou conversão dos cinco pareceres em sucesso técnico."
+  ],
+  "statusVocabulary": {
+    "RESOLVED_IN_SAMPLE": "Aspecto observado corrigido nos estados equivalentes vistos, com evidência e limite.",
+    "PARTIALLY_RESOLVED": "Melhora comprovada com parte ainda aberta.",
+    "RESIDUAL_OBSERVED": "Problema concreto persiste ou reaparece na evidência final.",
+    "NOT_VERIFIABLE_FROM_SAMPLE": "Falta estado, interação ou dado necessário."
+  },
+  "boundaries": [
+    "Não exigir participantes humanos nem criar bloqueio de cinco humanos.",
+    "T1/T2 mantêm desempenho individual real de pelo menos 4/5 agentes, objeto/evidência corretos e até 240 s sem orientação. Esta revisão estática/informada não mede isso: NOT_VERIFIABLE; sucesso e tempo individual null.",
+    "Categorias de autoridade T1/T2 de um fato são distintas das tarefas de usabilidade.",
+    "Aviso original em Finalidade era observado; sua origem fixture/código dependia de rastreio separado. Não inventar finalidade ausente.",
+    "Vínculos T1/T2 não visíveis eram lacunas da amostra. Novo destino e bytes podem comprovar percurso técnico, não descoberta independente ou tempo.",
+    "Idioma de conteúdo autoral não é automaticamente bug de i18n. Tradução simulada testa fluxo, não qualidade; original e referência permanecem autoritativos.",
+    "CSS zoom2 não é zoom nativo nem leitor de tela; cobertura estreita a 200% não consta no spec atual e deve ficar explícita.",
+    "C1 finding 47458064969 permanece failure; não usar seu estado parcial como aprovação. Resíduo novo não vira automaticamente novo critério de aceite."
+  ],
+  "states": [
+    {
+      "id": "V01",
+      "title": "Entrada e navegação",
+      "groups": [
+        "M13",
+        "M14"
+      ],
+      "captures": [
+        "first-use-entry",
+        "first-use-scope-target-details"
+      ],
+      "viewports": "1440×900; 390×900",
+      "review": "Seção atual, início e linguagem acessível. Esta é uma segunda leitura informada, sem medir nova primeira impressão."
+    },
+    {
+      "id": "V02",
+      "title": "Finalidade, ausência e autoridade",
+      "groups": [
+        "M01"
+      ],
+      "captures": [
+        "map-selection",
+        "map-list",
+        "compact-comparative-list",
+        "fact-authority-unknown",
+        "atlas-t1-c01-purpose-fallback.png"
+      ],
+      "viewports": "1440; 390 quando disponível",
+      "review": "Finalidade funcional válida versus ausência explícita com ação; ressalva de autoridade junto ao fato. Usar rastreio separado fixture.slot definition→gotcha, sem inferir a causa só do PNG nem inventar finalidade."
+    },
+    {
+      "id": "V03",
+      "title": "Código que implementa a seção",
+      "groups": [
+        "M02"
+      ],
+      "captures": [
+        "ownership-compact-document",
+        "screens",
+        "section-code-unavailable",
+        "atlas-t2-section-ownership-binding.png",
+        "atlas-t2-section-ownership-chain.png",
+        "atlas-t2-ownership-implementation-source.png"
+      ],
+      "viewports": "1440 nativo; 390×900",
+      "review": "Distinguir assunto analisado de montador; vínculo de código, destino, trecho e identidade. Incluir caso indisponível. Exige recibo nativo/cadeia e bytes, além das imagens; não prova descoberta independente T2."
+    },
+    {
+      "id": "V04",
+      "title": "Objeto lido e alvo de contexto",
+      "groups": [
+        "M03",
+        "M08"
+      ],
+      "captures": [
+        "first-use-scope-target-details",
+        "first-use-target",
+        "ownership-actions",
+        "ownership-compact-document",
+        "context-preview"
+      ],
+      "viewports": "1440; 390",
+      "review": "Objeto/alvo juntos, ação explícita para mudar alvo, nome final e caminho completo, prévia com projeto/agente/escopo efetivos. Complementar com URL/identidades."
+    },
+    {
+      "id": "V05",
+      "title": "Destinos de escrita e descarte",
+      "groups": [
+        "M03"
+      ],
+      "captures": [
+        "ownership-files-reviewed",
+        "ownership-next-action-keyboard",
+        "ownership-materialized-reopened",
+        "activity-delivered-requested-start",
+        "atlas-own-native-confirmed-discard-explained.png",
+        "ownership-empty-unknown-receipt",
+        "ownership-empty-reconciled-same-operation"
+      ],
+      "viewports": "1440; 390",
+      "review": "Projeto, quantidade, criar/substituir e destinos junto ao botão. Descartar prévia não desfaz arquivos nem exclui/interrompe sessão. Conferir recibos da mesma operação. Incluir prévia positiva de 390px, zero arquivos sem execução inicial e reconciliação do intent já existente; recibo vazio confirmado não comprova gravação de arquivos."
+    },
+    {
+      "id": "V06",
+      "title": "Memória e checkpoint para prévia",
+      "groups": [
+        "M05",
+        "M03",
+        "M13"
+      ],
+      "captures": [
+        "memory-reader-refined",
+        "memory-record-origin",
+        "memory-checkpoint-origin",
+        "memory-resume-before-activity",
+        "keyboard-reviewed-preparation"
+      ],
+      "viewports": "1440×900; 390×900",
+      "review": "Verbos anunciam prévia; histórico e memória atual distintos; agente/checkpoint corretos; criar/iniciar são passos posteriores. Complementar com prepare payload e ausência de execução automática."
+    },
+    {
+      "id": "V07",
+      "title": "Resultado e recuperação",
+      "groups": [
+        "M04"
+      ],
+      "captures": [
+        "execution-feedback-blocked-at-action",
+        "execution-feedback-reopened-next-action",
+        "activity-unknown-requested-start",
+        "english-default-activity"
+      ],
+      "viewports": "1440; 390 quando disponível",
+      "review": "Motivo essencial visível, estado fiel ao recibo, ação seguinte e tentativa anterior claras. Reabertura conserva iniciar-agente e não repete operação. Exige sequência/recibo, não apenas PNG."
+    },
+    {
+      "id": "V08",
+      "title": "Comparação no mapa/lista",
+      "groups": [
+        "M06"
+      ],
+      "captures": [
+        "compact-comparative-list",
+        "map-list",
+        "map-relation"
+      ],
+      "viewports": "1440×900; 390×900",
+      "review": "Vários nomes/caminhos/finalidades legíveis, título preservado após seleção, continuidade e escopo/seleção/alvo conservados."
+    },
+    {
+      "id": "V09",
+      "title": "Código antes dos metadados",
+      "groups": [
+        "M07",
+        "M08"
+      ],
+      "captures": [
+        "source-code-first-initial",
+        "source-code-first",
+        "source-full-identity",
+        "source-current-file"
+      ],
+      "viewports": "1440×900; 390×900",
+      "review": "Código e nome no primeiro quadro útil, largura, caminho/revisão/manifesto completos acessíveis. Distinguir referência registrada de arquivo atual. Incluir firstReadings e bytes nativos para afirmações sobre arquivo real."
+    },
+    {
+      "id": "V10",
+      "title": "Confiança, vocabulário e leitura",
+      "groups": [
+        "M08",
+        "M13"
+      ],
+      "captures": [
+        "facts",
+        "fact-detail",
+        "fact-authority-unknown",
+        "first-use-confidence",
+        "query-result",
+        "memory-record-origin"
+      ],
+      "viewports": "1440; 390",
+      "review": "Atualização e prova independentes e legíveis; regra/orientação, T1/T2, âncora e checkpoint explicados; categorias técnicas nos detalhes. Não inferir certificação de contraste de um PNG."
+    },
+    {
+      "id": "V11",
+      "title": "Caminhos e IDs extensos",
+      "groups": [
+        "M07",
+        "M08"
+      ],
+      "captures": [
+        "impact",
+        "impact-orientation",
+        "impact-delivery",
+        "atlas-own-native-confirmed-discard-explained.png"
+      ],
+      "viewports": "1440; 390",
+      "review": "Nome final e pai identificáveis; seletores antes de comparar; resumo não apaga ID/revisão; expansão/cópia por teclado e origem conservada."
+    },
+    {
+      "id": "V12",
+      "title": "Limite dos totais conhecidos",
+      "groups": [
+        "M09"
+      ],
+      "captures": [
+        "map-selection",
+        "query-result",
+        "impact",
+        "screens",
+        "section-code-unavailable"
+      ],
+      "viewports": "1440; 390",
+      "review": "Cobertura parcial limita totais e interpretação; desconhecido difere de zero observado; Por tela explica abrangência e zero lacunas. Incluir dados de coverage."
+    },
+    {
+      "id": "V13",
+      "title": "Primeira evidência antes de rolagem",
+      "groups": [
+        "M10"
+      ],
+      "captures": [
+        "facts-initial",
+        "query-result-initial",
+        "memory-checkpoint-initial",
+        "ownership-compact-document-initial",
+        "activity-compact-first-action"
+      ],
+      "viewports": "390×900 real",
+      "review": "Usar PNG initial e firstReadings: bounding box, viewport, scrollTop, adjustedByCapture=false. Título/evidência/ação útil, agente/busca/filtros visíveis. Captura reenquadrada não prova primeiro quadro."
+    },
+    {
+      "id": "V14",
+      "title": "Atividade filtrada e limpar",
+      "groups": [
+        "M11",
+        "M13"
+      ],
+      "captures": [
+        "activity-compact-first-action",
+        "activity-compact-filtered",
+        "activity-unknown-requested-start"
+      ],
+      "viewports": "390×900; 1440 se disponível",
+      "review": "Vazio descreve os filtros; resumo mostra contagem/valores; limpar retorna resultados preservando estado fora da ação. Nomes quando disponíveis, IDs sem nomes inventados; conferir URL antes/depois."
+    },
+    {
+      "id": "V15",
+      "title": "Inglês e conteúdo de origem",
+      "groups": [
+        "M12",
+        "M13"
+      ],
+      "captures": [
+        "english-default-memory",
+        "english-default-memory-checkpoint",
+        "english-default-ownership-preview",
+        "english-default-activity"
+      ],
+      "viewports": "1440 EN; 390 EN se disponível",
+      "review": "UI em inglês e fonte identificada. Texto autoral português não é automaticamente falha i18n; não inferir idioma original sem metadado. Conferir disclosure e paridade."
+    },
+    {
+      "id": "V16",
+      "title": "Memória para Atividade e retorno",
+      "groups": [
+        "M14"
+      ],
+      "captures": [
+        "memory-search-before-activity",
+        "memory-related-task-activity",
+        "memory-search-returned-from-activity",
+        "memory-resume-restored-after-activity"
+      ],
+      "viewports": "1440; 390",
+      "review": "Entrada e seção atual reconhecíveis; link aplica associação disponível; destino mostra filtros; retorno conserva busca/checkpoint/rascunho. Exige URLs e sequência."
+    },
+    {
+      "id": "V17",
+      "title": "Teclado, foco e ampliação",
+      "groups": [
+        "M15"
+      ],
+      "captures": [
+        "keyboard-reviewed-preparation",
+        "atlas-v2-keyboard-css-magnification-200-1440-light.png",
+        "ownership-next-action-keyboard"
+      ],
+      "viewports": "1440×900; 390×900; CSS zoom2 onde registrado",
+      "review": "Ler JSON de travessias e trace como dados: Tab/Shift+Tab/Enter/Space/Escape, foco visível e retorno. CSS zoom2 não equivale a zoom nativo/leitor de tela; 390 a 200% ausente no spec atual fica explícito."
+    },
+    {
+      "id": "V18",
+      "title": "Tradução opcional e erros",
+      "groups": [
+        "M12"
+      ],
+      "captures": [
+        "translation-opt-in-result",
+        "translation-cancelled",
+        "translation-new-origin-after-cancel",
+        "translation-model-unavailable",
+        "translation-error",
+        "translation-explicit-retry"
+      ],
+      "viewports": "390×844 EN",
+      "review": "Modelo/idioma escolhidos, consentimento, original/referência intactos, tradução temporária identificada, cancelamento/foco e erros visíveis. Mocks não provam qualidade de tradução. Generate não grava nem oferece ferramentas; create normal pode acionar session-start hooks configurados."
+    }
+  ],
+  "profiles": [
+    {
+      "profileId": "P01",
+      "agent": "/root/atlas_profile_business",
+      "label": "Negócio",
+      "count": 7,
+      "originalReport": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P01.json",
+      "originalFindings": [
+        "P01-F01",
+        "P01-F02",
+        "P01-F03",
+        "P01-F04",
+        "P01-F05",
+        "P01-F06",
+        "P01-F07"
+      ],
+      "originalImageIds": [
+        "G02",
+        "G07",
+        "G08",
+        "G11",
+        "G12",
+        "G16",
+        "G20",
+        "G24",
+        "G42",
+        "G43",
+        "G45",
+        "G47",
+        "G50",
+        "G57"
+      ],
+      "requiredStates": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V10",
+        "V12"
+      ],
+      "outputStem": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P01",
+      "previousReview": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles/P01.json"
+    },
+    {
+      "profileId": "P02",
+      "agent": "/root/atlas_profile_developer",
+      "label": "Desenvolvedor",
+      "count": 7,
+      "originalReport": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P02.json",
+      "originalFindings": [
+        "P02-F01",
+        "P02-F02",
+        "P02-F03",
+        "P02-F04",
+        "P02-F05",
+        "P02-F06",
+        "P02-F07"
+      ],
+      "originalImageIds": [
+        "G07",
+        "G08",
+        "G09",
+        "G14",
+        "G16",
+        "G20",
+        "G24",
+        "G28",
+        "G42",
+        "G45",
+        "G47",
+        "G50",
+        "G52"
+      ],
+      "requiredStates": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V13"
+      ],
+      "outputStem": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P02",
+      "previousReview": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles/P02.json"
+    },
+    {
+      "profileId": "P03",
+      "agent": "/root/atlas_profile_lead",
+      "label": "Liderança técnica",
+      "count": 6,
+      "originalReport": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P03.json",
+      "originalFindings": [
+        "P03-F01",
+        "P03-F02",
+        "P03-F03",
+        "P03-F04",
+        "P03-F05",
+        "P03-F06"
+      ],
+      "originalImageIds": [
+        "G07",
+        "G08",
+        "G13",
+        "G14",
+        "G16",
+        "G20",
+        "G24",
+        "G33",
+        "G37",
+        "G39",
+        "G40",
+        "G47",
+        "G50",
+        "G52",
+        "G57"
+      ],
+      "requiredStates": [
+        "V01",
+        "V02",
+        "V03",
+        "V06",
+        "V07",
+        "V09",
+        "V10",
+        "V11",
+        "V12"
+      ],
+      "outputStem": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P03",
+      "previousReview": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles/P03.json"
+    },
+    {
+      "profileId": "P04",
+      "agent": "/root/atlas_profile_accessibility",
+      "label": "Acessibilidade",
+      "count": 8,
+      "originalReport": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P04.json",
+      "originalFindings": [
+        "P04-F01",
+        "P04-F02",
+        "P04-F03",
+        "P04-F04",
+        "P04-F05",
+        "P04-F06",
+        "P04-F07",
+        "P04-F08"
+      ],
+      "originalImageIds": [
+        "G04",
+        "G07",
+        "G08",
+        "G09",
+        "G11",
+        "G12",
+        "G14",
+        "G15",
+        "G16",
+        "G18",
+        "G20",
+        "G24",
+        "G25",
+        "G28",
+        "G29",
+        "G33",
+        "G36",
+        "G37",
+        "G41",
+        "G45",
+        "G47",
+        "G57"
+      ],
+      "requiredStates": [
+        "V01",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11",
+        "V13",
+        "V14",
+        "V17"
+      ],
+      "outputStem": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P04",
+      "previousReview": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles/P04.json"
+    },
+    {
+      "profileId": "P05",
+      "agent": "/root/atlas_profile_international",
+      "label": "Internacional",
+      "count": 8,
+      "originalReport": "/workspace/scratch/aad0c8c8c61c/atlas-review-gallery/reviews/P05.json",
+      "originalFindings": [
+        "P05-F01",
+        "P05-F02",
+        "P05-F03",
+        "P05-F04",
+        "P05-F05",
+        "P05-F06",
+        "P05-F07",
+        "P05-F08"
+      ],
+      "originalImageIds": [
+        "G02",
+        "G07",
+        "G08",
+        "G11",
+        "G16",
+        "G20",
+        "G47",
+        "G50",
+        "G51",
+        "G52",
+        "G53",
+        "G54",
+        "G55",
+        "G56",
+        "G57"
+      ],
+      "requiredStates": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V06",
+        "V07",
+        "V10",
+        "V14",
+        "V15",
+        "V16",
+        "V18"
+      ],
+      "outputStem": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/c6-profiles/P05",
+      "previousReview": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles/P05.json"
+    }
+  ],
+  "findingAssignments": [
+    {
+      "id": "P01-F01",
+      "profileId": "P01",
+      "severity": "alta",
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G07",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "primaryChangeId": "M01",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M01-C1",
+        "M01-C2",
+        "M01-C3",
+        "M01-C4"
+      ],
+      "requiredStates": [
+        "V02"
+      ],
+      "originalObservation": "A seção Finalidade de atlas-route.ts e o cartão do arquivo mostram A fonte deste fato não registra autoridade, sem explicar a função do arquivo."
+    },
+    {
+      "id": "P01-F02",
+      "profileId": "P01",
+      "severity": "alta",
+      "originalKind": "sample_gap",
+      "originalImageIds": [
+        "G02",
+        "G16",
+        "G50"
+      ],
+      "primaryChangeId": "M02",
+      "relatedChangeIds": [
+        "M09"
+      ],
+      "closureCriteriaRefs": [
+        "M02-C1",
+        "M02-C2",
+        "M02-C3",
+        "M02-C4",
+        "M02-C5",
+        "M09-C1",
+        "M09-C2",
+        "M09-C3"
+      ],
+      "requiredStates": [
+        "V03",
+        "V12"
+      ],
+      "originalObservation": "A entrada promete encontrar a implementação de uma tela, mas a amostra de Por tela só mostra Atlas e Workflows; G16 não liga o documento ao seu montador. Zero lacunas na leitura pode parecer cobertura maior que a exibida."
+    },
+    {
+      "id": "P01-F03",
+      "profileId": "P01",
+      "severity": "alta",
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G07",
+        "G16",
+        "G42",
+        "G43"
+      ],
+      "primaryChangeId": "M03",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M03-C1",
+        "M03-C2",
+        "M03-C3",
+        "M03-C4",
+        "M03-C5"
+      ],
+      "requiredStates": [
+        "V04",
+        "V05"
+      ],
+      "originalObservation": "O alvo do contexto é atlas enquanto o documento mostra atlas-route.ts como escopo; a preparação apresenta diretório atlas e agente backend em outra área. A inspeção mantém o alvo segundo G07."
+    },
+    {
+      "id": "P01-F04",
+      "profileId": "P01",
+      "severity": "média",
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G02",
+        "G11",
+        "G12",
+        "G16",
+        "G50"
+      ],
+      "primaryChangeId": "M13",
+      "relatedChangeIds": [
+        "M08"
+      ],
+      "closureCriteriaRefs": [
+        "M13-C1",
+        "M13-C2",
+        "M13-C3",
+        "M13-C4",
+        "M08-C1",
+        "M08-C2",
+        "M08-C3",
+        "M08-C4"
+      ],
+      "requiredStates": [
+        "V01",
+        "V10",
+        "V06",
+        "V12"
+      ],
+      "originalObservation": "Ownership, checkpoint, Advisory, Governante, T1/T2 e âncora aparecem sem tradução imediata. Estado da fonte e Sem prova registrada têm menor destaque que a afirmação; a explicação das dimensões fica no detalhe."
+    },
+    {
+      "id": "P01-F05",
+      "profileId": "P01",
+      "severity": "média",
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G20",
+        "G24"
+      ],
+      "primaryChangeId": "M05",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M05-C1",
+        "M05-C2",
+        "M05-C3"
+      ],
+      "requiredStates": [
+        "V06"
+      ],
+      "originalObservation": "O texto anuncia prévia antes do início da sessão, mas os botões dizem Retomar deste checkpoint e Iniciar com memória atual, com ícone de reprodução."
+    },
+    {
+      "id": "P01-F06",
+      "profileId": "P01",
+      "severity": "média",
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G42",
+        "G45",
+        "G57"
+      ],
+      "primaryChangeId": "M03",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M03-C1",
+        "M03-C2",
+        "M03-C3",
+        "M03-C4",
+        "M03-C5"
+      ],
+      "requiredStates": [
+        "V05"
+      ],
+      "originalObservation": "Na área do botão de gravação, não há resumo completo de projeto e quantidade de arquivos novos/substituídos; G42 mostra um arquivo a substituir, e G57 esclarece que descarte não desfaz gravação."
+    },
+    {
+      "id": "P01-F07",
+      "profileId": "P01",
+      "severity": "média",
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G47"
+      ],
+      "primaryChangeId": "M04",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M04-C1",
+        "M04-C2",
+        "M04-C3",
+        "M04-C4",
+        "M04-C5"
+      ],
+      "requiredStates": [
+        "V07"
+      ],
+      "originalObservation": "Após A operação não foi confirmada, Motivo registrado fica recolhido, enquanto Criar sessão com contexto permanece destacado sem correção necessária visível."
+    },
+    {
+      "id": "P02-F01",
+      "profileId": "P02",
+      "severity": "alta",
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G07",
+        "G08",
+        "G47"
+      ],
+      "primaryChangeId": "M01",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M01-C1",
+        "M01-C2",
+        "M01-C3",
+        "M01-C4"
+      ],
+      "requiredStates": [
+        "V02"
+      ],
+      "originalObservation": "O campo “Finalidade” de atlas-route.ts e a descrição de seu cartão exibem “A fonte deste fato não registra autoridade.” Essa frase descreve a autoridade de um fato, sem informar a função do arquivo."
+    },
+    {
+      "id": "P02-F02",
+      "profileId": "P02",
+      "severity": "alta",
+      "originalKind": "sample_gap",
+      "originalImageIds": [
+        "G16",
+        "G50",
+        "G52"
+      ],
+      "primaryChangeId": "M02",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M02-C1",
+        "M02-C2",
+        "M02-C3",
+        "M02-C4",
+        "M02-C5"
+      ],
+      "requiredStates": [
+        "V03"
+      ],
+      "originalObservation": "G16 apresenta o arquivo cuja responsabilidade é lida; G50 apresenta a ligação declarada ao capítulo Atlas; G52 referencia o componente amplo atlas.tsx. Nenhum recorte mostra a cadeia da subtela Responsabilidades até o montador do documento."
+    },
+    {
+      "id": "P02-F03",
+      "profileId": "P02",
+      "severity": "média",
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G07",
+        "G08",
+        "G09"
+      ],
+      "primaryChangeId": "M06",
+      "relatedChangeIds": [
+        "M10"
+      ],
+      "closureCriteriaRefs": [
+        "M06-C1",
+        "M06-C2",
+        "M06-C3",
+        "M06-C4",
+        "M10-C1",
+        "M10-C2",
+        "M10-C3",
+        "M10-C4"
+      ],
+      "requiredStates": [
+        "V08",
+        "V13"
+      ],
+      "originalObservation": "No estado “Lista” de G08, o objeto selecionado ocupa grande parte da área, com vizinhos recortados e indicações “1 objeto acima” e “Mais 1 objeto abaixo”. Em G09, dois cartões aparecem sem sua parte superior, escondendo seus nomes. Cabeçalhos e navegações deixam a comparação concentrada em uma área interna pequena."
+    },
+    {
+      "id": "P02-F04",
+      "profileId": "P02",
+      "severity": "média",
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G14"
+      ],
+      "primaryChangeId": "M07",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M07-C1",
+        "M07-C2",
+        "M07-C3",
+        "M07-C4"
+      ],
+      "requiredStates": [
+        "V09"
+      ],
+      "originalObservation": "A referência da fonte distingue a revisão registrada do arquivo atual, mas caminho, revisão e explicação ocupam quase toda a gaveta. O código começa no limite inferior da captura e aparece recortado; o caminho também quebra em várias linhas."
+    },
+    {
+      "id": "P02-F05",
+      "profileId": "P02",
+      "severity": "média",
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G16",
+        "G42",
+        "G45"
+      ],
+      "primaryChangeId": "M03",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M03-C1",
+        "M03-C2",
+        "M03-C3",
+        "M03-C4",
+        "M03-C5"
+      ],
+      "requiredStates": [
+        "V04",
+        "V05"
+      ],
+      "originalObservation": "A tela distingue o alvo geral atlas e o escopo atlas-route.ts. No bloco de gravação de G42, a ação diz que grava “neste projeto” e há um arquivo marcado para substituição acima. Em G45, o botão está visível sem os destinos dos arquivos. O bloco da ação não resume projeto, escopo usado e operações sobre os arquivos."
+    },
+    {
+      "id": "P02-F06",
+      "profileId": "P02",
+      "severity": "média",
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G47",
+        "G28"
+      ],
+      "primaryChangeId": "M04",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M04-C1",
+        "M04-C2",
+        "M04-C3",
+        "M04-C4",
+        "M04-C5"
+      ],
+      "requiredStates": [
+        "V07"
+      ],
+      "originalObservation": "G47 mostra “A operação não foi confirmada”, deixa “Motivo registrado” recolhido e apresenta “Criar sessão com contexto” como ação principal. O texto visível não esclarece se essa ação tenta novamente, cria outra operação ou exige corrigir algo antes."
+    },
+    {
+      "id": "P02-F07",
+      "profileId": "P02",
+      "severity": "baixa",
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G20",
+        "G24"
+      ],
+      "primaryChangeId": "M05",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M05-C1",
+        "M05-C2",
+        "M05-C3"
+      ],
+      "requiredStates": [
+        "V06"
+      ],
+      "originalObservation": "A seção diz “Preparar a próxima sessão” e explica uma prévia; em G20 os botões dizem “Retomar deste checkpoint” e “Iniciar com memória atual”. Os verbos dos botões sugerem início imediato, enquanto a explicação sugere revisão prévia. A transição não está demonstrada."
+    },
+    {
+      "id": "P03-F01",
+      "profileId": "P03",
+      "severity": "alta",
+      "originalKind": "observed_ui_issue",
+      "originalImageIds": [
+        "G07",
+        "G08",
+        "G13"
+      ],
+      "primaryChangeId": "M01",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M01-C1",
+        "M01-C2",
+        "M01-C3",
+        "M01-C4"
+      ],
+      "requiredStates": [
+        "V02",
+        "V10"
+      ],
+      "originalObservation": "No cartão de atlas-route.ts e no campo Finalidade do detalhe, a descrição é 'A fonte deste fato não registra autoridade.' G13 confirma que esse texto trata da autoridade de uma afirmação. A área que deveria explicar o papel do arquivo apresenta uma condição da evidência."
+    },
+    {
+      "id": "P03-F02",
+      "profileId": "P03",
+      "severity": "alta",
+      "originalKind": "static_sample_gap",
+      "originalImageIds": [
+        "G16",
+        "G50",
+        "G52"
+      ],
+      "primaryChangeId": "M02",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M02-C1",
+        "M02-C2",
+        "M02-C3",
+        "M02-C4",
+        "M02-C5"
+      ],
+      "requiredStates": [
+        "V03"
+      ],
+      "originalObservation": "G16 identifica o arquivo cujas responsabilidades são exibidas. G50 oferece vínculo por capítulo, e G52 aponta o espaço de trabalho atlas.tsx. Nenhuma das capturas abertas identifica o montador do documento de responsabilidades nem a relação específica com G16. Trata-se de lacuna da amostra, não de prova de inexistência da capacidade."
+    },
+    {
+      "id": "P03-F03",
+      "profileId": "P03",
+      "severity": "média",
+      "originalKind": "observed_ui_issue",
+      "originalImageIds": [
+        "G47"
+      ],
+      "primaryChangeId": "M04",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M04-C1",
+        "M04-C2",
+        "M04-C3",
+        "M04-C4",
+        "M04-C5"
+      ],
+      "requiredStates": [
+        "V07"
+      ],
+      "originalObservation": "O painel reaberto diz que a operação não foi confirmada e pede que o motivo seja conferido. 'Motivo registrado' permanece recolhido, enquanto 'Criar sessão com contexto' continua visualmente destacado. A imagem não informa se o problema é uma recusa, uma validação ou uma indisponibilidade."
+    },
+    {
+      "id": "P03-F04",
+      "profileId": "P03",
+      "severity": "média",
+      "originalKind": "observed_ui_issue",
+      "originalImageIds": [
+        "G37",
+        "G07",
+        "G33"
+      ],
+      "primaryChangeId": "M09",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M09-C1",
+        "M09-C2",
+        "M09-C3"
+      ],
+      "requiredStates": [
+        "V12"
+      ],
+      "originalObservation": "G37 destaca números de unidades alteradas, removidas e consumidores alcançados, enquanto a explicação de 'Cobertura parcial' está recolhida. O mapa e a consulta também exibem cobertura parcial sem mostrar no recorte quais ausências limitam a conclusão."
+    },
+    {
+      "id": "P03-F05",
+      "profileId": "P03",
+      "severity": "média",
+      "originalKind": "observed_ui_issue",
+      "originalImageIds": [
+        "G20",
+        "G24"
+      ],
+      "primaryChangeId": "M05",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M05-C1",
+        "M05-C2",
+        "M05-C3"
+      ],
+      "requiredStates": [
+        "V06"
+      ],
+      "originalObservation": "A seção 'Preparar a próxima sessão' explica que haverá uma prévia, mas os botões de G20 dizem 'Retomar deste checkpoint' e 'Iniciar com memória atual'. O texto de G24 repete a explicação da prévia. Os rótulos de ação usam verbos que sugerem execução imediata."
+    },
+    {
+      "id": "P03-F06",
+      "profileId": "P03",
+      "severity": "média",
+      "originalKind": "observed_ui_issue",
+      "originalImageIds": [
+        "G14",
+        "G39",
+        "G40",
+        "G57"
+      ],
+      "primaryChangeId": "M07",
+      "relatedChangeIds": [
+        "M08"
+      ],
+      "closureCriteriaRefs": [
+        "M07-C1",
+        "M07-C2",
+        "M07-C3",
+        "M07-C4",
+        "M08-C1",
+        "M08-C2",
+        "M08-C3",
+        "M08-C4"
+      ],
+      "requiredStates": [
+        "V09",
+        "V11"
+      ],
+      "originalObservation": "Os painéis de evidência apresentam caminhos e identificadores longos em colunas estreitas. Em G14, revisão e identidade ocupam a parte visível antes do código, cujo começo aparece junto à borda inferior. G39 e G40 dedicam grande área a IDs e digests; G57 quebra um caminho local em várias linhas."
+    },
+    {
+      "id": "P04-F01",
+      "profileId": "P04",
+      "severity": "alta",
+      "originalKind": "observed",
+      "originalImageIds": [
+        "G16",
+        "G18",
+        "G45"
+      ],
+      "primaryChangeId": "M03",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M03-C1",
+        "M03-C2",
+        "M03-C3",
+        "M03-C4",
+        "M03-C5"
+      ],
+      "requiredStates": [
+        "V04",
+        "V05"
+      ],
+      "originalObservation": "Em G45, a área de decisão informa “A ação abaixo grava os arquivos listados neste projeto” e apresenta “Gravar arquivos revisados”, mas nenhum nome de arquivo ou caminho de destino está visível junto ao botão. “Responsabilidades e regras” e “Fontes e identidade” estão recolhidos. Em G16/G18, o documento inspecionado é atlas-route.ts, enquanto o alvo global continua atlas."
+    },
+    {
+      "id": "P04-F02",
+      "profileId": "P04",
+      "severity": "média",
+      "originalKind": "observed",
+      "originalImageIds": [
+        "G11",
+        "G12",
+        "G14",
+        "G25",
+        "G33",
+        "G57"
+      ],
+      "primaryChangeId": "M08",
+      "relatedChangeIds": [
+        "M07"
+      ],
+      "closureCriteriaRefs": [
+        "M08-C1",
+        "M08-C2",
+        "M08-C3",
+        "M08-C4",
+        "M07-C1",
+        "M07-C2",
+        "M07-C3",
+        "M07-C4"
+      ],
+      "requiredStates": [
+        "V10",
+        "V09",
+        "V11"
+      ],
+      "originalObservation": "Informações que qualificam a evidência usam texto sensivelmente menor que o corpo: “Atualização da fonte Em dia / Prova Sem prova registrada” em G11/G33, os quatro metadados de G12 e os caminhos, hashes e identificadores de G14/G25/G57. Há quebras internas de segmentos e longos blocos monoespaçados. O título principal permanece muito mais fácil de ler."
+    },
+    {
+      "id": "P04-F03",
+      "profileId": "P04",
+      "severity": "média",
+      "originalKind": "observed",
+      "originalImageIds": [
+        "G18",
+        "G37",
+        "G41"
+      ],
+      "primaryChangeId": "M08",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M08-C1",
+        "M08-C2",
+        "M08-C3",
+        "M08-C4"
+      ],
+      "requiredStates": [
+        "V04",
+        "V11"
+      ],
+      "originalObservation": "O seletor “Escopo” de G18 e o campo “Origem da mudança” de G37/G41 exibem apenas o começo de caminhos longos. Em G41, o nome final do objeto não fica visível antes de “Comparar revisões”. Os campos de revisão também não permitem conferir toda a sequência no quadro mostrado."
+    },
+    {
+      "id": "P04-F04",
+      "profileId": "P04",
+      "severity": "média",
+      "originalKind": "observed",
+      "originalImageIds": [
+        "G47"
+      ],
+      "primaryChangeId": "M04",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M04-C1",
+        "M04-C2",
+        "M04-C3",
+        "M04-C4",
+        "M04-C5"
+      ],
+      "requiredStates": [
+        "V07"
+      ],
+      "originalObservation": "A prévia reaberta mostra “A operação não foi confirmada. Confira o motivo antes de continuar”, mantém “Motivo registrado” recolhido e apresenta o mesmo botão azul “Criar sessão com contexto”. A captura não mostra a causa nem um próximo passo específico de recuperação."
+    },
+    {
+      "id": "P04-F05",
+      "profileId": "P04",
+      "severity": "média",
+      "originalKind": "observed",
+      "originalImageIds": [
+        "G15",
+        "G18",
+        "G24",
+        "G36"
+      ],
+      "primaryChangeId": "M10",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M10-C1",
+        "M10-C2",
+        "M10-C3",
+        "M10-C4"
+      ],
+      "requiredStates": [
+        "V13",
+        "V06"
+      ],
+      "originalObservation": "Nas capturas de 390 × 900, o primeiro fato de G15 começa apenas na parte inferior; em G36, o primeiro cartão de fato está quase todo abaixo do limite visível. Em G18, o documento começa depois do cabeçalho, do caminho, do seletor e das ações. G24 conserva boa leitura do checkpoint, mas a ação da próxima sessão fica fora do quadro mostrado."
+    },
+    {
+      "id": "P04-F06",
+      "profileId": "P04",
+      "severity": "média",
+      "originalKind": "observed",
+      "originalImageIds": [
+        "G28",
+        "G29"
+      ],
+      "primaryChangeId": "M11",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M11-C1",
+        "M11-C2",
+        "M11-C3",
+        "M11-C4"
+      ],
+      "requiredStates": [
+        "V14"
+      ],
+      "originalObservation": "Em G29, “2 filtros ativos” aparece no controle recolhido e o estado vazio é intitulado “Nada registrado ainda”. O texto menor esclarece que nenhum recibo corresponde ao filtro. Os valores dos filtros e uma ação direta de limpá-los não estão visíveis."
+    },
+    {
+      "id": "P04-F07",
+      "profileId": "P04",
+      "severity": "baixa",
+      "originalKind": "observed",
+      "originalImageIds": [
+        "G08",
+        "G09",
+        "G14"
+      ],
+      "primaryChangeId": "M06",
+      "relatedChangeIds": [
+        "M07"
+      ],
+      "closureCriteriaRefs": [
+        "M06-C1",
+        "M06-C2",
+        "M06-C3",
+        "M06-C4",
+        "M07-C1",
+        "M07-C2",
+        "M07-C3",
+        "M07-C4"
+      ],
+      "requiredStates": [
+        "V08",
+        "V09"
+      ],
+      "originalObservation": "Nos estados mostrados, quadros internos do mapa/lista deixam partes de cartões fora da área útil: G09 mostra porções de dois cartões sem seus nomes; G14 corta atlas.tsx; em G08, com “Lista” selecionada, há um objeto completo entre fragmentos acima e abaixo. As pistas “objetos acima” e “objeto abaixo” ajudam a reconhecer o recorte."
+    },
+    {
+      "id": "P04-F08",
+      "profileId": "P04",
+      "severity": "média",
+      "originalKind": "sample_gap",
+      "originalImageIds": [
+        "G04",
+        "G07",
+        "G09",
+        "G20",
+        "G24",
+        "G45",
+        "G47"
+      ],
+      "primaryChangeId": "M15",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M15-C1",
+        "M15-C2",
+        "M15-C3",
+        "M15-C4"
+      ],
+      "requiredStates": [
+        "V17"
+      ],
+      "originalObservation": "Há contornos visuais de foco em controles, títulos e grupos de ação, incluindo o seletor de G04, o título de G20/G24 e a área de gravação de G45. As imagens não mostram a sequência de foco, sua origem ou o comportamento ao abrir e fechar painéis."
+    },
+    {
+      "id": "P05-F01",
+      "profileId": "P05",
+      "severity": "alta",
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G07",
+        "G08"
+      ],
+      "primaryChangeId": "M01",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M01-C1",
+        "M01-C2",
+        "M01-C3",
+        "M01-C4"
+      ],
+      "requiredStates": [
+        "V02"
+      ],
+      "originalObservation": "O arquivo atlas-route.ts apresenta “A fonte deste fato não registra autoridade.” tanto no cartão quanto sob o título “Finalidade”. Essa frase descreve uma limitação de metadados; não explica a função do arquivo."
+    },
+    {
+      "id": "P05-F02",
+      "profileId": "P05",
+      "severity": "alta",
+      "originalKind": "sample_gap",
+      "originalImageIds": [
+        "G16",
+        "G50",
+        "G51",
+        "G52"
+      ],
+      "primaryChangeId": "M02",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M02-C1",
+        "M02-C2",
+        "M02-C3",
+        "M02-C4",
+        "M02-C5"
+      ],
+      "requiredStates": [
+        "V03"
+      ],
+      "originalObservation": "G16 liga o documento de responsabilidades ao assunto atlas-route.ts e a synthetic-ui-briefing. A parte visível de Por tela, em G50, reconhece Atlas e Workflows em nível de capítulo. G51 e G52 referenciam navegação e espaço de trabalho, sem demonstrar a implementação que monta o documento específico de G16."
+    },
+    {
+      "id": "P05-F03",
+      "profileId": "P05",
+      "severity": "média",
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G53",
+        "G54",
+        "G55",
+        "G56"
+      ],
+      "primaryChangeId": "M12",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M12-C1",
+        "M12-C2",
+        "M12-C3",
+        "M12-C4"
+      ],
+      "requiredStates": [
+        "V15",
+        "V18"
+      ],
+      "originalObservation": "As quatro telas em inglês têm navegação e ações em inglês, mas o conteúdo decisivo permanece em português: a regra em G53, o ponto de parada em G54, a condição em G55 e a explicação do resultado em G56. Não há indicação visível de idioma original ou tradução."
+    },
+    {
+      "id": "P05-F04",
+      "profileId": "P05",
+      "severity": "média",
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G20",
+        "G54",
+        "G47"
+      ],
+      "primaryChangeId": "M05",
+      "relatedChangeIds": [
+        "M03"
+      ],
+      "closureCriteriaRefs": [
+        "M05-C1",
+        "M05-C2",
+        "M05-C3",
+        "M03-C1",
+        "M03-C2",
+        "M03-C3",
+        "M03-C4",
+        "M03-C5"
+      ],
+      "requiredStates": [
+        "V06",
+        "V04"
+      ],
+      "originalObservation": "Memória apresenta “Preparar a próxima sessão” e explica que haverá prévia, mas o botão principal diz “Retomar deste checkpoint” ou “Resume from this checkpoint”. A preparação tem uma ação posterior “Criar sessão com contexto” e uma escolha separada para iniciar o agente."
+    },
+    {
+      "id": "P05-F05",
+      "profileId": "P05",
+      "severity": "média",
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G07",
+        "G16",
+        "G55"
+      ],
+      "primaryChangeId": "M03",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M03-C1",
+        "M03-C2",
+        "M03-C3",
+        "M03-C4",
+        "M03-C5"
+      ],
+      "requiredStates": [
+        "V04"
+      ],
+      "originalObservation": "Em Responsabilidades, o escopo é o arquivo atlas-route.ts enquanto o alvo do contexto no cabeçalho continua “atlas”. No mapa, o texto explica que inspecionar um objeto mantém o alvo e oferece “Usar como alvo do contexto”; essa explicação não aparece no mesmo nível na tela de responsabilidades."
+    },
+    {
+      "id": "P05-F06",
+      "profileId": "P05",
+      "severity": "média",
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G53",
+        "G54",
+        "G56",
+        "G57"
+      ],
+      "primaryChangeId": "M14",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M14-C1",
+        "M14-C2",
+        "M14-C3"
+      ],
+      "requiredStates": [
+        "V16"
+      ],
+      "originalObservation": "Memória é uma aba principal. Na tela Atividade, a localização aparece no breadcrumb e no título, mas não há item Atividade entre as abas principais nem link visível de Memória para os resultados de operações. Tools/Ferramentas permanece como entrada genérica; seu conteúdo fechado não foi verificado."
+    },
+    {
+      "id": "P05-F07",
+      "profileId": "P05",
+      "severity": "média",
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G47",
+        "G56"
+      ],
+      "primaryChangeId": "M04",
+      "relatedChangeIds": [],
+      "closureCriteriaRefs": [
+        "M04-C1",
+        "M04-C2",
+        "M04-C3",
+        "M04-C4",
+        "M04-C5"
+      ],
+      "requiredStates": [
+        "V07",
+        "V15"
+      ],
+      "originalObservation": "G47 informa que a operação não foi confirmada e pede conferir o motivo, porém “Motivo registrado” está recolhido e o botão azul “Criar sessão com contexto” permanece visível. Em G56, “Outcome not confirmed” também não identifica, no resumo, se houve recusa, falha ou apenas ausência de comprovante."
+    },
+    {
+      "id": "P05-F08",
+      "profileId": "P05",
+      "severity": "baixa",
+      "originalKind": "observed_issue",
+      "originalImageIds": [
+        "G02",
+        "G11",
+        "G53",
+        "G55",
+        "G56"
+      ],
+      "primaryChangeId": "M13",
+      "relatedChangeIds": [
+        "M11"
+      ],
+      "closureCriteriaRefs": [
+        "M13-C1",
+        "M13-C2",
+        "M13-C3",
+        "M13-C4",
+        "M11-C1",
+        "M11-C2",
+        "M11-C3",
+        "M11-C4"
+      ],
+      "requiredStates": [
+        "V10",
+        "V14",
+        "V15"
+      ],
+      "originalObservation": "A linguagem depende de termos como ownership, Governante, Advisory, “receipt of delivery to a session”, “Reading limits”, Reads e Holds. Na atividade, os campos pedem IDs de tarefa e sessão, sem alternativa nominal visível."
+    }
+  ],
+  "reportShape": {
+    "profileId": "Pxx",
+    "agent": "original canonical id",
+    "reviewMode": "informed_static_followup",
+    "productSource": "verified final product source",
+    "openedImageIds": [],
+    "findings": [
+      {
+        "id": "Pxx-Fxx",
+        "status": "statusVocabulary key",
+        "evidenceIds": [],
+        "observedChange": "",
+        "residual": "",
+        "sampleLimit": ""
+      }
+    ],
+    "newResidues": [],
+    "taskClaims": {
+      "T1": "NOT_VERIFIABLE",
+      "T2": "NOT_VERIFIABLE",
+      "individualSuccess": null,
+      "individualTimeSeconds": null
+    },
+    "summaryCounts": {},
+    "limitations": []
+  },
+  "preservedPriorReviews": {
+    "C3": "/workspace/scratch/aad0c8c8c61c/atlas-usability-notes/agent-findings-fix/final-review/profiles",
+    "C5": "No five-profile review was conducted for the failed C5 UI candidate."
+  }
+}

@@ -1,0 +1,47 @@
+.atw-perspectives {
+  display: flex;
+  min-inline-size: 0;
+  scrollbar-width: thin;
+  gap: 24px;
+  padding-inline: var(--atw-gutter);
+  border-block-end: 1px solid var(--mx-line);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: var(--atw-gutter);
+  background: color-mix(in srgb, var(--mx-modal) 55%, transparent);
+}
+.atw-perspectives button {
+  flex: none;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  padding: 9px 0 7px;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: transparent;
+  color: var(--mx-dim);
+  font: 500 var(--orchestra-font-size-lg) / 1.6 var(--mx-sans);
+  cursor: pointer;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.atw-perspectives button[aria-current="page"] {
+  color: var(--mx-strong);
+  border-color: var(--mx-blue);
+}
+.atw-perspectives button:hover:where(:not(:disabled, [aria-disabled="true"])) {
+  color: var(--mx-strong);
+}
+.atw-perspectives button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
+.atw-perspectives button:focus-visible {
+  outline: 2px solid var(--mx-blue);
+  outline-offset: -2px;
+}
+@container atlas-frame (max-width: 900px) {
+  .atw-perspectives {
+    gap: 20px;
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "kind": "r35-next-bottleneck-readonly-diagnosis",
+  "sourceRevision": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "snapshot": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+  "runId": 47133493251,
+  "state": "DIAGNOSTIC_ONLY_NO_CAUSAL_SPEEDUP_ESTABLISHED",
+  "conclusion": "O próximo alvo sustentado é decompor o caminho do snapshot antes dos headers e a cauda após seu responseEnd. O review não é a última resposta de rede em nenhum dos 102 pares. O tamanho de ~21 MB não demonstra rejeição da memo pelos limites configurados; admissão e hits reais não foram observados.",
+  "facts": {
+    "source": "review.initial.json e 102 amostras indexedFirstUsefulMap dos três recibos preservados",
+    "aggregateP95ms": {
+      "indexedFirstUsefulMap": {
+        "bitmap": 3446.4,
+        "dom": 3307.3
+      },
+      "cachedScope": {
+        "bitmap": 402.7,
+        "dom": 156.5
+      },
+      "localSelection": {
+        "bitmap": 428.6,
+        "dom": 194.9
+      }
+    },
+    "network": {
+      "rows": 102,
+      "perRowAtlasEndpoints": {
+        "snapshot": 1,
+        "review": 1,
+        "genesisKnowledge": 1
+      },
+      "snapshotBodyBytes": 21675423,
+      "reviewBodyBytes": 323,
+      "allSnapshotAndReviewStatus": 200,
+      "snapshotStartMs": {
+        "n": 102,
+        "min": 585.3000000000466,
+        "p50": 648.6999999999534,
+        "p95": 708.0999999999767,
+        "max": 761
+      },
+      "snapshotTTFBms": {
+        "n": 102,
+        "min": 1248.9000000000233,
+        "p50": 1317.6000000000931,
+        "p95": 1500.3000000000466,
+        "max": 1671.8999999999069
+      },
+      "snapshotBodyTransferMs": {
+        "n": 102,
+        "min": 55.200000000186265,
+        "p50": 80,
+        "p95": 110.19999999995343,
+        "max": 129.19999999995343
+      },
+      "snapshotResponseEndMs": {
+        "n": 102,
+        "min": 1955.2000000000698,
+        "p50": 2087.899999999907,
+        "p95": 2366.20000000007,
+        "max": 2479.100000000093
+      },
+      "reviewResponseEndAfterSnapshotCount": 0,
+      "reviewMinusSnapshotResponseEndMs": {
+        "n": 102,
+        "min": -1490.6999999999534,
+        "p50": -57.800000000046566,
+        "p95": -36.29999999993015,
+        "max": -5.400000000139698
+      },
+      "snapshotResponseEndToDomObservationMs": {
+        "n": 102,
+        "min": 296,
+        "p50": 336.60000000009313,
+        "p95": 1028.0999999998603,
+        "max": 1091.5
+      },
+      "postSnapshotGapOver800ms": 31,
+      "limits": "Os intervalos foram calculados por linha antes do nearest-rank. Não foram somados/subtraídos percentis. Resource buffer completeness não foi observado; não é uma rede completa nem relógio de paint."
+    },
+    "controller": "refresh aguarda snapshot e review em Promise.all antes de publicar o estado. Nesta amostra, a rede do review termina antes da rede do snapshot em 102/102 casos; o settlement/decoder de cada Promise não foi instrumentado.",
+    "handler": "makeAtlasSnapshotResponse é criado no construtor do grupo AtlasHandler e instalado como handler de atlas.snapshot; sua implementação sempre aguarda read() antes de testar admissão ou reutilização."
+  },
+  "admission": {
+    "configured": {
+      "responseBytes": 67108864,
+      "inputLogicalWeight": 134217728,
+      "inputMembers": 2000000,
+      "inputDepth": 128,
+      "leafProofs": 65536
+    },
+    "wireLimit": "21.675.423 bytes ficam abaixo de 67.108.864; esse teto, isoladamente, não explica ausência de reutilização.",
+    "historicalBodyArithmetic": {
+      "scope": "Corpo JSON completo R33, usado apenas para testar plausibilidade dos limites; não é captura do input de runtime R35.",
+      "bodyBytes": 21541294,
+      "bodySha256": "37156ed4c205300b75cb83c29eb97bb445af68a001696295f4d1d4421b9422e2",
+      "logicalWeight": 61991028,
+      "members": 651597,
+      "depth": 6,
+      "method": "Contagem offline conforme custos literais de plainData: UTF-16, 64 por objeto/array, propriedades e índices, length de array, wrapper 128/2. Não executa código do produto.",
+      "limit": "JSON não preserva prototypes/descriptors/frozen flags, referências ou propriedades omitidas pelo codec; portanto não prova eligibleInput nem eligibleIdentity."
+    },
+    "otherConditions": "Entrada plain, sem proxies/getters/ciclos, budgets, state=ok, identidade location/context/manifest/catalog/operação e policy; falha limpa a entry e retorna ao encoder canônico. Falha/interrupção, mudança de contexto/conteúdo, clone ou serialize também impedem reuso.",
+    "leafMemo": "Somente leaves de primitivas congeladas e identidades estáveis podem obter provas. O teto 65.536 interrompe novas provas, mas não rejeita a entry de resposta. Custo lógico é recobrado por ocorrência; leaf proof não elimina read() nem comparação dos containers/valores não memoizados.",
+    "observability": "Não há no artefato R35 contador de entry hit/miss, motivo de rejeição, custo real do input, leaf-proof hit ou saturação. HTTP 200, testes verdes, manifest estável e tamanho constante não provam hits."
+  },
+  "inferences": [
+    {
+      "claim": "O custo anterior aos headers permanece material (snapshot TTFB p50 1317,6 / p95 1500,3 ms), mas ResourceTiming não separa fila, native read, captura/hash, validação/equality ou serialização.",
+      "confidence": "alta para a janela observada; causa interna não medida"
+    },
+    {
+      "claim": "Mesmo com cache de resposta e catálogo elegíveis, read() preserva captura fresca: readArtifact lê o arquivo e calcula SHA-256 dos bytes antes de aceitar o digest/cache. O índice R35 registrado tem 433.581.859 bytes. Esse trabalho é candidato sustentado para instrumentação, não uma fração temporal comprovada.",
+      "confidence": "fonte e tamanho observados; contribuição de tempo inferida"
+    },
+    {
+      "claim": "A cauda responseEnd→DOM p95 1028,1 ms e 31/102 intervalos >800 ms sustenta instrumentar decode/JSON/schema/modelo/atualização e espera do probe no cliente. A janela não é medida de renderização pura nem prova de culpa de uma função.",
+      "confidence": "janela observada; atribuição interna em aberto"
+    },
+    {
+      "claim": "O TTFB grande do review de 323 bytes é compatível com contenção/fila enquanto snapshot trabalha. Como review termina antes do snapshot em todos os pares, retirar sua espera de rede não é a otimização prioritária sustentada por estes dados.",
+      "confidence": "ordem observada; explicação por fila apenas hipótese"
+    }
+  ],
+  "nextMinimumDiagnostic": {
+    "proposal": "Uma coleta Linux curta, com uma preparação e 3–6 leituras/navegações aquecidas correlacionadas, antes de outra campanha completa. Não foi iniciada nesta tarefa.",
+    "server": [
+      "Registrar duração de read() e seus estágios de captura/hash/catálogo.",
+      "Registrar decisão real de admissão (incluindo budget/motivo), hit/miss de entry e contadores de leaf proofs/hits/saturação.",
+      "Medir separadamente eligibleInput, equality, clone/freeze e serialize, preservando bytes, identidade e acesso fresco."
+    ],
+    "browser": [
+      "Correlacionar os endpoints snapshot/review com resolução do transporte e decode.",
+      "Capturar uma trace e marcadores de recebimento, fim de parse/schema, publicação/modelo e observação DOM; preservar se a cauda >800 ms não ocorrer."
+    ],
+    "decision": "Só depois escolher entre custo nativo obrigatório, admissão/reuso ou custo no cliente. Não aumentar limites nem enfraquecer leitura fresca com base apenas no corpo de ~21 MB; não repetir 306 observações para adivinhar a causa."
+  },
+  "evidence": {
+    "review": "r35-performance-audit/review.initial.json",
+    "receiptsRoot": "r35-performance-evidence/packages/app-shell/e2e/test-results/performance",
+    "responseSource": "r34-backend-review/candidate/packages/server/src/atlas-snapshot-response.ts",
+    "responseGitBlob": "6b9d250c58d58b113df93567db7c3a746702b3b0",
+    "controllerSource": "r35-final-files/packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+    "handler": {
+      "path": "packages/server/src/handlers/atlas.ts",
+      "gitBlob": "c6b8ad0ac890460cd348736264dcc1f4b384940d",
+      "ref": "b96c055f5f416b246773cc05c07f6239d888f9e0"
+    },
+    "readSource": {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-source.ts",
+      "gitBlob": "f00dc7637a4bdb34ec86874f0a58628649da71eb",
+      "ref": "b96c055f5f416b246773cc05c07f6239d888f9e0"
+    },
+    "catalogSource": {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog-index.ts",
+      "gitBlob": "19ed77008e13fa7f3ced93479c52c9132193b808",
+      "ref": "b96c055f5f416b246773cc05c07f6239d888f9e0"
+    },
+    "historicalBody": "/workspace/scratch/1d6e890bded1/snapshot-evidence/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-77fa7-esponses-production-channel-chromium/atlas-snapshot-body-1.json.gz"
+  },
+  "actions": {
+    "productChanged": false,
+    "ciStarted": false,
+    "productExecutedLocally": false,
+    "analysis": "Somente leitura de fontes, JSON/gzip e aritmética offline."
+  }
+}

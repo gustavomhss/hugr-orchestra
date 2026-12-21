@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "atlas-knowledge-20261205-r1",
+  "productSource": "38c312d7a25e67715be2253426bb6dd96651c07c",
+  "participantCount": 5,
+  "taskIds": [
+    "K1"
+  ],
+  "taskLimitMs": 480000,
+  "successThresholdPerTask": 4,
+  "participantMethod": "fresh-independent-agent-contexts",
+  "interaction": "live-production-ui-and-native-http-in-linux-actions",
+  "transport": "authenticated-github-contents-command-observation",
+  "timing": "CI wall clock including transport and agent deliberation; no retrospective subtraction",
+  "firstAttemptImmutable": true,
+  "knowledgeStore": "DECLARED_EVALUATION_KNOWLEDGE_CORPUS",
+  "historicalStoreRecovered": false,
+  "data": {
+    "commit": "2a970c0b4c894f589ebe9c696cf0f811410301b0",
+    "path": "evaluation/knowledge-corpus.json",
+    "sha256": "0ac8d621e852f2e4d96807ee68ecb9d8f02a0275fc7ee0dbe4a53fd215de56f6",
+    "bytes": 3119
+  },
+  "stages": {
+    "atlas-knowledge-check": {
+      "mode": "preflight",
+      "participants": [
+        "P01"
+      ],
+      "participantAttempts": false
+    },
+    "atlas-knowledge-run": {
+      "mode": "live",
+      "participants": [
+        "P01",
+        "P02",
+        "P03"
+      ]
+    },
+    "atlas-knowledge-resume": {
+      "mode": "live",
+      "participants": [
+        "P04",
+        "P05"
+      ]
+    }
+  },
+  "state": "FROZEN_PRECOLLECTION"
+}

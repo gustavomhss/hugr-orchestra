@@ -30,14 +30,49 @@ export type Confirmed = {
   readonly evidence: MaestroEvent.Review.Evidence
 }
 
-export function validate(reply: string, expected: {
+type Expected = {
   readonly routing: ReviewRouting.Record
   readonly scope: { readonly base: string; readonly head: string; readonly files: number; readonly changedLines: number }
   readonly verdictRequired?: boolean
   readonly confirmed?: ReadonlyArray<Confirmed>
   readonly checkFacts: ReviewChecksV2.Facts
-}): ReviewResultV2.Card {
-  const card = ReviewResultV2.parse(reply)
+}
+
+export function validate(reply: string, expected: Expected) {
+  return validateCard(ReviewResultV2.parse(reply), expected)
+}
+
+export function validatePRDraft(reply: string, expected: Omit<Expected, "verdictRequired"> & { readonly budgetLimited?: boolean; readonly candidate?: string }) {
+  if (expected.routing.profile.id !== "pr") throw new ValidationError("routing-mismatch")
+  const draft = ReviewResultV2.parsePRDraft(reply, {
+    routing: expected.routing, scope: expected.scope, checks: expected.checkFacts.checks,
+    ...(expected.candidate ? { candidate: expected.candidate } : {}),
+  })
+  const required = { ...expected, verdictRequired: true }
+  if (!expected.budgetLimited) return validateCard(draft, required)
+
+  // Only the persisted host limit can take this path. A bare summary cannot become
+  // a verdict. Validate any supplied structured evidence before retaining it.
+  const tier = ReviewRouting.tier(expected.routing)
+  if (!draft && (reply.includes("```" + ReviewResultV2.TAG) || tier !== "quick")) throw new ValidationError("malformed-card")
+  const prior = draft && validateCard(draft, required)
+  const blocker = { kind: "review-budget", reason: "Host stopped review at the execution limit before completion." }
+  // Apply the strict wire schema on first delivery too. Retained facts are
+  // schema-decoded on read, so nested routing keys have the same order on replay.
+  const blocked = Schema.decodeUnknownSync(ReviewResultV2.Card)({
+    outcome: "blocked", profile: "pr", tier, scope: expected.scope, routing: expected.routing,
+    overlays: expected.routing.overlays.map((overlay) => overlay.id),
+    checks: expected.checkFacts.checks, blockers: [...(prior?.blockers ?? expected.checkFacts.blockers), blocker],
+    findings: prior?.findings ?? [], questions: prior?.questions ?? [], handoffs: prior?.handoffs ?? [],
+    coverage: { ...(prior?.coverage ?? { examined: [] }),
+      notExamined: [...(prior?.coverage.notExamined ?? []), { item: "Completion of PR review", reason: "budget" }] },
+    risks: [...(prior?.risks ?? []), "Incomplete review. No verdict is authorized."],
+    nextActions: prior?.nextActions ?? [],
+  }, { onExcessProperty: "error" })
+  return validateCard(blocked, required)
+}
+
+function validateCard(card: ReviewResultV2.Card | undefined, expected: Expected): ReviewResultV2.Card {
   if (!card) throw new ValidationError("malformed-card")
   if (
     !isDeepStrictEqual(card.routing, expected.routing) ||

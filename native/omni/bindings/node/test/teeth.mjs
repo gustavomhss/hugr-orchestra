@@ -6,7 +6,7 @@
 
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, runTests } from "./mini.mjs";
@@ -198,6 +198,17 @@ test("a refused claim leaves the old consumer in place, and a gap ends the parti
 });
 
 test("harness failures are never pending: every scenario mistake fails the suite, wherever it is", async () => {
+  const steps = [{ run: ["x"] }];
+  assert.ok(load(steps).applies("windows", "ts", "x64"));
+  assert.ok(load(steps).applies("windows", "ts", "arm64"));
+  const scoped = load(steps, { os: ["windows"], arch: ["arm64"], langs: ["ts"] });
+  assert.ok(scoped.applies("windows", "ts", "arm64"));
+  assert.equal(scoped.applies("windows", "ts"), process.arch === "arm64");
+  assert.ok(!scoped.applies("windows", "ts", "x64"));
+  assert.ok(!scoped.applies("linux", "ts", "arm64"));
+  assert.ok(!scoped.applies("windows", "rust", "arm64"));
+  for (const arch of ["x64", [], ["x86_64"], [null]]) assert.throws(() => load(steps, { arch }), /arch must/);
+
   const dir = mkdtempSync(join(tmpdir(), "omni-teeth-"));
   // The library cannot start this program: a product failure, so a pending item stops there as `pending`.
   const fails = '{"spawn": ["/omni-no-such-dir/omni-nope"], "options": {"pty": true}, "as": "c"}';
@@ -250,6 +261,29 @@ test("the ledger: a pending item that passes, an unknown ID, a repeated ID and a
 });
 
 test("the regex table check can fail, and the engine is the subset (JS `u` flag, by code point)", () => {
+  const clean = (arch) => {
+    const id = "C-ENV-01.windows-clean-" + arch;
+    const file = new URL("../../../conformance/scenarios/" + id + ".json", import.meta.url);
+    return pattern(new Scenario(readFileSync(file, "utf8"), id).json.steps[0].expect.stdout.regex);
+  };
+  const x64 = clean("x64");
+  const arm64 = clean("arm64");
+  const env = (extra = "") => '{"OMNI_ONLY":"1"' + extra + ',"SystemRoot":"C:/Windows"}\n';
+  const architecture = ',"PROCESSOR_ARCHITECTURE":"ARM64"';
+  assert.ok(x64.test(env()) && arm64.test(env()));
+  assert.ok(!x64.test(env(architecture)) && arm64.test(env(architecture)));
+  for (const extra of [
+    ',"PROCESSOR_ARCHITECTURE":"AMD64"',
+    ',"processor_architecture":"ARM64"',
+    ',"USERPROFILE":"unexpected"',
+    ',"PROCESSOR_ARCHITECTURE":"ARM64","USERPROFILE":"unexpected"',
+    architecture + architecture,
+  ]) {
+    assert.ok(!x64.test(env(extra)) && !arm64.test(env(extra)), extra);
+  }
+  assert.ok(!arm64.test(env(architecture) + "\n"));
+  assert.ok(!arm64.test("prefix " + env(architecture)));
+
   assert.equal(checkTable({ accepted: [{ pattern: "^a$", match: ["a"], nomatch: ["b"], group1: {} }], refused: ["(?=a)"] }).length, 0);
   const bad = checkTable({ accepted: [{ pattern: "^(a)$", match: ["b"], nomatch: ["a"], group1: { a: "x" } }, { pattern: "\\s" }], refused: ["^a$"] });
   assert.equal(bad.length, 5, bad.join("\n"));

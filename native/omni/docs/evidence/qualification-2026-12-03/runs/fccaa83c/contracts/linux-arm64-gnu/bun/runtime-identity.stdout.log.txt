@@ -1,0 +1,1 @@
+{"name":"bun","os":"linux","cpu":"arm64","version":"1.4.5","execPath":"/home/runner/work/_temp/omni-ci-runtimes.gcrLT9/node_modules/bun/bin/bun.exe"}

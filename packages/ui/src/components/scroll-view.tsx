@@ -96,6 +96,22 @@ export function scrollTopFromThumbPointer(input: {
   return (thumbTop / maxThumbTop) * Math.max(0, input.scrollHeight - (input.scrollClientHeight ?? input.clientHeight))
 }
 
+/** Keep the custom thumb inside its actual track, including short nested panels. */
+export function scrollThumbMetrics(input: {
+  scrollTop: number
+  scrollHeight: number
+  clientHeight: number
+  trackHeight: number
+}) {
+  const padding = 8
+  const usable = input.trackHeight - padding * 2
+  const maxScroll = input.scrollHeight - input.clientHeight
+  if (usable < 2 || maxScroll <= 0 || input.clientHeight <= 0) return
+  const height = Math.min(usable, Math.max((input.clientHeight / input.scrollHeight) * usable, Math.min(32, usable / 2)))
+  const progress = Math.max(0, Math.min(1, input.scrollTop / maxScroll))
+  return { height, top: padding + progress * (usable - height) }
+}
+
 export function ScrollView(props: ScrollViewProps) {
   const i18n = useI18n()
   const merged = mergeProps({ orientation: "vertical", thumbVisibility: "hover" }, props)
@@ -174,31 +190,15 @@ export function ScrollView(props: ScrollViewProps) {
     if (!viewportRef) return
     const { scrollTop, scrollHeight, clientHeight } = viewportRef
 
-    if (scrollHeight <= clientHeight || scrollHeight === 0) {
+    const metrics = scrollThumbMetrics({
+      scrollTop, scrollHeight, clientHeight,
+      trackHeight: thumbMount()?.clientHeight ?? clientHeight,
+    })
+    if (!metrics) {
       setState("showThumb", false)
       return
     }
-
-    setState("showThumb", true)
-    const trackPadding = 8
-    const trackClientHeight = thumbMount()?.clientHeight || clientHeight
-    const trackHeight = trackClientHeight - trackPadding * 2
-
-    const minThumbHeight = 32
-    // Calculate raw thumb height based on ratio
-    let height = (clientHeight / scrollHeight) * trackHeight
-    height = Math.max(height, minThumbHeight)
-
-    const maxScrollTop = scrollHeight - clientHeight
-    const maxThumbTop = trackHeight - height
-
-    const top = maxScrollTop > 0 ? (scrollTop / maxScrollTop) * maxThumbTop : 0
-
-    // Ensure thumb stays within bounds (shouldn't be necessary due to math above, but good for safety)
-    const boundedTop = trackPadding + Math.max(0, Math.min(top, maxThumbTop))
-
-    setState("thumbHeight", height)
-    setState("thumbTop", boundedTop)
+    setState({ showThumb: true, thumbHeight: metrics.height, thumbTop: metrics.top })
   }
 
   onMount(() => {
@@ -302,31 +302,32 @@ export function ScrollView(props: ScrollViewProps) {
 
     const scrollAmount = viewportRef.clientHeight * 0.8
     const lineAmount = 40
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
 
     switch (next) {
       case "page-down":
         e.preventDefault()
-        viewportRef.scrollBy({ top: scrollAmount, behavior: "smooth" })
+        viewportRef.scrollBy({ top: scrollAmount, behavior })
         break
       case "page-up":
         e.preventDefault()
-        viewportRef.scrollBy({ top: -scrollAmount, behavior: "smooth" })
+        viewportRef.scrollBy({ top: -scrollAmount, behavior })
         break
       case "home":
         e.preventDefault()
-        viewportRef.scrollTo({ top: 0, behavior: "smooth" })
+        viewportRef.scrollTo({ top: 0, behavior })
         break
       case "end":
         e.preventDefault()
-        viewportRef.scrollTo({ top: viewportRef.scrollHeight, behavior: "smooth" })
+        viewportRef.scrollTo({ top: viewportRef.scrollHeight, behavior })
         break
       case "up":
         e.preventDefault()
-        viewportRef.scrollBy({ top: -lineAmount, behavior: "smooth" })
+        viewportRef.scrollBy({ top: -lineAmount, behavior })
         break
       case "down":
         e.preventDefault()
-        viewportRef.scrollBy({ top: lineAmount, behavior: "smooth" })
+        viewportRef.scrollBy({ top: lineAmount, behavior })
         break
     }
   }

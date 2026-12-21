@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/atlas_r18_review",
+  "observedAt": "2026-12-02T00:43:40.111116+00:00",
+  "status": "PASS_STATIC_ONLY",
+  "baseSource": "ace4a20179d7fc0142ecd71318e28548eb83c4af",
+  "candidateSource": "Working tree change pending publication; bound to the file SHA256 below.",
+  "file": {
+    "path": "packages/core/test/atlas-generated-artifact.test.ts",
+    "beforeSha256": "1a9d27d7a5b60368d87ba44b9a4ecb8f4480b92d662aef258c324d1e3c78fc15",
+    "afterSha256": "a57a1450b0748595de2e3b6cf1c56a3597161b5bc7559125f68119b708f3f500"
+  },
+  "patch": {
+    "path": "/workspace/scratch/2d1e0de37a31/r21-boundary-producer-inventory.patch",
+    "bytes": 1271,
+    "sha256": "146e444933e5999e6426c0db8f0dc8600ef6713d6439e2e1eefbb2fb117e8b90"
+  },
+  "scope": "Exactly two source-line changes: add genesis-knowledge to the shared generated inventory and require 24 before hashes.",
+  "checks": {
+    "onlyIntendedTwoLineChange": true,
+    "inventoryCount": 24,
+    "inventoryUnique": true,
+    "inventoryEqualsAllPackageExportTargetsPlusSurfaceFragments": true,
+    "sharedInventoryUsedForBeforeFirstSecondCopyAndFinalVerification": true,
+    "requestPredicateUnchanged": true,
+    "workflowUnchanged": true,
+    "testAndChildBudgetsUnchanged": true,
+    "firstEqualsSecondStillRequired": true,
+    "officialCheckGeneratedStillRequired": true,
+    "artifactFilesEqualsSecondStillRequired": true,
+    "sourceAndLockHashesStillRechecked": true,
+    "cleanupJoinedStillRequiredForQualified": true,
+    "bootstrapBeforeMayDifferFromFirst": true
+  },
+  "inventory": [
+    "src/generated/boundary.d.ts",
+    "src/generated/boundary.js",
+    "src/generated/context.d.ts",
+    "src/generated/context.js",
+    "src/generated/genesis-knowledge.d.ts",
+    "src/generated/genesis-knowledge.js",
+    "src/generated/materialize.d.ts",
+    "src/generated/materialize.js",
+    "src/generated/mine.d.ts",
+    "src/generated/mine.js",
+    "src/generated/native-header.d.ts",
+    "src/generated/native-header.js",
+    "src/generated/native-memory.d.ts",
+    "src/generated/native-memory.js",
+    "src/generated/record-log.d.ts",
+    "src/generated/record-log.js",
+    "src/generated/record.d.ts",
+    "src/generated/record.js",
+    "src/generated/surface-host.d.ts",
+    "src/generated/surface-impact.d.ts",
+    "src/generated/surface-read.d.ts",
+    "src/generated/surface-workspace.d.ts",
+    "src/generated/surface.d.ts",
+    "src/generated/surface.js"
+  ],
+  "unchangedControls": [
+    {
+      "path": "packages/core/test/atlas-quality.test.ts",
+      "unchangedFromR20": true
+    },
+    {
+      "path": "packages/core/test/fixture/atlas-generated-request.ts",
+      "unchangedFromR20": true
+    },
+    {
+      "path": "modules/atlas/boundary/script/build.ts",
+      "unchangedFromR20": true
+    },
+    {
+      "path": "modules/atlas/boundary/test/build.test.ts",
+      "unchangedFromR20": true
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "unchangedFromR20": true
+    }
+  ],
+  "limits": [
+    "This is source inspection and deterministic metadata comparison, not a test or build execution.",
+    "The changed wrapper itself still requires a successful hosted run on the future candidate.",
+    "Earlier R5 artifacts legitimately contained 22 files; this review does not retroactively relabel those artifacts as 24.",
+    "A later final-source build.test.ts remains necessary to prove the committed 24 files reproduce the official generator."
+  ],
+  "localProductExecuted": false,
+  "localTestsExecuted": false,
+  "repositoryEditedByReviewer": false,
+  "runsDispatched": 0
+}

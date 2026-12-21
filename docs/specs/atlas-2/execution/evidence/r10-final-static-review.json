@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_WITH_EXISTING_WARNINGS",
+  "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+  "sourceTree": "ee4a080d79559e67e0fca63d178681176e4657e5",
+  "scope": "Final product/test source plus staged execution documentation; the receipt itself only records these checks. No local tests were executed.",
+  "localTestsExecuted": false,
+  "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+  "contractFiles": [
+    {
+      "path": "docs/specs/atlas-2/PLAN.md",
+      "sha256": "3ef34d4cbe90b0503321c3b727c681fdbabe6394c990805f7009bb4d417b71c3",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/atlas-2/CONTRACTS.md",
+      "sha256": "38135696f5145805cd84021e57b0b4029988cc2cdf707d443a9170555a54409b",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/atlas-2/acceptance.json",
+      "sha256": "195f0b226c716cddffe5741b8b0dc896851b8466aa8426f2cb138a64ba1d4a49",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/atlas-2/README.md",
+      "sha256": "2a856414ff26bf2587e458dd3e7156934448766aa7b4aebe343c840748f8f9cf",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/atlas-2/REVIEW.md",
+      "sha256": "9e3be3db4af15fb05bcf288b646229fe130c63ae2e9f07004ec86800b4dcd73f",
+      "unchanged": true
+    }
+  ],
+  "acceptedBaseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+  "baseFilesUnchanged": [
+    "docs/specs/atlas-2/execution/BASE.md",
+    "docs/specs/atlas-2/execution/base-status.json"
+  ],
+  "guards": {
+    "status": "PASS_WITH_WARNINGS",
+    "base": "origin/dev",
+    "baseCommit": "b93b5163afa98296b3682cbdac7159d5cd2df70c",
+    "rules": 78,
+    "changedPaths": 380,
+    "gateFindings": 0,
+    "warnings": 10,
+    "errors": 0,
+    "warningsIdenticalToR6": true,
+    "log": {
+      "path": "r10-guards.log",
+      "sha256": "ea8a3aa54153a3bb9ad425ce0a957017f8bebaad40f5c8ef8950992bf8373407",
+      "bytes": 1913
+    }
+  },
+  "godfile": {
+    "status": "PASS_WITH_EXISTING_WARNINGS",
+    "files": 6698,
+    "warnings": 354,
+    "errors": 0,
+    "log": {
+      "path": "r10-godfile.log",
+      "sha256": "6d8c1181f3adb7fb84a43712277aa99aac5752af8ffd6db293b8f418e8dd6923",
+      "bytes": 33167
+    }
+  },
+  "spawnImports": {
+    "status": "PASS",
+    "files": 4554,
+    "allowedSites": 66,
+    "log": {
+      "path": "r10-spawn-imports.log",
+      "sha256": "6b152f049e9595f84ad5dba5384da9f0944ef98c154fddfa944c0e414108ae25",
+      "bytes": 97
+    }
+  },
+  "diffCheck": "PASS",
+  "executionJsonParse": "PASS",
+  "newGuardExceptions": false,
+  "thresholdChanges": false
+}

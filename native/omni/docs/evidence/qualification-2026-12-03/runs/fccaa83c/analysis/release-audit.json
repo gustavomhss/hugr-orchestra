@@ -1,0 +1,59 @@
+{
+  "schema": "hugr-omni-derived-release-audit-v1",
+  "qualifying": false,
+  "runId": "47140961132",
+  "jobId": "144376014554",
+  "sourceHead": "fccaa83c516526669962e574e12685ad684574e6",
+  "status": "failed-before-runtime-gates",
+  "failure": {
+    "step": "clippy",
+    "code": "E0308",
+    "file": "crates/omni-supervisor/tests/unix_spawn_signals.rs",
+    "line": 136,
+    "detail": "New test compares ProcEntry.pid (u32) with helper Tree.pid (i32)."
+  },
+  "passedCanonicalSteps": [
+    "file-size guard",
+    "file-size guard (own tests)",
+    "plan sections",
+    "rustfmt",
+    "surface checks (own tests)",
+    "K4 receipt controls",
+    "service docs receipt controls",
+    "session cgroup oracle controls",
+    "installed loader policy controls (simulated platforms)",
+    "surface parity",
+    "binding surface",
+    "guarantees ledger",
+    "docs blocks (static)",
+    "skills",
+    "skill blocks (static)",
+    "tsc",
+    "tsc (tests)",
+    "service CLI",
+    "K4 existing QA runner"
+  ],
+  "failedCanonicalStep": "clippy",
+  "notReached": [
+    "cargo test including unix_spawn_signals GNU",
+    "musl supervisor suite including unix_spawn_signals",
+    "K4 original",
+    "installed SDK Node/Bun/Deno",
+    "executed docs and skills"
+  ],
+  "artifact": {
+    "releaseArtifactUploaded": false,
+    "evidence": "Upload step reports No files were found and No artifacts will be uploaded; artifact API lists only registry artifact at this audit point."
+  },
+  "originalLog": {
+    "file": "release-job.txt",
+    "bytes": 137673,
+    "sha256": "60b8d5442a224b9c5d7f344fe9b581d6e8f097aac6afed807852551d84958e56"
+  },
+  "proposedCorrection": "Checked u32::try_from(held.pid).unwrap() in the new test comparison only; not applied at audit time.",
+  "limits": [
+    "No new performance result exists for r18.",
+    "Production snapshot behavior is not qualified by this early failure.",
+    "No local product, formatter, build or test execution."
+  ]
+}

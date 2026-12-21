@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import type { ExecutionHost } from "@orchestra/core/session/runner"
+import { HostedDelivery, type ExecutionHost } from "@orchestra/core/session/runner"
 import { ClaudeCodeDelivery } from "../src/v2/delivery"
 import { user } from "./v2-host.fixture"
 
@@ -65,4 +65,17 @@ test("an invalid persisted cursor fails closed rather than replaying an uncertai
   expect(() => ClaudeCodeDelivery.select(history([{ seq: 1, id: "msg_a" }]), {
     delivery: { version: 1, through: "corrupt", exceptions: [] },
   })).toThrow("refusing to replay")
+})
+
+
+test("the compatibility entrypoint uses the same durable cursor as the shared helper", () => {
+  const turn = history([{ seq: 2, id: "msg_one" }, { seq: 5, id: "msg_two" }])
+  const stored = { sessionId: "legacy", delivered: ["msg_one"], unrelated: { retained: true } }
+  const shared = HostedDelivery.select(turn, stored)
+  const legacy = ClaudeCodeDelivery.select(turn, stored)
+  expect(legacy.pending).toEqual(shared.pending)
+  expect(legacy.unsent).toEqual(shared.unsent)
+  expect(legacy.updates).toEqual(shared.updates)
+  expect(legacy.acknowledge(stored, ["msg_two"])).toEqual(shared.acknowledge(stored, ["msg_two"]))
+  expect(() => ClaudeCodeDelivery.select(turn, { delivery: { version: 2 } })).toThrow("Claude Code delivery cursor is invalid")
 })

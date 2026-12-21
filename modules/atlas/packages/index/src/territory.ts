@@ -76,6 +76,14 @@ const globToRegExp = (glob: string): RegExp => {
 /** Does `path` match `glob`? `**` spans path separators, `*` a single segment. */
 export const pathMatchesGlob = (path: string, glob: string): boolean => globToRegExp(glob).test(path)
 
+/** Compile once per catalog read. Stable sorting preserves the declaration-order tie break of assign. */
+export function compileTerritoryIndex(manifest: Manifest) {
+  const rules = manifest.territories.flatMap((territory, index) =>
+    territory.globs.map((glob) => ({ index, pattern: globToRegExp(glob), prefix: globLiteralPrefixLen(glob) })),
+  ).sort((a, b) => b.prefix - a.prefix)
+  return (path: string) => rules.find((rule) => rule.pattern.test(path))?.index ?? null
+}
+
 const dirname = (p: string): string => {
   const i = p.lastIndexOf("/")
   return i === -1 ? "" : p.slice(0, i)

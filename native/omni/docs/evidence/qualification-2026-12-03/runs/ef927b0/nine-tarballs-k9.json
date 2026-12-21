@@ -1,0 +1,89 @@
+{
+  "source": "ef927b0d4455219a1495f7df6720a9c0c1f4ea5f",
+  "main": {
+    "artifact": 15775668220,
+    "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f",
+    "bytes": 33942
+  },
+  "targets": {
+    "darwin-arm64": {
+      "package": "hugr-omni-darwin-arm64",
+      "artifact": 15776343403,
+      "sha256": "2b39e1de4dfb0ddf40fec4eb1cbe0c35b2fcbb05a9e77579c0668c3051992e98",
+      "runtimes": {
+        "node": "22.23.5",
+        "bun": "1.4.5",
+        "deno": "2.9.6"
+      }
+    },
+    "darwin-x64": {
+      "package": "hugr-omni-darwin-x64",
+      "artifact": 15776859602,
+      "sha256": "a29c83e44bc00c9c7f83fe65eaa2147f623fc216b91f9934d60264d26107671d",
+      "runtimes": {
+        "node": "22.23.2",
+        "bun": "1.4.5",
+        "deno": "2.9.6"
+      }
+    },
+    "win32-x64-msvc": {
+      "package": "hugr-omni-win32-x64-msvc",
+      "artifact": 15776709712,
+      "sha256": "231bf77a10381305b9bd3d09b7d30b884989baa0b3677523083c16ee553e7dbc",
+      "runtimes": {
+        "node": "22.23.5",
+        "bun": "1.4.5",
+        "deno": "2.9.6"
+      }
+    },
+    "win32-arm64-msvc": {
+      "package": "hugr-omni-win32-arm64-msvc",
+      "artifact": 15774174836,
+      "sha256": "58555f7e0106874c988a37ee2651724c438845a150368cf5b52f039db0007281",
+      "runtimes": {
+        "node": "22.23.5",
+        "bun": "1.4.5",
+        "deno": "2.9.6"
+      }
+    },
+    "linux-x64-gnu": {
+      "package": "hugr-omni-linux-x64-gnu",
+      "artifact": 15777705140,
+      "sha256": "ced01f94b4b7c5c07e5dca9f73b3d045ebbdec1d1d989c3d6ac11d80a60d91b4",
+      "runtimes": {
+        "node": "22.23.5",
+        "bun": "1.4.5",
+        "deno": "2.9.6"
+      }
+    },
+    "linux-x64-musl": {
+      "package": "hugr-omni-linux-x64-musl",
+      "artifact": 15777540309,
+      "sha256": "98110d7c5099f4d95242918674c8390742ae864fa0ee10d12baef10640ec777f",
+      "runtimes": {
+        "node": "22.23.5",
+        "bun": "1.4.5"
+      }
+    },
+    "linux-arm64-musl": {
+      "package": "hugr-omni-linux-arm64-musl",
+      "artifact": 15775244290,
+      "sha256": "0c8b2bad27cd67602600dd6a9dbabcec9b8f6a25017aff5284c4df825ff6a752",
+      "runtimes": {
+        "node": "22.23.5",
+        "bun": "1.4.5"
+      }
+    },
+    "linux-arm64-gnu": {
+      "package": "hugr-omni-linux-arm64-gnu",
+      "artifact": 15774878657,
+      "sha256": "56293389ed11202d573f95b1b0fd1808f0f43cde0292a650706f2c6cb51d5a78",
+      "runtimes": {
+        "node": "22.23.5",
+        "bun": "1.4.5",
+        "deno": "2.9.6"
+      }
+    }
+  },
+  "scope": "Exact tarball combination and K9 installed quickstarts only"
+}

@@ -137,7 +137,7 @@ test("owned and shared startup preserve cancellation and the shell state root wh
   expect(resolver).toMatch(/finishCliResolution\(\s*artifact,/)
   expect(resolver).toContain("cliStateHomes(")
   expect(source).toMatch(/resolveCliBinary\(logger,\s*await shellStateHome\(\),\s*signal\)/)
-  const main = await readFile(new URL("./index.ts", import.meta.url), "utf8")
+  const main = await readFile(new URL("./desktop-main.ts", import.meta.url), "utf8")
   expect(main).toMatch(/resolveOwnedCli\(logger,\s*\(\) => shellEnvReady\.then\(\(shellEnv\) => shellEnv\?\.XDG_STATE_HOME\),\s*signal\)/)
   expect(main).toContain("shellEnvReady.then(() => sidecarLaunchEnv(")
   expect(main).toMatch(/startBackgroundCli\(logger,\s*shellEnv\?\.XDG_STATE_HOME,\s*signal\)/)

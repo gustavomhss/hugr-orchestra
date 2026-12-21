@@ -5,16 +5,18 @@ import { fileURLToPath } from "node:url"
 import { compile, emitPromise } from "@orchestra/httpapi-codegen"
 import { ClientApi, endpointNames, groupNames, omitEndpoints } from "../src/contract"
 
-test("named Session outputs preserve the endpoint's encoded types", async () => {
+test("named Session and Atlas outputs preserve the endpoint's encoded types", async () => {
   const root = fileURLToPath(new URL("../", import.meta.url))
   const dir = await mkdtemp(join(root, "test/.type-conformance-"))
   const contract = compile(ClientApi, { groupNames, endpointNames, omitEndpoints })
   const structural = emitPromise({
     groups: contract.groups
-      .filter((group) => group.identifier === "sessions")
+      .filter((group) => ["sessions", "atlas"].includes(group.identifier))
       .map((group) => ({
         ...group,
-        endpoints: group.endpoints.filter((endpoint) => ["events", "history"].includes(endpoint.operation.name)),
+        endpoints: group.endpoints.filter((endpoint) =>
+          ["events", "history", "workspaceImpact"].includes(endpoint.operation.name),
+        ),
       })),
   }).files.find((file) => file.path === "types.ts")
   expect(structural).toBeDefined()
@@ -25,11 +27,22 @@ test("named Session outputs preserve the endpoint's encoded types", async () => 
     await Bun.write(join(dir, "tsconfig.json"), JSON.stringify({ extends: "../../tsconfig.json", include: ["*.ts"] }))
     await Bun.write(
       join(dir, "proof.ts"),
-      `import type { SessionsEventsOutput, SessionsHistoryOutput } from "../../src/generated/types"
+      `import type { SessionsEventsOutput, SessionsHistoryOutput, AtlasWorkspaceImpactOutput } from "../../src/generated/types"
 import type { SessionEventEncoded } from "../../src/wire"
 type Assert<T extends true> = T
 type StructuralEvents = import("./structural").SessionsEventsOutput
 type StructuralHistory = import("./structural").SessionsHistoryOutput
+type StructuralImpact = import("./structural").AtlasWorkspaceImpactOutput
+export type ImpactForward = Assert<[AtlasWorkspaceImpactOutput] extends [StructuralImpact] ? true : false>
+export type ImpactBackward = Assert<[StructuralImpact] extends [AtlasWorkspaceImpactOutput] ? true : false>
+type ImpactReport = Extract<AtlasWorkspaceImpactOutput["data"], { readonly state: "ok" }>
+export type ImpactReportPresent = Assert<[ImpactReport] extends [never] ? false : true>
+type OrientationKind = NonNullable<ImpactReport["orientations"]>[number]["kind"]
+type DeliveryOperation = NonNullable<ImpactReport["deliveries"]>[number]["operationId"]
+export type ImpactOrientation = Assert<OrientationKind extends "own-pack" | "memory-record" ? true : false>
+export type ImpactOrientationKinds = Assert<"own-pack" | "memory-record" extends OrientationKind ? true : false>
+export type ImpactReceipt = Assert<DeliveryOperation extends string ? true : false>
+export type ImpactReceiptId = Assert<string extends DeliveryOperation ? true : false>
 export type EventsForward = Assert<[SessionsEventsOutput] extends [StructuralEvents] ? true : false>
 export type EventsBackward = Assert<[StructuralEvents] extends [SessionsEventsOutput] ? true : false>
 export type EventsCanonical = Assert<[SessionsEventsOutput] extends [SessionEventEncoded] ? true : false>

@@ -1,0 +1,332 @@
+{
+  "sha": "ec8785f3547da4436ff30a27d9d33bfaffde2215",
+  "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/ec8785f3547da4436ff30a27d9d33bfaffde2215",
+  "tree": [
+    {
+      "path": ".atlas",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "444b296cce40bbea83476cc24d5f8fb1c273b409",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/444b296cce40bbea83476cc24d5f8fb1c273b409"
+    },
+    {
+      "path": ".claude",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d415b0bd6f3925a4ad97f577a20ae029cc011c4e",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/d415b0bd6f3925a4ad97f577a20ae029cc011c4e"
+    },
+    {
+      "path": ".dockerignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "487e9eb94ae2a3df6f55310fe6225f5e63f66bb2",
+      "size": 117,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/487e9eb94ae2a3df6f55310fe6225f5e63f66bb2"
+    },
+    {
+      "path": ".editorconfig",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aada95f26a8221428758ea0b22f886f3e5a8da8b",
+      "size": 136,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/aada95f26a8221428758ea0b22f886f3e5a8da8b"
+    },
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c646b670d6c1dc4e834a823ee7fa086dba61cabc",
+      "size": 3500,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/c646b670d6c1dc4e834a823ee7fa086dba61cabc"
+    },
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d8a353ac6f6b92f3cc817d5be44b973de50a0d2b",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/d8a353ac6f6b92f3cc817d5be44b973de50a0d2b"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f87b0cd6e00813278e36474cf332bae735394518",
+      "size": 1037,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/f87b0cd6e00813278e36474cf332bae735394518"
+    },
+    {
+      "path": ".gitleaksignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc01a286fb70faa6d30cf42b60de097e3ffe4c1d",
+      "size": 506,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/cc01a286fb70faa6d30cf42b60de097e3ffe4c1d"
+    },
+    {
+      "path": ".orchestra",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5401c3adc992d2384172a5a3c84cb70b9fb3d9a0",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/5401c3adc992d2384172a5a3c84cb70b9fb3d9a0"
+    },
+    {
+      "path": ".oxlintrc.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4dce1ec7a1dcd8f9837d9f0b047bda69769ce414",
+      "size": 2077,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/4dce1ec7a1dcd8f9837d9f0b047bda69769ce414"
+    },
+    {
+      "path": ".prettierignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dc65965b09963d0c3409d1accf4408d1139f84a5",
+      "size": 679,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/dc65965b09963d0c3409d1accf4408d1139f84a5"
+    },
+    {
+      "path": ".sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": ".vscode",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a23e0817e01d9c3d8f54220e41685bd81ce20367",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/a23e0817e01d9c3d8f54220e41685bd81ce20367"
+    },
+    {
+      "path": ".zed",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4e70a233bdfd8abac9d81d421ccdce58e409c882",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/4e70a233bdfd8abac9d81d421ccdce58e409c882"
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "size": 16583,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/643ec9f8f960895b2e3294f7f2cc25db6f8488e4"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44f70c2cf4238c02ba440096a75253737316aa60",
+      "size": 18670,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/44f70c2cf4238c02ba440096a75253737316aa60"
+    },
+    {
+      "path": "CONTEXT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06d6824458dcaf9e207dcabe4dcdff126617dd48",
+      "size": 32758,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/06d6824458dcaf9e207dcabe4dcdff126617dd48"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2e75315cf33e7618a05717a161fa63fc402dd86",
+      "size": 11324,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/a2e75315cf33e7618a05717a161fa63fc402dd86"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8503aa75d211d2106ccf9ff44bbdf3248744b860",
+      "size": 1111,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/8503aa75d211d2106ccf9ff44bbdf3248744b860"
+    },
+    {
+      "path": "NOTICE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6241d2c1d7bd91496600b620eef8ac11999d0de",
+      "size": 267,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/c6241d2c1d7bd91496600b620eef8ac11999d0de"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7c87e4278bf832bf8043ab0cc2db05a788b3a0f",
+      "size": 8626,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/c7c87e4278bf832bf8043ab0cc2db05a788b3a0f"
+    },
+    {
+      "path": "SECURITY.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8ce7932938b93a3a6685cfc3fa8b5cdc5123baa",
+      "size": 3900,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/a8ce7932938b93a3a6685cfc3fa8b5cdc5123baa"
+    },
+    {
+      "path": "apps",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cef1476996e449ad41adf0fd43586ddbb447f260",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/cef1476996e449ad41adf0fd43586ddbb447f260"
+    },
+    {
+      "path": "assets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "99328c12d8f3817cd6c888e74baf9957cd50b154",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/99328c12d8f3817cd6c888e74baf9957cd50b154"
+    },
+    {
+      "path": "bun.lock",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "332b43acfdf827350e522d3ac273a2b7e7c6c492",
+      "size": 498428,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/332b43acfdf827350e522d3ac273a2b7e7c6c492"
+    },
+    {
+      "path": "bunfig.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c506ff57c4bf3fa3a6bd3501b8ce2fc29122accb",
+      "size": 1024,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/c506ff57c4bf3fa3a6bd3501b8ce2fc29122accb"
+    },
+    {
+      "path": "docs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "47108318167b4608579e839713fd2e3f44d72402",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/47108318167b4608579e839713fd2e3f44d72402"
+    },
+    {
+      "path": "flake.lock",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c8e62bd825d36778e66b707912c537bcc944416",
+      "size": 569,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/1c8e62bd825d36778e66b707912c537bcc944416"
+    },
+    {
+      "path": "flake.nix",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc4cca157e260229b2ffd776e29b29a1963ab688",
+      "size": 2363,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/fc4cca157e260229b2ffd776e29b29a1963ab688"
+    },
+    {
+      "path": "godfile-waivers.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e306ad62fe4cf3d5a787ac49a33b5e3c991fbdcd",
+      "size": 22000,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/e306ad62fe4cf3d5a787ac49a33b5e3c991fbdcd"
+    },
+    {
+      "path": "modules",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ee3e01778757b2d8bd76bc432f53444974f551cc",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/ee3e01778757b2d8bd76bc432f53444974f551cc"
+    },
+    {
+      "path": "native",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e0bce6c3001093435830ad6e5355721c5f7c3055",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/e0bce6c3001093435830ad6e5355721c5f7c3055"
+    },
+    {
+      "path": "nix",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7bdbf6623c3c6151cb1483f2a3c8f32c23f128a5",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/7bdbf6623c3c6151cb1483f2a3c8f32c23f128a5"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f6df705a10c2d3ab91fd66f1e26d745da07ff96",
+      "size": 6444,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/3f6df705a10c2d3ab91fd66f1e26d745da07ff96"
+    },
+    {
+      "path": "packages",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d68c5a6d5962c9ee38bc8594ab1e6758e891fce4",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/d68c5a6d5962c9ee38bc8594ab1e6758e891fce4"
+    },
+    {
+      "path": "patches",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d0201748b09a399c116b8f3dca3e8839e9b9817f",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/d0201748b09a399c116b8f3dca3e8839e9b9817f"
+    },
+    {
+      "path": "perf",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "86244a04c4e68aea08d6ed659df5c4890db4e6c6",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/86244a04c4e68aea08d6ed659df5c4890db4e6c6"
+    },
+    {
+      "path": "schema",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "64fe639aad2e4ff91b2edd706c98be4b0713f67f",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/64fe639aad2e4ff91b2edd706c98be4b0713f67f"
+    },
+    {
+      "path": "script",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5382c618735c8be610bb38040aba04f4e9e92daf",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/5382c618735c8be610bb38040aba04f4e9e92daf"
+    },
+    {
+      "path": "specs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c98e4a16ce59e87e07a446dcea463cf3ab10121b",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/c98e4a16ce59e87e07a446dcea463cf3ab10121b"
+    },
+    {
+      "path": "tooling",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6c9921a1f0646902db5296299c0abfc80e1e6fa2",
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/trees/6c9921a1f0646902db5296299c0abfc80e1e6fa2"
+    },
+    {
+      "path": "tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65fa6c7f31c11e2a1ff643ea263f97815c6bac5d",
+      "size": 126,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/65fa6c7f31c11e2a1ff643ea263f97815c6bac5d"
+    },
+    {
+      "path": "turbo.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3954a456ac110724e7e7f11362bb1bf567bc178",
+      "size": 8052,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/blobs/b3954a456ac110724e7e7f11362bb1bf567bc178"
+    }
+  ],
+  "truncated": false
+}

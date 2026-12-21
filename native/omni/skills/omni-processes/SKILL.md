@@ -96,10 +96,11 @@ Read [contract §4](../../docs/api-contract.md#4-output) once. In practice it me
 ## Environment, working directory, stdin
 
 - `env` is merged over the inherited environment, and a `null` value removes a variable.
-- `inheritEnv: false` starts from nothing but `env`. On Windows, `SystemRoot` is still passed, unless `env` sets or
-  removes it. **That removes PATH too**, so a bare name such as `"node"` is `NOT_FOUND`. The message says the child's
-  environment has no PATH. Either pass the program's full path (`process.execPath` for Node itself) or put PATH back
-  in `env` ([recipes §5](../../docs/guide/recipes.md#5-environment-and-working-directory)).
+- `inheritEnv: false` passes only `env` and, on Windows, `SystemRoot` unless `env` sets or removes it. Native
+  Windows ARM64 may also supply its `PROCESSOR_ARCHITECTURE=ARM64` entry. **PATH is absent unless supplied**, so a
+  bare name such as `"node"` is `NOT_FOUND`. The message says the child's environment has no PATH. Pass the
+  program's full path (`process.execPath` for Node itself) or supply PATH in `env`
+  ([recipes §5](../../docs/guide/recipes.md#5-environment-and-working-directory)).
 - `cwd` must exist (`INVALID_CWD` otherwise), and a relative `cwd` is relative to your own working directory.
 - stdin: `run()` takes `input`, which is written and then stdin is closed. `spawn()` children have stdin closed
   unless you pass `stdin: "pipe"`. Then `write()` resolves when the OS has taken the bytes, and `closeStdin()` ends the

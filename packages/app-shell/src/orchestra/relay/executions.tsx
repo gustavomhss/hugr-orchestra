@@ -29,6 +29,7 @@ export function Executions(props: {
   const current = () =>
     ordered().find((run) => run.runID === props.selected) ?? (props.selected ? undefined : ordered()[0])
   const shown = () => ordered().filter((run) => filter() === "all" || run.status === filter())
+  const focusRun = () => shown().find((run) => run.runID === current()?.runID) ?? shown()[0]
   return (
     <div class="wf-exec">
       <div class="wf-runs">
@@ -49,11 +50,21 @@ export function Executions(props: {
             )}
           </For>
         </div>
-        <div class="wf-runs-list" role="listbox" aria-label={copy.t("orchestra.workflows.runs.list")}>
+        <div class="wf-runs-list" role="listbox" aria-label={copy.t("orchestra.workflows.runs.list")} onKeyDown={(event) => {
+          if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return
+          if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return
+          const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="option"]'))
+          const index = buttons.indexOf(event.target as HTMLButtonElement)
+          if (index < 0) return
+          const next = event.key === "Home" ? 0 : event.key === "End" ? buttons.length - 1 : Math.max(0, Math.min(buttons.length - 1, index + (event.key === "ArrowDown" ? 1 : -1)))
+          event.preventDefault()
+          buttons[next]?.focus()
+          buttons[next]?.click()
+        }}>
           <Show
             when={shown().length}
             fallback={
-              <p class="wf-col-empty" style={{ margin: "8px" }}>
+              <p class="wf-col-empty" role="status" style={{ margin: "8px" }}>
                 {copy.t("orchestra.workflows.runs.noMatches")}
               </p>
             }
@@ -65,15 +76,17 @@ export function Executions(props: {
                   class="wf-run"
                   role="option"
                   data-run={run.runID}
+                  title={run.runID}
+                  tabIndex={focusRun()?.runID === run.runID ? 0 : -1}
                   aria-selected={current()?.runID === run.runID}
                   onClick={() => props.onSelect(run)}
                 >
                   <span class={`wf-dot ${RUN_TONE[run.status]}`} />
                   <b>
-                    #{runHandle(run.runID)} · {stateLabel(copy, run)}
+                    <bdi dir="ltr">#{runHandle(run.runID)}</bdi> · {stateLabel(copy, run)}
                   </b>
                   <em>{copy.clock(run.startedAt)}</em>
-                  <small>
+                  <small dir="auto">
                     {[
                       run.label,
                       run.version !== undefined ? `v${run.version}` : undefined,
@@ -93,7 +106,7 @@ export function Executions(props: {
           when={current()}
           fallback={
             <div class="wf-receipt-inner">
-              <div class="mx-empty wf-empty" style={{ "margin-top": "40px" }}>
+              <div class="mx-empty wf-empty" role="status" style={{ "margin-top": "40px" }}>
                 <strong>
                   {copy.t(props.selected ? "orchestra.workflows.receipt.missing" : "orchestra.workflows.runs.empty")}
                 </strong>

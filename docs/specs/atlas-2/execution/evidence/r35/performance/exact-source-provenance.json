@@ -1,0 +1,116 @@
+{
+  "snapshot": {
+    "sha": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+    "tree": "ceeacfceee5b6e6f07c800783613d02407f4cba1",
+    "parents": [
+      "b96c055f5f416b246773cc05c07f6239d888f9e0"
+    ],
+    "url": "https://github.com/gustavomhss/hugr-orchestra/commit/0bcf20c15fb5211da09fd0643662943881ab6c22"
+  },
+  "productDelta": {
+    "base": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+    "head": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "merge_base_commit": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+    "files": [
+      {
+        "filename": ".ci-run.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      }
+    ]
+  },
+  "exactBaselineSources": [
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "baselineRevision": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+      "baselineBlob": "e47e081db86873b32e2b1c5178aa5708259391d5",
+      "currentBlob": "e47e081db86873b32e2b1c5178aa5708259391d5",
+      "same": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "baselineRevision": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+      "baselineBlob": "751c35769018a066eefdd2ea7ef5a67279d9f27f",
+      "currentBlob": "751c35769018a066eefdd2ea7ef5a67279d9f27f",
+      "same": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-event-timing.ts",
+      "baselineRevision": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+      "baselineBlob": "b41f5d804cf1d1fb41f526f6ae1bc177da5aafdf",
+      "currentBlob": "b41f5d804cf1d1fb41f526f6ae1bc177da5aafdf",
+      "same": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/benchmark.ts",
+      "baselineRevision": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+      "baselineBlob": "3da04c55cb3902248c7f0c7ec0c78d2b85cdecfe",
+      "currentBlob": "3da04c55cb3902248c7f0c7ec0c78d2b85cdecfe",
+      "same": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/playwright.config.ts",
+      "baselineRevision": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+      "baselineBlob": "a31d6b3f3bef3bea9f79198237b363e05b7e0636",
+      "currentBlob": "a31d6b3f3bef3bea9f79198237b363e05b7e0636",
+      "same": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/page-resources.ts",
+      "baselineRevision": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+      "baselineBlob": "31830357d627f98dd967ba5eda2875295c9ac63a",
+      "currentBlob": "31830357d627f98dd967ba5eda2875295c9ac63a",
+      "same": true
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "baselineRevision": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+      "baselineBlob": "edd828074bffae1db760b42215ea70b7a6240681",
+      "currentBlob": "edd828074bffae1db760b42215ea70b7a6240681",
+      "same": true
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/native-event-timing-protocol.json",
+      "baselineRevision": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+      "baselineBlob": "8e2997da389c5058c044709689208451b87c0704",
+      "currentBlob": "8e2997da389c5058c044709689208451b87c0704",
+      "same": true
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-performance-review.json",
+      "baselineRevision": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+      "baselineBlob": "3a082cfab5d9c64155ba06545b0c1011d1c3197c",
+      "currentBlob": "3a082cfab5d9c64155ba06545b0c1011d1c3197c",
+      "same": true
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-performance-receipt-verification.json",
+      "baselineRevision": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+      "baselineBlob": "8afc2a21755db3cbbdc9371d813e71fffd1c4124",
+      "currentBlob": "8afc2a21755db3cbbdc9371d813e71fffd1c4124",
+      "same": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+      "baselineRevision": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+      "baselineBlob": "fb6eaf69d3a9fa4bbba3fa5c46c122d058b76e36",
+      "currentBlob": "b777fa26edda43ab33f11d26fb2f264707aef414",
+      "same": false
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "baselineRevision": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+      "baselineBlob": "f412578fdd308cb6ced4358dee33c380ec7f68ac",
+      "currentBlob": "ec5d1ba0ebfaad94279e33cde6f0942580431c49",
+      "same": false
+    }
+  ],
+  "sourceDeltaNote": "The two native host files differ; exact measurement spec/helpers/config/protocol files above remain unchanged."
+}

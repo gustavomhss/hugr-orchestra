@@ -2,6 +2,7 @@
   position: relative;
   display: flex;
   align-items: center;
+  min-inline-size: 0;
   gap: 8px;
   cursor: default;
 
@@ -52,6 +53,11 @@
       background-color 150ms;
   }
 
+  :is([data-slot="switch-label"], [data-slot="switch-description"], [data-slot="switch-error"]) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
   [data-slot="switch-label"] {
     user-select: none;
     color: var(--text-base);
@@ -64,7 +70,7 @@
   }
 
   [data-slot="switch-description"] {
-    color: var(--text-base);
+    color: var(--text-weak);
     font-family: var(--font-family-sans);
     font-size: 12px;
     font-weight: var(--font-weight-regular);
@@ -81,13 +87,19 @@
     letter-spacing: var(--letter-spacing-normal);
   }
 
-  &:hover:not([data-disabled], [data-readonly]) [data-slot="switch-control"] {
+  &:not([data-disabled], [data-readonly], [aria-disabled="true"]) :is([data-slot="switch-control"], [data-slot="switch-label"]) {
+    cursor: pointer;
+  }
+
+  &:hover:not([data-disabled], [data-readonly], [aria-disabled="true"]) [data-slot="switch-control"] {
     border-color: var(--border-hover);
     background-color: var(--surface-hover);
   }
 
-  &:not([data-readonly]) [data-slot="switch-input"]:focus-visible ~ [data-slot="switch-control"] {
+  [data-slot="switch-input"]:focus-visible ~ [data-slot="switch-control"] {
     border-color: var(--border-focus);
+    outline: 2px solid var(--v2-border-border-focus, var(--border-focus));
+    outline-offset: 1px;
     box-shadow: var(--shadow-xs-border-focus);
   }
 
@@ -103,13 +115,17 @@
     background-color: var(--icon-invert-base);
   }
 
+  &:dir(rtl):not([data-checked]) [data-slot="switch-thumb"] {
+    transform: translateX(1px);
+  }
+
   &:dir(rtl)[data-checked] [data-slot="switch-thumb"] {
     transform: translateX(-12px);
   }
 
-  &[data-checked]:hover:not([data-disabled], [data-readonly]) [data-slot="switch-control"] {
-    border-color: var(--border-hover);
-    background-color: var(--surface-hover);
+  &[data-checked]:hover:not([data-disabled], [data-readonly], [aria-disabled="true"]) [data-slot="switch-control"] {
+    border-color: var(--icon-strong-hover);
+    background-color: var(--icon-strong-hover);
   }
 
   &[data-disabled] {

@@ -1,0 +1,436 @@
+{
+  "version": 1,
+  "kind": "independent-a15-source-and-wrapper-review",
+  "reviewer": "/root/review_a15",
+  "product": {
+    "commit": "1159cea7507192e6f68a5d9d7fb3e2236eb3bac0",
+    "tree": "9dbeacfaaf0c9b86e01e150d033cb3e67acaef49",
+    "previous": "4b969f2c0d4bd97d775bced734bd1a5f17222bc5",
+    "target": "7ed64a97bcb93fb3b8120e280f39a5f231745514",
+    "delta": "Only one sentence in script/README.md; confirmed through GitHub comparison. Product source, tests, policy and historical evidence are unchanged."
+  },
+  "sourceReview": {
+    "status": "PASS",
+    "method": "Read-only GitHub MCP source retrieval, complete reverse import mapping and JSON comparison; no local product/test execution.",
+    "movedCases": {
+      "archive": {
+        "originalBlob": "fd2875531a6185e069646ccefb99a755d0f86cda",
+        "currentBlob": "e481f945977b071c3e477ce24150fb5f7e0d4661",
+        "importReplacements": 10,
+        "eachReplacementOccursOnce": true,
+        "originalRecoveredExactly": true,
+        "expectationCalls": 30,
+        "nativeSpawnDeclarations": 3
+      },
+      "task": {
+        "originalBlob": "449b352e1ec26333252f4e4b8969a37811448d7f",
+        "currentBlob": "5b846ccd80ff5a86af5a5f9e7845e6ecdd603e3d",
+        "importReplacements": 10,
+        "eachReplacementOccursOnce": true,
+        "originalRecoveredExactly": true,
+        "expectationCalls": 3,
+        "nativeSpawnDeclarations": 1
+      }
+    },
+    "ledger": {
+      "originalBlob": "1d1bf3e04570ce34232f0a591906648152cb65a6",
+      "currentBlob": "21037427564dd1912f1e378eecb253e58ef59c51",
+      "before": 82,
+      "after": 68,
+      "removed": 14,
+      "removedRules": [
+        "R5"
+      ],
+      "otherEntriesContentAndOrderPreserved": true,
+      "completeJsonEqualsOnlyDeclaredRemoval": true
+    },
+    "planner": {
+      "blob": "794265730c6fd1dd9512d974bc17a37b6cac9f19",
+      "review": "weigh enumerates actual files through testFiles; stale timing keys do not create old files. Server belongs to the canonical Linux packages-cli lane and is excluded from the libs complement.",
+      "preloadsSamePhysicalFiles": true,
+      "existingPublicExportsResolveOriginalModules": true
+    }
+  },
+  "historicalReferences": [
+    {
+      "file": "docs/architecture/phase-plans/70c/plan-b1c.md",
+      "blob": "ed482c638a957540f2bc2e44a2e428ad07fe5386",
+      "lines": [
+        248
+      ],
+      "baseAndCandidateBytesEqual": true,
+      "lastChange": "4c706d31e922ac455838b1872d21c72bf3db9fc9",
+      "lastChangeDate": "2026-10-26T02:10:37Z",
+      "kind": "Historical architecture plan; explicit 2026-10-25 status note and earlier source baseline."
+    },
+    {
+      "file": "docs/qa/engineering-audit-20261128/evidence/qualification-runs.json",
+      "blob": "0cc0539beca73a426830454425e76ec32bba3cb9",
+      "lines": [
+        688,
+        794
+      ],
+      "baseAndCandidateBytesEqual": true,
+      "lastChange": "445ce377541027710232c3ca2d7fb67ec1787398",
+      "lastChangeDate": "2026-11-29T07:16:24Z",
+      "collectedAt": "2026-11-29T05:22:09Z",
+      "kind": "observed-focused-qualification-runs",
+      "observedRun": 46217352529,
+      "observedSnapshot": "0ecaa9638a6e51abf3f9acf8aa52f3d1d19ccc2f",
+      "source": "de1cd6fd3e8aca724b988aa3ee0cc557f555c351",
+      "sourceTree": "4c9a9421ab42b95e58e316204fcff3c5f4baa4ec",
+      "requestBlob": "0968df926b4cda2b0b85276e7cf6410583b79cc0",
+      "requestMatchesOriginalSnapshotBytes": true
+    }
+  ],
+  "wrapperReview": {
+    "status": "PASS",
+    "scope": "Published snapshot-only wrapper source and separately observed CI execution below.",
+    "snapshot": "f57e2ef9e9a767182973a918f90823382d8ca469",
+    "path": "packages/script/test/modular-gate-qualification.test.ts",
+    "publishedBlob": "6df52d1059a74f6cfec59675483c27148353a6b8",
+    "publishedBytes": 24407,
+    "publishedSha256": "e95872c0f7edd50678403b6155f4cdafef955f781decaa6252c5fba86fcd1156",
+    "originalReviewedLocalSha256": "30e1df6bd5dc80272a67754c0fb7421a3d373df3e21217f3c7085105c1b4163b",
+    "publishedPlusOneLfMatchesOriginalReviewedLocalHash": true,
+    "currentLocalEqualsPublished": true,
+    "onlyReviewToPublishedDifference": "One extra trailing LF in the initially reviewed local file; removed locally. The executable source body is unchanged.",
+    "historicalClassification": "Exact two paths and literal blobs in both candidate and target; exact three path/line/text tuples; every unclassified occurrence still fails.",
+    "operationalReaderPolicy": "Scan selected operational roots for the two historical basenames; any result requires separate review.",
+    "expectedOutputRecords": 2,
+    "outputRecordReason": "The witness emits one reference-inventory record and one discovery-pass record on success. The imported planner is not main and the invoked planner functions print no stdout.",
+    "preserved": [
+      "Real planner discovery",
+      "Exact old-path absence and new-path unique inclusion",
+      "Single Linux Server lane including complement exclusion",
+      "Canonical physical preloads",
+      "All existing repository gate commands",
+      "Actual exits and timeouts",
+      "Tracked-source and artifact preservation checks",
+      "Unapproved guard context"
+    ]
+  },
+  "ci": {
+    "run": 47838369749,
+    "job": 146695200035,
+    "snapshot": "f57e2ef9e9a767182973a918f90823382d8ca469",
+    "statusAtLastRead": "completed",
+    "conclusion": "success",
+    "logAvailable": true,
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47838369749",
+    "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47838369749/job/146695200035",
+    "attempt": 1,
+    "independentLogRead": true,
+    "observedRunSha": "f57e2ef9e9a767182973a918f90823382d8ca469",
+    "observedWrapperSha256": "e95872c0f7edd50678403b6155f4cdafef955f781decaa6252c5fba86fcd1156",
+    "discovery": {
+      "status": "PASS",
+      "candidate": "1159cea7507192e6f68a5d9d7fb3e2236eb3bac0",
+      "target": "7ed64a97bcb93fb3b8120e280f39a5f231745514",
+      "plannerBlob": "794265730c6fd1dd9512d974bc17a37b6cac9f19",
+      "timingsBlob": "f93912c79aacda72f1d0d9d7d75daacb52967725",
+      "core": {
+        "bins": 17,
+        "files": 814,
+        "filesSha256": "5dda4017bff4b4a5d47bd39b5af5bd90dbc603abeb528642431ff6166ae24857",
+        "checks": [
+          {
+            "key": "archive",
+            "selected": 0,
+            "exists": false
+          },
+          {
+            "key": "task",
+            "selected": 0,
+            "exists": false
+          }
+        ]
+      },
+      "server": {
+        "bins": 1,
+        "files": 71,
+        "filesSha256": "01239bd4c92d7700490ed27a988b0ccdf77df01f15c06440cc3e5338e2a90b8d",
+        "checks": [
+          {
+            "key": "archive",
+            "discovered": 1,
+            "exists": true
+          },
+          {
+            "key": "task",
+            "discovered": 1,
+            "exists": true
+          }
+        ]
+      },
+      "lane": {
+        "name": "linux",
+        "host": "ubuntu-24.04",
+        "part": "packages-cli",
+        "label": "cli, server, clients",
+        "turbo": true,
+        "filters": "--filter=@orchestra/cli --filter=@orchestra/server --filter=@orchestra/sdk-next --filter=@orchestra/client --filter=@orchestra/tui --filter=@orchestra/session-ui",
+        "electron": true
+      },
+      "laneSelectionMatches": 1,
+      "preloads": {
+        "packages/core": [
+          "script/test-guard.ts",
+          "script/test-omni-control.ts",
+          "packages/core/test/preload.ts"
+        ],
+        "packages/server": [
+          "script/test-guard.ts",
+          "script/test-omni-control.ts",
+          "packages/core/test/preload.ts"
+        ]
+      },
+      "referenceCount": 9,
+      "historicalDocumentReferenceCount": 3,
+      "references": [
+        {
+          "file": "docs/architecture/modularity-contracts.md",
+          "line": 607,
+          "kind": "frozen A15 relocation contract"
+        },
+        {
+          "file": "docs/architecture/modularity-contracts.md",
+          "line": 608,
+          "kind": "frozen A15 relocation contract"
+        },
+        {
+          "file": "docs/architecture/phase-plans/70c/plan-b1c.md",
+          "line": 248,
+          "kind": "preserved 2026-10-25 architecture plan"
+        },
+        {
+          "file": "docs/qa/engineering-audit-20261128/evidence/qualification-runs.json",
+          "line": 688,
+          "kind": "preserved 2026-11-29 execution receipt"
+        },
+        {
+          "file": "docs/qa/engineering-audit-20261128/evidence/qualification-runs.json",
+          "line": 794,
+          "kind": "preserved 2026-11-29 execution receipt"
+        },
+        {
+          "file": "packages/script/src/test-timings.json",
+          "line": 402,
+          "kind": "preserved historical Core measurement"
+        },
+        {
+          "file": "packages/script/src/test-timings.json",
+          "line": 491,
+          "kind": "preserved historical Core measurement"
+        },
+        {
+          "file": "packages/script/src/test-timings.json",
+          "line": 892,
+          "kind": "preserved historical Core measurement"
+        },
+        {
+          "file": "packages/script/src/test-timings.json",
+          "line": 981,
+          "kind": "preserved historical Core measurement"
+        }
+      ],
+      "operationalReaderRoots": [
+        ".github",
+        ".orchestra",
+        "apps",
+        "modules",
+        "native",
+        "nix",
+        "packages",
+        "script",
+        "tooling"
+      ],
+      "operationalReaders": [],
+      "historicalTimings": [
+        {
+          "group": "packages/core:linux",
+          "key": "archive",
+          "seconds": 1.5
+        },
+        {
+          "group": "packages/core:linux",
+          "key": "task",
+          "seconds": 0.7
+        },
+        {
+          "group": "packages/core:windows",
+          "key": "archive",
+          "seconds": 2.3
+        },
+        {
+          "group": "packages/core:windows",
+          "key": "task",
+          "seconds": 1.3
+        }
+      ],
+      "scope": "Current Linux discovery and package-lane selection only; historical Core measurements are not Server measurements"
+    },
+    "commands": [
+      {
+        "id": "fetch-target",
+        "status": "pass",
+        "exitCode": 0,
+        "elapsedMs": 373,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "a15-discovery",
+        "status": "pass",
+        "exitCode": 0,
+        "elapsedMs": 718,
+        "stdoutSha256": "0ae60717e72ec53f4be1d0445be18202ce1f5bec9a8196fa173485894a3c958d",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "module-boundaries",
+        "status": "pass",
+        "exitCode": 0,
+        "elapsedMs": 7690,
+        "stdoutSha256": "cc69c18c4ada7ace3db1a3465297a760c365c3850bd915847636cfb7ea3f15cb",
+        "stderrSha256": "30516ad050e4a99a025a85d27dce8bef4d613beba4b6acb7a7d792991a2ee94c",
+        "metrics": {
+          "parsed": 6892,
+          "edges": 6947,
+          "violations": 68,
+          "ledgered": 68,
+          "added": 0,
+          "stale": 0,
+          "limits": [
+            {
+              "path": "packages/core/src/config/plugin/external.ts",
+              "offset": 1508
+            },
+            {
+              "path": "packages/core/src/plugin/provider/dynamic.ts",
+              "offset": 730
+            },
+            {
+              "path": "packages/core/src/plugin/provider/sap-ai-core.ts",
+              "offset": 1080
+            }
+          ],
+          "dynamicCyclesQualified": false
+        }
+      },
+      {
+        "id": "godfile",
+        "status": "pass",
+        "exitCode": 0,
+        "elapsedMs": 697,
+        "stdoutSha256": "14412d8f53cf7932c5fc623669098979623c30ffd9bd7f021b934b1de8c27000",
+        "stderrSha256": "424f03d06fca59b2d8420b24857fe83b16dfa136faab7e642522974921c050be",
+        "metrics": {
+          "sources": 7028,
+          "warnings": 380,
+          "errors": 0,
+          "targetLoc": 500,
+          "hardLimitLoc": 750
+        }
+      },
+      {
+        "id": "spawn-imports",
+        "status": "pass",
+        "exitCode": 0,
+        "elapsedMs": 386,
+        "stdoutSha256": "64408ce450e8331f7e3e19170f0d20f79e580dbd852bacee3f365624b6f7271b",
+        "stderrSha256": "93c3a6a51327618e53365784a68fa69d7a36625a7ddee4c6c3c685f33e9ef66f",
+        "metrics": {
+          "files": 4651,
+          "allowlistedSites": 66
+        }
+      },
+      {
+        "id": "skill-inventory",
+        "status": "pass",
+        "exitCode": 0,
+        "elapsedMs": 32,
+        "stdoutSha256": "b22e45fcf83695173c85d553c4923c72c4c1e74fbcfcc7c90a673d7aa7890e8d",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "metrics": {
+          "files": 396,
+          "sourceGroups": 16
+        }
+      },
+      {
+        "id": "exports-schema",
+        "status": "pass",
+        "exitCode": 0,
+        "elapsedMs": 679,
+        "stdoutSha256": "c863b70d2906585acd17f56ea7e66d2f1804426e74fec4871d8b2400818f53c2",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "metrics": {
+          "alias": "schema",
+          "explicit": true,
+          "writes": false
+        }
+      },
+      {
+        "id": "exports-protocol",
+        "status": "pass",
+        "exitCode": 0,
+        "elapsedMs": 681,
+        "stdoutSha256": "0fa65bfb662f283123466422326ca1c21d7bd194c9455cb87bf2d3c1b81e5d4f",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "metrics": {
+          "alias": "protocol",
+          "explicit": true,
+          "writes": false
+        }
+      },
+      {
+        "id": "guards",
+        "status": "pass",
+        "exitCode": 0,
+        "elapsedMs": 144,
+        "stdoutSha256": "22a804a217f4bb146dafbb51c239aa2ae43790d722285db4687e21218b017052",
+        "stderrSha256": "32aa5cf5061a7908ccfbeb5ede8e9092d9c98fd6b745c5c0983525000968002b",
+        "metrics": {
+          "base": "7ed64a97bcb93fb3b8120e280f39a5f231745514",
+          "bootstrap": false,
+          "rules": 78,
+          "files": 12,
+          "findings": [],
+          "errors": [],
+          "approved": [],
+          "touchesGuards": false
+        }
+      }
+    ],
+    "preserved": {
+      "snapshotHead": "f57e2ef9e9a767182973a918f90823382d8ca469",
+      "snapshotTree": "728fc0970b04d28a3144637aca13f6dc13c7d83a",
+      "productParent": "1159cea7507192e6f68a5d9d7fb3e2236eb3bac0",
+      "trackedDiffBytes": 0,
+      "artifactCount": 22,
+      "artifactsChanged": [],
+      "artifactCommitment": {
+        "encoding": "SHA-256 of JSON.stringify(path-sorted entries: path,mode,size,kind,sha256)",
+        "sha256": "c7ae3d5f9fbb96a535c10d2630a2dba515c7b0eb32022da197d298dbc847dbd4"
+      }
+    },
+    "runnerResult": {
+      "passed": 1,
+      "failed": 0,
+      "files": 1,
+      "note": "This is the qualification wrapper result, not an additional product-test total."
+    }
+  },
+  "limits": [
+    "Source and CI qualification are recorded separately; historical runs retain their original source pins.",
+    "Code search returned incomplete_results:true and was not used to establish reader absence; the actual CI grep found no literal readers in the nine recorded roots.",
+    "Discovery proves current Linux file enumeration and lane selection, not a separately executed Server shard lane or new timing measurements.",
+    "This snapshot qualifies only the pinned product and target; any subsequent source/base change needs its own attribution.",
+    "This review does not qualify the full repository suite or installed-platform matrix."
+  ],
+  "sources": [
+    "https://github.com/gustavomhss/hugr-orchestra/pull/1909",
+    "https://github.com/gustavomhss/hugr-orchestra/compare/4b969f2c0d4bd97d775bced734bd1a5f17222bc5...1159cea7507192e6f68a5d9d7fb3e2236eb3bac0",
+    "https://github.com/gustavomhss/hugr-orchestra/blob/0ecaa9638a6e51abf3f9acf8aa52f3d1d19ccc2f/.ci-run.json"
+  ]
+}

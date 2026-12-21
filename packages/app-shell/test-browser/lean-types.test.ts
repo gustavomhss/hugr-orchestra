@@ -37,8 +37,8 @@ test("actual app and every Lean browser test file typecheck in one program", asy
   } finally { await rm(scratch, { recursive: true, force: true }) }
 }, 600000)
 
-test("combined Schema/Core/app/session-ui/ui types in CI", async () => {
-  for (const pkg of ["schema", "core", "app-shell", "session-ui", "ui"])
+test("combined Schema/Core/Client/Server/app/session-ui/ui types in CI", async () => {
+  for (const pkg of ["schema", "core", "client", "server", "app-shell", "session-ui", "ui"])
     await typecheck(["typecheck"], path.resolve(app, "..", pkg))
 }, 600000)
 

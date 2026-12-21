@@ -1,0 +1,51 @@
+{
+  "schema": "hugr-omni-windows-node-path-control-v1",
+  "qualifying": false,
+  "node": "v22.23.5",
+  "arch": "x64",
+  "entrySha256": "869df420a05c5d7451668693d58e254b058216a9f3373b489813e7b8f68e0a0d",
+  "results": [
+    {
+      "variant": "verbatim-drive",
+      "executable": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe",
+      "args": [
+        "\\\\?\\D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\qa.mjs",
+        "windows-node-entry-control",
+        "windows-node-entry-control"
+      ],
+      "cwd": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni",
+      "status": 1,
+      "signal": null,
+      "stderr": "node:fs:2759\r\n    const out = binding.lstat(base, false, undefined, true /* throwIfNoEntry */);\r\n                        ^\r\n\r\nError: EISDIR: illegal operation on a directory, lstat 'D:'\r\n    at Object.realpathSync (node:fs:2759:25)\r\n    at toRealPath (node:internal/modules/helpers:61:13)\r\n    at Function._findPath (node:internal/modules/cjs/loader:760:22)\r\n    at resolveMainPath (node:internal/modules/run_main:39:23)\r\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:163:20)\r\n    at node:internal/main/run_main_module:36:49 {\r\n  errno: -4068,\r\n  code: 'EISDIR',\r\n  syscall: 'lstat',\r\n  path: 'D:'\r\n}\r\n\r\nNode.js v22.23.5\r\n",
+      "entryLoaded": false
+    },
+    {
+      "variant": "absolute",
+      "executable": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe",
+      "args": [
+        "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\node\\qa.mjs",
+        "windows-node-entry-control",
+        "windows-node-entry-control"
+      ],
+      "cwd": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni",
+      "status": 3,
+      "signal": null,
+      "stderr": "usage: node qa/node/qa.mjs <QA-A|QA-B|QA-C|QA-D|QA-E|K4|K6> <omni|std>\n",
+      "entryLoaded": true
+    },
+    {
+      "variant": "relative",
+      "executable": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe",
+      "args": [
+        "qa\\node\\qa.mjs",
+        "windows-node-entry-control",
+        "windows-node-entry-control"
+      ],
+      "cwd": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni",
+      "status": 3,
+      "signal": null,
+      "stderr": "usage: node qa/node/qa.mjs <QA-A|QA-B|QA-C|QA-D|QA-E|K4|K6> <omni|std>\n",
+      "entryLoaded": true
+    }
+  ]
+}

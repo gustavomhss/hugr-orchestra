@@ -1,0 +1,479 @@
+{
+  "schema": "hugr-omni-independent-closure-review-v1",
+  "recordedAt": "2026-12-03T16:23:54Z",
+  "reviewer": "omni_k4_analysis",
+  "status": "PASS",
+  "qualifying": false,
+  "scope": "Independent review of retained original r19 evidence and seven documentation changes for the finite Linux qualification. This derived review is not a new runtime measurement or an integration/mirror receipt.",
+  "source": {
+    "head": "30b009cae572990ed495694f2a442b30eadec45e",
+    "tree": "6b74dbf82aaa095038bb9196f30a1f4da11f1af8",
+    "omniTree": "484eac05dd99036bcf30f7b26de493dc50624b94"
+  },
+  "run": {
+    "id": 47144708713,
+    "number": 19,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47144708713",
+    "conclusion": "success"
+  },
+  "verdict": {
+    "activeP0": 0,
+    "activeP1": 0,
+    "readyForDocumentationEvidenceCommit": true,
+    "finalDocumentationHeadChecks": "REQUIRED_BEFORE_INTEGRATION",
+    "canonicalIntegration": "NOT_ASSERTED_BY_THIS_REVIEW",
+    "postMergeMirrorIdentity": "NOT_ASSERTED_BY_THIS_REVIEW"
+  },
+  "method": [
+    "Independently fetched official exact-head workflow/run/job status and artifact metadata; compared six successful jobs, three additional successful workflows and the skipped label-gated native workflow.",
+    "Hashed all six original ZIPs against official SHA-256 digests. Enumerated all ZIP entries and compared every retained copy byte-for-byte; reconciled the full manifest, archive-only inventory, both decoded job logs and three explicitly derived audits.",
+    "Compared both retained decoded job logs with independently fetched GitHub job-log content. Hashed 451 unique source Git blobs via git cat-file --batch at the immutable source commit, covering all contract inputs, full-QA inputs, K4/diagnostic inputs and SDK/guide identities.",
+    "Read the original full and negative reports, independently recounted workload totals, soaks, interactive cases and injected orphans; hashed all 48 wrapper outputs and compared before/after identities.",
+    "Read all 16 additional contract receipts and independently recounted 38 suites, 491 scenario executions, 13 runtime identities and 138 raw log references; matched their log hashes. Independently counted ten installed SDK consumers, 50 cases, eight Worker controls and eight passed Node guide examples.",
+    "Read all four main-package tarball manifests and compared their archive hashes, version 0.1.0 and all eight native optional dependencies. Kept installed Node 22 separate from source Node 24 and Deno limited to glibc.",
+    "Reviewed all seven complete documentation diffs, confirmed final author hashes, historical scope and current limits. Static git diff --check passed; tracked changes are exactly those seven documentation files and all added files are qualification evidence.",
+    "No local product, compiler, formatter or test execution; no rerun, source mutation, commit, push or remote message was performed by this review."
+  ],
+  "retention": {
+    "archives": [
+      {
+        "id": 15747870005,
+        "bytes": 4079197,
+        "sha256": "e0b680f66cc78ca58329a0745bbd16256fa18b0bc3d6461824eddf4ff4cbf8ce"
+      },
+      {
+        "id": 15747615763,
+        "bytes": 5973989,
+        "sha256": "5dcfadfc4e0f5e057e7763a77173a966af9ddd9b8dec1a7502ffa6a2e5a30a4a"
+      },
+      {
+        "id": 15747205401,
+        "bytes": 780,
+        "sha256": "2d092a4d5256b52c01f897b28de5f094464c888b2b0ea18f2fee0615759f51c6"
+      },
+      {
+        "id": 15747192464,
+        "bytes": 3918985,
+        "sha256": "342d66831944facb9171e4c5cf6a7d6d488c2a85a4e8e7be826a1d4ff3bec85f"
+      },
+      {
+        "id": 15746911145,
+        "bytes": 4423996,
+        "sha256": "b4aad9c36614be3da914d21462357910b076db60fb67342732d4d57e6b120405"
+      },
+      {
+        "id": 15745964082,
+        "bytes": 4387517,
+        "sha256": "3bc6b107c281a61fe4210dfac0e95efa28cabb9cac6b67e175a509d2ce370030"
+      }
+    ],
+    "archiveEntries": 280,
+    "originalMappings": 254,
+    "originalUniquePaths": 253,
+    "jobLogs": 2,
+    "derivedAnalyses": 3,
+    "archiveOnly": 26,
+    "retainedFilesOnDisk": 260,
+    "missingEntries": 0,
+    "unexpectedFiles": [],
+    "missingFiles": [],
+    "errors": []
+  },
+  "sourceVerification": {
+    "sourceHead": "30b009cae572990ed495694f2a442b30eadec45e",
+    "groups": {
+      "linux-arm64-gnu": 373,
+      "linux-x64-musl": 373,
+      "linux-arm64-musl": 373,
+      "fullQa": 79,
+      "k4": 11,
+      "k4Diagnostic": 12
+    },
+    "uniqueSourceBlobsHashed": 451,
+    "errors": []
+  },
+  "officialJobs": [
+    {
+      "id": 144389435632,
+      "name": "Linux release gate and installed SDK (x64 glibc)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144389435936,
+      "name": "Full workload KPIs and real orphan control (Linux x64)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144389436086,
+      "name": "Contracts and installed SDK (linux-x64-musl)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144389436094,
+      "name": "Contracts and installed SDK (linux-arm64-gnu)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144389436121,
+      "name": "Public registry observation (read only)",
+      "conclusion": "success"
+    },
+    {
+      "id": 144389436141,
+      "name": "Contracts and installed SDK (linux-arm64-musl)",
+      "conclusion": "success"
+    }
+  ],
+  "officialWorkflows": [
+    {
+      "id": 47144708635,
+      "name": "omni-cli-smoke",
+      "conclusion": "success"
+    },
+    {
+      "id": 47144708600,
+      "name": "guards",
+      "conclusion": "success"
+    },
+    {
+      "id": 47144708627,
+      "name": "atlas-guard",
+      "conclusion": "success"
+    },
+    {
+      "id": 47144708726,
+      "name": "omni",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 47144708713,
+      "name": "omni-release-linux",
+      "conclusion": "success"
+    }
+  ],
+  "release": {
+    "auditChecksPassed": 107,
+    "canonicalStageCount": 51,
+    "canonicalStages": [
+      "file-size guard",
+      "file-size guard (own tests)",
+      "plan sections",
+      "rustfmt",
+      "surface checks (own tests)",
+      "K4 receipt controls",
+      "service docs receipt controls",
+      "session cgroup oracle controls",
+      "installed loader policy controls (simulated platforms)",
+      "surface parity",
+      "binding surface",
+      "guarantees ledger",
+      "docs blocks (static)",
+      "skills",
+      "skill blocks (static)",
+      "tsc",
+      "tsc (tests)",
+      "service CLI",
+      "K4 existing QA runner",
+      "clippy",
+      "build",
+      "build addon",
+      "readme-check teeth",
+      "cargo test",
+      "TS runner teeth",
+      "TS contract (node 22)",
+      "TS idioms (node 22)",
+      "TS hardening (node 22)",
+      "TS contract (bun)",
+      "TS hardening (bun)",
+      "tree identity (bun)",
+      "musl executables",
+      "musl supervisor is static",
+      "supervisor suite (musl)",
+      "TS contract (node 24)",
+      "TS contract (deno)",
+      "TS idioms (node 24)",
+      "TS idioms (bun)",
+      "TS idioms (deno)",
+      "release workspace binaries",
+      "transport latency regression (echo supervisor)",
+      "K9 zig",
+      "K9 build and ABI receipt",
+      "K4 real spawn and exit with shipped binaries (Rust and Node)",
+      "K9 artifact mutation controls",
+      "K9 pack",
+      "K9 verify (node)",
+      "K9 verify (bun)",
+      "K9 verify (deno)",
+      "docs blocks (run, service commands require their exact receipt)",
+      "skill blocks (run)"
+    ],
+    "signalControls": {
+      "cargo test": [
+        "test a_pipe_root_leads_its_session_with_only_stdio_and_default_signals ... ok",
+        "test each_supervisor_captures_its_own_inherited_realtime_dispositions ... ok",
+        "test repeated_pipe_children_reset_realtime_signals_without_changing_the_supervisor ... ok"
+      ],
+      "supervisor suite (musl)": [
+        "test a_pipe_root_leads_its_session_with_only_stdio_and_default_signals ... ok",
+        "test each_supervisor_captures_its_own_inherited_realtime_dispositions ... ok",
+        "test repeated_pipe_children_reset_realtime_signals_without_changing_the_supervisor ... ok"
+      ]
+    }
+  },
+  "originalK4": {
+    "receiptSha256": "4dd3675905bb853d08fb4986f1d14af78a1c595cd459d71aed433bd1ad1e2819",
+    "status": "pass",
+    "criterion": {
+      "ratio": 1.25,
+      "additionalUs": 300,
+      "operator": "OR",
+      "metrics": [
+        "pid_p50_us",
+        "rt_p50_us"
+      ]
+    },
+    "samplesPerArm": 1000,
+    "warmupPerArm": 30,
+    "retries": 0,
+    "measurements": [
+      {
+        "runner": "rust",
+        "result": {
+          "pass": true,
+          "metrics": {
+            "pid_p50_us": {
+              "omniUs": 331.02799999999996,
+              "stdUs": 98.998,
+              "limitUs": 398.998,
+              "additionalUs": 232.02999999999997,
+              "ratio": 3.343784722923695,
+              "pass": true
+            },
+            "rt_p50_us": {
+              "omniUs": 718.797,
+              "stdUs": 477.937,
+              "limitUs": 777.937,
+              "additionalUs": 240.86,
+              "ratio": 1.5039576345836376,
+              "pass": true
+            }
+          }
+        }
+      },
+      {
+        "runner": "node",
+        "result": {
+          "pass": true,
+          "metrics": {
+            "pid_p50_us": {
+              "omniUs": 772.6470000000063,
+              "stdUs": 1099.9129999995603,
+              "limitUs": 1399.9129999995603,
+              "additionalUs": -327.26599999955397,
+              "ratio": 0.702461921988662,
+              "pass": true
+            },
+            "rt_p50_us": {
+              "omniUs": 1182.4830000000475,
+              "stdUs": 1444.1859999999451,
+              "limitUs": 1805.2324999999314,
+              "additionalUs": -261.70299999989766,
+              "ratio": 0.8187885770947041,
+              "pass": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  "contractAndInstalledSdk": {
+    "targets": [
+      "linux-x64-gnu",
+      "linux-arm64-gnu",
+      "linux-x64-musl",
+      "linux-arm64-musl"
+    ],
+    "additionalLaneSuites": 38,
+    "additionalLaneScenarioExecutions": 491,
+    "additionalLaneReceipts": 16,
+    "additionalLaneRuntimeIdentities": 13,
+    "sourceInputsPerAdditionalVariant": 373,
+    "uniqueAdditionalLaneLogFiles": 138,
+    "installedConsumers": 10,
+    "commonSdkCases": 50,
+    "passedNodeWorkerControls": 8,
+    "passedNodeGuideExamples": 8,
+    "mainPackageSha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f",
+    "nativeOptionalDependencyCount": 8,
+    "version": "0.1.0",
+    "deno": "glibc only; musl N/A",
+    "node24": "source-suite coverage only; installed Node receipts use Node 22"
+  },
+  "fullQa": {
+    "target": "linux-x64-gnu",
+    "invocations": 20,
+    "omniTasks": 1302,
+    "stdlibTasks": 1292,
+    "soaks": [
+      {
+        "language": "rust",
+        "tasks": 1000
+      },
+      {
+        "language": "typescript",
+        "tasks": 1000
+      }
+    ],
+    "sourceInputs": 79,
+    "outputsHashed": 48,
+    "beforeAfterIdentitiesEqual": true,
+    "omniDefects": 0,
+    "interactivePrograms": [
+      "bash",
+      "zsh",
+      "pwsh",
+      "node-repl",
+      "python-repl"
+    ],
+    "powerShellMs": {
+      "rust": 2176,
+      "typescript": 699
+    },
+    "k3P95OverGraceMs": {
+      "rust": 21,
+      "typescript": 17
+    },
+    "k6HostFdDelta": {
+      "rust": 0,
+      "typescript": 0
+    },
+    "k6SupervisorFdDelta": {
+      "rust": 0,
+      "typescript": 0
+    },
+    "k6RssGrowthKiB": {
+      "rust": 220,
+      "typescript": 2688
+    }
+  },
+  "negativeControl": {
+    "invocations": 20,
+    "rawExitCode": 1,
+    "rawJudgeVerdict": "fail",
+    "wrapperVerdict": "pass",
+    "injectedOrphans": 10,
+    "mapping": "one first QA-A..E task per language; the two K3 surviving trees are those same QA-B/vite-0 orphans",
+    "unrelatedOmniFailures": 0,
+    "finalOmniLeftovers": 0
+  },
+  "historicalSessionScope": {
+    "source": "1a0139b2e87d38dec9f808deb6aa1ea4f3f38510",
+    "installedScenarios": 14,
+    "rerunByR19": false,
+    "receipt": "native/omni/docs/evidence/session-2026-12-02/README.md",
+    "boundary": "Automatic supported Linux Bash work sessions; no whole-machine, every-child-agent or other-OS inference"
+  },
+  "freeze": {
+    "productSourceHead": "30b009cae572990ed495694f2a442b30eadec45e",
+    "trackedWorkingTreeChanges": [
+      "native/omni/PLAN.md",
+      "native/omni/docs/evidence/qualification-2026-12-03/README.md",
+      "native/omni/GUARANTEES.md",
+      "native/omni/HANDOFF.md",
+      "native/omni/RELEASING.md",
+      "docs/specs/standalone/omni.md",
+      "docs/specs/standalone/README.md"
+    ],
+    "productHarnessBenchmarkProtocolApiThresholdChanges": [],
+    "finalDocumentationHashes": [
+      {
+        "file": "native/omni/PLAN.md",
+        "sha256": "a8b1797aa7c6be4db6e829c5d4b5c7641813be117344ccba6e74d25522a5614e"
+      },
+      {
+        "file": "native/omni/docs/evidence/qualification-2026-12-03/README.md",
+        "sha256": "ce2d3631e123d7c81a1a06af14ffb85e7d27749633eb345ec8114c55af9c4606"
+      },
+      {
+        "file": "native/omni/GUARANTEES.md",
+        "sha256": "774e9d8df5fed141b18f2166963ba21b2e05cb74fa4fe44c8bc7e9a79af6f575"
+      },
+      {
+        "file": "native/omni/HANDOFF.md",
+        "sha256": "dea95aef2ad8007fd3ca07403ae53ad44703cb7216676952fffff326af43df46"
+      },
+      {
+        "file": "native/omni/RELEASING.md",
+        "sha256": "81a7cee7a877138d748071f726520b3486ed10fa4684718eec25fe5b0ab725ad"
+      },
+      {
+        "file": "docs/specs/standalone/omni.md",
+        "sha256": "8279e10934d7fbf9fbd3f2bbeebc5d94ec93b09fb1225dfdcd563bb40e0021e8"
+      },
+      {
+        "file": "docs/specs/standalone/README.md",
+        "sha256": "43116b076d36f196e555735d400df6102b97b57da2ac7a2ca3b01c7f2336d439"
+      }
+    ]
+  },
+  "reviewedEvidenceHashes": [
+    {
+      "file": "native/omni/docs/evidence/qualification-2026-12-03/runs/30b009ca/run.json",
+      "bytes": 30065,
+      "sha256": "9dfad3a6d47232bec6f9424c43b6a3b8bec40d145f3741505837f5f80d0fec16"
+    },
+    {
+      "file": "native/omni/docs/evidence/qualification-2026-12-03/runs/30b009ca/retained-files.json",
+      "bytes": 83980,
+      "sha256": "f26488b7aa020fede37e6ab0b1850937d12a7875c2dc4e939a76b9fb2ea7585e"
+    },
+    {
+      "file": "native/omni/docs/evidence/qualification-2026-12-03/runs/30b009ca/release-job.txt",
+      "bytes": 411874,
+      "sha256": "8734a71689e082f1d59dcce04a29c1766d46e44c0f01dfe2c09a9dc0e3380115"
+    },
+    {
+      "file": "native/omni/docs/evidence/qualification-2026-12-03/runs/30b009ca/full-qa-job.txt",
+      "bytes": 152141,
+      "sha256": "65a69b84c87c218c37c13210c4b07f6896025fd2056dcac0cd00c1540903a6fc"
+    },
+    {
+      "file": "native/omni/docs/evidence/qualification-2026-12-03/runs/30b009ca/analysis/release-audit.json",
+      "bytes": 21439,
+      "sha256": "6835628ec3bd33e277fc9e24ed67176c605b305177263e4380a4f9a88d6ce286"
+    },
+    {
+      "file": "native/omni/docs/evidence/qualification-2026-12-03/runs/30b009ca/analysis/contract-sdk-audit.json",
+      "bytes": 245609,
+      "sha256": "e697c03eec37b77d005f5661dd36427fd2a4a2b2f656d8dd2ccf65466931e0f2"
+    },
+    {
+      "file": "native/omni/docs/evidence/qualification-2026-12-03/runs/30b009ca/analysis/full-qa-audit.json",
+      "bytes": 207362,
+      "sha256": "ceaadcc14af04c29d71eb00359d9ea2dbd9b4a51f621fbd24ed91c91e6785ba3"
+    },
+    {
+      "file": "native/omni/docs/evidence/qualification-2026-12-03/runs/30b009ca/k4/receipt.json",
+      "bytes": 16737,
+      "sha256": "4dd3675905bb853d08fb4986f1d14af78a1c595cd459d71aed433bd1ad1e2819"
+    },
+    {
+      "file": "native/omni/docs/evidence/qualification-2026-12-03/runs/30b009ca/k4/diagnostic/receipt.json",
+      "bytes": 19824,
+      "sha256": "603a615e4d1ce026f23f45835c044306a035694eb2d590c1240fad69b2b38be5"
+    }
+  ],
+  "resolvedDocumentationPrecision": [
+    "Qualification README now says 138 unique retained log files, including preparation/action logs rather than labeling all as suite output.",
+    "GUARANTEES C-TS-02 explicitly states Deno glibc only; musl N/A."
+  ],
+  "limitations": [
+    "Product results qualify source 30b009ca only. The later documentation/evidence commit requires its own applicable checks; its failure cannot be waived by the earlier green product run.",
+    "K4 and full workloads qualify recorded Linux x64 glibc artifacts; four-target source contracts/SDK do not imply those workload KPIs on other CPU/libc or OS combinations.",
+    "The diagnostic is nonqualifying. The 66-to-12 per-child rt_sigaction reduction is confirmed, but different r17/r19 CI hosts do not establish an exact causal latency speedup.",
+    "Twenty-six binary, tarball and compressed trace entries remain only in the identified Actions archives with declared expiry. Retained Git copies cover the enumerated original text receipts/logs, not every binary byte.",
+    "Eight earlier failed qualification runs retain their verdicts and evidence. The historical 14-session proof is not a current-r19 execution.",
+    "Native macOS/Windows, the full eight-target release, remaining WP-H/W14/W21/OMN-06 requirements, npm publisher authority/configuration and publication remain separate. No publication/tag or Relay/Arsenal promotion is asserted.",
+    "Canonical integration and exact post-merge mirror root/subtree comparison remain separate delivery gates recorded in PR #1843 and issue #1828."
+  ]
+}

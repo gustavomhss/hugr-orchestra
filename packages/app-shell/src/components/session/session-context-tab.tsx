@@ -33,9 +33,9 @@ const BREAKDOWN_COLOR: Record<SessionContextBreakdownKey, string> = {
 
 function Stat(props: { label: string; value: JSX.Element }) {
   return (
-    <div class="flex flex-col gap-1">
-      <div class="text-12-regular text-text-weak">{props.label}</div>
-      <div class="text-12-medium text-text-strong">{props.value}</div>
+    <div class="flex min-w-0 flex-col gap-1.5 rounded-md border border-border-weaker-base bg-surface-base p-3">
+      <div class="text-12-regular text-text-weak [overflow-wrap:anywhere]">{props.label}</div>
+      <div class="text-12-medium text-text-strong tabular-nums [overflow-wrap:anywhere]" dir="auto">{props.value}</div>
     </div>
   )
 }
@@ -72,12 +72,13 @@ function RawMessage(props: {
     <Accordion.Item value={props.message.id}>
       <StickyAccordionHeader>
         <Accordion.Trigger>
-          <div class="flex items-center justify-between gap-2 w-full">
-            <div class="min-w-0 truncate">
-              {props.message.role} <span class="text-text-base">• {props.message.id}</span>
+          <div class="flex min-w-0 items-center justify-between gap-2 w-full">
+            <div class="min-w-0 flex-1">
+              <div class="text-12-medium text-text-strong" dir="auto">{props.message.role}</div>
+              <div class="truncate text-12-mono text-text-weak" dir="ltr" title={props.message.id}>{props.message.id}</div>
             </div>
-            <div class="flex items-center gap-3">
-              <div class="shrink-0 text-12-regular text-text-weak">{props.time(props.message.time.created)}</div>
+            <div class="flex min-w-0 max-w-[42%] items-center gap-2">
+              <div class="min-w-0 text-12-regular text-text-weak tabular-nums [overflow-wrap:anywhere]">{props.time(props.message.time.created)}</div>
               <Icon name="chevron-grabber-vertical" size="small" class="shrink-0 text-text-weak" />
             </div>
           </div>
@@ -307,8 +308,8 @@ export function SessionContextTab() {
       }}
       onScroll={handleScroll}
     >
-      <div class="px-6 pt-4 pb-10 flex flex-col gap-10">
-        <div class="grid grid-cols-1 @[32rem]:grid-cols-2 gap-4">
+      <div class="px-3 @[32rem]:px-6 pt-4 pb-8 flex min-w-0 flex-col gap-6">
+        <div class="grid grid-cols-1 @[24rem]:grid-cols-2 @[56rem]:grid-cols-3 gap-2">
           <For each={stats}>
             {(stat) => <Stat label={language.t(stat.label as Parameters<typeof language.t>[0])} value={stat.value()} />}
           </For>
@@ -317,7 +318,7 @@ export function SessionContextTab() {
         <Show when={breakdown().length > 0}>
           <div class="flex flex-col gap-2">
             <div class="text-12-regular text-text-weak">{language.t("context.breakdown.title")}</div>
-            <div class="h-2 w-full rounded-full bg-surface-base overflow-hidden flex">
+            <div class="h-2.5 w-full rounded-full bg-surface-base overflow-hidden flex" aria-hidden="true">
               <For each={breakdown()}>
                 {(segment) => (
                   <div
@@ -330,18 +331,18 @@ export function SessionContextTab() {
                 )}
               </For>
             </div>
-            <div class="flex flex-wrap gap-x-3 gap-y-1">
+            <div class="grid grid-cols-[repeat(auto-fit,minmax(min(132px,100%),1fr))] gap-2">
               <For each={breakdown()}>
                 {(segment) => (
-                  <div class="flex items-center gap-1 text-11-regular text-text-weak">
-                    <div class="size-2 rounded-sm" style={{ "background-color": BREAKDOWN_COLOR[segment.key] }} />
+                  <div class="flex min-w-0 flex-wrap items-center gap-1.5 rounded-md border border-border-weaker-base px-2 py-1.5 text-11-regular text-text-weak">
+                    <div class="size-2 shrink-0 rounded-sm" aria-hidden="true" style={{ "background-color": BREAKDOWN_COLOR[segment.key] }} />
                     <div>{breakdownLabel(segment.key)}</div>
-                    <div class="text-text-weaker">{segment.percent.toLocaleString(language.intl())}%</div>
+                    <div class="ms-auto text-text-strong tabular-nums">{segment.percent.toLocaleString(language.intl())}%</div>
                   </div>
                 )}
               </For>
             </div>
-            <div class="hidden text-11-regular text-text-weaker">{language.t("context.breakdown.note")}</div>
+            <div class="text-11-regular text-text-weaker leading-relaxed">{language.t("context.breakdown.note")}</div>
           </div>
         </Show>
 
@@ -349,7 +350,7 @@ export function SessionContextTab() {
           {(prompt) => (
             <div class="flex flex-col gap-2">
               <div class="text-12-regular text-text-weak">{language.t("context.systemPrompt.title")}</div>
-              <div class="border border-border-base rounded-md bg-surface-base px-3 py-2">
+              <div class="min-w-0 border border-border-base rounded-md bg-surface-base px-3 py-2 [overflow-wrap:anywhere]" dir="auto">
                 <Markdown text={prompt()} class="text-12-regular" />
               </div>
             </div>
@@ -357,12 +358,12 @@ export function SessionContextTab() {
         </Show>
 
         <div class="flex flex-col gap-2">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="text-12-regular text-text-weak">{language.t("context.rawMessages.title")}</div>
             <Button
               size="small"
               variant="ghost"
-              class="gap-1.5 px-2 text-text-weak hover:text-text-base"
+              class="gap-1.5 px-2 min-h-8 max-w-full whitespace-normal text-text-weak hover:text-text-base"
               onClick={exportSession}
             >
               <Icon name="download" size="small" />

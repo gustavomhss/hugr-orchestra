@@ -1,6 +1,7 @@
 packages/core/migration/**/snapshot.json linguist-generated
 packages/core/src/database/migration.gen.ts linguist-generated
 # Recorded runner output: keep bytes exact, Windows checkouts must not convert to CRLF.
+docs/specs/atlas-2/execution/evidence/r21-native-quality-review.json -text
 packages/app/src/pages/session/orchestra-evidence-fixtures/** -text
 packages/app-shell/src/pages/session/orchestra-evidence-fixtures/** -text
 # The append-only Atlas logs under Orchestra's own `.atlas/` (the backend specialist's `binding.storage.root`, F3 clause
@@ -15,15 +16,17 @@ packages/app-shell/src/pages/session/orchestra-evidence-fixtures/** -text
 .atlas/**/*.jsonl linguist-generated=true
 # Shipped specialist skills and seat prompts are LF on every platform (F6.6); Windows checkouts must not convert them.
 # All packaged skill-tree text uses LF, including companions; Git leaves detected binary files byte-exact.
-packages/*-specialist/skills/** text=auto eol=lf
 modules/specialists/*/skills/** text=auto eol=lf
 modules/maestro/coordination/src/seats/prompt/*.txt text eol=lf
+packages/core/src/agent/prompt/maestro.txt text eol=lf
 # Bundled playbooks ship too; a CRLF checkout breaks their SKILL.md frontmatter.
 modules/maestro/coordination/playbooks/** text=auto eol=lf
 # Generated Atlas boundary: the contract is its bytes. A CRLF checkout would also add a carriage return to the line
 # break inside a joined template literal, changing what the code produces, so Windows checkouts must not convert it.
 packages/atlas-boundary/src/generated/** -text
 modules/atlas/boundary/src/generated/** -text
+# Generated skill inventory: the generator and freshness check require exact LF bytes.
+docs/architecture/skills.md text eol=lf
 # Generated palette stylesheets: the palette test compares them byte for byte with the generator's LF output.
 packages/app/src/orchestra/palette/generated/** text eol=lf
 packages/app-shell/src/orchestra/palette/generated/** text eol=lf

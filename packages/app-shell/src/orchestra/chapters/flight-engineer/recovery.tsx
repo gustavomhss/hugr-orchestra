@@ -132,7 +132,7 @@ export function FlightRecovery(props: {
       <For each={snapshot()?.items}>
         {(item) => (
           <article class="fe-recovery-item">
-            <h3>{item.title}</h3>
+            <h3 dir="auto">{item.title}</h3>
             <p><time dateTime={new Date(item.timeStarted).toISOString()}>{new Intl.DateTimeFormat(language.intl(), {
               dateStyle: "medium", timeStyle: "short",
             }).format(item.timeStarted)}</time></p>
@@ -151,21 +151,21 @@ export function FlightRecovery(props: {
       <For each={snapshot()?.unconfirmedStarts}>
         {(item) => (
           <article class="fe-recovery-item">
-            <h3>{item.title}</h3>
+            <h3 dir="auto">{item.title}</h3>
             <p role="status">{t("orchestra.flightEngineer.recovery.unconfirmed")}</p>
             {actions(item)}
           </article>
         )}
       </For>
       <Show when={snapshot()?.state === "ready" && !readFailed() && snapshot()?.items.length === 0 && snapshot()?.unconfirmedStarts.length === 0}>
-        <p>{t("orchestra.flightEngineer.recovery.empty")}</p>
+        <p role="status">{t("orchestra.flightEngineer.recovery.empty")}</p>
       </Show>
       <Show when={confirmation()}>
         {(item) => (
           <section class="fe-recovery-confirm" role="alertdialog" aria-label={t("orchestra.flightEngineer.recovery.confirmTitle")}
             onKeyDown={(event) => { if (event.key === "Escape" && !busy()) closeConfirmation() }}>
             <h3>{t("orchestra.flightEngineer.recovery.confirmTitle")}</h3>
-            <p>{item().title}</p>
+            <p dir="auto">{item().title}</p>
             <p>{t("orchestra.flightEngineer.recovery.confirmBody")}</p>
             <div class="fe-recovery-actions">
               <button type="button" class="mx-btn" disabled={busy()} onClick={closeConfirmation}

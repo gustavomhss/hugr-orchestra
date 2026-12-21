@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "round": "R12",
+  "createdAt": "2026-12-01T15:45:39.798906+00:00",
+  "statusAtCreation": "PREPARED_NOT_DISPATCHED",
+  "base": "bc8f361ff1af218f14afd7a15706f29bd085aa8c",
+  "reason": "R11 recovered a real indexing-start phase before runner shutdown, but Atlas.open.index composes health, package resolution, process execution and post-index health. Observe those real service boundaries before another same-profile attempt.",
+  "scope": "Test-only native benchmark diagnostics; no product or workflow changes.",
+  "change": {
+    "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+    "sha256": "227a2ba23a82e736dc5b6aee9894ebb4e20d8546878ab2d97c84bd2009adb09a",
+    "calls": [
+      "Npm.which",
+      "AppProcess.run"
+    ],
+    "method": "Transparent delegation once with unchanged arguments/options, Effect.onExit observing the original success/failure; only diagnostics ignore their own logging failures. Existing progress records RSS/heap/MemAvailable, and completion records operation duration and safe result metadata. No argv,environment or processoutput contents."
+  },
+  "independentReview": "r12-index-observability-independent-review.json",
+  "previousResult": "r11-whole-checkout-results.json",
+  "observationBoundaries": "r11-index-observation-boundaries.json",
+  "preserved": [
+    "fixed AT2-PERF-ORCHESTRA-CHECKOUT-v1 protocol bytes",
+    "entire unchanged checkout and tracked compiler configuration",
+    "scip-typescript0.4.0 native plan",
+    "original package cache/isolation behavior",
+    "all34samples peroperation across3required repeats",
+    "browser clocks,bitmap method,warmups,budgets and original25min/45min deadlines",
+    "measurement callbacks,production code and workflow",
+    "R11 hard lifecycle bound,partial receipts and maxFailures1"
+  ],
+  "qualification": "NOT_CERTIFIED",
+  "cancellationCause": "UNKNOWN",
+  "ciSequence": [
+    {
+      "lane": "e2e-types",
+      "requiredBeforeWhole": true,
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "bun",
+        "env": {},
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "-t",
+          "^app e2e types, including the Lean visual capture spec$",
+          "--timeout",
+          "120000"
+        ]
+      }
+    },
+    {
+      "lane": "whole-checkout",
+      "request": {
+        "package": "app",
+        "directory": "packages/app-shell",
+        "packageSelector": "packages/app",
+        "runner": "playwright",
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "args": [
+          "e2e/performance/atlas/atlas-performance.spec.ts"
+        ],
+        "config": "e2e/performance/playwright.config.ts",
+        "benchmarkRenderer": "current"
+      },
+      "sameRequestBlob": "69ddcdc4bd8b48a9c39142eac09874a5eaef1f33",
+      "requiredPreviousGate": "e2e-types PASS"
+    }
+  ],
+  "limitations": [
+    "Observing a package-resolution start does not prove the indexer subprocess started.",
+    "The final process result is recorded only after the real call returns.",
+    "A hard worker/runner loss can prevent later markers or artifact upload; no guaranteed cause recovery is claimed.",
+    "No whole-checkout measurement or human UX acceptance is inferred from diagnostics."
+  ]
+}

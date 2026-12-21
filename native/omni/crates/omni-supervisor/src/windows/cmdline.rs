@@ -169,13 +169,26 @@ pub(super) fn user_path(path: &[u16]) -> Result<Vec<u16>, &'static str> {
 
 /// A protocol OS string (WTF-8, `docs/protocol.md`) as UTF-16. `None` when it is malformed or holds a NUL.
 pub(super) fn wide(bytes: &[u8]) -> Option<Vec<u16>> {
+    let mut out = Vec::with_capacity(bytes.len());
+    append_wide(bytes, &mut out)?;
+    Some(out)
+}
+
+/// Decodes into caller-owned storage. On invalid text the caller discards the incomplete result.
+pub(super) fn append_wide(bytes: &[u8], out: &mut Vec<u16>) -> Option<()> {
+    if bytes.is_ascii() {
+        if bytes.contains(&0) {
+            return None;
+        }
+        out.extend(bytes.iter().copied().map(u16::from));
+        return Some(());
+    }
     fn cont(bytes: &[u8], i: usize) -> Option<u32> {
         bytes
             .get(i)
             .filter(|&&b| b & 0xC0 == 0x80)
             .map(|&b| u32::from(b & 0x3F))
     }
-    let mut out = Vec::with_capacity(bytes.len());
     let mut i = 0;
     while let Some(&b0) = bytes.get(i) {
         let b = u32::from(b0);
@@ -210,7 +223,7 @@ pub(super) fn wide(bytes: &[u8]) -> Option<Vec<u16>> {
         }
         i += len;
     }
-    Some(out)
+    Some(())
 }
 
 #[cfg(test)]

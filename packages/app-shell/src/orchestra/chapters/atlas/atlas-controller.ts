@@ -1,3 +1,4 @@
+import { batch, createSignal } from "solid-js"
 import { createStore, unwrap } from "solid-js/store"
 import { pathKey } from "@/utils/path-key"
 import { createWarm } from "../../warm"
@@ -32,6 +33,7 @@ type State = {
   // The server has no `atlas` routes.
   unavailable: boolean
   loading: boolean
+  storeMissing: boolean
   error?: string
   health?: AtlasOutput<"health">
   reasoning: Record<string, AtlasOutput<"reasoning">>
@@ -39,31 +41,38 @@ type State = {
   pending: AtlasWrite[]
 }
 
-type Held = { snapshot?: AtlasSnapshot; review?: AtlasReview; empty: boolean }
+type Held = { snapshot?: AtlasSnapshot; review?: AtlasReview; empty: boolean; storeMissing: boolean }
 /** The last snapshot and review read per server and directory, painted at once when Atlas opens again. */
 export const createAtlasWarm = () => createWarm<Held>(8)
 const shared = createAtlasWarm()
 // A window focus rereads only when the last read is older than this, so alt-tabbing does not hammer the server.
 export const FOCUS_REFRESH_MS = 60_000
 
-// One selected owner (server + directory), like the Lean controller. D6: the snapshot is read on select, on
-// refresh, and again after every write; reasoning, own briefings and health are read on demand and cached.
+// One selected owner (server + directory), like the Lean controller. The snapshot is read on select,
+// on refresh, and again after every write; reasoning, own briefings and health are read on demand and cached.
 export function createAtlasController(
   describe: (error: unknown) => { message: string; unavailable?: boolean },
   options: { warm?: ReturnType<typeof createAtlasWarm>; now?: () => number } = {},
 ) {
   const warm = options.warm ?? shared
   const now = options.now ?? Date.now
+  // Snapshots are replaced whole; keep their payload out of the store's recursive input unwrapping.
+  const [preview, setPreview] = createSignal<AtlasSnapshot>()
+  const [snapshot, setSnapshot] = createSignal<AtlasSnapshot>()
   const [state, setState] = createStore<State>({
+    get snapshot() {
+      return snapshot()
+    },
     empty: false,
     unavailable: false,
     loading: false,
+    storeMissing: false,
     reasoning: {},
     own: {},
     pending: [],
   })
   const requests = new Set<AbortController>()
-  const life = { disposed: false, sequence: 0, accepted: 0, readAt: 0 }
+  const life = { disposed: false, sequence: 0, accepted: 0, readAt: 0, readVersion: 0 }
   let owner: AtlasOwner | undefined
   let read: AbortController | undefined
 
@@ -73,6 +82,7 @@ export function createAtlasController(
     return abort
   }
   const cancel = () => {
+    read?.abort()
     requests.forEach((item) => item.abort())
     requests.clear()
   }
@@ -82,14 +92,18 @@ export function createAtlasController(
     const result = describe(error)
     if (result.unavailable) {
       cancel()
-      setState({
-        snapshot: undefined,
-        review: undefined,
-        empty: false,
-        unavailable: true,
-        loading: false,
-        pending: [],
-        error: undefined,
+      batch(() => {
+        setPreview(undefined)
+        setSnapshot(undefined)
+        setState({
+          review: undefined,
+          empty: false,
+          unavailable: true,
+          loading: false,
+          storeMissing: false,
+          pending: [],
+          error: undefined,
+        })
       })
       return
     }
@@ -113,30 +127,58 @@ export function createAtlasController(
     if (!owner || life.disposed || state.unavailable) return
     read?.abort()
     const order = ++life.sequence
-    setState({ loading: true, error: undefined })
-    read = request()
-    // D34: the review log is read beside the snapshot, under the same abort, so the two always match.
-    const [data, review] = await Promise.all([
-      run((transport, signal) => transport.snapshot(signal), read),
-      run((transport, signal) => transport.review(signal), read),
-    ])
-    if (life.disposed) return
-    // A newer refresh owns the loading flag until it finishes.
-    if (order === life.sequence) setState("loading", false)
-    if (data === undefined || order < life.accepted) return
-    life.accepted = order
-    life.readAt = now()
-    if (isAtlasEmpty(data)) {
-      warm.write(state.key!, { empty: true })
-      return setState({ snapshot: undefined, review: undefined, empty: true })
-    }
-    const kept = review === undefined || isAtlasEmpty(review) ? undefined : review
-    warm.write(state.key!, { snapshot: data, review: kept, empty: false })
-    // An unchanged read keeps the stored objects, so the model built from the snapshot is not rebuilt.
-    setState({
-      ...(same(state.snapshot, data) ? {} : { snapshot: data }),
-      ...(same(state.review, kept) ? {} : { review: kept }),
-      empty: false,
+    const [data, review] = await batch(() => {
+      const abort = request()
+      read = abort
+      setPreview(undefined)
+      setState({ loading: true, error: undefined })
+      // D34: both requests start under the same abort before loading observers can select another owner.
+      return Promise.all([
+        run((transport, signal) => transport.snapshot(signal), abort).then((data) => {
+          // A first structural reading can render before the independent review log finishes.
+          // Do not cache this provisional reading or pair it with a previous review.
+          if (data !== undefined && !state.snapshot && !isAtlasEmpty(data) && order === life.sequence && !abort.signal.aborted) {
+            setPreview(() => data)
+          }
+          return data
+        }),
+        run((transport, signal) => transport.review(signal), abort),
+      ])
+    })
+    // A previous owner/refresh may have resolved its snapshot before abort while its review was pending.
+    // Never publish that old snapshot after a newer refresh (including a new owner selection) starts.
+    if (life.disposed || state.unavailable || order !== life.sequence) return
+    // A loading observer can select another owner. Notify it after the accepted reading is published.
+    batch(() => {
+      setPreview(undefined)
+      setState("loading", false)
+      if (data === undefined || order < life.accepted) return
+      life.accepted = order
+      life.readAt = review === undefined ? 0 : now()
+      if (isAtlasEmpty(data)) {
+        life.readVersion++
+        if (review !== undefined) warm.write(state.key!, { empty: true, storeMissing: true })
+        setPreview(undefined)
+        setSnapshot(undefined)
+        setState({ review: undefined, empty: true, storeMissing: true, reasoning: {}, own: {}, health: undefined })
+        return
+      }
+      const kept = review === undefined || isAtlasEmpty(review) ? undefined : review
+      if (review !== undefined) {
+        warm.write(state.key!, { snapshot: data, review: kept, empty: false, storeMissing: isAtlasEmpty(review) })
+      }
+      const changed = !same(state.snapshot, data)
+      if (changed) {
+        life.readVersion++
+        setSnapshot(() => data)
+      }
+      // An unchanged read keeps the stored objects, so the model built from the snapshot is not rebuilt.
+      setState({
+        ...(changed ? { reasoning: {}, own: {}, health: undefined } : {}),
+        ...(same(state.review, kept) ? {} : { review: kept }),
+        empty: false,
+        storeMissing: review !== undefined && isAtlasEmpty(review),
+      })
     })
   }
   // The window-focus read: skipped while the last one is recent.
@@ -147,18 +189,24 @@ export function createAtlasController(
 
   const reasoning = async (id: string) => {
     if (state.reasoning[id]) return state.reasoning[id]
+    const version = life.readVersion
     const data = await run((transport, signal) => transport.reasoning(id, signal))
+    if (version !== life.readVersion) return
     if (data !== undefined) setState("reasoning", id, data)
     return data
   }
   const own = async (scope: string) => {
     if (state.own[scope]) return state.own[scope]
+    const version = life.readVersion
     const data = await run((transport, signal) => transport.own(scope, signal))
+    if (version !== life.readVersion) return
     if (data !== undefined) setState("own", scope, data)
     return data
   }
   const health = async () => {
+    const version = life.readVersion
     const data = await run((transport, signal) => transport.health(signal))
+    if (version !== life.readVersion) return
     if (data !== undefined) setState("health", data)
     return data
   }
@@ -175,6 +223,7 @@ export function createAtlasController(
 
   return {
     state,
+    preview,
     refresh,
     revalidate,
     reasoning,
@@ -211,24 +260,30 @@ export function createAtlasController(
     async select(next: AtlasOwner) {
       if (life.disposed) return
       cancel()
+      life.sequence++
       owner = { ...next }
       life.accepted = 0
       life.readAt = 0
+      life.readVersion++
       const key = `${next.server}\0${pathKey(next.directory)}`
       // A directory read before shows its last snapshot while the fresh read runs.
       const held = warm.read(key)
-      setState({
-        key,
-        review: held?.review,
-        snapshot: held?.snapshot,
-        empty: held?.empty ?? false,
-        unavailable: false,
-        loading: false,
-        error: undefined,
-        health: undefined,
-        reasoning: {},
-        own: {},
-        pending: [],
+      batch(() => {
+        setPreview(undefined)
+        setSnapshot(() => held?.snapshot)
+        setState({
+          key,
+          review: held?.review,
+          empty: held?.empty ?? false,
+          unavailable: false,
+          loading: false,
+          storeMissing: held?.storeMissing ?? false,
+          error: undefined,
+          health: undefined,
+          reasoning: {},
+          own: {},
+          pending: [],
+        })
       })
       await refresh()
     },
@@ -236,16 +291,19 @@ export function createAtlasController(
       life.disposed = true
       owner = undefined
       cancel()
+      setPreview(undefined)
     },
   }
 }
 
-// The snapshot carries no revision that covers all of its content, so reads compare serialized. Each object is
-// serialized once: a read adopted into the store is compared next time by its remembered text. The store only
-// ever replaces these objects whole, so the remembered text cannot go stale.
+// Compare all snapshot content, including the compound read manifest when the backend supplies it. Each object is
+// serialized only when another reading exists, then reused by later comparisons. The store only ever
+// replaces these objects whole, so the remembered text cannot go stale.
 const serialized = new WeakMap<object, string | undefined>()
 
 function same(stored: unknown, next: unknown) {
+  // With no previous reading there is nothing to compare; serialize only when both readings exist.
+  if (stored === undefined || next === undefined) return stored === next
   return text(unwrap(stored)) === text(next)
 }
 

@@ -1,32 +1,36 @@
 ---
 name: maestro-orchestra-engines-claude-mode
-description: How Claude mode runs agents on Claude Code with the owner's Claude subscription, what stays the same, which Claude Code tools are refused, the governed-tool gate, sign-in and billing messages.
+description: How Plugin Mode reaches external harnesses, the supported Claude Code integration, shared adapter ownership, qualification limits, sign-in, tool authority and billing.
 internal: true
-when: The owner asks about Claude mode, signing in with Claude, why a Claude Code tool was refused, why a governed maestro tool is blocked, or what a billing message means.
+when: The owner asks about Plugin Mode, the former Claude mode, external harness support, signing in with Claude, a refused Claude Code or governed maestro tool, or a billing message.
 not-when: The question is about API-key providers and models; open models.
-covers: [modules/engine-adapters/claude-code]
+covers: [modules/engine-adapters/claude-code, modules/engine-adapters/common, modules/engine-adapters/gemini, modules/engine-adapters/glm]
 ---
 
-# Claude mode
+# Plugin Mode
 
-Claude mode runs an agent's turns inside Claude Code, signed in with the owner's Claude login. Orchestra treats Claude
-Code as an execution host for one provider turn, not as a second orchestrator. The interface, Maestro, seats, board,
-workflows, permissions and skills are the same as in normal mode; only the way the model is reached changes.
+Plugin Mode runs an agent's turns through a registered external harness. Claude Code is the only currently supported
+product host and uses the owner's Claude login. The interface, Maestro, seats, board, workflows, permissions and skills
+stay under Orchestra's existing authorities. Only the way the model is reached changes. Gemini and GLM remain private
+adapter implementations and are unavailable in the product. The existing skill identifier keeps `claude-mode` for compatibility.
 
 ## Turning it on
 
-- Settings, Providers, Claude mode. The sign-in runs Claude Code's own `claude auth login --claudeai`; the app relays the
-  URL and the pasted code, and Claude Code stores the login. Orchestra stores no Claude credential.
-- Mechanically, an agent's `engine` is `claude-code`. The catalog advertises the Anthropic provider without an API key only
-  when Maestro's configured engine is `claude-code`.
-- Signed out, the message is: "Claude Code is not signed in. Sign in to Claude in Settings, Claude mode, or run
-  `claude auth login`, then send your message again." The signed-in status is cached for 10 minutes.
+- In Providers, open Plugin Mode and choose Sign in to Claude. The sign-in runs Claude Code's own
+  `claude auth login --claudeai`; the app relays the URL and pasted code, and Claude Code stores the login.
+- Select Plugin Mode — Claude Code under Maestro execution mode after the registered, qualified host reports installed
+  and signed in. The configuration identifier remains `claude-code`; choosing an engine does not sign in.
+- The global catalog advertises hosted Anthropic models only for Maestro's selected Claude Code host when that exact model's
+  assessment is ready and its provider is enabled. An unavailable configured host keeps its pending prompt pending.
+- Successful signed-in observations are cached for 10 minutes; other observations and failed probes for 30 seconds.
+  The next read after expiry probes again. A login started through Orchestra invalidates that shared snapshot when its
+  process ends. Unknown observation cannot use a remembered signed-in account value to admit a turn.
 
 ## Rules of the host
 
 | Rule | Detail |
 |---|---|
-| One turn, one call | The runner admits the prompt, loads history and persists events; one provider turn is one `ExecutionHost.stream` call. Claude Code compacts its own context. |
+| One turn, one call | The Session API durably admits input; the runner loads history and persists events. One provider turn is one `ExecutionHost.stream` call. Claude Code compacts its own context. |
 | Claude Code keeps its prompt | `query()` always uses the `claude_code` preset and appends an Orchestra note. A custom system prompt is never used. |
 | Orchestra tools | Served as the `orchestra` MCP server (`mcp__orchestra__*`); the runner settles their permissions. |
 | Claude Code's own tools | Pass a PreToolUse gate running Orchestra's permissions, ToolSafety and the sandbox; it fails closed. |
@@ -35,8 +39,10 @@ workflows, permissions and skills are the same as in normal mode; only the way t
 | Maestro's built-ins | Besides mapped tools, Maestro keeps only task-list tools, plan mode and background-shell output; others are refused. |
 | Settings | `settingSources` is `project` only. |
 
-A child seat runs on Claude Code only when it names engine `claude-code`, or names no engine and runs a Claude
-(Anthropic) model under a lead that is hosted; a seat on another provider's model runs on Orchestra's own loop.
+An explicit `claude-code` selection requires a compatible Anthropic model and an available host. An incompatible or
+unavailable explicit selection is refused without a native fallback. With no explicit engine, a child can inherit its
+lead's available Claude Code host for a compatible model. A known provider mismatch in an inherited selection uses
+Orchestra's native loop.
 
 ## The governed gate
 
@@ -59,5 +65,23 @@ The host refuses a governed `maestro_*` tool until the session has loaded `maest
 
 Adapter that registers the `claude-code` execution host. `src/v2/host.ts` is the turn, the gate and the tool maps;
 `src/v2/account.ts` and `login.ts` read sign-in status and run the sign-in; `src/v2/catalog.ts` advertises Anthropic in
-Claude mode; `src/host/options.ts` builds the appended note (Maestro's note, or a seat's note plus its own prompt);
+Plugin Mode; `src/host/options.ts` builds the appended note (Maestro's note, or a seat's note plus its own prompt);
 `src/sdk.ts` holds the billing and signed-out messages.
+
+## `modules/engine-adapters/common`
+
+Shared ACP and NDJSON process/transport helpers, normalized hosted text, bounded CLI observations and browser authorization.
+It consumes Core's exported host ports. The existing SessionRunner, permissions, delivery reservation, settlement and
+persistence retain their owners; this package does not register another product engine.
+
+## `modules/engine-adapters/gemini`
+
+Private Gemini CLI ACP adapter with managed process and text/delivery integration fixtures. It is not registered or
+selectable in the product. Actual official subscription entitlement, executed model identity and native authorization
+before tool effects still need qualification. Protocol or login fixtures do not establish those live capabilities.
+
+## `modules/engine-adapters/glm`
+
+Private GLM/ZCode NDJSON adapter and probe, with login lifecycle, requested model intent and durable delivery fixtures.
+It is not registered or selectable in the product. Actual account entitlement, executed model identity and native
+authorization before tool effects remain unqualified; a requested model or successful login fixture does not prove them.

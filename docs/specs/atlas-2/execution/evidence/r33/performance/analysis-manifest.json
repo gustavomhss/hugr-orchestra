@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r33-offline-performance-analysis-package",
+  "runId": 47106624728,
+  "snapshot": "fd09a085ed49ef77597b3d1c33173d2858f7190b",
+  "sourceRevision": "8b1fe45b195789ccc5f75b68c389c3eec844e94a",
+  "auditor": {
+    "archive": "r33-performance-auditor.tar.xz",
+    "bytes": 22532,
+    "sha256": "872e6077902c5924879de32e0e1a617a065e829dfe7590415ba1007a0795097a",
+    "members": [
+      {
+        "path": "r33-performance-auditor/analyze_performance.py",
+        "bytes": 50377,
+        "sha256": "71282db26e8762e5f852a16e8303291c53d1f7cd6835aeb499003aa2383151ea"
+      },
+      {
+        "path": "r33-performance-auditor/contract.json",
+        "bytes": 6114,
+        "sha256": "f73db15ae6f4effafaee93b99cdd33af913378329ce9548f1b1e6ff4d491b639"
+      },
+      {
+        "path": "r33-performance-auditor/source/docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+        "bytes": 10139,
+        "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa"
+      },
+      {
+        "path": "r33-performance-auditor/source/docs/specs/atlas-2/execution/evidence/native-event-timing-protocol.json",
+        "bytes": 3447,
+        "sha256": "6a6a8d8d134477f2c8723956f326961e4fa29562dc7d75bf6680fa7ef2b358be"
+      },
+      {
+        "path": "r33-performance-auditor/source/docs/specs/atlas-2/execution/evidence/r32-performance-review.json",
+        "bytes": 15708,
+        "sha256": "a4d3fba998da76b850cbdeb22af2edcdb0814dbfe0162a5c5fee7a95aceb39c3"
+      },
+      {
+        "path": "r33-performance-auditor/source/docs/specs/atlas-2/execution/evidence/r32-performance-receipt-verification.json",
+        "bytes": 33484,
+        "sha256": "134107b1bd797d6fc8ff2a17a7aa1c83f8fd068632e22e795c8c13e44a25f6b6"
+      }
+    ],
+    "usage": "python r33-performance-auditor/analyze_performance.py /path/to/extracted-artifact --output /path/outside/artifact/review.json",
+    "dependencies": "Python standard library only; no network, subprocess, benchmark, product, tests, build, or typecheck.",
+    "sourceFiles": "Only the four JSON inputs actually read by the auditor are bundled. Source Git blobs and SHA256 identities of all reviewed helpers are retained in contract.json; no TypeScript harness is added as product."
+  },
+  "review": {
+    "path": "r33-performance-final-review.json",
+    "bytes": 526385,
+    "sha256": "9d167ee37f683b3df5ff085c2fe1a29f2ec82d2f0ff78bea19b7a5e595b1b30f",
+    "collection": "COMPLETE_SOURCE_BOUND_EVIDENCE",
+    "checks": 4181,
+    "failedChecks": 0,
+    "resourceBindings": 102,
+    "repositoryFile": "review.json"
+  },
+  "metadata": {
+    "path": "github-evidence-metadata.json",
+    "bytes": 1679,
+    "sha256": "2f71e804033f9084504713496988b08db2f28d35e055b281e962dccee3c855eb",
+    "repositoryFile": "github-evidence-metadata.json"
+  },
+  "supersededIntermediateReviews": [
+    {
+      "path": "r33-performance-review.initial.json",
+      "reason": "Auditor initially looked for BENCHMARK console records in benchmark-runtime.json, which is the environment record. Parsing was corrected to original Playwright stdout; no sample, criterion or measured value changed."
+    },
+    {
+      "path": "r33-performance-review.json",
+      "reason": "Superseded by the final review adding explicit source/directory/status/clock binding checks for all 102 Resource Timing snapshot entries. All original evidence remains untouched."
+    }
+  ],
+  "qualificationLimits": [
+    "Fixed budgets remain localSelection=100, cachedScope=500, indexedFirstUsefulMap=2000 ms.",
+    "Primary bitmap receipt, secondary DOM readiness and supplemental EventTiming are separate clocks/observations; none is substituted for another.",
+    "The bitmap bound includes assertions, automation and capture. An over-budget upper bound is not proof of a pure-paint failure.",
+    "EventTiming includes synchronous DOM/CSS/geometry probe overhead. No overhead was subtracted.",
+    "EventTiming uses the full rounded interval duration +/- 4 ms; only the p95 upper endpoint can support an in-budget result.",
+    "Missing, failed or inconclusive observations remain in their planned population and prevent the corresponding percentile qualification.",
+    "Resource observations are diagnostic; resource-buffer completeness was not recorded and no complete network trace is claimed.",
+    "Post-DOM and resource stage differences are computed per row before percentiles; component p95 values must not be summed or subtracted.",
+    "Three fresh native preparations and 34 fresh navigation contexts per repeat; indexed backend is warm. Indexing/server startup are outside first-map timing.",
+    "No physical-display, INP, final asynchronous frame, global performance or human UX acceptance follows from this review.",
+    "Frozen source and historical R32 review inform validation; this is not a matched A/B experiment or an automatic product-speedup claim.",
+    "Only offline file, JSON, PNG CRC/hash and arithmetic analysis ran; no product/test/build/typecheck/network execution."
+  ],
+  "visualReview": {
+    "repositoryFile": "image-review.json",
+    "bytes": 774764,
+    "sha256": "b1024966081cd9b38d42d0637f9e9683a1590d0c6dbc644d794081d920389cb9",
+    "directlyViewedFiles": 22,
+    "distinctByteClassesReviewed": 15,
+    "totalFilesBoundByExactBytes": 306,
+    "notIndependentlyViewed": 284,
+    "qualification": "All distinct recorded PNG classes reviewed; no physical-timing or human acceptance granted."
+  }
+}

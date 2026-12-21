@@ -1,0 +1,58 @@
+{
+  "schema": "atlas-preexisting-stale-owner-review-v1",
+  "reviewer": "r33_recovery_review",
+  "status": "STATICALLY_PLAUSIBLE_INTERLEAVING_NOT_RUNTIME_REPRODUCED",
+  "introducedBySignalDelta": false,
+  "sourcePath": "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+  "baseCommit": "3cacd3d8c31f15797de957a522f9f14e84f7e30d",
+  "baseBlob": "2e28b1d1426645ceea93b35a8473c0467a41a848",
+  "candidateCommit": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "candidateBlob": "d2700fced12935478a7137c38ca1efb91c5d4625",
+  "finding": "An old owner's snapshot can already have passed its individual run() current-owner check while the paired review is pending. After select(B), the aggregate refresh continuation can publish that saved snapshot under B's current key before B's own refresh is accepted.",
+  "originalSourceChecks": [
+    {
+      "baseLines": "79-80, 99-109",
+      "candidateLines": "85-86, 107-117",
+      "fact": "run captures active owner and checks owner/abort after its individual transport promise. A value already returned by one run is not revoked when the other run remains pending. The finally removes the shared abort from requests even if its paired call is pending."
+    },
+    {
+      "baseLines": "112-128",
+      "candidateLines": "120-136",
+      "fact": "After Promise.all, refresh checks disposed, data undefined and order < accepted. It does not recheck the captured owner or abort, and order === sequence only controls the loading flag."
+    },
+    {
+      "baseLines": "220-243",
+      "candidateLines": "234-260",
+      "fact": "select cancels, changes owner, resets accepted to zero, sets the new key and starts refresh. That refresh also aborts the previous read directly, so this interleaving does not depend on cancel finding the old shared abort in requests."
+    },
+    {
+      "baseLines": "134-142",
+      "candidateLines": "145-157",
+      "fact": "The accepted nonempty branch writes warm using current state.key and publishes data even if paired review is undefined."
+    }
+  ],
+  "interleaving": [
+    "Start select(A), whose refresh has order 1. Hold review(A) pending and let snapshot(A) resolve. Allow run(snapshot A) to resume while A is still active and retain dataA in the pending Promise.all.",
+    "Call select(B) before review(A) settles. select changes owner to B, sets accepted = 0 and state.key = keyB, and starts refresh(B) with order 2. Keep both B calls pending.",
+    "Review(A) settles after its abort, either by rejection or by resolving a transport that ignores cancellation. Its run catches/ignores the old result because current(A, abortA) is false and returns undefined.",
+    "Refresh(A)'s Promise.all now yields [dataA, undefined]. disposed is false; order 1 is not sequence 2, so loading stays owned by B. dataA exists and 1 < accepted(0) is false, so A's refresh is admitted.",
+    "The old continuation sets accepted = 1, writes {snapshot: dataA, review: undefined} into warm at keyB, and publishes dataA while owner is B. The new signal batch publishes this tuple together but does not change its ownership provenance.",
+    "A later successful B refresh overwrites the result; until then the display/cache can contain A under B. If B fails without being accepted, the old data can remain longer."
+  ],
+  "minimalRegressionTestProposal": {
+    "status": "DESIGN_ONLY_NOT_ADDED_OR_EXECUTED",
+    "setup": "Use real controller and an injected warm cache with independent deferred snapshot/review promises for owners A and B. Give A and B distinguishable snapshots.",
+    "schedule": [
+      "Start select(A) without awaiting completion.",
+      "Resolve snapshot(A), and use a deterministic scheduling barrier to let its run continuation finish while review(A) remains pending.",
+      "Start select(B); keep its transport promises unresolved.",
+      "Settle review(A) after abort, then await select(A)'s completion.",
+      "Inspect state.key, snapshot identity and warm.read(keyB) before resolving B; finally settle B and dispose."
+    ],
+    "expectedInvariant": "A superseded owner must not publish or write dataA into B's warm entry; B should still show its own held value or undefined.",
+    "counterexamplePrediction": "The inspected unchanged aggregate guards permit dataA with keyB under this ordering. This prediction has not been executed."
+  },
+  "scopeDecision": "Record separately from the signal delta. Do not claim the signal fixes this behavior, do not modify source or launch CI here, and continue the planned measurement of b96c055.",
+  "localProductTestBuildTypecheckRuns": 0,
+  "githubMutations": 0
+}

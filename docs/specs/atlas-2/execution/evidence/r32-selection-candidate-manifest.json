@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "kind": "r32-object-relations-static-candidate",
+  "status": "PREPARED_NOT_EXECUTED",
+  "incorporation": "WAIT_FOR_CDP_TRACE_ATTRIBUTION",
+  "baseCommit": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+  "candidateRoot": "/workspace/scratch/e5f14cf0a24f/atlas-r32-adjacency/raw-candidate",
+  "patch": {
+    "path": "/workspace/scratch/e5f14cf0a24f/atlas-r32-adjacency/raw-snapshot-relations.patch",
+    "bytes": 10848,
+    "sha256": "baccb51d16ca95f106c91d205a5e2b4f80686a128b6041df180005552af964f7"
+  },
+  "analysis": {
+    "path": "/workspace/scratch/e5f14cf0a24f/atlas-r32-adjacency/analysis.md",
+    "sha256": "daae0ef5bc14d9d151c624a429020466b8f7a32d1212635055f9d6fda6f0c6f4"
+  },
+  "changes": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-relations.tsx",
+      "action": "modify",
+      "originalBlob": "9257138a0c01a9580db1d62786296eb904b75e5f",
+      "originalSha256": "2c3f92ecfb1266d49b90f169c167751d03b4d0f9481fcac2287f8b5153f72e0d",
+      "newBlob": "ba51bc5159a1562193530fcaa10a2bb10f87b6d4",
+      "newSha256": "98e792fa8e875aa5f280266d64c8856eca0fe58e435cafe3d4ea2bb0b1fbaef5",
+      "bytes": 13254
+    },
+    {
+      "path": "packages/app-shell/test-browser/atlas-object-relations.test.ts",
+      "action": "add",
+      "originalBlob": null,
+      "originalSha256": null,
+      "newBlob": "918fb66336f0b52cc419dc4cc4918d210aed8488",
+      "newSha256": "ecfa0618f248aa7ad7d28f709447d88577308c24ebdcb3a67e2312188aea9267",
+      "bytes": 9472
+    }
+  ],
+  "sourceReadbacks": "source-readback.json",
+  "solidReadbacks": "solid-source-readback.json",
+  "solidVersion": "1.9.10",
+  "instructions": {
+    "AGENTS.md": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+    "packages/app-shell/AGENTS.md": "a9ed3dc797d2756089a032e75bc0ab77256b3a03",
+    "nested": "No narrower AGENTS.md in inspected UI/test-browser ancestor directories."
+  },
+  "design": {
+    "kind": "reference-memoized-unwrapped-snapshot-array",
+    "broadAdjacencyIndexAdded": false,
+    "globalCacheAdded": false,
+    "filterMapAndRenderingByteIdentical": true,
+    "perSelectionComplexity": "O(E), unchanged",
+    "referenceMemoInvalidation": "Current nativeEdges array reference changes when accepted snapshot changes.",
+    "sameSelectedIdNewSnapshot": "Covered by proposed real-component browser test, not yet executed.",
+    "inPlaceEdgeMutationSupported": false,
+    "inPlaceLimit": "No such writer in the current snapshot path; do not generalize this contract to mutable callers."
+  },
+  "tests": {
+    "file": "packages/app-shell/test-browser/atlas-object-relations.test.ts",
+    "cases": 3,
+    "execution": "NOT_RUN",
+    "areas": [
+      "native order and duplicate occurrences",
+      "both directions and descendant XOR",
+      "self-edge/internal/contains exclusion",
+      "prefix boundaries and arbitrary scopes",
+      "label/provenance preservation",
+      "pagination and selection reset",
+      "fresh replacement snapshot for unchanged selected ID",
+      "empty versus unavailable"
+    ],
+    "remaining": [
+      "Wait for profile attribution before incorporation",
+      "Hosted browser lane and types",
+      "Bounded native product validation/performance comparison after any chosen change"
+    ]
+  },
+  "validation": {
+    "sourceGitBlobs": "PASS",
+    "pureOfflinePreparation": true,
+    "productExecution": false,
+    "remoteMutation": false,
+    "performanceClaim": "NONE",
+    "patchApplyCheck": {
+      "result": "PASS",
+      "command": "git apply --check --whitespace=error-all",
+      "base": "Exact readback of aa86de4d203472da3dfe06d972c1925a54cdd77e",
+      "mode": "read-only, no product execution"
+    },
+    "officialSolidGitBlobs": "PASS (3 pinned v1.9.10 source files)"
+  },
+  "readbackDigests": {
+    "source-readback.json": {
+      "bytes": 234423,
+      "sha256": "7a8a4b16240b14002ef79e3f472a8481508cccbad4a90cb5c3efcbf09104f124"
+    },
+    "solid-source-readback.json": {
+      "bytes": 89010,
+      "sha256": "dd8d285b7d2df9f42fe2c0fd7ba2935cd719e6e1528254e456a48e50bb41d896"
+    }
+  }
+}

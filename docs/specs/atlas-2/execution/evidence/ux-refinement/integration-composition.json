@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-ux-refinement-integration-composition",
+  "observedAt": "2026-12-04T22:19:23Z",
+  "repository": "gustavomhss/hugr-orchestra",
+  "pullRequest": 1877,
+  "state": "STATIC_COMPOSITION_AND_NATIVE_PASS",
+  "qualifiedAtlas": {
+    "sha": "4be7b70609c36b08948a16fb94bfd283a4f0dc1a",
+    "tree": "82a14d5c062c8d7cf6852014567212be6fda0519",
+    "receipt": "qualification-final-round.json",
+    "uiPassed": 45,
+    "nativePreviouslyPassed": 2,
+    "typesPassed": 1,
+    "palettesPassed": 16,
+    "note": "These are the original qualified-source results. New composition results are separate below."
+  },
+  "currentDev": {
+    "sha": "ba79d1dd7c6e0c1679305a336c81eeb6a0f4803a",
+    "tree": "35c54e7f3c376fe390e1ebaa238bc59d2ddb835b",
+    "nativeTree": "bf814826d54f2261a4ec8962cb0593dd25009b26"
+  },
+  "composition": {
+    "sha": "aded2449d02785077eaac7a2505d7930157dc853",
+    "tree": "d559aaeff22760655b232a6fec4a77c60ef36e6b",
+    "parents": [
+      "4be7b70609c36b08948a16fb94bfd283a4f0dc1a",
+      "ba79d1dd7c6e0c1679305a336c81eeb6a0f4803a"
+    ],
+    "url": "https://github.com/gustavomhss/hugr-orchestra/commit/aded2449d02785077eaac7a2505d7930157dc853"
+  },
+  "staticAudit": {
+    "state": "PASS",
+    "atlasSubtrees": [
+      {
+        "path": "packages",
+        "qualifiedTree": "c81f421e249d222431817233db37c1334c64d040",
+        "composedTree": "c81f421e249d222431817233db37c1334c64d040",
+        "equal": true
+      },
+      {
+        "path": "docs/guides",
+        "qualifiedTree": "9165d5e36d242307a081f09103f441de02f97b5d",
+        "composedTree": "9165d5e36d242307a081f09103f441de02f97b5d",
+        "equal": true
+      },
+      {
+        "path": "docs/specs/atlas-2",
+        "qualifiedTree": "7a99ea6660dea7f18f1489ff63de00b48e2676f7",
+        "composedTree": "7a99ea6660dea7f18f1489ff63de00b48e2676f7",
+        "equal": true
+      }
+    ],
+    "allOtherDevEntriesPreserved": [
+      {
+        "level": "root",
+        "devTree": "35c54e7f3c376fe390e1ebaa238bc59d2ddb835b",
+        "composedTree": "d559aaeff22760655b232a6fec4a77c60ef36e6b",
+        "changedEntries": [
+          "docs",
+          "packages"
+        ],
+        "allEntriesOutsideThesePreserved": true,
+        "preservedEntryCount": 41,
+        "listingsTruncated": false
+      },
+      {
+        "level": "docs",
+        "devTree": "9ac25ce3cee87e749538f12f67e8fa99e0365f8d",
+        "composedTree": "eb2514191e25143a9b45b80f3ca951cb15629ff5",
+        "changedEntries": [
+          "guides",
+          "specs"
+        ],
+        "allEntriesOutsideThesePreserved": true,
+        "preservedEntryCount": 7,
+        "listingsTruncated": false
+      },
+      {
+        "level": "docs/specs",
+        "devTree": "b0aec0d661c53e333b5c1468e7ea77908b2bb6df",
+        "composedTree": "261770ef3dbdca8bedfd6557ccc69811e09a2f46",
+        "changedEntries": [
+          "atlas-2"
+        ],
+        "allEntriesOutsideThesePreserved": true,
+        "preservedEntryCount": 28,
+        "listingsTruncated": false
+      }
+    ],
+    "nativeTreePreserved": true,
+    "nativeTree": "bf814826d54f2261a4ec8962cb0593dd25009b26",
+    "changeDeltaEquality": {
+      "original": "https://github.com/gustavomhss/hugr-orchestra/compare/a95594df5bf64622c873348ba9b71f038f0d888f...4be7b70609c36b08948a16fb94bfd283a4f0dc1a",
+      "composed": "https://github.com/gustavomhss/hugr-orchestra/compare/ba79d1dd7c6e0c1679305a336c81eeb6a0f4803a...aded2449d02785077eaac7a2505d7930157dc853",
+      "changedPaths": 114,
+      "comparedFields": [
+        "filename",
+        "blob sha",
+        "status",
+        "additions",
+        "deletions",
+        "patch"
+      ],
+      "equal": true,
+      "mismatches": [],
+      "comparisonTruncated": false
+    },
+    "conclusion": "The composed commit preserves the exact qualified Atlas subtrees and every other entry from current dev, including the full native subtree. Its 114 changed-file records relative to dev equal the original Atlas delta exactly. This is a content audit, not an additional runtime result."
+  },
+  "freshIntegration": {
+    "native": {
+      "state": "PASS",
+      "purpose": "Exercise the two native Atlas flows against the composition that includes newer Omni/native code.",
+      "runId": 47436592298,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47436592298",
+      "jobId": 145403211803,
+      "snapshot": {
+        "sha": "8a4fecf1dfc61251b1a806ea32954469379a2b5d",
+        "tree": "2a3b54e4f2189925bc16b1638cfabdd57e8bf0b8",
+        "parent": "aded2449d02785077eaac7a2505d7930157dc853",
+        "aheadBy": 1,
+        "behindBy": 0,
+        "delta": [
+          {
+            "path": ".ci-run.json",
+            "status": "added"
+          }
+        ],
+        "request": {
+          "package": "app",
+          "directory": "packages/app-shell",
+          "packageSelector": "packages/app",
+          "runner": "playwright",
+          "args": [
+            "e2e/orchestra/atlas-ownership-native.spec.ts",
+            "e2e/orchestra/atlas-native-project-switch.spec.ts"
+          ],
+          "env": {
+            "ORCHESTRA_CHANNEL": "prod"
+          },
+          "config": "e2e/playwright.production.config.ts"
+        },
+        "selectionEqualToOriginalNativeLane": true,
+        "compareUrl": "https://github.com/gustavomhss/hugr-orchestra/compare/aded2449d02785077eaac7a2505d7930157dc853...8a4fecf1dfc61251b1a806ea32954469379a2b5d"
+      },
+      "result": {
+        "passed": 2,
+        "failed": 0,
+        "logSummary": "2026-12-04T22:18:31.0001003Z   2 passed (54.8s)",
+        "testCaseLogLines": [
+          "2026-12-04T22:18:11.9926523Z [1/2] [chromium] › e2e/orchestra/atlas-native-project-switch.spec.ts:14:1 › Atlas 2 keeps the selected native project and preparation after the previous server returns a late admission refusal @production-channel",
+          "2026-12-04T22:18:19.2152967Z [2/2] [chromium] › e2e/orchestra/atlas-ownership-native.spec.ts:12:1 › Atlas 2 writes reviewed Ownership files and recovers the historical receipt across browser and host restart without rewriting @production-channel"
+        ],
+        "basis": "Completed successful run and test job with 2 passed in the final log summary."
+      },
+      "artifacts": [
+        {
+          "id": 15895648262,
+          "name": "playwright-ubuntu-24.04-1",
+          "sizeBytes": 7253576,
+          "digest": "sha256:d2d34a172426a03c72d8e0a2058ec1b7fa1d15433610b67675bfc61ddabf1137",
+          "metadataUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15895648262",
+          "expired": false,
+          "expiresAt": "2026-12-11T22:18:31Z",
+          "workflowRunId": 47436592298,
+          "headSha": "8a4fecf1dfc61251b1a806ea32954469379a2b5d",
+          "verification": "GitHub metadata; bytes not independently hashed by this collector."
+        }
+      ],
+      "run": {
+        "id": 47436592298,
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "createdAt": "2026-12-04T22:16:22Z",
+        "completedBy": "2026-12-04T22:18:48Z",
+        "headSha": "8a4fecf1dfc61251b1a806ea32954469379a2b5d"
+      },
+      "job": {
+        "id": 145403211803,
+        "status": "completed",
+        "conclusion": "success",
+        "runnerLabels": [
+          "ubuntu-24.04"
+        ],
+        "startedAt": "2026-12-04T22:16:24Z",
+        "completedAt": "2026-12-04T22:18:36Z"
+      },
+      "cleanup": [
+        {
+          "id": 145404395886,
+          "status": "completed",
+          "conclusion": "success",
+          "completedAt": "2026-12-04T22:18:47Z"
+        }
+      ]
+    },
+    "provisionalGuards": [
+      {
+        "name": "guards",
+        "classification": "EXECUTED_POLICY_CHECK",
+        "headSha": "aded2449d02785077eaac7a2505d7930157dc853",
+        "runId": 47436564553,
+        "jobId": 145403114002,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47436564553/job/145403114002",
+        "state": "PASS",
+        "rules": 78,
+        "changedPaths": 114,
+        "gateFindings": 0,
+        "warnFindings": 0,
+        "errors": 0,
+        "logSummary": "2026-12-04T22:16:43.1703515Z guards: 78 rules, 114 changed paths, 0 gate and 0 warn findings, 0 errors."
+      },
+      {
+        "name": "atlas own-snapshot guard",
+        "classification": "NO_OP",
+        "headSha": "aded2449d02785077eaac7a2505d7930157dc853",
+        "runId": 47436564549,
+        "jobId": 145403114070,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47436564549/job/145403114070",
+        "state": "SUCCESS_NO_OP",
+        "functionalEvidence": false,
+        "logSummary": "2026-12-04T22:16:38.7127351Z No Own-anchored path changed; nothing to guard."
+      }
+    ],
+    "finalDocumentationCommitGuards": "PENDING_SEPARATE_HEAD",
+    "postMergeChecks": "PENDING_MERGE",
+    "note": "The additional native run passed on the composed candidate. Guards on the later documentation commit and post-merge checks are not presumed."
+  },
+  "limits": {
+    "ownerVisualAcceptance": "USER_REJECTED / OPEN",
+    "humanSessions": 0,
+    "humanTarget": 5,
+    "globalAcceptance": "NOT_GRANTED",
+    "installedDesktop": "NOT_VALIDATED",
+    "historicalC05": "CLOSED",
+    "performanceEngineering": "CLOSED",
+    "performanceResult": "NOT_CERTIFIED",
+    "mapTarget": "PENDING_ACCEPTANCE",
+    "release": "NOT_PERFORMED",
+    "deploy": "NOT_PERFORMED"
+  },
+  "collection": {
+    "remoteMutationsByCollector": 0,
+    "newRunsTriggeredByCollector": 0,
+    "productTestsRunLocally": 0,
+    "method": "GitHub REST metadata, non-recursive Git trees, compare results and selected completed job-log summaries. Artifacts are treated only as data."
+  },
+  "pullRequestObservation": {
+    "headSha": "aded2449d02785077eaac7a2505d7930157dc853",
+    "baseSha": "ba79d1dd7c6e0c1679305a336c81eeb6a0f4803a",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "mergeable": null,
+    "mergeableState": "unknown",
+    "note": "Point-in-time API response; unknown mergeability is not interpreted as conflict or approval."
+  }
+}

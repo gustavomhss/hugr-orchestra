@@ -81,9 +81,10 @@ export function CanvasNode(props: {
           if (event.currentTarget.matches(":focus-visible") && !props.selected) props.onSelect()
         }}
         onKeyDown={(event) => {
-          if (event.key !== " ") return
+          if (event.key !== " " || event.defaultPrevented || event.isComposing) return
           event.preventDefault()
-          props.onToggle()
+          event.stopPropagation()
+          if (!event.repeat) props.onToggle()
         }}
       >
         <CanvasGlyph name={nodeGlyph(props.node)} />
@@ -100,7 +101,7 @@ export function CanvasNode(props: {
               title={label || props.connect}
             />
             <Show when={label}>
-              <span class={`wf-port-label${props.outputs.length === 2 ? ` p${port()}` : ""}`} dir="auto">
+              <span class={`wf-port-label${props.outputs.length === 2 ? ` p${port()}` : ""}`} dir="auto" title={label}>
                 {label}
               </span>
             </Show>

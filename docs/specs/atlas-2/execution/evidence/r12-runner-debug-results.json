@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "round": "R12",
+  "kind": "RUNNER_DEBUG_DIAGNOSTIC",
+  "status": "REVIEW_BLOCKED_ARCHIVE_NOT_ACCESSIBLE",
+  "source": "915147eca83465d7168913b249b9e9298235fc9b",
+  "snapshot": "8def97f5695c8a874406aa2174d51b13e6be1cc8",
+  "runId": 46684565340,
+  "originalJobId": 142774864251,
+  "originalAttempt": 1,
+  "requestedAttempt": 2,
+  "enableDebugLogging": true,
+  "route": "GitHub browser UI: Re-run this job; Enable debug logging checked",
+  "queueCheck": {
+    "shouldWait": false,
+    "total": 1,
+    "observedAt": "2026-12-01T16:05:36.244Z"
+  },
+  "reason": "R12 runner shutdown before index-process-complete; job result failure, cause UNKNOWN; collect runner/worker diagnostics to identify shutdown path.",
+  "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+  "sourceChange": false,
+  "requestChange": false,
+  "workflowChange": false,
+  "budgetChange": false,
+  "noLocalTests": true,
+  "dispatchedAt": "2026-12-01T16:05:53Z",
+  "attempt": 2,
+  "jobId": 142783736996,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/attempts/2",
+  "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/job/142783736996",
+  "jobStatus": "in_progress",
+  "jobConclusion": null,
+  "jobCompletedAt": null,
+  "observedAt": "2026-12-01T16:31:57.701Z",
+  "testStep": {
+    "name": "Run tests",
+    "status": "completed",
+    "conclusion": "failure",
+    "number": 21,
+    "started_at": "2026-12-01T16:11:01Z",
+    "completed_at": "2026-12-01T16:13:33Z"
+  },
+  "uploadPlaywright": {
+    "name": "Upload Playwright evidence",
+    "status": "completed",
+    "conclusion": "skipped",
+    "number": 26,
+    "started_at": "2026-12-01T16:13:33Z",
+    "completed_at": "2026-12-01T16:13:33Z"
+  },
+  "completeJobStep": {
+    "name": "Complete job",
+    "status": "in_progress",
+    "conclusion": null,
+    "number": 53,
+    "started_at": "2026-12-01T16:13:33Z",
+    "completed_at": null
+  },
+  "artifacts": {
+    "totalCount": 0,
+    "scope": "Run artifact API observation at observedAt; runner diagnostic ZIP is a workflow log download, not a Playwright artifact."
+  },
+  "browserObservation": {
+    "kind": "PARTIAL_RENDERED_JOB_LOG_EXCERPT",
+    "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/job/142783736996",
+    "phases": [
+      {
+        "schemaVersion": 1,
+        "phase": "preparation-start",
+        "at": "2026-12-01T16:11:37.435Z",
+        "elapsedMs": 0.22410100000001876,
+        "rssBytes": 115830784,
+        "heapUsedBytes": 2501447,
+        "availableMemoryBytes": 14429753344
+      },
+      {
+        "schemaVersion": 1,
+        "phase": "preparation-complete",
+        "at": "2026-12-01T16:11:48.136Z",
+        "elapsedMs": 10701.042369,
+        "rssBytes": 1334538240,
+        "heapUsedBytes": 605382699,
+        "availableMemoryBytes": 13302677504
+      },
+      {
+        "schemaVersion": 1,
+        "phase": "indexing-start",
+        "at": "2026-12-01T16:11:48.136Z",
+        "elapsedMs": 10701.159501,
+        "rssBytes": 1334538240,
+        "heapUsedBytes": 605382699,
+        "availableMemoryBytes": 13302677504,
+        "tool": "scip-typescript",
+        "version": "0.4.0"
+      },
+      {
+        "schemaVersion": 1,
+        "phase": "index-package-resolution-start",
+        "at": "2026-12-01T16:11:57.348Z",
+        "elapsedMs": 19912.445357,
+        "rssBytes": 1522774016,
+        "heapUsedBytes": 836983870,
+        "availableMemoryBytes": 13049692160
+      },
+      {
+        "schemaVersion": 1,
+        "phase": "index-package-resolution-complete",
+        "at": "2026-12-01T16:11:59.810Z",
+        "elapsedMs": 22374.59505,
+        "rssBytes": 455380992,
+        "heapUsedBytes": 114193374,
+        "availableMemoryBytes": 13937483776,
+        "operationElapsedMs": 2462.320055,
+        "outcome": "success",
+        "resolved": true
+      },
+      {
+        "schemaVersion": 1,
+        "phase": "index-process-start",
+        "at": "2026-12-01T16:11:59.810Z",
+        "elapsedMs": 22374.847607,
+        "rssBytes": 455380992,
+        "heapUsedBytes": 114193374,
+        "availableMemoryBytes": 13937483776
+      }
+    ],
+    "visibleProcessFailure": [
+      "script test:e2e:local was terminated by signal SIGTERM",
+      "Process completed with exit code 143"
+    ],
+    "lastPhaseInExcerpt": "index-process-start",
+    "nativeProcessReturnRecovered": false,
+    "osChildSpawnProven": false,
+    "fullRawLogRecovered": false,
+    "limitation": "This is a selected rendered UI excerpt, not the complete debug log. Missing records in this excerpt do not prove no other records exist."
+  },
+  "diagnosticUpload": {
+    "source": "GitHub job UI, Complete job, step53 lines2-11",
+    "reportedComplete": true,
+    "copiedWorkerLogs": 1,
+    "copiedRunnerLogs": 1,
+    "exactCompletionMessage": "Completed runner diagnostic log upload",
+    "archiveContentsInspected": false
+  },
+  "archiveDownload": {
+    "fileName": "logs_126263201817.zip",
+    "destination": "Connected browser user's Downloads directory",
+    "downloadApi": "Browser Playwright download event followed by path()",
+    "reportedDownloaded": true,
+    "accessibleInExecutor": false,
+    "sha256": null,
+    "contentsInspected": false
+  },
+  "logRetrieval": {
+    "connectorAttempts": 2,
+    "connectorResult": "Transport closed",
+    "browserDirectDownloadMediaResult": "MCP request timed out",
+    "browserNativeDownloadResult": "SUCCESS_REPORTED_PATH",
+    "runnerDiagnosticUploadMessage": "Completed runner diagnostic log upload",
+    "uploadDetail": "UI reports copying1worker and1runner diagnostic log, zipping diagnostic files, and upload completion."
+  },
+  "independentReview": "r12-runner-debug-independent-review.json",
+  "rootCause": "UNKNOWN",
+  "benchmarkSamplesRecovered": 0,
+  "nativePreparationReceiptRecovered": false,
+  "retainedProtocol": "3 completed repeats x34samples per operation x3operations; unchanged budgets and deadlines",
+  "nextRequiredInput": {
+    "kind": "ATTACH_ALREADY_DOWNLOADED_ARCHIVE",
+    "fileName": "logs_126263201817.zip",
+    "purpose": "Read the runner and worker diagnostic logs, bind archive bytes and hash, and identify any evidenced shutdown cause before deciding a further code change or CI attempt.",
+    "permissionRequested": false,
+    "reason": "Connected browser saved the file on the user's computer; that file is not readable in the current executor and no other permitted host file-read capability is available."
+  },
+  "claimsNotMade": [
+    "The job or whole workflow has reached a final terminal state.",
+    "The debug archive has been read or hashed.",
+    "A human, OOM, quota, timeout or particular infrastructure event caused the termination.",
+    "index-process-start proves an OS process/PID was created.",
+    "A benchmark or human UX criterion passed."
+  ],
+  "independentReviewSha256": "1da627f0c903985594fb1a8cb836972f26434d9bc55b3650e150050cb7750d27"
+}

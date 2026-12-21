@@ -6,6 +6,7 @@ import { Location } from "../../location"
 import { LocationMutation } from "../../location-mutation"
 import { PermissionV2 } from "../../permission"
 import type { SessionSchema } from "../schema"
+import { ToolEnvironment } from "../../tool-environment"
 import { ToolSafety } from "../../tool-safety"
 import { ToolSafetySandbox } from "../../tool-safety-sandbox"
 import { AllowedDomains } from "../../tool/websearch"
@@ -13,22 +14,40 @@ import type { ExecutionHost } from "./execution-host"
 
 /**
  * What Orchestra adds to a call the host's engine runs itself, inside ToolSafety's `run` so the profile is the one
- * narrowed to the Session's write roots: the dispatch's web domains and, for a shell command under a profile that
- * confines shells, the command wrapped in the jail (one the Location cannot provide refuses the call).
+ * narrowed to the Session's write roots: the dispatch's web domains, the configured backend toolkit and, for a shell
+ * command under a profile that confines shells, the jail (one the Location cannot provide refuses the call).
  */
 export const hostedCall = Effect.fnUntraced(function* (
   call: { readonly tool: string; readonly args: Readonly<Record<string, unknown>> },
   directory: string,
   scope: Scope.Scope,
   fs: FSUtil.Interface,
+  toolkit?: AgentV2.Info["toolkit"],
 ) {
   const domains = yield* AllowedDomains
   const profile = yield* ToolSafety.RuntimeProfile
   const command = call.tool === "bash" && typeof call.args.command === "string" ? call.args.command : undefined
-  const confined =
-    command === undefined || !confines(profile)
+  const prepared = command !== undefined && toolkit === "backend"
+    ? yield* Effect.gen(function* () {
+        const { BackendToolkit } = yield* Effect.promise(() => import("../../backend-toolkit"))
+        return yield* BackendToolkit.prepare(command, ToolSafetySandbox.environment())
+      })
+    : undefined
+  if (prepared?.blocked)
+    return yield* new ToolSafety.Denied({ reason: "backend-toolkit-not-ready", detail: prepared.blocked })
+  const confined = confines(profile)
+  const bindings = prepared && !confined
+    ? yield* Effect.try({
+        try: () => ToolEnvironment.command(prepared.env),
+        catch: () => new ToolSafety.Denied({ reason: "sandbox-environment-invalid-command" }),
+      })
+    : undefined
+  const wrapped =
+    command === undefined || !confined
       ? undefined
-      : yield* ToolSafetySandbox.wrap(ChildProcess.make("/bin/sh", ["-c", command], { cwd: directory })).pipe(
+      : yield* ToolSafetySandbox.wrap(ChildProcess.make("/bin/sh", ["-c", command], { cwd: directory }), {
+          commandEnvironment: prepared?.env,
+        }).pipe(
           Effect.provideService(ToolSafety.RuntimeProfile, {
             ...profile,
             requireSandbox: true,
@@ -37,9 +56,11 @@ export const hostedCall = Effect.fnUntraced(function* (
           Effect.provideService(FSUtil.Service, fs),
           Scope.provide(scope),
         )
-  if (confined && confined._tag !== "StandardCommand") return yield* new ToolSafety.Denied({ reason: "sandbox-pipeline-unbound" })
+  if (wrapped && wrapped._tag !== "StandardCommand") return yield* new ToolSafety.Denied({ reason: "sandbox-pipeline-unbound" })
   return {
-    ...(confined ? { input: { command: shellLine(confined) } } : {}),
+    ...(wrapped ? { input: { command: shellLine(wrapped) } }
+      // The SDK owns this Bash: bind only the toolkit values without replacing its interpreter or cwd behavior.
+      : bindings ? { input: { command: `export ${Object.entries(bindings).map(([name, value]) => shellQuote(`${name}=${value}`)).join(" ")} || exit\n${command}` } } : {}),
     ...(domains ? { domains } : {}),
   } satisfies ExecutionHost.Authorization
 })
@@ -116,7 +137,7 @@ function confines(profile: ToolSafety.Profile | undefined) {
   )
 }
 
-/** The jailed command as one shell line, keeping the environment the jail built for it. */
+/** The wrapped command as one shell line, keeping the environment its producer and sandbox bound to it. */
 function shellLine(command: ChildProcess.StandardCommand) {
   const env = command.options.env ?? {}
   const unset = Object.keys(process.env).filter((name) => !(name in env)).flatMap((name) => ["-u", name])
@@ -124,6 +145,10 @@ function shellLine(command: ChildProcess.StandardCommand) {
     value !== undefined && process.env[name] !== value ? [`${name}=${value}`] : [],
   )
   return ["/usr/bin/env", ...unset, ...set, command.command, ...command.args]
-    .map((word) => `'${word.replaceAll("'", `'\\''`)}'`)
+    .map(shellQuote)
     .join(" ")
+}
+
+function shellQuote(word: string) {
+  return `'${word.replaceAll("'", `'\\''`)}'`
 }

@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "gate": "Atlas workspace lifecycle source B4 automatic PR guards",
+  "evidenceKind": "static-ci-guards",
+  "sourceB4": {
+    "sha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+    "tree": "a639c021c696802283b8f99cec6427024aadaf60",
+    "parents": [
+      "2c076eb2dc42c76d41c21d16c4a50420cc9d3acf"
+    ]
+  },
+  "base": "51b4ca993f6e5d5f03b7458d19ebd51168ff613b",
+  "pr": 1871,
+  "checkout": {
+    "sha": "e21bb0b611f48a4623b6dc8aeb0451554a7d580c",
+    "tree": "a639c021c696802283b8f99cec6427024aadaf60",
+    "parents": [
+      "51b4ca993f6e5d5f03b7458d19ebd51168ff613b",
+      "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1"
+    ],
+    "treeEqualsSourceB4": true
+  },
+  "productChangeFromA3": {
+    "parent": "2c076eb2dc42c76d41c21d16c4a50420cc9d3acf",
+    "paths": [
+      "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx"
+    ],
+    "additions": 3,
+    "deletions": 0,
+    "productChanged": true
+  },
+  "changedPathsFromPrBase": [
+    "packages/app-shell/e2e/orchestra/atlas-ownership-native.fixture.ts",
+    "packages/app-shell/e2e/orchestra/atlas-ownership-native.runtime.ts",
+    "packages/app-shell/e2e/orchestra/atlas-ownership-native.spec.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-execution-continuity.spec.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-execution-feedback.spec.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-execution-lifecycle.spec.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-execution-race.spec.ts",
+    "packages/app-shell/src/i18n/orchestra-chapters/atlas-host-v2.ts",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/host-execution-state.ts",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.css",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.tsx",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-panel-focus.ts",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx"
+  ],
+  "environment": {
+    "os": "Ubuntu 26.04.1",
+    "runnerImage": "20261129.15.1"
+  },
+  "guards": {
+    "runId": 47281597363,
+    "runNumber": 3030,
+    "attempt": 1,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47281597363",
+    "event": "pull_request",
+    "headSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+    "createdAt": "2026-12-04T06:28:34Z",
+    "updatedAt": "2026-12-04T06:29:06Z",
+    "conclusion": "success",
+    "jobId": 144868285429,
+    "jobConclusion": "success",
+    "pr": {
+      "number": 1871,
+      "headRef": "atlas-native-journey",
+      "headSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+      "baseRef": "atlas-ux-redesign",
+      "baseSha": "51b4ca993f6e5d5f03b7458d19ebd51168ff613b"
+    },
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run guards",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Post Run actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      }
+    ],
+    "summary": {
+      "at": "2026-12-04T06:29:04.0716054Z",
+      "rules": 78,
+      "changedPathsAgainstPrBase": 13,
+      "gateFindings": 0,
+      "warnFindings": 2,
+      "errors": 0
+    },
+    "warnings": [
+      {
+        "at": "2026-12-04T06:29:04.0712610Z",
+        "path": "packages/app-shell/e2e/orchestra/atlas-ownership-native.spec.ts",
+        "line": 13,
+        "rule": "test-timeout-raised",
+        "message": "Test timeout raised to 10s or more. Find out why it is slow instead of waiting longer.",
+        "source": "test.setTimeout(600_000)"
+      },
+      {
+        "at": "2026-12-04T06:29:04.0714686Z",
+        "path": "packages/app-shell/e2e/orchestra/atlas-ownership-native.spec.ts",
+        "line": 60,
+        "rule": "test-timeout-raised",
+        "message": "Test timeout raised to 10s or more. Find out why it is slow instead of waiting longer.",
+        "source": "page.setDefaultTimeout(30_000)"
+      }
+    ],
+    "warningDisposition": "Preserved without waiver: isolated native case total bound 600 s and page-operation bound 30 s; child lifetime bound 540 s. These are bounded test execution limits, not measured performance or acceptance."
+  },
+  "own": {
+    "runId": 47281597351,
+    "runNumber": 2886,
+    "attempt": 1,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47281597351",
+    "event": "pull_request",
+    "headSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+    "createdAt": "2026-12-04T06:28:34Z",
+    "updatedAt": "2026-12-04T06:29:10Z",
+    "conclusion": "success",
+    "jobId": 144868284825,
+    "jobConclusion": "success",
+    "pr": {
+      "number": 1871,
+      "headRef": "atlas-native-journey",
+      "headSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+      "baseRef": "atlas-ux-redesign",
+      "baseSha": "51b4ca993f6e5d5f03b7458d19ebd51168ff613b"
+    },
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Checkout repository",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Detect Own-anchored changes",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Setup Node",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 4
+      },
+      {
+        "name": "Install Atlas dependencies",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 5
+      },
+      {
+        "name": "Build the Own snapshot contract",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 6
+      },
+      {
+        "name": "Run the Own snapshot guard",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 7
+      },
+      {
+        "name": "Post Checkout repository",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      }
+    ],
+    "mode": "NO_OP",
+    "summaryAt": "2026-12-04T06:29:07.6176496Z",
+    "summary": "No Own-anchored path changed; nothing to guard.",
+    "nativeProof": false,
+    "buildSkipped": true,
+    "snapshotGuardSkipped": true
+  },
+  "sidecarsOutsideZip": [
+    {
+      "path": "/workspace/scratch/a906f763ad4c/atlas-native-journey-b4-guards-144868285429.log",
+      "bytes": 168303,
+      "sha256": "ea3f7593549f24afac305b2e637b89040710329c2ded29bcbffb6f3e2a824f97"
+    },
+    {
+      "path": "/workspace/scratch/a906f763ad4c/atlas-native-journey-b4-own-144868284825.log",
+      "bytes": 166706,
+      "sha256": "569937c4f0eefb763bcc6cfdf2259f9a0e6d13b5bca236cc2b337dacebfddd5d"
+    },
+    {
+      "path": "/workspace/scratch/a906f763ad4c/atlas-native-journey-b4-guards-metadata.json",
+      "bytes": 12299,
+      "sha256": "a74b2003eb84f9ad07a6c0251c72d94968c4ef398d3a5ec55bb00d9d036bcf63"
+    }
+  ],
+  "limits": [
+    "These automatic guards belong to exact B4. Earlier B3 passes remain intermediate; B4 adds a product lifetime guard.",
+    "UI32, native UI/HttpApi and combined types require their separate B4 receipts.",
+    "Guards success is not UI/native/human acceptance. Own workflow is no-op and provides no materialization proof.",
+    "Rule warnings remain 2, not zero. Other infrastructure warnings remain in full log sidecars.",
+    "No tests, builds or CI dispatches were performed by this reviewer.",
+    "Performance remains closed/not certified, 2 s target pending acceptance, C05 closed, visual acceptance not granted and human sessions 0/5."
+  ]
+}

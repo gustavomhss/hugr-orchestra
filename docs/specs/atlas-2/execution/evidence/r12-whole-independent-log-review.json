@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-whole-checkout-log-inspection",
+  "round": "R12",
+  "source": "915147eca83465d7168913b249b9e9298235fc9b",
+  "sourceTree": "77a907289aa178c56d5bda48e105766db94467fc",
+  "snapshot": "8def97f5695c8a874406aa2174d51b13e6be1cc8",
+  "snapshotTree": "cc60361f0e40be4800be62fedc35489146c372d3",
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "playwright",
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    },
+    "args": [
+      "e2e/performance/atlas/atlas-performance.spec.ts"
+    ],
+    "config": "e2e/performance/playwright.config.ts",
+    "benchmarkRenderer": "current"
+  },
+  "requestBlob": "69ddcdc4bd8b48a9c39142eac09874a5eaef1f33",
+  "runId": 46684565340,
+  "jobId": 142774864251,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/attempts/1",
+  "bindingVerification": {
+    "jobLogCheckoutShaMatches": true,
+    "sourceManifest": "r12-plan.json",
+    "sourceManifestSha256": "50aa3b3ceb98dbc0bd886f5ca9d53c8e953581e19a6b7c52424cbe8700a69e47",
+    "gitObjectBinding": "VERIFIED_WITH_IMMUTABLE_GITHUB_READS",
+    "sourceTree": "77a907289aa178c56d5bda48e105766db94467fc",
+    "snapshotTree": "cc60361f0e40be4800be62fedc35489146c372d3",
+    "snapshotParents": [
+      "915147eca83465d7168913b249b9e9298235fc9b"
+    ],
+    "changedPaths": [
+      ".ci-run.json"
+    ],
+    "requestBlob": "69ddcdc4bd8b48a9c39142eac09874a5eaef1f33",
+    "verificationUrls": [
+      "https://api.github.com/repos/gustavomhss/hugr-orchestra/git/commits/915147eca83465d7168913b249b9e9298235fc9b",
+      "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/8def97f5695c8a874406aa2174d51b13e6be1cc8"
+    ]
+  },
+  "log": {
+    "file": "r12-whole-checkout.log",
+    "bytes": 98252,
+    "sha256": "2caa5756eb8d102cceff48a8333376928df5ac6a24c80f455a6feadc3a6c9580",
+    "lines": 1093
+  },
+  "observedProgress": [
+    {
+      "line": 1074,
+      "logTimestamp": "2026-12-01T15:55:59.9937127Z",
+      "schemaVersion": 1,
+      "phase": "preparation-start",
+      "at": "2026-12-01T15:55:59.991Z",
+      "elapsedMs": 0.23743400000000747,
+      "rssBytes": 113930240,
+      "heapUsedBytes": 2603843,
+      "availableMemoryBytes": 14898393088
+    },
+    {
+      "line": 1076,
+      "logTimestamp": "2026-12-01T15:56:11.5486955Z",
+      "schemaVersion": 1,
+      "phase": "preparation-complete",
+      "at": "2026-12-01T15:56:11.547Z",
+      "elapsedMs": 11555.922058,
+      "rssBytes": 1436229632,
+      "heapUsedBytes": 913540955,
+      "availableMemoryBytes": 13609299968
+    },
+    {
+      "line": 1078,
+      "logTimestamp": "2026-12-01T15:56:11.5489074Z",
+      "schemaVersion": 1,
+      "phase": "indexing-start",
+      "at": "2026-12-01T15:56:11.547Z",
+      "elapsedMs": 11556.029017,
+      "rssBytes": 1436229632,
+      "heapUsedBytes": 913540955,
+      "availableMemoryBytes": 13609299968,
+      "tool": "scip-typescript",
+      "version": "0.4.0"
+    },
+    {
+      "line": 1080,
+      "logTimestamp": "2026-12-01T15:56:21.5877759Z",
+      "schemaVersion": 1,
+      "phase": "index-package-resolution-start",
+      "at": "2026-12-01T15:56:21.586Z",
+      "elapsedMs": 21595.233281999997,
+      "rssBytes": 1621753856,
+      "heapUsedBytes": 757869587,
+      "availableMemoryBytes": 13474545664
+    },
+    {
+      "line": 1082,
+      "logTimestamp": "2026-12-01T15:56:22.7180087Z",
+      "schemaVersion": 1,
+      "phase": "index-package-resolution-complete",
+      "at": "2026-12-01T15:56:22.717Z",
+      "elapsedMs": 22725.520621,
+      "rssBytes": 782065664,
+      "heapUsedBytes": 115051386,
+      "availableMemoryBytes": 13971197952,
+      "operationElapsedMs": 1130.398715000003,
+      "outcome": "success",
+      "resolved": true
+    },
+    {
+      "line": 1084,
+      "logTimestamp": "2026-12-01T15:56:22.7181888Z",
+      "schemaVersion": 1,
+      "phase": "index-process-start",
+      "at": "2026-12-01T15:56:22.717Z",
+      "elapsedMs": 22725.76095,
+      "rssBytes": 782065664,
+      "heapUsedBytes": 115051386,
+      "availableMemoryBytes": 13971197952
+    }
+  ],
+  "terminalEvidence": [
+    {
+      "line": 1086,
+      "text": "2026-12-01T15:59:11.6952531Z error: script \"test:e2e:local\" was terminated by signal SIGTERM (Polite quit request)"
+    },
+    {
+      "line": 1087,
+      "text": "2026-12-01T15:59:11.7807797Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled."
+    },
+    {
+      "line": 1088,
+      "text": "2026-12-01T15:59:11.7941619Z ##[error]Process completed with exit code 143."
+    }
+  ],
+  "orphanCleanupEvidence": [
+    {
+      "line": 1090,
+      "text": "2026-12-01T15:59:12.3114878Z Terminate orphan process: pid (3978) (MainThread)"
+    },
+    {
+      "line": 1091,
+      "text": "2026-12-01T15:59:12.3406612Z Terminate orphan process: pid (4029) (bun)"
+    },
+    {
+      "line": 1092,
+      "text": "2026-12-01T15:59:12.4160314Z Terminate orphan process: pid (4079) (hugr-omni-supervisor)"
+    }
+  ],
+  "announcedTestCount": 3,
+  "announcedPositions": [
+    1
+  ],
+  "firstRepeatAnnouncement": "2026-12-01T15:55:59.3141239Z",
+  "secondsFromFirstRepeatAnnouncementToSIGTERM": 192.381,
+  "secondsFromIndexProcessObserverEntryToSIGTERM": 168.978,
+  "lastObservedPhase": "index-process-start",
+  "packageResolution": {
+    "outcome": "success",
+    "resolved": true,
+    "operationElapsedMs": 1130.398715000003
+  },
+  "processInvocation": {
+    "observerEntered": true,
+    "osChildSpawnVerified": false,
+    "childPid": null,
+    "completionObserved": false,
+    "stdoutRecovered": false,
+    "stderrRecovered": false,
+    "exitCode": null
+  },
+  "observedMarkerCounts": {
+    "ATLAS_PERFORMANCE_NATIVE_READY ": 0,
+    "ATLAS_PERFORMANCE_NATIVE_EXIT ": 0,
+    "ATLAS_PERFORMANCE_NATIVE_DEADLINE ": 0,
+    "ATLAS_PERFORMANCE_PARTIAL ": 0,
+    "BENCHMARK ": 0
+  },
+  "artifacts": {
+    "count": 0,
+    "independentlyRead": true,
+    "runAttempt": 1,
+    "observationScope": "The run-wide collection was empty when the preserved attempt-1 provider observation was recorded. This does not describe artifacts of any later attempt."
+  },
+  "samplesRecovered": 0,
+  "qualifiedRepetitions": 0,
+  "bitmapFilesRecovered": 0,
+  "findabilityCorpusRecovered": false,
+  "C05ZeroFacts": "NOT_VERIFIABLE",
+  "nativeStorePreservation": "NOT_VERIFIABLE",
+  "qualification": "INCOMPLETE",
+  "certification": "NOT_CERTIFIED",
+  "rootCause": "UNKNOWN",
+  "limits": [
+    "Runner shutdown/SIGTERM/exit143 are observed; why shutdown was requested, and by whom, remain UNKNOWN.",
+    "index-process-start marks entry to the observer of the actual AppProcess.run effect. It does not prove an OS child was spawned, identify an indexer PID, or show index output.",
+    "No process-complete or indexing-complete milestone was recovered; that absence does not prove which internal process boundary or cleanup executed.",
+    "The package-resolution completion proves the real Npm.which returned a non-undefined binary path. It is not a complete installation/package-content attestation.",
+    "Available-memory and RSS values are instantaneous observations; they do not establish or exclude a later memory limit, OOM or resource event.",
+    "The first announced repeat reached SIGTERM about192seconds later, before the unchanged25minute lifecycle deadline. No local-deadline or native-exit receipt was recovered.",
+    "No claim of API cache staleness, lag or live-log support is made; final API state and completed-log observations are kept separate.",
+    "Orphan-process names/PIDs are logged during runner cleanup without a verified mapping to the native index invocation.",
+    "No whole-checkout p95, useful bitmap, C05 zero-fact result, native-store preservation or human UX acceptance can be inferred."
+  ],
+  "reviewActions": {
+    "readSavedLog": true,
+    "readFinalProviderMetadata": true,
+    "readImmutableGitObjects": true,
+    "localProductTests": false,
+    "workflowMutation": false,
+    "rerun": false,
+    "repositoryEdits": false
+  },
+  "reviewedAtUTC": "2026-12-01T16:06:46.296235+00:00",
+  "runAttempt": 1,
+  "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46684565340/job/142774864251",
+  "statusScope": "ORIGINAL_RUN_ATTEMPT_1_ONLY",
+  "finalObservedAt": "2026-12-01T16:05:16.913527+00:00",
+  "finalObservedAtMeaning": "Local persistence time of the already-read final attempt-1 jobs and empty run-artifact response, before the root-reported debug rerun began at 16:05:53Z. This is not a status observation of attempt 2 or the latest run; the exact remote read timestamp was not separately recorded.",
+  "providerObservations": {
+    "file": "r12-final-provider-observations.json",
+    "sha256": "5d5f57367dbdf2fa768d0bc576957d476bae8ad395b0f24b2056fe6c8439caff",
+    "recordedAtUTC": "2026-12-01T16:05:16.913527+00:00",
+    "matchedOriginalJobIds": [
+      142774864251,
+      142778918449
+    ]
+  }
+}

@@ -107,6 +107,14 @@ describe("review-result card", () => {
     expect(ReviewResultV2.parse("```review-result\n{not json\n```")).toBeUndefined()
   })
 
+  test("rejects a null verdict and the non-contract entry returned in attempt 10", () => {
+    const blocked = { ...card, outcome: "blocked", verdict: null, blockers: [{ kind: "entry", reason: "no intent" }] }
+    expect(ReviewResultV2.parse(reply(blocked))).toBeUndefined()
+    expect(ReviewResultV2.parseEntry({
+      eligible: true, blocker: null, context: {}, overlays: [], tier: "quick", slicePlan: {},
+    })).toBeUndefined()
+  })
+
   test("decodes a blocked card without a verdict", () => {
     const blocked = { ...card, outcome: "blocked", verdict: undefined, blockers: [{ kind: "entry", reason: "no acceptance" }] }
     expect(ReviewResultV2.parse(reply(blocked))?.outcome).toBe("blocked")

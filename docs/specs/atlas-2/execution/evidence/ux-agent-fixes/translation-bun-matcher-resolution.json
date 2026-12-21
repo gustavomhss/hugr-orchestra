@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "status": "RESOLVED_BY_TEST_ONLY_CHANGE",
+  "proof": "translation-bun-matcher-deadlock.json",
+  "correction": "translation-test-provider-order.json",
+  "qualification": "qualification/c4-unit/receipt.json",
+  "result": {
+    "tests": 43,
+    "files": 5,
+    "pass": 43,
+    "fail": 0,
+    "expectCalls": 1408,
+    "duration": "741.00ms",
+    "translationCases": 8,
+    "providerFailureDurationMs": 0.37
+  },
+  "productModifiedForResolution": false,
+  "previousRuns": [
+    "qualification/c2-unit/receipt.json",
+    "qualification/c3-unit/receipt.json"
+  ],
+  "typesQualification": "qualification/c3-types/receipt.json"
+}

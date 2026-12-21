@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r30-offline-artifact-audit",
+  "runId": 46995945971,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46995945971",
+  "artifactId": 15668209158,
+  "snapshot": "e70e50ebcbf3c84318c2c12cfaba7e8638ff3d36",
+  "runtimeSourceProvidedByCoordinator": "d2a9be8849cc18f24cdfd6bcce18fd615c9348ed",
+  "runtimeSourceLimit": "This offline audit binds artifact data to the snapshot; repository ancestry/runtime source equivalence is verified separately by the coordinator.",
+  "archive": {
+    "name": "atlas-r30-performance.zip",
+    "bytes": 100478686,
+    "sha256": "afb77e2e67761ef1782bffc0646d84fdcfdbf24d88f19ab956f61dbd116e9f34",
+    "members": 354,
+    "CRC": "PASS"
+  },
+  "method": {
+    "operationPopulation": 102,
+    "percentile": "nearest-rank rank ceil(0.95*102)=97, across all three repeats per operation",
+    "primaryClock": "usefulBitmapReceiptMs",
+    "interpretation": "A conservative bound from trusted input/navigation to receipt after automation, semantic assertions, screenshot and reinspection. Neither this nor DOM observation is pure paint, compositor presentation or INP.",
+    "postDomClock": "Per-sample usefulBitmapReceiptMs minus domReadyObservationMs, then nearest-rank p95. Descriptive; not subtraction of aggregate percentiles and not isolated screenshot time."
+  },
+  "collection": {
+    "planned": 306,
+    "attempted": 306,
+    "observed": 306,
+    "failed": 0,
+    "notAttempted": 0,
+    "repeats": 3,
+    "retries": 0,
+    "runtimePassedTests": 3,
+    "runtimeUnexpected": 0,
+    "runtimeFlaky": 0,
+    "runtimeSkipped": 0,
+    "errors": [],
+    "integrity": "PASS"
+  },
+  "operations": {
+    "localSelection": {
+      "planned": 102,
+      "observed": 102,
+      "failed": 0,
+      "notAttempted": 0,
+      "budgetP95ms": 100,
+      "usefulBitmapReceiptP95ms": 532,
+      "domReadyObservationP95ms": 290.3,
+      "postDomReceiptIntervalP95ms": 238.3,
+      "samplesAboveBudget": 102,
+      "p95ByRepeatMs": [
+        532,
+        543.1,
+        508.4
+      ],
+      "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED"
+    },
+    "cachedScope": {
+      "planned": 102,
+      "observed": 102,
+      "failed": 0,
+      "notAttempted": 0,
+      "budgetP95ms": 500,
+      "usefulBitmapReceiptP95ms": 452,
+      "domReadyObservationP95ms": 238.8,
+      "postDomReceiptIntervalP95ms": 222.2,
+      "samplesAboveBudget": 1,
+      "p95ByRepeatMs": [
+        462.5,
+        452,
+        450.8
+      ],
+      "numericalEvidence": "UPPER_BOUND_WITHIN_TARGET"
+    },
+    "indexedFirstUsefulMap": {
+      "planned": 102,
+      "observed": 102,
+      "failed": 0,
+      "notAttempted": 0,
+      "budgetP95ms": 2000,
+      "usefulBitmapReceiptP95ms": 3696.9,
+      "domReadyObservationP95ms": 3534.1,
+      "postDomReceiptIntervalP95ms": 210.1,
+      "samplesAboveBudget": 102,
+      "p95ByRepeatMs": [
+        3873.6,
+        3650.4,
+        3696.5
+      ],
+      "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED"
+    }
+  },
+  "native": [
+    {
+      "repeat": 0,
+      "receiptSha256": "506d1f67562f1fb296d144f78057bdf2428556f9393a9be81f11e2ed0270b269",
+      "exitReceiptSha256": "5e2e650a1d78e3312ff082095a51bb3e146e0ead31beb82911b2d82f5329b519",
+      "state": "completed",
+      "indexDocuments": 8741,
+      "trackedFiles": 17663,
+      "catalogFiles": 8741,
+      "manifestId": "8ebfcf506fde0c5a98408d7de6ea08c1ab0f222d8b8d78394b937d70354e6398",
+      "indexArtifactBytes": 424521906,
+      "cleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "exitCode": 0,
+      "signal": null,
+      "C05": {
+        "caseId": "C05",
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "objectId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "present": true,
+        "kind": "file",
+        "indexed": true,
+        "observedProjectionRows": 0,
+        "factCount": null,
+        "factKeys": [],
+        "candidates": [],
+        "zeroFactState": "NOT_VERIFIABLE"
+      },
+      "knowledgeProjection": {
+        "path": ".atlas/projection.json",
+        "state": "missing",
+        "digest": null,
+        "bytes": null,
+        "generation": null,
+        "sourceRevision": null
+      },
+      "limits": [
+        "Backend and index are resident before browser samples",
+        "Native index coverage and source-revision attestation remain as returned",
+        "No provider execution or synthetic catalog responses"
+      ]
+    },
+    {
+      "repeat": 1,
+      "receiptSha256": "61235cfa8456cc88c03ed91daed0dbd4c1058a80d0ebbe12d7b383ce008e77cc",
+      "exitReceiptSha256": "e9c5da9222ee27bcb0ea5e51fa1b03c6b3f86a802168d9ccb66bc0f92982a8dd",
+      "state": "completed",
+      "indexDocuments": 8741,
+      "trackedFiles": 17663,
+      "catalogFiles": 8741,
+      "manifestId": "8ebfcf506fde0c5a98408d7de6ea08c1ab0f222d8b8d78394b937d70354e6398",
+      "indexArtifactBytes": 424521906,
+      "cleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "exitCode": 0,
+      "signal": null,
+      "C05": {
+        "caseId": "C05",
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "objectId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "present": true,
+        "kind": "file",
+        "indexed": true,
+        "observedProjectionRows": 0,
+        "factCount": null,
+        "factKeys": [],
+        "candidates": [],
+        "zeroFactState": "NOT_VERIFIABLE"
+      },
+      "knowledgeProjection": {
+        "path": ".atlas/projection.json",
+        "state": "missing",
+        "digest": null,
+        "bytes": null,
+        "generation": null,
+        "sourceRevision": null
+      },
+      "limits": [
+        "Backend and index are resident before browser samples",
+        "Native index coverage and source-revision attestation remain as returned",
+        "No provider execution or synthetic catalog responses"
+      ]
+    },
+    {
+      "repeat": 2,
+      "receiptSha256": "222588965853747b4c833fc5a8a6222c5d395e2689544c4fce563c11ee7c3ffd",
+      "exitReceiptSha256": "709151648dbf41b9a8b28d30b4992d731dd4a959ce3ef62e0ef397bdece69113",
+      "state": "completed",
+      "indexDocuments": 8741,
+      "trackedFiles": 17663,
+      "catalogFiles": 8741,
+      "manifestId": "8ebfcf506fde0c5a98408d7de6ea08c1ab0f222d8b8d78394b937d70354e6398",
+      "indexArtifactBytes": 424521906,
+      "cleanup": {
+        "originalStorePreserved": true,
+        "trackedSourcesPreserved": true,
+        "onlyGeneratedIndexRemoved": true
+      },
+      "exitCode": 0,
+      "signal": null,
+      "C05": {
+        "caseId": "C05",
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "objectId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "present": true,
+        "kind": "file",
+        "indexed": true,
+        "observedProjectionRows": 0,
+        "factCount": null,
+        "factKeys": [],
+        "candidates": [],
+        "zeroFactState": "NOT_VERIFIABLE"
+      },
+      "knowledgeProjection": {
+        "path": ".atlas/projection.json",
+        "state": "missing",
+        "digest": null,
+        "bytes": null,
+        "generation": null,
+        "sourceRevision": null
+      },
+      "limits": [
+        "Backend and index are resident before browser samples",
+        "Native index coverage and source-revision attestation remain as returned",
+        "No provider execution or synthetic catalog responses"
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-receipt.json",
+      "sha256": "4be207a71997de81527aa40a57c3e6c41798800128cc649ba463d7cadc401c58",
+      "repeat": 0,
+      "bytes": 2466368
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/atlas-performance-receipt.json",
+      "sha256": "60805d43dd07f32ccdcb824e84a53e79ceb7eb2bdb97d6ca930fa0413c6b8652",
+      "repeat": 1,
+      "bytes": 2455787
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/atlas-performance-receipt.json",
+      "sha256": "b643d62753cf0149ff97b1ed9da1de93687d3cfa9c5c030969f8da492c26a7c1",
+      "repeat": 2,
+      "bytes": 2468818
+    }
+  ],
+  "visualReview": {
+    "status": "PASS_FOR_USEFUL_STATES",
+    "canonicalPNGs": 306,
+    "uniqueRGBA": 10,
+    "reviewedRepresentatives": 10,
+    "findings": "Atlas scope map, v2 scope map, selected atlas-api.ts and selected atlas-context.ts with matching inspector are visible. Original captures retain partial-coverage and unavailable-knowledge notices. This is not overall design acceptance, functional Ownership validation, or human findability.",
+    "groups": [
+      {
+        "rgbaSha256": "1d1992cd84d353eaaca46bbe2388d9ae179c0125beb7bcf85d13e92ab777bc24",
+        "representative": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-012.png",
+        "representativePngSha256": "fd36e69b651ebc80a1d2b8d68102af3481abbe1034fada2ee6f156127d6d07b8",
+        "samples": 2,
+        "operations": {
+          "localSelection": 2
+        },
+        "selectedObjects": [
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts"
+        ],
+        "review": "USEFUL_STATE_CONFIRMED",
+        "reviewBasis": "Full-resolution representative inspected; every associated PNG decoded to the identical 1440x900 RGBA bytes. DOM/identity and PNG hash checks cover each sample.",
+        "identities": [
+          "1:localSelection:12",
+          "1:localSelection:14"
+        ]
+      },
+      {
+        "rgbaSha256": "30620af4a24c2cfa5d5f5b5988cfc0b9dfddec430a7ae2390038612f07c1f856",
+        "representative": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-000.png",
+        "representativePngSha256": "e482cfa2301d827b30c48ce49b6b2d4dbb88f285de1e90863fd8858be9da5de4",
+        "samples": 153,
+        "operations": {
+          "indexedFirstUsefulMap": 102,
+          "cachedScope": 51
+        },
+        "selectedObjects": [],
+        "review": "USEFUL_STATE_CONFIRMED",
+        "reviewBasis": "Full-resolution representative inspected; every associated PNG decoded to the identical 1440x900 RGBA bytes. DOM/identity and PNG hash checks cover each sample.",
+        "identities": [
+          "0:indexedFirstUsefulMap:0",
+          "0:indexedFirstUsefulMap:1",
+          "0:indexedFirstUsefulMap:2",
+          "0:indexedFirstUsefulMap:3",
+          "0:indexedFirstUsefulMap:4",
+          "0:indexedFirstUsefulMap:5",
+          "0:indexedFirstUsefulMap:6",
+          "0:indexedFirstUsefulMap:7",
+          "0:indexedFirstUsefulMap:8",
+          "0:indexedFirstUsefulMap:9",
+          "0:indexedFirstUsefulMap:10",
+          "0:indexedFirstUsefulMap:11",
+          "0:indexedFirstUsefulMap:12",
+          "0:indexedFirstUsefulMap:13",
+          "0:indexedFirstUsefulMap:14",
+          "0:indexedFirstUsefulMap:15",
+          "0:indexedFirstUsefulMap:16",
+          "0:indexedFirstUsefulMap:17",
+          "0:indexedFirstUsefulMap:18",
+          "0:indexedFirstUsefulMap:19",
+          "0:indexedFirstUsefulMap:20",
+          "0:indexedFirstUsefulMap:21",
+          "0:indexedFirstUsefulMap:22",
+          "0:indexedFirstUsefulMap:23",
+          "0:indexedFirstUsefulMap:24",
+          "0:indexedFirstUsefulMap:25",
+          "0:indexedFirstUsefulMap:26",
+          "0:indexedFirstUsefulMap:27",
+          "0:indexedFirstUsefulMap:28",
+          "0:indexedFirstUsefulMap:29",
+          "0:indexedFirstUsefulMap:30",
+          "0:indexedFirstUsefulMap:31",
+          "0:indexedFirstUsefulMap:32",
+          "0:indexedFirstUsefulMap:33",
+          "0:cachedScope:1",
+          "0:cachedScope:3",
+          "0:cachedScope:5",
+          "0:cachedScope:7",
+          "0:cachedScope:9",
+          "0:cachedScope:11",
+          "0:cachedScope:13",
+          "0:cachedScope:15",
+          "0:cachedScope:17",
+          "0:cachedScope:19",
+          "0:cachedScope:21",
+          "0:cachedScope:23",
+          "0:cachedScope:25",
+          "0:cachedScope:27",
+          "0:cachedScope:29",
+          "0:cachedScope:31",
+          "0:cachedScope:33",
+          "1:indexedFirstUsefulMap:0",
+          "1:indexedFirstUsefulMap:1",
+          "1:indexedFirstUsefulMap:2",
+          "1:indexedFirstUsefulMap:3",
+          "1:indexedFirstUsefulMap:4",
+          "1:indexedFirstUsefulMap:5",
+          "1:indexedFirstUsefulMap:6",
+          "1:indexedFirstUsefulMap:7",
+          "1:indexedFirstUsefulMap:8",
+          "1:indexedFirstUsefulMap:9",
+          "1:indexedFirstUsefulMap:10",
+          "1:indexedFirstUsefulMap:11",
+          "1:indexedFirstUsefulMap:12",
+          "1:indexedFirstUsefulMap:13",
+          "1:indexedFirstUsefulMap:14",
+          "1:indexedFirstUsefulMap:15",
+          "1:indexedFirstUsefulMap:16",
+          "1:indexedFirstUsefulMap:17",
+          "1:indexedFirstUsefulMap:18",
+          "1:indexedFirstUsefulMap:19",
+          "1:indexedFirstUsefulMap:20",
+          "1:indexedFirstUsefulMap:21",
+          "1:indexedFirstUsefulMap:22",
+          "1:indexedFirstUsefulMap:23",
+          "1:indexedFirstUsefulMap:24",
+          "1:indexedFirstUsefulMap:25",
+          "1:indexedFirstUsefulMap:26",
+          "1:indexedFirstUsefulMap:27",
+          "1:indexedFirstUsefulMap:28",
+          "1:indexedFirstUsefulMap:29",
+          "1:indexedFirstUsefulMap:30",
+          "1:indexedFirstUsefulMap:31",
+          "1:indexedFirstUsefulMap:32",
+          "1:indexedFirstUsefulMap:33",
+          "1:cachedScope:1",
+          "1:cachedScope:3",
+          "1:cachedScope:5",
+          "1:cachedScope:7",
+          "1:cachedScope:9",
+          "1:cachedScope:11",
+          "1:cachedScope:13",
+          "1:cachedScope:15",
+          "1:cachedScope:17",
+          "1:cachedScope:19",
+          "1:cachedScope:21",
+          "1:cachedScope:23",
+          "1:cachedScope:25",
+          "1:cachedScope:27",
+          "1:cachedScope:29",
+          "1:cachedScope:31",
+          "1:cachedScope:33",
+          "2:indexedFirstUsefulMap:0",
+          "2:indexedFirstUsefulMap:1",
+          "2:indexedFirstUsefulMap:2",
+          "2:indexedFirstUsefulMap:3",
+          "2:indexedFirstUsefulMap:4",
+          "2:indexedFirstUsefulMap:5",
+          "2:indexedFirstUsefulMap:6",
+          "2:indexedFirstUsefulMap:7",
+          "2:indexedFirstUsefulMap:8",
+          "2:indexedFirstUsefulMap:9",
+          "2:indexedFirstUsefulMap:10",
+          "2:indexedFirstUsefulMap:11",
+          "2:indexedFirstUsefulMap:12",
+          "2:indexedFirstUsefulMap:13",
+          "2:indexedFirstUsefulMap:14",
+          "2:indexedFirstUsefulMap:15",
+          "2:indexedFirstUsefulMap:16",
+          "2:indexedFirstUsefulMap:17",
+          "2:indexedFirstUsefulMap:18",
+          "2:indexedFirstUsefulMap:19",
+          "2:indexedFirstUsefulMap:20",
+          "2:indexedFirstUsefulMap:21",
+          "2:indexedFirstUsefulMap:22",
+          "2:indexedFirstUsefulMap:23",
+          "2:indexedFirstUsefulMap:24",
+          "2:indexedFirstUsefulMap:25",
+          "2:indexedFirstUsefulMap:26",
+          "2:indexedFirstUsefulMap:27",
+          "2:indexedFirstUsefulMap:28",
+          "2:indexedFirstUsefulMap:29",
+          "2:indexedFirstUsefulMap:30",
+          "2:indexedFirstUsefulMap:31",
+          "2:indexedFirstUsefulMap:32",
+          "2:indexedFirstUsefulMap:33",
+          "2:cachedScope:1",
+          "2:cachedScope:3",
+          "2:cachedScope:5",
+          "2:cachedScope:7",
+          "2:cachedScope:9",
+          "2:cachedScope:11",
+          "2:cachedScope:13",
+          "2:cachedScope:15",
+          "2:cachedScope:17",
+          "2:cachedScope:19",
+          "2:cachedScope:21",
+          "2:cachedScope:23",
+          "2:cachedScope:25",
+          "2:cachedScope:27",
+          "2:cachedScope:29",
+          "2:cachedScope:31",
+          "2:cachedScope:33"
+        ]
+      },
+      {
+        "rgbaSha256": "5bc784d91d99821d935b13a36495f1650e389903b73736f9a48cf97a80bd0082",
+        "representative": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-000.png",
+        "representativePngSha256": "8bebfce28678778c0fc5998855cf2aa667e911e1d97d12453601cdc63a28d25d",
+        "samples": 47,
+        "operations": {
+          "localSelection": 47
+        },
+        "selectedObjects": [
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts"
+        ],
+        "review": "USEFUL_STATE_CONFIRMED",
+        "reviewBasis": "Full-resolution representative inspected; every associated PNG decoded to the identical 1440x900 RGBA bytes. DOM/identity and PNG hash checks cover each sample.",
+        "identities": [
+          "0:localSelection:0",
+          "0:localSelection:2",
+          "0:localSelection:4",
+          "0:localSelection:6",
+          "0:localSelection:8",
+          "0:localSelection:10",
+          "0:localSelection:12",
+          "0:localSelection:14",
+          "0:localSelection:16",
+          "0:localSelection:18",
+          "0:localSelection:20",
+          "0:localSelection:22",
+          "0:localSelection:24",
+          "0:localSelection:26",
+          "0:localSelection:28",
+          "0:localSelection:30",
+          "0:localSelection:32",
+          "1:localSelection:0",
+          "1:localSelection:2",
+          "1:localSelection:4",
+          "1:localSelection:6",
+          "1:localSelection:8",
+          "1:localSelection:10",
+          "1:localSelection:16",
+          "1:localSelection:18",
+          "1:localSelection:20",
+          "1:localSelection:22",
+          "1:localSelection:24",
+          "1:localSelection:26",
+          "1:localSelection:28",
+          "1:localSelection:32",
+          "2:localSelection:0",
+          "2:localSelection:2",
+          "2:localSelection:4",
+          "2:localSelection:6",
+          "2:localSelection:8",
+          "2:localSelection:10",
+          "2:localSelection:12",
+          "2:localSelection:14",
+          "2:localSelection:16",
+          "2:localSelection:18",
+          "2:localSelection:20",
+          "2:localSelection:22",
+          "2:localSelection:24",
+          "2:localSelection:26",
+          "2:localSelection:28",
+          "2:localSelection:30"
+        ]
+      },
+      {
+        "rgbaSha256": "7879eb0e46b752729019b3f7db49c621dd9f18ff412b9bbb3457a02e92f44da6",
+        "representative": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-012.png",
+        "representativePngSha256": "f3fba0eb19eebda7cd2036512b85bf145bb0bfda059d0569d362e7b12ceded41",
+        "samples": 3,
+        "operations": {
+          "cachedScope": 3
+        },
+        "selectedObjects": [],
+        "review": "USEFUL_STATE_CONFIRMED",
+        "reviewBasis": "Full-resolution representative inspected; every associated PNG decoded to the identical 1440x900 RGBA bytes. DOM/identity and PNG hash checks cover each sample.",
+        "identities": [
+          "0:cachedScope:12",
+          "0:cachedScope:16",
+          "1:cachedScope:16"
+        ]
+      },
+      {
+        "rgbaSha256": "9828dc21d0799e9045811a5986a16eb31dc4566e5a66b5e0d29ff3800f82c3e8",
+        "representative": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-013.png",
+        "representativePngSha256": "3b9f46c045d00a6f319154721e86a9b547ab332a3444702c2d6ab3dcd780208a",
+        "samples": 1,
+        "operations": {
+          "localSelection": 1
+        },
+        "selectedObjects": [
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+        ],
+        "review": "USEFUL_STATE_CONFIRMED",
+        "reviewBasis": "Full-resolution representative inspected; every associated PNG decoded to the identical 1440x900 RGBA bytes. DOM/identity and PNG hash checks cover each sample.",
+        "identities": [
+          "1:localSelection:13"
+        ]
+      },
+      {
+        "rgbaSha256": "aa5124a36a8c3d17e355b02f244b04c0572eff8a27f46c1c65d7d94d22069491",
+        "representative": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-019.png",
+        "representativePngSha256": "59a86f52ce18f72e40b54fc6a1960429ce45405429d54214249aeaf33b9c92a5",
+        "samples": 2,
+        "operations": {
+          "localSelection": 2
+        },
+        "selectedObjects": [
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+        ],
+        "review": "USEFUL_STATE_CONFIRMED",
+        "reviewBasis": "Full-resolution representative inspected; every associated PNG decoded to the identical 1440x900 RGBA bytes. DOM/identity and PNG hash checks cover each sample.",
+        "identities": [
+          "0:localSelection:19",
+          "1:localSelection:25"
+        ]
+      },
+      {
+        "rgbaSha256": "c1919267db0b01497b12d12ec935b36bc0c2709be91e6a564f3dc9fb553da3fe",
+        "representative": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-000.png",
+        "representativePngSha256": "01bf2c4dda6a6b65c6b19e25415f1b361cb0abc911b04fd67a47b965b0c07376",
+        "samples": 48,
+        "operations": {
+          "cachedScope": 48
+        },
+        "selectedObjects": [],
+        "review": "USEFUL_STATE_CONFIRMED",
+        "reviewBasis": "Full-resolution representative inspected; every associated PNG decoded to the identical 1440x900 RGBA bytes. DOM/identity and PNG hash checks cover each sample.",
+        "identities": [
+          "0:cachedScope:0",
+          "0:cachedScope:2",
+          "0:cachedScope:4",
+          "0:cachedScope:6",
+          "0:cachedScope:8",
+          "0:cachedScope:10",
+          "0:cachedScope:14",
+          "0:cachedScope:18",
+          "0:cachedScope:20",
+          "0:cachedScope:22",
+          "0:cachedScope:24",
+          "0:cachedScope:26",
+          "0:cachedScope:28",
+          "0:cachedScope:30",
+          "0:cachedScope:32",
+          "1:cachedScope:0",
+          "1:cachedScope:2",
+          "1:cachedScope:4",
+          "1:cachedScope:6",
+          "1:cachedScope:8",
+          "1:cachedScope:10",
+          "1:cachedScope:12",
+          "1:cachedScope:14",
+          "1:cachedScope:18",
+          "1:cachedScope:20",
+          "1:cachedScope:22",
+          "1:cachedScope:24",
+          "1:cachedScope:26",
+          "1:cachedScope:28",
+          "1:cachedScope:30",
+          "1:cachedScope:32",
+          "2:cachedScope:0",
+          "2:cachedScope:2",
+          "2:cachedScope:4",
+          "2:cachedScope:6",
+          "2:cachedScope:8",
+          "2:cachedScope:10",
+          "2:cachedScope:12",
+          "2:cachedScope:14",
+          "2:cachedScope:16",
+          "2:cachedScope:18",
+          "2:cachedScope:20",
+          "2:cachedScope:22",
+          "2:cachedScope:24",
+          "2:cachedScope:26",
+          "2:cachedScope:28",
+          "2:cachedScope:30",
+          "2:cachedScope:32"
+        ]
+      },
+      {
+        "rgbaSha256": "ce44026fbf8cc65b98d972159c8eabfce952a32278b01e00e32ea16bc469fbbc",
+        "representative": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-030.png",
+        "representativePngSha256": "c314f56dfe918e33fec7514f748202d11aef414fe20aff31b2014335bb54a0e6",
+        "samples": 1,
+        "operations": {
+          "localSelection": 1
+        },
+        "selectedObjects": [
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts"
+        ],
+        "review": "USEFUL_STATE_CONFIRMED",
+        "reviewBasis": "Full-resolution representative inspected; every associated PNG decoded to the identical 1440x900 RGBA bytes. DOM/identity and PNG hash checks cover each sample.",
+        "identities": [
+          "1:localSelection:30"
+        ]
+      },
+      {
+        "rgbaSha256": "e4b6ea08e82899d1b3d5058522fe99f8d4158402c708c7f7d963ca273e425b02",
+        "representative": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-001.png",
+        "representativePngSha256": "0d0d3fa2267790d371fc38c0ef78927ea930a7f103825e1d2b67117abea5a6a1",
+        "samples": 48,
+        "operations": {
+          "localSelection": 48
+        },
+        "selectedObjects": [
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+        ],
+        "review": "USEFUL_STATE_CONFIRMED",
+        "reviewBasis": "Full-resolution representative inspected; every associated PNG decoded to the identical 1440x900 RGBA bytes. DOM/identity and PNG hash checks cover each sample.",
+        "identities": [
+          "0:localSelection:1",
+          "0:localSelection:3",
+          "0:localSelection:5",
+          "0:localSelection:7",
+          "0:localSelection:9",
+          "0:localSelection:11",
+          "0:localSelection:13",
+          "0:localSelection:15",
+          "0:localSelection:17",
+          "0:localSelection:21",
+          "0:localSelection:23",
+          "0:localSelection:25",
+          "0:localSelection:27",
+          "0:localSelection:29",
+          "0:localSelection:31",
+          "0:localSelection:33",
+          "1:localSelection:1",
+          "1:localSelection:3",
+          "1:localSelection:5",
+          "1:localSelection:7",
+          "1:localSelection:9",
+          "1:localSelection:11",
+          "1:localSelection:15",
+          "1:localSelection:17",
+          "1:localSelection:19",
+          "1:localSelection:21",
+          "1:localSelection:23",
+          "1:localSelection:27",
+          "1:localSelection:29",
+          "1:localSelection:31",
+          "1:localSelection:33",
+          "2:localSelection:1",
+          "2:localSelection:3",
+          "2:localSelection:5",
+          "2:localSelection:7",
+          "2:localSelection:9",
+          "2:localSelection:11",
+          "2:localSelection:13",
+          "2:localSelection:15",
+          "2:localSelection:17",
+          "2:localSelection:19",
+          "2:localSelection:21",
+          "2:localSelection:23",
+          "2:localSelection:25",
+          "2:localSelection:27",
+          "2:localSelection:29",
+          "2:localSelection:31",
+          "2:localSelection:33"
+        ]
+      },
+      {
+        "rgbaSha256": "eae296e22bf834ab8399a68d1de96b98d6b30721a0b93aae986615233bea63b6",
+        "representative": "packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-032.png",
+        "representativePngSha256": "fc0b1dc48d3b18037559a17989ff315caf716216679e2df6bee5fa015500c7bd",
+        "samples": 1,
+        "operations": {
+          "localSelection": 1
+        },
+        "selectedObjects": [
+          "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts"
+        ],
+        "review": "USEFUL_STATE_CONFIRMED",
+        "reviewBasis": "Full-resolution representative inspected; every associated PNG decoded to the identical 1440x900 RGBA bytes. DOM/identity and PNG hash checks cover each sample.",
+        "identities": [
+          "2:localSelection:32"
+        ]
+      }
+    ]
+  },
+  "qualification": "NOT_CERTIFIED",
+  "remaining": [
+    "Initial map and local-selection conservative receipt bounds exceed the numerical budgets. This is inconclusive about isolated product latency; it is not proof that pure product paint exceeds its budget.",
+    "C05 remains NOT_VERIFIABLE with factCount null, because .atlas/projection.json is missing. Native facts:0 is not evidence of an enumerated zero-fact store.",
+    "No trace ZIP was produced by the successful run; no event-presentation timing or INP is established.",
+    "Cleanup/store/source preservation is attested by three bound native receipts and three exit records. The complete original repository/store bytes are not carried in the artifact, so this audit does not independently rehash their on-disk final state.",
+    "No representative R28/R30 causal speedup or memory improvement is established by these standalone measurements."
+  ],
+  "runtimeSourceProof": {
+    "source": "d2a9be8849cc18f24cdfd6bcce18fd615c9348ed",
+    "sourceTree": "d18d3dba97de1389cbb46b8dae220cf5fa3602ea",
+    "snapshot": "e70e50ebcbf3c84318c2c12cfaba7e8638ff3d36",
+    "comparison": "https://github.com/gustavomhss/hugr-orchestra/compare/d2a9be8849cc18f24cdfd6bcce18fd615c9348ed...e70e50ebcbf3c84318c2c12cfaba7e8638ff3d36",
+    "result": "AHEAD_ONE_COMMIT_ONLY_CI_REQUEST_ADDED",
+    "changedPaths": [
+      ".ci-run.json"
+    ],
+    "requestBlob": "0244aaa826addf58860689d37a160e8164205124",
+    "limit": "The measured checkout includes its CI request. Subsequent documentary commits are not remeasured checkout populations."
+  },
+  "preservation": {
+    "path": "r30-evidence.tar.xz",
+    "bytes": 2161832,
+    "sha256": "5026c91eeacce4b5c9561931fb5d7cfc65e72622075cd6c5e752297726025eb4",
+    "members": 29,
+    "originalMembersRestorable": 321,
+    "scope": "12 original canonical receipts, 3 runner metadata files and all 306 original PNGs restored byte-for-byte from 10 unique PNGs; manifest, mapping, summary and restore script included. This is a selected exact evidence bundle, not the entire original ZIP.",
+    "verification": "Double generation identical; TAR/XZ reopen, all member hashes and byte comparison with original ZIP passed."
+  }
+}

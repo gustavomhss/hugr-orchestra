@@ -23,7 +23,7 @@ export async function add(id: string, role: string, routing: string, directory =
   const root = path.resolve(directory)
   const definition = path.join(root, "src/seats", `${id}.ts`)
   const prompt = path.join(root, "src/seats/prompt", `${id}.txt`)
-  const tree = path.resolve(root, "../../../packages", `${id}-specialist`)
+  const tree = path.resolve(root, "../../../modules/specialists", id)
   const index = path.join(root, "src/seats/index.ts")
   const parents = [...new Set([root, path.dirname(definition), path.dirname(prompt), path.dirname(tree)])]
   for (const parent of parents) await requireCanonicalDirectory(parent)

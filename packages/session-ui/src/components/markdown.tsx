@@ -151,11 +151,12 @@ function MarkdownCopyButton(props: {
         variant="ghost-muted"
         aria-label={label()}
         icon={
-          <>
-            <IconV2 name="outline-copy" data-copy-icon />
-            <IconV2 name="check" data-check-icon />
-            <IconV2 name="xmark-small" data-fail-icon />
-          </>
+          <IconV2
+            name={props.failed() ? "xmark-small" : props.copied() ? "check" : "outline-copy"}
+            data-copy-icon={!props.copied() && !props.failed() ? "" : undefined}
+            data-check-icon={props.copied() && !props.failed() ? "" : undefined}
+            data-fail-icon={props.failed() ? "" : undefined}
+          />
         }
       />
     </TooltipV2>

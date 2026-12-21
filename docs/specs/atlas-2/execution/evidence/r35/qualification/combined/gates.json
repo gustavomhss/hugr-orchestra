@@ -1,0 +1,426 @@
+{
+  "schema_version": 1,
+  "final_source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "final_gates": [
+    {
+      "key": "combined-ui",
+      "run_id": 47132373967,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47132373967",
+      "run_attempt": 1,
+      "snapshot": "898be25800d67d8dd6e788142b756c175dc45af0",
+      "branch": "ci-run-linux-atlas-r35-atomic",
+      "conclusion": "success",
+      "started_at": "2026-12-03T14:55:41Z",
+      "completed_metadata_at": "2026-12-03T14:57:34Z",
+      "test_job": 144345259003,
+      "cleanup_job": 144346503547,
+      "jobs": [
+        {
+          "id": 144345259003,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144346503547,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "log_summary_lines": [
+        {
+          "line": 863,
+          "text": "2026-12-03T14:57:24.8937406Z  37 pass"
+        },
+        {
+          "line": 864,
+          "text": "2026-12-03T14:57:24.8937612Z  0 fail"
+        },
+        {
+          "line": 865,
+          "text": "2026-12-03T14:57:24.8937818Z  132 expect() calls"
+        },
+        {
+          "line": 866,
+          "text": "2026-12-03T14:57:24.8938108Z Ran 37 tests across 3 files. [194.00ms]"
+        },
+        {
+          "line": 874,
+          "text": "2026-12-03T14:57:25.3034085Z  2 pass"
+        },
+        {
+          "line": 875,
+          "text": "2026-12-03T14:57:25.3034291Z  0 fail"
+        },
+        {
+          "line": 876,
+          "text": "2026-12-03T14:57:25.3034511Z  41 expect() calls"
+        },
+        {
+          "line": 877,
+          "text": "2026-12-03T14:57:25.3035008Z Ran 2 tests across 1 file. [401.00ms]"
+        }
+      ],
+      "qualified_source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+      "results": [
+        {
+          "scope": "controller/model/v2 model",
+          "passed": 37,
+          "failed": 0,
+          "expect_calls": 132,
+          "files": 3
+        },
+        {
+          "scope": "real Solid DOM snapshot harness",
+          "passed": 2,
+          "failed": 0,
+          "expect_calls": 41,
+          "files": 1,
+          "atomic_publication_case_passed": true
+        }
+      ]
+    },
+    {
+      "key": "combined-types",
+      "run_id": 47132383743,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47132383743",
+      "run_attempt": 1,
+      "snapshot": "ac4a52695ef12513c6fc8988627e4e56c420a9ec",
+      "branch": "ci-run-linux-atlas-r35-types-final",
+      "conclusion": "success",
+      "started_at": "2026-12-03T14:55:44Z",
+      "completed_metadata_at": "2026-12-03T15:00:03Z",
+      "test_job": 144345292143,
+      "cleanup_job": 144348211431,
+      "jobs": [
+        {
+          "id": 144345292143,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144348211431,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "log_summary_lines": [
+        {
+          "line": 821,
+          "text": "2026-12-03T14:59:51.0518641Z  1 pass"
+        },
+        {
+          "line": 822,
+          "text": "2026-12-03T14:59:51.0518860Z  2 filtered out"
+        },
+        {
+          "line": 823,
+          "text": "2026-12-03T14:59:51.0519053Z  0 fail"
+        },
+        {
+          "line": 824,
+          "text": "2026-12-03T14:59:51.0519299Z Ran 1 test across 1 file. [123.11s]"
+        }
+      ],
+      "qualified_source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+      "results": {
+        "passed": 1,
+        "failed": 0,
+        "filtered_out": 2,
+        "scope": "combined Schema/Core/Client/Server/app/session-ui/ui types in CI",
+        "files": 1
+      }
+    },
+    {
+      "key": "combined-page",
+      "run_id": 47132394330,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47132394330",
+      "run_attempt": 1,
+      "snapshot": "41138d6f7c4e2c28e8369d5f7e6a462bac49c420",
+      "branch": "ci-run-linux-atlas-r35-page-final",
+      "conclusion": "success",
+      "started_at": "2026-12-03T14:55:47Z",
+      "completed_metadata_at": "2026-12-03T14:59:14Z",
+      "test_job": 144345328903,
+      "cleanup_job": 144347630842,
+      "jobs": [
+        {
+          "id": 144345328903,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144347630842,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "log_summary_lines": [
+        {
+          "line": 1057,
+          "text": "2026-12-03T14:59:01.5003108Z \u001b[1A\u001b[2K  1 passed (38.0s)"
+        }
+      ],
+      "qualified_source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+      "results": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "retries": 0,
+        "attempts": 1,
+        "project": "chromium",
+        "bundle": "production",
+        "stability": "clean",
+        "runtime_duration_ms": 37978.524,
+        "test_duration_ms": 2649,
+        "receipt_outcome": "COMPLETED",
+        "http_requests": 9,
+        "unexpected_requests": 0,
+        "page_errors": 0,
+        "cleanup_complete": true,
+        "provenance": {
+          "kind": "synthetic-ui-fixture",
+          "productionStore": false,
+          "nativeEvidence": false,
+          "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+          "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+          "snapshotDigest": "5f019405db7ab8099670ecf3a84d6584312f889d1c1173eaf45cfbebc439d743"
+        },
+        "limits": [
+          "No real repository/store or native HTTP server qualification.",
+          "No performance, physical focus, human findability or global acceptance claim.",
+          "The identical-response step verifies visible stability, not internal object or memo identity."
+        ]
+      }
+    }
+  ],
+  "historical_gates": [
+    {
+      "key": "initial-ui",
+      "run_id": 47130026918,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47130026918",
+      "run_attempt": 1,
+      "snapshot": "5befd76f3151287bf25593814cea6e8ec1998454",
+      "branch": "ci-run-linux-atlas-r35-ui",
+      "conclusion": "success",
+      "started_at": "2026-12-03T14:43:50Z",
+      "completed_metadata_at": "2026-12-03T14:46:56Z",
+      "test_job": 144336878039,
+      "cleanup_job": 144338367782,
+      "jobs": [
+        {
+          "id": 144336878039,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144338367782,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "log_summary_lines": [
+        {
+          "line": 863,
+          "text": "2026-12-03T14:45:55.6622383Z  37 pass"
+        },
+        {
+          "line": 864,
+          "text": "2026-12-03T14:45:55.6622589Z  0 fail"
+        },
+        {
+          "line": 865,
+          "text": "2026-12-03T14:45:55.6622804Z  132 expect() calls"
+        },
+        {
+          "line": 866,
+          "text": "2026-12-03T14:45:55.6623094Z Ran 37 tests across 3 files. [196.00ms]"
+        },
+        {
+          "line": 873,
+          "text": "2026-12-03T14:45:56.0526308Z  1 pass"
+        },
+        {
+          "line": 874,
+          "text": "2026-12-03T14:45:56.0526648Z  0 fail"
+        },
+        {
+          "line": 875,
+          "text": "2026-12-03T14:45:56.0527004Z  40 expect() calls"
+        },
+        {
+          "line": 876,
+          "text": "2026-12-03T14:45:56.0527416Z Ran 1 test across 1 file. [381.00ms]"
+        }
+      ],
+      "historical_only": true,
+      "qualification_of_final_source": false,
+      "results": [
+        {
+          "passed": 37,
+          "failed": 0,
+          "expect_calls": 132,
+          "files": 3
+        },
+        {
+          "passed": 1,
+          "failed": 0,
+          "expect_calls": 40,
+          "files": 1
+        }
+      ]
+    },
+    {
+      "key": "initial-types-failure",
+      "run_id": 47130035870,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47130035870",
+      "run_attempt": 1,
+      "snapshot": "a91d8291178eb52cac5c354c3a4db1251c777577",
+      "branch": "ci-run-linux-atlas-r35-types",
+      "conclusion": "failure",
+      "started_at": "2026-12-03T14:43:53Z",
+      "completed_metadata_at": "2026-12-03T14:49:16Z",
+      "test_job": 144336911691,
+      "cleanup_job": 144340472206,
+      "jobs": [
+        {
+          "id": 144336911691,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 144340472206,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "log_summary_lines": [
+        {
+          "line": 827,
+          "text": "2026-12-03T14:48:55.2261671Z  0 pass"
+        },
+        {
+          "line": 828,
+          "text": "2026-12-03T14:48:55.2261847Z  2 filtered out"
+        },
+        {
+          "line": 829,
+          "text": "2026-12-03T14:48:55.2262029Z  1 fail"
+        },
+        {
+          "line": 830,
+          "text": "2026-12-03T14:48:55.2262241Z Ran 1 test across 1 file. [92.88s]"
+        }
+      ],
+      "historical_only": true,
+      "qualification_of_final_source": false,
+      "results": {
+        "passed": 0,
+        "failed": 1,
+        "filtered_out": 2
+      },
+      "failure": "TS6307: kit/icons.ts imported by the E2E spec was not listed in e2e/tsconfig.json.",
+      "failure_log_lines": [
+        {
+          "line": 818,
+          "text": "2026-12-03T14:48:55.2252276Z ##[error]e2e/orchestra/atlas-snapshot-refresh.spec.ts(6,49): error TS6307: File '/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/src/orchestra/chapters/atlas/kit/icons.ts' is not listed within the file list of project '/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/tsconfig.json'. Projects must list all files or use an 'include' pattern."
+        }
+      ],
+      "resolution": "Corrected in the final candidate; combined types run 47132383743 succeeded, including typecheck:e2e.",
+      "corrected_by_run": 47132383743
+    },
+    {
+      "key": "initial-page-request-failure",
+      "run_id": 47130046718,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47130046718",
+      "run_attempt": 1,
+      "snapshot": "08a34cbb1e9d42735fe2f5f0519723f2b6506f63",
+      "branch": "ci-run-linux-atlas-r35-refresh",
+      "conclusion": "failure",
+      "started_at": "2026-12-03T14:43:56Z",
+      "completed_metadata_at": "2026-12-03T14:47:02Z",
+      "test_job": 144336946501,
+      "cleanup_job": 144338441711,
+      "jobs": [
+        {
+          "id": 144336946501,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 144338441711,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "log_summary_lines": [],
+      "historical_only": true,
+      "qualification_of_final_source": false,
+      "failure": "Read request rejected the Atlas spec against e2e/performance/playwright.config.ts before test execution.",
+      "failure_log_lines": [
+        {
+          "line": 163,
+          "text": "2026-12-03T14:46:01.6544470Z Error: playwright invalid spec path for e2e/performance/playwright.config.ts: e2e/orchestra/atlas-snapshot-refresh.spec.ts"
+        }
+      ],
+      "scenario_executed": false,
+      "resolution": "Request uses e2e/playwright.production.config.ts in corrected run 47131235651 and final run 47132394330.",
+      "corrected_by_runs": [
+        47131235651,
+        47132394330
+      ]
+    },
+    {
+      "key": "corrected-page",
+      "run_id": 47131235651,
+      "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47131235651",
+      "run_attempt": 1,
+      "snapshot": "9a96aa5029d448e4dd67738501136ed0e7c55b3b",
+      "branch": "ci-run-linux-atlas-r35-refresh-fixed",
+      "conclusion": "success",
+      "started_at": "2026-12-03T14:49:58Z",
+      "completed_metadata_at": "2026-12-03T14:56:12Z",
+      "test_job": 144341195381,
+      "cleanup_job": 144344717390,
+      "jobs": [
+        {
+          "id": 144341195381,
+          "name": "test (ubuntu-24.04)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 144344717390,
+          "name": "cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "log_summary_lines": [
+        {
+          "line": 1084,
+          "text": "2026-12-03T14:54:49.8478925Z \u001b[1A\u001b[2K  1 passed (40.9s)"
+        }
+      ],
+      "historical_only": true,
+      "qualification_of_final_source": false,
+      "results": {
+        "passed": 1,
+        "log_duration_seconds": 40.9
+      }
+    }
+  ],
+  "cleanup_limit": "Cleanup steps succeeded and show branch DELETE with no reported API error. Commands contain || true; this archive does not independently query branch absence."
+}

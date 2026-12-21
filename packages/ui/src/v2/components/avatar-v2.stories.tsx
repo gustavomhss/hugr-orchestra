@@ -16,10 +16,10 @@ Use in user lists and headers.
 - Image vs initials content state.
 
 ### Behavior
-- Uses grapheme-aware fallback rendering.
+- Uses grapheme-aware fallback rendering; unavailable images return to the initial.
 
 ### Accessibility
-- TODO: provide alt text when using images; currently image is decorative.
+- Images are decorative (empty alt); a parent can provide the accessible identity.
 
 ### Theming/tokens
 - Uses \`data-component="avatar"\` with size and image state attributes.

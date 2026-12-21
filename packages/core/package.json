@@ -13,6 +13,7 @@
     "typecheck": "tsgo --noEmit"
   },
   "exports": {
+    "./test/omni-control": "./test/omni-control.ts",
     "./activity-worktree": "./src/activity-worktree.ts",
     "./activity-arm": "./src/activity-arm.ts",
     "./activity-artifact-move-linux": "./src/activity-artifact-move-linux.ts",
@@ -166,6 +167,7 @@
     "./board/queue-lanes": "./src/board/queue-lanes.ts",
     "./board/record": "./src/board/record.ts",
     "./board/review-receipts": "./src/board/review-receipts.ts",
+    "./board/selector": "./src/board/selector.ts",
     "./board/tree": "./src/board/tree.ts",
     "./board/spend": "./src/board/spend.ts",
     "./board/sql": "./src/board/sql.ts",
@@ -229,6 +231,7 @@
     "./host/agent-execution": "./src/host/agent-execution.ts",
     "./host/catalog-availability": "./src/host/catalog-availability.ts",
     "./host/pty-environment": "./src/host/pty-environment.ts",
+    "./host/session-execution": "./src/host/session-execution.ts",
     "./id/id": "./src/id/id.ts",
     "./image": "./src/image.ts",
     "./installation/headers": "./src/installation/headers.ts",
@@ -335,6 +338,7 @@
     "./project": "./src/project.ts",
     "./project/checkpoint": "./src/project/checkpoint.ts",
     "./project/checkpoint.sql": "./src/project/checkpoint.sql.ts",
+    "./project-copy": "./src/project-copy.ts",
     "./project/copy": "./src/project/copy.ts",
     "./project/directories": "./src/project/directories.ts",
     "./project/schema": "./src/project/schema.ts",
@@ -550,8 +554,11 @@
     "./workspace": "./src/workspace.ts",
     "./test/artifact-sheet-installed": "./test/artifact-sheet-installed.ts",
     "./test/artifact-xlsx-fixture": "./test/artifact-xlsx-fixture.ts",
+    "./test/actions/assembly-fixture": "./test/actions/assembly-fixture.ts",
     "./test/actions/gitlab-command-fixture": "./test/actions/gitlab-command-fixture.ts",
-    "./test/fixture/location": "./test/fixture/location.ts"
+    "./test/fixture/location": "./test/fixture/location.ts",
+    "./atlas-query": "./src/atlas-query.ts",
+    "./installation/ripgrep": "./src/installation/ripgrep.ts"
   },
   "imports": {
     "#sqlite": {
@@ -590,6 +597,7 @@
     "@parcel/watcher-win32-arm64": "2.5.1",
     "@parcel/watcher-win32-x64": "2.5.1",
     "@orchestra/http-recorder": "workspace:*",
+    "@orchestra/script": "workspace:*",
     "drizzle-kit": "catalog:"
   },
   "dependencies": {
@@ -622,8 +630,8 @@
     "@ff-labs/fff-bun": "0.9.4",
     "@lydell/node-pty": "catalog:",
     "@modelcontextprotocol/sdk": "1.32.0",
-    "@npmcli/arborist": "9.4.0",
-    "@npmcli/config": "10.8.1",
+    "@npmcli/arborist": "10.0.5",
+    "@npmcli/config": "11.2.1",
     "@openrouter/ai-sdk-provider": "2.9.0",
     "@opentelemetry/api": "1.9.0",
     "@opentelemetry/context-async-hooks": "2.6.1",
@@ -653,7 +661,7 @@
     "exceljs": "4.4.0",
     "fuzzysort": "3.1.0",
     "gitlab-ai-provider": "6.13.0",
-    "glob": "14.0.2",
+    "glob": "14.0.9",
     "google-auth-library": "10.5.0",
     "gray-matter": "4.0.3",
     "htmlparser2": "8.0.2",
@@ -665,7 +673,7 @@
     "libsodium-wrappers": "0.7.15",
     "marked": "catalog:",
     "mime-types": "3.0.2",
-    "minimatch": "11.0.1",
+    "minimatch": "11.0.12",
     "npm-package-arg": "13.0.2",
     "pdf-lib": "1.17.1",
     "saxes": "6.0.0",
@@ -678,7 +686,7 @@
     "tree-sitter-typescript": "0.23.2",
     "turndown": "7.2.0",
     "typescript": "catalog:",
-    "undici-runtime": "npm:undici@8.3.0",
+    "undici-runtime": "npm:undici@8.14.1",
     "venice-ai-sdk-provider": "2.1.1",
     "vscode-jsonrpc": "8.2.1",
     "vscode-languageserver-types": "3.17.5",

@@ -24,7 +24,7 @@ import { createEffect, createMemo, createResource, createSignal, onCleanup, Show
 import { render } from "solid-js/web"
 import pkg from "../../package.json"
 import { t } from "./i18n"
-import { dict } from "../../../../packages/app-shell/src/i18n/en"
+import { dict } from "@orchestra/app/i18n/en"
 import { showToast } from "@orchestra/app/toast"
 import { publishNativeTranslations } from "./native-menu"
 import { openRendererPath } from "./open-path"
@@ -410,7 +410,7 @@ function DesktopRoot(props: { windowState: DesktopWindowState }) {
   const [recovery] = createResource(
     () => !sidecar.loading && !defaultServer.loading && sidecar.error !== undefined,
     async () => {
-      const { checkServerHealth } = await import("../../../../packages/app-shell/src/utils/server-health")
+      const { checkServerHealth } = await import("@orchestra/app/server-health")
       const remote = await recoverRemoteServer(
         await platform.storage?.("orchestra.global.dat").getItem("server") ?? null,
         defaultServer.latest,

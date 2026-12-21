@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "AT2-NATIVE-EVENT-TIMING-v1",
+  "state": "FROZEN_BEFORE_NATIVE_COLLECTION",
+  "purpose": "Observe the native browser action-to-next-render-update interval on the same real corpus. Separate browser timing from v1 bitmap receipt overhead without changing product budgets.",
+  "baselineProtocol": "AT2-PERF-ORCHESTRA-CHECKOUT-v1",
+  "productBudgetsP95ms": {
+    "localSelection": 100,
+    "cachedScope": 500,
+    "indexedFirstUsefulMap": 2000
+  },
+  "sampling": {
+    "runnerRepeats": 3,
+    "samplesPerOperationPerRepeat": 34,
+    "aggregateSamplesPerOperation": 102,
+    "warmupCachedScopeChanges": 4,
+    "warmupLocalSelections": 6,
+    "retries": 0,
+    "workers": 1,
+    "percentile": "nearest-rank"
+  },
+  "corpus": "Entire unchanged checkout through the existing native index/compiler and real Server HttpApi; no interception or synthetic facts, nodes, edges or reduced corpus.",
+  "profile": "Exactly the frozen v1 Linux production Chromium 1440x900, scale1, light, pt-BR profile and scope/selection sequence. Source, manifest, checkout and environment are recorded in each native receipt.",
+  "observation": {
+    "implementation": "packages/app-shell/e2e/performance/atlas/atlas-event-timing.ts",
+    "start": "Unique trusted click event timeStamp, exact entry.startTime and target binding.",
+    "end": "Browser PerformanceEventTiming duration to the next rendering update. Expected identity, visible card/inspector, fonts and map must already be ready during this same event dispatch and remain valid through independent screenshot inspection.",
+    "thresholdMs": 16,
+    "roundingQuantumMs": 8,
+    "intervalMarginMs": 4,
+    "missingOrAmbiguous": "INCONCLUSIVE, never zero, never discarded or silently retried. An incomplete population cannot qualify p95.",
+    "summary": "For all 102 qualified observations of each interaction separately, nearest-rank p95 of durationIntervalMs.lower and .upper. Only the upper value may support a within-budget result, subject to independent semantic/bitmap/cleanup review.",
+    "instrumentationCost": "Synchronous DOM/CSS/geometry inspection remains inside duration and may add conservative overhead. Screenshots, remote assertions and receipt delivery are outside this browser clock.",
+    "firstMap": "Event Timing does not measure navigation or first useful map. The 102 original v1 bitmap bounds remain separate; resource timings are diagnostic only."
+  },
+  "evidence": {
+    "rawSamples": "Retain every attempt, every event issue and every original bitmap bound. No percentile filtering on successes.",
+    "review": "Inspect source binding, sample counts, scope/manifest/selection identities, bitmap usefulness and all cleanup receipts before any qualification.",
+    "historical": "R30 v1 results are preserved. Additional instrumentation changes overhead; this run is not an uninstrumented baseline or a directly comparable product-speedup claim."
+  },
+  "exclusions": [
+    "No physical display timing claim",
+    "No INP claim",
+    "No final asynchronous frame claim",
+    "No global performance acceptance from interaction-only observations",
+    "No human evaluation or UX-FIND acceptance",
+    "No lowered budgets, reduced population or retry-to-success"
+  ],
+  "sources": [
+    "https://www.w3.org/TR/event-timing/",
+    "https://github.com/gustavomhss/hugr-orchestra/blob/913672cd103d9667a55565236fc87d37ce1f2582/docs/specs/atlas-2/PLAN.md"
+  ]
+}
+

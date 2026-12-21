@@ -1,0 +1,584 @@
+{
+  "schema": "hugr-omni-release-failure-audit-v1",
+  "recordedAt": "2026-12-03T16:42:31Z",
+  "qualifying": false,
+  "auditStatus": "pass",
+  "qualificationStatus": "fail",
+  "runId": 47150206972,
+  "jobId": 144409251669,
+  "source": {
+    "head": "d9df4447a6d07c7193a946df435b7216928590e0",
+    "tree": "639e4dd21d2c9c5ac0a9a7e8b99035beed58eee3",
+    "omniTree": "486a8123f7b95f39258c607f062d127a62409ec3",
+    "prefix": "native/omni"
+  },
+  "artifact": {
+    "id": 15747224619,
+    "name": "omni-release-linux-x64-gnu-d9df4447a6d07c7193a946df435b7216928590e0",
+    "size_in_bytes": 3889507,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15747224619",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15747224619/zip",
+    "expired": false,
+    "created_at": "2026-12-03T16:32:23Z",
+    "expires_at": "2027-01-02T16:32:22Z",
+    "updated_at": "2026-12-03T16:32:23Z",
+    "digest": "sha256:4693a8a31163819d81551029895f3c35bbfd0ee8c112e463fe1736ad374ca67f",
+    "workflow_run": {
+      "id": 47150206972,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "omni-qualification",
+      "head_sha": "d9df4447a6d07c7193a946df435b7216928590e0"
+    }
+  },
+  "originalJobLog": {
+    "file": "release-job.txt",
+    "bytes": 282321,
+    "sha256": "d786e48c46d8e93bfc88a3202f3303ac366e17768fcd92dcdedf0abc22f41dc3"
+  },
+  "originalK4Receipt": {
+    "file": "15747224619/qa/out/k4-ci/receipt.json",
+    "sha256": "10cc7ed8b29cf37a1b0916a415627d98aa57f454516f2ab226565ca3a7378e04",
+    "status": "fail",
+    "criterion": {
+      "ratio": 1.25,
+      "additionalUs": 300,
+      "operator": "OR",
+      "metrics": [
+        "pid_p50_us",
+        "rt_p50_us"
+      ]
+    },
+    "samplesPerArm": 1000,
+    "warmupPerArm": 30,
+    "retries": 0,
+    "measurements": [
+      {
+        "runner": "rust",
+        "result": {
+          "pass": false,
+          "metrics": {
+            "pid_p50_us": {
+              "omniUs": 505.64200000000005,
+              "stdUs": 170.96900000000002,
+              "limitUs": 470.96900000000005,
+              "additionalUs": 334.673,
+              "ratio": 2.9575069164585392,
+              "pass": false
+            },
+            "rt_p50_us": {
+              "omniUs": 1089.017,
+              "stdUs": 791.435,
+              "limitUs": 1091.435,
+              "additionalUs": 297.5820000000001,
+              "ratio": 1.3760030830074486,
+              "pass": true
+            }
+          }
+        },
+        "before": {
+          "time": "2026-12-03T16:32:07.916Z",
+          "loadAverage": [
+            3.35,
+            2.05,
+            1.08
+          ],
+          "procLoadAverage": "3.35 2.05 1.08 1/272 18503",
+          "procCpu": "cpu  78803 30 10141 95454 1219 0 132 0 0 0"
+        },
+        "after": {
+          "time": "2026-12-03T16:32:09.892Z",
+          "loadAverage": [
+            3.35,
+            2.05,
+            1.08
+          ],
+          "procLoadAverage": "3.35 2.05 1.08 1/273 20579",
+          "procCpu": "cpu  78870 30 10343 95954 1219 0 132 0 0 0"
+        }
+      },
+      {
+        "runner": "node",
+        "result": {
+          "pass": true,
+          "metrics": {
+            "pid_p50_us": {
+              "omniUs": 999.9359999997068,
+              "stdUs": 1400.5200000001423,
+              "limitUs": 1750.650000000178,
+              "additionalUs": -400.5840000004355,
+              "ratio": 0.7139748093562428,
+              "pass": true
+            },
+            "rt_p50_us": {
+              "omniUs": 1613.837999999987,
+              "stdUs": 1957.2170000001279,
+              "limitUs": 2446.52125000016,
+              "additionalUs": -343.3790000001409,
+              "ratio": 0.8245575222368708,
+              "pass": true
+            }
+          }
+        },
+        "before": {
+          "time": "2026-12-03T16:32:09.893Z",
+          "loadAverage": [
+            3.35,
+            2.05,
+            1.08
+          ],
+          "procLoadAverage": "3.35 2.05 1.08 1/273 20579",
+          "procCpu": "cpu  78870 30 10343 95954 1219 0 132 0 0 0"
+        },
+        "after": {
+          "time": "2026-12-03T16:32:13.684Z",
+          "loadAverage": [
+            3.24,
+            2.05,
+            1.08
+          ],
+          "procLoadAverage": "3.24 2.05 1.08 2/271 22655",
+          "procCpu": "cpu  79056 30 10645 96950 1219 0 132 0 0 0"
+        }
+      }
+    ],
+    "host": {
+      "platform": "linux",
+      "arch": "x64",
+      "kernel": "7.0.0-1020-azure",
+      "availableCpus": 4,
+      "cpus": [
+        {
+          "model": "AMD EPYC 7763 64-Core Processor",
+          "speedMHz": 0
+        },
+        {
+          "model": "AMD EPYC 7763 64-Core Processor",
+          "speedMHz": 0
+        },
+        {
+          "model": "AMD EPYC 7763 64-Core Processor",
+          "speedMHz": 0
+        },
+        {
+          "model": "AMD EPYC 7763 64-Core Processor",
+          "speedMHz": 0
+        }
+      ],
+      "node": "v22.23.5",
+      "napi": "10",
+      "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.0\nLLVM version: 22.1.8"
+    }
+  },
+  "canonicalStages": {
+    "entered": [
+      "file-size guard",
+      "file-size guard (own tests)",
+      "plan sections",
+      "rustfmt",
+      "surface checks (own tests)",
+      "K4 receipt controls",
+      "service docs receipt controls",
+      "session cgroup oracle controls",
+      "installed loader policy controls (simulated platforms)",
+      "surface parity",
+      "binding surface",
+      "guarantees ledger",
+      "docs blocks (static)",
+      "skills",
+      "skill blocks (static)",
+      "tsc",
+      "tsc (tests)",
+      "service CLI",
+      "K4 existing QA runner",
+      "clippy",
+      "build",
+      "build addon",
+      "readme-check teeth",
+      "cargo test",
+      "TS runner teeth",
+      "TS contract (node 22)",
+      "TS idioms (node 22)",
+      "TS hardening (node 22)",
+      "TS contract (bun)",
+      "TS hardening (bun)",
+      "tree identity (bun)",
+      "musl executables",
+      "musl supervisor is static",
+      "supervisor suite (musl)",
+      "TS contract (node 24)",
+      "TS contract (deno)",
+      "TS idioms (node 24)",
+      "TS idioms (bun)",
+      "TS idioms (deno)",
+      "release workspace binaries",
+      "transport latency regression (echo supervisor)",
+      "K9 zig",
+      "K9 build and ABI receipt",
+      "K4 real spawn and exit with shipped binaries (Rust and Node)"
+    ],
+    "failed": "K4 real spawn and exit with shipped binaries (Rust and Node)",
+    "notReached": [
+      "K9 artifact mutation controls",
+      "K9 pack",
+      "K9 verify (node)",
+      "K9 verify (bun)",
+      "K9 verify (deno)",
+      "docs blocks (run, service commands require their exact receipt)",
+      "skill blocks (run)"
+    ],
+    "signalControls": {
+      "cargo test": [
+        "a_pipe_root_leads_its_session_with_only_stdio_and_default_signals",
+        "each_supervisor_captures_its_own_inherited_realtime_dispositions",
+        "repeated_pipe_children_reset_realtime_signals_without_changing_the_supervisor"
+      ],
+      "supervisor suite (musl)": [
+        "a_pipe_root_leads_its_session_with_only_stdio_and_default_signals",
+        "each_supervisor_captures_its_own_inherited_realtime_dispositions",
+        "repeated_pipe_children_reset_realtime_signals_without_changing_the_supervisor"
+      ]
+    }
+  },
+  "productionBinaryComparisonR19": [
+    {
+      "name": "hugr_omni.node",
+      "bytes": 2299032,
+      "sha256": "6d1d94952aaa281c25cdd64e0059c9ca53d8bcccce623761554f12d8376eae6c",
+      "sameAsR19": true
+    },
+    {
+      "name": "hugr-omni-supervisor",
+      "bytes": 1063296,
+      "sha256": "5bb0ba1058b6c4d3bb29a1f096628a3eceb0e2312df9d16b2f37b75c540eae00",
+      "sameAsR19": true
+    },
+    {
+      "name": "hugr-omni-service",
+      "bytes": 1354168,
+      "sha256": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324",
+      "sameAsR19": true
+    }
+  ],
+  "measuredExecutableIdentities": {
+    "qa": {
+      "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/omni-qa",
+      "bytes": 4271880,
+      "sha256": "d2a202d3c0d1a694a7463ff321f84c244af93b43bff44a5262cc45a253861eab"
+    },
+    "fixture": {
+      "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/target/release/omni-fixture",
+      "bytes": 675776,
+      "sha256": "6b5d6557883015f02b6c47633bd94dac7b57952218d22cc8d72a1b09627a253a"
+    },
+    "node": {
+      "path": "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+      "bytes": 124909296,
+      "sha256": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd"
+    },
+    "supervisor": {
+      "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/linux-x64-gnu/hugr-omni-supervisor",
+      "bytes": 1063296,
+      "sha256": "5bb0ba1058b6c4d3bb29a1f096628a3eceb0e2312df9d16b2f37b75c540eae00"
+    },
+    "addon": {
+      "path": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/linux-x64-gnu/hugr_omni.node",
+      "bytes": 2299032,
+      "sha256": "6d1d94952aaa281c25cdd64e0059c9ca53d8bcccce623761554f12d8376eae6c"
+    }
+  },
+  "sourceInputsComparedToGitAndR19": [
+    {
+      "file": "native/omni/scripts/k4-ci.mjs",
+      "sha256": "f7d42df4b55ef9fb265c6775a083802bbfe1647a70bffff4b5e48ff7493c03a6",
+      "sameAsR19": true
+    },
+    {
+      "file": "native/omni/qa/Cargo.toml",
+      "sha256": "9aaab7e4d7048e1fecd48b0b46bd9a9c206dfb9a8df7f7979c540602bda51772",
+      "sameAsR19": true
+    },
+    {
+      "file": "native/omni/qa/Cargo.lock",
+      "sha256": "324a9e6dbb4ac328b6abe95e2abdb018e284b42d806e3578094d88e465157466",
+      "sameAsR19": true
+    },
+    {
+      "file": "native/omni/qa/src/rust/perf.rs",
+      "sha256": "e8f6a6e8595c146750322b7ca6b0ea3a23e3a682d8ae6f5136b2990b428ace32",
+      "sameAsR19": true
+    },
+    {
+      "file": "native/omni/qa/src/setup.rs",
+      "sha256": "63d7b7f7ecb96515ce910d2c87dcb3b8a7d4dfdaa821290bc8af1474236e17d8",
+      "sameAsR19": true
+    },
+    {
+      "file": "native/omni/qa/src/record.rs",
+      "sha256": "37fc186e8de69a08c5dc42a54797eedeab67f085ba4ea055c9321706a2f4ba56",
+      "sameAsR19": true
+    },
+    {
+      "file": "native/omni/qa/src/report/kpis.rs",
+      "sha256": "10d96f7cbc099256f2a83c7cbc945f318c3bdceddff5a8910a93e600b4e71434",
+      "sameAsR19": true
+    },
+    {
+      "file": "native/omni/qa/node/perf.mjs",
+      "sha256": "3c6bcd5d3f4c1163076dbda0675ee7d587d3c0bad28e1f65963058561726e0d3",
+      "sameAsR19": true
+    },
+    {
+      "file": "native/omni/qa/node/qa.mjs",
+      "sha256": "28867687b8e0299bc6f99afffbf8ebaa8c262af8cf3d1c53a205dbe256e092ca",
+      "sameAsR19": true
+    },
+    {
+      "file": "native/omni/qa/node/runner.mjs",
+      "sha256": "9efd689bceb0a7f04b3e549fe339d8c1cceac40c73403130d61b4aa78a1d9e6b",
+      "sameAsR19": true
+    },
+    {
+      "file": "native/omni/bindings/node/index.js",
+      "sha256": "642f82438a6c3e115e7314b02a5924970b9fbaf7e5a27894b7665581d44c836d",
+      "sameAsR19": true
+    }
+  ],
+  "retainedDiagnostic": {
+    "qualifying": false,
+    "receiptSha256": "b59b457f9f91a99928b4330fa58ed675f8d7730508a804447d57e848afde190b",
+    "gzipSha256": "628048232e5774a8356ee8a6c6e2db9310b4a6852e753f89b55bd62f380461c5",
+    "rawSha256": "de6ffacab56b0be5bc89c0b26a45b90e41e3a7d5b3999af0785f2ba197dbeebd",
+    "traceComparisonFile": "trace-comparison.json",
+    "traceComparisonSha256": "238afa723865ac38f2447a901dc021f68033278587fb6db625a56794df0b76fa",
+    "summary": [
+      {
+        "round": "r19",
+        "families": {
+          "omni": 230,
+          "std": 230
+        },
+        "fixtureSignalActions": {
+          "omni": {
+            "12": 230
+          },
+          "std": {
+            "6": 230
+          }
+        },
+        "supervisorMmap": 1363,
+        "supervisorMunmap": 1357,
+        "hostThreads": 13,
+        "postWarmupMmapBeforeClone": {
+          "7": 6,
+          "6": 1,
+          "5": 102,
+          "4": 91
+        },
+        "postWarmupMunmapAfterCloneBeforeSpawned": {
+          "6": 7,
+          "5": 8,
+          "4": 185
+        }
+      },
+      {
+        "round": "r20",
+        "families": {
+          "omni": 230,
+          "std": 230
+        },
+        "fixtureSignalActions": {
+          "omni": {
+            "12": 230
+          },
+          "std": {
+            "6": 230
+          }
+        },
+        "supervisorMmap": 1358,
+        "supervisorMunmap": 1352,
+        "hostThreads": 13,
+        "postWarmupMmapBeforeClone": {
+          "7": 5,
+          "6": 4,
+          "5": 101,
+          "4": 90
+        },
+        "postWarmupMunmapAfterCloneBeforeSpawned": {
+          "6": 4,
+          "5": 12,
+          "4": 184
+        }
+      }
+    ]
+  },
+  "validations": {
+    "official artifact digest": true,
+    "official artifact bytes": true,
+    "official job completed failure": true,
+    "source head": true,
+    "source tree": true,
+    "source omni tree": true,
+    "artifact source": true,
+    "run and attempt": true,
+    "original result remains fail": true,
+    "samples warmup retries unchanged": true,
+    "criterion unchanged": true,
+    "identity before after": true,
+    "two original runners": true,
+    "rust completed measurement": true,
+    "rust omni original stdout": true,
+    "rust omni 1000 samples": true,
+    "rust std original stdout": true,
+    "rust std 1000 samples": true,
+    "rust pid_p50_us original limit": true,
+    "rust pid_p50_us original pass calculation": true,
+    "rust rt_p50_us original limit": true,
+    "rust rt_p50_us original pass calculation": true,
+    "node completed measurement": true,
+    "node omni original stdout": true,
+    "node omni 1000 samples": true,
+    "node std original stdout": true,
+    "node std 1000 samples": true,
+    "node pid_p50_us original limit": true,
+    "node pid_p50_us original pass calculation": true,
+    "node rt_p50_us original limit": true,
+    "node rt_p50_us original pass calculation": true,
+    "Rust PID alone failed": true,
+    "staged bytes hugr_omni.node": true,
+    "same r19 binary hugr_omni.node": true,
+    "staged bytes hugr-omni-supervisor": true,
+    "same r19 binary hugr-omni-supervisor": true,
+    "staged bytes hugr-omni-service": true,
+    "same r19 binary hugr-omni-service": true,
+    "source input scripts/k4-ci.mjs": true,
+    "unchanged r19 input scripts/k4-ci.mjs": true,
+    "source input qa/Cargo.toml": true,
+    "unchanged r19 input qa/Cargo.toml": true,
+    "source input qa/Cargo.lock": true,
+    "unchanged r19 input qa/Cargo.lock": true,
+    "source input qa/src/rust/perf.rs": true,
+    "unchanged r19 input qa/src/rust/perf.rs": true,
+    "source input qa/src/setup.rs": true,
+    "unchanged r19 input qa/src/setup.rs": true,
+    "source input qa/src/record.rs": true,
+    "unchanged r19 input qa/src/record.rs": true,
+    "source input qa/src/report/kpis.rs": true,
+    "unchanged r19 input qa/src/report/kpis.rs": true,
+    "source input qa/node/perf.mjs": true,
+    "unchanged r19 input qa/node/perf.mjs": true,
+    "source input qa/node/qa.mjs": true,
+    "unchanged r19 input qa/node/qa.mjs": true,
+    "source input qa/node/runner.mjs": true,
+    "unchanged r19 input qa/node/runner.mjs": true,
+    "source input bindings/node/index.js": true,
+    "unchanged r19 input bindings/node/index.js": true,
+    "unchanged r19 measured executable qa": true,
+    "unchanged r19 measured executable fixture": true,
+    "unchanged r19 measured executable node": true,
+    "unchanged r19 measured executable supervisor": true,
+    "unchanged r19 measured executable addon": true,
+    "diagnostic nonqualifying": true,
+    "diagnostic original receipt link": true,
+    "diagnostic source unchanged": true,
+    "diagnostic identities unchanged": true,
+    "diagnostic gzip hash": true,
+    "diagnostic raw hash": true,
+    "diagnostic output rust.stdout.jsonl": true,
+    "diagnostic output rust.stderr.log": true,
+    "diagnostic output strace.version.txt": true,
+    "diagnostic output strace.help.txt": true,
+    "unchanged stage order until failure": true,
+    "last stage is original K4": true,
+    "no canonical green": true,
+    "signal controls cargo test": true,
+    "signal controls supervisor suite (musl)": true,
+    "SDK package stage not reached": true,
+    "commit changed only docs evidence": true,
+    "complete artifact inventory": true
+  },
+  "manifest": [
+    {
+      "file": "dist/omni/linux-x64-gnu/hugr-omni-service",
+      "bytes": 1354168,
+      "sha256": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324"
+    },
+    {
+      "file": "dist/omni/linux-x64-gnu/hugr-omni-supervisor",
+      "bytes": 1063296,
+      "sha256": "5bb0ba1058b6c4d3bb29a1f096628a3eceb0e2312df9d16b2f37b75c540eae00"
+    },
+    {
+      "file": "dist/omni/linux-x64-gnu/hugr_omni.node",
+      "bytes": 2299032,
+      "sha256": "6d1d94952aaa281c25cdd64e0059c9ca53d8bcccce623761554f12d8376eae6c"
+    },
+    {
+      "file": "dist/omni/linux-x64-gnu/proof.json",
+      "bytes": 1145,
+      "sha256": "d52a44762a12ec6748e5e22729ab1ad977a3474a1c7f564f49813cca2bf9f9ac"
+    },
+    {
+      "file": "qa/out/k4-ci/diagnostic/receipt.json",
+      "bytes": 19846,
+      "sha256": "b59b457f9f91a99928b4330fa58ed675f8d7730508a804447d57e848afde190b"
+    },
+    {
+      "file": "qa/out/k4-ci/diagnostic/rust.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "qa/out/k4-ci/diagnostic/rust.stdout.jsonl",
+      "bytes": 532,
+      "sha256": "dd72eb8eaa3163f8b069a89578cb5ccf5a7adcc0f6d3037602a5df13fdc998fa"
+    },
+    {
+      "file": "qa/out/k4-ci/diagnostic/rust.strace.log.gz",
+      "bytes": 1860304,
+      "sha256": "628048232e5774a8356ee8a6c6e2db9310b4a6852e753f89b55bd62f380461c5"
+    },
+    {
+      "file": "qa/out/k4-ci/diagnostic/strace.help.txt",
+      "bytes": 9459,
+      "sha256": "c5724e4ace42e85e70c048563c972a23473aaefc0a49bf30cad630ef0f3841ff"
+    },
+    {
+      "file": "qa/out/k4-ci/diagnostic/strace.version.txt",
+      "bytes": 326,
+      "sha256": "9cbcd41c9492f2188db6a3fae935c7211b826b655fed03b41259cfdd22725da4"
+    },
+    {
+      "file": "qa/out/k4-ci/node.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "qa/out/k4-ci/node.stdout.jsonl",
+      "bytes": 294,
+      "sha256": "38534b137830068f85f71a5b66c38c8ff7581a35290d4798791cd2b23171ca00"
+    },
+    {
+      "file": "qa/out/k4-ci/receipt.json",
+      "bytes": 16802,
+      "sha256": "10cc7ed8b29cf37a1b0916a415627d98aa57f454516f2ab226565ca3a7378e04"
+    },
+    {
+      "file": "qa/out/k4-ci/rust.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "qa/out/k4-ci/rust.stdout.jsonl",
+      "bytes": 533,
+      "sha256": "2bdc5b45b796d5a3702f475d039715c742c519beede56895abd2879603a11abb"
+    }
+  ],
+  "conclusion": "Release r20 is blocked by the unchanged original Rust time-to-PID metric: 505.642 us exceeds 470.969 us by 34.673 us. Rust RTT passes by 2.418 us; Node passes both. The exact same production/QA binaries and measurement sources passed r19, so r19 remains historical evidence but cannot waive this failed head. Packing and installed x64 glibc SDK/documentation stages were not reached in r20.",
+  "limits": [
+    "No local runtime/build/compiler/formatter/test execution, retry, host selection, measurement change or waiver.",
+    "Trace comparisons are diagnostic only. Their syscall durations do not estimate untraced latency, and the syscall list alone does not attribute a userspace allocator callsite.",
+    "The six-map sample is not universal: post-warmup most r20 spawns have four or five supervisor mmap calls between recvmsg and clone. The source unchanged signal optimization still gives twelve sigactions per Omni fixture.",
+    "Other lanes and full QA require separate receipts. This audit neither authorizes merge nor asserts mirror identity."
+  ]
+}

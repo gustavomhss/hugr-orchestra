@@ -3,7 +3,7 @@
 // `.atlas/index.d/*.scip` are read beside `.atlas/index.scip` and merged; `index.d/roots.json` names the
 // repo-relative root of a dump whose paths are relative to a sub-directory (rust-analyzer's workspace). Each
 // merged document carries its own indexer, so the TypeScript-only collapsed-local gate applies to TypeScript
-// documents alone. Without `index.d` the single dump reads exactly as before — no tag, same bytes.
+// documents alone. Without `index.d` the single dump has no tag; native Windows paths use Git separators.
 //
 // NOT COVERED HERE: the escape leg's per-dump gate (`buildTargetEscapes`) — it needs warmed tree-sitter
 // grammars and real source files; its multi-dump read goes through `decodeScipDumps`, exercised only by type.
@@ -143,7 +143,7 @@ describe("genesis-hardening A6 — a multi-dump index", () => {
     expect(reverse.opaqueRefSources()).toEqual([nodeHashOfPath("src/app.ts")])
   })
 
-  it("a document path that would leave the repository is dropped; a Windows-shaped root is refused", () => {
+  it("an escaping document is dropped; native document separators never change the POSIX root contract", () => {
     const escaping = dumpBytes("scip-python", [
       { path: "/etc/passwd.py", occ: [["py a/f().", true]] },
       { path: "../up.py", occ: [["py a/g().", true]] },
@@ -160,6 +160,7 @@ describe("genesis-hardening A6 — a multi-dump index", () => {
       ".atlas/index.d/roots.json": JSON.stringify({ "rust.scip": "native/omni" }),
     })
     expect(readScipOrEmpty(join(repo, SCIP_INDEX_REL)).documents.map((d) => d.relativePath)).toEqual([
+      ...(process.platform === "win32" ? ["pkg/win.py"] : []),
       "ok.py",
       "native/omni/src/lib.rs",
     ])

@@ -269,7 +269,7 @@ export function AgentDialog(props: {
         <header class="mx-dialog-head">
           <div>
             <span class="agents-dialog-kicker">{language.t("orchestra.agents.directory")}</span>
-            <h2 id="agents-dialog-title">{title()}</h2>
+            <h2 id="agents-dialog-title"><bdi>{title()}</bdi></h2>
           </div>
           <button
             type="button"
@@ -289,7 +289,7 @@ export function AgentDialog(props: {
           </p>
         </header>
         <div class="mx-dialog-body">
-          <p class="mx-error" role="alert" hidden={!notice()}>
+          <p class="mx-error" role="alert" dir="auto" hidden={!notice()}>
             {notice()}
           </p>
           <Show when={state.discarding}>
@@ -304,7 +304,7 @@ export function AgentDialog(props: {
           </Show>
           <Show
             when={state.phase !== "loading"}
-            fallback={<p class="mx-note">{language.t("orchestra.agents.loadingFile")}</p>}
+            fallback={<p class="mx-note" role="status">{language.t("orchestra.agents.loadingFile")}</p>}
           >
             <Show
               when={state.phase === "edit"}
@@ -448,6 +448,8 @@ export function AgentDialog(props: {
                   <span id="agents-dialog-field-system">{language.t("orchestra.agents.field.system")}</span>
                   <textarea
                     name="system"
+                    dir="auto"
+                    spellcheck={false}
                     aria-labelledby="agents-dialog-field-system"
                     value={draft.system}
                     onInput={(event) => setDraft("system", event.currentTarget.value)}

@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "status": "QUALIFICATION_REUSED_WITH_BYTE_EQUIVALENCE",
+  "candidate": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+  "executedSource": "2ce994f4ef27cf4924e67df0c6d595f580ffa749",
+  "scope": [
+    "palette",
+    "collector"
+  ],
+  "sourceCompare": "candidate-c6-remote-verification.json",
+  "deltaPaths": [
+    "packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-capture.journeys.ts",
+    "packages/app-shell/e2e/orchestra/atlas-v2-memory-flow.spec.ts",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts"
+  ],
+  "inputCount": 12,
+  "inputs": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+      "sha256": "639c9934671b52f74acbbb8194418c64917515c57af2215507f731e6f2e64312",
+      "byteEqual": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.css",
+      "sha256": "386b463bc23ffbbafb8c09b0f8753629a6a58269962252546fe62164a856db25",
+      "byteEqual": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/host-preparation.css",
+      "sha256": "371d0d27570d17a01774388317915e9369f1d1c7b863e0241199c48cde68d1db",
+      "byteEqual": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/impact.css",
+      "sha256": "c5cace1ca95b4600f2917662c19458c1b8e47681b7ba23b6ecfdaa0684ba63c2",
+      "byteEqual": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-detail.css",
+      "sha256": "222c51bf3a495bff77f9b270a4f36cf6c2027ad17724db0731df1b565b37135c",
+      "byteEqual": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-memory.css",
+      "sha256": "1268a25382beef154ec46f2768fa4d6c97c622a266a83eabb1125a22e2837b87",
+      "byteEqual": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-operations.css",
+      "sha256": "bbc3996127fcaad7f35c53303bdddc82d19f5fba92e28cc67e16b136bb90a35f",
+      "byteEqual": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge.css",
+      "sha256": "44164d566c58ab3453beae2670b9d6357b60bef324412abfeebc454b5bfb1d80",
+      "byteEqual": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership.css",
+      "sha256": "be77851868ff1f76753a0ddb1ff31d906bb10c1cede229825273470c56ddd6ff",
+      "byteEqual": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/query-workspace.css",
+      "sha256": "135e469eec8b716bb7d4e73274b4bb730f951f11fb3aab18b0aa2b28d465fa87",
+      "byteEqual": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-workspace.css",
+      "sha256": "3fec7690e368e94f47ffa39e0f05468015f563957ced7b41158c3046b851d0b8",
+      "byteEqual": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.css",
+      "sha256": "d0f3ead992d091cc8fae9ea90c57d555c2a21b9547c182885d8f35f6e52565ca",
+      "byteEqual": true
+    }
+  ],
+  "generatorBlob": "5ae361b9caca40324140d3cbd402f29ddcaf9c3c",
+  "collectorBlob": "b636d70a5041749daf7edf6cc6ac4acd90a7266a",
+  "outputs": [
+    {
+      "file": "first-paint.css",
+      "bytes": 4410,
+      "sha256": "28ff180262deeb9fa5f17e0899b57c77402f9a0f6615659e6ed087860bf8558d",
+      "equalToC3": true
+    },
+    {
+      "file": "palette-amoled.css",
+      "bytes": 193122,
+      "sha256": "402489a6a551148a4c45114f06542ea604c2052a4c2d642a99af6c8ce87cbc3b",
+      "equalToC3": true
+    },
+    {
+      "file": "palette-github.css",
+      "bytes": 194907,
+      "sha256": "522aee7545689a5e73f8499002090eba5cbadc0d882e2021f6db52e5e19aef93",
+      "equalToC3": true
+    },
+    {
+      "file": "palette-graphite.css",
+      "bytes": 195794,
+      "sha256": "cc7d3734fa22e133d0ca48a465b274912be03667216d861ab27d9a2500ee88f7",
+      "equalToC3": true
+    },
+    {
+      "file": "palette-gruvbox.css",
+      "bytes": 194595,
+      "sha256": "7a1744516cf554ee72375288e3d0b8f84470c44a50985ff54f150544ad0a19f4",
+      "equalToC3": true
+    },
+    {
+      "file": "palette-nord.css",
+      "bytes": 190461,
+      "sha256": "234c864a07ab78136303a87ccc08e9ef9a0499a2a03b0130aaf31197bd9825f1",
+      "equalToC3": true
+    },
+    {
+      "file": "swatches.css",
+      "bytes": 2492,
+      "sha256": "7a8a41aeb57c782a8f600b04a949e7910bf274ce26ad41f42cefd5ac4d53bc18",
+      "equalToC3": true
+    }
+  ],
+  "generatorAndPaletteTestsAndOutputSourcesUnchanged": true,
+  "outputCount": 7,
+  "collectorRun": 47467903938,
+  "paletteRun": 47467910733,
+  "rerunClaimed": false,
+  "reason": "C6 changes only connector geometry reconciliation and three E2E helpers/specs. No palette input, generator, converter, palette test, generated output or workflow changed. C5 execution is retained only for this unchanged scope."
+}

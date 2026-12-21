@@ -368,13 +368,13 @@ export function McpToolsDialog(props: {
           </div>
         }
       >
-        <div class="mx-table">
+        <div class="mx-table mcp-tools-inventory" role="region" tabIndex={0} aria-label={language.t("orchestra.mcp.toolsTitle", { name: props.card.name })}>
           <For each={props.card.tools}>
             {(tool) => (
               <div class="mx-row">
                 <div class="mx-grow">
                   <strong>
-                    <bdi>{tool}</bdi>
+                    <bdi dir="ltr" title={tool}>{tool}</bdi>
                   </strong>
                   <small>{language.t("orchestra.mcp.toolAvailable")}</small>
                 </div>

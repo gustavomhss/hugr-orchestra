@@ -1,9 +1,8 @@
-import { SessionRecoveryControl, SessionTodo, SessionV2 } from "@orchestra/core/session"
+import { SessionRecoveryControl, SessionSubagentModels, SessionTodo, SessionV2 } from "@orchestra/core/session"
 import { SessionProcess } from "@orchestra/core/session-process"
 import { MoveSession } from "@orchestra/core/control-plane/move-session"
 import { TaskBackground } from "@orchestra/core/tool/task-background"
 import { SlashCommand } from "@orchestra/core/slash-command"
-import { SessionSubagentModels } from "@orchestra/core/session/subagent-models"
 import { DateTime, Effect, Stream } from "effect"
 import { HttpApiBuilder, HttpApiSchema } from "effect/unstable/httpapi"
 import { Api } from "../api"
@@ -352,6 +351,7 @@ export const SessionHandler = HttpApiBuilder.group(Api, "server.session", (handl
               .pipe(
                 Effect.catchTags({
                   "Session.NotFoundError": operationErrors["Session.NotFoundError"],
+                  "Session.BusyError": operationErrors["Session.BusyError"],
                   "MoveSession.DestinationProjectMismatchError": () =>
                     Effect.fail(
                       new InvalidRequestError({

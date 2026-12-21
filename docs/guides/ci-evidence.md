@@ -2,6 +2,16 @@
 
 Work packages keep focused CI. The epic runs the broad suite. The evidence below makes the result precise without changing that cadence.
 
+## Windows Core startup
+
+The full Core shards and focused Windows Core runs check Windows PowerShell and the .NET Framework ACL and serialization APIs before loading Bun tests. Compare that step's duration with the separate fixture directory and file timings in the test log. Each process still creates a private fixture and enforces the production ten-second deadline for each protection operation. A failed readiness check stops the job.
+
+## Installed macOS server coexistence
+
+Dispatch `omni-desktop-smoke` with `mac_startup_only=true` and `mac_owner_run` set to the original successful signed Desktop producer ID. The Intel job verifies the frozen release source and installer, starts the bundled CLI in a disposable profile and launches the app with no sidecar override. The app must use the original server PID, load the project, then quit while the same CLI registration still answers. The observer stops its own server afterward.
+
+Inspect `install.json` and `installed-journey/journey.json` in the `mac-owner` artifact. Record the observer commit separately from the product source. This diagnostic cannot substitute for the clean installation or signed update receipts.
+
 ## Dependency installations
 
 The shared Setup Bun action uses `--frozen-lockfile` on a cold install. An installed-tree cache hit also runs a frozen dry-run validation, and both paths require unchanged tracked dependency manifests and lockfiles before tests or builds. A mismatched manifest is a failure on either path.
@@ -9,6 +19,8 @@ The shared Setup Bun action uses `--frozen-lockfile` on a cold install. An insta
 The installed-tree identity hashes tracked workspace manifests, Bun locks/configuration, npm configuration, patches, repository installer scripts/hooks, the setup action and the actual Bun/Node/Node ABI versions. OS and architecture remain separate cache dimensions. Restored `node_modules` files never enter the key. A postinstall implementation change therefore invalidates the installed tree even if dependencies are unchanged. New installation inputs outside these tracked categories must be added to the identity function before their first use.
 
 Both an empty `install-flags` and explicit `--frozen-lockfile` retain installed-tree cache eligibility. Extra installation flags keep the package download cache but do not reuse an installed tree made with different installation options. `allow-lockfile-update: true` is an explicit opt-out reserved for dependency-update jobs and disables installed-tree caching; ordinary validation and release jobs leave it false. `node-version` selects the Node toolchain and its resolved version participates in the identity.
+
+For a full manual release qualification, including a cold run, the Windows Omni producer seeds a frozen dependency tree before the unit jobs start. The producer and Windows unit jobs use the same Node patch version. A cold run still executes every test and ignores recorded passes and Turbo results. Windows test jobs on that branch can reuse it with an exact installation identity. The test-only key keeps those dependencies separate from the build, signing and publishing workflows. The cache contains no test results.
 
 These checks establish input and dependency graph coherence. They do not claim bit-identical signed binaries or independence from every native compiler and system library supplied by the runner.
 

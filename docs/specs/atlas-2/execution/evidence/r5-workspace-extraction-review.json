@@ -1,0 +1,42 @@
+{
+  "qualification": "STATIC_EXTRACTION_REVIEW_ONLY",
+  "preExtraction": {
+    "lines": 1009,
+    "sha256": "7bb1c8e9a33d6dddae4dbb90b0eaada3358ab75566efffd54108dc158d2544de"
+  },
+  "files": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "wcLines": 624,
+      "guardLines": 625,
+      "sha256": "1d50ef4f6d78f53188b90f2982318c6c8721df11d927216b1af2160c83fac9ef"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-content.tsx",
+      "wcLines": 378,
+      "guardLines": 379,
+      "sha256": "01297748faa92b0a254eb53df6a8514f7016c93f84670e54cb1b6262c0fbd272"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace-panel-focus.ts",
+      "wcLines": 128,
+      "guardLines": 129,
+      "sha256": "9a2b44d8271cd3dcf7b4322f27c2e991606df1334627d9f470f97be428f7209a"
+    }
+  ],
+  "checks": [
+    "Prettier parsed/formatted all three sources",
+    "git diff --check: clean",
+    "TypeScript parser: zero syntax diagnostics on all three sources",
+    "C23 focus/viewport implementation: identical AST after accessor substitution",
+    "R4 RetainedWorkspace: identical AST",
+    "Shared openOperation callback: identical AST; same callback passed to Activity and Impact",
+    "Central JSX/retained conditions: identical structural AST after explicit prop substitution, ignoring only formatting whitespace",
+    "Focus state creation and cleanup remain at original shell lifecycle points"
+  ],
+  "typecheck": "Not run in this extraction; parent coordinates integrated static typecheck",
+  "runtimeTests": "Not executed locally; final Actions visual/budget lanes remain required",
+  "mutations": "Only workspace.tsx and two new cohesive helpers; no CSS, fixtures, tests, Schema, Core, commits, publication or dispatch",
+  "status": "FROZEN_FOR_R5_REVIEW",
+  "scope": "Static source/AST inspection only. No runtime test, browser check, budget measurement, commit, publication or CI dispatch."
+}

@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewedAtUTC": "2026-12-04T04:08:41.769427+00:00",
+  "method": "Twelve original PNGs actually opened with view_image: root inspected eight, delegated reviewer inspected four. No image was edited.",
+  "uniqueImagesActuallyOpened": 12,
+  "baselineDiagnosticImages": 2,
+  "correctedDeclaredCaptures": 10,
+  "correctedNewJourneyCaptures": 9,
+  "correctedMatrixSamples": 1,
+  "captures": [
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-fact-re-04e79-retained-production-channel-chromium/atlas-v2-synthetic-fact-relation-retained-1440-light.png",
+      "bytes": 306223,
+      "sha256": "138f1a726d8cd8187baa2fb14736846976ceaf6c7c7437b4fc9fbc72c37011b8",
+      "source": "workflow-artifact member",
+      "surface": "fact-relation-retained",
+      "declaredSha256": "138f1a726d8cd8187baa2fb14736846976ceaf6c7c7437b4fc9fbc72c37011b8",
+      "digestMatched": true,
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "group": "fact-relations",
+      "relativePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-fact-re-04e79-retained-production-channel-chromium/atlas-v2-synthetic-fact-relation-retained-1440-light.png",
+      "reviewer": "/root",
+      "runId": 47262703348,
+      "sourceSha": "3b3662ebc3c4ff71d1d9123bd2c1843ace32e704",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "openedWith": "view_image",
+      "actuallyOpened": true,
+      "hashVerifiedAgainstInventory": true,
+      "observations": [
+        "O painel tem título Fatos e mostra o conteúdo da relação preservada; o resultado à esquerda permanece identificado como leitura anterior.",
+        "Âncora, estado de autoria e prova permanecem em regiões distintas, sem sobreposição visível no enquadramento."
+      ],
+      "limits": [
+        "Pixels show this captured state only; source, payload, history, focus and absence of execution are established by the corresponding test assertions."
+      ]
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-fact-re-627a3-vailable-production-channel-chromium/atlas-v2-synthetic-fact-relation-unavailable-1440-light.png",
+      "bytes": 293052,
+      "sha256": "6383d9ead45ecd8dc113fd1ed7a8f1c1fc15604936292f48492423990ddfeb01",
+      "source": "workflow-artifact member",
+      "surface": "fact-relation-unavailable",
+      "declaredSha256": "6383d9ead45ecd8dc113fd1ed7a8f1c1fc15604936292f48492423990ddfeb01",
+      "digestMatched": true,
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "group": "fact-relations",
+      "relativePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-fact-re-627a3-vailable-production-channel-chromium/atlas-v2-synthetic-fact-relation-unavailable-1440-light.png",
+      "reviewer": "/root",
+      "runId": 47262703348,
+      "sourceSha": "3b3662ebc3c4ff71d1d9123bd2c1843ace32e704",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "openedWith": "view_image",
+      "actuallyOpened": true,
+      "hashVerifiedAgainstInventory": true,
+      "observations": [
+        "O painel continua intitulado Fatos e explicita a leitura indisponível, a chave synthetic-fact-purpose e o manifesto synthetic-relation-previous-read.",
+        "Não aparece conteúdo substituto do fato da projeção atual; o aviso e as duas identidades estão integralmente legíveis."
+      ],
+      "limits": [
+        "Pixels show this captured state only; source, payload, history, focus and absence of execution are established by the corresponding test assertions."
+      ]
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/atlas-v2-synthetic-ownership-actions-390-light.png",
+      "bytes": 72452,
+      "sha256": "4fb43fa466b5d5f545f3d95fe8042b3d28f52d89c5073b9a5bfe4e369b09fe0a",
+      "source": "workflow-artifact member",
+      "surface": "ownership-actions",
+      "declaredSha256": "4fb43fa466b5d5f545f3d95fe8042b3d28f52d89c5073b9a5bfe4e369b09fe0a",
+      "digestMatched": true,
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "group": "ownership-flow",
+      "relativePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/atlas-v2-synthetic-ownership-actions-390-light.png",
+      "reviewer": "/root",
+      "runId": 47262703348,
+      "sourceSha": "3b3662ebc3c4ff71d1d9123bd2c1843ace32e704",
+      "dimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "openedWith": "view_image",
+      "actuallyOpened": true,
+      "hashVerifiedAgainstInventory": true,
+      "observations": [
+        "Preparar publicação e Declarar território aparecem como ações distintas e de largura disponível em 390 px.",
+        "O arquivo alvo completo aparece acima do seletor; o select nativo ainda corta visualmente o caminho longo, limite já conhecido.",
+        "Responsabilidade declarada e acesso pela política continuam distinguíveis; a declaração não é apresentada como concessão de acesso."
+      ],
+      "limits": [
+        "Pixels show this captured state only; source, payload, history, focus and absence of execution are established by the corresponding test assertions."
+      ]
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/atlas-v2-synthetic-ownership-publication-preview-390-light.png",
+      "bytes": 70335,
+      "sha256": "7b1f07058d6a6950b9f705da40ab59f940b771ac3ca5629f1865d746d3d5ba42",
+      "source": "workflow-artifact member",
+      "surface": "ownership-publication-preview",
+      "declaredSha256": "7b1f07058d6a6950b9f705da40ab59f940b771ac3ca5629f1865d746d3d5ba42",
+      "digestMatched": true,
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "group": "ownership-flow",
+      "relativePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/atlas-v2-synthetic-ownership-publication-preview-390-light.png",
+      "reviewer": "/root",
+      "runId": 47262703348,
+      "sourceSha": "3b3662ebc3c4ff71d1d9123bd2c1843ace32e704",
+      "dimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "openedWith": "view_image",
+      "actuallyOpened": true,
+      "hashVerifiedAgainstInventory": true,
+      "observations": [
+        "O painel está aberto em 390 px, com botão de fechar, descrição específica de exportação e arquivo alvo legíveis.",
+        "Publicação e entrega continuam marcadas como não verificadas nesta leitura.",
+        "Pendência semântica: o título ainda diz Preparação de contexto e as etapas genéricas incluem Entregar, embora esta seja uma preparação de publicação Own."
+      ],
+      "limits": [
+        "Pixels show this captured state only; source, payload, history, focus and absence of execution are established by the corresponding test assertions."
+      ]
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-recover-00184--context-production-channel-chromium/atlas-v2-synthetic-recovery-new-context-1440-light.png",
+      "bytes": 336957,
+      "sha256": "98afecfe603fd0d5d63b58479757166f895272c1858f4295ed299f57fd0f286e",
+      "source": "workflow-artifact member",
+      "surface": "recovery-new-context",
+      "declaredSha256": "98afecfe603fd0d5d63b58479757166f895272c1858f4295ed299f57fd0f286e",
+      "digestMatched": true,
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "group": "recovery-flow",
+      "relativePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-recover-00184--context-production-channel-chromium/atlas-v2-synthetic-recovery-new-context-1440-light.png",
+      "reviewer": "/root",
+      "runId": 47262703348,
+      "sourceSha": "3b3662ebc3c4ff71d1d9123bd2c1843ace32e704",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "openedWith": "view_image",
+      "actuallyOpened": true,
+      "hashVerifiedAgainstInventory": true,
+      "observations": [
+        "Após a sequência de recuperação, o painel visível descreve uma nova preparação de contexto para o agente backend e mostra o escopo atual.",
+        "A barra global oferece Reabrir prévia; painel e mapa permanecem lado a lado sem sobreposição no enquadramento de 1440 px."
+      ],
+      "limits": [
+        "Pixels show this captured state only; source, payload, history, focus and absence of execution are established by the corresponding test assertions."
+      ]
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-recover-a0410--preview-production-channel-chromium/atlas-v2-synthetic-context-discard-return-390-light.png",
+      "bytes": 63872,
+      "sha256": "4ac79a31617c408180ba0e0d7692adb102515d630562b3553464d3d152eaa702",
+      "source": "workflow-artifact member",
+      "surface": "context-discard-return",
+      "declaredSha256": "4ac79a31617c408180ba0e0d7692adb102515d630562b3553464d3d152eaa702",
+      "digestMatched": true,
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "group": "recovery-flow",
+      "relativePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-recover-a0410--preview-production-channel-chromium/atlas-v2-synthetic-context-discard-return-390-light.png",
+      "reviewer": "/root",
+      "runId": 47262703348,
+      "sourceSha": "3b3662ebc3c4ff71d1d9123bd2c1843ace32e704",
+      "dimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "openedWith": "view_image",
+      "actuallyOpened": true,
+      "hashVerifiedAgainstInventory": true,
+      "observations": [
+        "Em 390 px, o painel foi fechado e o botão Preparar tem contorno de foco visível.",
+        "O mapa continua disponível abaixo da barra fixa; a seleção do arquivo permanece distinguível."
+      ],
+      "limits": [
+        "Pixels show this captured state only; source, payload, history, focus and absence of execution are established by the corresponding test assertions."
+      ]
+    },
+    {
+      "relativePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-origin-390-dark.png",
+      "bytes": 58174,
+      "sha256": "a7fb4e2a646790048171ba3afb5a4403a3a0eb3d812cdcbe23ed062a3cd82593",
+      "dimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark"
+      },
+      "group": "matrix",
+      "surface": "memory-checkpoint-origin",
+      "source": "workflow-artifact member",
+      "openedWith": "view_image",
+      "actuallyOpened": true,
+      "hashVerifiedAgainstInventory": true,
+      "observations": [
+        "Em 390 px e tema escuro, os mesmos sete campos de origem e a nota completa permanecem legíveis.",
+        "A referência longa quebra em três linhas; o evento, manifesto, digest e localizador são apresentados sem reticências ou sobreposição visível.",
+        "O disclosure termina com a qualificação da coleção e não apresenta a antiga ação de abrir o diretório como arquivo."
+      ],
+      "limits": [
+        "Esta é uma amostra da matriz sintética, não uma sessão no Desktop instalado.",
+        "Contraste numérico, navegação completa por teclado e leitura por tecnologia assistiva não foram medidos nesta inspeção."
+      ],
+      "reviewer": "/root/memory_action_audit",
+      "runId": 47262703348,
+      "sourceSha": "3b3662ebc3c4ff71d1d9123bd2c1843ace32e704"
+    },
+    {
+      "relativePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--187cc--matched-production-channel-chromium/atlas-v2-synthetic-memory-search-old-checkpoint-1440-light.png",
+      "bytes": 245721,
+      "sha256": "d053c78d909a39fbead3406cbaa3df4be1413696ac92c8c62ce8ef958c307516",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "group": "memory-flow",
+      "surface": "memory-search-old-checkpoint",
+      "source": "workflow-artifact member",
+      "openedWith": "view_image",
+      "actuallyOpened": true,
+      "hashVerifiedAgainstInventory": true,
+      "observations": [
+        "Agente backend selecionado e aba Memória por tarefa distinguíveis; a tarefa synthetic-task-navigation aparece no detalhe.",
+        "Histórico de checkpoints fechado; a seleção está rotulada Checkpoint, e Parou em mostra Aguardar revisão do contrato de forma legível.",
+        "O título da tarefa apresenta contorno de foco visível; não há sobreposição ou truncamento no trecho enquadrado."
+      ],
+      "limits": [
+        "A captura foi feita depois da abertura do resultado e reenquadrada pelo helper; o campo de busca e a ação que selecionou o registro não aparecem nesta imagem.",
+        "O evento e a sessão estão fora deste enquadramento. A identidade exata, o foco real e a transição de busca pertencem às asserções do teste, não a esta inspeção visual."
+      ],
+      "reviewer": "/root/memory_action_audit",
+      "runId": 47262703348,
+      "sourceSha": "3b3662ebc3c4ff71d1d9123bd2c1843ace32e704"
+    },
+    {
+      "relativePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--187cc--matched-production-channel-chromium/atlas-v2-synthetic-memory-search-lesson-result-1440-light.png",
+      "bytes": 232366,
+      "sha256": "bae027eaef99ced40038ea9ab63784fa9403876c1d043eda7c2bf5ab2633f140",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "group": "memory-flow",
+      "surface": "memory-search-lesson-result",
+      "source": "workflow-artifact member",
+      "openedWith": "view_image",
+      "actuallyOpened": true,
+      "hashVerifiedAgainstInventory": true,
+      "observations": [
+        "A busca mostra Preservar o contexto, com um resultado para synthetic-task-navigation.",
+        "O resultado exibe integralmente a lição correspondente: Preservar o contexto antes de retomar a implementação. O texto não é substituído pela parada do checkpoint mais recente.",
+        "A contagem Checkpoints: 2 permanece secundária e legível. Não foi observado corte ou sobreposição na linha."
+      ],
+      "limits": [
+        "A imagem comprova a correspondência visível entre consulta e trecho, não a identidade aberta depois do clique ou a sessão escolhida para retomada.",
+        "Não é uma avaliação de descoberta por uma pessoa ou de suficiência estética."
+      ],
+      "reviewer": "/root/memory_action_audit",
+      "runId": 47262703348,
+      "sourceSha": "3b3662ebc3c4ff71d1d9123bd2c1843ace32e704"
+    },
+    {
+      "relativePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--b3f5e-s-a-file-production-channel-chromium/atlas-v2-synthetic-memory-record-origin-390-light.png",
+      "bytes": 58525,
+      "sha256": "02ed724c8f79b37bd5ce44c31bb434c11eec3482043c6b4be973566d06fcb6f1",
+      "dimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "group": "memory-flow",
+      "surface": "memory-record-origin",
+      "source": "workflow-artifact member",
+      "openedWith": "view_image",
+      "actuallyOpened": true,
+      "hashVerifiedAgainstInventory": true,
+      "observations": [
+        "Em 390 px e tema claro, o disclosure Origem registrada mostra os sete campos: agente, tarefa, evento, manifesto da leitura, digest de memória, Ref e coleção.",
+        "Evento synthetic-checkpoint-1, manifesto synthetic-ui-manifest-head e digest synthetic-memory estão legíveis e separados. A referência do código quebra linha sem reticências; o localizador .atlas/members/backend/memory/task/ está completo.",
+        "A nota completa qualifica o caminho como coleção e informa que a leitura não identifica o arquivo do checkpoint. Não há botão Abrir fonte ou Ler arquivo atual no disclosure integralmente enquadrado."
+      ],
+      "limits": [
+        "O helper enquadra o disclosure, por isso o seletor de agente e o título principal da tarefa ficam acima da imagem; isso não demonstra perda desses controles.",
+        "Ausência de chamadas file.read e de execução é verificada pelo teste, não pelos pixels. As identidades pertencem à fixture sintética."
+      ],
+      "reviewer": "/root/memory_action_audit",
+      "runId": 47262703348,
+      "sourceSha": "3b3662ebc3c4ff71d1d9123bd2c1843ace32e704"
+    },
+    {
+      "relativePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+      "bytes": 73972,
+      "sha256": "cf7ea41ab20aa174bcb2b02da48df46b931f6e2d2f53b88a4f6d3d80a58f0624",
+      "reviewer": "/root",
+      "runId": 47262031311,
+      "sourceSha": "ab6f87c464d0d91849a03dadc180be34ac92a077",
+      "dimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "source": "workflow-artifact diagnostic PNG; INCOMPLETE journey, not a declared capture",
+      "openedWith": "view_image",
+      "actuallyOpened": true,
+      "observations": [
+        "O cabeçalho Ownership, arquivo e seletor são seguidos pela responsabilidade declarada; as ações próprias não aparecem. O botão global Preparar continua visível."
+      ],
+      "limits": [
+        "The test stopped at its first failed assertion. This diagnostic is not an admitted journey or a geometry pass."
+      ]
+    },
+    {
+      "relativePath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--b3f5e-s-a-file-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+      "bytes": 56777,
+      "sha256": "922306bee911c99e702cdd6f3081d00fb2637b095f2cff798db969c27ec602b7",
+      "reviewer": "/root",
+      "runId": 47262031311,
+      "sourceSha": "ab6f87c464d0d91849a03dadc180be34ac92a077",
+      "dimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "source": "workflow-artifact diagnostic PNG; INCOMPLETE journey, not a declared capture",
+      "openedWith": "view_image",
+      "actuallyOpened": true,
+      "observations": [
+        "O disclosure mostra evento, referência e o diretório de memória sob Origem, seguido pela ação Abrir fonte; não identifica um arquivo de checkpoint."
+      ],
+      "limits": [
+        "The test stopped at its first failed assertion. This diagnostic is not an admitted journey or a geometry pass."
+      ]
+    }
+  ],
+  "preservedOriginalImages": [
+    {
+      "repositoryPath": "screenshots/ownership-actions-before.png",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+      "runId": 47262031311,
+      "bytes": 73972,
+      "sha256": "cf7ea41ab20aa174bcb2b02da48df46b931f6e2d2f53b88a4f6d3d80a58f0624",
+      "transformation": "none; exact original PNG bytes"
+    },
+    {
+      "repositoryPath": "screenshots/memory-origin-before.png",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--b3f5e-s-a-file-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+      "runId": 47262031311,
+      "bytes": 56777,
+      "sha256": "922306bee911c99e702cdd6f3081d00fb2637b095f2cff798db969c27ec602b7",
+      "transformation": "none; exact original PNG bytes"
+    },
+    {
+      "repositoryPath": "screenshots/ownership-actions-after.png",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/atlas-v2-synthetic-ownership-actions-390-light.png",
+      "runId": 47262703348,
+      "bytes": 72452,
+      "sha256": "4fb43fa466b5d5f545f3d95fe8042b3d28f52d89c5073b9a5bfe4e369b09fe0a",
+      "transformation": "none; exact original PNG bytes"
+    },
+    {
+      "repositoryPath": "screenshots/memory-origin-after.png",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--b3f5e-s-a-file-production-channel-chromium/atlas-v2-synthetic-memory-record-origin-390-light.png",
+      "runId": 47262703348,
+      "bytes": 58525,
+      "sha256": "02ed724c8f79b37bd5ce44c31bb434c11eec3482043c6b4be973566d06fcb6f1",
+      "transformation": "none; exact original PNG bytes"
+    },
+    {
+      "repositoryPath": "screenshots/ownership-publication-preview.png",
+      "artifactPath": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/atlas-v2-synthetic-ownership-publication-preview-390-light.png",
+      "runId": 47262703348,
+      "bytes": 70335,
+      "sha256": "7b1f07058d6a6950b9f705da40ab59f940b771ac3ca5629f1865d746d3d5ba42",
+      "transformation": "none; exact original PNG bytes"
+    }
+  ],
+  "delegatedReview": {
+    "sourceReport": "atlas-context-memory-visual.json",
+    "bytes": 8165,
+    "sha256": "19fd7134400b1ffe29ae0a1bb0fc831f602253e688c8d3f14211eedede3c3dd3",
+    "reviewer": "/root/memory_action_audit"
+  },
+  "remainingFindings": [
+    {
+      "id": "own-publication-generic-labels",
+      "state": "OPEN",
+      "source": "ownership-publication-preview",
+      "finding": "Publication preview retains generic context title and delivery step labels; tested request kind/scope are correct, but semantic copy is not accepted."
+    },
+    {
+      "id": "own-native-select-long-path",
+      "state": "KNOWN_LIMIT",
+      "source": "ownership-actions",
+      "finding": "Long native select value is clipped at 390 px; the full selected file is separately visible above."
+    }
+  ],
+  "qualification": {
+    "visual": "NOT_ACCEPTED",
+    "humanSessions": 0,
+    "humanTarget": 5,
+    "humanAcceptance": "NOT_GRANTED"
+  },
+  "limits": [
+    "Only ten of 308 corrected declared captures were visually reviewed in this round; hash verification covered all 308.",
+    "Capture helpers may reframe the selected heading or disclosure. Interaction focus and scroll assertions occur before the corresponding capture.",
+    "No pixel-diff acceptance, numeric contrast measurement, complete keyboard audit, assistive-technology certification or human aesthetic acceptance.",
+    "Synthetic UI states only in this visual sample; no installed Desktop session, archived replay or live Atlas data."
+  ]
+}

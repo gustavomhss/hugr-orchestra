@@ -3,7 +3,7 @@ export * as SandboxProjectConfig from "./sandbox-project-config"
 import path from "path"
 import { Effect } from "effect"
 import { FSUtil } from "./fs-util"
-import { ToolSafety } from "./tool-safety"
+import { ToolSafetyContract } from "./tool-safety-contract"
 
 // What Orchestra loads from a project directory and then acts on the host: `orchestra.json(c)` (LSP, formatter and MCP
 // commands, plugins, permissions), `tui.json(c)` (TUI plugins) and `.orchestra` (the same files, plus plugins, tools,
@@ -26,13 +26,13 @@ export const protectedPaths = Effect.fn("SandboxProjectConfig.protectedPaths")(f
   const kinds = yield* Effect.forEach(starts, (start) => fs.stat(start).pipe(
     Effect.map((info) => ({ start, file: info.type !== "Directory" })),
     Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed({ start, file: false })),
-    Effect.mapError(() => new ToolSafety.Denied({ reason: "sandbox-project-config-acquisition" })),
+    Effect.mapError(() => new ToolSafetyContract.Denied({ reason: "sandbox-project-config-acquisition" })),
   ))
   const directories = [...new Set(kinds.flatMap((kind) => ancestors(kind.file ? path.dirname(kind.start) : kind.start)))]
   const targets = yield* Effect.forEach(directories.flatMap((directory) => names.map((name) => path.join(directory, name))), (leaf) =>
     fs.realPath(leaf).pipe(
       Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed(leaf)),
-      Effect.mapError(() => new ToolSafety.Denied({ reason: "sandbox-project-config-acquisition" })),
+      Effect.mapError(() => new ToolSafetyContract.Denied({ reason: "sandbox-project-config-acquisition" })),
       Effect.map((physical) => physical === leaf ? [leaf] : [leaf, physical]),
     ))
   const literal = kinds.filter((kind) => kind.file).flatMap((kind) => names.map((name) => path.join(kind.start, name)))

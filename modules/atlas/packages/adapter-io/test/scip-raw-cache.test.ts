@@ -13,7 +13,7 @@
 // here as a local re-implementation — see the note at the bottom for why, and the recorded result of
 // actually performing it).
 
-import { describe, it, expect, afterEach } from "vitest"
+import { describe, it, expect, afterEach, vi } from "vitest"
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
@@ -27,7 +27,7 @@ import {
   OccurrenceSchema,
   SymbolRole,
 } from "@c4312/scip"
-import { readScip, readScipIndexerName } from "../src/scip.js"
+import { decodeScipDumps, readScip, readScipIndexerName } from "../src/scip.js"
 
 /** Serialize a minimal, real, decodable SCIP index naming `tool` and one definition-occurrence document
  *  at `relativePath` for `symbol` — deliberately a DIFFERENT byte length per distinct `symbol`/`tool`/
@@ -99,11 +99,53 @@ describe("the raw SCIP decode memo — a rewrite at the SAME path is NEVER serve
     expect(readScipIndexerName(scipPath)).toBe("atlas-fixture-B-longer-tool-name")
     expect(readScip(scipPath).documents[0]?.relativePath).toBe("src/b.ts")
   })
+
+  it("SCN-CACHE-TEETH-3 — synchronous projection and escape readers share one live raw decode", () => {
+    dir = mkdtempSync(join(tmpdir(), "atlas-scip-cache-teeth-"))
+    const scipPath = join(dir, "index.scip")
+    writeFileSync(scipPath, encodeScip("scip-typescript", "src/a.ts", "pkg/symA()."))
+
+    const first = decodeScipDumps(scipPath)
+    expect(first).toHaveLength(1)
+    expect(readScip(scipPath)).toStrictEqual({
+      documents: [{ relativePath: "src/a.ts", occurrences: [{ symbol: "pkg/symA().", role: "definition" }] }],
+    })
+    expect(readScipIndexerName(scipPath)).toBe("scip-typescript")
+    expect(decodeScipDumps(scipPath)[0]?.raw).toBe(first[0]?.raw)
+  })
+
+  it("SCN-CACHE-TEETH-4 — an expired entry re-decodes real bytes with equal projections", () => {
+    dir = mkdtempSync(join(tmpdir(), "atlas-scip-cache-teeth-"))
+    const scipPath = join(dir, "index.scip")
+    writeFileSync(scipPath, encodeScip("scip-typescript", "src/a.ts", "pkg/symA()."))
+
+    const first = decodeScipDumps(scipPath)
+    const projection = readScip(scipPath)
+    expect(first).toHaveLength(1)
+
+    // Simulate one expired memo target without relying on GC timing. This only tests the expired-entry
+    // path, not collection or a memory budget; no source bytes, decoder, or projection are mocked.
+    const second = (() => {
+      const deref = vi.spyOn(WeakRef.prototype, "deref").mockReturnValueOnce(undefined)
+      try {
+        return decodeScipDumps(scipPath)
+      } finally {
+        deref.mockRestore()
+      }
+    })()
+
+    expect(second).toHaveLength(1)
+    expect(second[0]?.raw).not.toBe(first[0]?.raw)
+    expect(second).toStrictEqual(first)
+    expect(readScip(scipPath)).toStrictEqual(projection)
+    expect(readScipIndexerName(scipPath)).toBe("scip-typescript")
+    expect(decodeScipDumps(scipPath)[0]?.raw).toBe(second[0]?.raw)
+  })
 })
 
 // ── the MUTATION actually performed, recorded rather than embedded ────────────────────────────────────────
 //
-// Both cases above pin the SHIPPED (path, mtime, size) key. To confirm they are not vacuous, the memo key in
+// SCN-CACHE-TEETH-1 and -2 pin the SHIPPED (path, mtime, size) key. To confirm they are not vacuous, the memo key in
 // `scip.ts`'s `decodeScipCached` was manually narrowed to PATH ALONE (dropping the `mtimeMs === stat.mtimeMs
 // && size === stat.size` conjunct down to `cached !== undefined`) and this file re-run:
 //   SCN-CACHE-TEETH-1 → RED: `second.documents[0].relativePath` read back `'src/a.ts'` (the FIRST decode,

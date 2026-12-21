@@ -1,17 +1,21 @@
-// Assembles and packs the nine npm packages of hugr-omni (ADR-0004, W14) from binaries Cargo already built. It builds
-// nothing and publishes nothing. Run it on a POSIX host (the supervisor must keep its execute bit in the tarball).
+// Assembles and packs the nine npm packages of hugr-omni (ADR-0004, W14) from prebuilt artifacts. Pack the canonical
+// main and POSIX platform packages on a POSIX host to preserve executable modes in the tarballs.
 //
-//   node bindings/node/npm/pack.mjs <out-dir> [platform ...]
+//   node bindings/node/npm/pack.mjs <out-dir> [platform ... | --main-only]
 //
-// Reads `<CARGO_TARGET_DIR | ./target>/<triple>/release/...` (built with an explicit `--target`), writes the tarballs
+// Reads the Windows artifacts and proof from `dist/omni/<id>` and other binaries from
+// `<CARGO_TARGET_DIR | ./target>/<triple>/release/...` (built with an explicit `--target`). Writes the tarballs
 // to `<out-dir>/tarballs` and the staged package directories to `<out-dir>/stage`. With no platform, all eight are
-// required; naming some packs only those (a partial run, for a machine that builds only some of them).
+// required; naming some packs only those. Use --main-only on POSIX to supply identical main-package bytes to
+// native verification jobs, including Windows.
 
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { nativePackageName, npmTarballName } from "../npm-names.cjs";
+import { conptyFiles, conptyMode, readConptyArtifact } from "./vendor-conpty.mjs";
 
 const nodeDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const root = resolve(nodeDir, "../..");
@@ -34,6 +38,28 @@ export const PLATFORMS = {
 };
 const FORMAT = { win32: "pe", darwin: "macho", linux: "elf" };
 const licenses = Object.fromEntries(["LICENSE-MIT", "LICENSE-APACHE"].map((name) => [name, join(root, name)]));
+
+/** The public dependency graph belongs to distribution; source installs use the owned Cargo artifacts. */
+export function publicManifest() {
+  const workspace = JSON.parse(readFileSync(join(nodeDir, "package.json"), "utf8"));
+  const main = JSON.parse(readFileSync(join(nodeDir, "npm/package.json"), "utf8"));
+  assert.equal(workspace.private, true, "the source workspace must be private");
+  assert.equal(workspace.optionalDependencies, undefined, "the source workspace has no native optional dependencies");
+  assert.equal(workspace.scripts, undefined, "the source workspace has no scripts (no lifecycle script, ever)");
+  assert.equal(main.private, undefined, "the public manifest must not carry private");
+  assert.equal(main.scripts, undefined, "the main package has no scripts (no lifecycle script, ever)");
+  assert.deepEqual(
+    { ...Object.fromEntries(Object.entries(workspace).filter(([key]) => key !== "private")), optionalDependencies: main.optionalDependencies },
+    main,
+    "source and public package metadata must match, apart from private and native optional dependencies",
+  );
+  assert.deepEqual(
+    main.optionalDependencies,
+    Object.fromEntries(Object.keys(PLATFORMS).map((id) => [nativePackageName(id), main.version])),
+    `npm/package.json: optionalDependencies must be the ${Object.keys(PLATFORMS).length} platform packages, each at version ${main.version}`,
+  );
+  return main;
+}
 
 /** What a binary is, from its headers: format, CPU and, for ELF, the libraries it needs (its DT_NEEDED names) and
  * whether it is statically linked: no PT_INTERP and no DT_NEEDED in its dynamic table (a static-pie keeps a PT_DYNAMIC
@@ -123,19 +149,15 @@ const npm = (args, cwd) => execFileSync("npm", args, { cwd, encoding: "utf8", sh
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 const [outArg, ...wanted] = process.argv.slice(2);
-assert(outArg, "usage: node pack.mjs <out-dir> [platform ...]");
+assert(outArg, "usage: node pack.mjs <out-dir> [platform ... | --main-only]");
 const out = resolve(outArg);
-const ids = wanted.length > 0 ? wanted : Object.keys(PLATFORMS);
+const mainOnly = wanted.length === 1 && wanted[0] === "--main-only";
+if (mainOnly) assert.notEqual(process.platform, "win32", "the canonical main package must be packed on POSIX");
+const ids = mainOnly ? [] : wanted.length > 0 ? wanted : Object.keys(PLATFORMS);
 for (const id of ids) assert(PLATFORMS[id], `unknown platform ${id} (one of ${Object.keys(PLATFORMS).join(", ")})`);
 
 // The main package: static optionalDependencies, exactly the eight platform packages at its own version, no scripts.
-const main = JSON.parse(readFileSync(join(nodeDir, "package.json"), "utf8"));
-assert.equal(main.scripts, undefined, "the main package has no scripts (no lifecycle script, ever)");
-assert.deepEqual(
-  main.optionalDependencies,
-  Object.fromEntries(Object.keys(PLATFORMS).map((id) => [`hugr-omni-${id}`, main.version])),
-  `package.json: optionalDependencies must be the ${Object.keys(PLATFORMS).length} platform packages, each at version ${main.version}`,
-);
+const main = publicManifest();
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, "tarballs"), { recursive: true });
@@ -150,16 +172,20 @@ function pack(json, files, executables = []) {
   }
   for (const name of executables) chmodSync(join(dir, name), 0o755);
   writeFileSync(join(dir, "package.json"), `${JSON.stringify(json, null, 2)}\n`);
-  npm(["pack", "--silent", "--pack-destination", "../../tarballs"], dir);
+  npm(["pack", "--silent", "--pack-destination", relative(dir, join(out, "tarballs"))], dir);
 
   // The tarball as it is: exactly these files, the supervisor executable, no scripts. (`tar` runs next to it: GNU tar
   // reads `C:\...` as a remote host.)
-  const tgz = `${json.name}-${json.version}.tgz`;
+  const tgz = npmTarballName(json.name, json.version);
   const tar = (...args) => execFileSync("tar", args, { cwd: join(out, "tarballs"), encoding: "utf8" });
-  const listing = tar("-tvzf", tgz).trim().split("\n").map((l) => l.split(/\s+/));
-  assert.deepEqual(listing.map((l) => l.at(-1)).sort(), ["package.json", ...Object.keys(files)].map((n) => `package/${n}`).sort(), `${tgz}: unexpected contents`);
-  for (const name of process.platform === "win32" ? [] : executables) {
-    assert(listing.find((l) => l.at(-1) === `package/${name}`)[0].startsWith("-rwx"), `${name} lost its execute bit in ${tgz}`);
+  const names = tar("-tzf", tgz).replace(/\r?\n$/, "").split(/\r?\n/);
+  assert.deepEqual(names.sort(), ["package.json", ...Object.keys(files)].map((n) => `package/${n}`).sort(), `${tgz}: unexpected contents`);
+  if (process.platform !== "win32" && executables.length > 0) {
+    const listing = tar("-tvzf", tgz).split(/\r?\n/);
+    for (const name of executables) {
+      const entry = listing.find((line) => line.endsWith(` package/${name}`));
+      assert(entry?.startsWith("-rwx"), `${name} lost its execute bit in ${tgz}`);
+    }
   }
   assert.equal(JSON.parse(tar("-xzOf", tgz, "package/package.json")).scripts, undefined, `${tgz} has scripts`);
   console.log(`packed ${join(out, "tarballs", tgz)}`);
@@ -169,14 +195,16 @@ for (const id of ids) {
   const p = PLATFORMS[id];
   const exe = `hugr-omni-supervisor${p.os === "win32" ? ".exe" : ""}`;
   const serviceExe = `hugr-omni-service${p.os === "win32" ? ".exe" : ""}`;
-  const addon = join(target, p.addon, "release", p.lib);
-  const supervisor = join(target, p.supervisor, "release", exe);
-  const service = join(target, p.supervisor, "release", serviceExe);
+  const staged = conptyMode(id) ? readConptyArtifact(id) : undefined;
+  const addon = staged ? join(staged.directory, "hugr_omni.node") : join(target, p.addon, "release", p.lib);
+  const supervisor = staged ? join(staged.directory, exe) : join(target, p.supervisor, "release", exe);
+  const service = staged ? join(staged.directory, serviceExe) : join(target, p.supervisor, "release", serviceExe);
+  const extras = staged ? Object.fromEntries(conptyFiles.map((name) => [name, join(staged.directory, name)])) : {};
   console.log(`binary proof ${id}: ${JSON.stringify(validateBinaries(id, addon, supervisor, service))}`);
 
   pack(
     {
-      name: `hugr-omni-${id}`,
+      name: nativePackageName(id),
       version: main.version,
       description: `The native addon, supervisor and service of hugr-omni for ${id}. Install hugr-omni, not this package.`,
       license: main.license,
@@ -187,15 +215,15 @@ for (const id of ids) {
       cpu: [p.cpu],
       ...(p.libc && { libc: [p.libc] }),
       main: "hugr-omni.node",
-      files: ["hugr-omni.node", exe, serviceExe, ...Object.keys(licenses)],
+      files: ["hugr-omni.node", exe, serviceExe, ...Object.keys(licenses), ...Object.keys(extras)],
       engines: main.engines,
     },
-    { "hugr-omni.node": addon, [exe]: supervisor, [serviceExe]: service, ...licenses },
+    { "hugr-omni.node": addon, [exe]: supervisor, [serviceExe]: service, ...licenses, ...extras },
     [exe, serviceExe],
   );
 }
 
-// The main package is bindings/node/package.json plus the licenses (npm itself adds a README, once W18 writes one).
+// The public manifest lives in npm; payload paths still resolve from bindings/node, with the licenses added here.
 const readme = join(nodeDir, "README.md");
 pack({ ...main, files: [...main.files, ...Object.keys(licenses)] }, {
   ...Object.fromEntries(main.files.map((f) => [f, join(nodeDir, f)])),

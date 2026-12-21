@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-measurement-regression-review",
+  "status": "PASS_INSTRUMENTATION_REGRESSION_ONLY",
+  "observedAt": "2026-12-02T01:04:45.387599+00:00",
+  "source": {
+    "commit": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+    "tree": "38c75487894a0e73c469f1ca06915cc4b5331231",
+    "parents": [
+      "07e703e7126dd068eef618360f0d9e2280cf28ee"
+    ]
+  },
+  "snapshot": {
+    "commit": "bbc3fca3566b930efa488750f1d192f343131215",
+    "tree": "d4d2cfc65425462d5b8ce71792deb6664829fdfd",
+    "parents": [
+      "3c831c77f1c52e7d12a291abb4804c78a9a6e444"
+    ],
+    "delta": [
+      "A\t.ci-run.json"
+    ],
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-measurement.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    }
+  },
+  "run": {
+    "id": 46783388474,
+    "attempt": 1,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46783388474",
+    "branch": "ci-run-linux-atlasr22measurement-mx5f392s",
+    "status": "completed",
+    "conclusion": "success",
+    "testJob": 143127062689,
+    "cleanupJob": 143127887044
+  },
+  "artifact": {
+    "id": 15556678738,
+    "name": "playwright-ubuntu-24.04-1",
+    "zip": {
+      "path": "/workspace/scratch/2d1e0de37a31/atlas-r22-measurement.zip",
+      "bytes": 1966712,
+      "sha256": "3703834581f5856d29b2aafd62a52ad110f7b9fce3fda2c532e843e9cc03e6bd"
+    },
+    "extractedDirectory": "/workspace/scratch/2d1e0de37a31/atlas-r22-measurement",
+    "apiDigest": "sha256:3703834581f5856d29b2aafd62a52ad110f7b9fce3fda2c532e843e9cc03e6bd",
+    "originalFileCount": 12,
+    "files": [
+      {
+        "path": "/workspace/scratch/2d1e0de37a31/atlas-r22-measurement/test-ci-evidence/benchmark-runtime.json",
+        "bytes": 2,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      {
+        "path": "/workspace/scratch/2d1e0de37a31/atlas-r22-measurement/test-ci-evidence/playwright-selection.json",
+        "bytes": 2897,
+        "sha256": "e68ea9c6507329e5f553a148b4d55e72ee59cbbeacde6b175e95d0ea2884efee"
+      },
+      {
+        "path": "/workspace/scratch/2d1e0de37a31/atlas-r22-measurement/test-ci-evidence/playwright-runtime.json",
+        "bytes": 32615,
+        "sha256": "479c21b9cd1752eef7cf1015ff199da3b22fdc6f1bf125af8e0a89883884bc4e"
+      },
+      {
+        "path": "/workspace/scratch/2d1e0de37a31/atlas-r22-measurement/test-ci-evidence/request.json",
+        "bytes": 331,
+        "sha256": "106cc13e739a2c26d30f98a1fe7233756524dc723db27f14a0a32708ae3c3562"
+      },
+      {
+        "path": "/workspace/scratch/2d1e0de37a31/atlas-r22-measurement/packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/attachments/indexedFirstUsefulMap-png-b6ba22609c4a6ea46a2635446170a9a924753265.png",
+        "bytes": 282937,
+        "sha256": "789935699bb01c6d054cb4a00ce4722665101099bc357e21101ded133df3be00"
+      },
+      {
+        "path": "/workspace/scratch/2d1e0de37a31/atlas-r22-measurement/packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/attachments/localSelection-png-06c7944b7f6dd8d74171ba18d677c62b712e4822.png",
+        "bytes": 310614,
+        "sha256": "47ca0c6ff66dd4a0d7595496242568659fdca6fff7dc547ae223824d88db74b6"
+      },
+      {
+        "path": "/workspace/scratch/2d1e0de37a31/atlas-r22-measurement/packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/indexedFirstUsefulMap-000.png",
+        "bytes": 282937,
+        "sha256": "789935699bb01c6d054cb4a00ce4722665101099bc357e21101ded133df3be00"
+      },
+      {
+        "path": "/workspace/scratch/2d1e0de37a31/atlas-r22-measurement/packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/localSelection-000.png",
+        "bytes": 310614,
+        "sha256": "47ca0c6ff66dd4a0d7595496242568659fdca6fff7dc547ae223824d88db74b6"
+      },
+      {
+        "path": "/workspace/scratch/2d1e0de37a31/atlas-r22-measurement/packages/app-shell/e2e/test-results/stability.json",
+        "bytes": 611,
+        "sha256": "844b56abb12215bdea90cbeb08fdeab51deff0da799151e4a9812e6e9ad646e4"
+      },
+      {
+        "path": "/workspace/scratch/2d1e0de37a31/atlas-r22-measurement/packages/app-shell/e2e/playwright-report/data/094da68fdc125fec6803465713817a38b28e2217.png",
+        "bytes": 282937,
+        "sha256": "789935699bb01c6d054cb4a00ce4722665101099bc357e21101ded133df3be00"
+      },
+      {
+        "path": "/workspace/scratch/2d1e0de37a31/atlas-r22-measurement/packages/app-shell/e2e/playwright-report/data/26f9956ee2b14ae05514efb0ad0176717a97d16a.png",
+        "bytes": 310614,
+        "sha256": "47ca0c6ff66dd4a0d7595496242568659fdca6fff7dc547ae223824d88db74b6"
+      },
+      {
+        "path": "/workspace/scratch/2d1e0de37a31/atlas-r22-measurement/packages/app-shell/e2e/playwright-report/index.html",
+        "bytes": 532276,
+        "sha256": "0b8638d165c7c804770d54348fa7fb762558a543861ee3ede32dc372ec932f60"
+      }
+    ],
+    "derivedReceipt": {
+      "path": "/workspace/scratch/2d1e0de37a31/atlas-r22-measurement/atlas-measurement-binding.json",
+      "bytes": 19596,
+      "sha256": "ce14d5e1d13c507d6b7da105e4bb40a279e1bbc3896a7a59b9bdbb21db62d9ae",
+      "extraction": "Exact base64-decoded body of atlas-measurement-binding.json attachment in playwright-runtime.json; original ZIP unchanged."
+    }
+  },
+  "checks": {
+    "sourceIdentity": true,
+    "snapshotIdentity": true,
+    "snapshotChildAndRequestOnly": true,
+    "allCapturedInputsUnchanged": true,
+    "exactRequestGitAndArtifact": true,
+    "runSnapshotBinding": true,
+    "runAttemptOneCompletedSuccess": true,
+    "testAndCleanupJobsSuccess": true,
+    "artifactBinding": true,
+    "zipHashSizeAPIAndLog": true,
+    "zipUniqueCompleteCRC": true,
+    "artifactRuntimePlatformSnapshot": true,
+    "productionBuildConfiguration": true,
+    "runtimeSnapshotAndRunMetadata": true,
+    "oneCaseSelectedAndExecuted": true,
+    "nominalCasePassNoRetry": true,
+    "oneRepeatZeroRetryConfiguration": true,
+    "runtimeNoFailuresSkipsFlakes": true,
+    "cleanStabilityBoundToSnapshotRun": true,
+    "fullLogNominalResult": true,
+    "receiptExplicitSyntheticInstrumentationOnly": true,
+    "noUnexpectedRoutesOrPageErrors": true,
+    "exactTwoOperations": true,
+    "noNativeBenchmarkReceipt": true,
+    "indexedFirstUsefulMapObservedBoundView": true,
+    "indexedFirstUsefulMapSameClockAndRecomputedDeltas": true,
+    "indexedFirstUsefulMapPNGBytesAndAllCopies": true,
+    "indexedFirstUsefulMapTargetVisibleAndPressedCorrectly": true,
+    "indexedFirstUsefulMapRawBitmapReviewPreserved": true,
+    "indexedFirstUsefulMapNoSyntheticClickStamp": true,
+    "localSelectionObservedBoundView": true,
+    "localSelectionSameClockAndRecomputedDeltas": true,
+    "localSelectionPNGBytesAndAllCopies": true,
+    "localSelectionTargetVisibleAndPressedCorrectly": true,
+    "localSelectionRawBitmapReviewPreserved": true,
+    "localSelectionTrustedEventOnSameClock": true,
+    "sharedDocumentAcrossOperations": true,
+    "authorAndIndependentVisualReviewPass": true
+  },
+  "failures": [],
+  "execution": {
+    "selectedCases": 1,
+    "executedCases": 1,
+    "passedCases": 1,
+    "skipped": 0,
+    "failed": 0,
+    "flaky": 0,
+    "retried": 0,
+    "attempts": 1,
+    "repeatEach": 1,
+    "workers": 1,
+    "runtimeStats": {
+      "startTime": "2026-12-02T00:59:38.990Z",
+      "duration": 29449.448,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "caseDurationMs": 1477,
+    "caseId": "f83d0e7ef2f552d75b72-97c362a5986f138124dd",
+    "caseTitle": "Atlas bitmap measurement binds the current workspace and selection @production-channel",
+    "stability": {
+      "schemaVersion": 1,
+      "result": "clean",
+      "admitted": true,
+      "executed": 1,
+      "skipped": 0,
+      "flaky": 0,
+      "retried": 0,
+      "attempts": 1,
+      "unapproved": [],
+      "cases": [
+        {
+          "id": "f83d0e7ef2f552d75b72-97c362a5986f138124dd",
+          "file": "e2e/orchestra/atlas-measurement.spec.ts",
+          "title": "Atlas bitmap measurement binds the current workspace and selection @production-channel",
+          "critical": false,
+          "outcome": "expected",
+          "attempts": 1
+        }
+      ],
+      "sourceSha": "bbc3fca3566b930efa488750f1d192f343131215",
+      "runId": 46783388474,
+      "runAttempt": 1,
+      "shard": "local"
+    },
+    "bundle": "production"
+  },
+  "provenance": {
+    "kind": "synthetic-ui-fixture",
+    "productionStore": false,
+    "nativeEvidence": false,
+    "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+    "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+    "snapshotDigest": "5f019405db7ab8099670ecf3a84d6584312f889d1c1173eaf45cfbebc439d743"
+  },
+  "qualification": "INSTRUMENTATION_REGRESSION_ONLY_NOT_PERFORMANCE",
+  "samples": [
+    {
+      "operation": "indexedFirstUsefulMap",
+      "index": 0,
+      "expected": {
+        "manifestId": "synthetic-ui-manifest-head",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "selection": null
+      },
+      "state": "observed",
+      "png": {
+        "path": "/workspace/scratch/2d1e0de37a31/atlas-r22-measurement/packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/indexedFirstUsefulMap-000.png",
+        "bytes": 282937,
+        "sha256": "789935699bb01c6d054cb4a00ce4722665101099bc357e21101ded133df3be00",
+        "width": 1440,
+        "height": 900
+      },
+      "timeOrigin": 1796173206972.2,
+      "beforeNow": 849.7000000000698,
+      "afterNow": 992.9000000000233,
+      "input": null,
+      "domReadyObservationMs": 849.7000000000698,
+      "usefulBitmapReceiptMs": 992.9000000000233,
+      "timingInterpretation": "Observation after receiving a CDP bitmap; not first-paint timestamp or a performance qualification.",
+      "rawBitmapReview": "PENDING",
+      "externalVisualReview": {
+        "author": "PASS_FOCAL_STATE",
+        "independent": "PASS_FOCAL_STATE",
+        "observations": "Map card atlas-route.ts is readable without selection or inspector."
+      }
+    },
+    {
+      "operation": "localSelection",
+      "index": 0,
+      "expected": {
+        "manifestId": "synthetic-ui-manifest-head",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+      },
+      "state": "observed",
+      "png": {
+        "path": "/workspace/scratch/2d1e0de37a31/atlas-r22-measurement/packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/localSelection-000.png",
+        "bytes": 310614,
+        "sha256": "47ca0c6ff66dd4a0d7595496242568659fdca6fff7dc547ae223824d88db74b6",
+        "width": 1440,
+        "height": 900
+      },
+      "timeOrigin": 1796173206972.2,
+      "beforeNow": 1217.8000000000466,
+      "afterNow": 1335.3000000000466,
+      "input": {
+        "timeOrigin": 1796173206972.2,
+        "eventTimeStamp": 1068.0999999999767,
+        "handlerObservedAt": 1069.9000000000233,
+        "isTrusted": true
+      },
+      "domReadyObservationMs": 149.70000000006985,
+      "usefulBitmapReceiptMs": 267.20000000006985,
+      "timingInterpretation": "Observation after receiving a CDP bitmap; not first-paint timestamp or a performance qualification.",
+      "rawBitmapReview": "PENDING",
+      "externalVisualReview": {
+        "author": "PASS_FOCAL_STATE",
+        "independent": "PASS_FOCAL_STATE",
+        "observations": "Target atlas-route.ts has blue selection outline and matching inspector name/path. Target and inspector identity are visible; secondary atlas.tsx card is partly below internal map viewport with explicit more-items indicator."
+      }
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-measurement.spec.ts",
+      "bytes": 3472,
+      "sha256": "b3da77c66c7fd43c7205074075ec32c912d7708ff51f6213433abdf726f9f6cd",
+      "sourceSnapshotSame": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "bytes": 8902,
+      "sha256": "7f33647987c76e57ab0a80a68069b9db3eb04f5c76a1d93020a8c44908634115",
+      "sourceSnapshotSame": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.fixture.ts",
+      "bytes": 17187,
+      "sha256": "ae380fe11506962472d1cf2207ffcd2914fc5a7908f1de09a68eaefbb6eaf015",
+      "sourceSnapshotSame": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.data.ts",
+      "bytes": 13005,
+      "sha256": "12ef4d08bf8f8ed25f9883fa8669eccba92999bc36a4ad59b0bebc8cc6ea63c9",
+      "sourceSnapshotSame": true
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright.production.config.ts",
+      "bytes": 1166,
+      "sha256": "3e56c9dff35df9188bfeabe79d5a1093f64ae5c582f0132d2f3486a8ea84a7d1",
+      "sourceSnapshotSame": true
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "bytes": 21115,
+      "sha256": "30b4208140665d714aa65944a3d66c46106979d29296d4aa486c269617d01d5d",
+      "sourceSnapshotSame": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r22-measurement-job.log",
+      "bytes": 99552,
+      "sha256": "b61629b14f8189f6c1aed0527647f05e21e91c401ab4e01d49072291a835473e"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r22-measurement-cleanup-job.log",
+      "bytes": 2308,
+      "sha256": "8e734466ffc7eb1188aecd99d0fa9cd905af3a6a6d25ec44e35d629c9b6e570b"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r22-measurement-run-final.json",
+      "bytes": 14118,
+      "sha256": "a82ce1cce3256533d0fcadbbe4eff7b70500ba406c982efcd9633d06d4b4751e"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r22-measurement-jobs-final.json",
+      "bytes": 5777,
+      "sha256": "d5827244fcac73f6c9ddf6eb55c0fc61278d015ea09bebba080f86b957727d14"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r22-measurement-artifacts.json",
+      "bytes": 878,
+      "sha256": "719f1be5425c306b1c6002dac48147987bdaca2bd42f7b347bbe904be91a3b44"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r22-measurement-source-bindings.json",
+      "bytes": 2108,
+      "sha256": "03a55cf7cd7c5355899f6d5fbede48d7aadfe801961c7f81d008809ebb9e15f7"
+    }
+  ],
+  "independentReview": {
+    "reviewer": "/root/atlas_genesis_route/genesis_contract",
+    "static": "PASS",
+    "pixelsAndReceipt": "PASS",
+    "summary": "Reviewed immutable helper/spec, snapshot-only request delta, PNG bytes/dimensions and focal pixels, manifest/scope/selection, same document clocks, trusted browser click and arithmetic. No blocker within synthetic instrumentation scope."
+  },
+  "limits": [
+    "One nominal synthetic production-UI case only, with two observations: indexedFirstUsefulMap and localSelection. No cachedScope, manifest-generation switch, native corpus, repeated statistical sample or p95 qualification.",
+    "The receipt explicitly declares productionStore=false and nativeEvidence=false. Actual browser PNGs do not make the fixture native.",
+    "Trusted input means browser-generated click from Playwright, not evidence of a human operator.",
+    "DOM identity is checked before and after capture. Bitmap receipt time is an observed upper bound including protocol/automation; it is not a timestamp of first paint. Values here are not assessed against targets.",
+    "Original bitmap.review fields remain PENDING. Author and independent pixel opinions are preserved separately in this review.",
+    "External cleanup job succeeds after a branch-deletion command using || true; its log alone does not prove remote ref absence.",
+    "This review does not change C05, human acceptance or global Atlas status."
+  ],
+  "actions": {
+    "repositoryEdits": false,
+    "localProductOrTestExecution": false,
+    "ciDispatch": false,
+    "publication": false,
+    "artifactExtractionAndHashingOnly": true
+  }
+}

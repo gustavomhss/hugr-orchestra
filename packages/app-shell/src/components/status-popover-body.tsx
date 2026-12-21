@@ -183,10 +183,10 @@ export function StatusPopoverServerBody() {
 
 function ServerStatusPopoverView(props: { state: ServerStatusState }) {
   return (
-    <div class="flex items-center gap-1 w-[360px] rounded-xl shadow-[var(--shadow-lg-border-base)]">
+    <div class="flex items-center gap-1 w-full max-w-[360px] min-w-0 rounded-xl shadow-[var(--shadow-lg-border-base)]">
       <Tabs
         aria-label={props.state.ariaLabel}
-        class="tabs bg-background-strong rounded-xl overflow-hidden"
+        class="tabs w-full min-w-0 bg-background-strong rounded-xl overflow-hidden"
         data-component="tabs"
         data-active="servers"
         defaultValue="servers"
@@ -209,18 +209,19 @@ function ServerStatusPopoverView(props: { state: ServerStatusState }) {
 function ServerStatusList(props: { state: ServerStatusState }) {
   return (
     <div class="flex flex-col px-2 pb-2">
-      <div class="flex flex-col p-3 bg-background-base rounded-sm min-h-14">
+      <div class="flex min-w-0 flex-col p-3 bg-background-base rounded-sm min-h-14 max-h-[min(420px,60dvh)] overflow-y-auto overscroll-contain [scrollbar-width:thin]">
         <For each={props.state.servers()}>
           {(item) => {
             return (
               <button
                 type="button"
-                class="flex items-center gap-2 w-full h-8 pl-3 pr-1.5 py-1.5 rounded-md transition-colors text-left"
+                class="flex min-w-0 items-center gap-2 w-full min-h-9 ps-3 pe-1.5 py-1.5 rounded-md transition-colors text-start focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-border-interactive-base"
                 classList={{
                   "hover:bg-surface-raised-base-hover": !item.blocked,
                   "cursor-not-allowed": item.blocked,
                 }}
                 aria-disabled={item.blocked}
+                aria-current={item.active ? "true" : undefined}
                 onClick={() => {
                   if (item.blocked) return
                   item.onSelect()
@@ -252,7 +253,7 @@ function ServerStatusList(props: { state: ServerStatusState }) {
           }}
         </For>
 
-        <Button variant="secondary" class="mt-3 self-start h-8 px-3 py-1.5" onClick={props.state.onManage}>
+        <Button variant="secondary" class="mt-3 self-start min-h-8 max-w-full whitespace-normal px-3 py-1.5" onClick={props.state.onManage}>
           {props.state.manageLabel}
         </Button>
       </div>
@@ -284,10 +285,10 @@ export function StatusPopoverBody(props: { shown: Accessor<boolean> }) {
   const lspCount = createMemo(() => lspItems().length)
 
   return (
-    <div class="flex items-center gap-1 w-[360px] rounded-xl shadow-[var(--shadow-lg-border-base)]">
+    <div class="flex items-center gap-1 w-full max-w-[360px] min-w-0 rounded-xl shadow-[var(--shadow-lg-border-base)]">
       <Tabs
         aria-label={language.t("status.popover.ariaLabel")}
-        class="tabs bg-background-strong rounded-xl overflow-hidden"
+        class="tabs w-full min-w-0 bg-background-strong rounded-xl overflow-hidden"
         data-component="tabs"
         data-active="mcp"
         defaultValue="mcp"
@@ -307,11 +308,11 @@ export function StatusPopoverBody(props: { shown: Accessor<boolean> }) {
 
         <Tabs.Content value="mcp">
           <div class="flex flex-col px-2 pb-2">
-            <div class="flex flex-col p-3 bg-background-base rounded-sm min-h-14">
+            <div class="flex min-w-0 flex-col p-3 bg-background-base rounded-sm min-h-14 max-h-[min(420px,60dvh)] overflow-y-auto overscroll-contain [scrollbar-width:thin]">
               <Show
                 when={mcpNames().length > 0}
                 fallback={
-                  <div class="text-14-regular text-text-base text-center my-auto">{language.t("dialog.mcp.empty")}</div>
+                  <div role="status" class="text-14-regular text-text-base text-center my-auto">{language.t("dialog.mcp.empty")}</div>
                 }
               >
                 <For each={mcpNames()}>
@@ -319,14 +320,13 @@ export function StatusPopoverBody(props: { shown: Accessor<boolean> }) {
                     const status = () => mcpStatus(name)
                     const enabled = () => status() === "connected"
                     return (
-                      <button
-                        type="button"
-                        class="flex items-center gap-2 w-full min-h-8 pl-3 pr-2 py-1 rounded-md hover:bg-surface-raised-base-hover transition-colors text-left"
+                      <div
+                        class="flex min-w-0 items-center gap-2 w-full min-h-9 ps-3 pe-2 py-1 rounded-md hover:bg-surface-raised-base-hover focus-within:bg-surface-raised-base-hover cursor-pointer transition-colors text-start"
                         onClick={() => {
                           if (toggleMcp.isPending) return
                           toggleMcp.mutate(name)
                         }}
-                        disabled={toggleMcp.isPending && toggleMcp.variables === name}
+                        aria-busy={toggleMcp.isPending && toggleMcp.variables === name}
                       >
                         <div
                           classList={{
@@ -340,25 +340,26 @@ export function StatusPopoverBody(props: { shown: Accessor<boolean> }) {
                         />
                         <span class="flex flex-col min-w-0 flex-1">
                           <span class="flex items-center gap-2 min-w-0">
-                            <span class="text-14-regular text-text-base truncate">{name}</span>
+                            <span class="text-14-regular text-text-base min-w-0 break-words [overflow-wrap:anywhere]" dir="auto">{name}</span>
                           </span>
                           <Show when={status() === "needs_auth"}>
-                            <span class="text-11-regular text-text-weaker truncate">
+                            <span class="text-11-regular text-text-weaker break-words">
                               {language.t("mcp.auth.clickToAuthenticate")}
                             </span>
                           </Show>
                         </span>
-                        <div onClick={(event) => event.stopPropagation()}>
+                        <div class="shrink-0" onClick={(event) => event.stopPropagation()}>
                           <Switch
                             checked={enabled()}
-                            disabled={toggleMcp.isPending && toggleMcp.variables === name}
+                            hideLabel
+                            disabled={toggleMcp.isPending}
                             onChange={() => {
                               if (toggleMcp.isPending) return
                               toggleMcp.mutate(name)
                             }}
-                          />
+                          >{name}</Switch>
                         </div>
-                      </button>
+                      </div>
                     )
                   }}
                 </For>
@@ -369,11 +370,11 @@ export function StatusPopoverBody(props: { shown: Accessor<boolean> }) {
 
         <Tabs.Content value="lsp">
           <div class="flex flex-col px-2 pb-2">
-            <div class="flex flex-col p-3 bg-background-base rounded-sm min-h-14">
+            <div class="flex min-w-0 flex-col p-3 bg-background-base rounded-sm min-h-14 max-h-[min(420px,60dvh)] overflow-y-auto overscroll-contain [scrollbar-width:thin]">
               <Show
                 when={lspItems().length > 0}
                 fallback={
-                  <div class="text-14-regular text-text-base text-center my-auto">{language.t("dialog.lsp.empty")}</div>
+                  <div role="status" class="text-14-regular text-text-base text-center my-auto">{language.t("dialog.lsp.empty")}</div>
                 }
               >
                 <For each={lspItems()}>
@@ -386,7 +387,7 @@ export function StatusPopoverBody(props: { shown: Accessor<boolean> }) {
                           "bg-icon-critical-base": item.status === "error",
                         }}
                       />
-                      <span class="text-14-regular text-text-base truncate">{item.name || item.id}</span>
+                      <span class="text-14-regular text-text-base min-w-0 break-words [overflow-wrap:anywhere]" dir="auto" title={item.name || item.id}>{item.name || item.id}</span>
                     </div>
                   )}
                 </For>

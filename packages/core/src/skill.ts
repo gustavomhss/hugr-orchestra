@@ -28,6 +28,7 @@ export type Source = typeof Source.Type
 
 export const Info = Skill.Info
 export type Info = Skill.Info
+export type WriteError = SkillFile.WriteError
 
 /** The skills the agent's permissions allow and, for a scoped Session, its scope allows too; a scope never widens. */
 export const available = (skills: ReadonlyArray<Info>, agent: AgentV2.Info, scope?: SessionScope.Scope) =>

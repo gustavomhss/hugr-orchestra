@@ -148,7 +148,7 @@ export function OrderDialog(props: { source: RelaySource; name: (document: strin
                 <li data-install={item.installID}>
                   <span class="hk-order-n">{index() + 1}</span>
                   <span class="hk-order-name" title={name()}>
-                    {name()}
+                    <bdi dir="auto">{name()}</bdi>
                   </span>
                   <Show when={item.unpublished || !item.enabled}>
                     <span class="mx-badge">

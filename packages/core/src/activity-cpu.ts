@@ -49,12 +49,24 @@ export function reading(previous: Sample | undefined, current: Sample) {
 export function make(
   read: () => Sample = () => ({ cpus: os.cpus(), monotonic: performance.now(), sampledAt: Date.now() }),
 ) {
-  const state = { previous: undefined as Sample | undefined, last: undefined as ReturnType<typeof reading> }
-  return () => {
+  const state = {
+    previous: undefined as Sample | undefined,
+    last: undefined as ReturnType<typeof reading>,
+    startup: undefined as Sample | undefined,
+  }
+  function next() {
     const current = read()
-    if (state.previous && current.monotonic - state.previous.monotonic < MIN_WINDOW_MS) return state.last
-    state.last = reading(state.previous, current) ?? state.last
+    // An old launch sample would average the entire time spent outside Monitor.
+    const startup = state.startup && current.monotonic - state.startup.monotonic <= 5_000 ? state.startup : undefined
+    const previous = state.previous ?? startup
+    if (previous && current.monotonic - previous.monotonic < MIN_WINDOW_MS) return state.last
+    state.last = reading(previous, current) ?? state.last
     state.previous = current
+    state.startup = undefined
     return state.last
   }
+  next.prime = () => {
+    if (!state.previous && !state.startup) state.startup = read()
+  }
+  return next
 }

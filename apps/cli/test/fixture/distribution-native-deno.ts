@@ -157,6 +157,9 @@ try {
   return (async () => {
     // Copy canonical bytes, never rewrite process logic or resolve a checkout addon.
     await writeFile(join(directory, "adapter.cjs"), adapter, { flag: "wx" })
+    await writeFile(join(directory, "npm-names.cjs"),
+      await readFile(resolve(import.meta.dirname, "../../../../native/omni/bindings/node/npm-names.cjs")),
+      { flag: "wx" })
     await writeFile(join(directory, "probe.mjs"), script, { flag: "wx" })
     await writeFile(join(directory, "child.mjs"),
       'await Deno.stdout.write(new TextEncoder().encode("installed-deno-companion-child\\n")); Deno.exit(7)\n',

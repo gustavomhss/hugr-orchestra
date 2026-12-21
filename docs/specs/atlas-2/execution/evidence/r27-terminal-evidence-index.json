@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r27-terminal-originals",
+  "source": "8fce133ce7ffd9c2bf1fd5e28cc977d02c8e8436",
+  "normalRunId": 46852824691,
+  "diagnosticRunId": 46854466868,
+  "files": [
+    {
+      "path": "atlas-r27-profile.zip.xz",
+      "bytes": 2278308,
+      "sha256": "845cfd12665efe16e3998a2ccab8aa9aae2a4f510e981df7bcc878c3f39e8d08",
+      "gitBlob": "4ba1a7eb63dfc4f4ba3624bb3572abcb1c623a05",
+      "encoding": "xz-lossless-original-zip",
+      "originalName": "atlas-r27-profile.zip",
+      "originalBytes": 20068276,
+      "originalSha256": "741029da07ce3adfc231570cc4cc10ac01be67b3b23a2c17bfc3b6bbb5968c15"
+    },
+    {
+      "path": "atlas-r27-performance.zip.xz",
+      "bytes": 6292232,
+      "sha256": "fb140d819d49cdc6ffc6ec6c00da48ad4bcf329d4f4e3b6de11f5f89ecce7c6b",
+      "gitBlob": "5ad78cfed460e22d037eda829671ac18dcae06b8",
+      "encoding": "xz-lossless-original-zip",
+      "originalName": "atlas-r27-performance.zip",
+      "originalBytes": 100471967,
+      "originalSha256": "8eed5f0555b631e7953d99da120ca8faa4af8f7ffc8edaa112af8e1385f37f80"
+    },
+    {
+      "path": "r27-profile-verification.json",
+      "bytes": 6770,
+      "sha256": "e92259c4c5ac892fd475e6fdaab137940639dd8bafaba75798b86bf3de212c7d",
+      "gitBlob": "3028dbb78506687a1c57dea33b2707b4f3ed76c3"
+    },
+    {
+      "path": "r27-profile-api-terminal.json",
+      "bytes": 5777,
+      "sha256": "f20b98313d0195b43edf4e40c24565c36288f20c99d6daa8d828e8cb06440726",
+      "gitBlob": "0f5955f98dde6706fd57dbcdcf1f1ba19f2926a0"
+    },
+    {
+      "path": "r27-profile-artifact-api.json",
+      "bytes": 872,
+      "sha256": "13cc6330b11407cdc4818f41385074a816950b2b1910afae29e4385ada20fc4e",
+      "gitBlob": "e1f19dfb094f073a58597fb918903a684fe630d9"
+    },
+    {
+      "path": "r27-profile-artifact-inventory.json",
+      "bytes": 512,
+      "sha256": "fada1b155b05d24011ab680383ec39cd0edbb1aaf23936ab2713a6e7870663ea",
+      "gitBlob": "18c5819186ec5c8148b07ca6efb2e667a5493173"
+    },
+    {
+      "path": "r27-profile.log.gz",
+      "bytes": 26050,
+      "sha256": "9d130b6671ce5e7323ce392edd73ed77473da7ea8aeced372aee2ee98b56efee",
+      "gitBlob": "eb196c750c1aa9175e2af69819ee0939811d9f4b",
+      "originalBytes": 112491,
+      "originalSha256": "a4c426b48ba2c2c8332fa5b77a244728608b4f7e59d609cbdf9c9d6f0b12bf3a",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "path": "r27-profile-cleanup.log.gz",
+      "bytes": 919,
+      "sha256": "7cd2fbf5494ac619e20f2c97df6bd3427baa85c1a7a3a78d83f9ab0555cf00cc",
+      "gitBlob": "c59c1b5bf377606004c8a23b5083af5f77e0ec2e",
+      "originalBytes": 2301,
+      "originalSha256": "6cc00def51a2eac0b3cddd11a06b8864eef7937333a2f7349bf5e97afaa3f618",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "path": "r27-profile-types.log.gz",
+      "bytes": 17414,
+      "sha256": "59ece9fcd37d96774cd245c99a7d7fc03307ee3fe998e5c02246168038b95d5a",
+      "gitBlob": "0288aced4b4e502e999de459fb4d0735558beb45",
+      "originalBytes": 69434,
+      "originalSha256": "5b0fe027d6533cab45e60313b7434ab8d43f26bac07671c621b7f8465796b265",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "path": "r27-profile-types-cleanup.log.gz",
+      "bytes": 918,
+      "sha256": "49cefa7187185f806bb75f8525cd7138c42eb95bae32503cbd8c39b6cbb2ea92",
+      "gitBlob": "2576ab40983f3b270a8de53ce58073c3995baa35",
+      "originalBytes": 2308,
+      "originalSha256": "44055e3c1acf447c95d7d58265b8702a51d1181b376c4d1e96b1a005cf5b7949",
+      "encoding": "gzip-lossless"
+    },
+    {
+      "path": "r27-terminal-independent-review.json",
+      "bytes": 23845,
+      "sha256": "185d0b66af460994a92ca955ae51db39b4b7fb0afe88ea765319598f7ee13698",
+      "gitBlob": "de24e1e9de94dc3801580f2a91adbfe8fe402a58"
+    },
+    {
+      "path": "r27-performance-visual-review.json",
+      "bytes": 15164,
+      "sha256": "a9c91829dfafca813bdaaebbc1fb4f3c48c8b8f10161189bdb20fdcabbe0cb46",
+      "gitBlob": "bc299789b9fc1030dbc2ec2021938fdbe80e439d"
+    },
+    {
+      "path": "r27-performance-artifact-inventory.json",
+      "bytes": 100321,
+      "sha256": "5bc72b6c9bf0c3d69e83e57cff6c30e0ac5eb711f5cbc75a1c7affe83cd2e1a0",
+      "gitBlob": "3091573b53aec8530110366e1ac7eea1fbc61b77"
+    },
+    {
+      "path": "r27-performance-api-terminal.json",
+      "bytes": 20378,
+      "sha256": "5f665c5479aa74f365e306ce983b8584458c8ddd70a35e1a21dcbd6c2ba9b9ad",
+      "gitBlob": "0547e78b25bb274f727faaf66fe26c8c2346121c"
+    },
+    {
+      "path": "r27-profile-function-findings.json",
+      "bytes": 5011,
+      "sha256": "0dc917266de207bf7186caebead73e14180593baa686b8b4d0d4ca67f1ec941d",
+      "gitBlob": "945b34443e00d4d74de9820df7258a75bb218b59"
+    },
+    {
+      "path": "r27-performance-independent-audit.json.gz",
+      "bytes": 44308,
+      "sha256": "340f5ac34359864e570e4e3a38701fa32b683719f3d630975f9cfa95e470b7e2",
+      "gitBlob": "20865079ce1ed9baa51c9336ba7acb3871a9730d",
+      "encoding": "gzip-lossless",
+      "originalName": "r27-performance-independent-audit.json",
+      "originalBytes": 1088344,
+      "originalSha256": "66d2e122d10e3bc551e96d3b2ffb5033162eec14619a0162f15e26845d1dd75b"
+    },
+    {
+      "path": "r27-performance-job.log.gz",
+      "bytes": 36399,
+      "sha256": "dc6e1b1357166eae64ff3863c9e63bd6f9fb5101614decb0e48ce51cc5768ddc",
+      "gitBlob": "453df4c8c17298dd2ffebfb07bfdab5fc9681c7f",
+      "encoding": "gzip-lossless",
+      "originalName": "r27-performance-job.log",
+      "originalBytes": 323477,
+      "originalSha256": "2e2e3df142145da49ce370f487ac3c33f8821a1b348104108b70d5716c7a9e42"
+    },
+    {
+      "path": "r27-performance-cleanup.log.gz",
+      "bytes": 922,
+      "sha256": "0f2d52ac5e651801744bc50022db40cf6d49a15d9e03715aaff44c7fe7ff0ce5",
+      "gitBlob": "89042db631ea94d9e8d8d6e293b3b3da7e1492fe",
+      "encoding": "gzip-lossless",
+      "originalName": "r27-performance-cleanup.log",
+      "originalBytes": 2301,
+      "originalSha256": "6c7b9cebd16bafbe0ff91fc5159aa320f59ea302f25de027b956d87fe32ea93d"
+    },
+    {
+      "path": "r27-profile-analysis-0.json.gz",
+      "bytes": 164371,
+      "sha256": "282f38a643841ef626dc18b8cd5a015fe31c674774addfea656c74407b82dabb",
+      "gitBlob": "c42047534a838663ff387b1729febea3f0ac9a96",
+      "encoding": "gzip-lossless",
+      "originalName": "r27-profile-analysis-0.json",
+      "originalBytes": 6389849,
+      "originalSha256": "334a79cd89f55076fdf4eb7ea8181a6457d27cba23193cb22cfda250223c87e3"
+    },
+    {
+      "path": "r27-profile-analysis-1.json.gz",
+      "bytes": 49637,
+      "sha256": "3b56b49367e60af1303bdcd3c3f6d8314524b01db91e4b744970a8029a71c6f7",
+      "gitBlob": "59f8e62f44d7d11c1684d0c5b70e0ddd1ff6f6cf",
+      "encoding": "gzip-lossless",
+      "originalName": "r27-profile-analysis-1.json",
+      "originalBytes": 2137692,
+      "originalSha256": "8bacc9b4e532d2744931ba43ee7e13d8868fa580d6f194aef622f1287c038974"
+    },
+    {
+      "path": "r27-performance-artifact-api.json",
+      "bytes": 964,
+      "sha256": "a401b08165293157537f454a8dbc23c4356b9f132000b509ce111e1af6b30298",
+      "gitBlob": "9175284bebb4926e0eae17109a838d72fcd08cb8"
+    },
+    {
+      "path": "r27-performance-snapshot-api.json",
+      "bytes": 742,
+      "sha256": "aafca29a0ed101e46c240918f3fa538b9f510114eb99ee5e82e2a1ce51a9026f",
+      "gitBlob": "7b35e5a2e97097134cc41cd38105830d567696a2"
+    },
+    {
+      "path": "r27-independent-source-baseline.json",
+      "bytes": 17050,
+      "sha256": "7c0aadc211388bcae778e79521dc54463496e6c7324d0c7e402466fca6fea366",
+      "gitBlob": "910a6db6fad64a909e8cd505303da1eae926ec56"
+    },
+    {
+      "path": "audit_r27_performance.py.gz",
+      "bytes": 11464,
+      "sha256": "01067061c25db531ebc3d3ad5a11f969e7861f36e11fd8e2f9896e3d263f0925",
+      "gitBlob": "96e207570a7efa17ec4d8c85a1e11021c2c6f456",
+      "encoding": "gzip-lossless",
+      "originalName": "audit_r27_performance.py",
+      "originalBytes": 40957,
+      "originalSha256": "51696561881d9bd1cbdbd874cf4c499ecc70df6e990f881c3a5b9d2d610f0f2a"
+    },
+    {
+      "path": "collect_r27_performance_artifact.py.gz",
+      "bytes": 1623,
+      "sha256": "f87b285b1d0a5acf650f71ab3c37d36e6f085fc48941f0da209049b7a959c3c8",
+      "gitBlob": "b3df4984a4c33cdffbc2359161d62a6abf995a15",
+      "encoding": "gzip-lossless",
+      "originalName": "collect_r27_performance_artifact.py",
+      "originalBytes": 3954,
+      "originalSha256": "48d5abd0335feca298ae04ff17fd4baa36b4f192ce5047dcda457e9283356b39"
+    },
+    {
+      "path": "r27-performance-independent-bitmap-groups.json.gz",
+      "bytes": 5767,
+      "sha256": "3de7b2b09270a52a97ae33673afeb4277415dee39cae87557ce52e99e23064fd",
+      "gitBlob": "82d161dc42c73456d25e2ea947772ef8eeae915c",
+      "encoding": "gzip-lossless",
+      "originalName": "r27-performance-independent-bitmap-groups.json",
+      "originalBytes": 231736,
+      "originalSha256": "5ee79099fc1f65cf2c04c8168e89cecf67a621084765f4c8a74aceeb7e315db0"
+    },
+    {
+      "path": "r27-performance-png-pixel-integrity.json",
+      "bytes": 8982,
+      "sha256": "29dc8a462e2b9c01fa7c474b16851efd5d54ec15477cc211370bc65847619c77",
+      "gitBlob": "82d414c9c431866959da7fba3d6df281b0a5ddf6"
+    }
+  ],
+  "originalPathResolution": [
+    {
+      "original": "atlas-r27-performance.zip",
+      "preserved": "atlas-r27-performance.zip.xz",
+      "encoding": "xz-lossless-original-zip"
+    },
+    {
+      "original": "atlas-r27-profile.zip",
+      "preserved": "atlas-r27-profile.zip.xz",
+      "encoding": "xz-lossless-original-zip"
+    },
+    {
+      "originalPrefix": "/workspace/scratch/5df92a90bc75/r27-performance-artifacts/",
+      "archive": "atlas-r27-performance.zip.xz",
+      "entry": "Decompress the XZ into the exact original ZIP, then remove only originalPrefix to locate each entry."
+    },
+    {
+      "originalPrefix": "/workspace/scratch/5df92a90bc75/r27-profile-artifacts/",
+      "archive": "atlas-r27-profile.zip.xz",
+      "entry": "Decompress the XZ into the exact original ZIP, then remove only originalPrefix to locate each entry."
+    },
+    {
+      "originalPrefix": "/workspace/scratch/5df92a90bc75/",
+      "preserved": "Same basename in this directory, or its declared lossless gzip/XZ in files."
+    },
+    {
+      "originalPrefix": "r27-performance-artifacts/",
+      "archive": "atlas-r27-performance.zip.xz",
+      "entry": "Decompress XZ, then remove only originalPrefix to locate the unchanged original ZIP entry."
+    },
+    {
+      "originalPrefix": "r27-profile-artifacts/",
+      "archive": "atlas-r27-profile.zip.xz",
+      "entry": "Decompress XZ, then remove only originalPrefix to locate the unchanged original ZIP entry."
+    }
+  ],
+  "limits": [
+    "Complete original ZIP bytes recover exactly from the lossless XZ files; original archive SHA-256 was verified on decompression output.",
+    "Gzip files preserve complete original log/analysis bytes, with both original and compressed hashes.",
+    "Raw CPU profiling is separate from the 306-sample normal benchmark."
+  ]
+}

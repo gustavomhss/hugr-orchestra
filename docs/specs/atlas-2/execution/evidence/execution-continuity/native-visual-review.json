@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "sourceKind": "native-httpapi-on-derived-source-corpus",
+  "findings": {
+    "blockingDefectsObservedInTheseFrames": [],
+    "scopeConclusion": "The four B4 frames preserve the distinction between local Ownership files, historical operation evidence, Git publication and Session delivery. The native functional evidence is positive; the state/action spacing defect in Activity remains open. These frames do not establish polished or universally problem-free UX.",
+    "capturePositioning": "All four frames are captured after scrollIntoViewIfNeeded in the unchanged native test. They do not qualify automatic feedback placement, refusal visibility or the pending-execution workspace-disposal regression. Those are separate cases in the UI32 gate.",
+    "visualRefinementAcceptance": "NOT_ACCEPTED",
+    "nonBlockingDebts": [
+      {
+        "id": "ACTIVITY_RECEIPT_STATE_ACTION_SPACING",
+        "state": "OPEN",
+        "severity": "NON_BLOCKING_VISUAL_DEBT",
+        "sourceSha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+        "finding": "Nos dois enquadramentos, o final de Arquivos gravados no worktree encosta na borda esquerda de Abrir operação registrada, produzindo aparência de colisão e separação visual insuficiente entre estado e ação.",
+        "evidence": [
+          {
+            "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-activity-receipt.png",
+            "sha256": "97531e5a02bbc14b5dbff2d624934096ceaf051d3e89a74d34f1624350668edd"
+          },
+          {
+            "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-historical-recovery.png",
+            "sha256": "4968a835a44cbe347dbff4f260eefa59bb19019c024bcf7db9cc0baf1d69d51f"
+          }
+        ],
+        "observationOrigin": "Direct review of the two new B4 original PNGs confirms the spacing defect previously observed in B3. The underlying receipt layout was not changed by B4.",
+        "staticCause": {
+          "markupPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-receipts.tsx",
+          "markup": "The receipt state span and the operation Btn are inline siblings inside atk-event-copy when reason/session sections are absent.",
+          "stateRule": {
+            "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-operations.css",
+            "selector": ".atk-receipt-state",
+            "display": "inline-flex",
+            "margin": "margin-block: 7px; no inline margin"
+          },
+          "buttonRules": [
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/kit.css",
+              "selector": ".mx-btn",
+              "display": "inline-flex"
+            },
+            {
+              "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+              "selector": ".atlas-v2 .mx-btn",
+              "observation": "Internal button gap and padding do not add separation from the preceding status span."
+            }
+          ],
+          "layout": "No dedicated status/action wrapper with horizontal gap or explicit block separation is present."
+        },
+        "certainty": {
+          "spacingDefect": "CONFIRMED_BY_PIXELS_AND_MARKUP",
+          "physicalOverlap": "NOT_MEASURED",
+          "clipping": "NOT_CONFIRMED",
+          "geometryChecks": "NOT_COLLECTED"
+        },
+        "functionalImpactObserved": "No blocked action or wrong recovery was observed; the native E2E proves opening the same operation and preserving the later file edit.",
+        "expectedFollowUp": "Provide explicit spacing and responsive separation between receipt state and action, then inspect the resulting frames and measure adjacent bounds in the relevant regression.",
+        "productChangedDuringReview": false
+      }
+    ]
+  },
+  "limits": {
+    "humanUsage": "NOT_COLLECTED",
+    "humanAcceptance": "NOT_GRANTED",
+    "installedDesktop": false,
+    "liveOwnerData": false,
+    "archivedReplay": false,
+    "automaticGeometryChecks": "NOT_COLLECTED",
+    "processRestart": "NOT_COLLECTED",
+    "mobileAndDarkTheme": "NOT_COLLECTED_IN_THIS_NATIVE_CASE",
+    "refusalFeedbackViewport": "NOT_COLLECTED_IN_THIS_NATIVE_CASE",
+    "pixelProofOfFileBytes": false,
+    "C05": "CLOSED",
+    "performanceWork": "CLOSED",
+    "twoSecondTarget": "PENDING_ACCEPTANCE",
+    "pendingExecutionWorkspaceDisposal": "NOT_EXERCISED_BY_THIS_NATIVE_CASE"
+  },
+  "scope": "Visual inspection of four original native Ownership screenshots on B4",
+  "source": {
+    "sha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+    "tree": "a639c021c696802283b8f99cec6427024aadaf60",
+    "parent": [
+      "2c076eb2dc42c76d41c21d16c4a50420cc9d3acf"
+    ],
+    "url": "https://github.com/gustavomhss/hugr-orchestra/commit/1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+    "productChanges": true
+  },
+  "snapshot": {
+    "sha": "691da59fa9be0fa17515bd1dac15aacf4399a0ab",
+    "tree": "25dddc95ef87a52a2aa58d2e6ec95dc4e960b778",
+    "parent": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+    "branch": "ci-run-linux-atlas-lifecycle-native-1ab5f4e3",
+    "requestBlob": "3f3d8f9f016c894cf303c3adb39645a5825b1609",
+    "onlyAddedPath": ".ci-run.json"
+  },
+  "run": 47281658134,
+  "artifact": {
+    "artifactId": 15815897111,
+    "name": "playwright-ubuntu-24.04-1",
+    "runId": 47281658134,
+    "headSha": "691da59fa9be0fa17515bd1dac15aacf4399a0ab",
+    "archiveFile": "atlas-native-host-47281658134.zip",
+    "archiveBytes": 4467584,
+    "sha256": "454555ec041cac6c5ef7dacff7b7aa03ee7aad3d9bbf403cd4bcd94bced88205",
+    "githubDigest": "sha256:454555ec041cac6c5ef7dacff7b7aa03ee7aad3d9bbf403cd4bcd94bced88205",
+    "sizeMatched": true,
+    "digestMatched": true,
+    "zipEntries": 30,
+    "createdAt": "2026-12-04T06:31:31Z",
+    "expiresAt": "2026-12-11T06:31:30Z",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/artifacts/15815897111",
+    "downloadRequestsMadeByThisAgent": 1,
+    "transferMetadataApplied": true
+  },
+  "inspectedCount": 4,
+  "uniquePngCount": 4,
+  "records": [
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-reviewed-preview.png",
+      "bytes": 372147,
+      "sha256": "bc8381c08a4ff34f9eef1858dfaeac116142358b65dc0695846ca3e771794086",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "url": "/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&hostKind=ownership&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=6cbb13f348e64c22802b5cb830d696511338c67b54456b1d1e7908fcbefd8262&preparationOpen=1",
+      "absolutePath": "/workspace/scratch/a906f763ad4c/atlas-native-host-artifacts-47281658134/packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-reviewed-preview.png",
+      "viewedOriginalPng": true,
+      "reviewMethod": "functions.view_image; original B4 PNG opened directly, no cropping or transformation",
+      "reviewer": "assistant /root/evidence_ux_audit",
+      "geometryChecks": "NOT_COLLECTED",
+      "controlledScrollTarget": ".ath-summary",
+      "visible": [
+        "Ownership selecionado para atlas-route.ts, com responsabilidade declarada e acesso pela política em seções distintas.",
+        "Painel Arquivos locais de Ownership, etapas Preparar/Revisar/Gravar arquivos, estado Pronto para revisão e indicação de que commit, publicação de branch e pull request são separados.",
+        "Conteúdo nativo da prévia visível; nenhum texto de entrega a Session nesse enquadramento."
+      ],
+      "notEstablishedByPixels": [
+        "O botão Gravar arquivos revisados e os corpos dos três arquivos estão abaixo ou fora do enquadramento. A revisão dos bytes e a ação de gravação vêm das asserções/recibos do E2E.",
+        "A indicação de etapa não constitui revisão ou aceite humano."
+      ]
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-files-materialized.png",
+      "bytes": 372316,
+      "sha256": "2dbd196efc484fbc45730d03e40e8f08b56039cd42e2f5a3ce724059bd216f75",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "url": "/orchestra/atlas/ownership?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&hostKind=ownership&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=6cbb13f348e64c22802b5cb830d696511338c67b54456b1d1e7908fcbefd8262&preparationOpen=1&hostOperation=5bb69e70-0854-4482-b3c7-c77125f4c8c5",
+      "absolutePath": "/workspace/scratch/a906f763ad4c/atlas-native-host-artifacts-47281658134/packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-files-materialized.png",
+      "viewedOriginalPng": true,
+      "reviewMethod": "functions.view_image; original B4 PNG opened directly, no cropping or transformation",
+      "reviewer": "assistant /root/evidence_ux_audit",
+      "geometryChecks": "NOT_COLLECTED",
+      "controlledScrollTarget": ".ath-receipt[data-state=\"materialized\"]",
+      "visible": [
+        "Cabeçalho Arquivos locais de Ownership e recibo Arquivos locais confirmados.",
+        "Corpo do recibo confirma materialização local e separa publicação em Git.",
+        "Identidade da operação 5bb69e70-0854-4482-b3c7-c77125f4c8c5 e três caminhos de arquivo estão visíveis.",
+        "Limites da leitura histórica permanecem visíveis acima do recibo."
+      ],
+      "notEstablishedByPixels": [
+        "A captura é tomada após scroll explícito do teste; não demonstra posicionamento automático do recibo.",
+        "Bytes gravados e leitura nativa subsequente são demonstrados pelos recibos e pelo teste, não pela imagem."
+      ]
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-activity-receipt.png",
+      "bytes": 303652,
+      "sha256": "97531e5a02bbc14b5dbff2d624934096ceaf051d3e89a74d34f1624350668edd",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "url": "/orchestra/atlas/activity?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&impact=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&prepare=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&preparedRead=6cbb13f348e64c22802b5cb830d696511338c67b54456b1d1e7908fcbefd8262&hostKind=ownership&hostOperation=5bb69e70-0854-4482-b3c7-c77125f4c8c5",
+      "absolutePath": "/workspace/scratch/a906f763ad4c/atlas-native-host-artifacts-47281658134/packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-activity-receipt.png",
+      "viewedOriginalPng": true,
+      "reviewMethod": "functions.view_image; original B4 PNG opened directly, no cropping or transformation",
+      "reviewer": "assistant /root/evidence_ux_audit",
+      "geometryChecks": "NOT_COLLECTED",
+      "controlledScrollTarget": "article[data-operation-id]",
+      "visible": [
+        "Página Atividade com uma entrada Arquivos locais de Ownership, estado de gravação no worktree e três caminhos.",
+        "Ação Abrir operação registrada acessível no enquadramento.",
+        "Abaixo, Memória registrada conserva aviso de que esses registros não confirmam entrega a uma sessão."
+      ],
+      "notEstablishedByPixels": [
+        "Recibo da operação está recolhido; identidade e vínculo exato são demonstrados pela requisição real e pelo DOM/E2E.",
+        "Nenhuma alegação de que esse registro veio de dados ao vivo ou de trabalho humano."
+      ],
+      "nonBlockingVisualDebt": {
+        "id": "ACTIVITY_RECEIPT_STATE_ACTION_SPACING",
+        "spacing": "CONFIRMED",
+        "physicalOverlap": "NOT_MEASURED",
+        "clipping": "NOT_CONFIRMED"
+      }
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-historical-recovery.png",
+      "bytes": 377399,
+      "sha256": "4968a835a44cbe347dbff4f260eefa59bb19019c024bcf7db9cc0baf1d69d51f",
+      "dimensions": [
+        1440,
+        1000
+      ],
+      "url": "/orchestra/atlas/activity?experience=2&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&target=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas&own=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&object=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas%2Fatlas-route.ts&hostOperation=5bb69e70-0854-4482-b3c7-c77125f4c8c5&prepare=operation%3A5bb69e70-0854-4482-b3c7-c77125f4c8c5&preparationOpen=1",
+      "absolutePath": "/workspace/scratch/a906f763ad4c/atlas-native-host-artifacts-47281658134/packages/app-shell/e2e/test-results/orchestra-atlas-ownership--a4f30-ewriting-production-channel-chromium/atlas-own-native-historical-recovery.png",
+      "viewedOriginalPng": true,
+      "reviewMethod": "functions.view_image; original B4 PNG opened directly, no cropping or transformation",
+      "reviewer": "assistant /root/evidence_ux_audit",
+      "geometryChecks": "NOT_COLLECTED",
+      "controlledScrollTarget": ".ath-receipt[data-state=\"materialized\"] no novo contexto do navegador",
+      "visible": [
+        "Painel Arquivos locais de Ownership sobre a página Atividade.",
+        "Recibo local completo, mesma identidade de operação e os mesmos três caminhos de saída.",
+        "Ação Descartar prévia visível após o recibo; não há ação de sessão, gravação ou reconciliação neste enquadramento."
+      ],
+      "notEstablishedByPixels": [
+        "Preservação da edição posterior, ausência de nova escrita e contexto de navegador novo dependem dos recibos e asserções da jornada.",
+        "O processo Bun não foi reiniciado; a prova é de recuperação em novo contexto de navegador."
+      ],
+      "nonBlockingVisualDebt": {
+        "id": "ACTIVITY_RECEIPT_STATE_ACTION_SPACING",
+        "spacing": "CONFIRMED",
+        "physicalOverlap": "NOT_MEASURED",
+        "clipping": "NOT_CONFIRMED"
+      }
+    }
+  ],
+  "reviewRevision": 1,
+  "priorVisualDebtOrigin": {
+    "runId": 47279067732,
+    "source": "24b33e5b8a3214ebe34c2832266a66deda0b3246",
+    "path": "/workspace/scratch/a906f763ad4c/atlas-native-host-artifacts-47279067732/native-visual-review.json",
+    "sha256": "5d13f0cbca85c52987b1fcb664f91a439890858164ca2ae9072987c311192afa"
+  }
+}

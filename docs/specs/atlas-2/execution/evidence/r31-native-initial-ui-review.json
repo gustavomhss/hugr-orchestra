@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-native-new-store-ui-review",
+  "state": "FAILED_INITIAL_PREPARATION",
+  "source": "277a2db3c2a66b94dc321f4f09a65ba69fb105a6",
+  "sourceTree": "c991ac0b5ee62a3b40258be8f61bfb103fc11270",
+  "snapshot": "4b0db711c3ae6733ab4592863d3b1265a57c975d",
+  "snapshotTree": "191a188c92e758e35bca0fb7b717e4c708e3958d",
+  "runId": 47010672924,
+  "mainJobId": 143927394315,
+  "terminalStatus": "completed",
+  "conclusion": "failure",
+  "completedAt": "2026-12-03T01:22:59Z",
+  "stats": {
+    "pass": 0,
+    "fail": 1
+  },
+  "receiptState": "blocked-or-partial",
+  "c05": {
+    "qualification": "PENDING_NEW_STORE_ENUMERATION",
+    "factCount": null
+  },
+  "newStore": {
+    "kind": "NEW_EVALUATION_STORE",
+    "creationReached": false,
+    "publication": null
+  },
+  "historicalStoreRecovered": false,
+  "historicalC05FactCount": null,
+  "humanSessions": 0,
+  "humanAcceptance": "NOT_GRANTED",
+  "humanEvaluationReady": false,
+  "native": {
+    "started": false,
+    "binding": null,
+    "cleanup": "NOT_STARTED"
+  },
+  "cleanup": {
+    "publicationCreated": false,
+    "publicationCleanup": "NOT_NEEDED_BEFORE_CREATION",
+    "successfulCleanupReceipt": false
+  },
+  "observations": {
+    "sources": 0,
+    "captures": 0,
+    "traversed": 0,
+    "pageErrors": []
+  },
+  "failure": {
+    "kind": "harness-precondition",
+    "location": "packages/app-shell/e2e/performance/atlas/atlas-new-store.fixture.ts:27",
+    "message": "A clean source checkout is required",
+    "actualDifference": "The runner removed only the final newline of .ci-run.json; the JSON request was otherwise identical.",
+    "occurredBefore": [
+      "npm ci",
+      "native module typecheck",
+      "projection publication",
+      "startAtlasNative",
+      "index generation",
+      "HTTP/UI observation"
+    ],
+    "correction": "Serialize the CI request without a final newline; retain the strict clean-source assertion."
+  },
+  "types": {
+    "runId": 47010680478,
+    "snapshot": "7ebe046cff3b85af864715d3f78c9a301fb74a5d",
+    "mainJobId": 143927418336,
+    "terminalStatus": "completed",
+    "conclusion": "failure",
+    "pass": 0,
+    "fail": 1,
+    "filteredOut": 2,
+    "errors": [
+      {
+        "code": "TS2345",
+        "path": "e2e/performance/atlas/atlas-new-store.fixture.ts",
+        "line": 21,
+        "message": "Argument of type 'string | NonSharedBuffer' is not assignable to parameter of type 'string'."
+      },
+      {
+        "code": "TS2345",
+        "path": "e2e/performance/atlas/atlas-new-store.fixture.ts",
+        "line": 23,
+        "message": "Argument of type 'string | NonSharedBuffer' is not assignable to parameter of type 'string'."
+      },
+      {
+        "code": "TS2345",
+        "path": "e2e/performance/atlas/atlas-new-store.fixture.ts",
+        "line": 37,
+        "message": "Argument of type 'string | NonSharedBuffer' is not assignable to parameter of type 'string'."
+      },
+      {
+        "code": "TS2345",
+        "path": "e2e/performance/atlas/atlas-new-store.fixture.ts",
+        "line": 77,
+        "message": "Argument of type 'string | NonSharedBuffer' is not assignable to parameter of type 'string'."
+      }
+    ],
+    "correction": "Explicit encoding: \"utf8\" in readdirSync; no other source change."
+  },
+  "evidence": {
+    "r31-native-initial-ui.log": {
+      "path": "/workspace/scratch/e5f14cf0a24f/r31-native-initial-ui.log",
+      "bytes": 110015,
+      "sha256": "108c2279231efb3e35e43da37b630b7c57beea49252844e21fcb09102a7d73ad"
+    },
+    "r31-native-initial-types.log": {
+      "path": "/workspace/scratch/e5f14cf0a24f/r31-native-initial-types.log",
+      "bytes": 73496,
+      "sha256": "b6b151ba36a64cf848352359125fa500773f1383b84da734df6f9245d2a04b69"
+    },
+    "r31-native-initial-ui-receipt.json": {
+      "path": "/workspace/scratch/e5f14cf0a24f/r31-native-initial-ui-receipt.json",
+      "bytes": 4219,
+      "sha256": "7a89686cff934f40187bc0df702b219d6bc74af94a989cb4866c4c4aa14289eb"
+    }
+  },
+  "receipt": {
+    "path": "/workspace/scratch/e5f14cf0a24f/r31-native-initial-ui-receipt.json",
+    "bytes": 4219,
+    "sha256": "7a89686cff934f40187bc0df702b219d6bc74af94a989cb4866c4c4aa14289eb",
+    "rawJsonPlusFinalNewline": true,
+    "marker": "ATLAS_NATIVE_EVALUATION_RECEIPT",
+    "occurrences": 1
+  },
+  "artifact": {
+    "id": 15674695653,
+    "name": "playwright-ubuntu-24.04-1",
+    "bytes": 692336,
+    "sha256": "fe02e82bb95d6629484015022a02d7326ca880409bfc28701376aa642b396ed2",
+    "downloaded": false,
+    "reason": "Preparation failed before any native capture; original logs and receipt preserved."
+  },
+  "correctedHelper": {
+    "sha256": "3d9d26911b3cb3d2153289f6d3569cad37c3279107d0b6286a6051f6cab471fa",
+    "gitBlob": "0c6fcdf40dbbbb759e558a79c6bdc7f1bd986704",
+    "executed": false
+  },
+  "limits": [
+    "This failed UI run establishes no new store, native runtime binding, Ownership capture or stimulus.",
+    "The separate successful R31 C05 producer receipt remains valid within its stated scope.",
+    "No historical store recovery, human session, UX-FIND acceptance or performance acceptance is claimed.",
+    "No local product or test execution; no remote mutation or rerun by this reviewer."
+  ]
+}

@@ -1,0 +1,1077 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-contracted-criteria-audit-through-f6",
+  "observedAt": "2026-12-01T06:43:57.999490+00:00",
+  "productSource": "f6d98e09b589113ab4534feba07a364849d4637f",
+  "equivalentLocalSource": "f6d98e09b589113ab4534feba07a364849d4637f",
+  "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+  "contractFiles": [
+    {
+      "path": "docs/specs/atlas-2/PLAN.md",
+      "sha256": "3ef34d4cbe90b0503321c3b727c681fdbabe6394c990805f7009bb4d417b71c3",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/atlas-2/CONTRACTS.md",
+      "sha256": "38135696f5145805cd84021e57b0b4029988cc2cdf707d443a9170555a54409b",
+      "unchanged": true
+    },
+    {
+      "path": "docs/specs/atlas-2/acceptance.json",
+      "sha256": "195f0b226c716cddffe5741b8b0dc896851b8466aa8426f2cb138a64ba1d4a49",
+      "unchanged": true
+    }
+  ],
+  "scope": "Retain accepted BASE. Assess frozen gate criteria and twelve journeys against executed evidence through f6; do not grant acceptance to later preload/mounting optimization.",
+  "status": "SOURCE_BOUND_TECHNICAL_EVIDENCE_RECONCILED_WITH_EXPLICIT_PRODUCT_AND_EXTERNAL_PENDING",
+  "evidence": {
+    "BASE": {
+      "source": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "status": "ACCEPTED_RETAINED",
+      "ref": "docs/specs/atlas-2/execution/BASE.md",
+      "scope": "Do not reopen B01-B08; audit only downstream consumers and changed contracts."
+    },
+    "C11-core": {
+      "testedSnapshot": "d40ac161ecf1ab6f14fd17b640a65e2a6f33730f",
+      "run": 46569541747,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46569541747",
+      "status": "PASS",
+      "tests": 24,
+      "scope": "Native-memory resolver, host files/execution, artifacts and query/dependency cases."
+    },
+    "C12-core": {
+      "testedSnapshot": "037f3408f34b73ad388e6d1d9e152741bb4148e3",
+      "run": 46572052743,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46572052743",
+      "status": "PASS",
+      "tests": 18,
+      "scope": "Immutable results, additive workspace/native-reader preservation and reopened Session/SQLite reconciliation."
+    },
+    "C17-guides": {
+      "productSource": "0e5a82dfaf4359494a3432959be1cf1516ace5da",
+      "snapshot": "21ee59fb725afcf4e223cc9c6dd27ab3762f3507",
+      "run": 46580185913,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46580185913",
+      "status": "PASS",
+      "tests": 18,
+      "scope": "Includes four explanatory guides and sixteen bindings to real native catalogue sources; not an execution trace."
+    },
+    "R1-native": {
+      "productSource": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+      "run": 46583833594,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46583833594",
+      "status": "PASS",
+      "testsPassed": 4582,
+      "testsSkipped": 17,
+      "todo": 3,
+      "scope": "Aggregate native suite; reporter=dot, individual test source is configured rather than separately named in the receipt."
+    },
+    "R1-visual": {
+      "productSource": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+      "snapshot": "d85ca51e57331a591a4350d1837ca649973ecaad",
+      "run": 46584002903,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584002903",
+      "status": "PASS",
+      "tests": 7,
+      "review": "209 PNG hashes; 56 targeted PNGs reviewed plus independent flow390 confirmation. Native read corpus and synthetic consumer cases are identified separately.",
+      "manifest": "docs/specs/atlas-2/execution/evidence/r1-visual-review.json"
+    },
+    "R1-migration": {
+      "productSource": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+      "snapshot": "e90861fb63a257b2607520479982f6fb054d9a0a",
+      "run": 46584007061,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46584007061",
+      "status": "PASS",
+      "tests": 1,
+      "scope": "Authentic new UI write → old UI1 read → V2 return, same native key/hash/facts/gen/CAS, one draft and one emit."
+    },
+    "R2-native": {
+      "productSource": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "snapshot": "faff9c117bc2bcf2094fcd832b5300c75044f2e6",
+      "run": 46587042787,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587042787",
+      "status": "PASS",
+      "testsPassed": 4583,
+      "testsSkipped": 17,
+      "todo": 3,
+      "scope": "Native typecheck, thirteen guards and complete configured Vitest suite; dot reporter has no separate named-case receipts."
+    },
+    "R2-boundary": {
+      "productSource": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "snapshot": "3400b52103c47cacb7e56e1eb58d2f9f80375aff",
+      "run": 46587045659,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587045659",
+      "status": "PASS",
+      "tests": 1,
+      "assertions": 67,
+      "scope": "Official producer twice; eighteen installed output hashes; before=first=second."
+    },
+    "R2-core": {
+      "productSource": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "snapshot": "8f595cf9f9cd490795c90ebeb1ecc0842cff671f",
+      "run": 46587049789,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587049789",
+      "status": "FAIL",
+      "testsPassed": 13,
+      "testsFailed": 1,
+      "assertions": 128,
+      "scope": "Three host execution and ten query cases passed. Own positive prepare now succeeds but execution fails on persisted preview digest; no publication PASS."
+    },
+    "R2-appbrowser": {
+      "productSource": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "snapshot": "8ce468c96c3647f37ab66febb73181d1c0971afe",
+      "run": 46587052229,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+      "status": "PASS",
+      "tests": 17,
+      "assertions": 77,
+      "scope": "Three combined type gates, five governed-decision UI, three dialog and six query-data cases."
+    },
+    "R2-route": {
+      "productSource": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "snapshot": "df2839335a49a8d81adc9ca1010b20f1bdef80dc",
+      "run": 46587055416,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587055416",
+      "status": "PASS",
+      "tests": 19,
+      "assertions": 77,
+      "scope": "Six parsers, ten legacy URL/alias/idempotence transitions and three investigation state cases."
+    },
+    "R2-migration": {
+      "productSource": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "snapshot": "e2b4e5c8d484ce0592fce584b4a1d7123751c5d3",
+      "run": 46587165797,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587165797",
+      "status": "PASS",
+      "tests": 1,
+      "scope": "Native authored write; old URL→V2; key/hash/context/history and unchanged facts/gen/CAS; does not execute old UI1."
+    },
+    "R2-budgets": {
+      "productSource": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "snapshot": "f75fb72b5b8ba78c5d4bf4f1bea5805324b63566",
+      "run": 46587169292,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587169292",
+      "status": "PASS_DECLARED_PROFILE",
+      "ref": "docs/specs/atlas-2/execution/evidence/r2-budgets-review.json",
+      "scope": "133 source files; 20+40+40 samples; renderer Paint; p95 1418.093/32.747/37.207 ms versus 2000/100/500 ms."
+    },
+    "R2-visual": {
+      "productSource": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "snapshot": "dabc75eb5901cc33cf243a1a4bf48b3b33197dc1",
+      "run": 46587162824,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587162824",
+      "status": "PASS",
+      "scope": "Updated router/workspace; result is not inferred from R1.",
+      "tests": 7,
+      "review": "209 PNG hashes checked; five focused R2 screenshots reviewed.",
+      "ref": "r2-visual-review/review.json"
+    },
+    "UX-FIND": {
+      "status": "EXTERNAL_PENDING",
+      "protocol": "docs/specs/atlas-2/execution/UX-FIND.md",
+      "plannedSessions": 5,
+      "completedSessions": 0,
+      "scope": "Two fixed tasks, at least four of five per task within 240 seconds, no hints; not a new code gate."
+    },
+    "C21-core": {
+      "productSource": "c2dd4067ced88149ef344109ecf0d5c0af297f99",
+      "snapshot": "464f125d1184fdd93456737b7e8e566301687874",
+      "run": 46587764063,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587764063",
+      "status": "PASS",
+      "tests": 14,
+      "assertions": 147,
+      "scope": "Three real host admission/reconciliation cases, ten query cases and named positive real native Own publication. Same Core production/test bytes reused at f6."
+    },
+    "C21-types": {
+      "productSource": "c2dd4067ced88149ef344109ecf0d5c0af297f99",
+      "snapshot": "4ef0d00e95e98842c123caec5fce19fd31582736",
+      "run": 46588172675,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588172675",
+      "status": "PASS",
+      "tests": 3
+    },
+    "C22-visual": {
+      "productSource": "f6d98e09b589113ab4534feba07a364849d4637f",
+      "snapshot": "4118a758e8e9b0c0656d5f5ab30e886f4f948823",
+      "run": 46588667026,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+      "status": "PASS",
+      "tests": 7,
+      "ref": "c22-visual-review/review.json",
+      "review": "209 PNG hashes,101 navigation states and16 focused final PNGs; zero unexpected errors. One declared rename-conflict console error in1440/light is preserved."
+    },
+    "R3-budgets": {
+      "productSource": "f6d98e09b589113ab4534feba07a364849d4637f",
+      "snapshot": "4fe6d7141b42b36b1286763a1545cdab20d7e2c8",
+      "run": 46589112026,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46589112026",
+      "status": "FAIL_INITIAL_FIXED_BUDGET",
+      "ref": "docs/specs/atlas-2/execution/evidence/r3-budgets-review.json",
+      "scope": "100 samples retained. Initial p95 2114.093>2000; selection93.204<=100 and cachedScope52.764<=500. Hardware changed; failure is not waived."
+    },
+    "R2-whole": {
+      "productSource": "4cf4064d36f5d99e40e0bc3fed5b68d6c358a4e9",
+      "run": 46587172624,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587172624",
+      "status": "INCOMPLETE_RUNNER_SHUTDOWN",
+      "artifacts": 0
+    },
+    "C22-whole": {
+      "productSource": "f6d98e09b589113ab4534feba07a364849d4637f",
+      "run": 46588673535,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588673535",
+      "status": "INCOMPLETE_RUNNER_SHUTDOWN",
+      "artifacts": 0,
+      "ref": "c22-whole-checkout-results.json"
+    }
+  },
+  "unchangedSourceChecks": [
+    {
+      "historicalSnapshotOrSource": "d40ac161ecf1ab6f14fd17b640a65e2a6f33730f",
+      "currentEquivalentLocal": "d1330ff064fde4b750480435c3bbd227b3600272",
+      "paths": [
+        "packages/core/src/atlas-host-memory.ts",
+        "packages/core/test/atlas-host-memory.test.ts",
+        "packages/core/src/atlas-host.ts",
+        "packages/core/src/atlas-host-store.ts"
+      ],
+      "changedPaths": [],
+      "sameBytes": true
+    },
+    {
+      "historicalSnapshotOrSource": "037f3408f34b73ad388e6d1d9e152741bb4148e3",
+      "currentEquivalentLocal": "d1330ff064fde4b750480435c3bbd227b3600272",
+      "paths": [
+        "packages/core/src/atlas-workspace.ts",
+        "packages/core/test/atlas-workspace.test.ts",
+        "packages/core/test/atlas-workspace-migration.test.ts",
+        "packages/core/src/atlas-host.ts",
+        "packages/core/src/atlas-host-store.ts"
+      ],
+      "changedPaths": [],
+      "sameBytes": true
+    },
+    {
+      "historicalSnapshotOrSource": "0e5a82dfaf4359494a3432959be1cf1516ace5da",
+      "currentEquivalentLocal": "d1330ff064fde4b750480435c3bbd227b3600272",
+      "paths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/flow-data.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/flow-native.test.ts"
+      ],
+      "changedPaths": [],
+      "sameBytes": true
+    }
+  ],
+  "gates": [
+    {
+      "id": "AT2-G01",
+      "contractExpected": [
+        "manifestId muda quando uma fonte consumida muda; horário/apresentação não definem identidade.",
+        "Cache distingue manifesto e operação; não usa apenas Git HEAD ou OwnSnapshot.",
+        "Resultado salvo anterior é preservado; reexecução produz outro registro."
+      ],
+      "fixture": [
+        {
+          "id": "manifest-fixed-head",
+          "spec": "Mesmo HEAD; alterar conhecimento/Own consumidos e depois somente o índice. Manter resultado salvo anterior e operações normalizadas identificadas."
+        }
+      ],
+      "status": "PASS_CONTRACTED_PROFILE",
+      "applicableEvidence": [
+        "BASE",
+        "R1-native",
+        "C12-core",
+        "R2-native",
+        "R2-boundary",
+        "R2-core",
+        "R2-appbrowser",
+        "R1-visual",
+        "R2-visual",
+        "C22-visual",
+        "C21-core"
+      ],
+      "sourcePaths": [
+        "modules/atlas/boundary/test/read-manifest.test.ts",
+        "modules/atlas/packages/adapter-io/test/surface-read-manifest.test.ts",
+        "modules/atlas/packages/adapter-io/test/surface-verify-read.test.ts",
+        "packages/core/test/atlas-workspace.test.ts",
+        "packages/app-shell/test-browser/atlas-query-data.test.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-capture.extensions.ts"
+      ],
+      "R2Delta": "Native regenerated boundary is qualified; immutable-storage implementation is byte-identical to C12. R2 browser query-data/types passed; canonical routing needs the R2 visual consumer result.",
+      "remainingGap": "R2 native/boundary, unchanged C12 storage, R2 query-data and C21 query projection compose with C22 lifecycle consumers. No newly demonstrated identity or immutability gap.",
+      "limits": [
+        "Frozen acceptance.json PENDING describes the original contract, not current execution state.",
+        "Core-query synthetic transport verdicts are composed with native captured-SCIP proof; they are not a live oracle experiment."
+      ],
+      "historicalR2Assessment": {
+        "status": "TECHNICAL_PROOF_RETAINED_R2_CONSUMER_REQUALIFICATION",
+        "R2Delta": "Native regenerated boundary is qualified; immutable-storage implementation is byte-identical to C12. R2 browser query-data/types passed; canonical routing needs the R2 visual consumer result.",
+        "remainingGap": "No new identity/storage defect found; qualified R2 visual receipt still pending at this audit cut."
+      },
+      "currentSourceDelta": "C21 Core correction and C22 active-tab visibility are executed. Subsequent preload/first-visit mounting needs its own affected consumer/performance evidence.",
+      "classification": "GATE_SUPPORTED_IN_CONTRACTED_PROFILE"
+    },
+    {
+      "id": "AT2-G02",
+      "contractExpected": [
+        "Universo, extração, travessia e apresentação são informados separadamente.",
+        "Lacuna que pode esconder consumidor impede complete; primitiveCoverage continua identificado como sinal da primitiva.",
+        "Ocultar intermediário, paginar ou agregar não altera o alcance analítico; caminhos continuam justificáveis."
+      ],
+      "fixture": [
+        {
+          "id": "coverage-gaps",
+          "spec": "Referência de alvo desconhecido fora da closure conhecida capaz de esconder consumidor, região não extraída e intermediário oculto apenas por filtro visual."
+        }
+      ],
+      "status": "PASS_INITIAL_CONTRACTED_FIXTURES",
+      "applicableEvidence": [
+        "BASE",
+        "R1-native",
+        "R2-native",
+        "R2-boundary",
+        "R1-visual",
+        "R2-visual",
+        "C22-visual"
+      ],
+      "sourcePaths": [
+        "modules/atlas/packages/adapter-io/test/workspace-impact.test.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/model.test.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts"
+      ],
+      "R2Delta": "R2 native suite covers configured unknown-outside-closure, unsupported-region and hide-intermediate/pagination fixtures; inclusions and normalized operation remain identical. R2 routing is the changed consumer boundary.",
+      "remainingGap": "Unknown target outside closure, unsupported region and presentation-only hidden intermediate are covered by the passed configured native suite; C22 presentation passes. Four-layer impact integration is a separate remaining PLAN §6 capability.",
+      "limits": [
+        "Native suite dot reporter establishes aggregate PASS with included unskipped cases; it is not a named per-case receipt.",
+        "Synthetic browser witnesses prove presentation only."
+      ],
+      "historicalR2Assessment": {
+        "status": "NATIVE_GATE_EVIDENCE_PASS_CONSUMER_REQUALIFICATION",
+        "R2Delta": "R2 native suite covers configured unknown-outside-closure, unsupported-region and hide-intermediate/pagination fixtures; inclusions and normalized operation remain identical. R2 routing is the changed consumer boundary.",
+        "remainingGap": "No newly demonstrated G02 defect. Preserve declared partial coverage and separately record unsupported historical orientation/context layers."
+      },
+      "currentSourceDelta": "C21 Core correction and C22 active-tab visibility are executed. Subsequent preload/first-visit mounting needs its own affected consumer/performance evidence.",
+      "classification": "GATE_SUPPORTED_IN_CONTRACTED_PROFILE"
+    },
+    {
+      "id": "AT2-G03",
+      "contractExpected": [
+        "Nenhum testemunho declara A → B → C como caminho observado.",
+        "Cada ImpactInclusion identifica causa, camada, manifesto, lado da revisão, testemunho e cobertura.",
+        "Composição, dependência de código e conhecimento permanecem causas distintas; deduplicação visual conserva explicações."
+      ],
+      "fixture": [
+        {
+          "id": "cross-revision-path",
+          "spec": "A → B somente na base; B → C somente no destino; incluir também ancestral de composição, consumidor de código e caso afetado somente por conhecimento."
+        }
+      ],
+      "status": "PASS_INITIAL_CONTRACTED_FIXTURES",
+      "applicableEvidence": [
+        "R1-native",
+        "R2-native",
+        "R2-boundary",
+        "R1-visual",
+        "R2-visual",
+        "C22-visual"
+      ],
+      "sourcePaths": [
+        "modules/atlas/packages/adapter-io/test/workspace-impact.test.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts"
+      ],
+      "R2Delta": "Configured native fixture isolates A→B in base and B→C in head, validates every witness edge against its revision, and distinguishes removals/fact versions/composition. R2 requalifies the compiled native producer and changed route consumer.",
+      "remainingGap": "Single-revision witnesses, causes and deduplication are covered by native suite and C22 consumer. No false cross-revision path is accepted. Orientation/context correlation remains separate product work.",
+      "limits": [
+        "Initial five causes are implemented. No claim that orientation pack history or Session correlation is inferred from structural closure."
+      ],
+      "historicalR2Assessment": {
+        "status": "NATIVE_GATE_EVIDENCE_PASS_CONSUMER_REQUALIFICATION",
+        "R2Delta": "Configured native fixture isolates A→B in base and B→C in head, validates every witness edge against its revision, and distinguishes removals/fact versions/composition. R2 requalifies the compiled native producer and changed route consumer.",
+        "remainingGap": "No new cross-revision witness defect found; R2 visual consumer receipt pending."
+      },
+      "currentSourceDelta": "C21 Core correction and C22 active-tab visibility are executed. Subsequent preload/first-visit mounting needs its own affected consumer/performance evidence.",
+      "classification": "GATE_SUPPORTED_IN_CONTRACTED_PROFILE"
+    },
+    {
+      "id": "AT2-G04",
+      "contractExpected": [
+        "origin-bound entrega o fold/contexto anunciado da tentativa escolhida; governança atual aparece separada.",
+        "current-memory exige escolha explícita; vínculo ausente ou ambíguo impede origin-bound.",
+        "Recibo liga nova sessão e entrega ao operationId; repetição/reconciliação não cria segunda sessão."
+      ],
+      "fixture": [
+        {
+          "id": "origin-bound-attempts",
+          "spec": "Duas tentativas da mesma tarefa e seat com folds/contextos distintos, memória posterior, origem ausente ou ambígua e repetição/reconciliação do mesmo operationId."
+        }
+      ],
+      "status": "PASS_COMPOSED_CONTRACTED_PROFILE",
+      "applicableEvidence": [
+        "C11-core",
+        "C12-core",
+        "R2-core",
+        "R1-visual",
+        "R2-visual",
+        "C22-visual",
+        "C21-core"
+      ],
+      "sourcePaths": [
+        "packages/core/test/atlas-host-memory.test.ts",
+        "packages/core/test/atlas-host-execution.test.ts",
+        "packages/core/src/atlas-host-memory.ts",
+        "packages/core/src/atlas-host.ts",
+        "packages/core/src/atlas-host-store.ts"
+      ],
+      "R2Delta": "No source delta in the resolver, host composer or store relative to C11/C12. R2 repeated the three generic host execution/admission cases; origin-mode route aliases are in R2 route tests.",
+      "remainingGap": "Retained C11 native attempt-specific prompt proof plus unchanged host composition, C12 real SQLite recovery and C21 real admission/reconciliation qualify the contracted behavior. Not a single live browser experiment with two historical attempts; no model completion is claimed.",
+      "limits": [
+        "Native memory events/record logs/context archives are real; Session history lookup in the attempt-selection fixture is controlled.",
+        "Composition evidence: exact origin prompt from two attempts, explicit current-memory/ambiguous-origin refusal, shared host copies that prompt, real SQLite admission and idempotent recovery. It is not one live browser run of both historical attempts.",
+        "Session start:false establishes durable admission, not model completion."
+      ],
+      "historicalR2Assessment": {
+        "status": "QUALIFIED_BY_RETAINED_NATIVE_MEMORY_AND_SHARED_HOST_COMPOSITION",
+        "R2Delta": "No source delta in the resolver, host composer or store relative to C11/C12. R2 repeated the three generic host execution/admission cases; origin-mode route aliases are in R2 route tests.",
+        "remainingGap": "No new G04 defect demonstrated. Own file-preview digest failure is a distinct materialization path with files; do not mark the whole Core run PASS."
+      },
+      "currentSourceDelta": "C21 Core correction and C22 active-tab visibility are executed. Subsequent preload/first-visit mounting needs its own affected consumer/performance evidence.",
+      "classification": "GATE_SUPPORTED_IN_CONTRACTED_PROFILE"
+    },
+    {
+      "id": "AT2-UX-TARGET",
+      "contractExpected": [
+        "scope, selection, impactOrigin e preparationTarget permanecem distintos.",
+        "Seleção de B não altera origem A nem preparationTarget; a prévia explicita o alvo e permite escolha deliberada.",
+        "Rascunho preserva origem; atualização de composição é explícita; retorno restaura contexto sem reexecutar automaticamente.",
+        "Alvo anunciado corresponde ao pacote e ao recibo de entrega."
+      ],
+      "fixture": [
+        {
+          "id": "target-after-inspection",
+          "spec": "Investigar impacto de A; selecionar B; abrir fato/ownership; preparar contexto e voltar. Incluir mudança de escopo/revisão com rascunho aberto."
+        }
+      ],
+      "status": "PASS_COMPOSED_CONTRACTED_PROFILE",
+      "applicableEvidence": [
+        "BASE",
+        "R2-route",
+        "R2-core",
+        "R1-visual",
+        "R2-visual",
+        "C22-visual",
+        "C21-core"
+      ],
+      "sourcePaths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/state.test.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/navigation-transition.test.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-capture.journeys.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-capture.impact-host.ts",
+        "packages/core/test/atlas-host-execution.test.ts"
+      ],
+      "R2Delta": "R2 19 route/state cases pass: A scope/B selection/C target separation; ownership return; preparedRead preserved through scope change; legacy aliases retain prepared target. Shared host validates exact prepared digest/prompt/member placement.",
+      "remainingGap": "R2 route/state cases preserve A/B/C and preparedRead; C21 exact native prompt/digest/member admission plus C22 preview/recovery lifecycle support target identity. Later mounting optimization must retain visited state.",
+      "limits": [
+        "UI lifecycle/recovery fixtures are synthetic. Real host admission is separately executed; explicit composition is required when stating gate evidence."
+      ],
+      "historicalR2Assessment": {
+        "status": "STATE_AND_HOST_PROOF_PASS_R2_VISUAL_REQUALIFICATION",
+        "R2Delta": "R2 19 route/state cases pass: A scope/B selection/C target separation; ownership return; preparedRead preserved through scope change; legacy aliases retain prepared target. Shared host validates exact prepared digest/prompt/member placement.",
+        "remainingGap": "No new target drift defect found; final consumer requalification waits for R2 visual and later tab-layout delta qualification."
+      },
+      "currentSourceDelta": "C21 Core correction and C22 active-tab visibility are executed. Subsequent preload/first-visit mounting needs its own affected consumer/performance evidence.",
+      "classification": "GATE_SUPPORTED_IN_CONTRACTED_PROFILE"
+    },
+    {
+      "id": "AT2-MIG-WRITE",
+      "contractExpected": [
+        "IDs, navegação e dados são preservados, sem repetir efeitos ou duplicar eventos.",
+        "Formato novo sem consumidor anterior permanece preservado e é ignorado com segurança.",
+        "Formato existente alterado tem leitura compatível, adaptador ou recuperação executável antes da ativação.",
+        "Uma prova pode atender várias telas do mesmo formato; não se desfazem eventos imutáveis."
+      ],
+      "fixture": [
+        {
+          "id": "write-then-rollback",
+          "spec": "Um caso representativo por formato persistido alterado: escrita válida pela porta autoritativa, retorno à interface anterior e leitura/navegação. Sem alteração, caso representativo da porta afetada."
+        }
+      ],
+      "status": "PASS_DECLARED_REPRESENTATIVE_FORMATS",
+      "applicableEvidence": [
+        "C12-core",
+        "R1-migration",
+        "R2-migration",
+        "R2-route",
+        "R2-core",
+        "C22-visual",
+        "C21-core"
+      ],
+      "sourcePaths": [
+        "packages/core/test/atlas-workspace-migration.test.ts",
+        "packages/core/test/atlas-host-execution.test.ts",
+        "packages/core/test/atlas-host-publication.test.ts",
+        "packages/app-shell/e2e/orchestra/atlas-v2-migration.spec.ts"
+      ],
+      "R2Delta": "R2 removes the duplicate production renderer and proves old URL/ID/context/history compatibility after the same real native fact write. R1 preserves genuine previous-interface execution. New atlas-ui/v1 and Session SQLite cases retain C12 evidence.",
+      "remainingGap": "R1 genuine old UI read after native write is retained; R2 qualifies renderer removal with old URLs/IDs/history. C12 additive-storage/SQLite evidence and C21 positive native Own publication close the identified affected ports. No legacy UI is simulated.",
+      "limits": [
+        "Reusing one representative by unchanged format follows PLAN §17. Do not rerun or relabel V2 as the old renderer."
+      ],
+      "historicalR2Assessment": {
+        "status": "REPRESENTATIVE_FORMATS_PROVEN_PUBLICATION_PORT_STILL_FAILS",
+        "R2Delta": "R2 removes the duplicate production renderer and proves old URL/ID/context/history compatibility after the same real native fact write. R1 preserves genuine previous-interface execution. New atlas-ui/v1 and Session SQLite cases retain C12 evidence.",
+        "remainingGap": "Positive Own publication remains FAIL on R2 due extra native receipt field in the captured preview being stripped by the wire schema; correction awaits a new source/run."
+      },
+      "currentSourceDelta": "C21 Core correction and C22 active-tab visibility are executed. Subsequent preload/first-visit mounting needs its own affected consumer/performance evidence.",
+      "classification": "GATE_SUPPORTED_IN_CONTRACTED_PROFILE"
+    },
+    {
+      "id": "AT2-UX-FIND",
+      "contractExpected": [
+        "Em cada tarefa, pelo menos quatro de cinco pessoas encontram objeto e evidência corretos em até 240 segundos, sem orientação.",
+        "Registrar tempo, intervenções e confusões; resultado é formativo, não estatística universal.",
+        "Meta só muda por revisão explícita anterior à avaliação."
+      ],
+      "fixture": [
+        {
+          "id": "findability-corpus",
+          "spec": "Seis objetos reais: nome técnico, dois arquivos homônimos, componente compartilhado e objeto sem fatos; corpus/protocolo fixados em BASE."
+        }
+      ],
+      "status": "EXTERNAL_PENDING_FIVE_REAL_SESSIONS",
+      "applicableEvidence": [
+        "BASE",
+        "UX-FIND"
+      ],
+      "sourcePaths": [
+        "docs/specs/atlas-2/execution/UX-FIND.md",
+        "docs/specs/atlas-2/execution/UX-FIND.sessions.template.json"
+      ],
+      "R2Delta": "None: corpus/protocol remain fixed. Technical source/UI qualification does not execute the human tasks.",
+      "remainingGap": "Five formative sessions with two fixed tasks remain absent. This is the existing contract requirement, not an additional code gate.",
+      "limits": [
+        "Only the existing contract requirement applies; no extra user approval or additional external gate is introduced."
+      ],
+      "historicalR2Assessment": {
+        "status": "EXTERNAL_PENDING_FIVE_REAL_SESSIONS",
+        "R2Delta": "None: corpus/protocol remain fixed. Technical source/UI qualification does not execute the human tasks.",
+        "remainingGap": "Five participant sessions and their two task results are still absent."
+      },
+      "currentSourceDelta": "C21 Core correction and C22 active-tab visibility are executed. Subsequent preload/first-visit mounting needs its own affected consumer/performance evidence.",
+      "classification": "EXTERNAL_PENDING"
+    }
+  ],
+  "journeys": [
+    {
+      "number": 1,
+      "journey": "Encontrar uma unidade e aprofundar",
+      "contractCriterion": "Nó, arquivo e relação acessíveis; voltar restaura o contexto.",
+      "status": "TECHNICAL_BEHAVIOR_SUPPORTED",
+      "applicableEvidence": [
+        "BASE",
+        "R1-visual",
+        "R2-route",
+        "R2-visual",
+        "C22-visual"
+      ],
+      "proof": "Nó/relação por teclado, mapa↔lista, fato→fonte→retorno no corpus nativo e no consumidor sintético.",
+      "R2Delta": "Roteamento canônico/frame único; aguardar recibo visual R2.",
+      "remainingGapOrLimit": "Native/synthetic keyboard, map/list, relation/source and return plus R2 routing and C22 visual pass. Human purpose finding remains separate.",
+      "historicalR2Assessment": {
+        "status": "TECHNICAL_BASE_AND_R1_VALID_R2_CONSUMER_PENDING",
+        "R2Delta": "Roteamento canônico/frame único; aguardar recibo visual R2.",
+        "remainingGapOrLimit": "Encontrabilidade por finalidade continua no gate humano separado."
+      },
+      "currentSourceDelta": "C22 validates f6 presentation. Preload/first-visit mounting is later unqualified work; preserve scoped prior evidence and recheck only affected behavior."
+    },
+    {
+      "number": 2,
+      "journey": "Entender ownership",
+      "contractCriterion": "Responsável, política, briefing e publicação explicados sem confusão.",
+      "status": "TECHNICAL_BEHAVIOR_SUPPORTED",
+      "applicableEvidence": [
+        "BASE",
+        "R1-visual",
+        "R2-native",
+        "R2-core",
+        "R2-visual",
+        "C22-visual",
+        "C21-core"
+      ],
+      "proof": "Documento nativo identifica responsável, política, briefing e cobertura; publicação tem preview/etapas distintas.",
+      "R2Delta": "Fechamento de drill agora prepara; escrita positiva falha no digest do preview.",
+      "remainingGapOrLimit": "C21 closes real positive Own publication; C22 distinguishes responsibility/policy/briefing, verified preview and materialization. No Git publication or model completion claim.",
+      "historicalR2Assessment": {
+        "status": "DOCUMENT_PROOF_VALID_PUBLICATION_EFFECT_PENDING",
+        "R2Delta": "Fechamento de drill agora prepara; escrita positiva falha no digest do preview.",
+        "remainingGapOrLimit": "Publicação Own ainda precisa recibo positivo após correção, sem confundir com leitura do documento."
+      },
+      "currentSourceDelta": "C22 validates f6 presentation. Preload/first-visit mounting is later unqualified work; preserve scoped prior evidence and recheck only affected behavior."
+    },
+    {
+      "number": 3,
+      "journey": "Investigar impacto de um objeto",
+      "contractCriterion": "Caminho justificativo, alcance e cobertura verificáveis.",
+      "status": "INITIAL_BEHAVIOR_SUPPORTED_FULL_IMPACT_LAYERS_PENDING",
+      "applicableEvidence": [
+        "R1-native",
+        "R2-native",
+        "R1-visual",
+        "R2-visual",
+        "C22-visual"
+      ],
+      "proof": "Consumidores com testemunho, ciclos e cobertura multidimensional; filtro não muda análise.",
+      "R2Delta": "Boundary nativa requalificada; consumidor sob router novo.",
+      "remainingGapOrLimit": "Code/knowledge reach and coverage pass. Affected orientation and delivery-history correlation are not integrated in the impact report, even when sources could exist.",
+      "historicalR2Assessment": {
+        "status": "TECHNICAL_PROOF_VALID_R2_CONSUMER_PENDING",
+        "R2Delta": "Boundary nativa requalificada; consumidor sob router novo.",
+        "remainingGapOrLimit": "Correlação de orientação/contexto históricos não é implementada por este relatório; limitação explícita, sem afirmar suporte às quatro camadas."
+      },
+      "currentSourceDelta": "C22 validates f6 presentation. Preload/first-visit mounting is later unqualified work; preserve scoped prior evidence and recheck only affected behavior."
+    },
+    {
+      "number": 4,
+      "journey": "Comparar uma mudança",
+      "contractCriterion": "Base/destino, removidos, arestas e conhecimento considerados.",
+      "status": "INITIAL_BEHAVIOR_SUPPORTED_FULL_IMPACT_LAYERS_PENDING",
+      "applicableEvidence": [
+        "R2-native",
+        "R2-boundary",
+        "R1-visual",
+        "R2-visual",
+        "C22-visual"
+      ],
+      "proof": "Base/destino isolados, removidos, deltas de conhecimento e caminhos locais à revisão; diff não lê working tree como revisão histórica.",
+      "R2Delta": "R2 produtor compilado e roteamento de inspeção.",
+      "remainingGapOrLimit": "Revision isolation, removed objects/relations, knowledge and justified witnesses pass. Full orientation/context correlation is still product work under PLAN §6.",
+      "historicalR2Assessment": {
+        "status": "TECHNICAL_PROOF_VALID_R2_CONSUMER_PENDING",
+        "R2Delta": "R2 produtor compilado e roteamento de inspeção.",
+        "remainingGapOrLimit": "Mesma limitação histórica das camadas orientation/context; G02/G03 não são invalidados."
+      },
+      "currentSourceDelta": "C22 validates f6 presentation. Preload/first-visit mounting is later unqualified work; preserve scoped prior evidence and recheck only affected behavior."
+    },
+    {
+      "number": 5,
+      "journey": "Consultar uma regra",
+      "contractCriterion": "Resposta ligada a fato, autoridade e evidência.",
+      "status": "TECHNICAL_BEHAVIOR_SUPPORTED",
+      "applicableEvidence": [
+        "BASE",
+        "R1-visual",
+        "R2-core",
+        "R2-appbrowser",
+        "R2-visual",
+        "C22-visual",
+        "C21-core"
+      ],
+      "proof": "Quadro consulta aponta fato, autoridade e fonte; corpus nativo transmite fatos governados reais.",
+      "R2Delta": "Query-data/types passaram; nova navegação requer consumidor visual.",
+      "remainingGapOrLimit": "Native facts/authority and C21 query projection compose with R2 query-data and C22 question→plan→explicit execution→source presentation. Provider generation is controlled in the UI fixture.",
+      "historicalR2Assessment": {
+        "status": "TECHNICAL_PROOF_VALID_R2_CONSUMER_PENDING",
+        "R2Delta": "Query-data/types passaram; nova navegação requer consumidor visual.",
+        "remainingGapOrLimit": "Sem lacuna técnica nova demonstrada; planejamento por modelo em fixtures não é inferência de provedor ao vivo."
+      },
+      "currentSourceDelta": "C22 validates f6 presentation. Preload/first-visit mounting is later unqualified work; preserve scoped prior evidence and recheck only affected behavior."
+    },
+    {
+      "number": 6,
+      "journey": "Verificar uma afirmação",
+      "contractCriterion": "Proven, refuted ou abstain compatível com o resultado do mecanismo.",
+      "status": "TECHNICAL_BEHAVIOR_SUPPORTED",
+      "applicableEvidence": [
+        "BASE",
+        "R2-native",
+        "R2-core",
+        "R2-appbrowser",
+        "C22-visual",
+        "C21-core"
+      ],
+      "proof": "SCIP consumido e manifesto nativos; adaptador conserva proven/refuted/abstain; raiz explicitamente não suportada.",
+      "R2Delta": "R2 repetiu três veredictos no Core e boundary gerada.",
+      "remainingGapOrLimit": "Configured native captured-SCIP tests plus C21 three-verdict adapter cases preserve proven/refuted/abstain. Unsupported root verification is explicitly refused, not silently widened.",
+      "historicalR2Assessment": {
+        "status": "COMPOSED_NATIVE_ORACLE_AND_ADAPTER_PROOF_VALID",
+        "R2Delta": "R2 repetiu três veredictos no Core e boundary gerada.",
+        "remainingGapOrLimit": "Nenhum veredicto sintético é apresentado como prova nativa; não foi observada nova lacuna."
+      },
+      "currentSourceDelta": "C22 validates f6 presentation. Preload/first-visit mounting is later unqualified work; preserve scoped prior evidence and recheck only affected behavior."
+    },
+    {
+      "number": 7,
+      "journey": "Revisar e ratificar",
+      "contractCriterion": "Efeito real registrado, sem alterar estados não comprovados.",
+      "status": "TECHNICAL_BEHAVIOR_SUPPORTED",
+      "applicableEvidence": [
+        "R2-native",
+        "R2-boundary",
+        "R2-appbrowser",
+        "R1-visual",
+        "R2-visual",
+        "R2-migration",
+        "C22-visual",
+        "C21-core"
+      ],
+      "proof": "Decisão governada recusa observação alterada, preserva formulário e separa admitido/recusado; fato autorado real passa porta nativa.",
+      "R2Delta": "Nova precondição expectedHash qualificada; tipo do teste corrigido; consumidor sob router novo.",
+      "remainingGapOrLimit": "R2 native decision precondition, boundary,5browser decision cases,3dialog cases, C22 mixed outcomes and actual migration write compose; synthetic outcomes never replace native authority.",
+      "historicalR2Assessment": {
+        "status": "TECHNICAL_DECISION_PROOF_PASS",
+        "R2Delta": "Nova precondição expectedHash qualificada; tipo do teste corrigido; consumidor sob router novo.",
+        "remainingGapOrLimit": "Recibo visual R2 completa requalificação de promoção mista; sem nova lacuna demonstrada."
+      },
+      "currentSourceDelta": "C22 validates f6 presentation. Preload/first-visit mounting is later unqualified work; preserve scoped prior evidence and recheck only affected behavior."
+    },
+    {
+      "number": 8,
+      "journey": "Partir de uma tela",
+      "contractCriterion": "Relações até a implementação com origem e lacunas visíveis.",
+      "status": "TECHNICAL_BEHAVIOR_SUPPORTED_HUMAN_FINDING_EXTERNAL",
+      "applicableEvidence": [
+        "C17-guides",
+        "R1-visual",
+        "R2-route",
+        "R2-visual",
+        "UX-FIND",
+        "C22-visual"
+      ],
+      "proof": "Mapa de tela conserva objetos/fontes/proveniência e lacunas; ações 390px legíveis no R1.",
+      "R2Delta": "Router/frame e posteriormente aba ativa visível são os deltas de apresentação.",
+      "remainingGapOrLimit": "C22 screen source/mapping and narrow layout pass. Five real human sessions remain necessary for the second finding task.",
+      "historicalR2Assessment": {
+        "status": "TECHNICAL_SCREEN_PROOF_VALID_HUMAN_FINDABILITY_PENDING",
+        "R2Delta": "Router/frame e posteriormente aba ativa visível são os deltas de apresentação.",
+        "remainingGapOrLimit": "Segunda tarefa UX-FIND depende das cinco sessões; não se substitui por screenshots."
+      },
+      "currentSourceDelta": "C22 validates f6 presentation. Preload/first-visit mounting is later unqualified work; preserve scoped prior evidence and recheck only affected behavior."
+    },
+    {
+      "number": 9,
+      "journey": "Seguir um fluxo",
+      "contractCriterion": "Cada passo inspecionável e classificação correta da narrativa.",
+      "status": "TECHNICAL_BEHAVIOR_SUPPORTED",
+      "applicableEvidence": [
+        "C17-guides",
+        "C12-core",
+        "R1-visual",
+        "R2-visual",
+        "C22-visual"
+      ],
+      "proof": "Quatro guias/16 fontes reais, classificação explanatory, pausar/inspecionar/retornar, salvar e fontes distintas.",
+      "R2Delta": "Fonte dos guias/mapeamento não mudou; router/frame e aba ativa precisam requalificação visual.",
+      "remainingGapOrLimit": "C17 four guides/16 native source bindings remain unchanged; C22 pause/inspect/return, saved flow and distinct source destinations pass. Explanatory animation is not execution evidence.",
+      "historicalR2Assessment": {
+        "status": "TECHNICAL_GUIDE_AND_FLOW_PROOF_VALID",
+        "R2Delta": "Fonte dos guias/mapeamento não mudou; router/frame e aba ativa precisam requalificação visual.",
+        "remainingGapOrLimit": "Nenhuma alegação de execução observada é feita pelos guias explicativos."
+      },
+      "currentSourceDelta": "C22 validates f6 presentation. Preload/first-visit mounting is later unqualified work; preserve scoped prior evidence and recheck only affected behavior."
+    },
+    {
+      "number": 10,
+      "journey": "Comparar código e proposta",
+      "contractCriterion": "Fonte planejada distinta da implementação e correspondências explícitas.",
+      "status": "TECHNICAL_BEHAVIOR_SUPPORTED",
+      "applicableEvidence": [
+        "C12-core",
+        "R1-visual",
+        "R2-appbrowser",
+        "R2-visual",
+        "C22-visual"
+      ],
+      "proof": "Declaração planejada, correspondência sugerida/aceita, ator/motivo, salvar/reabrir e comparação distinguem fonte/código.",
+      "R2Delta": "Roteamento alterado; schemas e persistência idênticos aos já qualificados.",
+      "remainingGapOrLimit": "Real Atlas starter proposal is pinned to AT2-R1 and source refs; C22 explicit suggested→human-declared accepted mapping, save/reopen and planned-vs-code distinctions pass.",
+      "historicalR2Assessment": {
+        "status": "TECHNICAL_PROPOSAL_PROOF_VALID_R2_CONSUMER_PENDING",
+        "R2Delta": "Roteamento alterado; schemas e persistência idênticos aos já qualificados.",
+        "remainingGapOrLimit": "Sem lacuna técnica nova demonstrada; fixture sintética não ratifica produção."
+      },
+      "currentSourceDelta": "C22 validates f6 presentation. Preload/first-visit mounting is later unqualified work; preserve scoped prior evidence and recheck only affected behavior."
+    },
+    {
+      "number": 11,
+      "journey": "Entregar e retomar contexto",
+      "contractCriterion": "Pacote, validação, entrega e sessão ligados a recibos reais.",
+      "status": "TECHNICAL_BEHAVIOR_SUPPORTED_BY_COMPOSITION",
+      "applicableEvidence": [
+        "C11-core",
+        "C12-core",
+        "R2-core",
+        "R2-route",
+        "R1-visual",
+        "R2-visual",
+        "C22-visual",
+        "C21-core"
+      ],
+      "proof": "Preparação, prompt/digest/alvo, admissão Session real, repetição/reconciliação SQLite; retomada por tentativa preserva memória histórica.",
+      "R2Delta": "R2 host admission continua13casosPASS dentro do runFAIL; publicação local é o caso restante.",
+      "remainingGapOrLimit": "C21 native package validation, exact prompt and real Session admission/retry plus retained C11 origin resolver and C22 recovery UI qualify supported host behavior. Start request is not model completion.",
+      "historicalR2Assessment": {
+        "status": "CONTEXT_AND_RESUME_COMPOSITION_VALID_OWN_EFFECT_PENDING",
+        "R2Delta": "R2 host admission continua13casosPASS dentro do runFAIL; publicação local é o caso restante.",
+        "remainingGapOrLimit": "Materialização Own precisa fechar; start:false não comprova conclusão de modelo."
+      },
+      "currentSourceDelta": "C22 validates f6 presentation. Preload/first-visit mounting is later unqualified work; preserve scoped prior evidence and recheck only affected behavior."
+    },
+    {
+      "number": 12,
+      "journey": "Retomar investigação salva",
+      "contractCriterion": "Revisão e resultado preservados; nova execução não reescreve o anterior.",
+      "status": "TECHNICAL_BEHAVIOR_SUPPORTED",
+      "applicableEvidence": [
+        "C12-core",
+        "R2-appbrowser",
+        "R1-visual",
+        "R2-visual",
+        "C22-visual"
+      ],
+      "proof": "Save/rename não altera objeto; concorrência usa expectedRevision; reexecução cria registro ligado; export/reabertura preservam anterior.",
+      "R2Delta": "Persistência é byte-idêntica a C12; router/frame novo requalifica consumidor.",
+      "remainingGapOrLimit": "Unchanged C12 immutable storage plus R2 data cases and C22 save/rename/reopen/linked-rerun/export/source-return qualify history preservation; new execution does not replace prior result.",
+      "historicalR2Assessment": {
+        "status": "IMMUTABILITY_AND_LINEAGE_PROOF_VALID_R2_CONSUMER_PENDING",
+        "R2Delta": "Persistência é byte-idêntica a C12; router/frame novo requalifica consumidor.",
+        "remainingGapOrLimit": "Sem nova lacuna de persistência demonstrada; aguardando recibo visual R2."
+      },
+      "currentSourceDelta": "C22 validates f6 presentation. Preload/first-visit mounting is later unqualified work; preserve scoped prior evidence and recheck only affected behavior."
+    }
+  ],
+  "implementationLimits": [
+    {
+      "id": "IMPACT-HISTORICAL-LAYERS",
+      "classification": "PRODUCT_CAPABILITY_NOT_IMPLEMENTED",
+      "contract": "PLAN §6 four layers and §19 capability integration; CONTRACTS §2 only allows absence when required composition sources/receipts are actually unavailable.",
+      "observed": "impact-report.ts unconditionally lists orientation/context unavailable; AtlasImpactInclusion.layer is code|knowledge; AtlasImpact.run returns native report without joining host receipts.",
+      "paths": [
+        "modules/atlas/packages/adapter-io/src/surface/impact-report.ts",
+        "modules/atlas/packages/adapter-io/src/surface/types-impact.ts",
+        "packages/core/src/atlas-impact.ts"
+      ],
+      "initialWP": "The five initial causes and frozen G02/G03 fixtures are fulfilled in the qualified profile. This narrower success does not implement the full promised four-layer capability.",
+      "remaining": "Integrate version-bound orientation composition and relevant delivered-context receipts when sources exist; preserve unavailable for genuinely absent sources. No inference from graph closure, current preparation or session completion.",
+      "noNewGate": true,
+      "doesNotReopenBASE": true
+    },
+    {
+      "id": "SUPPORTED_PROFILE_LIMITS",
+      "classification": "EXPLICITLY_SUPPORTED_LIMITATIONS",
+      "items": [
+        "Partial indexing and unresolved external imports remain visible; no universal extraction/completeness claim.",
+        "A missing or ambiguous historical origin refuses origin-bound; current-memory requires a separate explicit choice.",
+        "Local Own materialization does not commit/push/open a PR.",
+        "Delivered Session means durable message admission; requested start is not completed model execution.",
+        "Root verification is explicitly unsupported by the qualified native scope rather than rewritten to an empty scope.",
+        "Historical orientation/context is unavailable when its required version-specific source or receipt is genuinely absent. This does not justify unconditional unavailability in all cases."
+      ]
+    }
+  ],
+  "remainingConcreteWork": [
+    {
+      "kind": "PRODUCT_PERFORMANCE",
+      "item": "Correct and execute the initial navigation budget regression on the next product candidate; R3 f6 p95=2114.093ms is a real failure. Keep2000/100/500 and all samples.",
+      "evidence": "R3-budgets"
+    },
+    {
+      "kind": "PRODUCT_CAPABILITY",
+      "item": "Implement the contracted orientation and delivered-context impact correlation; the current unconditional unavailable report does not satisfy full PLAN §6/§19.",
+      "evidence": "IMPACT-HISTORICAL-LAYERS"
+    },
+    {
+      "kind": "AFFECTED_DELTA_QUALIFICATION",
+      "item": "Preload and first-visit mounting must preserve saved and unsaved visited-area state, semantic readiness, UI identities and applicable consumer checks. No unexecuted optimization result is inferred."
+    },
+    {
+      "kind": "INCOMPLETE_EXPERIMENT",
+      "item": "Whole-checkout experiment has two runner-shutdown attempts and zero artifacts. Diagnose/complete its existing protocol without labeling shutdown as product performance failure or PASS."
+    },
+    {
+      "kind": "EXTERNAL",
+      "item": "Run exactly the existing five UX-FIND formative sessions with two fixed tasks, times and interventions. No new external gate."
+    }
+  ],
+  "wholeCheckoutPerformance": {
+    "status": "INCOMPLETE_NO_MEASUREMENT",
+    "evidence": [
+      "R2-whole",
+      "C22-whole"
+    ],
+    "limits": "No recoverable p95 or C01–C06/C05 findability corpus observation; does not replace the133-file Paint profile or human tasks."
+  },
+  "recommendedOtherRegistryBindings": [
+    {
+      "registry": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "workPackage": "AT2-EXP-CATALOG",
+      "recommendedTechnicalClassification": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE",
+      "evidenceIds": [
+        "BASE",
+        "R2-route",
+        "C22-visual"
+      ],
+      "evidenceRefs": [
+        "docs/specs/atlas-2/execution/BASE.md",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587055416",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026"
+      ],
+      "note": "Canonical identity, no-facts states, relation/source, keyboard and retained context; R3 performance stays a separate real failure.",
+      "ownership": "Recommendation only; root edits these registries."
+    },
+    {
+      "registry": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "workPackage": "AT2-EXP-FIND",
+      "recommendedTechnicalClassification": "EXTERNAL_PENDING",
+      "evidenceIds": [
+        "BASE",
+        "UX-FIND"
+      ],
+      "evidenceRefs": [
+        "docs/specs/atlas-2/execution/BASE.md",
+        "docs/specs/atlas-2/execution/UX-FIND.md"
+      ],
+      "note": "Protocol is fixed; no participant session is recorded. Do not require fresh BASE or invent an extra human review.",
+      "ownership": "Recommendation only; root edits these registries."
+    },
+    {
+      "registry": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "workPackage": "AT2-KNOW-LIBRARY",
+      "recommendedTechnicalClassification": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE",
+      "evidenceIds": [
+        "R2-native",
+        "R2-boundary",
+        "R2-appbrowser",
+        "C22-visual",
+        "R2-migration"
+      ],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587042787",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587045659",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587165797"
+      ],
+      "note": "Real governed fact port and review preconditions compose with consumer library/forms/refusal outcomes.",
+      "ownership": "Recommendation only; root edits these registries."
+    },
+    {
+      "registry": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "workPackage": "AT2-KNOW-OWNERSHIP",
+      "recommendedTechnicalClassification": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE",
+      "evidenceIds": [
+        "C21-core",
+        "C22-visual"
+      ],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587764063",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026"
+      ],
+      "note": "Native document/verified pack and actual local materialization; retain limited effect boundary.",
+      "ownership": "Recommendation only; root edits these registries."
+    },
+    {
+      "registry": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "workPackage": "AT2-ORQ-VIEWS",
+      "recommendedTechnicalClassification": "TECHNICAL_ACCEPTANCE_BY_COMPOSITION",
+      "evidenceIds": [
+        "C11-core",
+        "C12-core",
+        "C21-core",
+        "C22-visual"
+      ],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46569541747",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46572052743",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587764063",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026"
+      ],
+      "note": "Memory/host recovery, real admission and C22 operations surfaces. No model-completion claim.",
+      "ownership": "Recommendation only; root edits these registries."
+    },
+    {
+      "registry": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "workPackage": "AT2-NAR-SCREEN-VIEW",
+      "recommendedTechnicalClassification": "TECHNICAL_ACCEPTANCE_HUMAN_FINDING_SEPARATE",
+      "evidenceIds": [
+        "BASE",
+        "C22-visual",
+        "UX-FIND"
+      ],
+      "evidenceRefs": [
+        "docs/specs/atlas-2/execution/BASE.md",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "docs/specs/atlas-2/execution/UX-FIND.md"
+      ],
+      "note": "Consumer mapping/source and responsive geometry passed. Human task outcome remains absent.",
+      "ownership": "Recommendation only; root edits these registries."
+    },
+    {
+      "registry": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "workPackage": "AT2-NAR-ADVERSARIAL",
+      "recommendedTechnicalClassification": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE",
+      "evidenceIds": [
+        "R2-appbrowser",
+        "C22-visual"
+      ],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026"
+      ],
+      "note": "Guarded modal forms, conflict/refusal, pending recovery and focus/identity states; preserve expected console conflict.",
+      "ownership": "Recommendation only; root edits these registries."
+    },
+    {
+      "registry": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "workPackage": "AT2-INV-ARTIFACT-FINISH",
+      "recommendedTechnicalClassification": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE",
+      "evidenceIds": [
+        "C12-core",
+        "R2-appbrowser",
+        "C22-visual"
+      ],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46572052743",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026"
+      ],
+      "note": "Immutable object and concurrent label update, save/reopen/linked rerun/export; persistent backend bytes unchanged.",
+      "ownership": "Recommendation only; root edits these registries."
+    },
+    {
+      "registry": "docs/specs/atlas-2/execution/work-packages/impact.json",
+      "workPackage": "AT2-INV-IMPACT",
+      "recommendedTechnicalClassification": "INITIAL_G02_G03_ACCEPTED_FULL_LAYER_INTEGRATION_PENDING",
+      "evidenceIds": [
+        "R2-native",
+        "R2-boundary",
+        "C22-visual"
+      ],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587042787",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587045659",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026"
+      ],
+      "note": "Bind ten configured native risk cases and consumer witnesses. Do not mark PLAN§6 orientation/context capability complete.",
+      "ownership": "Recommendation only; root edits these registries."
+    },
+    {
+      "registry": "docs/specs/atlas-2/execution/work-packages/change-intent.json",
+      "workPackage": "AT2-NAR-CHANGE",
+      "recommendedTechnicalClassification": "INTENTION_CONSUMER_SUPPORTED_IMPACT_LAYER_LIMIT_RETAINED",
+      "evidenceIds": [
+        "R2-native",
+        "R2-boundary",
+        "C22-visual"
+      ],
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587042787",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587045659",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026"
+      ],
+      "note": "Replace stale pending type/visual notes by exact source-bound evidence for declared intent, delta/source links and no inferred authority; retain unimplemented impact correlations.",
+      "ownership": "Recommendation only; root edits these registries."
+    }
+  ],
+  "contractUnchangedAtAudit": true
+}

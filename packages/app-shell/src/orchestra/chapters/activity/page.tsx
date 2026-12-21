@@ -114,10 +114,17 @@ export default function ActivityPage(_props: ChapterPageProps) {
             ref={filter}
             class="mx-search"
             type="search"
+            dir="auto"
             value={query()}
             aria-label={filterLabel()}
             placeholder={filterLabel()}
             onInput={(event) => setState("filters", state.tab, event.currentTarget.value)}
+            onKeyDown={(event) => {
+              if (event.key !== "Escape" || event.isComposing || !query()) return
+              event.preventDefault()
+              event.stopPropagation()
+              setState("filters", state.tab, "")
+            }}
           />
           <Show when={query()}>
             <button type="button" class="mx-btn" onClick={() => {

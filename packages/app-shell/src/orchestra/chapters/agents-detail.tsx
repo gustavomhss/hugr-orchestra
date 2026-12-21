@@ -250,7 +250,7 @@ export function AgentScreen(props: {
             <bdi>{maestro ? language.t("orchestra.nav.maestro") : props.agent.name}</bdi>
           </h2>
           <Show when={props.working !== undefined}>
-            <span class="agent-activity" data-active={props.working || undefined}>
+            <span class="agent-activity" data-active={props.working || undefined} role="status">
               {language.t(props.working ? "orchestra.agents.activity.active" : "orchestra.agents.activity.idle")}
             </span>
           </Show>
@@ -289,7 +289,7 @@ export function AgentScreen(props: {
           )}
         </For>
       </div>
-      <p class="mx-error" role="alert" hidden={!notice()}>
+      <p class="mx-error" role="alert" dir="auto" hidden={!notice()}>
         {notice()}
       </p>
       <Show when={state.loadError === "failed"}>
@@ -330,7 +330,7 @@ export function AgentScreen(props: {
           <Match when={state.tab === "configuration"}>
             <Show
               when={state.phase !== "loading"}
-              fallback={<p class="mx-note">{language.t("orchestra.agents.loadingFile")}</p>}
+              fallback={<p class="mx-note" role="status">{language.t("orchestra.agents.loadingFile")}</p>}
             >
               <fieldset class="agents-fieldset" disabled={state.saving || readOnly()}>
                 <AgentOverview
@@ -493,7 +493,7 @@ export function AgentScreen(props: {
         </Switch>
         <Show when={dirty() || state.saving}>
           <div class="agent-savebar" role="region" aria-label={language.t("orchestra.agents.unsaved")}>
-            <span>{language.t("orchestra.agents.unsaved")}</span>
+            <span role="status">{language.t("orchestra.agents.unsaved")}</span>
             <button type="button" class="mx-btn" disabled={state.saving} onClick={discard}>
               {language.t("orchestra.agents.discard")}
             </button>

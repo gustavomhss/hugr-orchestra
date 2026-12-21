@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-snapshot-cpu-function-analysis",
+  "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED",
+  "revision": "ddb34f4161b018403871a092f97b26b3c0bfd12b",
+  "bunVersion": "1.3.14",
+  "method": {
+    "self": "Only frames[0] counts as self; all twelve printed function counts match the raw first-frame counts in each profile.",
+    "inclusive": "A function/source counts at most once per trace; nested inclusive groups must not be summed.",
+    "denominators": "functions, bytecodes and raw traces have separate reported totals. All shares here use raw traces, with no conversion to milliseconds.",
+    "scope": "Only original preparatory and subsequent request profile files were processed; no product or test execution."
+  },
+  "installedSurface": {
+    "path": "modules/atlas/boundary/src/generated/surface.js",
+    "bytes": 637510,
+    "sha256": "e86a2f5557c0145079f39ba06122e5298c64e62a5dec6fc694337c9820d59919"
+  },
+  "profiles": [
+    {
+      "sequence": 0,
+      "phase": "preparation-snapshot",
+      "input": "/workspace/scratch/5df92a90bc75/r27-profile-artifacts/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-2d484-fication-production-channel-chromium/atlas-snapshot-profile-0.json",
+      "inputBytes": 415300218,
+      "inputSha256": "92640bc6978faf33925b316745d9fff228bc42e48daebeab95d87d3fa10efa59",
+      "functionReportSamples": 45179,
+      "bytecodeReportSamples": 45180,
+      "rawTraceCount": 45181,
+      "groups": {
+        "schemaParser": 647,
+        "schemaAST": 546,
+        "native": 43996,
+        "capturedSnapshot": 43996,
+        "schemaAndNative": 0,
+        "neither": 538
+      },
+      "nativeStages": {
+        "readCatalogCode": 114,
+        "other": 37,
+        "readCatalogIndex": 43264,
+        "childrenOf": 123,
+        "readCatalogCodeWitness": 56,
+        "snapshotReadManifest": 184,
+        "structuralCatalog": 218
+      },
+      "indexParts": {
+        "other": 458,
+        "artifactDigest": 11575,
+        "fromBinary": 28855,
+        "build": 2376
+      },
+      "digestOwners": {
+        "readCatalogCode": 44,
+        "readCatalogIndex": 2,
+        "readMemoryState": 1,
+        "readOrientationState": 1,
+        "readCatalogCodeWitness": 44,
+        "snapshotReadManifest": 183
+      },
+      "digestParts": {
+        "tuples": 74,
+        "canonical": 42,
+        "other": 14,
+        "hash": 145
+      },
+      "successEncodeParts": null,
+      "details": "/workspace/scratch/5df92a90bc75/r27-profile-analysis-0.json"
+    },
+    {
+      "sequence": 1,
+      "phase": "subsequent-snapshot",
+      "input": "/workspace/scratch/5df92a90bc75/r27-profile-artifacts/packages/app-shell/e2e/test-results/orchestra-atlas-snapshot-p-2d484-fication-production-channel-chromium/atlas-snapshot-profile-1.json",
+      "inputBytes": 89232740,
+      "inputSha256": "154a7fb37d3077b5da1e311133818dff91b0163f94f390c1cc5f214f44977684",
+      "functionReportSamples": 6037,
+      "bytecodeReportSamples": 6038,
+      "rawTraceCount": 6039,
+      "groups": {
+        "schemaParser": 3981,
+        "schemaAST": 3784,
+        "native": 1998,
+        "capturedSnapshot": 1997,
+        "schemaAndNative": 0,
+        "neither": 60
+      },
+      "nativeStages": {
+        "readCatalogCode": 136,
+        "other": 34,
+        "readCatalogIndex": 267,
+        "childrenOf": 290,
+        "readCatalogCodeWitness": 126,
+        "snapshotReadManifest": 563,
+        "structuralCatalog": 581
+      },
+      "indexParts": {
+        "other": 4,
+        "artifactDigest": 263
+      },
+      "digestOwners": {
+        "readCatalogCode": 80,
+        "readCatalogIndex": 1,
+        "readMemoryState": 2,
+        "readOrientationState": 1,
+        "readCatalogCodeWitness": 102,
+        "snapshotReadManifest": 563,
+        "identifyReadManifest": 1
+      },
+      "digestParts": {
+        "tuples": 255,
+        "canonical": 75,
+        "other": 14,
+        "hash": 406
+      },
+      "successEncodeParts": {
+        "SchemaAST": 3783,
+        "JSON.stringify": 174,
+        "TextEncoder.encode": 23
+      },
+      "details": "/workspace/scratch/5df92a90bc75/r27-profile-analysis-1.json"
+    }
+  ],
+  "finding": "Subsequent snapshot: HTTP success encoding contains 3980 of 6039 raw stacks; 3783 are SchemaAST validation/transformation, 174 JSON.stringify, 23 text encoding. Native frames occupy 1998 non-overlapping stacks. Preparation is dominated by one-time captured SCIP decoding and artifact identity.",
+  "limits": [
+    "One preparatory and one subsequent request; no latency percentile or expected normal-run speedup follows from these sample counts.",
+    "Instrumented envelopes and raw sample timestamp spans are not normal HTTP timings.",
+    "The diagnostic checkout adds profiling source files and indexes 8741 documents; it is not a byte-identical normal benchmark corpus.",
+    "SchemaAST frames establish validation/transformation cost, not an extra generic-JSON traversal; typed AST structure is preserved by toCodecJson."
+  ]
+}

@@ -32,6 +32,8 @@ const OutputProcess = Schema.Struct({
   started: Schema.Number,
   output: Schema.String,
   written: Schema.Number,
+  executionTimedOut: Schema.Literal(true).pipe(Schema.optional),
+  stopConfirmed: Schema.Boolean.pipe(Schema.optional),
 })
 
 const layer = Layer.effectDiscard(
@@ -55,15 +57,19 @@ const layer = Layer.effectDiscard(
               started: info.started,
               output: info.output,
               written: info.written,
+              executionTimedOut: info.executionTimedOut,
+              stopConfirmed: info.stopConfirmed,
             }
           }).pipe(Effect.mapError((error) => new ToolFailure({ message: error.message }))),
       }),
       [nameWait]: Tool.make({
-        description: "Wait for a background process to finish.",
+        description: "Wait for a background process to finish. The wait timeout does not stop a job; executionTimedOut reports its execution deadline.",
         input: InputWait,
         output: Schema.Struct({
           id: Schema.String,
           timedOut: Schema.Boolean,
+          executionTimedOut: Schema.Literal(true).pipe(Schema.optional),
+          stopConfirmed: Schema.Boolean.pipe(Schema.optional),
           output: Schema.String.pipe(Schema.optional),
         }),
         execute: (input, context) =>
@@ -72,6 +78,8 @@ const layer = Layer.effectDiscard(
             return {
               id: input.id,
               timedOut: result.timedOut,
+              executionTimedOut: result.info?.executionTimedOut,
+              stopConfirmed: result.info?.stopConfirmed,
               output: result.info?.output,
             }
           }),

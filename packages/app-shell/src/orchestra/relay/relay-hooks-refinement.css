@@ -6,6 +6,7 @@
 }
 .hk-actions {
   display: flex;
+  min-inline-size: 0;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
@@ -34,6 +35,9 @@
   min-block-size: 100px;
   padding: 18px;
 }
+.wf-lrow.hk:active:where(:not(:has(:is(button, a, input, select):active))) {
+  background: var(--orchestra-overlay-pressed);
+}
 .wf-lrow.hk:focus-visible {
   outline-offset: -3px;
 }
@@ -44,11 +48,14 @@
 .wf-lrow.hk .mx-grow > strong {
   font-size: var(--orchestra-font-size-lg);
   line-height: 1.4;
+  font-family: var(--mx-emphasis);
+  overflow-wrap: anywhere;
 }
 .wf-lrow.hk .mx-grow > small {
   max-inline-size: 66ch;
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 .wf-lrow.hk .wf-badges {
   align-self: start;
@@ -78,6 +85,7 @@
   margin: 0;
   line-height: 1.55;
   overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 .hk-state small.hk-stale {
   display: flex;
@@ -87,11 +95,15 @@
   color: var(--mx-warm);
 }
 .hk-state .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
   min-block-size: 30px;
   padding-inline: 8px;
 }
 .hk-template-heading {
   margin-block-start: 36px;
+  min-inline-size: 0;
 }
 .wf-tpl-grid.hk-templates {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -106,9 +118,12 @@
   gap: 12px;
 }
 .hk-templates .mx-card-top h3 {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin-block-start: 4px;
   font-size: var(--orchestra-font-size-lg);
   line-height: 1.45;
+  font-family: var(--mx-emphasis);
 }
 .hk-templates .mx-mark {
   flex: none;
@@ -130,6 +145,8 @@
 .hk-empty > p {
   max-inline-size: 58ch;
   margin-inline: auto;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .hk-query-status {
@@ -144,6 +161,8 @@
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.6;
+  flex-wrap: wrap;
+  min-inline-size: 0;
 }
 .hk-query-status > .wf-ic {
   flex: none;
@@ -155,7 +174,11 @@
   overflow-wrap: anywhere;
 }
 .hk-query-status > .mx-btn {
-  flex: none;
+  flex: 0 1 auto;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
 }
 .hk-query-status.mx-error {
   border-color: color-mix(in srgb, var(--mx-bad) 26%, transparent);
@@ -185,6 +208,8 @@
 }
 .hk-damaged p,
 .hk-damaged small {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin: 0;
 }
 .hk-damaged small {
@@ -199,11 +224,14 @@
   margin-block-start: 6px;
 }
 .hk-order {
+  container: hook-order / inline-size;
   display: grid;
   gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
 }
 .hk-order li {
   display: flex;
@@ -213,6 +241,13 @@
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-md);
   background: var(--mx-raised);
+  min-inline-size: 0;
+}
+.hk-order li > .mx-badge {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .hk-order li:focus-within {
   border-color: var(--mx-rim);
@@ -221,6 +256,8 @@
   min-inline-size: 20px;
   color: var(--mx-dim);
   font: 500 var(--orchestra-font-size-sm) var(--mx-sans);
+  flex: none;
+  font-variant-numeric: tabular-nums;
 }
 .hk-order-name {
   flex: 1;
@@ -253,9 +290,10 @@
   align-items: flex-start;
   gap: 10px;
   margin-block-end: 18px;
+  min-inline-size: 0;
 }
 .hk-activity-hook {
-  min-inline-size: 180px;
+  min-inline-size: min(180px, 100%);
   margin: 0;
 }
 .hk-activity-filters .wf-range {
@@ -285,10 +323,14 @@
 }
 .hk-activity-time {
   white-space: normal;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 .hk-session-link {
   display: block;
   margin-block-start: 4px;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
 }
 .hk-activity-row .wf-actions {
   align-self: start;
@@ -297,6 +339,8 @@
 /* Local sample results never imply publication, installation or a real decision. */
 .hk-test {
   display: grid;
+  min-inline-size: 0;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 .hk-test > .mx-field,
@@ -311,11 +355,12 @@
 }
 .hk-test-result {
   margin-block-start: 6px;
-  padding: 18px;
+  padding: clamp(12px, 3cqi, 18px);
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-lg);
   background: var(--mx-raised);
   box-shadow: var(--mx-card-shadow);
+  min-inline-size: 0;
 }
 .hk-test-result-head {
   display: flex;
@@ -333,8 +378,12 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
+.hk-test-result-head > div {
+  min-inline-size: 0;
+}
 .hk-test-result-head p {
   margin: 4px 0 0;
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.6;
@@ -361,11 +410,14 @@
   color: var(--mx-strong);
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.6;
+  flex-wrap: wrap;
 }
 .hk-test-node {
   overflow-wrap: anywhere;
 }
 .hk-test-branch {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   padding: 1px 6px;
   border-radius: var(--orchestra-radius-xs);
   background: var(--mx-soft);
@@ -384,9 +436,11 @@
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-md);
   background: var(--mx-soft);
+  min-inline-size: 0;
 }
 .hk-test-message h3 {
   margin: 0 0 6px;
+  overflow-wrap: anywhere;
 }
 .hk-test-message p {
   margin: 0;
@@ -460,5 +514,69 @@
   }
   .hk-activity-filters .wf-range {
     inline-size: 100%;
+  }
+}
+
+/* Local simulation evidence is readable without changing its result or status. */
+.hk-test-path { min-inline-size: 0; }
+.hk-test-result-head > div { flex: 1; }
+.hk-order .mx-btn { flex: none; }
+@container hook-order (max-width: 400px) {
+  .hk-order li {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) 36px 36px;
+    gap: 8px;
+    padding: 10px;
+  }
+  .hk-order-n {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+  }
+  .hk-order-name {
+    grid-column: 2 / -1;
+    grid-row: 1;
+  }
+  .hk-order li > .mx-badge {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+  }
+  .hk-order button.mx-btn.icon[data-move] {
+    box-sizing: border-box;
+    inline-size: 36px;
+    min-inline-size: 36px;
+    min-block-size: 36px;
+    grid-row: 2;
+  }
+  .hk-order button[data-move="up"] { grid-column: 3; }
+  .hk-order button[data-move="down"] { grid-column: 4; }
+}
+
+.hk-activity-time .hk-session-link {
+  min-block-size: 28px;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.hk-test-path .wf-ic:dir(rtl),
+.hk-activity-row .wf-actions .wf-ic:dir(rtl) {
+  transform: scaleX(-1);
+}
+@container hook-activity (max-width: 420px) {
+  .hk-activity-filters .hk-activity-hook {
+    inline-size: 100%;
+  }
+  .hk-activity-filters .wf-range > button {
+    flex: 1 1 108px;
+    min-block-size: 36px;
+    justify-content: center;
+    white-space: normal;
+  }
+  .hk-activity-filters > .mx-link {
+    min-block-size: 36px;
+  }
+  .hk-activity-row {
+    padding: 12px 10px;
   }
 }

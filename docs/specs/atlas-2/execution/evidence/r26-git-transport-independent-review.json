@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_STATIC_TRANSPORT_PROPOSAL_DRAFT_NOT_APPLIED_NOT_EXECUTED",
+  "createdAt": "2026-12-02T04:40:46.605553+00:00",
+  "source": {
+    "commit": "c59cb563c05ee71973576d755157bf38edf0e771",
+    "tree": "6d00ea4e2f1c7de4ad62f19e223797c106800453",
+    "snapshot": "1da6ea38816df4978e119c12c02989fe7bf2f228",
+    "runId": 46808206719
+  },
+  "scope": {
+    "repoEditsByReviewer": false,
+    "localProductTestTypecheckBuildExecution": false,
+    "ciDispatch": false,
+    "publication": false,
+    "authority": "Scratch proposal only; parent reviews/applies. NATIVE-1 is excluded and remains unapplied."
+  },
+  "directEvidence": {
+    "binding": {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-binding.json",
+      "bytes": 2285,
+      "sha256": "2c71f65abcde7d71a9775d88fb62417df2d2432c5450b9d274474b9e8e5065de"
+    },
+    "terminal": {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-api-terminal.json",
+      "bytes": 1497,
+      "sha256": "bc0bed0f6c3b5120f14cc1c323fe5801f364e9f6e4e1ebd43d90836f166ba80a"
+    },
+    "log": {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-job.log",
+      "bytes": 116057,
+      "sha256": "61c54c5c74e214612b29aa629b4f4f35b87d38e023a882c6a5ff815ef11ca47e"
+    },
+    "nativeReceipt": {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-receipt.json",
+      "bytes": 9304,
+      "sha256": "1c0c8b350f16e18d559614097bc4a9abdf3dd12c8bee8e8cc998125cfe107813"
+    },
+    "partialReceipt": {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-partial-receipt.json",
+      "bytes": 1922,
+      "sha256": "aa26466e66d6ae098db1d4e88041c984b63526568dfb54b47dad66176375b815"
+    },
+    "nativeState": "blocked",
+    "runtime": {
+      "bun": "1.3.14",
+      "node": "24.3.0",
+      "platform": "linux",
+      "architecture": "x64"
+    },
+    "error": "Error: spawnSync git ENOBUFS (stdout or stderr buffer reached maxBuffer size limit)\n    at spawnSync (node:child_process:256:35)\n    at execFileSync (node:child_process:264:54)\n    at git (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts:461:10)\n    at serveAtlas (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts:320:28)\n    at processTicksAndRejections (native:7:39)",
+    "cleanup": {
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyGeneratedIndexRemoved": true
+    },
+    "partialState": "setup-not-ready",
+    "phase": "corpus-audit after HTTP snapshot, before native ready emission/browser sampling",
+    "failingExpression": "receipt.trackedFiles = git(directory, [\"ls-files\", \"-z\"]).split(\"\\0\").filter(Boolean).length",
+    "linesAtSource": {
+      "call": 320,
+      "helper": 461
+    },
+    "oldHelper": "execFileSync(\"git\", args, { cwd: directory, encoding: \"utf8\", stdio: [\"ignore\", \"pipe\", \"pipe\"] }).trim()",
+    "interpretation": "Concrete capture ENOBUFS, not evidence of product latency. Preserve this run as original failure and do not turn it into NATIVE-1 evidence."
+  },
+  "listingSize": {
+    "source": {
+      "method": "Read-only git ls-tree --full-tree -r --name-only -z C59; no checkout/test execution",
+      "paths": 17540,
+      "bytes": 1048659,
+      "overOneMiB": 83,
+      "sha256": "5b354a63a162af6741ebfcc89be5a698675c8caad09aa875761dfacd9916e28c",
+      "artifact": {
+        "path": "/workspace/scratch/2d1e0de37a31/r25c-source-tracked-nul.bin",
+        "bytes": 1048659,
+        "sha256": "5b354a63a162af6741ebfcc89be5a698675c8caad09aa875761dfacd9916e28c"
+      }
+    },
+    "snapshotDerived": {
+      "basis": "Binding shows only added .ci-run.json: path plus NUL = 13 bytes. Derived expected clean-index enumeration, not a local read of the unavailable snapshot tree.",
+      "paths": 17541,
+      "bytes": 1048672,
+      "overOneMiB": 96,
+      "sha256": "9aecc6423cae159d736a79f5a1bfb550007e8f583689b578f29ac39dd09f7992",
+      "artifact": {
+        "path": "/workspace/scratch/2d1e0de37a31/r25c-snapshot-tracked-nul-derived.bin",
+        "bytes": 1048672,
+        "sha256": "9aecc6423cae159d736a79f5a1bfb550007e8f583689b578f29ac39dd09f7992"
+      }
+    },
+    "captureLimit": "Node-compatible pipe default 1024*1024 bytes; Bun receipt directly names maxBuffer overflow."
+  },
+  "proposal": {
+    "patch": {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-git-transport-proposed.patch",
+      "bytes": 5560,
+      "sha256": "72a6b78f5aee40bae06fa6ed55e0e1ed5d375288e92117cdb68dd463366d6519"
+    },
+    "draftRoot": "/workspace/scratch/2d1e0de37a31/r25c-git-transport-draft",
+    "files": [
+      {
+        "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+        "oldBytes": 21996,
+        "oldSha256": "2094d8c5da6264fdd8707354023f82ce6c147e312ef80b161363ab9d34158e64",
+        "draftBytes": 22540,
+        "draftSha256": "45161ecfe33ede0df1d330604fc509deb8ab708376dea63aaff20d6697dfb253"
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/atlas/atlas-native-git.test.ts",
+        "oldBytes": 0,
+        "oldSha256": null,
+        "draftBytes": 2623,
+        "draftSha256": "148ff105651535ac4fa7c8448a95e98979d8d39c7a788bcf195ef4e23f5b3521"
+      },
+      {
+        "path": "packages/app-shell/package.json",
+        "oldBytes": 4441,
+        "oldSha256": "cdf55c785266063d70303f800c765898f6d56f3b102885a2fc9df13e33415cee",
+        "draftBytes": 4490,
+        "draftSha256": "eff53943d2cfbfb8d8b8585e5de6ef13cb730cdbf9851ecb3f69848dc3afd8c7"
+      }
+    ],
+    "helper": "Same synchronous Git executable/args/cwd/environment, ignored stdin, piped UTF-8 stderr and nonzero exception. Redirect only stdout to an exclusive mode-0600 file in unique os.tmpdir() directory outside this Actions checkout, close fd after execFileSync, read complete UTF-8 bytes, retain trim(), remove owned directory in finally.",
+    "noNewMaxBufferOrCapacity": true,
+    "parserAndRemainingRuntimeTextUnchanged": true,
+    "script": "Append new regression to existing test:benchmark-transport so full package tests discover it. Existing SSE test remains.",
+    "typeCoverage": "Unchanged e2e/tsconfig.json already includes ./performance/atlas/**/*.ts.",
+    "normalSelection": "New .test.ts does not alter exact normal atlas-performance.spec.ts selection."
+  },
+  "regression": {
+    "status": "PROPOSED_NOT_EXECUTED",
+    "file": "packages/app-shell/e2e/performance/atlas/atlas-native-git.test.ts",
+    "cases": 2,
+    "platform": "Linux matching explicit runtime profile; no portability claim.",
+    "realListing": {
+      "method": "Create real isolated Git repository, write and force-stage every deterministic file, call actual runtime git helper with ls-files -z. No mock, synthetic output or shell.",
+      "paths": 1026,
+      "expectedBytes": 1198376,
+      "expectedSha256": "9ca54c2cd876397395f3a3aa786b9c8088c7e152326f7413adc3aa63ce664fd2",
+      "assertions": [
+        "Expected UTF-8 listing exceeds 1 MiB.",
+        "Entire returned string and byte count equal expected listing.",
+        "Full SHA256 matches expected SHA256.",
+        "NUL parse retains every exact expected path, including spaces and UTF-8 names."
+      ]
+    },
+    "realFailure": {
+      "command": "rev-parse --verify HEAD in a real unborn repository",
+      "assertions": [
+        "Success fails the test.",
+        "Actual thrown error has status 128 and non-whitespace captured stderr."
+      ]
+    },
+    "cleanup": "Both cases record existing atlas-performance-git-* temporary directories, then remove their own repository and require capture-directory membership restored. Helper closes fd in inner finally and deletes owned capture directory in outer finally, including command/read failures.",
+    "import": "Only git helper is imported. serveAtlas is not called; import.meta.main still guards main execution and real Core/Server imports remain inside serveAtlas.",
+    "remainingProof": "Actual fd behavior/error shape and regressions require the existing Actions Bun 1.3.14 lane; no local PASS asserted."
+  },
+  "compatibility": {
+    "inputs": [
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+        "sourceSha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+        "draftSha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+        "unchanged": true
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+        "sourceSha256": "7f33647987c76e57ab0a80a68069b9db3eb04f5c76a1d93020a8c44908634115",
+        "draftSha256": "7f33647987c76e57ab0a80a68069b9db3eb04f5c76a1d93020a8c44908634115",
+        "unchanged": true
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+        "sourceSha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a",
+        "draftSha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a",
+        "unchanged": true
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+        "sourceSha256": "7a5393cde6e2a144a48d44be8a7079958a07cf4196b2455dd9cebd5005514066",
+        "draftSha256": "7a5393cde6e2a144a48d44be8a7079958a07cf4196b2455dd9cebd5005514066",
+        "unchanged": true
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/benchmark.ts",
+        "sourceSha256": "85d43c60215a4b66bb38c66ddfbdc79c466704cbf07ce2108779a610ab8ad500",
+        "draftSha256": "85d43c60215a4b66bb38c66ddfbdc79c466704cbf07ce2108779a610ab8ad500",
+        "unchanged": true
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/playwright.config.ts",
+        "sourceSha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22",
+        "draftSha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22",
+        "unchanged": true
+      },
+      {
+        "path": ".github/workflows/test-ci.yml",
+        "sourceSha256": "30b4208140665d714aa65944a3d66c46106979d29296d4aa486c269617d01d5d",
+        "draftSha256": "30b4208140665d714aa65944a3d66c46106979d29296d4aa486c269617d01d5d",
+        "unchanged": true
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+        "sourceSha256": "2094d8c5da6264fdd8707354023f82ce6c147e312ef80b161363ab9d34158e64",
+        "draftSha256": "45161ecfe33ede0df1d330604fc509deb8ab708376dea63aaff20d6697dfb253",
+        "unchanged": false
+      },
+      {
+        "path": "script/test-ci-request.ts",
+        "sourceSha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+        "draftSha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+        "unchanged": true
+      }
+    ],
+    "unchangedCount": 8,
+    "total": 9,
+    "changedBoundInput": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+    "preserved": [
+      "Whole-checkout corpus policy and original native-store/tracked-source byte checks.",
+      "Native index plan, SCIP args/version, public snapshot values and identities.",
+      "Corpus parser/count and C05 classification.",
+      "Clock helper, trusted input, bitmap/identity checks.",
+      "Normal spec, 3 repeats x 34 x 3 operations = 306, warmups.",
+      "Serial production runner, retries 0, viewport, budgets 2000/100/500 ms, existing deadlines.",
+      "Workflow/config/driver and failure/outlier retention."
+    ],
+    "newSource": "Reobserve actual new candidate counts/manifests: the added test file is legitimately part of the whole checkout; never exclude it or reuse C59 as current corpus.",
+    "overhead": "File I/O changes preparation/cleanup overhead, not the sampled interaction procedure. No millisecond saving or target satisfaction is claimed.",
+    "errorSurface": "stderr remains piped and nonzero Git throws. stdout is file-backed rather than Error.stdout pipe data; this property is not consumed by runtime, which records error.stack/message. Filesystem failure stays a failure, never an empty successful list."
+  },
+  "rulesAndAuthorization": [
+    {
+      "path": "AGENTS.md",
+      "section": "Testing",
+      "rule": "Tests run on GitHub Actions, never on this machine.",
+      "result": "No tests/build/typecheck/product execution; static file/Git-object checks only."
+    },
+    {
+      "path": "packages/app-shell/e2e/AGENTS.md",
+      "section": "Required Reading / Suites Outside CI",
+      "rule": "Read official Playwright guidance and wire regressions into CI.",
+      "result": "Guides consulted; actual Git regression is included by package transport test script."
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/AGENTS.md",
+      "rule": "Prioritize stability, simplicity, then overhead; retain raw/lossless diagnostic data; serial production benchmark.",
+      "result": "All stdout consumed intact; normal scenario and renderer unchanged. No rule here requires additional user approval or freezes all runtime bytes."
+    },
+    {
+      "path": "script/check-spawn-imports.ts",
+      "section": "SKIPPED",
+      "rule": "Tests/fixtures/e2e are excluded from this spawning import gate.",
+      "result": "Existing child_process fixture import remains; no allowlist addition or new exception."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "jsonPointers": [
+        "/status",
+        "/corpus",
+        "/profile",
+        "/sampling",
+        "/operations",
+        "/measurement",
+        "/instrumentationCorrection"
+      ],
+      "rule": "Fixed protocol/criteria with a documented previous instrumentation correction preserving samples/budgets/clocks/corpus/warmup.",
+      "result": "Protocol file byte-identical; disclose runtime transport delta separately, without claiming 9/9 unchanged."
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/continuation-qualification.json",
+      "jsonPointer": "/publicationBlocker/resolution/continuationScope",
+      "rule": "Recorded explicit authorization covers necessary same-draft-PR corrections and change-scoped official Linux CI; no merge/deploy.",
+      "result": "No additional user confirmation gate for necessary transport correction. Parent also independently reconfirmed authorization; this agent remains scratch-only."
+    }
+  ],
+  "existingPatterns": [
+    {
+      "path": "script/test-ci.ts",
+      "location": "api: concurrent stdout/stderr Response drains with child.exited",
+      "finding": "Full streaming capture without Node execFileSync buffer. Not reused because converting current synchronous helper/callers would broaden scope."
+    },
+    {
+      "path": "script/check-spawn-imports.ts",
+      "location": "check: Bun.spawnSync git listing",
+      "finding": "No explicit maxBuffer; not selected because swapping spawn APIs/error behavior is unnecessary."
+    },
+    {
+      "scope": "Targeted packages/script/modules TS/MJS search excluding generated files",
+      "finding": "No exact existing execFileSync stdout-fd helper found. Numeric output fd is supported by primary Node/Bun docs."
+    }
+  ],
+  "primaryReferences": [
+    {
+      "url": "https://nodejs.org/download/release/v24.3.0/docs/api/child_process.html",
+      "supports": "Default maxBuffer, synchronous/nonzero behavior, numeric stdio descriptor."
+    },
+    {
+      "url": "https://bun.sh/docs/runtime/child-process",
+      "supports": "File/file-descriptor output targets; candidate Bun behavior remains to be qualified."
+    },
+    {
+      "url": "https://playwright.dev/docs/best-practices",
+      "supports": "Required guidance consulted."
+    },
+    {
+      "url": "https://playwright.dev/docs/actionability",
+      "supports": "Required guidance consulted; no wait/readiness changes."
+    },
+    {
+      "url": "https://playwright.dev/docs/test-assertions",
+      "supports": "Required guidance consulted; no assertion/timeout relaxation."
+    }
+  ]
+}

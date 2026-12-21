@@ -1,0 +1,800 @@
+{
+  "schemaVersion": 1,
+  "productSource": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+  "purpose": "Portable index of the 51 original provenance JSON members; the 1.55 MB local concatenation is not copied.",
+  "originalConcatenation": {
+    "sha256": "965f7fcc0e87bc6317ccfaf4bd65ee849961441e34d3302d2e74bbf6b821699a",
+    "bytes": 1546292,
+    "included": false
+  },
+  "sourceArtifact": {
+    "id": 15911626345,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345",
+    "archiveUrl": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15911626345/zip",
+    "sha256": "175632ebcb034a368d8b03fc7a23daf808dca043deb761f22407ed4bb8fb71a4",
+    "bytes": 236429460,
+    "zipIncluded": false,
+    "verification": "qualification/c6-ui/zip-verification.json",
+    "verified": true
+  },
+  "sourceRun": {
+    "id": 47469483592,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47469483592",
+    "conclusion": "success"
+  },
+  "manifestCount": 51,
+  "captureCount": 378,
+  "firstReadingCount": 8,
+  "manifests": [
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-activit-78462--filters-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-5571c7467bb347bcf1e114488a24ad6258cf4860.json",
+      "sha256": "17a7baf92e6bd5a8858fe4e1cb2c811d3be79c8ac882fba6fe6d297308e0e73a",
+      "bytes": 8602,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark"
+      },
+      "captureCount": 2,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-activit-8557a--outcome-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-f75ba66fa698b55457efa594ccb93cdb4d05ab66.json",
+      "sha256": "5b0ceb48f55539233a1e6a2669afa4872ff84cd87cb9d43d57a3f116437f1054",
+      "bytes": 27500,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 4,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-admissi-ea9a4--receipt-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-65fdac6525f64795e01c9b4ff247f80dbd1c7cad.json",
+      "sha256": "67d4813cf5b786ccd4e88567b35c21fa66301f7a1fe29393f822461910e4c108",
+      "bytes": 8915,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 1,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-d6e39f788bd0df5fa98530c23695347576c24721.json",
+      "sha256": "84de552417b20c4d77043ca88fb55ec2b4b8c662121897faa49607c25e23428b",
+      "bytes": 218575,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 45,
+      "firstReadingCount": 2,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-9a4aafc7b602f9704bddd24ad14521195ef9309a.json",
+      "sha256": "8564206ee0437c01763e0f429bac0f2e8dbf910d41143259a0af06dcd1d2867b",
+      "bytes": 329512,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 54,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-c969c1ffc0079eed0e679ba79ba7290d34a359e3.json",
+      "sha256": "296916a1d19ac465ce69be127892d783e0f85dbd8a83d89e901970b58ade345c",
+      "bytes": 234001,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark"
+      },
+      "captureCount": 45,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-502d7a4c1a4ef517d644f165b56506e88ba9d632.json",
+      "sha256": "e2b504e73734da28380d9a9b939f0aabc293ecdebf62b9aaefe8adbaf2094575",
+      "bytes": 218480,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark"
+      },
+      "captureCount": 45,
+      "firstReadingCount": 2,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-91ef8f4381b62fc9e9400f97c73d3e361e7441ff.json",
+      "sha256": "337c0441cb17214e41077d6eb0c2649333ecc680f373976d7f42c236ed660d89",
+      "bytes": 230630,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1024,
+        "height": 900,
+        "theme": "dark"
+      },
+      "captureCount": 45,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-eff4f-journeys-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-a71ddc4f844c2dd394cb2bf7adf8c58d67202497.json",
+      "sha256": "c1e3c0fd9cfb2c2a1e8f04ddfdd04fb679adef93bbdcdf12ec7a3bedc92635a1",
+      "bytes": 230721,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1024,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 45,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-coheren-1ddda-sing-key-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-b5804b88ea7f0dd04c764b33032a3a0ff8c7b555.json",
+      "sha256": "8bdac0f7b4d6e6e9212e155421240c6e3851e7cc4e3a959cae6eb11c0a27c788",
+      "bytes": 4335,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 1,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-coheren-23cd7--current-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-35bebe3da38f626e094d3bae6f14919acb678fef.json",
+      "sha256": "b4d41b0a86a74335f5b9dd1834bae78bc2526e96102af63bf994b23dae7125a7",
+      "bytes": 6057,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 1,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-coheren-4cb1f-ble-read-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-717edd608329f586886cc40601d48d4d33681888.json",
+      "sha256": "66942e235283483f385947a8d9599c0b927ff917c857fa6c944861d2c19323b5",
+      "bytes": 4340,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 1,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-coheren-a33df-together-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-12ec21b161433da2bcaefdb3f6238fdc8c54f475.json",
+      "sha256": "969160538d9d2e91ee63cb26c7eff778523a3ba3943061b6f4da6b7279a03790",
+      "bytes": 6513,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 1,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-2d9465bc5eca055d4d336c0b2371a19a999d1d21.json",
+      "sha256": "23e24eae7e677953296d16d623178f4b80b0d308d9a6a81fc23de4d0941bf106",
+      "bytes": 22829,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "dark",
+        "locale": "en"
+      },
+      "captureCount": 4,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-0d5c6--content-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-dd7f5ae68bc5598d266003e519b4a38550ca8db2.json",
+      "sha256": "e7a1fee03dc5f850ed2546fd118f7c19513cf44ad5ac90a6a27dce5615fc41a0",
+      "bytes": 20090,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 3,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-187a4--changed-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-c3fdeab2623eba19ae7088ae8e33ac7ef9ede60d.json",
+      "sha256": "0a12682c67cff890e8b81ab187d9c4e48b32c32b4dcab0f68bce805b9a4f370e",
+      "bytes": 9935,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 1,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-25edb--changed-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-92d862280e352584ed52b734572deb6852d8367b.json",
+      "sha256": "7ca1dafc48946cf22d7d27b0e9986e7f26ba981b01697441e8685d2f5bd5a9e0",
+      "bytes": 9919,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 1,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-8aa71-xecution-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-8102116ecbc1119efa29965cc59cf35edeedd3ac.json",
+      "sha256": "75816da82c39916b33915fe11a0271363a42d96a3ba6d420d5329430a9870723",
+      "bytes": 13411,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 2,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-b0e00-ejection-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-53ee06123b39a4479c0e439676da3b37388be06f.json",
+      "sha256": "607617686c1a225e5c4abc491649c663059ab2ddfda789d4b4cd93dff9d917a9",
+      "bytes": 14316,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 2,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-c74e2-e-closed-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-c51a04789979b780bc3d301ce7f6eb53d18d931b.json",
+      "sha256": "bfc60c1311433c5df7429f1a952bb8cab6bee443643ffb96fd6f9c1ac79c188d",
+      "bytes": 9114,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 1,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-executi-f6db4-ted-late-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-a165f99dc5e02c403624bfb9009db71b9de02f8e.json",
+      "sha256": "4de926f2b5ab161259f8e9ee42accc5cee519395d65df118293d7e05d4699b48",
+      "bytes": 15612,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 2,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-fact-re-04e79-retained-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-ae3f782a8ef94d45aa1d607d16345223d4afc072.json",
+      "sha256": "f2242e63bc7df425594d4367b97553ce48f0ec04a60398db898a754e239eb460",
+      "bytes": 7433,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 1,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-fact-re-627a3-vailable-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-1659d92e34ae27b4b9c40ae39083fb32e9137876.json",
+      "sha256": "7b0938bb76ffea038e52baee2c7c61300806e6f734dbc48ca0af31d1b6180d28",
+      "bytes": 6843,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 1,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-eac98-e-at-390-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-4e2faa74381460837517be452ec473229d1fe6db.json",
+      "sha256": "342ae1e63c3221eb18141826a3114cab035fbffbd4089a9beeb982a98f078eac",
+      "bytes": 29284,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark"
+      },
+      "captureCount": 7,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-first-u-f86ca--at-1440-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-0df961b2840ca7fe9fadcc8a82d43ef87362d3aa.json",
+      "sha256": "bdda922ae087fe50231910830a2e4788c359e575734f6f999b264ece278dacac",
+      "bytes": 31385,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 7,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-histori-1c5ca-L-origin-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-c29721954f0627b80890e0b9cde8f5c8663fc8a4.json",
+      "sha256": "46080d3b7437d64317f602a594167b6ec5d677a18597a4ae5db0aa500bab839a",
+      "bytes": 17714,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 3,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-histori-92b6d-L-origin-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-8c52e1b8cc2cc35349f59b48fbe5d50dcf5a3dd3.json",
+      "sha256": "641f6e8bfcbe013f24cfc6706de1827a761f284b96448b1c9044a8015620e535",
+      "bytes": 16553,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 3,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-40fd7--at-1440-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-63a11e1c68c6b04de24fa64dddb3b57ab80252c8.json",
+      "sha256": "daf3656c318364f94dfcdabf55b2bd053a94c3c2dea61f9c6c06a41762c95472",
+      "bytes": 18510,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 3,
+      "firstReadingCount": 1,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-inspect-792fe-a-at-390-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-c925240f1a904a35c44e3f3d4ff835b67df1d4d3.json",
+      "sha256": "513f6aa6137c349ac25ad6dc81854ffc6c4c6b9e41e2ba433fc94e863b0ce302",
+      "bytes": 14819,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 3,
+      "firstReadingCount": 1,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-4d114-t-1440px-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-e12909dc268177a28fbb9ef9a5614dc1cd685266.json",
+      "sha256": "44613007f9d6fbffe7b8efca87fdf312f2f1b38e885e3c6a3837482fa360e5a5",
+      "bytes": 7772,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 1,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-keyboar-70de7-at-390px-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-80aab84be724c8c44ebd29926ea44b8c6f1605c6.json",
+      "sha256": "25d9e2d27d461215d465c859fbe0a7f8252d12ea1b74d6dd1c0fe81655f55514",
+      "bytes": 6570,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark"
+      },
+      "captureCount": 1,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--187cc--matched-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-08543fae5c4b30b291e315edbf4aa010f67baa06.json",
+      "sha256": "77682271f8d1cb72118e9c3de59e1165f43d03e2ae5cebd6158c72c6df38ec73",
+      "bytes": 8843,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 2,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--54897-s-resume-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-985fb8fe1891709034252454f1a55474331c4371.json",
+      "sha256": "b3028c7d8b7b3dc3df304606be48893c4d186827fe392f83bc5d01f2cb317d40",
+      "bytes": 15864,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 3,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--88de8-t-1440px-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-96aebd8b9e04d5ad764b258d851ede3c54bc50a5.json",
+      "sha256": "93e49de1f22fc74b40c342068614c4f2666650a0f5e3766779a14aaacb6d39d7",
+      "bytes": 11632,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 3,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--b3f5e-s-a-file-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-5eee9579ea284102845d74b97abef7bffbd599be.json",
+      "sha256": "ecdb2588d3082b269f31183e5c704df6d06770c73bb4de7621f01e446276ba3e",
+      "bytes": 4680,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 1,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--bd738-at-390px-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-4511f4789ca826581945426eae6812c016765830.json",
+      "sha256": "a4f1f00b37b46be8e5cee06706ad9f3ed715295db746a09619a578f15ed15613",
+      "bytes": 11120,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 3,
+      "firstReadingCount": 1,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-memory--c527b--history-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-44a8c5e3fd81a20e33b9c0be09acf6de979f0540.json",
+      "sha256": "5faba2a1c78199382972df1edb402a521e014e2a6363e2d78e2cef7e4ed64e47",
+      "bytes": 11877,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 3,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-6faaa-ew-write-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-fc595565cfd7910c0750513bd1816f568fc53972.json",
+      "sha256": "353d7011c63ecf740ab100620a110cd897c313aaac93018cda3b1b5659324f83",
+      "bytes": 3589,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 1,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-82d1e-ew-files-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-16dc3188e53393fff7b4565531aa5aff6e20f1ca.json",
+      "sha256": "b9b35a81d64b205309026e6ad726264eb8c6cb12012b6276c2f030170ea12c7f",
+      "bytes": 15437,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 2,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-8c753-t-1440px-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-5118403e543f63dbf070076a6e6971087b676dcc.json",
+      "sha256": "9938bb1d71fbc71c413df5cee0062c7cb08d67d0a2a3678ecd3c948b9ee4f5d1",
+      "bytes": 19178,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 2,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-9cec6-at-390px-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-6eef0fa1f55b18b4d4537e4ad2e783ed95c11985.json",
+      "sha256": "d67e3c5067e7b9698788ac9ef1ca8c347b7e0a1b1640fe9122397ee53cbf983a",
+      "bytes": 13117,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 2,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-c9f69-ew-files-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-c956df9e3f7844cdc9af05f1c04e0c556b565b86.json",
+      "sha256": "73bd1ad81ad2f36fdd70a625de6a34e4c18c1cee96ed5425401316d20e54af35",
+      "bytes": 15302,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 2,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-f8c7e-tigation-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-030666ed33bc268d239ae672bde8ab8eb860cea0.json",
+      "sha256": "8ac8a96742581db0d769cc7717452e8752bfda1d4e8a9d6aa648a29f0461dba4",
+      "bytes": 23496,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 4,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-receipt-619b6-l-intent-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-e421025e15e42d2f27bbb5fa9459b5e431f1236d.json",
+      "sha256": "0e6d7a784eb4c9fff5b36ef694d66ac951966d9b428c23e8445776b58560b12f",
+      "bytes": 16070,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 2,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-receipt-d0dc4-delivery-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-81a471168bce10721973b409b25445e83385ade9.json",
+      "sha256": "2a45530d80b91431eece5c7c07b49aabaa34a38767eeca1403ec0147e2b18e66",
+      "bytes": 13415,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 2,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-recover-00184--context-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-8280910b3100ab28b1903f5f6a364542a66b6fb9.json",
+      "sha256": "f5a862b8f756d4b48777a6b3d2164b8cf4b74cc92038a73a05a1abddf68cb3a3",
+      "bytes": 8292,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 1440,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 1,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-recover-a0410--preview-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-88d5452a17ab897e486e173ad4a6c8b3b9721c5f.json",
+      "sha256": "0e80d3c689d58a3ac6ced55f429589ae4bd0e676d86d2787ec937e4d38cb5fa1",
+      "bytes": 5755,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "light"
+      },
+      "captureCount": 1,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-screen--429ff--binding-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-ad2ad32eb81cc88aac5411f1fed8fa24343f6b83.json",
+      "sha256": "ac94f662f44f0cec1b927e56afb85c4c32aa28c0c92b776e2b9350b9a67e0a0f",
+      "bytes": 11104,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark"
+      },
+      "captureCount": 2,
+      "firstReadingCount": 1,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-transla-3c137-d-origin-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-80d7fb016b766314bc8d31770be1d7a2dc0f4090.json",
+      "sha256": "bdb905c7d3544cceed7cb2ae12fb916f21627cfc22f7e011585b7bceef17727d",
+      "bytes": 10040,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 390,
+        "height": 844,
+        "theme": "light",
+        "locale": "en"
+      },
+      "captureCount": 2,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-transla-98687--session-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-e53d0a07aede718d032588e6373e3177084f9319.json",
+      "sha256": "4627463bf588ad224ebb6ecfe22490b293e7e0eb3078ef50cd69b83482e6667a",
+      "bytes": 14390,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 390,
+        "height": 844,
+        "theme": "light",
+        "locale": "en"
+      },
+      "captureCount": 3,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    },
+    {
+      "archiveMember": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-transla-ecd0d-identity-production-channel-chromium/attachments/Atlas-synthetic-UI-capture-provenance-12fe1c0020b5f4d0ebb02f9ea3ed60395af2d22e.json",
+      "sha256": "90b80a56ea31a926ccf108d29eb65f19eabc33d67005e9830b132e54520303ba",
+      "bytes": 6033,
+      "automation": "COMPLETED",
+      "variant": {
+        "width": 390,
+        "height": 844,
+        "theme": "light",
+        "locale": "en"
+      },
+      "captureCount": 1,
+      "firstReadingCount": 0,
+      "geometryViolationCount": 0,
+      "unexpectedEndpointCount": 0
+    }
+  ],
+  "productOrArtifactCodeExecuted": false
+}

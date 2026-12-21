@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "round": "R25",
+  "lane": "ui",
+  "source": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+  "sourceTree": "cc9c2bf8ed38edacf4d97b11efaf14de73880742",
+  "snapshot": "a0b08f6019522885f5acfc2fd31749c1ad0fac69",
+  "snapshotTree": "4f388344d59058755ead246a2fab8ba7ec04da16",
+  "snapshotParents": [
+    "b84ca98c57d067a46a89848dec4fe7c3953a6091"
+  ],
+  "snapshotFiles": [
+    {
+      "sha": "f0891d7f4c13a18b2954602723c15f8e34aac3da",
+      "filename": ".ci-run.json",
+      "status": "added",
+      "additions": 14,
+      "deletions": 0,
+      "changes": 14,
+      "blob_url": "https://github.com/gustavomhss/hugr-orchestra/blob/a0b08f6019522885f5acfc2fd31749c1ad0fac69/.ci-run.json",
+      "raw_url": "https://github.com/gustavomhss/hugr-orchestra/raw/a0b08f6019522885f5acfc2fd31749c1ad0fac69/.ci-run.json",
+      "contents_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contents/.ci-run.json?ref=a0b08f6019522885f5acfc2fd31749c1ad0fac69",
+      "patch": "@@ -0,0 +1,14 @@\n+{\n+  \"package\": \"app\",\n+  \"directory\": \"packages/app-shell\",\n+  \"packageSelector\": \"packages/app\",\n+  \"runner\": \"playwright\",\n+  \"args\": [\n+    \"e2e/orchestra/atlas-v2-inspector.spec.ts\",\n+    \"e2e/orchestra/atlas-measurement.spec.ts\"\n+  ],\n+  \"env\": {\n+    \"ORCHESTRA_CHANNEL\": \"prod\"\n+  },\n+  \"config\": \"e2e/playwright.production.config.ts\"\n+}\n\\ No newline at end of file"
+    }
+  ],
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "playwright",
+    "args": [
+      "e2e/orchestra/atlas-v2-inspector.spec.ts",
+      "e2e/orchestra/atlas-measurement.spec.ts"
+    ],
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    },
+    "config": "e2e/playwright.production.config.ts"
+  },
+  "run": {
+    "id": 46802266411,
+    "name": "test-ci",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46802266411",
+    "headSha": "a0b08f6019522885f5acfc2fd31749c1ad0fac69",
+    "headBranch": "ci-run-linux-atlasr25ui-mx5kabtw",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "attempt": 1,
+    "createdAt": "2026-12-02T03:23:55Z",
+    "updatedAt": "2026-12-02T03:23:58Z"
+  },
+  "status": "PASS_SOURCE_BOUND"
+}

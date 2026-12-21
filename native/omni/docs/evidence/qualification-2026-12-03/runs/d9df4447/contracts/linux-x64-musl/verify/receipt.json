@@ -1,0 +1,210 @@
+{
+  "schema": "hugr-omni-linux-contracts-v1",
+  "status": "pass",
+  "id": "linux-x64-musl",
+  "mode": "verify",
+  "started": "2026-12-03T16:28:59.443Z",
+  "scope": "Complete Linux target contract receipts; installed SDK and workload KPIs remain separate",
+  "actions": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "runId": "47150206972",
+    "attempt": "1",
+    "job": "packages"
+  },
+  "preparation": [
+    {
+      "runtime": "rust",
+      "receipt": {
+        "file": "rust/receipt.json",
+        "sha256": "02b4c950d636ad7119be5beccd5a20c8c9aa2ed7f0605d73fecff2876ab8e786"
+      }
+    },
+    {
+      "runtime": "node",
+      "receipt": {
+        "file": "node/receipt.json",
+        "sha256": "83031a11bcf7aef9fc896b6807a105e44732b47a3740bdda80cf80bab90e1c65"
+      }
+    },
+    {
+      "runtime": "node24",
+      "receipt": {
+        "file": "node24/receipt.json",
+        "sha256": "fcbee281711eb615785ced0ac9a5d02319ecf3dce2dffc8fea4ca3983f45af1b"
+      }
+    },
+    {
+      "runtime": "bun",
+      "receipt": {
+        "file": "bun/receipt.json",
+        "sha256": "a9660af2f73ce1dbe31fb4b124c79fc3f101057a6db37cab6804570c5bd190b8"
+      }
+    }
+  ],
+  "suites": [],
+  "source": {
+    "head": "d9df4447a6d07c7193a946df435b7216928590e0",
+    "tree": "639e4dd21d2c9c5ac0a9a7e8b99035beed58eee3",
+    "omniTree": "486a8123f7b95f39258c607f062d127a62409ec3",
+    "prefix": "native/omni"
+  },
+  "host": {
+    "os": "linux",
+    "cpu": "x64",
+    "libc": "musl",
+    "kernel": "7.0.0-1020-azure",
+    "uid": 0,
+    "euid": 0
+  },
+  "artifact": {
+    "buildReceiptSha256": "327d379184b2d2c2bfcc264146f0b99ded7cf683bbf6a69a3a753fbc5ea0d2d1",
+    "sha256": {
+      "hugr_omni.node": "b1dc856c88c976052778f5874409b52bb660de24950e625f20baa12535f0a420",
+      "hugr-omni-supervisor": "a6bc708e427d54760b8370fb5fa80fd28f3acb7a0473d6a1a60725bd3e3857c9",
+      "hugr-omni-service": "cf4720ebf67f6ac76572dd8c5fceae82f73be16158524772bf5a9550f26b4fef"
+    },
+    "binaries": {
+      "addon": {
+        "format": "elf",
+        "cpu": "x64",
+        "static": false,
+        "needed": [
+          "libgcc_s.so.1",
+          "libc.musl-x86_64.so.1"
+        ]
+      },
+      "supervisor": {
+        "format": "elf",
+        "cpu": "x64",
+        "static": true,
+        "needed": []
+      },
+      "service": {
+        "format": "elf",
+        "cpu": "x64",
+        "static": true,
+        "needed": []
+      }
+    }
+  },
+  "inventory": {
+    "rust": {
+      "files": 45,
+      "ids": [
+        "C-ENV-01.clean",
+        "C-ENV-01.inherit",
+        "C-ERR-01.not-executable",
+        "C-ERR-01.outcomes",
+        "C-ERR-02.inputs",
+        "C-EXIT-01.codes",
+        "C-EXIT-01.precedence",
+        "C-EXIT-01.signal",
+        "C-IO-01.decode",
+        "C-IO-01.lines",
+        "C-IO-01.live",
+        "C-IO-01.merge",
+        "C-IO-02.no-consumer",
+        "C-IO-02.paused",
+        "C-IO-02.single-consumer",
+        "C-IO-03.stdin",
+        "C-IO-04.hold",
+        "C-IO-04.run",
+        "C-KILL-01.tree",
+        "C-KILL-02.forced",
+        "C-KILL-02.graceful",
+        "C-KILL-03.setsid",
+        "C-PROC-01.tree",
+        "C-PTY-01.size",
+        "C-PTY-02.interact",
+        "C-PTY-03.output",
+        "C-PTY-04.tree",
+        "C-RUN-01.output-limit",
+        "C-RUN-01.result",
+        "C-RUN-01.timeout-after-exit",
+        "C-SPAWN-01.child-path",
+        "C-SPAWN-01.no-path",
+        "C-SPAWN-02.args",
+        "C-SPAWN-02.verbatim-unix",
+        "C-SPAWN-03.relative",
+        "C-TMO-01.tree",
+        "C-TMO-02.abort"
+      ]
+    },
+    "ts": {
+      "files": 45,
+      "ids": [
+        "C-ENV-01.clean",
+        "C-ENV-01.inherit",
+        "C-ERR-01.not-executable",
+        "C-ERR-01.outcomes",
+        "C-ERR-02.inputs",
+        "C-ERR-02.numbers",
+        "C-EXIT-01.codes",
+        "C-EXIT-01.precedence",
+        "C-EXIT-01.signal",
+        "C-IO-01.decode",
+        "C-IO-01.lines",
+        "C-IO-01.live",
+        "C-IO-01.merge",
+        "C-IO-02.no-consumer",
+        "C-IO-02.paused",
+        "C-IO-02.single-consumer",
+        "C-IO-03.stdin",
+        "C-IO-04.hold",
+        "C-IO-04.run",
+        "C-KILL-01.tree",
+        "C-KILL-02.forced",
+        "C-KILL-02.graceful",
+        "C-KILL-03.setsid",
+        "C-PROC-01.tree",
+        "C-PTY-01.size",
+        "C-PTY-02.interact",
+        "C-PTY-03.output",
+        "C-PTY-04.tree",
+        "C-RUN-01.output-limit",
+        "C-RUN-01.result",
+        "C-RUN-01.timeout-after-exit",
+        "C-SPAWN-01.child-path",
+        "C-SPAWN-01.no-path",
+        "C-SPAWN-02.args",
+        "C-SPAWN-02.verbatim-unix",
+        "C-SPAWN-03.relative",
+        "C-TMO-01.tree",
+        "C-TMO-02.abort"
+      ]
+    }
+  },
+  "inputs": {
+    "file": "inputs.json",
+    "sha256": "fab092f738360233ad256a47c9b3905e470b020787d1341580cfffc4804848fb",
+    "count": 373
+  },
+  "matrix": {
+    "status": "pass",
+    "modes": [
+      "rust",
+      "node",
+      "node24",
+      "bun"
+    ],
+    "suiteCount": 12
+  },
+  "fixture": {
+    "path": "/repo/native/omni/target/x86_64-unknown-linux-musl/debug/omni-fixture",
+    "bytes": 6664760,
+    "sha256": "0be5a37ec5a42ea7e319be868fe0cf7a241eb011d626359386a34fa5eecb249c",
+    "mode": 493
+  },
+  "deno": {
+    "status": "not_applicable",
+    "reason": "Deno has no native musl package in this matrix."
+  },
+  "crossGuestRuntimeVerification": "Each runtime was hashed before and after its own run; verify rejudges preserved logs without reopening runtime paths from another guest.",
+  "sourceAfter": {
+    "head": "d9df4447a6d07c7193a946df435b7216928590e0",
+    "tree": "639e4dd21d2c9c5ac0a9a7e8b99035beed58eee3",
+    "omniTree": "486a8123f7b95f39258c607f062d127a62409ec3",
+    "prefix": "native/omni"
+  },
+  "finished": "2026-12-03T16:28:59.822Z"
+}

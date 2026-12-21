@@ -1,11 +1,15 @@
 //! The child's final environment (C-ENV-01). W03.
 
+use std::collections::HashSet;
 use std::ffi::{OsStr, OsString};
 
 use super::{HOST, Os, Request};
 
 /// Inherited (unless `inherit_env` is false) + overrides in call order; keys case-insensitive on Windows.
 pub(super) fn build(req: &Request) -> Vec<(OsString, OsString)> {
+    if HOST == Os::Unix && !req.inherit_env {
+        return merge(std::iter::empty(), &req.env, false, HOST);
+    }
     merge(std::env::vars_os(), &req.env, req.inherit_env, HOST)
 }
 
@@ -18,24 +22,85 @@ pub(super) fn merge(
     inherit: bool,
     os: Os,
 ) -> Vec<(OsString, OsString)> {
-    let mut env: Vec<(OsString, OsString)> = match (inherit, os) {
-        (true, _) => host.into_iter().collect(),
-        (false, Os::Windows) => host
-            .into_iter()
-            .filter(|(name, _)| os.same_name(name, OsStr::new("SystemRoot")))
-            .take(1)
-            // The host may spell it `SYSTEMROOT` (an MSYS shell does); the child gets the usual spelling.
-            .map(|(_, value)| (OsString::from("SystemRoot"), value))
-            .collect(),
-        (false, Os::Unix) => Vec::new(),
+    if matches!(os, Os::Windows) {
+        return merge_windows(host, overrides, inherit);
+    }
+    if !inherit && overrides.len() > 1 {
+        // The final operation decides each exact name, including removals. Reverse the survivors
+        // to retain the order of their final assignments.
+        let mut seen = HashSet::with_capacity(overrides.len());
+        let mut env = Vec::with_capacity(overrides.len());
+        for (name, value) in overrides.iter().rev() {
+            if seen.insert(name.as_os_str())
+                && let Some(value) = value
+            {
+                env.push((name.clone(), value.clone()));
+            }
+        }
+        env.reverse();
+        return env;
+    }
+    let mut env: Vec<(OsString, OsString)> = if inherit {
+        host.into_iter().collect()
+    } else {
+        Vec::new()
     };
     for (name, value) in overrides {
-        env.retain(|(n, _)| !os.same_name(n, name));
+        env.retain(|(n, _)| n != name);
         if let Some(value) = value {
             env.push((name.clone(), value.clone()));
         }
     }
     env
+}
+
+fn merge_windows(
+    host: impl IntoIterator<Item = (OsString, OsString)>,
+    overrides: &[(OsString, Option<OsString>)],
+    inherit: bool,
+) -> Vec<(OsString, OsString)> {
+    if inherit && overrides.is_empty() {
+        return host.into_iter().collect();
+    }
+
+    // The last operation on each folded name replaces all prior entries, even if it is a removal.
+    let mut changed = HashSet::with_capacity(overrides.len());
+    let mut replacements = Vec::with_capacity(overrides.len());
+    for (name, value) in overrides.iter().rev() {
+        if changed.insert(folded_name(name))
+            && let Some(value) = value
+        {
+            replacements.push((name.clone(), value.clone()));
+        }
+    }
+
+    let mut env = Vec::new();
+    if inherit {
+        // Preserve the order and multiplicity of inherited names no override touched.
+        env.extend(
+            host.into_iter()
+                .filter(|(name, _)| !changed.contains(&folded_name(name))),
+        );
+    } else {
+        let system_root = OsStr::new("SystemRoot");
+        let key = folded_name(system_root);
+        if !changed.contains(&key)
+            && let Some((_, value)) = host.into_iter().find(|(name, _)| folded_name(name) == key)
+        {
+            // The host may spell it `SYSTEMROOT` (an MSYS shell does); the child gets the usual spelling.
+            env.push((system_root.to_os_string(), value));
+        }
+    }
+    env.extend(replacements.into_iter().rev());
+    env
+}
+
+fn folded_name(name: &OsStr) -> Vec<u16> {
+    let mut key = utf16(name);
+    for unit in &mut key {
+        *unit = fold(*unit);
+    }
+    key
 }
 
 /// The value of variable `name` in `env`, names compared by the rule of `os`.

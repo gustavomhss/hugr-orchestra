@@ -4,7 +4,7 @@ import { statSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { Schema } from "effect"
-import { preloadsControl } from "../../../script/test-ci-request"
+import { preloadsControl } from "@orchestra/script/test-ci-request"
 
 const root = fileURLToPath(new URL("../../../", import.meta.url))
 const Step = Schema.Struct({

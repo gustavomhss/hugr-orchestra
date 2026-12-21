@@ -1,0 +1,86 @@
+/* The disconnected screen is also used before the app shell is available. */
+.connection-error {
+  overflow-wrap: anywhere;
+  scrollbar-gutter: stable;
+}
+
+.connection-error .connection-server {
+  text-align: start;
+  min-inline-size: 0;
+}
+
+.connection-error .connection-server:focus-visible,
+.connection-recovery input:focus-visible {
+  outline: 2px solid var(--v2-border-border-focus);
+  outline-offset: -2px;
+}
+
+.connection-recovery [data-component="button"] {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  height: auto;
+  min-height: 32px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding-block: 6px;
+}
+
+.connection-recovery .recovery-form {
+  min-inline-size: 0;
+  padding: 16px;
+  border: 1px solid var(--border-weak-base);
+  border-radius: 12px;
+  background: var(--surface-base);
+}
+
+.connection-recovery .recovery-form input {
+  min-inline-size: 0;
+  width: 100%;
+  min-height: 36px;
+  border: 1px solid var(--border-weak-base);
+}
+
+.connection-recovery .recovery-form input:disabled {
+  opacity: 0.65;
+}
+
+.connection-recovery [role="alert"] {
+  color: var(--v2-state-fg-danger);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .connection-error .connection-server {
+    transition: none;
+  }
+}
+
+.connection-recovery .recovery-form {
+  box-sizing: border-box;
+}
+.connection-recovery .recovery-form input {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+}
+.connection-error .connection-server > bdi {
+  overflow-wrap: anywhere;
+}
+.connection-error .connection-server {
+  min-block-size: 36px;
+}
+@media (max-width: 420px) {
+  .connection-recovery .recovery-form {
+    padding: 12px;
+  }
+  .connection-recovery .recovery-form > div > [data-component="button"] {
+    flex: 1 1 110px;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+  .connection-error {
+    gap: 16px;
+    padding: 16px;
+  }
+}

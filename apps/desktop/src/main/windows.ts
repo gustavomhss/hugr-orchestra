@@ -2,7 +2,8 @@ import windowState from "electron-window-state"
 import { resolveThemeVariant } from "@orchestra/ui/theme/resolve"
 import type { DesktopTheme } from "@orchestra/ui/theme/types"
 import type { NativeTitlebarFrame } from "@orchestra/app/native-titlebar"
-import oc2ThemeJson from "../../../../packages/ui/src/theme/themes/oc-2.json"
+import type { DeepLinkDelivery } from "@orchestra/app/deep-link-admission"
+import oc2ThemeJson from "@orchestra/ui/theme/oc-2"
 import { randomUUID } from "node:crypto"
 import { rmSync } from "node:fs"
 import { app, BrowserWindow, dialog, net, nativeImage, nativeTheme, protocol, session, shell, type Rectangle } from "electron"
@@ -44,8 +45,16 @@ export function sendMenuCommand(win: BrowserWindow, id: string) {
   win.webContents.send("menu-command", id)
 }
 
-export function sendDeepLinks(win: BrowserWindow, urls: string[]) {
-  win.webContents.send("deep-link", urls)
+export function sendDeepLinks(win: BrowserWindow, delivery: DeepLinkDelivery) {
+  if (!isMainWindow(win) || win.isDestroyed() || win.webContents.isDestroyed() || win.webContents.isCrashed()) return false
+  if (!isRendererOrigin(safeWindowURL(win), rendererDevUrl(app.isPackaged, process.env.ELECTRON_RENDERER_URL))) return false
+  try {
+    win.webContents.send("deep-link", delivery)
+    return true
+  } catch {
+    // A renderer may disappear between the readiness check and IPC send.
+    return false
+  }
 }
 
 let backgroundColor: string | undefined

@@ -59,6 +59,9 @@ fn cap(workload: &str, mode: Mode) -> Duration {
 const RESERVE: Duration = Duration::from_secs(10);
 const AFTER: Duration = Duration::from_secs(25);
 
+/// Private CI override for writing a phase's reports and logs in place.
+const PHASE_OUT: &str = "HUGR_QA_PHASE_OUT";
+
 pub fn main(args: &[String]) -> ExitCode {
     match plan(args) {
         Ok(true) => ExitCode::SUCCESS,
@@ -122,13 +125,26 @@ fn plan(args: &[String]) -> Result<bool, String> {
     // An identity the controls could not take stops the run (exit 2): they could not vouch for the harness.
     let control = control::control(&setup).map_err(|e| format!("the controls: {e}"))?;
     eprintln!("qa/run: oracle control: {control:?}");
-    let out = root.join("qa/out");
+    let out = std::env::var_os(PHASE_OUT).map_or_else(|| root.join("qa/out"), PathBuf::from);
     let logs = out.join("logs");
     std::fs::create_dir_all(&logs).map_err(|e| format!("{}: {e}", logs.display()))?;
     let mut invocations = Vec::new();
     if control.is_ok() {
+        // The Node soak reserves more of the remaining phase than the stdlib Vite check.
+        // Swap the independent runners so both fit inside the same Intel Mac negative phase.
+        let early_node_soak = cfg!(all(target_os = "macos", target_arch = "x86_64"))
+            && mode == Mode::Quick
+            && inject
+            && no_k4
+            && langs.iter().map(String::as_str).eq(LANGS);
         for lang in &langs {
-            for (workload, arm) in INVOCATIONS.into_iter().filter(|(w, _)| !(no_k4 && *w == "K4")) {
+            let early_soak = early_node_soak && lang == "ts";
+            let order = INVOCATIONS.into_iter().map(|invocation| match invocation {
+                ("QA-B", "std") if early_soak => ("K6", "omni"),
+                ("K6", "omni") if early_soak => ("QA-B", "std"),
+                other => other,
+            });
+            for (workload, arm) in order.filter(|(w, _)| !(no_k4 && *w == "K4")) {
                 let left = deadline
                     .saturating_duration_since(Instant::now())
                     .saturating_sub(RESERVE + AFTER);
@@ -145,9 +161,17 @@ fn plan(args: &[String]) -> Result<bool, String> {
                     ..setup.clone()
                 };
                 let mut cmd = runner(lang, &me, &root, workload, arm);
+                // Private CI inputs select the exact staged distribution; ordinary QA keeps its source build.
+                let supervisor = std::env::var_os("HUGR_QA_SUPERVISOR")
+                    .map(PathBuf::from)
+                    .unwrap_or_else(|| release.join(exe("hugr-omni-supervisor")));
+                let addon = std::env::var_os("HUGR_QA_ADDON")
+                    .map(PathBuf::from)
+                    .unwrap_or_else(|| release.join(addon()));
                 cmd.envs(own.to_env())
-                    .env("HUGR_OMNI_SUPERVISOR", release.join(exe("hugr-omni-supervisor")))
-                    .env("HUGR_OMNI_ADDON", release.join(addon()));
+                    .env_remove(PHASE_OUT)
+                    .env("HUGR_OMNI_SUPERVISOR", supervisor)
+                    .env("HUGR_OMNI_ADDON", addon);
                 let bound = cap(workload, mode).min(left);
                 let prefix = format!("{}-", own.run);
                 invocations.push(invoke(lang, workload, arm, &mut cmd, &log, (bound, &prefix))?);
@@ -175,7 +199,12 @@ fn runner(lang: &str, me: &Path, root: &Path, workload: &str, arm: &str) -> Comm
         cmd
     } else {
         let mut cmd = Command::new("node");
-        cmd.arg(root.join("qa/node/qa.mjs"));
+        if cfg!(windows) {
+            // Node cannot load the verbatim drive path returned by Windows canonicalize.
+            cmd.current_dir(root).arg("qa/node/qa.mjs");
+        } else {
+            cmd.arg(root.join("qa/node/qa.mjs"));
+        }
         cmd
     };
     cmd.args([workload, arm]);

@@ -6,6 +6,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, writeF
 import { createRequire } from "node:module";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { nativePackageName } from "../bindings/node/npm-names.cjs";
 
 assert.equal(process.env.GITHUB_ACTIONS, "true", "installed SDK proof runs only on GitHub Actions");
 assert.equal(process.platform, "linux", "installed SDK proof has Linux-only independent oracles");
@@ -37,8 +38,9 @@ try {
   assert.equal(realpathSync(packageProof.identity.execPath), runtimePath, "SDK proof must reuse the runtime identified by K9");
   assert.equal(hash(runtimePath), packageProof.runtimeSha256, "runtime changed after K9");
   const main = realpathSync(createRequire(join(project, "package.json")).resolve("hugr-omni"));
-  const addon = realpathSync(createRequire(main).resolve(`hugr-omni-${packageProof.id}`));
+  const addon = realpathSync(createRequire(main).resolve(nativePackageName(packageProof.id)));
   const paths = { main, declarations: join(dirname(main), "index.d.ts"), package: join(dirname(main), "package.json"),
+    packageNames: join(dirname(main), "npm-names.cjs"),
     addon, supervisor: join(dirname(addon), "hugr-omni-supervisor"), service: join(dirname(addon), "hugr-omni-service") };
   const files = Object.fromEntries(Object.entries(paths).map(([name, path]) => {
     const actual = realpathSync(path);
@@ -49,7 +51,7 @@ try {
   for (const [name, key] of [["addon", "hugr_omni.node"], ["supervisor", "hugr-omni-supervisor"], ["service", "hugr-omni-service"]]) {
     assert.equal(files[name].sha256, packageProof.sha256[key], `installed ${name} changed after K9`);
   }
-  for (const [name, key] of [["main", "index.js"], ["declarations", "index.d.ts"], ["package", "package.json"]]) {
+  for (const [name, key] of [["main", "index.js"], ["declarations", "index.d.ts"], ["package", "package.json"], ["packageNames", "npm-names.cjs"]]) {
     assert.equal(files[name].sha256, packageProof.mainFiles?.[key], `installed ${key} changed after K9`);
   }
   const version = JSON.parse(readFileSync(paths.package, "utf8")).version;

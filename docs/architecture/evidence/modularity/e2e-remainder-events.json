@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "recordKind": "reconstructed from completed CI log events, not original runner files",
+  "run": 47729964943,
+  "job": 146337006674,
+  "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47729964943/job/146337006674",
+  "events": [
+    {
+      "event": "E2E_REMAINDER_SELECTION",
+      "logLine": 1014,
+      "payload": {
+        "schemaVersion": 1,
+        "qualificationScope": "e2e-remainder",
+        "completeShard": false,
+        "completeLinuxPlan": false,
+        "sourceSha": "9fc6c298021183992c82fbf7ee2af9572af5b9ab",
+        "sourceTree": "84c648cd9f413601c8e50e348dc905044bff6a78",
+        "driverSha": "c07eecf95c8e76f688ab03c5e410c91946ad272c",
+        "runId": 47729964943,
+        "runAttempt": 1,
+        "previousRunId": 47723152136,
+        "previousJobId": 146315419198,
+        "previousProductSha": "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618",
+        "originalShard": "4/11",
+        "original": [
+          "e2e/orchestra/session-cockpit.spec.ts",
+          "e2e/orchestra/compact-navigation.spec.ts",
+          "e2e/regression/session-timeline-reasoning-projection.spec.ts",
+          "e2e/regression/file-browser-sidebar-tab-switch.spec.ts",
+          "e2e/orchestra/atlas-native-finding.spec.ts",
+          "e2e/orchestra/atlas-v2-budgets.spec.ts",
+          "e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+          "e2e/orchestra/atlas-v2-migration.spec.ts",
+          "e2e/orchestra/chapter-atlas.spec.ts",
+          "e2e/orchestra/relay-refinement.spec.ts",
+          "e2e/regression/draft-admission-handoff.spec.ts",
+          "e2e/regression/open-file-expand-folder.spec.ts",
+          "e2e/orchestra/theme-first-paint.spec.ts",
+          "e2e/regression/review-tab-switch.spec.ts",
+          "e2e/regression/terminal-hidden.spec.ts"
+        ],
+        "selected": [
+          "e2e/orchestra/session-cockpit.spec.ts",
+          "e2e/orchestra/compact-navigation.spec.ts",
+          "e2e/regression/session-timeline-reasoning-projection.spec.ts",
+          "e2e/regression/file-browser-sidebar-tab-switch.spec.ts",
+          "e2e/orchestra/atlas-native-finding.spec.ts",
+          "e2e/orchestra/atlas-v2-budgets.spec.ts",
+          "e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+          "e2e/orchestra/atlas-v2-migration.spec.ts",
+          "e2e/orchestra/relay-refinement.spec.ts",
+          "e2e/regression/draft-admission-handoff.spec.ts",
+          "e2e/regression/open-file-expand-folder.spec.ts",
+          "e2e/orchestra/theme-first-paint.spec.ts",
+          "e2e/regression/review-tab-switch.spec.ts",
+          "e2e/regression/terminal-hidden.spec.ts"
+        ],
+        "productionOnly": [
+          "e2e/orchestra/atlas-native-finding.spec.ts",
+          "e2e/orchestra/atlas-v2-budgets.spec.ts",
+          "e2e/orchestra/atlas-v2-fact-relations.spec.ts",
+          "e2e/orchestra/atlas-v2-migration.spec.ts"
+        ],
+        "eligibleDefaultFiles": [
+          "e2e/orchestra/session-cockpit.spec.ts",
+          "e2e/orchestra/compact-navigation.spec.ts",
+          "e2e/regression/session-timeline-reasoning-projection.spec.ts",
+          "e2e/regression/file-browser-sidebar-tab-switch.spec.ts",
+          "e2e/orchestra/relay-refinement.spec.ts",
+          "e2e/regression/draft-admission-handoff.spec.ts",
+          "e2e/regression/open-file-expand-folder.spec.ts",
+          "e2e/orchestra/theme-first-paint.spec.ts",
+          "e2e/regression/review-tab-switch.spec.ts",
+          "e2e/regression/terminal-hidden.spec.ts"
+        ],
+        "omittedLegacy": "e2e/orchestra/chapter-atlas.spec.ts",
+        "legacySha256": "a7fc572cbbc8e84b58fa4dd459f6a6fc4f837a9ebd7b622fece9dc8017ca20a1",
+        "legacyBytes": 24213,
+        "legacyRemainsAdmitted": true,
+        "previousFullRunRemainsFailed": true,
+        "config": "playwright.config.ts",
+        "configSha256": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43",
+        "expectedDefaultCases": 60,
+        "previousPassRead": false,
+        "previousPassPublished": false
+      }
+    },
+    {
+      "event": "E2E_REMAINDER_LISTING",
+      "logLine": 1016,
+      "payload": {
+        "schemaVersion": 1,
+        "qualificationScope": "e2e-remainder-listing",
+        "execution": false,
+        "sourceSha": "9fc6c298021183992c82fbf7ee2af9572af5b9ab",
+        "sourceTree": "84c648cd9f413601c8e50e348dc905044bff6a78",
+        "driverSha": "c07eecf95c8e76f688ab03c5e410c91946ad272c",
+        "selectedPathCount": 14,
+        "eligibleFileCount": 10,
+        "listedCaseCount": 60,
+        "configFile": "playwright.config.ts",
+        "configSha256": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43",
+        "workers": 1,
+        "projects": [
+          {
+            "name": "chromium",
+            "repeatEach": 1,
+            "retries": 2,
+            "timeout": 60000
+          }
+        ],
+        "listSha256": "331adf43e4b523ab77ea2c249e4d09f1ad8d4b1bf348d44de94824baa499cfdb"
+      }
+    },
+    {
+      "event": "E2E_REMAINDER_EXECUTION",
+      "logLine": 1196,
+      "payload": {
+        "schemaVersion": 1,
+        "qualificationScope": "e2e-remainder",
+        "completeShard": false,
+        "completeLinuxPlan": false,
+        "sourceSha": "9fc6c298021183992c82fbf7ee2af9572af5b9ab",
+        "sourceTree": "84c648cd9f413601c8e50e348dc905044bff6a78",
+        "driverSha": "c07eecf95c8e76f688ab03c5e410c91946ad272c",
+        "runId": 47729964943,
+        "runAttempt": 1,
+        "previousRunId": 47723152136,
+        "previousJobId": 146315419198,
+        "previousProductSha": "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618",
+        "originalShard": "4/11",
+        "omittedLegacy": "e2e/orchestra/chapter-atlas.spec.ts",
+        "legacyRemainsAdmitted": true,
+        "previousFullRunRemainsFailed": true,
+        "selectedPathCount": 14,
+        "eligibleFileCount": 10,
+        "listedCaseCount": 60,
+        "legacySha256After": "a7fc572cbbc8e84b58fa4dd459f6a6fc4f837a9ebd7b622fece9dc8017ca20a1",
+        "configSha256After": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43",
+        "trackedDiffAfter": "",
+        "reused": false,
+        "previousPassRead": false,
+        "previousPassPublished": false,
+        "originSourceRole": "driver GITHUB_SHA, preserved verbatim; tested product is the outer sourceSha/sourceTree",
+        "origin": {
+          "sourceSha": "c07eecf95c8e76f688ab03c5e410c91946ad272c",
+          "result": "clean",
+          "admitted": true,
+          "executed": 60,
+          "skipped": 0,
+          "flaky": 0,
+          "retried": 0,
+          "attempts": 60
+        },
+        "integrityValidated": true
+      }
+    }
+  ],
+  "missingOriginalFiles": [
+    ".e2e-evidence/original-files.txt",
+    ".e2e-evidence/remaining-files.txt",
+    ".e2e-evidence/selection.json",
+    ".e2e-evidence/list.json",
+    ".e2e-evidence/listing.json",
+    ".e2e-evidence/stability.json"
+  ],
+  "retentionFailure": {
+    "path": ".e2e-evidence/",
+    "includeHiddenFiles": false,
+    "result": "No files found; artifact not uploaded"
+  },
+  "limit": "The original list.json bytes and original stability.json file were not retained. Their observed CI commitments/validation are preserved as log evidence; no original file is fabricated."
+}

@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r22-types-independent-review",
+  "reviewer": "/root/atlas_r18_review",
+  "observedAt": "2026-12-02T01:05:45.200506+00:00",
+  "status": "PASS",
+  "qualified": true,
+  "qualification": "FULL_TYPE_WRAPPERS_ONLY",
+  "source": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+  "sourceTree": "38c75487894a0e73c469f1ca06915cc4b5331231",
+  "sourceParents": [
+    "07e703e7126dd068eef618360f0d9e2280cf28ee"
+  ],
+  "snapshot": "3c7785b4b63396c43b1835d62d7836419b22435b",
+  "snapshotTree": "fd8247a300e929e5d2bfe27fbac476e01ff1d70b",
+  "snapshotDirectParentVerified": true,
+  "snapshotChangedPaths": [
+    ".ci-run.json"
+  ],
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "bun",
+    "args": [
+      "./test-browser/lean-types.test.ts"
+    ],
+    "env": {}
+  },
+  "requestMatchesPublishedCheckpoint": true,
+  "runID": 46783378877,
+  "jobID": 143127029752,
+  "runURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46783378877",
+  "runAttempt": 1,
+  "runConclusion": "success",
+  "jobConclusion": "success",
+  "testStepConclusion": "success",
+  "workflowCleanup": {
+    "jobID": 143128753241,
+    "status": "completed",
+    "conclusion": "success",
+    "purpose": "Delete the snapshot branch"
+  },
+  "counts": {
+    "passed": 3,
+    "failed": 0,
+    "assertions": 1,
+    "tests": 3,
+    "files": 1
+  },
+  "nominalTests": [
+    {
+      "name": "actual app and every Lean browser test file typecheck in one program",
+      "status": "PASS",
+      "durationMs": 47303.23,
+      "evidence": {
+        "line": 809,
+        "text": "2026-12-02T01:00:17.1027192Z (pass) actual app and every Lean browser test file typecheck in one program [47303.23ms]",
+        "body": "(pass) actual app and every Lean browser test file typecheck in one program [47303.23ms]"
+      }
+    },
+    {
+      "name": "combined Schema/Core/Client/Server/app/session-ui/ui types in CI",
+      "status": "PASS",
+      "durationMs": 96553.17,
+      "evidence": {
+        "line": 824,
+        "text": "2026-12-02T01:01:53.6558977Z (pass) combined Schema/Core/Client/Server/app/session-ui/ui types in CI [96553.17ms]",
+        "body": "(pass) combined Schema/Core/Client/Server/app/session-ui/ui types in CI [96553.17ms]"
+      }
+    },
+    {
+      "name": "app e2e types, including the Lean visual capture spec",
+      "status": "PASS",
+      "durationMs": 1694.64,
+      "evidence": {
+        "line": 828,
+        "text": "2026-12-02T01:01:55.3511489Z (pass) app e2e types, including the Lean visual capture spec [1694.64ms]",
+        "body": "(pass) app e2e types, including the Lean visual capture spec [1694.64ms]"
+      }
+    }
+  ],
+  "summaryEvidence": [
+    {
+      "line": 831,
+      "text": "2026-12-02T01:01:55.4960009Z  3 pass",
+      "body": "3 pass"
+    },
+    {
+      "line": 832,
+      "text": "2026-12-02T01:01:55.4960383Z  0 fail",
+      "body": "0 fail"
+    },
+    {
+      "line": 833,
+      "text": "2026-12-02T01:01:55.4960695Z  1 expect() calls",
+      "body": "1 expect() calls"
+    },
+    {
+      "line": 834,
+      "text": "2026-12-02T01:01:55.4961067Z Ran 3 tests across 1 file. [145.84s]",
+      "body": "Ran 3 tests across 1 file. [145.84s]"
+    }
+  ],
+  "log": {
+    "path": "/workspace/scratch/2d1e0de37a31/r22-types-job.log",
+    "bytes": 71981,
+    "sha256": "1ba0aab87909d94f595491732a341bef8ef12e2c721a07c9cb91d73c0b53b276",
+    "characters": 71979,
+    "capturedCompletelyAsReturned": true
+  },
+  "binding": {
+    "path": "/workspace/scratch/2d1e0de37a31/r22-types-binding.json",
+    "bytes": 6321,
+    "sha256": "5b3dd58504c03b0df93361df73424594fc5ed31f064af722a182a8e8f64ece2c"
+  },
+  "terminalApi": {
+    "path": "/workspace/scratch/2d1e0de37a31/r22-types-api-terminal.json",
+    "bytes": 6172,
+    "sha256": "d93e039c24e33cfc1ee79d0eeb7f726173ee21e31c066bbde9b51248ca912926"
+  },
+  "reviewedTestSource": {
+    "path": "/workspace/scratch/2d1e0de37a31/r22-reviewed-test-source.json",
+    "bytes": 3852,
+    "sha256": "ba60be1daf670cc889b7067daa453834816b3b9ac48c24f0b002a8e9bb31289d"
+  },
+  "omni": {
+    "verdictLines": [
+      {
+        "line": 830,
+        "text": "2026-12-02T01:01:55.4959019Z omni positive control [415f7fad19366922368ae5b2f9fbb88d]: not applicable (focused: no declaring test ran); this run made no omni spawn and delegated none, so it proved nothing about omni.",
+        "body": "omni positive control [415f7fad19366922368ae5b2f9fbb88d]: not applicable (focused: no declaring test ran); this run made no omni spawn and delegated none, so it proved nothing about omni."
+      }
+    ],
+    "runtimeSpawnProofClaimed": false
+  },
+  "blockers": [],
+  "localProductOrTestsExecuted": false,
+  "localTypechecksExecuted": false,
+  "repositoryEditedByReviewer": false,
+  "runsDispatchedByReviewer": 0,
+  "publishedByReviewer": false,
+  "completeUnfilteredWrappers": true,
+  "programs": [
+    {
+      "wrapper": "actual app and every Lean browser test file typecheck in one program",
+      "scope": "App src/package plus every Lean browser file selected by the guarded source glob."
+    },
+    {
+      "wrapper": "combined Schema/Core/Client/Server/app/session-ui/ui types in CI",
+      "packages": [
+        "schema",
+        "core",
+        "client",
+        "server",
+        "app-shell",
+        "session-ui",
+        "ui"
+      ]
+    },
+    {
+      "wrapper": "app e2e types, including the Lean visual capture spec",
+      "command": "bun run typecheck:e2e",
+      "scope": "Complete app E2E TypeScript program, including the measurement helper and regression spec."
+    }
+  ],
+  "limits": [
+    "These are three complete typechecking wrappers, not three runtime product scenarios.",
+    "The Omni verdict is explicitly not applicable: no declaring test ran; no Omni runtime spawn proof is inferred from this lane.",
+    "This does not certify generated-byte freshness by itself, visual behavior, benchmark measurements, C05 or human UX acceptance."
+  ]
+}

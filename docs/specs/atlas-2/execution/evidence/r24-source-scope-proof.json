@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r24-incremental-source-scope-proof",
+  "reviewer": "/root/atlas_genesis_route/genesis_contract",
+  "observedAt": "2026-12-02T02:23:47.855390+00:00",
+  "sources": {
+    "r22": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+    "r23": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+    "r24": "21dbef930d32b47d55321a6aa214c7702801953d"
+  },
+  "r24Tree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+  "r24Parents": [
+    "4ec611bc265ddf7318682a467f450a4eef7c05c7"
+  ],
+  "r23ToR24": {
+    "changedPaths": 13,
+    "nonDocumentPaths": [
+      "modules/atlas/boundary/src/generated/surface.js"
+    ]
+  },
+  "r22ToR24": {
+    "changedPaths": 36,
+    "nonDocumentPaths": [
+      "modules/atlas/boundary/src/generated/surface.js",
+      "modules/atlas/packages/adapter-io/src/open-questions-source.ts",
+      "modules/atlas/packages/adapter-io/src/surface/read-source.ts",
+      "modules/atlas/packages/adapter-io/src/surface/review.ts",
+      "modules/atlas/packages/adapter-io/test/open-questions-source.test.ts"
+    ]
+  },
+  "nativeR23ToR24": {
+    "path": "modules/atlas/packages",
+    "r23Tree": "6df2c6e3e9c86bae910df29ebf7387d7a9185be6",
+    "r24Tree": "6df2c6e3e9c86bae910df29ebf7387d7a9185be6",
+    "exact": true
+  },
+  "consumerScopes": [
+    {
+      "path": "packages/app-shell",
+      "gitObject": "f7e0967b070e33a3e570c3aceb2e3d00ccf1c439",
+      "allThreeExact": true
+    },
+    {
+      "path": "packages/core",
+      "gitObject": "ab0c5b146b205d517208d12733f97fdd1209429f",
+      "allThreeExact": true
+    },
+    {
+      "path": "packages/protocol",
+      "gitObject": "7dc23547373c7efe23eda3300812c8d2b2d5eac8",
+      "allThreeExact": true
+    },
+    {
+      "path": "packages/schema",
+      "gitObject": "02e98f47f6a002adf64260e6b7dc42a2211e6bfa",
+      "allThreeExact": true
+    },
+    {
+      "path": "packages/client",
+      "gitObject": "c8b810abea6fc283c26c6815691da1292faa2578",
+      "allThreeExact": true
+    },
+    {
+      "path": "packages/server",
+      "gitObject": "6b9f95181ced87d0bd4c562d45705f077a8fd0e0",
+      "allThreeExact": true
+    },
+    {
+      "path": "packages/session-ui",
+      "gitObject": "f06b93bcc1ecfb903ecac739669e90bad878d43c",
+      "allThreeExact": true
+    },
+    {
+      "path": "packages/ui",
+      "gitObject": "f2448a610dada0ef543f20b43abf4b1955167421",
+      "allThreeExact": true
+    },
+    {
+      "path": "apps/web",
+      "gitObject": "56623717d63cc1b68452c928661262111ab2ddb5",
+      "allThreeExact": true
+    },
+    {
+      "path": "bun.lock",
+      "gitObject": "ea7d0c7c4c935df3749c66af7ee80f30df615bb5",
+      "allThreeExact": true
+    },
+    {
+      "path": "package.json",
+      "gitObject": "3f6df705a10c2d3ab91fd66f1e26d745da07ff96",
+      "allThreeExact": true
+    },
+    {
+      "path": "tsconfig.json",
+      "gitObject": "65fa6c7f31c11e2a1ff643ea263f97815c6bac5d",
+      "allThreeExact": true
+    },
+    {
+      "path": "modules/atlas/boundary/package.json",
+      "gitObject": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+      "allThreeExact": true
+    },
+    {
+      "path": "modules/atlas/boundary/tsconfig.json",
+      "gitObject": "e3339ad80a399852ea9ee082ac957cf53067b639",
+      "allThreeExact": true
+    },
+    {
+      "path": "modules/atlas/boundary/test",
+      "gitObject": "e10c7ae26ad53cd4f9950a44014c260ed7245154",
+      "allThreeExact": true
+    },
+    {
+      "path": "modules/atlas/boundary/script",
+      "gitObject": "04087e89aa30f2b93e9470b99c78b66cabec832c",
+      "allThreeExact": true
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "gitObject": "34f571b51869b039d0504605960549032bc84877",
+      "allThreeExact": true
+    },
+    {
+      "path": "script/test-ci.ts",
+      "gitObject": "54ecfbb5b5f1581f21844d9c3c427b6cf82bf4d8",
+      "allThreeExact": true
+    }
+  ],
+  "publicDeclarations": [
+    {
+      "path": "modules/atlas/boundary/src/generated/boundary.d.ts",
+      "gitBlob": "dfe902e6ac336f1b2aac92ebf5015677b4c07f92",
+      "sha256": "01441722ea7a0dcbb90f5f404f8566d8abb933597d20330bcbe7d98a85691db7",
+      "bytes": 4454,
+      "exactR22R24": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/context.d.ts",
+      "gitBlob": "3ca74ee7da9b2e1f4c5498130249e32f4aaeb454",
+      "sha256": "c3e29df2f450d9765a8226d6bb07d04c4ff9ce2a8a340b99d00ceaae6f342033",
+      "bytes": 2463,
+      "exactR22R24": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/genesis-knowledge.d.ts",
+      "gitBlob": "7963a23a45f0f9d7905f99c82bbe002c0e8701d4",
+      "sha256": "7c8b2ece16f29294dc2721cb3ba69aa8ac0375406a08a8b80d1bec75a0af4b12",
+      "bytes": 993,
+      "exactR22R24": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/materialize.d.ts",
+      "gitBlob": "ce07ef12646233714c000838ebe40a79aba0404e",
+      "sha256": "83805bf94ef9a3d51f2a70f2ba1934f0266edc0c43ec2718a1f830e61353dca0",
+      "bytes": 14665,
+      "exactR22R24": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/mine.d.ts",
+      "gitBlob": "501415204750e0ceae57587987f0e5f6e8dcf1c5",
+      "sha256": "cba581e8fdac262c36211b6bd8b89abc4bd2c1e6a51fc1a9fe11c950957976c0",
+      "bytes": 968,
+      "exactR22R24": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/native-header.d.ts",
+      "gitBlob": "a158e98765ffbcd8d98eccdccd75be18e92393e1",
+      "sha256": "398c4a17cd5bc8a321f774b766e5ec0582b86d97e1966f886741f662fe4e30e7",
+      "bytes": 9534,
+      "exactR22R24": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/native-memory.d.ts",
+      "gitBlob": "0d16e633246dd88f9a3189797eb47340c73dde0b",
+      "sha256": "895011c762657de54e5fed178bc25cd6ca222476691b02d7acb5bbcd35981579",
+      "bytes": 24219,
+      "exactR22R24": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/record-log.d.ts",
+      "gitBlob": "110a7aa147b4b82e3c53e7f889efcf713a8ec62d",
+      "sha256": "7574d436eccbac6541bf1a54faef865588730eb9a863d41fd8454ff22391cd30",
+      "bytes": 7449,
+      "exactR22R24": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/record.d.ts",
+      "gitBlob": "bcfac54ce03a2f32efbe64451433893882a6aaf9",
+      "sha256": "2a821156647f4d2c16ab0ac8ab631d6ea0ead4dae9f5041fed907346eeabdeae",
+      "bytes": 10023,
+      "exactR22R24": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-host.d.ts",
+      "gitBlob": "95594bfb2b5c1bab1c4cd0b13508bbd034bbe192",
+      "sha256": "558e26ed93b2a0df10c3a4c64c983cc219ec9efec777837c22fa48968bc0e9cd",
+      "bytes": 13625,
+      "exactR22R24": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-impact.d.ts",
+      "gitBlob": "d0aca19373d017fd9bc63d4b15e7e6b405633cbc",
+      "sha256": "de4d7fd1081c30ba860f8c8cba1eeb296981bc92661c035f942a2e0345b2e3c5",
+      "bytes": 8126,
+      "exactR22R24": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-read.d.ts",
+      "gitBlob": "53c4957c9dc41c34f3c8a6ba1ff871fbcd25f93c",
+      "sha256": "d8d4cec25f5e96f6efadb2f7550c0742c58958818f91b969215e3b1ce9a4f9bd",
+      "bytes": 7440,
+      "exactR22R24": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-workspace.d.ts",
+      "gitBlob": "f699c67714ba162eca8d449778e536e1da6a8345",
+      "sha256": "55b7e9b3047ace6433737644588d16b5a6c93e4d717ff5eb6d60f25e09b00ba9",
+      "bytes": 22420,
+      "exactR22R24": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface.d.ts",
+      "gitBlob": "a7f3e07dcd42a9b2e35a2fc65841c75c93c81a16",
+      "sha256": "c013303cb6fe9a3eee9c29d6f2c740a078fb63ec8fecfbf14a31392ccbab6ff5",
+      "bytes": 2448,
+      "exactR22R24": true
+    }
+  ],
+  "promotedOutputs": [
+    {
+      "path": "modules/atlas/boundary/src/generated/boundary.d.ts",
+      "gitBlob": "dfe902e6ac336f1b2aac92ebf5015677b4c07f92",
+      "sha256": "01441722ea7a0dcbb90f5f404f8566d8abb933597d20330bcbe7d98a85691db7",
+      "bytes": 4454,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/boundary.js",
+      "gitBlob": "4f75bdd2fbc7a8ed3dbac123977c04a17d9cbaa3",
+      "sha256": "434f6ed8c9270e7aaa28ccd0dc1a52211c07d6aa90b994474747f6c779166892",
+      "bytes": 32016,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/context.d.ts",
+      "gitBlob": "3ca74ee7da9b2e1f4c5498130249e32f4aaeb454",
+      "sha256": "c3e29df2f450d9765a8226d6bb07d04c4ff9ce2a8a340b99d00ceaae6f342033",
+      "bytes": 2463,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/context.js",
+      "gitBlob": "42f606d61f83e66ea99ee4ef4e41ec238e41d567",
+      "sha256": "ae10c22a9e6f840bba24a6f20913018f17c5ee7ec305a50780eb6f3785caf730",
+      "bytes": 22375,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/genesis-knowledge.d.ts",
+      "gitBlob": "7963a23a45f0f9d7905f99c82bbe002c0e8701d4",
+      "sha256": "7c8b2ece16f29294dc2721cb3ba69aa8ac0375406a08a8b80d1bec75a0af4b12",
+      "bytes": 993,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/genesis-knowledge.js",
+      "gitBlob": "64a6806bfc9c3da525c59f6784c882c98fe1ac3a",
+      "sha256": "bcc59e2a2d0b5e9ce00728f80fda64c71d64c4cdfc71d0530aa4062867f58585",
+      "bytes": 15818,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/materialize.d.ts",
+      "gitBlob": "ce07ef12646233714c000838ebe40a79aba0404e",
+      "sha256": "83805bf94ef9a3d51f2a70f2ba1934f0266edc0c43ec2718a1f830e61353dca0",
+      "bytes": 14665,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/materialize.js",
+      "gitBlob": "f93908cc6f224b8e598d8e4986b13f2fe58ff526",
+      "sha256": "c6fd7805709908c6ff16cd783e8ae49795c2f4f40d4f5e3e1b89a9230fc2f941",
+      "bytes": 22099,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/mine.d.ts",
+      "gitBlob": "501415204750e0ceae57587987f0e5f6e8dcf1c5",
+      "sha256": "cba581e8fdac262c36211b6bd8b89abc4bd2c1e6a51fc1a9fe11c950957976c0",
+      "bytes": 968,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/mine.js",
+      "gitBlob": "29f77122915904aa6b3b49a914dec23dbf6276d4",
+      "sha256": "af462f6cb1663ec6a4b9590ae36aad62312284a0fe05e33e4464e0328d963b5e",
+      "bytes": 389134,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/native-header.d.ts",
+      "gitBlob": "a158e98765ffbcd8d98eccdccd75be18e92393e1",
+      "sha256": "398c4a17cd5bc8a321f774b766e5ec0582b86d97e1966f886741f662fe4e30e7",
+      "bytes": 9534,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/native-header.js",
+      "gitBlob": "8c504320b6f88fc401224f741bed8f7a896e0b43",
+      "sha256": "269755032fc969fbbce56f2fab50807d871b754bbbd18293f967276fdd3c2806",
+      "bytes": 60807,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/native-memory.d.ts",
+      "gitBlob": "0d16e633246dd88f9a3189797eb47340c73dde0b",
+      "sha256": "895011c762657de54e5fed178bc25cd6ca222476691b02d7acb5bbcd35981579",
+      "bytes": 24219,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/native-memory.js",
+      "gitBlob": "2700e0c54fdd279ccdf5877b9f1b16eba796a4e3",
+      "sha256": "eaf610cd800ca7099f4e3317f5721235817670b1cef3c39df5b6ba7c87f47a0b",
+      "bytes": 58545,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/record-log.d.ts",
+      "gitBlob": "110a7aa147b4b82e3c53e7f889efcf713a8ec62d",
+      "sha256": "7574d436eccbac6541bf1a54faef865588730eb9a863d41fd8454ff22391cd30",
+      "bytes": 7449,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/record-log.js",
+      "gitBlob": "3bc4e839c80af23e13c38699ed85646e2a8fee32",
+      "sha256": "1bd6b4263a0a93b53536c616690baba1d158a976591277807316dbf5550c3996",
+      "bytes": 37144,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/record.d.ts",
+      "gitBlob": "bcfac54ce03a2f32efbe64451433893882a6aaf9",
+      "sha256": "2a821156647f4d2c16ab0ac8ab631d6ea0ead4dae9f5041fed907346eeabdeae",
+      "bytes": 10023,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/record.js",
+      "gitBlob": "e9baec2ee018c444ff8eedd4f4f43b513bc8abb2",
+      "sha256": "2e49147b9d0a590416d17981db8fc31b925ec3b753c68f2d8fb0acc250c5945b",
+      "bytes": 8443,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-host.d.ts",
+      "gitBlob": "95594bfb2b5c1bab1c4cd0b13508bbd034bbe192",
+      "sha256": "558e26ed93b2a0df10c3a4c64c983cc219ec9efec777837c22fa48968bc0e9cd",
+      "bytes": 13625,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-impact.d.ts",
+      "gitBlob": "d0aca19373d017fd9bc63d4b15e7e6b405633cbc",
+      "sha256": "de4d7fd1081c30ba860f8c8cba1eeb296981bc92661c035f942a2e0345b2e3c5",
+      "bytes": 8126,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-read.d.ts",
+      "gitBlob": "53c4957c9dc41c34f3c8a6ba1ff871fbcd25f93c",
+      "sha256": "d8d4cec25f5e96f6efadb2f7550c0742c58958818f91b969215e3b1ce9a4f9bd",
+      "bytes": 7440,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-workspace.d.ts",
+      "gitBlob": "f699c67714ba162eca8d449778e536e1da6a8345",
+      "sha256": "55b7e9b3047ace6433737644588d16b5a6c93e4d717ff5eb6d60f25e09b00ba9",
+      "bytes": 22420,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface.d.ts",
+      "gitBlob": "a7f3e07dcd42a9b2e35a2fc65841c75c93c81a16",
+      "sha256": "c013303cb6fe9a3eee9c29d6f2c740a078fb63ec8fecfbf14a31392ccbab6ff5",
+      "bytes": 2448,
+      "exactProducerR23": true,
+      "changedFromR22": false
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface.js",
+      "gitBlob": "f54cb3346ce0d9fc27b1760b7f5893856a34b132",
+      "sha256": "964ab2cd1b65545c8b9174a1e689ddd8e601584725af559d0b87cbd9738c7d17",
+      "bytes": 637260,
+      "exactProducerR23": true,
+      "changedFromR22": true
+    }
+  ],
+  "frozenContractAndBase": [
+    {
+      "kind": "frozenContract",
+      "path": "docs/specs/atlas-2/PLAN.md",
+      "gitObject": "5470bcd32a74eed90abaa6b30afe78d309c3660e",
+      "equalsFrozenOrAccepted": true
+    },
+    {
+      "kind": "frozenContract",
+      "path": "docs/specs/atlas-2/CONTRACTS.md",
+      "gitObject": "abebfeacf93d7b2dcf3a740a46156ad7be1b9f2a",
+      "equalsFrozenOrAccepted": true
+    },
+    {
+      "kind": "frozenContract",
+      "path": "docs/specs/atlas-2/acceptance.json",
+      "gitObject": "c0a1e5da697f27c592754daa49d5f64cb7f3060c",
+      "equalsFrozenOrAccepted": true
+    },
+    {
+      "kind": "frozenContract",
+      "path": "docs/specs/atlas-2/README.md",
+      "gitObject": "a8424036d91f45faa8468ea481264420bc69403a",
+      "equalsFrozenOrAccepted": true
+    },
+    {
+      "kind": "frozenContract",
+      "path": "docs/specs/atlas-2/REVIEW.md",
+      "gitObject": "9b2f9204ca88c8f135ddabaff6b182a0de2396d8",
+      "equalsFrozenOrAccepted": true
+    },
+    {
+      "kind": "acceptedBase",
+      "path": "docs/specs/atlas-2/execution/BASE.md",
+      "gitObject": "151ddbaeba81c4b43f937c68fa303e920e1cce48",
+      "equalsFrozenOrAccepted": true
+    },
+    {
+      "kind": "acceptedBase",
+      "path": "docs/specs/atlas-2/execution/base-status.json",
+      "gitObject": "9393838032a34aab135d05a24ec96581009bbd6d",
+      "equalsFrozenOrAccepted": true
+    }
+  ],
+  "identifiedDevIsAncestor": true,
+  "identifiedDev": "03b2c8e3ee52d21ba9867ed759a3928492c494c7",
+  "errors": [],
+  "productOrTestsExecuted": false,
+  "repositoryEdited": false
+}

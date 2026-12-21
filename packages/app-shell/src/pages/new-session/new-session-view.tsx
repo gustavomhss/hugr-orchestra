@@ -38,7 +38,7 @@ export function NewSessionView(props: {
         data-component="session-new-design"
         class="relative flex-1 min-h-0 overflow-hidden rounded-[10px] bg-v2-background-bg-deep"
       >
-        <div class="absolute inset-x-0 top-[25.375%] flex justify-center px-6">
+        <div class="absolute inset-x-0 top-[25.375%] flex justify-center px-3 @[32rem]:px-6 [@media(max-height:520px)]:top-4 [@media(max-height:520px)]:max-h-[calc(100%_-_72px)] [@media(max-height:520px)]:overflow-y-auto [@media(max-height:520px)]:overscroll-contain">
           <div class={NEW_SESSION_CONTENT_WIDTH}>
             {/* The HuGR symbol keeps the wordmark's box, so the composer stays where it was. */}
             <div class="flex aspect-[720/129] w-full items-center justify-center">
@@ -50,7 +50,7 @@ export function NewSessionView(props: {
                 <PromptProjectAddButton controller={props.project} />
               </Show>
               <Show when={props.project.selected()}>
-                <div class="flex min-h-7 min-w-0 flex-col items-center justify-center gap-0 text-v2-text-text-faint sm:flex-row">
+                <div class="flex min-h-7 min-w-0 flex-col flex-wrap items-center justify-center gap-1 text-v2-text-text-faint sm:flex-row">
                   <PromptProjectSelector controller={props.project} placement="bottom" />
                   <Show
                     when={props.workspace.bar.visible()}
@@ -123,20 +123,20 @@ function ProviderTip() {
 
   return (
     <Show when={presence.present()}>
-      <div class="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center px-10">
+      <div class="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center px-3 @[32rem]:px-10">
         <div
           ref={setRef}
           data-component="provider-tip"
           data-visible={visible()}
-          class="group/provider-tip pointer-events-auto relative flex h-6 max-w-full items-center transition-[opacity,transform] duration-[250ms] ease-[cubic-bezier(0.215,0.61,0.355,1)] motion-reduce:transition-none"
+          class="group/provider-tip pointer-events-auto relative flex min-h-6 max-w-full flex-wrap justify-center items-center gap-1 transition-[opacity,transform] duration-[250ms] ease-[cubic-bezier(0.215,0.61,0.355,1)] motion-reduce:transition-none"
           classList={{ "data-[visible=false]:animate-out fade-out slide-out-to-bottom-4": true }}
         >
           <button
             type="button"
-            class="flex h-6 min-w-0 items-center rounded-[4px] pl-1.5 text-[13px] leading-none tracking-[-0.04px] text-v2-text-text-faint transition-[background-color,color] duration-150 ease-in-out hover:bg-v2-overlay-simple-overlay-hover hover:text-v2-text-text-muted focus-visible:bg-v2-overlay-simple-overlay-hover focus-visible:text-v2-text-text-muted focus-visible:outline-none"
+            class="flex min-h-7 min-w-0 items-center rounded-[4px] ps-1.5 text-[13px] leading-4 tracking-[-0.04px] text-v2-text-text-faint transition-[background-color,color] duration-150 ease-in-out hover:bg-v2-overlay-simple-overlay-hover hover:text-v2-text-text-muted focus-visible:bg-v2-overlay-simple-overlay-hover focus-visible:text-v2-text-text-muted focus-visible:outline-2 focus-visible:outline-v2-border-border-focus"
             onClick={openProviders}
           >
-            <span class="truncate">{language.t("orchestra.chat.providerTip")}</span>
+            <span class="min-w-0 break-words text-start">{language.t("orchestra.chat.providerTip")}</span>
             <span class="flex size-6 shrink-0 items-center justify-center" aria-hidden="true">
               <IconV2 name="chevron-down" size="small" class="-rotate-90" />
             </span>
@@ -144,20 +144,20 @@ function ProviderTip() {
           <button
             type="button"
             data-action="claude-mode"
-            class="flex h-6 min-w-0 items-center rounded-[4px] px-1.5 text-[13px] leading-none tracking-[-0.04px] text-v2-text-text-faint transition-[background-color,color] duration-150 ease-in-out hover:bg-v2-overlay-simple-overlay-hover hover:text-v2-text-text-muted focus-visible:bg-v2-overlay-simple-overlay-hover focus-visible:text-v2-text-text-muted focus-visible:outline-none"
+            class="flex min-h-7 min-w-0 items-center rounded-[4px] px-1.5 text-[13px] leading-4 tracking-[-0.04px] text-v2-text-text-faint transition-[background-color,color] duration-150 ease-in-out hover:bg-v2-overlay-simple-overlay-hover hover:text-v2-text-text-muted focus-visible:bg-v2-overlay-simple-overlay-hover focus-visible:text-v2-text-text-muted focus-visible:outline-2 focus-visible:outline-v2-border-border-focus"
             onClick={() => void claudeMode()}
           >
-            <span class="truncate">{language.t("orchestra.providers.claudeMode.use")}</span>
+            <span class="min-w-0 break-words text-start">{language.t("orchestra.providers.claudeMode.use")}</span>
           </button>
           <TooltipV2
-            class="hover-reveal absolute left-full top-0 flex h-6 w-7 items-center justify-end delay-0 duration-0 group-hover/provider-tip:delay-[250ms] group-hover/provider-tip:duration-150 group-hover/provider-tip:opacity-100 focus-within:delay-0 focus-within:duration-0 focus-within:opacity-100"
+            class="hover-reveal flex min-h-7 w-7 shrink-0 items-center justify-center delay-0 duration-0 group-hover/provider-tip:delay-[250ms] group-hover/provider-tip:duration-150 group-hover/provider-tip:opacity-100 focus-within:delay-0 focus-within:duration-0 focus-within:opacity-100"
             placement="top"
             openDelay={1000}
             value={language.t("common.dismiss")}
           >
             <button
               type="button"
-              class="flex size-6 items-center justify-center rounded-[4px] text-v2-icon-icon-muted transition-[background-color,color] duration-150 ease-in-out hover:bg-v2-overlay-simple-overlay-hover hover:text-v2-icon-icon-base focus-visible:bg-v2-overlay-simple-overlay-hover focus-visible:text-v2-icon-icon-base focus-visible:outline-none"
+              class="flex size-6 items-center justify-center rounded-[4px] text-v2-icon-icon-muted transition-[background-color,color] duration-150 ease-in-out hover:bg-v2-overlay-simple-overlay-hover hover:text-v2-icon-icon-base focus-visible:bg-v2-overlay-simple-overlay-hover focus-visible:text-v2-icon-icon-base focus-visible:outline-2 focus-visible:outline-v2-border-border-focus"
               aria-label={language.t("common.dismiss")}
               onClick={() => setPersistedState("dismissedAt", Date.now())}
             >

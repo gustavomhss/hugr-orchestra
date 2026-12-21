@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "kind": "r27-independent-bitmap-visual-review",
+  "createdAt": "2026-12-02T10:13:44.845352+00:00",
+  "source": "8fce133ce7ffd9c2bf1fd5e28cc977d02c8e8436",
+  "snapshot": "553eb4cab1756b7a0d5fdb186f676a71465f22bc",
+  "runId": 46852824691,
+  "method": "Inspected the original representative PNG for each of all 22 exact byte SHA256 groups through the image viewer; every one of 306 observations retains its own identity link. Also decoded all 22 PNG variants and compared pixels without altering any image.",
+  "groupsReviewed": 22,
+  "observationsCoveredByExactByteHash": 306,
+  "semanticIdentityClasses": 5,
+  "visualCompositions": 4,
+  "allExpectedScenarioContentVisible": true,
+  "maxChangedPixelsWithinSameScopeAndSelection": 118,
+  "limits": [
+    "This visual check supports only the scenario content in these captured bitmaps; it is not a timed human task, product-wide UX approval or human findability acceptance.",
+    "Selection images are scrolled to the selected card; unrelated nodes and the map heading may be outside the viewport. The required selected card and matching inspector are visible.",
+    "Native missing purpose/ownership messages are visible; they do not prove a verified zero-fact projection.",
+    "Performance targets remain NOT_CERTIFIED because all three observed pooled upper bounds exceed their fixed targets.",
+    "Original receipts and the numerical audit remain unchanged; their bitmapReview=PENDING fields are historical machine receipts, supplemented by this independent review."
+  ],
+  "groups": [
+    {
+      "groupIndex": 0,
+      "sha256": "0f9113f84dfe192c07f071be412357145c780da41098873951c39b025be7abfd",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-000.png",
+      "linkedObservations": 1,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "The atlas scope header, partial-coverage notice, kit and v2 child cards are visible in the rendered map; no loading overlay or blank canvas. This exact bitmap can support either recorded expected child."
+    },
+    {
+      "groupIndex": 1,
+      "sha256": "44c0236d1cba50c6930c85baa837bea654c2123ebe1c74c2471d65f93832178b",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-001.png",
+      "linkedObservations": 152,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "The atlas scope header, partial-coverage notice, kit and v2 child cards are visible in the rendered map; no loading overlay or blank canvas. This exact bitmap can support either recorded expected child."
+    },
+    {
+      "groupIndex": 2,
+      "sha256": "9072ee3c62213f074fca295da12561e449ed2a545056d69ae4108ae9f5503f0c",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-000.png",
+      "linkedObservations": 50,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "The v2 scope header, partial-coverage notice and activity-history.tsx child card are visible in the rendered map; no loading overlay or blank canvas."
+    },
+    {
+      "groupIndex": 3,
+      "sha256": "47ce9b20abfa870f4d4e853621a3e343be24bb969ad98a89a54f778206d27fdb",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-000.png",
+      "linkedObservations": 15,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "Selected atlas-api.ts card is outlined in blue and readable; the matching inspector title/path, summary and actions are visible within the viewport. No loading overlay or target clipping."
+    },
+    {
+      "groupIndex": 4,
+      "sha256": "30493e4c1c536b2e2963b7e3b8b43dc78ed76d11f8021b559c800c6f6727ec82",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-001.png",
+      "linkedObservations": 11,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "Selected atlas-context.ts card is outlined in blue and readable; the matching inspector title/path, summary and actions are visible within the viewport. No loading overlay or target clipping."
+    },
+    {
+      "groupIndex": 5,
+      "sha256": "a83c398edd6b10b123a315c169984b993302bf3c9705c1abe46923b593a69706",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-003.png",
+      "linkedObservations": 20,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "Selected atlas-context.ts card is outlined in blue and readable; the matching inspector title/path, summary and actions are visible within the viewport. No loading overlay or target clipping."
+    },
+    {
+      "groupIndex": 6,
+      "sha256": "650b09e51c6d9908cb45cca5d29f8645cea96d1e8a83269b5418ea9972c3cf76",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-004.png",
+      "linkedObservations": 7,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "Selected atlas-api.ts card is outlined in blue and readable; the matching inspector title/path, summary and actions are visible within the viewport. No loading overlay or target clipping."
+    },
+    {
+      "groupIndex": 7,
+      "sha256": "b93170a414d44fd9fbb43994c9c3b1a34914d8702fc6bf35385be39f7fbff7a6",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-005.png",
+      "linkedObservations": 4,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "Selected atlas-context.ts card is outlined in blue and readable; the matching inspector title/path, summary and actions are visible within the viewport. No loading overlay or target clipping."
+    },
+    {
+      "groupIndex": 8,
+      "sha256": "4223ab15a4bc822d27d55232863277c18011a443e82997a846da0dc5220c47f0",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-010.png",
+      "linkedObservations": 23,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "Selected atlas-api.ts card is outlined in blue and readable; the matching inspector title/path, summary and actions are visible within the viewport. No loading overlay or target clipping."
+    },
+    {
+      "groupIndex": 9,
+      "sha256": "26af1afd1e46012c4105fbcc2b5fda42a8dad55102c3af24618b4cb4f9b8c1bc",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-024.png",
+      "linkedObservations": 1,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "Selected atlas-api.ts card is outlined in blue and readable; the matching inspector title/path, summary and actions are visible within the viewport. No loading overlay or target clipping."
+    },
+    {
+      "groupIndex": 10,
+      "sha256": "dfc369162ca10f79f8afaf83320e02264aa78f2efbda8fd07c3b2a8d7bbe354d",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/localSelection-025.png",
+      "linkedObservations": 1,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "Selected atlas-context.ts card is outlined in blue and readable; the matching inspector title/path, summary and actions are visible within the viewport. No loading overlay or target clipping."
+    },
+    {
+      "groupIndex": 11,
+      "sha256": "0535ccceb658766a0a8e4aecf34b0f6cf8ae7195cf6f18218c8ca5bc31cafa03",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-001.png",
+      "linkedObservations": 7,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "Selected atlas-context.ts card is outlined in blue and readable; the matching inspector title/path, summary and actions are visible within the viewport. No loading overlay or target clipping."
+    },
+    {
+      "groupIndex": 12,
+      "sha256": "4e4db58347e8d29315c832602eeea05eb861c51d9e8aa28606db1740c4d97c2e",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-011.png",
+      "linkedObservations": 3,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "Selected atlas-context.ts card is outlined in blue and readable; the matching inspector title/path, summary and actions are visible within the viewport. No loading overlay or target clipping."
+    },
+    {
+      "groupIndex": 13,
+      "sha256": "74c755f101d27a9b5b6bce1de1959d457ce2ba6f04be2a53b5523a08dfe955f8",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-024.png",
+      "linkedObservations": 2,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "Selected atlas-api.ts card is outlined in blue and readable; the matching inspector title/path, summary and actions are visible within the viewport. No loading overlay or target clipping."
+    },
+    {
+      "groupIndex": 14,
+      "sha256": "21758fa87a35cc37ffa5030b3d722a3ab03bd1dfadfba2d9cec87405486b4671",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/localSelection-028.png",
+      "linkedObservations": 1,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "Selected atlas-api.ts card is outlined in blue and readable; the matching inspector title/path, summary and actions are visible within the viewport. No loading overlay or target clipping."
+    },
+    {
+      "groupIndex": 15,
+      "sha256": "805f1d1cd5c875eaf88bfee5a4f6b08d95a413f50317dfaa1d412627069ca90d",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/cachedScope-022.png",
+      "linkedObservations": 1,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "The v2 scope header, partial-coverage notice and activity-history.tsx child card are visible in the rendered map; no loading overlay or blank canvas."
+    },
+    {
+      "groupIndex": 16,
+      "sha256": "93fa155ad30199843a75a2c90ec59d41e9880559d65e35e2cdd8e3e29be6c460",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-015.png",
+      "linkedObservations": 1,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "Selected atlas-context.ts card is outlined in blue and readable; the matching inspector title/path, summary and actions are visible within the viewport. No loading overlay or target clipping."
+    },
+    {
+      "groupIndex": 17,
+      "sha256": "9fe9c0f42f5e5ddcfa95824f8b98742a702abafd60d7ca8c06a8f57bcec8f06a",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-018.png",
+      "linkedObservations": 1,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "Selected atlas-api.ts card is outlined in blue and readable; the matching inspector title/path, summary and actions are visible within the viewport. No loading overlay or target clipping."
+    },
+    {
+      "groupIndex": 18,
+      "sha256": "3b2254702be5b013fb2217aa9e8697318c34305b68f88d4bf8dc4126bac3505b",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-021.png",
+      "linkedObservations": 2,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "Selected atlas-context.ts card is outlined in blue and readable; the matching inspector title/path, summary and actions are visible within the viewport. No loading overlay or target clipping."
+    },
+    {
+      "groupIndex": 19,
+      "sha256": "f4fdc370f95a099dee16050640e02bb4b9a87964e55a5f213f109c6abeef53a3",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-025.png",
+      "linkedObservations": 1,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "Selected atlas-context.ts card is outlined in blue and readable; the matching inspector title/path, summary and actions are visible within the viewport. No loading overlay or target clipping."
+    },
+    {
+      "groupIndex": 20,
+      "sha256": "61978eb632d83e01cfcc2e08d3816c574a1cfcd6f7c33401fec1ad71c51a7f58",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-030.png",
+      "linkedObservations": 1,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "Selected atlas-api.ts card is outlined in blue and readable; the matching inspector title/path, summary and actions are visible within the viewport. No loading overlay or target clipping."
+    },
+    {
+      "groupIndex": 21,
+      "sha256": "20e204b9c67b5042fd4823e6ead38f207bfc7899e90e4ac5df7b78a9cb8effdd",
+      "representativePath": "r27-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/localSelection-031.png",
+      "linkedObservations": 1,
+      "result": "EXPECTED_SCENARIO_CONTENT_VISIBLE",
+      "observation": "Selected atlas-context.ts card is outlined in blue and readable; the matching inspector title/path, summary and actions are visible within the viewport. No loading overlay or target clipping."
+    }
+  ]
+}

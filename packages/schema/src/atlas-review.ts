@@ -1,4 +1,5 @@
 import { Schema } from "effect"
+import { optional } from "./schema"
 
 // The wire shapes of the Atlas review routes (DECISIONS.md D31, D35), transcribing
 // modules/atlas/packages/adapter-io/src/surface/types-review.ts. An absent value is `null` on the wire, never omitted.
@@ -62,6 +63,8 @@ export const AtlasDecideInput = Schema.Struct({
   verdict: Schema.Literals(["ratified", "rejected"]),
   reason: Schema.String,
   token: Schema.optional(Schema.String),
+  // Existing CLI/API clients may omit this; the workspace supplies the frozen reviewed fact hash.
+  expectedHash: optional(Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(4096))),
 })
 export const AtlasAnswerInput = Schema.Struct({
   questionId: Schema.String,

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_STATIC_ONLY_READY_FOR_ROOT_ACTIONS_QUALIFICATION",
+  "at": "2026-12-02T03:20:47.494366+00:00",
+  "base": "d1b686ed2ab24633b2165310212c0c8fdbc3f2c0",
+  "productPatch": {
+    "path": "r25-inspector-layout-proposed.patch",
+    "sha256": "389b8404bb560d23f57d7f733231ba41c8407299227545101a0bce4c165b543c",
+    "parentDesignReview": "Approved before application, including max(stickyTop,mapTop), parent scroll and responsive bar observation."
+  },
+  "files": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+      "bytes": 18646,
+      "sha256": "5fe04cccd8d25b8281773cd1299c1a0b8f98b41605ddf193f1f08a8b54bfe877"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+      "bytes": 27816,
+      "sha256": "4f4aad54b7921b6d2e41fbaba08dd027d3cfb8f9e56eb9d3ee3fa7c8797dc550"
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+      "bytes": 51134,
+      "sha256": "e3aedb6e893d86a7e77a276b769ae7649166d5b9f8ae1a526074a46b933d5739"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts",
+      "bytes": 11247,
+      "sha256": "908afbf398db98347cce403b22955e007e090bfea205ca7b0bf3d430334b16a0"
+    }
+  ],
+  "retainedControls": [
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "bytes": 13895,
+      "sha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a",
+      "byteIdenticalToHead": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "bytes": 8902,
+      "sha256": "7f33647987c76e57ab0a80a68069b9db3eb04f5c76a1d93020a8c44908634115",
+      "byteIdenticalToHead": true
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "bytes": 10139,
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "byteIdenticalToHead": true
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright.production.config.ts",
+      "bytes": 1166,
+      "sha256": "3e56c9dff35df9188bfeabe79d5a1093f64ae5c582f0132d2f3486a8ea84a7d1",
+      "byteIdenticalToHead": true
+    },
+    {
+      "path": "packages/app-shell/playwright.config.ts",
+      "bytes": 1911,
+      "sha256": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43",
+      "byteIdenticalToHead": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-corpus.fixture.ts",
+      "bytes": 18014,
+      "sha256": "6e1f9e32f5602f91b53bb2a976040b5a2c10e7c18e77dfd4a0c9ebd8efbd0f4d",
+      "byteIdenticalToHead": true
+    }
+  ],
+  "verification": {
+    "gitDiffCheckExitCode": 0,
+    "specTrailingWhitespace": false,
+    "localTestExecution": false,
+    "typecheckExecution": false,
+    "buildExecution": false,
+    "formatterExecution": false,
+    "commitOrPublish": false
+  },
+  "runtimeQualification": "NOT_RUN_PENDING_ACTIONS",
+  "artifacts": [
+    "r24-inspector-layout-trace-evidence.json",
+    "r25-inspector-layout-proposal.json",
+    "r25-inspector-regression-proposal.json"
+  ],
+  "scope": "Three product files and one dedicated positive production-UI regression; no normal benchmark/helper/protocol/fixture/config mutation.",
+  "reviewAdjustment": {
+    "reviewer": "atlas_r18_review",
+    "change": "Scroll the actual inspector body explicitly, avoiding ancestor scrolling ambiguity from a descendant scrollIntoViewIfNeeded action. Preserve all reading/viewport/mainScroll assertions.",
+    "patch": "/workspace/scratch/2d1e0de37a31/r25-inspector-regression-review-adjustment.patch",
+    "sha256": "3b636df8a9d5ec553f5ca99363abde5ce02bcfeb5f27505a274fd453cdcd0241"
+  },
+  "independentSpecReview": {
+    "path": "/workspace/scratch/2d1e0de37a31/r25-inspector-regression-independent-review.json",
+    "sha256": "3763fa24d26dd56cae5336d235d8eda416660e048675d297d0804e1e0315cc90",
+    "status": "PASS_STATIC_ONLY",
+    "remainingPrecondition": "Natural desktop fallback with atlas-ui-source-tree at1440x900 is asserted, not yet observed in this profile; confirm in CI."
+  }
+}

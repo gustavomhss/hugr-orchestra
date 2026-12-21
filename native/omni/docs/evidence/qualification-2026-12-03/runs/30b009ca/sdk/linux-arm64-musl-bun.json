@@ -1,0 +1,67 @@
+{
+  "id": "linux-arm64-musl",
+  "identity": {
+    "runtime": "bun",
+    "os": "linux",
+    "cpu": "arm64",
+    "version": "1.4.5",
+    "execPath": "/tmp/omni-ci-runtimes.Bzkfw4/node_modules/bun/bin/bun.exe"
+  },
+  "runtimeBinary": {
+    "format": "elf",
+    "cpu": "arm64",
+    "static": false,
+    "needed": [
+      "libstdc++.so.6",
+      "libc.musl-aarch64.so.1"
+    ]
+  },
+  "runtimeSha256": "9c48986093073afec8b76a3e285303598dd2462f52748aecb65e4d94866e1ea3",
+  "binaries": {
+    "addon": {
+      "format": "elf",
+      "cpu": "arm64",
+      "static": false,
+      "needed": [
+        "libgcc_s.so.1",
+        "libc.musl-aarch64.so.1"
+      ]
+    },
+    "supervisor": {
+      "format": "elf",
+      "cpu": "arm64",
+      "static": true,
+      "needed": []
+    },
+    "service": {
+      "format": "elf",
+      "cpu": "arm64",
+      "static": true,
+      "needed": []
+    }
+  },
+  "crtImports": {},
+  "mainFiles": {
+    "index.js": "642f82438a6c3e115e7314b02a5924970b9fbaf7e5a27894b7665581d44c836d",
+    "index.d.ts": "f1d2a3738da6ed976d8584716349a59f050877f35f6cc0e094beff1a402ad7cc",
+    "package.json": "c845c2b367fa4ca203b4c2682d79ec56b37a2cbad00104512bd4c5b2c8dbd2de"
+  },
+  "sha256": {
+    "hugr_omni.node": "e48cff7ea017dc1a4af77daa812b9fa67749e07df211b9a50a87f36795edc300",
+    "hugr-omni-supervisor": "1d692b4e85a04f0411347ef10407cc9086767819a661f79dbe7b63baabaf1bf2",
+    "hugr-omni-service": "290cf09ea7226026a2d2bb88578bd523a19b007a07efb8ec65dae265d2e06388"
+  },
+  "tarballs": [
+    {
+      "name": "hugr-omni",
+      "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f"
+    },
+    {
+      "name": "hugr-omni-linux-arm64-musl",
+      "sha256": "37597e8fa44a44c6c35e07a264634efa7c3e2eb4fbc94133374f3bf167192bcd"
+    }
+  ],
+  "installSeconds": 0.052553024,
+  "quickstartSeconds": 0.18317655100000002,
+  "quickstart": "true ?? .npmrc\n?? bun.lock\n?? identity.cjs\n?? node_modules/\n?? package.json\n?? quickstart.ts\n?? target/\n\n[\n  {\n    pid: 1587,\n    parentPid: null,\n    name: \"node\",\n  }\n]\n"
+}

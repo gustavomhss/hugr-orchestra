@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "round": "R25",
+  "source": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+  "snapshot": "a0b08f6019522885f5acfc2fd31749c1ad0fac69",
+  "runId": 46802266411,
+  "artifactId": 15566863200,
+  "zipSha256": "dce01bc01708a2fed98a3b86d6bae47f2582843c2edce41e4ff1af203259123e",
+  "losslessArchives": [
+    {
+      "source": "r25-types-job.log",
+      "bytes": 72179,
+      "sha256": "06e402a708500b9cc4a3b9d67298ea1d4953199a34e995d619717cd23f99f128",
+      "durableFile": "r25-types-job.log.gz",
+      "compressedBytes": 18116,
+      "compressedSha256": "e613ac7a3a1d33b8d8883c2d265a73ee1356a63d7460686f84383b586d7c9066",
+      "losslessRoundtrip": true
+    },
+    {
+      "source": "r25-appUnit-job.log",
+      "bytes": 72134,
+      "sha256": "1478b637d763acf9416aadeef184d84460862806c2865da9c9d0f9acdff23a36",
+      "durableFile": "r25-appUnit-job.log.gz",
+      "compressedBytes": 18244,
+      "compressedSha256": "6461b343b9aed6382c391b15a6fa12fbdefc5014fcc159e9b0e2f107a3e1cfea",
+      "losslessRoundtrip": true
+    },
+    {
+      "source": "r25-ui-job.log",
+      "bytes": 105209,
+      "sha256": "d98982abaa78e01d78a8cd324e140c6f479fe043a783c0babad50d17e5e639aa",
+      "durableFile": "r25-ui-job.log.gz",
+      "compressedBytes": 24384,
+      "compressedSha256": "0f3b21b0e0fd3a6e913a09b53c2ecc378f6043db26e7fdc83d1314e242ec1cbe",
+      "losslessRoundtrip": true
+    },
+    {
+      "source": "r25-ui-artifacts/test-ci-evidence/playwright-runtime.json",
+      "bytes": 180173,
+      "sha256": "ea2e2444700fa17cf1257e2c749f3b78903e7530a42d12337cea53e135c80dab",
+      "durableFile": "r25-ui-playwright-runtime.json.gz",
+      "compressedBytes": 44172,
+      "compressedSha256": "1f4ef8d56fb5acb30e8b765ac02c564e12e87712f3d026e7555656cb5531c02f",
+      "losslessRoundtrip": true
+    },
+    {
+      "source": "r25-ui-atlas-v2-inspector-reading.json",
+      "bytes": 104144,
+      "sha256": "cdd69aa01ccf6cfcd0c0dd0d48baf5d2c2353a71fb79ec9970fa82052c339dbc",
+      "durableFile": "r25-inspector-first-reading.json.gz",
+      "compressedBytes": 25092,
+      "compressedSha256": "90750f189ede2f48f29ef7c07ba5ab50e23576757e1ed1b92844f1c045ea5803",
+      "losslessRoundtrip": true
+    }
+  ],
+  "bitmaps": [
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/indexedFirstUsefulMap-000.png",
+      "bytes": 282937,
+      "sha256": "789935699bb01c6d054cb4a00ce4722665101099bc357e21101ded133df3be00",
+      "durableFile": "r25-bitmaps/789935699bb01c6d054cb4a00ce4722665101099bc357e21101ded133df3be00.png",
+      "review": "ROOT_REVIEWED_FULL_SIZE",
+      "meaning": "Useful synthetic Atlas scope map with readable cards and partial coverage stated.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "source": "packages/app-shell/e2e/test-results/orchestra-atlas-measuremen-784cf-election-production-channel-chromium/localSelection-000.png",
+      "bytes": 310614,
+      "sha256": "47ca0c6ff66dd4a0d7595496242568659fdca6fff7dc547ae223824d88db74b6",
+      "durableFile": "r25-bitmaps/47ca0c6ff66dd4a0d7595496242568659fdca6fff7dc547ae223824d88db74b6.png",
+      "review": "ROOT_REVIEWED_FULL_SIZE",
+      "meaning": "Correct atlas-route.ts selection and readable object inspector; synthetic instrumentation only.",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "qualification": "HELPER_PASS_INSPECTOR_SCENARIO_PRECONDITION_FAILURE",
+  "limits": [
+    "Focal inspector case reached contained=true, not required fallback=false; four requested focal captures were not produced.",
+    "The original run remains1PASS/1FAIL/retries0; cleanup joined.",
+    "The two helper PNGs and timings are synthetic instrumentation evidence, not normal-performance, C05 or human evidence.",
+    "Original trace ZIP hash/inventory retained; full trace and expiring download URL are not published."
+  ]
+}

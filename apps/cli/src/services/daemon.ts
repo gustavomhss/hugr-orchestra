@@ -1,13 +1,14 @@
 import { Global } from "@orchestra/core/global"
 import { InstallationVersion } from "@orchestra/core/installation/version"
 import { Flock } from "@orchestra/core/util/flock"
-import { ClientError, Orchestra } from "@orchestra/client"
+import type { Orchestra } from "@orchestra/client"
 import { ServerAuth } from "@orchestra/server/auth"
 import { Context, Effect, FileSystem, Layer, Option, Schedule, Schema, Scope } from "effect"
 import { HttpServer } from "effect/unstable/http"
 import { randomBytes, randomUUID } from "crypto"
 import { spawn } from "node:child_process"
 import path from "path"
+import { turnFetch } from "../turn-transport"
 
 export interface Interface {
   readonly client: () => Effect.Effect<ReturnType<typeof Orchestra.make>, unknown>
@@ -15,13 +16,13 @@ export interface Interface {
   readonly start: () => Effect.Effect<string, Error>
   /** Points at the server already answering on this local port, or starts a dedicated one there. */
   readonly startOn: (port: number) => Effect.Effect<string, Error>
-  readonly status: () => Effect.Effect<string | undefined>
+  readonly status: (database?: string) => Effect.Effect<string | undefined>
   readonly stop: () => Effect.Effect<void, unknown>
   readonly password: () => Effect.Effect<string, unknown>
   /** Retains this process as a credential user until its listener scope has closed. */
   readonly listenerPassword: () => Effect.Effect<string, unknown, Scope.Scope>
   readonly rotatePassword: (value: string) => Effect.Effect<string, unknown>
-  readonly register: (address: HttpServer.Address) => Effect.Effect<void, unknown, Scope.Scope>
+  readonly register: (address: HttpServer.Address, database?: string) => Effect.Effect<void, unknown, Scope.Scope>
 }
 
 export class Service extends Context.Service<Service, Interface>()("@orchestra/cli/Daemon") {}
@@ -32,20 +33,27 @@ const startDeadline = "45 seconds"
 const Registration = Schema.Struct({
   id: Schema.optional(Schema.String),
   version: Schema.optional(Schema.String),
+  database: Schema.optional(Schema.String),
   url: Schema.String,
   pid: Schema.Int.check(Schema.isGreaterThan(0)),
 })
 type Registration = typeof Registration.Type
 
+// Only a registered local server using the very same store can take over a failed Desktop launch.
+export function matchesDesktopOwner(info: Registration, database: string, version: string) {
+  if (!info.id || info.version !== version || !path.isAbsolute(database) || info.database !== database) return false
+  const port = /^http:\/\/127\.0\.0\.1:([1-9]\d{0,4})$/.exec(info.url)?.[1]
+  return port !== undefined && Number(port) <= 65535
+}
+
 function sameRegistration(left: Registration, right: Registration) {
   return left.id === right.id && left.version === right.version && left.url === right.url && left.pid === right.pid
 }
 
-export const layer = Layer.effect(
+export const layerAt = (directory: string) => Layer.effect(
   Service,
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem
-    const directory = Global.Path.state
     const file = path.join(directory, "server.json")
     const passwordFile = path.join(directory, "password")
     const listeners = path.join(directory, "password-listeners")
@@ -104,9 +112,12 @@ export const layer = Layer.effect(
 
     // Failure messages are fixed reason codes: `service start` reports the last
     // one, so they must never carry server output or the password.
-    const healthy = Effect.fnUntraced(function* () {
+    const healthy = Effect.fnUntraced(function* (database?: string) {
       const info = yield* registration().pipe(Effect.mapError(() => new Error("registration-unavailable")))
+      if (database !== undefined && !matchesDesktopOwner(info, database, InstallationVersion))
+        return yield* Effect.fail(new Error("desktop-owner-mismatch"))
       const value = yield* readPassword.pipe(Effect.mapError(() => new Error("password-unavailable")))
+      const { ClientError, Orchestra } = yield* Effect.promise(() => import("@orchestra/client"))
       const client = Orchestra.make({ baseUrl: info.url, headers: ServerAuth.headers({ password: value }) })
       // The client throws on any non-success status where the legacy client resolved without data, so only
       // transport failures stay "unreachable"; every other failure keeps reporting "unhealthy".
@@ -228,6 +239,7 @@ export const layer = Layer.effect(
 
     const startOn = Effect.fn("cli.daemon.startOn")(function* (port: number) {
       const url = `http://127.0.0.1:${port}`
+      const { Orchestra } = yield* Effect.promise(() => import("@orchestra/client"))
       // A rotation can finish before the newly launched listener acquires its credential. Every
       // probe reads the current winner instead of retaining the pre-launch password in one client.
       const answering = Effect.gen(function* () {
@@ -258,11 +270,12 @@ export const layer = Layer.effect(
 
     const client = Effect.fn("cli.daemon.client")(function* () {
       const connection = yield* transport()
-      return Orchestra.make({ baseUrl: connection.url, headers: connection.headers })
+      const { Orchestra } = yield* Effect.promise(() => import("@orchestra/client"))
+      return Orchestra.make({ baseUrl: connection.url, headers: connection.headers, fetch: turnFetch })
     })
 
-    const status = Effect.fn("cli.daemon.status")(function* () {
-      const existing = yield* healthy().pipe(Effect.option)
+    const status = Effect.fn("cli.daemon.status")(function* (database?: string) {
+      const existing = yield* healthy(database).pipe(Effect.option)
       const found = Option.getOrUndefined(existing)
       if (found?.version === InstallationVersion) return found.url
       if (found) return undefined
@@ -306,13 +319,13 @@ export const layer = Layer.effect(
       }))
     })
 
-    const register = Effect.fn("cli.daemon.register")(function* (address: HttpServer.Address) {
+    const register = Effect.fn("cli.daemon.register")(function* (address: HttpServer.Address, database?: string) {
       const id = randomUUID()
       const temp = file + "." + id + ".tmp"
       yield* fs.makeDirectory(directory, { recursive: true })
       yield* fs.writeFileString(
         temp,
-        JSON.stringify({ id, version: InstallationVersion, url: HttpServer.formatAddress(address), pid: process.pid }),
+        JSON.stringify({ id, version: InstallationVersion, database, url: HttpServer.formatAddress(address), pid: process.pid }),
         { flag: "wx", mode: 0o600 },
       )
       yield* fs.rename(temp, file).pipe(Effect.tapError(() => fs.remove(temp).pipe(Effect.ignore)))
@@ -333,5 +346,7 @@ export const layer = Layer.effect(
     return Service.of({ client, transport, start, startOn, status, stop, password, listenerPassword, rotatePassword, register })
   }),
 )
+
+export const layer = layerAt(Global.Path.state)
 
 export * as Daemon from "./daemon"

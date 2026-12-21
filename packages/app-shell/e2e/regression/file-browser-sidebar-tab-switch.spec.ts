@@ -25,6 +25,12 @@ test("keeps the file-browser sidebar mounted when switching file tabs", async ({
   const panel = page.locator("#review-panel")
   await panel.getByRole("button", { name: "Open file" }).click()
   await expect(panel.getByRole("tab", { name: "Open file" })).toHaveAttribute("data-selected", "")
+  const empty = panel.locator('[data-slot="session-file-browser-empty"]')
+  await expect(empty).toBeVisible()
+  await expect(empty.locator('[data-slot="session-file-browser-empty-title"]')).toHaveText("Open file")
+  await expect(empty.locator('[data-slot="session-file-browser-empty-description"]')).toHaveText("Select a file to open")
+  await expect(empty.locator('[data-slot="session-file-browser-empty-title"]')).toHaveCSS("font-size", "14px")
+  await expect(empty.locator('[data-slot="session-file-browser-empty-description"]')).toHaveCSS("font-size", "13px")
 
   const sidebar = panel.locator('[data-component="session-review-v2-sidebar-root"]')
   await expect(sidebar).toBeVisible()
@@ -60,6 +66,34 @@ test("keeps the file-browser sidebar mounted when switching file tabs", async ({
   await expect.poll(() => viewport.evaluate((element) => element.scrollTop)).toBe(scrolled)
 })
 
+// Keyboard modality is established before scrolling: tabbing afterward can
+// legitimately move the virtual window back to the active file.
+test("keyboard focus is not obscured by file tree scroll fades", async ({ page }, info) => {
+  await setup(page)
+  await page.goto(`/server/${base64Encode(server)}/session/${sessionID}`)
+  await expectSessionTitle(page, title)
+  const panel = page.locator("#review-panel")
+  await panel.getByRole("button", { name: "Open file" }).click()
+  const tree = panel.locator('[data-slot="session-review-v2-sidebar-tree"]')
+  const viewport = tree.locator(".scroll-view__viewport")
+  await expect(panel.getByRole("button", { name: "file-00.ts", exact: true })).toBeVisible()
+  await page.keyboard.press("Tab")
+  await viewport.evaluate((element) => {
+    element.scrollTop = (element.scrollHeight - element.clientHeight) / 2
+  })
+  const middle = panel.getByRole("button", { name: "file-40.ts", exact: true })
+  await expect(middle).toBeVisible()
+  await middle.focus()
+  await expect(middle).toBeFocused()
+  await expect.poll(() => middle.evaluate((element) => element.matches(":focus-visible"))).toBe(true)
+  expect(await viewport.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
+  await expect.poll(() => tree.evaluate((element) => ({
+    before: getComputedStyle(element, "::before").visibility,
+    after: getComputedStyle(element, "::after").visibility,
+  }))).toEqual({ before: "hidden", after: "hidden" })
+  await page.screenshot({ path: info.outputPath("file-tree-keyboard-focus.png"), animations: "disabled" })
+})
+
 test("keeps previous file search results visible while the next search loads", async ({ page }) => {
   const searchPending = Promise.withResolvers<void>()
   await setup(page, async ({ query }) => {
@@ -87,10 +121,60 @@ test("keeps previous file search results visible while the next search loads", a
   await filter.fill("file-7")
   await nextSearch
   await expect(panel.getByRole("option", { name: "file-00.ts" })).toBeVisible()
+  await expect(panel.getByRole("option", { name: "file-00.ts" })).toBeDisabled()
+  await expect(panel.getByRole("listbox")).toHaveAttribute("aria-busy", "true")
+  await expect(panel.locator('[data-component="session-review-v2-sidebar-root"]').getByRole("status")).toBeVisible()
+  await expect(filter).toHaveAttribute("aria-expanded", "true")
+  await expect(filter).not.toHaveAttribute("aria-activedescendant")
+  await filter.press("ArrowDown")
+  await filter.press("Enter")
+  await expect(panel.getByRole("tab", { name: "Open file", exact: true })).toHaveAttribute("data-selected", "")
+  await expect(panel.getByRole("tab", { name: "file-00.ts", exact: true })).toHaveCount(0)
 
   searchPending.resolve()
   await expect(panel.getByRole("option", { name: "file-79.ts" })).toBeVisible()
   await expect(panel.getByRole("option", { name: "file-00.ts" })).toBeHidden()
+  await expect(panel.getByRole("option", { name: "file-79.ts" })).toBeEnabled()
+  await expect(panel.getByRole("listbox")).not.toHaveAttribute("aria-busy")
+  const resultID = await panel.getByRole("option", { name: "file-79.ts" }).getAttribute("id")
+  expect(resultID).toBeTruthy()
+  await expect(filter).toHaveAttribute("aria-activedescendant", resultID!)
+  await filter.press("Enter")
+  await expect(panel.getByRole("tab", { name: "file-79.ts", exact: true })).toHaveAttribute("data-selected", "")
+  await expect(panel.getByText("contents:file-79.ts", { exact: true })).toBeVisible()
+})
+
+test("keeps long search-result filenames within a narrow file sidebar", async ({ page }) => {
+  const filename = `${"long-filename-".repeat(15)}.ts`
+  const path = `src/${"nested-directory/".repeat(8)}${filename}`
+  await setup(page, () => [path])
+  await page.goto(`/server/${base64Encode(server)}/session/${sessionID}`)
+  await expectSessionTitle(page, title)
+
+  const panel = page.locator("#review-panel")
+  await panel.getByRole("button", { name: "Open file" }).click()
+  await panel.getByRole("combobox", { name: "Filter files" }).fill("long-filename")
+  const row = panel.getByRole("option")
+  await expect(row).toHaveAttribute("title", path)
+  await expect(row).toHaveCSS("height", "28px")
+  const reading = row.locator('[data-slot="file-tree-v2-search-path"]')
+  const name = row.locator('[data-slot="file-tree-v2-search-filename"]')
+  await expect(name).toHaveText(filename)
+  await expect(name).toHaveCSS("text-overflow", "ellipsis")
+  await expect.poll(() => name.evaluate((element) => {
+    const box = element.getBoundingClientRect()
+    const parent = element.parentElement!.getBoundingClientRect()
+    return box.width > 0 && box.left >= parent.left - 1 && box.right <= parent.right + 1 &&
+      element.scrollWidth > element.clientWidth
+  })).toBe(true)
+
+  await panel.locator('[data-component="session-review-v2-sidebar-root"]').evaluate((element) => {
+    element.setAttribute("dir", "rtl")
+  })
+  await expect(row).toHaveCSS("direction", "rtl")
+  await expect(reading).toHaveCSS("direction", "ltr")
+  await expect(row).toHaveAttribute("title", path)
+  await expect(name).toBeVisible()
 })
 
 type Probed = HTMLElement & { __e2eProbe?: string }

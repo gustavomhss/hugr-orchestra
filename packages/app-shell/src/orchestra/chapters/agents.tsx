@@ -44,6 +44,12 @@ export default function Agents(props: ChapterPageProps) {
   const sync = () => serverSync().child(props.directory, { bootstrap: false, mcp: true })
   const tabs = useTabs()
   const providers = useQuery(() => serverSync().queryOptions.providers(directoryKey(props.directory)))
+  // Even a cached catalog can suspend while Solid initializes the query resource. Track its metadata and read it untracked.
+  const providerCatalog = createMemo(
+    on([() => providers.status, () => providers.dataUpdatedAt], ([status]) =>
+      status === "success" ? providers.data : undefined,
+    ),
+  )
   const query = useQuery(() => {
     const options = serverSync().queryOptions.agents(directoryKey(props.directory))
     return {
@@ -75,7 +81,7 @@ export default function Agents(props: ChapterPageProps) {
     if (query.isSuccess && query.data) sync()[1]("agent", reconcile(query.data))
   })
   const roster = createMemo(() => agentRoster(query.isSuccess ? query.data : []))
-  const connected = createMemo(() => new Set(providers.isSuccess ? providers.data.connected : []))
+  const connected = createMemo(() => new Set(providerCatalog()?.connected))
   const location = useLocation()
   const navigate = useNavigate()
   const serverSDK = useServerSDK()
@@ -95,7 +101,7 @@ export default function Agents(props: ChapterPageProps) {
     selectedID() ? selected() : (roster().find((item) => item.chat)?.agent ?? roster()[0]?.agent)
   const models = (agent?: Agent) =>
     agentModels(
-      [...(providers.isSuccess ? providers.data.all.values() : [])].filter((provider) => connected().has(provider.id)),
+      [...(providerCatalog()?.all.values() ?? [])].filter((provider) => connected().has(provider.id)),
       agent?.engine,
     )
   const displayedID = () => {
@@ -139,8 +145,8 @@ export default function Agents(props: ChapterPageProps) {
   })
   onCleanup(() => setCrumbTrail([]))
   const modelName = (agent: Agent) =>
-    agent.model && providers.isSuccess
-      ? providers.data.all.get(agent.model.providerID)?.models[agent.model.modelID]?.name
+    agent.model
+      ? providerCatalog()?.all.get(agent.model.providerID)?.models[agent.model.modelID]?.name
       : undefined
   const unsupportedError = () => new Error(language.t("orchestra.agents.error.unsupported"), { cause: { status: 404 } })
   // The client rejects a declared failure with the server's body and an undeclared answer with a ClientError carrying
@@ -190,10 +196,11 @@ export default function Agents(props: ChapterPageProps) {
   }
   const availability = (agent: Agent) => {
     // Unknown until this profile's provider catalog has loaded.
-    if (!providers.isSuccess) return
+    const catalog = providerCatalog()
+    if (!catalog) return
     const provider = agent.model?.providerID
     if (agent.model && provider && connected().has(provider)) {
-      const issue = modelUnavailable(providers.data.all.get(provider)?.models[agent.model.modelID])
+      const issue = modelUnavailable(catalog.all.get(provider)?.models[agent.model.modelID])
       if (issue)
         return {
           ok: false,
@@ -207,8 +214,8 @@ export default function Agents(props: ChapterPageProps) {
       connected().has(provider) &&
       !modelSupportsExecution(
         provider,
-        providers.data.all.get(provider),
-        providers.data.all.get(provider)?.models[agent.model.modelID],
+        catalog.all.get(provider),
+        catalog.all.get(provider)?.models[agent.model.modelID],
         agent.engine,
       )
     )

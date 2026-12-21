@@ -1,0 +1,97 @@
+{
+  "schema": "hugr-omni-independent-format-review-v1",
+  "recordedAt": "2026-12-03T17:11:33Z",
+  "reviewer": "omni_k4_analysis",
+  "status": "STATIC_REVIEW_PASS_PENDING_ACTIONS",
+  "qualifying": false,
+  "activeP0": 0,
+  "activeP1": 0,
+  "sourceHeadBeforePatch": "ebf67632c99c3ff8280c5ddafd603f0065138230",
+  "originalFailure": {
+    "runId": 47155910657,
+    "jobId": 144429744521,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47155910657/job/144429744521",
+    "stage": "rustfmt",
+    "canonicalStageNumber": 4,
+    "canonicalStageTotal": 51,
+    "jobLogSha256": "0e6d0fc6e6064f7e3aba0af94a1ad055e01f2911f7e691f546a986faf5e0fb47",
+    "originalHunkSha256": "3bda809d52a47ac7fb84e7e1b5f0cfb9d29c531aef6a09cae5f0ce37d7b53f13",
+    "auditSha256": "170badfa4cf4dcc28db7329018315925bc38ffce16e45c10701491855fdd574b",
+    "qualificationStatus": "fail",
+    "releaseArtifact": "NONE: upload explicitly found no files; official inventory contains no release x64 glibc archive"
+  },
+  "authorizedDelta": {
+    "file": "native/omni/crates/omni-proto/src/codec/frame_tests.rs",
+    "beforeSha256": "937a1f333aa5d0551508c8084aba1e7bd0c0af671e97c6ce53a27b6839cf3f9e",
+    "afterSha256": "66ce8f87e5994126edda1c9f67ba49eeb0f48cb23632f65860def7f49ddaafaf",
+    "linesBefore": 232,
+    "linesAfter": 230,
+    "officialHunk": "Diff in /home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/crates/omni-proto/src/codec/frame_tests.rs:120:\n         id: 9,\n         result: Ack::Closed,\n     };\n-    let expected = hex(\n-        \"11 00 00 00 02 07 00 00 00 00 00 00 00 09 00 00 00 00 00 00 00\n-         12 00 00 00 87 07 00 00 00 00 00 00 00 09 00 00 00 00 00 00 00 04\",\n-    );\n+    let expected = hex(\"11 00 00 00 02 07 00 00 00 00 00 00 00 09 00 00 00 00 00 00 00\n+         12 00 00 00 87 07 00 00 00 00 00 00 00 09 00 00 00 00 00 00 00 04\");\n     for prefix in [Vec::new(), vec![0xa5, 0x5a, 0xff]] {\n         let mut out = prefix.clone();\n         encode(&go, &mut out)?;\n",
+    "exactlyOneReplacement": true,
+    "wholeFileEqualsOfficialHunkAppliedToSource": true,
+    "allStringLiteralsByteIdentical": true,
+    "stringLiteralCount": 21,
+    "remainingFileBytesUnchanged": true
+  },
+  "unchangedProductionFiles": [
+    {
+      "file": "native/omni/crates/omni-proto/src/codec/mod.rs",
+      "sha256": "b4f0458190b3c0ec09103867ccb007fdd9151f1b460d352dd66707321e32dbc1"
+    },
+    {
+      "file": "native/omni/crates/omni-proto/src/codec/wire.rs",
+      "sha256": "ff6655209bb80cb19c30ec0ee2a6b41c32ef6a066d76c731bbb9a3a22bc63995"
+    }
+  ],
+  "documentationReview": {
+    "files": [
+      {
+        "file": "native/omni/GUARANTEES.md",
+        "sha256": "4a731acde6f3d1a9aef17254d45a1c8f59aac26241ccadafa4acd6cd005b5692"
+      },
+      {
+        "file": "native/omni/HANDOFF.md",
+        "sha256": "56d92ac9b63070bb92f8ff40918410049a1ac231bfa487d357c5d69b42c54921"
+      },
+      {
+        "file": "native/omni/RELEASING.md",
+        "sha256": "8c3f58f41afdcd99f78e8337fed9c4d7d211e4d1aefc21cae8fa5eab2b2ad523"
+      },
+      {
+        "file": "docs/specs/standalone/omni.md",
+        "sha256": "610b981151495dbd99bf80729a0129bbfb88698a2d8d9a04a583a11ee1911779"
+      },
+      {
+        "file": "docs/specs/standalone/README.md",
+        "sha256": "42db6064b7ea01aa1d3cf9c5cb2e8576142093f42bcd03cede3d49a56eabf01a"
+      }
+    ],
+    "assessment": "Read all five complete diffs. They correctly place r21 formatting BLOCKED ahead of the retained r20 K4 FAIL and r19 PASS, bind the failure to ebf67632/run47155910657, and mark canonical Clippy/tests/five new frame controls/K4 plus later x64 glibc packing/SDK/executed docs NOT_RUN in that release lane. They make no fresh full-QA claim and preserve the historical 14-session source and wider release boundaries."
+  },
+  "checks": [
+    "Matched final test-file hash to the author freeze and independently reconstructed the entire file from the immutable source plus the exact +/- lines emitted by CI.",
+    "Compared every string-literal token byte-for-byte across the file; the golden bytes, errors, arguments and assertions are unchanged.",
+    "Verified no other Rust source differs from HEAD, no additional untracked Rust file exists, and both production codec files retain their frozen hashes.",
+    "The sole source edit removes two call-wrapper lines and the trailing comma around one existing multiline string; no types, imports, ownership, arithmetic, control flow or tests changed.",
+    "The test file has 230 lines, within the 400-line rule. Static git diff --check passed. No local formatter/compiler/product/test execution occurred.",
+    "Confirmed the five documentation hashes and scope against the original r21 release log and the retained prior reports."
+  ],
+  "coverageBoundary": {
+    "r21ReleaseUnitTests": "NOT_RUN, including the five new codec controls",
+    "r21ReleaseK4": "NOT_RUN; no new gain or loss is inferred",
+    "r21ReleaseSignals": "NOT_RUN",
+    "futureCodecUnitScope": "GNU workspace test; the musl supervisor-only command does not run omni-proto unit tests",
+    "futureMuslScope": "Report only the existing supervisor/protocol/signal exercises actually executed against the musl product"
+  },
+  "priorReviewLimit": "The previous static codec review did not identify this rustfmt call-layout requirement. The authoritative CI failure remains retained; this review verifies only the exact emitted correction and its preserved bytes.",
+  "nextValidation": [
+    "The exact next source must pass the original Linux format, Clippy and test gates, including all five new codec unit controls in their real GNU scope.",
+    "Original Rust/Node K4 must run with unchanged samples, warmup and limits; no result is available for r21 release.",
+    "All applicable original QA/negative-control, source-contract, package/SDK/documentation gates remain required. No rerun, host selection, waiver or benchmark change is authorized by this review."
+  ],
+  "limits": [
+    "Static review is not a runtime, format, compilation or performance PASS.",
+    "The reviewer edited no source or documentation; only this derived review receipt was written.",
+    "Canonical integration and mirror comparison remain blocked until the applicable exact-head gates pass."
+  ]
+}

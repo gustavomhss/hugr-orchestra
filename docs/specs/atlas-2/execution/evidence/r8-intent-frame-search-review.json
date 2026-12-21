@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/atlas_native_finish",
+  "reviewedAt": "2026-12-01T09:23:17.843328+00:00",
+  "kind": "bounded-existing-trace-frame-review",
+  "source": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+  "round": "R8",
+  "runId": 46609108148,
+  "runtimeOutcome": "FAIL_RETAINED",
+  "purpose": "Determine whether existing R8 screencast images cover the historical Own/memory/session association labels omitted by R9 final PNG framing.",
+  "status": "NO_SUFFICIENT_FRAME_IN_INSPECTED_WINDOW",
+  "scannedTraceCount": 3,
+  "selectedFrameCount": 10,
+  "actualUniqueFramesViewed": 6,
+  "duplicateFramesNotReopened": 4,
+  "variants": [
+    {
+      "variant": "1440/light",
+      "tracePath": "/tmp/atlas-r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/trace.zip",
+      "traceSha256": "2821cd00e84c63974b6e5b47e2030cf49bdcf4a744329ce3820814e09fc83e63",
+      "traceEntry": "0-trace.trace",
+      "opening": {
+        "callId": "call@5461",
+        "startTime": 114059.5,
+        "method": "click"
+      },
+      "openingSelector": ".atw-workspace[data-atlas-experience=\"2\"] >> [data-atlas-v2=\"impact-workspace\"] >> .ati-intent >> .ati-intent-packages > details > summary",
+      "assertion": {
+        "callId": "call@5463",
+        "startTime": 114169.826,
+        "endTime": 124176.8,
+        "method": "expect.toHaveCount",
+        "selector": ".atw-workspace[data-atlas-experience=\"2\"] >> [data-atlas-v2=\"impact-workspace\"] >> .ati-intent >> [data-impact-intent-kind=\"own-pack\"]",
+        "failed": true
+      },
+      "selectionWindow": "opening.startTime through failing assertion endTime + 100 ms",
+      "availableFramesInWindow": 2,
+      "frames": [
+        {
+          "path": "/tmp/atlas-r8-intent-frames/20d33-0-114142.065.jpeg",
+          "archiveResource": "resources/page@135bb3838f643635ff160c50f80e1080-1796114630646.jpeg",
+          "sha256": "e74f090d5bd589ec4878215ea72a8273601362200e63504d4db09146b872a332",
+          "timestamp": 114142.065,
+          "frameSwapWallTime": 1796114630640.9932,
+          "width": 1440,
+          "height": 900,
+          "actualImageDimensions": [
+            800,
+            500
+          ],
+          "actuallyViewed": true,
+          "observation": "Visible declaration and package header; historical subject rows are outside the captured viewport."
+        },
+        {
+          "path": "/tmp/atlas-r8-intent-frames/20d33-1-114261.791.jpeg",
+          "archiveResource": "resources/page@135bb3838f643635ff160c50f80e1080-1796114630765.jpeg",
+          "sha256": "73d3b120b60122348463aa45de9cf4dd7d21f2728fc51f4af18357d88db6f92d",
+          "timestamp": 114261.791,
+          "frameSwapWallTime": 1796114630760.643,
+          "width": 1440,
+          "height": 900,
+          "actualImageDimensions": [
+            800,
+            500
+          ],
+          "actuallyViewed": true,
+          "observation": "Visible declaration and package header; historical subject rows are outside the captured viewport."
+        }
+      ],
+      "historicalTrioVisible": false
+    },
+    {
+      "variant": "390/light",
+      "tracePath": "/tmp/atlas-r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/trace.zip",
+      "traceSha256": "edf5bf8ea9d39ea331cce866db424d2e4b511304b9d06624dc93c5962846d4c1",
+      "traceEntry": "0-trace.trace",
+      "opening": {
+        "callId": "call@2208",
+        "startTime": 277726.376,
+        "method": "click"
+      },
+      "openingSelector": ".atw-workspace[data-atlas-experience=\"2\"] >> [data-atlas-v2=\"impact-workspace\"] >> .ati-intent >> .ati-intent-packages > details > summary",
+      "assertion": {
+        "callId": "call@2210",
+        "startTime": 277777.42,
+        "endTime": 287780.841,
+        "method": "expect.toHaveCount",
+        "selector": ".atw-workspace[data-atlas-experience=\"2\"] >> [data-atlas-v2=\"impact-workspace\"] >> .ati-intent >> [data-impact-intent-kind=\"own-pack\"]",
+        "failed": true
+      },
+      "selectionWindow": "opening.startTime through failing assertion endTime + 100 ms",
+      "availableFramesInWindow": 4,
+      "frames": [
+        {
+          "path": "/tmp/atlas-r8-intent-frames/128b1-0-277742.274.jpeg",
+          "archiveResource": "resources/page@f98cbbedd4ebac49db3896f4ed80af20-1796114794246.jpeg",
+          "sha256": "4b05debec38176c0cb4934e020579a07c4ab5520778c2c0cf1c24836e22ff61f",
+          "timestamp": 277742.274,
+          "frameSwapWallTime": 1796114794242.477,
+          "width": 390,
+          "height": 900,
+          "actualImageDimensions": [
+            346,
+            798
+          ],
+          "actuallyViewed": true,
+          "observation": "Visible declaration and, after expansion, the first Code rows only; Own, memory and session association labels/icons/IDs are outside the captured viewport."
+        },
+        {
+          "path": "/tmp/atlas-r8-intent-frames/128b1-1-277792.641.jpeg",
+          "archiveResource": "resources/page@f98cbbedd4ebac49db3896f4ed80af20-1796114794296.jpeg",
+          "sha256": "ec5216236f1695f7c971ad9dd8cf3821cc6666da5a56ebc7032a30fe807b3bbe",
+          "timestamp": 277792.641,
+          "frameSwapWallTime": 1796114794293.041,
+          "width": 390,
+          "height": 900,
+          "actualImageDimensions": [
+            346,
+            798
+          ],
+          "actuallyViewed": true,
+          "observation": "Visible declaration and, after expansion, the first Code rows only; Own, memory and session association labels/icons/IDs are outside the captured viewport."
+        },
+        {
+          "path": "/tmp/atlas-r8-intent-frames/128b1-2-287806.623.jpeg",
+          "archiveResource": "resources/page@f98cbbedd4ebac49db3896f4ed80af20-1796114804310.jpeg",
+          "sha256": "ec5216236f1695f7c971ad9dd8cf3821cc6666da5a56ebc7032a30fe807b3bbe",
+          "timestamp": 287806.623,
+          "frameSwapWallTime": 1796114804306.8682,
+          "width": 390,
+          "height": 900,
+          "actualImageDimensions": [
+            346,
+            798
+          ],
+          "actuallyViewed": false,
+          "duplicateOfViewedSha256": "ec5216236f1695f7c971ad9dd8cf3821cc6666da5a56ebc7032a30fe807b3bbe",
+          "observation": "Visible declaration and, after expansion, the first Code rows only; Own, memory and session association labels/icons/IDs are outside the captured viewport."
+        },
+        {
+          "path": "/tmp/atlas-r8-intent-frames/128b1-3-287849.593.jpeg",
+          "archiveResource": "resources/page@f98cbbedd4ebac49db3896f4ed80af20-1796114804353.jpeg",
+          "sha256": "ec5216236f1695f7c971ad9dd8cf3821cc6666da5a56ebc7032a30fe807b3bbe",
+          "timestamp": 287849.593,
+          "frameSwapWallTime": 1796114804348.6619,
+          "width": 390,
+          "height": 900,
+          "actualImageDimensions": [
+            346,
+            798
+          ],
+          "actuallyViewed": false,
+          "duplicateOfViewedSha256": "ec5216236f1695f7c971ad9dd8cf3821cc6666da5a56ebc7032a30fe807b3bbe",
+          "observation": "Visible declaration and, after expansion, the first Code rows only; Own, memory and session association labels/icons/IDs are outside the captured viewport."
+        }
+      ],
+      "historicalTrioVisible": false
+    },
+    {
+      "variant": "390/dark",
+      "tracePath": "/tmp/atlas-r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/trace.zip",
+      "traceSha256": "bf8c37bdd4d31b028a5ad8a12944aaaf3ebaf2c62236b7b317ee3335011ee75b",
+      "traceEntry": "0-trace.trace",
+      "opening": {
+        "callId": "call@2216",
+        "startTime": 308790.948,
+        "method": "click"
+      },
+      "openingSelector": ".atw-workspace[data-atlas-experience=\"2\"] >> [data-atlas-v2=\"impact-workspace\"] >> .ati-intent >> .ati-intent-packages > details > summary",
+      "assertion": {
+        "callId": "call@2218",
+        "startTime": 308842.28,
+        "endTime": 318845.749,
+        "method": "expect.toHaveCount",
+        "selector": ".atw-workspace[data-atlas-experience=\"2\"] >> [data-atlas-v2=\"impact-workspace\"] >> .ati-intent >> [data-impact-intent-kind=\"own-pack\"]",
+        "failed": true
+      },
+      "selectionWindow": "opening.startTime through failing assertion endTime + 100 ms",
+      "availableFramesInWindow": 4,
+      "frames": [
+        {
+          "path": "/tmp/atlas-r8-intent-frames/88473-0-308806.711.jpeg",
+          "archiveResource": "resources/page@5de46ada27c09419822ff220a8f395b5-1796114825310.jpeg",
+          "sha256": "0be2bd5feb6391d93f0a0f226b978a32667b68f74b1d3185d1642890d2ffed04",
+          "timestamp": 308806.711,
+          "frameSwapWallTime": 1796114825306.7478,
+          "width": 390,
+          "height": 900,
+          "actualImageDimensions": [
+            346,
+            798
+          ],
+          "actuallyViewed": true,
+          "observation": "Visible declaration and, after expansion, the first Code rows only; Own, memory and session association labels/icons/IDs are outside the captured viewport."
+        },
+        {
+          "path": "/tmp/atlas-r8-intent-frames/88473-1-308857.691.jpeg",
+          "archiveResource": "resources/page@5de46ada27c09419822ff220a8f395b5-1796114825361.jpeg",
+          "sha256": "f0fc1e6cd22b997af101a377f5788b1a70fd50b280c32e43ca68789a2a8a0cf3",
+          "timestamp": 308857.691,
+          "frameSwapWallTime": 1796114825357.899,
+          "width": 390,
+          "height": 900,
+          "actualImageDimensions": [
+            346,
+            798
+          ],
+          "actuallyViewed": true,
+          "observation": "Visible declaration and, after expansion, the first Code rows only; Own, memory and session association labels/icons/IDs are outside the captured viewport."
+        },
+        {
+          "path": "/tmp/atlas-r8-intent-frames/88473-2-318884.578.jpeg",
+          "archiveResource": "resources/page@5de46ada27c09419822ff220a8f395b5-1796114835388.jpeg",
+          "sha256": "f0fc1e6cd22b997af101a377f5788b1a70fd50b280c32e43ca68789a2a8a0cf3",
+          "timestamp": 318884.578,
+          "frameSwapWallTime": 1796114835383.483,
+          "width": 390,
+          "height": 900,
+          "actualImageDimensions": [
+            346,
+            798
+          ],
+          "actuallyViewed": false,
+          "duplicateOfViewedSha256": "f0fc1e6cd22b997af101a377f5788b1a70fd50b280c32e43ca68789a2a8a0cf3",
+          "observation": "Visible declaration and, after expansion, the first Code rows only; Own, memory and session association labels/icons/IDs are outside the captured viewport."
+        },
+        {
+          "path": "/tmp/atlas-r8-intent-frames/88473-3-318920.881.jpeg",
+          "archiveResource": "resources/page@5de46ada27c09419822ff220a8f395b5-1796114835425.jpeg",
+          "sha256": "f0fc1e6cd22b997af101a377f5788b1a70fd50b280c32e43ca68789a2a8a0cf3",
+          "timestamp": 318920.881,
+          "frameSwapWallTime": 1796114835417.5469,
+          "width": 390,
+          "height": 900,
+          "actualImageDimensions": [
+            346,
+            798
+          ],
+          "actuallyViewed": false,
+          "duplicateOfViewedSha256": "f0fc1e6cd22b997af101a377f5788b1a70fd50b280c32e43ca68789a2a8a0cf3",
+          "observation": "Visible declaration and, after expansion, the first Code rows only; Own, memory and session association labels/icons/IDs are outside the captured viewport."
+        }
+      ],
+      "historicalTrioVisible": false
+    }
+  ],
+  "conclusion": "No inspected frame shows legible association labels, icons or native IDs for the Own/memory/session trio. The captured opening window ends at declaration/package headers on desktop and early Code entries on mobile. This material cannot close the narrow R9 visual coverage gap.",
+  "limits": [
+    "The result is absence from the explicitly inspected trace windows, not a claim about all possible frames or absence of the rendered subjects.",
+    "The four unviewed JPEG records are byte-identical to two explicitly viewed mobile images; they are recorded as hash duplicates, not additional visual inspections.",
+    "Screencast JPEGs are downsampled: desktop is 800x500 and mobile 347x800 while the recorded viewports are 1440x900 and 390x900. These were observed as stored, without editing or synthesizing pixels.",
+    "R8 and R9 production identity is recorded separately in r9-visual/r8-production-reuse-proof.json. Any frame here remains attributed to R8; no R9 test or image was synthesized.",
+    "The incorrect R8 association-count assertion and FAIL result remain unchanged. Lack of a visible historical row in these images is a capture-coverage limit, not an inferred product defect.",
+    "No browser, replay, local test, CI, repository edit or broad extraction was performed. Only the 10 image resources in the selected windows were extracted, and the six distinct candidates were opened with tools.view_image."
+  ],
+  "nextStep": "The existing frames do not replace the proposed narrow per-row capture/framing correction. Root owns whether and how to qualify that test-only correction; this review neither dispatches nor changes acceptance gates."
+}

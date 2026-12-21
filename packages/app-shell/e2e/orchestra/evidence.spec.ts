@@ -3,6 +3,47 @@ import { editor, evidenceFixture, evidencePage, runCard } from "./evidence.fixtu
 
 test.setTimeout(120_000)
 
+// Trace is supplied once by the focused CI configuration so this spec stays
+// in the original worker group. Hooks below observe the existing fixture only.
+type HydrationEvent = { at: number; stage: string; path?: string; status?: number; detail?: string }
+const observations = new WeakMap<import("@playwright/test").Page, HydrationEvent[]>()
+test.beforeEach(async ({ page }) => {
+  const events: HydrationEvent[] = []
+  const start = performance.now()
+  const note = (event: Omit<HydrationEvent, "at">) => {
+    if (events.length < 512) events.push({ at: Math.round(performance.now() - start), ...event })
+  }
+  observations.set(page, events)
+  const api = (url: string) => {
+    const path = new URL(url).pathname
+    return path.startsWith("/api/") ? path : undefined
+  }
+  page.on("request", (request) => {
+    const path = api(request.url())
+    if (path) note({ stage: "request", path, detail: request.method() })
+  })
+  page.on("response", (response) => {
+    const path = api(response.url())
+    if (path) note({ stage: "response", path, status: response.status() })
+  })
+  page.on("requestfailed", (request) => {
+    const path = api(request.url())
+    if (path) note({ stage: "requestfailed", path, detail: request.failure()?.errorText })
+  })
+  page.on("pageerror", (error) => note({ stage: "pageerror", detail: error.name }))
+  page.on("crash", () => note({ stage: "page-crash" }))
+  page.on("framenavigated", (frame) => {
+    if (frame === page.mainFrame()) note({ stage: "navigation", path: new URL(frame.url()).pathname })
+  })
+})
+test.afterEach(async ({ page }, info) => {
+  await info.attach("hydration-events", {
+    body: JSON.stringify(observations.get(page) ?? []),
+    contentType: "application/json",
+  })
+  observations.delete(page)
+})
+
 for (const sample of [
   {
     command: "bun test",

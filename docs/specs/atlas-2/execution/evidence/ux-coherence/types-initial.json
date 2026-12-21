@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "status": "completed",
+  "observedAtUTC": "2026-12-04T02:51:27Z",
+  "scope": "Atlas UX coherence: combined types and PR guards only",
+  "source": {
+    "sha": "7e9d314cc0c748ee560d0e9b3d183fedcfef6ea7",
+    "tree": "fa59eb9a4485a694b4fb6b13658c5ed2308eb59d",
+    "treeVerifiedBy": "git rev-parse source^{tree}"
+  },
+  "pullRequest": {
+    "number": 1868,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/pull/1868",
+    "base": "atlas-ux-redesign",
+    "baseSha": "650fe870ac7345cd1ce05c5bf3c6bfc845111510",
+    "head": "atlas-ux-coherence",
+    "headSha": "7e9d314cc0c748ee560d0e9b3d183fedcfef6ea7",
+    "state": "open",
+    "draft": true,
+    "mergeable": true
+  },
+  "types": {
+    "snapshot": "5b3fd2b3b0b626a8af847d058d823791497f9812",
+    "snapshotTree": "adb963a612a6ecb7b52f57f983f937ccc060a0b2",
+    "parent": "7e9d314cc0c748ee560d0e9b3d183fedcfef6ea7",
+    "ref": "ci-run-linux-atlas-coherence-types-5b3fd2b3",
+    "snapshotDiff": [
+      "A .ci-run.json"
+    ],
+    "snapshotLineageVerified": true,
+    "request": {
+      "package": "app",
+      "packageSelector": "packages/app",
+      "directory": "packages/app-shell",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "--timeout",
+        "600000",
+        "-t",
+        "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+      ],
+      "env": {}
+    },
+    "runId": 47254250673,
+    "runNumber": 9764,
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47254250673",
+    "jobId": 144777416301,
+    "jobName": "test (ubuntu-24.04)",
+    "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47254250673/job/144777416301",
+    "status": "completed",
+    "conclusion": "success",
+    "observations": [
+      {
+        "observedAtUTC": "2026-12-04T02:48:56Z",
+        "step": "Run tests",
+        "status": "in_progress",
+        "omniNonceStep": "success",
+        "omniBinariesStep": "success"
+      },
+      {
+        "observedAtUTC": "2026-12-04T02:51:27Z",
+        "step": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "cleanupConclusion": "success"
+      }
+    ],
+    "omniControl": {
+      "instrumented": true,
+      "scope": "declared",
+      "instrumentationEvidence": ".github/workflows/test-ci.yml preloads ../../script/test-omni-control.ts in the app-shell test-browser lane; a nonce-matched verdict was observed in this job's log.",
+      "nonceEmissionCount": 1,
+      "matchingVerdictCount": 1,
+      "nonceRedacted": true,
+      "verdict": "not applicable (focused: no declaring test ran); this run made no omni spawn and delegated none, so it proved nothing about omni.",
+      "result": "not applicable",
+      "omniSpawns": 0,
+      "delegations": 0,
+      "qualification": "The instrumented control produced its valid focused-run not-applicable verdict. It proved nothing about Omni spawning; no spawn success is claimed.",
+      "verdictTimestampUTC": "2026-12-04T02:50:09.1711812Z"
+    },
+    "runner": {
+      "label": "ubuntu-24.04",
+      "os": "Ubuntu",
+      "version": "24.04.5 LTS",
+      "image": "ubuntu-24.04",
+      "imageVersion": "20261129.29.1"
+    },
+    "bunVersion": "1.3.14 (0d9b296a)",
+    "results": {
+      "pass": 1,
+      "fail": 0,
+      "filteredOut": 2,
+      "selectedTest": "combined Schema/Core/Client/Server/app/session-ui/ui types in CI",
+      "selectedTestDurationMs": 105539.11,
+      "suiteDurationSeconds": 105.79,
+      "packages": [
+        "schema",
+        "core",
+        "client",
+        "server",
+        "app-shell",
+        "session-ui",
+        "ui"
+      ],
+      "appE2ETypesIncluded": true,
+      "appTypecheckCommand": "bun run typecheck:e2e && tsgo -b",
+      "appE2ETypecheckCommand": "tsgo -p e2e/tsconfig.json",
+      "testPassTimestampUTC": "2026-12-04T02:50:09.0429100Z",
+      "proofLimit": "The combined typecheck passed. This lane did not execute UI journeys or build the Desktop package."
+    },
+    "cleanup": {
+      "jobId": 144778743687,
+      "status": "completed",
+      "conclusion": "success",
+      "snapshotBranchDeleteStep": "success"
+    },
+    "artifacts": [],
+    "artifactQualification": "The connector reported no artifacts for this types run; Playwright and other evidence upload steps were skipped. No journey artifact was downloaded by this agent."
+  },
+  "guards": {
+    "runId": 47254178541,
+    "runNumber": 3015,
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47254178541",
+    "jobId": 144777171317,
+    "jobName": "guards",
+    "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47254178541/job/144777171317",
+    "status": "completed",
+    "conclusion": "success",
+    "checkoutMerge": "11795033bcdd84df0948665a681d5619bcba686b",
+    "baseRef": "origin/atlas-ux-redesign",
+    "baseSha": "650fe870ac7345cd1ce05c5bf3c6bfc845111510",
+    "headSha": "7e9d314cc0c748ee560d0e9b3d183fedcfef6ea7",
+    "summary": {
+      "rules": 78,
+      "changedPaths": 14,
+      "gateFindings": 0,
+      "warnFindings": 0,
+      "errors": 0
+    },
+    "summaryTimestampUTC": "2026-12-04T02:46:56.8838281Z",
+    "runner": {
+      "os": "Ubuntu",
+      "version": "26.04.1 LTS",
+      "image": "ubuntu-26.04",
+      "imageVersion": "20261129.15.1"
+    }
+  },
+  "ownGuard": {
+    "runId": 47254178570,
+    "runNumber": 2871,
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47254178570",
+    "jobId": 144777171731,
+    "jobName": "atlas own-snapshot guard",
+    "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47254178570/job/144777171731",
+    "status": "completed",
+    "conclusion": "success",
+    "baseSha": "650fe870ac7345cd1ce05c5bf3c6bfc845111510",
+    "headSha": "7e9d314cc0c748ee560d0e9b3d183fedcfef6ea7",
+    "effectiveCheck": "No-op: no Own-anchored path changed",
+    "build": "skipped",
+    "contractGuard": "skipped",
+    "summaryTimestampUTC": "2026-12-04T02:46:58.7352223Z",
+    "limitation": "Workflow success does not attest an executed Own snapshot build/check.",
+    "runner": {
+      "os": "Ubuntu",
+      "version": "26.04.1 LTS",
+      "image": "ubuntu-26.04",
+      "imageVersion": "20261122.9.1"
+    }
+  },
+  "evidenceClasses": {
+    "fixture": "not evaluated by this report",
+    "isolatedNativeCorpus": "not evaluated by this report",
+    "archived": "no new evidence",
+    "live": "GitHub execution metadata and logs only, no live Atlas data",
+    "human": "0/5 NOT_GRANTED; no new session or acceptance"
+  },
+  "limits": {
+    "desktop": "not a build of the Desktop package nor a session in the installed Desktop",
+    "visual": "NOT_ACCEPTED",
+    "C05": "CLOSED",
+    "performance": "CLOSED / NOT_CERTIFIED",
+    "twoSecondTarget": "pending human acceptance",
+    "localTestsOrBuildsExecuted": false,
+    "newDispatches": 0,
+    "productEdits": 0,
+    "journeyArtifactDownloads": 0
+  },
+  "summary": "Combined types and both PR guard workflows succeeded for source 7e9d314c against atlas-ux-redesign@650fe870. Own guard was an explicit no-op; Omni was instrumented and reported not applicable with zero spawns.",
+  "observability": {
+    "runAttempt": "Not exposed by these normalized connector responses; no rerun was initiated by this agent.",
+    "rawOmniNonce": "Observed for equality checking and redacted from saved logs/report.",
+    "normalizedConnectorLimits": "Run/job summaries do not expose all GitHub metadata timestamps. Test timestamps above are taken from the completed job log."
+  }
+}

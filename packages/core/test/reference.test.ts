@@ -1,13 +1,15 @@
 import { describe, expect } from "bun:test"
+import { mkdir, symlink } from "node:fs/promises"
+import path from "node:path"
 import { Effect, Exit, Layer, Logger, Scope } from "effect"
 import { AppNodeBuilder } from "@orchestra/core/effect/app-node-builder"
-import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { AbsolutePath } from "@orchestra/core/schema"
 import { Global } from "@orchestra/core/global"
 import { Reference } from "@orchestra/core/reference"
 import { Repository } from "@orchestra/core/repository"
 import { RepositoryCache } from "@orchestra/core/repository-cache"
 import { it } from "./lib/effect"
+import { tmpdir } from "./fixture/tmpdir"
 
 const cache = Layer.mock(RepositoryCache.Service, {
   ensure: () => Effect.die("unexpected Git materialization"),
@@ -52,6 +54,35 @@ describe("Reference", () => {
         }),
       ])
     }).pipe(Effect.scoped, Effect.provide(referenceLayer)),
+  )
+
+  it.live("does not advertise a redirected Git cache while a reference is loading", () =>
+    Effect.acquireUseRelease(
+      Effect.promise(() => tmpdir()),
+      (root) =>
+        Effect.gen(function* () {
+          const references = yield* Reference.Service
+          const refs = path.join(root.path, "repos")
+          const outside = path.join(root.path, "unrelated")
+          yield* Effect.promise(async () => {
+            await mkdir(refs, { recursive: true })
+            await mkdir(outside)
+            await symlink(outside, path.join(refs, "github.com"), "junction")
+          })
+          const source = Reference.GitSource.make({ type: "git", repository: "owner/repo" })
+          yield* references.transform((editor) => editor.add("sdk", source))
+          expect(yield* references.list()).toEqual([])
+        }).pipe(
+          Effect.scoped,
+          Effect.provide(
+            AppNodeBuilder.build(Reference.node, [
+              [RepositoryCache.node, cache],
+              [Global.node, Global.layerWith({ repos: path.join(root.path, "repos") })],
+            ]),
+          ),
+        ),
+      (root) => Effect.promise(() => root[Symbol.asyncDispose]()),
+    ),
   )
 
   it.effect("preserves configured Git descriptions", () =>

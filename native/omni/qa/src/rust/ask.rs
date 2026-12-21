@@ -10,7 +10,7 @@ use std::time::Duration;
 use serde_json::{Value, json};
 use tokio::sync::oneshot;
 
-use crate::oracle::{Found, HostUsage, Probe};
+use crate::oracle::{Found, HostUsage, Probe, Root};
 
 /// An answer takes one snapshot started after the ask (each tool bounded by `TOOL_BOUND`) and the kill.
 const ANSWER: Duration = Duration::from_secs(90);
@@ -67,6 +67,14 @@ impl Oracle {
     pub async fn check(&self, probe: &Probe, last: bool, batch_since: u64) -> Result<Found, String> {
         let ask = json!({ "kind": "check", "probe": probe, "last": last, "batch_since": batch_since });
         serde_json::from_value(self.ask(ask).await?).map_err(|e| e.to_string())
+    }
+
+    /// Ask the oracle to verify the private console while the pipe-only fixture is held.
+    pub async fn pin_console(&self, fixture: Root, within: Duration) -> Result<(), String> {
+        let within_ms = u64::try_from(within.as_millis()).unwrap_or(u64::MAX);
+        self.ask(json!({ "kind": "pin-console", "fixture": fixture, "within_ms": within_ms }))
+            .await
+            .map(drop)
     }
 
     /// K6's figures for this process and its supervisor.

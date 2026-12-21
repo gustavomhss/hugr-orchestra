@@ -1,0 +1,343 @@
+{
+  "schema": "hugr-omni-linux-contracts-v1",
+  "status": "fail",
+  "id": "linux-x64-musl",
+  "mode": "rust",
+  "started": "2026-12-03T12:22:22.250Z",
+  "scope": "Native debug Rust core/contract/teeth with the shipped release supervisor",
+  "actions": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "runId": "47104680562",
+    "attempt": "1",
+    "job": "packages"
+  },
+  "preparation": [
+    {
+      "name": "rust-version",
+      "command": "rustc",
+      "args": [
+        "-vV"
+      ],
+      "started": "2026-12-03T12:22:22.674Z",
+      "elapsedMs": 38.22702499999997,
+      "boundMs": 30000,
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "file": "rust-version.stdout.log",
+        "sha256": "3651bb7bf121c5ec9dcbc66068a626637cd62140b7fef4e91ed3ce362155ad79"
+      },
+      "stderr": {
+        "file": "rust-version.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "rust-sysroot",
+      "command": "rustc",
+      "args": [
+        "--print",
+        "sysroot"
+      ],
+      "started": "2026-12-03T12:22:22.714Z",
+      "elapsedMs": 40.49251400000003,
+      "boundMs": 30000,
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "file": "rust-sysroot.stdout.log",
+        "sha256": "3733bcb68423609178510c62261f6ca1a418fbbd2905edbe749e0c8e30d63a0b"
+      },
+      "stderr": {
+        "file": "rust-sysroot.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "build-fixture",
+      "command": "cargo",
+      "args": [
+        "build",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-musl",
+        "-p",
+        "omni-fixture",
+        "--message-format=json"
+      ],
+      "started": "2026-12-03T12:22:22.756Z",
+      "elapsedMs": 2148.652795,
+      "boundMs": 900000,
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "file": "build-fixture.stdout.log",
+        "sha256": "ad3451c2988f6658d84d312e500934222d49d5a461922ec41b7ee2db9581b768"
+      },
+      "stderr": {
+        "file": "build-fixture.stderr.log",
+        "sha256": "3f50ae6d158f6b845e8b6e0eb8618488cfc3738708c274c79572d3bb5312173c"
+      }
+    },
+    {
+      "name": "build-tests",
+      "command": "cargo",
+      "args": [
+        "test",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-musl",
+        "-p",
+        "hugr-omni",
+        "--lib",
+        "--test",
+        "contract",
+        "--test",
+        "teeth",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "started": "2026-12-03T12:22:24.913Z",
+      "elapsedMs": 28558.996378,
+      "boundMs": 900000,
+      "status": 0,
+      "signal": null,
+      "error": null,
+      "stdout": {
+        "file": "build-tests.stdout.log",
+        "sha256": "8f3d5df011eee48a094570580d6e9ecaf8590b40137cf7c96153e8afdf7e5506"
+      },
+      "stderr": {
+        "file": "build-tests.stderr.log",
+        "sha256": "28d06fe35cebb5e62319865498485241f071500875da0b74e6ca57b74206cc80"
+      }
+    }
+  ],
+  "suites": [
+    {
+      "name": "core",
+      "binary": {
+        "path": "/repo/native/omni/target/x86_64-unknown-linux-musl/debug/deps/hugr_omni-da9a3f7f719beb16",
+        "bytes": 73300760,
+        "sha256": "8d81705e4639109ab38bf99bbba87149d01be19485a6fd7dde8d08c63867ac02",
+        "mode": 493,
+        "binary": {
+          "format": "elf",
+          "cpu": "x64",
+          "static": true,
+          "needed": []
+        }
+      },
+      "listing": {
+        "command": "/repo/native/omni/target/x86_64-unknown-linux-musl/debug/deps/hugr_omni-da9a3f7f719beb16",
+        "args": [
+          "--list",
+          "--color",
+          "never"
+        ],
+        "started": "2026-12-03T12:22:53.570Z",
+        "elapsedMs": 16.78238600000259,
+        "boundMs": 30000,
+        "status": 0,
+        "signal": null,
+        "error": null,
+        "stdout": {
+          "file": "core-list.stdout.log",
+          "sha256": "accf08435a14a5736b66cbd533aa27ecde7b2a464b19ec1050d98cd958c4457b"
+        },
+        "stderr": {
+          "file": "core-list.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "execution": {
+        "command": "/repo/native/omni/target/x86_64-unknown-linux-musl/debug/deps/hugr_omni-da9a3f7f719beb16",
+        "args": [
+          "--nocapture",
+          "--color",
+          "never"
+        ],
+        "started": "2026-12-03T12:22:53.588Z",
+        "elapsedMs": 13603.538905000001,
+        "boundMs": 600000,
+        "status": 101,
+        "signal": null,
+        "error": null,
+        "stdout": {
+          "file": "core.stdout.log",
+          "sha256": "00a4458cd248ea9eed484c15fed49436e43c86d9c9ab7ad4858100620b89cf42"
+        },
+        "stderr": {
+          "file": "core.stderr.log",
+          "sha256": "0bfe9a1f2edd9b7e785d3e12c11d746fcbb9cd9f13a216fd78148ba16a366a55"
+        }
+      },
+      "result": null
+    }
+  ],
+  "source": {
+    "head": "32895b6ea4884316d8d775bd92c951f7c7d2a0e8",
+    "tree": "30d68b2acceaaefd6877d4333c27041c074a8575",
+    "omniTree": "aff9832555edbf03b07d1a6bac59f93935aee96a",
+    "prefix": "native/omni"
+  },
+  "host": {
+    "os": "linux",
+    "cpu": "x64",
+    "libc": "musl",
+    "kernel": "7.0.0-1020-azure",
+    "uid": 0,
+    "euid": 0
+  },
+  "artifact": {
+    "buildReceiptSha256": "7d2045cb038fd38bbe8c3e67ba36ea61c5b1840ceefa7c57bcc491ca784672c4",
+    "sha256": {
+      "hugr_omni.node": "a00b7926b6fe012a5c45f2bd153fb364b4743f0d261f5c9192a24c58c5a6f216",
+      "hugr-omni-supervisor": "71ec09fbef07b99e1fd35b05fcd9949585616108a4f05f534c98efc61af1bb9f",
+      "hugr-omni-service": "cf4720ebf67f6ac76572dd8c5fceae82f73be16158524772bf5a9550f26b4fef"
+    },
+    "binaries": {
+      "addon": {
+        "format": "elf",
+        "cpu": "x64",
+        "static": false,
+        "needed": [
+          "libgcc_s.so.1",
+          "libc.musl-x86_64.so.1"
+        ]
+      },
+      "supervisor": {
+        "format": "elf",
+        "cpu": "x64",
+        "static": true,
+        "needed": []
+      },
+      "service": {
+        "format": "elf",
+        "cpu": "x64",
+        "static": true,
+        "needed": []
+      }
+    }
+  },
+  "inventory": {
+    "rust": {
+      "files": 45,
+      "ids": [
+        "C-ENV-01.clean",
+        "C-ENV-01.inherit",
+        "C-ERR-01.not-executable",
+        "C-ERR-01.outcomes",
+        "C-ERR-02.inputs",
+        "C-EXIT-01.codes",
+        "C-EXIT-01.precedence",
+        "C-EXIT-01.signal",
+        "C-IO-01.decode",
+        "C-IO-01.lines",
+        "C-IO-01.live",
+        "C-IO-01.merge",
+        "C-IO-02.no-consumer",
+        "C-IO-02.paused",
+        "C-IO-02.single-consumer",
+        "C-IO-03.stdin",
+        "C-IO-04.hold",
+        "C-IO-04.run",
+        "C-KILL-01.tree",
+        "C-KILL-02.forced",
+        "C-KILL-02.graceful",
+        "C-KILL-03.setsid",
+        "C-PROC-01.tree",
+        "C-PTY-01.size",
+        "C-PTY-02.interact",
+        "C-PTY-03.output",
+        "C-PTY-04.tree",
+        "C-RUN-01.output-limit",
+        "C-RUN-01.result",
+        "C-RUN-01.timeout-after-exit",
+        "C-SPAWN-01.child-path",
+        "C-SPAWN-01.no-path",
+        "C-SPAWN-02.args",
+        "C-SPAWN-02.verbatim-unix",
+        "C-SPAWN-03.relative",
+        "C-TMO-01.tree",
+        "C-TMO-02.abort"
+      ]
+    },
+    "ts": {
+      "files": 45,
+      "ids": [
+        "C-ENV-01.clean",
+        "C-ENV-01.inherit",
+        "C-ERR-01.not-executable",
+        "C-ERR-01.outcomes",
+        "C-ERR-02.inputs",
+        "C-ERR-02.numbers",
+        "C-EXIT-01.codes",
+        "C-EXIT-01.precedence",
+        "C-EXIT-01.signal",
+        "C-IO-01.decode",
+        "C-IO-01.lines",
+        "C-IO-01.live",
+        "C-IO-01.merge",
+        "C-IO-02.no-consumer",
+        "C-IO-02.paused",
+        "C-IO-02.single-consumer",
+        "C-IO-03.stdin",
+        "C-IO-04.hold",
+        "C-IO-04.run",
+        "C-KILL-01.tree",
+        "C-KILL-02.forced",
+        "C-KILL-02.graceful",
+        "C-KILL-03.setsid",
+        "C-PROC-01.tree",
+        "C-PTY-01.size",
+        "C-PTY-02.interact",
+        "C-PTY-03.output",
+        "C-PTY-04.tree",
+        "C-RUN-01.output-limit",
+        "C-RUN-01.result",
+        "C-RUN-01.timeout-after-exit",
+        "C-SPAWN-01.child-path",
+        "C-SPAWN-01.no-path",
+        "C-SPAWN-02.args",
+        "C-SPAWN-02.verbatim-unix",
+        "C-SPAWN-03.relative",
+        "C-TMO-01.tree",
+        "C-TMO-02.abort"
+      ]
+    }
+  },
+  "inputs": {
+    "file": "inputs.json",
+    "sha256": "7f55614ed8ec2557d2977028b53919f13a99712390405136995712c3d49504ab",
+    "count": 368
+  },
+  "runtime": {
+    "name": "rust",
+    "version": "rustc 1.98.0 (88d9e12ae 2026-08-18)\nbinary: rustc\ncommit-hash: 88d9e12ae178fab0fb5cc050a94da85685d449ea\ncommit-date: 2026-08-18\nhost: x86_64-unknown-linux-musl\nrelease: 1.98.0\nLLVM version: 22.1.8",
+    "os": "linux",
+    "cpu": "x64",
+    "libc": "musl",
+    "path": "/usr/local/rustup/toolchains/1.98.0-x86_64-unknown-linux-musl/bin/rustc",
+    "bytes": 9520,
+    "sha256": "5c75ba84331d77206e136353feeb137ed18b8e945cf2e136ff8c4b535ad23199",
+    "mode": 493
+  },
+  "fixture": {
+    "path": "/repo/native/omni/target/x86_64-unknown-linux-musl/debug/omni-fixture",
+    "bytes": 6664760,
+    "sha256": "0be5a37ec5a42ea7e319be868fe0cf7a241eb011d626359386a34fa5eecb249c",
+    "mode": 493,
+    "binary": {
+      "format": "elf",
+      "cpu": "x64",
+      "static": true,
+      "needed": []
+    }
+  },
+  "error": "AssertionError [ERR_ASSERTION]: command failed\n\n101 !== 0\n\n    at success (file:///repo/native/omni/scripts/contracts-ci/environment.mjs:117:10)\n    at qualifyRust (file:///repo/native/omni/scripts/contracts-ci/rust.mjs:45:5)\n    at file:///repo/native/omni/scripts/contracts-ci.mjs:40:29\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:647:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)",
+  "finished": "2026-12-03T12:23:07.193Z"
+}

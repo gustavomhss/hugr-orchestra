@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r31-new-evaluation-store-review",
+  "source": "d319e06241278ff0ccac79a66220a7886a6e7dc7",
+  "snapshot": "254ec0c7acfcfbe16b531eee99407c1d1ace461e",
+  "productSource": "d2a9be8849cc18f24cdfd6bcce18fd615c9348ed",
+  "runId": 47008145365,
+  "jobId": 143918689203,
+  "status": "PASS_NEW_EVALUATION_STORE_ONLY",
+  "receipt": "r31-c05-receipt.json",
+  "receiptSha256": "4a5032496cc194db6ce07e13f97113f61f71071ee2f11f7db7c19a41e0fad012",
+  "projectionSha256": "c71b0bbf471cdcb37e928e6c349225f019168a36d42c1348f6fff23a2087b238",
+  "readManifestId": "2963ecb9f16eaba4171a803dba3a6d6c4d5eb6a9b9832625a4ad4da997136817",
+  "caseIds": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06"
+  ],
+  "historicalStoreRecovered": false,
+  "historicalC05FactCount": null,
+  "newEvaluationC05FactCount": 0,
+  "humanSessions": {
+    "completed": 0,
+    "required": 5
+  },
+  "humanEvaluationReady": false,
+  "hostRuntimeBound": false,
+  "evaluationAdoption": "PENDING_UI_BINDING",
+  "cleanup": {
+    "completed": true,
+    "isolatedWorktreeRemoved": true,
+    "callerStorePreserved": true
+  },
+  "limits": [
+    "New evaluation store only; no recovered or preexisting project knowledge is asserted.",
+    "Zero facts belongs only to this deliberately new, enumerated projection.",
+    "No fact, model result, CAS object, policy grant, knowledge event or historical log is synthesized.",
+    "The installed public snapshot is read directly; no HTTP, UI, Ownership journey or human success is established.",
+    "The structural catalog uses the exact checkout; no SCIP index or dependency completeness is asserted.",
+    "A reviewed evaluation binding and the actual UI stimulus remain required before the five human sessions.",
+    "The global campaign and performance acceptance are not granted by this preparation."
+  ],
+  "review": {
+    "producerAndConsumer": "PUBLIC_OFFICIAL_PATHS",
+    "sourceFiles": "SIX_REAL_TRACKED_OBJECTS_WITH_HASHES",
+    "manualProjectionEditing": false,
+    "newWorkflowOrAllowlist": false,
+    "globalAcceptance": "NOT_GRANTED",
+    "performanceQualification": "NOT_CERTIFIED"
+  }
+}

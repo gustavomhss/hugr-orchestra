@@ -1,0 +1,36 @@
+{
+  "name": "pwsh",
+  "os": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "program": "/opt/microsoft/powershell/7/pwsh",
+  "args": [
+    "-NoLogo",
+    "-NoProfile",
+    "-NoExit",
+    "-Command",
+    "function prompt { 'QA> ' }"
+  ],
+  "env": {
+    "PATH": "/home/runner/work/_temp/34a9b494-c009-49af-8e02-db4b747c63f6/zig-x86_64-linux-0.17.1:/opt/hostedtoolcache/node/22.23.5/x64/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin",
+    "LANG": "C.UTF-8",
+    "PSModulePath": "/root/.local/share/powershell/Modules:/usr/local/share/powershell/Modules:/opt/microsoft/powershell/7/Modules:/usr/share/az_15.6.1",
+    "GITHUB_ACTIONS": "true",
+    "HOME": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/qa/out/pty-diagnostic/plain-no-response/home",
+    "HUGR_OMNI_SUPERVISOR": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/linux-x64-gnu/hugr-omni-supervisor",
+    "HUGR_OMNI_ADDON": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/omni/linux-x64-gnu/hugr_omni.node",
+    "POWERSHELL_UPDATECHECK": "Off",
+    "POWERSHELL_TELEMETRY_OPTOUT": "1"
+  },
+  "prompt": "QA> ",
+  "say": "Write-Output ('QA' + (40+2))\r",
+  "said": "QA42",
+  "long": "Write-Output ('LO' + 'NG'); Start-Sleep 30\r",
+  "longing": "LONG",
+  "exit": "exit 0\r",
+  "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni",
+  "node": "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+  "root": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni"
+}

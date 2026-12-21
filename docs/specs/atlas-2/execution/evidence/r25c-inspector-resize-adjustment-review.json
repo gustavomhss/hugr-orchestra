@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_STATIC_ONLY",
+  "at": "2026-12-02T03:56:11.855446+00:00",
+  "baseSource": "41471ff51bc83dc5fad95c7dbb2a0d2e1b8d2bab",
+  "scope": "R25.2 focal inspector resize assertion; runtime qualification pending",
+  "reason": {
+    "cssPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.css",
+    "cssSha256": "4b26e718497e049364562b0b78a3ff074454334e97b57fabdef74aa669740aaa",
+    "rules": [
+      {
+        "lines": "234-251",
+        "meaning": "Named atlas-workspace inline-size container; investigation bar is flex with min-block-size 62px."
+      },
+      {
+        "lines": "1141-1154",
+        "condition": "container max-width 1050px",
+        "meaning": "Reduces horizontal gaps, padding and text width limits; does not require increased height."
+      },
+      {
+        "lines": "1173-1192",
+        "condition": "container max-width 800px",
+        "meaning": "Enables wrapping and full-width target. This is a container width, not the requested viewport width."
+      }
+    ],
+    "finding": "The test wrongly required bar growth at viewport1024x800. An unchanged62px bar is permitted by the product CSS. Confirm the actual viewport and retain the existing useful-reading assertions."
+  },
+  "failurePreserved": {
+    "runId": 46804356397,
+    "jobId": 143198496564,
+    "result": "FAILURE",
+    "log": "/workspace/scratch/2d1e0de37a31/r25b-ui-job.log",
+    "failedAssertion": "atlas-v2-inspector.spec.ts:127 bar.height >62; received62",
+    "reached": "Fallback contained=false and the three preceding captures; prior assertions completed before the resize-height failure.",
+    "notPromoted": "This adjustment does not convert the failed R25.1 run into a passing run; root preserves the original log and PNG artifacts."
+  },
+  "change": {
+    "path": "packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts",
+    "beforeSha256": "6fb5583f26940b4367a41af00909ed46a7ee6974e720d6e9460c4fc8159dbcc1",
+    "afterSha256": "7241426c3dd02480403354a37b54e30a1ba33c4879946ecfac69f514997d1e02",
+    "bytes": 11316,
+    "patch": "/workspace/scratch/2d1e0de37a31/r25c-inspector-resize-adjustment.patch",
+    "patchSha256": "c4d72d256f3011370492e075b650779c1567ee43b2003ec93d1f9b8168b9e412",
+    "textChanges": [
+      "Remove unused scrolled result binding, retain await capture(scrolled-body).",
+      "Describe a desktop resize without promising increased bar height.",
+      "Replace the unsupported bar-height comparison with poll of actual viewport width1024/height800."
+    ],
+    "staticExactness": "Current file equals the base source with exactly these three approved textual replacements."
+  },
+  "preserved": [
+    "Viewport sizes1440x800 and1024x800; existing fixture/corpus and selected object.",
+    "Original readyView and inspector intersection>=0.5.",
+    "Required data-contained=false before and after resize.",
+    "Full close visibility; heading/tabs/actions within main and below the real bar; positive body reading space.",
+    "Finalidade/Fatos visibility, real body/main scrolling, sticky height response, reselection and cleanup.",
+    "No new timers, timeouts, budgets, protocol, helper, normal-performance or runtime changes."
+  ],
+  "retainedControls": [
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+      "sha256": "5fe04cccd8d25b8281773cd1299c1a0b8f98b41605ddf193f1f08a8b54bfe877",
+      "byteIdenticalToSource": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+      "sha256": "4f4aad54b7921b6d2e41fbaba08dd027d3cfb8f9e56eb9d3ee3fa7c8797dc550",
+      "byteIdenticalToSource": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+      "sha256": "e3aedb6e893d86a7e77a276b769ae7649166d5b9f8ae1a526074a46b933d5739",
+      "byteIdenticalToSource": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+      "sha256": "062e003ff15a02042d2704e7577b93dda98a5434de6f5b63ffbf18b30b19ef5e",
+      "byteIdenticalToSource": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "sha256": "5a2a0f33662095119433d2534e991ee85bd14e16ad389be47c2c7b25e5bd4de0",
+      "byteIdenticalToSource": true
+    },
+    {
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.css",
+      "sha256": "4b26e718497e049364562b0b78a3ff074454334e97b57fabdef74aa669740aaa",
+      "byteIdenticalToSource": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "sha256": "7f33647987c76e57ab0a80a68069b9db3eb04f5c76a1d93020a8c44908634115",
+      "byteIdenticalToSource": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "sha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a",
+      "byteIdenticalToSource": true
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "byteIdenticalToSource": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-corpus.fixture.ts",
+      "sha256": "6e1f9e32f5602f91b53bb2a976040b5a2c10e7c18e77dfd4a0c9ebd8efbd0f4d",
+      "byteIdenticalToSource": true
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright.production.config.ts",
+      "sha256": "3e56c9dff35df9188bfeabe79d5a1093f64ae5c582f0132d2f3486a8ea84a7d1",
+      "byteIdenticalToSource": true
+    },
+    {
+      "path": "packages/app-shell/playwright.config.ts",
+      "sha256": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43",
+      "byteIdenticalToSource": true
+    },
+    {
+      "path": "script/test-ci-request.ts",
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+      "byteIdenticalToSource": true
+    }
+  ],
+  "verification": {
+    "gitDiffCheckExitCode": 0,
+    "testsRun": false,
+    "typecheckRun": false,
+    "productRun": false,
+    "buildRun": false,
+    "stageCommitPublish": false,
+    "runtime": "NOT_RUN"
+  },
+  "nextGate": "Root publishes R25.2 and repeats only the already-authorized affected UI and E2E type gates."
+}

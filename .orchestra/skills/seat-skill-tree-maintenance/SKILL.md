@@ -12,18 +12,26 @@ Maestro itself (prompt, roster, dispatch, board, playbooks): `maestro-ownership`
 ## Where they live
 
 - A seat's tree is the folder `Seats.skillSource(id)` returns (`modules/maestro/coordination/src/seats/seat.ts`):
-  `modules/specialists/<id>/skills` for backend and archie, `packages/<id>-specialist/skills` for the others.
+  `modules/specialists/<id>/skills` for every seat.
 - Shared roots (`team-*`, today `team-stack`) live once in `modules/specialists/team/skills` (`Seats.sharedSource()`).
   A seat that needs one lists it in its own `skills`.
 - Maestro's playbooks are a tree too, under `modules/maestro/coordination/playbooks`. They hold orchestration and project management only: planning content goes to archie, implementation guidance to backend.
 - A release embeds every tree through `apps/cli/script/packaged-skills.ts`; `seat-skill-root.ts` extracts it to the
   cache at run time. Running from source reads the folders in place.
 
+## Keep the source catalog current
+
+When a seat gets its first tree, register `modules/specialists/<id>/skills` as `shipped-seat` in
+`script/skill-source-registry.json`. After staging added, moved or deleted `SKILL.md` paths, run
+`bun script/skill-inventory.ts --write` from the repository root. Include the generated
+`docs/architecture/skills.md` in the same change. The generator counts paths in the Git index.
+
 ## Rules (`SeatSkillContent.validate` enforces them at build and load)
 
 - A node is a directory with a `SKILL.md`. Its frontmatter `name` is its path joined with `-`, for example
   `backend-implement-stack-python-fastapi`.
 - The roots are exactly the seat's `skills` entries, each starting with `<id>-` (or `team-` in the team tree).
+- Flattened node names must be unique: for example, sibling `a-b` and descendant `a/b` cannot coexist under one root. Frontmatter uses the same data-only parser and metadata checks as runtime discovery; executable languages are refused before parsing.
 - Depth: at most four directories from the root down, the root included. At most 10 children per node.
 - Every node below a root has non-empty `when` and `not-when`. The parent's "Next level" index is generated from
   them by the `skill` tool (`packages/core/src/tool/skill.ts`); never write an index by hand.
@@ -46,7 +54,7 @@ Maestro itself (prompt, roster, dispatch, board, playbooks): `maestro-ownership`
 
 ## Lucy's tree
 
-- Roots in `packages/lucy-specialist/skills`: `lucy-review` (procedure, profiles, `prove`) and `lucy-lens`, plus the
+- Roots in `modules/specialists/lucy/skills`: `lucy-review` (procedure, profiles, `prove`) and `lucy-lens`, plus the
   shared `team-stack`; `lucy-audit` is added in phase 3 (design §9.1). The host scopes each review Session to its
   route and delivers its entry node, so lucy's prompt names only `lucy-review`.
 - Lucy's leaves cite review catalog ids (`class:`, `lens:`, `pack:`, `rule:`, `overlay:`, `probe:`, `tool:`), never

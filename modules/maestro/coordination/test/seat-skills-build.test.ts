@@ -96,6 +96,38 @@ describe("seat skill packaging", () => {
     expect(() => SeatSkillContent.validate("cold", { [entry]: text }, skills)).toThrow("Invalid seat skill frontmatter: cold/cold-review")
   })
 
+  for (const language of ["javascript", "js"]) {
+    test(`seat and playbook packaging rejects ${language} frontmatter before evaluation`, () => {
+      const key = `ORCHESTRA_SEAT_PACKAGING_SENTINEL_${crypto.randomUUID()}`
+      const content = `---${language}\n(process.env[${JSON.stringify(key)}] = "executed", {name: "cold-review"})\n---\nBody`
+      const result = (() => {
+        try {
+          SeatSkillContent.validate("cold", { [entry]: content }, skills)
+          return "accepted"
+        } catch (error) {
+          return error instanceof Error ? error.message : String(error)
+        }
+      })()
+      const sentinel = process.env[key]
+      delete process.env[key]
+      expect(sentinel).toBeUndefined()
+      expect(result).toBe("Invalid seat skill frontmatter: cold/cold-review")
+    })
+  }
+
+  test("rejects two physical nodes with the same flattened skill name", () => {
+    expect(() => SeatSkillContent.validate("cold", {
+      ...tree(),
+      "cold-review/a-b/SKILL.md": node("cold-review-a-b"),
+    }, skills)).toThrow("Duplicate seat skill name: cold/cold-review-a-b")
+  })
+
+  test("rejects metadata the runtime would silently drop", () => {
+    expect(() => SeatSkillContent.validate("cold", {
+      [entry]: "---\nname: cold-review\nslash: invalid\n---\nBody",
+    }, skills)).toThrow("Invalid seat skill frontmatter: cold/cold-review")
+  })
+
   test("runtime-supported optional description and sanitization stay accepted; wrong names fail", () => {
     expect(() => SeatSkillContent.validate("cold", { [entry]: "---\nname: cold-review\n---\n" }, skills)).not.toThrow()
     expect(() => SeatSkillContent.validate("cold", { [entry]: valid }, skills)).not.toThrow()
@@ -106,7 +138,9 @@ describe("seat skill packaging", () => {
     expect(() => SeatSkillContent.validate("cold", { [entry]: "\ud800" })).toThrow("Nonlossless UTF-8 seat skill content")
   })
 
-  test.each((["bun", "node"] as const).flatMap((target) => (["backend", "archie", "jimmy"] as const).map((seat) => ({ target, seat }))))(
+  test.each((["bun", "node"] as const).flatMap((target) => Object.values(Seats.all)
+    .filter((seat) => seat.skills.length > 0)
+    .map((seat) => ({ target, seat: seat.id }))))(
     "$target compiled bundle extracts the $seat production files map without authored source", async ({ target, seat }) => {
     await using tmp = await tmpdir()
     const result = await bundle(tmp.path, target, await seatSkillsFiles(), seat)
@@ -159,10 +193,7 @@ describe("seat skill packaging", () => {
     await using tmp = await tmpdir()
     const root = path.resolve(import.meta.dir, "../../../..")
     await Bun.write(path.join(tmp.path, ".gitattributes"), Bun.file(path.join(root, ".gitattributes")))
-    const trees = [
-      ...["cold", "backend"].map((id) => `packages/${id}-specialist/skills/${id}-review`),
-      ...["backend", "archie"].map((id) => `modules/specialists/${id}/skills/${id}-review`),
-    ]
+    const trees = ["cold", "backend", "archie", "jimmy", "lucy"].map((id) => `modules/specialists/${id}/skills/${id}-review`)
     const files = Object.fromEntries(trees.flatMap((tree) => [
       [`${tree}/SKILL.md`, valid],
       [`${tree}/references/notes.md`, "日本語\n"],

@@ -148,3 +148,15 @@
     transition-duration: 0ms !important;
   }
 }
+
+/* A reduced-motion preference must also suppress the one-frame swap reset. */
+@media (prefers-reduced-motion: reduce) {
+  [data-component="text-reveal"][data-swapping] [data-slot="text-reveal-entering"] {
+    mask-image: none;
+    -webkit-mask-image: none;
+    transform: none;
+  }
+  [data-component="text-reveal"] [data-slot="text-reveal-leaving"] {
+    visibility: hidden;
+  }
+}

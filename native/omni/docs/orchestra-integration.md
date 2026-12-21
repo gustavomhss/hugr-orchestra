@@ -4,9 +4,12 @@ Status: **v3** (2026-10-06, lead). §10 (round-2 amendments) overrides anything 
 v2 history: v1 was reviewed by three independent reviewers (architecture, tests/CI,
 packaging/OS with live probes); every BLOCKER and MAJOR is folded in below (§9 lists them and where each landed).
 
-Owner decision (2026-10-06): omni lives in Orchestra at `native/omni`. `github.com/gustavomhss/hugr-omni` is a
-read-only mirror of that folder (`git subtree split --prefix=native/omni` reproduces the mirror's `main` exactly,
-verified: `415038b`).
+**Source ownership changed on 2026-12-16.** [Fabric](https://github.com/gustavomhss/hugr-fabric) owns the
+source, CI and releases on `main`. Orchestra imports the exact tree under `native/omni` and tracks its Fabric
+commit and tree in `native/omni-source.json`. The consumer's `fabric-sync.yml` checks that pin on updates.
+The original plan below preserves the 2026-10-06 decision for historical context. This change supersedes all
+earlier instructions to edit source in Orchestra, push to a mirror or tag releases in Orchestra, including §10.
+See [the current process](../skills/omni-release/references/mirror.md).
 
 **End state.**
 - Every child process and terminal that Orchestra owns is started by omni, except the sites in §3, each listed with
@@ -376,7 +379,7 @@ bounded (≤ 20 s against a 600 s hang). They are not latency budgets.
   - `plugin/azure`, `plugin/meta`, `tool/truncation`;
   - the `maestro-arsenal` tests.
 
-**WP6 CI, mirror, artifacts** (`.github/workflows/omni*.yml`, `native/omni/scripts/build-artifacts.mjs`)
+**WP6 CI, mirror, artifacts (historical)** (`.github/workflows/omni*.yml`, `native/omni/scripts/build-artifacts.mjs`)
 
 - **`omni.yml`.**
   - Triggers: the epic label, dispatch, and pushes to `dev` that touch `native/omni/**`.
@@ -499,7 +502,7 @@ Decided 2026-10-06: the owner follows every recommendation ("sigo suas recomenda
 - **O1 Background processes:** (b), a per-session registry visible in the UI, built in WP11.
 - **O2:** macOS in Orchestra CI.
 - **O3:** a 120 s deadline for the `!` template.
-- **O4 Mirror:**
+- **O4 Mirror (superseded on 2026-12-16):**
   - read-only `main`, with the deploy key as the only bypass (the owner applies the ruleset);
   - the push is automatic;
   - the mirror CI runs on tags and dispatch.

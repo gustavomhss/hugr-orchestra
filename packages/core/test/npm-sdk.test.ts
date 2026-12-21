@@ -68,6 +68,25 @@ for (const form of forms) for (const warm of [false, true]) {
   }, 60_000)
 }
 
+test("a scoped alias cannot fetch a tarball from the slot registry instead of the target registry", async () => {
+  await using tmp = await tmpdir()
+  await using slot = await registry(path.join(tmp.path, "slot"))
+  await using target = await registry(path.join(tmp.path, "target"), slot.url)
+  await target.publish("@fixture/target")
+  const project = path.join(tmp.path, "project")
+  await mkdir(project)
+  await Bun.write(path.join(project, "package.json"), JSON.stringify({
+    name: "fixture", version: "1.0.0", dependencies: { alias: `npm:@fixture/target@${sdk.version}` },
+  }))
+  const options = {
+    path: project, registry: slot.url + "/", "@fixture:registry": target.url + "/", allowRemote: "none",
+    cache: path.join(tmp.path, "npm-cache"), ignoreScripts: true, audit: false,
+  }
+  await expect(new Arborist(options).reify()).rejects.toMatchObject({ code: "EALLOWREMOTE" })
+  expect(target.hits).toContain("@fixture/target")
+  expect(slot.hits).toEqual([])
+})
+
 for (const [form, dependencies] of [
   ["direct", { "@orchestra/squat": sdk.version }],
   ["alias target", { squat: `npm:@orchestra/squat@${sdk.version}` }],

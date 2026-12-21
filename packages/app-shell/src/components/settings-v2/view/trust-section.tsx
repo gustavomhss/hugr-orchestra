@@ -48,19 +48,20 @@ export function TrustedProjectsSection() {
               when={list().length > 0}
               fallback={<div class="mx-empty" role="status">{language.t("orchestra.settings.trust.empty")}</div>}
             >
-              <div class="mx-table">
+              <div class="mx-table" aria-busy={revoking() !== undefined || trusted.loading}>
                 <For each={list()}>
                   {(directory) => (
                     <div class="mx-row" data-trust={directory}>
                       <div class="mx-grow">
                         <strong>
-                          <bdi>{directory}</bdi>
+                          <bdi dir="ltr" title={directory}>{directory}</bdi>
                         </strong>
                       </div>
                       <button
                         type="button"
                         class="mx-btn"
                         aria-label={language.t("orchestra.settings.trust.revokeLabel", { project: directory })}
+                        aria-busy={revoking() === directory}
                         disabled={revoking() !== undefined}
                         onClick={() => revoke(directory)}
                       >

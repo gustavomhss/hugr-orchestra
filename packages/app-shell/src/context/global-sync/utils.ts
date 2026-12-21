@@ -2,6 +2,8 @@ import type { PermissionRequest, PermissionV2Request, Project } from "@/v2-types
 import type { Agent, CurrentProject, Model, Provider, ProviderListResponse } from "@/v2-wire"
 import type { ServerApi } from "@/utils/server"
 import type { ModelsExecutionOutput } from "@orchestra/client"
+import { Agent as AgentSchema } from "@orchestra/schema/agent"
+import { Schema } from "effect"
 
 type AgentListData = Awaited<ReturnType<ServerApi["agent"]["list"]>>["data"]
 type ProviderListData = Awaited<ReturnType<ServerApi["provider"]["list"]>>["data"]
@@ -35,7 +37,7 @@ export function normalizeAgentList(input: AgentListData | Agent[]): Agent[] {
     variant: agent.model?.variant,
     prompt: agent.system,
     options: settings(agent),
-    ...("engine" in agent && (agent.engine === "orchestra" || agent.engine === "claude-code")
+    ...("engine" in agent && Schema.is(AgentSchema.EngineID)(agent.engine)
       ? { engine: agent.engine }
       : {}),
     steps: agent.steps,

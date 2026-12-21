@@ -1,0 +1,111 @@
+{
+  "qualifying": false,
+  "runId": "47222434945",
+  "attempt": "1",
+  "target": "win32-x64-msvc",
+  "node": "v22.23.5",
+  "kernel": "10.0.20348",
+  "probes": [
+    {
+      "transport": "os-conpty",
+      "cleaned": true,
+      "originalLiteralStartup": "timed-out",
+      "exit": {
+        "exitCode": 0,
+        "forced": false
+      },
+      "outcome": "conversation-observed",
+      "transcriptBytes": 1218
+    },
+    {
+      "transport": "omni-conpty",
+      "cleaned": true,
+      "originalLiteralStartup": "timed-out",
+      "exit": {
+        "exitCode": 0,
+        "signal": null,
+        "reason": "exit",
+        "success": true,
+        "memoryLimit": null
+      },
+      "outcome": "conversation-observed",
+      "transcriptBytes": 1218
+    }
+  ],
+  "renderedPromptControls": "passed",
+  "source": {
+    "head": "4d62b60e978736ea77df2b55a0fa4a95cd8e49be",
+    "tree": "945fe69f6ef6362575b2f519da7bb324e44e8e4b",
+    "omniTree": "09c121b12e72f45dad094de1a858f1b30580ab83",
+    "prefix": "native/omni"
+  },
+  "files": {
+    "addon": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\hugr_omni.node",
+      "bytes": 2419712,
+      "sha256": "c4b27a2a88923fa54e69ef456ae85d39484d0a5e2793eeb90062bb6c67294791"
+    },
+    "supervisor": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\hugr-omni-supervisor.exe",
+      "bytes": 743936,
+      "sha256": "53e54cc1b26e5e31ba19a1ab15d7e838aa260d639eb895bfcdb19e43ef3930c2"
+    },
+    "service": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\hugr-omni-service.exe",
+      "bytes": 360448,
+      "sha256": "0b10eab196f26e7712691a88e6ec866040dcc6642aaf72229baaaa213963af0d"
+    },
+    "node": {
+      "path": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe",
+      "bytes": 87077704,
+      "sha256": "247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a"
+    },
+    "python": {
+      "path": "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+      "bytes": 104952,
+      "sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a"
+    },
+    "workload": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\qa\\workloads\\shells.json",
+      "bytes": 3452,
+      "sha256": "2d800cde981e5a1d6f0d0cc7d9331b8f70f9d759adfbd1f9b09944bc0a58d157"
+    },
+    "adapter": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\audit-controls\\windows-direct-conpty.py",
+      "bytes": 8377,
+      "sha256": "c3b1df566d5d1199ee79ea6f35657a882e75a89b57260bdd907d4bde9d943431"
+    },
+    "renderer": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\audit-controls\\windows-conpty-screen.mjs",
+      "bytes": 5284,
+      "sha256": "07538aed76c2049c4b6188bbec8c65f95aa0546ff9911168bae8444e4494e167"
+    },
+    "artifactProof": {
+      "path": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\proof.json",
+      "bytes": 1814,
+      "sha256": "c97de87827c2fd2ee8c1dce83bde84807ac503d51015354f9d208a555c25b2e7"
+    }
+  },
+  "shell": {
+    "name": "node-repl",
+    "os": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "program": "node",
+    "args": [
+      "-i"
+    ],
+    "env": {
+      "NODE_REPL_HISTORY": ""
+    },
+    "prompt": "> ",
+    "say": "'Q' + 'A' + (40 + 2)\r",
+    "said": "QA42",
+    "long": "console.log('LO' + 'NG'); for (;;) {}\r",
+    "longing": "LONG",
+    "exit": ".exit\r"
+  },
+  "outcome": "evidence-collected"
+}

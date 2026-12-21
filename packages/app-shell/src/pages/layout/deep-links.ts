@@ -1,4 +1,12 @@
-export const deepLinkEvent = "orchestra:deep-link"
+import {
+  admitDeepLinkDelivery,
+  DEEP_LINK_ACCEPTED_EVENT,
+  DEEP_LINK_EVENT,
+  DEEP_LINK_READY_EVENT,
+  type DeepLinkDelivery,
+} from "../../utils/deep-link-admission"
+
+export const deepLinkEvent = DEEP_LINK_EVENT
 
 const parseUrl = (input: string) => {
   if (!input.startsWith("orchestra://")) return
@@ -49,6 +57,7 @@ export const collectNewSessionDeepLinks = (urls: string[]) =>
 type OrchestraWindow = Window & {
   __ORCHESTRA__?: {
     deepLinks?: string[]
+    deepLinkDeliveries?: DeepLinkDelivery[]
   }
 }
 
@@ -59,16 +68,48 @@ export const drainPendingDeepLinks = (target: OrchestraWindow) => {
   return pending
 }
 
+const takePendingDeliveries = (target: OrchestraWindow) => {
+  const pending = (target.__ORCHESTRA__?.deepLinkDeliveries ?? [])
+    .map(admitDeepLinkDelivery)
+    .filter((delivery): delivery is DeepLinkDelivery => !!delivery)
+  if (target.__ORCHESTRA__) target.__ORCHESTRA__.deepLinkDeliveries = []
+  return pending
+}
+
+const acceptStoredDelivery = (
+  target: OrchestraWindow,
+  delivery: DeepLinkDelivery,
+  handle: (urls: string[]) => void,
+) => {
+  handle(delivery.urls)
+  target.dispatchEvent(new CustomEvent(DEEP_LINK_ACCEPTED_EVENT, { detail: { id: delivery.id } }))
+}
+
 // Both shells use this ingress. A cancelable event acknowledges ownership to the desktop bridge.
 export function listenDeepLinks(target: OrchestraWindow, handle: (urls: string[]) => void) {
   const listener = (event: Event) => {
-    const urls = (event as CustomEvent<{ urls?: unknown }>).detail?.urls
-    if (!Array.isArray(urls) || !urls.every((url) => typeof url === "string") || event.defaultPrevented) return
+    if (event.defaultPrevented) return
+    const delivery = admitDeepLinkDelivery((event as CustomEvent<unknown>).detail)
+    if (!delivery) return
+    handle(delivery.urls)
     event.preventDefault()
-    handle(urls)
   }
   target.addEventListener(deepLinkEvent, listener)
-  handle(drainPendingDeepLinks(target))
-  target.dispatchEvent(new CustomEvent("orchestra:deep-link-ready"))
+
+  const legacy = drainPendingDeepLinks(target)
+  if (legacy.length) handle(legacy)
+
+  const pending = takePendingDeliveries(target)
+  for (let index = 0; index < pending.length; index++) {
+    try {
+      acceptStoredDelivery(target, pending[index]!, handle)
+    } catch (error) {
+      target.__ORCHESTRA__ ??= {}
+      target.__ORCHESTRA__.deepLinkDeliveries = pending.slice(index)
+      throw error
+    }
+  }
+
+  target.dispatchEvent(new CustomEvent(DEEP_LINK_READY_EVENT))
   return () => target.removeEventListener(deepLinkEvent, listener)
 }

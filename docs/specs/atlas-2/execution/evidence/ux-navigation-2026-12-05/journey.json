@@ -1,0 +1,54 @@
+{
+  "source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+  "status_labels": "Expert review of task risk, not empirical usability scores.",
+  "steps": [
+    {
+      "step": "1. Orientar-se",
+      "question": "Onde estou e o que posso entender aqui?",
+      "current_review": "Bom ponto de partida: a Home oferece intenções; a localização do Mapa fica abreviada.",
+      "recommendation": "Manter a Home e apresentar caminho suficiente para identificar o escopo. A chegada natural pelo link simples do Atlas continua sendo a Biblioteca; a captura da Home é uma entrada escolhida."
+    },
+    {
+      "step": "2. Encontrar",
+      "question": "Em que lugar esta busca procura? E se não encontrar?",
+      "current_review": "Atenção: o limite da busca aparece depois de digitar; zero resultados não oferece ampliação do escopo.",
+      "recommendation": "Explicitar “Buscar em atlas”; manter a consulta e oferecer “Buscar no repositório”."
+    },
+    {
+      "step": "3. Selecionar",
+      "question": "O que acontece quando clico neste objeto?",
+      "current_review": "Crítico: Mapa seleciona; Lista e busca abrem inspeção. Enter e Espaço têm efeitos diferentes em diretórios.",
+      "recommendation": "Mesma ação principal em todas as apresentações: mostrar o resumo do objeto."
+    },
+    {
+      "step": "4. Compreender",
+      "question": "O que isso faz e como se relaciona com o restante?",
+      "current_review": "Crítico: o zoom reduz também texto e microações; a inspeção em 1024 reduz ainda mais a escala.",
+      "recommendation": "Preservar leitura em pixels de tela e colocar ações no painel em tamanho real."
+    },
+    {
+      "step": "5. Verificar",
+      "question": "De onde vem esta afirmação? Posso voltar a ela?",
+      "current_review": "Atenção: as dimensões de evidência são honestas; falta um retorno local nomeado da fonte à afirmação.",
+      "recommendation": "Leitura contínua Objeto → Afirmação → Fonte, com retorno e origem preservados."
+    },
+    {
+      "step": "6. Entender responsabilidade e impacto",
+      "question": "Quem responde por isso? Quem usa esse código? O que mudou?",
+      "current_review": "Atenção: leitura e operações competem; “Impacto” designa consulta de dependentes e comparação de revisões.",
+      "recommendation": "Distinguir as perguntas, manter o objeto como contexto e nomear o efeito de cada ação."
+    },
+    {
+      "step": "7. Preparar",
+      "question": "Qual contexto vou revisar e para quem?",
+      "current_review": "Crítico: alvo B pode estar ao lado de uma ação que reabre a prévia correta de A sem nomear A.",
+      "recommendation": "Identificar a prévia na própria ação e separar continuar A de iniciar uma preparação de B."
+    },
+    {
+      "step": "8. Voltar ou recuperar",
+      "question": "Como continuo sem perder meu lugar?",
+      "current_review": "Crítico no foco móvel; atenção nos históricos indisponíveis. Erro e vazio da Biblioteca já são separados.",
+      "recommendation": "Foco sempre visível, retorno ao objeto/câmera e recuperações locais específicas."
+    }
+  ]
+}

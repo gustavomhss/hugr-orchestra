@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "reviewer": "r2_visual_clarity",
+  "perspective": "Independent first-use clarity review",
+  "scope": "Three generated UI concepts; no product execution or acceptance",
+  "inputs": [
+    "/workspace/scratch/79696ea3bf92/atlas-design-r2/visual-brief.md",
+    "/workspace/scratch/79696ea3bf92/atlas-design-r2/experience/review.md"
+  ],
+  "images": [
+    {
+      "id": "A",
+      "concept": "Cartografia com leitor",
+      "path": "/workspace/scratch/79696ea3bf92/generated_images/exec-509c36a0-90c3-4fc9-9c7d-cb3b54ed6148.png",
+      "sha256": "baaba0cbab8fbd95501154fa55dc951fb01a2bd96ba70918d2d4a7883fce1846",
+      "bytes": 1467912,
+      "width": 1586,
+      "height": 992,
+      "personally_inspected": true,
+      "method": "view_image",
+      "evidence_type": "generated_ui_concept",
+      "product_capture": false
+    },
+    {
+      "id": "B",
+      "concept": "Ficha de investigação",
+      "path": "/workspace/scratch/79696ea3bf92/generated_images/exec-6fb53f6a-7e1f-463c-898b-20f2b7d978be.png",
+      "sha256": "9d181da39ecc508c1d2bb49390af909dc088c06096acc71b7e28e0740503eeea",
+      "bytes": 1459714,
+      "width": 1586,
+      "height": 992,
+      "personally_inspected": true,
+      "method": "view_image",
+      "evidence_type": "generated_ui_concept",
+      "product_capture": false
+    },
+    {
+      "id": "C",
+      "concept": "Panorama com leitura inferior",
+      "path": "/workspace/scratch/79696ea3bf92/generated_images/exec-33765b0e-9d64-4337-b445-2165a68a4ab0.png",
+      "sha256": "5550c75f08b64827a64001d59bd7149c24df4b3d1ec0f2b7d03b26def4fa3ed1",
+      "bytes": 1536578,
+      "width": 1586,
+      "height": 992,
+      "personally_inspected": true,
+      "method": "view_image",
+      "evidence_type": "generated_ui_concept",
+      "product_capture": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "VC01",
+      "concepts": [
+        "A",
+        "B",
+        "C"
+      ],
+      "classification": "comparison_confound",
+      "observed": "C adds a top arc from v2 to atlas-route.ts absent in A/B; A/C include node counts while B omits them.",
+      "consequence": "Density and topology differ; composition is not the only independent variable.",
+      "required_change": "Freeze a common fixture before comparing or accepting rendered layouts.",
+      "basis": "visible raster content"
+    },
+    {
+      "id": "VC02",
+      "concepts": [
+        "A",
+        "B",
+        "C"
+      ],
+      "classification": "semantic_clarity",
+      "observed": "Sources repeat atlas.tsx and use generic Ver fontes without identifying the nature of the source or exact destination.",
+      "consequence": "The file identity is clearer than the origin of the information about it.",
+      "required_change": "Name the real source type and operation; do not invent provenance unavailable in product.",
+      "basis": "visible labels"
+    },
+    {
+      "id": "VC03",
+      "concepts": [
+        "A",
+        "B",
+        "C"
+      ],
+      "classification": "task_hierarchy",
+      "observed": "Responsibility precedes source/evidence in all three readers.",
+      "consequence": "The reading order does not fully support the declared understanding/verification task.",
+      "required_change": "Bring source and relevant action closer to purpose; subordinate responsibility for this task.",
+      "basis": "visible content order"
+    },
+    {
+      "id": "VC04",
+      "concepts": [
+        "A",
+        "B",
+        "C"
+      ],
+      "classification": "scope_clarity",
+      "observed": "Coverage partial appears after Sources in A, as a weighty row in the map panel in B, and beside the source in C.",
+      "consequence": "Its scope can be read as graph coverage, object records or source completeness.",
+      "required_change": "Bind the label to the actual population it limits and clarify when needed.",
+      "basis": "visible placement"
+    },
+    {
+      "id": "VC05",
+      "concepts": [
+        "A",
+        "B",
+        "C"
+      ],
+      "classification": "identity_consistency",
+      "observed": "HuGR logos and active global icons differ; A uses a geographic pin for a file path; B repeats the brand in rail and header.",
+      "consequence": "Generated assets cannot be promoted to a new navigation or identity contract.",
+      "required_change": "Reuse real product assets and semantic icons.",
+      "basis": "visible assets"
+    },
+    {
+      "id": "VC06",
+      "concepts": [
+        "A"
+      ],
+      "classification": "reader_craft",
+      "observed": "Many dividers and similarly weighted section headings segment the reader; the primary action is separated from the single source row.",
+      "consequence": "The surface reads as equal blocks instead of a purposeful reading sequence.",
+      "required_change": "Compact identity/path, reduce dividers, bring source/action together and lower responsibility emphasis.",
+      "basis": "visible composition"
+    },
+    {
+      "id": "VC07",
+      "concepts": [
+        "B"
+      ],
+      "classification": "navigation_clarity",
+      "observed": "Voltar ao mapa, Mapa active, Contexto no mapa and Mostrar no mapa coexist.",
+      "consequence": "The distinction between current context map and destination explorer is underspecified.",
+      "required_change": "Use origin-aware return and define whether Show on map reveals, navigates or restores.",
+      "basis": "visible labels; interaction not observed"
+    },
+    {
+      "id": "VC08",
+      "concepts": [
+        "B"
+      ],
+      "classification": "composition_tradeoff",
+      "observed": "The object explanation dominates while the contextual map uses a tall panel with substantial empty lower area.",
+      "consequence": "This is a different hierarchy suitable for reading, not just a canvas finish.",
+      "required_change": "Treat as a reading composition hypothesis, not an additional mode by default.",
+      "basis": "visible composition"
+    },
+    {
+      "id": "VC09",
+      "concepts": [
+        "C"
+      ],
+      "classification": "visual_attention",
+      "observed": "Grid is more prominent and a long top arc dominates above the objects.",
+      "consequence": "Background and relation routing compete with object reading.",
+      "required_change": "Quiet the grid and use the common graph before evaluating horizontal layout.",
+      "basis": "visible raster comparison"
+    },
+    {
+      "id": "VC10",
+      "concepts": [
+        "C"
+      ],
+      "classification": "unproven_content_resilience",
+      "observed": "Bottom reader fits one short purpose, one responsibility and one source; long preparation label shares action row.",
+      "consequence": "Long text or additional sources need an explicit reading/expansion contract.",
+      "required_change": "Exercise long content and narrow available width without truncation or multiple small scroll regions.",
+      "basis": "visible scene plus stated design risk; failure not observed"
+    },
+    {
+      "id": "VC11",
+      "concepts": [
+        "A",
+        "B",
+        "C"
+      ],
+      "classification": "render_metadata",
+      "observed": "All PNGs are 1586x992, whereas requested framing was 1440x900.",
+      "consequence": "Raster observations do not establish exact CSS dimensions or thresholds.",
+      "required_change": "Record actual dimensions and measure in real rendering later.",
+      "basis": "PIL image metadata"
+    },
+    {
+      "id": "VC12",
+      "concepts": [
+        "A",
+        "B",
+        "C"
+      ],
+      "classification": "validation_limit",
+      "observed": "No keyboard focus, absent purpose, homonyms, loading/error, preview A/target B, narrow reading, source opening or history is depicted.",
+      "consequence": "No concept earns acceptance for those contracts.",
+      "required_change": "Verify representative adversarial states in actual product before acceptance.",
+      "basis": "scope of inspected images"
+    }
+  ],
+  "recommendation": {
+    "primary_hypothesis": "A",
+    "reason": "Keeps spatial exploration and object reading in perceptible continuity.",
+    "conditions": [
+      "Shared fixture with identical topology and data",
+      "Source identity and action destination clarified",
+      "Evidence before responsibility for understanding task",
+      "Coverage tied to the population it limits",
+      "Real system assets, separate focus and selection",
+      "Origin-aware return and camera/focus contracts",
+      "Adversarial content and widths exercised"
+    ],
+    "reuse_principle_from_B": "Place reference and action near each other; use verbal return when reading replaces explorer.",
+    "B_tradeoff": "Strong editorial reading changes experience hierarchy and makes map secondary.",
+    "C_tradeoff": "Preserves map width but reduces reading height and currently overemphasizes grid/routing.",
+    "approval": false
+  },
+  "verification": {
+    "hashes_computed": true,
+    "dimensions_read": true,
+    "product_execution": false,
+    "tests_run": false,
+    "browser_used": false,
+    "new_images_generated": false,
+    "github_mutation": false,
+    "human_usability_test": false,
+    "contrast_or_css_measurement": false
+  },
+  "report_path": "/workspace/scratch/79696ea3bf92/atlas-design-r2/visual-clarity/review.md"
+}

@@ -63,7 +63,7 @@ describe("native seat framework", () => {
       mcp: [],
     })
     expect(lucy.research).toBeUndefined()
-    expect(Seats.skillSource("lucy")).toBe(path.resolve(import.meta.dirname, "../../../../packages/lucy-specialist/skills"))
+    expect(Seats.skillSource("lucy")).toBe(path.resolve(import.meta.dirname, "../../../../modules/specialists/lucy/skills"))
     // The charter's Forbidden line, item by item.
     const forbidden = /^Forbidden: (.*)\.$/m.exec(lucy.prompt)?.[1]?.split(", ")
     expect(forbidden).toEqual([...lucy.forbiddenActions])
@@ -100,9 +100,18 @@ describe("native seat framework", () => {
     expect(Seats.research()?.id).toBe("jimmy")
     expect(Seats.planner()?.id).toBe("archie")
     expect(Seats.approver()?.id).toBe("lucy")
-    expect(Object.values(Seats.all).filter((seat) => !Seats.staffed(seat)).map((seat) => seat.id).toSorted()).toEqual(
-      ["billy", "frankie", "patty", "rosie"],
-    )
+    for (const id of ["billy", "frankie", "patty", "rosie"]) {
+      const seat = Seats.all[id]
+      expect(Seats.staffed(seat)).toBe(true)
+      expect(seat.skills).toHaveLength(1)
+      expect(seat.prompt).toContain("`" + seat.skills[0] + "`")
+      expect(seat.prompt).toContain("Forbidden: " + seat.forbiddenActions.join(", ") + ".")
+      expect(seat.strictResume).toBe(true)
+      expect(Seats.requiresCard(seat)).toBe(id === "patty" || id === "rosie")
+      expect(seat.atlasMemory).toBe(false)
+      expect(seat.toolkit).toBe(false)
+      expect(seat.mcp).toEqual([])
+    }
   })
 
   test("Atlas Memory remains closed to approved native owners", () => {
@@ -143,8 +152,8 @@ describe("native seat framework", () => {
     const packageRoot = path.join(tmp.path, "modules/maestro/coordination")
     await fs.mkdir(path.join(packageRoot, "src/seats/prompt"), { recursive: true })
     await fs.mkdir(path.join(packageRoot, "src/seats"), { recursive: true })
-    // Seat skill trees live in packages/, beside modules/ in the real layout.
-    await fs.mkdir(path.join(tmp.path, "packages"), { recursive: true })
+    // Seat skill trees share the modules/specialists/<id>/skills convention.
+    await fs.mkdir(path.join(tmp.path, "modules/specialists"), { recursive: true })
     const index = path.join(packageRoot, "src/seats/index.ts")
     const before = await Bun.file(path.resolve(import.meta.dirname, "../../../../modules/maestro/coordination/src/seats/index.ts")).text()
     await Bun.write(index, before)

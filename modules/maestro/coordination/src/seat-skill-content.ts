@@ -2,7 +2,6 @@ export * as SeatSkillContent from "./seat-skill-content"
 
 import fs from "node:fs/promises"
 import path from "node:path"
-import matter from "gray-matter"
 import { ConfigMarkdown } from "@orchestra/core/config/markdown"
 
 export class PackagingError extends Error {
@@ -61,8 +60,11 @@ export function validate(id: string, files: Record<string, string>, skills?: rea
     )
       throw new PackagingError(`Orphan seat skill directory: ${id}/${file}`)
   })
+  const names = new Set<string>()
   nodes.forEach((node) => {
     const name = node.split("/").join("-")
+    if (names.has(name)) throw new PackagingError(`Duplicate seat skill name: ${id}/${name}`)
+    names.add(name)
     const data: unknown = frontmatter(files[`${node}/SKILL.md`])
     // Same name/description types as src/skill/index.ts; description is optional.
     if (
@@ -71,7 +73,8 @@ export function validate(id: string, files: Record<string, string>, skills?: rea
       Array.isArray(data) ||
       !("name" in data) ||
       typeof data.name !== "string" ||
-      ("description" in data && data.description !== undefined && typeof data.description !== "string")
+      ("description" in data && data.description !== undefined && typeof data.description !== "string") ||
+      ("slash" in data && data.slash !== undefined && typeof data.slash !== "boolean")
     )
       throw new PackagingError(`Invalid seat skill frontmatter: ${id}/${name}`)
     if (data.name !== name) throw new PackagingError(`Seat skill name mismatch: ${id}/${name}`)
@@ -183,15 +186,5 @@ async function nodes(dir: string, name: string, parent?: string): Promise<Node[]
 type Node = { name: string; description: string | undefined; when: string | undefined; parent: string | undefined }
 
 function frontmatter(text: string): unknown {
-  // Use the runtime parser and its fallback, but bypass gray-matter's cache: it caches even failed parses, which can
-  // otherwise return empty data on the next read and poison the skill service after startup validation.
-  try {
-    return matter(text, {}).data
-  } catch {
-    try {
-      return matter(ConfigMarkdown.sanitize(text), {}).data
-    } catch {
-      return undefined
-    }
-  }
+  return ConfigMarkdown.parseOption(text)?.data
 }

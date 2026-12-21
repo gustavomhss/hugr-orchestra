@@ -63,7 +63,7 @@ Calibration validates process/response fields and exact `available is True`, wit
 inference; all-invalid agreement is unavailable. Shared gate core still does not validate that field.
 Inspect judge maintenance for these consumer-specific boundaries. This repairs transport/measurement
 plumbing, not review independence: design's APPROVE commands and checker verdict objects remain executor-writable proxies.
-Report `ratify.wet_ink` as blocked integration for ARM: compiler emits `kind: human`, but ARM supports only execute/gate/review/inject.
+Report `ratify.wet_ink` as blocked integration for standalone ARM. The compiler emits `kind: human`, which only native Maestro workflows can evaluate. The installed design profile still lacks its required tools.
 Do not equate an artifact-check pass or generic gate-CLI completion with an enforced human approval workflow.
 Propagate changed data fields, criteria, patterns, timestamps, or ratification semantics to YAML mappings, generated JSON, tests, runner inputs, and this skill.
 Coordinate any real approval-key verification with compiler and runtime owners; do not retrofit that claim into documentation alone.

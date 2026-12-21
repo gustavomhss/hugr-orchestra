@@ -1,0 +1,19 @@
+{
+  "schema": "hugr-omni-static-review-v1",
+  "qualifiedScope": "formatting correction only; no runtime qualification",
+  "sourceHead": "7ac868d5776c4549370bf59c36fb153fd05125c6",
+  "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47130821987/job/144339707367",
+  "reviewer": "independent read-only recovery reviewer",
+  "verdict": "PASS_FOR_CI",
+  "p0": 0,
+  "p1": 0,
+  "file": {
+    "path": "crates/omni-supervisor/src/unix/spawn.rs",
+    "sha256": "d0782965a39b626d4ceb8eb6aa08b30458b08a82cdbca3c2e9317bc336197a5b"
+  },
+  "originalLog": {
+    "file": "runs/7ac868d5/release-job.txt",
+    "sha256": "f4378d5e6e9e242b10f298d53d8ab7b26d783a30e8dea8e534e56114969b445f"
+  },
+  "finding": "The only code hunk equals rustfmt output: expand argv iterator chain into five lines. Tokens, evaluation, ownership, error propagation and assertions are unchanged. K4 and its diagnostic did not run in r16."
+}

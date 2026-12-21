@@ -14,3 +14,9 @@
     transition: stroke-dashoffset 0.35s cubic-bezier(0.65, 0, 0.35, 1);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-component="progress-circle"] [data-slot="progress-circle-progress"] {
+    transition: none;
+  }
+}

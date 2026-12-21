@@ -4,7 +4,7 @@ import { createStore } from "solid-js/store"
 import { useLanguage } from "@/context/language"
 import { useAtlas } from "./atlas-context"
 import type { AtlasMemberId } from "./atlas-model"
-import { atlasHref } from "./atlas-route"
+import { atlasExploreQuery, atlasHref } from "./atlas-route"
 import { Icon } from "./kit/chips"
 import { AtDialog } from "./kit/dialog"
 import { seatName } from "./kit/format"
@@ -17,10 +17,10 @@ type Entry = { group: string; label: string; hint: string; icon: AtlasIconName; 
 const MEMBERS: AtlasMemberId[] = ["backend", "jimmy", "archie", "maestro"]
 const CHORDS: Record<string, string | undefined> = {
   o: atlasHref("overview"),
-  e: atlasHref("explore"),
+  e: atlasHref("explore", "", atlasExploreQuery("map")),
   n: atlasHref("genesis"),
   w: atlasHref("how"),
-  k: atlasHref("explore"),
+  k: atlasHref("explore", "", atlasExploreQuery("knowledge")),
   r: atlasHref("review"),
   a: atlasHref("activity"),
   h: atlasHref("overview", "", { show: "health" }),
@@ -40,9 +40,10 @@ export function AtlasPalette(props: { prefix: string; onClose: () => void }) {
     const pages: Entry[] = (
       [
         ["orchestra.atlas.frame.palette.page.home", atlasHref("overview"), "home"],
-        ["orchestra.atlas.frame.palette.page.graph", atlasHref("explore"), "graph"],
-        ["orchestra.atlas.frame.palette.page.map", atlasHref("explore", "", { view: "map" }), "stack"],
-        ["orchestra.atlas.frame.palette.page.list", atlasHref("explore", "", { view: "list" }), "list"],
+        ["orchestra.atlas.reading.nav", atlasHref("explore", "", atlasExploreQuery("knowledge")), "fact"],
+        ["orchestra.atlas.frame.palette.page.graph", atlasHref("explore", "", atlasExploreQuery("map")), "graph"],
+        ["orchestra.atlas.frame.palette.page.map", atlasHref("explore", "", atlasExploreQuery("map")), "stack"],
+        ["orchestra.atlas.frame.palette.page.list", atlasHref("explore", "", atlasExploreQuery("list")), "list"],
         ["orchestra.atlas.frame.palette.page.genesis", atlasHref("genesis"), "sparkle"],
         ["orchestra.atlas.frame.palette.page.architecture", atlasHref("architecture"), "stack"],
         ["orchestra.atlas.frame.palette.page.ownership", atlasHref("ownership"), "territory"],

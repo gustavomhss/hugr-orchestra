@@ -1,6 +1,6 @@
 import { expect } from "bun:test"
 import type { Socket } from "bun"
-import { Actions } from "../../schema/src/actions"
+import { Actions } from "@orchestra/schema/actions"
 import { ActionsTransferError, makeActionsTransfer } from "../src/actions-transfer"
 
 export const binding = { id: Actions.BindingID.make("ab_fixture"), revision: 7 }

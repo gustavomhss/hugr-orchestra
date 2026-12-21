@@ -12,7 +12,7 @@ import { LedgerRead } from "@orchestra/relay/ledger/read"
 import { LedgerVerify } from "@orchestra/relay/ledger/verify"
 import { RelayWorkflowBinding } from "./relay-workflow-binding"
 import { RelayWorkflowCurrentStep } from "./relay-workflow-currentstep"
-import type { RelayWorkflowTransition } from "./relay-workflow-transition"
+import { RelayWorkflowTransition } from "./relay-workflow-transition"
 
 const Receipt = Schema.Struct({
   event: Schema.Literal("workflow-disposition"), arm: RelayArm.Token,
@@ -29,7 +29,7 @@ const events = new Map<RelayArm.Outcome, string>([
 export const native = {
   evaluate: (input: RelayArm.EvaluateInput & {
     readonly binding?: RelayArm.WorkflowBinding
-    readonly settlement?: RelayArm.WorkflowSettlement
+    readonly settlement?: RelayArm.WorkflowCheckpoint["settlement"]
   }, boundary: RelayWorkflowTransition.Boundary) => Effect.gen(function* () {
     if (!input.binding || !input.settlement) return yield* hold("WORKFLOW_SETTLEMENT_IDENTITY_MISSING")
     if (input.mode === "all-gates") return yield* hold("WORKFLOW_SETTLEMENT_MODE_INVALID")
@@ -39,6 +39,7 @@ export const native = {
     const key = yield* requireKey(store.ledgerKey)
     const ledger = path.join(arm, RelayArm.Files.ledger)
     const result = yield* ArmEvaluate.evaluate(input, {
+      human: "permissionRequestID" in identity.settlement,
       before: () => Effect.gen(function* () {
         const loaded = yield* ArmLoad.arm(arm)
         if (!isDeepStrictEqual(loaded.meta.workflow, identity.binding) ||
@@ -61,7 +62,7 @@ export const native = {
         }
         const fence = yield* pending(arm)
         const receipt = yield* pending(arm,
-          `workflow_${RelayWorkflowBinding.digest(Buffer.from(identity.settlement.assistantMessageID))}.json`)
+          RelayWorkflowTransition.filename(identity.settlement))
         if (!sameIdentity(fence, identity) || !sameIdentity(receipt, identity))
           return yield* hold("WORKFLOW_SETTLEMENT_IDENTITY_MISMATCH")
         const view = yield* RelayWorkflowCurrentStep.read(input.token, identity.binding)

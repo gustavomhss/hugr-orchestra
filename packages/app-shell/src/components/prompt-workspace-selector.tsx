@@ -44,11 +44,11 @@ export function PromptWorkspaceSelector(props: {
       <MenuV2 placement="bottom" gutter={4} onOpenChange={onOpenChange}>
         <MenuV2.Trigger class="flex h-7 min-w-0 max-w-[203px] items-center gap-1.5 rounded-sm px-1.5 hover:bg-v2-overlay-simple-overlay-hover focus-visible:bg-v2-overlay-simple-overlay-hover focus-visible:outline-none data-[expanded]:bg-v2-overlay-simple-overlay-pressed data-[expanded]:text-v2-text-text-muted">
           <IconV2 name={icon()} class="shrink-0 text-v2-icon-icon-muted" />
-          <span class="min-w-0 truncate">{label()}</span>
+          <span class="min-w-0 truncate" dir="auto" title={label()}>{label()}</span>
           <Icon name="chevron-down" size="small" class="shrink-0 text-v2-icon-icon-muted" />
         </MenuV2.Trigger>
         <MenuV2.Portal>
-          <MenuV2.Content class="w-[180px]">
+          <MenuV2.Content class="w-[200px] max-w-[calc(100vw-32px)]">
             <MenuV2.Group>
               <MenuV2.GroupLabel>{language.t("session.new.workspace.runIn")}</MenuV2.GroupLabel>
               <MenuV2.Item onSelect={() => select("main")}>
@@ -74,12 +74,12 @@ export function PromptWorkspaceSelector(props: {
                   {language.t("session.new.workspace.existing")}
                 </MenuV2.SubTrigger>
                 <MenuV2.Portal>
-                  <MenuV2.SubContent class="max-w-[200px]">
+                  <MenuV2.SubContent class="max-w-[min(260px,calc(100vw-32px))] max-h-[50dvh] overflow-y-auto overscroll-contain [scrollbar-width:thin]">
                     <For each={props.workspaces}>
                       {(workspace) => (
                         <MenuV2.Item onSelect={() => select(workspace)}>
                           <IconV2 name="workspace-isolated" />
-                          <span class="min-w-0 flex-1 truncate">{getFilename(workspace)}</span>
+                          <span class="min-w-0 flex-1 break-words [overflow-wrap:anywhere]" dir="ltr" title={workspace}>{getFilename(workspace)}</span>
                           <Show when={selected() === workspace}>
                             <Icon name="check" size="small" class="shrink-0" />
                           </Show>
@@ -118,7 +118,7 @@ export function PromptGitStatus(props: { branch?: string; noGit?: boolean }) {
           >
             <div class="flex h-7 min-w-0 max-w-[220px] items-center gap-1.5 px-2 text-[13px] font-[440] leading-5 tracking-[-0.04px]">
               <Icon name="branch" size="small" class="shrink-0 text-v2-icon-icon-muted" />
-              <span class="min-w-0 truncate">{value()}</span>
+              <span class="min-w-0 truncate" dir={props.noGit ? "auto" : "ltr"} title={value()}>{value()}</span>
             </div>
           </TooltipV2>
         </>

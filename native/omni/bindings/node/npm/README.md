@@ -6,11 +6,17 @@ lifecycle scripts. Its eight `optionalDependencies` carry `hugr-omni.node`, `hug
 declare `os`/`cpu`/`libc`. Installation resolves packaged files without compiling or starting a background service;
 `omni install` explicitly activates the service. The CLI tests remain in the repository. Nothing here publishes.
 
-`0.1.0` is the current **candidate version**, not a registry reservation or a published-release claim. The current
-qualification campaign executes only in Linux GitHub Actions and keeps all eight native dependencies. The table
-below is the distribution contract; a Linux receipt does not qualify a macOS/Windows row. Follow
-[RELEASING.md](../../../RELEASING.md) for the evidence and owner publication gate, and the
-[release qualification report](../../../docs/evidence/release-2026-12-03/README.md) for observed results and remaining gates.
+The checkout package at `bindings/node/package.json` is private and uses native binaries built from this source;
+installing its workspace does not download published platform packages. Its public distribution manifest is
+`bindings/node/npm/package.json`. `pack.mjs` checks that all metadata agrees except the checkout's `private` field
+and the public manifest's eight optional dependencies, which it independently checks against the build matrix.
+Keep both manifests coherent when changing metadata or the version. Payload paths still start at `bindings/node`.
+Create public tarballs with `pack.mjs` as below. A raw `npm pack` from `bindings/node` produces a private source
+archive, not the public distribution; it still requires the owned Cargo artifacts or explicit native paths.
+
+[0.1.0 was published](../../../docs/evidence/releases/0.1.0/current.md) on 2026-12-04. Preserve those
+archives and hashes. For a new version follow [RELEASING.md](../../../RELEASING.md) and collect native
+GitHub Actions evidence for each row below.
 
 | id | built with | `.node` from | supervisor and service from |
 |---|---|---|---|
@@ -34,23 +40,68 @@ glibc addon needs `libc.so.6` and no musl. Deno has no musl build, so musl is pr
 node scripts/build-artifacts.mjs linux-x64-gnu    # native host/CPU for this id; --out <dir> (default dist/omni)
 ```
 
-`scripts/build-artifacts.mjs` is the shared build for the mirror's `release.yml` (then `pack.mjs` and
+`scripts/build-artifacts.mjs` is the shared build for Fabric's `release.yml` (then `pack.mjs` and
 `verify.mjs`, below) and Orchestra's `omni-artifacts.yml`, which uploads each platform's files as the artifact
 `omni-<id>` and, with its `pack` input, also packs and proves like `release.yml` (artifact `npm-<id>`). The candidate
-lane at Orchestra `.github/workflows/omni-release-linux.yml` reuses the same build/pack/verify path
+lane at Fabric `.github/workflows/qualification.yml` reuses the same build/pack/verify path
 for the authorized Linux targets. Per id the builder runs
 the build of the table's column with its check: zig with the glibc 2.17 floor read by `objdump -T`; Alpine with the
 addon's musl `DT_NEEDED` read by `readelf -d`; native, and on Windows no `vcruntime`/`msvcp` in any shipped import table.
-The Cargo outputs stay in `target/<triple>/release` for `pack.mjs`; the script also copies them to
-`<out>/<id>/hugr_omni.node`, `<out>/<id>/hugr-omni-supervisor[.exe]`, and `<out>/<id>/hugr-omni-service[.exe]`. A
-GitHub artifact does not keep the execute bit: whoever downloads `omni-<id>` restores it on both executables. The zig
-rows need `zig` and `cargo-zigbuild` on the PATH, and the Alpine rows need Docker on a host of the target's CPU. The
-commands below are what it runs, for a build by hand.
+The script stages `hugr_omni.node`, `hugr-omni-supervisor[.exe]`, and `hugr-omni-service[.exe]` under `<out>/<id>/`.
+On POSIX, restore the execute bit on both executables after downloading a GitHub artifact. The zig rows need `zig`
+and `cargo-zigbuild` on the PATH, and the Alpine rows need Docker on a host of the target's CPU.
 
-During the current campaign, execute these commands only in the authorized Linux Actions jobs. The macOS and
-Windows recipes document their build mechanics for later authorized qualification. A cross-compiled binary or an
-emulated run does not qualify a native release target. Keep the exact checkout SHA, target/ABI, runtime identity,
-binary and tarball hashes, manifests and completed assertions with each receipt.
+Run qualification in the authorized GitHub Actions jobs for the native target. Keep the exact checkout SHA,
+target/ABI, runtime identity, binary and tarball hashes, manifests and completed assertions with each receipt.
+
+## Windows signed distribution
+
+The Windows distribution stage uses Microsoft.Windows.Console.ConPTY `1.25.261109001` by default. The builder
+checks the pinned NuGet archive hash and signature, the matching PE architecture, the binary hashes, the
+Authenticode signatures and pinned Microsoft signer, and the hash of the MIT license. Each Windows native package
+carries `conpty.dll`, `OpenConsole.exe`, and `LICENSE-Microsoft-ConPTY.txt` alongside `hugr-omni-supervisor.exe`.
+The archive, package entries and license are pinned in the [ConPTY source manifest](../../../scripts/vendor-conpty.json).
+
+The builder enables the supervisor's `vendor-conpty` Cargo feature and writes `dist/omni/<id>/proof.json` with
+source identity and file hashes, plus signature evidence in `checks.vendorConpty`. Both `pack.mjs` and `verify.mjs`
+use that stage for the same checkout. Pack into `dist/npm` to keep the stage available throughout verification.
+Windows K9 checks the installed payload against the stage and runs the original quickstart.
+
+Run these commands from the Fabric repository root. Prepare the canonical main tarball once from the
+same checkout on POSIX and make it available as `hugr-omni-0.1.0.tgz` in `RUNNER_TEMP` on each Windows runner.
+
+```sh
+node bindings/node/npm/pack.mjs dist/npm-main --main-only
+```
+
+On Windows use the matching native Node, PowerShell (`pwsh`), Rust/MSVC, Bun and Deno. Vendor ingest also needs the
+.NET SDK for `dotnet nuget verify`. The three verifier calls exercise separate clean installs.
+
+### Windows x64
+
+```powershell
+node scripts/build-artifacts.mjs win32-x64-msvc
+node bindings/node/npm/pack.mjs dist/npm win32-x64-msvc
+Copy-Item -LiteralPath (Join-Path $env:RUNNER_TEMP 'hugr-omni-0.1.0.tgz') -Destination dist/npm/tarballs/ -Force
+node bindings/node/npm/verify.mjs dist/npm/tarballs node
+node bindings/node/npm/verify.mjs dist/npm/tarballs bun
+node bindings/node/npm/verify.mjs dist/npm/tarballs deno
+```
+
+### Windows ARM64
+
+```powershell
+node scripts/build-artifacts.mjs win32-arm64-msvc
+node bindings/node/npm/pack.mjs dist/npm win32-arm64-msvc
+Copy-Item -LiteralPath (Join-Path $env:RUNNER_TEMP 'hugr-omni-0.1.0.tgz') -Destination dist/npm/tarballs/ -Force
+node bindings/node/npm/verify.mjs dist/npm/tarballs node
+node bindings/node/npm/verify.mjs dist/npm/tarballs bun
+node bindings/node/npm/verify.mjs dist/npm/tarballs deno
+```
+
+Ordinary Windows Cargo builds use the in-box ConPTY. For a source-only experiment, opt into
+`--features omni-supervisor/vendor-conpty` and place the verified `conpty.dll` and `OpenConsole.exe` next to the
+supervisor executable. Create npm packages through the signed distribution stage above.
 
 ## Build (always with an explicit `--target`, so the files land in `target/<triple>/release/`)
 
@@ -60,8 +111,9 @@ rustup target add x86_64-apple-darwin aarch64-apple-darwin
 cargo build --release -p hugr-omni-node -p omni-supervisor -p omni-service --target x86_64-apple-darwin
 cargo build --release -p hugr-omni-node -p omni-supervisor -p omni-service --target aarch64-apple-darwin
 
-# Windows (x64; on Arm, aarch64-pc-windows-msvc)
+# Windows source builds, on the matching native toolchain
 cargo build --release -p hugr-omni-node -p omni-supervisor -p omni-service --target x86_64-pc-windows-msvc
+cargo build --release -p hugr-omni-node -p omni-supervisor -p omni-service --target aarch64-pc-windows-msvc
 
 # Linux musl, inside Alpine on a host of that CPU: the supervisor static (the default), then the addon with -crt-static
 # (only for it: it must never reach the supervisor, so it is not in .cargo/config.toml)
@@ -90,13 +142,13 @@ node bindings/node/npm/pack.mjs dist/npm [id ...]    # all eight, or only those 
 node bindings/node/npm/verify.mjs dist/npm/tarballs node|bun|deno   # K9 on the platform it runs on
 ```
 
-`pack.mjs` reads `target/<triple>/release` (`CARGO_TARGET_DIR` moves it), checks that every binary is the right
-format and CPU for its package and that the Linux supervisor is static, packs, and checks each tarball (exact file
-list, supervisor/service executable, no scripts). Both Linux executables must be static. Run it on a POSIX host
-when it packs Linux or macOS packages: a Windows
-host cannot keep the execute bit. It also asserts that `package.json` lists the eight packages at its own version
-(keep them static; bump all nine together only when a version change is needed). Selecting a subset of IDs is for
-qualification; it does not authorize publication of the main package with missing native dependencies.
+On POSIX, `pack.mjs` reads `target/<triple>/release` (`CARGO_TARGET_DIR` moves it). The
+[Windows distribution](#windows-signed-distribution) uses the verified stage in `dist/omni/<id>`. Packaging checks
+the native format and CPU, static Linux executables, exact tarball file lists, POSIX executable modes, and the
+absence of lifecycle scripts. Pack Linux and macOS packages on POSIX to preserve the execute bit. The main manifest
+at `bindings/node/npm/package.json` lists all eight platform packages at its own version. Bump the checkout version and all nine
+public package versions together when the version changes; the packer rejects metadata drift. Building a
+subset qualifies those targets. Publication requires all eight platform packages.
 
 `verify.mjs` serves the tarballs from a localhost registry, installs `hugr-omni` into an empty project with npm,
 `bun install` or `deno install` (empty cache, no `HUGR_OMNI_*` variable), checks the matching native package and its
@@ -123,7 +175,7 @@ service or qualify managed sessions; those have separate acceptance paths below.
 
 ## Installed service acceptance (Linux only)
 
-Orchestra's `omni-service.yml` runs two Ubuntu 24.04 jobs: the native fast gate and the installed Linux x64 consumer.
+Fabric's `service.yml` runs two Ubuntu 24.04 jobs: the native fast gate and the installed Linux x64 consumer.
 The consumer job builds the three binaries, rejects wrong CPU/empty mutations, packs npm tarballs, then runs K9
 with `HUGR_SERVICE_PROOF=1`. This additionally calls `scripts/service-ci.mjs` in GitHub Actions.
 
@@ -192,14 +244,7 @@ node bindings/node/npm/pack.mjs dist "$ID"
 for rt in node bun deno; do HUGR_BUN="npx -y bun@1" HUGR_DENO="npx -y deno@2" node bindings/node/npm/verify.mjs dist/tarballs $rt; done
 ```
 
-```bat
-:: Windows
-cargo build --release -p hugr-omni-node -p omni-supervisor -p omni-service --target x86_64-pc-windows-msvc
-node bindings\node\npm\pack.mjs dist win32-x64-msvc
-node bindings\node\npm\verify.mjs dist\tarballs node
-set "HUGR_BUN=npx -y bun@1" && node bindings\node\npm\verify.mjs dist\tarballs bun
-set "HUGR_DENO=npx -y deno@2" && node bindings\node\npm\verify.mjs dist\tarballs deno
-```
+For Windows CI, use the [signed distribution recipes](#windows-signed-distribution) on each native CPU.
 
 ## Release (W21)
 

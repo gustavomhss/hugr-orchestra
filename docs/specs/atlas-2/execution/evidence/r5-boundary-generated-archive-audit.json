@@ -1,0 +1,142 @@
+{
+  "artifactID": 15464078760,
+  "archiveBytes": 432880,
+  "archiveSha256": "3248fb57e6158d6fc15df284f79abf25e9b585bf0fb964bc623102754cd646f5",
+  "hashMatchesGitHub": true,
+  "safePaths": true,
+  "inventoryMatches": true,
+  "files": [
+    {
+      "path": "src/generated/boundary.d.ts",
+      "bytes": 4454,
+      "sha256": "01441722ea7a0dcbb90f5f404f8566d8abb933597d20330bcbe7d98a85691db7",
+      "matches": true
+    },
+    {
+      "path": "src/generated/boundary.js",
+      "bytes": 32016,
+      "sha256": "434f6ed8c9270e7aaa28ccd0dc1a52211c07d6aa90b994474747f6c779166892",
+      "matches": true
+    },
+    {
+      "path": "src/generated/context.d.ts",
+      "bytes": 2463,
+      "sha256": "c3e29df2f450d9765a8226d6bb07d04c4ff9ce2a8a340b99d00ceaae6f342033",
+      "matches": true
+    },
+    {
+      "path": "src/generated/context.js",
+      "bytes": 22375,
+      "sha256": "ae10c22a9e6f840bba24a6f20913018f17c5ee7ec305a50780eb6f3785caf730",
+      "matches": true
+    },
+    {
+      "path": "src/generated/materialize.d.ts",
+      "bytes": 14665,
+      "sha256": "83805bf94ef9a3d51f2a70f2ba1934f0266edc0c43ec2718a1f830e61353dca0",
+      "matches": true
+    },
+    {
+      "path": "src/generated/materialize.js",
+      "bytes": 22099,
+      "sha256": "c6fd7805709908c6ff16cd783e8ae49795c2f4f40d4f5e3e1b89a9230fc2f941",
+      "matches": true
+    },
+    {
+      "path": "src/generated/mine.d.ts",
+      "bytes": 968,
+      "sha256": "cba581e8fdac262c36211b6bd8b89abc4bd2c1e6a51fc1a9fe11c950957976c0",
+      "matches": true
+    },
+    {
+      "path": "src/generated/mine.js",
+      "bytes": 389134,
+      "sha256": "af462f6cb1663ec6a4b9590ae36aad62312284a0fe05e33e4464e0328d963b5e",
+      "matches": true
+    },
+    {
+      "path": "src/generated/native-header.d.ts",
+      "bytes": 9534,
+      "sha256": "398c4a17cd5bc8a321f774b766e5ec0582b86d97e1966f886741f662fe4e30e7",
+      "matches": true
+    },
+    {
+      "path": "src/generated/native-header.js",
+      "bytes": 60807,
+      "sha256": "269755032fc969fbbce56f2fab50807d871b754bbbd18293f967276fdd3c2806",
+      "matches": true
+    },
+    {
+      "path": "src/generated/native-memory.d.ts",
+      "bytes": 24219,
+      "sha256": "895011c762657de54e5fed178bc25cd6ca222476691b02d7acb5bbcd35981579",
+      "matches": true
+    },
+    {
+      "path": "src/generated/native-memory.js",
+      "bytes": 58545,
+      "sha256": "eaf610cd800ca7099f4e3317f5721235817670b1cef3c39df5b6ba7c87f47a0b",
+      "matches": true
+    },
+    {
+      "path": "src/generated/record-log.d.ts",
+      "bytes": 7449,
+      "sha256": "7574d436eccbac6541bf1a54faef865588730eb9a863d41fd8454ff22391cd30",
+      "matches": true
+    },
+    {
+      "path": "src/generated/record-log.js",
+      "bytes": 37144,
+      "sha256": "1bd6b4263a0a93b53536c616690baba1d158a976591277807316dbf5550c3996",
+      "matches": true
+    },
+    {
+      "path": "src/generated/record.d.ts",
+      "bytes": 10023,
+      "sha256": "2a821156647f4d2c16ab0ac8ab631d6ea0ead4dae9f5041fed907346eeabdeae",
+      "matches": true
+    },
+    {
+      "path": "src/generated/record.js",
+      "bytes": 8443,
+      "sha256": "2e49147b9d0a590416d17981db8fc31b925ec3b753c68f2d8fb0acc250c5945b",
+      "matches": true
+    },
+    {
+      "path": "src/generated/surface-host.d.ts",
+      "bytes": 13625,
+      "sha256": "558e26ed93b2a0df10c3a4c64c983cc219ec9efec777837c22fa48968bc0e9cd",
+      "matches": true
+    },
+    {
+      "path": "src/generated/surface-impact.d.ts",
+      "bytes": 8126,
+      "sha256": "de4d7fd1081c30ba860f8c8cba1eeb296981bc92661c035f942a2e0345b2e3c5",
+      "matches": true
+    },
+    {
+      "path": "src/generated/surface-read.d.ts",
+      "bytes": 7440,
+      "sha256": "d8d4cec25f5e96f6efadb2f7550c0742c58958818f91b969215e3b1ce9a4f9bd",
+      "matches": true
+    },
+    {
+      "path": "src/generated/surface-workspace.d.ts",
+      "bytes": 22420,
+      "sha256": "55b7e9b3047ace6433737644588d16b5a6c93e4d717ff5eb6d60f25e09b00ba9",
+      "matches": true
+    },
+    {
+      "path": "src/generated/surface.d.ts",
+      "bytes": 2448,
+      "sha256": "c013303cb6fe9a3eee9c29d6f2c740a078fb63ec8fecfbf14a31392ccbab6ff5",
+      "matches": true
+    },
+    {
+      "path": "src/generated/surface.js",
+      "bytes": 635840,
+      "sha256": "26909f733a18514e5db14ff14053608e65074b0b3332898ccc4336707998def2",
+      "matches": true
+    }
+  ]
+}

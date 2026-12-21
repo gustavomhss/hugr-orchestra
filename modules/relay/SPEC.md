@@ -195,7 +195,7 @@ exit without a new gate evaluation or completion record. This preserves the lega
 | `gate` | Declaration only; same checklist behavior. |
 | `review` | Ordinary checklist behavior plus a cold-read reminder on advancement into the WP. No fresh context is enforced. |
 | `inject` | Read `file` relative to the workdir, or inline `text` when no file is declared; record the file SHA-256 or extracted-inline-text digest, then evaluate its checklist. File wins over text. |
-| `human` | Accepted by the profile compiler and lint vocabulary, but unsupported by ARM: record `unknown-kind`, report stderr, exit `0`, leave position unchanged. |
+| `human` | Accepted by the profile compiler and lint vocabulary, but unsupported by standalone ARM (native host exception in §7): record `unknown-kind`, report stderr, exit `0`, leave position unchanged. |
 
 The CLI and benchmark do not execute ARM kind behavior. Missing injection payloads and lost
 positions record named defects and allow the runner to stop; they do not advance or automatically
@@ -477,6 +477,14 @@ references or combined bodies above 128 KiB produce a named HOLD. Revalidation r
 The read-only current-step view labels packets as untrusted source data and reveals only global
 and current-WP selections, never future-WP-only bodies. No selection invokes no resolver and adds
 no binding field. Approval, provenance and progression remain the existing native host's authority.
+
+In a native Maestro Task, a `human` step pauses before a provider turn or gate evaluation. Each
+attempt needs one explicit PermissionV2 reply in the authority Session, bound to the execution
+Session, version, Task and exact cursor. A deny, rejection, interruption or 15-minute timeout leaves
+the cursor and retry counters unchanged. The host revalidates the binding under the run lock and
+records the request ID in the signed workflow disposition. Only an authenticated disposition may
+repair a pending transition without asking again. The reply never substitutes for other checks.
+A plan must contain work beyond decisions and injected context. The standalone drivers retain §3.
 
 Executable workflow checks belong to Maestro's approved native binding. The old Python `api/v1`
 authoring host and its daemon-backed execution receipts are regression references, not installed UI

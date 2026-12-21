@@ -2,7 +2,7 @@ export * as TcpProxyStartup from "./tcp-proxy-startup"
 
 import { Cause, Deferred, Effect, Exit, Stream } from "effect"
 import { BackendToolkitDiagnostics } from "./backend-toolkit/diagnostics"
-import { ToolSafety } from "./tool-safety"
+import { ToolSafetyContract } from "./tool-safety-contract"
 import { outputCompletion } from "./omni-output"
 
 const FRAME = Buffer.from("READY\n")
@@ -57,7 +57,7 @@ export const observe = Effect.fn("TcpProxyStartup.observe")(function* (child: Ch
     Effect.ignore,
     Effect.forkScoped,
   )
-  const ready = yield* Deferred.make<void, ToolSafety.Denied>()
+  const ready = yield* Deferred.make<void, ToolSafetyContract.Denied>()
   yield* Effect.gen(function* () {
     yield* child.stdout.pipe(
       Stream.mapError(() => denied("stdout-error", observation)),
@@ -100,7 +100,7 @@ function denied(observedPhase: Phase, observation: Observation) {
     const completion = outputCompletion(observation.child, "stderr")
     const inspect = stderr.state === "eof" && !stderr.overflow && completion.state === "natural-eof" && completion.bytes === stderr.bytes
     const text = inspect ? BackendToolkitDiagnostics.details(stderr.buffer.toString("utf8", 0, stderr.retained)) : undefined
-    return new ToolSafety.Denied({
+    return new ToolSafetyContract.Denied({
       reason: "sandbox-tcp-proxy-listen-acquisition",
       detail: JSON.stringify({
         observedPhase,
@@ -121,7 +121,7 @@ function denied(observedPhase: Phase, observation: Observation) {
     })
   } catch {
     // Diagnostics are best effort and must never replace the refusal with a formatter defect.
-    return new ToolSafety.Denied({
+    return new ToolSafetyContract.Denied({
       reason: "sandbox-tcp-proxy-listen-acquisition",
       detail: `observedPhase=${observedPhase}; diagnostics-unavailable`,
     })

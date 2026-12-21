@@ -1,0 +1,7 @@
+{
+  "content": "{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"runner\":\"playwright\",\"args\":[\"e2e/orchestra/atlas-snapshot-refresh.spec.ts\"],\"env\":{\"ORCHESTRA_CHANNEL\":\"prod\"},\"config\":\"e2e/playwright.production.config.ts\"}",
+  "encoding": "utf-8",
+  "sha": "309af6f7f6e48ec0411c2af37705064fd54964f9",
+  "display_url": "https://github.com/gustavomhss/hugr-orchestra/blob/41138d6f7c4e2c28e8369d5f7e6a462bac49c420/.ci-run.json",
+  "display_title": ".ci-run.json"
+}

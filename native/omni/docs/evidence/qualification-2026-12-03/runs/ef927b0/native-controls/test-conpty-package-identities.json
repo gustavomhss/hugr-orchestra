@@ -1,0 +1,32 @@
+{
+  "scope": "Windows vendor ConPTY test packages and existing clean installs only",
+  "source": "684aae1c75e4561465c33244b69009b96115ea8d",
+  "run": 47225168677,
+  "mainSha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f",
+  "targets": [
+    {
+      "id": "win32-x64-msvc",
+      "artifact": 15783549039,
+      "nativeTarballSha256": "a170aacab42b86a93b53fe78d766fab47c58f4ba09453ba34e1caee627d1f32e",
+      "addonTarMember": "hugr-omni.node",
+      "proofs": {
+        "stage": "test-conpty-win32-x64-msvc-stage.json",
+        "node": "test-conpty-win32-x64-msvc-node.json",
+        "bun": "test-conpty-win32-x64-msvc-bun.json",
+        "deno": "test-conpty-win32-x64-msvc-deno.json"
+      }
+    },
+    {
+      "id": "win32-arm64-msvc",
+      "artifact": 15784443500,
+      "nativeTarballSha256": "52e215f43f3d616d519e821eb5722651f750ad2e96f8c7d13e4b8f28eb4d7fbe",
+      "addonTarMember": "hugr-omni.node",
+      "proofs": {
+        "stage": "test-conpty-win32-arm64-msvc-stage.json",
+        "node": "test-conpty-win32-arm64-msvc-node.json",
+        "bun": "test-conpty-win32-arm64-msvc-bun.json",
+        "deno": "test-conpty-win32-arm64-msvc-deno.json"
+      }
+    }
+  ]
+}

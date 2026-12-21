@@ -1,0 +1,44 @@
+{
+  "addon": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\hugr_omni.node",
+  "args": [
+    "qa/node/qa.mjs",
+    "QA-E",
+    "std"
+  ],
+  "arm": "std",
+  "cwd": "\\\\?\\D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni",
+  "leftovers": {
+    "Ok": []
+  },
+  "program": "node",
+  "qualifying": false,
+  "records": [
+    {
+      "arm": "std",
+      "hung": false,
+      "incomplete": 0,
+      "kind": "task",
+      "lost": 0,
+      "ms": 45,
+      "name": "git-status",
+      "orphans": 0,
+      "unobserved": false,
+      "workload": "QA-E"
+    },
+    {
+      "arm": "",
+      "hung": false,
+      "incomplete": 0,
+      "kind": "end",
+      "lost": 0,
+      "ms": 0,
+      "name": "",
+      "orphans": 0,
+      "unobserved": false,
+      "workload": ""
+    }
+  ],
+  "stderr": "",
+  "supervisor": "D:\\a\\hugr-orchestra\\hugr-orchestra\\native\\omni\\dist\\omni\\win32-x64-msvc\\hugr-omni-supervisor.exe",
+  "task_succeeded": true
+}

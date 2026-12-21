@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "kind": "r34-native-readonly-source-binding",
+  "repository": "gustavomhss/hugr-orchestra",
+  "canonicalHead": "57a18d59fdee108850c6b80fa0ed8a51e7c8072d",
+  "composedBase": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+  "productQualifiedCommit": "537eadaecf6b72367f8d9ca7639dd04e130aeea7",
+  "source": "GitHub MCP fetch_file at both immutable revisions",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "canonicalBlob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "composedBlob": "643ec9f8f960895b2e3294f7f2cc25db6f8488e4",
+      "identical": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1dd9750e2698020ba2c7b4c49f14a02303f8d4a0/AGENTS.md",
+      "anchors": []
+    },
+    {
+      "path": "modules/atlas/CONVENTIONS.md",
+      "canonicalBlob": "1fd27e96f5875d6a9aa7ceee0654af5a1a491137",
+      "composedBlob": "1fd27e96f5875d6a9aa7ceee0654af5a1a491137",
+      "identical": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1dd9750e2698020ba2c7b4c49f14a02303f8d4a0/modules/atlas/CONVENTIONS.md",
+      "anchors": []
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog.ts",
+      "canonicalBlob": "4aa169f28253217a00ba2ae576e1fabbf7f1ab94",
+      "composedBlob": "4aa169f28253217a00ba2ae576e1fabbf7f1ab94",
+      "identical": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1dd9750e2698020ba2c7b4c49f14a02303f8d4a0/modules/atlas/packages/adapter-io/src/surface/read-catalog.ts",
+      "anchors": [
+        {
+          "needle": "export function readCatalogCode(",
+          "line": 20
+        },
+        {
+          "needle": "export function readCatalogCodeWitness(",
+          "line": 43
+        },
+        {
+          "needle": "export function structuralCatalog(",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-source.ts",
+      "canonicalBlob": "f00dc7637a4bdb34ec86874f0a58628649da71eb",
+      "composedBlob": "f00dc7637a4bdb34ec86874f0a58628649da71eb",
+      "identical": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1dd9750e2698020ba2c7b4c49f14a02303f8d4a0/modules/atlas/packages/adapter-io/src/surface/read-source.ts",
+      "anchors": [
+        {
+          "needle": "export function createReadSources(",
+          "line": 24
+        },
+        {
+          "needle": "export function readArtifact(",
+          "line": 43
+        },
+        {
+          "needle": "function artifactDigest(",
+          "line": 56
+        },
+        {
+          "needle": "export function readDigest(",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-manifest.ts",
+      "canonicalBlob": "dc66ea70a8e25433192415ffdfd19435be208041",
+      "composedBlob": "dc66ea70a8e25433192415ffdfd19435be208041",
+      "identical": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1dd9750e2698020ba2c7b4c49f14a02303f8d4a0/modules/atlas/packages/adapter-io/src/surface/read-manifest.ts",
+      "anchors": [
+        {
+          "needle": "export function snapshotReadManifest(",
+          "line": 12
+        },
+        {
+          "needle": "observationDigest:",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog-index.ts",
+      "canonicalBlob": "19ed77008e13fa7f3ced93479c52c9132193b808",
+      "composedBlob": "19ed77008e13fa7f3ced93479c52c9132193b808",
+      "identical": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1dd9750e2698020ba2c7b4c49f14a02303f8d4a0/modules/atlas/packages/adapter-io/src/surface/read-catalog-index.ts",
+      "anchors": [
+        {
+          "needle": "const single =",
+          "line": 48
+        },
+        {
+          "needle": "const captured =",
+          "line": 55
+        },
+        {
+          "needle": "const key =",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "path": "packages/server/src/atlas-snapshot-response.ts",
+      "canonicalBlob": "e18c6f6e35968c76b58443cc0c89e12a6f3526f6",
+      "composedBlob": "e18c6f6e35968c76b58443cc0c89e12a6f3526f6",
+      "identical": true,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1dd9750e2698020ba2c7b4c49f14a02303f8d4a0/packages/server/src/atlas-snapshot-response.ts",
+      "anchors": [
+        {
+          "needle": "export function makeAtlasSnapshotResponse",
+          "line": 51
+        },
+        {
+          "needle": "function eligibleInput(",
+          "line": 98
+        },
+        {
+          "needle": "function plainData(",
+          "line": 143
+        },
+        {
+          "needle": "function sameData(",
+          "line": 178
+        }
+      ]
+    }
+  ],
+  "instructions": {
+    "root": "Read current root AGENTS; the earlier local copy differs only by one trailing blank line.",
+    "atlasConventions": "Read CONVENTIONS.md: measured/inferred claims, reproducible numbers, no weaker gates.",
+    "nestedInstructions": "GitHub returned NOT_FOUND for packages/{,server/,core/}AGENTS.md; packages/server/src/AGENTS.md; modules/{,atlas/,atlas/packages/,atlas/packages/adapter-io/,atlas/packages/adapter-io/src/,atlas/packages/adapter-io/src/surface/}AGENTS.md."
+  },
+  "durableEvidence": [
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-diagnostic-receipt.json",
+      "gitBlob": "eb7344a486900f165a763882d7e039be2261ab29",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/57a18d59fdee108850c6b80fa0ed8a51e7c8072d/docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-diagnostic-receipt.json"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-1.json.gz",
+      "gitBlob": "b6a2ba7fb6b6934e33cd73948abe36eae7d276cf",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/57a18d59fdee108850c6b80fa0ed8a51e7c8072d/docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-1.json.gz"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-2.json.gz",
+      "gitBlob": "c32e05df0b020f762e3e482ab81569f1fa218e9b",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/57a18d59fdee108850c6b80fa0ed8a51e7c8072d/docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-2.json.gz"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-3.json.gz",
+      "gitBlob": "a8f9945b974475f094f4fcf504190ec9c3b83c47",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/57a18d59fdee108850c6b80fa0ed8a51e7c8072d/docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/atlas-snapshot-profile-3.json.gz"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/r33-index-fingerprint-review.json",
+      "gitBlob": "20e897117b404e88858a92c28921924f9886446a",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/57a18d59fdee108850c6b80fa0ed8a51e7c8072d/docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/r33-index-fingerprint-review.json"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/r33-snapshot-analysis.json",
+      "gitBlob": "f03fe4bcb1280300b961aebf3c616cd35134096d",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/57a18d59fdee108850c6b80fa0ed8a51e7c8072d/docs/specs/atlas-2/execution/evidence/r33/snapshot-profile/r33-snapshot-analysis.json"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r33/performance/review.json",
+      "gitBlob": "48732ddc8fcce8cdbc1635dcc1e1226cb52f6ea4",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/57a18d59fdee108850c6b80fa0ed8a51e7c8072d/docs/specs/atlas-2/execution/evidence/r33/performance/review.json"
+    }
+  ]
+}

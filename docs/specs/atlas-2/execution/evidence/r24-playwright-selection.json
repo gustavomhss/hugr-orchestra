@@ -1,0 +1,150 @@
+{
+  "config": {
+    "configFile": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/performance/playwright.config.ts",
+    "rootDir": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/performance",
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": {},
+    "maxFailures": 1,
+    "metadata": {
+      "bundle": "production"
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/performance",
+        "repeatEach": 3,
+        "retries": 0,
+        "metadata": {
+          "bundle": "production"
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/performance",
+        "testIgnore": [
+          "unit/**"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.59.1",
+    "workers": 1,
+    "webServer": {
+      "command": "bun run build && bun run serve -- --host 0.0.0.0 --port 3000 --strictPort",
+      "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/web",
+      "url": "http://127.0.0.1:3000",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "VITE_ORCHESTRA_SERVER_HOST": "",
+        "VITE_ORCHESTRA_SERVER_PORT": ""
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "atlas/atlas-performance.spec.ts",
+      "file": "atlas/atlas-performance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "records Atlas bitmap receipt bounds on the whole indexed checkout @production-channel",
+          "ok": true,
+          "tags": [
+            "production-channel"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "c8f9a04e1c873d63b85a-6d690c1185d4ff16b370",
+          "file": "atlas/atlas-performance.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "records Atlas bitmap receipt bounds on the whole indexed checkout @production-channel",
+          "ok": true,
+          "tags": [
+            "production-channel"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "c8f9a04e1c873d63b85a-39db64570540a1199ae0",
+          "file": "atlas/atlas-performance.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "records Atlas bitmap receipt bounds on the whole indexed checkout @production-channel",
+          "ok": true,
+          "tags": [
+            "production-channel"
+          ],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "c8f9a04e1c873d63b85a-0fb351e208a30927c315",
+          "file": "atlas/atlas-performance.spec.ts",
+          "line": 29,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-02T02:19:40.219Z",
+    "duration": 190.0540000000001,
+    "expected": 0,
+    "skipped": 3,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

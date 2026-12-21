@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "result": "PASS_WITH_EXPLICIT_LIMITS",
+  "workDate": "2026-12-04",
+  "timeZone": "America/Sao_Paulo",
+  "base": "51b4ca993f6e5d5f03b7458d19ebd51168ff613b",
+  "qualifiedProduct": {
+    "sha": "1ab5f4e3cd34ee5f685a55c341dd7cf4ed1bf2d1",
+    "tree": "a639c021c696802283b8f99cec6427024aadaf60"
+  },
+  "pullRequest": 1871,
+  "publication": {
+    "parentMustEqualQualifiedProduct": true,
+    "allowedDeltaPrefix": "docs/specs/atlas-2/execution/",
+    "nonExecutionDocumentationEntries": 17597,
+    "nonExecutionDocumentationSha256": "40390ee81897bd843a005f4561f56ec75b2000cdc1a72067077cecdfba366e9d",
+    "digestEncoding": "git ls-tree -r -z --full-tree, excluding allowedDeltaPrefix; original ordered records joined and terminated with NUL",
+    "finalPublicationGuards": "Required on the exact publication commit before advancing atlas-ux-redesign. Run IDs and observed status are linked from PR #1871; this is not a new application test or an inferred native pass."
+  },
+  "gates": {
+    "ui": {
+      "run": 47281652081,
+      "snapshot": "4fe9c91933ef6249a2b5cc883ec4b34e2eaa3a69",
+      "counts": {
+        "result": "clean",
+        "admitted": true,
+        "executed": 32,
+        "skipped": 0,
+        "flaky": 0,
+        "retried": 0,
+        "attempts": 32,
+        "unapproved": [],
+        "passed": 32,
+        "failed": 0
+      },
+      "evidenceClassification": {
+        "syntheticUiCases": 31,
+        "derivedNativeReadingCorpusCases": 1,
+        "archivedCorpusReplayCases": 0,
+        "liveInstalledDesktopSessions": 0,
+        "humanUseSessions": 0,
+        "nativeOwnershipExecutionGateIncluded": false,
+        "basis": "Runtime case groups, native manifest provenance.kind=native-integration-on-derived-source-corpus, and Genesis fixture provenance; this UI suite does not include the separately dispatched native Ownership host journey."
+      },
+      "captures": 324,
+      "uniquePngDigests": 320,
+      "receipt": {
+        "file": "journeys.json",
+        "bytes": 107740,
+        "sha256": "442ab5e125997cbf7f90fa61df2479095e9094ee22eb67c1c37d32f1dcafc880"
+      }
+    },
+    "native": {
+      "run": 47281658134,
+      "snapshot": "691da59fa9be0fa17515bd1dac15aacf4399a0ab",
+      "counts": {
+        "result": "clean",
+        "admitted": true,
+        "executed": 1,
+        "skipped": 0,
+        "flaky": 0,
+        "retried": 0,
+        "attempts": 1,
+        "unapproved": [],
+        "passed": 1,
+        "failed": 0
+      },
+      "evidenceChecksPassed": 68,
+      "captureCount": 4,
+      "prepareRequests": 1,
+      "executeRequests": 1,
+      "materializedFiles": 3,
+      "recovery": "new browser context, same native host process",
+      "preservedLaterEdit": true,
+      "sessionsBeforeAfter": [
+        0,
+        0
+      ],
+      "receipt": {
+        "file": "native-journey.json",
+        "bytes": 86830,
+        "sha256": "2107bd8e231c4210f8c6e16fefa91dbbefffeedcc9c91dcda9ed169bc06fa4b1"
+      }
+    },
+    "types": {
+      "run": 47281664042,
+      "snapshot": "fb83caf009e04ca3a6ddd7f685be329b9a9be199",
+      "counts": {
+        "selected": 1,
+        "executed": 1,
+        "passed": 1,
+        "failed": 0,
+        "filteredOut": 2,
+        "testDurationMs": 97686.12,
+        "suiteDurationSeconds": 97.91,
+        "passedAt": "2026-12-04T06:32:19.3628717Z"
+      },
+      "packages": [
+        "schema",
+        "core",
+        "client",
+        "server",
+        "app-shell",
+        "session-ui",
+        "ui"
+      ],
+      "omni": "N/A; zero spawns and delegations",
+      "receipt": {
+        "file": "types.json",
+        "bytes": 5349,
+        "sha256": "83beac790d30b884cbb17d7a3f16e0841cea14996a8c79adb6f99d2bb10c7766"
+      }
+    },
+    "sourceGuards": {
+      "run": 47281597363,
+      "rules": 78,
+      "paths": 13,
+      "gates": 0,
+      "warnings": 2,
+      "errors": 0,
+      "ownRun": 47281597351,
+      "ownOutcome": "NO_OP; not native materialization proof",
+      "receipt": {
+        "file": "source-b4-guards.json",
+        "bytes": 8573,
+        "sha256": "929d83defa68909d0727a1ae484c7946b0865d116055e85658aab5dc1352bff2"
+      }
+    }
+  },
+  "baselines": {
+    "reproducedUxFailures": 6,
+    "runs": [
+      {
+        "id": 47275556559,
+        "source": "edbb7006a4d35f3c54d0d8a79ea6130a12f7cc08",
+        "failedCases": 4,
+        "receipt": {
+          "file": "baseline.json",
+          "bytes": 24500,
+          "sha256": "43ac602ae30d3802f16601ca4e914470e6a170c700202a742a23d024f885bcfa"
+        }
+      },
+      {
+        "id": 47278941962,
+        "source": "f670b5483c4cb9c98f67836b696dabf875f7a955",
+        "failedCases": 1,
+        "receipt": {
+          "file": "feedback-baseline.json",
+          "bytes": 39799,
+          "sha256": "fab074bf7b86f7d0c00193f0aaa4684d7c1c12349b39345961d0ff59b474187e"
+        }
+      },
+      {
+        "id": 47281496265,
+        "source": "2c076eb2dc42c76d41c21d16c4a50420cc9d3acf",
+        "failedCases": 1,
+        "receipt": {
+          "file": "lifecycle-baseline.json",
+          "bytes": 40716,
+          "sha256": "2727f3173376ea15c166a46a8215dbe72a171b0c54d8ee962f1b4eb3a481a05c"
+        }
+      }
+    ],
+    "separateTestProofFailures": [
+      {
+        "run": 47276480764,
+        "receipt": {
+          "file": "native-negative.json",
+          "bytes": 76125,
+          "sha256": "614e1cceb56aad5b809c3e9d03c81d8894f494bb94944934afd19e5bc378cadb"
+        }
+      },
+      {
+        "run": 47276487394,
+        "receipt": {
+          "file": "types-negative.json",
+          "bytes": 6926,
+          "sha256": "dc9b8093515e6c08dcba88417316702f8ebe36d101a4aba4e19ef648153d18f1"
+        }
+      }
+    ],
+    "notAllAssertionsReachedInFailedCases": true
+  },
+  "visual": {
+    "directCaptureObservations": 32,
+    "uniqueDirectlyInspectedPngs": 25,
+    "additionalFramesCoveredByExactEquality": 5,
+    "coveredCaptureObservations": 37,
+    "receipt": {
+      "file": "visual-review.json",
+      "bytes": 30902,
+      "sha256": "e7088e23d0d751329b528b0b339b36c26eedd796b5033bc682a0b97157e1c96a"
+    },
+    "acceptance": "NOT_ACCEPTED",
+    "openDebt": "Activity state label touches adjacent open-operation button; overlap NOT_MEASURED, clipping NOT_CONFIRMED"
+  },
+  "evidenceClasses": {
+    "syntheticUiPassed": 31,
+    "derivedNativeReadingCorpusPassed": 1,
+    "isolatedUiToNativeHostPassed": 1,
+    "archivedReplayNew": 0,
+    "installedDesktopJourneysNew": 0,
+    "liveAtlasDataJourneysNew": 0,
+    "humanUseSessionsNew": 0,
+    "humanAcceptanceSessions": "0/5"
+  },
+  "limits": {
+    "installedInstanceUntouched": true,
+    "localApplicationTestsBuildsTypes": 0,
+    "processRestartQualified": false,
+    "crossProjectOrServerSwitchJourneyQualified": false,
+    "chapterLifecycleSameProjectSameServerSameDocument": true,
+    "locallyRejectedDraftPersistsOnlyInRetainedSpaWorkspace": true,
+    "liveBrowserBlock": "Previous attempt: http://localhost:3000 ERR_CONNECTION_REFUSED; no new browser attempt claimed",
+    "C05": "CLOSED",
+    "performance": "CLOSED / NOT_CERTIFIED",
+    "twoSecondTarget": "PENDING_ACCEPTANCE",
+    "devMergeReleaseDeployAuthorizedOrPerformed": false
+  },
+  "receiptPathMap": {
+    "file": "receipt-file-map.json",
+    "bytes": 4625,
+    "sha256": "5f52a23c85dde9129cfc436e93f7a237c55f579eefa897748c8aecc4d2a24cb5"
+  },
+  "documentationValidation": {
+    "file": "documentation-validation.json",
+    "bytes": 2612,
+    "sha256": "b79f864284c66393816cc65ebcefdfad4eadbdc825f8528e6bd2673a4b64d10b"
+  }
+}

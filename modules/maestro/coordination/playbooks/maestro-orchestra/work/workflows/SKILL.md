@@ -13,7 +13,7 @@ A workflow is a published Relay graph that Maestro can run with parameters. Only
 
 ## Reading them
 
-`maestro_workflows` is read-only and Maestro only. Without arguments it lists published workflows: id, name, description, `publishedVersionID` and `parameters` (from `${name}` placeholders). With `workflow` (id or exact name) it resolves one. A match that cannot run appears under `unavailable` with a reason. A workflow whose last step lacks the host checks `package-verification` and `cold-review` is unavailable with `WORKFLOW_GLOBAL_ACCEPTANCE_MISSING`.
+`maestro_workflows` is read-only and Maestro only. Without arguments it lists published workflows: id, name, description, `publishedVersionID` and `parameters` (from `${name}` placeholders). With `workflow` (id or exact name) it resolves one. A match that cannot run appears under `unavailable` with a reason. The host adds package verification and cold review to the last step. A bound plan that still lacks the host checks `package-verification` and `cold-review` is unavailable with `WORKFLOW_GLOBAL_ACCEPTANCE_MISSING`.
 
 ## Drafting
 
@@ -41,9 +41,13 @@ One authorization allows one dispatch. Preconditions: clean git tree, a reviewab
 
 `WORKFLOW_CODE_REVIEW_REQUIRED`, `WORKFLOW_CODE_REVIEW_UNADDRESSED`, `WORKFLOW_CODE_REVIEW_REJECTED`, `WORKFLOW_TRANSITION_ESCALATE`, `WORKFLOW_APPROVAL_BINDING_MISMATCH`.
 
-## Limits
+## Human approval steps
 
-- Human approval steps cannot run yet.
+A native workflow can pause for an owner decision before, between or after work steps. Include at least one work step. The authority Session presents a one-time permission request. Direct the owner to check the version, step, task and instructions in that request. Never answer for the owner or treat plan approval, a chat message or a saved grant as the step decision.
+
+On `WORKFLOW_APPROVAL_REFUSED` or `WORKFLOW_APPROVAL_TIMEOUT`, report the hold. A rejection, Stop or 15-minute timeout leaves the step unchanged. Resume the same task only when asked. A new attempt requires a new reply. Checks and final review still apply. A release of an escalated gate cannot grant approval.
+
+## Limits
 - Run, Use in chat, release, rerun and cancel all happen in Maestro's chat.
-- Of the templates, 5 can run and 4 cannot yet.
-- Seats `frankie`, `patty`, `rosie` and `billy` are not staffed and cannot take work.
+- Five of nine templates can run. Design, planning, research-v2 and spec-decompose still require unavailable profile tools.
+- Seat availability does not waive workflow authorization or completion checks.

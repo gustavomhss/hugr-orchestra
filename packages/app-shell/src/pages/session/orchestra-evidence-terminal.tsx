@@ -80,7 +80,7 @@ export function OrchestraEvidenceTerminal(props: { takeover: boolean }) {
             when={!state.error}
             fallback={
               <div class="orchestra-dock-state" role="alert">
-                <span>{state.error}</span>
+                <span dir="auto">{state.error}</span>
                 <button type="button" onClick={() => setState("error", undefined)}>
                   {language.t("orchestra.dock.retry")}
                 </button>

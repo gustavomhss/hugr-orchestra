@@ -7,7 +7,7 @@ Single-select segmented control with **custom state** and native \`<button type=
 ### Accessibility (toggle group style)
 - Root: \`role="group"\` — pass \`aria-label\` or \`aria-labelledby\` (standard div attributes).
 - Segments: \`aria-pressed\` reflects selection; \`data-pressed\` is set for styling.
-- **Arrow Left / Right** move focus between enabled segments; **Home** / **End** focus first / last enabled segment.
+- **Arrow Left / Right** move focus in the visual reading direction between enabled segments, including RTL; **Home** / **End** focus first / last enabled segment.
 
 ### API
 - **SegmentedControlV2:** \`value?\`, \`defaultValue?\`, \`onChange?(value: string | null)\`, \`allowDeselect?\` (default \`false\`), \`disabled?\`, plus native div attributes (\`class\`, \`aria-*\`, \`ref\`, etc.).
@@ -103,5 +103,15 @@ export const FullWidth = {
         <SegmentedControlItemV2 value="z">C</SegmentedControlItemV2>
       </SegmentedControlV2>
     </div>
+  ),
+}
+
+export const RightToLeft = {
+  render: () => (
+    <SegmentedControlV2 dir="rtl" defaultValue="a" aria-label="RTL segments with a disabled item">
+      <SegmentedControlItemV2 value="a">One</SegmentedControlItemV2>
+      <SegmentedControlItemV2 value="b" disabled>Two</SegmentedControlItemV2>
+      <SegmentedControlItemV2 value="c">Three</SegmentedControlItemV2>
+    </SegmentedControlV2>
   ),
 }

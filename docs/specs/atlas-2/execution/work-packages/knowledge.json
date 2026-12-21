@@ -1,0 +1,2755 @@
+{
+  "schemaVersion": 1,
+  "scope": "CONHECER and operation UI decomposition within immutable AT2-R1",
+  "workPackages": [
+    {
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "executor": "/root/atlas_knowledge_finish",
+      "reviewer": "/root",
+      "status": "IN_PROGRESS",
+      "format_change": "none",
+      "invariants": [
+        "Native fact, anchor, scope and event identities are preserved.",
+        "Candidate, authoring, freshness, publication and delivery states remain distinct.",
+        "No unknown coverage, receipt or checkpoint is promoted to verified.",
+        "Writes use existing authoritative controller/sheet ports and retain failure results.",
+        "Navigation keeps experience=2 and investigation context."
+      ],
+      "qualityStandards": [
+        "Existing Orchestra theme and typography tokens; no hardcoded visible copy.",
+        "Clear primary reading order, accessible controls, visible empty/error/loading states and narrow-width layout.",
+        "Actual action results and scope are visible; no placeholder success."
+      ],
+      "definitionOfDone": [
+        "Implementation is integrated by root.",
+        "Meaningful risk-based checks run in GitHub Actions; no local test execution.",
+        "Root reviews source and real browser captures; evidence records commit and limits."
+      ],
+      "stopCondition": "Required native authority or unambiguous identity is unavailable; preserve readable data and report the exact missing output.",
+      "resumeCondition": "Required native contract or verified identity becomes available; requalify only the affected path.",
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587042787",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587045659",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587165797",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+        "../evidence/criteria-audit-f6.json",
+        "../evidence/criteria-audit-r4.json",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json",
+        "../evidence/r22-source-reuse-audit.json",
+        "../evidence/r21-native-quality-review.json",
+        "../evidence/r22-boundary-review.json",
+        "../evidence/r22-types-review.json",
+        "../evidence/r22-measurement-review.json",
+        "../evidence/r22-performance-review.json",
+        "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+        "../evidence/r24-final-qualification.json",
+        "../evidence/r24-source-reuse-audit.json",
+        "../evidence/r23-native-quality-review.json",
+        "../evidence/r23-generated-review.json",
+        "../evidence/r24-boundary-review.json",
+        "../evidence/r24-performance-review.json",
+        "../evidence/r24-integration-preflight.json",
+        "../evidence/r25c-source-composition-review.json",
+        "../evidence/c59-native-boundary-source-reuse-proof.json",
+        "../evidence/r25-types-review.json",
+        "../evidence/r25-appUnit-review.json",
+        "../evidence/r25-ui-terminal-independent-review.json",
+        "../evidence/r25b-ui-terminal-independent-review.json",
+        "../evidence/r25c-types-review.json",
+        "../evidence/r25c-ui-root-review.json",
+        "../evidence/r25c-ui-terminal-independent-review.json",
+        "../evidence/r25c-qualification-terminal-api.json",
+        "../evidence/r25c-performance-binding.json"
+      ],
+      "id": "AT2-KNOW-LIBRARY",
+      "owner": "Conhecimento e UX",
+      "objective": "Unify fact library, detail and source context with search, filters and contextual native actions.",
+      "inputs": [
+        "PLAN §§8,13,18",
+        "BASE ReadManifest, AtlasModel and native sheet ports"
+      ],
+      "outputs": [
+        "fact-library",
+        "fact-detail",
+        "coherent-source-navigation"
+      ],
+      "dependsOn": [
+        "AT2-BASE-READ:read-contract",
+        "AT2-BASE-UX:interaction-contract"
+      ],
+      "completenessCriteria": [
+        "All facts and candidates are searchable with lifecycle and authority filters.",
+        "Fact detail distinguishes proof, authoring, freshness and proposed authority."
+      ],
+      "successCriteria": [
+        "Opening a fact preserves its native key and read identity; source and object navigation return correctly."
+      ],
+      "gates": [
+        "AT2-G01:verify_consumer",
+        "AT2-MIG-WRITE:existing_ports"
+      ],
+      "implementationStatus": {
+        "code": "R10 preserves R8 product bytes; only the existing E2E helper gains 18 centered captures.",
+        "typecheck": "R8 full product types and R9 complete E2E program passed on their sources. R10 complete E2E type program PASS.",
+        "tests": "Hosted source-bound receipts linked; no local tests. Prior UI/data cases remain their original executed evidence.",
+        "visual": "R10 automation 7/7 and requested-scope visual review PASS. All 18 supplementary label captures were viewed in six variants; 36 images were viewed this round and 34 prior reviews reused by exact hash. R9 retains its historical framing gap.",
+        "humanEvaluation": "Zero participants; the existing five-session protocol is separate from technical evidence."
+      },
+      "verificationSources": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-data.test.ts",
+        "packages/app-shell/test-browser/atlas-dialog.test.ts"
+      ],
+      "scopeNotes": [
+        "Checkpoint source/ref is not a native event identity; origin-bound resume requires eventId and native host preparation.",
+        "Activity consumes real host receipts and native memory/orientation streams separately.",
+        "Scoped batch review freezes candidate keys/hashes and read identity; native promotion returns per-item outcomes.",
+        "Dialog dirty/busy protection is opt-in; existing sheet handlers remain authoritative."
+      ],
+      "technicalAcceptance": {
+        "status": "DOCUMENTARY_RECONCILIATION_NOT_WORK_PACKAGE_ACCEPTANCE",
+        "productCodeSource": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+        "checkpoint": "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+        "evidenceRefs": [
+          "../evidence/r28-recovery-checkpoint.json",
+          "../evidence/r28-preserved-evidence-index.json",
+          "../evidence/r28-recovery-runs.json",
+          "../evidence/r28-registry-reconciliation.json"
+        ],
+        "qualification": "SOURCE_SCOPED_RESULTS_NOT_CAMPAIGN_OR_WORK_PACKAGE_ACCEPTANCE",
+        "currentPerformance": {
+          "source": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+          "snapshot": "e8ff67da4367473cf54a6b74162a0a42ecef20c6",
+          "runId": 46907535052,
+          "plannedSamples": 306,
+          "observedSamples": 306,
+          "repeats": 3,
+          "qualification": "NOT_CERTIFIED",
+          "status": "COMPLETE_REVIEWED_NOT_CERTIFIED",
+          "record": "../evidence/r28-recovery-checkpoint.json#/normalBenchmark",
+          "protocol": "../evidence/performance-protocol.json",
+          "protocolChanged": false,
+          "budgetsChanged": false,
+          "scope": "Executed normal source985 and fixed corpus only; includes automation/assertion/capture overhead. A reviewed editorial-only delta may retain this source-scoped result without claiming a fresh measurement of the containing tree."
+        },
+        "scope": "R28 results remain bound to their executed source and snapshot. Normal source985 has a complete 306-observation collection and is NOT_CERTIFIED. Capture, integration, frame instrumentation and native-cache diagnostics have separate sources and limits. This documentary view does not grant any work-package criterion, replay historical journeys, or claim a fresh measurement of this containing tree. Reviewed editorial-only changes may retain evidence for the fixed agreed corpus and unchanged runtime under PLAN15/17/19; R28 remains NOT_CERTIFIED because of its recorded budget results, not because documents were published.",
+        "priorSourceScopedViews": "../evidence/r28-registry-reconciliation.json#/supersededViews",
+        "campaignAcceptance": "IN_PROGRESS",
+        "campaignAcceptanceGranted": false,
+        "globalAcceptance": "NOT_GRANTED",
+        "C05": "NOT_VERIFIABLE",
+        "humanSessions": {
+          "recorded": 0,
+          "required": 5,
+          "protocolChanged": false
+        },
+        "previousLatest": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "status": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
+          "reviewer": "/root/atlas_checkpoint",
+          "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+          "criteriaAudit": "../evidence/criteria-audit-r10.json",
+          "evidenceRefs": [
+            "../evidence/criteria-audit-r9.json",
+            "../evidence/r9-source-reuse.json",
+            "../evidence/r8-types-results.json",
+            "../evidence/r8-budgets-review.json",
+            "../evidence/r9-e2e-types-results.json",
+            "../evidence/criteria-audit-r10.json",
+            "../evidence/r10-source-reuse.json",
+            "../evidence/r9-visual-review.json",
+            "../evidence/r10-e2e-types-results.json",
+            "../evidence/r10-visual-review.json",
+            "../evidence/r10-qualification.json"
+          ],
+          "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+          "retainedReview": {
+            "source": "68db7c608257eb729f5e8d29a776049b50337115",
+            "criteriaAudit": "../evidence/criteria-audit-r4.json",
+            "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE"
+          },
+          "scopeReuse": "../evidence/r10-source-reuse.json",
+          "finalCandidateQualification": {
+            "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+            "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+            "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+            "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+            "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+            "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+            "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+            "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+            "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+            "visualReceipt": "../evidence/r10-visual-review.json",
+            "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+          },
+          "historicalCandidateReview": {
+            "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+            "audit": "../evidence/criteria-audit-r9.json",
+            "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+          }
+        }
+      },
+      "historicalTechnicalAcceptances": [
+        {
+          "round": "R24",
+          "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+          "preservedAt": "2026-12-02T04:22:04.722102+00:00",
+          "record": {
+            "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+            "sourceTree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+            "status": "RETAINED_SOURCE_BOUND_TECHNICAL_EVIDENCE_R24_CHECKPOINT",
+            "reviewer": "/root/atlas_genesis_route",
+            "recordedAt": "2026-12-02T02:31:16.986752+00:00",
+            "criteriaAudit": "../evidence/r24-source-reuse-audit.json",
+            "scopeReuse": "../evidence/r24-source-reuse-audit.json",
+            "checkpoint": "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+            "evidenceRefs": [
+              "../evidence/r22-source-reuse-audit.json",
+              "../evidence/r21-native-quality-review.json",
+              "../evidence/r22-boundary-review.json",
+              "../evidence/r22-types-review.json",
+              "../evidence/r22-measurement-review.json",
+              "../evidence/r22-performance-review.json",
+              "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+              "../evidence/r24-final-qualification.json",
+              "../evidence/r24-source-reuse-audit.json",
+              "../evidence/r23-native-quality-review.json",
+              "../evidence/r23-generated-review.json",
+              "../evidence/r24-boundary-review.json",
+              "../evidence/r24-performance-review.json",
+              "../evidence/r24-integration-preflight.json"
+            ],
+            "qualification": "PUBLISHED_SOURCE_BOUND_COMPOSITION_NOT_CAMPAIGN_ACCEPTANCE",
+            "applicableAuditGates": [
+              {
+                "id": "AT2-G01",
+                "disposition": "RETAINED_CONTRACTED_PROFILE_WITH_EXPLICIT_R23_R24_DELTA_COVERAGE",
+                "limits": [
+                  "Frozen acceptance.json PENDING describes the original contract, not current execution state.",
+                  "Core-query synthetic transport verdicts are composed with native captured-SCIP proof; they are not a live oracle experiment."
+                ]
+              },
+              {
+                "id": "AT2-MIG-WRITE",
+                "disposition": "RETAINED_CONTRACTED_PROFILE_WITH_EXPLICIT_R23_R24_DELTA_COVERAGE",
+                "limits": [
+                  "Reusing one representative by unchanged format follows PLAN §17. Do not rerun or relabel V2 as the old renderer."
+                ]
+              }
+            ],
+            "applicableAuditJourneys": [
+              {
+                "number": 5,
+                "journey": "Consultar uma regra",
+                "limit": "Retain native facts/authority and query projection/HTTP composition. No uncontrolled live-model plan generation is claimed."
+              },
+              {
+                "number": 6,
+                "journey": "Verificar uma afirmação",
+                "limit": "Five new read-cache cases and two strengthened verify cases are included in the complete native pass; verify uses documents from the current capture. Unsupported roots remain explicit refusals."
+              },
+              {
+                "number": 7,
+                "journey": "Revisar e ratificar",
+                "limit": "Original native decision/admission rules remain source-bound. Reading a Genesis original approval does not grant new ratification authority."
+              }
+            ],
+            "currentPerformance": {
+              "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+              "snapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
+              "runId": 46793990336,
+              "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46793990336",
+              "status": "FINAL_INCOMPLETE",
+              "qualification": "NOT_CERTIFIED",
+              "plannedSamples": 306,
+              "terminalReviewCompleted": true,
+              "record": "../evidence/r24-performance-review.json",
+              "recordState": "TERMINAL_REVIEWED_PUBLISHED_SOURCE_BOUND",
+              "protocolChanged": false,
+              "budgetsChanged": false,
+              "limit": "R24 is FINAL_INCOMPLETE / NOT_CERTIFIED: 68 observed of 306 planned, no failed measured samples and 238 not attempted. The first selection warmup failed inspector visibility; two repeats did not run. Partial repeat 0 p95 values are retained without discards, not campaign certification or proof of actual paint exceeding a target. Native cleanup/source-store preservation is confirmed only for repeat 0. C05 remains NOT_VERIFIABLE and humans 0/5.",
+              "runConclusion": "failure",
+              "attemptedSamples": 68,
+              "observedSamples": 68,
+              "failedSamples": 0,
+              "notAttemptedSamples": 238,
+              "formalSummary": {
+                "passed": 0,
+                "failed": 1,
+                "didNotRun": 2,
+                "flaky": 0
+              },
+              "completedSampleRepeats": 0,
+              "attemptedRepeatIndices": [
+                0
+              ],
+              "firstWarmupFailure": {
+                "stage": "first local-selection warmup, before any measured selection sample",
+                "object": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+                "assertion": "inspector.toBeInViewport({ratio:0.5})",
+                "expectedMinimumRatio": 0.5,
+                "observedInspectorRatio": 0.3390847146511078,
+                "selectedCardRatio": 0.9952256679534912,
+                "timeoutMs": 10000,
+                "cssCauseEstablishedByThisReceipt": false
+              },
+              "partialP95": {
+                "basis": "repeatEachIndex 0 only; nearest-rank rank 33 of 34; not an aggregate campaign certification",
+                "repeatEachIndex": 0,
+                "indexedFirstUsefulMap": {
+                  "observed": 34,
+                  "budgetP95ms": 2000,
+                  "usefulBitmapReceiptP95ms": 6873.20000000007
+                },
+                "cachedScope": {
+                  "observed": 34,
+                  "budgetP95ms": 500,
+                  "usefulBitmapReceiptP95ms": 741.3000000000466
+                },
+                "localSelection": {
+                  "observed": 0,
+                  "budgetP95ms": 100,
+                  "usefulBitmapReceiptP95ms": null
+                },
+                "qualification": "NOT_CERTIFIED"
+              },
+              "nativeCleanupConfirmedRepeatIndices": [
+                0
+              ],
+              "cleanup": {
+                "originalStorePreserved": true,
+                "trackedSourcesPreserved": true,
+                "onlyGeneratedIndexRemoved": true
+              },
+              "sourceStoreHashesVerified": true,
+              "clockAndBitmapIntegrity": "68 VERIFIED; ZERO DIVERGENCES",
+              "bitmapUsefulness": "68 MAP OBSERVATIONS REVIEWED USEFUL THROUGH 3 EXACT SHA256 GROUPS; NO MEASURED SELECTION"
+            },
+            "limit": "Historical criteria and representative proofs retain their original executed sources and limits. R23 native 4594 PASS and the R24 generated build/read gate qualify the changed read scope; the R24 audit proves exact R22 type/helper inputs and retained UI composition. No new full browser matrix, complete-campaign p95 certification, C05 result, human acceptance or destination merge is claimed. This published record preserves those limits.",
+            "campaignAcceptance": "IN_PROGRESS",
+            "C05": "NOT_VERIFIABLE",
+            "humanSessions": {
+              "recorded": 0,
+              "required": 5,
+              "protocolChanged": false
+            },
+            "previousLatest": {
+              "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+              "status": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
+              "reviewer": "/root/atlas_checkpoint",
+              "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+              "criteriaAudit": "../evidence/criteria-audit-r10.json",
+              "evidenceRefs": [
+                "../evidence/criteria-audit-r9.json",
+                "../evidence/r9-source-reuse.json",
+                "../evidence/r8-types-results.json",
+                "../evidence/r8-budgets-review.json",
+                "../evidence/r9-e2e-types-results.json",
+                "../evidence/criteria-audit-r10.json",
+                "../evidence/r10-source-reuse.json",
+                "../evidence/r9-visual-review.json",
+                "../evidence/r10-e2e-types-results.json",
+                "../evidence/r10-visual-review.json",
+                "../evidence/r10-qualification.json"
+              ],
+              "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+              "retainedReview": {
+                "source": "68db7c608257eb729f5e8d29a776049b50337115",
+                "criteriaAudit": "../evidence/criteria-audit-r4.json",
+                "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE"
+              },
+              "scopeReuse": "../evidence/r10-source-reuse.json",
+              "finalCandidateQualification": {
+                "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+                "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+                "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+                "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+                "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+                "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+                "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+                "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+                "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+                "visualReceipt": "../evidence/r10-visual-review.json",
+                "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+              },
+              "historicalCandidateReview": {
+                "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+                "audit": "../evidence/criteria-audit-r9.json",
+                "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+              }
+            },
+            "finalQualification": "../evidence/r24-final-qualification.json",
+            "campaignAcceptanceGranted": false,
+            "currentCandidate": {
+              "round": "R24",
+              "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+              "tree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+              "sourcePublished": true,
+              "state": "PUBLISHED_SOURCE_WITH_SCOPED_GATES_NORMAL_BENCHMARK_FINAL_INCOMPLETE",
+              "productChanges": [
+                "R23 builds the review dependency graph on first required blast, at most once per invocation.",
+                "R23 uses native SHA-256 only as the private fresh-byte cache discriminator; the public canonical digest is unchanged.",
+                "R24 promotes the exact 24-file R23 artifact; only generated surface.js differs from the prior committed output."
+              ],
+              "qualificationRule": "Each gate remains bound to its executed source or the exact unchanged scope documented by the R24 audit. The normal R24 terminal review is FINAL_INCOMPLETE / NOT_CERTIFIED with 68/306 observations, a first-selection-warmup visibility failure, and no measured selection. This documentary consolidation is published and does not grant campaign acceptance.",
+              "protocolChanged": false,
+              "budgetsChanged": false,
+              "campaignAcceptanceGranted": false
+            },
+            "draftConsolidation": {
+              "status": "PUBLISHED_SOURCE_BOUND_RECORD",
+              "published": true,
+              "acceptedAsCurrentRecord": true,
+              "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+              "preparedAt": "2026-12-02T02:31:16.986752+00:00",
+              "owner": "/root",
+              "requiredNextStep": "Qualify the minimal correction for the observed R24 inspector visibility failure and investigate the remaining loading cost, preserving the fixed performance protocol and historical evidence.",
+              "limit": "This published documentary consolidation preserves each technical receipt and its scope. It does not grant campaign acceptance, certify incomplete performance or record merge/deployment."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "executor": "/root/atlas_knowledge_finish",
+      "reviewer": "/root",
+      "status": "IN_PROGRESS",
+      "format_change": "none",
+      "invariants": [
+        "Native fact, anchor, scope and event identities are preserved.",
+        "Candidate, authoring, freshness, publication and delivery states remain distinct.",
+        "No unknown coverage, receipt or checkpoint is promoted to verified.",
+        "Writes use existing authoritative controller/sheet ports and retain failure results.",
+        "Navigation keeps experience=2 and investigation context."
+      ],
+      "qualityStandards": [
+        "Existing Orchestra theme and typography tokens; no hardcoded visible copy.",
+        "Clear primary reading order, accessible controls, visible empty/error/loading states and narrow-width layout.",
+        "Actual action results and scope are visible; no placeholder success."
+      ],
+      "definitionOfDone": [
+        "Implementation is integrated by root.",
+        "Meaningful risk-based checks run in GitHub Actions; no local test execution.",
+        "Root reviews source and real browser captures; evidence records commit and limits."
+      ],
+      "stopCondition": "Required native authority or unambiguous identity is unavailable; preserve readable data and report the exact missing output.",
+      "resumeCondition": "Required native contract or verified identity becomes available; requalify only the affected path.",
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587764063",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+        "../evidence/criteria-audit-f6.json",
+        "../evidence/criteria-audit-r4.json",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r5-historical-impact-contract-review.json",
+        "../evidence/r5-native-quality.json",
+        "../evidence/r5-core-history-results.json",
+        "../evidence/r5-schema-read-results.json",
+        "../evidence/r6-core-memory.json",
+        "../evidence/r6-change-intent-results.json",
+        "../evidence/r7-client-generated.json",
+        "../evidence/r7-client-conformance.json",
+        "../evidence/r5-visual-review.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json",
+        "../evidence/r22-source-reuse-audit.json",
+        "../evidence/r21-native-quality-review.json",
+        "../evidence/r22-boundary-review.json",
+        "../evidence/r22-types-review.json",
+        "../evidence/r22-measurement-review.json",
+        "../evidence/r22-performance-review.json",
+        "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+        "../evidence/r24-final-qualification.json",
+        "../evidence/r24-source-reuse-audit.json",
+        "../evidence/r23-native-quality-review.json",
+        "../evidence/r23-generated-review.json",
+        "../evidence/r24-boundary-review.json",
+        "../evidence/r24-performance-review.json",
+        "../evidence/r24-integration-preflight.json",
+        "../evidence/r25c-source-composition-review.json",
+        "../evidence/c59-native-boundary-source-reuse-proof.json",
+        "../evidence/r25-types-review.json",
+        "../evidence/r25-appUnit-review.json",
+        "../evidence/r25-ui-terminal-independent-review.json",
+        "../evidence/r25b-ui-terminal-independent-review.json",
+        "../evidence/r25c-types-review.json",
+        "../evidence/r25c-ui-root-review.json",
+        "../evidence/r25c-ui-terminal-independent-review.json",
+        "../evidence/r25c-qualification-terminal-api.json",
+        "../evidence/r25c-performance-binding.json"
+      ],
+      "id": "AT2-KNOW-OWNERSHIP",
+      "owner": "Ownership e UX",
+      "objective": "Finish the ownership document presentation with explicit responsibility, policy, publication and delivery evidence.",
+      "inputs": [
+        "PLAN §7",
+        "Native ownership document and read evidence"
+      ],
+      "outputs": [
+        "ownership-reading"
+      ],
+      "dependsOn": [
+        "AT2-BASE-READ:read-contract",
+        "AT2-ORQ-PUBLISH:publication-receipt"
+      ],
+      "completenessCriteria": [
+        "Responsibility, policy, readable document, publication and delivery have distinct sections."
+      ],
+      "successCriteria": [
+        "Unknown publication/delivery remains unknown until a receipt supports it."
+      ],
+      "gates": [
+        "AT2-MIG-WRITE:existing_ports"
+      ],
+      "implementationStatus": {
+        "code": "R10 preserves R8 product bytes; only the existing E2E helper gains 18 centered captures.",
+        "typecheck": "R8 full product types and R9 complete E2E program passed on their sources. R10 complete E2E type program PASS.",
+        "tests": "Hosted source-bound receipts linked; no local tests. Prior UI/data cases remain their original executed evidence.",
+        "visual": "R10 automation 7/7 and requested-scope visual review PASS. All 18 supplementary label captures were viewed in six variants; 36 images were viewed this round and 34 prior reviews reused by exact hash. R9 retains its historical framing gap.",
+        "humanEvaluation": "Zero participants; the existing five-session protocol is separate from technical evidence."
+      },
+      "verificationSources": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-data.test.ts",
+        "packages/app-shell/test-browser/atlas-dialog.test.ts"
+      ],
+      "scopeNotes": [
+        "Checkpoint source/ref is not a native event identity; origin-bound resume requires eventId and native host preparation.",
+        "Activity consumes real host receipts and native memory/orientation streams separately.",
+        "Scoped batch review freezes candidate keys/hashes and read identity; native promotion returns per-item outcomes.",
+        "Dialog dirty/busy protection is opt-in; existing sheet handlers remain authoritative."
+      ],
+      "technicalAcceptance": {
+        "status": "DOCUMENTARY_RECONCILIATION_NOT_WORK_PACKAGE_ACCEPTANCE",
+        "productCodeSource": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+        "checkpoint": "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+        "evidenceRefs": [
+          "../evidence/r28-recovery-checkpoint.json",
+          "../evidence/r28-preserved-evidence-index.json",
+          "../evidence/r28-recovery-runs.json",
+          "../evidence/r28-registry-reconciliation.json"
+        ],
+        "qualification": "SOURCE_SCOPED_RESULTS_NOT_CAMPAIGN_OR_WORK_PACKAGE_ACCEPTANCE",
+        "currentPerformance": {
+          "source": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+          "snapshot": "e8ff67da4367473cf54a6b74162a0a42ecef20c6",
+          "runId": 46907535052,
+          "plannedSamples": 306,
+          "observedSamples": 306,
+          "repeats": 3,
+          "qualification": "NOT_CERTIFIED",
+          "status": "COMPLETE_REVIEWED_NOT_CERTIFIED",
+          "record": "../evidence/r28-recovery-checkpoint.json#/normalBenchmark",
+          "protocol": "../evidence/performance-protocol.json",
+          "protocolChanged": false,
+          "budgetsChanged": false,
+          "scope": "Executed normal source985 and fixed corpus only; includes automation/assertion/capture overhead. A reviewed editorial-only delta may retain this source-scoped result without claiming a fresh measurement of the containing tree."
+        },
+        "scope": "R28 results remain bound to their executed source and snapshot. Normal source985 has a complete 306-observation collection and is NOT_CERTIFIED. Capture, integration, frame instrumentation and native-cache diagnostics have separate sources and limits. This documentary view does not grant any work-package criterion, replay historical journeys, or claim a fresh measurement of this containing tree. Reviewed editorial-only changes may retain evidence for the fixed agreed corpus and unchanged runtime under PLAN15/17/19; R28 remains NOT_CERTIFIED because of its recorded budget results, not because documents were published.",
+        "priorSourceScopedViews": "../evidence/r28-registry-reconciliation.json#/supersededViews",
+        "campaignAcceptance": "IN_PROGRESS",
+        "campaignAcceptanceGranted": false,
+        "globalAcceptance": "NOT_GRANTED",
+        "C05": "NOT_VERIFIABLE",
+        "humanSessions": {
+          "recorded": 0,
+          "required": 5,
+          "protocolChanged": false
+        },
+        "previousLatest": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "status": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
+          "reviewer": "/root/atlas_checkpoint",
+          "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+          "criteriaAudit": "../evidence/criteria-audit-r10.json",
+          "evidenceRefs": [
+            "../evidence/criteria-audit-r9.json",
+            "../evidence/r9-source-reuse.json",
+            "../evidence/r8-types-results.json",
+            "../evidence/r8-budgets-review.json",
+            "../evidence/r9-e2e-types-results.json",
+            "../evidence/criteria-audit-r10.json",
+            "../evidence/r10-source-reuse.json",
+            "../evidence/r9-visual-review.json",
+            "../evidence/r10-e2e-types-results.json",
+            "../evidence/r10-visual-review.json",
+            "../evidence/r10-qualification.json"
+          ],
+          "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+          "retainedReview": {
+            "source": "68db7c608257eb729f5e8d29a776049b50337115",
+            "criteriaAudit": "../evidence/criteria-audit-r4.json",
+            "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE"
+          },
+          "scopeReuse": "../evidence/r10-source-reuse.json",
+          "finalCandidateQualification": {
+            "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+            "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+            "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+            "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+            "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+            "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+            "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+            "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+            "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+            "visualReceipt": "../evidence/r10-visual-review.json",
+            "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+          },
+          "historicalCandidateReview": {
+            "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+            "audit": "../evidence/criteria-audit-r9.json",
+            "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+          }
+        }
+      },
+      "historicalTechnicalAcceptances": [
+        {
+          "round": "R24",
+          "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+          "preservedAt": "2026-12-02T04:22:04.722102+00:00",
+          "record": {
+            "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+            "sourceTree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+            "status": "RETAINED_SOURCE_BOUND_TECHNICAL_EVIDENCE_R24_CHECKPOINT",
+            "reviewer": "/root/atlas_genesis_route",
+            "recordedAt": "2026-12-02T02:31:16.986752+00:00",
+            "criteriaAudit": "../evidence/r24-source-reuse-audit.json",
+            "scopeReuse": "../evidence/r24-source-reuse-audit.json",
+            "checkpoint": "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+            "evidenceRefs": [
+              "../evidence/r22-source-reuse-audit.json",
+              "../evidence/r21-native-quality-review.json",
+              "../evidence/r22-boundary-review.json",
+              "../evidence/r22-types-review.json",
+              "../evidence/r22-measurement-review.json",
+              "../evidence/r22-performance-review.json",
+              "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+              "../evidence/r24-final-qualification.json",
+              "../evidence/r24-source-reuse-audit.json",
+              "../evidence/r23-native-quality-review.json",
+              "../evidence/r23-generated-review.json",
+              "../evidence/r24-boundary-review.json",
+              "../evidence/r24-performance-review.json",
+              "../evidence/r24-integration-preflight.json"
+            ],
+            "qualification": "PUBLISHED_SOURCE_BOUND_COMPOSITION_NOT_CAMPAIGN_ACCEPTANCE",
+            "applicableAuditGates": [
+              {
+                "id": "AT2-MIG-WRITE",
+                "disposition": "RETAINED_CONTRACTED_PROFILE_WITH_EXPLICIT_R23_R24_DELTA_COVERAGE",
+                "limits": [
+                  "Reusing one representative by unchanged format follows PLAN §17. Do not rerun or relabel V2 as the old renderer."
+                ]
+              }
+            ],
+            "applicableAuditJourneys": [
+              {
+                "number": 2,
+                "journey": "Entender ownership",
+                "limit": "Own byte invalidation is covered by the bundled read gate; declared ownership, authority, materialization and execution remain distinct."
+              }
+            ],
+            "currentPerformance": {
+              "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+              "snapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
+              "runId": 46793990336,
+              "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46793990336",
+              "status": "FINAL_INCOMPLETE",
+              "qualification": "NOT_CERTIFIED",
+              "plannedSamples": 306,
+              "terminalReviewCompleted": true,
+              "record": "../evidence/r24-performance-review.json",
+              "recordState": "TERMINAL_REVIEWED_PUBLISHED_SOURCE_BOUND",
+              "protocolChanged": false,
+              "budgetsChanged": false,
+              "limit": "R24 is FINAL_INCOMPLETE / NOT_CERTIFIED: 68 observed of 306 planned, no failed measured samples and 238 not attempted. The first selection warmup failed inspector visibility; two repeats did not run. Partial repeat 0 p95 values are retained without discards, not campaign certification or proof of actual paint exceeding a target. Native cleanup/source-store preservation is confirmed only for repeat 0. C05 remains NOT_VERIFIABLE and humans 0/5.",
+              "runConclusion": "failure",
+              "attemptedSamples": 68,
+              "observedSamples": 68,
+              "failedSamples": 0,
+              "notAttemptedSamples": 238,
+              "formalSummary": {
+                "passed": 0,
+                "failed": 1,
+                "didNotRun": 2,
+                "flaky": 0
+              },
+              "completedSampleRepeats": 0,
+              "attemptedRepeatIndices": [
+                0
+              ],
+              "firstWarmupFailure": {
+                "stage": "first local-selection warmup, before any measured selection sample",
+                "object": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+                "assertion": "inspector.toBeInViewport({ratio:0.5})",
+                "expectedMinimumRatio": 0.5,
+                "observedInspectorRatio": 0.3390847146511078,
+                "selectedCardRatio": 0.9952256679534912,
+                "timeoutMs": 10000,
+                "cssCauseEstablishedByThisReceipt": false
+              },
+              "partialP95": {
+                "basis": "repeatEachIndex 0 only; nearest-rank rank 33 of 34; not an aggregate campaign certification",
+                "repeatEachIndex": 0,
+                "indexedFirstUsefulMap": {
+                  "observed": 34,
+                  "budgetP95ms": 2000,
+                  "usefulBitmapReceiptP95ms": 6873.20000000007
+                },
+                "cachedScope": {
+                  "observed": 34,
+                  "budgetP95ms": 500,
+                  "usefulBitmapReceiptP95ms": 741.3000000000466
+                },
+                "localSelection": {
+                  "observed": 0,
+                  "budgetP95ms": 100,
+                  "usefulBitmapReceiptP95ms": null
+                },
+                "qualification": "NOT_CERTIFIED"
+              },
+              "nativeCleanupConfirmedRepeatIndices": [
+                0
+              ],
+              "cleanup": {
+                "originalStorePreserved": true,
+                "trackedSourcesPreserved": true,
+                "onlyGeneratedIndexRemoved": true
+              },
+              "sourceStoreHashesVerified": true,
+              "clockAndBitmapIntegrity": "68 VERIFIED; ZERO DIVERGENCES",
+              "bitmapUsefulness": "68 MAP OBSERVATIONS REVIEWED USEFUL THROUGH 3 EXACT SHA256 GROUPS; NO MEASURED SELECTION"
+            },
+            "limit": "Historical criteria and representative proofs retain their original executed sources and limits. R23 native 4594 PASS and the R24 generated build/read gate qualify the changed read scope; the R24 audit proves exact R22 type/helper inputs and retained UI composition. No new full browser matrix, complete-campaign p95 certification, C05 result, human acceptance or destination merge is claimed. This published record preserves those limits.",
+            "campaignAcceptance": "IN_PROGRESS",
+            "C05": "NOT_VERIFIABLE",
+            "humanSessions": {
+              "recorded": 0,
+              "required": 5,
+              "protocolChanged": false
+            },
+            "previousLatest": {
+              "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+              "status": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
+              "reviewer": "/root/atlas_checkpoint",
+              "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+              "criteriaAudit": "../evidence/criteria-audit-r10.json",
+              "evidenceRefs": [
+                "../evidence/criteria-audit-r9.json",
+                "../evidence/r9-source-reuse.json",
+                "../evidence/r8-types-results.json",
+                "../evidence/r8-budgets-review.json",
+                "../evidence/r9-e2e-types-results.json",
+                "../evidence/criteria-audit-r10.json",
+                "../evidence/r10-source-reuse.json",
+                "../evidence/r9-visual-review.json",
+                "../evidence/r10-e2e-types-results.json",
+                "../evidence/r10-visual-review.json",
+                "../evidence/r10-qualification.json"
+              ],
+              "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+              "retainedReview": {
+                "source": "68db7c608257eb729f5e8d29a776049b50337115",
+                "criteriaAudit": "../evidence/criteria-audit-r4.json",
+                "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE"
+              },
+              "scopeReuse": "../evidence/r10-source-reuse.json",
+              "finalCandidateQualification": {
+                "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+                "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+                "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+                "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+                "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+                "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+                "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+                "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+                "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+                "visualReceipt": "../evidence/r10-visual-review.json",
+                "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+              },
+              "historicalCandidateReview": {
+                "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+                "audit": "../evidence/criteria-audit-r9.json",
+                "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+              }
+            },
+            "finalQualification": "../evidence/r24-final-qualification.json",
+            "campaignAcceptanceGranted": false,
+            "currentCandidate": {
+              "round": "R24",
+              "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+              "tree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+              "sourcePublished": true,
+              "state": "PUBLISHED_SOURCE_WITH_SCOPED_GATES_NORMAL_BENCHMARK_FINAL_INCOMPLETE",
+              "productChanges": [
+                "R23 builds the review dependency graph on first required blast, at most once per invocation.",
+                "R23 uses native SHA-256 only as the private fresh-byte cache discriminator; the public canonical digest is unchanged.",
+                "R24 promotes the exact 24-file R23 artifact; only generated surface.js differs from the prior committed output."
+              ],
+              "qualificationRule": "Each gate remains bound to its executed source or the exact unchanged scope documented by the R24 audit. The normal R24 terminal review is FINAL_INCOMPLETE / NOT_CERTIFIED with 68/306 observations, a first-selection-warmup visibility failure, and no measured selection. This documentary consolidation is published and does not grant campaign acceptance.",
+              "protocolChanged": false,
+              "budgetsChanged": false,
+              "campaignAcceptanceGranted": false
+            },
+            "draftConsolidation": {
+              "status": "PUBLISHED_SOURCE_BOUND_RECORD",
+              "published": true,
+              "acceptedAsCurrentRecord": true,
+              "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+              "preparedAt": "2026-12-02T02:31:16.986752+00:00",
+              "owner": "/root",
+              "requiredNextStep": "Qualify the minimal correction for the observed R24 inspector visibility failure and investigate the remaining loading cost, preserving the fixed performance protocol and historical evidence.",
+              "limit": "This published documentary consolidation preserves each technical receipt and its scope. It does not grant campaign acceptance, certify incomplete performance or record merge/deployment."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "executor": "/root/atlas_knowledge_finish",
+      "reviewer": "/root",
+      "status": "IN_PROGRESS",
+      "format_change": "none",
+      "invariants": [
+        "Native fact, anchor, scope and event identities are preserved.",
+        "Candidate, authoring, freshness, publication and delivery states remain distinct.",
+        "No unknown coverage, receipt or checkpoint is promoted to verified.",
+        "Writes use existing authoritative controller/sheet ports and retain failure results.",
+        "Navigation keeps experience=2 and investigation context."
+      ],
+      "qualityStandards": [
+        "Existing Orchestra theme and typography tokens; no hardcoded visible copy.",
+        "Clear primary reading order, accessible controls, visible empty/error/loading states and narrow-width layout.",
+        "Actual action results and scope are visible; no placeholder success."
+      ],
+      "definitionOfDone": [
+        "Implementation is integrated by root.",
+        "Meaningful risk-based checks run in GitHub Actions; no local test execution.",
+        "Root reviews source and real browser captures; evidence records commit and limits."
+      ],
+      "stopCondition": "Required native authority or unambiguous identity is unavailable; preserve readable data and report the exact missing output.",
+      "resumeCondition": "Required native contract or verified identity becomes available; requalify only the affected path.",
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46569541747",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46572052743",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587764063",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+        "../evidence/criteria-audit-f6.json",
+        "../evidence/criteria-audit-r4.json",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r5-historical-impact-contract-review.json",
+        "../evidence/r5-native-quality.json",
+        "../evidence/r5-core-history-results.json",
+        "../evidence/r5-schema-read-results.json",
+        "../evidence/r6-core-memory.json",
+        "../evidence/r6-change-intent-results.json",
+        "../evidence/r7-client-generated.json",
+        "../evidence/r7-client-conformance.json",
+        "../evidence/r5-visual-review.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json",
+        "../evidence/r22-source-reuse-audit.json",
+        "../evidence/r21-native-quality-review.json",
+        "../evidence/r22-boundary-review.json",
+        "../evidence/r22-types-review.json",
+        "../evidence/r22-measurement-review.json",
+        "../evidence/r22-performance-review.json",
+        "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+        "../evidence/r24-final-qualification.json",
+        "../evidence/r24-source-reuse-audit.json",
+        "../evidence/r23-native-quality-review.json",
+        "../evidence/r23-generated-review.json",
+        "../evidence/r24-boundary-review.json",
+        "../evidence/r24-performance-review.json",
+        "../evidence/r24-integration-preflight.json",
+        "../evidence/r25c-source-composition-review.json",
+        "../evidence/c59-native-boundary-source-reuse-proof.json",
+        "../evidence/r25-types-review.json",
+        "../evidence/r25-appUnit-review.json",
+        "../evidence/r25-ui-terminal-independent-review.json",
+        "../evidence/r25b-ui-terminal-independent-review.json",
+        "../evidence/r25c-types-review.json",
+        "../evidence/r25c-ui-root-review.json",
+        "../evidence/r25c-ui-terminal-independent-review.json",
+        "../evidence/r25c-qualification-terminal-api.json",
+        "../evidence/r25c-performance-binding.json"
+      ],
+      "id": "AT2-ORQ-VIEWS",
+      "owner": "Operação e UX",
+      "objective": "Migrate review, memory, activity and operations into the Atlas 2 visual grammar while using real native handlers.",
+      "inputs": [
+        "PLAN §§12,13,17,18",
+        "AtlasController review/memory/event/health surfaces"
+      ],
+      "outputs": [
+        "review-workspace",
+        "memory-workspace",
+        "activity-workspace",
+        "operations-workspace"
+      ],
+      "dependsOn": [
+        "AT2-BASE-CAP:host-contracts",
+        "AT2-ORQ-RESUME:resume-receipt"
+      ],
+      "completenessCriteria": [
+        "Review uses native proposals and hold records.",
+        "Memory preserves checkpoint references and explicit resume modes.",
+        "Activity distinguishes available receipts and absent source.",
+        "Operational actions expose pending and refusal/error states."
+      ],
+      "successCriteria": [
+        "Native decisions refresh the authoritative read and preserve per-item results.",
+        "Checkpoint selection never silently falls back to current memory."
+      ],
+      "gates": [
+        "AT2-G04:verify_consumer",
+        "AT2-UX-TARGET:verify_consumer",
+        "AT2-MIG-WRITE:existing_ports"
+      ],
+      "implementationStatus": {
+        "code": "R10 preserves R8 product bytes; only the existing E2E helper gains 18 centered captures.",
+        "typecheck": "R8 full product types and R9 complete E2E program passed on their sources. R10 complete E2E type program PASS.",
+        "tests": "Hosted source-bound receipts linked; no local tests. Prior UI/data cases remain their original executed evidence.",
+        "visual": "R10 automation 7/7 and requested-scope visual review PASS. All 18 supplementary label captures were viewed in six variants; 36 images were viewed this round and 34 prior reviews reused by exact hash. R9 retains its historical framing gap.",
+        "humanEvaluation": "Zero participants; the existing five-session protocol is separate from technical evidence."
+      },
+      "verificationSources": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/knowledge-data.test.ts",
+        "packages/app-shell/test-browser/atlas-dialog.test.ts"
+      ],
+      "scopeNotes": [
+        "Checkpoint source/ref is not a native event identity; origin-bound resume requires eventId and native host preparation.",
+        "Activity consumes real host receipts and native memory/orientation streams separately.",
+        "Scoped batch review freezes candidate keys/hashes and read identity; native promotion returns per-item outcomes.",
+        "Dialog dirty/busy protection is opt-in; existing sheet handlers remain authoritative."
+      ],
+      "technicalAcceptance": {
+        "status": "DOCUMENTARY_RECONCILIATION_NOT_WORK_PACKAGE_ACCEPTANCE",
+        "productCodeSource": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+        "checkpoint": "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+        "evidenceRefs": [
+          "../evidence/r28-recovery-checkpoint.json",
+          "../evidence/r28-preserved-evidence-index.json",
+          "../evidence/r28-recovery-runs.json",
+          "../evidence/r28-registry-reconciliation.json"
+        ],
+        "qualification": "SOURCE_SCOPED_RESULTS_NOT_CAMPAIGN_OR_WORK_PACKAGE_ACCEPTANCE",
+        "currentPerformance": {
+          "source": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+          "snapshot": "e8ff67da4367473cf54a6b74162a0a42ecef20c6",
+          "runId": 46907535052,
+          "plannedSamples": 306,
+          "observedSamples": 306,
+          "repeats": 3,
+          "qualification": "NOT_CERTIFIED",
+          "status": "COMPLETE_REVIEWED_NOT_CERTIFIED",
+          "record": "../evidence/r28-recovery-checkpoint.json#/normalBenchmark",
+          "protocol": "../evidence/performance-protocol.json",
+          "protocolChanged": false,
+          "budgetsChanged": false,
+          "scope": "Executed normal source985 and fixed corpus only; includes automation/assertion/capture overhead. A reviewed editorial-only delta may retain this source-scoped result without claiming a fresh measurement of the containing tree."
+        },
+        "scope": "R28 results remain bound to their executed source and snapshot. Normal source985 has a complete 306-observation collection and is NOT_CERTIFIED. Capture, integration, frame instrumentation and native-cache diagnostics have separate sources and limits. This documentary view does not grant any work-package criterion, replay historical journeys, or claim a fresh measurement of this containing tree. Reviewed editorial-only changes may retain evidence for the fixed agreed corpus and unchanged runtime under PLAN15/17/19; R28 remains NOT_CERTIFIED because of its recorded budget results, not because documents were published.",
+        "priorSourceScopedViews": "../evidence/r28-registry-reconciliation.json#/supersededViews",
+        "campaignAcceptance": "IN_PROGRESS",
+        "campaignAcceptanceGranted": false,
+        "globalAcceptance": "NOT_GRANTED",
+        "C05": "NOT_VERIFIABLE",
+        "humanSessions": {
+          "recorded": 0,
+          "required": 5,
+          "protocolChanged": false
+        },
+        "previousLatest": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "status": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
+          "reviewer": "/root/atlas_checkpoint",
+          "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+          "criteriaAudit": "../evidence/criteria-audit-r10.json",
+          "evidenceRefs": [
+            "../evidence/criteria-audit-r9.json",
+            "../evidence/r9-source-reuse.json",
+            "../evidence/r8-types-results.json",
+            "../evidence/r8-budgets-review.json",
+            "../evidence/r9-e2e-types-results.json",
+            "../evidence/criteria-audit-r10.json",
+            "../evidence/r10-source-reuse.json",
+            "../evidence/r9-visual-review.json",
+            "../evidence/r10-e2e-types-results.json",
+            "../evidence/r10-visual-review.json",
+            "../evidence/r10-qualification.json"
+          ],
+          "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+          "retainedReview": {
+            "source": "68db7c608257eb729f5e8d29a776049b50337115",
+            "criteriaAudit": "../evidence/criteria-audit-r4.json",
+            "status": "TECHNICAL_ACCEPTANCE_BY_COMPOSITION"
+          },
+          "scopeReuse": "../evidence/r10-source-reuse.json",
+          "finalCandidateQualification": {
+            "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+            "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+            "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+            "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+            "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+            "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+            "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+            "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+            "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+            "visualReceipt": "../evidence/r10-visual-review.json",
+            "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+          },
+          "historicalCandidateReview": {
+            "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+            "audit": "../evidence/criteria-audit-r9.json",
+            "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+          }
+        }
+      },
+      "historicalTechnicalAcceptances": [
+        {
+          "round": "R24",
+          "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+          "preservedAt": "2026-12-02T04:22:04.722102+00:00",
+          "record": {
+            "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+            "sourceTree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+            "status": "RETAINED_SOURCE_BOUND_TECHNICAL_EVIDENCE_R24_CHECKPOINT",
+            "reviewer": "/root/atlas_genesis_route",
+            "recordedAt": "2026-12-02T02:31:16.986752+00:00",
+            "criteriaAudit": "../evidence/r24-source-reuse-audit.json",
+            "scopeReuse": "../evidence/r24-source-reuse-audit.json",
+            "checkpoint": "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+            "evidenceRefs": [
+              "../evidence/r22-source-reuse-audit.json",
+              "../evidence/r21-native-quality-review.json",
+              "../evidence/r22-boundary-review.json",
+              "../evidence/r22-types-review.json",
+              "../evidence/r22-measurement-review.json",
+              "../evidence/r22-performance-review.json",
+              "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+              "../evidence/r24-final-qualification.json",
+              "../evidence/r24-source-reuse-audit.json",
+              "../evidence/r23-native-quality-review.json",
+              "../evidence/r23-generated-review.json",
+              "../evidence/r24-boundary-review.json",
+              "../evidence/r24-performance-review.json",
+              "../evidence/r24-integration-preflight.json"
+            ],
+            "qualification": "PUBLISHED_SOURCE_BOUND_COMPOSITION_NOT_CAMPAIGN_ACCEPTANCE",
+            "applicableAuditGates": [
+              {
+                "id": "AT2-G04",
+                "disposition": "RETAINED_CONTRACTED_PROFILE_WITH_EXPLICIT_R23_R24_DELTA_COVERAGE",
+                "limits": [
+                  "Native memory events/record logs/context archives are real; Session history lookup in the attempt-selection fixture is controlled.",
+                  "Composition evidence: exact origin prompt from two attempts, explicit current-memory/ambiguous-origin refusal, shared host copies that prompt, real SQLite admission and idempotent recovery. It is not one live browser run of both historical attempts.",
+                  "Session start:false establishes durable admission, not model completion."
+                ]
+              },
+              {
+                "id": "AT2-UX-TARGET",
+                "disposition": "RETAINED_CONTRACTED_PROFILE_WITH_EXPLICIT_R23_R24_DELTA_COVERAGE",
+                "limits": [
+                  "UI lifecycle/recovery fixtures are synthetic. Real host admission is separately executed; explicit composition is required when stating gate evidence."
+                ]
+              },
+              {
+                "id": "AT2-MIG-WRITE",
+                "disposition": "RETAINED_CONTRACTED_PROFILE_WITH_EXPLICIT_R23_R24_DELTA_COVERAGE",
+                "limits": [
+                  "Reusing one representative by unchanged format follows PLAN §17. Do not rerun or relabel V2 as the old renderer."
+                ]
+              }
+            ],
+            "applicableAuditJourneys": [
+              {
+                "number": 11,
+                "journey": "Entregar e retomar contexto",
+                "limit": "Retain real Own producer/SQLite admission and Memory composition with controlled historical lookup limits. Installed Memory nominal producer smoke is additional source-bound coverage, not a monolithic live browser run."
+              }
+            ],
+            "currentPerformance": {
+              "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+              "snapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
+              "runId": 46793990336,
+              "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46793990336",
+              "status": "FINAL_INCOMPLETE",
+              "qualification": "NOT_CERTIFIED",
+              "plannedSamples": 306,
+              "terminalReviewCompleted": true,
+              "record": "../evidence/r24-performance-review.json",
+              "recordState": "TERMINAL_REVIEWED_PUBLISHED_SOURCE_BOUND",
+              "protocolChanged": false,
+              "budgetsChanged": false,
+              "limit": "R24 is FINAL_INCOMPLETE / NOT_CERTIFIED: 68 observed of 306 planned, no failed measured samples and 238 not attempted. The first selection warmup failed inspector visibility; two repeats did not run. Partial repeat 0 p95 values are retained without discards, not campaign certification or proof of actual paint exceeding a target. Native cleanup/source-store preservation is confirmed only for repeat 0. C05 remains NOT_VERIFIABLE and humans 0/5.",
+              "runConclusion": "failure",
+              "attemptedSamples": 68,
+              "observedSamples": 68,
+              "failedSamples": 0,
+              "notAttemptedSamples": 238,
+              "formalSummary": {
+                "passed": 0,
+                "failed": 1,
+                "didNotRun": 2,
+                "flaky": 0
+              },
+              "completedSampleRepeats": 0,
+              "attemptedRepeatIndices": [
+                0
+              ],
+              "firstWarmupFailure": {
+                "stage": "first local-selection warmup, before any measured selection sample",
+                "object": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+                "assertion": "inspector.toBeInViewport({ratio:0.5})",
+                "expectedMinimumRatio": 0.5,
+                "observedInspectorRatio": 0.3390847146511078,
+                "selectedCardRatio": 0.9952256679534912,
+                "timeoutMs": 10000,
+                "cssCauseEstablishedByThisReceipt": false
+              },
+              "partialP95": {
+                "basis": "repeatEachIndex 0 only; nearest-rank rank 33 of 34; not an aggregate campaign certification",
+                "repeatEachIndex": 0,
+                "indexedFirstUsefulMap": {
+                  "observed": 34,
+                  "budgetP95ms": 2000,
+                  "usefulBitmapReceiptP95ms": 6873.20000000007
+                },
+                "cachedScope": {
+                  "observed": 34,
+                  "budgetP95ms": 500,
+                  "usefulBitmapReceiptP95ms": 741.3000000000466
+                },
+                "localSelection": {
+                  "observed": 0,
+                  "budgetP95ms": 100,
+                  "usefulBitmapReceiptP95ms": null
+                },
+                "qualification": "NOT_CERTIFIED"
+              },
+              "nativeCleanupConfirmedRepeatIndices": [
+                0
+              ],
+              "cleanup": {
+                "originalStorePreserved": true,
+                "trackedSourcesPreserved": true,
+                "onlyGeneratedIndexRemoved": true
+              },
+              "sourceStoreHashesVerified": true,
+              "clockAndBitmapIntegrity": "68 VERIFIED; ZERO DIVERGENCES",
+              "bitmapUsefulness": "68 MAP OBSERVATIONS REVIEWED USEFUL THROUGH 3 EXACT SHA256 GROUPS; NO MEASURED SELECTION"
+            },
+            "limit": "Historical criteria and representative proofs retain their original executed sources and limits. R23 native 4594 PASS and the R24 generated build/read gate qualify the changed read scope; the R24 audit proves exact R22 type/helper inputs and retained UI composition. No new full browser matrix, complete-campaign p95 certification, C05 result, human acceptance or destination merge is claimed. This published record preserves those limits.",
+            "campaignAcceptance": "IN_PROGRESS",
+            "C05": "NOT_VERIFIABLE",
+            "humanSessions": {
+              "recorded": 0,
+              "required": 5,
+              "protocolChanged": false
+            },
+            "previousLatest": {
+              "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+              "status": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
+              "reviewer": "/root/atlas_checkpoint",
+              "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+              "criteriaAudit": "../evidence/criteria-audit-r10.json",
+              "evidenceRefs": [
+                "../evidence/criteria-audit-r9.json",
+                "../evidence/r9-source-reuse.json",
+                "../evidence/r8-types-results.json",
+                "../evidence/r8-budgets-review.json",
+                "../evidence/r9-e2e-types-results.json",
+                "../evidence/criteria-audit-r10.json",
+                "../evidence/r10-source-reuse.json",
+                "../evidence/r9-visual-review.json",
+                "../evidence/r10-e2e-types-results.json",
+                "../evidence/r10-visual-review.json",
+                "../evidence/r10-qualification.json"
+              ],
+              "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+              "retainedReview": {
+                "source": "68db7c608257eb729f5e8d29a776049b50337115",
+                "criteriaAudit": "../evidence/criteria-audit-r4.json",
+                "status": "TECHNICAL_ACCEPTANCE_BY_COMPOSITION"
+              },
+              "scopeReuse": "../evidence/r10-source-reuse.json",
+              "finalCandidateQualification": {
+                "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+                "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+                "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+                "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+                "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+                "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+                "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+                "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+                "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+                "visualReceipt": "../evidence/r10-visual-review.json",
+                "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+              },
+              "historicalCandidateReview": {
+                "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+                "audit": "../evidence/criteria-audit-r9.json",
+                "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+              }
+            },
+            "finalQualification": "../evidence/r24-final-qualification.json",
+            "campaignAcceptanceGranted": false,
+            "currentCandidate": {
+              "round": "R24",
+              "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+              "tree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+              "sourcePublished": true,
+              "state": "PUBLISHED_SOURCE_WITH_SCOPED_GATES_NORMAL_BENCHMARK_FINAL_INCOMPLETE",
+              "productChanges": [
+                "R23 builds the review dependency graph on first required blast, at most once per invocation.",
+                "R23 uses native SHA-256 only as the private fresh-byte cache discriminator; the public canonical digest is unchanged.",
+                "R24 promotes the exact 24-file R23 artifact; only generated surface.js differs from the prior committed output."
+              ],
+              "qualificationRule": "Each gate remains bound to its executed source or the exact unchanged scope documented by the R24 audit. The normal R24 terminal review is FINAL_INCOMPLETE / NOT_CERTIFIED with 68/306 observations, a first-selection-warmup visibility failure, and no measured selection. This documentary consolidation is published and does not grant campaign acceptance.",
+              "protocolChanged": false,
+              "budgetsChanged": false,
+              "campaignAcceptanceGranted": false
+            },
+            "draftConsolidation": {
+              "status": "PUBLISHED_SOURCE_BOUND_RECORD",
+              "published": true,
+              "acceptedAsCurrentRecord": true,
+              "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+              "preparedAt": "2026-12-02T02:31:16.986752+00:00",
+              "owner": "/root",
+              "requiredNextStep": "Qualify the minimal correction for the observed R24 inspector visibility failure and investigate the remaining loading cost, preserving the fixed performance protocol and historical evidence.",
+              "limit": "This published documentary consolidation preserves each technical receipt and its scope. It does not grant campaign acceptance, certify incomplete performance or record merge/deployment."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "executor": "/root/atlas_knowledge_finish",
+      "reviewer": "/root",
+      "qualityStandards": [
+        "Existing Orchestra theme and typography tokens; no hardcoded visible copy.",
+        "Clear primary reading order, accessible controls, visible empty/error/loading states and narrow-width layout.",
+        "Actual action results and scope are visible; no placeholder success."
+      ],
+      "definitionOfDone": [
+        "Implementation is integrated by root.",
+        "Meaningful risk-based checks run in GitHub Actions; no local test execution.",
+        "Root reviews source and real browser captures; evidence records commit and limits."
+      ],
+      "id": "AT2-NAR-SCREEN-VIEW",
+      "owner": "Narrativas e UX",
+      "objective": "Read the real Orchestra chapter registry into screen-to-component associations with canonical file identities, explicit working-tree source digest and bounded extractor coverage.",
+      "status": "IN_PROGRESS",
+      "format_change": [
+        "screen-map artifact payload schemaVersion 1 (existing generic workspace artifact port, no legacy Atlas store format change)"
+      ],
+      "inputs": [
+        "PLAN §§10,18,21; CONTRACTS §§7,11",
+        "packages/app-shell/src/orchestra/chapter-route.tsx read through readFileContent",
+        "Current native Atlas catalogue file IDs and manifest",
+        "Existing workspace screen-map artifact persistence port"
+      ],
+      "outputs": [
+        "screen-workspace",
+        "screen-data extractor",
+        "screen-map v1 payload",
+        "pure extraction and identity tests"
+      ],
+      "dependsOn": [
+        "AT2-BASE-READ:read-contract",
+        "AT2-BASE-CAP:artifact-port"
+      ],
+      "completenessCriteria": [
+        "Supported literal lazy chapter registry entries resolve against canonical catalogue file IDs.",
+        "Aliases preserve one component identity; unsupported syntax, ambiguous paths and missing files remain visible gaps.",
+        "Saved map preserves extracted associations, exact source text digest and separate catalogue manifest.",
+        "Implementation, ownership, facts, impact and query remain reachable from the selected screen."
+      ],
+      "successCriteria": [
+        "Known Orchestra chapter routes can lead to their actual canonical implementation without fabricated handlers, resources, execution or source revision."
+      ],
+      "gates": [
+        "AT2-UX-FIND:verify_consumer",
+        "AT2-MIG-WRITE:artifact-port"
+      ],
+      "invariants": [
+        "Working-tree source digest is never labelled as a Git revision or a catalogue manifest.",
+        "Extracted associations and optional declarations remain distinguishable.",
+        "A registry subset is never labelled complete application coverage.",
+        "Shared components are deduplicated by their native file ID."
+      ],
+      "stopCondition": "Registry missing/unreadable or syntax unsupported; show readable diagnostics and coverage gaps without invented associations.",
+      "resumeCondition": "Supported source is available or a versioned extractor/declaration supplies evidence; qualify that source only.",
+      "evidenceRefs": [
+        "docs/specs/atlas-2/execution/BASE.md",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "docs/specs/atlas-2/execution/UX-FIND.md",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+        "../evidence/criteria-audit-f6.json",
+        "../evidence/criteria-audit-r4.json",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json",
+        "../evidence/r22-source-reuse-audit.json",
+        "../evidence/r21-native-quality-review.json",
+        "../evidence/r22-boundary-review.json",
+        "../evidence/r22-types-review.json",
+        "../evidence/r22-measurement-review.json",
+        "../evidence/r22-performance-review.json",
+        "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+        "../evidence/r24-final-qualification.json",
+        "../evidence/r24-source-reuse-audit.json",
+        "../evidence/r23-native-quality-review.json",
+        "../evidence/r23-generated-review.json",
+        "../evidence/r24-boundary-review.json",
+        "../evidence/r24-performance-review.json",
+        "../evidence/r24-integration-preflight.json",
+        "../evidence/r25c-source-composition-review.json",
+        "../evidence/c59-native-boundary-source-reuse-proof.json",
+        "../evidence/r25-types-review.json",
+        "../evidence/r25-appUnit-review.json",
+        "../evidence/r25-ui-terminal-independent-review.json",
+        "../evidence/r25b-ui-terminal-independent-review.json",
+        "../evidence/r25c-types-review.json",
+        "../evidence/r25c-ui-root-review.json",
+        "../evidence/r25c-ui-terminal-independent-review.json",
+        "../evidence/r25c-qualification-terminal-api.json",
+        "../evidence/r25c-performance-binding.json"
+      ],
+      "implementationStatus": {
+        "code": "R10 preserves R8 product bytes; only the existing E2E helper gains 18 centered captures.",
+        "typecheck": "R8 full product types and R9 complete E2E program passed on their sources. R10 complete E2E type program PASS.",
+        "tests": "Hosted source-bound receipts linked; no local tests. Prior UI/data cases remain their original executed evidence.",
+        "visual": "R10 automation 7/7 and requested-scope visual review PASS. All 18 supplementary label captures were viewed in six variants; 36 images were viewed this round and 34 prior reviews reused by exact hash. R9 retains its historical framing gap.",
+        "humanEvaluation": "Zero participants; the existing five-session protocol is separate from technical evidence."
+      },
+      "verificationSources": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/screen-data.test.ts"
+      ],
+      "scopeNotes": [
+        "Reads real chapter-route.tsx through the native file read port; hash is SHA-256 of the captured UTF-8 text, distinct from catalogue manifest and Git revision.",
+        "Canonical components are deduplicated; actual cicd/actions registry aliases remain two screen entries linked to one component.",
+        "Saved map reader rehashes source and reconstructs supported literal bindings before rendering extracted associations; unresolved historical imports remain gaps.",
+        "Coverage is bounded to supported chapter registry syntax, not all app screens, handlers or resources.",
+        "Late resource loads do not display the previous reading under a new selection; all writes use native artifact revision conflict handling."
+      ],
+      "technicalAcceptance": {
+        "status": "DOCUMENTARY_RECONCILIATION_NOT_WORK_PACKAGE_ACCEPTANCE",
+        "productCodeSource": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+        "checkpoint": "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+        "evidenceRefs": [
+          "../evidence/r28-recovery-checkpoint.json",
+          "../evidence/r28-preserved-evidence-index.json",
+          "../evidence/r28-recovery-runs.json",
+          "../evidence/r28-registry-reconciliation.json"
+        ],
+        "qualification": "SOURCE_SCOPED_RESULTS_NOT_CAMPAIGN_OR_WORK_PACKAGE_ACCEPTANCE",
+        "currentPerformance": {
+          "source": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+          "snapshot": "e8ff67da4367473cf54a6b74162a0a42ecef20c6",
+          "runId": 46907535052,
+          "plannedSamples": 306,
+          "observedSamples": 306,
+          "repeats": 3,
+          "qualification": "NOT_CERTIFIED",
+          "status": "COMPLETE_REVIEWED_NOT_CERTIFIED",
+          "record": "../evidence/r28-recovery-checkpoint.json#/normalBenchmark",
+          "protocol": "../evidence/performance-protocol.json",
+          "protocolChanged": false,
+          "budgetsChanged": false,
+          "scope": "Executed normal source985 and fixed corpus only; includes automation/assertion/capture overhead. A reviewed editorial-only delta may retain this source-scoped result without claiming a fresh measurement of the containing tree."
+        },
+        "scope": "R28 results remain bound to their executed source and snapshot. Normal source985 has a complete 306-observation collection and is NOT_CERTIFIED. Capture, integration, frame instrumentation and native-cache diagnostics have separate sources and limits. This documentary view does not grant any work-package criterion, replay historical journeys, or claim a fresh measurement of this containing tree. Reviewed editorial-only changes may retain evidence for the fixed agreed corpus and unchanged runtime under PLAN15/17/19; R28 remains NOT_CERTIFIED because of its recorded budget results, not because documents were published.",
+        "priorSourceScopedViews": "../evidence/r28-registry-reconciliation.json#/supersededViews",
+        "campaignAcceptance": "IN_PROGRESS",
+        "campaignAcceptanceGranted": false,
+        "globalAcceptance": "NOT_GRANTED",
+        "C05": "NOT_VERIFIABLE",
+        "humanSessions": {
+          "recorded": 0,
+          "required": 5,
+          "protocolChanged": false
+        },
+        "previousLatest": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "status": "RETAINED_TECHNICAL_EVIDENCE_R10_VISUAL_PASS_HUMAN_FINDING_PENDING",
+          "reviewer": "/root/atlas_checkpoint",
+          "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+          "criteriaAudit": "../evidence/criteria-audit-r10.json",
+          "evidenceRefs": [
+            "../evidence/criteria-audit-r9.json",
+            "../evidence/r9-source-reuse.json",
+            "../evidence/r8-types-results.json",
+            "../evidence/r8-budgets-review.json",
+            "../evidence/r9-e2e-types-results.json",
+            "../evidence/criteria-audit-r10.json",
+            "../evidence/r10-source-reuse.json",
+            "../evidence/r9-visual-review.json",
+            "../evidence/r10-e2e-types-results.json",
+            "../evidence/r10-visual-review.json",
+            "../evidence/r10-qualification.json"
+          ],
+          "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+          "retainedReview": {
+            "source": "68db7c608257eb729f5e8d29a776049b50337115",
+            "criteriaAudit": "../evidence/criteria-audit-r4.json",
+            "status": "TECHNICAL_ACCEPTANCE_HUMAN_FINDING_SEPARATE"
+          },
+          "scopeReuse": "../evidence/r10-source-reuse.json",
+          "finalCandidateQualification": {
+            "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+            "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+            "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+            "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+            "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+            "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+            "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+            "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+            "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+            "visualReceipt": "../evidence/r10-visual-review.json",
+            "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+          },
+          "historicalCandidateReview": {
+            "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+            "audit": "../evidence/criteria-audit-r9.json",
+            "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+          }
+        }
+      },
+      "historicalTechnicalAcceptances": [
+        {
+          "round": "R24",
+          "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+          "preservedAt": "2026-12-02T04:22:04.722102+00:00",
+          "record": {
+            "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+            "sourceTree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+            "status": "RETAINED_SOURCE_BOUND_TECHNICAL_EVIDENCE_R24_HUMAN_FINDING_PENDING",
+            "reviewer": "/root/atlas_genesis_route",
+            "recordedAt": "2026-12-02T02:31:16.986752+00:00",
+            "criteriaAudit": "../evidence/r24-source-reuse-audit.json",
+            "scopeReuse": "../evidence/r24-source-reuse-audit.json",
+            "checkpoint": "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+            "evidenceRefs": [
+              "../evidence/r22-source-reuse-audit.json",
+              "../evidence/r21-native-quality-review.json",
+              "../evidence/r22-boundary-review.json",
+              "../evidence/r22-types-review.json",
+              "../evidence/r22-measurement-review.json",
+              "../evidence/r22-performance-review.json",
+              "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+              "../evidence/r24-final-qualification.json",
+              "../evidence/r24-source-reuse-audit.json",
+              "../evidence/r23-native-quality-review.json",
+              "../evidence/r23-generated-review.json",
+              "../evidence/r24-boundary-review.json",
+              "../evidence/r24-performance-review.json",
+              "../evidence/r24-integration-preflight.json"
+            ],
+            "qualification": "PUBLISHED_SOURCE_BOUND_COMPOSITION_NOT_CAMPAIGN_ACCEPTANCE",
+            "applicableAuditGates": [
+              {
+                "id": "AT2-MIG-WRITE",
+                "disposition": "RETAINED_CONTRACTED_PROFILE_WITH_EXPLICIT_R23_R24_DELTA_COVERAGE",
+                "limits": [
+                  "Reusing one representative by unchanged format follows PLAN §17. Do not rerun or relabel V2 as the old renderer."
+                ]
+              },
+              {
+                "id": "AT2-UX-FIND",
+                "disposition": "EXTERNAL_PENDING_ZERO_OF_FIVE",
+                "limits": [
+                  "Only the existing contract requirement applies; no extra user approval or additional external gate is introduced."
+                ]
+              }
+            ],
+            "applicableAuditJourneys": [
+              {
+                "number": 8,
+                "journey": "Partir de uma tela",
+                "limit": "Atlas screen consumer and readFileContent tail remain unchanged. Human findability stays external; C05 preparation is not inferred from technical UI review."
+              }
+            ],
+            "currentPerformance": {
+              "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+              "snapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
+              "runId": 46793990336,
+              "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46793990336",
+              "status": "FINAL_INCOMPLETE",
+              "qualification": "NOT_CERTIFIED",
+              "plannedSamples": 306,
+              "terminalReviewCompleted": true,
+              "record": "../evidence/r24-performance-review.json",
+              "recordState": "TERMINAL_REVIEWED_PUBLISHED_SOURCE_BOUND",
+              "protocolChanged": false,
+              "budgetsChanged": false,
+              "limit": "R24 is FINAL_INCOMPLETE / NOT_CERTIFIED: 68 observed of 306 planned, no failed measured samples and 238 not attempted. The first selection warmup failed inspector visibility; two repeats did not run. Partial repeat 0 p95 values are retained without discards, not campaign certification or proof of actual paint exceeding a target. Native cleanup/source-store preservation is confirmed only for repeat 0. C05 remains NOT_VERIFIABLE and humans 0/5.",
+              "runConclusion": "failure",
+              "attemptedSamples": 68,
+              "observedSamples": 68,
+              "failedSamples": 0,
+              "notAttemptedSamples": 238,
+              "formalSummary": {
+                "passed": 0,
+                "failed": 1,
+                "didNotRun": 2,
+                "flaky": 0
+              },
+              "completedSampleRepeats": 0,
+              "attemptedRepeatIndices": [
+                0
+              ],
+              "firstWarmupFailure": {
+                "stage": "first local-selection warmup, before any measured selection sample",
+                "object": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+                "assertion": "inspector.toBeInViewport({ratio:0.5})",
+                "expectedMinimumRatio": 0.5,
+                "observedInspectorRatio": 0.3390847146511078,
+                "selectedCardRatio": 0.9952256679534912,
+                "timeoutMs": 10000,
+                "cssCauseEstablishedByThisReceipt": false
+              },
+              "partialP95": {
+                "basis": "repeatEachIndex 0 only; nearest-rank rank 33 of 34; not an aggregate campaign certification",
+                "repeatEachIndex": 0,
+                "indexedFirstUsefulMap": {
+                  "observed": 34,
+                  "budgetP95ms": 2000,
+                  "usefulBitmapReceiptP95ms": 6873.20000000007
+                },
+                "cachedScope": {
+                  "observed": 34,
+                  "budgetP95ms": 500,
+                  "usefulBitmapReceiptP95ms": 741.3000000000466
+                },
+                "localSelection": {
+                  "observed": 0,
+                  "budgetP95ms": 100,
+                  "usefulBitmapReceiptP95ms": null
+                },
+                "qualification": "NOT_CERTIFIED"
+              },
+              "nativeCleanupConfirmedRepeatIndices": [
+                0
+              ],
+              "cleanup": {
+                "originalStorePreserved": true,
+                "trackedSourcesPreserved": true,
+                "onlyGeneratedIndexRemoved": true
+              },
+              "sourceStoreHashesVerified": true,
+              "clockAndBitmapIntegrity": "68 VERIFIED; ZERO DIVERGENCES",
+              "bitmapUsefulness": "68 MAP OBSERVATIONS REVIEWED USEFUL THROUGH 3 EXACT SHA256 GROUPS; NO MEASURED SELECTION"
+            },
+            "limit": "Historical criteria and representative proofs retain their original executed sources and limits. R23 native 4594 PASS and the R24 generated build/read gate qualify the changed read scope; the R24 audit proves exact R22 type/helper inputs and retained UI composition. No new full browser matrix, complete-campaign p95 certification, C05 result, human acceptance or destination merge is claimed. This published record preserves those limits.",
+            "campaignAcceptance": "IN_PROGRESS",
+            "C05": "NOT_VERIFIABLE",
+            "humanSessions": {
+              "recorded": 0,
+              "required": 5,
+              "protocolChanged": false
+            },
+            "previousLatest": {
+              "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+              "status": "RETAINED_TECHNICAL_EVIDENCE_R10_VISUAL_PASS_HUMAN_FINDING_PENDING",
+              "reviewer": "/root/atlas_checkpoint",
+              "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+              "criteriaAudit": "../evidence/criteria-audit-r10.json",
+              "evidenceRefs": [
+                "../evidence/criteria-audit-r9.json",
+                "../evidence/r9-source-reuse.json",
+                "../evidence/r8-types-results.json",
+                "../evidence/r8-budgets-review.json",
+                "../evidence/r9-e2e-types-results.json",
+                "../evidence/criteria-audit-r10.json",
+                "../evidence/r10-source-reuse.json",
+                "../evidence/r9-visual-review.json",
+                "../evidence/r10-e2e-types-results.json",
+                "../evidence/r10-visual-review.json",
+                "../evidence/r10-qualification.json"
+              ],
+              "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+              "retainedReview": {
+                "source": "68db7c608257eb729f5e8d29a776049b50337115",
+                "criteriaAudit": "../evidence/criteria-audit-r4.json",
+                "status": "TECHNICAL_ACCEPTANCE_HUMAN_FINDING_SEPARATE"
+              },
+              "scopeReuse": "../evidence/r10-source-reuse.json",
+              "finalCandidateQualification": {
+                "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+                "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+                "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+                "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+                "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+                "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+                "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+                "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+                "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+                "visualReceipt": "../evidence/r10-visual-review.json",
+                "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+              },
+              "historicalCandidateReview": {
+                "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+                "audit": "../evidence/criteria-audit-r9.json",
+                "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+              }
+            },
+            "finalQualification": "../evidence/r24-final-qualification.json",
+            "campaignAcceptanceGranted": false,
+            "currentCandidate": {
+              "round": "R24",
+              "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+              "tree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+              "sourcePublished": true,
+              "state": "PUBLISHED_SOURCE_WITH_SCOPED_GATES_NORMAL_BENCHMARK_FINAL_INCOMPLETE",
+              "productChanges": [
+                "R23 builds the review dependency graph on first required blast, at most once per invocation.",
+                "R23 uses native SHA-256 only as the private fresh-byte cache discriminator; the public canonical digest is unchanged.",
+                "R24 promotes the exact 24-file R23 artifact; only generated surface.js differs from the prior committed output."
+              ],
+              "qualificationRule": "Each gate remains bound to its executed source or the exact unchanged scope documented by the R24 audit. The normal R24 terminal review is FINAL_INCOMPLETE / NOT_CERTIFIED with 68/306 observations, a first-selection-warmup visibility failure, and no measured selection. This documentary consolidation is published and does not grant campaign acceptance.",
+              "protocolChanged": false,
+              "budgetsChanged": false,
+              "campaignAcceptanceGranted": false
+            },
+            "draftConsolidation": {
+              "status": "PUBLISHED_SOURCE_BOUND_RECORD",
+              "published": true,
+              "acceptedAsCurrentRecord": true,
+              "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+              "preparedAt": "2026-12-02T02:31:16.986752+00:00",
+              "owner": "/root",
+              "requiredNextStep": "Qualify the minimal correction for the observed R24 inspector visibility failure and investigate the remaining loading cost, preserving the fixed performance protocol and historical evidence.",
+              "limit": "This published documentary consolidation preserves each technical receipt and its scope. It does not grant campaign acceptance, certify incomplete performance or record merge/deployment."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "baseCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+      "executor": "/root/atlas_knowledge_finish",
+      "reviewer": "/root",
+      "qualityStandards": [
+        "Existing Orchestra theme and typography tokens; no hardcoded visible copy.",
+        "Clear primary reading order, accessible controls, visible empty/error/loading states and narrow-width layout.",
+        "Actual action results and scope are visible; no placeholder success."
+      ],
+      "definitionOfDone": [
+        "Implementation is integrated by root.",
+        "Meaningful risk-based checks run in GitHub Actions; no local test execution.",
+        "Root reviews source and real browser captures; evidence records commit and limits."
+      ],
+      "id": "AT2-NAR-ADVERSARIAL",
+      "owner": "Narrativas e revisão independente",
+      "objective": "Review and correct narrative save isolation, late reads and explicit human-review evidence without inventing native verification.",
+      "status": "IN_PROGRESS",
+      "format_change": "none: enforce existing version 1 references and presentation semantics",
+      "inputs": [
+        "Immutable AT2-R1 PLAN §§10–11,21",
+        "flow-workspace, proposal-workspace, narrative-storage, atlas-narrative schemas"
+      ],
+      "outputs": [
+        "Immutable narrative snapshots",
+        "Reference and provenance validation",
+        "Explicit recorded human-review evidence",
+        "Risk-based tests"
+      ],
+      "dependsOn": [
+        "AT2-NAR-FLOW:flow-document",
+        "AT2-NAR-PLAN:proposal-document"
+      ],
+      "completenessCriteria": [
+        "A save captures its full document before asynchronous calls.",
+        "Draft edits never overwrite prior immutable versions or another selected proposal.",
+        "Imported source, object and manifest references are unambiguous and coherent.",
+        "Human acceptance and satisfied criteria are presented as recorded reviewer declarations with inspectable sources."
+      ],
+      "successCriteria": [
+        "Late reads and writes cannot replace the current selected document.",
+        "No saved or imported statement is presented as native verification or observed execution."
+      ],
+      "gates": [
+        "AT2-MIG-WRITE:artifact-port",
+        "AT2-NAR-PLAN:verify_consumer",
+        "AT2-NAR-FLOW:verify_consumer"
+      ],
+      "invariants": [
+        "Native envelopes and canonical sources remain authoritative.",
+        "Manual review is legitimate evidence but retains its actor, source, revision and declared origin.",
+        "No automatic promotion from task completion or unbound checklist metadata."
+      ],
+      "stopCondition": "A required referenced source or read identity cannot be resolved; show an explicit validation or availability error.",
+      "resumeCondition": "The source and read references become coherent; requalify the affected document.",
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+        "../evidence/criteria-audit-f6.json",
+        "../evidence/criteria-audit-r4.json",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json",
+        "../evidence/r22-source-reuse-audit.json",
+        "../evidence/r21-native-quality-review.json",
+        "../evidence/r22-boundary-review.json",
+        "../evidence/r22-types-review.json",
+        "../evidence/r22-measurement-review.json",
+        "../evidence/r22-performance-review.json",
+        "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+        "../evidence/r24-final-qualification.json",
+        "../evidence/r24-source-reuse-audit.json",
+        "../evidence/r23-native-quality-review.json",
+        "../evidence/r23-generated-review.json",
+        "../evidence/r24-boundary-review.json",
+        "../evidence/r24-performance-review.json",
+        "../evidence/r24-integration-preflight.json",
+        "../evidence/r25c-source-composition-review.json",
+        "../evidence/c59-native-boundary-source-reuse-proof.json",
+        "../evidence/r25-types-review.json",
+        "../evidence/r25-appUnit-review.json",
+        "../evidence/r25-ui-terminal-independent-review.json",
+        "../evidence/r25b-ui-terminal-independent-review.json",
+        "../evidence/r25c-types-review.json",
+        "../evidence/r25c-ui-root-review.json",
+        "../evidence/r25c-ui-terminal-independent-review.json",
+        "../evidence/r25c-qualification-terminal-api.json",
+        "../evidence/r25c-performance-binding.json"
+      ],
+      "implementationStatus": {
+        "code": "R10 preserves R8 product bytes; only the existing E2E helper gains 18 centered captures.",
+        "typecheck": "R8 full product types and R9 complete E2E program passed on their sources. R10 complete E2E type program PASS.",
+        "tests": "Hosted source-bound receipts linked; no local tests. Prior UI/data cases remain their original executed evidence.",
+        "visual": "R10 automation 7/7 and requested-scope visual review PASS. All 18 supplementary label captures were viewed in six variants; 36 images were viewed this round and 34 prior reviews reused by exact hash. R9 retains its historical framing gap.",
+        "humanEvaluation": "Zero participants; the existing five-session protocol is separate from technical evidence."
+      },
+      "verificationSources": [
+        "packages/app-shell/test-browser/atlas-narrative.test.ts"
+      ],
+      "scopeNotes": [
+        "Payload and envelope refs are captured before the first await, including when input is a Solid store proxy.",
+        "Editing creates a separate session draft; original immutable artifact snapshots remain available and unsaved drafts remain discoverable.",
+        "Late reads carry their selected identity; late writes do not switch another active selection.",
+        "Imported references require unique sources/manifests/criteria, canonical object-source binding, matching source revision/read identity and an origin entry.",
+        "Accepted criteria retain human reviewer statements; full coverage cannot aggregate different read manifests and is labelled recorded review.",
+        "Flow steps follow declared next references; unknown steps and unavailable reads have explicit recovery paths.",
+        "Flow recorded-execution classification needs an inspectable receipt/trace reference and remains a declared classification, not native verification."
+      ],
+      "technicalAcceptance": {
+        "status": "DOCUMENTARY_RECONCILIATION_NOT_WORK_PACKAGE_ACCEPTANCE",
+        "productCodeSource": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+        "checkpoint": "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+        "evidenceRefs": [
+          "../evidence/r28-recovery-checkpoint.json",
+          "../evidence/r28-preserved-evidence-index.json",
+          "../evidence/r28-recovery-runs.json",
+          "../evidence/r28-registry-reconciliation.json"
+        ],
+        "qualification": "SOURCE_SCOPED_RESULTS_NOT_CAMPAIGN_OR_WORK_PACKAGE_ACCEPTANCE",
+        "currentPerformance": {
+          "source": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+          "snapshot": "e8ff67da4367473cf54a6b74162a0a42ecef20c6",
+          "runId": 46907535052,
+          "plannedSamples": 306,
+          "observedSamples": 306,
+          "repeats": 3,
+          "qualification": "NOT_CERTIFIED",
+          "status": "COMPLETE_REVIEWED_NOT_CERTIFIED",
+          "record": "../evidence/r28-recovery-checkpoint.json#/normalBenchmark",
+          "protocol": "../evidence/performance-protocol.json",
+          "protocolChanged": false,
+          "budgetsChanged": false,
+          "scope": "Executed normal source985 and fixed corpus only; includes automation/assertion/capture overhead. A reviewed editorial-only delta may retain this source-scoped result without claiming a fresh measurement of the containing tree."
+        },
+        "scope": "R28 results remain bound to their executed source and snapshot. Normal source985 has a complete 306-observation collection and is NOT_CERTIFIED. Capture, integration, frame instrumentation and native-cache diagnostics have separate sources and limits. This documentary view does not grant any work-package criterion, replay historical journeys, or claim a fresh measurement of this containing tree. Reviewed editorial-only changes may retain evidence for the fixed agreed corpus and unchanged runtime under PLAN15/17/19; R28 remains NOT_CERTIFIED because of its recorded budget results, not because documents were published.",
+        "priorSourceScopedViews": "../evidence/r28-registry-reconciliation.json#/supersededViews",
+        "campaignAcceptance": "IN_PROGRESS",
+        "campaignAcceptanceGranted": false,
+        "globalAcceptance": "NOT_GRANTED",
+        "C05": "NOT_VERIFIABLE",
+        "humanSessions": {
+          "recorded": 0,
+          "required": 5,
+          "protocolChanged": false
+        },
+        "previousLatest": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "status": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
+          "reviewer": "/root/atlas_checkpoint",
+          "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+          "criteriaAudit": "../evidence/criteria-audit-r10.json",
+          "evidenceRefs": [
+            "../evidence/criteria-audit-r9.json",
+            "../evidence/r9-source-reuse.json",
+            "../evidence/r8-types-results.json",
+            "../evidence/r8-budgets-review.json",
+            "../evidence/r9-e2e-types-results.json",
+            "../evidence/criteria-audit-r10.json",
+            "../evidence/r10-source-reuse.json",
+            "../evidence/r9-visual-review.json",
+            "../evidence/r10-e2e-types-results.json",
+            "../evidence/r10-visual-review.json",
+            "../evidence/r10-qualification.json"
+          ],
+          "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+          "retainedReview": {
+            "source": "68db7c608257eb729f5e8d29a776049b50337115",
+            "criteriaAudit": "../evidence/criteria-audit-r4.json",
+            "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE"
+          },
+          "scopeReuse": "../evidence/r10-source-reuse.json",
+          "finalCandidateQualification": {
+            "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+            "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+            "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+            "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+            "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+            "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+            "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+            "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+            "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+            "visualReceipt": "../evidence/r10-visual-review.json",
+            "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+          },
+          "historicalCandidateReview": {
+            "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+            "audit": "../evidence/criteria-audit-r9.json",
+            "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+          }
+        }
+      },
+      "historicalTechnicalAcceptances": [
+        {
+          "round": "R24",
+          "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+          "preservedAt": "2026-12-02T04:22:04.722102+00:00",
+          "record": {
+            "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+            "sourceTree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+            "status": "RETAINED_SOURCE_BOUND_TECHNICAL_EVIDENCE_R24_CHECKPOINT",
+            "reviewer": "/root/atlas_genesis_route",
+            "recordedAt": "2026-12-02T02:31:16.986752+00:00",
+            "criteriaAudit": "../evidence/r24-source-reuse-audit.json",
+            "scopeReuse": "../evidence/r24-source-reuse-audit.json",
+            "checkpoint": "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+            "evidenceRefs": [
+              "../evidence/r22-source-reuse-audit.json",
+              "../evidence/r21-native-quality-review.json",
+              "../evidence/r22-boundary-review.json",
+              "../evidence/r22-types-review.json",
+              "../evidence/r22-measurement-review.json",
+              "../evidence/r22-performance-review.json",
+              "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+              "../evidence/r24-final-qualification.json",
+              "../evidence/r24-source-reuse-audit.json",
+              "../evidence/r23-native-quality-review.json",
+              "../evidence/r23-generated-review.json",
+              "../evidence/r24-boundary-review.json",
+              "../evidence/r24-performance-review.json",
+              "../evidence/r24-integration-preflight.json"
+            ],
+            "qualification": "PUBLISHED_SOURCE_BOUND_COMPOSITION_NOT_CAMPAIGN_ACCEPTANCE",
+            "applicableAuditGates": [
+              {
+                "id": "AT2-MIG-WRITE",
+                "disposition": "RETAINED_CONTRACTED_PROFILE_WITH_EXPLICIT_R23_R24_DELTA_COVERAGE",
+                "limits": [
+                  "Reusing one representative by unchanged format follows PLAN §17. Do not rerun or relabel V2 as the old renderer."
+                ]
+              }
+            ],
+            "applicableAuditJourneys": [
+              {
+                "number": 9,
+                "journey": "Seguir um fluxo",
+                "limit": "Retain saved flow reference/envelope/recorded-execution checks. Explanatory animation is not observed execution."
+              },
+              {
+                "number": 10,
+                "journey": "Comparar código e proposta",
+                "limit": "Retain proposal persistence and accepted mapping proof. This does not assert persistent revision-comparison save/reopen."
+              }
+            ],
+            "currentPerformance": {
+              "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+              "snapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
+              "runId": 46793990336,
+              "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46793990336",
+              "status": "FINAL_INCOMPLETE",
+              "qualification": "NOT_CERTIFIED",
+              "plannedSamples": 306,
+              "terminalReviewCompleted": true,
+              "record": "../evidence/r24-performance-review.json",
+              "recordState": "TERMINAL_REVIEWED_PUBLISHED_SOURCE_BOUND",
+              "protocolChanged": false,
+              "budgetsChanged": false,
+              "limit": "R24 is FINAL_INCOMPLETE / NOT_CERTIFIED: 68 observed of 306 planned, no failed measured samples and 238 not attempted. The first selection warmup failed inspector visibility; two repeats did not run. Partial repeat 0 p95 values are retained without discards, not campaign certification or proof of actual paint exceeding a target. Native cleanup/source-store preservation is confirmed only for repeat 0. C05 remains NOT_VERIFIABLE and humans 0/5.",
+              "runConclusion": "failure",
+              "attemptedSamples": 68,
+              "observedSamples": 68,
+              "failedSamples": 0,
+              "notAttemptedSamples": 238,
+              "formalSummary": {
+                "passed": 0,
+                "failed": 1,
+                "didNotRun": 2,
+                "flaky": 0
+              },
+              "completedSampleRepeats": 0,
+              "attemptedRepeatIndices": [
+                0
+              ],
+              "firstWarmupFailure": {
+                "stage": "first local-selection warmup, before any measured selection sample",
+                "object": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+                "assertion": "inspector.toBeInViewport({ratio:0.5})",
+                "expectedMinimumRatio": 0.5,
+                "observedInspectorRatio": 0.3390847146511078,
+                "selectedCardRatio": 0.9952256679534912,
+                "timeoutMs": 10000,
+                "cssCauseEstablishedByThisReceipt": false
+              },
+              "partialP95": {
+                "basis": "repeatEachIndex 0 only; nearest-rank rank 33 of 34; not an aggregate campaign certification",
+                "repeatEachIndex": 0,
+                "indexedFirstUsefulMap": {
+                  "observed": 34,
+                  "budgetP95ms": 2000,
+                  "usefulBitmapReceiptP95ms": 6873.20000000007
+                },
+                "cachedScope": {
+                  "observed": 34,
+                  "budgetP95ms": 500,
+                  "usefulBitmapReceiptP95ms": 741.3000000000466
+                },
+                "localSelection": {
+                  "observed": 0,
+                  "budgetP95ms": 100,
+                  "usefulBitmapReceiptP95ms": null
+                },
+                "qualification": "NOT_CERTIFIED"
+              },
+              "nativeCleanupConfirmedRepeatIndices": [
+                0
+              ],
+              "cleanup": {
+                "originalStorePreserved": true,
+                "trackedSourcesPreserved": true,
+                "onlyGeneratedIndexRemoved": true
+              },
+              "sourceStoreHashesVerified": true,
+              "clockAndBitmapIntegrity": "68 VERIFIED; ZERO DIVERGENCES",
+              "bitmapUsefulness": "68 MAP OBSERVATIONS REVIEWED USEFUL THROUGH 3 EXACT SHA256 GROUPS; NO MEASURED SELECTION"
+            },
+            "limit": "Historical criteria and representative proofs retain their original executed sources and limits. R23 native 4594 PASS and the R24 generated build/read gate qualify the changed read scope; the R24 audit proves exact R22 type/helper inputs and retained UI composition. No new full browser matrix, complete-campaign p95 certification, C05 result, human acceptance or destination merge is claimed. This published record preserves those limits.",
+            "campaignAcceptance": "IN_PROGRESS",
+            "C05": "NOT_VERIFIABLE",
+            "humanSessions": {
+              "recorded": 0,
+              "required": 5,
+              "protocolChanged": false
+            },
+            "previousLatest": {
+              "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+              "status": "RETAINED_TECHNICAL_EVIDENCE_R10_E2E_TYPES_AND_VISUAL_PASS",
+              "reviewer": "/root/atlas_checkpoint",
+              "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+              "criteriaAudit": "../evidence/criteria-audit-r10.json",
+              "evidenceRefs": [
+                "../evidence/criteria-audit-r9.json",
+                "../evidence/r9-source-reuse.json",
+                "../evidence/r8-types-results.json",
+                "../evidence/r8-budgets-review.json",
+                "../evidence/r9-e2e-types-results.json",
+                "../evidence/criteria-audit-r10.json",
+                "../evidence/r10-source-reuse.json",
+                "../evidence/r9-visual-review.json",
+                "../evidence/r10-e2e-types-results.json",
+                "../evidence/r10-visual-review.json",
+                "../evidence/r10-qualification.json"
+              ],
+              "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+              "retainedReview": {
+                "source": "68db7c608257eb729f5e8d29a776049b50337115",
+                "criteriaAudit": "../evidence/criteria-audit-r4.json",
+                "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE"
+              },
+              "scopeReuse": "../evidence/r10-source-reuse.json",
+              "finalCandidateQualification": {
+                "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+                "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+                "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+                "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+                "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+                "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+                "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+                "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+                "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+                "visualReceipt": "../evidence/r10-visual-review.json",
+                "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+              },
+              "historicalCandidateReview": {
+                "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+                "audit": "../evidence/criteria-audit-r9.json",
+                "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+              }
+            },
+            "finalQualification": "../evidence/r24-final-qualification.json",
+            "campaignAcceptanceGranted": false,
+            "currentCandidate": {
+              "round": "R24",
+              "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+              "tree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+              "sourcePublished": true,
+              "state": "PUBLISHED_SOURCE_WITH_SCOPED_GATES_NORMAL_BENCHMARK_FINAL_INCOMPLETE",
+              "productChanges": [
+                "R23 builds the review dependency graph on first required blast, at most once per invocation.",
+                "R23 uses native SHA-256 only as the private fresh-byte cache discriminator; the public canonical digest is unchanged.",
+                "R24 promotes the exact 24-file R23 artifact; only generated surface.js differs from the prior committed output."
+              ],
+              "qualificationRule": "Each gate remains bound to its executed source or the exact unchanged scope documented by the R24 audit. The normal R24 terminal review is FINAL_INCOMPLETE / NOT_CERTIFIED with 68/306 observations, a first-selection-warmup visibility failure, and no measured selection. This documentary consolidation is published and does not grant campaign acceptance.",
+              "protocolChanged": false,
+              "budgetsChanged": false,
+              "campaignAcceptanceGranted": false
+            },
+            "draftConsolidation": {
+              "status": "PUBLISHED_SOURCE_BOUND_RECORD",
+              "published": true,
+              "acceptedAsCurrentRecord": true,
+              "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+              "preparedAt": "2026-12-02T02:31:16.986752+00:00",
+              "owner": "/root",
+              "requiredNextStep": "Qualify the minimal correction for the observed R24 inspector visibility failure and investigate the remaining loading cost, preserving the fixed performance protocol and historical evidence.",
+              "limit": "This published documentary consolidation preserves each technical receipt and its scope. It does not grant campaign acceptance, certify incomplete performance or record merge/deployment."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "contractRevision": "AT2-R1",
+      "contractCommit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+      "executor": "/root/atlas_knowledge_finish",
+      "reviewer": "/root",
+      "qualityStandards": [
+        "Existing Orchestra theme and typography tokens; no hardcoded visible copy.",
+        "Clear primary reading order, accessible controls, visible empty/error/loading states and narrow-width layout.",
+        "Actual action results and scope are visible; no placeholder success."
+      ],
+      "definitionOfDone": [
+        "Implementation is integrated by root.",
+        "Meaningful risk-based checks run in GitHub Actions; no local test execution.",
+        "Root reviews source and real browser captures; evidence records commit and limits."
+      ],
+      "id": "AT2-INV-ARTIFACT-FINISH",
+      "baseCommit": "d40ac161ecf1ab6f14fd17b640a65e2a6f33730f",
+      "owner": "Investigações, narrativas e dados",
+      "objective": "Finish saved investigations with label CAS, linked reexecution and an explanatory flow derived from a real preserved result.",
+      "status": "IN_PROGRESS",
+      "format_change": [
+        "Investigation payload schemaVersion 2 adds previous execution/artifact/read/operation references; schemaVersion 1 remains readable.",
+        "Flow reuses AtlasFlowDocument schemaVersion 1 with explanatory classification and investigationId."
+      ],
+      "inputs": [
+        "PLAN §§9–10,21; CONTRACTS §5",
+        "Native query result, artifact save/label/read ports",
+        "AtlasFlowDocument v1 and source/read contracts"
+      ],
+      "outputs": [
+        "Linked immutable investigation versions",
+        "Atomic editable labels",
+        "Saved explanatory flow with actual investigation origin",
+        "Compatibility and provenance tests"
+      ],
+      "dependsOn": [
+        "AT2-INV-QUERY:query-envelope",
+        "AT2-INV-ARTIFACT:artifact-port",
+        "AT2-NAR-FLOW:saved-flow"
+      ],
+      "completenessCriteria": [
+        "Reexecution creates a new execution and saved artifact linked to the prior result.",
+        "Label changes use expectedRevision and never mutate artifact bytes.",
+        "Saved flow retains source manifests, inquiry origin and recorded witness paths.",
+        "Known v1 investigations reopen without recomputation; v2 exports preserve lineage."
+      ],
+      "successCriteria": [
+        "Opening a historical source never silently substitutes the current read.",
+        "A failed save does not destroy either the completed query or the prior saved result."
+      ],
+      "gates": [
+        "AT2-G01:verify_saved_result",
+        "AT2-MIG-WRITE:contribute_format",
+        "AT2-NAR-FLOW:verify_consumer"
+      ],
+      "invariants": [
+        "Native source and result identities remain unchanged.",
+        "Narrative step order is explanatory, never an observed execution claim.",
+        "CAS conflict remains visible and requires review of current collection metadata.",
+        "Late reads/writes cannot replace another selected result."
+      ],
+      "stopCondition": "A required result/reference/read identity is invalid or native artifact port refuses a write; preserve the draft/result and report the exact failed operation.",
+      "resumeCondition": "The affected references or collection revision are available and reviewed; retry only that write.",
+      "evidenceRefs": [
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46572052743",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46587052229",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46588667026",
+        "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46592518549",
+        "../evidence/criteria-audit-f6.json",
+        "../evidence/criteria-audit-r4.json",
+        "../evidence/criteria-audit-r9.json",
+        "../evidence/r9-source-reuse.json",
+        "../evidence/r8-qualification-scope-review.json",
+        "../evidence/r8-types-results.json",
+        "../evidence/r8-budgets-review.json",
+        "../evidence/r5-core-history-results.json",
+        "../evidence/r5-server-workspace-results.json",
+        "../evidence/r9-e2e-types-results.json",
+        "../evidence/criteria-audit-r10.json",
+        "../evidence/r10-source-reuse.json",
+        "../evidence/r9-visual-review.json",
+        "../evidence/r10-e2e-types-results.json",
+        "../evidence/r10-visual-review.json",
+        "../evidence/r10-qualification.json",
+        "../evidence/r22-source-reuse-audit.json",
+        "../evidence/r21-native-quality-review.json",
+        "../evidence/r22-boundary-review.json",
+        "../evidence/r22-types-review.json",
+        "../evidence/r22-measurement-review.json",
+        "../evidence/r22-performance-review.json",
+        "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+        "../evidence/r24-final-qualification.json",
+        "../evidence/r24-source-reuse-audit.json",
+        "../evidence/r23-native-quality-review.json",
+        "../evidence/r23-generated-review.json",
+        "../evidence/r24-boundary-review.json",
+        "../evidence/r24-performance-review.json",
+        "../evidence/r24-integration-preflight.json",
+        "../evidence/r25c-source-composition-review.json",
+        "../evidence/c59-native-boundary-source-reuse-proof.json",
+        "../evidence/r25-types-review.json",
+        "../evidence/r25-appUnit-review.json",
+        "../evidence/r25-ui-terminal-independent-review.json",
+        "../evidence/r25b-ui-terminal-independent-review.json",
+        "../evidence/r25c-types-review.json",
+        "../evidence/r25c-ui-root-review.json",
+        "../evidence/r25c-ui-terminal-independent-review.json",
+        "../evidence/r25c-qualification-terminal-api.json",
+        "../evidence/r25c-performance-binding.json"
+      ],
+      "implementationStatus": {
+        "code": "R10 preserves R8 product bytes; only the existing E2E helper gains 18 centered captures.",
+        "typecheck": "R8 full product types and R9 complete E2E program passed on their sources. R10 complete E2E type program PASS.",
+        "tests": "Hosted source-bound receipts linked; no local tests. Prior UI/data cases remain their original executed evidence.",
+        "visual": "R10 automation 7/7 and requested-scope visual review PASS. All 18 supplementary label captures were viewed in six variants; 36 images were viewed this round and 34 prior reviews reused by exact hash. R9 retains its historical framing gap.",
+        "humanEvaluation": "Zero participants; the existing five-session protocol is separate from technical evidence."
+      },
+      "verificationSources": [
+        "packages/app-shell/test-browser/atlas-query-data.test.ts"
+      ],
+      "scopeNotes": [
+        "v1 reader preserves its known payload shape; v2 stores an explicit previous execution/artifact/read/operation reference.",
+        "Reexecution preserves an unsaved predecessor before reading, and creates a separate artifact after a native successful query; write refusal keeps the new result and linkage readable.",
+        "Natural-language question is retained independently from normalized query text.",
+        "CAS rename affects the native collection label only; conflict requires reloading and reviewing the current label.",
+        "Explanatory flow captures scope plus up to 23 returned facts/objects; it states omitted route items and preserves the full saved investigation as origin.",
+        "Witness paths are copied from native inclusions, validated against object/scope/depth/read identity, and do not become observed execution steps."
+      ],
+      "technicalAcceptance": {
+        "status": "DOCUMENTARY_RECONCILIATION_NOT_WORK_PACKAGE_ACCEPTANCE",
+        "productCodeSource": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+        "checkpoint": "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+        "evidenceRefs": [
+          "../evidence/r28-recovery-checkpoint.json",
+          "../evidence/r28-preserved-evidence-index.json",
+          "../evidence/r28-recovery-runs.json",
+          "../evidence/r28-registry-reconciliation.json"
+        ],
+        "qualification": "SOURCE_SCOPED_RESULTS_NOT_CAMPAIGN_OR_WORK_PACKAGE_ACCEPTANCE",
+        "currentPerformance": {
+          "source": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+          "snapshot": "e8ff67da4367473cf54a6b74162a0a42ecef20c6",
+          "runId": 46907535052,
+          "plannedSamples": 306,
+          "observedSamples": 306,
+          "repeats": 3,
+          "qualification": "NOT_CERTIFIED",
+          "status": "COMPLETE_REVIEWED_NOT_CERTIFIED",
+          "record": "../evidence/r28-recovery-checkpoint.json#/normalBenchmark",
+          "protocol": "../evidence/performance-protocol.json",
+          "protocolChanged": false,
+          "budgetsChanged": false,
+          "scope": "Executed normal source985 and fixed corpus only; includes automation/assertion/capture overhead. A reviewed editorial-only delta may retain this source-scoped result without claiming a fresh measurement of the containing tree."
+        },
+        "scope": "R28 results remain bound to their executed source and snapshot. Normal source985 has a complete 306-observation collection and is NOT_CERTIFIED. Capture, integration, frame instrumentation and native-cache diagnostics have separate sources and limits. This documentary view does not grant any work-package criterion, replay historical journeys, or claim a fresh measurement of this containing tree. Reviewed editorial-only changes may retain evidence for the fixed agreed corpus and unchanged runtime under PLAN15/17/19; R28 remains NOT_CERTIFIED because of its recorded budget results, not because documents were published.",
+        "priorSourceScopedViews": "../evidence/r28-registry-reconciliation.json#/supersededViews",
+        "campaignAcceptance": "IN_PROGRESS",
+        "campaignAcceptanceGranted": false,
+        "globalAcceptance": "NOT_GRANTED",
+        "C05": "NOT_VERIFIABLE",
+        "humanSessions": {
+          "recorded": 0,
+          "required": 5,
+          "protocolChanged": false
+        },
+        "previousLatest": {
+          "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+          "status": "STORAGE_QUALIFIED_R10_E2E_TYPES_AND_VISUAL_PASS",
+          "reviewer": "/root/atlas_checkpoint",
+          "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+          "criteriaAudit": "../evidence/criteria-audit-r10.json",
+          "evidenceRefs": [
+            "../evidence/criteria-audit-r9.json",
+            "../evidence/r9-source-reuse.json",
+            "../evidence/r8-types-results.json",
+            "../evidence/r8-budgets-review.json",
+            "../evidence/r9-e2e-types-results.json",
+            "../evidence/criteria-audit-r10.json",
+            "../evidence/r10-source-reuse.json",
+            "../evidence/r9-visual-review.json",
+            "../evidence/r10-e2e-types-results.json",
+            "../evidence/r10-visual-review.json",
+            "../evidence/r10-qualification.json"
+          ],
+          "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+          "retainedReview": {
+            "source": "68db7c608257eb729f5e8d29a776049b50337115",
+            "criteriaAudit": "../evidence/criteria-audit-r4.json",
+            "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE"
+          },
+          "scopeReuse": "../evidence/r10-source-reuse.json",
+          "finalCandidateQualification": {
+            "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+            "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+            "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+            "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+            "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+            "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+            "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+            "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+            "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+            "visualReceipt": "../evidence/r10-visual-review.json",
+            "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+          },
+          "historicalCandidateReview": {
+            "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+            "audit": "../evidence/criteria-audit-r9.json",
+            "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+          }
+        }
+      },
+      "historicalTechnicalAcceptances": [
+        {
+          "round": "R24",
+          "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+          "preservedAt": "2026-12-02T04:22:04.722102+00:00",
+          "record": {
+            "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+            "sourceTree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+            "status": "RETAINED_SOURCE_BOUND_TECHNICAL_EVIDENCE_R24_CHECKPOINT",
+            "reviewer": "/root/atlas_genesis_route",
+            "recordedAt": "2026-12-02T02:31:16.986752+00:00",
+            "criteriaAudit": "../evidence/r24-source-reuse-audit.json",
+            "scopeReuse": "../evidence/r24-source-reuse-audit.json",
+            "checkpoint": "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+            "evidenceRefs": [
+              "../evidence/r22-source-reuse-audit.json",
+              "../evidence/r21-native-quality-review.json",
+              "../evidence/r22-boundary-review.json",
+              "../evidence/r22-types-review.json",
+              "../evidence/r22-measurement-review.json",
+              "../evidence/r22-performance-review.json",
+              "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+              "../evidence/r24-final-qualification.json",
+              "../evidence/r24-source-reuse-audit.json",
+              "../evidence/r23-native-quality-review.json",
+              "../evidence/r23-generated-review.json",
+              "../evidence/r24-boundary-review.json",
+              "../evidence/r24-performance-review.json",
+              "../evidence/r24-integration-preflight.json"
+            ],
+            "qualification": "PUBLISHED_SOURCE_BOUND_COMPOSITION_NOT_CAMPAIGN_ACCEPTANCE",
+            "applicableAuditGates": [
+              {
+                "id": "AT2-G01",
+                "disposition": "RETAINED_CONTRACTED_PROFILE_WITH_EXPLICIT_R23_R24_DELTA_COVERAGE",
+                "limits": [
+                  "Frozen acceptance.json PENDING describes the original contract, not current execution state.",
+                  "Core-query synthetic transport verdicts are composed with native captured-SCIP proof; they are not a live oracle experiment."
+                ]
+              },
+              {
+                "id": "AT2-MIG-WRITE",
+                "disposition": "RETAINED_CONTRACTED_PROFILE_WITH_EXPLICIT_R23_R24_DELTA_COVERAGE",
+                "limits": [
+                  "Reusing one representative by unchanged format follows PLAN §17. Do not rerun or relabel V2 as the old renderer."
+                ]
+              }
+            ],
+            "applicableAuditJourneys": [
+              {
+                "number": 12,
+                "journey": "Retomar investigação salva",
+                "limit": "Retain immutable saved-object/revision/access/source checks and linked reexecution semantics; no new mutable history semantics introduced."
+              }
+            ],
+            "currentPerformance": {
+              "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+              "snapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
+              "runId": 46793990336,
+              "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46793990336",
+              "status": "FINAL_INCOMPLETE",
+              "qualification": "NOT_CERTIFIED",
+              "plannedSamples": 306,
+              "terminalReviewCompleted": true,
+              "record": "../evidence/r24-performance-review.json",
+              "recordState": "TERMINAL_REVIEWED_PUBLISHED_SOURCE_BOUND",
+              "protocolChanged": false,
+              "budgetsChanged": false,
+              "limit": "R24 is FINAL_INCOMPLETE / NOT_CERTIFIED: 68 observed of 306 planned, no failed measured samples and 238 not attempted. The first selection warmup failed inspector visibility; two repeats did not run. Partial repeat 0 p95 values are retained without discards, not campaign certification or proof of actual paint exceeding a target. Native cleanup/source-store preservation is confirmed only for repeat 0. C05 remains NOT_VERIFIABLE and humans 0/5.",
+              "runConclusion": "failure",
+              "attemptedSamples": 68,
+              "observedSamples": 68,
+              "failedSamples": 0,
+              "notAttemptedSamples": 238,
+              "formalSummary": {
+                "passed": 0,
+                "failed": 1,
+                "didNotRun": 2,
+                "flaky": 0
+              },
+              "completedSampleRepeats": 0,
+              "attemptedRepeatIndices": [
+                0
+              ],
+              "firstWarmupFailure": {
+                "stage": "first local-selection warmup, before any measured selection sample",
+                "object": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+                "assertion": "inspector.toBeInViewport({ratio:0.5})",
+                "expectedMinimumRatio": 0.5,
+                "observedInspectorRatio": 0.3390847146511078,
+                "selectedCardRatio": 0.9952256679534912,
+                "timeoutMs": 10000,
+                "cssCauseEstablishedByThisReceipt": false
+              },
+              "partialP95": {
+                "basis": "repeatEachIndex 0 only; nearest-rank rank 33 of 34; not an aggregate campaign certification",
+                "repeatEachIndex": 0,
+                "indexedFirstUsefulMap": {
+                  "observed": 34,
+                  "budgetP95ms": 2000,
+                  "usefulBitmapReceiptP95ms": 6873.20000000007
+                },
+                "cachedScope": {
+                  "observed": 34,
+                  "budgetP95ms": 500,
+                  "usefulBitmapReceiptP95ms": 741.3000000000466
+                },
+                "localSelection": {
+                  "observed": 0,
+                  "budgetP95ms": 100,
+                  "usefulBitmapReceiptP95ms": null
+                },
+                "qualification": "NOT_CERTIFIED"
+              },
+              "nativeCleanupConfirmedRepeatIndices": [
+                0
+              ],
+              "cleanup": {
+                "originalStorePreserved": true,
+                "trackedSourcesPreserved": true,
+                "onlyGeneratedIndexRemoved": true
+              },
+              "sourceStoreHashesVerified": true,
+              "clockAndBitmapIntegrity": "68 VERIFIED; ZERO DIVERGENCES",
+              "bitmapUsefulness": "68 MAP OBSERVATIONS REVIEWED USEFUL THROUGH 3 EXACT SHA256 GROUPS; NO MEASURED SELECTION"
+            },
+            "limit": "Historical criteria and representative proofs retain their original executed sources and limits. R23 native 4594 PASS and the R24 generated build/read gate qualify the changed read scope; the R24 audit proves exact R22 type/helper inputs and retained UI composition. No new full browser matrix, complete-campaign p95 certification, C05 result, human acceptance or destination merge is claimed. This published record preserves those limits.",
+            "campaignAcceptance": "IN_PROGRESS",
+            "C05": "NOT_VERIFIABLE",
+            "humanSessions": {
+              "recorded": 0,
+              "required": 5,
+              "protocolChanged": false
+            },
+            "previousLatest": {
+              "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+              "status": "STORAGE_QUALIFIED_R10_E2E_TYPES_AND_VISUAL_PASS",
+              "reviewer": "/root/atlas_checkpoint",
+              "recordedAt": "2026-12-01T09:42:44.069280+00:00",
+              "criteriaAudit": "../evidence/criteria-audit-r10.json",
+              "evidenceRefs": [
+                "../evidence/criteria-audit-r9.json",
+                "../evidence/r9-source-reuse.json",
+                "../evidence/r8-types-results.json",
+                "../evidence/r8-budgets-review.json",
+                "../evidence/r9-e2e-types-results.json",
+                "../evidence/criteria-audit-r10.json",
+                "../evidence/r10-source-reuse.json",
+                "../evidence/r9-visual-review.json",
+                "../evidence/r10-e2e-types-results.json",
+                "../evidence/r10-visual-review.json",
+                "../evidence/r10-qualification.json"
+              ],
+              "limit": "R10 complete E2E types and 7/7 visual automation PASS; targeted visual review is PASS_FOR_REQUESTED_SCOPE (36 images viewed plus 34 exact-hash review reuses). The 18 supplementary captures close the historical-label framing gap. R8 product/types/budgets retain their executed source; historical failures, whole-checkout INCOMPLETE and human UX 0/5 remain unchanged.",
+              "retainedReview": {
+                "source": "68db7c608257eb729f5e8d29a776049b50337115",
+                "criteriaAudit": "../evidence/criteria-audit-r4.json",
+                "status": "TECHNICAL_ACCEPTANCE_WITHIN_PROFILE"
+              },
+              "scopeReuse": "../evidence/r10-source-reuse.json",
+              "finalCandidateQualification": {
+                "source": "1a19ab489d100e296910e2679aad4929b9de728e",
+                "details": "../evidence/criteria-audit-r10.json#/finalCandidate",
+                "unchangedProductSource": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+                "productTypes": "R8_PASS_REUSED_BY_SCOPE",
+                "budgets": "R8_PASS_DECLARED_PROFILE_REUSED_BY_IDENTICAL_CORPUS",
+                "priorE2ETypes": "R9_PASS_COMPLETE_E2E_PROGRAM",
+                "priorVisual": "R9_AUTOMATION_PASS_52_IMAGES_REVIEWED_ASSOCIATION_FRAMING_GAP",
+                "e2eTypes": "PASS_R10_COMPLETE_E2E_PROGRAM",
+                "visual": "PASS_R10_AUTOMATION_AND_REQUESTED_VISUAL_SCOPE",
+                "visualReceipt": "../evidence/r10-visual-review.json",
+                "visualReceiptSha256": "63f4807936340e8dd5f7333d988f099b409f8e7bb6b4a0c95f9d2f8f50943907"
+              },
+              "historicalCandidateReview": {
+                "source": "4905f01b3e535129894834ba5c9b7aad880d997d",
+                "audit": "../evidence/criteria-audit-r9.json",
+                "visualStatus": "REVIEW_COMPLETE_WITH_CAPTURE_COVERAGE_GAP"
+              }
+            },
+            "finalQualification": "../evidence/r24-final-qualification.json",
+            "campaignAcceptanceGranted": false,
+            "currentCandidate": {
+              "round": "R24",
+              "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+              "tree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+              "sourcePublished": true,
+              "state": "PUBLISHED_SOURCE_WITH_SCOPED_GATES_NORMAL_BENCHMARK_FINAL_INCOMPLETE",
+              "productChanges": [
+                "R23 builds the review dependency graph on first required blast, at most once per invocation.",
+                "R23 uses native SHA-256 only as the private fresh-byte cache discriminator; the public canonical digest is unchanged.",
+                "R24 promotes the exact 24-file R23 artifact; only generated surface.js differs from the prior committed output."
+              ],
+              "qualificationRule": "Each gate remains bound to its executed source or the exact unchanged scope documented by the R24 audit. The normal R24 terminal review is FINAL_INCOMPLETE / NOT_CERTIFIED with 68/306 observations, a first-selection-warmup visibility failure, and no measured selection. This documentary consolidation is published and does not grant campaign acceptance.",
+              "protocolChanged": false,
+              "budgetsChanged": false,
+              "campaignAcceptanceGranted": false
+            },
+            "draftConsolidation": {
+              "status": "PUBLISHED_SOURCE_BOUND_RECORD",
+              "published": true,
+              "acceptedAsCurrentRecord": true,
+              "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+              "preparedAt": "2026-12-02T02:31:16.986752+00:00",
+              "owner": "/root",
+              "requiredNextStep": "Qualify the minimal correction for the observed R24 inspector visibility failure and investigate the remaining loading cost, preserving the fixed performance protocol and historical evidence.",
+              "limit": "This published documentary consolidation preserves each technical receipt and its scope. It does not grant campaign acceptance, certify incomplete performance or record merge/deployment."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "latestTechnicalCheckpoint": {
+    "round": "R28",
+    "status": "SOURCE_SCOPED_RESULTS_RECORDED_NOT_CAMPAIGN_ACCEPTANCE",
+    "productCodeSource": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+    "productCodeTree": "ac260868f0f809146649031dfe790207e5cf8f68",
+    "documentaryBasis": "7db20fb07d19509c19d1ca9a2d76ec46085775bd",
+    "checkpoint": "../evidence/r28-recovery-checkpoint.json",
+    "reconciliation": "../evidence/r28-registry-reconciliation.json",
+    "sourceBindings": "../evidence/r28-registry-reconciliation.json#/sourceBindings",
+    "wholeCheckout": {
+      "source": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+      "snapshot": "e8ff67da4367473cf54a6b74162a0a42ecef20c6",
+      "runId": 46907535052,
+      "plannedSamples": 306,
+      "observedSamples": 306,
+      "repeats": 3,
+      "qualification": "NOT_CERTIFIED",
+      "status": "COMPLETE_REVIEWED_NOT_CERTIFIED",
+      "record": "../evidence/r28-recovery-checkpoint.json#/normalBenchmark",
+      "protocol": "../evidence/performance-protocol.json",
+      "protocolChanged": false,
+      "budgetsChanged": false,
+      "scope": "Executed normal source985 and fixed corpus only; includes automation/assertion/capture overhead. A reviewed editorial-only delta may retain this source-scoped result without claiming a fresh measurement of the containing tree."
+    },
+    "nativeFrameFollowup": "../evidence/r28-frame-timeout-followup.json",
+    "scope": "R28 results remain bound to their executed source and snapshot. Normal source985 has a complete 306-observation collection and is NOT_CERTIFIED. Capture, integration, frame instrumentation and native-cache diagnostics have separate sources and limits. This documentary view does not grant any work-package criterion, replay historical journeys, or claim a fresh measurement of this containing tree. Reviewed editorial-only changes may retain evidence for the fixed agreed corpus and unchanged runtime under PLAN15/17/19; R28 remains NOT_CERTIFIED because of its recorded budget results, not because documents were published.",
+    "campaignAcceptance": "IN_PROGRESS",
+    "campaignAcceptanceGranted": false,
+    "globalAcceptance": "NOT_GRANTED",
+    "C05": "NOT_VERIFIABLE",
+    "humanSessions": {
+      "recorded": 0,
+      "required": 5,
+      "protocolChanged": false
+    },
+    "RES05": "NORMAL_COMPLETE_TARGETS_UNMET_NOT_CERTIFIED",
+    "RES06": "REGISTRIES_RECONCILED_FULL_SUPPORT_BUNDLE_PENDING",
+    "destinationMerge": "PENDING_NOT_PERFORMED",
+    "deployRecorded": false,
+    "types": {
+      "historicalR25": {
+        "executedSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+        "runId": 46802249780,
+        "snapshot": "6ae0dfe770a580f7b959e5e918db2d2b7efbc9c6",
+        "passed": 3,
+        "failed": 0,
+        "record": "../evidence/r25-types-review.json"
+      }
+    }
+  },
+  "draftConsolidation": {
+    "status": "NEW_DOCUMENTARY_RECONCILIATION_RECORD",
+    "basis": "7db20fb07d19509c19d1ca9a2d76ec46085775bd",
+    "record": "../evidence/r28-registry-reconciliation.json",
+    "scope": "Eight JSON registries and a RESUME preface reconciled to the published checkpoint; no recovery or publication claim for the lost 47-file draft or the complete support bundle.",
+    "publication": "The containing commit records this candidate; branch adoption and PR state are not asserted here.",
+    "remaining": "Unmet performance and external acceptance, full support-bundle restoration, and separately authorized destination integration remain open."
+  },
+  "historicalTechnicalCheckpoints": [
+    {
+      "round": "R24",
+      "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "preservedAt": "2026-12-02T04:22:04.722102+00:00",
+      "record": {
+        "round": "R24",
+        "recordedAt": "2026-12-02T02:46:52.677345+00:00",
+        "reviewer": "/root/atlas_genesis_route",
+        "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+        "sourceTree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+        "status": "SOURCE_BOUND_EVIDENCE_RECORDED_NORMAL_BENCHMARK_FINAL_INCOMPLETE",
+        "checkpoint": "../evidence/continuation-qualification.json#/latestTechnicalCheckpoint",
+        "finalQualification": "../evidence/r24-final-qualification.json",
+        "criteriaAudit": "../evidence/r24-source-reuse-audit.json",
+        "scopeReuse": "../evidence/r24-source-reuse-audit.json",
+        "native": {
+          "executedSource": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+          "snapshot": "b503fc118b107697e5f391986fac1782d8cdb1ee",
+          "runId": 46787827795,
+          "passed": 4594,
+          "skipped": 17,
+          "todo": 3,
+          "failed": 0,
+          "typecheck": "PASS",
+          "guardsPassed": 13,
+          "record": "../evidence/r23-native-quality-review.json",
+          "reuse": "Exact complete native packages tree R23 to R24; generated bundle qualified separately in R24."
+        },
+        "producer": {
+          "executedSource": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+          "snapshot": "e295dd2d9cbf9b37c058d54c1b8fbe7dd3aa6192",
+          "runId": 46787838274,
+          "outputs": 24,
+          "record": "../evidence/r23-generated-review.json",
+          "status": "PASS_PROMOTED_VERBATIM"
+        },
+        "boundary": {
+          "executedSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+          "snapshot": "dafe0209d646be431c500281fe510c55208647d7",
+          "runId": 46789404634,
+          "passed": 6,
+          "failed": 0,
+          "assertions": 203,
+          "outputs": 24,
+          "record": "../evidence/r24-boundary-review.json"
+        },
+        "types": {
+          "executedSource": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+          "snapshot": "3c7785b4b63396c43b1835d62d7836419b22435b",
+          "runId": 46783378877,
+          "passed": 3,
+          "failed": 0,
+          "scope": "Three complete wrappers retained by exact consumer/config/declaration inputs; no fresh R24 type run claimed.",
+          "record": "../evidence/r22-types-review.json"
+        },
+        "measurement": {
+          "executedSource": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+          "snapshot": "bbc3fca3566b930efa488750f1d192f343131215",
+          "runId": 46783388474,
+          "passed": 1,
+          "failed": 0,
+          "qualification": "SYNTHETIC_INSTRUMENTATION_ONLY_NOT_PERFORMANCE",
+          "reuse": "Exact helper/fixture/UI inputs from R22 to R24.",
+          "record": "../evidence/r22-measurement-review.json"
+        },
+        "wholeCheckout": {
+          "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+          "snapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
+          "runId": 46793990336,
+          "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46793990336",
+          "status": "FINAL_INCOMPLETE",
+          "qualification": "NOT_CERTIFIED",
+          "plannedSamples": 306,
+          "terminalReviewCompleted": true,
+          "record": "../evidence/r24-performance-review.json",
+          "recordState": "TERMINAL_REVIEWED_PUBLISHED_SOURCE_BOUND",
+          "protocolChanged": false,
+          "budgetsChanged": false,
+          "limit": "R24 is FINAL_INCOMPLETE / NOT_CERTIFIED: 68 observed of 306 planned, no failed measured samples and 238 not attempted. The first selection warmup failed inspector visibility; two repeats did not run. Partial repeat 0 p95 values are retained without discards, not campaign certification or proof of actual paint exceeding a target. Native cleanup/source-store preservation is confirmed only for repeat 0. C05 remains NOT_VERIFIABLE and humans 0/5.",
+          "runConclusion": "failure",
+          "attemptedSamples": 68,
+          "observedSamples": 68,
+          "failedSamples": 0,
+          "notAttemptedSamples": 238,
+          "formalSummary": {
+            "passed": 0,
+            "failed": 1,
+            "didNotRun": 2,
+            "flaky": 0
+          },
+          "completedSampleRepeats": 0,
+          "attemptedRepeatIndices": [
+            0
+          ],
+          "firstWarmupFailure": {
+            "stage": "first local-selection warmup, before any measured selection sample",
+            "object": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+            "assertion": "inspector.toBeInViewport({ratio:0.5})",
+            "expectedMinimumRatio": 0.5,
+            "observedInspectorRatio": 0.3390847146511078,
+            "selectedCardRatio": 0.9952256679534912,
+            "timeoutMs": 10000,
+            "cssCauseEstablishedByThisReceipt": false
+          },
+          "partialP95": {
+            "basis": "repeatEachIndex 0 only; nearest-rank rank 33 of 34; not an aggregate campaign certification",
+            "repeatEachIndex": 0,
+            "indexedFirstUsefulMap": {
+              "observed": 34,
+              "budgetP95ms": 2000,
+              "usefulBitmapReceiptP95ms": 6873.20000000007
+            },
+            "cachedScope": {
+              "observed": 34,
+              "budgetP95ms": 500,
+              "usefulBitmapReceiptP95ms": 741.3000000000466
+            },
+            "localSelection": {
+              "observed": 0,
+              "budgetP95ms": 100,
+              "usefulBitmapReceiptP95ms": null
+            },
+            "qualification": "NOT_CERTIFIED"
+          },
+          "nativeCleanupConfirmedRepeatIndices": [
+            0
+          ],
+          "cleanup": {
+            "originalStorePreserved": true,
+            "trackedSourcesPreserved": true,
+            "onlyGeneratedIndexRemoved": true
+          },
+          "sourceStoreHashesVerified": true,
+          "clockAndBitmapIntegrity": "68 VERIFIED; ZERO DIVERGENCES",
+          "bitmapUsefulness": "68 MAP OBSERVATIONS REVIEWED USEFUL THROUGH 3 EXACT SHA256 GROUPS; NO MEASURED SELECTION"
+        },
+        "scope": "Historical criteria and representative proofs retain their original executed sources and limits. R23 native 4594 PASS and the R24 generated build/read gate qualify the changed read scope; the R24 audit proves exact R22 type/helper inputs and retained UI composition. No new full browser matrix, complete-campaign p95 certification, C05 result, human acceptance or destination merge is claimed. This published record preserves those limits.",
+        "C05": "NOT_VERIFIABLE",
+        "external": {
+          "gate": "AT2-UX-FIND",
+          "recordedParticipants": 0,
+          "plannedParticipants": 5,
+          "protocol": "../UX-FIND.md"
+        },
+        "RES05": "PENDING_NORMAL_R24_FINAL_INCOMPLETE_NOT_CERTIFIED",
+        "RES06": "CLOSED_DOCUMENTATION_R24_SOURCE_BOUND_CONSOLIDATION",
+        "destinationMerge": "PENDING",
+        "deployRecorded": false,
+        "integrationPreflight": "../evidence/r24-integration-preflight.json",
+        "campaignAcceptance": "IN_PROGRESS",
+        "campaignAcceptanceGranted": false,
+        "currentCandidate": {
+          "round": "R24",
+          "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+          "tree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+          "sourcePublished": true,
+          "state": "PUBLISHED_SOURCE_WITH_SCOPED_GATES_NORMAL_BENCHMARK_FINAL_INCOMPLETE",
+          "productChanges": [
+            "R23 builds the review dependency graph on first required blast, at most once per invocation.",
+            "R23 uses native SHA-256 only as the private fresh-byte cache discriminator; the public canonical digest is unchanged.",
+            "R24 promotes the exact 24-file R23 artifact; only generated surface.js differs from the prior committed output."
+          ],
+          "qualificationRule": "Each gate remains bound to its executed source or the exact unchanged scope documented by the R24 audit. The normal R24 terminal review is FINAL_INCOMPLETE / NOT_CERTIFIED with 68/306 observations, a first-selection-warmup visibility failure, and no measured selection. This documentary consolidation is published and does not grant campaign acceptance.",
+          "protocolChanged": false,
+          "budgetsChanged": false,
+          "campaignAcceptanceGranted": false
+        },
+        "draftConsolidation": {
+          "status": "PUBLISHED_SOURCE_BOUND_RECORD",
+          "published": true,
+          "acceptedAsCurrentRecord": true,
+          "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+          "preparedAt": "2026-12-02T02:31:16.986752+00:00",
+          "owner": "/root",
+          "requiredNextStep": "Qualify the minimal correction for the observed R24 inspector visibility failure and investigate the remaining loading cost, preserving the fixed performance protocol and historical evidence.",
+          "limit": "This published documentary consolidation preserves each technical receipt and its scope. It does not grant campaign acceptance, certify incomplete performance or record merge/deployment."
+        }
+      }
+    }
+  ],
+  "updatedAt": "2026-12-02"
+}

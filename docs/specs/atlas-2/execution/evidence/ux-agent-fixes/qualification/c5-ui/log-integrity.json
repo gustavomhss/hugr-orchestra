@@ -1,0 +1,20 @@
+{
+  "logs": [
+    {
+      "file": "test-job-145509091917.log",
+      "alias": "test-job.log",
+      "sha256": "5956722488b0ffe2689b2c9f0adddd84b5ac89c90604c5e8ec6e219d27069fe8",
+      "bytes": 168087
+    },
+    {
+      "file": "cleanup-job-145511074383.log",
+      "alias": "cleanup-job.log",
+      "sha256": "20a27fc314c97f97d7e3cfa16bc50f52867b4ab82436ba93dc94aff263403b11",
+      "bytes": 2298
+    }
+  ],
+  "checkoutShaObserved": "994b780f48312539087014d8cad137b6104120f6",
+  "omniNonceRecorded": true,
+  "omniPositiveControlVerdictLines": [],
+  "omniQualification": "No positive-control verdict line is present after the failed test command; not claimed as passed."
+}

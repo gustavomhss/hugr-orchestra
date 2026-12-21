@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "kind": "r32-native-browser-independent-review",
+  "source": "7a0c00f6aa12ce8059bc4876e9130c68b26e9a02",
+  "snapshot": "9253bc4d8dd914ca6509eb1834ff505623846509",
+  "run": 47023015198,
+  "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47023015198",
+  "artifactId": 15681965938,
+  "artifactSha256": "aa40d2e95227f64d88c8b180a25ecfdfcaf5c202ff88f3d465c5050e9e12c1d8",
+  "collection": "COMPLETE_SOURCE_BOUND_EVIDENCE",
+  "population": {
+    "planned": 306,
+    "observed": 306,
+    "failed": 0,
+    "eventTimingPlanned": 204,
+    "eventTimingQualified": 204,
+    "inconclusive": 0,
+    "missing": 0,
+    "bitmapReferences": 306,
+    "uniquePngs": 12,
+    "uniquePngsReviewed": 12
+  },
+  "checks": {
+    "originalAudit": {
+      "total": 5353,
+      "passed": 5353,
+      "failed": []
+    },
+    "additionalExactChecks": 321,
+    "additionalFailed": []
+  },
+  "corpus": {
+    "catalogObjects": 21251,
+    "catalogEdges": 69809,
+    "indexedDocuments": 8749,
+    "manifestId": "fc1e14d2d58d9dc822d2f4ff59366598f858327cdd12f946af42efab5cbe5dae",
+    "sameAcrossRepeats": true,
+    "codeIndexConsistency": "mixed",
+    "missingKnowledgeProjection": true,
+    "limitationsPreserved": [
+      "independent-domain-reads-not-a-single-revision-proof",
+      "code-index-source-revision-unavailable",
+      "own-snapshot-missing",
+      "missing:.atlas/policy.json",
+      "missing:.atlas/projection.json",
+      "missing:.atlas/staging.json",
+      "missing:OWN-SNAPSHOT.json",
+      "missing:TERRITORY-CATALOG.json"
+    ]
+  },
+  "operations": {
+    "localSelection": {
+      "planned": 102,
+      "attempted": 102,
+      "observed": 102,
+      "failed": 0,
+      "budgetP95ms": 100,
+      "bitmapReceiptMs": {
+        "count": 102,
+        "minimum": 399.0999999998603,
+        "p50NearestRank": 467.19999999995343,
+        "p95NearestRank": 510.9000000001397,
+        "maximum": 627.7999999998137
+      },
+      "domObservationMs": {
+        "count": 102,
+        "minimum": 233.80000000004657,
+        "p50NearestRank": 249.19999999995343,
+        "p95NearestRank": 275.69999999995343,
+        "maximum": 385.5999999999767
+      },
+      "postDomReceiptMs": {
+        "count": 102,
+        "minimum": 159.29999999981374,
+        "p50NearestRank": 220.69999999995343,
+        "p95NearestRank": 233.5,
+        "maximum": 368.0999999998603
+      },
+      "bitmapNumericalState": "NOT_CERTIFIED",
+      "eventTiming": {
+        "records": 102,
+        "qualified": 102,
+        "inconclusive": 0,
+        "missingRecord": 0,
+        "issues": {},
+        "completePopulation": true,
+        "qualifiedP95LowerMs": 188,
+        "qualifiedP95UpperMs": 196,
+        "budgetNumericalState": "NOT_CERTIFIED"
+      }
+    },
+    "cachedScope": {
+      "planned": 102,
+      "attempted": 102,
+      "observed": 102,
+      "failed": 0,
+      "budgetP95ms": 500,
+      "bitmapReceiptMs": {
+        "count": 102,
+        "minimum": 363.5,
+        "p50NearestRank": 382.4000000000233,
+        "p95NearestRank": 462.20000000006985,
+        "maximum": 521.1999999999534
+      },
+      "domObservationMs": {
+        "count": 102,
+        "minimum": 207.70000000018626,
+        "p50NearestRank": 220.90000000002328,
+        "p95NearestRank": 241.90000000002328,
+        "maximum": 316.69999999995343
+      },
+      "postDomReceiptMs": {
+        "count": 102,
+        "minimum": 147.0999999998603,
+        "p50NearestRank": 166.0,
+        "p95NearestRank": 217.80000000004657,
+        "maximum": 252.90000000002328
+      },
+      "bitmapNumericalState": "COMPLETE_UPPER_BOUND_WITHIN_TARGET",
+      "eventTiming": {
+        "records": 102,
+        "qualified": 102,
+        "inconclusive": 0,
+        "missingRecord": 0,
+        "issues": {},
+        "completePopulation": true,
+        "qualifiedP95LowerMs": 212,
+        "qualifiedP95UpperMs": 220,
+        "budgetNumericalState": "COMPLETE_BROWSER_INTERVAL_WITHIN_TARGET"
+      }
+    },
+    "indexedFirstUsefulMap": {
+      "planned": 102,
+      "attempted": 102,
+      "observed": 102,
+      "failed": 0,
+      "budgetP95ms": 2000,
+      "bitmapReceiptMs": {
+        "count": 102,
+        "minimum": 3122.8000000000466,
+        "p50NearestRank": 3248,
+        "p95NearestRank": 3574.899999999907,
+        "maximum": 3623
+      },
+      "domObservationMs": {
+        "count": 102,
+        "minimum": 2952.2000000001863,
+        "p50NearestRank": 3105,
+        "p95NearestRank": 3412.5999999999767,
+        "maximum": 3469.8000000000466
+      },
+      "postDomReceiptMs": {
+        "count": 102,
+        "minimum": 121.80000000004657,
+        "p50NearestRank": 141.4000000001397,
+        "p95NearestRank": 206.80000000004657,
+        "maximum": 288.5
+      },
+      "bitmapNumericalState": "NOT_CERTIFIED"
+    }
+  },
+  "verdicts": {
+    "localSelection": "NOT_CERTIFIED_P95_EVENT_INTERVAL_188_TO_196_MS_EXCEEDS_100_MS_WITH_PROBE_OVERHEAD_INCLUDED",
+    "cachedScope": "SCOPED_NUMERICAL_SUPPORT_P95_BROWSER_INTERVAL_212_TO_220_MS_AND_BITMAP_UPPER_BOUND_462_2_MS_WITHIN_500_MS",
+    "indexedFirstUsefulMap": "NOT_CERTIFIED_BITMAP_P95_3574_9_MS_OVER_2000_MS_NO_PAINT_METRIC",
+    "globalPerformance": "NOT_CERTIFIED",
+    "humanAcceptance": "NOT_PERFORMED"
+  },
+  "eventDecomposition": {
+    "localSelection": {
+      "inputDelayMs": {
+        "count": 102,
+        "minimum": 1.3999999999068677,
+        "p50NearestRank": 1.5999999998603016,
+        "p95NearestRank": 1.8000000000465661,
+        "maximum": 4.5
+      },
+      "processingMs": {
+        "count": 102,
+        "minimum": 85.5,
+        "p50NearestRank": 92.0,
+        "p95NearestRank": 113.89999999990687,
+        "maximum": 153.29999999993015
+      },
+      "remainderCenterMs": {
+        "count": 102,
+        "minimum": 66.70000000006985,
+        "p50NearestRank": 74.19999999995343,
+        "p95NearestRank": 82.69999999995343,
+        "maximum": 94.0
+      },
+      "remainderLowerMs": {
+        "count": 102,
+        "minimum": 62.70000000006985,
+        "p50NearestRank": 70.19999999995343,
+        "p95NearestRank": 78.69999999995343,
+        "maximum": 90.0
+      },
+      "remainderUpperMs": {
+        "count": 102,
+        "minimum": 70.70000000006985,
+        "p50NearestRank": 78.19999999995343,
+        "p95NearestRank": 86.69999999995343,
+        "maximum": 98.0
+      },
+      "durationMs": {
+        "count": 102,
+        "minimum": 160,
+        "p50NearestRank": 168,
+        "p95NearestRank": 192,
+        "maximum": 248
+      }
+    },
+    "cachedScope": {
+      "inputDelayMs": {
+        "count": 102,
+        "minimum": 1.4000000001396984,
+        "p50NearestRank": 1.6000000000931323,
+        "p95NearestRank": 1.8000000000465661,
+        "maximum": 2.1000000000931323
+      },
+      "processingMs": {
+        "count": 102,
+        "minimum": 118.0,
+        "p50NearestRank": 125.10000000009313,
+        "p95NearestRank": 131.9000000001397,
+        "maximum": 149.29999999981374
+      },
+      "remainderCenterMs": {
+        "count": 102,
+        "minimum": 65.70000000018626,
+        "p50NearestRank": 74.5,
+        "p95NearestRank": 82.40000000002328,
+        "maximum": 93.59999999997672
+      },
+      "remainderLowerMs": {
+        "count": 102,
+        "minimum": 61.700000000186265,
+        "p50NearestRank": 70.5,
+        "p95NearestRank": 78.40000000002328,
+        "maximum": 89.59999999997672
+      },
+      "remainderUpperMs": {
+        "count": 102,
+        "minimum": 69.70000000018626,
+        "p50NearestRank": 78.5,
+        "p95NearestRank": 86.40000000002328,
+        "maximum": 97.59999999997672
+      },
+      "durationMs": {
+        "count": 102,
+        "minimum": 192,
+        "p50NearestRank": 200,
+        "p95NearestRank": 216,
+        "maximum": 232
+      }
+    },
+    "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts": {
+      "inputDelayMs": {
+        "count": 51,
+        "minimum": 1.3999999999068677,
+        "p50NearestRank": 1.5,
+        "p95NearestRank": 2.5,
+        "maximum": 4.5
+      },
+      "processingMs": {
+        "count": 51,
+        "minimum": 88.5999999998603,
+        "p50NearestRank": 93.59999999997672,
+        "p95NearestRank": 116.90000000002328,
+        "maximum": 153.29999999993015
+      },
+      "remainderCenterMs": {
+        "count": 51,
+        "minimum": 66.70000000006985,
+        "p50NearestRank": 74.30000000004657,
+        "p95NearestRank": 84.4000000001397,
+        "maximum": 94.0
+      },
+      "remainderLowerMs": {
+        "count": 51,
+        "minimum": 62.70000000006985,
+        "p50NearestRank": 70.30000000004657,
+        "p95NearestRank": 80.4000000001397,
+        "maximum": 90.0
+      },
+      "remainderUpperMs": {
+        "count": 51,
+        "minimum": 70.70000000006985,
+        "p50NearestRank": 78.30000000004657,
+        "p95NearestRank": 88.4000000001397,
+        "maximum": 98.0
+      },
+      "durationMs": {
+        "count": 51,
+        "minimum": 160,
+        "p50NearestRank": 176,
+        "p95NearestRank": 192,
+        "maximum": 248
+      }
+    },
+    "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts": {
+      "inputDelayMs": {
+        "count": 51,
+        "minimum": 1.3999999999068677,
+        "p50NearestRank": 1.5999999998603016,
+        "p95NearestRank": 1.7999999999301508,
+        "maximum": 1.900000000023283
+      },
+      "processingMs": {
+        "count": 51,
+        "minimum": 85.5,
+        "p50NearestRank": 90.89999999990687,
+        "p95NearestRank": 108.89999999990687,
+        "maximum": 113.89999999990687
+      },
+      "remainderCenterMs": {
+        "count": 51,
+        "minimum": 67.30000000004657,
+        "p50NearestRank": 74.19999999995343,
+        "p95NearestRank": 82.59999999997672,
+        "maximum": 86.80000000004657
+      },
+      "remainderLowerMs": {
+        "count": 51,
+        "minimum": 63.300000000046566,
+        "p50NearestRank": 70.19999999995343,
+        "p95NearestRank": 78.59999999997672,
+        "maximum": 82.80000000004657
+      },
+      "remainderUpperMs": {
+        "count": 51,
+        "minimum": 71.30000000004657,
+        "p50NearestRank": 78.19999999995343,
+        "p95NearestRank": 86.59999999997672,
+        "maximum": 90.80000000004657
+      },
+      "durationMs": {
+        "count": 51,
+        "minimum": 160,
+        "p50NearestRank": 168,
+        "p95NearestRank": 184,
+        "maximum": 184
+      }
+    }
+  },
+  "firstMapDiagnostic": {
+    "snapshotStartMs": {
+      "count": 102,
+      "minimum": 533.3999999999069,
+      "p50NearestRank": 609,
+      "p95NearestRank": 682.1000000000931,
+      "maximum": 798.9000000000233
+    },
+    "snapshotRequestStartMs": {
+      "count": 102,
+      "minimum": 585.9000000000233,
+      "p50NearestRank": 632.2000000000698,
+      "p95NearestRank": 686.9000000000233,
+      "maximum": 807.6000000000931
+    },
+    "snapshotTTFBms": {
+      "count": 102,
+      "minimum": 1253.8999999999069,
+      "p50NearestRank": 1342.2000000001863,
+      "p95NearestRank": 1485.6999999999534,
+      "maximum": 1561.6000000000931
+    },
+    "snapshotDurationMs": {
+      "count": 102,
+      "minimum": 1357.1999999999534,
+      "p50NearestRank": 1440.0999999999767,
+      "p95NearestRank": 1580.1000000000931,
+      "maximum": 1662.6999999999534
+    },
+    "snapshotResponseEndMs": {
+      "count": 102,
+      "minimum": 1939.0999999998603,
+      "p50NearestRank": 2052.899999999907,
+      "p95NearestRank": 2271.3000000000466,
+      "maximum": 2344.8000000000466
+    },
+    "snapshotBodyTransferMs": {
+      "count": 102,
+      "minimum": 49.0,
+      "p50NearestRank": 74.0,
+      "p95NearestRank": 110.59999999997672,
+      "maximum": 124.80000000004657
+    },
+    "responseEndToDomObservationMs": {
+      "count": 102,
+      "minimum": 922.1999999999534,
+      "p50NearestRank": 1051.3000000000466,
+      "p95NearestRank": 1343.0,
+      "maximum": 1357.7000000001863
+    }
+  },
+  "findings": [
+    {
+      "state": "OBSERVED",
+      "finding": "All 102 local selections have a browser interval whose lower bound exceeds 100 ms. Screenshot delivery is outside this clock, but synchronous probe work is inside; product-only latency remains unallocated."
+    },
+    {
+      "state": "OBSERVED",
+      "finding": "All 102 first-map navigations include one recorded snapshot response of 21,250,701 decoded bytes. Snapshot TTFB p95 is 1485.7 ms; responseEnd p95 is 2271.3 ms from navigation; responseEnd-to-DOM-observation p95 is 1343.0 ms. These are diagnostics, not paint or a complete network trace."
+    },
+    {
+      "state": "STATIC_CANDIDATE_NOT_CAUSALLY_TIMED",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-relations.tsx",
+      "symbol": "ExplorerObjectRelations.adjacent",
+      "finding": "Each selectedId change filters all native edges using the existing depends-on/XOR predicate, then maps adjacent edges. It is constructed even while its details element is closed; explorer.tsx passes the full catalog. Solid store proxies may add reactive reads. No measured duration is assigned to this code yet."
+    },
+    {
+      "state": "INSTRUMENTATION_LIMITATION",
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-event-timing.ts",
+      "symbol": "read / geometry / bubble / MutationObserver",
+      "finding": "The synchronous bubble read walks DOM/CSS geometry for five elements and ancestors; getBoundingClientRect/getComputedStyle may force layout. The MutationObserver also re-reads after mutations. Thus processing and remainder include probe costs."
+    },
+    {
+      "state": "STATIC_FIRST_MAP_CANDIDATES_ONLY",
+      "finding": "Snapshot JSON serialization/parsing, controller comparison, construction of the catalog model, proxy access and layout are possible contributors. Resource timings do not isolate them, and no speculative product patch is justified by this run."
+    }
+  ],
+  "nextExperiment": {
+    "status": "LOCAL_ENTRY_PREPARED_SEPARATELY_FOR_PARENT_REVIEW",
+    "sourceBase": "aa86de4d203472da3dfe06d972c1925a54cdd77e",
+    "entry": "packages/app-shell/e2e/orchestra/atlas-browser-profile.spec.ts",
+    "scope": "One native preparation; same two selected IDs; six warmups and twelve diagnostic clicks with the original probe; 1 ms CDP CPU sampling plus timeline trace and saved loaded scripts/maps when advertised.",
+    "interpretation": "Attribute CPU and layout to product adjacency/reactivity/map measurement versus synchronous probe. No p95 or acceptance from twelve observations; no new 306-sample population at this diagnostic step.",
+    "configuration": "Existing production config/repeat1 because the existing performance runner fixes repeat3; no allow-list, environment override, skip or build change."
+  },
+  "preservation": {
+    "nativeCleanup": "All three receipts preserve original store/tracked sources and remove only generated index; process exits 0 with no signal or stdio cutoff.",
+    "receipts": "Every original byte is retained; missing/mixed/inconclusive fields are not rewritten.",
+    "historicalComparison": "Additional instrumentation changes overhead; no direct product-speedup claim versus R30.",
+    "budgets": {
+      "localSelection": 100,
+      "cachedScope": 500,
+      "indexedFirstUsefulMap": 2000
+    }
+  },
+  "limits": [
+    "Scope-specific result only; not global, human, INP, physical-display or final-asynchronous-frame acceptance.",
+    "Browser Event Timing is rounded in 8 ms quanta; retain the full ±4 ms interval.",
+    "No filtered-success percentile or missing-as-zero treatment.",
+    "Resource buffer completeness was not observed.",
+    "All product, build, tests and generation ran only on Linux Actions. Local work was offline review, hashes, packaging and preparation of an unexecuted diagnostic entry."
+  ]
+}

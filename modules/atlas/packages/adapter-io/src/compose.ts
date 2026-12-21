@@ -46,7 +46,7 @@ import type { DeriveRelationsRun } from "./relation-derive-run.js"
 import { createNegationLeg } from "./negation-source.js"
 import { createTransitionLeg, createTransitionProducer } from "./transition-source.js"
 import { buildTestVacuityFeed, buildTestVacuityLegs } from "./compose-test-vacuity.js"
-import { createVerifyFactLeg } from "./verify-fact-source.js"
+import { bindVerifyFactLeg } from "./verify-fact-source.js"
 import { reverifyStore, makeScopeHasDocs, driftPairsOf, danglingOf, type DocExists } from "./reverify-store.js"
 import { createDiskStore } from "./store.js"
 import { HITS_REL, storeHits } from "./hits-log.js"
@@ -183,7 +183,7 @@ export function composeRuntime(repoPath: string): ComposedRuntime {
   const scipOutput = readScipOrEmpty(scipPath)
   // #99 F1 — the indexer identity the collapsed-local gate trusts, read from the raw dump's
   // `metadata.toolInfo.name` (the frozen `ScipOutput` projection drops it). `undefined` on a missing/foreign
-  // dump ⇒ the heuristic stays OFF (fail-closed). Threaded into BOTH symbol-reverse feeds built below.
+  // dump ⇒ the heuristic stays OFF (fail-closed).
   const indexerName = readScipIndexerName(scipPath)
   // Capture the RAW (unfolded) file tree so the sound-negation `dynamicReach` leg can scan file bytes off the
   // SAME walk `build` folds — no second FS traversal, no divergent view of what the repo contains.
@@ -240,12 +240,12 @@ export function composeRuntime(repoPath: string): ComposedRuntime {
   // dry-run leg (below) ride — never a second store, never a second occupancy notion.
   const draftLeg = createDraft(groundingComputer, buildDraftIncumbentPort(store))
   // THE SOUND-GENESIS PROVEN-FAMILY ORACLE, built ONCE and shared by BOTH `verifyFact` (the CLI's
-  // `atlas verify-fact`) and `reverify` (`atlas verify-store`) below — the ONE production oracle, never a
-  // duplicate that could drift from it.
-  const verifyFactLeg = createVerifyFactLeg(scipOutput, { indexerName })
+  // `atlas verify-fact`) and `reverify` (`atlas verify-store`) below. Reuse the same N0 completeness view
+  // already built for the doors from this composition's SCIP projection and indexer identity.
+  const verifyFactLeg = bindVerifyFactLeg(scipOutput, symbolReverseView)
   // THE ANCHOR-EXISTENCE CHECK (#199 fix-round round 3, tamper binding (d)) — reverifyFact's PROOF that a
   // fact's own anchor names a document the live index actually has, not merely that it stands in the right
-  // RELATION to the witness's scope. Built from the SAME `scipOutput.documents` list `createVerifyFactLeg`
+  // RELATION to the witness's scope. Built from the SAME `scipOutput.documents` list `bindVerifyFactLeg`
   // already iterates for its own `pathByHash` table (`verify-fact-source.ts`) — NO second index build, no
   // new seam, one `Set` over data already in memory.
   const docPaths = new Set(scipOutput.documents.map((d) => d.relativePath))

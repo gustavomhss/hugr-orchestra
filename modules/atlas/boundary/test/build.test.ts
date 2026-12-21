@@ -44,7 +44,10 @@ test("real generator reproduces committed bytes and rejects every generated-file
     const manifest = await Bun.file(path.join(base, "package.json")).json() as {
       exports: Record<string, { types: string; default: string }>
     }
-    const targets = [...new Set(Object.values(manifest.exports).flatMap((entry) => [entry.types, entry.default]))]
+    const targets = [...new Set([
+      ...Object.values(manifest.exports).flatMap((entry) => [entry.types, entry.default]),
+      ...["read", "workspace", "impact", "host"].map((group) => `./src/generated/surface-${group}.d.ts`),
+    ])]
       .map((file) => path.join(base, file))
     expect(targets.length).toBeGreaterThan(0)
     const committed = await Promise.all(targets.map(async (file) => ({

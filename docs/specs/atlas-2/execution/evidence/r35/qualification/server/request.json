@@ -1,0 +1,1 @@
+{"package":"server","directory":"packages/server","packageSelector":"packages/server","runner":"bun","args":["./test/atlas-snapshot-response.test.ts","--timeout","120000"],"env":{}}

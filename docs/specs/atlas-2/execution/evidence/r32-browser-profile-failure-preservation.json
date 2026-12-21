@@ -1,0 +1,16 @@
+{
+  "package": "r32-browser-profile-failure.tar.xz",
+  "bytes": 2160788,
+  "sha256": "aa447d97de917dbc5e9975ac289725af96b9ba605e0be95bc837a793625310c9",
+  "gitBlob": "5dfc7bebb5dfe066c93440f0870627e6837d37dd",
+  "archiveMembers": 50,
+  "originalMembers": 42,
+  "originalBytes": 5648071,
+  "uniqueBlobs": 31,
+  "buildTwiceIdentical": true,
+  "allPackageMembersReopenedAndCompared": true,
+  "restorationScriptExecuted": true,
+  "qualification": "FAILED_ATTEMPT_PRESERVED_NO_CPU_ATTRIBUTION",
+  "restoredAll42MembersByteForByteComparedToOriginalZip": true,
+  "unexpectedRestoredFiles": 0
+}

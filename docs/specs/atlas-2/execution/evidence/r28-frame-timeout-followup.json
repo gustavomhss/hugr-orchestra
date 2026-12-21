@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-frame-job-timeout-followup",
+  "recordNature": "NEW_CONTEMPORANEOUS_OBSERVATION",
+  "observedAt": "2026-12-02T17:44:29Z",
+  "observationWindowUTC": {
+    "start": "2026-12-02T17:44:12Z",
+    "end": "2026-12-02T17:44:29Z"
+  },
+  "runId": 46920971834,
+  "jobId": 143601989125,
+  "source": "7464f71618b101fdaba8e0a2653edf2903ccd47f",
+  "snapshot": "1efe68b976e6ebcceb2f2a31b6a0ab968d2b400a",
+  "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46920971834/job/143601989125",
+  "annotation": {
+    "literal": "The job has exceeded the maximum execution time of 45m0s",
+    "uiSection": "Check run summary / Annotations",
+    "visibleCount": "1 error",
+    "method": "Read the public GitHub job page without signing in; opened Open job annotations and reread the exact visible text during the recorded observation window.",
+    "sourceSurface": "Public GitHub UI, not recovered job logs",
+    "browser": "Cloud browser after the connector rejected the job/annotations URLs and the connected extension lacked originating browser context"
+  },
+  "workflow": {
+    "snapshot": "1efe68b976e6ebcceb2f2a31b6a0ab968d2b400a",
+    "path": ".github/workflows/test-ci.yml",
+    "url": "https://raw.githubusercontent.com/gustavomhss/hugr-orchestra/1efe68b976e6ebcceb2f2a31b6a0ab968d2b400a/.github/workflows/test-ci.yml",
+    "verifiedAt": "2026-12-02T17:38:15.677Z",
+    "job": "test",
+    "line": 28,
+    "setting": "timeout-minutes",
+    "value": 45,
+    "literal": "    timeout-minutes: 45",
+    "evidenceUploadCondition": "always() && steps.request.outputs.runner == 'playwright'"
+  },
+  "finding": "GitHub documents that this job exceeded its configured 45-minute execution limit. This establishes job-budget exhaustion, not which internal stage consumed the time or the initial cause of Run tests failure.",
+  "limits": [
+    "No job logs, native receipts or full-run pixels were recovered by this observation.",
+    "The test's internal failure cause, internal phase, native cleanup, executed sample count and latency percentiles remain unknown.",
+    "No OOM, resource bottleneck or cancellation actor is inferred.",
+    "306 remains the planned sample count, not an observed result.",
+    "The successful separate branch-cleanup job does not establish native cleanup."
+  ],
+  "historicalBoundary": "This new observation supplements the checkpoint at 07561ad06bb18a3d49ddd3ccca6b0097ec032263. Its earlier 17:15 UTC record of an unreadable annotation remains an accurate historical observation and is not rewritten.",
+  "qualification": "INFRASTRUCTURE_OBSERVATION_ONLY_NOT_PERFORMANCE_CERTIFICATION",
+  "actions": {
+    "readOnly": true,
+    "signedIn": false,
+    "rerun": false,
+    "cancel": false,
+    "workflowModified": false
+  }
+}

@@ -63,7 +63,7 @@ export function AgentsSection(props: { server: ServerConnection.Any; directory: 
       <Show
         when={agents().length > 0}
         fallback={
-          <div class="mx-empty">
+          <div class="mx-empty" role="status">
             {language.t(
               store().load.agent === "pending"
                 ? "orchestra.settings.agents.loading"
@@ -78,14 +78,14 @@ export function AgentsSection(props: { server: ServerConnection.Any; directory: 
               <article class="agent mx-card" data-mx-card data-agent={item.agent.name}>
                 <div class="agent-top mx-card-top">
                   <Mark path={marks.agent} />
-                  <b>{item.agent.name}</b>
+                  <b dir="auto" title={item.agent.name}>{item.agent.name}</b>
                   <span class="agent-role">{item.agent.mode}</span>
                 </div>
-                <p class="agent-desc">
+                <p class="agent-desc" dir="auto" title={item.agent.description}>
                   {item.agent.description ?? language.t("orchestra.settings.agents.noDescription")}
                 </p>
                 <div class="mx-meta">
-                  <MxBadge>{item.agent.model?.modelID ?? language.t("orchestra.settings.agents.defaultModel")}</MxBadge>
+                  <MxBadge><bdi dir={item.agent.model?.modelID ? "ltr" : "auto"}>{item.agent.model?.modelID ?? language.t("orchestra.settings.agents.defaultModel")}</bdi></MxBadge>
                   <Show when={item.agent.steps}>
                     {(steps) => <MxBadge>{language.t("orchestra.settings.agents.steps", { count: steps() })}</MxBadge>}
                   </Show>
@@ -102,6 +102,7 @@ export function AgentsSection(props: { server: ServerConnection.Any; directory: 
                     <button
                       type="button"
                       class="mx-btn"
+                      aria-busy={opening()}
                       disabled={opening() || !tabs.ready()}
                       onClick={() => openChat()}
                     >
@@ -169,7 +170,7 @@ export function McpSection(props: { directory: string }) {
       <Show
         when={servers().length > 0}
         fallback={
-          <div class="mx-empty">
+          <div class="mx-empty" role="status">
             <Show when={store().mcp_ready} fallback={language.t("orchestra.settings.mcp.loading")}>
               {language.t("orchestra.settings.mcp.empty")}
               <br />
@@ -181,12 +182,12 @@ export function McpSection(props: { directory: string }) {
         <div class="mx-grid">
           <For each={servers()}>
             {([name, status]) => (
-              <article class="mx-card" data-mx-card data-mcp-name={name} data-status={status.status}>
+              <article class="mx-card settings-mcp-card" data-mx-card data-mcp-name={name} data-status={status.status} aria-busy={!!pending[name] || status.status === "pending"}>
                 <div class="mx-card-top">
                   <Mark path={marks.mcp} />
-                  <h3>{name}</h3>
+                  <h3 dir="auto" title={name}>{name}</h3>
                 </div>
-                <p>{config(name)?.endpoint ?? ("error" in status ? status.error : "")}</p>
+                <p dir={config(name)?.endpoint ? "ltr" : "auto"}>{config(name)?.endpoint ?? ("error" in status ? status.error : "")}</p>
                 <div class="mx-meta">
                   <MxBadge
                     tone={status.status === "connected" ? "good" : status.status === "failed" ? "bad" : undefined}

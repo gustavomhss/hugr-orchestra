@@ -4,6 +4,8 @@
   --radio-group-padding: 2px;
 
   display: inline-flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
 
   [data-slot="radio-group-wrapper"] {
     all: unset;
@@ -17,6 +19,8 @@
     padding: 0;
     position: relative;
     width: fit-content;
+    min-inline-size: 0;
+    max-inline-size: 100%;
   }
 
   &[data-fill] [data-slot="radio-group-wrapper"] {
@@ -79,8 +83,9 @@
   }
 
   [data-slot="radio-group-item-label"] {
+    min-inline-size: 0;
     color: var(--text-weak);
-    cursor: default;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -89,7 +94,7 @@
     font-weight: var(--font-weight-medium);
     flex: 1;
     height: 100%;
-    line-height: 1;
+    line-height: 1.3;
     padding: var(--radio-group-padding);
     position: relative;
     transition:
@@ -121,6 +126,7 @@
   /* Checked state */
   [data-slot="radio-group-item-input"][data-checked] + [data-slot="radio-group-item-label"] {
     color: var(--text-strong);
+    font-weight: var(--font-weight-medium);
   }
 
   /* Hover state: match the inset background (adds subtle density) */
@@ -143,6 +149,14 @@
     opacity: 0.5;
   }
 
+  /* Keep keyboard focus visible even when there is no selected segment. */
+  [data-slot="radio-group-item-input"]:focus-visible
+    + [data-slot="radio-group-item-label"]
+    [data-slot="radio-group-item-control"] {
+    outline: 2px solid var(--v2-border-border-focus, var(--border-focus));
+    outline-offset: -2px;
+  }
+
   /* Focus state */
   [data-slot="radio-group-wrapper"]:has([data-slot="radio-group-item-input"]:focus-visible)
     [data-slot="radio-group-indicator"] {
@@ -156,8 +170,20 @@
   }
 
   /* Vertical orientation */
-  &[aria-orientation="vertical"] [data-slot="radio-group-items"] {
-    flex-direction: column;
+  &[aria-orientation="vertical"] {
+    [data-slot="radio-group-wrapper"],
+    [data-slot="radio-group-items"] {
+      height: auto;
+    }
+
+    [data-slot="radio-group-items"] {
+      flex-direction: column;
+    }
+
+    [data-slot="radio-group-item"] {
+      height: var(--radio-group-height);
+      flex: none;
+    }
   }
 
   /* Small size variant */
@@ -177,6 +203,14 @@
 
   &[data-size="small"][data-pad="normal"] {
     --radio-group-control-padding: 0 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="radio-group-indicator"],
+    [data-slot="radio-group-item-label"],
+    [data-slot="radio-group-item-control"] {
+      transition: none;
+    }
   }
 
   /* Disabled root state */

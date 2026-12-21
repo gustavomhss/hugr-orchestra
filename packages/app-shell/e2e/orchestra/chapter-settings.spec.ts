@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Route } from "@playwright/test"
+import { createHash } from "node:crypto"
 import { mockOrchestraServer } from "../utils/mock-server"
 import type { ModelsExecutionOutput } from "@orchestra/client"
 import { Location } from "@orchestra/schema/location"
@@ -97,13 +98,50 @@ test("a malformed shell list stays in General's shell row, which retries, and th
   await expect(view.locator('[data-action="settings-palette"]')).toBeVisible()
   await expect(view.locator('[data-action="settings-language"]')).toBeVisible()
 
-  await error.getByRole("button", { name: "Try again", exact: true }).click()
+  await page.setViewportSize({ width: 390, height: 740 })
+  const retry = error.getByRole("button", { name: "Try again", exact: true })
+  await expect(retry).toBeVisible()
+  await expect.poll(() => error.evaluate((element) => {
+    const bounds = element.getBoundingClientRect()
+    const control = element.closest('[data-slot="settings-v2-row-control"]')!.getBoundingClientRect()
+    const button = element.querySelector("button")!.getBoundingClientRect()
+    return bounds.width > 0 && bounds.left >= control.left - 1 && bounds.right <= control.right + 1 &&
+      button.width > 0 && button.left >= bounds.left - 1 && button.right <= bounds.right + 1 &&
+      element.scrollWidth <= element.clientWidth + 1
+  })).toBe(true)
+  await retry.press("Enter")
   await expect(error).toHaveCount(0)
+  await page.setViewportSize({ width: 1440, height: 900 })
   const shell = view.locator('[data-action="settings-shell"]')
   await expect(shell).toContainText("Auto (Default)")
   await shell.click()
   await expect(page.getByRole("option", { name: "zsh", exact: true })).toBeVisible()
   await expect(page.getByRole("option", { name: "fish (terminal only)", exact: true })).toBeVisible()
+})
+
+test("Servers restores search focus and keeps long filter text contained", async ({ page }) => {
+  const secondary = "http://127.0.0.1:4196"
+  await setup(page, fixture(), [server, secondary])
+  await page.route(secondary + "/**", (route) => route.fulfill({
+    status: 503, headers: { "access-control-allow-origin": "*" }, json: { name: "FixtureUnavailable" },
+  }))
+  await page.goto("/orchestra/settings?section=servers", { waitUntil: "domcontentloaded" })
+  const view = page.locator('[data-mx-page="settings"]')
+  const search = view.locator(".settings-v2-tab-search input")
+  await expect(search).toBeVisible()
+  const rows = view.locator(".settings-v2-servers-row")
+  await expect(rows.filter({ hasText: "4196" })).toHaveCount(1)
+  await expect(rows.filter({ hasText: "4196" }).locator(".settings-v2-servers-name bdi")).toHaveAttribute("dir", "auto")
+  await page.setViewportSize({ width: 390, height: 740 })
+  await search.fill("unmatched-server-" + "very-long-label-".repeat(18))
+  const status = view.locator(".settings-v2-servers-status")
+  await expect(status).toBeVisible()
+  await expect(status).toHaveAttribute("role", "status")
+  await expect.poll(() => status.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true)
+  await view.locator(".settings-v2-tab-search-clear").press("Enter")
+  await expect(search).toBeFocused()
+  await expect(search).toHaveValue("")
+  await expect(rows.filter({ hasText: "4196" })).toHaveCount(1)
 })
 
 test("General's theme picker offers only Orchestra palettes and recolors the glass without reshaping it", async ({
@@ -177,6 +215,10 @@ test("tool permissions follow the server's rule order, save in place, roll back 
   await setup(page, state)
   await page.goto("/orchestra/settings?section=permissions", { waitUntil: "domcontentloaded" })
   await expect(page.locator(".perm-tool")).toHaveCount(14)
+  const permissionTable = page.locator(".perm-table")
+  await expect(permissionTable).toHaveCount(1)
+  await expect(permissionTable).not.toHaveCSS("box-shadow", "none")
+  await expect(permissionTable.locator(".tdesc").first()).toHaveCSS("overflow-wrap", "anywhere")
   await expect(page.getByText("Server-wide defaults for every agent and repository.", { exact: false })).toBeVisible()
   const group = (tool: string) => page.getByRole("radiogroup", { name: tool, exact: true })
   const radio = (tool: string, action: string) => group(tool).getByRole("radio", { name: action, exact: true })
@@ -482,23 +524,23 @@ test("v2: Disconnect removes stored credentials, confirms removing several, expl
   expect(legacyAuth).toEqual([])
 })
 
-async function setup(page: Page, state: ReturnType<typeof fixture>) {
+async function setup(page: Page, state: ReturnType<typeof fixture>, servers: string[] = []) {
   const models = [
     model("openai", "gpt-5", "GPT-5", 400_000),
     model("openrouter", "claude-sonnet-4", "Claude Sonnet 4", 200_000),
     model("openrouter", "gpt-5", "GPT-5 via OpenRouter", 400_000),
   ]
   await page.addInitScript(
-    ({ server, directory }) => {
+    ({ server, directory, servers }) => {
       localStorage.setItem("language.v1", JSON.stringify({ locale: "en" }))
       localStorage.setItem("settings.v3", JSON.stringify({ general: { shouldDisplayTabsToast: false } }))
       localStorage.setItem(
         "orchestra.global.dat:server",
-        JSON.stringify({ projects: { local: [{ worktree: directory, expanded: true }] } }),
+        JSON.stringify({ list: servers, projects: { local: [{ worktree: directory, expanded: true }] } }),
       )
       localStorage.setItem("orchestra.global.dat:layout", JSON.stringify({ home: { selection: { server, directory } } }))
     },
-    { server, directory },
+    { server, directory, servers },
   )
   // The provider catalog is served below in the V2 shape, with the integrations the list needs.
   await mockOrchestraServer(page, {
@@ -648,3 +690,39 @@ function json(route: Route, body: unknown, status = 200) {
     body: JSON.stringify(body),
   })
 }
+
+test("General previews the selected sound from the real audio asset and saves its identity", async ({ page }, testInfo) => {
+  await setup(page, fixture())
+  await page.goto("/orchestra/settings?section=general", { waitUntil: "domcontentloaded" })
+  const sound = page.locator('[data-mx-page="settings"] [data-action="settings-sounds-agent"] [data-component="select-v2"]')
+  await expect(sound).toHaveText("Staplebops 01")
+  await expect(sound).toBeEnabled()
+
+  const response = page.waitForResponse((response) =>
+    response.request().resourceType() === "media" &&
+    new URL(response.url()).origin === new URL(page.url()).origin &&
+    (/\/assets\/alert-01-[^/]+\.aac$/.test(new URL(response.url()).pathname) ||
+      (testInfo.config.metadata.bundle !== "production" &&
+        /\/assets\/audio\/alert-01\.aac$/.test(new URL(response.url()).pathname))),
+  )
+  await sound.click()
+  const option = page.getByRole("option", { name: "Alert 01", exact: true })
+  await expect(option).toBeVisible()
+  await option.click()
+  await expect(sound).toHaveText("Alert 01")
+  await expect.poll(() => page.evaluate(() => {
+    const settings = JSON.parse(localStorage.getItem("settings.v3") ?? "{}")
+    return { enabled: settings.sounds?.agentEnabled, sound: settings.sounds?.agent }
+  })).toEqual({ enabled: true, sound: "alert-01" })
+
+  const media = await response
+  expect(media.ok()).toBe(true)
+  expect(media.headers()["content-type"]).toMatch(/^audio\//)
+  // Chromium can request a range for playback; fetch the exact observed URL for the complete artifact identity.
+  const resource = await page.request.get(media.url())
+  expect(resource.status()).toBe(200)
+  const bytes = await resource.body()
+  expect(bytes).toHaveLength(6304)
+  expect(createHash("sha1").update("blob " + bytes.length + "\0").update(bytes).digest("hex"))
+    .toBe("dc608d8b1cf7ba3e9b7120ae0e6e3cf34799df1e")
+})

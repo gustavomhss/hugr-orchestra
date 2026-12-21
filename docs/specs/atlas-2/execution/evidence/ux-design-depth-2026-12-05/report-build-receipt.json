@@ -1,0 +1,975 @@
+{
+  "output": "/workspace/scratch/79696ea3bf92/atlas-design-r2/Atlas-Design-Profundo-2026-12-05.html",
+  "bytes": 8245699,
+  "sha256": "c42c3e37f4f90da4008b1ae44e7398ebb92dd05bbf7a4e070b25f5ee593e965f",
+  "documents": [
+    {
+      "id": "estudo",
+      "label": "Estudo aprofundado",
+      "filename": "UX-DESIGN-DEPTH.md",
+      "sha256": "6a37f15425625011e49a5278be5be6fcd63dfcd049c8d3d027568121f63edc44",
+      "bytes": 24069,
+      "counts": {
+        "headings": 28,
+        "tables": 3,
+        "paragraphs": 56,
+        "list_items": 12
+      },
+      "headings": [
+        {
+          "id": "estudo-atlas-estudo-aprofundado-de-experiencia-e-direcao-visual",
+          "level": 1,
+          "title": "Atlas — estudo aprofundado de experiência e direção visual"
+        },
+        {
+          "id": "estudo-1-direcao-recomendada",
+          "level": 2,
+          "title": "1. Direção recomendada"
+        },
+        {
+          "id": "estudo-o-que-esta-rodada-entrega",
+          "level": 3,
+          "title": "O que esta rodada entrega"
+        },
+        {
+          "id": "estudo-2-o-diagnostico-ficou-mais-exigente",
+          "level": 2,
+          "title": "2. O diagnóstico ficou mais exigente"
+        },
+        {
+          "id": "estudo-3-projetar-a-investigacao-completa",
+          "level": 2,
+          "title": "3. Projetar a investigação completa"
+        },
+        {
+          "id": "estudo-entender-uma-area-desconhecida",
+          "level": 3,
+          "title": "Entender uma área desconhecida"
+        },
+        {
+          "id": "estudo-investigar-uma-mudanca",
+          "level": 3,
+          "title": "Investigar uma mudança"
+        },
+        {
+          "id": "estudo-verificar-uma-afirmacao-e-preparar-contexto",
+          "level": 3,
+          "title": "Verificar uma afirmação e preparar contexto"
+        },
+        {
+          "id": "estudo-4-como-a-interface-deve-ganhar-beleza",
+          "level": 2,
+          "title": "4. Como a interface deve ganhar beleza"
+        },
+        {
+          "id": "estudo-proporcao-antes-do-ornamento",
+          "level": 3,
+          "title": "Proporção antes do ornamento"
+        },
+        {
+          "id": "estudo-material-com-funcao",
+          "level": 3,
+          "title": "Material com função"
+        },
+        {
+          "id": "estudo-qualidade-editorial",
+          "level": 3,
+          "title": "Qualidade editorial"
+        },
+        {
+          "id": "estudo-um-acento-principal-por-decisao",
+          "level": 3,
+          "title": "Um acento principal por decisão"
+        },
+        {
+          "id": "estudo-o-cuidado-aparece-no-uso-continuado",
+          "level": 3,
+          "title": "O cuidado aparece no uso continuado"
+        },
+        {
+          "id": "estudo-5-comparacao-das-tres-composicoes",
+          "level": 2,
+          "title": "5. Comparação das três composições"
+        },
+        {
+          "id": "estudo-a-preservar-a-exploracao-elevar-o-leitor",
+          "level": 3,
+          "title": "A — preservar a exploração, elevar o leitor"
+        },
+        {
+          "id": "estudo-b-leitura-editorial-como-centro",
+          "level": 3,
+          "title": "B — leitura editorial como centro"
+        },
+        {
+          "id": "estudo-c-mais-largura-com-um-custo-vertical",
+          "level": 3,
+          "title": "C — mais largura com um custo vertical"
+        },
+        {
+          "id": "estudo-limites-reais-da-comparacao",
+          "level": 3,
+          "title": "Limites reais da comparação"
+        },
+        {
+          "id": "estudo-6-contratos-que-precisam-acompanhar-a-direcao-visual",
+          "level": 2,
+          "title": "6. Contratos que precisam acompanhar a direção visual"
+        },
+        {
+          "id": "estudo-abrir-percorrer-e-entrar-na-leitura",
+          "level": 3,
+          "title": "Abrir, percorrer e entrar na leitura"
+        },
+        {
+          "id": "estudo-historico-com-significado",
+          "level": 3,
+          "title": "Histórico com significado"
+        },
+        {
+          "id": "estudo-camera-retorno-e-espaco",
+          "level": 3,
+          "title": "Câmera, retorno e espaço"
+        },
+        {
+          "id": "estudo-leitura-alvo-e-previa",
+          "level": 3,
+          "title": "Leitura, alvo e prévia"
+        },
+        {
+          "id": "estudo-7-estados-que-precisam-receber-o-mesmo-cuidado",
+          "level": 2,
+          "title": "7. Estados que precisam receber o mesmo cuidado"
+        },
+        {
+          "id": "estudo-8-como-sair-do-estudo-com-uma-interface-melhor",
+          "level": 2,
+          "title": "8. Como sair do estudo com uma interface melhor"
+        },
+        {
+          "id": "estudo-criterios-para-encerrar-o-retrabalho-futuramente",
+          "level": 3,
+          "title": "Critérios para encerrar o retrabalho futuramente"
+        },
+        {
+          "id": "estudo-9-referencias-e-proveniencia",
+          "level": 2,
+          "title": "9. Referências e proveniência"
+        }
+      ]
+    },
+    {
+      "id": "especificacao",
+      "label": "Especificação visual e de interação",
+      "filename": "UX-VISUAL-SPEC.md",
+      "sha256": "8b17cec7a5e3a3b13a73c1702be031c58048564b56e3d6003acab97c1ab6825c",
+      "bytes": 19175,
+      "counts": {
+        "headings": 14,
+        "tables": 7,
+        "paragraphs": 39,
+        "list_items": 6
+      },
+      "headings": [
+        {
+          "id": "especificacao-atlas-especificacao-de-composicao-interacao-e-acabamento",
+          "level": 1,
+          "title": "Atlas — especificação de composição, interação e acabamento"
+        },
+        {
+          "id": "especificacao-1-hierarquia-da-tela",
+          "level": 2,
+          "title": "1. Hierarquia da tela"
+        },
+        {
+          "id": "especificacao-navegacao-e-orientacao",
+          "level": 3,
+          "title": "Navegação e orientação"
+        },
+        {
+          "id": "especificacao-campo-e-objetos",
+          "level": 3,
+          "title": "Campo e objetos"
+        },
+        {
+          "id": "especificacao-leitor-principal",
+          "level": 3,
+          "title": "Leitor principal"
+        },
+        {
+          "id": "especificacao-vocabulario-das-acoes-de-fonte",
+          "level": 3,
+          "title": "Vocabulário das ações de fonte"
+        },
+        {
+          "id": "especificacao-2-orcamento-de-espaco-e-composicao-adaptativa",
+          "level": 2,
+          "title": "2. Orçamento de espaço e composição adaptativa"
+        },
+        {
+          "id": "especificacao-3-tipografia-ritmo-e-materiais",
+          "level": 2,
+          "title": "3. Tipografia, ritmo e materiais"
+        },
+        {
+          "id": "especificacao-4-camera-linhas-e-areas-interativas",
+          "level": 2,
+          "title": "4. Câmera, linhas e áreas interativas"
+        },
+        {
+          "id": "especificacao-5-foco-historico-e-continuidade",
+          "level": 2,
+          "title": "5. Foco, histórico e continuidade"
+        },
+        {
+          "id": "especificacao-6-estados-e-microtexto",
+          "level": 2,
+          "title": "6. Estados e microtexto"
+        },
+        {
+          "id": "especificacao-7-lista-e-leitura-estreita",
+          "level": 2,
+          "title": "7. Lista e leitura estreita"
+        },
+        {
+          "id": "especificacao-8-criterios-de-evidencia-e-aceite",
+          "level": 2,
+          "title": "8. Critérios de evidência e aceite"
+        },
+        {
+          "id": "especificacao-9-decisoes-de-implementacao-delimitadas",
+          "level": 2,
+          "title": "9. Decisões de implementação delimitadas"
+        }
+      ]
+    },
+    {
+      "id": "parecer-direcao",
+      "label": "Direção de arte",
+      "filename": "art-direction/review.md",
+      "sha256": "e446653c7398725f58822be5a0c06b7cf07e40f4d74fbf3af4b2f280aaeded14",
+      "bytes": 29013,
+      "counts": {
+        "headings": 23,
+        "tables": 4,
+        "paragraphs": 59,
+        "list_items": 15
+      },
+      "headings": [
+        {
+          "id": "parecer-direcao-atlas-direcao-de-arte-composicao-e-acabamento-r2",
+          "level": 1,
+          "title": "Atlas — direção de arte, composição e acabamento · R2"
+        },
+        {
+          "id": "parecer-direcao-1-base-metodo-e-limites",
+          "level": 2,
+          "title": "1. Base, método e limites"
+        },
+        {
+          "id": "parecer-direcao-2-critica-visual-por-regiao",
+          "level": 2,
+          "title": "2. Crítica visual por região"
+        },
+        {
+          "id": "parecer-direcao-moldura-localizacao-e-ferramentas",
+          "level": 3,
+          "title": "Moldura, localização e ferramentas"
+        },
+        {
+          "id": "parecer-direcao-campo-do-mapa-e-escala-dos-objetos",
+          "level": 3,
+          "title": "Campo do mapa e escala dos objetos"
+        },
+        {
+          "id": "parecer-direcao-nos-identidade-finalidade-e-peso-material",
+          "level": 3,
+          "title": "Nós: identidade, finalidade e peso material"
+        },
+        {
+          "id": "parecer-direcao-relacoes-e-direcionalidade",
+          "level": 3,
+          "title": "Relações e direcionalidade"
+        },
+        {
+          "id": "parecer-direcao-leitor-do-objeto",
+          "level": 3,
+          "title": "Leitor do objeto"
+        },
+        {
+          "id": "parecer-direcao-lista",
+          "level": 3,
+          "title": "Lista"
+        },
+        {
+          "id": "parecer-direcao-fato-e-fonte",
+          "level": 3,
+          "title": "Fato e fonte"
+        },
+        {
+          "id": "parecer-direcao-responsabilidades",
+          "level": 3,
+          "title": "Responsabilidades"
+        },
+        {
+          "id": "parecer-direcao-preparacao-e-previa",
+          "level": 3,
+          "title": "Preparação e prévia"
+        },
+        {
+          "id": "parecer-direcao-3-materialidade-solidez-sem-espetaculo",
+          "level": 2,
+          "title": "3. Materialidade: solidez sem espetáculo"
+        },
+        {
+          "id": "parecer-direcao-4-anatomia-proposta-e-ritmo",
+          "level": 2,
+          "title": "4. Anatomia proposta e ritmo"
+        },
+        {
+          "id": "parecer-direcao-5-icones-cor-linha-e-movimento",
+          "level": 2,
+          "title": "5. Ícones, cor, linha e movimento"
+        },
+        {
+          "id": "parecer-direcao-6-tres-composicoes-que-merecem-comparacao",
+          "level": 2,
+          "title": "6. Três composições que merecem comparação"
+        },
+        {
+          "id": "parecer-direcao-a-cartografia-com-leitor-recomendada",
+          "level": 3,
+          "title": "A — Cartografia com leitor · recomendada"
+        },
+        {
+          "id": "parecer-direcao-b-ficha-de-investigacao",
+          "level": 3,
+          "title": "B — Ficha de investigação"
+        },
+        {
+          "id": "parecer-direcao-c-panorama-com-leitura-inferior",
+          "level": 3,
+          "title": "C — Panorama com leitura inferior"
+        },
+        {
+          "id": "parecer-direcao-criterio-de-escolha",
+          "level": 3,
+          "title": "Critério de escolha"
+        },
+        {
+          "id": "parecer-direcao-7-estados-que-precisam-receber-acabamento-de-verdade",
+          "level": 2,
+          "title": "7. Estados que precisam receber acabamento de verdade"
+        },
+        {
+          "id": "parecer-direcao-8-o-que-um-mock-bonito-pode-esconder",
+          "level": 2,
+          "title": "8. O que um mock bonito pode esconder"
+        },
+        {
+          "id": "parecer-direcao-9-criterios-de-aprovacao-da-proxima-etapa",
+          "level": 2,
+          "title": "9. Critérios de aprovação da próxima etapa"
+        }
+      ]
+    },
+    {
+      "id": "parecer-sistema",
+      "label": "Sistema visual",
+      "filename": "system/review.md",
+      "sha256": "652df75c78c59bff972694e6284652265e0a108fc28d4457b9fdc9c065bb6df2",
+      "bytes": 34767,
+      "counts": {
+        "headings": 23,
+        "tables": 5,
+        "paragraphs": 49,
+        "list_items": 10
+      },
+      "headings": [
+        {
+          "id": "parecer-sistema-atlas-revisao-de-sistema-e-acabamento-rodada-2",
+          "level": 1,
+          "title": "Atlas · revisão de sistema e acabamento · rodada 2"
+        },
+        {
+          "id": "parecer-sistema-parecer",
+          "level": 2,
+          "title": "Parecer"
+        },
+        {
+          "id": "parecer-sistema-1-escopo-e-prova-disponivel",
+          "level": 2,
+          "title": "1. Escopo e prova disponível"
+        },
+        {
+          "id": "parecer-sistema-2-onde-a-regra-documentada-e-a-pratica-divergem",
+          "level": 2,
+          "title": "2. Onde a regra documentada e a prática divergem"
+        },
+        {
+          "id": "parecer-sistema-3-contrato-de-composicao",
+          "level": 2,
+          "title": "3. Contrato de composição"
+        },
+        {
+          "id": "parecer-sistema-3-1-a-tela-possui-tres-pesos-claros",
+          "level": 3,
+          "title": "3.1 A tela possui três pesos claros"
+        },
+        {
+          "id": "parecer-sistema-3-2-largura-deve-proteger-a-leitura",
+          "level": 3,
+          "title": "3.2 Largura deve proteger a leitura"
+        },
+        {
+          "id": "parecer-sistema-3-3-camera-o-mundo-nao-e-a-unidade-da-interface",
+          "level": 3,
+          "title": "3.3 Câmera: o mundo não é a unidade da interface"
+        },
+        {
+          "id": "parecer-sistema-4-especificacao-visual-por-papel",
+          "level": 2,
+          "title": "4. Especificação visual por papel"
+        },
+        {
+          "id": "parecer-sistema-cor-e-contraste-aproveitar-os-papeis-corrigir-a-relacao-necessaria",
+          "level": 3,
+          "title": "Cor e contraste: aproveitar os papéis, corrigir a relação necessária"
+        },
+        {
+          "id": "parecer-sistema-linhas-e-direcao",
+          "level": 3,
+          "title": "Linhas e direção"
+        },
+        {
+          "id": "parecer-sistema-5-estados-o-acabamento-precisa-de-gramatica",
+          "level": 2,
+          "title": "5. Estados: o acabamento precisa de gramática"
+        },
+        {
+          "id": "parecer-sistema-6-aplicacao-aos-conteudos-dificeis",
+          "level": 2,
+          "title": "6. Aplicação aos conteúdos difíceis"
+        },
+        {
+          "id": "parecer-sistema-atlas-route-ts-caminho-e-arquivos-homonimos",
+          "level": 3,
+          "title": "atlas-route.ts, caminho e arquivos homônimos"
+        },
+        {
+          "id": "parecer-sistema-finalidade-ausente",
+          "level": 3,
+          "title": "Finalidade ausente"
+        },
+        {
+          "id": "parecer-sistema-corpus-parcial-e-prova",
+          "level": 3,
+          "title": "Corpus parcial e prova"
+        },
+        {
+          "id": "parecer-sistema-zero-resultados",
+          "level": 3,
+          "title": "Zero resultados"
+        },
+        {
+          "id": "parecer-sistema-previa-a-alvo-b-leitura-c",
+          "level": 3,
+          "title": "Prévia A, alvo B, leitura C"
+        },
+        {
+          "id": "parecer-sistema-390px-1024px-e-tela-larga",
+          "level": 3,
+          "title": "390px, 1024px e tela larga"
+        },
+        {
+          "id": "parecer-sistema-7-matriz-formal-de-craft",
+          "level": 2,
+          "title": "7. Matriz formal de craft"
+        },
+        {
+          "id": "parecer-sistema-gates-para-as-tres-direcoes-visuais",
+          "level": 3,
+          "title": "Gates para as três direções visuais"
+        },
+        {
+          "id": "parecer-sistema-8-mudancas-de-tokens-custo-controlado",
+          "level": 2,
+          "title": "8. Mudanças de tokens: custo controlado"
+        },
+        {
+          "id": "parecer-sistema-9-o-que-esta-revisao-autoriza-concluir",
+          "level": 2,
+          "title": "9. O que esta revisão autoriza concluir"
+        }
+      ]
+    },
+    {
+      "id": "parecer-experiencia",
+      "label": "Experiência e continuidade",
+      "filename": "experience/review.md",
+      "sha256": "4f892c01d64fc5af46c4f75b2603c108fae98aa61cc0b68c041b03321b235c46",
+      "bytes": 36138,
+      "counts": {
+        "headings": 17,
+        "tables": 6,
+        "paragraphs": 43,
+        "list_items": 27
+      },
+      "headings": [
+        {
+          "id": "parecer-experiencia-atlas-r2-experiencia-continuidade-e-exigencia-visual",
+          "level": 1,
+          "title": "Atlas R2 — experiência, continuidade e exigência visual"
+        },
+        {
+          "id": "parecer-experiencia-conclusao",
+          "level": 2,
+          "title": "Conclusão"
+        },
+        {
+          "id": "parecer-experiencia-1-evidencia-e-limites",
+          "level": 2,
+          "title": "1. Evidência e limites"
+        },
+        {
+          "id": "parecer-experiencia-o-que-a-baseline-torna-concreto",
+          "level": 3,
+          "title": "O que a baseline torna concreto"
+        },
+        {
+          "id": "parecer-experiencia-2-tres-tarefas-tres-perguntas-orientadoras",
+          "level": 2,
+          "title": "2. Três tarefas, três perguntas orientadoras"
+        },
+        {
+          "id": "parecer-experiencia-t1-entender-uma-area-desconhecida",
+          "level": 3,
+          "title": "T1 — Entender uma área desconhecida"
+        },
+        {
+          "id": "parecer-experiencia-t2-investigar-uma-mudanca-e-suas-dependencias",
+          "level": 3,
+          "title": "T2 — Investigar uma mudança e suas dependências"
+        },
+        {
+          "id": "parecer-experiencia-t3-verificar-uma-afirmacao-e-preparar-contexto",
+          "level": 3,
+          "title": "T3 — Verificar uma afirmação e preparar contexto"
+        },
+        {
+          "id": "parecer-experiencia-3-onde-o-r1-ainda-falha-ou-deixa-escolhas-abertas",
+          "level": 2,
+          "title": "3. Onde o R1 ainda falha ou deixa escolhas abertas"
+        },
+        {
+          "id": "parecer-experiencia-4-modelo-de-estado-identidades-distintas-aparencia-contida",
+          "level": 2,
+          "title": "4. Modelo de estado: identidades distintas, aparência contida"
+        },
+        {
+          "id": "parecer-experiencia-contrato-exato-de-ativacao-e-composicao",
+          "level": 3,
+          "title": "Contrato exato de ativação e composição"
+        },
+        {
+          "id": "parecer-experiencia-historico-e-retorno-uma-proposta-deliberada",
+          "level": 3,
+          "title": "Histórico e retorno: uma proposta deliberada"
+        },
+        {
+          "id": "parecer-experiencia-5-composicao-progressiva-orientada-a-decisao",
+          "level": 2,
+          "title": "5. Composição progressiva orientada à decisão"
+        },
+        {
+          "id": "parecer-experiencia-6-criterios-de-qualidade-e-cenarios-adversariais",
+          "level": 2,
+          "title": "6. Critérios de qualidade e cenários adversariais"
+        },
+        {
+          "id": "parecer-experiencia-7-perguntas-duras-para-julgar-os-tres-estudos-visuais",
+          "level": 2,
+          "title": "7. Perguntas duras para julgar os três estudos visuais"
+        },
+        {
+          "id": "parecer-experiencia-8-encaminhamento",
+          "level": 2,
+          "title": "8. Encaminhamento"
+        },
+        {
+          "id": "parecer-experiencia-referencias-de-codigo-fixadas",
+          "level": 2,
+          "title": "Referências de código fixadas"
+        }
+      ]
+    },
+    {
+      "id": "parecer-clareza",
+      "label": "Crítica independente de clareza",
+      "filename": "visual-clarity/review.md",
+      "sha256": "9907c35a7882fb1ac14d4576433c79b9a155f2af34c3ca25df01e73d038fc9a3",
+      "bytes": 15547,
+      "counts": {
+        "headings": 16,
+        "tables": 2,
+        "paragraphs": 31,
+        "list_items": 7
+      },
+      "headings": [
+        {
+          "id": "parecer-clareza-atlas-r2-critica-independente-de-clareza-dos-tres-conceitos",
+          "level": 1,
+          "title": "Atlas R2 — crítica independente de clareza dos três conceitos"
+        },
+        {
+          "id": "parecer-clareza-conclusao",
+          "level": 2,
+          "title": "Conclusão"
+        },
+        {
+          "id": "parecer-clareza-o-que-foi-examinado",
+          "level": 2,
+          "title": "O que foi examinado"
+        },
+        {
+          "id": "parecer-clareza-cinco-perguntas-de-primeira-utilizacao",
+          "level": 2,
+          "title": "Cinco perguntas de primeira utilização"
+        },
+        {
+          "id": "parecer-clareza-problemas-comuns-que-precisam-ser-resolvidos-antes-de-copiar-qualquer-render",
+          "level": 2,
+          "title": "Problemas comuns que precisam ser resolvidos antes de copiar qualquer render"
+        },
+        {
+          "id": "parecer-clareza-1-a-comparacao-nao-conserva-exatamente-a-mesma-informacao",
+          "level": 3,
+          "title": "1. A comparação não conserva exatamente a mesma informação"
+        },
+        {
+          "id": "parecer-clareza-2-a-origem-da-informacao-ainda-nao-tem-a-precisao-do-objeto",
+          "level": 3,
+          "title": "2. A origem da informação ainda não tem a precisão do objeto"
+        },
+        {
+          "id": "parecer-clareza-3-responsabilidade-esta-a-frente-da-evidencia-nas-tres-composicoes",
+          "level": 3,
+          "title": "3. Responsabilidade está à frente da evidência nas três composições"
+        },
+        {
+          "id": "parecer-clareza-4-cobertura-parcial-esta-presente-mas-seu-alcance-e-ambiguo",
+          "level": 3,
+          "title": "4. “Cobertura parcial” está presente, mas seu alcance é ambíguo"
+        },
+        {
+          "id": "parecer-clareza-5-a-identidade-visual-gerada-varia-onde-deveria-permanecer-estavel",
+          "level": 3,
+          "title": "5. A identidade visual gerada varia onde deveria permanecer estável"
+        },
+        {
+          "id": "parecer-clareza-6-os-estados-dificeis-continuam-ausentes",
+          "level": 3,
+          "title": "6. Os estados difíceis continuam ausentes"
+        },
+        {
+          "id": "parecer-clareza-critica-por-composicao",
+          "level": 2,
+          "title": "Crítica por composição"
+        },
+        {
+          "id": "parecer-clareza-a-conservar-a-estrutura-refinar-a-anatomia",
+          "level": 3,
+          "title": "A — conservar a estrutura, refinar a anatomia"
+        },
+        {
+          "id": "parecer-clareza-b-boa-ficha-hierarquia-diferente-da-exploracao",
+          "level": 3,
+          "title": "B — boa ficha, hierarquia diferente da exploração"
+        },
+        {
+          "id": "parecer-clareza-c-largura-util-atencao-e-altura-sob-pressao",
+          "level": 3,
+          "title": "C — largura útil, atenção e altura sob pressão"
+        },
+        {
+          "id": "parecer-clareza-decisao-recomendada-e-proximos-criterios",
+          "level": 2,
+          "title": "Decisão recomendada e próximos critérios"
+        }
+      ]
+    },
+    {
+      "id": "parecer-craft",
+      "label": "Crítica independente de acabamento",
+      "filename": "visual-craft/review.md",
+      "sha256": "1ff8f4c13c1514924cf6f65ca4ef9248c66ae5195399494f17a65af132a3ded1",
+      "bytes": 17254,
+      "counts": {
+        "headings": 20,
+        "tables": 2,
+        "paragraphs": 41,
+        "list_items": 8
+      },
+      "headings": [
+        {
+          "id": "parecer-craft-atlas-critica-independente-de-craft-dos-tres-conceitos-r2",
+          "level": 1,
+          "title": "Atlas — crítica independente de craft dos três conceitos R2"
+        },
+        {
+          "id": "parecer-craft-decisao",
+          "level": 2,
+          "title": "Decisão"
+        },
+        {
+          "id": "parecer-craft-1-o-que-foi-realmente-examinado",
+          "level": 2,
+          "title": "1. O que foi realmente examinado"
+        },
+        {
+          "id": "parecer-craft-2-a-comparacao-precisa-reconhecer-suas-diferencas",
+          "level": 2,
+          "title": "2. A comparação precisa reconhecer suas diferenças"
+        },
+        {
+          "id": "parecer-craft-3-a-cartografia-com-leitor",
+          "level": 2,
+          "title": "3. A — Cartografia com leitor"
+        },
+        {
+          "id": "parecer-craft-o-que-funciona",
+          "level": 3,
+          "title": "O que funciona"
+        },
+        {
+          "id": "parecer-craft-o-que-ainda-reduz-o-refinamento",
+          "level": 3,
+          "title": "O que ainda reduz o refinamento"
+        },
+        {
+          "id": "parecer-craft-ajuste-de-direcao",
+          "level": 3,
+          "title": "Ajuste de direção"
+        },
+        {
+          "id": "parecer-craft-4-b-ficha-de-investigacao",
+          "level": 2,
+          "title": "4. B — Ficha de investigação"
+        },
+        {
+          "id": "parecer-craft-o-que-funciona-2",
+          "level": 3,
+          "title": "O que funciona"
+        },
+        {
+          "id": "parecer-craft-o-que-ainda-reduz-o-refinamento-2",
+          "level": 3,
+          "title": "O que ainda reduz o refinamento"
+        },
+        {
+          "id": "parecer-craft-custo-de-produto",
+          "level": 3,
+          "title": "Custo de produto"
+        },
+        {
+          "id": "parecer-craft-5-c-panorama-com-leitura-inferior",
+          "level": 2,
+          "title": "5. C — Panorama com leitura inferior"
+        },
+        {
+          "id": "parecer-craft-o-que-funciona-3",
+          "level": 3,
+          "title": "O que funciona"
+        },
+        {
+          "id": "parecer-craft-o-que-ainda-reduz-o-refinamento-3",
+          "level": 3,
+          "title": "O que ainda reduz o refinamento"
+        },
+        {
+          "id": "parecer-craft-custo-de-produto-2",
+          "level": 3,
+          "title": "Custo de produto"
+        },
+        {
+          "id": "parecer-craft-6-gramatica-de-acabamento-recomendada",
+          "level": 2,
+          "title": "6. Gramática de acabamento recomendada"
+        },
+        {
+          "id": "parecer-craft-7-o-que-deve-existir-antes-de-chamar-a-direcao-de-refinada",
+          "level": 2,
+          "title": "7. O que deve existir antes de chamar a direção de refinada"
+        },
+        {
+          "id": "parecer-craft-8-conclusao-de-encaminhamento",
+          "level": 2,
+          "title": "8. Conclusão de encaminhamento"
+        },
+        {
+          "id": "parecer-craft-referencias-internas",
+          "level": 3,
+          "title": "Referências internas"
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "id": "A",
+      "kind": "generated-concept",
+      "path": "/workspace/scratch/79696ea3bf92/generated_images/exec-509c36a0-90c3-4fc9-9c7d-cb3b54ed6148.png",
+      "sha256": "baaba0cbab8fbd95501154fa55dc951fb01a2bd96ba70918d2d4a7883fce1846",
+      "bytes": 1467912,
+      "width": 1586,
+      "height": 992
+    },
+    {
+      "id": "B",
+      "kind": "generated-concept",
+      "path": "/workspace/scratch/79696ea3bf92/generated_images/exec-6fb53f6a-7e1f-463c-898b-20f2b7d978be.png",
+      "sha256": "9d181da39ecc508c1d2bb49390af909dc088c06096acc71b7e28e0740503eeea",
+      "bytes": 1459714,
+      "width": 1586,
+      "height": 992
+    },
+    {
+      "id": "C",
+      "kind": "generated-concept",
+      "path": "/workspace/scratch/79696ea3bf92/generated_images/exec-33765b0e-9d64-4337-b445-2165a68a4ab0.png",
+      "sha256": "5550c75f08b64827a64001d59bd7149c24df4b3d1ec0f2b7d03b26def4fa3ed1",
+      "bytes": 1536578,
+      "width": 1586,
+      "height": 992
+    },
+    {
+      "id": "E02",
+      "kind": "previous-product-capture",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-map-native-initial-1440-light.png",
+      "sha256": "4cdf7c9097cc681d98db7b45df6fb6b7c21e71bde2468f2f7ae543f8064494af",
+      "bytes": 279065,
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "id": "E08",
+      "kind": "previous-product-capture",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/observed/packages/app-shell/e2e/test-results/orchestra-atlas-v2-navigat-8c1af--at-1024-production-channel-chromium/atlas-ux-study-07-same-object-list-click-1024.png",
+      "sha256": "4d9bd83cc59604f848ae0ceaf5f7fca1d18ba8b016a0fba06e03dca9a64985e1",
+      "bytes": 196619,
+      "width": 1024,
+      "height": 900
+    },
+    {
+      "id": "E21",
+      "kind": "previous-product-capture",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-83e17-440-dark-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-1440-dark.png",
+      "sha256": "4989445985bc57b402c85197f71b8fe9ed0bada2a6520ab4c3156dd3f1f0e596",
+      "bytes": 302423,
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "id": "E22",
+      "kind": "previous-product-capture",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-ux-study/fresh/packages/app-shell/e2e/test-results/orchestra-atlas-v2-map-ref-81e60-390-dark-production-channel-chromium/atlas-v2-map-refinement-object-first-reading-390-dark.png",
+      "sha256": "9ff07d9a3a4c41a60f598df283e8754ce74d515f3ed7a1d7375ecc19614a72f1",
+      "bytes": 60588,
+      "width": 390,
+      "height": 900
+    }
+  ],
+  "attachments": [
+    {
+      "filename": "system/token-map.json",
+      "download_name": "atlas-r2-token-map.json",
+      "label": "Mapa de papéis e tokens",
+      "mime": "application/json",
+      "sha256": "4aa3bcb0e5c09695ee90002072e7094b32045b4b934771a5889fd7ca2dc535c5",
+      "bytes": 12520
+    },
+    {
+      "filename": "concepts.json",
+      "download_name": "atlas-r2-concepts.json",
+      "label": "Manifesto dos conceitos",
+      "mime": "application/json",
+      "sha256": "db857b5b913448e7259b77f4a642bc052ede2e8db07daa0c718092277a436ec4",
+      "bytes": 2994
+    },
+    {
+      "filename": "report-metadata.json",
+      "download_name": "atlas-r2-metadata.json",
+      "label": "Metadados da rodada",
+      "mime": "application/json",
+      "sha256": "eee367611dcab74fc55b31381e65e708ec341cd0b0765e17f7cd2f23ae0d209b",
+      "bytes": 1398
+    },
+    {
+      "filename": "concept-prompts.json",
+      "download_name": "atlas-r2-concept-prompts.json",
+      "label": "Prompts integrais dos conceitos",
+      "mime": "application/json",
+      "sha256": "22624ca6d56cfc6ddc4a8886e3674f16ef9b476dfbff2fa52945abcf8cee91e6",
+      "bytes": 16676
+    },
+    {
+      "filename": "visual-brief.md",
+      "download_name": "atlas-r2-visual-brief.md",
+      "label": "Brief visual original",
+      "mime": "text/markdown;charset=utf-8",
+      "sha256": "9f2761d937bf2b22fec0f7859d010a943ae3576f1678e3968f1e4a45c48f707d",
+      "bytes": 2223
+    },
+    {
+      "filename": "art-direction/review.json",
+      "download_name": "atlas-r2-art-direction-review.json",
+      "label": "Registro de direção de arte",
+      "mime": "application/json",
+      "sha256": "16bff7fa103b8615c2b54583ef04c9ff98d7ad1e2d4bf0d958808e81f057a2c6",
+      "bytes": 30010
+    },
+    {
+      "filename": "system/review.json",
+      "download_name": "atlas-r2-system-review.json",
+      "label": "Registro de sistema visual",
+      "mime": "application/json",
+      "sha256": "394ed0548a1b4a58a3618bf9b6a881b05e269629d385967fc12bf41fd3c15d15",
+      "bytes": 44899
+    },
+    {
+      "filename": "experience/review.json",
+      "download_name": "atlas-r2-experience-review.json",
+      "label": "Registro de experiência",
+      "mime": "application/json",
+      "sha256": "e20ce0a51fd0980da035ffeb9e0851e068de1bf3badc2e0ba1ec3692d69b9416",
+      "bytes": 93489
+    },
+    {
+      "filename": "visual-clarity/review.json",
+      "download_name": "atlas-r2-visual-clarity-review.json",
+      "label": "Registro de crítica de clareza",
+      "mime": "application/json",
+      "sha256": "869d7bd7e37c7473a2335af0b9b3313992a313218f437a20b13be3d1b020a773",
+      "bytes": 9280
+    },
+    {
+      "filename": "visual-craft/review.json",
+      "download_name": "atlas-r2-visual-craft-review.json",
+      "label": "Registro de crítica de acabamento",
+      "mime": "application/json",
+      "sha256": "e4a7534dee0754f17b870db2ea7e48c4f70831d4c9942691c531ad5005609532",
+      "bytes": 14173
+    }
+  ],
+  "static_validation": {
+    "browser_runtime": "Não executado; apenas estrutura e integridade do documento são verificadas",
+    "unique_html_ids": 181,
+    "internal_links_valid": true,
+    "remote_assets": 0,
+    "embedded_pngs_hash_verified": 7,
+    "original_markdown_embedded": 7,
+    "embedded_attachments_hash_verified": 10,
+    "rendered_tables": 29
+  }
+}
+

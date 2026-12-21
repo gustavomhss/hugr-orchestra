@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-05T01:42:16.448Z",
+  "diagnosis": "SOURCE_CONFIRMED_TEST_HARNESS_CIRCULAR_WAIT",
+  "runtime": {
+    "name": "Bun",
+    "version": "1.3.14",
+    "commit": "0d9b296af33f2b851fcbf4df3e9ec89751734ba4"
+  },
+  "sources": [
+    {
+      "path": "src/test_runner/expect/toThrow.zig",
+      "sha": "9927bea0bda478f13dce945a761694c0f9cedcda",
+      "url": "https://github.com/oven-sh/bun/blob/bun-v1.3.14/src/test_runner/expect/toThrow.zig",
+      "firstLine": 1,
+      "lastLine": 39,
+      "excerpt": "pub fn toThrow(this: *Expect, globalThis: *JSGlobalObject, callFrame: *CallFrame) bun.JSError!JSValue {\n    defer this.postMatch(globalThis);\n\n    const thisValue = callFrame.this();\n    const arguments = callFrame.argumentsAsArray(1);\n\n    this.incrementExpectCallCounter();\n\n    const expected_value: JSValue = brk: {\n        const value = arguments[0];\n        if (value.isUndefined()) {\n            break :brk .zero;\n        }\n        if (value.isUndefinedOrNull() or !value.isObject() and !value.isString()) {\n            var fmt = jsc.ConsoleObject.Formatter{ .globalThis = globalThis, .quote_strings = true };\n            return globalThis.throw(\"Expected value must be string or Error: {f}\", .{value.toFmt(&fmt)});\n        }\n        if (value.isObject()) {\n            if (ExpectAny.fromJSDirect(value)) |_| {\n                if (ExpectAny.js.constructorValueGetCached(value)) |innerConstructorValue| {\n                    break :brk innerConstructorValue;\n                }\n            }\n        } else if (value.isString()) {\n            // `.toThrow(\"\") behaves the same as `.toThrow()`\n            const s = try value.toJSString(globalThis);\n            if (s.length() == 0) break :brk .zero;\n        }\n        break :brk value;\n    };\n    expected_value.ensureStillAlive();\n\n    const not = this.flags.not;\n\n    const result_, const return_value_from_function = try this.getValueAsToThrow(globalThis, try this.getValue(globalThis, thisValue, \"toThrow\", \"<green>expected<r>\"));\n\n    const did_throw = result_ != null;\n\n    if (not) {"
+    },
+    {
+      "path": "src/test_runner/expect.zig",
+      "sha": "8f3cda8d8556ce39000ae31a3ca6f5de898f9a8c",
+      "url": "https://github.com/oven-sh/bun/blob/bun-v1.3.14/src/test_runner/expect.zig",
+      "firstLine": 161,
+      "lastLine": 218,
+      "excerpt": "    pub fn getValue(this: *Expect, globalThis: *JSGlobalObject, thisValue: JSValue, matcher_name: string, comptime matcher_params_fmt: string) bun.JSError!JSValue {\n        const value = js.capturedValueGetCached(thisValue) orelse {\n            return globalThis.throw(\"Internal error: the expect(value) was garbage collected but it should not have been!\", .{});\n        };\n        value.ensureStillAlive();\n\n        const matcher_params = switch (Output.enable_ansi_colors_stderr) {\n            inline else => |colors| comptime Output.prettyFmt(matcher_params_fmt, colors),\n        };\n        return processPromise(this.custom_label, this.flags, globalThis, value, matcher_name, matcher_params, false);\n    }\n\n    /// Processes the async flags (resolves/rejects), waiting for the async value if needed.\n    /// If no flags, returns the original value\n    /// If either flag is set, waits for the result, and returns either it as a JSValue, or null if the expectation failed (in which case if silent is false, also throws a js exception)\n    pub fn processPromise(custom_label: bun.String, flags: Expect.Flags, globalThis: *JSGlobalObject, value: JSValue, matcher_name: anytype, matcher_params: anytype, comptime silent: bool) bun.JSError!JSValue {\n        switch (flags.promise) {\n            inline .resolves, .rejects => |resolution| {\n                if (value.asAnyPromise()) |promise| {\n                    const vm = globalThis.vm();\n                    promise.setHandled(vm);\n\n                    globalThis.bunVM().waitForPromise(promise);\n\n                    const newValue = promise.result(vm);\n                    switch (promise.status()) {\n                        .fulfilled => switch (resolution) {\n                            .resolves => {},\n                            .rejects => {\n                                if (!silent) {\n                                    var formatter = jsc.ConsoleObject.Formatter{ .globalThis = globalThis, .quote_strings = true };\n                                    defer formatter.deinit();\n                                    const message = \"Expected promise that rejects<r>\\nReceived promise that resolved: <red>{f}<r>\\n\";\n                                    return throwPrettyMatcherError(globalThis, custom_label, matcher_name, matcher_params, flags, message, .{value.toFmt(&formatter)});\n                                }\n                                return error.JSError;\n                            },\n                            .none => unreachable,\n                        },\n                        .rejected => switch (resolution) {\n                            .rejects => {},\n                            .resolves => {\n                                if (!silent) {\n                                    var formatter = jsc.ConsoleObject.Formatter{ .globalThis = globalThis, .quote_strings = true };\n                                    defer formatter.deinit();\n                                    const message = \"Expected promise that resolves<r>\\nReceived promise that rejected: <red>{f}<r>\\n\";\n                                    return throwPrettyMatcherError(globalThis, custom_label, matcher_name, matcher_params, flags, message, .{value.toFmt(&formatter)});\n                                }\n                                return error.JSError;\n                            },\n                            .none => unreachable,\n                        },\n                        .pending => unreachable,\n                    }\n\n                    newValue.ensureStillAlive();\n                    return newValue;\n                } else {"
+    },
+    {
+      "path": "src/jsc/VirtualMachine.zig",
+      "sha": "461906c6b3aaafae04772b69827f4beaca50b46e",
+      "url": "https://github.com/oven-sh/bun/blob/bun-v1.3.14/src/jsc/VirtualMachine.zig",
+      "firstLine": 1038,
+      "lastLine": 1040,
+      "excerpt": "pub fn waitForPromise(this: *VirtualMachine, promise: jsc.AnyPromise) void {\n    this.eventLoop().waitForPromise(promise);\n}"
+    },
+    {
+      "path": "src/jsc/event_loop.zig",
+      "sha": "f43114231e56cfbffb64203662f6b344d8e93b30",
+      "url": "https://github.com/oven-sh/bun/blob/bun-v1.3.14/src/jsc/event_loop.zig",
+      "firstLine": 557,
+      "lastLine": 576,
+      "excerpt": "pub fn waitForPromise(this: *EventLoop, promise: jsc.AnyPromise) void {\n    const jsc_vm = this.virtual_machine.jsc_vm;\n    switch (promise.status()) {\n        .pending => {\n            while (promise.status() == .pending) {\n                // If execution is forbidden (e.g. due to a timeout in vm.SourceTextModule.evaluate),\n                // the Promise callbacks can never run, so we must exit to avoid an infinite loop.\n                if (jsc_vm.executionForbidden()) {\n                    break;\n                }\n                this.tick();\n\n                if (promise.status() == .pending) {\n                    this.autoTick();\n                }\n            }\n        },\n        else => {},\n    }\n}"
+    }
+  ],
+  "chain": [
+    "toThrow calls getValue before evaluating its result",
+    "getValue calls processPromise",
+    "rejects processPromise invokes VM.waitForPromise synchronously",
+    "event_loop.waitForPromise loops while promise is pending"
+  ],
+  "test": "packages/app-shell/src/orchestra/chapters/atlas/v2/original-content-translation-data.test.ts",
+  "case": "provider failure archives the new session and remains an error available for an explicit retry",
+  "problematicOrder": [
+    "start translateOriginalContent",
+    "invoke expect(pending).rejects.toThrow before yielding back to the test continuation",
+    "later await generated checkpoint",
+    "later resolve generation deferred needed by pending"
+  ],
+  "explanation": "The matcher cannot return until pending settles. Pending depends on generation.resolve, which is located after the matcher call on the same suspended JavaScript continuation. The event-loop ticks cannot execute this synchronous continuation. This is a test harness dependency cycle; no translation product modification is indicated.",
+  "runs": [
+    {
+      "source": "ff4220b77beebd290c907ef29e567a22d41885e6",
+      "run": 47460542305,
+      "snapshot": "624cf6166bf447253708f6ae6df865d480e43d30",
+      "state": "IN_PROGRESS_STALLED_AT_LAST_OBSERVATION",
+      "testTimeoutMs": 120000
+    },
+    {
+      "source": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+      "run": 47462570034,
+      "snapshot": "ca003abff4ebbfbb4e8c265c6a2e84f0fe668045",
+      "state": "IN_PROGRESS_STALLED_AT_LAST_OBSERVATION",
+      "testTimeoutMs": 30000
+    }
+  ],
+  "limits": "Full logs and final run conclusions are not yet available. The synchronous wait contract and circular dependency are established statically; this receipt does not invent final failed-test counts, a stack trace or a provider failure.",
+  "correction": {
+    "scope": "test only",
+    "order": [
+      "attach immediate then fulfillment/rejection capture to pending",
+      "await generation checkpoint raced with pending",
+      "resolve generation deferred",
+      "await captured settled outcome",
+      "assert rejected outcome and exact provider error message",
+      "retain archive assertion"
+    ],
+    "tests": 8,
+    "expectCalls": 26,
+    "checkpointWaits": 4,
+    "sha256": "968f08a70e41423572f35d0019a2fa63afec500a73f2839c4c3b9ac059d695a1",
+    "blob": "34e6742f17beb4814c48588cba98e93891f54820"
+  },
+  "operations": {
+    "localProductExecution": false,
+    "remoteWrites": false,
+    "cancellationAttempted": false
+  }
+}

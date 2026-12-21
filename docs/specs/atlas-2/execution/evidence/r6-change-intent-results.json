@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "name": "change-intent",
+  "status": "PASS",
+  "source": "db94622239185da85b1edf32bc2379ee6d793138",
+  "sourceTree": "08074fc07307432d6a63e5b500d22d2206052f8b",
+  "snapshot": "22b45d4493a7ee7a12c103b4e1590030d0ff478c",
+  "snapshotTree": "f215a1286dfea8b37b6c446012435d050fb513fe",
+  "runId": 46605225417,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46605225417",
+  "jobId": 142496200152,
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "bun",
+    "env": {},
+    "args": [
+      "./src/orchestra/chapters/atlas/v2/change-intent-data.test.ts",
+      "--timeout",
+      "120000"
+    ]
+  },
+  "testsPassed": 5,
+  "testsFailed": 0,
+  "assertions": 24,
+  "durationSeconds": 0.22,
+  "actualResults": [
+    "2026-12-01T08:16:46.9495093Z (pass) declared change intent > validates declaration versions, references and native path boundaries [4.24ms]",
+    "2026-12-01T08:16:46.9501063Z (pass) declared change intent > prefix correspondence excludes neighbours and preserves case-sensitive native IDs [0.62ms]",
+    "2026-12-01T08:16:46.9502245Z (pass) declared change intent > deduplicates display objects while retaining separate side explanations and fact identity [0.17ms]",
+    "2026-12-01T08:16:46.9515934Z (pass) declared change intent > captures working-tree text under its own digest without assigning a compared revision [1.30ms]",
+    "2026-12-01T08:16:46.9518303Z (pass) declared change intent > associates historical subjects through captured same-side evidence without treating their IDs as paths [0.27ms]"
+  ],
+  "diagnostics": [],
+  "scope": "Historical subjects are associated only through explicit same-side witness chains; native IDs are not treated as paths. Missing, cyclic and cross-side chains are refused.",
+  "log": {
+    "path": "r6-change-intent.log",
+    "sha256": "de559a03513b122ed2238a1dca06324184acc5dbdc1aab1da7559c82289e7182",
+    "bytes": 69775
+  },
+  "noLocalTests": true
+}

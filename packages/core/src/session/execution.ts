@@ -5,6 +5,7 @@ import { LayerNode } from "../effect/layer-node"
 import { Node } from "../effect/app-node"
 import { SessionRunner } from "./runner/index"
 import { SessionSchema } from "./schema"
+import type { SessionStore } from "./store"
 import type { SessionRunCoordinator } from "./run-coordinator"
 
 export type ResumeOptions = SessionRunCoordinator.RunOptions
@@ -14,6 +15,8 @@ export class MissingSessionError extends Schema.TaggedErrorClass<MissingSessionE
   { sessionID: SessionSchema.ID },
 ) {}
 
+export type PlacementError = MissingSessionError | SessionStore.LocationMismatchError
+
 export interface Interface {
   /** Snapshots active execution owned by this process. */
   readonly active: Effect.Effect<ReadonlySet<SessionSchema.ID>>
@@ -21,7 +24,7 @@ export interface Interface {
   readonly resume: (
     sessionID: SessionSchema.ID,
     options?: ResumeOptions,
-  ) => Effect.Effect<void, SessionRunner.RunError | MissingSessionError>
+  ) => Effect.Effect<void, SessionRunner.RunError | PlacementError>
   /** Registers newly recorded work. Repeated wakeups may coalesce. */
   readonly wake: (sessionID: SessionSchema.ID) => Effect.Effect<void>
   /**
@@ -42,7 +45,7 @@ export interface Interface {
   readonly withRunner: <A, E>(
     sessionID: SessionSchema.ID,
     use: (runner: SessionRunner.Interface) => Effect.Effect<A, E>,
-  ) => Effect.Effect<A, E>
+  ) => Effect.Effect<A, E | PlacementError>
 }
 
 /** Routes execution from a Session ID to the runner owned by that Session's Location. */

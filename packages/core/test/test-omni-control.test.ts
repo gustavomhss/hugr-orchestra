@@ -4,6 +4,7 @@
 // and declared scope for the strict Linux Desktop sidecar and musl guest. Native lanes still require their positive spawn controls.
 import { expect, test } from "bun:test"
 import { YAML } from "bun"
+import { createHash } from "node:crypto"
 import { mkdtemp, rm } from "node:fs/promises"
 import { readFileSync, statSync } from "node:fs"
 import { tmpdir } from "node:os"
@@ -136,16 +137,31 @@ test("legacy rollback checks nothing and says so", async () => {
 // name in pieces (string concatenation, a computed key) is not detected; that would be deliberate, not an accident.
 const scopeVariable = /ORCHESTRA_OMNI_CONTROL(?![A-Z0-9_])/g
 const spawnerVariable = /ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER(?![A-Z0-9_])/g
+const siteWorkflow = ".github/workflows/site-proof-preflight.yml"
 const sidecarWorkflow = ".github/workflows/omni.yml"
 const activityWorkflow = ".github/workflows/omni-desktop-smoke.yml"
+const atlasRuntimeWorkflow = ".github/workflows/atlas-runtime-checks.yml"
+const atlasGenesisWorkflow = ".github/workflows/atlas-genesis-bundle.yml"
+const atlasGenesisNativeWorkflow = ".github/workflows/atlas-genesis-desktop-native.yml"
+// Copied log data, recognized only at this path with every original byte intact; never an environment authorization.
+const scopeReceipt = {
+  path: "docs/specs/atlas-2/execution/evidence/r21-native-quality-review.json",
+  sha256: "3ec8e276f4ac274f744c3ef72927fb621b728f956ad9d569e338388833ed89da",
+  text: "2026-12-02T00:47:18.9446209Z   ORCHESTRA_OMNI_CONTROL: declared",
+  body: "ORCHESTRA_OMNI_CONTROL: declared",
+}
 const mentions: Record<string, string> = {
-  "script/test-omni-control.ts": "the control reads its scope",
+  "packages/core/test/omni-control.ts": "the control reads its scope",
   "packages/core/script/test-browser.ts": "aggregates declared VM receipts while preserving the parent suite scope",
   "packages/core/test/browser-suite-control.test.ts": "qualifies the isolated browser aggregate with real positive and negative child runs",
   ".github/workflows/test-ci.yml": "the Run tests step sets the scope from the request (pinned below)",
   ".github/workflows/test.yml": "the focused hosted sandbox and process-query proofs run single files outside the lanes' suite scope, so they declare",
+  [siteWorkflow]: "only the named Maestro and CLI preflight commands may select declared scope",
   [sidecarWorkflow]: "the focused Linux Desktop sidecar proof runs its declaring supervisor tests in strict mode (pinned below)",
   [activityWorkflow]: "the focused Activity Monitor Stop and Move proof runs declaring Core tests (pinned below)",
+  [atlasRuntimeWorkflow]: "the focused Atlas runtime and npm entrypoint proof declares enabled native spawning (pinned below)",
+  [atlasGenesisWorkflow]: "the focused Genesis registry and portable-install proof declares only its selected tests (pinned below)",
+  [atlasGenesisNativeWorkflow]: "the focused unsigned Desktop Genesis packaging and companion proof declares its scope (pinned below)",
   "turbo.json": "globalEnv keys cached turbo results by the scope (pinned below)",
   ".github/workflows/distribution-bundle.yml": "native qualification requires suite-wide spawns; focused ABI steps declare (pinned below)",
   "apps/cli/test/fixture/distribution-musl/bootstrap.sh": "strict owned musl guest runs its declaring test (pinned below)",
@@ -155,14 +171,20 @@ const mentions: Record<string, string> = {
   "packages/core/test/fixture/omni-control-isolate.ts": "actual negative and positive isolated child preload controls use declared scope",
   "packages/script/test/test-plan.test.ts": "asserts Desktop shards do not override suite scope with declared",
   "native/omni/campaign/package.json": "the campaign package's test script declares the control, as its tests spawn through omni",
+  "apps/desktop/package.json": "only its dedicated browser script declares scope; unit, Node and default commands retain their scope",
+  "packages/session-ui/package.json": "only its dedicated browser script declares scope; src unit and default commands retain their scope",
   "AGENTS.md": "documents the control",
 }
 
 const ALLOWED_ASSIGNMENTS = {
   ".github/workflows/test-ci.yml": { ORCHESTRA_OMNI_CONTROL: "${{ steps.request.outputs.omni_control }}" },
   ".github/workflows/distribution-bundle.yml": { ORCHESTRA_OMNI_CONTROL: "suite" },
+  [siteWorkflow]: { ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1", ORCHESTRA_OMNI_CONTROL: "declared" },
   [sidecarWorkflow]: { ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict", ORCHESTRA_OMNI_CONTROL: "declared" },
   [activityWorkflow]: { ORCHESTRA_OMNI_CONTROL: "declared" },
+  [atlasRuntimeWorkflow]: { ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1", ORCHESTRA_OMNI_CONTROL: "declared" },
+  [atlasGenesisWorkflow]: { ORCHESTRA_OMNI_CONTROL: "declared" },
+  [atlasGenesisNativeWorkflow]: { ORCHESTRA_OMNI_CONTROL: "declared" },
   "apps/cli/test/fixture/distribution-musl/bootstrap.sh": {
     ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "strict",
     ORCHESTRA_OMNI_CONTROL: "declared",
@@ -175,6 +197,10 @@ const DECLARED_STEPS = [
   "Prove Schema ELF ABI", "Prove packaged parser ABI",
 ]
 const muslGuest = "apps/cli/test/fixture/distribution-musl-guest.test.ts"
+const browserCommands = {
+  "apps/desktop/package.json": "ORCHESTRA_OMNI_CONTROL=declared bun run ../../script/test-browser.ts ./test-browser --path-ignore-patterns 'src/**/*.node.test.ts'",
+  "packages/session-ui/package.json": "ORCHESTRA_OMNI_CONTROL=declared bun run ../../script/test-browser.ts ./test-browser",
+} as const
 
 test("only the ledgered files mention the control's scope variable, and test-ci.yml sets it only from the request", () => {
   const listing = Bun.spawnSync(["git", "ls-files", "-z"], { cwd: root })
@@ -185,6 +211,9 @@ test("only the ledgered files mention the control's scope variable, and test-ci.
   const found = inspectScopeSources(sources)
   expect(found[".github/workflows/test-ci.yml"]).toBe(1)
   expect(found["turbo.json"]).toBe(1)
+  expect(found["apps/desktop/package.json"]).toBe(1)
+  expect(found["packages/session-ui/package.json"]).toBe(1)
+  inspectBrowserAssignments(sources)
   expect(readFileSync(path.join(root, "turbo.json"), "utf8")).toMatch(/"globalEnv":\s*\[[^\]]*"ORCHESTRA_OMNI_CONTROL"[^\]]*\]/)
   const workflow = YAML.parse(readFileSync(path.join(root, ".github/workflows/test-ci.yml"), "utf8")) as {
     env?: Record<string, string>
@@ -201,7 +230,26 @@ test("only the ledgered files mention the control's scope variable, and test-ci.
   expect(nonce).toBeLessThan(run)
   expect(steps[nonce]?.run).toContain('echo "omni control nonce: $nonce"')
   expect(steps[nonce]?.run).toContain('echo "ORCHESTRA_OMNI_CONTROL_NONCE=$nonce" >> "$GITHUB_ENV"')
+  inspectSiteAssignments(sources[siteWorkflow])
   inspectNativeAssignments(sources, readFileSync(path.join(root, muslGuest), "utf8"))
+})
+
+test("site preflight refuses ambient, disabled, redirected and expanded Omni scope", () => {
+  const source = readFileSync(path.join(root, siteWorkflow), "utf8")
+  inspectSiteAssignments(source)
+  const first = "ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/v2-conductor.test.ts -t"
+  for (const [before, after] of [
+    [first, "bun test --timeout 30000 ./test/v2-conductor.test.ts -t"],
+    [first, "ORCHESTRA_OMNI_CONTROL=off bun test"],
+    [first, first.replace("v2-conductor", "another")],
+    ["          cd apps/cli", "          cd packages/core"],
+    ["          cd apps/cli", "          cd apps/cli\n          export ORCHESTRA_OMNI_CONTROL=declared"],
+    ["id: board", "id: unrelated"],
+    ['ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"', 'ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "0"'],
+  ] as const) {
+    expect(source.split(before)).toHaveLength(2)
+    expect(() => inspectSiteAssignments(source.replace(before, after))).toThrow(`OMNI_SITE_SCOPE: ${siteWorkflow}`)
+  }
 })
 
 test("native scope and strict-mode mutations of real source fail by exact path", () => {
@@ -232,6 +280,43 @@ test("native scope and strict-mode mutations of real source fail by exact path",
     [activityWorkflow, "./test/activity-artifact-move.test.ts", "./test/other.test.ts", "OMNI_ACTIVITY_SCOPE"],
     [activityWorkflow, "\npermissions:\n", "\nenv:\n  ORCHESTRA_OMNI_CONTROL: declared\n\npermissions:\n", "OMNI_ACTIVITY_SCOPE"],
     [activityWorkflow, "\npermissions:\n", '\nenv:\n  ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "0"\n\npermissions:\n', "OMNI_ACTIVITY_SCOPE"],
+    [atlasRuntimeWorkflow, "  runtime:\n", "  another-runtime:\n", "OMNI_ATLAS_RUNTIME_SCOPE"],
+    [atlasRuntimeWorkflow, "ORCHESTRA_OMNI_CONTROL: declared", "ORCHESTRA_OMNI_CONTROL: suite", "OMNI_ATLAS_RUNTIME_SCOPE"],
+    [atlasRuntimeWorkflow, "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: \"1\"", "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: \"0\"", "OMNI_ATLAS_RUNTIME_SCOPE"],
+    [atlasRuntimeWorkflow, "        working-directory: packages/core\n        run: |\n          set -euo pipefail\n          nonce=", "        working-directory: packages/script\n        run: |\n          set -euo pipefail\n          nonce=", "OMNI_ATLAS_RUNTIME_SCOPE"],
+    [atlasRuntimeWorkflow, "      - name: Run focused runtime and npm entrypoint tests once\n", "      - name: Run focused runtime and npm entrypoint tests once\n        run: true\n      - name: Run focused runtime and npm entrypoint tests once\n", "OMNI_ATLAS_RUNTIME_SCOPE"],
+    [atlasRuntimeWorkflow, "      - name: Run focused runtime and npm entrypoint tests once\n", "      - name: Run focused runtime and npm entrypoint tests once\n        if: false\n", "OMNI_ATLAS_RUNTIME_SCOPE"],
+    [atlasRuntimeWorkflow, "      - name: Run focused runtime and npm entrypoint tests once\n", "      - name: Run focused runtime and npm entrypoint tests once\n        continue-on-error: true\n", "OMNI_ATLAS_RUNTIME_SCOPE"],
+    [atlasRuntimeWorkflow, "  runtime:\n", "  runtime:\n    if: false\n", "OMNI_ATLAS_RUNTIME_SCOPE"],
+    [atlasRuntimeWorkflow, "  runtime:\n", "  runtime:\n    continue-on-error: true\n", "OMNI_ATLAS_RUNTIME_SCOPE"],
+    [atlasRuntimeWorkflow, "        shell: bash\n", "        shell: pwsh\n", "OMNI_ATLAS_RUNTIME_SCOPE"],
+    [atlasRuntimeWorkflow, "files=(./test/atlas-node-runtime.test.ts ./test/npm-entrypoint.test.ts)", "files=(./test/atlas-node-runtime.test.ts ./test/npm-entrypoint.test.ts ./test/other.test.ts)", "OMNI_ATLAS_RUNTIME_COMMAND"],
+    [atlasRuntimeWorkflow, "          files+=(../../apps/desktop/test/atlas-platform-delivery/signing.test.ts)\n", "", "OMNI_ATLAS_RUNTIME_COMMAND"],
+    [atlasRuntimeWorkflow, "          files+=(../../apps/desktop/test/atlas-platform-delivery/signing.test.ts)\n", "          files+=(../../apps/desktop/test/atlas-platform-delivery/other.test.ts)\n", "OMNI_ATLAS_RUNTIME_COMMAND"],
+    [atlasRuntimeWorkflow, "          nonce=$(node -p 'require(\"node:crypto\").randomBytes(16).toString(\"hex\")')\n", "", "OMNI_ATLAS_RUNTIME_COMMAND"],
+    [atlasRuntimeWorkflow, "ORCHESTRA_OMNI_CONTROL_NONCE=\"$nonce\" bun test", "ORCHESTRA_OMNI_CONTROL_NONCE=\"different\" bun test", "OMNI_ATLAS_RUNTIME_COMMAND"],
+    [atlasRuntimeWorkflow, "          if ! grep -E \"^omni positive control \\[$nonce\\]: (pass|not applicable)\" \"$ATLAS_RUNTIME_EVIDENCE/tests.log\"; then\n", "          if false; then\n", "OMNI_ATLAS_RUNTIME_COMMAND"],
+    [atlasRuntimeWorkflow, "            exit 1\n", "            exit 0\n", "OMNI_ATLAS_RUNTIME_COMMAND"],
+    [atlasRuntimeWorkflow, "        run: |\n          set -euo pipefail\n          nonce=", "        run: |\n          nonce=", "OMNI_ATLAS_RUNTIME_COMMAND"],
+    [atlasGenesisWorkflow, "ORCHESTRA_OMNI_CONTROL: declared", "ORCHESTRA_OMNI_CONTROL: suite", "OMNI_GENESIS_SCOPE"],
+    [atlasGenesisWorkflow, "ORCHESTRA_OMNI_CONTROL: declared", "ORCHESTRA_OMNI_CONTROL: off", "OMNI_GENESIS_SCOPE"],
+    [atlasGenesisWorkflow, "  install:\n", "  another-install:\n", "OMNI_GENESIS_SCOPE"],
+    [atlasGenesisWorkflow, "      - name: Test registry and portable install\n", "      - name: Test registry and portable install\n        if: false\n", "OMNI_GENESIS_SCOPE"],
+    [atlasGenesisWorkflow, "      - name: Test registry and portable install\n", "      - name: Test registry and portable install\n        continue-on-error: true\n", "OMNI_GENESIS_SCOPE"],
+    [atlasGenesisWorkflow, "test/atlas-genesis-bundle.test.ts", "test/other.test.ts", "OMNI_GENESIS_SCOPE"],
+    [atlasGenesisWorkflow, "          (cd modules/atlas/boundary && bun test test/genesis-knowledge.test.ts)\n", "", "OMNI_GENESIS_SCOPE"],
+    [atlasGenesisWorkflow, "      ORCHESTRA_OMNI_CONTROL: declared\n", "      ORCHESTRA_OMNI_CONTROL: declared\n      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: \"0\"\n", "OMNI_GENESIS_SCOPE"],
+    [atlasGenesisWorkflow, "          (cd apps/desktop && bun test scripts/cli-staging.test.ts)\n", "", "OMNI_GENESIS_SCOPE"],
+    [atlasGenesisWorkflow, "bun test test/genesis-refresh.test.ts ", "bun test ", "OMNI_GENESIS_SCOPE"],
+    [atlasGenesisWorkflow, "          (cd apps/cli && bun test test/genesis-refresh.test.ts test/genesis-generation-companion.test.ts test/attach-genesis-artifacts.test.ts)\n", "", "OMNI_GENESIS_SCOPE"],
+    [atlasGenesisNativeWorkflow, "ORCHESTRA_OMNI_CONTROL: declared", "ORCHESTRA_OMNI_CONTROL: suite", "OMNI_GENESIS_NATIVE_SCOPE"],
+    [atlasGenesisNativeWorkflow, "ORCHESTRA_OMNI_CONTROL: declared", "ORCHESTRA_OMNI_CONTROL: off", "OMNI_GENESIS_NATIVE_SCOPE"],
+    [atlasGenesisNativeWorkflow, "  packaged-linux:\n", "  other-job:\n", "OMNI_GENESIS_NATIVE_SCOPE"],
+    [atlasGenesisNativeWorkflow, "      - name: Prove packaged and installed Genesis companion\n", "      - name: Prove packaged and installed Genesis companion\n        if: false\n", "OMNI_GENESIS_NATIVE_SCOPE"],
+    [atlasGenesisNativeWorkflow, "      - name: Build actual unsigned Desktop package\n", "      - name: Build actual unsigned Desktop package\n        continue-on-error: true\n", "OMNI_GENESIS_NATIVE_SCOPE"],
+    [atlasGenesisNativeWorkflow, "run: bun test/omni-smoke/genesis.ts", "run: echo skipped", "OMNI_GENESIS_NATIVE_SCOPE"],
+    [atlasGenesisNativeWorkflow, "run: bun test/omni-smoke/build.ts", "run: echo skipped", "OMNI_GENESIS_NATIVE_SCOPE"],
+    [atlasGenesisNativeWorkflow, "      ORCHESTRA_OMNI_CONTROL: declared\n", "      ORCHESTRA_OMNI_CONTROL: declared\n      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: \"0\"\n", "OMNI_GENESIS_NATIVE_SCOPE"],
     ...["suite", "off"].map((value) => [musl, "ORCHESTRA_OMNI_CONTROL=declared", `ORCHESTRA_OMNI_CONTROL=${value}`, "OMNI_MUSL_ASSIGNMENTS"]),
     [musl, "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER=strict", "ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER=1", "OMNI_MUSL_ASSIGNMENTS"],
     [musl, "bun test --preload /proof/source/script/test-omni-control.ts", "bun test", "OMNI_MUSL_COMMAND"],
@@ -243,21 +328,110 @@ test("native scope and strict-mode mutations of real source fail by exact path",
     requireScope(sources[file].split(before).length === 2, `OMNI_MUTATION_TARGET: ${file}: ${JSON.stringify(before)}`)
     expect(() => inspectNativeAssignments({ ...sources, [file]: sources[file].replace(before, after) }, guest)).toThrow(`${failure}: ${file}`)
   })
+  const relocated = sources[atlasRuntimeWorkflow].replace("      ORCHESTRA_OMNI_CONTROL: declared\n", "")
+    .replace("\npermissions:\n", "\nenv:\n  ORCHESTRA_OMNI_CONTROL: declared\n\npermissions:\n")
+  expect(() => inspectNativeAssignments({ ...sources, [atlasRuntimeWorkflow]: relocated }, guest)).toThrow(`OMNI_ATLAS_RUNTIME_SCOPE: ${atlasRuntimeWorkflow}`)
   expect(guest.split("expectSpawn(import.meta.path)")).toHaveLength(2)
   expect(() => inspectNativeAssignments(sources, guest.replace("expectSpawn(import.meta.path)", "// expectSpawn(import.meta.path)"))).toThrow(`OMNI_MUSL_GUEST_DECLARE: ${muslGuest}`)
   expect(() => inspectNativeAssignments(sources, guest.replace('import { expectSpawn }', 'import type { expectSpawn }'))).toThrow(`OMNI_MUSL_GUEST_IMPORT: ${muslGuest}`)
+})
+
+test("only the two owned browser scripts declare scope, and scope or routing mutations fail by exact path", () => {
+  const sources = Object.fromEntries(Object.keys(mentions).map((file) => [
+    file, readFileSync(path.join(root, file), "utf8").replaceAll("\r\n", "\n"),
+  ]))
+  inspectBrowserAssignments(sources)
+  const reject = (file: string, edits: [string, string][], failure = "OMNI_BROWSER_SCRIPT_SCOPE") => {
+    const mutated = edits.reduce((text, [before, after]) => {
+      requireScope(text.split(before).length === 2, "OMNI_MUTATION_TARGET: " + file + ": " + JSON.stringify(before))
+      return text.replace(before, after)
+    }, sources[file])
+    expect(() => inspectBrowserAssignments({ ...sources, [file]: mutated })).toThrow(failure + ": " + file)
+  }
+  Object.entries(browserCommands).forEach(([file, command]) => {
+    const prefix = "ORCHESTRA_OMNI_CONTROL=declared "
+    const quoted = JSON.stringify(command)
+    requireScope(command.startsWith(prefix), "OMNI_MUTATION_TARGET: " + file + ": browser prefix")
+    const plain = command.slice(prefix.length)
+    for (const changed of [
+      plain,
+      prefix + command,
+      command.replace("=declared ", "=suite "),
+      command.replace("=declared ", "=off "),
+      command.replace(/\.\/test-browser(?= |$)/, "./src"),
+      command.replace("../../script/test-browser.ts", "../../script/other-browser.ts"),
+    ])
+      reject(file, [[quoted, JSON.stringify(changed)]])
+    const stable = file === "apps/desktop/package.json" ? {
+      test: "bun run test:bun && bun run test:node && bun run test:browser",
+      "test:bun": "bun test",
+      "test:node": 'node --experimental-strip-types --test "src/**/*.node.test.ts"',
+    } : {
+      test: "bun test src --only-failures && bun run test:browser",
+    }
+    Object.entries(stable).forEach(([name, value]) => {
+      const before = JSON.stringify(name) + ": " + JSON.stringify(value)
+      const after = JSON.stringify(name) + ": " + JSON.stringify(prefix + value)
+      reject(file, [[before, after]])
+      reject(file, [[quoted, JSON.stringify(plain)], [before, after]])
+    })
+    reject(file, [['"scripts": {', '"scripts": {\n    "test:unit": "ORCHESTRA_OMNI_CONTROL=declared bun test",']])
+  })
+
+  const workflow = ".github/workflows/test.yml"
+  const browser = "              (cd apps/desktop && GITHUB_ACTIONS=false bun run test:browser)\n"
+  const node = "              GITHUB_ACTIONS=false bun turbo run test:node --filter=@orchestra/desktop --log-order=stream\n"
+  reject(workflow, [[browser, ""]], "OMNI_BROWSER_WORKFLOW_SCOPE")
+  reject(workflow, [[browser, browser + browser]], "OMNI_BROWSER_WORKFLOW_SCOPE")
+  reject(workflow, [[node + browser, browser + node]], "OMNI_BROWSER_WORKFLOW_SCOPE")
+  reject(workflow, [["GITHUB_ACTIONS=false bun turbo run test:bun", "GITHUB_ACTIONS=false ORCHESTRA_OMNI_CONTROL=declared bun turbo run test:bun"]], "OMNI_BROWSER_WORKFLOW_SCOPE")
 })
 
 test("scope extraction has known-file controls and rejects empty, missing, unledgered and stale sources", () => {
   expect(() => scopeSources([])).toThrow("OMNI_SCOPE_LIST_EMPTY")
   expect(() => inspectScopeSources({})).toThrow("OMNI_SCOPE_EXTRACTION_EMPTY")
   const sources = Object.fromEntries(Object.keys(mentions).map((file) => [file, readFileSync(path.join(root, file), "utf8")]))
-  expect(inspectScopeSources(sources)["script/test-omni-control.ts"]).toBeGreaterThan(0)
+  sources[scopeReceipt.path] = readFileSync(path.join(root, scopeReceipt.path), "latin1")
+  expect(inspectScopeSources(sources)["packages/core/test/omni-control.ts"]).toBeGreaterThan(0)
   expect(() => inspectScopeSources(Object.fromEntries(Object.keys(sources).map((file) => [file, ""])))).toThrow("OMNI_SCOPE_EXTRACTION_EMPTY")
   const workflow = ".github/workflows/distribution-bundle.yml"
   expect(() => inspectScopeSources(Object.fromEntries(Object.entries(sources).filter(([file]) => file !== workflow)))).toThrow(`OMNI_SCOPE_STALE: ${workflow}`)
   expect(() => inspectScopeSources({ ...sources, "packages/probe/unledgered.ts": "ORCHESTRA_OMNI_CONTROL=declared" })).toThrow("OMNI_SCOPE_UNLEDGERED: packages/probe/unledgered.ts")
   expect(inspectScopeSources({ ...sources, [workflow]: `${sources[workflow]}\n# no-op control\n` })[workflow]).toBe(inspectScopeSources(sources)[workflow])
+  const renamed = { ...sources }
+  renamed[".github/workflows/atlas-runtime-renamed.yml"] = renamed[atlasRuntimeWorkflow]
+  delete renamed[atlasRuntimeWorkflow]
+  expect(() => inspectScopeSources(renamed)).toThrow("OMNI_SCOPE_UNLEDGERED: .github/workflows/atlas-runtime-renamed.yml")
+})
+
+test("only the exact mandatory historical receipt is classified as log data", () => {
+  const sources = Object.fromEntries(Object.keys(mentions).map((file) => [file, readFileSync(path.join(root, file), "utf8")]))
+  const receipt = readFileSync(path.join(root, scopeReceipt.path), "latin1")
+  sources[scopeReceipt.path] = receipt
+  const found = inspectScopeSources(sources)
+  expect(Object.keys(found)).toHaveLength(23)
+  expect(found[siteWorkflow]).toBe(8)
+  expect(found[scopeReceipt.path]).toBeUndefined()
+  const missing = { ...sources }
+  delete missing[scopeReceipt.path]
+  expect(() => inspectScopeSources(missing)).toThrow(`OMNI_SCOPE_RECEIPT_MISSING: ${scopeReceipt.path}`)
+  expect(() => inspectScopeSources({ [scopeReceipt.path]: receipt })).toThrow("OMNI_SCOPE_EXTRACTION_EMPTY")
+  for (const text of [
+    `${receipt}\n`,
+    receipt.replace(scopeReceipt.text, `${scopeReceipt.text}!`),
+    receipt.replace('"body": "ORCHESTRA_OMNI_CONTROL: declared"', '"removed": true'),
+    receipt.replaceAll("ORCHESTRA_OMNI_CONTROL", "REMOVED_SCOPE_TOKEN"),
+  ]) {
+    expect(text).not.toBe(receipt)
+    expect(() => inspectScopeSources({ ...sources, [scopeReceipt.path]: text })).toThrow(`OMNI_SCOPE_RECEIPT_CHANGED: ${scopeReceipt.path}`)
+  }
+  const copy = "docs/probe/receipt-copy.json"
+  expect(() => inspectScopeSources({ ...sources, [copy]: receipt })).toThrow(`OMNI_SCOPE_UNLEDGERED: ${copy}`)
+  for (const [file, text] of [
+    ["script/unledgered-scope.ts", 'process.env.ORCHESTRA_OMNI_CONTROL = "declared"\n'],
+    [".github/workflows/unledgered-scope.yml", "env:\n  ORCHESTRA_OMNI_CONTROL: declared\n"],
+  ])
+    expect(() => inspectScopeSources({ ...sources, [file]: text })).toThrow(`OMNI_SCOPE_UNLEDGERED: ${file}`)
 })
 
 function scopeSources(tracked: readonly string[]) {
@@ -276,10 +450,94 @@ function inspectScopeSources(sources: Record<string, string>) {
     return count > 0 ? [[file, count]] : []
   }))
   requireScope(Object.keys(found).length > 0, "OMNI_SCOPE_EXTRACTION_EMPTY")
+  const historical = sources[scopeReceipt.path]
+  requireScope(Object.hasOwn(sources, scopeReceipt.path) && typeof historical === "string", `OMNI_SCOPE_RECEIPT_MISSING: ${scopeReceipt.path}`)
+  const bytes = Buffer.from(historical, "latin1")
+  requireScope(bytes.length === 19_995 && createHash("sha256").update(bytes).digest("hex") === scopeReceipt.sha256,
+    `OMNI_SCOPE_RECEIPT_CHANGED: ${scopeReceipt.path}`)
+  const receipt = JSON.parse(bytes.toString("utf8")) as { omni?: { exportedScope?: { text?: unknown; body?: unknown } } }
+  requireScope(receipt.omni?.exportedScope?.text === scopeReceipt.text && receipt.omni?.exportedScope?.body === scopeReceipt.body &&
+    found[scopeReceipt.path] === 2, `OMNI_SCOPE_RECEIPT_FIELDS: ${scopeReceipt.path}`)
+  delete found[scopeReceipt.path]
+  requireScope(Object.keys(found).length > 0, "OMNI_SCOPE_EXTRACTION_EMPTY")
   Object.keys(found).forEach((file) => requireScope(Object.hasOwn(mentions, file), `OMNI_SCOPE_UNLEDGERED: ${file}`))
   Object.keys(mentions).forEach((file) => requireScope(Object.hasOwn(found, file), `OMNI_SCOPE_STALE: ${file}`))
   expect(Object.keys(found).toSorted()).toEqual(Object.keys(mentions).toSorted())
   return found
+}
+
+function inspectBrowserAssignments(sources: Record<string, string>) {
+  Object.entries(browserCommands).forEach(([file, command]) => {
+    const failure = "OMNI_BROWSER_SCRIPT_SCOPE: " + file
+    requireScope(sources[file]?.trim(), failure)
+    const manifest: unknown = JSON.parse(sources[file])
+    requireScope(manifest && typeof manifest === "object" && "scripts" in manifest &&
+      manifest.scripts && typeof manifest.scripts === "object" && !Array.isArray(manifest.scripts), failure)
+    const scripts = new Map(Object.entries(manifest.scripts))
+    requireScope(
+      scripts.get("test:browser") === command &&
+        sources[file].match(scopeVariable)?.length === 1 && !sources[file].match(spawnerVariable) &&
+        [...scripts].every(([name, value]) => typeof value === "string" && (name === "test:browser" || !value.match(scopeVariable))),
+      failure,
+    )
+    const expected = file === "apps/desktop/package.json" ? {
+      test: "bun run test:bun && bun run test:node && bun run test:browser",
+      "test:bun": "bun test",
+      "test:node": 'node --experimental-strip-types --test "src/**/*.node.test.ts"',
+    } : {
+      test: "bun test src --only-failures && bun run test:browser",
+    }
+    requireScope(Object.entries(expected).every(([name, value]) => scripts.get(name) === value), failure)
+  })
+
+  const file = ".github/workflows/test.yml"
+  const source = sources[file]?.replaceAll("\r\n", "\n") ?? ""
+  const start = '          if [ -n "$DESKTOP" ]; then\n'
+  const end = "          # Boundary's existing test task"
+  requireScope(source.split(start).length === 2, "OMNI_BROWSER_WORKFLOW_SCOPE: " + file)
+  const remainder = source.split(start)[1] ?? ""
+  requireScope(remainder.split(end).length === 2, "OMNI_BROWSER_WORKFLOW_SCOPE: " + file)
+  const desktop = remainder.split(end)[0] ?? ""
+  const node = [
+    '            if [ "$DESKTOP" = "node" ]; then',
+    "              GITHUB_ACTIONS=false bun turbo run test:node --filter=@orchestra/desktop --log-order=stream",
+    "              (cd apps/desktop && GITHUB_ACTIONS=false bun run test:browser)",
+    "              exit 0",
+    "            fi",
+  ].join("\n")
+  requireScope(desktop.startsWith(node + "\n") &&
+    desktop.split("bun run test:browser").length === 2 && !desktop.match(scopeVariable),
+    "OMNI_BROWSER_WORKFLOW_SCOPE: " + file)
+}
+
+// The board proof runs in suite mode. A shell export here would also reach the review tool and future commands.
+function inspectSiteAssignments(source: string) {
+  const workflow = YAML.parse(source) as {
+    jobs?: { preflight?: { env?: Record<string, unknown>; steps?: { id?: string; run?: string; "working-directory"?: string }[] } }
+  }
+  const job = workflow.jobs?.preflight
+  const steps = job?.steps?.filter((step) => step.id === "board") ?? []
+  const lines = steps[0]?.run?.split("\n").filter((line) => line.trimStart().startsWith("cd ") || line.match(scopeVariable))
+  const commands = [
+    "cd ../../modules/maestro/coordination",
+    "if ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/v2-conductor.test.ts -t \"$regression\" > \"$logs/conductor-before.log\" 2>&1; then",
+    "ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/v2-conductor.test.ts ./test/v2-conductor-concurrency.test.ts 2>&1 | tee \"$logs/conductor.log\"",
+    "if ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/lucy-stage-contract.test.ts > \"$logs/lucy-before.log\" 2>&1; then",
+    "if ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/lucy-review-card.test.ts -t 'native PR drafts bind all host check fields' > \"$logs/binding-before.log\" 2>&1; then",
+    "ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/lucy-stage-contract.test.ts ./test/lucy-review-result.test.ts ./test/lucy-review-card.test.ts ./test/v2-review-fanout.test.ts 2>&1 | tee \"$logs/lucy.log\"",
+    "ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./test/lucy-check-policy.test.ts ./test/lucy-check-binding.test.ts ./test/lucy-pr-entry.test.ts ./test/lucy-durable-fanout.test.ts 2>&1 | tee \"$logs/pr-binding.log\"",
+    "cd \"$GITHUB_WORKSPACE\"",
+    "cd apps/cli",
+    "ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./src/turn.test.ts ./src/turn-ancestry.test.ts ./src/commands/handlers/run.test.ts 2>&1 | tee \"$logs/turn.log\"",
+    "BUN_CONFIG_HTTP_IDLE_TIMEOUT=2 ORCHESTRA_OMNI_CONTROL=declared bun test --timeout 30000 ./src/turn-transport.test.ts 2>&1 | tee \"$logs/transport.log\"",
+  ]
+  requireScope(
+    steps.length === 1 && steps[0]?.["working-directory"] === "packages/core" &&
+      job?.env?.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER === ALLOWED_ASSIGNMENTS[siteWorkflow].ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER &&
+      source.match(spawnerVariable)?.length === 1 && source.match(scopeVariable)?.length === 8 &&
+      lines?.length === commands.length && commands.every((command, index) => lines[index] === command),
+    `OMNI_SITE_SCOPE: ${siteWorkflow}`,
+  )
 }
 
 function inspectNativeAssignments(sources: Record<string, string>, guest: string) {
@@ -328,6 +586,77 @@ function inspectNativeAssignments(sources: Record<string, string>, guest: string
       sources[activityWorkflow].match(scopeVariable)?.length === 1 &&
       !sources[activityWorkflow].match(spawnerVariable),
     `OMNI_ACTIVITY_SCOPE: ${activityWorkflow}`,
+  )
+  const atlasRuntime = YAML.parse(sources[atlasRuntimeWorkflow]) as {
+    jobs?: { runtime?: { env?: Record<string, unknown>; if?: unknown; "continue-on-error"?: unknown;
+      defaults?: { run?: { shell?: string } };
+      steps?: { name?: string; run?: string; if?: unknown; shell?: string; "working-directory"?: string; "continue-on-error"?: unknown }[] } }
+  }
+  const runtimeJob = atlasRuntime?.jobs?.runtime
+  const runtimeSteps = runtimeJob?.steps?.filter((step) => step.name === "Run focused runtime and npm entrypoint tests once") ?? []
+  const runtimeStep = runtimeSteps.length === 1 ? runtimeSteps[0] : undefined
+  requireScope(
+    runtimeJob && runtimeJob.env?.ORCHESTRA_OMNI_CONTROL === ALLOWED_ASSIGNMENTS[atlasRuntimeWorkflow].ORCHESTRA_OMNI_CONTROL &&
+      runtimeJob?.env?.ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER === ALLOWED_ASSIGNMENTS[atlasRuntimeWorkflow].ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER &&
+      sources[atlasRuntimeWorkflow].match(scopeVariable)?.length === 1 && sources[atlasRuntimeWorkflow].match(spawnerVariable)?.length === 1 &&
+      runtimeJob.if === undefined && runtimeJob["continue-on-error"] === undefined && runtimeJob.defaults?.run?.shell === "bash" &&
+      runtimeStep && runtimeStep["working-directory"] === "packages/core" && runtimeStep.if === undefined &&
+      runtimeStep["continue-on-error"] === undefined && runtimeStep.shell === undefined && typeof runtimeStep.run === "string",
+    `OMNI_ATLAS_RUNTIME_SCOPE: ${atlasRuntimeWorkflow}`,
+  )
+  // Reviewed 7ed64a9 body: exact test selection, nonce, pipefail, captured log and nonce-bound failure check.
+  requireScope(createHash("sha256").update(runtimeStep.run.replaceAll("\r\n", "\n")).digest("hex") ===
+    "5d841f7d17e2ffc880577c457d5860e9a848a5fecd670000791f74fcc7424024", `OMNI_ATLAS_RUNTIME_COMMAND: ${atlasRuntimeWorkflow}`)
+  const genesis = YAML.parse(sources[atlasGenesisWorkflow]) as {
+    env?: unknown; defaults?: unknown;
+    jobs?: Record<string, { env?: Record<string, unknown>; if?: unknown; "continue-on-error"?: unknown;
+      defaults?: unknown; "runs-on"?: unknown;
+      steps?: { name?: string; run?: string; if?: unknown; shell?: unknown; env?: unknown; "continue-on-error"?: unknown }[] }>
+  }
+  const install = genesis?.jobs?.install
+  const genesisSteps = install?.steps ?? []
+  const genesisRuns = genesisSteps.filter((step) => step.run !== undefined)
+  requireScope(
+    install?.env?.ORCHESTRA_OMNI_CONTROL === ALLOWED_ASSIGNMENTS[atlasGenesisWorkflow].ORCHESTRA_OMNI_CONTROL &&
+      sources[atlasGenesisWorkflow].match(scopeVariable)?.length === 1 && !sources[atlasGenesisWorkflow].match(spawnerVariable) &&
+      genesis.env === undefined && genesis.defaults === undefined &&
+      install["runs-on"] === "ubuntu-24.04-arm" && install.if === undefined &&
+      install["continue-on-error"] === undefined && install.defaults === undefined &&
+      genesisSteps.length === 4 && genesisRuns.length === 2 &&
+      genesisRuns.every((step) => step.if === undefined && step["continue-on-error"] === undefined && step.shell === undefined && step.env === undefined) &&
+      genesisRuns[0]?.name === "Test registry and portable install" &&
+      genesisRuns[0]?.run?.trim() === [
+        "(cd packages/core && bun test test/atlas-genesis-configuration.test.ts test/atlas-genesis-bundle.test.ts)",
+        "(cd modules/atlas/boundary && bun test test/genesis-knowledge.test.ts)",
+        "(cd apps/desktop && bun test scripts/cli-staging.test.ts)",
+        "(cd apps/cli && bun test test/genesis-refresh.test.ts test/genesis-generation-companion.test.ts test/attach-genesis-artifacts.test.ts)",
+      ].join("\n") &&
+      genesisRuns[1]?.name === "Typecheck affected workspaces" &&
+      genesisRuns[1]?.run?.trim() === [
+        "bun run --cwd packages/core typecheck",
+        "bun run --cwd apps/cli typecheck",
+        "bun run --cwd apps/desktop typecheck",
+      ].join("\n"),
+    `OMNI_GENESIS_SCOPE: ${atlasGenesisWorkflow}`,
+  )
+  const nativeGenesis = YAML.parse(sources[atlasGenesisNativeWorkflow]) as typeof genesis
+  const nativeJob = nativeGenesis?.jobs?.["packaged-linux"]
+  const nativeSteps = nativeJob?.steps ?? []
+  const nativeRuns = nativeSteps.filter((step) => step.run !== undefined)
+  requireScope(
+    nativeJob?.env?.ORCHESTRA_OMNI_CONTROL === ALLOWED_ASSIGNMENTS[atlasGenesisNativeWorkflow].ORCHESTRA_OMNI_CONTROL &&
+      sources[atlasGenesisNativeWorkflow].match(scopeVariable)?.length === 1 && !sources[atlasGenesisNativeWorkflow].match(spawnerVariable) &&
+      nativeGenesis.env === undefined && nativeGenesis.defaults === undefined &&
+      nativeJob["runs-on"] === "ubuntu-24.04" && nativeJob.if === undefined &&
+      nativeJob["continue-on-error"] === undefined && nativeJob.defaults === undefined &&
+      Object.keys(nativeGenesis.jobs ?? {}).length === 1 && nativeSteps.length === 6 && nativeRuns.length === 2 &&
+      nativeRuns.every((step) => step.if === undefined && step["continue-on-error"] === undefined && step.shell === undefined && step.env === undefined &&
+        (step as { "working-directory"?: string })["working-directory"] === "apps/desktop") &&
+      nativeRuns[0]?.name === "Build actual unsigned Desktop package" &&
+      nativeRuns[0]?.run === "bun test/omni-smoke/build.ts" &&
+      nativeRuns[1]?.name === "Prove packaged and installed Genesis companion" &&
+      nativeRuns[1]?.run === "bun test/omni-smoke/genesis.ts",
+    `OMNI_GENESIS_NATIVE_SCOPE: ${atlasGenesisNativeWorkflow}`,
   )
   const workflow = ".github/workflows/distribution-bundle.yml"
   const bundle = YAML.parse(sources[workflow]) as {

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "baseHead": "fcf1121cb17af562aafd00aa9a331d5663cd1dc8",
+  "reviewedProductSource": "55e204e7d6107d675be3dc1f7ddd941f99bcd167",
+  "status": "IMPLEMENTING_RESIDUES_FROM_FIVE_PROFILE_C3_FOLLOWUP",
+  "preserveC3Reports": true,
+  "groups": [
+    {
+      "id": "C5-A",
+      "groups": [
+        "M03",
+        "M04"
+      ],
+      "owner": "atlas_action_fixes",
+      "observed": [
+        "R45 ownership preview without files enables write and omits zero/absence explanation",
+        "R57 host receipt has long small identifiers",
+        "R47/R72 unrecognized refusal code lacks a concrete review path"
+      ],
+      "required": [
+        "Show actual zero or positive file counts and visible destinations at390; empty initial write must not execute; preserve uncertain-intent reconciliation",
+        "Keep names legible; expose full receipt identities and source paths through keyboard-accessible details/copy",
+        "Explain unrecognized code without inventing cause and give explicit review steps; preserve original source text and explicit retry"
+      ]
+    },
+    {
+      "id": "C5-B",
+      "groups": [
+        "M06",
+        "M10"
+      ],
+      "owner": "navigation_usability",
+      "observed": [
+        "R09 clipped upper map cards still lose their names",
+        "R68 ownership firstReading measured a filepath, not a responsibility claim"
+      ],
+      "required": [
+        "Preserve useful node names across selected relation framing, with unchanged scope/target/selection",
+        "Reduce redundant document heading/path/source before first actual rule; measure real claim before any capture adjustment, never use filepath as substitute"
+      ]
+    },
+    {
+      "id": "C5-C",
+      "groups": [
+        "M07",
+        "M08",
+        "M13"
+      ],
+      "owner": "language_and_validation",
+      "observed": [
+        "R25 small broken record reference and identifiers",
+        "R37/R41 origin input has no readable basename/parent before Compare",
+        "R39/R40 impact evidence dominated by full identifiers",
+        "R57 Activity receipt long tiny local paths",
+        "R02 ownership/checkpoint; search anchors; R53 delivery-receipt wording; R55 Reading limits"
+      ],
+      "required": [
+        "Readable named/path summary and full identity access/copy without changing source bytes",
+        "Origin current field summary uses final filename and parent, independent of previously captured result",
+        "Compact evidence narrative with complete identifiers in accessible details, separate revisions/digests",
+        "Simple typed EN/PT copy at first entry; preserve technical codes in details and source authored text unchanged"
+      ]
+    }
+  ],
+  "constraints": [
+    "No local product execution/tests/build/typecheck/generation",
+    "GitHub MCP only for remote reads and root-only mutations",
+    "No Desktop Commander, release or deploy",
+    "Do not relax viewport assertions or fabricate source content",
+    "Five profiles remain informed static followups; individual T1/T2 times/success unmeasured"
+  ]
+}

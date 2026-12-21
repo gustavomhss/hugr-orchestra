@@ -20,7 +20,7 @@ export function SlackConversations(props: {
   onMount(() => void model.load())
   onCleanup(() => model.dispose())
   return (
-    <div class="inbox-slack-scope">
+    <div class="inbox-slack-scope" aria-busy={store.busy}>
       <p>{language.t("orchestra.inbox.slackScopeBody")}</p>
       <Show when={store.failed}>
         <p role="alert">{language.t("orchestra.inbox.slackScopeFailed")}</p>
@@ -43,13 +43,13 @@ export function SlackConversations(props: {
                   checked={store.selected.includes(conversation.id)}
                   onChange={(event) => model.toggle(conversation.id, event.currentTarget.checked)}
                 />
-                {conversation.kind === "channel" || conversation.kind === "private" ? "#" : ""}
-                {conversation.name}
+                <bdi dir="auto">{conversation.kind === "channel" || conversation.kind === "private" ? "#" : ""}{conversation.name}</bdi>
               </label>
             )}
           </For>
         </fieldset>
         <p>{language.t("orchestra.inbox.slackEmptySelection")}</p>
+        <div class="inbox-work-actions">
         <button
           type="button"
           class="mx-btn"
@@ -74,13 +74,14 @@ export function SlackConversations(props: {
             store.scope?.state === "pending" ? "orchestra.inbox.slackResumeSync" : "orchestra.inbox.slackSync",
           )}
         </button>
+        </div>
         <Show when={store.scope?.state}>
           {(state) => <p role="status">{language.t(`orchestra.inbox.slackSync.${state()}`)}</p>}
         </Show>
         <Show when={store.scope?.retryAt}>
           {(at) => (
             <p role="status">
-              {language.t("orchestra.inbox.slackRetryAt", { time: new Date(at()).toLocaleTimeString() })}
+              {language.t("orchestra.inbox.slackRetryAt", { time: new Date(at()).toLocaleTimeString(language.intl()) })}
             </p>
           )}
         </Show>

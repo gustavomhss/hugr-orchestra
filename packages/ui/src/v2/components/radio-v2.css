@@ -1,6 +1,7 @@
 [data-component="radio-v2"] {
   display: flex;
   flex-direction: column;
+  min-inline-size: 0;
   gap: 8px;
   cursor: default;
 
@@ -8,30 +9,35 @@
     display: inline-flex;
     align-items: center;
     user-select: none;
-    color: var(--v2-text-text-faint);
+    color: var(--v2-text-text-muted);
     font-size: 11px;
     font-style: normal;
     font-weight: 440;
-    line-height: 1;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
     letter-spacing: 0.05px;
     font-variation-settings: "slnt" 0;
   }
 
   [data-slot="radio-v2-description"] {
-    color: var(--v2-text-text-faint);
+    color: var(--v2-text-text-muted);
     font-size: 11px;
     font-weight: 440;
-    line-height: 1.2;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
     letter-spacing: 0.05px;
   }
 
   [data-slot="radio-v2-items"] {
     display: flex;
     flex-direction: column;
+    min-inline-size: 0;
     gap: 12px;
   }
 
   [data-slot="radio-v2-error"] {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     color: var(--v2-state-fg-danger);
     font-size: 12px;
     font-weight: var(--font-weight-regular);
@@ -49,6 +55,7 @@
   display: flex;
   flex-direction: row;
   align-items: flex-start;
+  min-inline-size: 0;
   padding: 0px;
   gap: 8px;
 
@@ -159,11 +166,14 @@
     justify-content: center;
     align-items: flex-start;
     padding: 0px;
-    gap: 6px;
+    min-width: 0;
+    gap: 4px;
   }
 
   [data-slot="radio-v2-item-label"] {
     display: inline-flex;
+    min-width: 0;
+    max-width: 100%;
     user-select: none;
     color: inherit;
     font-style: normal;
@@ -173,8 +183,9 @@
   }
 
   [data-slot="radio-v2-item-label-text"] {
-    display: inline-flex;
-    align-items: center;
+    display: block;
+    min-width: 0;
+    overflow-wrap: anywhere;
     user-select: none;
     color: var(--v2-text-text-base);
     font-size: 13px;
@@ -186,10 +197,15 @@
     color: var(--v2-text-text-muted);
     font-size: 11px;
     font-weight: 440;
-    line-height: 1;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
     letter-spacing: 0.05px;
     font-variant-numeric: tabular-nums;
     user-select: none;
+  }
+
+  &:where([data-checked]:not([data-disabled])) [data-slot="radio-v2-item-label-text"] {
+    font-weight: 530;
   }
 
   &:where([data-disabled]) [data-slot="radio-v2-item-label-text"] {
@@ -198,5 +214,11 @@
 
   &:where([data-disabled]) [data-slot="radio-v2-item-description"] {
     color: var(--v2-text-text-faint);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="radio-v2-item-control"] {
+    transition: none;
   }
 }

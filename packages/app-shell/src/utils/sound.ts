@@ -1,14 +1,6 @@
-let files: Record<string, () => Promise<string>> | undefined
-let loads: Record<SoundID, () => Promise<string>> | undefined
+import { getAudioFiles } from "@orchestra/ui/audio"
 
-function getFiles() {
-  if (files) return files
-  files = import.meta.glob("../../../ui/src/assets/audio/*.aac", { import: "default" }) as Record<
-    string,
-    () => Promise<string>
-  >
-  return files
-}
+let loads: Record<SoundID, () => Promise<string>> | undefined
 
 export const SOUND_OPTIONS = [
   { id: "alert-01", label: "sound.option.alert01" },
@@ -64,7 +56,7 @@ export type SoundID = SoundOption["id"]
 function getLoads() {
   if (loads) return loads
   loads = Object.fromEntries(
-    Object.entries(getFiles()).flatMap(([path, load]) => {
+    Object.entries(getAudioFiles()).flatMap(([path, load]) => {
       const file = path.split("/").at(-1)
       if (!file) return []
       return [[file.replace(/\.aac$/, ""), load] as const]

@@ -5,9 +5,9 @@ Audience: agents. Status: current.
 Integrity manifest for the Relay documentation set. Each hash is SHA-256 of the file's bytes.
 Regenerate after any documentation change (`bin/gen-doc-index.py`).
 
-- **Generated:** 2026-12-01T09:23:37Z
+- **Generated:** 2026-12-13T18:08:35Z
 - **Files:** 75
-- **Root hash** (SHA-256 of the sorted `<sha256>  <path>` manifest): `4169def8e0ed33d726f02b0b01fd1c7133776f9ff24fa43c6e1abad442fa1b31`
+- **Root hash** (SHA-256 of the sorted `<sha256>  <path>` manifest): `2a20c3f6ef663b6d7c31f78eebb9eae7f8068ff1174d91537991cec1fbb7e702`
 
 | File | Lines | Bytes | SHA-256 |
 |---|---|---|---|
@@ -16,7 +16,7 @@ Regenerate after any documentation change (`bin/gen-doc-index.py`).
 | `CONTRIBUTING.md` | 60 | 2842 | `953c9d8f8dced59cb5f460b3b2adf522fd791f0c51bc16252eaab35edef8a02b` |
 | `PRODUCT.md` | 114 | 11642 | `b277ced56835e975bf4159661593a43952550b8cbf153abfc11aaca2d67f0a91` |
 | `README.md` | 142 | 8323 | `7db61c7076b66cc627ce8769e0bb2b0932b9259d82778ed306871349fc4cb981` |
-| `SPEC.md` | 489 | 38719 | `125cde67fdd6b598320a57b4e7dbebb61e90097507c4236465997fdb08150f83` |
+| `SPEC.md` | 497 | 39443 | `36b28baa9235f5828b9b89de206bbff8448f3802c1b673273aec5212356f90f1` |
 | `WHITEPAPER.md` | 123 | 7684 | `febba8ec4a88c9f2a8e4222039a9fab007eafe81c9f935a3b6ef731d292c912d` |
 | `benchmark/DESIGN.md` | 83 | 5594 | `96c0f824a36bf6fb4b7b2763cfba95499d1933680c6c7a8d4fcd3ce7df47e443` |
 | `benchmark/GOALS.md` | 44 | 3053 | `d138b4cdafe719702adf55d27e8f98628e862538fd399cf3733453e07fbaf29f` |
@@ -30,7 +30,7 @@ Regenerate after any documentation change (`bin/gen-doc-index.py`).
 | `docs/README.md` | 49 | 2959 | `c35f42a175300250751863ad5226fe5fce8d05cc26c6f03463a8b341f01f4536` |
 | `docs/architecture.md` | 199 | 15560 | `7a81d8513ce5df669c562fb8868454347d32df9dd57c4e68c60b6955e182b988` |
 | `docs/authoring-api.md` | 102 | 7033 | `f7fdebe391e6d77a6115e4356c6d8e88e9e9d5a1fdb43f7b42dd33538654712a` |
-| `docs/authoring-sprints.md` | 248 | 16966 | `a54d5c8e16cc0f515b70d2f626fa2f2cc93e51dc8ff72ae134e25a4787481c11` |
+| `docs/authoring-sprints.md` | 249 | 17042 | `e7f8b4f4ec1ad4177f5d6cdd68f340cfa7eb03a0f7691d511ab52333734a3f03` |
 | `docs/auto-decompose.md` | 71 | 3589 | `a614f0b3b432fe36d1efdecb79a58e8fa6a9efb9cd6705cf20b0e3fd11a27e09` |
 | `docs/compaction.md` | 58 | 2569 | `ab6c2fc73746c1005748540a44bd586defe2619b049d9bd911e7f86eda96683a` |
 | `docs/concepts.md` | 95 | 5889 | `c5b9b55e70ba7e5af310ddf4d9ee1c97389acf6703f5880ab411b2ff00ceae98` |
@@ -58,14 +58,14 @@ Regenerate after any documentation change (`bin/gen-doc-index.py`).
 | `docs/roadmaps/R3-spec-library.md` | 27 | 1507 | `2c2f03ec05bea6c838a7d1b8468cb2ba4454cc05ae0b5c50f9afb8d4e2d2a531` |
 | `docs/roadmaps/R4-daemon.md` | 31 | 1591 | `d357424e2d1417c04e462239f4ca95eda6ea5dbf6d8a16dae360833c5bcf148d` |
 | `docs/sdk.md` | 165 | 9710 | `e76b61e8ee8571c9c68ba6c5be45081d0215f48fb927feecb8f5f0fafa9e02f3` |
-| `docs/skills/relay-arm-hook/SKILL.md` | 114 | 14360 | `d8be9b58576e2a076b2b56a8f6beac031fa3907cdd342043b7b4a118ea5fb23b` |
+| `docs/skills/relay-arm-hook/SKILL.md` | 114 | 14458 | `ba3cf7adb254b49f87fbff555e66ce660944a6b1bd092b8bc9c0bd30006f61df` |
 | `docs/skills/relay-audit/SKILL.md` | 114 | 15918 | `bcf595da0aa73e725cc20972299e7d9c6404ada243f79070be351cac02f32831` |
-| `docs/skills/relay-authoring/SKILL.md` | 105 | 6332 | `5de50cd7142e48bfd01d793e2ffc88077eb904b389c0ea55db8763d1a0cfbd6d` |
+| `docs/skills/relay-authoring/SKILL.md` | 108 | 6618 | `e6596ca2730d33e2648bf0241a79e804ea4f70b44786e410c1cc053c38f231b7` |
 | `docs/skills/relay-autodecompose/SKILL.md` | 98 | 5339 | `d2b11f5e65f9614f6ca6a1d123e31cd1fb7aaee5755bea3bc3b30599c5c35f37` |
 | `docs/skills/relay-benchmark/SKILL.md` | 144 | 12613 | `db5c6a14cc1baf0540bd4c36346f6f85f366fbdadec0e5db196f15d5ef09f8e7` |
-| `docs/skills/relay-blast-radius/SKILL.md` | 135 | 18979 | `9fc1138491e9bbf9b9da0d6118ee2db91d59e87b33d54fb5d7832153e7549404` |
+| `docs/skills/relay-blast-radius/SKILL.md` | 135 | 19076 | `9d4a83d1b0a55e67a373f82ab9f481820998fb81fda19f8fb71e154465094e99` |
 | `docs/skills/relay-daemon/SKILL.md` | 111 | 13601 | `c75caabbe1078f3c6f87e977097c2b0b5c3ad693c7c0c2ff764f21fe03a236c6` |
-| `docs/skills/relay-design/SKILL.md` | 112 | 10541 | `a6a42839a95e19a2a7bf602b4cd47e90c17eff23a4367626162681c61b367080` |
+| `docs/skills/relay-design/SKILL.md` | 112 | 10617 | `93c0529d98c19766cd4068ff6f990aff1a0361b1291d358043fccb4d34bb0f12` |
 | `docs/skills/relay-doc-tooling/SKILL.md` | 125 | 9532 | `fba6e7fc9e012f0ab95ebb3727cf6fd94875f32df8bc37580a25e28697c967dc` |
 | `docs/skills/relay-examples/SKILL.md` | 104 | 7212 | `ef86acf94d5a4912aa5230d064c9ffe195c1b59e4e14588ecc27af4f97aa15fb` |
 | `docs/skills/relay-gate-cli/SKILL.md` | 120 | 15105 | `f6160a218de45e051c0a77afc4e6e37a1c125fcae0b54a16fe190743bbff5774` |

@@ -66,7 +66,9 @@ export const fixture = (pkg: "core" | "cli", files?: string[], lane: "regression
     await mkdir(path.join(dir, "fake-bin"))
     await mkdir(path.join(dir, "distribution-logs"))
     await mkdir(path.join(dir, packageDir), { recursive: true })
+    await mkdir(path.join(dir, "packages/script/src"), { recursive: true })
     await copyFile(path.join(root, "script/test-ci-request.ts"), path.join(dir, "script/test-ci-request.ts"))
+    await copyFile(path.join(root, "packages/script/src/test-ci-request.ts"), path.join(dir, "packages/script/src/test-ci-request.ts"))
     await copyFile(path.join(root, packageDir, "package.json"), path.join(dir, packageDir, "package.json"))
     await Promise.all(row.files.map(async (file) => {
       await mkdir(path.dirname(path.join(dir, packageDir, file)), { recursive: true })
@@ -122,6 +124,7 @@ export const boundaryFixture = () => Effect.gen(function* () {
     await Promise.all(["apps/cli", "packages/script", "apps/desktop", "native/omni", "packages/schema", "modules/maestro/arsenal"].map((dir) => mkdir(path.join(box.dir, dir), { recursive: true })))
     await mkdir(path.dirname(deno))
     await copyFile(path.join(root, "script/distribution-deno.ts"), path.join(box.dir, "script/distribution-deno.ts"))
+    await copyFile(path.join(root, "packages/script/src/distribution-deno.ts"), path.join(box.dir, "packages/script/src/distribution-deno.ts"))
     await mkdir(path.join(box.dir, "packages/core/test"), { recursive: true })
     await copyFile(path.join(root, "packages/core/test/distribution-bundle-gates.ts"), path.join(box.dir, "packages/core/test/distribution-bundle-gates.ts"))
     await Bun.write(trace, "")
@@ -138,7 +141,7 @@ if (key === process.env.BUNDLE_FAIL) {
 }
 if (cmd === "deno") console.log(process.env.BUNDLE_VERSION ?? "deno 2.9.7 (stable, release, fake)")
 if (cmd === "cargo") { console.log(process.env.BUNDLE_CARGO_OUTPUT); console.error("boundary stderr cargo") }
-if (cmd === "unzip" || cmd === "chmod") {
+if (cmd === "unzip" || cmd === "7z" || cmd === "chmod") {
   console.log("ORCHESTRATION-ONLY stdout " + cmd)
   console.error("boundary stderr " + cmd)
 }
@@ -147,7 +150,7 @@ if (cmd === "bun" && (argv[0] === "test" || key === "download")) {
   console.error("boundary stderr " + key)
 }
 `)
-    await Promise.all(["bun", "cargo", "unzip", "chmod", "deno"].map(async (cmd) => {
+    await Promise.all(["bun", "cargo", "unzip", "7z", "chmod", "deno"].map(async (cmd) => {
       const file = cmd === "deno" ? deno : path.join(box.dir, "fake-bin", cmd)
       await Bun.write(file, `#!/usr/bin/env bash\n"$BUNDLE_REAL_BUN" "$BUNDLE_BOUNDARY_CHILD" ${cmd} "$@" || exit $?\n` + (cmd === "bun" ?
         'if [[ "$1" == "../../packages/core/test/distribution-bundle-gates.ts" || ( "$1" == "script/distribution-deno.ts" && "${2:-}" == "--verify-version" ) ]]; then exec "$BUNDLE_REAL_BUN" "$@"; fi\n' : ""))

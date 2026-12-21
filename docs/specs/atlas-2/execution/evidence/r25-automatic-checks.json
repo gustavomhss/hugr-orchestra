@@ -1,0 +1,21 @@
+{
+  "source": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+  "checkedAt": "2026-12-02T03:26:36.219Z",
+  "checks": [
+    {
+      "name": "guards",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46802161400/job/143191048178",
+      "id": 143191048178
+    },
+    {
+      "name": "atlas own-snapshot guard",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46802161364/job/143191047929",
+      "id": 143191047929
+    }
+  ],
+  "totalCount": 2
+}

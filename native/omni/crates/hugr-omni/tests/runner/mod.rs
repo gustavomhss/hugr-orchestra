@@ -21,7 +21,8 @@ use tokio::task::JoinHandle;
 
 pub use expect::Fail;
 use expect::{Fields, Got, Outcome, exit_fields, run_fields};
-use scenario::{Scenario, action};
+pub use scenario::Scenario;
+use scenario::action;
 pub use suite::suite;
 
 enum Kid {

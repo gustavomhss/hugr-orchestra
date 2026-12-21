@@ -49,8 +49,8 @@ Background: `modules/engine-adapters/claude-code/README.md`, `docs/specs/claude-
 ## Account status probe
 
 - `ClaudeCodeAccountV2.read` starts a Claude Code process (a `query()` with no prompt, then `accountInfo()`), and the catalog reads it on every provider listing while Maestro runs on `claude-code`. An uncached read shows up as a short-lived `claude` child every few minutes.
-- A signed-in status is cached for 10 minutes (`SIGNED_IN_TTL`); a signed-out one for 30 seconds, so a terminal `claude auth login` is seen soon. A sign-in finished through the service clears both (`refresh`).
-- A read that throws or times out is no answer: `read` returns undefined and the last signed-in status stands. Reporting it as signed out drops Anthropic from the Claude-mode catalog, so Maestro's model goes invalid and the composer loses its reasoning levels until the next read.
+- A successful signed-in observation is cached for 10 minutes (`SIGNED_IN_TTL`); other observations and failed probes are cached for 30 seconds (`RETRY_TTL`). When a login process started through the service exits, regardless of outcome, it invalidates the single shared account/observation snapshot; the next read probes again.
+- A read that throws or times out is no answer: preserve the legacy account route's last known signed-in metadata, but expose `UNKNOWN_ACCOUNT` through the shared observation. Modern `ClaudeCodeHost.describeModel` requires installed plus signed-in from that observation; unknown cannot authorize a new turn from cached metadata. Only legacy embedding ports without an observation retain the earlier boolean admission contract.
 - Do not add a new caller that reads the status in a loop. The cache test in `v2-account.test.ts` pins both lifetimes with `TestClock`.
 
 ## Invariants that must not regress
@@ -78,3 +78,4 @@ Background: `modules/engine-adapters/claude-code/README.md`, `docs/specs/claude-
 - Seats and host parity: `v2-host-seats.test.ts`, `preset-guard.test.ts`, `v2-account.test.ts`.
 - Run on GitHub Actions only: `bun run test:ci engine-claude-code <files>` from the repository root. Dispatch the `typecheck` workflow scoped to `@orchestra/engine-claude-code` for type checking.
 - A `test:ci` run can print "missing successful Run tests step" after the job succeeds. Read the pass and fail counts in the run log before deciding.
+

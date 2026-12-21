@@ -1,0 +1,812 @@
+[
+  {
+    "lane": "types",
+    "round": 1,
+    "source": "28b635c297da80d3246d6c0742026e87c40b9ff8",
+    "snapshot": "797750e8d6c7bc68726071b72d93fe4b76583af6",
+    "tree": "e94d5d14f1ef59d995a50a4b1987ce90da629c55",
+    "branch": "ci-run-linux-atlas-craft-types-1",
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "--timeout",
+        "600000",
+        "-t",
+        "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+      ],
+      "env": {}
+    },
+    "run": 47556604375
+  },
+  {
+    "lane": "units",
+    "round": 1,
+    "source": "28b635c297da80d3246d6c0742026e87c40b9ff8",
+    "snapshot": "03bed9d124d1d300950bc92285f3dd4f687765e7",
+    "tree": "d3d583f70cf53cbd51f78ef57d20b4e9238d21d7",
+    "branch": "ci-run-linux-atlas-craft-units-1",
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./src/orchestra/chapters/atlas/atlas-route.test.ts",
+        "./src/orchestra/chapters/atlas/v2/state.test.ts",
+        "./src/orchestra/chapters/atlas/v2/navigation-transition.test.ts",
+        "./src/orchestra/chapters/atlas/v2/exploration-layout.test.ts",
+        "./src/orchestra/chapters/atlas/v2/model.test.ts",
+        "./src/orchestra/chapters/atlas/v2/exploration.test.ts",
+        "./src/orchestra/chapters/atlas/v2/screen-data.test.ts",
+        "./src/orchestra/chapters/atlas/v2/original-content-translation-data.test.ts",
+        "./src/i18n/parity.test.ts",
+        "./src/orchestra/palette/palette.test.ts",
+        "./test-browser/atlas-usability-palettes.test.ts",
+        "--timeout",
+        "120000"
+      ],
+      "env": {}
+    },
+    "run": 47556608181
+  },
+  {
+    "lane": "types",
+    "round": 2,
+    "source": "a8f7154c02cab9d7028032ba593bf26a5b49a53c",
+    "snapshot": "dac23513b252a84288c86fbeba7b6d9c764a71ce",
+    "tree": "4a96cdecccbc75b37d2c0f9f3ef0eeb189386df4",
+    "branch": "ci-run-linux-atlas-craft-types-2",
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "--timeout",
+        "600000",
+        "-t",
+        "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+      ],
+      "env": {}
+    },
+    "run": 47557412223
+  },
+  {
+    "lane": "ui",
+    "round": 1,
+    "source": "a8f7154c02cab9d7028032ba593bf26a5b49a53c",
+    "snapshot": "70f03feb6075b39efe9775e782cb9572637df649",
+    "tree": "697edc839308d9216c123889f0f2728d36d01565",
+    "branch": "ci-run-linux-atlas-craft-ui-1",
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-canvas.spec.ts",
+        "e2e/orchestra/atlas-v2-map-refinement.spec.ts",
+        "e2e/orchestra/atlas-v2-capture.spec.ts",
+        "e2e/orchestra/atlas-v2-first-use.spec.ts",
+        "e2e/orchestra/atlas-v2-inspector.spec.ts",
+        "e2e/orchestra/atlas-v2-continuity.spec.ts",
+        "e2e/orchestra/atlas-v2-english.spec.ts",
+        "e2e/orchestra/atlas-v2-coherence.spec.ts",
+        "e2e/orchestra/atlas-v2-keyboard-review.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "run": 47557415873
+  },
+  {
+    "lane": "types",
+    "round": 3,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "--timeout",
+        "600000",
+        "-t",
+        "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+      ],
+      "env": {}
+    },
+    "source": "df62fdfe814752915c2e9b443c1c607f37a79bac",
+    "snapshot": "36bcfef523f6d7c7f74c1c7bbdc3d520524b05d5",
+    "tree": "f16b15d61025ea49c2a7660eecfbe1950f3f3956",
+    "branch": "ci-run-linux-atlas-craft-types-3",
+    "run": 47560206526
+  },
+  {
+    "lane": "units",
+    "round": 2,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./src/orchestra/chapters/atlas/atlas-route.test.ts",
+        "./src/orchestra/chapters/atlas/v2/state.test.ts",
+        "./src/orchestra/chapters/atlas/v2/reading-location.test.ts",
+        "./src/orchestra/chapters/atlas/v2/navigation-transition.test.ts",
+        "./src/orchestra/chapters/atlas/v2/exploration-layout.test.ts",
+        "./src/orchestra/chapters/atlas/v2/model.test.ts",
+        "./src/orchestra/chapters/atlas/v2/exploration.test.ts",
+        "./src/orchestra/chapters/atlas/v2/screen-data.test.ts",
+        "./src/orchestra/chapters/atlas/v2/original-content-translation-data.test.ts",
+        "./src/i18n/parity.test.ts",
+        "./src/orchestra/palette/palette.test.ts",
+        "./test-browser/atlas-usability-palettes.test.ts",
+        "--timeout",
+        "120000"
+      ],
+      "env": {}
+    },
+    "source": "df62fdfe814752915c2e9b443c1c607f37a79bac",
+    "snapshot": "402b4623c0a5c3df779f9fb0bba783d2f701070f",
+    "tree": "352a784f287b63f912da91663cd312ff622f38b7",
+    "branch": "ci-run-linux-atlas-craft-units-2",
+    "run": 47560211318
+  },
+  {
+    "lane": "ui",
+    "round": 2,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-canvas.spec.ts",
+        "e2e/orchestra/atlas-v2-map-refinement.spec.ts",
+        "e2e/orchestra/atlas-v2-capture.spec.ts",
+        "e2e/orchestra/atlas-v2-first-use.spec.ts",
+        "e2e/orchestra/atlas-v2-inspector.spec.ts",
+        "e2e/orchestra/atlas-v2-continuity.spec.ts",
+        "e2e/orchestra/atlas-v2-english.spec.ts",
+        "e2e/orchestra/atlas-v2-coherence.spec.ts",
+        "e2e/orchestra/atlas-v2-keyboard-review.spec.ts",
+        "e2e/orchestra/atlas-v2-unavailable-object.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "source": "df62fdfe814752915c2e9b443c1c607f37a79bac",
+    "snapshot": "5d231fa5f6f8a721149bacbc2e7474fcfa90de87",
+    "tree": "8b963679318760e4c8d1918e0161b273064df2f6",
+    "branch": "ci-run-linux-atlas-craft-ui-2",
+    "run": 47560217301
+  },
+  {
+    "lane": "types",
+    "round": 4,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "--timeout",
+        "600000",
+        "-t",
+        "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+      ],
+      "env": {}
+    },
+    "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+    "snapshot": "68dd153006aaff693214cabf3e9ebc02f8b50607",
+    "tree": "0e8039d4f2aa5c88d62d9fdb9f7554d4ba61cf59",
+    "branch": "ci-run-linux-atlas-craft-types-4",
+    "run": 47561780979
+  },
+  {
+    "lane": "units",
+    "round": 3,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./src/orchestra/chapters/atlas/atlas-route.test.ts",
+        "./src/orchestra/chapters/atlas/v2/state.test.ts",
+        "./src/orchestra/chapters/atlas/v2/reading-location.test.ts",
+        "./src/orchestra/chapters/atlas/v2/navigation-transition.test.ts",
+        "./src/orchestra/chapters/atlas/v2/exploration-layout.test.ts",
+        "./src/orchestra/chapters/atlas/v2/model.test.ts",
+        "./src/orchestra/chapters/atlas/v2/exploration.test.ts",
+        "./src/orchestra/chapters/atlas/v2/screen-data.test.ts",
+        "./src/orchestra/chapters/atlas/v2/original-content-translation-data.test.ts",
+        "./src/i18n/parity.test.ts",
+        "./src/orchestra/palette/palette.test.ts",
+        "./test-browser/atlas-usability-palettes.test.ts",
+        "--timeout",
+        "120000"
+      ],
+      "env": {}
+    },
+    "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+    "snapshot": "dafaf3034b36444a06e1cdceea56107f2c0aadad",
+    "tree": "88a786db1bf30d0c0adf2cd65733b1d58cb3cc6f",
+    "branch": "ci-run-linux-atlas-craft-units-3",
+    "run": 47561785002
+  },
+  {
+    "lane": "ui-map",
+    "round": 3,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-canvas.spec.ts",
+        "e2e/orchestra/atlas-v2-map-refinement.spec.ts",
+        "e2e/orchestra/atlas-v2-unavailable-object.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+    "snapshot": "5ed9ea18621d441d59ae6ac668a00ff4b57dbeac",
+    "tree": "4e527883691324988739b729489cbf7d20cbdd0b",
+    "branch": "ci-run-linux-atlas-craft-ui-map-3",
+    "run": 47561788518
+  },
+  {
+    "lane": "ui-flow",
+    "round": 3,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-continuity.spec.ts",
+        "e2e/orchestra/atlas-v2-first-use.spec.ts",
+        "e2e/orchestra/atlas-v2-inspector.spec.ts",
+        "e2e/orchestra/atlas-v2-keyboard-review.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+    "snapshot": "c0da5170a88b46be2b79f76de3138ad1780dfaf4",
+    "tree": "1e80b679de2f0a830559fb16543fc7d9ac22941b",
+    "branch": "ci-run-linux-atlas-craft-ui-flow-3",
+    "run": 47561792401
+  },
+  {
+    "lane": "ui-capture",
+    "round": 3,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-capture.spec.ts",
+        "e2e/orchestra/atlas-v2-english.spec.ts",
+        "e2e/orchestra/atlas-v2-coherence.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "source": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+    "snapshot": "70834a201bbae0f6ec3b61db3b5a94df02194a06",
+    "tree": "e782670659946e4f4b6e61b432480f641fe22c9c",
+    "branch": "ci-run-linux-atlas-craft-ui-capture-3",
+    "run": 47561796721
+  },
+  {
+    "lane": "types",
+    "round": 5,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "--timeout",
+        "600000",
+        "-t",
+        "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+      ],
+      "env": {}
+    },
+    "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+    "snapshot": "3a7e3964a0c679b4a644be323556adbf3cf8e665",
+    "tree": "1f18e51d702b71a0bdefeaeb5c3eb9583553c5d4",
+    "branch": "ci-run-linux-atlas-craft-types-5",
+    "run": 47562960689
+  },
+  {
+    "lane": "units",
+    "round": 4,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./src/orchestra/chapters/atlas/atlas-route.test.ts",
+        "./src/orchestra/chapters/atlas/v2/state.test.ts",
+        "./src/orchestra/chapters/atlas/v2/reading-location.test.ts",
+        "./src/orchestra/chapters/atlas/v2/navigation-transition.test.ts",
+        "./src/orchestra/chapters/atlas/v2/exploration-layout.test.ts",
+        "./src/orchestra/chapters/atlas/v2/model.test.ts",
+        "./src/orchestra/chapters/atlas/v2/exploration.test.ts",
+        "./src/orchestra/chapters/atlas/v2/screen-data.test.ts",
+        "./src/orchestra/chapters/atlas/v2/original-content-translation-data.test.ts",
+        "./src/i18n/parity.test.ts",
+        "./src/orchestra/palette/palette.test.ts",
+        "./test-browser/atlas-usability-palettes.test.ts",
+        "--timeout",
+        "120000"
+      ],
+      "env": {}
+    },
+    "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+    "snapshot": "9e865f0550881c24a2da80d0b0632d4a516c97d0",
+    "tree": "0c49f7b7c8294c124cccca752ae1b4af76f6c685",
+    "branch": "ci-run-linux-atlas-craft-units-4",
+    "run": 47562965078
+  },
+  {
+    "lane": "ui-map",
+    "round": 4,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-canvas.spec.ts",
+        "e2e/orchestra/atlas-v2-map-refinement.spec.ts",
+        "e2e/orchestra/atlas-v2-unavailable-object.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+    "snapshot": "3395408aca1a550eefae5cae04ad1fe0c8b23e79",
+    "tree": "2e91d3b3060e2114a537d7bb734e379d5be97c11",
+    "branch": "ci-run-linux-atlas-craft-ui-map-4",
+    "run": 47562969135
+  },
+  {
+    "lane": "ui-flow",
+    "round": 4,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-continuity.spec.ts",
+        "e2e/orchestra/atlas-v2-first-use.spec.ts",
+        "e2e/orchestra/atlas-v2-inspector.spec.ts",
+        "e2e/orchestra/atlas-v2-keyboard-review.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+    "snapshot": "88cc86acafed3e88eaf83d4605dde4a15c4f048a",
+    "tree": "d9cebc433f14d0a42ba2b9b0dfb92bb421f0145c",
+    "branch": "ci-run-linux-atlas-craft-ui-flow-4",
+    "run": 47562972043
+  },
+  {
+    "lane": "ui-capture",
+    "round": 4,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-capture.spec.ts",
+        "e2e/orchestra/atlas-v2-english.spec.ts",
+        "e2e/orchestra/atlas-v2-coherence.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+    "snapshot": "e67acde9790ab95eb50c99e09fd9c379575e1b37",
+    "tree": "f9c51d0d84e0e0510677a2ae84f0bce77b238382",
+    "branch": "ci-run-linux-atlas-craft-ui-capture-4",
+    "run": 47562975803
+  },
+  {
+    "lane": "types-e2e",
+    "round": 6,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "--timeout",
+        "600000",
+        "-t",
+        "^app e2e types, including the Lean visual capture spec$"
+      ],
+      "env": {}
+    },
+    "source": "65253c054e1f67616d36f75c7e75b41ec14b9f5c",
+    "snapshot": "27c37a055a2a2b606a6ad86f247dfff2511cc9a3",
+    "tree": "7b0c1bd38f5c2532501a153f05eefaac347079c5",
+    "branch": "ci-run-linux-atlas-craft-types-e2e-6",
+    "run": 47563424958
+  },
+  {
+    "lane": "ui-homonyms",
+    "round": 6,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-map-refinement.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "source": "65253c054e1f67616d36f75c7e75b41ec14b9f5c",
+    "snapshot": "5884360723c4ccd3d59fda6743d65f01a962ecfb",
+    "tree": "04247115878abce793b854c7925b3440c146b7b5",
+    "branch": "ci-run-linux-atlas-craft-ui-homonyms-6",
+    "run": 47563428611
+  },
+  {
+    "lane": "types",
+    "round": 7,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "--timeout",
+        "600000",
+        "-t",
+        "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+      ],
+      "env": {}
+    },
+    "source": "4eb4a5e08e781839602c397b523331bf51e6845e",
+    "snapshot": "8d495845b5b6e80238337db913bf68ea1c9b8f07",
+    "tree": "b992d9968f5405b4c5a2b0728a0cd6b886eb016c",
+    "branch": "ci-run-linux-atlas-craft-types-7",
+    "run": 47564636353
+  },
+  {
+    "lane": "units",
+    "round": 7,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./src/orchestra/chapters/atlas/atlas-route.test.ts",
+        "./src/orchestra/chapters/atlas/v2/state.test.ts",
+        "./src/orchestra/chapters/atlas/v2/reading-location.test.ts",
+        "./src/orchestra/chapters/atlas/v2/navigation-transition.test.ts",
+        "./src/orchestra/chapters/atlas/v2/exploration-layout.test.ts",
+        "./src/orchestra/chapters/atlas/v2/model.test.ts",
+        "./src/orchestra/chapters/atlas/v2/exploration.test.ts",
+        "./src/orchestra/chapters/atlas/v2/screen-data.test.ts",
+        "./src/orchestra/chapters/atlas/v2/original-content-translation-data.test.ts",
+        "./src/i18n/parity.test.ts",
+        "./src/orchestra/palette/palette.test.ts",
+        "./test-browser/atlas-usability-palettes.test.ts",
+        "--timeout",
+        "120000"
+      ],
+      "env": {}
+    },
+    "source": "4eb4a5e08e781839602c397b523331bf51e6845e",
+    "snapshot": "7397a94cf3b6231af35db27448ef9a0af588e424",
+    "tree": "b2ab299aa7c1d98d235e5b962a52ea41be3ce083",
+    "branch": "ci-run-linux-atlas-craft-units-7",
+    "run": 47564639970
+  },
+  {
+    "lane": "ui-map",
+    "round": 7,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-canvas.spec.ts",
+        "e2e/orchestra/atlas-v2-map-refinement.spec.ts",
+        "e2e/orchestra/atlas-v2-unavailable-object.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "source": "4eb4a5e08e781839602c397b523331bf51e6845e",
+    "snapshot": "60f75a85e5de37364015dd8ab97299ec6c4e0ffc",
+    "tree": "5174edc4e235e7219d2bcc0d95b84b27829e92ec",
+    "branch": "ci-run-linux-atlas-craft-ui-map-7",
+    "run": 47564643971
+  },
+  {
+    "lane": "ui-flow",
+    "round": 7,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-continuity.spec.ts",
+        "e2e/orchestra/atlas-v2-first-use.spec.ts",
+        "e2e/orchestra/atlas-v2-inspector.spec.ts",
+        "e2e/orchestra/atlas-v2-keyboard-review.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "source": "4eb4a5e08e781839602c397b523331bf51e6845e",
+    "snapshot": "7fdbac258fc1ca6fc863fee5db92e31be6cac8ed",
+    "tree": "3fc00a1ef86cc433de3b7a81bf06d33cd68daacb",
+    "branch": "ci-run-linux-atlas-craft-ui-flow-7",
+    "run": 47564647757
+  },
+  {
+    "lane": "ui-capture",
+    "round": 7,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-capture.spec.ts",
+        "e2e/orchestra/atlas-v2-english.spec.ts",
+        "e2e/orchestra/atlas-v2-coherence.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "source": "4eb4a5e08e781839602c397b523331bf51e6845e",
+    "snapshot": "bcd7b105e3d46e9a768f6b4f4481599bdbb3ba60",
+    "tree": "c09df015539dfc97a78cab8a58b027a315396cca",
+    "branch": "ci-run-linux-atlas-craft-ui-capture-7",
+    "run": 47564651724
+  },
+  {
+    "lane": "types-e2e",
+    "round": 7,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "--timeout",
+        "600000",
+        "-t",
+        "^app e2e types, including the Lean visual capture spec$"
+      ],
+      "env": {}
+    },
+    "source": "4eb4a5e08e781839602c397b523331bf51e6845e",
+    "snapshot": "cbe870040eb6fdb1dd79a37e9a123dc05e97d22e",
+    "tree": "56eddb70583dbe9350bf5bf485a0c92ae2dfb612",
+    "branch": "ci-run-linux-atlas-craft-types-e2e-7",
+    "run": 47565024587
+  },
+  {
+    "lane": "ui-returns",
+    "round": 8,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-inspector.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "source": "4d6efb64285532c6055a885dac565eecd1d220b0",
+    "snapshot": "bd4e485ff7f3d69686a324c9af17a4834f2034fc",
+    "tree": "db4c6f5a9212062de26bc741ea2873bb6532129f",
+    "branch": "ci-run-linux-atlas-craft-ui-returns-8",
+    "run": 47565355561
+  },
+  {
+    "lane": "types",
+    "round": 9,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "--timeout",
+        "600000",
+        "-t",
+        "^(combined Schema/Core/Client/Server/app/session-ui/ui types in CI|app e2e types, including the Lean visual capture spec)$"
+      ],
+      "env": {}
+    },
+    "source": "fbda53ccbaa9fcb027e3f896c766ff9e426f5b82",
+    "snapshot": "53fc9084d894c15cc0a2d809219cae2c7703335d",
+    "tree": "f35375100c976a6904da9f2322491710a8c4cf19",
+    "branch": "ci-run-linux-atlas-craft-types-9",
+    "run": 47566186728
+  },
+  {
+    "lane": "ui-map",
+    "round": 9,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-canvas.spec.ts",
+        "e2e/orchestra/atlas-v2-map-refinement.spec.ts",
+        "e2e/orchestra/atlas-v2-unavailable-object.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "source": "fbda53ccbaa9fcb027e3f896c766ff9e426f5b82",
+    "snapshot": "d8a954ea042422a42b05a0868ef391bdfa1ed2c7",
+    "tree": "955f7779a2aff5adb51e46793ab3581f687a06a5",
+    "branch": "ci-run-linux-atlas-craft-ui-map-9",
+    "run": 47566190237
+  },
+  {
+    "lane": "ui-flow",
+    "round": 9,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-continuity.spec.ts",
+        "e2e/orchestra/atlas-v2-first-use.spec.ts",
+        "e2e/orchestra/atlas-v2-inspector.spec.ts",
+        "e2e/orchestra/atlas-v2-keyboard-review.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "source": "fbda53ccbaa9fcb027e3f896c766ff9e426f5b82",
+    "snapshot": "bf02d083aaa3d96c7fd88f8c2a4bce2ee4671667",
+    "tree": "536abf9c962e51d41cf6b4297b2c8c07142b7019",
+    "branch": "ci-run-linux-atlas-craft-ui-flow-9",
+    "run": 47566193416
+  },
+  {
+    "lane": "ui-capture",
+    "round": 9,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-capture.spec.ts",
+        "e2e/orchestra/atlas-v2-english.spec.ts",
+        "e2e/orchestra/atlas-v2-coherence.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "source": "fbda53ccbaa9fcb027e3f896c766ff9e426f5b82",
+    "snapshot": "2a57eaad93826aba47457b595d78124aa7347bc8",
+    "tree": "b11c26d73d151862c830d2ae7430714f8120f1f7",
+    "branch": "ci-run-linux-atlas-craft-ui-capture-9",
+    "run": 47566197129
+  },
+  {
+    "lane": "ui-capture",
+    "round": 10,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-capture.spec.ts",
+        "e2e/orchestra/atlas-v2-english.spec.ts",
+        "e2e/orchestra/atlas-v2-coherence.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "source": "255fbe129b7bb2d42b3861f805210ea00866fde0",
+    "snapshot": "fd492a9cbe0f0e19be0f4fe1f1b0bd4d4aff35cc",
+    "tree": "45bc492422cc88a689eddc30bba50fcd3e293483",
+    "branch": "ci-run-linux-atlas-craft-ui-capture-10",
+    "run": 47567075838
+  },
+  {
+    "lane": "types-e2e",
+    "round": 10,
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "--timeout",
+        "600000",
+        "-t",
+        "^app e2e types, including the Lean visual capture spec$"
+      ],
+      "env": {}
+    },
+    "source": "255fbe129b7bb2d42b3861f805210ea00866fde0",
+    "snapshot": "1d26d3645437020d1d68a8f3b807cedd5850486b",
+    "tree": "662b95ebeac17d1a37000fb0aaa0a607a368785b",
+    "branch": "ci-run-linux-atlas-craft-types-e2e-10",
+    "run": 47567080828
+  }
+]

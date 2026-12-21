@@ -1,5 +1,5 @@
-import "../../../script/test-guard"
-import "../../../script/test-omni-control"
+import "@orchestra/script/test-guard"
+import "@orchestra/core/test/omni-control"
 import { expect } from "bun:test"
 import type { Interface } from "@orchestra/core/actions"
 import { OutputNative } from "@orchestra/core/actions/output/native"

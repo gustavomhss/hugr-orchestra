@@ -1,5 +1,5 @@
 import type { PluginContext } from "@orchestra/plugin/v2/effect"
-import { define } from "./internal"
+import { define } from "./definition"
 import { Effect, Stream } from "effect"
 import { EventV2 } from "../event"
 import { ModelsDev } from "../models-dev"

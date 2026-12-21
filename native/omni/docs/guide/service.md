@@ -4,13 +4,14 @@ Omni has a background process observer and an optional integration for managed L
 one-time setup, open a terminal and run your programs and agents normally. Commands inside a supported session
 inherit its ownership at creation; the agent needs no Omni-specific prompt, adapter or command prefix.
 
-This is a pre-release capability. The source change does not publish a package. Use a candidate artifact whose
-source and CI results are recorded, or build the matching source checkout. The existing process SDK remains a
-separate integration with its own output capture, timeouts and process-tree contract.
+The [published npm package](https://www.npmjs.com/package/hugr-omni/v/0.1.0) includes the preview service.
+The process SDK has its own output capture, timeouts and process-tree contract.
 
 ## Activate once
 
-After installing the candidate package in a stable location, run:
+Install the package in a stable location. On Linux, use `./node_modules/.bin/omni` for a local npm
+installation or put that directory on your PATH. To enable automatic Linux Bash sessions, run both
+commands below. The first registers the observer for your user. The second edits your Bash startup files.
 
 ```sh
 omni install

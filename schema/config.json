@@ -51,6 +51,17 @@
       },
       "additionalProperties": false
     },
+    "Agent.EngineID": {
+      "type": "string",
+      "allOf": [
+        {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        {
+          "maxLength": 64
+        }
+      ]
+    },
     "Agent.Avatar": {
       "type": "string",
       "allOf": [
@@ -85,11 +96,7 @@
           "type": "string"
         },
         "engine": {
-          "type": "string",
-          "enum": [
-            "orchestra",
-            "claude-code"
-          ]
+          "$ref": "#/$defs/Agent.EngineID"
         },
         "mode": {
           "type": "string",

@@ -30,6 +30,7 @@ export function OpenInAppV2(props: { directory: () => string }) {
               state.openDir(state.current().id)
             }}
             disabled={state.opening()}
+            aria-busy={state.opening()}
             aria-label={language.t("session.header.open.ariaLabel", { app: state.current().label })}
           >
             <Show
@@ -50,13 +51,14 @@ export function OpenInAppV2(props: { directory: () => string }) {
           <MenuV2.Trigger
             as={SplitButtonV2MenuTrigger}
             disabled={state.opening()}
+            aria-busy={state.opening()}
             aria-label={language.t("session.header.open.menu")}
             onPointerDown={(event) => event.stopPropagation()}
           >
             <IconV2 name="chevron-down" size="small" />
           </MenuV2.Trigger>
           <MenuV2.Portal>
-            <MenuV2.Content class="open-in-app-v2-menu">
+            <MenuV2.Content class="open-in-app-v2-menu max-w-[calc(100vw-32px)] max-h-[min(420px,65dvh)] overflow-y-auto overscroll-contain [scrollbar-width:thin]">
               <MenuV2.Group>
                 <MenuV2.GroupLabel>{language.t("session.header.openIn")}</MenuV2.GroupLabel>
                 <MenuV2.RadioGroup
@@ -77,7 +79,7 @@ export function OpenInAppV2(props: { directory: () => string }) {
                         }}
                       >
                         <AppIcon id={option.icon} />
-                        {option.label}
+                        <span dir="auto" class="min-w-0 break-words [overflow-wrap:anywhere]">{option.label}</span>
                       </MenuV2.RadioItem>
                     )}
                   </For>

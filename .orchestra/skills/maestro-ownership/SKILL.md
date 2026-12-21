@@ -14,9 +14,10 @@ day to day: `maestro-usage`. User guide: `docs/guides/maestro.md`.
 | Piece | Code |
 |---|---|
 | Native prompt | `packages/core/src/agent/prompt/maestro.txt`, loaded as `AgentPrompt.maestro` (`agent/prompt.ts`); config `system` overrides it (`plugin/agent.ts`) |
+| Native turn composition | `packages/core/src/session/runner/maestro-instructions.ts` selects the permanent rules, catalogs, active procedures and execution state from the final tool surface. Hosted engines and system overrides retain their delivery path. |
 | Roster, profiles, default labels | `modules/maestro/coordination/src/roster.ts` (`BACKEND_DEFAULT_LABEL` is the only place the backend seat's default name may appear) |
 | Seat definitions and charters | `modules/maestro/coordination/src/seats/*.ts`, `seats/prompt/*.txt`, `seats/seat.ts` (`define`, `Seats.skillSource`) |
-| Seat skill trees | `modules/specialists/<id>/skills` (`backend`, `archie`), `packages/<id>-specialist/skills` (others), shared `modules/specialists/team/skills`; embedded by `modules/maestro/coordination/src/seat-skills-module.ts` and `seat-skill-root.ts` |
+| Seat skill trees | `modules/specialists/<id>/skills`, shared `modules/specialists/team/skills`; embedded by `modules/maestro/coordination/src/seat-skills-module.ts` and `seat-skill-root.ts` |
 | Seat labels, permissions, tool owners, visibility | `modules/maestro/coordination/src/v2/seats.ts` |
 | Dispatch | `packages/core/src/tool/task.ts` (input, worktree, placement, return), `tool/task-governance.ts` (hook interface), `tool/text.ts` (description) |
 | Maestro's conductor limits | `modules/maestro/coordination/src/v2/conductor.ts`, wired in `v2/governance/write-roots.ts`; budgets end on `session-idle` from `packages/core/src/session/runner/llm.ts` |
@@ -33,18 +34,18 @@ day to day: `maestro-usage`. User guide: `docs/guides/maestro.md`.
 
 ## Seats
 
-`seats/index.ts` lists nine. A seat with `skills: []` is not built yet: it has a charter only, and nobody authors its tree ahead.
+`seats/index.ts` lists eight delegated seats and one direct seat. Every delegated seat carries its own skill tree.
 
 | id | Role | State |
 |---|---|---|
 | `backend` | backend execution | built (8 skills) |
 | `archie` | product, architecture, spec, plan, briefs; profile `upstream` | built |
 | `jimmy` | discovery and research, `effort` tier per dispatch | built |
-| `patty` | frontend execution | charter only |
+| `patty` | frontend execution | scoped writer, `patty-interface` |
 | `lucy` | cold review and audit, host-routed, `maestro_record_review`; skills `lucy-ownership`, `lucy-maintenance` | built (phase 1: `lucy-review`, `lucy-lens`, `team-stack`) |
-| `billy` | security review | charter only |
-| `rosie` | documentation | charter only |
-| `frankie` | process audit | charter only |
+| `billy` | security review | read-only advisory, `billy-controls` |
+| `rosie` | documentation | scoped writer, `rosie-document` |
+| `frankie` | process audit | read-only advisory, `frankie-evidence` |
 | `live` | meeting copilot, primary agent, never dispatched; skill `live-seat-ownership` | own campaign |
 
 ## Invariants

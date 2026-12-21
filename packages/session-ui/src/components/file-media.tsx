@@ -196,27 +196,27 @@ export function FileMedia(props: { media?: FileMediaOptions; fallback: () => JSX
 
             if (deleted()) {
               return (
-                <div class="flex min-h-40 items-center justify-center px-6 py-4 text-center text-text-weak">
+                <div role="status" class="flex min-h-32 min-w-0 items-center justify-center px-4 py-4 text-center text-text-weak [overflow-wrap:anywhere]">
                   {i18n.t("ui.fileMedia.state.removed", { kind: label })}
                 </div>
               )
             }
             if (status() === "loading") {
               return (
-                <div class="flex min-h-40 items-center justify-center px-6 py-4 text-center text-text-weak">
+                <div role="status" aria-busy="true" class="flex min-h-32 min-w-0 items-center justify-center px-4 py-4 text-center text-text-weak [overflow-wrap:anywhere]">
                   {i18n.t("ui.fileMedia.state.loading", { kind: label })}
                 </div>
               )
             }
             if (status() === "error") {
               return (
-                <div class="flex min-h-40 items-center justify-center px-6 py-4 text-center text-text-weak">
+                <div role="alert" class="m-3 flex min-h-32 min-w-0 items-center justify-center rounded-md border border-border-weaker-base bg-surface-base px-4 py-4 text-center text-text-weak [overflow-wrap:anywhere]">
                   {i18n.t("ui.fileMedia.state.error", { kind: label })}
                 </div>
               )
             }
             return (
-              <div class="flex min-h-40 items-center justify-center px-6 py-4 text-center text-text-weak">
+              <div role="status" class="flex min-h-32 min-w-0 items-center justify-center px-4 py-4 text-center text-text-weak [overflow-wrap:anywhere]">
                 {i18n.t("ui.fileMedia.state.unavailable", { kind: label })}
               </div>
             )
@@ -227,11 +227,11 @@ export function FileMedia(props: { media?: FileMediaOptions; fallback: () => JSX
             if (k !== "image" && k !== "audio") return props.fallback()
             if (k === "image") {
               return (
-                <div class="flex justify-center bg-background-stronger px-6 py-4">
+                <div class="flex min-w-0 justify-center bg-background-stronger px-3 py-4 sm:px-6">
                   <img
                     src={value()}
                     alt={cfg()?.path}
-                    class="max-h-[60vh] max-w-full rounded border border-border-weak-base bg-background-base object-contain"
+                    class="max-h-[60dvh] max-w-full rounded border border-border-weak-base bg-background-base object-contain"
                     onLoad={onLoad}
                   />
                 </div>
@@ -239,8 +239,8 @@ export function FileMedia(props: { media?: FileMediaOptions; fallback: () => JSX
             }
 
             return (
-              <div class="flex justify-center bg-background-stronger px-6 py-4">
-                <audio class="w-full max-w-xl" controls preload="metadata" onLoadedMetadata={onLoad}>
+              <div class="flex min-w-0 justify-center bg-background-stronger px-3 py-4 sm:px-6">
+                <audio class="w-full min-w-0 max-w-xl" aria-label={cfg()?.path ?? kindLabel("audio")} controls preload="metadata" onLoadedMetadata={onLoad}>
                   <source src={value()} type={audioMime()} />
                 </audio>
               </div>
@@ -253,7 +253,7 @@ export function FileMedia(props: { media?: FileMediaOptions; fallback: () => JSX
           if (svgSource() === undefined && svgSrc() == null) return props.fallback()
 
           return (
-            <div class="flex flex-col gap-4 px-6 py-4">
+            <div class="flex min-w-0 flex-col gap-4 px-3 py-4 sm:px-6">
               <Show when={svgSource() !== undefined}>{props.fallback()}</Show>
               <Show when={svgSrc()}>
                 {(value) => (
@@ -261,7 +261,7 @@ export function FileMedia(props: { media?: FileMediaOptions; fallback: () => JSX
                     <img
                       src={value()}
                       alt={cfg()?.path}
-                      class="max-h-[60vh] max-w-full rounded border border-border-weak-base bg-background-base object-contain"
+                      class="max-h-[60dvh] max-w-full rounded border border-border-weak-base bg-background-base object-contain"
                       onLoad={onLoad}
                     />
                   </div>
@@ -272,11 +272,11 @@ export function FileMedia(props: { media?: FileMediaOptions; fallback: () => JSX
         })()}
       </Match>
       <Match when={isBinary()}>
-        <div class="flex min-h-56 flex-col items-center justify-center gap-2 px-6 py-10 text-center">
-          <div class="text-14-semibold text-text-strong">
+        <div role="status" class="flex min-h-40 min-w-0 flex-col items-center justify-center gap-2 px-4 py-6 text-center [overflow-wrap:anywhere]">
+          <div class="text-14-semibold text-text-strong max-w-full" dir="auto" title={cfg()?.path}>
             {cfg()?.path?.split("/").pop() ?? i18n.t("ui.fileMedia.binary.title")}
           </div>
-          <div class="text-14-regular text-text-weak">
+          <div class="text-14-regular text-text-weak max-w-full" dir="auto">
             {(() => {
               const path = cfg()?.path
               if (!path) return i18n.t("ui.fileMedia.binary.description.default")

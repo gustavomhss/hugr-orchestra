@@ -93,11 +93,30 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(chapter.locator(".mx-card h3")).toHaveText(["Server A repository", "one", "two"])
     await expect(card(page, root).locator(".mx-badge")).toHaveText(["local", "Active"])
     await expect(card(page, root).locator(".mx-badge.good")).toHaveText("Active")
+    await expect(card(page, root)).toHaveAttribute("data-active", "true")
     for (const sandbox of sandboxes)
       await expect(card(page, sandbox).locator(".mx-badge")).toHaveText(["sandbox", "Idle"])
+    const activeRim = await card(page, root).evaluate((element) => getComputedStyle(element).borderBlockStartColor)
+    const idleRim = await card(page, sandboxes[0]).evaluate((element) => getComputedStyle(element).borderBlockStartColor)
+    expect(activeRim).not.toBe(idleRim)
     await expect(card(page, root).locator(".mx-card-foot .mx-btn")).toHaveText(["Open Chat", "Configure"])
     await expect(card(page, sandboxes[0]).locator(".mx-card-foot .mx-btn")).toHaveText(["Use workspace", "Configure"])
     await page.screenshot({ path: test.info().outputPath(`${scheme}.png`), animations: "disabled" })
+    await page.setViewportSize({ width: 390, height: 740 })
+    const footer = card(page, root).locator(".mx-card-foot")
+    await expect(footer).toHaveCSS("display", "grid")
+    await expect.poll(() => footer.evaluate((element) => {
+      const bounds = element.getBoundingClientRect()
+      const buttons = Array.from(element.querySelectorAll("button"), (button) => button.getBoundingClientRect())
+      return buttons.length === 2 && buttons.every((box) =>
+        box.height >= 36 && box.left >= bounds.left - 1 && box.right <= bounds.right + 1) &&
+        Math.abs(buttons[0]!.width - buttons[1]!.width) <= 1
+    })).toBe(true)
+    await expect.poll(() => chapter.locator(".mx-card").evaluateAll((cards) =>
+      cards.every((card) => card.scrollWidth <= card.clientWidth + 1))).toBe(true)
+    await page.screenshot({ path: test.info().outputPath(`${scheme}-compact.png`), animations: "disabled" })
+    expect(writes(mock.requests)).toEqual([])
+    await page.setViewportSize({ width: 1440, height: 900 })
 
     await card(page, sandboxes[0]).getByRole("button", { name: "Use workspace", exact: true }).click()
     await expect(page).toHaveURL(/\/new-session\?draftId=[^&]+$/)
@@ -365,24 +384,28 @@ test("v2: the tab bar's New session from a draft in a copy starts in the selecte
   expect(writes(mock.requests)).toEqual([])
 })
 
-// Workspaces is a WIP screen that still needs a spec; the owner parked its open failures (2026-10-05).
-test.fixme("Escape closes the dialog while a navigation tooltip still shows behind it", { tag: "@development-channel" }, async ({ page }) => {
+test("Escape closes the dialog while a navigation tooltip still shows behind it", async ({ page }, info) => {
   const mock = await setup(page)
   await openChapter(page)
-  // The WIP row's tooltip is a Kobalte layer that also listens for Escape on the document.
-  await expandAdvanced(page)
+  // A navigation click cancels the hover. Re-enter after leaving the sidebar. Production hides WIP
+  // tooltips, so exercise the same document-level Escape listener on the sidebar toggle there.
+  const opener = card(page, sandboxes[0]).getByRole("button", { name: "Configure", exact: true })
+  await opener.hover()
+  const built = info.config.metadata.bundle === "production"
   await page
     .locator('[data-component="orchestra-sidebar"]')
-    .getByRole("button", { name: "Workspaces", exact: true })
+    .getByRole("button", { name: built ? "Collapse sidebar" : "Workspaces", exact: true })
     .hover()
-  await expect(page.getByRole("tooltip")).toHaveText("Work in progress, revisit before production")
-  await card(page, sandboxes[0]).getByRole("button", { name: "Configure", exact: true }).focus()
+  await expect(page.getByRole("tooltip")).toHaveText(built ? "Collapse sidebar" : "Work in progress, revisit before production")
+  await opener.focus()
   await page.keyboard.press("Enter")
   const dialog = page.getByRole("dialog", { name: "Configure one", exact: true })
   await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole("button", { name: "Close dialog", exact: true })).toBeFocused()
   await expect(page.getByRole("tooltip")).toHaveCount(1)
   await page.keyboard.press("Escape")
   await expect(dialog).toBeHidden()
+  await expect(opener).toBeFocused()
   expect(writes(mock.requests)).toEqual([])
 })
 

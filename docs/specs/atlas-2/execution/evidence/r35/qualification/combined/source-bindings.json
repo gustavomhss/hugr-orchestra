@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "method": "GitHub compare plus exact root Git tree comparison of (path, mode, type, SHA), single-parent commit, run head/tree, request bytes/blob hash, and checkout-log SHA. Identical subtree SHAs cover their complete contents.",
+  "bindings": [
+    {
+      "gate": "combined-ui",
+      "run_id": 47132373967,
+      "source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+      "source_tree": "ec8785f3547da4436ff30a27d9d33bfaffde2215",
+      "snapshot": "898be25800d67d8dd6e788142b756c175dc45af0",
+      "snapshot_tree": "5ba9bc9bce67b2f35e90988ba3840a850ee219b5",
+      "single_parent": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+      "unchanged_root_entries": 43,
+      "only_added_entry": {
+        "path": ".ci-run.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "550b2da5bfa34515c212ce4f950867e6fdb142d6"
+      },
+      "removed_or_modified_entries": [],
+      "root_tree_truncated": false,
+      "request_path": "inputs/combined-ui.ci-run.json",
+      "request_bytes": 338,
+      "request_sha256": "fce5ae0ea011ebb8ace6f659700b1e8fd451631c0113ac4ac28270f0f9358f3c",
+      "request_git_blob_sha": "550b2da5bfa34515c212ce4f950867e6fdb142d6",
+      "request_matches_execution_manifest_byte_for_byte": true,
+      "checkout_log_lines": [
+        {
+          "line": 153,
+          "text": "2026-12-03T14:56:17.2243623Z 898be25800d67d8dd6e788142b756c175dc45af0"
+        }
+      ],
+      "evidence": {
+        "run": "metadata/raw-run-47132373967.json",
+        "commit": "metadata/raw-git-898be25800d67d8dd6e788142b756c175dc45af0.json",
+        "source_tree": "metadata/raw-tree-ec8785f3547da4436ff30a27d9d33bfaffde2215.json",
+        "snapshot_tree": "metadata/raw-tree-5ba9bc9bce67b2f35e90988ba3840a850ee219b5.json",
+        "compare": "metadata/compare-898be25800d67d8dd6e788142b756c175dc45af0.json"
+      }
+    },
+    {
+      "gate": "combined-types",
+      "run_id": 47132383743,
+      "source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+      "source_tree": "ec8785f3547da4436ff30a27d9d33bfaffde2215",
+      "snapshot": "ac4a52695ef12513c6fc8988627e4e56c420a9ec",
+      "snapshot_tree": "99915d44e61512592efd37ba8db8e0c342c96eab",
+      "single_parent": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+      "unchanged_root_entries": 43,
+      "only_added_entry": {
+        "path": ".ci-run.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "64e4e4cf650a7b4e4c6f064e039ac1976ea222a7"
+      },
+      "removed_or_modified_entries": [],
+      "root_tree_truncated": false,
+      "request_path": "inputs/combined-types.ci-run.json",
+      "request_bytes": 226,
+      "request_sha256": "69375b9e8a74d65b611f73a54161b228df48d1f661d13da944cb19bfb3b9c843",
+      "request_git_blob_sha": "64e4e4cf650a7b4e4c6f064e039ac1976ea222a7",
+      "request_matches_execution_manifest_byte_for_byte": true,
+      "checkout_log_lines": [
+        {
+          "line": 134,
+          "text": "2026-12-03T14:56:26.4966738Z ac4a52695ef12513c6fc8988627e4e56c420a9ec"
+        }
+      ],
+      "evidence": {
+        "run": "metadata/raw-run-47132383743.json",
+        "commit": "metadata/raw-git-ac4a52695ef12513c6fc8988627e4e56c420a9ec.json",
+        "source_tree": "metadata/raw-tree-ec8785f3547da4436ff30a27d9d33bfaffde2215.json",
+        "snapshot_tree": "metadata/raw-tree-99915d44e61512592efd37ba8db8e0c342c96eab.json",
+        "compare": "metadata/compare-ac4a52695ef12513c6fc8988627e4e56c420a9ec.json"
+      }
+    },
+    {
+      "gate": "combined-page",
+      "run_id": 47132394330,
+      "source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+      "source_tree": "ec8785f3547da4436ff30a27d9d33bfaffde2215",
+      "snapshot": "41138d6f7c4e2c28e8369d5f7e6a462bac49c420",
+      "snapshot_tree": "674c0321719e66974a1fb7065db91378fbcade68",
+      "single_parent": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+      "unchanged_root_entries": 43,
+      "only_added_entry": {
+        "path": ".ci-run.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "309af6f7f6e48ec0411c2af37705064fd54964f9"
+      },
+      "removed_or_modified_entries": [],
+      "root_tree_truncated": false,
+      "request_path": "inputs/combined-page.ci-run.json",
+      "request_bytes": 210,
+      "request_sha256": "82a9b6601766a86a6a4e7524f30f4072501897f7d2c9eaa5858cd4ae45725e4f",
+      "request_git_blob_sha": "309af6f7f6e48ec0411c2af37705064fd54964f9",
+      "request_matches_execution_manifest_byte_for_byte": true,
+      "checkout_log_lines": [
+        {
+          "line": 109,
+          "text": "2026-12-03T14:56:33.3912980Z 41138d6f7c4e2c28e8369d5f7e6a462bac49c420"
+        }
+      ],
+      "evidence": {
+        "run": "metadata/raw-run-47132394330.json",
+        "commit": "metadata/raw-git-41138d6f7c4e2c28e8369d5f7e6a462bac49c420.json",
+        "source_tree": "metadata/raw-tree-ec8785f3547da4436ff30a27d9d33bfaffde2215.json",
+        "snapshot_tree": "metadata/raw-tree-674c0321719e66974a1fb7065db91378fbcade68.json",
+        "compare": "metadata/compare-41138d6f7c4e2c28e8369d5f7e6a462bac49c420.json"
+      }
+    }
+  ]
+}

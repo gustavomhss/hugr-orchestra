@@ -1,0 +1,433 @@
+[
+  {
+    "logAt": "2026-12-02T02:20:23.4005672Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+    "data": {
+      "schemaVersion": 1,
+      "phase": "preparation-start",
+      "at": "2026-12-02T02:20:23.398Z",
+      "elapsedMs": 0.2537330000000111,
+      "rssBytes": 113168384,
+      "heapUsedBytes": 1752672,
+      "availableMemoryBytes": 14924541952
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:20:37.3387937Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+    "data": {
+      "schemaVersion": 1,
+      "phase": "preparation-complete",
+      "at": "2026-12-02T02:20:37.337Z",
+      "elapsedMs": 13939.139654,
+      "rssBytes": 1417162752,
+      "heapUsedBytes": 892710173,
+      "availableMemoryBytes": 13376004096
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:20:37.3392514Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+    "data": {
+      "schemaVersion": 1,
+      "phase": "indexing-start",
+      "at": "2026-12-02T02:20:37.337Z",
+      "elapsedMs": 13939.277962,
+      "rssBytes": 1417162752,
+      "heapUsedBytes": 892710173,
+      "availableMemoryBytes": 13376004096,
+      "tool": "scip-typescript",
+      "version": "0.4.0"
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:20:51.2798783Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+    "data": {
+      "schemaVersion": 1,
+      "phase": "index-package-resolution-start",
+      "at": "2026-12-02T02:20:51.278Z",
+      "elapsedMs": 27880.435996,
+      "rssBytes": 1070292992,
+      "heapUsedBytes": 178226135,
+      "availableMemoryBytes": 14094798848
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:20:52.9573196Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+    "data": {
+      "schemaVersion": 1,
+      "phase": "index-package-resolution-complete",
+      "at": "2026-12-02T02:20:52.956Z",
+      "elapsedMs": 29557.708445999997,
+      "rssBytes": 556883968,
+      "heapUsedBytes": 311216721,
+      "availableMemoryBytes": 14413819904,
+      "operationElapsedMs": 1677.3547339999968,
+      "outcome": "success",
+      "resolved": true
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:20:52.9577684Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+    "data": {
+      "schemaVersion": 1,
+      "phase": "index-process-start",
+      "at": "2026-12-02T02:20:52.956Z",
+      "elapsedMs": 29558.012692999997,
+      "rssBytes": 556883968,
+      "heapUsedBytes": 311216721,
+      "availableMemoryBytes": 14413819904
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:27:40.9768745Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+    "data": {
+      "schemaVersion": 1,
+      "phase": "index-process-complete",
+      "at": "2026-12-02T02:27:40.973Z",
+      "elapsedMs": 437575.320199,
+      "rssBytes": 523292672,
+      "heapUsedBytes": 311906050,
+      "availableMemoryBytes": 14869073920,
+      "operationElapsedMs": 408017.211707,
+      "outcome": "success",
+      "exitCode": 0,
+      "stdoutBytes": 1365,
+      "stderrBytes": 1942,
+      "stdoutTruncated": false,
+      "stderrTruncated": false
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:28:16.2542926Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+    "data": {
+      "schemaVersion": 1,
+      "phase": "indexing-complete",
+      "at": "2026-12-02T02:28:16.253Z",
+      "elapsedMs": 472854.65427600004,
+      "rssBytes": 7764295680,
+      "heapUsedBytes": 3828948442,
+      "availableMemoryBytes": 7647834112,
+      "state": "ok",
+      "exitCode": 0,
+      "documents": 8737
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:28:16.2619484Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+    "data": {
+      "schemaVersion": 1,
+      "phase": "store-audit-start",
+      "at": "2026-12-02T02:28:16.261Z",
+      "elapsedMs": 472862.73648200004,
+      "rssBytes": 7765213184,
+      "heapUsedBytes": 3828948442,
+      "availableMemoryBytes": 7647870976
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:28:17.1183282Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+    "data": {
+      "schemaVersion": 1,
+      "phase": "store-audit-complete",
+      "at": "2026-12-02T02:28:17.117Z",
+      "elapsedMs": 473718.72954900004,
+      "rssBytes": 8187043840,
+      "heapUsedBytes": 3828948442,
+      "availableMemoryBytes": 7229739008
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:28:17.1201297Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+    "data": {
+      "schemaVersion": 1,
+      "phase": "http-start",
+      "at": "2026-12-02T02:28:17.117Z",
+      "elapsedMs": 473718.833172,
+      "rssBytes": 8187043840,
+      "heapUsedBytes": 3828948442,
+      "availableMemoryBytes": 7229739008
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:28:17.4709316Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+    "data": {
+      "schemaVersion": 1,
+      "phase": "http-ready",
+      "at": "2026-12-02T02:28:17.465Z",
+      "elapsedMs": 474066.747601,
+      "rssBytes": 8224841728,
+      "heapUsedBytes": 4468710365,
+      "availableMemoryBytes": 7160532992
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:28:17.4739213Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+    "data": {
+      "schemaVersion": 1,
+      "phase": "snapshot-start",
+      "at": "2026-12-02T02:28:17.465Z",
+      "elapsedMs": 474066.910244,
+      "rssBytes": 8224579584,
+      "heapUsedBytes": 4468710365,
+      "availableMemoryBytes": 7160532992
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:29:01.2916784Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+    "data": {
+      "schemaVersion": 1,
+      "phase": "snapshot-complete",
+      "at": "2026-12-02T02:29:01.272Z",
+      "elapsedMs": 517874.465708,
+      "rssBytes": 14226735104,
+      "heapUsedBytes": 8015748466,
+      "availableMemoryBytes": 1349607424,
+      "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a"
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:29:01.2946685Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+    "data": {
+      "schemaVersion": 1,
+      "phase": "corpus-audit-start",
+      "at": "2026-12-02T02:29:01.273Z",
+      "elapsedMs": 517874.574411,
+      "rssBytes": 14226735104,
+      "heapUsedBytes": 8015748466,
+      "availableMemoryBytes": 1349607424
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:29:01.3049703Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+    "data": {
+      "schemaVersion": 1,
+      "phase": "corpus-audit-complete",
+      "at": "2026-12-02T02:29:01.298Z",
+      "elapsedMs": 517899.842232,
+      "rssBytes": 14229356544,
+      "heapUsedBytes": 8015748466,
+      "availableMemoryBytes": 1344790528,
+      "qualification": "TECHNICAL_CORPUS_PREPARATION_ONLY",
+      "receiptState": "ready",
+      "preparationReceiptSha256": "57622c0221c2e73501c0ee727f632281bb1115410ef45f0edce631d17b580ff9",
+      "templateSha256": "7c0354ace54654a95e4a2335be99229143005c7fe18ac4148176852b2dff2dce",
+      "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+      "codeRevision": "e48e713dc14d37a2117e22294d578e6f0358db68",
+      "projectionReadable": false,
+      "projectionEnumerated": false,
+      "consistency": "mixed",
+      "objects": [
+        {
+          "caseId": "C01",
+          "path": "packages/server/src/handlers/atlas.ts",
+          "objectId": "packages/server/src/handlers/atlas.ts",
+          "present": true,
+          "indexed": true,
+          "factCount": null,
+          "zeroFactState": "NOT_VERIFIABLE"
+        },
+        {
+          "caseId": "C02",
+          "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+          "objectId": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+          "present": true,
+          "indexed": true,
+          "factCount": null,
+          "zeroFactState": "NOT_VERIFIABLE"
+        },
+        {
+          "caseId": "C03",
+          "path": "modules/atlas/packages/index/src/index.ts",
+          "objectId": "modules/atlas/packages/index/src/index.ts",
+          "present": true,
+          "indexed": true,
+          "factCount": null,
+          "zeroFactState": "NOT_VERIFIABLE"
+        },
+        {
+          "caseId": "C04",
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+          "objectId": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+          "present": true,
+          "indexed": true,
+          "factCount": null,
+          "zeroFactState": "NOT_VERIFIABLE"
+        },
+        {
+          "caseId": "C05",
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+          "objectId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+          "present": true,
+          "indexed": true,
+          "factCount": null,
+          "zeroFactState": "NOT_VERIFIABLE"
+        },
+        {
+          "caseId": "C06",
+          "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+          "objectId": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+          "present": true,
+          "indexed": true,
+          "factCount": null,
+          "zeroFactState": "NOT_VERIFIABLE"
+        }
+      ]
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:29:01.3154297Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+    "data": {
+      "schemaVersion": 1,
+      "phase": "ready",
+      "at": "2026-12-02T02:29:01.298Z",
+      "elapsedMs": 517899.935436,
+      "rssBytes": 14229356544,
+      "heapUsedBytes": 8015748466,
+      "availableMemoryBytes": 1344790528,
+      "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a"
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:33:11.6287940Z",
+    "marker": "ATLAS_PERFORMANCE_PARTIAL",
+    "data": {
+      "revision": "e48e713dc14d37a2117e22294d578e6f0358db68",
+      "repeatEachIndex": 0,
+      "state": "cleanup-pending",
+      "qualification": "NOT_CERTIFIED",
+      "sha256": "224dcb7d56adc53fea7afa78b3af6582a73525a67e65e3dbce814d0977199c96",
+      "samples": 68,
+      "observed": 68
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:33:11.6311083Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+    "data": {
+      "schemaVersion": 1,
+      "phase": "cleanup-start",
+      "at": "2026-12-02T02:33:11.630Z",
+      "elapsedMs": 768231.950902,
+      "rssBytes": 3604647936,
+      "heapUsedBytes": 2431312341,
+      "availableMemoryBytes": 10959220736
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:33:12.0760801Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_PROGRESS",
+    "data": {
+      "schemaVersion": 1,
+      "phase": "cleanup-complete",
+      "at": "2026-12-02T02:33:12.074Z",
+      "elapsedMs": 768676.2884559999,
+      "rssBytes": 3611312128,
+      "heapUsedBytes": 2431312341,
+      "availableMemoryBytes": 11660906496,
+      "state": "completed"
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:33:12.5647363Z",
+    "marker": "ATLAS_PERFORMANCE_NATIVE_EXIT",
+    "data": {
+      "schemaVersion": 1,
+      "kind": "atlas-native-process-exit",
+      "revision": "e48e713dc14d37a2117e22294d578e6f0358db68",
+      "repeatEachIndex": 0,
+      "at": "2026-12-02T02:33:12.563Z",
+      "elapsedMs": 769376.213442,
+      "deadlineMs": 1500000,
+      "deadlineSignal": "SIGKILL",
+      "code": 0,
+      "signal": null,
+      "lastProgressLine": "ATLAS_PERFORMANCE_NATIVE_PROGRESS {\"schemaVersion\":1,\"phase\":\"cleanup-complete\",\"at\":\"2026-12-02T02:33:12.074Z\",\"elapsedMs\":768676.2884559999,\"rssBytes\":3611312128,\"heapUsedBytes\":2431312341,\"availableMemoryBytes\":11660906496,\"state\":\"completed\"}",
+      "stdioCutoff": false,
+      "qualification": "NOT_CERTIFIED",
+      "limitation": "A process exit is not native cleanup or store-preservation evidence; hard worker loss may prevent this record."
+    }
+  },
+  {
+    "logAt": "2026-12-02T02:33:12.9847293Z",
+    "marker": "BENCHMARK",
+    "data": {
+      "schemaVersion": 2,
+      "runID": "2026-12-02T02-19-41-120Z-4116",
+      "name": "records Atlas bitmap receipt bounds on the whole indexed checkout @production-channel",
+      "status": "failed",
+      "expectedStatus": "passed",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "project": "chromium",
+        "platform": "linux",
+        "protocol": "AT2-PERF-ORCHESTRA-CHECKOUT-v1",
+        "renderer": "production",
+        "nativeTransport": "Server/HttpApi",
+        "corpus": "entire Orchestra checkout"
+      },
+      "metrics": {
+        "summary": {
+          "localSelection": {
+            "planned": 34,
+            "attempted": 0,
+            "observed": 0,
+            "failed": 0,
+            "notAttempted": 34,
+            "budgetP95ms": 100,
+            "usefulBitmapReceiptP95ms": null,
+            "percentile": "nearest-rank",
+            "numericalEvidence": "INCOMPLETE",
+            "bitmapReview": "PENDING",
+            "qualification": "NOT_CERTIFIED"
+          },
+          "cachedScope": {
+            "planned": 34,
+            "attempted": 34,
+            "observed": 34,
+            "failed": 0,
+            "notAttempted": 0,
+            "budgetP95ms": 500,
+            "usefulBitmapReceiptP95ms": 741.3000000000466,
+            "percentile": "nearest-rank",
+            "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+            "bitmapReview": "PENDING",
+            "qualification": "NOT_CERTIFIED"
+          },
+          "indexedFirstUsefulMap": {
+            "planned": 34,
+            "attempted": 34,
+            "observed": 34,
+            "failed": 0,
+            "notAttempted": 0,
+            "budgetP95ms": 2000,
+            "usefulBitmapReceiptP95ms": 6873.20000000007,
+            "percentile": "nearest-rank",
+            "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+            "bitmapReview": "PENDING",
+            "qualification": "NOT_CERTIFIED"
+          }
+        },
+        "receiptPath": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-receipt.json",
+        "rawSamples": 68,
+        "bitmapReview": "PENDING",
+        "qualification": "NOT_CERTIFIED"
+      }
+    }
+  }
+]

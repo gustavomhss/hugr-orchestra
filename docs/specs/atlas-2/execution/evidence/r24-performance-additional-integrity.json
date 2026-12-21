@@ -1,0 +1,36 @@
+{
+  "firstMapDistinctTimeOrigins": 34,
+  "cachedScopeDistinctTimeOrigins": 1,
+  "exactIndicesForMeasuredOperations": true,
+  "nativeReadyManifestEqualsReadManifest": true,
+  "nativeReadManifestSnapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
+  "preparationKeys": [
+    "schemaVersion",
+    "kind",
+    "state",
+    "binding",
+    "originalStore",
+    "originalTrackedDiffSha256",
+    "runtime",
+    "ports",
+    "limitations",
+    "indexPlan",
+    "indexing",
+    "indexArtifact",
+    "webUI",
+    "ready",
+    "readManifest",
+    "coverage",
+    "indexedCatalogFiles",
+    "trackedFiles",
+    "facts",
+    "findabilityCorpusObservation",
+    "httpRequests"
+  ],
+  "observedBrowserLocales": [
+    "{\"intl\": \"en-US\", \"language\": \"en-US\", \"languages\": [\"en-US\"]}"
+  ],
+  "traceContextCount": 35,
+  "eachContextHas1440x900BeforeNavigation": true,
+  "rootVisualReceiptExists": true
+}

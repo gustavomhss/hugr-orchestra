@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "review": "whole-checkout-retention-independent-static-review",
+  "reviewedAt": "2026-12-01T15:16:32.113911+00:00",
+  "baseline": "ec3e6cbaf7759952ba5748e9524877e5140bd6b1",
+  "status": "PASS_FOR_STATIC_SCOPE",
+  "executionValidation": "PENDING_OFFICIAL_LINUX_CI",
+  "files": [
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+      "sha256": "876b72368261c7074e6125864d302ddc31de89010acc5b70ed9e79b7af26a385",
+      "gitBlob": "8d9ada40f301d94f70134a04185b71508293d532"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "sha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a",
+      "gitBlob": "9b1a9e29e4d9fee3eb016775959b12d1da48914a"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/playwright.config.ts",
+      "sha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22",
+      "gitBlob": "a31d6b3f3bef3bea9f79198237b363e05b7e0636"
+    }
+  ],
+  "resolvedFindings": [
+    "Same original 1500000ms deadline now spans direct child and stdio lifecycle through close; a zero-code exit with inherited pipes cannot silently remain beyond the deadline.",
+    "Deadline expiry and signaled exit destroy pipes in finally despite lifecycle recording or kill errors; recorded errors propagate through close.",
+    "Native EOF success path and exit-code/native-state/store-preservation qualification remain intact; a cutoff/deadline cannot pass.",
+    "Partial performance receipt precedes cleanup, contains source/protocol/selection/sample bindings, supports empty samples, and remains NOT_CERTIFIED.",
+    "Performance maxFailures=1 stops after a failed repeat; all three successful repeats and all original per-operation samples remain required."
+  ],
+  "historicalCause": "UNKNOWN",
+  "notChanged": [
+    "Product runtime",
+    "Frozen protocol",
+    "Samples per operation",
+    "Required successful repeats",
+    "Performance budgets",
+    "Retry count",
+    "Existing 25-minute failure bound",
+    "45-minute job deadline",
+    "Workflow upload paths"
+  ],
+  "limits": [
+    "No local tests executed.",
+    "A hard loss of the worker or runner can still prevent any local receipt or subsequent artifact upload.",
+    "Observed past cancellation is not attributed to the corrected static defect."
+  ],
+  "recoveredEvidence": {
+    "sourceBindings": "recovered-r2-c22-source-bindings.json",
+    "rawLogs": [
+      "recovered-job-142435771000.log",
+      "recovered-job-142440763387.log"
+    ]
+  }
+}

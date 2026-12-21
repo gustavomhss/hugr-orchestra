@@ -45,7 +45,7 @@ export function ArtifactsPanel() {
                       <span data-slot="artifacts-row-icon"><Icon name={KIND_ICON[previewKind(row.mime)]} size="small" /></span>
                       <span data-slot="artifacts-row-main">
                         <span data-slot="artifacts-row-title">
-                          <span data-slot="artifacts-row-kind">{row.kind}</span>
+                          <span data-slot="artifacts-row-kind" dir="auto" title={row.kind}>{row.kind}</span>
                           <Show when={row.pinned}>
                             <span data-slot="artifacts-row-pin" title={language.t("orchestra.artifacts.pinned")}>
                               <Icon name="check-small" size="small" />
@@ -54,7 +54,7 @@ export function ArtifactsPanel() {
                           </Show>
                         </span>
                         <span data-slot="artifacts-row-meta">
-                          <span data-slot="artifacts-row-mime">{row.mime.split(";")[0]}</span>
+                          <span data-slot="artifacts-row-mime" dir="ltr" title={row.mime.split(";")[0]}>{row.mime.split(";")[0]}</span>
                           <span aria-hidden="true">·</span>
                           <span>{bytes(row.bytes)}</span>
                           <span aria-hidden="true">·</span>
@@ -186,7 +186,7 @@ function ArtifactDetail(props: { selection: ArtifactSelection }) {
     <section data-component="artifact-detail" aria-label={artifact().kind}>
       <header data-slot="artifact-detail-head">
         <div data-slot="artifact-detail-title">
-          <span data-slot="artifact-detail-kind">{artifact().kind}</span>
+          <span data-slot="artifact-detail-kind" dir="auto">{artifact().kind}</span>
           <span data-slot="artifact-detail-meta">
             {kind()} · {bytes(artifact().bytes)} · {language.t("orchestra.artifacts.revision", { n: ref().revision })}
           </span>
@@ -211,7 +211,7 @@ function ArtifactDetail(props: { selection: ArtifactSelection }) {
             </div>
           </Match>
           <Match when={preview.status === "error"}>
-            <div data-slot="artifact-preview-empty">
+            <div data-slot="artifact-preview-empty" role="alert">
               <Icon name="warning" />
               <p>{language.t(props.selection.preview === "sheet" ? "orchestra.artifacts.preview.sheetFailed"
                 : "orchestra.artifacts.error.request")}</p>
@@ -246,14 +246,14 @@ function ArtifactDetail(props: { selection: ArtifactSelection }) {
           </Match>
           <Match when={props.selection.preview === "sheet" && preview.rows}>
             {(rows) => (
-              <div data-slot="artifact-sheet">
+              <div data-slot="artifact-sheet" tabIndex={0} role="region" aria-label={kind()}>
                 <table>
                   <tbody>
                     <For each={rows()}>
                       {(row, index) => (
                         <tr>
                           <For each={row}>
-                            {(cell) => (index() === 0 ? <th scope="col">{cell}</th> : <td>{cell}</td>)}
+                            {(cell) => (index() === 0 ? <th scope="col" title={cell} dir="auto">{cell}</th> : <td title={cell} dir="auto">{cell}</td>)}
                           </For>
                         </tr>
                       )}
@@ -261,7 +261,7 @@ function ArtifactDetail(props: { selection: ArtifactSelection }) {
                   </tbody>
                 </table>
                 <Show when={preview.truncated}>
-                  <p data-slot="artifacts-quiet">
+                  <p data-slot="artifacts-quiet" role="status">
                     {language.t("orchestra.artifacts.preview.sheetTruncated", { rows: SHEET_ROWS })}
                   </p>
                 </Show>
@@ -361,13 +361,13 @@ function ShareDialog(props: { artifact: ArtifactRef }) {
   return (
     <Dialog title={language.t("orchestra.artifacts.share.title")} description={language.t("orchestra.artifacts.share.description")}>
       <div data-component="artifact-share">
-        <Show when={targets().length > 0} fallback={<p data-slot="artifacts-empty">{language.t("orchestra.artifacts.share.empty")}</p>}>
+        <Show when={targets().length > 0} fallback={<p data-slot="artifacts-empty" role="status">{language.t("orchestra.artifacts.share.empty")}</p>}>
           <ul data-slot="artifact-share-list">
             <For each={targets()}>
               {(item) => (
                 <li>
                   <Checkbox checked={!!picked[item.id]} onChange={(value: boolean) => setPicked(item.id, value)}>
-                    {item.title || language.t("orchestra.artifacts.share.untitled")}
+                    <bdi>{item.title || language.t("orchestra.artifacts.share.untitled")}</bdi>
                   </Checkbox>
                 </li>
               )}

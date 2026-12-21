@@ -58,6 +58,8 @@ the meeting", "On screen", or "From memory".
 
 Suggestions (the seat speaking without being asked) are off by default.
 
+Long answers, error details, and follow-up text wrap within the overlay; long meeting titles truncate before the fixed header controls. Keyboard focus remains visible and interaction transitions respect reduced-motion preferences.
+
 ## Hiding the overlay from screen sharing
 
 "Hide from screen sharing" (on by default) keeps the overlay out of screen shares and recordings. It was checked with

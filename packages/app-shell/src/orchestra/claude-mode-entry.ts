@@ -1,9 +1,10 @@
 import type { HomeProjectSelection } from "@/context/layout"
-import { type ClaudeProviders, readAccount } from "./chapters/claude-mode-account"
+import { type Agent } from "@orchestra/schema/agent"
+import { type ClaudeProviders, type HostProviders, mayChooseHost, readAccount, readHostInventory } from "./chapters/claude-mode-account"
 
 export const CLAUDE_MODE_PATH = "/orchestra/providers"
 
-type Engine = "orchestra" | "claude-code"
+type Engine = Agent.EngineID
 type Config = { updateConfig: (config: { agent: { maestro: { engine: Engine } } }) => Promise<unknown> }
 
 // Route state for the Providers page. `engine` asks the page to switch Maestro to Claude Code once sign-in succeeds;
@@ -20,7 +21,7 @@ export function setMaestroEngine(sync: Config, engine: Engine) {
 // Resolves true when the engine switched here, so the caller can confirm it.
 export async function enableClaudeMode(input: {
   sync: Config
-  providers: ClaudeProviders
+  providers: ClaudeProviders & HostProviders
   home: { selection: () => HomeProjectSelection; setSelection: (selection: HomeProjectSelection) => void }
   server: HomeProjectSelection["server"]
   directory: string | null | undefined
@@ -28,8 +29,9 @@ export async function enableClaudeMode(input: {
   close: () => void
   navigate: (path: string, intent: ClaudeModeIntent) => void
 }) {
-  const account = await readAccount(input.providers)
-  const signedIn = account?.signedIn === true
+  const inventory = await readHostInventory(input.providers, input.directory)
+  const account = inventory.kind === "legacy" ? await readAccount(input.providers) : undefined
+  const signedIn = mayChooseHost(inventory, "claude-code", account?.signedIn)
   if (signedIn) await setMaestroEngine(input.sync, "claude-code")
   input.close()
   if (input.directory && !input.home.selection().directory)

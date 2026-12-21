@@ -169,7 +169,12 @@ jobs:
         if: matrix.package == 'cli'
         run: |
           set -euo pipefail
-          unzip -q "$DISTRIBUTION_DENO_DIRECTORY/deno.zip" -d "$DISTRIBUTION_DENO_DIRECTORY" 2>&1 | tee distribution-logs/deno-extract.log
+          if [ "$RUNNER_OS" = Windows ]; then
+            extract=(7z x -y "-o$DISTRIBUTION_DENO_DIRECTORY" "$DISTRIBUTION_DENO_DIRECTORY/deno.zip")
+          else
+            extract=(unzip -q "$DISTRIBUTION_DENO_DIRECTORY/deno.zip" -d "$DISTRIBUTION_DENO_DIRECTORY")
+          fi
+          "${extract[@]}" 2>&1 | tee distribution-logs/deno-extract.log
           if [ "$RUNNER_OS" != Windows ]; then chmod +x "$ORCHESTRA_DISTRIBUTION_DENO" 2>&1 | tee -a distribution-logs/deno-extract.log; fi
           "$ORCHESTRA_DISTRIBUTION_DENO" --version 2>&1 | tee distribution-logs/deno-version.log
           bun script/distribution-deno.ts --verify-version distribution-logs/deno-version.log

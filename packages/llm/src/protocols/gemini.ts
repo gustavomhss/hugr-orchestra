@@ -383,7 +383,7 @@ const mapFinishReason = (finishReason: string | undefined, hasToolCalls: boolean
 }
 
 const finish = (state: ParserState): ReadonlyArray<LLMEvent> =>
-  state.finishReason || state.usage
+  state.finishReason
     ? (() => {
         const events: LLMEvent[] = []
         const lifecycle = state.reasoningSignature

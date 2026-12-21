@@ -1,0 +1,1120 @@
+{
+  "schemaVersion": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "pullRequest": 1900,
+  "purpose": "Preserve the frozen modularity work across the concurrently merged Atlas delivery base; qualify integration changes without relabeling historical executions.",
+  "initialReviewedHead": "ff9e63d9931f2e1d777e5d4aeb9652e6d4c6ddf4",
+  "advancedBase": "11a76d7e7e7176f7c5286dfe2b64eb5e066367e8",
+  "baseComposition": {
+    "sha": "8bf5273b1e2eb79461c4e792b8c0086081e3f61e",
+    "tree": "f1f6f614da12df2e80f4e4dccb9bb32583997131",
+    "parents": [
+      "ff9e63d9931f2e1d777e5d4aeb9652e6d4c6ddf4",
+      "11a76d7e7e7176f7c5286dfe2b64eb5e066367e8"
+    ]
+  },
+  "freezes": {
+    "A10": {
+      "sha": "022b566fcaa92665ae19d0f48122efb5a2f5c009",
+      "tree": "45948af97db4ea96d10dcdb3ddf6aca594deccd7",
+      "parent": "8bf5273b1e2eb79461c4e792b8c0086081e3f61e"
+    },
+    "A11": {
+      "sha": "7607b5aa12bb1f8aa8d9f3595036ecdf2bc3a5b5",
+      "tree": "56ee84fdcc7a538bc074d03ceebfec8dee520937",
+      "parent": "022b566fcaa92665ae19d0f48122efb5a2f5c009"
+    },
+    "A12": {
+      "sha": "81e59b7144baf3e03d74f2ced22f96ea5b589ea2",
+      "tree": "a9899c2d8d20e02a925c7d7d6c4b2be2f3496200",
+      "parent": "073a67aadff45b9b329a6951bb50d00f53019b02",
+      "contractPath": "docs/architecture/modularity-contracts.md"
+    },
+    "A12DriverLinkage": {
+      "sha": "aa727acf474b743ec296eefbad8e6c2114f2d354",
+      "tree": "0a4b189ddc8bb3c8b073b8158d62c97658830868",
+      "parent": "81e59b7144baf3e03d74f2ced22f96ea5b589ea2"
+    },
+    "A13": {
+      "sha": "8ceb39309430d79b2eda99038d10e85a63707f19",
+      "tree": "5fe96d5dd25d60fdb8153a543be95f34eb622ff4",
+      "parent": "bf085ffb3f5e06673193e52d35755a34e4b58dd6"
+    }
+  },
+  "initialProduct": {
+    "sha": "073a67aadff45b9b329a6951bb50d00f53019b02",
+    "tree": "701dbaf8afdf232492dbebbf2057eabcf641c7f9",
+    "parents": [
+      "d87149e0768eb6950f6ddd99b215912fc0f4622b",
+      "36d5bb13b0c78862dfddb688861b25f365ab1ebc"
+    ],
+    "freeze": "7607b5aa12bb1f8aa8d9f3595036ecdf2bc3a5b5",
+    "qualifiedBase": "11a76d7e7e7176f7c5286dfe2b64eb5e066367e8"
+  },
+  "initialQualification": {
+    "core": {
+      "product": "073a67aadff45b9b329a6951bb50d00f53019b02",
+      "snapshot": "af57dbea15e80900570728b9d247396aca7cfb2f",
+      "run": 47814480210,
+      "job": 146613027250,
+      "result": "success",
+      "pass": 134,
+      "skip": 1,
+      "fail": 0,
+      "files": 11,
+      "assertions": 596,
+      "elapsedSeconds": 5.07,
+      "control": {
+        "nonce": "3b14f17f623d789f714380b368d3622b",
+        "verdict": "omni positive control [3b14f17f623d789f714380b368d3622b]: pass (focused: no declaring test ran); 3 omni spawn(s), 0 delegated.",
+        "spawns": 3,
+        "delegated": 0,
+        "declaringTestRan": false
+      },
+      "skipTitle": "retains only the verified installer archive in real quarantine custody",
+      "fullSuiteClaim": false,
+      "byFile": [
+        {
+          "file": "test-omni-control.test.ts",
+          "pass": 15,
+          "skip": 0
+        },
+        {
+          "file": "module-contract-identity.test.ts",
+          "pass": 4,
+          "skip": 0
+        },
+        {
+          "file": "atlas-node-runtime.test.ts",
+          "pass": 9,
+          "skip": 0
+        },
+        {
+          "file": "npm-entrypoint.test.ts",
+          "pass": 13,
+          "skip": 0
+        },
+        {
+          "file": "capability-runtime.test.ts",
+          "pass": 18,
+          "skip": 1
+        },
+        {
+          "file": "capability-runtime-metadata.test.ts",
+          "pass": 4,
+          "skip": 0
+        },
+        {
+          "file": "backend-toolkit-target.test.ts",
+          "pass": 27,
+          "skip": 0
+        },
+        {
+          "file": "backend-toolkit-packs.test.ts",
+          "pass": 6,
+          "skip": 0
+        },
+        {
+          "file": "backend-toolkit-floors.test.ts",
+          "pass": 28,
+          "skip": 0
+        },
+        {
+          "file": "launch.process.test.ts",
+          "pass": 5,
+          "skip": 0
+        },
+        {
+          "file": "launch.backend.test.ts",
+          "pass": 5,
+          "skip": 0
+        }
+      ],
+      "skipReason": "Existing live quarantine-custody test is explicitly Windows-only; Linux uses skipIf(!windows).",
+      "independentReview": {
+        "status": "PASS",
+        "reviewer": "/root/integration_author"
+      }
+    },
+    "script": {
+      "product": "073a67aadff45b9b329a6951bb50d00f53019b02",
+      "snapshot": "8bbb8dafdcfc51474f05c21a443aebb7622d5b3d",
+      "run": 47814483293,
+      "job": 146613037253,
+      "result": "success",
+      "pass": 19,
+      "skip": 0,
+      "fail": 0,
+      "files": 3,
+      "assertions": 1559,
+      "elapsedSeconds": 9.89,
+      "approvalGroups": 14,
+      "approvalCacheInputs": {
+        "task": "@orchestra/script#test",
+        "hash": "8074ed2b5d088d07",
+        "inputs": {
+          "../../.github/workflows/atlas-runtime-checks.yml": "2d5e33d2d9bfbb2a184042622167827b4d603d24",
+          "src/guard-merge-approvals.ts": "44ac69f31e268467de11f53a27295b9a02f917e1",
+          "test/guard-merge-approvals.test.ts": "696ebae1b35caea3a5fc5148a07bb3ea00f721b2"
+        }
+      },
+      "admissionTasks": [
+        {
+          "taskId": "@orchestra/rag-studio#test",
+          "hash": "f7d728a21b20f598",
+          "declaredCommandPresent": true
+        },
+        {
+          "alias": "app-dock",
+          "taskId": "@orchestra/app-dock#test",
+          "hash": "a5cb7f72a10bf33d",
+          "declaredCommandPresent": true
+        },
+        {
+          "alias": "capability-assets",
+          "taskId": "@orchestra/capability-assets#test",
+          "hash": "a99073a7bc5a2879",
+          "declaredCommandPresent": true
+        },
+        {
+          "alias": "continuity",
+          "taskId": "@orchestra/continuity#test",
+          "hash": "1a67bcc1b71a3bf7",
+          "declaredCommandPresent": true
+        },
+        {
+          "alias": "janitor",
+          "taskId": "@orchestra/janitor#test",
+          "hash": "7d990d071cd22c49",
+          "declaredCommandPresent": true
+        },
+        {
+          "alias": "omni/campaign",
+          "taskId": "@orchestra/omni-campaign#test",
+          "hash": "07826f1f39916a03",
+          "declaredCommandPresent": true
+        }
+      ],
+      "cache": {
+        "status": [
+          "MISS",
+          "HIT",
+          "MISS"
+        ],
+        "exitCodes": [
+          0,
+          0,
+          1
+        ],
+        "hashes": [
+          "1102ca85977172bb",
+          "1102ca85977172bb",
+          "a89ca7132a87e2b8"
+        ],
+        "producer": "script/move-relink.ts"
+      },
+      "fullSuiteClaim": false,
+      "independentReview": {
+        "status": "PASS",
+        "reviewer": "/root/merge_review"
+      },
+      "admissionTaskDetail": "Task IDs and resolved hashes are summarized here. Exact canonical command strings and the full graphs remain in the linked original CI logs, not duplicated as new operational control declarations."
+    },
+    "types": {
+      "product": "073a67aadff45b9b329a6951bb50d00f53019b02",
+      "snapshot": "b3e78f2f0da3be4777026ddcb62cfb6c94d2191a",
+      "run": 47814697857,
+      "job": 146613760708,
+      "result": "failure",
+      "directories": [
+        {
+          "directory": "packages/core",
+          "argv": [
+            "timeout",
+            "--signal=TERM",
+            "--kill-after=10s",
+            "240s",
+            "/home/runner/.bun/bin/bun",
+            "typecheck"
+          ],
+          "exitCode": 0,
+          "elapsedMs": 34420
+        },
+        {
+          "directory": "apps/desktop",
+          "argv": [
+            "timeout",
+            "--signal=TERM",
+            "--kill-after=10s",
+            "240s",
+            "/home/runner/.bun/bin/bun",
+            "typecheck"
+          ],
+          "exitCode": 0,
+          "elapsedMs": 23242
+        },
+        {
+          "directory": "packages/script",
+          "argv": [
+            "timeout",
+            "--signal=TERM",
+            "--kill-after=10s",
+            "240s",
+            "/home/runner/.bun/bin/bun",
+            "typecheck"
+          ],
+          "exitCode": 2,
+          "elapsedMs": 471
+        },
+        {
+          "directory": "apps/desktop/test/atlas-delivery",
+          "argv": [
+            "timeout",
+            "--signal=TERM",
+            "--kill-after=10s",
+            "240s",
+            "/home/runner/.bun/bin/bun",
+            "typecheck"
+          ],
+          "exitCode": 0,
+          "elapsedMs": 2396
+        }
+      ],
+      "diagnosis": {
+        "scriptErrors": 23,
+        "categories": [
+          "22 fixture Response types conflict with Bun-specific Headers members",
+          "mutation table inference permits undefined strings"
+        ]
+      }
+    },
+    "gates": {
+      "product": "073a67aadff45b9b329a6951bb50d00f53019b02",
+      "snapshot": "b373a40b0e0fd35a7856d1752fd97a7720671d47",
+      "run": 47814700640,
+      "job": 146613769518,
+      "result": "failure",
+      "base": {
+        "event": "modular-gates-base",
+        "ref": "origin/dev",
+        "sha": "11a76d7e7e7176f7c5286dfe2b64eb5e066367e8",
+        "mergeBase": "11a76d7e7e7176f7c5286dfe2b64eb5e066367e8",
+        "policy": {
+          "script/godfile.ts": "5867f2f37c511155ceeee66a2fa9508d9b132677",
+          "godfile-waivers.json": "e306ad62fe4cf3d5a787ac49a33b5e3c991fbdcd",
+          "script/spawn-allowlist.json": "532e0a09e7ca43777ec6f9792f9429bb73148348",
+          "script/guards": "0e97e90b1091a08d380ed94c1c58a1eaf3b8f096",
+          "package.json": "2a2c0bb5f43da79f0043f218e677e1c167f35fb0"
+        }
+      },
+      "source": {
+        "head": "b373a40b0e0fd35a7856d1752fd97a7720671d47",
+        "parent": "073a67aadff45b9b329a6951bb50d00f53019b02",
+        "parentTree": "701dbaf8afdf232492dbebbf2057eabcf641c7f9",
+        "snapshotTree": "bb1e41dc07f8aa70544552e77039220f3803e56d",
+        "deltaSha256": "5953a85f54c642c17a17c8508338f2b07cf6e57e68778b3bd6139610856cd1b3",
+        "wrapperSha256": "19584be9bb2e97000ab4ad7e89c0fc215595e535dc45c982f10351e38cf5db1a",
+        "requestSha256": "f443b66b0f2639c006a1eca1c2fc18161063ed73de4a7a092c13c797857d8d68"
+      },
+      "before": {
+        "trackedDiffBytes": 0,
+        "trackedDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "visibleUntracked": [
+          {
+            "path": "test-ci-evidence/request.json",
+            "mode": 33188,
+            "size": 239,
+            "kind": "file",
+            "sha256": "00c82661e43c58a1b53a75c9950f08ebd27bef534117fa1154b4a8d4750584f7"
+          }
+        ],
+        "artifactCount": 22,
+        "artifactCommitment": {
+          "encoding": "SHA-256 of JSON.stringify(path-sorted entries: path,mode,size,kind,sha256)",
+          "sha256": "9972c48c92e5100c7b0659d5059f6329cfa70cfd09e22b1366d19ab5d8ebb50d"
+        }
+      },
+      "after": {
+        "trackedDiffBytes": 0,
+        "trackedDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "visibleUntracked": [
+          {
+            "path": "test-ci-evidence/request.json",
+            "mode": 33188,
+            "size": 239,
+            "kind": "file",
+            "sha256": "00c82661e43c58a1b53a75c9950f08ebd27bef534117fa1154b4a8d4750584f7"
+          }
+        ],
+        "artifactCount": 22,
+        "artifactCommitment": {
+          "encoding": "SHA-256 of JSON.stringify(path-sorted entries: path,mode,size,kind,sha256)",
+          "sha256": "9972c48c92e5100c7b0659d5059f6329cfa70cfd09e22b1366d19ab5d8ebb50d"
+        }
+      },
+      "artifactsChanged": [],
+      "receipts": [
+        {
+          "id": "fetch-target",
+          "argv": [
+            "git",
+            "fetch",
+            "--no-tags",
+            "origin",
+            "+dev:refs/remotes/origin/dev"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T11:56:56.490Z",
+          "endedAt": "2026-12-07T11:56:56.783Z",
+          "timeoutMs": 90000,
+          "elapsedMs": 293,
+          "exitCode": 0,
+          "status": "pass",
+          "stdoutBytes": 0,
+          "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderrBytes": 0,
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidence": {}
+        },
+        {
+          "id": "module-boundaries",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "run",
+            "check:boundaries",
+            "--base",
+            "origin/dev"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T11:56:56.805Z",
+          "endedAt": "2026-12-07T11:57:04.825Z",
+          "timeoutMs": 120000,
+          "elapsedMs": 8020,
+          "exitCode": 1,
+          "status": "fail",
+          "stdoutBytes": 723,
+          "stdoutSha256": "e17ef19e0e875f5be511be12b3f18aa8ac321a0bb2ab08fd7758e2d120821250",
+          "stderrBytes": 262,
+          "stderrSha256": "2fc62c27cf7cecdcca3bf03bbfadbc14062afe0a1c5f839588af95dcc5bbc53e",
+          "evidence": {
+            "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   83,\n    82,\n+   1,\n-   82,\n    0,\n-   0\n  ]\n"
+          }
+        },
+        {
+          "id": "godfile",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "run",
+            "check:godfile",
+            "--base",
+            "origin/dev"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T11:57:04.825Z",
+          "endedAt": "2026-12-07T11:57:05.565Z",
+          "timeoutMs": 120000,
+          "elapsedMs": 740,
+          "exitCode": 0,
+          "status": "pass",
+          "stdoutBytes": 35807,
+          "stdoutSha256": "1f17216c50abe5a4042f16d842a5db21f584387f6115af4218b1e7ece4a266c4",
+          "stderrBytes": 46,
+          "stderrSha256": "424f03d06fca59b2d8420b24857fe83b16dfa136faab7e642522974921c050be",
+          "evidence": {
+            "metrics": {
+              "sources": 7025,
+              "warnings": 380,
+              "errors": 0,
+              "targetLoc": 500,
+              "hardLimitLoc": 750
+            }
+          }
+        },
+        {
+          "id": "spawn-imports",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "run",
+            "check:spawn-imports"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T11:57:05.565Z",
+          "endedAt": "2026-12-07T11:57:05.948Z",
+          "timeoutMs": 60000,
+          "elapsedMs": 383,
+          "exitCode": 0,
+          "status": "pass",
+          "stdoutBytes": 57,
+          "stdoutSha256": "d79ff392226f4affa72de952acd64dd97b9a3734c1da18a5a9679a3e84e846b4",
+          "stderrBytes": 40,
+          "stderrSha256": "93c3a6a51327618e53365784a68fa69d7a36625a7ddee4c6c3c685f33e9ef66f",
+          "evidence": {
+            "metrics": {
+              "files": 4650,
+              "allowlistedSites": 66
+            }
+          }
+        },
+        {
+          "id": "skill-inventory",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "script/skill-inventory.ts",
+            "--check"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T11:57:05.948Z",
+          "endedAt": "2026-12-07T11:57:05.983Z",
+          "timeoutMs": 60000,
+          "elapsedMs": 35,
+          "exitCode": 0,
+          "status": "pass",
+          "stdoutBytes": 59,
+          "stdoutSha256": "b22e45fcf83695173c85d553c4923c72c4c1e74fbcfcc7c90a673d7aa7890e8d",
+          "stderrBytes": 0,
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidence": {
+            "metrics": {
+              "files": 396,
+              "sourceGroups": 16
+            }
+          }
+        },
+        {
+          "id": "exports-schema",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "script/explicit-exports.ts",
+            "schema",
+            "--check"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T11:57:05.983Z",
+          "endedAt": "2026-12-07T11:57:06.678Z",
+          "timeoutMs": 60000,
+          "elapsedMs": 695,
+          "exitCode": 0,
+          "status": "pass",
+          "stdoutBytes": 37,
+          "stdoutSha256": "c863b70d2906585acd17f56ea7e66d2f1804426e74fec4871d8b2400818f53c2",
+          "stderrBytes": 0,
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidence": {
+            "metrics": {
+              "alias": "schema",
+              "explicit": true,
+              "writes": false
+            }
+          }
+        },
+        {
+          "id": "exports-protocol",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "script/explicit-exports.ts",
+            "protocol",
+            "--check"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T11:57:06.679Z",
+          "endedAt": "2026-12-07T11:57:07.358Z",
+          "timeoutMs": 60000,
+          "elapsedMs": 679,
+          "exitCode": 0,
+          "status": "pass",
+          "stdoutBytes": 39,
+          "stdoutSha256": "0fa65bfb662f283123466422326ca1c21d7bd194c9455cb87bf2d3c1b81e5d4f",
+          "stderrBytes": 0,
+          "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "evidence": {
+            "metrics": {
+              "alias": "protocol",
+              "explicit": true,
+              "writes": false
+            }
+          }
+        },
+        {
+          "id": "guards",
+          "argv": [
+            "/home/runner/.bun/bin/bun",
+            "run",
+            "check:guards",
+            "--base",
+            "origin/dev",
+            "--json"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+          "startedAt": "2026-12-07T11:57:07.358Z",
+          "endedAt": "2026-12-07T11:57:07.610Z",
+          "timeoutMs": 60000,
+          "elapsedMs": 252,
+          "exitCode": 1,
+          "status": "fail",
+          "stdoutBytes": 908,
+          "stdoutSha256": "d23c06eaa5571b8b44f2ff744803f1dc88d143ed8455b7df5b0c7a912a380555",
+          "stderrBytes": 104,
+          "stderrSha256": "9377cc10e391fbf5e17684ce2239ac246a8c6a9178293e959f1681785e6d1bb4",
+          "evidence": {
+            "metrics": {
+              "base": "11a76d7e7e7176f7c5286dfe2b64eb5e066367e8",
+              "bootstrap": false,
+              "rules": 78,
+              "files": 146,
+              "findings": [
+                {
+                  "rule": "protected-paths",
+                  "severity": "gate",
+                  "path": "script/check-module-admission.ts",
+                  "line": null,
+                  "message": "Protected file changed: it defines or enforces the repository's own rules. An approver must clear this change.",
+                  "excerpt": null,
+                  "match": null
+                },
+                {
+                  "rule": "protected-paths",
+                  "severity": "gate",
+                  "path": "script/check-module-boundaries.ts",
+                  "line": null,
+                  "message": "Protected file changed: it defines or enforces the repository's own rules. An approver must clear this change.",
+                  "excerpt": null,
+                  "match": null
+                },
+                {
+                  "rule": "protected-paths",
+                  "severity": "gate",
+                  "path": "script/check-module-dependencies.ts",
+                  "line": null,
+                  "message": "Protected file changed: it defines or enforces the repository's own rules. An approver must clear this change.",
+                  "excerpt": null,
+                  "match": null
+                }
+              ],
+              "errors": [],
+              "approved": [],
+              "touchesGuards": false
+            }
+          }
+        }
+      ],
+      "boundary": {
+        "files": 6889,
+        "edges": 6921,
+        "violations": 83,
+        "ledgered": 82,
+        "new": 1,
+        "stale": 0,
+        "newFinding": {
+          "rule": "R5",
+          "path": "apps/desktop/test/atlas-delivery/runtime.ts",
+          "specifier": "../../../../packages/core/src/backend-toolkit/runtimes/node"
+        },
+        "calculatedLoaderLimits": 3
+      },
+      "independentReview": {
+        "reviewer": "/root/approval_adversary",
+        "status": "PASS for evidence fidelity; qualification FAIL"
+      },
+      "approvalInjected": false
+    }
+  },
+  "corrections": {
+    "A11TypeSurface": {
+      "status": "PASS",
+      "rootReviewed": true,
+      "independentReviewer": "/root/approval_adversary",
+      "sha": "3d3930e4cf71e9f88395d194d8465768333c4dcd",
+      "tree": "b08b21d6e16b16f86923435752d507ca869c15fd",
+      "parent": "073a67aadff45b9b329a6951bb50d00f53019b02",
+      "runtimeLogicPreserved": true,
+      "ciExecutedAtSourceReview": false
+    },
+    "A12PublicManifest": {
+      "status": "PASS for source-only boundary change",
+      "sha": "5a2922f1d2869738e378e97c148d234469818aa1",
+      "tree": "f15e4d9f5a6c5720ddc100a29903c6fae5bf3668",
+      "blob": "a75d94701628fd2f2dbc33f039eb852cfa0a8236",
+      "bodyPreserved": true,
+      "driverLinkageAtSourceReview": "requires CI proof"
+    },
+    "composition": {
+      "sha": "bf085ffb3f5e06673193e52d35755a34e4b58dd6",
+      "tree": "ffd48a0735c5c69c8d50cada08a223502750491a",
+      "parents": [
+        "aa727acf474b743ec296eefbad8e6c2114f2d354",
+        "3d3930e4cf71e9f88395d194d8465768333c4dcd",
+        "5a2922f1d2869738e378e97c148d234469818aa1"
+      ],
+      "priorProduct": "073a67aadff45b9b329a6951bb50d00f53019b02",
+      "qualifiedBase": "11a76d7e7e7176f7c5286dfe2b64eb5e066367e8",
+      "files": [
+        {
+          "path": "packages/script/src/guard-merge-approvals.ts",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "72754f320d74ba2c7a8a206210077100e9aaf613"
+        },
+        {
+          "path": "packages/script/test/guard-merge-approvals.test.ts",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a4525f6cc3fb4b7033ba0090c0bdcebaf2c01db7"
+        },
+        {
+          "path": "apps/desktop/test/atlas-delivery/runtime.ts",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a75d94701628fd2f2dbc33f039eb852cfa0a8236"
+        }
+      ]
+    },
+    "types": {
+      "product": "bf085ffb3f5e06673193e52d35755a34e4b58dd6",
+      "snapshot": "bd84eb9ff43530efbb2dff22b2e2a1ad0b178f0a",
+      "run": 47817149108,
+      "job": 146622101999,
+      "result": "success",
+      "directories": [
+        {
+          "directory": "packages/script",
+          "argv": [
+            "timeout",
+            "--signal=TERM",
+            "--kill-after=10s",
+            "240s",
+            "/home/runner/.bun/bin/bun",
+            "typecheck"
+          ],
+          "exitCode": 0,
+          "elapsedMs": 301
+        },
+        {
+          "directory": "apps/desktop/test/atlas-delivery",
+          "argv": [
+            "timeout",
+            "--signal=TERM",
+            "--kill-after=10s",
+            "240s",
+            "/home/runner/.bun/bin/bun",
+            "typecheck"
+          ],
+          "exitCode": 0,
+          "elapsedMs": 1445
+        }
+      ],
+      "fullSuiteClaim": false
+    },
+    "driverFirst": {
+      "product": "bf085ffb3f5e06673193e52d35755a34e4b58dd6",
+      "snapshot": "e44f7f5411a6cdf6702820a782f6caae08597d0b",
+      "run": 47818614838,
+      "job": 146627054094,
+      "result": "failure",
+      "scriptTests": {
+        "pass": 19,
+        "fail": 0,
+        "approvalGroups": 14,
+        "cacheInputs": {
+          "task": "@orchestra/script#test",
+          "hash": "2986ea1cceea0482",
+          "inputs": {
+            "../../.github/workflows/atlas-runtime-checks.yml": "2d5e33d2d9bfbb2a184042622167827b4d603d24",
+            "src/guard-merge-approvals.ts": "72754f320d74ba2c7a8a206210077100e9aaf613",
+            "test/guard-merge-approvals.test.ts": "a4525f6cc3fb4b7033ba0090c0bdcebaf2c01db7"
+          }
+        }
+      },
+      "probe": {
+        "status": "failed-before-builder",
+        "reason": "test-ci normalized the request by removing its trailing LF; the immutable-source assertion detected that one-byte change",
+        "nodeInvoked": false,
+        "builderInvoked": false,
+        "linkageQualified": false
+      },
+      "overall": {
+        "pass": 19,
+        "fail": 1,
+        "files": 4,
+        "elapsedSeconds": 8.98
+      },
+      "productMutation": false,
+      "independentReview": {
+        "reviewer": "/root/approval_adversary",
+        "result": "failure before any builder or Node process"
+      }
+    },
+    "driverCanonicalSnapshot": {
+      "sha": "0e7fc79a90598ebda7bdc8212a4f2f04b8da8219",
+      "tree": "f6276874e61d6aeaf1118f4cc9f7bdfa29ee68bc",
+      "parent": "bf085ffb3f5e06673193e52d35755a34e4b58dd6",
+      "request": {
+        "package": "script",
+        "directory": "packages/script",
+        "runner": "bun",
+        "args": [
+          "./test/guard-merge-approvals.test.ts",
+          "./test/module-admission.test.ts",
+          "./test/module-tooling-cache.test.ts",
+          "./test/modular-atlas-driver-qualification.test.ts",
+          "--timeout",
+          "120000"
+        ],
+        "env": {}
+      },
+      "paths": [
+        ".ci-run.json",
+        "packages/script/test/modular-atlas-driver-qualification.test.ts"
+      ],
+      "branch": "ci-run-linux-modular-atlas-driver-bf085ffb-canonical",
+      "priorSnapshot": "e44f7f5411a6cdf6702820a782f6caae08597d0b"
+    },
+    "driverCanonicalRequest": {
+      "normalization": "JSON.stringify(request), no trailing LF",
+      "wrapperPreserved": true,
+      "firstRequestFailureRetained": true
+    },
+    "driverCanonical": {
+      "product": "bf085ffb3f5e06673193e52d35755a34e4b58dd6",
+      "snapshot": "0e7fc79a90598ebda7bdc8212a4f2f04b8da8219",
+      "run": 47819287587,
+      "job": 146629329300,
+      "result": "failure",
+      "scriptTests": {
+        "pass": 19,
+        "fail": 0
+      },
+      "probe": {
+        "node": "24.15.0",
+        "build": "success",
+        "linkage": "failure",
+        "error": "node:internal/modules/esm/resolve:271\n    throw new ERR_MODULE_NOT_FOUND(\n          ^\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/runner/work/hugr-orchestra/hugr-orchestra/packages/schema/src/atlas-review' imported from /home/runner/work/hugr-orchestra/hugr-orchestra/packages/schema/src/atlas-screen.ts\n    at finalizeResolution (node:internal/modules/esm/resolve:271:11)\n    at moduleResolve (node:internal/modules/esm/resolve:861:10)\nMODULAR_ATLAS_DRIVER_STDOUT entry-assertion\n    at defaultResolve (node:internal/modules/esm/resolve:988:11)\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:697:20)\n    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:714:38)\n    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:746:52)\n    at #resolve (node:internal/modules/esm/loader:679:17)\n    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:599:35)\n    at ModuleJob.syncLink (node:internal/modules/esm/module_job:162:33)\n    at ModuleJob.link (node:internal/modules/esm/module_job:252:17) {\n  code: 'ERR_MODULE_NOT_FOUND',\n  url: 'file:///home/runner/work/hugr-orchestra/hugr-orchestra/packages/schema/src/atlas-review'\n}\n\nNode.js v24.15.0",
+        "buildReceipt": {
+          "receipt": {
+            "kind": "atlas-node-driver-build",
+            "entrypoint": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run.ts",
+            "output": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run-47819287587-1.node.mjs",
+            "bytes": 109702,
+            "target": "node",
+            "format": "esm",
+            "packages": "external",
+            "env": "disable",
+            "bun": "1.3.14"
+          },
+          "sha256": "245f9bdc44c415c7d459111d298defd939e019902e490a9087fc62588592acf0"
+        },
+        "processes": [
+          {
+            "step": "node-version",
+            "argv": [
+              "timeout",
+              "--signal=KILL",
+              "60s",
+              "/opt/hostedtoolcache/node/24.15.0/x64/bin/node",
+              "--version"
+            ],
+            "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery",
+            "ci": "true",
+            "exitCode": 0,
+            "elapsedMs": 5
+          },
+          {
+            "step": "build",
+            "argv": [
+              "timeout",
+              "--signal=KILL",
+              "60s",
+              "/home/runner/.bun/bin/bun",
+              "test/atlas-delivery/build-driver.ts",
+              "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run-47819287587-1.node.mjs"
+            ],
+            "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop",
+            "ci": "true",
+            "exitCode": 0,
+            "elapsedMs": 37
+          },
+          {
+            "step": "entry-assertion",
+            "argv": [
+              "timeout",
+              "--signal=KILL",
+              "60s",
+              "/opt/hostedtoolcache/node/24.15.0/x64/bin/node",
+              "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run-47819287587-1.node.mjs"
+            ],
+            "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop",
+            "ci": "false",
+            "exitCode": 1,
+            "elapsedMs": 200
+          }
+        ],
+        "cleanup": {
+          "output": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run-47819287587-1.node.mjs",
+          "buildStarted": true,
+          "removed": true
+        },
+        "final": {
+          "candidate": "bf085ffb3f5e06673193e52d35755a34e4b58dd6",
+          "productTree": "ffd48a0735c5c69c8d50cada08a223502750491a",
+          "snapshot": "0e7fc79a90598ebda7bdc8212a4f2f04b8da8219",
+          "snapshotTree": "f6276874e61d6aeaf1118f4cc9f7bdfa29ee68bc",
+          "output": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run-47819287587-1.node.mjs",
+          "outputHash": "245f9bdc44c415c7d459111d298defd939e019902e490a9087fc62588592acf0",
+          "receipts": [
+            {
+              "step": "node-version",
+              "argv": [
+                "timeout",
+                "--signal=KILL",
+                "60s",
+                "/opt/hostedtoolcache/node/24.15.0/x64/bin/node",
+                "--version"
+              ],
+              "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery",
+              "ci": "true",
+              "exitCode": 0,
+              "elapsedMs": 5
+            },
+            {
+              "step": "build",
+              "argv": [
+                "timeout",
+                "--signal=KILL",
+                "60s",
+                "/home/runner/.bun/bin/bun",
+                "test/atlas-delivery/build-driver.ts",
+                "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run-47819287587-1.node.mjs"
+              ],
+              "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop",
+              "ci": "true",
+              "exitCode": 0,
+              "elapsedMs": 37
+            },
+            {
+              "step": "entry-assertion",
+              "argv": [
+                "timeout",
+                "--signal=KILL",
+                "60s",
+                "/opt/hostedtoolcache/node/24.15.0/x64/bin/node",
+                "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run-47819287587-1.node.mjs"
+              ],
+              "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop",
+              "ci": "false",
+              "exitCode": 1,
+              "elapsedMs": 200
+            }
+          ],
+          "failures": 1,
+          "scope": "Linux build/linkage only, without application launch, installation, native journey or benchmark"
+        },
+        "postLoadHashCheckReached": false
+      },
+      "overall": {
+        "pass": 19,
+        "fail": 1,
+        "files": 4
+      },
+      "independentReviewer": "/root/approval_adversary"
+    },
+    "A13": {
+      "status": "PASS for source",
+      "rootReviewed": true,
+      "independentReviewer": "/root/approval_adversary",
+      "sha": "1976c610d6224ecc88b648e1901ea11d28387556",
+      "tree": "62539ff41e0647b7c84afa584f861bea21aca946",
+      "parent": "8ceb39309430d79b2eda99038d10e85a63707f19",
+      "priorProduct": "bf085ffb3f5e06673193e52d35755a34e4b58dd6",
+      "qualifiedBase": "11a76d7e7e7176f7c5286dfe2b64eb5e066367e8",
+      "blob": "929212e30e1e4a04b49c354e389211968ab34509",
+      "exactInsertedLines": 14,
+      "previousBuilderPreserved": true,
+      "runtimeQualification": "PASS: real builder/Node entry probe and delivery harness typecheck at this product SHA"
+    },
+    "A13Types": {
+      "product": "1976c610d6224ecc88b648e1901ea11d28387556",
+      "snapshot": "b745aa926d575a4995de14e4ae688a9eaa87805d",
+      "run": 47820638441,
+      "job": 146633945667,
+      "result": "success",
+      "directories": [
+        {
+          "directory": "apps/desktop/test/atlas-delivery",
+          "argv": [
+            "timeout",
+            "--signal=TERM",
+            "--kill-after=10s",
+            "240s",
+            "/home/runner/.bun/bin/bun",
+            "typecheck"
+          ],
+          "exitCode": 0,
+          "elapsedMs": 2172
+        }
+      ]
+    },
+    "A13Driver": {
+      "product": "1976c610d6224ecc88b648e1901ea11d28387556",
+      "snapshot": "48d3781ee6e820dd172e50fb6530033f33b03988",
+      "run": 47820641037,
+      "job": 146633956690,
+      "result": "success",
+      "probePass": 1,
+      "probeFail": 0,
+      "build": {
+        "receipt": {
+          "kind": "atlas-node-driver-build",
+          "entrypoint": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run.ts",
+          "output": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run-47820641037-1.node.mjs",
+          "bytes": 522503,
+          "target": "node",
+          "format": "esm",
+          "packages": "external",
+          "env": "disable",
+          "bun": "1.3.14"
+        },
+        "sha256": "bffca547eec4b658ad2106a3151ef074b2ad581bb41885666904c01edf036a2d"
+      },
+      "processes": [
+        {
+          "step": "node-version",
+          "argv": [
+            "timeout",
+            "--signal=KILL",
+            "60s",
+            "/opt/hostedtoolcache/node/24.15.0/x64/bin/node",
+            "--version"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery",
+          "ci": "true",
+          "exitCode": 0,
+          "elapsedMs": 4
+        },
+        {
+          "step": "build",
+          "argv": [
+            "timeout",
+            "--signal=KILL",
+            "60s",
+            "/home/runner/.bun/bin/bun",
+            "test/atlas-delivery/build-driver.ts",
+            "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run-47820641037-1.node.mjs"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop",
+          "ci": "true",
+          "exitCode": 0,
+          "elapsedMs": 36
+        },
+        {
+          "step": "entry-assertion",
+          "argv": [
+            "timeout",
+            "--signal=KILL",
+            "60s",
+            "/opt/hostedtoolcache/node/24.15.0/x64/bin/node",
+            "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run-47820641037-1.node.mjs"
+          ],
+          "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop",
+          "ci": "false",
+          "exitCode": 1,
+          "elapsedMs": 389
+        }
+      ],
+      "sentinel": {
+        "message": "Atlas delivery runs only in GitHub Actions",
+        "node": "/opt/hostedtoolcache/node/24.15.0/x64/bin/node",
+        "version": "v24.15.0",
+        "exitCode": 1,
+        "output": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run-47820641037-1.node.mjs",
+        "sha256": "bffca547eec4b658ad2106a3151ef074b2ad581bb41885666904c01edf036a2d",
+        "scope": "Actual driver build and import linkage before its entry assertion; no installed journey or indexing proof"
+      },
+      "cleanup": {
+        "output": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run-47820641037-1.node.mjs",
+        "buildStarted": true,
+        "removed": true
+      },
+      "final": {
+        "candidate": "1976c610d6224ecc88b648e1901ea11d28387556",
+        "productTree": "62539ff41e0647b7c84afa584f861bea21aca946",
+        "snapshot": "48d3781ee6e820dd172e50fb6530033f33b03988",
+        "snapshotTree": "7efe2e1e3bcb7da727b58ebc8de5f0689c2c310e",
+        "output": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run-47820641037-1.node.mjs",
+        "outputHash": "bffca547eec4b658ad2106a3151ef074b2ad581bb41885666904c01edf036a2d",
+        "receipts": [
+          {
+            "step": "node-version",
+            "argv": [
+              "timeout",
+              "--signal=KILL",
+              "60s",
+              "/opt/hostedtoolcache/node/24.15.0/x64/bin/node",
+              "--version"
+            ],
+            "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery",
+            "ci": "true",
+            "exitCode": 0,
+            "elapsedMs": 4
+          },
+          {
+            "step": "build",
+            "argv": [
+              "timeout",
+              "--signal=KILL",
+              "60s",
+              "/home/runner/.bun/bin/bun",
+              "test/atlas-delivery/build-driver.ts",
+              "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run-47820641037-1.node.mjs"
+            ],
+            "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop",
+            "ci": "true",
+            "exitCode": 0,
+            "elapsedMs": 36
+          },
+          {
+            "step": "entry-assertion",
+            "argv": [
+              "timeout",
+              "--signal=KILL",
+              "60s",
+              "/opt/hostedtoolcache/node/24.15.0/x64/bin/node",
+              "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop/test/atlas-delivery/run-47820641037-1.node.mjs"
+            ],
+            "cwd": "/home/runner/work/hugr-orchestra/hugr-orchestra/apps/desktop",
+            "ci": "false",
+            "exitCode": 1,
+            "elapsedMs": 389
+          }
+        ],
+        "failures": 0,
+        "scope": "Linux build/linkage only, without application launch, installation, native journey or benchmark"
+      },
+      "invariants": {
+        "trackedDiffChecks": 3,
+        "trackedDiffEmpty": true,
+        "sourceIdentityUnchanged": true,
+        "postLoadHashEqual": true
+      },
+      "independentReviewer": "/root/approval_adversary",
+      "scope": "Build and import linkage through the first entry assertion only; no installation, native journey, indexing or benchmark."
+    }
+  },
+  "status": "Source and bounded integration recovery qualified. The final full technical gate and official approved PR guard bind the documentation head in PR #1900; they are not relabeled as these earlier executions.",
+  "limits": [
+    "All manually dispatched qualification is Linux CI; no local tests, builds, installations or typechecks.",
+    "The first integration type and technical gate failures remain recorded.",
+    "The original full Linux run 47723152136 remains 50 successful jobs and four failures.",
+    "The nine legacy Atlas UI cases remain admitted and unchanged; they are not converted to passing.",
+    "Existing Core and Desktop type passes retain source 073a67aa; subsequent private Script type changes and Desktop observer changes are separately requalified.",
+    "The planned driver probe stops at the first CI entry assertion and makes no installed journey, indexing, matrix or performance claim.",
+    "User authorization covers applying protected-paths for the three previously reviewed blobs; no approval is injected into qualification snapshots."
+  ],
+  "finalImplementationProduct": {
+    "sha": "1976c610d6224ecc88b648e1901ea11d28387556",
+    "tree": "62539ff41e0647b7c84afa584f861bea21aca946",
+    "parent": "8ceb39309430d79b2eda99038d10e85a63707f19",
+    "priorProduct": "bf085ffb3f5e06673193e52d35755a34e4b58dd6",
+    "qualifiedBase": "11a76d7e7e7176f7c5286dfe2b64eb5e066367e8",
+    "blob": "929212e30e1e4a04b49c354e389211968ab34509"
+  },
+  "evidenceKind": "Source-linked derived receipt summary; linked CI logs retain the full original emitted records."
+}

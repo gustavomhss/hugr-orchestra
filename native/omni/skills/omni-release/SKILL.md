@@ -1,6 +1,6 @@
 ---
 name: omni-release
-description: "Procedure for releasing hugr-omni - bumping one version across the Rust workspace, the npm main package, its platform optionalDependencies and the plugin manifest; the --release gate and the release workflow that builds and proves each platform package on its own OS and CPU; pack and verify; publishing the platform packages first and hugr-omni last, only after the owner's explicit yes; the K4 note; the GitHub mirror; and adding a build target. Use when preparing or cutting an omni release, bumping its version, publishing to npm, touching release.yml, pack.mjs or verify.mjs, adding a platform target, or when asked about the gustavomhss/hugr-omni mirror."
+description: "Procedure for releasing hugr-omni - bumping one version across the Rust workspace, the npm main package, its platform optionalDependencies and the plugin manifest; the --release gate and the release workflow that builds and proves each platform package on its own OS and CPU; pack and verify; publishing the platform packages first and hugr-omni last, only after the owner's explicit yes; the K4 note; the Fabric source repository; and adding a build target. Use when preparing or cutting an omni release, bumping its version, publishing to npm, touching release.yml, pack.mjs or verify.mjs, adding a platform target, or when asked about the gustavomhss/hugr-fabric repository."
 ---
 
 # Releasing hugr-omni
@@ -11,7 +11,9 @@ A release is one version for every artifact, proven per platform before anything
 [ADR-0004](../../docs/adr/0004-packaging.md) preserves the historical spike; its five-target matrix is not the
 current eight-package contract. The current state and owner decisions are in [HANDOFF.md](../../HANDOFF.md).
 
-The current preparation keeps `0.1.0` as a candidate and executes only in Linux GitHub Actions. Do not run local
+The [0.1.0 release record](../../docs/evidence/releases/0.1.0/current.md) confirms publication.
+The owner resolved K4 as advisory solely for that locked version. Keep its inconclusive result.
+The remaining procedure applies to future releases. Do not run local
 builds, tests or formatters, dispatch macOS/Windows jobs, activate the user's host, publish packages or push release
 tags as part of this preparation. Linux receipts cannot qualify other operating systems or establish npm publisher
 identity. Preserve all eight native optional packages even when a qualification run builds a subset.
@@ -22,7 +24,7 @@ identity. Preserve all eight native optional packages even when a qualification 
 - Publishing to npm, or answering "can we publish?".
 - Changing `.github/workflows/release.yml`, `bindings/node/npm/pack.mjs` or `verify.mjs`.
 - Adding a build target. Read [references/new-target.md](references/new-target.md).
-- Anything about the GitHub repository `gustavomhss/hugr-omni`. Read [references/mirror.md](references/mirror.md).
+- Anything about the GitHub repository `gustavomhss/hugr-fabric`. Read [references/mirror.md](references/mirror.md).
 
 ## When not to use
 
@@ -48,13 +50,14 @@ identity. Preserve all eight native optional packages even when a qualification 
 
 ## 2. Bump the version, everywhere at once
 
-Keep one version for all artifacts. Do not bump the current `0.1.0` candidate merely to prepare it. If a release
+Keep one version for all artifacts. Never reuse the published 0.1.0 version. If a release
 version change is needed, change it in:
 
 - `Cargo.toml` (`[workspace.package] version`) and the workspace crate versions in `Cargo.lock`. The crates inherit
   the manifest version; retain and verify the lockfile update produced by the authorized CI build.
-- `bindings/node/package.json`: `version` **and** the eight `optionalDependencies`. `pack.mjs` asserts that the
-  package lists the eight platform packages at its own version.
+- `bindings/node/package.json`: the private checkout's `version`; `bindings/node/npm/package.json`: the public
+  `version` **and** the eight `optionalDependencies`. `pack.mjs` checks that metadata agrees between the manifests
+  apart from the checkout's `private` field and the public dependency map, then checks all eight platform versions.
 - `.claude-plugin/plugin.json`: `version` pins the skills plugin to it.
 
 Then search for the old version string, preserving historical receipts, and rebuild the candidate. Never reuse
@@ -62,16 +65,16 @@ receipts for a different source or package version without proving the relevant 
 
 ## 3. Prove it
 
-- Use the candidate lane at Orchestra `.github/workflows/omni-release-linux.yml`, described in
+- Use the candidate lane in Fabric at `.github/workflows/qualification.yml`, described in
   [RELEASING.md](../../RELEASING.md). It reuses `scripts/build-artifacts.mjs`, `bindings/node/npm/pack.mjs` and
   `verify.mjs`. Its existence is not a PASS; retain the exact run, source, hashes and completed assertions. Consult the
   [release qualification report](../../docs/evidence/release-2026-12-03/README.md) for observed results and remaining gates.
 - Run the applicable `node scripts/ci.mjs --release` checks in authorized CI. Keep the product K4 receipt from
   `node scripts/k4-ci.mjs` separate from the fast transport check. The installed SDK proof is
   `HUGR_SDK_PROOF=1` through `verify.mjs`, which calls `scripts/sdk-ci.mjs` in the clean consumer.
-- Orchestra's existing `omni-artifacts.yml` and the mirror's `release.yml` build the eight platform packages on
-  their own OS and CPU and run K9 with npm, Bun and Deno (npm/Bun only for musl). Both have multi-OS matrices;
-  do not dispatch them under a Linux-only authorization. Recover applicable receipts or keep those targets open.
+- Fabric's `release.yml` builds the eight platform packages on
+  their own OS and CPU and runs K9 with npm, Bun and Deno (npm/Bun only for musl).
+  Do not dispatch its multi-OS matrix under a Linux-only authorization. Recover applicable receipts or keep those targets open.
 - Preserve tarballs, build/installation receipts, exact file manifests and executable modes. Take the reviewed
   `hugr-omni-<version>.tgz` from a POSIX job; Windows cannot keep the execute bit. Selecting one target for
   `pack.mjs` qualifies that target only and does not reduce the main package's eight optional dependencies.
@@ -83,27 +86,27 @@ Prepare the complete version, package names, tarball hashes, CI receipts and rem
 approval already given for that exact release; otherwise request it at this final step. Approval for preparation
 or for another version does not authorize publication.
 
-After the yes:
+After approval, follow the [publisher procedure](../../docs/release-publisher.md) using Fabric's protected
+`publish.yml` workflow.
 
 1. Publish the **platform packages first**: `hugr-omni-linux-x64-gnu`, `hugr-omni-linux-arm64-gnu`,
    `hugr-omni-linux-x64-musl`, `hugr-omni-linux-arm64-musl`, `hugr-omni-darwin-arm64`, `hugr-omni-darwin-x64`,
-   `hugr-omni-win32-x64-msvc` and `hugr-omni-win32-arm64-msvc` (plus any target added since).
+   `@gmhs/hugr-omni-win32-x64-msvc` and `hugr-omni-win32-arm64-msvc` (plus any target added since).
 2. Publish **`hugr-omni` last.** Deno reads the packument of every optional dependency, and fails on one that does
    not exist yet.
-3. The first publish ends the pre-release state. Remove the `PRE_RELEASE_INSTALL` exception from
-   `scripts/readme-check/blocks.mjs`, and the pre-release notice from the README. The install lines then run in
-   `--release` like any other block.
-4. Tag the release on the source of truth (Orchestra `native/omni`), never on the mirror
+3. Verify the published versions separately from the README install commands. Keep the examples pinned
+   to the published version and run them in clean projects during the release checks.
+4. With separate authorization, create the `v<version>` tag in Fabric
    ([references/mirror.md](references/mirror.md)).
 
 ## Checklist
 
 - `pending.txt` is empty, required receipts are present, and GUARANTEES holds only proven rows.
-- The version is the same in the Cargo workspace/lockfile, `package.json` (with all eight optional dependencies)
+- The version is the same in the Cargo workspace/lockfile, both package manifests (with all eight optional dependencies in `npm/package.json`)
   and `plugin.json`.
 - Release checks have applicable evidence for all three OSes, and every native platform/runtime is qualified.
   Missing macOS/Windows receipts stay open after a Linux-only campaign.
-- Product K4, WP-H, registry version/publisher identity and canonical-to-mirror tree equality are resolved.
+- Product K4, WP-H, registry version/publisher identity and the Fabric source commit and tree are resolved.
 - The exact nine tarballs, their hashes and supporting receipts are frozen for review.
 - The owner said yes to this release.
-- Platform packages were published before `hugr-omni`. `PRE_RELEASE_INSTALL` is gone after the first publish.
+- Platform packages were published before `hugr-omni`. The README install commands run in isolated projects.

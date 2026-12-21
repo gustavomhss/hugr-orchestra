@@ -1,0 +1,704 @@
+{
+  "schemaVersion": 1,
+  "kind": "c59-native-boundary-source-reuse-proof",
+  "status": "PASS_EXACT_NARROW_SOURCE_COMPOSITION",
+  "reviewer": "/root/atlas_genesis_route/genesis_contract",
+  "sources": {
+    "R24": {
+      "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "tree": "656fc80c860b9cae4d92875688885c2327ef6a60"
+    },
+    "B84": {
+      "source": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+      "tree": "cc9c2bf8ed38edacf4d97b11efaf14de73880742"
+    },
+    "C59": {
+      "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "tree": "6d00ea4e2f1c7de4ad62f19e223797c106800453"
+    }
+  },
+  "method": "Immutable Git tree/blob comparison plus SHA-256 of every selected file; uses the existing R24 inventory, not new test execution or a repeated acceptance audit.",
+  "scopes": [
+    {
+      "path": "modules/atlas",
+      "trees": {
+        "R24": "f4fdd3d4e8f9b9342ed7a0351f707501708313c2",
+        "B84": "f4fdd3d4e8f9b9342ed7a0351f707501708313c2",
+        "C59": "f4fdd3d4e8f9b9342ed7a0351f707501708313c2"
+      },
+      "allThreeExact": true
+    },
+    {
+      "path": "modules/atlas/packages",
+      "trees": {
+        "R24": "6df2c6e3e9c86bae910df29ebf7387d7a9185be6",
+        "B84": "6df2c6e3e9c86bae910df29ebf7387d7a9185be6",
+        "C59": "6df2c6e3e9c86bae910df29ebf7387d7a9185be6"
+      },
+      "allThreeExact": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated",
+      "trees": {
+        "R24": "b4119c999e86c6dbf44b1585c08cbc48efb68ed0",
+        "B84": "b4119c999e86c6dbf44b1585c08cbc48efb68ed0",
+        "C59": "b4119c999e86c6dbf44b1585c08cbc48efb68ed0"
+      },
+      "allThreeExact": true
+    },
+    {
+      "path": "modules/atlas/boundary/test",
+      "trees": {
+        "R24": "e10c7ae26ad53cd4f9950a44014c260ed7245154",
+        "B84": "e10c7ae26ad53cd4f9950a44014c260ed7245154",
+        "C59": "e10c7ae26ad53cd4f9950a44014c260ed7245154"
+      },
+      "allThreeExact": true
+    },
+    {
+      "path": "modules/atlas/boundary/script",
+      "trees": {
+        "R24": "04087e89aa30f2b93e9470b99c78b66cabec832c",
+        "B84": "04087e89aa30f2b93e9470b99c78b66cabec832c",
+        "C59": "04087e89aa30f2b93e9470b99c78b66cabec832c"
+      },
+      "allThreeExact": true
+    }
+  ],
+  "generatedOutputs": [
+    {
+      "path": "modules/atlas/boundary/src/generated/boundary.d.ts",
+      "blobs": {
+        "R24": "dfe902e6ac336f1b2aac92ebf5015677b4c07f92",
+        "B84": "dfe902e6ac336f1b2aac92ebf5015677b4c07f92",
+        "C59": "dfe902e6ac336f1b2aac92ebf5015677b4c07f92"
+      },
+      "sha256": "01441722ea7a0dcbb90f5f404f8566d8abb933597d20330bcbe7d98a85691db7",
+      "bytes": 4454,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/boundary.js",
+      "blobs": {
+        "R24": "4f75bdd2fbc7a8ed3dbac123977c04a17d9cbaa3",
+        "B84": "4f75bdd2fbc7a8ed3dbac123977c04a17d9cbaa3",
+        "C59": "4f75bdd2fbc7a8ed3dbac123977c04a17d9cbaa3"
+      },
+      "sha256": "434f6ed8c9270e7aaa28ccd0dc1a52211c07d6aa90b994474747f6c779166892",
+      "bytes": 32016,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/context.d.ts",
+      "blobs": {
+        "R24": "3ca74ee7da9b2e1f4c5498130249e32f4aaeb454",
+        "B84": "3ca74ee7da9b2e1f4c5498130249e32f4aaeb454",
+        "C59": "3ca74ee7da9b2e1f4c5498130249e32f4aaeb454"
+      },
+      "sha256": "c3e29df2f450d9765a8226d6bb07d04c4ff9ce2a8a340b99d00ceaae6f342033",
+      "bytes": 2463,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/context.js",
+      "blobs": {
+        "R24": "42f606d61f83e66ea99ee4ef4e41ec238e41d567",
+        "B84": "42f606d61f83e66ea99ee4ef4e41ec238e41d567",
+        "C59": "42f606d61f83e66ea99ee4ef4e41ec238e41d567"
+      },
+      "sha256": "ae10c22a9e6f840bba24a6f20913018f17c5ee7ec305a50780eb6f3785caf730",
+      "bytes": 22375,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/genesis-knowledge.d.ts",
+      "blobs": {
+        "R24": "7963a23a45f0f9d7905f99c82bbe002c0e8701d4",
+        "B84": "7963a23a45f0f9d7905f99c82bbe002c0e8701d4",
+        "C59": "7963a23a45f0f9d7905f99c82bbe002c0e8701d4"
+      },
+      "sha256": "7c8b2ece16f29294dc2721cb3ba69aa8ac0375406a08a8b80d1bec75a0af4b12",
+      "bytes": 993,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/genesis-knowledge.js",
+      "blobs": {
+        "R24": "64a6806bfc9c3da525c59f6784c882c98fe1ac3a",
+        "B84": "64a6806bfc9c3da525c59f6784c882c98fe1ac3a",
+        "C59": "64a6806bfc9c3da525c59f6784c882c98fe1ac3a"
+      },
+      "sha256": "bcc59e2a2d0b5e9ce00728f80fda64c71d64c4cdfc71d0530aa4062867f58585",
+      "bytes": 15818,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/materialize.d.ts",
+      "blobs": {
+        "R24": "ce07ef12646233714c000838ebe40a79aba0404e",
+        "B84": "ce07ef12646233714c000838ebe40a79aba0404e",
+        "C59": "ce07ef12646233714c000838ebe40a79aba0404e"
+      },
+      "sha256": "83805bf94ef9a3d51f2a70f2ba1934f0266edc0c43ec2718a1f830e61353dca0",
+      "bytes": 14665,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/materialize.js",
+      "blobs": {
+        "R24": "f93908cc6f224b8e598d8e4986b13f2fe58ff526",
+        "B84": "f93908cc6f224b8e598d8e4986b13f2fe58ff526",
+        "C59": "f93908cc6f224b8e598d8e4986b13f2fe58ff526"
+      },
+      "sha256": "c6fd7805709908c6ff16cd783e8ae49795c2f4f40d4f5e3e1b89a9230fc2f941",
+      "bytes": 22099,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/mine.d.ts",
+      "blobs": {
+        "R24": "501415204750e0ceae57587987f0e5f6e8dcf1c5",
+        "B84": "501415204750e0ceae57587987f0e5f6e8dcf1c5",
+        "C59": "501415204750e0ceae57587987f0e5f6e8dcf1c5"
+      },
+      "sha256": "cba581e8fdac262c36211b6bd8b89abc4bd2c1e6a51fc1a9fe11c950957976c0",
+      "bytes": 968,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/mine.js",
+      "blobs": {
+        "R24": "29f77122915904aa6b3b49a914dec23dbf6276d4",
+        "B84": "29f77122915904aa6b3b49a914dec23dbf6276d4",
+        "C59": "29f77122915904aa6b3b49a914dec23dbf6276d4"
+      },
+      "sha256": "af462f6cb1663ec6a4b9590ae36aad62312284a0fe05e33e4464e0328d963b5e",
+      "bytes": 389134,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/native-header.d.ts",
+      "blobs": {
+        "R24": "a158e98765ffbcd8d98eccdccd75be18e92393e1",
+        "B84": "a158e98765ffbcd8d98eccdccd75be18e92393e1",
+        "C59": "a158e98765ffbcd8d98eccdccd75be18e92393e1"
+      },
+      "sha256": "398c4a17cd5bc8a321f774b766e5ec0582b86d97e1966f886741f662fe4e30e7",
+      "bytes": 9534,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/native-header.js",
+      "blobs": {
+        "R24": "8c504320b6f88fc401224f741bed8f7a896e0b43",
+        "B84": "8c504320b6f88fc401224f741bed8f7a896e0b43",
+        "C59": "8c504320b6f88fc401224f741bed8f7a896e0b43"
+      },
+      "sha256": "269755032fc969fbbce56f2fab50807d871b754bbbd18293f967276fdd3c2806",
+      "bytes": 60807,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/native-memory.d.ts",
+      "blobs": {
+        "R24": "0d16e633246dd88f9a3189797eb47340c73dde0b",
+        "B84": "0d16e633246dd88f9a3189797eb47340c73dde0b",
+        "C59": "0d16e633246dd88f9a3189797eb47340c73dde0b"
+      },
+      "sha256": "895011c762657de54e5fed178bc25cd6ca222476691b02d7acb5bbcd35981579",
+      "bytes": 24219,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/native-memory.js",
+      "blobs": {
+        "R24": "2700e0c54fdd279ccdf5877b9f1b16eba796a4e3",
+        "B84": "2700e0c54fdd279ccdf5877b9f1b16eba796a4e3",
+        "C59": "2700e0c54fdd279ccdf5877b9f1b16eba796a4e3"
+      },
+      "sha256": "eaf610cd800ca7099f4e3317f5721235817670b1cef3c39df5b6ba7c87f47a0b",
+      "bytes": 58545,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/record-log.d.ts",
+      "blobs": {
+        "R24": "110a7aa147b4b82e3c53e7f889efcf713a8ec62d",
+        "B84": "110a7aa147b4b82e3c53e7f889efcf713a8ec62d",
+        "C59": "110a7aa147b4b82e3c53e7f889efcf713a8ec62d"
+      },
+      "sha256": "7574d436eccbac6541bf1a54faef865588730eb9a863d41fd8454ff22391cd30",
+      "bytes": 7449,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/record-log.js",
+      "blobs": {
+        "R24": "3bc4e839c80af23e13c38699ed85646e2a8fee32",
+        "B84": "3bc4e839c80af23e13c38699ed85646e2a8fee32",
+        "C59": "3bc4e839c80af23e13c38699ed85646e2a8fee32"
+      },
+      "sha256": "1bd6b4263a0a93b53536c616690baba1d158a976591277807316dbf5550c3996",
+      "bytes": 37144,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/record.d.ts",
+      "blobs": {
+        "R24": "bcfac54ce03a2f32efbe64451433893882a6aaf9",
+        "B84": "bcfac54ce03a2f32efbe64451433893882a6aaf9",
+        "C59": "bcfac54ce03a2f32efbe64451433893882a6aaf9"
+      },
+      "sha256": "2a821156647f4d2c16ab0ac8ab631d6ea0ead4dae9f5041fed907346eeabdeae",
+      "bytes": 10023,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/record.js",
+      "blobs": {
+        "R24": "e9baec2ee018c444ff8eedd4f4f43b513bc8abb2",
+        "B84": "e9baec2ee018c444ff8eedd4f4f43b513bc8abb2",
+        "C59": "e9baec2ee018c444ff8eedd4f4f43b513bc8abb2"
+      },
+      "sha256": "2e49147b9d0a590416d17981db8fc31b925ec3b753c68f2d8fb0acc250c5945b",
+      "bytes": 8443,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-host.d.ts",
+      "blobs": {
+        "R24": "95594bfb2b5c1bab1c4cd0b13508bbd034bbe192",
+        "B84": "95594bfb2b5c1bab1c4cd0b13508bbd034bbe192",
+        "C59": "95594bfb2b5c1bab1c4cd0b13508bbd034bbe192"
+      },
+      "sha256": "558e26ed93b2a0df10c3a4c64c983cc219ec9efec777837c22fa48968bc0e9cd",
+      "bytes": 13625,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-impact.d.ts",
+      "blobs": {
+        "R24": "d0aca19373d017fd9bc63d4b15e7e6b405633cbc",
+        "B84": "d0aca19373d017fd9bc63d4b15e7e6b405633cbc",
+        "C59": "d0aca19373d017fd9bc63d4b15e7e6b405633cbc"
+      },
+      "sha256": "de4d7fd1081c30ba860f8c8cba1eeb296981bc92661c035f942a2e0345b2e3c5",
+      "bytes": 8126,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-read.d.ts",
+      "blobs": {
+        "R24": "53c4957c9dc41c34f3c8a6ba1ff871fbcd25f93c",
+        "B84": "53c4957c9dc41c34f3c8a6ba1ff871fbcd25f93c",
+        "C59": "53c4957c9dc41c34f3c8a6ba1ff871fbcd25f93c"
+      },
+      "sha256": "d8d4cec25f5e96f6efadb2f7550c0742c58958818f91b969215e3b1ce9a4f9bd",
+      "bytes": 7440,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface-workspace.d.ts",
+      "blobs": {
+        "R24": "f699c67714ba162eca8d449778e536e1da6a8345",
+        "B84": "f699c67714ba162eca8d449778e536e1da6a8345",
+        "C59": "f699c67714ba162eca8d449778e536e1da6a8345"
+      },
+      "sha256": "55b7e9b3047ace6433737644588d16b5a6c93e4d717ff5eb6d60f25e09b00ba9",
+      "bytes": 22420,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface.d.ts",
+      "blobs": {
+        "R24": "a7f3e07dcd42a9b2e35a2fc65841c75c93c81a16",
+        "B84": "a7f3e07dcd42a9b2e35a2fc65841c75c93c81a16",
+        "C59": "a7f3e07dcd42a9b2e35a2fc65841c75c93c81a16"
+      },
+      "sha256": "c013303cb6fe9a3eee9c29d6f2c740a078fb63ec8fecfbf14a31392ccbab6ff5",
+      "bytes": 2448,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface.js",
+      "blobs": {
+        "R24": "f54cb3346ce0d9fc27b1760b7f5893856a34b132",
+        "B84": "f54cb3346ce0d9fc27b1760b7f5893856a34b132",
+        "C59": "f54cb3346ce0d9fc27b1760b7f5893856a34b132"
+      },
+      "sha256": "964ab2cd1b65545c8b9174a1e689ddd8e601584725af559d0b87cbd9738c7d17",
+      "bytes": 637260,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    }
+  ],
+  "generatedInventoryExact": true,
+  "generatedCount": 24,
+  "publicDeclarationsCount": 14,
+  "frozenContractAndAcceptedBase": [
+    {
+      "kind": "frozenContract",
+      "path": "docs/specs/atlas-2/PLAN.md",
+      "blobs": {
+        "R24": "5470bcd32a74eed90abaa6b30afe78d309c3660e",
+        "B84": "5470bcd32a74eed90abaa6b30afe78d309c3660e",
+        "C59": "5470bcd32a74eed90abaa6b30afe78d309c3660e"
+      },
+      "sha256": "3ef34d4cbe90b0503321c3b727c681fdbabe6394c990805f7009bb4d417b71c3",
+      "bytes": 71304,
+      "allThreeExact": true,
+      "matchesR24Inventory": true,
+      "origin": {
+        "source": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+        "blob": "5470bcd32a74eed90abaa6b30afe78d309c3660e",
+        "sha256": "3ef34d4cbe90b0503321c3b727c681fdbabe6394c990805f7009bb4d417b71c3"
+      },
+      "exactFrozenOrAcceptedOrigin": true
+    },
+    {
+      "kind": "frozenContract",
+      "path": "docs/specs/atlas-2/CONTRACTS.md",
+      "blobs": {
+        "R24": "abebfeacf93d7b2dcf3a740a46156ad7be1b9f2a",
+        "B84": "abebfeacf93d7b2dcf3a740a46156ad7be1b9f2a",
+        "C59": "abebfeacf93d7b2dcf3a740a46156ad7be1b9f2a"
+      },
+      "sha256": "38135696f5145805cd84021e57b0b4029988cc2cdf707d443a9170555a54409b",
+      "bytes": 15497,
+      "allThreeExact": true,
+      "matchesR24Inventory": true,
+      "origin": {
+        "source": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+        "blob": "abebfeacf93d7b2dcf3a740a46156ad7be1b9f2a",
+        "sha256": "38135696f5145805cd84021e57b0b4029988cc2cdf707d443a9170555a54409b"
+      },
+      "exactFrozenOrAcceptedOrigin": true
+    },
+    {
+      "kind": "frozenContract",
+      "path": "docs/specs/atlas-2/acceptance.json",
+      "blobs": {
+        "R24": "c0a1e5da697f27c592754daa49d5f64cb7f3060c",
+        "B84": "c0a1e5da697f27c592754daa49d5f64cb7f3060c",
+        "C59": "c0a1e5da697f27c592754daa49d5f64cb7f3060c"
+      },
+      "sha256": "195f0b226c716cddffe5741b8b0dc896851b8466aa8426f2cb138a64ba1d4a49",
+      "bytes": 37882,
+      "allThreeExact": true,
+      "matchesR24Inventory": true,
+      "origin": {
+        "source": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+        "blob": "c0a1e5da697f27c592754daa49d5f64cb7f3060c",
+        "sha256": "195f0b226c716cddffe5741b8b0dc896851b8466aa8426f2cb138a64ba1d4a49"
+      },
+      "exactFrozenOrAcceptedOrigin": true
+    },
+    {
+      "kind": "frozenContract",
+      "path": "docs/specs/atlas-2/README.md",
+      "blobs": {
+        "R24": "a8424036d91f45faa8468ea481264420bc69403a",
+        "B84": "a8424036d91f45faa8468ea481264420bc69403a",
+        "C59": "a8424036d91f45faa8468ea481264420bc69403a"
+      },
+      "sha256": "2a856414ff26bf2587e458dd3e7156934448766aa7b4aebe343c840748f8f9cf",
+      "bytes": 2085,
+      "allThreeExact": true,
+      "matchesR24Inventory": true,
+      "origin": {
+        "source": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+        "blob": "a8424036d91f45faa8468ea481264420bc69403a",
+        "sha256": "2a856414ff26bf2587e458dd3e7156934448766aa7b4aebe343c840748f8f9cf"
+      },
+      "exactFrozenOrAcceptedOrigin": true
+    },
+    {
+      "kind": "frozenContract",
+      "path": "docs/specs/atlas-2/REVIEW.md",
+      "blobs": {
+        "R24": "9b2f9204ca88c8f135ddabaff6b182a0de2396d8",
+        "B84": "9b2f9204ca88c8f135ddabaff6b182a0de2396d8",
+        "C59": "9b2f9204ca88c8f135ddabaff6b182a0de2396d8"
+      },
+      "sha256": "9e3be3db4af15fb05bcf288b646229fe130c63ae2e9f07004ec86800b4dcd73f",
+      "bytes": 23900,
+      "allThreeExact": true,
+      "matchesR24Inventory": true,
+      "origin": {
+        "source": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+        "blob": "9b2f9204ca88c8f135ddabaff6b182a0de2396d8",
+        "sha256": "9e3be3db4af15fb05bcf288b646229fe130c63ae2e9f07004ec86800b4dcd73f"
+      },
+      "exactFrozenOrAcceptedOrigin": true
+    },
+    {
+      "kind": "acceptedBase",
+      "path": "docs/specs/atlas-2/execution/BASE.md",
+      "blobs": {
+        "R24": "151ddbaeba81c4b43f937c68fa303e920e1cce48",
+        "B84": "151ddbaeba81c4b43f937c68fa303e920e1cce48",
+        "C59": "151ddbaeba81c4b43f937c68fa303e920e1cce48"
+      },
+      "sha256": "7c8c3fe1c806aeb43fc03f3da1ce9b23be4519a3b58c4dbc07639a3327f6f3e1",
+      "bytes": 51144,
+      "allThreeExact": true,
+      "matchesR24Inventory": true,
+      "origin": {
+        "source": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+        "blob": "151ddbaeba81c4b43f937c68fa303e920e1cce48",
+        "sha256": "7c8c3fe1c806aeb43fc03f3da1ce9b23be4519a3b58c4dbc07639a3327f6f3e1"
+      },
+      "exactFrozenOrAcceptedOrigin": true
+    },
+    {
+      "kind": "acceptedBase",
+      "path": "docs/specs/atlas-2/execution/base-status.json",
+      "blobs": {
+        "R24": "9393838032a34aab135d05a24ec96581009bbd6d",
+        "B84": "9393838032a34aab135d05a24ec96581009bbd6d",
+        "C59": "9393838032a34aab135d05a24ec96581009bbd6d"
+      },
+      "sha256": "95fcfaeda4bcb3b7ca1e98c0657c26e774aa9be9d08a979fbdb3dec98ace993a",
+      "bytes": 60946,
+      "allThreeExact": true,
+      "matchesR24Inventory": true,
+      "origin": {
+        "source": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+        "blob": "9393838032a34aab135d05a24ec96581009bbd6d",
+        "sha256": "95fcfaeda4bcb3b7ca1e98c0657c26e774aa9be9d08a979fbdb3dec98ace993a"
+      },
+      "exactFrozenOrAcceptedOrigin": true
+    }
+  ],
+  "performanceProtocol": {
+    "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+    "blobs": {
+      "R24": "edd828074bffae1db760b42215ea70b7a6240681",
+      "B84": "edd828074bffae1db760b42215ea70b7a6240681",
+      "C59": "edd828074bffae1db760b42215ea70b7a6240681"
+    },
+    "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+    "bytes": 10139,
+    "allThreeExact": true
+  },
+  "existingBoundaryControls": [
+    {
+      "path": "modules/atlas/boundary/test/build.test.ts",
+      "blobs": {
+        "R24": "51ab63706024a31121b821de10fe3f09db4b1832",
+        "B84": "51ab63706024a31121b821de10fe3f09db4b1832",
+        "C59": "51ab63706024a31121b821de10fe3f09db4b1832"
+      },
+      "sha256": "bb1693a6212b05c0668b553960e74715f24e1ab62b1775277e0d997e2963968b",
+      "bytes": 3871,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/test/read-manifest.test.ts",
+      "blobs": {
+        "R24": "07480a20debc279976cf4a4dcd9e8375f612d62f",
+        "B84": "07480a20debc279976cf4a4dcd9e8375f612d62f",
+        "C59": "07480a20debc279976cf4a4dcd9e8375f612d62f"
+      },
+      "sha256": "7821fe78b3e8f460192892b9264ab16f653231a0f7590898aaab0a964ab8f736",
+      "bytes": 14108,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/package.json",
+      "blobs": {
+        "R24": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+        "B84": "0f01473b2047421e61071f76f3e2704d4b79cbfa",
+        "C59": "0f01473b2047421e61071f76f3e2704d4b79cbfa"
+      },
+      "sha256": "f890fe3018771af7390f6c1c804bd77cd1b284a6757656628593c5c2679847d1",
+      "bytes": 1952,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/script/build.ts",
+      "blobs": {
+        "R24": "0511ae618cea7440676a242533b33a953e7b89cd",
+        "B84": "0511ae618cea7440676a242533b33a953e7b89cd",
+        "C59": "0511ae618cea7440676a242533b33a953e7b89cd"
+      },
+      "sha256": "916cdaf9b35d5b6b35d50a662f41400aa35621f5f147f763dc848e5e61a2f5a8",
+      "bytes": 5542,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/script/split-surface-declarations.ts",
+      "blobs": {
+        "R24": "d777331459218a6fa8c702959e84673ee3dec93e",
+        "B84": "d777331459218a6fa8c702959e84673ee3dec93e",
+        "C59": "d777331459218a6fa8c702959e84673ee3dec93e"
+      },
+      "sha256": "59408766a78392349a847bed5e617d2d6cd62d7926fd5263621801f3e3a5b0aa",
+      "bytes": 7586,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/boundary/script/tsconfig.json",
+      "blobs": {
+        "R24": "966c9920ac613a90e84dda1129fc7f55b2b2b06f",
+        "B84": "966c9920ac613a90e84dda1129fc7f55b2b2b06f",
+        "C59": "966c9920ac613a90e84dda1129fc7f55b2b2b06f"
+      },
+      "sha256": "5dd95ff5a43211b3d63dd8406b85a6fe76b4fcd8adece9732f59a99876a31db9",
+      "bytes": 669,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "bun.lock",
+      "blobs": {
+        "R24": "ea7d0c7c4c935df3749c66af7ee80f30df615bb5",
+        "B84": "ea7d0c7c4c935df3749c66af7ee80f30df615bb5",
+        "C59": "ea7d0c7c4c935df3749c66af7ee80f30df615bb5"
+      },
+      "sha256": "d84b0d68df0cf38e233a3eb909141c6621bccece0480b6c29480b3973e0210e3",
+      "bytes": 498289,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "modules/atlas/package-lock.json",
+      "blobs": {
+        "R24": "4a8d0d983d19e82be0be489f125685480b68bb07",
+        "B84": "4a8d0d983d19e82be0be489f125685480b68bb07",
+        "C59": "4a8d0d983d19e82be0be489f125685480b68bb07"
+      },
+      "sha256": "a00c3d5efa83c17f1ed33964b5fff5af582b1160a143636ee2385e584e974e09",
+      "bytes": 93193,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "blobs": {
+        "R24": "34f571b51869b039d0504605960549032bc84877",
+        "B84": "34f571b51869b039d0504605960549032bc84877",
+        "C59": "34f571b51869b039d0504605960549032bc84877"
+      },
+      "sha256": "30b4208140665d714aa65944a3d66c46106979d29296d4aa486c269617d01d5d",
+      "bytes": 21115,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    },
+    {
+      "path": "script/test-ci.ts",
+      "blobs": {
+        "R24": "54ecfbb5b5f1581f21844d9c3c427b6cf82bf4d8",
+        "B84": "54ecfbb5b5f1581f21844d9c3c427b6cf82bf4d8",
+        "C59": "54ecfbb5b5f1581f21844d9c3c427b6cf82bf4d8"
+      },
+      "sha256": "06b06783214a2d7260561024100b272eef39bbd55fb9a7ce05ee5607c755b878",
+      "bytes": 19539,
+      "allThreeExact": true,
+      "matchesR24Inventory": true
+    }
+  ],
+  "receiptReferences": [
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r24-source-reuse-audit.json",
+      "bytes": 23670,
+      "sha256": "da8bc5f71b44e8d40244c8864121528474e8d99bb13e35a831113236e5bef59d"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r24-source-scope-proof.json",
+      "bytes": 16774,
+      "sha256": "a41690721400badc790c4a5f871f04e84798a05e248da42e4596e555a84d0f64"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/atlas-r24-boundary-review.json",
+      "bytes": 14612,
+      "sha256": "2422633baf60c6a151992a35d17a55c6ef2d4895e0d41fa2139e08869cd9cd0b"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r24-boundary-independent-review.json",
+      "bytes": 4053,
+      "sha256": "108a229d77e70a6f4df9d3efb95eb42f8dd6f10def9c50206c113ea37481db17"
+    }
+  ],
+  "composition": {
+    "native": {
+      "executedSource": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+      "runId": 46787827795,
+      "counts": {
+        "passed": 4594,
+        "failed": 0,
+        "skipped": 17,
+        "todo": 3
+      },
+      "types": "PASS",
+      "guardsPassed": 13,
+      "disposition": "Retained only for the exact native packages tree proved R23→R24 previously and R24→B84→C59 here. No native rerun on C59 is claimed."
+    },
+    "producer": {
+      "executedSource": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+      "runId": 46787838274,
+      "outputCount": 24,
+      "disposition": "The 24 C59 blobs match the R24 promoted inventory byte-for-byte; that inventory is already bound to the qualified R23 artifact. No new build or producer run was executed."
+    },
+    "boundary": {
+      "executedSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "snapshot": "dafe0209d646be431c500281fe510c55208647d7",
+      "runId": 46789404634,
+      "jobId": 143147697667,
+      "counts": {
+        "passed": 6,
+        "failed": 0,
+        "assertions": 203,
+        "tests": 6,
+        "files": 2
+      },
+      "disposition": "Retain the executed 24-output reproduction/rejection check and five bundled read-contract cases on exact packages, generated outputs, build/tests, locks and runner controls. No fresh C59 runtime claim."
+    }
+  },
+  "limits": [
+    "This proof covers native source, committed generated artifacts/declarations, the existing boundary controls, frozen contract/BASE and protocol identity only.",
+    "The B84 consumer changes and subsequent C59 inspector spec changes require the separate App/type/unit/UI evidence reviewed by the parent; this proof does not qualify those changes.",
+    "Unchanged performance protocol does not certify benchmark collection, p95 thresholds, bitmap usefulness, memory headroom or timing attribution. No R25 normal result is inferred.",
+    "C05 NOT_VERIFIABLE and zero of five human sessions are not promoted; R8/BASE measurements retain their original historical source and scope.",
+    "No destination merge or global campaign acceptance is asserted. Equality of frozen contracts means obligations remain unchanged.",
+    "The R24 source reuse receipt was a preparation-time checkpoint. Its then-pending benchmark field is not interpreted as the latest terminal state."
+  ],
+  "execution": {
+    "localProduct": false,
+    "localTests": false,
+    "localTypes": false,
+    "localBuild": false,
+    "repoEdits": false,
+    "CI": false,
+    "runtime": "NOT_RUN"
+  },
+  "errors": []
+}

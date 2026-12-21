@@ -33,6 +33,8 @@ permissions:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  # Setup Bun includes the exact Node patch in the installed-tree identity.
+  WINDOWS_TEST_NODE: "24.24.0"
 
 jobs:
   # The account runs at most 20 hosted jobs at once across all workflows and PRs, and GitHub
@@ -49,6 +51,61 @@ jobs:
   # the e2e lane (15 minutes job, 12 minutes step) and the Windows libs lane ("other packages"), which gets
   # 15 minutes job / 12 minutes step because the lane finishes under time without asserts once granted budget.
   # See .orchestra/skills/ci-lanes-maintenance.
+  workspace-bootstrap:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'epic'
+    name: workspace bootstrap Node ${{ matrix.node }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20.19.0", "24.15.0"]
+    steps:
+      - name: Select bootstrap consumers
+        id: scope
+        shell: bash
+        env:
+          PACKAGES: ${{ inputs.packages }}
+        run: |
+          set -euo pipefail
+          if [ -z "$PACKAGES" ]; then
+            echo "selected=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          wanted=$(tr ', ' '\n\n' <<< "$PACKAGES" | sed '/^$/d' | sort -u)
+          if printf '%s\n' "$wanted" | grep -qxE '@orchestra/(script|desktop)'; then
+            echo "selected=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "selected=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.scope.outputs.selected == 'true'
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Setup Node
+        if: steps.scope.outputs.selected == 'true'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Prove the public bootstrap without installed dependencies
+        if: steps.scope.outputs.selected == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e node_modules
+          test ! -e packages/script/node_modules
+          node --version
+          git rev-parse HEAD
+          git hash-object packages/script/generated/workspace-paths/workspace-paths.js packages/script/generated/workspace-paths/module-catalog.js packages/script/generated/workspace-paths/module-resolver.js
+          node --test --test-reporter=tap packages/script/test/workspace-paths-bootstrap.node-smoke.mjs | tee workspace-bootstrap-node.log
+          grep -Fx '# tests 6' workspace-bootstrap-node.log
+          grep -Fx '# pass 6' workspace-bootstrap-node.log
+          grep -Fx '# fail 0' workspace-bootstrap-node.log
+          grep -Fx '# cancelled 0' workspace-bootstrap-node.log
+          grep -Fx '# skipped 0' workspace-bootstrap-node.log
+
   plan:
     if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'epic'
     name: plan
@@ -123,7 +180,7 @@ jobs:
           fi
 
           changed=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
-          if printf '%s\n' "$changed" | grep -Eq '^(modules/atlas/|script/atlas-genesis/|\.github/workflows/test\.yml$)'; then
+          if printf '%s\n' "$changed" | grep -Eq '^(modules/atlas/|script/atlas-genesis/|script/atlas-baseline\.mjs$|\.github/workflows/test\.yml$)'; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -202,7 +259,7 @@ jobs:
           BASE="${{ github.event.pull_request.base.sha }}"
           HEAD="${{ github.event.pull_request.head.sha }}"
           CHANGED=$(git diff --name-only "$BASE" "$HEAD")
-          if echo "$CHANGED" | grep -qE '^(modules/atlas/(packages/|harness/|\.github/)|\.github/workflows/test\.yml)'; then
+          if echo "$CHANGED" | grep -qE '^(modules/atlas/(packages/|harness/|\.github/|scripts/|\.orchestra/|docs/)|modules/atlas/(package\.json|package-lock\.json|vitest\.config\.ts|tsconfig[^/]*\.json|OWN-SNAPSHOT\.json|\.gitattributes|\.gitignore)$|\.github/workflows/test\.yml$)'; then
             echo "touches_code=true" >> "$GITHUB_OUTPUT"
           else
             echo "touches_code=false" >> "$GITHUB_OUTPUT"
@@ -225,6 +282,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      # Cold runs still execute every test. Only the frozen Windows dependencies are shared.
+      - name: Seed Windows release test dependencies
+        if: runner.os == 'Windows' && github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/release-') && inputs.packages == ''
+        uses: ./.github/actions/setup-bun
+        with:
+          seed-release-tests: "true"
+          node-version: ${{ env.WINDOWS_TEST_NODE }}
       - name: Exact-source omni binaries
         uses: ./.github/actions/omni-binaries
       - name: Share binaries with consuming test jobs
@@ -263,10 +327,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
-          fetch-depth: ${{ (matrix.shard || matrix.boundaryShard == '1/2') && '1' || '0' }}
+          # Server tests create their own Git histories. Fetching every upstream ref cost 29 s
+          # of the 10 min Windows job in run 49146533925. Keep full history for the repo gates.
+          fetch-depth: ${{ (matrix.shard || matrix.boundaryShard == '1/2' || matrix.part == 'windows-server') && '1' || '0' }}
 
       - name: Setup Bun
         uses: ./.github/actions/setup-bun
+        with:
+          node-version: ${{ runner.os == 'Windows' && startsWith(github.ref, 'refs/heads/release-') && env.WINDOWS_TEST_NODE || '24' }}
 
       # The Arsenal source tests load through Bun, which needs prebuilds/win32-x64 even when
       # a lifecycle build left a valid binding only under build/Release.
@@ -361,13 +429,17 @@ jobs:
         working-directory: modules/atlas/boundary
         run: bun run check:generated
 
+      - name: Check skill inventory
+        if: matrix.repo_gates && runner.os == 'Linux'
+        run: bun script/skill-inventory.ts --check
+
       - name: Fetch target branch for godfile
         if: matrix.repo_gates
         run: git fetch origin +dev:refs/remotes/origin/dev
 
       - name: Test godfile gate
         if: matrix.repo_gates
-        run: bun --cwd packages/core test test/godfile.test.ts
+        run: bun --cwd packages/core test test/godfile.test.ts test/godfile-atlas.test.ts
         env:
           # Build-time scanner test starts no runtime child; ordinary suites below stay default-native.
           ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "0"
@@ -400,6 +472,12 @@ jobs:
         run: bun run check:ripgrep-pins
         env:
           GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Check Windows Core runtime before test preload
+        if: runner.os == 'Windows' && matrix.shard
+        shell: powershell
+        timeout-minutes: 1
+        run: ./script/windows-core-runtime.ps1
 
       # The job limit is 10 minutes with setup; a failed step still reaches the Turbo cache save. The Windows libs lane
       # ("other packages") carries its documented 12-minute step alongside its 15-minute job.
@@ -444,11 +522,12 @@ jobs:
             (cd packages/app-shell && GITHUB_ACTIONS=false bun run ../../script/test-browser.ts "${files[@]/#/./}" "${report[@]}")
             exit 0
           fi
-          # Desktop's full package command composes Bun and Node. Separate jobs keep setup plus execution
+          # Desktop's full package command composes Bun, Node and browser tests. Separate jobs keep setup plus execution
           # inside the existing clock; each Bun file belongs to one bin and each bin owns a real omni control.
           if [ -n "$DESKTOP" ]; then
             if [ "$DESKTOP" = "node" ]; then
               GITHUB_ACTIONS=false bun turbo run test:node --filter=@orchestra/desktop --log-order=stream
+              (cd apps/desktop && GITHUB_ACTIONS=false bun run test:browser)
               exit 0
             fi
             mapfile -t files < <(bun packages/script/src/test-plan.ts shard apps/desktop "$(tr '[:upper:]' '[:lower:]' <<< "$RUNNER_OS")" "${DESKTOP_SHARD%/*}" "${DESKTOP_SHARD#*/}")

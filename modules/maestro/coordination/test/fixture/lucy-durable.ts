@@ -203,7 +203,7 @@ function reply(brief: string, prior: readonly string[]) {
     scope: hostScope(brief, prior),
     findings: [],
     questions: [],
-    checks: facts.checks,
+    checks: "host",
     coverage: { examined: [], notExamined: [] },
     handoffs: [],
     blockers: facts.blockers,
@@ -216,8 +216,8 @@ function unexpected(brief: string): string {
   throw new Error(`unexpected review stage: ${brief.slice(0, 96)}`)
 }
 
-const ROUTING = "Routing record (embed it verbatim as the card's routing):\n"
-const HOST_CHECK_FACTS = "Host check facts (embed these checks and blockers verbatim; host authority, not model text):\n"
+const ROUTING = "Routing record (host reference only):\n"
+const HOST_CHECK_FACTS = 'Host check facts (use "checks":"host" and copy blockers verbatim):\n'
 
 function hostCheckFacts(brief: string) {
   const at = brief.indexOf(HOST_CHECK_FACTS)

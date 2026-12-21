@@ -19,7 +19,8 @@ The integration plan's WP8a (linux-musl x64 and arm64, win32-arm64) is the worke
    - `bindings/node/npm/pack.mjs`, the target table (`os`, `cpu`, `libc`, the addon and supervisor triples, the
      library file name);
    - `bindings/node/npm/verify.mjs`, the ids it expects to find installed.
-3. **Add the optional dependency** to `bindings/node/package.json`, at the current version.
+3. **Add the optional dependency** to the public `bindings/node/npm/package.json`, at the current version.
+   The private checkout manifest stays free of platform dependencies; the packer checks all other metadata agrees.
 4. **Add a matrix row to the release workflow** (`release.yml`, or the Orchestra artifacts workflow). It runs on a
    runner of that OS and CPU: no cross-compiled package ships unproven. The row builds, packs, and runs `verify.mjs`
    with node, bun and deno.

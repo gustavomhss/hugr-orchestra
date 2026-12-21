@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "gate": "AT2-G01",
+  "scope": "Native read boundary identity for BASE; no saved-investigation persistence claim",
+  "runId": 46542034994,
+  "jobId": 142282938817,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46542034994",
+  "codeCommit": "41c9eaa7414458bfbd4a098e032826189ba58529",
+  "codeTree": "e56b1aa42b289dc192c41a3bad4496dad89c0363",
+  "ciCommit": "e34cc5888ef01b9f4b9db1a0c396706e63ece231",
+  "ciTree": "7503c968805e9b47442dd7773bea052e225a7a6d",
+  "request": {
+    "package": "atlas-boundary",
+    "directory": "modules/atlas/boundary",
+    "runner": "bun",
+    "args": [
+      "./test/read-manifest.test.ts",
+      "--timeout",
+      "120000"
+    ]
+  },
+  "result": {
+    "pass": 5,
+    "fail": 0,
+    "expectations": 149
+  },
+  "observedLogLines": [
+    "2026-12-01T00:05:13.7979647Z (pass) bundled catalogue retains tracked files without facts and keeps a repeat read identity [70.57ms]",
+    "2026-12-01T00:05:13.9301879Z (pass) knowledge, policy and native memory each invalidate the bundled read cache at the same HEAD [132.19ms]",
+    "2026-12-01T00:05:14.1137587Z (pass) knowledge, Own bytes and then only a valid index change bundled identity at fixed HEAD without mutating prior reads [183.59ms]",
+    "2026-12-01T00:05:14.1501641Z (pass) bundled operation identity separates analytical inputs while ignoring order, presentation and observation time [36.33ms]",
+    "2026-12-01T00:05:14.2003092Z (pass) missing and unreadable bundled sources remain different gaps, never complete coverage [50.10ms]",
+    "2026-12-01T00:05:14.2004155Z  5 pass",
+    "2026-12-01T00:05:14.2004415Z  0 fail",
+    "2026-12-01T00:05:14.2004677Z  149 expect() calls",
+    "2026-12-01T00:05:14.2005051Z Ran 5 tests across 1 file. [595.00ms]"
+  ],
+  "limits": [
+    "Controlled valid SCIP protobuf inputs prove bundled reading and identity, not extractor accuracy.",
+    "Earlier native read objects are preserved in memory; saved-investigation persistence belongs to dependent work packages."
+  ]
+}

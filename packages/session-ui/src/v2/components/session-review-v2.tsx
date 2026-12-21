@@ -11,7 +11,7 @@ import { ResizeHandle } from "@orchestra/ui/resize-handle"
 import { ScrollView } from "@orchestra/ui/scroll-view"
 import { useLocale } from "@kobalte/core/i18n"
 import { makeEventListener } from "@solid-primitives/event-listener"
-import { Show, createEffect, createMemo, createSignal, type JSX } from "solid-js"
+import { Show, createEffect, createMemo, createSignal, createUniqueId, type JSX } from "solid-js"
 import { getWorkerPool } from "../../pierre/worker"
 import { SessionFilePanelV2, SessionFilePanelV2Empty } from "./session-file-panel-v2"
 
@@ -61,6 +61,9 @@ export type SessionReviewV2SidebarProps = {
 
 export function SessionReviewV2Sidebar(props: SessionReviewV2SidebarProps) {
   const i18n = useI18n()
+  const sidebarID = createUniqueId()
+  const sidebarTitleID = createUniqueId()
+  let filterInput: HTMLInputElement | undefined
   const [resizing, setResizing] = createSignal(false)
   const width = () => props.width ?? SESSION_REVIEW_V2_SIDEBAR_WIDTH_DEFAULT
   const minWidth = () => props.minWidth ?? SESSION_REVIEW_V2_SIDEBAR_WIDTH_MIN
@@ -77,23 +80,26 @@ export function SessionReviewV2Sidebar(props: SessionReviewV2SidebarProps) {
     <div data-component="session-review-v2-sidebar-root">
       <Show when={props.open}>
         <aside
+          id={sidebarID}
           data-slot="session-review-v2-sidebar"
+          aria-labelledby={props.title ? sidebarTitleID : undefined}
           data-transition={props.transition ? "" : undefined}
           data-resizing={resizing() ? "" : undefined}
           style={{ width: `${width()}px` }}
         >
           <div data-slot="session-review-v2-sidebar-header">
-            <div data-slot="session-review-v2-sidebar-title">{props.title}</div>
+            <div id={sidebarTitleID} data-slot="session-review-v2-sidebar-title">{props.title}</div>
             {props.stats}
           </div>
           <div data-slot="session-review-v2-sidebar-filter">
             <TextInputV2
               type="search"
+              dir="auto"
               value={props.filter}
               onInput={(event) => props.onFilterChange(event.currentTarget.value)}
               onKeyDown={props.onFilterKeyDown}
               autofocus={props.filterAutofocus}
-              ref={props.filterRef}
+              ref={(el) => { filterInput = el; props.filterRef?.(el) }}
               role={props.filterControls ? "combobox" : undefined}
               aria-autocomplete={props.filterControls ? "list" : undefined}
               aria-controls={props.filterControls}
@@ -101,7 +107,7 @@ export function SessionReviewV2Sidebar(props: SessionReviewV2SidebarProps) {
               aria-expanded={props.filterControls ? props.filterExpanded : undefined}
               showClearButton={props.filter.length > 0}
               clearLabel={i18n.t("ui.list.clearFilter")}
-              onClearClick={() => props.onFilterChange("")}
+              onClearClick={() => { props.onFilterChange(""); filterInput?.focus() }}
               placeholder={i18n.t("ui.sessionReviewV2.filterFiles")}
               aria-label={i18n.t("ui.sessionReviewV2.filterFiles")}
               leadingIcon={
@@ -136,6 +142,28 @@ export function SessionReviewV2Sidebar(props: SessionReviewV2SidebarProps) {
         <div data-slot="session-review-v2-sidebar-resize" onPointerDown={() => setResizing(true)}>
           <ResizeHandle
             direction="horizontal"
+            role="separator"
+            tabIndex={0}
+            aria-orientation="vertical"
+            aria-controls={sidebarID}
+            aria-labelledby={props.title ? sidebarTitleID : undefined}
+            aria-valuemin={minWidth()}
+            aria-valuemax={maxWidth()}
+            aria-valuenow={Math.min(maxWidth(), Math.max(minWidth(), width()))}
+            onKeyDown={(event) => {
+              if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return
+              const rtl = getComputedStyle(event.currentTarget).direction === "rtl"
+              const step = event.shiftKey ? 40 : 10
+              const next = event.key === "Home" ? minWidth()
+                : event.key === "End" ? maxWidth()
+                : event.key === "ArrowRight" ? width() + (rtl ? -step : step)
+                : event.key === "ArrowLeft" ? width() + (rtl ? step : -step)
+                : undefined
+              if (next === undefined) return
+              event.preventDefault()
+              event.stopPropagation()
+              props.onWidthChange?.(Math.max(minWidth(), Math.min(maxWidth(), next)))
+            }}
             size={width()}
             min={minWidth()}
             max={maxWidth()}
@@ -176,7 +204,7 @@ export function SessionReviewV2(props: SessionReviewV2Props) {
     return props.files[(fileIndex() + 1) % props.files.length]
   }
 
-  const canCycle = () => props.files.length > 0
+  const canCycle = () => props.files.length > 1
   const previousKey = () => (locale.direction() === "rtl" ? "ArrowRight" : "ArrowLeft")
   const nextKey = () => (locale.direction() === "rtl" ? "ArrowLeft" : "ArrowRight")
   const showCollapsedMeta = () => props.sidebarOpen === false
@@ -192,10 +220,10 @@ export function SessionReviewV2(props: SessionReviewV2Props) {
   // Keep the advertised arrow keys working while the
   // pane is mounted, but never while typing in an input or comment editor.
   makeEventListener(document, "keydown", (event) => {
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return
+    if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return
     if (event.key !== previousKey() && event.key !== nextKey()) return
     const target = event.target
-    if (target instanceof HTMLElement && (target.isContentEditable || target.closest("input, textarea, select"))) return
+    if (target instanceof HTMLElement && (target.isContentEditable || target.closest("input, textarea, select, [role=dialog], [role=menu], [role=listbox], [role=tablist], [role=radiogroup], [role=separator], [data-slot=segmented-control-v2]"))) return
     if (!props.hasDiffs || !canCycle()) return
     const file = event.key === previousKey() ? prev() : next()
     if (!file) return
@@ -211,8 +239,8 @@ export function SessionReviewV2(props: SessionReviewV2Props) {
             <div data-slot="session-review-v2-toolbar-title">{title()}</div>
           </Show>
           {stats()}
-          <Show when={canCycle()}>
-            <span data-slot="session-review-v2-file-position">
+          <Show when={props.files.length > 0}>
+            <span data-slot="session-review-v2-file-position" dir="ltr">
               {fileIndex() + 1}/{props.files.length}
             </span>
           </Show>
@@ -230,7 +258,7 @@ export function SessionReviewV2(props: SessionReviewV2Props) {
           }
         >
           <IconButton
-            icon="arrow-left"
+            icon={locale.direction() === "rtl" ? "arrow-right" : "arrow-left"}
             variant="ghost"
             size="small"
             class="session-review-v2-file-nav-button"
@@ -250,7 +278,7 @@ export function SessionReviewV2(props: SessionReviewV2Props) {
           }
         >
           <IconButton
-            icon="arrow-right"
+            icon={locale.direction() === "rtl" ? "arrow-left" : "arrow-right"}
             variant="ghost"
             size="small"
             class="session-review-v2-file-nav-button"

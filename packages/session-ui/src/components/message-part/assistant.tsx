@@ -12,6 +12,7 @@ import { getDirectory } from "./support"
 import { getToolInfo, urls } from "./tool-info"
 import { list, same, PartGroup, sameGroups, groupParts, renderable, index, isContextGroupTool } from "./group"
 import { Part } from "./registry"
+import { ReadInspectionDisclosure } from "../read-inspection-card"
 
 export function AssistantParts(props: {
   messages: AssistantMessage[]
@@ -148,7 +149,7 @@ function contextToolTrigger(part: ToolPart, i18n: ReturnType<typeof useI18n>) {
       if (limit !== undefined) args.push("limit=" + limit)
       return {
         title: i18n.t("ui.tool.read"),
-        subtitle: filePath ? getFilename(filePath) : "",
+        subtitle: typeof input.path === "string" ? getFilename(input.path) : filePath ? getFilename(filePath) : typeof input.ref === "string" ? input.ref : "",
         args,
       }
     }
@@ -203,6 +204,8 @@ export function ExaOutput(props: { output?: string }) {
               <a
                 data-slot="exa-tool-link"
                 href={url}
+                dir="ltr"
+                title={url}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(event) => event.stopPropagation()}
@@ -322,15 +325,16 @@ export function ContextToolGroup(props: {
       onOpenChange={handleOpenChange}
       variant="ghost"
       class="tool-collapsible"
+      aria-busy={pending()}
       data-timeline-part-ids={props.parts.map((part) => part.id).join(",")}
     >
       <Collapsible.Trigger>
         <div data-component="context-tool-group-trigger">
           <span
             data-slot="context-tool-group-title"
-            class="min-w-0 flex items-center gap-2 text-14-medium text-text-strong"
+            class="min-w-0 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-14-medium text-text-strong"
           >
-            <span data-slot="context-tool-group-label" class="shrink-0">
+            <span data-slot="context-tool-group-label" class="min-w-0 break-words">
               <ToolStatusTitle
                 active={pending()}
                 activeText={i18n.t("ui.sessionTurn.status.gatheringContext")}
@@ -340,7 +344,7 @@ export function ContextToolGroup(props: {
             </span>
             <span
               data-slot="context-tool-group-summary"
-              class="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap font-normal text-text-base"
+              class="min-w-0 whitespace-normal break-words font-normal text-text-base"
             >
               <AnimatedCountList
                 items={[
@@ -383,11 +387,11 @@ export function ContextToolGroup(props: {
                               <TextShimmer text={trigger().title} active={running()} />
                             </span>
                             <Show when={trigger().subtitle}>
-                              <span data-slot="basic-tool-tool-subtitle">{trigger().subtitle}</span>
+                              <span data-slot="basic-tool-tool-subtitle" dir="auto" title={trigger().subtitle}>{trigger().subtitle}</span>
                             </Show>
                             <Show when={trigger().args?.length}>
                               <For each={trigger().args}>
-                                {(arg) => <span data-slot="basic-tool-tool-arg">{arg}</span>}
+                                {(arg) => <span data-slot="basic-tool-tool-arg" dir="ltr" title={arg}>{arg}</span>}
                               </For>
                             </Show>
                           </div>
@@ -395,6 +399,15 @@ export function ContextToolGroup(props: {
                       </div>
                     </div>
                   </div>
+                  <Show when={partAccessor().tool === "read"}>
+                    <ReadInspectionDisclosure
+                      value={"metadata" in partAccessor().state ? (partAccessor().state as { metadata?: Record<string, unknown> }).metadata?.read : undefined}
+                      status={partAccessor().state.status}
+                      output={partAccessor().state.status === "completed" ? (partAccessor().state as { output: string }).output : undefined}
+                      error={partAccessor().state.status === "error" ? (partAccessor().state as { error: string }).error : undefined}
+                      onSizeChange={props.onSizeChange}
+                    />
+                  </Show>
                 </div>
               )
             }}

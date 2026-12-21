@@ -76,7 +76,7 @@ export function AgentOverview(props: {
                 {language.t("orchestra.agents.choice.inherit")}
               </option>
               <Show when={props.draft.model && !knownModel()}>
-                <option value={props.draft.model} selected disabled>
+                <option value={props.draft.model} dir="auto" selected disabled>
                   {modelsReady()
                     ? language.t("orchestra.agents.model.unavailable", { model: props.draft.model })
                     : props.draft.model}
@@ -84,11 +84,12 @@ export function AgentOverview(props: {
               </Show>
               <For each={props.models}>
                 {(group) => (
-                  <optgroup label={group.name}>
+                  <optgroup label={group.name} dir="auto">
                     <For each={group.models}>
                       {(model) => (
                         <option
                           value={model.value}
+                          dir="auto"
                           selected={props.draft.model === model.value}
                           disabled={!modelsReady() || !!model.unavailable}
                         >
@@ -110,6 +111,7 @@ export function AgentOverview(props: {
             <input
               name="steps"
               type="number"
+              dir="ltr"
               min="1"
               placeholder={language.t("orchestra.agents.field.stepsPlaceholder")}
               value={props.draft.steps}

@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "status": "scratch draft; not published",
+  "intendedDirectory": "docs/architecture/evidence/modularity",
+  "repository": "gustavomhss/hugr-orchestra",
+  "sources": {
+    "baseline": {
+      "sha": "96433910c3c3ba1f72f336e830d6576e1971f79a",
+      "tree": "26ed29abb89d4e08a550d07bfb0c35ef3c8a0a86"
+    },
+    "full": {
+      "sha": "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618",
+      "tree": "7a532b1c35446547138a0f969aeac5edce3182b8"
+    },
+    "a7": {
+      "sha": "6e6cd9a39d0aa18494e63da01e4da81dd8ff9755",
+      "tree": "37c434b9a983297ec3a27530782668ffc98223d9"
+    },
+    "a9": {
+      "sha": "31fcf35117736a42ba18c1bd333d0f10fa885476",
+      "tree": "83513d13a6fa07178b76594653edd64c0f03e7e4"
+    },
+    "current": {
+      "sha": "f766a88f64253e20adce47362723ea856af7228b",
+      "tree": "d368b11365030f902e4f2b539d930b8ce748696a"
+    }
+  },
+  "identityRule": "Full driver Q checks out pinned product P. Focused test-ci snapshots are actual checkouts containing the sole-parent product plus request, and the named type wrapper where listed. Snapshot passes are attributed to their own SHAs.",
+  "fullLinux": {
+    "source": "full",
+    "driver": "a91661e90281c35132b0bb8d59cd51e5c12be0bd",
+    "driverTree": "cc01c97e194cb78602c1c559a5e722d79d8a1289",
+    "driverSha256": "3ba1e2c39ac163bbe11a4a56be7ff08dbf908ab3e0d3cfec9c37cb0556a04a99",
+    "run": 47723152136,
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47723152136",
+    "result": "failure",
+    "successfulJobs": 50,
+    "failedJobs": 4,
+    "plan": {
+      "unitRows": 39,
+      "e2eShards": 11,
+      "fixedJobs": 4,
+      "totalJobs": 54,
+      "cold": false,
+      "windows": false,
+      "driverAbsentFromProduct": true
+    },
+    "failedLanes": [
+      {
+        "amendment": "Atlas legacy",
+        "job": 146315419198,
+        "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47723152136/job/146315419198",
+        "path": "packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts",
+        "cause": "Stale legacy cases exhausted the unchanged 12-minute test-step limit; other selected files did not start.",
+        "observed": {
+          "announcedOriginalCases": 69,
+          "distinctFailedCasesBeforeTimeout": 7,
+          "attemptsPerFailedCase": 3,
+          "announcedAttempts": 23
+        }
+      },
+      {
+        "amendment": "A7",
+        "job": 146315419924,
+        "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47723152136/job/146315419924",
+        "path": "packages/core/test/test-omni-control.test.ts",
+        "cause": "Old control treated an immutable historical receipt as an operational declaration.",
+        "observed": {
+          "passed": 326,
+          "skipped": 3,
+          "failed": 1
+        }
+      },
+      {
+        "amendment": "A9",
+        "job": 146315421539,
+        "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47723152136/job/146315421539",
+        "path": "packages/app-shell/test-browser/atlas-object-relations.test.ts",
+        "cause": "Mount omitted the required coverage prop.",
+        "observed": {
+          "passed": 310,
+          "failed": 3,
+          "files": 43
+        }
+      },
+      {
+        "amendment": "A8",
+        "job": 146315423256,
+        "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47723152136/job/146315423256",
+        "path": "packages/script/test/omni-cache-scope.test.ts",
+        "cause": "Historical test conflated the build and canonical artifact checkout roles.",
+        "observed": {
+          "scriptPassed": 353,
+          "scriptFailed": 1,
+          "scriptFiles": 35,
+          "turboSuccessfulTasks": 16,
+          "turboTotalTasks": 17,
+          "turboCachedTasks": 0
+        }
+      }
+    ],
+    "limit": "These are job conclusions, not 50 uncached test executions. Canonical pass reuse and installation caches were permitted; lane receipts determine execution provenance. Later partial recovery cannot relabel this run."
+  },
+  "a6ActualAdmission": {
+    "source": "full",
+    "run": 47723152136,
+    "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47723152136",
+    "job": 146315423256,
+    "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47723152136/job/146315423256",
+    "tasks": [
+      {
+        "task": "@orchestra/app-dock#test",
+        "hash": "657f34002fc15cd1",
+        "cache": "MISS",
+        "passed": 112,
+        "failed": 0,
+        "files": 7,
+        "duration": "10.14s",
+        "manifest": "modules/app-dock/package.json",
+        "manifestSha256": "9c5f82a7e845e59ab79d03681c5757c4fad26c33ce141109bf6880c552199dc7",
+        "commandSha256": "b37a58419c7695a331d9825e18274dc53e7a434d15a6369688c0a40d2457aca0"
+      },
+      {
+        "task": "@orchestra/capability-assets#test",
+        "hash": "aa970270559ccc7f",
+        "cache": "MISS",
+        "passed": 14,
+        "failed": 0,
+        "files": 1,
+        "duration": "24.00ms",
+        "manifest": "modules/capability-assets/package.json",
+        "manifestSha256": "544b38cbfcabf7be585d91c35423396609e284b3ea05f8860bfc9261c0bea1fa",
+        "commandSha256": "1567cabfa24a7f3315275c928eda592ec70790a557335751209d6324c0724cf2"
+      },
+      {
+        "task": "@orchestra/continuity#test",
+        "hash": "b958107e45b3480f",
+        "cache": "MISS",
+        "passed": 23,
+        "failed": 0,
+        "files": 3,
+        "duration": "1435.00ms",
+        "manifest": "modules/continuity/package.json",
+        "manifestSha256": "f81d4c7950311726334b06e1726d97da3b92749bcbcb3a94748fd023c626efbe",
+        "commandSha256": "b37a58419c7695a331d9825e18274dc53e7a434d15a6369688c0a40d2457aca0"
+      },
+      {
+        "task": "@orchestra/janitor#test",
+        "hash": "f6b4bb8c2d29a55c",
+        "cache": "MISS",
+        "passed": 19,
+        "failed": 0,
+        "files": 4,
+        "duration": "716.00ms",
+        "manifest": "modules/janitor/package.json",
+        "manifestSha256": "96fdcb5392deceec963e4a45635a6942fe65d36de4541d9faadf747ef08b0720",
+        "commandSha256": "b37a58419c7695a331d9825e18274dc53e7a434d15a6369688c0a40d2457aca0"
+      },
+      {
+        "task": "@orchestra/omni-campaign#test",
+        "hash": "d877c96f5a33d796",
+        "cache": "MISS",
+        "passed": 13,
+        "failed": 0,
+        "files": 3,
+        "duration": "31.83s",
+        "manifest": "native/omni/campaign/package.json",
+        "manifestSha256": "dd2c1e768ff42007605c46d6855cdb6ae901c214e521fb92882dd041c9b59fd4",
+        "commandSha256": "6d17e52e72e3903707bafa35cf7ed8863bd3057ce3a88563e5da540ee2c371fb"
+      }
+    ],
+    "passed": 181,
+    "failed": 0,
+    "files": 18,
+    "commandDigestEncoding": "UTF-8 script body without appended newline; actual log command matched the pinned manifest.",
+    "limits": [
+      "All five outer groups executed after MISS. Later graph inspection saw local hits for tasks already run; that graph metadata is not the outer execution receipt.",
+      "Four campaign cases are unregistered on Linux: three Windows, one macOS; these are not four emitted skips.",
+      "Campaign had zero native spawns/delegations, so its 13 passes are not enforcement proof.",
+      "Containing libs job stayed red on A8."
+    ]
+  },
+  "focused": {
+    "a7Baseline": {
+      "source": "baseline",
+      "snapshot": "c77df59150770b4ddead1240dcfee4e6e65c65ae",
+      "snapshotTree": "b2e370f587d1bbc5230c068a554b2767637236fd",
+      "run": 47724287894,
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47724287894",
+      "job": 146318838359,
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47724287894/job/146318838359",
+      "selection": {
+        "directory": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/test-omni-control.test.ts",
+          "-t",
+          "only the ledgered files mention the control",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "passed": 0,
+      "failed": 1,
+      "filtered": 13,
+      "limit": "One named case; 13 filtered; zero native spawns/delegations."
+    },
+    "a7Fix": {
+      "source": "a7",
+      "snapshot": "10687d8cf393234e281430d1f51d7857166f64df",
+      "snapshotTree": "e30fb037e04e5a79f0930f1ad2e37f170a627d57",
+      "run": 47725675888,
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47725675888",
+      "job": 146323273697,
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47725675888/job/146323273697",
+      "selection": {
+        "directory": "packages/core",
+        "runner": "bun",
+        "args": [
+          "./test/test-omni-control.test.ts",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "passed": 15,
+      "failed": 0,
+      "files": 1,
+      "seconds": 2.29,
+      "limit": "Entire control suite and real tracked corpus; zero native spawns/delegations; does not replace the complete Core shard."
+    },
+    "a8Baseline": {
+      "source": "baseline",
+      "snapshot": "dc383fa68de161b8f16ad5c0a486bea551cd1db3",
+      "snapshotTree": "e041c60c1c7b7ddc7af91de1be653eff756eee78",
+      "run": 47725528927,
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47725528927",
+      "job": 146322816415,
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47725528927/job/146322816415",
+      "selection": {
+        "directory": "packages/script",
+        "runner": "bun",
+        "args": [
+          "./test/omni-cache-scope.test.ts",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "passed": 2,
+      "failed": 1,
+      "files": 1
+    },
+    "a8Fix": {
+      "source": "current",
+      "snapshot": "0d6f275591a599dbacbae1a9766448c9b6f77bf0",
+      "snapshotTree": "ead7a7da54b4dad26fddb8b9d3e25c9d0c926ab9",
+      "run": 47727629684,
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47727629684",
+      "job": 146329450903,
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47727629684/job/146329450903",
+      "selection": {
+        "directory": "packages/script",
+        "runner": "bun",
+        "args": [
+          "./test/omni-cache-scope.test.ts",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "passed": 4,
+      "failed": 0,
+      "files": 1,
+      "seconds": 0.027,
+      "negativeYAMLVariants": 19,
+      "limit": "19 mutation controls belong to the four-case suite; workflows and runtime unchanged."
+    },
+    "a9Baseline": {
+      "source": "baseline",
+      "snapshot": "4b1585da3fdb230425df06005430c95a2e4d0eb4",
+      "snapshotTree": "774d13195cfd54a1285c78bfd9dc6fa36a413538",
+      "run": 47725424277,
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47725424277",
+      "job": 146322493876,
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47725424277/job/146322493876",
+      "selection": {
+        "directory": "packages/app-shell",
+        "runner": "bun",
+        "args": [
+          "./test-browser/atlas-object-relations.test.ts",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "passed": 0,
+      "failed": 3,
+      "files": 1
+    },
+    "a9Fix": {
+      "source": "a9",
+      "snapshot": "334dfb107297b98071438f3ff4f5eba90165dcf3",
+      "snapshotTree": "cafa2a174b4afe0ce59e747c46b32fa8325acf4c",
+      "run": 47726176707,
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47726176707",
+      "job": 146324863519,
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47726176707/job/146324863519",
+      "selection": {
+        "directory": "packages/app-shell",
+        "runner": "bun",
+        "args": [
+          "./test-browser/atlas-object-relations.test.ts",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "passed": 3,
+      "failed": 0,
+      "files": 1,
+      "seconds": 0.852,
+      "limit": "Same complete three-case browser file with one required fixture prop; zero native spawns, no enforcement claim."
+    },
+    "typesA789": {
+      "source": "current",
+      "snapshot": "b0f3c82e8c3a2d61cc23636ef3cd4cae2e4b604f",
+      "snapshotTree": "c30dc7740a0b520a835bb16c103beccbd6913076",
+      "run": 47727633329,
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47727633329",
+      "job": 146329462153,
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47727633329/job/146329462153",
+      "selection": {
+        "directory": "packages/script",
+        "runner": "bun",
+        "args": [
+          "./test/modular-type-qualification.test.ts",
+          "--timeout",
+          "1740000"
+        ]
+      },
+      "passed": 1,
+      "failed": 0,
+      "seconds": 57.85,
+      "ownerCommands": [
+        {
+          "owner": "script",
+          "exit": 0,
+          "milliseconds": 288
+        },
+        {
+          "owner": "core",
+          "exit": 0,
+          "milliseconds": 23433
+        },
+        {
+          "owner": "app",
+          "exit": 0,
+          "milliseconds": 33926
+        }
+      ],
+      "extraSnapshotPath": "packages/script/test/modular-type-qualification.test.ts",
+      "limit": "One wrapper, three actual owner typechecks; not all nine earlier owners."
+    }
+  },
+  "a7Preservation": {
+    "path": "docs/specs/atlas-2/execution/evidence/r21-native-quality-review.json",
+    "bytes": 19995,
+    "sha256": "3ec8e276f4ac274f744c3ef72927fb621b728f956ad9d569e338388833ed89da",
+    "operationalMapEntries": 17,
+    "classification": "Exact mandatory historical receipt; whole bytes and two designated fields validated before classification. Receipt data unchanged."
+  },
+  "atlasLegacy": {
+    "path": "packages/app-shell/e2e/orchestra/chapter-atlas.spec.ts",
+    "sha256": "a7fc572cbbc8e84b58fa4dd459f6a6fc4f837a9ebd7b622fece9dc8017ca20a1",
+    "migrationAuthorized": false,
+    "productionBaseline": {
+      "source": "baseline",
+      "snapshot": "c0fe5623a853efb8ba0b21c061615b2cb107fc7e",
+      "snapshotTree": "66ebc88be21ac84fdc361f798368561fce5b1e52",
+      "run": 47725680296,
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47725680296",
+      "job": 146323286948,
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47725680296/job/146323286948",
+      "config": "e2e/playwright.production.config.ts",
+      "workers": 1,
+      "retries": 0,
+      "passed": 1,
+      "failed": 8,
+      "limit": "All nine legacy cases; production diagnostic differs from the full default/dev configuration."
+    },
+    "defaultBaseline": {
+      "source": "baseline",
+      "driver": "368e5d0faae04ef28d2330e134fc77405d0d0535",
+      "driverTree": "a19f5ef010f873d273d3232de037c60bf527f10c",
+      "run": 47728077988,
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47728077988",
+      "job": 146330859603,
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47728077988/job/146330859603",
+      "passed": 0,
+      "failed": 2,
+      "retriedCases": 2,
+      "attempts": 6,
+      "reused": false,
+      "cases": [
+        "every Atlas view renders the store",
+        "a server without the atlas routes says so"
+      ],
+      "failures": [
+        "Legacy context element absent",
+        "Historical unsupported-server message absent"
+      ],
+      "artifactId": 16020546415,
+      "artifactSha256": "bbc193ad1abc891c8752313e63a3459f3eaac5576512bdfca876c0bfd6e6c830",
+      "limit": "Two identical failing titles reproduced under unchanged default/dev configuration; not all nine cases."
+    }
+  },
+  "remainder": {
+    "qualification": "pending",
+    "firstDriverAttempt": {
+      "source": "current",
+      "driver": "6dc4038b36041474ee912842f53f394d54271230",
+      "driverTree": "f95f778685d42b679ff9cece8c0dc99cc859fb19",
+      "run": 47729104648,
+      "runUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47729104648",
+      "job": 146334094090,
+      "jobUrl": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47729104648/job/146334094090",
+      "result": "failed during plan",
+      "unitOrE2ELanesExecuted": 0,
+      "cause": "Two selected row IDs omitted the packages- prefix. Driver-selection and review error, not product failure."
+    },
+    "correctedTemplateSha256": "925b311246ea8f361a458080879e99ea31ff3e13e71431d5209b1f63ac6d3556",
+    "correction": "Only wanted, app-browser lookup and selectedUnitParts literals changed against recorded full-plan rows.",
+    "plannedScope": "Three canonical unit lanes and 14-path E2E remainder. Real listing must confirm 60 eligible cases in ten files; four production-only files retain default filtering. Legacy nine cases stay admitted but are outside this partial execution.",
+    "result": null
+  },
+  "protectedApproval": {
+    "approved": false,
+    "paths": [
+      "script/check-module-admission.ts",
+      "script/check-module-boundaries.ts",
+      "script/check-module-dependencies.ts"
+    ],
+    "limit": "Separate required review; successful tests are not approval."
+  },
+  "method": {
+    "basis": "Existing reviewed logs/receipts and read-only Git comparisons. Focused results consolidated from the lead checkpoint, not a new independent log audit.",
+    "newCIExecution": false,
+    "newLocalTestsBuildsGates": false,
+    "rawLogBodiesCopied": false,
+    "controlledVariableNamesCopied": false,
+    "productEdited": false
+  },
+  "receiptDigests": [
+    {
+      "file": "modular-current-qualification-state.json",
+      "sha256": "1d7a4420b84b0aafca868bc67c19e7a68b5f5e40c39c53deba4bff42630472ad"
+    },
+    {
+      "file": "modular-linux-full-run-receipt.json",
+      "sha256": "ed6b9e2d7f33cb2c0e0d2a5b800059fc9db5ec256f5aa4934e6c3d409462c04f"
+    },
+    {
+      "file": "modular-linux-full-plan.json",
+      "sha256": "8f0e93ffdf325cf7749c05ef0fc9d068e5621cf9e482224fef8e693ee456a9dd"
+    },
+    {
+      "file": "modular-linux-47723152136-review.json",
+      "sha256": "2909f467cb79035520c2687e02d2136f97ef69e4b8a10f3672f19b22236e7596"
+    },
+    {
+      "file": "modular-atlas-original-dev-provenance.json",
+      "sha256": "d87a10595202bd1d2a0f87357184de1d508648bcbc7824b02298ee8c30a11a21"
+    },
+    {
+      "file": "modular-atlas-original-dev-stability.json",
+      "sha256": "44a6c25775193a1c28244822ab3f3161be7c83e77e1d1d12ef3eb92dd4c78669"
+    },
+    {
+      "file": "modular-linux-remainder-driver-correction.json",
+      "sha256": "c27321199196273d6ebcbf4e007d61a84e9c34c62edc0ea1bed37194916a2019"
+    }
+  ]
+}

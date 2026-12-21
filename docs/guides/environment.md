@@ -38,7 +38,7 @@ The **.env** page in the sidebar's Advanced group edits a project's `.env` file.
 Nothing is read until you open a file. Values stay in this page until you leave or reload; **Download .env** saves the edited file.
 
 1. Choose **Open .env** and pick the file.
-2. Read the keys. Values are masked with dots. **Show** and **Hide** reveal a value, and **Search .env** filters the list. With no keys the page says **No environment keys yet.**, and with no match **No keys match your search.**
+2. Read the keys. Hover over a key to see its complete name if it is truncated. Values are masked with dots. **Show** and **Hide** reveal a value, and **Search .env** filters the list. With no keys the page says **No environment keys yet.**, and with no match **No keys match your search.**
 3. Choose **Add key** to add one. The dialog **Add environment key** takes a **Key** and a **Value**. **Edit** on a row opens **Edit {key}**, and **Remove** asks **Remove {key}?** before it removes anything.
 4. Choose **Download .env** to save the result. **View file** shows the file as it will be saved.
 

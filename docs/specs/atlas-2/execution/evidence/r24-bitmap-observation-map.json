@@ -1,0 +1,927 @@
+{
+  "schemaVersion": 1,
+  "snapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
+  "grouping": "Exact SHA256 only; all observations retained",
+  "groups": [
+    {
+      "sha256": "79c0669c6db8fc86c2184c6ad79be2c68913c8ef56fed35a6256119937d2dd1c",
+      "representativePath": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-000.png",
+      "bytes": 315196,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "visualReview": "PENDING",
+      "observations": [
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 0,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-000.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 1,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-001.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 2,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-002.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 3,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-003.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 4,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-004.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 5,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-005.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 6,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-006.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 7,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-007.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 8,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-008.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 9,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-009.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 10,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-010.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 11,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-011.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 12,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-012.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 13,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-013.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 14,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-014.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 15,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-015.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 16,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-016.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 17,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-017.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 18,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-018.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 19,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-019.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 20,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-020.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 21,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-021.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 22,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-022.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 23,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-023.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 24,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-024.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 25,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-025.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 26,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-026.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 27,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-027.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 28,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-028.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 29,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-029.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 30,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-030.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 31,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-031.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 32,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-032.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "indexedFirstUsefulMap",
+          "index": 33,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/indexedFirstUsefulMap-033.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 1,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-001.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 3,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-003.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 5,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-005.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 7,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-007.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 9,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-009.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 11,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-011.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 13,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-013.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 15,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-015.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 17,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-017.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 19,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-019.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 21,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-021.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 23,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-023.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 25,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-025.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 27,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-027.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 29,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-029.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 31,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-031.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 33,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-033.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "selection": null
+          },
+          "state": "observed"
+        }
+      ]
+    },
+    {
+      "sha256": "6d582a1624d5c0900068a8ca5446185509d7998d2d048b54c4963d4eb8e575fd",
+      "representativePath": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-000.png",
+      "bytes": 313117,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "visualReview": "PENDING",
+      "observations": [
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 0,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-000.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 2,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-002.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 4,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-004.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 6,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-006.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 8,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-008.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 10,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-010.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 12,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-012.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 14,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-014.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 18,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-018.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 20,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-020.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 22,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-022.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 24,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-024.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 26,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-026.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 28,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-028.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 30,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-030.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+            "selection": null
+          },
+          "state": "observed"
+        },
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 32,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-032.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+            "selection": null
+          },
+          "state": "observed"
+        }
+      ]
+    },
+    {
+      "sha256": "6316cd606cd3f5e618bce73e878f42743ce42b1bfb16f4011dcb10673e35422f",
+      "representativePath": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-016.png",
+      "bytes": 313128,
+      "dimensions": [
+        1440,
+        900
+      ],
+      "visualReview": "PENDING",
+      "observations": [
+        {
+          "repeatEachIndex": 0,
+          "operation": "cachedScope",
+          "index": 16,
+          "path": "/workspace/scratch/2d1e0de37a31/r24-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/cachedScope-016.png",
+          "expected": {
+            "manifestId": "6d166924c095dfeee080c66c4972b11e777604a131565a40227c7a640bc92b4a",
+            "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+            "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+            "selection": null
+          },
+          "state": "observed"
+        }
+      ]
+    }
+  ]
+}

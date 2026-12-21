@@ -14,6 +14,8 @@ export class Invalid extends Schema.TaggedErrorClass<Invalid>()("ArmEvaluate.Inv
 export const Write = Schema.Struct({ name: Schema.String, value: Schema.Union([Schema.String, Schema.Null]) })
 export interface Write extends Schema.Schema.Type<typeof Write> {}
 export interface Boundary<E> {
+  /** Set by the native host only for a bound owner decision, after its guarded before hook. */
+  readonly human?: boolean
   readonly before: () => Effect.Effect<RelayArm.Evaluation | undefined, E>
   readonly after: (evaluation: RelayArm.Evaluation) => Effect.Effect<void, E>
   readonly disposition?: (evaluation: RelayArm.Evaluation, writes: ReadonlyArray<Write>) => Effect.Effect<void, E>

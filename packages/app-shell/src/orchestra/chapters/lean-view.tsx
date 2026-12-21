@@ -60,7 +60,7 @@ export function LeanProfileView(props: LeanViewProps) {
       }
     >
       <div class="lean-page">
-        <dl class="mx-card lean-summary" aria-label={language.t("lean.page.summary")}>
+        <dl class="mx-card lean-summary" aria-busy={props.loading} aria-label={language.t("lean.page.summary")}>
           <div class="lean-total">
             <dt>{language.t("lean.page.bytes")}</dt>
             <dd>
@@ -98,7 +98,7 @@ export function LeanProfileView(props: LeanViewProps) {
           </button>
         </div>
         <Show when={props.error}>
-          <p class="mx-error" role="alert">
+          <p class="mx-error" role="alert" dir="auto">
             {props.error}
           </p>
         </Show>
@@ -130,6 +130,11 @@ function LeanItems(props: LeanViewProps) {
     category: "all",
     detail: undefined as LeanCoverage.ItemID | undefined,
   })
+  let searchInput: HTMLInputElement | undefined
+  const clearFilters = () => {
+    setState({ search: "", category: "all" })
+    searchInput?.focus()
+  }
   const open = (itemID: LeanCoverage.ItemID) => {
     if (state.detail === itemID) return void setState("detail", undefined)
     setState("detail", itemID)
@@ -164,12 +169,20 @@ function LeanItems(props: LeanViewProps) {
     <>
       <div class="mx-toolbar lean-toolbar">
         <input
+          ref={searchInput}
           type="search"
+          dir="auto"
           class="mx-search"
           aria-label={language.t("lean.page.search")}
           placeholder={language.t("lean.page.search")}
           value={state.search}
           onInput={(event) => setState("search", event.currentTarget.value)}
+          onKeyDown={(event) => {
+            if (event.key !== "Escape" || event.isComposing || !state.search) return
+            event.preventDefault()
+            event.stopPropagation()
+            setState("search", "")
+          }}
         />
         <label class="mx-field lean-category">
           <span class="sr-only">{language.t("lean.page.category")}</span>
@@ -180,6 +193,11 @@ function LeanItems(props: LeanViewProps) {
             </For>
           </select>
         </label>
+        <Show when={state.search || state.category !== "all"}>
+          <button type="button" class="mx-btn lean-clear-filters" onClick={clearFilters}>
+            {language.t("common.clear")}
+          </button>
+        </Show>
       </div>
       <Show when={!props.data?.enabled}>
         <p class="lean-notice" role="status">
@@ -191,7 +209,7 @@ function LeanItems(props: LeanViewProps) {
           {language.t("lean.page.partial")}
         </p>
       </Show>
-      <div class="mx-table lean-table-wrap" tabIndex={0} role="region" aria-label={language.t("lean.page.items")}>
+      <div class="mx-table lean-table-wrap" tabIndex={0} role="region" aria-busy={props.loading} aria-label={language.t("lean.page.items")}>
         <table class="lean-table">
           <caption class="sr-only">{language.t("lean.page.items")}</caption>
           <thead>
@@ -219,7 +237,7 @@ function LeanItems(props: LeanViewProps) {
                         <span class="mx-mark" aria-hidden="true">
                           <Icon name={icons[catalog.category]} size="small" />
                         </span>
-                        <bdi>{catalog.label}</bdi>
+                        <bdi dir="auto" title={catalog.label}>{catalog.label}</bdi>
                         <Show when={catalog.mode === "preserve"}>
                           <MxBadge>
                             {language.t(

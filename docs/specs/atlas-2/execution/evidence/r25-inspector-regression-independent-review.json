@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_STATIC_ONLY",
+  "createdAtUtc": "2026-12-02T03:19:07.825567+00:00",
+  "reviewer": "atlas_r18_review",
+  "scope": "Independent focal static review of the R25 inspector regression spec; no local product/test/build/typecheck execution, no CI dispatch, no publication.",
+  "baseline": {
+    "source": "d1b686ed2ab24633b2165310212c0c8fdbc3f2c0",
+    "headAtReview": "d1b686ed2ab24633b2165310212c0c8fdbc3f2c0",
+    "treeAtReview": "533f649cc50b64db8c9e2ced382ffa3c21964a18",
+    "statusAtReview": [
+      "M packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+      " M packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+      " M packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+      " M packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+      " M packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "?? packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts"
+    ]
+  },
+  "spec": {
+    "path": "packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts",
+    "bytes": 11247,
+    "sha256": "908afbf398db98347cce403b22955e007e090bfea205ca7b0bf3d430334b16a0",
+    "runtimeStatus": "NOT_RUN_BY_REVIEWER"
+  },
+  "originalDraft": {
+    "path": "/workspace/scratch/2d1e0de37a31/r25-inspector-regression/packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts",
+    "bytes": 11188,
+    "sha256": "44b95eac6df4e37e9f8be81adf28e67741173bffa40e8f7438f6296b8573b4e7"
+  },
+  "resolvedFinding": {
+    "id": "R25-SPEC-INTERNAL-SCROLL-ACTION",
+    "finding": "A descendant scrollIntoViewIfNeeded action does not isolate the intended scroll container. Requiring outer main.scrollTop to remain unchanged after that action can conflate ancestor scrolling performed by the action with failure of the product internal reading surface.",
+    "evidenceKind": "STATIC_RISK_INFERENCE_NOT_OBSERVED_RUNTIME_FAILURE",
+    "resolution": "The author replaced only that action with an explicit scrollTo on the real inspector body. All assertions remain: lower Fatos heading fully in viewport, body.scrollTop greater than zero, unchanged main.scrollTop, and readable chrome.",
+    "originalAction": "await lowerReading.scrollIntoViewIfNeeded()",
+    "revisedAction": "await body.evaluate((element) => element.scrollTo({ top: element.scrollHeight, behavior: \"instant\" }))",
+    "singleReplacementMatches": true,
+    "adjustmentPatch": {
+      "path": "r25-inspector-regression-review-adjustment.patch",
+      "bytes": 799,
+      "sha256": "3b636df8a9d5ec553f5ca99363abde5ce02bcfeb5f27505a274fd453cdcd0241"
+    },
+    "changedBy": "atlas_genesis_route",
+    "reviewerEditedRepository": false
+  },
+  "locatorsAndReadiness": {
+    "defaultV2": "AtlasPage renders data-atlas-experience=2 and the real AtlasWorkspace. The spec navigates the normal explore URL without forcing an experience query.",
+    "workspace": "The selector .atw-workspace[data-atlas-experience=\"2\"] identifies the workspace carrying data-manifest-id, avoiding the frame/workspace ambiguity of a bare experience selector.",
+    "identities": "Actual indexed atlas-api.ts and depends-on edge are required before navigation; card is scoped to the inside lane and selection is clicked once; original readyView checks manifest, scope, card, selection and inspector viewport ratio >=0.5.",
+    "labels": {
+      "source": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+      "locale": "pt-BR",
+      "verified": {
+        "orchestra.atlas.v2.inspector.close": "Fechar detalhes do objeto",
+        "orchestra.atlas.v2.purpose": "Finalidade",
+        "orchestra.atlas.v2.inspector.facts": "Fatos"
+      }
+    },
+    "lowerReading": "The summary tab renders purpose, ownership, relationships, then facts. Fatos is a heading scoped to the inspector body; the facts tab is a button, so it does not make the heading locator ambiguous.",
+    "waiting": "Visible/enabled state, exact identity, real overflow, original readyView and idempotent expect.poll checks precede actions. No fixed sleeps, forced click, .first(), .last(), or retry of a state-changing action is introduced."
+  },
+  "naturalFallback": {
+    "status": "RUNTIME_PRECONDITION_UNCONFIRMED",
+    "profile": "atlas-ui-source-tree",
+    "viewport": {
+      "initial": {
+        "width": 1440,
+        "height": 900
+      },
+      "responsive": {
+        "width": 1024,
+        "height": 900
+      }
+    },
+    "productDecision": "contained requires explorer width >=680 and available height >=minimumHeight, with minimumHeight=max(420,reservedChrome+largest inside card height+4). The number of source files alone does not prove the resulting mode.",
+    "assertedNotForced": true,
+    "noPriorMatchingReceipt": "Author confirmed prior R8 profile receipts do not record data-contained. R24 false/628px/scroll212 came from a different whole-checkout corpus and is not reused as proof for this profile.",
+    "qualificationRule": "The nominal CI case must naturally render data-contained=false and both required scroll extents. If it does not, the focal case fails its precondition; no product geometry or layout success is claimed from this static review.",
+    "noViewportSearchOrCssOverride": true
+  },
+  "behaviorCoverage": [
+    "Exact selected object and manifest, native indexed dependency relationship, real node click and unchanged readyView assertion.",
+    "Heading, tabs, footer actions and close control remain inside the reading viewport below the sticky investigation bar.",
+    "Real outer scroll before and after pinning changes available inspector height; explicit internal body scroll reaches lower reading without moving outer main.",
+    "Resizing to 1024 crosses the existing investigation-bar breakpoint and repeats bounded reading assertions.",
+    "Close, switch to the existing atlas-route.ts anchor, close again, same scope and same native manifest.",
+    "Four actual viewport PNGs with SHA256, URLs and geometry are attached if their steps complete; no golden or fabricated screenshot."
+  ],
+  "provenanceAndCleanup": {
+    "corpus": "Existing isolated source-copy integration profile with tracked source hashes/revisions, declared test authority, actual Core/native indexing, generated surface and actual HTTP bridge; existing fixtures unchanged.",
+    "shellMocks": "Unrelated shell services are mocked by the established fixture; Atlas requests continue to the native fixture bridge. This is not a production HostHttpApi/authentication/session integration claim.",
+    "httpAssertions": "Native snapshot 200 must be observed; non-200 requests fail except the existing optional Genesis knowledge 501. Page errors must be empty.",
+    "cleanup": "finally separately awaits page.close and corpus.dispose, attempts both even if the first fails, records cleanup errors and joined outcome, preserves a prior test failure, and fails an otherwise successful test if disposal fails. Existing corpus construction also handles its own failed preparation cleanup.",
+    "receipt": "atlas-v2-inspector-reading.json records outcome, production bundle, provenance, manifest, selected object, captures, native requests, page errors and cleanup errors.",
+    "runtimeCleanupStatus": "NOT_YET_OBSERVED"
+  },
+  "ciRequest": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "playwright",
+    "args": [
+      "e2e/orchestra/atlas-v2-inspector.spec.ts"
+    ],
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    },
+    "config": "e2e/playwright.production.config.ts"
+  },
+  "effectiveRunner": {
+    "source": "script/test-ci-request.ts:configs and playwrightArgs",
+    "workers": 1,
+    "repeatEach": 1,
+    "retries": 0,
+    "specSelection": "Escaped exact file selection by the existing request driver.",
+    "globalConfigurationChanged": false,
+    "baseConfigNote": "Base Playwright CI retries=2 is overridden by the existing driver CLI --retries 0; qualification must use the nominal run result, not retries.",
+    "testTimeoutMs": 600000,
+    "timeoutScope": "Only the new focal case, matching established native corpus preparation bound."
+  },
+  "preservation": {
+    "approvedProductPatch": {
+      "path": "r25-inspector-layout-proposed.patch",
+      "bytes": 5223,
+      "sha256": "389b8404bb560d23f57d7f733231ba41c8407299227545101a0bce4c165b543c"
+    },
+    "productHashesUnchangedByReview": [
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+        "sha256": "5fe04cccd8d25b8281773cd1299c1a0b8f98b41605ddf193f1f08a8b54bfe877"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+        "sha256": "4f4aad54b7921b6d2e41fbaba08dd027d3cfb8f9e56eb9d3ee3fa7c8797dc550"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+        "sha256": "e3aedb6e893d86a7e77a276b769ae7649166d5b9f8ae1a526074a46b933d5739"
+      }
+    ],
+    "existingSupportFiles": [
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-corpus.fixture.ts",
+        "bytes": 18014,
+        "sha256": "6e1f9e32f5602f91b53bb2a976040b5a2c10e7c18e77dfd4a0c9ebd8efbd0f4d",
+        "identicalToPublishedR24Docs": true
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-index.fixture.ts",
+        "bytes": 4349,
+        "sha256": "e9c3b0ef3d96cfa3b641e93d5d1b0ad82fbdf50e516883b10b45a7a2397a5bd1",
+        "identicalToPublishedR24Docs": true
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+        "bytes": 8902,
+        "sha256": "7f33647987c76e57ab0a80a68069b9db3eb04f5c76a1d93020a8c44908634115",
+        "identicalToPublishedR24Docs": true
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+        "bytes": 13895,
+        "sha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a",
+        "identicalToPublishedR24Docs": true
+      },
+      {
+        "path": "packages/app-shell/e2e/performance/playwright.config.ts",
+        "bytes": 1289,
+        "sha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22",
+        "identicalToPublishedR24Docs": true
+      },
+      {
+        "path": "packages/app-shell/e2e/playwright.production.config.ts",
+        "bytes": 1166,
+        "sha256": "3e56c9dff35df9188bfeabe79d5a1093f64ae5c582f0132d2f3486a8ea84a7d1",
+        "identicalToPublishedR24Docs": true
+      },
+      {
+        "path": "packages/app-shell/playwright.config.ts",
+        "bytes": 1911,
+        "sha256": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43",
+        "identicalToPublishedR24Docs": true
+      },
+      {
+        "path": "script/test-ci-request.ts",
+        "bytes": 17084,
+        "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+        "identicalToPublishedR24Docs": true
+      },
+      {
+        "path": ".github/workflows/test-ci.yml",
+        "bytes": 21115,
+        "sha256": "30b4208140665d714aa65944a3d66c46106979d29296d4aa486c269617d01d5d",
+        "identicalToPublishedR24Docs": true
+      },
+      {
+        "path": "packages/app-shell/src/i18n/orchestra-chapters/atlas-v2.ts",
+        "bytes": 23673,
+        "sha256": "96d332349d4a2f29e7b0959532fe1acfdf80a5fdd85da6b568995a3f68d6fae5",
+        "identicalToPublishedR24Docs": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+        "bytes": 12413,
+        "sha256": "bcabbdc552c333250a65af4fac4738acec6cad4064d4984c2484a900cd91439e",
+        "identicalToPublishedR24Docs": true
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-inspector.tsx",
+        "bytes": 7065,
+        "sha256": "bb5eb3a5ccefb5bc22556ba7dff13bf505de97a19b634110aa9ffe29f800b517",
+        "identicalToPublishedR24Docs": true
+      }
+    ],
+    "normalBenchmarkProtocolChanged": false,
+    "normalSampleLoopsBudgetsTimeoutsOrRetriesChanged": false,
+    "fixturesChanged": false,
+    "reviewerRepositoryEdits": false
+  },
+  "guidance": {
+    "repository": [
+      "AGENTS.md",
+      "packages/app-shell/AGENTS.md",
+      "packages/app-shell/e2e/AGENTS.md"
+    ],
+    "officialPlaywright": [
+      "https://playwright.dev/docs/best-practices",
+      "https://playwright.dev/docs/actionability",
+      "https://playwright.dev/docs/test-assertions",
+      "https://playwright.dev/docs/locators",
+      "https://playwright.dev/docs/network",
+      "https://playwright.dev/docs/browser-contexts"
+    ]
+  },
+  "limits": [
+    "Static approval only; candidate source/snapshot binding, nominal CI outcome and actual four PNGs remain to be reviewed when produced.",
+    "Natural fallback and overflow remain observable prerequisites, not established measurements.",
+    "No whole-checkout performance, p95, C05, human UX, RES05, BASE acceptance or merge qualification is supplied by this focal test.",
+    "No new matrix, expanded gate, local test or CI run was introduced by this review."
+  ],
+  "blockingFindingsRemaining": []
+}

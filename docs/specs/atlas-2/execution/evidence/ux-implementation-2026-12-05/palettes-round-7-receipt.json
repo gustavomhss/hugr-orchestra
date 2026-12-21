@@ -1,0 +1,31 @@
+{
+  "source": "4eb4a5e08e781839602c397b523331bf51e6845e",
+  "snapshot": "7397a94cf3b6231af35db27448ef9a0af588e424",
+  "run": 47564639970,
+  "inputs_identical_to_round4": true,
+  "all7_outputs_identical_to_round4": true,
+  "inputs": {
+    "atlas-v2.css": "7880d04f24fb1ae9e621e19c189f03201a8e60ef4bc1c4d25494a13ddf36df54",
+    "exploration.css": "7c3459af5e00afbeb391f918930af241f375f8eecc969e75bc8e51a6d123a34a",
+    "explorer-map.css": "72605e830aad5d46cd337ae2f29f14018395af03096a70577f8ecee854ade49b",
+    "host-preparation.css": "5bfcee0b93793e9bccdfa1950dcb7fb7b3a6702cb0efd3f7a0f0581e2e7457d9",
+    "impact.css": "c5cace1ca95b4600f2917662c19458c1b8e47681b7ba23b6ecfdaa0684ba63c2",
+    "knowledge-detail.css": "222c51bf3a495bff77f9b270a4f36cf6c2027ad17724db0731df1b565b37135c",
+    "knowledge-memory.css": "1268a25382beef154ec46f2768fa4d6c97c622a266a83eabb1125a22e2837b87",
+    "knowledge-operations.css": "bbc3996127fcaad7f35c53303bdddc82d19f5fba92e28cc67e16b136bb90a35f",
+    "knowledge.css": "44164d566c58ab3453beae2670b9d6357b60bef324412abfeebc454b5bfb1d80",
+    "ownership.css": "0c0ef082c7dfc679e94c2dc6938745a06d57a104a5a6b2713d846c95427782aa",
+    "query-workspace.css": "135e469eec8b716bb7d4e73274b4bb730f951f11fb3aab18b0aa2b28d465fa87",
+    "screen-workspace.css": "3fec7690e368e94f47ffa39e0f05468015f563957ced7b41158c3046b851d0b8",
+    "workspace.css": "7c75a309b30c8f1cc1decb22ac9f2592a2df679a6d21e9a47125fb741bd15bd7"
+  },
+  "output_hashes": {
+    "first-paint.css": "28ff180262deeb9fa5f17e0899b57c77402f9a0f6615659e6ed087860bf8558d",
+    "palette-amoled.css": "402489a6a551148a4c45114f06542ea604c2052a4c2d642a99af6c8ce87cbc3b",
+    "palette-github.css": "522aee7545689a5e73f8499002090eba5cbadc0d882e2021f6db52e5e19aef93",
+    "palette-graphite.css": "cc7d3734fa22e133d0ca48a465b274912be03667216d861ab27d9a2500ee88f7",
+    "palette-gruvbox.css": "7a1744516cf554ee72375288e3d0b8f84470c44a50985ff54f150544ad0a19f4",
+    "palette-nord.css": "234c864a07ab78136303a87ccc08e9ef9a0499a2a03b0130aaf31197bd9825f1",
+    "swatches.css": "7a8a41aeb57c782a8f600b04a949e7910bf274ce26ad41f42cefd5ac4d53bc18"
+  }
+}

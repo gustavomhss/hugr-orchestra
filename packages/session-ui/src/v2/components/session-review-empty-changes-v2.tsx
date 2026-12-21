@@ -6,7 +6,7 @@ export function SessionReviewEmptyChangesV2() {
   const i18n = useI18n()
 
   return (
-    <div data-slot="session-review-v2-empty-changes">
+    <div data-slot="session-review-v2-empty-changes" role="status">
       <Icon name="review" size="large" />
       <div data-slot="session-review-v2-empty-changes-title">{i18n.t("ui.sessionReviewV2.empty.changes.title")}</div>
       <div data-slot="session-review-v2-empty-changes-description">

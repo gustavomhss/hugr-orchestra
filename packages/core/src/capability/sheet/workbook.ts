@@ -4,12 +4,12 @@ import type { Cell, CellFormulaValue, CellValue, Workbook, Worksheet } from "exc
 import { DocumentWork } from "../document/work"
 import { parse, encode } from "./csv"
 import { columnName, coordinate, formula, requireName, shift, shiftedIndex } from "./formula"
-import { Edit, Range, Read, mime } from "./schema"
+import { Edit, Range, Read, SourceRead, mime } from "./schema"
 import { requirePackage, number } from "./zip"
 import type { CellEvidence, Evidence, SheetEvidence } from "./zip"
 
 export async function operate(supplied: unknown, bytes: readonly Uint8Array[]): Promise<DocumentWork.Success> {
-  const input = Schema.decodeUnknownSync(Schema.Union([Read, Edit]))(supplied)
+  const input = Schema.decodeUnknownSync(Schema.Union([Read, SourceRead, Edit]))(supplied)
   const delimiter = "delimiter" in input ? input.delimiter ?? "," : ","
   if (input.format === "csv") {
     const rows = "operation" in input && input.operation === "create" ? input.rows.map((row) => [...row])
@@ -67,7 +67,20 @@ export async function operate(supplied: unknown, bytes: readonly Uint8Array[]): 
     requireBounded(workbook)
     const sheet = input.sheet ? requireSheet(workbook, input.sheet) : workbook.worksheets[0]
     if (!sheet) throw DocumentWork.failure("unsupported_schema")
-    const range = requireRange(input.range ?? defaultRange(sheet))
+    const range = requireRange(input.range ?? ("source" in input
+      ? { startRow: 1, startColumn: 1, endRow: Math.min(Math.max(1, sheet.rowCount), 20),
+          endColumn: Math.min(Math.max(1, sheet.columnCount), 5) }
+      : defaultRange(sheet)))
+    if ("source" in input) {
+      const cells = input.outline ? [] : rangeCells(sheet, range, evidence?.sheets.get(sheet.name))
+      const data = new TextEncoder().encode(cells.map((cell) => JSON.stringify(cell)).join("\n"))
+      if (data.byteLength > 4 * 1024 * 1024) throw DocumentWork.failure("quota_exceeded")
+      return { status: "ok", files: input.outline ? [] : [{ data, mime: "application/x-ndjson", metadata: {} }],
+        metadata: { sheets: workbook.worksheets.map((s) => ({ name: s.name, rows: s.rowCount, columns: s.columnCount })),
+          sheet: sheet.name, range, dateSystem: workbook.properties.date1904 ? "1904" : "1900",
+          calculation: "not-performed" },
+        incomplete: hasFormulas(workbook) ? ["Formula results are stored caches; calculation was not performed."] : [] }
+    }
     const cells = rangeCells(sheet, range, evidence?.sheets.get(sheet.name))
     const captured = cells.slice(0, 100)
     return { status: "ok", files: [], incomplete: [...(cells.length > captured.length ? ["Cell capture truncated"] : []),

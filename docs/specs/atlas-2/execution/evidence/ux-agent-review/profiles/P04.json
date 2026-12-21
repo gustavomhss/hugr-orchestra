@@ -1,0 +1,323 @@
+{
+  "profileId": "P04",
+  "profile": "Usuário hipotético experiente em ferramentas digitais, novo no Atlas, com baixa tolerância a letra pequena e contraste fraco, preferência por teclado e alternância entre notebook e viewport estreito. Avaliação heurística por agente; não representa entrevista ou participante humano.",
+  "openedImages": [
+    "G02",
+    "G04",
+    "G06",
+    "G07",
+    "G09",
+    "G10",
+    "G11",
+    "G14",
+    "G15",
+    "G16",
+    "G18",
+    "G20",
+    "G24",
+    "G25",
+    "G28",
+    "G29",
+    "G36",
+    "G41",
+    "G44",
+    "G45",
+    "G47",
+    "G50",
+    "G57",
+    "G05",
+    "G08",
+    "G12",
+    "G13",
+    "G31",
+    "G33",
+    "G37",
+    "G51",
+    "G52"
+  ],
+  "firstImpression": "O Atlas parece ajudar a entender um projeto de software, localizar código e relacionar responsabilidades, fatos e mudanças. Eu começaria pelo campo central, buscando a finalidade da parte que procuro; para relacionar uma tela ao código, tentaria o botão explícito “Encontrar a implementação de uma tela”. O título e os cartões centrais são legíveis e dão boas portas de entrada. Já os pequenos rótulos de contexto, os dois níveis de navegação e a extensa barra lateral exigem mais esforço de varredura. Ainda não entendo a diferença entre o projeto no cabeçalho, “Alvo do contexto: atlas” e “Revisão da fonte”, nem o que “Preparar contexto” efetivamente produz. Não há foco de teclado identificável nesta captura.",
+  "tasks": [
+    {
+      "id": "T1",
+      "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE",
+      "attemptedPath": "Eu tentaria a busca de G02 por “chamadas do Atlas” ou “atende chamadas”; se insuficiente, usaria “Fazer uma pergunta” (G02/G05). No mapa, investigaria o diretório server, abriria seu arquivo e conferiria a finalidade e a evidência da implementação antes de concluir.",
+      "objectFound": "Nenhuma implementação que atenda às chamadas foi estabelecida. server é uma pista de diretório; atlas-route.ts é um arquivo visível, mas não foi demonstrado como atendente das chamadas.",
+      "visibleEvidence": [
+        {
+          "imageIds": [
+            "G02"
+          ],
+          "evidence": "A busca declara operar sobre nomes de código, caminhos e finalidades registradas; também há a entrada “Fazer uma pergunta”."
+        },
+        {
+          "imageIds": [
+            "G07",
+            "G08",
+            "G10"
+          ],
+          "evidence": "O mapa mostra o diretório server como consumidor, com 1 arquivo e a ação “Entrar no escopo”. Não mostra o nome desse arquivo nem sua implementação."
+        },
+        {
+          "imageIds": [
+            "G11",
+            "G12",
+            "G51"
+          ],
+          "evidence": "As referências visíveis de atlas-route.ts tratam de navegação, escopo, seleção e leitura. G51 é identificado como percurso explicativo sintético, não como execução."
+        }
+      ],
+      "missingEvidence": [
+        "Resultado da busca ou pergunta sobre chamadas.",
+        "Arquivo e símbolo que atendem às chamadas, acompanhados de uma relação ou trecho de código que demonstre essa responsabilidade.",
+        "Interação para entrar no diretório server e seguir as fontes."
+      ],
+      "reason": "A amostra oferece pontos de partida e arquivos relacionados, mas nenhum estabelece a implementação pedida. Não seria justificável escolher atlas-route.ts apenas por conter “route” no nome ou server apenas pelo nome do diretório."
+    },
+    {
+      "id": "T2",
+      "result": "NOT_VERIFIABLE_FROM_STATIC_SAMPLE",
+      "attemptedPath": "Partindo de G16, eu tentaria voltar à exploração e usar “Encontrar a implementação de uma tela” (G02) ou “Por tela” (G50). Procuraria Responsabilidades/Atlas, seguiria a referência de implementação e buscaria o trecho que monta “Documento de responsabilidades”, conferindo chamadas ou símbolos.",
+      "objectFound": "O documento em G16 é sobre packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts. Há uma referência genérica a packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx em G52, mas a função ou componente que monta o documento não aparece.",
+      "visibleEvidence": [
+        {
+          "imageIds": [
+            "G16",
+            "G18"
+          ],
+          "evidence": "A tela identifica atlas-route.ts como arquivo/escopo do documento e mostra a origem synthetic-ui-briefing. Isso identifica o assunto e a fonte do documento, não sua implementação de montagem."
+        },
+        {
+          "imageIds": [
+            "G50"
+          ],
+          "evidence": "“Por tela” apresenta Atlas e afirma que a tela é ligada à implementação por uma importação literal no registro packages/app-shell/src/orchestra/chapter-route.tsx. A parte visível termina em “Importação sob demanda”, sem mostrar a implementação específica do documento."
+        },
+        {
+          "imageIds": [
+            "G52"
+          ],
+          "evidence": "O passo “Abrir o contexto e suas fontes” fornece referência de implementação para atlas.tsx, dentro de um percurso explicativo sintético. Não mostra o código do documento de responsabilidades."
+        },
+        {
+          "imageIds": [
+            "G14"
+          ],
+          "evidence": "A leitura visível de fonte é de atlas-route.ts e distingue arquivo atual da revisão registrada; não demonstra o código que monta o documento de G16."
+        }
+      ],
+      "missingEvidence": [
+        "Ligação específica entre a tela/documento de responsabilidades e o arquivo, componente ou função que o monta.",
+        "Trecho de código ou encadeamento de referências que confirme essa montagem.",
+        "Interação para abrir o conteúdo completo da referência de tela e seguir suas fontes."
+      ],
+      "reason": "As imagens sustentam um ponto de entrada genérico no Atlas e a identidade do objeto documentado. Afirmar que atlas-route.ts ou atlas.tsx monta esse documento seria extrapolar a evidência visível."
+    }
+  ],
+  "findings": [
+    {
+      "id": "P04-F01",
+      "severity": "alta",
+      "imageIds": [
+        "G16",
+        "G18",
+        "G45"
+      ],
+      "observation": "Em G45, a área de decisão informa “A ação abaixo grava os arquivos listados neste projeto” e apresenta “Gravar arquivos revisados”, mas nenhum nome de arquivo ou caminho de destino está visível junto ao botão. “Responsabilidades e regras” e “Fontes e identidade” estão recolhidos. Em G16/G18, o documento inspecionado é atlas-route.ts, enquanto o alvo global continua atlas.",
+      "impact": "Ao conferir a gravação, P04 precisa reconstituir a relação entre arquivo inspecionado, escopo, alvo global e arquivos que serão escritos. Essa separação aumenta o esforço de leitura e o risco percebido de gravar no alcance errado; a captura não demonstra uma gravação errada.",
+      "recommendation": "Repetir imediatamente antes do botão um resumo legível do projeto, escopo, quantidade de arquivos e nomes dos destinos; permitir expandir os caminhos completos. Usar um rótulo específico, como “Gravar 3 arquivos em atlas”, quando essa informação corresponder à prévia.",
+      "kind": "observed"
+    },
+    {
+      "id": "P04-F02",
+      "severity": "média",
+      "imageIds": [
+        "G11",
+        "G12",
+        "G14",
+        "G25",
+        "G33",
+        "G57"
+      ],
+      "observation": "Informações que qualificam a evidência usam texto sensivelmente menor que o corpo: “Atualização da fonte Em dia / Prova Sem prova registrada” em G11/G33, os quatro metadados de G12 e os caminhos, hashes e identificadores de G14/G25/G57. Há quebras internas de segmentos e longos blocos monoespaçados. O título principal permanece muito mais fácil de ler.",
+      "impact": "Para o perfil que evita letra pequena, a parte mais custosa de ler é justamente a que permite distinguir uma afirmação de sua prova e conferir a origem de uma ação. Pode ser necessário ampliar a visualização ou reler várias linhas; isso é uma consequência esperada, não um comportamento observado.",
+      "recommendation": "Dar aos estados de prova e atualização escala de leitura próxima à do corpo, separar visualmente rótulo e valor e apresentar primeiro um resumo humano. Manter identificadores completos em detalhe expansível ou copiável, sem reduzir sua fonte para fazê-los caber. Verificar contraste e ampliação em avaliação interativa.",
+      "kind": "observed"
+    },
+    {
+      "id": "P04-F03",
+      "severity": "média",
+      "imageIds": [
+        "G18",
+        "G37",
+        "G41"
+      ],
+      "observation": "O seletor “Escopo” de G18 e o campo “Origem da mudança” de G37/G41 exibem apenas o começo de caminhos longos. Em G41, o nome final do objeto não fica visível antes de “Comparar revisões”. Os campos de revisão também não permitem conferir toda a sequência no quadro mostrado.",
+      "impact": "P04 consegue reconhecer o prefixo do projeto, mas não confirmar pelo campo a parte final que distingue um arquivo de outro. A preferência por teclado não resolve essa limitação visual por si só; deslocamento do cursor ou leitura integral desses campos não foram testados.",
+      "recommendation": "Mostrar nome final do objeto e diretório pai em uma linha de resumo abaixo do campo, com caminho integral expansível e acessível por teclado. Para revisões, oferecer identificador abreviado explícito acompanhado de acesso ao valor completo. Não depender apenas de tooltip por mouse.",
+      "kind": "observed"
+    },
+    {
+      "id": "P04-F04",
+      "severity": "média",
+      "imageIds": [
+        "G47"
+      ],
+      "observation": "A prévia reaberta mostra “A operação não foi confirmada. Confira o motivo antes de continuar”, mantém “Motivo registrado” recolhido e apresenta o mesmo botão azul “Criar sessão com contexto”. A captura não mostra a causa nem um próximo passo específico de recuperação.",
+      "impact": "A ação mais saliente convida a repetir a operação antes de tornar legível a informação que explica por que ela não foi confirmada. Para P04, isso reduz a previsibilidade: não fica claro se precisa corrigir algo ou somente tentar novamente. Não há evidência de duplicação ou nova execução.",
+      "recommendation": "Exibir o motivo resumido e a ação necessária no próprio bloco de resultado; reservar o acordeão para detalhes. Se a ação for uma repetição, usar rótulo correspondente e indicar se alguma correção precisa ocorrer antes.",
+      "kind": "observed"
+    },
+    {
+      "id": "P04-F05",
+      "severity": "média",
+      "imageIds": [
+        "G15",
+        "G18",
+        "G24",
+        "G36"
+      ],
+      "observation": "Nas capturas de 390 × 900, o primeiro fato de G15 começa apenas na parte inferior; em G36, o primeiro cartão de fato está quase todo abaixo do limite visível. Em G18, o documento começa depois do cabeçalho, do caminho, do seletor e das ações. G24 conserva boa leitura do checkpoint, mas a ação da próxima sessão fica fora do quadro mostrado.",
+      "impact": "Cabeçalhos, resumos e controles competem com a leitura do conteúdo. P04 vê pouco da evidência por quadro e precisa manter o contexto entre áreas distantes. A quantidade real de rolagens ou movimentos de foco não pode ser medida aqui.",
+      "recommendation": "Reduzir repetições e agrupar totais e filtros em resumos compactos que possam ser abertos, mantendo busca e estado atual visíveis. Priorizar o início da evidência no primeiro quadro. Obter espaço pela estrutura, preservando tamanho de texto e área dos controles.",
+      "kind": "observed"
+    },
+    {
+      "id": "P04-F06",
+      "severity": "média",
+      "imageIds": [
+        "G28",
+        "G29"
+      ],
+      "observation": "Em G29, “2 filtros ativos” aparece no controle recolhido e o estado vazio é intitulado “Nada registrado ainda”. O texto menor esclarece que nenhum recibo corresponde ao filtro. Os valores dos filtros e uma ação direta de limpá-los não estão visíveis.",
+      "impact": "A manchete favorece a interpretação de ausência de histórico, enquanto a explicação depende de uma segunda leitura e os filtros permanecem ocultos. P04 pode procurar operações em outra área ou duvidar do registro em vez de ajustar o recorte.",
+      "recommendation": "Trocar a manchete por “Nenhuma operação corresponde aos filtros”, mostrar os valores ativos como resumo legível e oferecer “Limpar filtros” no próprio estado vazio.",
+      "kind": "observed"
+    },
+    {
+      "id": "P04-F08",
+      "severity": "média",
+      "imageIds": [
+        "G04",
+        "G07",
+        "G09",
+        "G20",
+        "G24",
+        "G45",
+        "G47"
+      ],
+      "observation": "Há contornos visuais de foco em controles, títulos e grupos de ação, incluindo o seletor de G04, o título de G20/G24 e a área de gravação de G45. As imagens não mostram a sequência de foco, sua origem ou o comportamento ao abrir e fechar painéis.",
+      "impact": "Os sinais visuais são promissores para P04, mas não sustentam a conclusão de que as tarefas podem ser completadas por teclado. Esta é uma lacuna de verificação, não um defeito funcional demonstrado.",
+      "recommendation": "Completar uma sessão real só com teclado, verificando ordem e visibilidade do foco, acionamento dos seletores e acordeões, chegada aos resultados e retorno ao acionador após fechar um painel; repetir em viewport estreito e com ampliação. Preservar os contornos já visíveis.",
+      "kind": "sample_gap"
+    },
+    {
+      "id": "P04-F07",
+      "severity": "baixa",
+      "imageIds": [
+        "G08",
+        "G09",
+        "G14"
+      ],
+      "observation": "Nos estados mostrados, quadros internos do mapa/lista deixam partes de cartões fora da área útil: G09 mostra porções de dois cartões sem seus nomes; G14 corta atlas.tsx; em G08, com “Lista” selecionada, há um objeto completo entre fragmentos acima e abaixo. As pistas “objetos acima” e “objeto abaixo” ajudam a reconhecer o recorte.",
+      "impact": "Mesmo com a pista de continuidade, P04 precisa reconstruir a relação entre os nomes e as conexões ao alternar a região examinada. O modo Lista oferece menos ganho de varredura visual do que o rótulo sugere nesses estados.",
+      "recommendation": "No modo Lista, favorecer linhas de objetos com nome sempre visível e um contêiner de leitura previsível; no mapa, evitar apresentar a metade sem título de um cartão como principal informação visível. Manter as pistas de conteúdo fora do quadro.",
+      "kind": "observed"
+    }
+  ],
+  "ratings": {
+    "orientation": {
+      "score": 3,
+      "reason": "Títulos, seleção de seção e caminhos orientam; projeto, escopo, objeto e alvo exigem aprender distinções próprias do Atlas."
+    },
+    "findability": {
+      "score": 3,
+      "reason": "Busca, perguntas e entrada por tela são claras. O material aberto mostra pistas, mas não permite validar a localização das duas implementações pedidas."
+    },
+    "actionClarity": {
+      "score": 3,
+      "reason": "Prévia, gravação e comprovante têm rótulos úteis; faltam resumo do destino junto à gravação e recuperação explícita na operação não confirmada."
+    },
+    "hierarchyAndPolish": {
+      "score": 4,
+      "reason": "Títulos fortes, cartões consistentes, agrupamentos e contornos de foco produzem boa organização visual; o viewport estreito perde eficiência por excesso de conteúdo introdutório."
+    },
+    "legibility": {
+      "score": 3,
+      "reason": "Corpo e títulos são confortáveis; qualificadores de evidência, hashes e caminhos são pequenos ou fragmentados. Contraste numérico, zoom e reflow não foram medidos."
+    }
+  },
+  "priorities": [
+    {
+      "rank": 1,
+      "findingIds": [
+        "P04-F01",
+        "P04-F04"
+      ],
+      "priority": "Tornar o momento de agir conferível: projeto, escopo, arquivos/destinos e motivo da recusa visíveis junto à ação correspondente."
+    },
+    {
+      "rank": 2,
+      "findingIds": [
+        "P04-F02",
+        "P04-F03"
+      ],
+      "priority": "Elevar o conforto de leitura da evidência e identificar objetos completos sem depender de letra pequena, final de campo oculto ou tooltip de mouse."
+    },
+    {
+      "rank": 3,
+      "findingIds": [
+        "P04-F05",
+        "P04-F06",
+        "P04-F07"
+      ],
+      "priority": "Priorizar resultados no viewport estreito, explicitar filtros e reduzir reconstrução de contexto em quadros internos."
+    }
+  ],
+  "verdict": "O Atlas transmite organização e apresenta bons sinais de cuidado com foco e distinção entre leitura, prévia e operação confirmada. Para P04, a fricção principal está na conferência dos detalhes: evidência pequena, caminhos incompletos e grande distância visual entre contexto e ação. Eu o consideraria promissor para exploração guiada, com correções de leitura e revisão antes de tratá-lo como confortável para uso contínuo em viewport estreito. Acesso completo por teclado e sucesso nas duas tarefas permanecem não verificáveis nesta amostra; este relatório não constitui aceite.",
+  "liveInteraction": false,
+  "humanParticipant": false,
+  "taskTimingMeasured": false,
+  "limits": [
+    "Somente briefing, review-index.json e capturas em screens foram usados como material da avaliação.",
+    "Inspeção estática: nenhum clique, fluxo real, teclado ou leitor de tela foi testado.",
+    "Sem medição de tempo humano, contraste numérico, tamanho CSS de fonte, zoom, reflow ou ordem de foco.",
+    "A ausência de prova nas capturas abertas não demonstra a ausência da capacidade no produto.",
+    "Sem aceite do responsável."
+  ],
+  "positiveObservations": [
+    {
+      "imageIds": [
+        "G04",
+        "G07",
+        "G09",
+        "G20",
+        "G24",
+        "G45",
+        "G47"
+      ],
+      "observation": "Contornos visuais salientes em seletor, títulos e áreas de ação; não provam origem ou sequência de foco."
+    },
+    {
+      "imageIds": [
+        "G06",
+        "G08"
+      ],
+      "observation": "O detalhamento de contexto separa projeto, escopo, alvo e revisão; o painel de objeto informa que inspecionar mantém o alvo atual e oferece mudança explícita."
+    },
+    {
+      "imageIds": [
+        "G20",
+        "G24",
+        "G25"
+      ],
+      "observation": "Memória distingue checkpoint, memória atual e origem registrada; informa que o caminho da coleção não identifica o arquivo do checkpoint."
+    },
+    {
+      "imageIds": [
+        "G28",
+        "G57"
+      ],
+      "observation": "Atividade distingue abrir registro de executar. G57 informa que arquivos já gravados permanecem após descartar a prévia e que publicação no Git é uma etapa separada."
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r21-native-quality-independent-review",
+  "reviewer": "/root/atlas_r18_review",
+  "observedAt": "2026-12-02T00:58:17.802565+00:00",
+  "status": "PASS",
+  "qualification": "PASS_NATIVE_QUALITY_ONLY",
+  "qualified": true,
+  "source": "07e703e7126dd068eef618360f0d9e2280cf28ee",
+  "sourceTree": "efd6bc844bd46e34037a05b9e897d6036907d410",
+  "sourceParents": [
+    "ace4a20179d7fc0142ecd71318e28548eb83c4af",
+    "03b2c8e3ee52d21ba9867ed759a3928492c494c7"
+  ],
+  "snapshot": "2e1b57e20b88e35d92ab289cca8a215f21428f4f",
+  "snapshotTree": "0ffeb8a90ad544655c68dbc1f63a5f52a262970e",
+  "snapshotDirectParentVerified": true,
+  "snapshotChangedPaths": [
+    ".ci-run.json"
+  ],
+  "request": {
+    "package": "core",
+    "directory": "packages/core",
+    "packageSelector": "packages/core",
+    "runner": "bun",
+    "env": {},
+    "args": [
+      "./test/atlas-quality.test.ts",
+      "--timeout",
+      "900000"
+    ]
+  },
+  "requestExactUnfiltered": true,
+  "runID": 46781689424,
+  "jobID": 143121227863,
+  "runURL": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46781689424",
+  "runAttempt": 1,
+  "runConclusion": "success",
+  "jobConclusion": "success",
+  "testStepConclusion": "success",
+  "workflowCleanup": {
+    "jobID": 143124823409,
+    "conclusion": "success",
+    "purpose": "Delete the snapshot branch"
+  },
+  "sourceBinding": {
+    "path": "/workspace/scratch/2d1e0de37a31/r21-native-quality-binding.json",
+    "bytes": 1627,
+    "sha256": "ac8288cefc078f424ec8508433ea540bf3f9cf290fbe12d42a1171306e7b088f"
+  },
+  "terminalApi": {
+    "path": "/workspace/scratch/2d1e0de37a31/r21-native-quality-api-terminal.json",
+    "bytes": 6157,
+    "sha256": "bd2e74fcc2b323652764ae969dee71d9fea423cd1ea83479aceb8c16f2baa544"
+  },
+  "log": {
+    "path": "/workspace/scratch/2d1e0de37a31/r21-native-quality-job.log",
+    "bytes": 423911,
+    "sha256": "1c95fc08473394c9a3a0b0592b586c5d621722bef3e6b5697dde14fa44b106e6",
+    "characters": 412631,
+    "apiDecodedCharacters": 412631,
+    "lines": 3076,
+    "capturedCompletelyAsReturned": true
+  },
+  "nativeTypecheck": {
+    "status": "PASS",
+    "command": "npm run typecheck",
+    "underlyingCommand": "tsc -b",
+    "directory": "modules/atlas",
+    "start": {
+      "line": 806,
+      "text": "2026-12-02T00:47:49.6406020Z atlas quality stage: typecheck",
+      "body": "atlas quality stage: typecheck"
+    },
+    "nextStage": {
+      "line": 811,
+      "text": "2026-12-02T00:48:01.1523661Z atlas quality stage: baseline",
+      "body": "atlas quality stage: baseline"
+    },
+    "basis": "Required typecheck stage completed before baseline; the wrapper asserts exit zero and no truncated command output and its terminal test passed."
+  },
+  "guards": {
+    "passed": 13,
+    "failed": 0,
+    "items": [
+      {
+        "name": "godfile-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 872,
+          "text": "2026-12-02T00:48:01.4321495Z godfile-guard: OK — 1047 source file(s) (968 packages + 79 harness), tracked AND untracked, all within the 600-LOC hard ceiling or an authorized bounded waiver (target 400).",
+          "body": "godfile-guard: OK — 1047 source file(s) (968 packages + 79 harness), tracked AND untracked, all within the 600-LOC hard ceiling or an authorized bounded waiver (target 400)."
+        }
+      },
+      {
+        "name": "layer-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 878,
+          "text": "2026-12-02T00:48:02.5659783Z layer-guard: OK — 15 packages ranked + acyclic, 0 layer inversions (manifest ∪ source imports); surface constants 16/30 (6 governance + 10 read) ≡ bound legs.",
+          "body": "layer-guard: OK — 15 packages ranked + acyclic, 0 layer inversions (manifest ∪ source imports); surface constants 16/30 (6 governance + 10 read) ≡ bound legs."
+        }
+      },
+      {
+        "name": "reference-model-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 884,
+          "text": "2026-12-02T00:48:03.3203824Z reference-model-guard: OK — 38 declared reference model(s) carrying 115 value export(s) with no production caller; 4 of them type-reachable (declarations live, code inert). Ledger ≡ tree, in both directions.",
+          "body": "reference-model-guard: OK — 38 declared reference model(s) carrying 115 value export(s) with no production caller; 4 of them type-reachable (declarations live, code inert). Ledger ≡ tree, in both directions."
+        }
+      },
+      {
+        "name": "spec-conformance-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 893,
+          "text": "2026-12-02T00:48:03.9841886Z spec-conformance-guard: OK — surface pinned (6 tools / 3 governed doors / 10 read-surface doors, disjoint), 1375 files drift-free, whole-file digest pins fresh (tls, mem, authoring).",
+          "body": "spec-conformance-guard: OK — surface pinned (6 tools / 3 governed doors / 10 read-surface doors, disjoint), 1375 files drift-free, whole-file digest pins fresh (tls, mem, authoring)."
+        }
+      },
+      {
+        "name": "id-integrity",
+        "status": "PASS",
+        "evidence": {
+          "line": 899,
+          "text": "2026-12-02T00:48:04.4405330Z id-integrity: OK — 409 corpus files; 2246 ids uniquely defined, 0 duplicates (706 REQ, 1075 SCN, 186 INV, 142 PROP, 137 WP); 3147 strict links resolve (0 ratcheted); 1180 bare-path citations resolved but NOT existence-asserted; 2153 id citations + 142 <a id> anchors resolve (0 dangling); 0/706 REQ and 0/731 non-held-out SCN consumed by a WP.",
+          "body": "id-integrity: OK — 409 corpus files; 2246 ids uniquely defined, 0 duplicates (706 REQ, 1075 SCN, 186 INV, 142 PROP, 137 WP); 3147 strict links resolve (0 ratcheted); 1180 bare-path citations resolved but NOT existence-asserted; 2153 id citations + 142 <a id> anchors resolve (0 dangling); 0/706 REQ and 0/731 non-held-out SCN consumed by a WP."
+        }
+      },
+      {
+        "name": "command-doc-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 2360,
+          "text": "2026-12-02T00:48:04.8515194Z command-doc-guard: OK — 45 shipped command(s) (init, query, emit, reconcile, doctor, mine, node, link, promote, hold, release, propose, proposals, decide, interview, answer, own, relations, negations, transitions, transition, test-vacuities, test-vacuity, verify-fact, verify-store, derive-relations, anchors, slots, draft, check, memory-emit, memory-recall, memory-header, memory-awareness, memory-orientation, budget, territories, export, import, territory, own-export, repair, migrate-layout, respawn, decay), 45 reference page(s) under docs/reference/commands, 45 row(s) in the README.md command table, and a transport-parity region agreeing on 6 governance + 10 read + 2 parallel-path advertised tool(s), plus 27 CLI-only command(s). Correspondence holds in all three directions. Existence only — whether a page is worth reading is a human job and is not claimed here.",
+          "body": "command-doc-guard: OK — 45 shipped command(s) (init, query, emit, reconcile, doctor, mine, node, link, promote, hold, release, propose, proposals, decide, interview, answer, own, relations, negations, transitions, transition, test-vacuities, test-vacuity, verify-fact, verify-store, derive-relations, anchors, slots, draft, check, memory-emit, memory-recall, memory-header, memory-awareness, memory-orientation, budget, territories, export, import, territory, own-export, repair, migrate-layout, respawn, decay), 45 reference page(s) under docs/reference/commands, 45 row(s) in the README.md command table, and a transport-parity region agreeing on 6 governance + 10 read + 2 parallel-path advertised tool(s), plus 27 CLI-only command(s). Correspondence holds in all three directions. Existence only — whether a page is worth reading is a human job and is not claimed here."
+        }
+      },
+      {
+        "name": "wiring-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 2366,
+          "text": "2026-12-02T00:48:05.5341449Z wiring-guard: OK — 14 package(s); 4 with no runtime importer (cli, contracts, e2e-blackbox, mcp-server), each declared in the README.md ledger. Membership only — WHY a package is unreached is a human job and is not claimed here.",
+          "body": "wiring-guard: OK — 14 package(s); 4 with no runtime importer (cli, contracts, e2e-blackbox, mcp-server), each declared in the README.md ledger. Membership only — WHY a package is unreached is a human job and is not claimed here."
+        }
+      },
+      {
+        "name": "adr-citation-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 2372,
+          "text": "2026-12-02T00:48:05.7926354Z adr-citation-guard: OK — 1547 `ADR-<NNNN>` citation(s) across 1391 file(s) (426 docs/**/*.md + 965 packages/**/*.ts), naming 22 distinct ADR(s); all resolve into an index of 22 under docs/adr.",
+          "body": "adr-citation-guard: OK — 1547 `ADR-<NNNN>` citation(s) across 1391 file(s) (426 docs/**/*.md + 965 packages/**/*.ts), naming 22 distinct ADR(s); all resolve into an index of 22 under docs/adr."
+        }
+      },
+      {
+        "name": "req-clause-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 2635,
+          "text": "2026-12-02T00:48:06.0580732Z req-clause-guard: OK — every evaluable REQ's normative-clause still occurs in the invariant it cites.",
+          "body": "req-clause-guard: OK — every evaluable REQ's normative-clause still occurs in the invariant it cites."
+        }
+      },
+      {
+        "name": "ears-coamend-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 2641,
+          "text": "2026-12-02T00:48:06.2924182Z ears-coamend-guard: OK — 706 REQ blocks; every normative-clause changed since 20d724ee co-amended its EARS phrase.",
+          "body": "ears-coamend-guard: OK — 706 REQ blocks; every normative-clause changed since 20d724ee co-amended its EARS phrase."
+        }
+      },
+      {
+        "name": "doc-transcript-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 2831,
+          "text": "2026-12-02T00:48:15.4727722Z doc-transcript-guard: OK — every re-runnable transcript matches the built binary line for line.",
+          "body": "doc-transcript-guard: OK — every re-runnable transcript matches the built binary line for line."
+        }
+      },
+      {
+        "name": "service-gate-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 2837,
+          "text": "2026-12-02T00:48:15.6402062Z service-gate-guard: OK — 370 source files scanned, no network transport. The only transport is StdioServerTransport (stdio: no network surface, no session, no remote principal).",
+          "body": "service-gate-guard: OK — 370 source files scanned, no network transport. The only transport is StdioServerTransport (stdio: no network surface, no session, no remote principal)."
+        }
+      },
+      {
+        "name": "own-snapshot-guard",
+        "status": "PASS",
+        "evidence": {
+          "line": 2843,
+          "text": "2026-12-02T00:48:15.8806160Z own-snapshot-guard: OK — 1 Genesis unit(s), 2 static Own file(s), source blobs fresh. Snapshot facts/units/blobs exactly recompose committed skills.",
+          "body": "own-snapshot-guard: OK — 1 Genesis unit(s), 2 static Own file(s), source blobs fresh. Snapshot facts/units/blobs exactly recompose committed skills."
+        }
+      }
+    ]
+  },
+  "counts": {
+    "nativeFiles": {
+      "passed": 596,
+      "skipped": 2,
+      "failed": 0,
+      "total": 598
+    },
+    "nativeTests": {
+      "passed": 4593,
+      "skipped": 17,
+      "todo": 3,
+      "failed": 0,
+      "total": 4613
+    },
+    "outerBun": {
+      "passed": 1,
+      "failed": 0,
+      "assertions": 80,
+      "tests": 1,
+      "files": 1
+    }
+  },
+  "suiteEvidence": {
+    "files": {
+      "line": 3042,
+      "text": "2026-12-02T00:53:42.1904530Z  Test Files  596 passed | 2 skipped (598)",
+      "body": "Test Files  596 passed | 2 skipped (598)"
+    },
+    "tests": {
+      "line": 3043,
+      "text": "2026-12-02T00:53:42.1905349Z       Tests  4593 passed | 17 skipped | 3 todo (4613)",
+      "body": "Tests  4593 passed | 17 skipped | 3 todo (4613)"
+    },
+    "outerPass": {
+      "line": 2934,
+      "text": "2026-12-02T00:53:42.1572131Z (pass) hosted standalone Atlas quality lane [382217.04ms]",
+      "body": "(pass) hosted standalone Atlas quality lane [382217.04ms]"
+    },
+    "outerCounts": [
+      {
+        "line": 2936,
+        "text": "2026-12-02T00:53:42.1572404Z  1 pass",
+        "body": "1 pass"
+      },
+      {
+        "line": 2937,
+        "text": "2026-12-02T00:53:42.1572574Z  0 fail",
+        "body": "0 fail"
+      },
+      {
+        "line": 2938,
+        "text": "2026-12-02T00:53:42.1572748Z  80 expect() calls",
+        "body": "80 expect() calls"
+      }
+    ],
+    "nativeDurationSeconds": 325.6,
+    "outerNamedTestDurationMs": 382217.04
+  },
+  "commandStages": [
+    {
+      "line": 784,
+      "text": "2026-12-02T00:47:19.9228701Z atlas quality stage: snapshot",
+      "body": "atlas quality stage: snapshot"
+    },
+    {
+      "line": 786,
+      "text": "2026-12-02T00:47:19.9569230Z atlas quality stage: history",
+      "body": "atlas quality stage: history"
+    },
+    {
+      "line": 788,
+      "text": "2026-12-02T00:47:19.9646665Z atlas quality stage: history-fetch",
+      "body": "atlas quality stage: history-fetch"
+    },
+    {
+      "line": 791,
+      "text": "2026-12-02T00:47:45.7126126Z atlas quality stage: history-complete",
+      "body": "atlas quality stage: history-complete"
+    },
+    {
+      "line": 793,
+      "text": "2026-12-02T00:47:45.7162519Z atlas quality stage: install",
+      "body": "atlas quality stage: install"
+    },
+    {
+      "line": 806,
+      "text": "2026-12-02T00:47:49.6406020Z atlas quality stage: typecheck",
+      "body": "atlas quality stage: typecheck"
+    },
+    {
+      "line": 811,
+      "text": "2026-12-02T00:48:01.1523661Z atlas quality stage: baseline",
+      "body": "atlas quality stage: baseline"
+    },
+    {
+      "line": 813,
+      "text": "2026-12-02T00:48:01.2153026Z atlas quality stage: godfile-guard",
+      "body": "atlas quality stage: godfile-guard"
+    },
+    {
+      "line": 873,
+      "text": "2026-12-02T00:48:01.4322379Z atlas quality stage: layer-guard",
+      "body": "atlas quality stage: layer-guard"
+    },
+    {
+      "line": 879,
+      "text": "2026-12-02T00:48:02.5660713Z atlas quality stage: reference-model-guard",
+      "body": "atlas quality stage: reference-model-guard"
+    },
+    {
+      "line": 886,
+      "text": "2026-12-02T00:48:03.3206700Z atlas quality stage: spec-conformance-guard",
+      "body": "atlas quality stage: spec-conformance-guard"
+    },
+    {
+      "line": 894,
+      "text": "2026-12-02T00:48:03.9842854Z atlas quality stage: id-integrity",
+      "body": "atlas quality stage: id-integrity"
+    },
+    {
+      "line": 2355,
+      "text": "2026-12-02T00:48:04.4983766Z atlas quality stage: command-doc-guard",
+      "body": "atlas quality stage: command-doc-guard"
+    },
+    {
+      "line": 2361,
+      "text": "2026-12-02T00:48:04.8518685Z atlas quality stage: wiring-guard",
+      "body": "atlas quality stage: wiring-guard"
+    },
+    {
+      "line": 2367,
+      "text": "2026-12-02T00:48:05.5342384Z atlas quality stage: adr-citation-guard",
+      "body": "atlas quality stage: adr-citation-guard"
+    },
+    {
+      "line": 2375,
+      "text": "2026-12-02T00:48:05.7931393Z atlas quality stage: req-clause-guard",
+      "body": "atlas quality stage: req-clause-guard"
+    },
+    {
+      "line": 2636,
+      "text": "2026-12-02T00:48:06.0581170Z atlas quality stage: ears-coamend-guard",
+      "body": "atlas quality stage: ears-coamend-guard"
+    },
+    {
+      "line": 2642,
+      "text": "2026-12-02T00:48:06.2924771Z atlas quality stage: doc-transcript-guard",
+      "body": "atlas quality stage: doc-transcript-guard"
+    },
+    {
+      "line": 2832,
+      "text": "2026-12-02T00:48:15.4728155Z atlas quality stage: service-gate-guard",
+      "body": "atlas quality stage: service-gate-guard"
+    },
+    {
+      "line": 2838,
+      "text": "2026-12-02T00:48:15.6403152Z atlas quality stage: own-snapshot-guard",
+      "body": "atlas quality stage: own-snapshot-guard"
+    },
+    {
+      "line": 2844,
+      "text": "2026-12-02T00:48:15.8806686Z atlas quality stage: vitest",
+      "body": "atlas quality stage: vitest"
+    }
+  ],
+  "commandOutputCompleteness": {
+    "status": "PASS",
+    "basis": "The selected wrapper checks stdoutTruncated, stderrTruncated and outputTruncated for every nested command; terminal named test passed.",
+    "commandCount": 21,
+    "perStreamMaximumBytes": 4194304
+  },
+  "baseline": {
+    "source": "2e1b57e20b88e35d92ab289cca8a215f21428f4f",
+    "prefix": "modules/atlas",
+    "tree": "78aee3ecc4d05e3171559e708154ec2d333a9a96",
+    "base": "20d724ee0b773ee7adc7c9f2bae2445163a4e4ad"
+  },
+  "omni": {
+    "status": "PASS",
+    "scope": "declared",
+    "nonce": "d52800939a80e12806f0d96295c14579",
+    "nonceMatchesExportedRunValue": true,
+    "declaringTests": 1,
+    "declaringFile": "test/atlas-quality.test.ts",
+    "spawns": 21,
+    "delegations": 0,
+    "evidence": {
+      "line": 3047,
+      "text": "2026-12-02T00:53:42.1907117Z omni positive control [d52800939a80e12806f0d96295c14579]: pass (declared: 1 test(s) in test/atlas-quality.test.ts); 21 omni spawn(s), 0 delegated.",
+      "body": "omni positive control [d52800939a80e12806f0d96295c14579]: pass (declared: 1 test(s) in test/atlas-quality.test.ts); 21 omni spawn(s), 0 delegated."
+    },
+    "exportedNonce": {
+      "line": 771,
+      "text": "2026-12-02T00:47:18.9445605Z   ORCHESTRA_OMNI_CONTROL_NONCE: d52800939a80e12806f0d96295c14579",
+      "body": "ORCHESTRA_OMNI_CONTROL_NONCE: d52800939a80e12806f0d96295c14579"
+    },
+    "exportedScope": {
+      "line": 773,
+      "text": "2026-12-02T00:47:18.9446209Z   ORCHESTRA_OMNI_CONTROL: declared",
+      "body": "ORCHESTRA_OMNI_CONTROL: declared"
+    }
+  },
+  "newCaseReview": {
+    "path": "/workspace/scratch/2d1e0de37a31/r21-native-quality-cases.json",
+    "bytes": 3251,
+    "sha256": "de257e9061c279c3f227f4d6233e8e7f1ef5b6d07a2e515a54cb0053bd9e6e31"
+  },
+  "newCases": {
+    "addedCount": 5,
+    "indexReadCases": 8,
+    "previousIndexReadCases": 3,
+    "existingVerificationCasesStrengthened": 2,
+    "nativePassedDeltaFromR5": 5,
+    "r5Passed": 4588,
+    "r21Passed": 4593,
+    "individualCaseVerdictsPrinted": false,
+    "executionBasis": "Source case inventory plus the complete unfiltered native-suite PASS. Reporter=dot supplies aggregate verdicts, not per-case trace records."
+  },
+  "artifacts": [],
+  "artifactInterpretation": "The native-quality wrapper does not produce the separate generated-boundary qualification artifact.",
+  "blockers": [],
+  "limits": [
+    "Qualifies the standalone Atlas typecheck, 13 native guards, native suite and declared Omni process control for this immutable Linux source/snapshot.",
+    "It does not qualify generated-boundary byte freshness or promotion; those use the producer artifact and the later build/read-manifest run.",
+    "It does not constitute the separate combined app/Core/E2E type gate.",
+    "Native suite skipped and todo counts remain explicit: 2 skipped files, 17 skipped tests and 3 todo tests are not passes.",
+    "The full log preserves nested stderr diagnostics; a PASS is not a claim that stderr was empty.",
+    "This is not performance, bitmap usefulness, production-corpus memory headroom, C05 or human UX certification.",
+    "No overall qualification of every unrelated upstream dev change is inferred from this Atlas lane."
+  ],
+  "localProductOrTestsExecuted": false,
+  "localTypechecksExecuted": false,
+  "repositoryEditedByReviewer": false,
+  "runsDispatchedByReviewer": 0,
+  "publishedByReviewer": false
+}

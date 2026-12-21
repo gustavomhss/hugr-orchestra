@@ -6,7 +6,7 @@ import { join, parse, sep } from "node:path"
 import { admitArtifacts, artifactNative } from "../script/artifact-fs"
 import type { ArtifactManifest } from "../script/artifact-fs"
 import type { ArtifactNative } from "../script/artifact-native"
-import { verifyCliArtifact } from "../../desktop/src/main/cli-artifacts"
+import { verifyCliArtifact } from "@orchestra/script/cli-artifact-integrity"
 
 const version = "boundary-test"
 const target = "linux-arm64"

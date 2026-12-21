@@ -10,6 +10,7 @@ const { PlatformProvider } = await import(solidDom("../src/context/platform.tsx"
 test("Sources shows a Jira failure only after accounts resolves, then clears it when the refresh succeeds", async () => {
   const [status, setStatus] = createSignal<readonly { source: string; connected: boolean; state?: string }[]>([])
   const [loading, setLoading] = createSignal(true)
+  const [unavailable, setUnavailable] = createSignal(false)
   const root = document.createElement("div")
   document.body.append(root)
   const dispose = render(
@@ -23,6 +24,7 @@ test("Sources shows a Jira failure only after accounts resolves, then clears it 
               return createComponent(AccountSourceList, {
                 status,
                 loading,
+                unavailable,
                 pressed: () => false,
                 busy: false,
                 choose: () => undefined,
@@ -37,6 +39,11 @@ test("Sources shows a Jira failure only after accounts resolves, then clears it 
   expect(root.textContent).not.toContain("Not connected")
 
   setLoading(false)
+  setUnavailable(true)
+  await Promise.resolve()
+  expect(root.querySelectorAll('[data-state="unavailable"]').length).toBe(11)
+  expect(root.textContent).not.toContain("Not connected")
+  setUnavailable(false)
   setStatus([{ source: "jira", connected: true, state: "failed" }])
   await Promise.resolve()
   expect(root.querySelector("[role=alert]")?.textContent).toBe("Saved, but the last refresh failed.")

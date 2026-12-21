@@ -38,7 +38,7 @@ export type Control = {
 
 export type Issue =
   | { code: "loose" | "branches" | "gate-empty" | "check-empty" | "checklist-invalid"; node: string }
-  | { code: "inject-empty" | "context-alone" | "human-unsupported"; node: string }
+  | { code: "inject-empty" | "context-alone"; node: string }
   | { code: "check-duplicate"; node: string; params: { id: string; other: string } }
   | { code: "check-repeated"; node: string; params: { id: string } }
   | { code: "phase-gap"; node: string; params: { phase: string } }
@@ -259,11 +259,7 @@ function workflowIssues(flow: Flow, skills: string[] | undefined): Issue[] {
         ? [{ code: "check-empty", node: node.id }]
         : []
     })
-  const empty: Issue[] = steps(flow).some((node) => node.type !== INJECT) ? [] : [{ code: "no-steps" }]
-  // Maestro cannot run a human step; documents made before it left the panel may still hold one.
-  const unsupported = flow.nodes
-    .filter((node) => node.type === HUMAN)
-    .map((node): Issue => ({ code: "human-unsupported", node: node.id }))
+  const empty: Issue[] = steps(flow).some((node) => node.type !== INJECT && node.type !== HUMAN) ? [] : [{ code: "no-steps" }]
   // An inject with neither text nor a file delivers nothing and stops the run.
   const contexts = flow.nodes
     .filter(
@@ -288,7 +284,6 @@ function workflowIssues(flow: Flow, skills: string[] | undefined): Issue[] {
     ...loose,
     ...branches,
     ...checks,
-    ...unsupported,
     ...contexts,
     ...alone,
     ...gone,

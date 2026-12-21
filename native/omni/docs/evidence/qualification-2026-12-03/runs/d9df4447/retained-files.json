@@ -1,0 +1,1936 @@
+{
+  "schema": "hugr-omni-retained-evidence-v1",
+  "sourceHead": "d9df4447a6d07c7193a946df435b7216928590e0",
+  "files": [
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "dist/npm/proofs/linux-x64-musl-bun-sdk.json",
+      "file": "sdk/linux-x64-musl-bun-sdk.json",
+      "bytes": 38569,
+      "sha256": "5551db1e303d4f4cc225f7525924705975b950611479594d8ba41f163d9a857e"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "dist/npm/proofs/linux-x64-musl-bun.json",
+      "file": "sdk/linux-x64-musl-bun.json",
+      "bytes": 2030,
+      "sha256": "7189281844ccb40fce40a8efa2e21681a195623c6e554b30caa8953e2948ca43"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "dist/npm/proofs/linux-x64-musl-node-sdk.json",
+      "file": "sdk/linux-x64-musl-node-sdk.json",
+      "bytes": 51556,
+      "sha256": "456e4fc09026a1c6796de3628099ea041fd406a535f4d6249cd47af26c9ee36b"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "dist/npm/proofs/linux-x64-musl-node.json",
+      "file": "sdk/linux-x64-musl-node.json",
+      "bytes": 2009,
+      "sha256": "3d803bb993fe58193876f1baffcfff0dcbe2b03876b191f687348bf8a7359f90"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "dist/omni/linux-x64-musl/proof.json",
+      "file": "build/linux-x64-musl.json",
+      "bytes": 1046,
+      "sha256": "327d379184b2d2c2bfcc264146f0b99ded7cf683bbf6a69a3a753fbc5ea0d2d1"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/bun/contract.stderr.log",
+      "file": "contracts/linux-x64-musl/bun/contract.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/bun/contract.stdout.log",
+      "file": "contracts/linux-x64-musl/bun/contract.stdout.log.txt",
+      "bytes": 1379,
+      "sha256": "c540d710773cd7c69f5358aafc4951449abe7b0da31ecbace0fe2142a113f0d4"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/bun/hardening.stderr.log",
+      "file": "contracts/linux-x64-musl/bun/hardening.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/bun/hardening.stdout.log",
+      "file": "contracts/linux-x64-musl/bun/hardening.stdout.log.txt",
+      "bytes": 1213,
+      "sha256": "d1cccbc687dbbf9680314c21fce7c2822f3c832c576d0fb21de4544f1df2b020"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/bun/idioms.stderr.log",
+      "file": "contracts/linux-x64-musl/bun/idioms.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/bun/idioms.stdout.log",
+      "file": "contracts/linux-x64-musl/bun/idioms.stdout.log.txt",
+      "bytes": 1852,
+      "sha256": "c85670e08c65f10f356e1262e1b19cdf611a47d55baa968d5acff0fc2c1a82dc"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/bun/receipt.json",
+      "file": "contracts/linux-x64-musl/bun/receipt.json",
+      "bytes": 13680,
+      "sha256": "a9660af2f73ce1dbe31fb4b124c79fc3f101057a6db37cab6804570c5bd190b8"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/bun/runtime-identity.cjs",
+      "file": "contracts/linux-x64-musl/bun/runtime-identity.cjs.txt",
+      "bytes": 307,
+      "sha256": "d2751772ef2922af585dedb7c82d2e2e0c5498df8b5a6b8bf499635e79d6aea0"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/bun/runtime-identity.stderr.log",
+      "file": "contracts/linux-x64-musl/bun/runtime-identity.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/bun/runtime-identity.stdout.log",
+      "file": "contracts/linux-x64-musl/bun/runtime-identity.stdout.log.txt",
+      "bytes": 129,
+      "sha256": "653da97547514c6caf9bf21c273cde5100806cb43fe2a6df94f57f669ade4170"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/inputs.json",
+      "file": "contracts/linux-x64-musl/inputs.json",
+      "bytes": 54336,
+      "sha256": "fab092f738360233ad256a47c9b3905e470b020787d1341580cfffc4804848fb"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node/contract.stderr.log",
+      "file": "contracts/linux-x64-musl/node/contract.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node/contract.stdout.log",
+      "file": "contracts/linux-x64-musl/node/contract.stdout.log.txt",
+      "bytes": 1379,
+      "sha256": "ab1194b0cd4d415c2e95c6aa850021bb1cfc8c02129ea6c73b2a94bd45d515d7"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node/hardening.stderr.log",
+      "file": "contracts/linux-x64-musl/node/hardening.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node/hardening.stdout.log",
+      "file": "contracts/linux-x64-musl/node/hardening.stdout.log.txt",
+      "bytes": 1214,
+      "sha256": "f61a65d159f2f534bff5f8146fe23694d3a3ea29e9ed2e1c3afd59caca03401c"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node/idioms.stderr.log",
+      "file": "contracts/linux-x64-musl/node/idioms.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node/idioms.stdout.log",
+      "file": "contracts/linux-x64-musl/node/idioms.stdout.log.txt",
+      "bytes": 1853,
+      "sha256": "4b1eb51074433bcf90fcce69719284a02affe8610dc1bb20743d06b6d363a5e7"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node/receipt.json",
+      "file": "contracts/linux-x64-musl/node/receipt.json",
+      "bytes": 17342,
+      "sha256": "83031a11bcf7aef9fc896b6807a105e44732b47a3740bdda80cf80bab90e1c65"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node/runtime-identity.cjs",
+      "file": "contracts/linux-x64-musl/node/runtime-identity.cjs.txt",
+      "bytes": 307,
+      "sha256": "d2751772ef2922af585dedb7c82d2e2e0c5498df8b5a6b8bf499635e79d6aea0"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node/runtime-identity.stderr.log",
+      "file": "contracts/linux-x64-musl/node/runtime-identity.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node/runtime-identity.stdout.log",
+      "file": "contracts/linux-x64-musl/node/runtime-identity.stdout.log.txt",
+      "bytes": 94,
+      "sha256": "2aa787ee758a8bf33b28a1e871dbf3fbf45da33000b76bb72d5da38d2900814d"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node/teeth.stderr.log",
+      "file": "contracts/linux-x64-musl/node/teeth.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node/teeth.stdout.log",
+      "file": "contracts/linux-x64-musl/node/teeth.stdout.log.txt",
+      "bytes": 2952,
+      "sha256": "7556bd547cb3bad99898a1e8d964e6c10bae0bbf9d4a9b32608cc12b37c1ccb9"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node24/contract.stderr.log",
+      "file": "contracts/linux-x64-musl/node24/contract.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node24/contract.stdout.log",
+      "file": "contracts/linux-x64-musl/node24/contract.stdout.log.txt",
+      "bytes": 1379,
+      "sha256": "cf685e92823d5f93ef0bd9e6d9207d71e1a987151bf299674a0ae7b97161f47f"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node24/idioms.stderr.log",
+      "file": "contracts/linux-x64-musl/node24/idioms.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node24/idioms.stdout.log",
+      "file": "contracts/linux-x64-musl/node24/idioms.stdout.log.txt",
+      "bytes": 1853,
+      "sha256": "4b1eb51074433bcf90fcce69719284a02affe8610dc1bb20743d06b6d363a5e7"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node24/receipt.json",
+      "file": "contracts/linux-x64-musl/node24/receipt.json",
+      "bytes": 11424,
+      "sha256": "fcbee281711eb615785ced0ac9a5d02319ecf3dce2dffc8fea4ca3983f45af1b"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node24/runtime-identity.cjs",
+      "file": "contracts/linux-x64-musl/node24/runtime-identity.cjs.txt",
+      "bytes": 307,
+      "sha256": "d2751772ef2922af585dedb7c82d2e2e0c5498df8b5a6b8bf499635e79d6aea0"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node24/runtime-identity.stderr.log",
+      "file": "contracts/linux-x64-musl/node24/runtime-identity.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/node24/runtime-identity.stdout.log",
+      "file": "contracts/linux-x64-musl/node24/runtime-identity.stdout.log.txt",
+      "bytes": 94,
+      "sha256": "e706154980f790a3893d762eba964f55e6b9ba18fdfae56167bc9139dc4e1af6"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/build-fixture.stderr.log",
+      "file": "contracts/linux-x64-musl/rust/build-fixture.stderr.log.txt",
+      "bytes": 252,
+      "sha256": "ce115281378261c8fca90c836cc53a14fbbc61c11b338f1e37a0c6048afc51e8"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/build-fixture.stdout.log",
+      "file": "contracts/linux-x64-musl/rust/build-fixture.stdout.log.txt",
+      "bytes": 2502,
+      "sha256": "ad3451c2988f6658d84d312e500934222d49d5a461922ec41b7ee2db9581b768"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/build-tests.stderr.log",
+      "file": "contracts/linux-x64-musl/rust/build-tests.stderr.log.txt",
+      "bytes": 1762,
+      "sha256": "73ca63999e08fa57d98c79db988672bac7d97dabff2ff5b3e58be7c29924cd87"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/build-tests.stdout.log",
+      "file": "contracts/linux-x64-musl/rust/build-tests.stdout.log.txt",
+      "bytes": 32403,
+      "sha256": "4149949ad7cfefef1f882c4f001d721f98e7e03e1b4a5f8a83ab616cb8dcf8b7"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/contract-list.stderr.log",
+      "file": "contracts/linux-x64-musl/rust/contract-list.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/contract-list.stdout.log",
+      "file": "contracts/linux-x64-musl/rust/contract-list.stdout.log.txt",
+      "bytes": 37,
+      "sha256": "d79229ee71d6457ab7e5bdf2aee53a3e447c57778e13eaf7be0495ccc8f30757"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/contract.stderr.log",
+      "file": "contracts/linux-x64-musl/rust/contract.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/contract.stdout.log",
+      "file": "contracts/linux-x64-musl/rust/contract.stdout.log.txt",
+      "bytes": 1479,
+      "sha256": "1a0e40c6adef80a16b415a4d4b34d988ff61735441406636a47c8ab3e7377cf3"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/core-list.stderr.log",
+      "file": "contracts/linux-x64-musl/rust/core-list.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/core-list.stdout.log",
+      "file": "contracts/linux-x64-musl/rust/core-list.stdout.log.txt",
+      "bytes": 11489,
+      "sha256": "accf08435a14a5736b66cbd533aa27ecde7b2a464b19ec1050d98cd958c4457b"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/core.stderr.log",
+      "file": "contracts/linux-x64-musl/rust/core.stderr.log.txt",
+      "bytes": 73,
+      "sha256": "26d68072c85826af17fb08ee5e5cc761556d5bd836f206f5174b7e18831842cb"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/core.stdout.log",
+      "file": "contracts/linux-x64-musl/rust/core.stdout.log.txt",
+      "bytes": 12619,
+      "sha256": "39a536081be36f6d335c19e090fe8ca25b8106b960f157eebdaa949874c0705d"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/receipt.json",
+      "file": "contracts/linux-x64-musl/rust/receipt.json",
+      "bytes": 28775,
+      "sha256": "02b4c950d636ad7119be5beccd5a20c8c9aa2ed7f0605d73fecff2876ab8e786"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/rust-sysroot.stderr.log",
+      "file": "contracts/linux-x64-musl/rust/rust-sysroot.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/rust-sysroot.stdout.log",
+      "file": "contracts/linux-x64-musl/rust/rust-sysroot.stdout.log.txt",
+      "bytes": 62,
+      "sha256": "3733bcb68423609178510c62261f6ca1a418fbbd2905edbe749e0c8e30d63a0b"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/rust-version.stderr.log",
+      "file": "contracts/linux-x64-musl/rust/rust-version.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/rust-version.stdout.log",
+      "file": "contracts/linux-x64-musl/rust/rust-version.stdout.log.txt",
+      "bytes": 197,
+      "sha256": "3651bb7bf121c5ec9dcbc66068a626637cd62140b7fef4e91ed3ce362155ad79"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/teeth-list.stderr.log",
+      "file": "contracts/linux-x64-musl/rust/teeth-list.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/teeth-list.stdout.log",
+      "file": "contracts/linux-x64-musl/rust/teeth-list.stdout.log.txt",
+      "bytes": 101,
+      "sha256": "86cf010bc30f1e9515631337365906c14061fb4a2c6da6a96a032822338adb96"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/teeth.stderr.log",
+      "file": "contracts/linux-x64-musl/rust/teeth.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/rust/teeth.stdout.log",
+      "file": "contracts/linux-x64-musl/rust/teeth.stdout.log.txt",
+      "bytes": 1560,
+      "sha256": "bc9628108c6adce5afeb52dde195fc25f7aa0d62099efd01bd6f280e5d5d2cfe"
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "qa/out/contracts/linux-x64-musl/verify/receipt.json",
+      "file": "contracts/linux-x64-musl/verify/receipt.json",
+      "bytes": 5745,
+      "sha256": "9586e96819fe30c09dad9db17125fd8ea6614d4ef6ca5c22ec50b0945628c4b0"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "dist/omni/linux-x64-gnu/proof.json",
+      "file": "build/linux-x64-gnu.json",
+      "bytes": 1145,
+      "sha256": "d52a44762a12ec6748e5e22729ab1ad977a3474a1c7f564f49813cca2bf9f9ac"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/rust-K6-omni.log",
+      "file": "full-qa/full/runner-output/rust-K6-omni.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/rust-QA-A-omni.log",
+      "file": "full-qa/full/runner-output/rust-QA-A-omni.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/rust-QA-A-std.log",
+      "file": "full-qa/full/runner-output/rust-QA-A-std.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/rust-QA-B-omni.log",
+      "file": "full-qa/full/runner-output/rust-QA-B-omni.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/rust-QA-B-std.log",
+      "file": "full-qa/full/runner-output/rust-QA-B-std.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/rust-QA-C-omni.log",
+      "file": "full-qa/full/runner-output/rust-QA-C-omni.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/rust-QA-D-omni.log",
+      "file": "full-qa/full/runner-output/rust-QA-D-omni.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/rust-QA-D-std.log",
+      "file": "full-qa/full/runner-output/rust-QA-D-std.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/rust-QA-E-omni.log",
+      "file": "full-qa/full/runner-output/rust-QA-E-omni.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/rust-QA-E-std.log",
+      "file": "full-qa/full/runner-output/rust-QA-E-std.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/ts-K6-omni.log",
+      "file": "full-qa/full/runner-output/ts-K6-omni.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/ts-QA-A-omni.log",
+      "file": "full-qa/full/runner-output/ts-QA-A-omni.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/ts-QA-A-std.log",
+      "file": "full-qa/full/runner-output/ts-QA-A-std.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/ts-QA-B-omni.log",
+      "file": "full-qa/full/runner-output/ts-QA-B-omni.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/ts-QA-B-std.log",
+      "file": "full-qa/full/runner-output/ts-QA-B-std.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/ts-QA-C-omni.log",
+      "file": "full-qa/full/runner-output/ts-QA-C-omni.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/ts-QA-D-omni.log",
+      "file": "full-qa/full/runner-output/ts-QA-D-omni.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/ts-QA-D-std.log",
+      "file": "full-qa/full/runner-output/ts-QA-D-std.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/ts-QA-E-omni.log",
+      "file": "full-qa/full/runner-output/ts-QA-E-omni.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/logs/ts-QA-E-std.log",
+      "file": "full-qa/full/runner-output/ts-QA-E-std.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/report.json",
+      "file": "full-qa/full/report.json",
+      "bytes": 749084,
+      "sha256": "d9a808c943c38224baafee40cc4d0be16e34812d617d6317e811c36a8eb19320"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/report.md",
+      "file": "full-qa/full/report.md",
+      "bytes": 3236,
+      "sha256": "df2b63c7755e60174f1c7d17e73830f37a25b7db6a77fc0310e3658ccb328745"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/stderr.log",
+      "file": "full-qa/full/stderr.log.txt",
+      "bytes": 1756,
+      "sha256": "55ce13e6339b09ef290dd6244efe5d36804678dbecbc48a8c5f8dd9059c304a6"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/full/stdout.log",
+      "file": "full-qa/full/stdout.log.txt",
+      "bytes": 3237,
+      "sha256": "9666cf75f0d0f9fb877c5d9eaf27b6dbec863b0f7e050778e1cc178fe5e04e39"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/rust-K6-omni.log",
+      "file": "full-qa/negative/runner-output/rust-K6-omni.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/rust-QA-A-omni.log",
+      "file": "full-qa/negative/runner-output/rust-QA-A-omni.log.txt",
+      "bytes": 47,
+      "sha256": "45fad20ad6e22f41ab47d30730fee0fddd6b7feb1e70348d68139946a29d6f66"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/rust-QA-A-std.log",
+      "file": "full-qa/negative/runner-output/rust-QA-A-std.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/rust-QA-B-omni.log",
+      "file": "full-qa/negative/runner-output/rust-QA-B-omni.log.txt",
+      "bytes": 47,
+      "sha256": "7d96708c910fa5978b43826842a5c4da120fe5c2fc8eece0f363d01c257200f9"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/rust-QA-B-std.log",
+      "file": "full-qa/negative/runner-output/rust-QA-B-std.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/rust-QA-C-omni.log",
+      "file": "full-qa/negative/runner-output/rust-QA-C-omni.log.txt",
+      "bytes": 47,
+      "sha256": "e59d2969dc25b68669263bafd2736941c2a23eedf97aae11363e78d9fc17405a"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/rust-QA-D-omni.log",
+      "file": "full-qa/negative/runner-output/rust-QA-D-omni.log.txt",
+      "bytes": 47,
+      "sha256": "e8fa8edd9ae50abd9994a1e0bb5bfc4587f8547a5b6f3dbe71f6e6d435e87b6b"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/rust-QA-D-std.log",
+      "file": "full-qa/negative/runner-output/rust-QA-D-std.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/rust-QA-E-omni.log",
+      "file": "full-qa/negative/runner-output/rust-QA-E-omni.log.txt",
+      "bytes": 47,
+      "sha256": "4c62268208232e1a5188f59d2fd9906aa6990d6f1d8cac2397f2a19d653ad170"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/rust-QA-E-std.log",
+      "file": "full-qa/negative/runner-output/rust-QA-E-std.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/ts-K6-omni.log",
+      "file": "full-qa/negative/runner-output/ts-K6-omni.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/ts-QA-A-omni.log",
+      "file": "full-qa/negative/runner-output/ts-QA-A-omni.log.txt",
+      "bytes": 42,
+      "sha256": "2500bac6248c199d17b6a38ac26c4b0d12a96263b4a6cd70819b0bdb20f123e9"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/ts-QA-A-std.log",
+      "file": "full-qa/negative/runner-output/ts-QA-A-std.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/ts-QA-B-omni.log",
+      "file": "full-qa/negative/runner-output/ts-QA-B-omni.log.txt",
+      "bytes": 42,
+      "sha256": "6ceeaabe89beaae89fef45497401b5fa4ad92363e4b454deea5d39eadf94b808"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/ts-QA-B-std.log",
+      "file": "full-qa/negative/runner-output/ts-QA-B-std.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/ts-QA-C-omni.log",
+      "file": "full-qa/negative/runner-output/ts-QA-C-omni.log.txt",
+      "bytes": 42,
+      "sha256": "ed49bf893481a90cb0b2e937c14080ab867b2a3ceef1e93c732cfb07295d6129"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/ts-QA-D-omni.log",
+      "file": "full-qa/negative/runner-output/ts-QA-D-omni.log.txt",
+      "bytes": 42,
+      "sha256": "725fc0dd4de1f1cc5b3cc49fc30a7c639cd9b4f66b041e984ac0364e253d3bdf"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/ts-QA-D-std.log",
+      "file": "full-qa/negative/runner-output/ts-QA-D-std.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/ts-QA-E-omni.log",
+      "file": "full-qa/negative/runner-output/ts-QA-E-omni.log.txt",
+      "bytes": 42,
+      "sha256": "65f7ec2ead93bc34f35d405fb42cf5a2676fac181ae22c3000617cc9217707c3"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/logs/ts-QA-E-std.log",
+      "file": "full-qa/negative/runner-output/ts-QA-E-std.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/report.json",
+      "file": "full-qa/negative/report.json",
+      "bytes": 257327,
+      "sha256": "a456cf9df1090548853e9a07f3bb1291a509732393fa0e146074e8ba83564821"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/report.md",
+      "file": "full-qa/negative/report.md",
+      "bytes": 3157,
+      "sha256": "3acf1f3d227720f44079943ea98d334181e7e5e81a65b60593873269efb32c06"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/stderr.log",
+      "file": "full-qa/negative/stderr.log.txt",
+      "bytes": 1191,
+      "sha256": "a5a69208dbfcad7a48402529f271a6ba18a667f038600601134e3abc6b105290"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/negative/stdout.log",
+      "file": "full-qa/negative/stdout.log.txt",
+      "bytes": 3158,
+      "sha256": "379e8199df7ae63c441f28bd3bfe9cb5e15116b141e973ee6ef0fa5bb95d4f90"
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "qa/out/qa-ci/receipt.json",
+      "file": "full-qa/receipt.json",
+      "bytes": 96244,
+      "sha256": "00b72258a33cae9620aaedcf9e4e8ec09c269ef8effe24aba911fb89fd483417"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "dist/npm/proofs/linux-arm64-musl-bun-sdk.json",
+      "file": "sdk/linux-arm64-musl-bun-sdk.json",
+      "bytes": 38595,
+      "sha256": "d564e13223710a2342f6aa0f859962a2683fe009099536864bb2cdcc692f54b2"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "dist/npm/proofs/linux-arm64-musl-bun.json",
+      "file": "sdk/linux-arm64-musl-bun.json",
+      "bytes": 2045,
+      "sha256": "c3d1b04d8cc9ff84f622ec4a2181c7900b8c69e3109ec470e1774482f500419e"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "dist/npm/proofs/linux-arm64-musl-node-sdk.json",
+      "file": "sdk/linux-arm64-musl-node-sdk.json",
+      "bytes": 51592,
+      "sha256": "0d0625a8ed7451649e82aa05ebc773db9158b4b568db7ef6a3f3d513be7a0dce"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "dist/npm/proofs/linux-arm64-musl-node.json",
+      "file": "sdk/linux-arm64-musl-node.json",
+      "bytes": 2033,
+      "sha256": "6caa1a8e2d6111f9f71fc897a87f75975769249c6fa25d070c72e8e4592a75f2"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "dist/omni/linux-arm64-musl/proof.json",
+      "file": "build/linux-arm64-musl.json",
+      "bytes": 1057,
+      "sha256": "fa639f767def3d8550ca9bf5706e250a88eb1f59c5839f1fba0a9c963b7f67d7"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/bun/contract.stderr.log",
+      "file": "contracts/linux-arm64-musl/bun/contract.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/bun/contract.stdout.log",
+      "file": "contracts/linux-arm64-musl/bun/contract.stdout.log.txt",
+      "bytes": 1379,
+      "sha256": "1467c62acbdfb216630292e5ca1d34c0d45375c1cdf3c072c273ad900e696607"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/bun/hardening.stderr.log",
+      "file": "contracts/linux-arm64-musl/bun/hardening.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/bun/hardening.stdout.log",
+      "file": "contracts/linux-arm64-musl/bun/hardening.stdout.log.txt",
+      "bytes": 1213,
+      "sha256": "d1cccbc687dbbf9680314c21fce7c2822f3c832c576d0fb21de4544f1df2b020"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/bun/idioms.stderr.log",
+      "file": "contracts/linux-arm64-musl/bun/idioms.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/bun/idioms.stdout.log",
+      "file": "contracts/linux-arm64-musl/bun/idioms.stdout.log.txt",
+      "bytes": 1852,
+      "sha256": "c85670e08c65f10f356e1262e1b19cdf611a47d55baa968d5acff0fc2c1a82dc"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/bun/receipt.json",
+      "file": "contracts/linux-arm64-musl/bun/receipt.json",
+      "bytes": 13697,
+      "sha256": "993687cd40377b2e2102fdead8916bc33d82ffadf5224b30f56208ca3a03b570"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/bun/runtime-identity.cjs",
+      "file": "contracts/linux-arm64-musl/bun/runtime-identity.cjs.txt",
+      "bytes": 307,
+      "sha256": "d2751772ef2922af585dedb7c82d2e2e0c5498df8b5a6b8bf499635e79d6aea0"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/bun/runtime-identity.stderr.log",
+      "file": "contracts/linux-arm64-musl/bun/runtime-identity.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/bun/runtime-identity.stdout.log",
+      "file": "contracts/linux-arm64-musl/bun/runtime-identity.stdout.log.txt",
+      "bytes": 131,
+      "sha256": "ba7f2759cc9f4f7485c97545e1cc3f87375f7d6e0a6bafbeb81622f99a1802eb"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/inputs.json",
+      "file": "contracts/linux-arm64-musl/inputs.json",
+      "bytes": 54336,
+      "sha256": "fab092f738360233ad256a47c9b3905e470b020787d1341580cfffc4804848fb"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node/contract.stderr.log",
+      "file": "contracts/linux-arm64-musl/node/contract.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node/contract.stdout.log",
+      "file": "contracts/linux-arm64-musl/node/contract.stdout.log.txt",
+      "bytes": 1379,
+      "sha256": "bfcd8c6dfd7f4a79f179ccde89691e4e98e8a45e22659787c73046cb9d327557"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node/hardening.stderr.log",
+      "file": "contracts/linux-arm64-musl/node/hardening.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node/hardening.stdout.log",
+      "file": "contracts/linux-arm64-musl/node/hardening.stdout.log.txt",
+      "bytes": 1214,
+      "sha256": "f61a65d159f2f534bff5f8146fe23694d3a3ea29e9ed2e1c3afd59caca03401c"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node/idioms.stderr.log",
+      "file": "contracts/linux-arm64-musl/node/idioms.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node/idioms.stdout.log",
+      "file": "contracts/linux-arm64-musl/node/idioms.stdout.log.txt",
+      "bytes": 1853,
+      "sha256": "4b1eb51074433bcf90fcce69719284a02affe8610dc1bb20743d06b6d363a5e7"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node/receipt.json",
+      "file": "contracts/linux-arm64-musl/node/receipt.json",
+      "bytes": 17375,
+      "sha256": "a9c78eedddd34bb3fd7aff4c609f95f16d5ed259bbbcd909330ba7c33b20e2fc"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node/runtime-identity.cjs",
+      "file": "contracts/linux-arm64-musl/node/runtime-identity.cjs.txt",
+      "bytes": 307,
+      "sha256": "d2751772ef2922af585dedb7c82d2e2e0c5498df8b5a6b8bf499635e79d6aea0"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node/runtime-identity.stderr.log",
+      "file": "contracts/linux-arm64-musl/node/runtime-identity.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node/runtime-identity.stdout.log",
+      "file": "contracts/linux-arm64-musl/node/runtime-identity.stdout.log.txt",
+      "bytes": 96,
+      "sha256": "c6a0d5a94f64f3be25b3b1ab1724f479dab3c8c43934a94a0fc01a75ffa52eb1"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node/teeth.stderr.log",
+      "file": "contracts/linux-arm64-musl/node/teeth.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node/teeth.stdout.log",
+      "file": "contracts/linux-arm64-musl/node/teeth.stdout.log.txt",
+      "bytes": 2952,
+      "sha256": "7556bd547cb3bad99898a1e8d964e6c10bae0bbf9d4a9b32608cc12b37c1ccb9"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node24/contract.stderr.log",
+      "file": "contracts/linux-arm64-musl/node24/contract.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node24/contract.stdout.log",
+      "file": "contracts/linux-arm64-musl/node24/contract.stdout.log.txt",
+      "bytes": 1379,
+      "sha256": "4d34254874d886001c8f41d7b46ae86dab706d6c32d12391a0ddaf6c02e0fd41"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node24/idioms.stderr.log",
+      "file": "contracts/linux-arm64-musl/node24/idioms.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node24/idioms.stdout.log",
+      "file": "contracts/linux-arm64-musl/node24/idioms.stdout.log.txt",
+      "bytes": 1853,
+      "sha256": "4b1eb51074433bcf90fcce69719284a02affe8610dc1bb20743d06b6d363a5e7"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node24/receipt.json",
+      "file": "contracts/linux-arm64-musl/node24/receipt.json",
+      "bytes": 11453,
+      "sha256": "1a7de06886cee1a7354ae6971e19b75c16db68b7f97f898d54ee0a476abe7a56"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node24/runtime-identity.cjs",
+      "file": "contracts/linux-arm64-musl/node24/runtime-identity.cjs.txt",
+      "bytes": 307,
+      "sha256": "d2751772ef2922af585dedb7c82d2e2e0c5498df8b5a6b8bf499635e79d6aea0"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node24/runtime-identity.stderr.log",
+      "file": "contracts/linux-arm64-musl/node24/runtime-identity.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/node24/runtime-identity.stdout.log",
+      "file": "contracts/linux-arm64-musl/node24/runtime-identity.stdout.log.txt",
+      "bytes": 96,
+      "sha256": "27608391e6877f14044bb0b3bdac49236521e798c244be50ffc1a2e3dcf26f3b"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/build-fixture.stderr.log",
+      "file": "contracts/linux-arm64-musl/rust/build-fixture.stderr.log.txt",
+      "bytes": 252,
+      "sha256": "70908f0c9da339a044df26318e6a9b1476b0ec7b6a7402101c9a86611917552a"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/build-fixture.stdout.log",
+      "file": "contracts/linux-arm64-musl/rust/build-fixture.stdout.log.txt",
+      "bytes": 2507,
+      "sha256": "76f03bcbe43039116321da1213a40fb0144377cb54580a226f050b04e2b6cf46"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/build-tests.stderr.log",
+      "file": "contracts/linux-arm64-musl/rust/build-tests.stderr.log.txt",
+      "bytes": 1762,
+      "sha256": "752d3fbcc4054dbd998638f58c819922f3b4dbbcd8896cdffd44e47976f2b5b6"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/build-tests.stdout.log",
+      "file": "contracts/linux-arm64-musl/rust/build-tests.stdout.log.txt",
+      "bytes": 32458,
+      "sha256": "7f9616ff8be7b61216e5279f6fbb58787234ab6f4e6df40674dfff1f2f04f530"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/contract-list.stderr.log",
+      "file": "contracts/linux-arm64-musl/rust/contract-list.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/contract-list.stdout.log",
+      "file": "contracts/linux-arm64-musl/rust/contract-list.stdout.log.txt",
+      "bytes": 37,
+      "sha256": "d79229ee71d6457ab7e5bdf2aee53a3e447c57778e13eaf7be0495ccc8f30757"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/contract.stderr.log",
+      "file": "contracts/linux-arm64-musl/rust/contract.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/contract.stdout.log",
+      "file": "contracts/linux-arm64-musl/rust/contract.stdout.log.txt",
+      "bytes": 1479,
+      "sha256": "5c04967e14e4366f675060cc601f77c9f3b568b00869efaafb0ce425c05f7899"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/core-list.stderr.log",
+      "file": "contracts/linux-arm64-musl/rust/core-list.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/core-list.stdout.log",
+      "file": "contracts/linux-arm64-musl/rust/core-list.stdout.log.txt",
+      "bytes": 11489,
+      "sha256": "accf08435a14a5736b66cbd533aa27ecde7b2a464b19ec1050d98cd958c4457b"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/core.stderr.log",
+      "file": "contracts/linux-arm64-musl/rust/core.stderr.log.txt",
+      "bytes": 74,
+      "sha256": "3846700247414e63cd96ebe8a7d5a20d59bb93adf816f1c3d654303c660954e3"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/core.stdout.log",
+      "file": "contracts/linux-arm64-musl/rust/core.stdout.log.txt",
+      "bytes": 12619,
+      "sha256": "9860c0bbc5c833486467e1e3af6a970b0d3b60502d5db00b83f17645296573e7"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/receipt.json",
+      "file": "contracts/linux-arm64-musl/rust/receipt.json",
+      "bytes": 28821,
+      "sha256": "e69e4a5a17b9b55be561eff53d116ccb1d2f40975a739664ae236f48ae256105"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/rust-sysroot.stderr.log",
+      "file": "contracts/linux-arm64-musl/rust/rust-sysroot.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/rust-sysroot.stdout.log",
+      "file": "contracts/linux-arm64-musl/rust/rust-sysroot.stdout.log.txt",
+      "bytes": 63,
+      "sha256": "8d3a0bb32ae504f59fb5ff7fc093ac6bdb4fd2eebc32159f52b57a8f5ada2052"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/rust-version.stderr.log",
+      "file": "contracts/linux-arm64-musl/rust/rust-version.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/rust-version.stdout.log",
+      "file": "contracts/linux-arm64-musl/rust/rust-version.stdout.log.txt",
+      "bytes": 198,
+      "sha256": "51ffb7a2f140ebedda3dedeffb8c4604edb124baaf54b926f625f09eb8a20cdd"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/teeth-list.stderr.log",
+      "file": "contracts/linux-arm64-musl/rust/teeth-list.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/teeth-list.stdout.log",
+      "file": "contracts/linux-arm64-musl/rust/teeth-list.stdout.log.txt",
+      "bytes": 101,
+      "sha256": "86cf010bc30f1e9515631337365906c14061fb4a2c6da6a96a032822338adb96"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/teeth.stderr.log",
+      "file": "contracts/linux-arm64-musl/rust/teeth.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/rust/teeth.stdout.log",
+      "file": "contracts/linux-arm64-musl/rust/teeth.stdout.log.txt",
+      "bytes": 1560,
+      "sha256": "bc9628108c6adce5afeb52dde195fc25f7aa0d62099efd01bd6f280e5d5d2cfe"
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "qa/out/contracts/linux-arm64-musl/verify/receipt.json",
+      "file": "contracts/linux-arm64-musl/verify/receipt.json",
+      "bytes": 5757,
+      "sha256": "f81e04d72d310b418aaa7791b5d8e7ff3ba90f8c3d2b7ec66fe2b062aa0bb87b"
+    },
+    {
+      "artifactId": 15748449554,
+      "archiveEntry": "receipt.json",
+      "file": "registry/receipt.json",
+      "bytes": 3535,
+      "sha256": "c5c2ba787f9aea0722218f6add67dcb9158fb775ebb71e0a88288e2aad34546f"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "dist/npm/proofs/linux-arm64-gnu-bun-sdk.json",
+      "file": "sdk/linux-arm64-gnu-bun-sdk.json",
+      "bytes": 39399,
+      "sha256": "d44cbf46a14c57673a97f85eda02d812809fbbe412716f1a17420cb21aaa71f8"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "dist/npm/proofs/linux-arm64-gnu-bun.json",
+      "file": "sdk/linux-arm64-gnu-bun.json",
+      "bytes": 2160,
+      "sha256": "44c2d493e1f4b5b9faae017cbd447ce9cdd1453e12d613f834a848e3e7160289"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "dist/npm/proofs/linux-arm64-gnu-deno-sdk.json",
+      "file": "sdk/linux-arm64-gnu-deno-sdk.json",
+      "bytes": 39738,
+      "sha256": "f086bb2f73716ed61ab4f25c989e34f33dd305ba2e4ff14641939b6b04f3a267"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "dist/npm/proofs/linux-arm64-gnu-deno.json",
+      "file": "sdk/linux-arm64-gnu-deno.json",
+      "bytes": 2156,
+      "sha256": "3453b4b27eccc9cc31e840e96d44c91ddc67fbff2858cefdf6ab5edb1bd0b6de"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "dist/npm/proofs/linux-arm64-gnu-node-sdk.json",
+      "file": "sdk/linux-arm64-gnu-node-sdk.json",
+      "bytes": 52778,
+      "sha256": "895c0f2d6e1af4a588ee45883fc261ad2e817a4a86fbc9c7c0d0f3a2705bbea1"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "dist/npm/proofs/linux-arm64-gnu-node.json",
+      "file": "sdk/linux-arm64-gnu-node.json",
+      "bytes": 2174,
+      "sha256": "7b28d1755aa085e6cd0498d6500834aafa43860ae316e60b45fa9b837c16a099"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "dist/omni/linux-arm64-gnu/proof.json",
+      "file": "build/linux-arm64-gnu.json",
+      "bytes": 1123,
+      "sha256": "6b8cca69cdfaf92e62916d521e9b8f2fc085a33952aecc623dfa00898b63e260"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/bun/contract.stderr.log",
+      "file": "contracts/linux-arm64-gnu/bun/contract.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/bun/contract.stdout.log",
+      "file": "contracts/linux-arm64-gnu/bun/contract.stdout.log.txt",
+      "bytes": 1380,
+      "sha256": "52c763fd89057c2e2aac256337ea95fc4594a30c5f8c2006f4a11b049088a20f"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/bun/hardening.stderr.log",
+      "file": "contracts/linux-arm64-gnu/bun/hardening.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/bun/hardening.stdout.log",
+      "file": "contracts/linux-arm64-gnu/bun/hardening.stdout.log.txt",
+      "bytes": 1213,
+      "sha256": "d1cccbc687dbbf9680314c21fce7c2822f3c832c576d0fb21de4544f1df2b020"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/bun/idioms.stderr.log",
+      "file": "contracts/linux-arm64-gnu/bun/idioms.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/bun/idioms.stdout.log",
+      "file": "contracts/linux-arm64-gnu/bun/idioms.stdout.log.txt",
+      "bytes": 1852,
+      "sha256": "c85670e08c65f10f356e1262e1b19cdf611a47d55baa968d5acff0fc2c1a82dc"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/bun/receipt.json",
+      "file": "contracts/linux-arm64-gnu/bun/receipt.json",
+      "bytes": 14314,
+      "sha256": "e1628af47a12c52f520142584e360c60f88db2428f3c459277b2d4bf601916c1"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/bun/runtime-identity.cjs",
+      "file": "contracts/linux-arm64-gnu/bun/runtime-identity.cjs.txt",
+      "bytes": 307,
+      "sha256": "d2751772ef2922af585dedb7c82d2e2e0c5498df8b5a6b8bf499635e79d6aea0"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/bun/runtime-identity.stderr.log",
+      "file": "contracts/linux-arm64-gnu/bun/runtime-identity.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/bun/runtime-identity.stdout.log",
+      "file": "contracts/linux-arm64-gnu/bun/runtime-identity.stdout.log.txt",
+      "bytes": 150,
+      "sha256": "211fb79aed8102d40c983eaac8e47959c6110c5f87fabf64b789259cf9994833"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/deno/contract.stderr.log",
+      "file": "contracts/linux-arm64-gnu/deno/contract.stderr.log.txt",
+      "bytes": 191,
+      "sha256": "6ad56029d4a3240c8fd0158d6cb4035ea7f52faa3bca73baa00a91a40dbe90fb"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/deno/contract.stdout.log",
+      "file": "contracts/linux-arm64-gnu/deno/contract.stdout.log.txt",
+      "bytes": 1383,
+      "sha256": "04ced24a591fdac747ebe7fb50017ed81806945532bebaf1c0b00dd5fb26d95a"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/deno/idioms.stderr.log",
+      "file": "contracts/linux-arm64-gnu/deno/idioms.stderr.log.txt",
+      "bytes": 191,
+      "sha256": "6ad56029d4a3240c8fd0158d6cb4035ea7f52faa3bca73baa00a91a40dbe90fb"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/deno/idioms.stdout.log",
+      "file": "contracts/linux-arm64-gnu/deno/idioms.stdout.log.txt",
+      "bytes": 1853,
+      "sha256": "31dbbb86e2073d9a972adfe4cf3924720c27c561435b0845b5f17504c01aa19a"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/deno/receipt.json",
+      "file": "contracts/linux-arm64-gnu/deno/receipt.json",
+      "bytes": 12293,
+      "sha256": "ed70025ffcc343c8237f2460e6a6f69445ec731a6c98d41c8ad39d1bb0ada4c4"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/deno/runtime-identity.cjs",
+      "file": "contracts/linux-arm64-gnu/deno/runtime-identity.cjs.txt",
+      "bytes": 307,
+      "sha256": "d2751772ef2922af585dedb7c82d2e2e0c5498df8b5a6b8bf499635e79d6aea0"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/deno/runtime-identity.stderr.log",
+      "file": "contracts/linux-arm64-gnu/deno/runtime-identity.stderr.log.txt",
+      "bytes": 191,
+      "sha256": "6ad56029d4a3240c8fd0158d6cb4035ea7f52faa3bca73baa00a91a40dbe90fb"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/deno/runtime-identity.stdout.log",
+      "file": "contracts/linux-arm64-gnu/deno/runtime-identity.stdout.log.txt",
+      "bytes": 145,
+      "sha256": "1754e7b3c15f524a6db35f35dc60a975ba4c9348f2922eb41cce9883ad70fb1b"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/inputs.json",
+      "file": "contracts/linux-arm64-gnu/inputs.json",
+      "bytes": 54336,
+      "sha256": "fab092f738360233ad256a47c9b3905e470b020787d1341580cfffc4804848fb"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node/contract.stderr.log",
+      "file": "contracts/linux-arm64-gnu/node/contract.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node/contract.stdout.log",
+      "file": "contracts/linux-arm64-gnu/node/contract.stdout.log.txt",
+      "bytes": 1383,
+      "sha256": "2ea0284813aea13c05bf4fd61e0881f9aeb656e1527d740520657e1e31ad0f09"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node/hardening.stderr.log",
+      "file": "contracts/linux-arm64-gnu/node/hardening.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node/hardening.stdout.log",
+      "file": "contracts/linux-arm64-gnu/node/hardening.stdout.log.txt",
+      "bytes": 1214,
+      "sha256": "f61a65d159f2f534bff5f8146fe23694d3a3ea29e9ed2e1c3afd59caca03401c"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node/idioms.stderr.log",
+      "file": "contracts/linux-arm64-gnu/node/idioms.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node/idioms.stdout.log",
+      "file": "contracts/linux-arm64-gnu/node/idioms.stdout.log.txt",
+      "bytes": 1853,
+      "sha256": "4b1eb51074433bcf90fcce69719284a02affe8610dc1bb20743d06b6d363a5e7"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node/receipt.json",
+      "file": "contracts/linux-arm64-gnu/node/receipt.json",
+      "bytes": 18159,
+      "sha256": "a298ad0240d3c848580a5d2aa565317979c389fce9c1bca91c848461fb8a2eca"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node/runtime-identity.cjs",
+      "file": "contracts/linux-arm64-gnu/node/runtime-identity.cjs.txt",
+      "bytes": 307,
+      "sha256": "d2751772ef2922af585dedb7c82d2e2e0c5498df8b5a6b8bf499635e79d6aea0"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node/runtime-identity.stderr.log",
+      "file": "contracts/linux-arm64-gnu/node/runtime-identity.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node/runtime-identity.stdout.log",
+      "file": "contracts/linux-arm64-gnu/node/runtime-identity.stdout.log.txt",
+      "bytes": 125,
+      "sha256": "7b56f04c2959dfdd9d7b5e140481cb3dab9befca56409034bae9cb1823811ab1"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node/teeth.stderr.log",
+      "file": "contracts/linux-arm64-gnu/node/teeth.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node/teeth.stdout.log",
+      "file": "contracts/linux-arm64-gnu/node/teeth.stdout.log.txt",
+      "bytes": 2952,
+      "sha256": "7556bd547cb3bad99898a1e8d964e6c10bae0bbf9d4a9b32608cc12b37c1ccb9"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node24/contract.stderr.log",
+      "file": "contracts/linux-arm64-gnu/node24/contract.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node24/contract.stdout.log",
+      "file": "contracts/linux-arm64-gnu/node24/contract.stdout.log.txt",
+      "bytes": 1383,
+      "sha256": "de11fedd41e8cff5732bb743ea77afa8398b63bc5b754c21d9607ea73f18017a"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node24/idioms.stderr.log",
+      "file": "contracts/linux-arm64-gnu/node24/idioms.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node24/idioms.stdout.log",
+      "file": "contracts/linux-arm64-gnu/node24/idioms.stdout.log.txt",
+      "bytes": 1853,
+      "sha256": "4b1eb51074433bcf90fcce69719284a02affe8610dc1bb20743d06b6d363a5e7"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node24/receipt.json",
+      "file": "contracts/linux-arm64-gnu/node24/receipt.json",
+      "bytes": 12219,
+      "sha256": "cc8917bbd5fdc5ddbf9f82495beeb7180b8eb0587fc2b351bcbf6708b60e43f1"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node24/runtime-identity.cjs",
+      "file": "contracts/linux-arm64-gnu/node24/runtime-identity.cjs.txt",
+      "bytes": 307,
+      "sha256": "d2751772ef2922af585dedb7c82d2e2e0c5498df8b5a6b8bf499635e79d6aea0"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node24/runtime-identity.stderr.log",
+      "file": "contracts/linux-arm64-gnu/node24/runtime-identity.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/node24/runtime-identity.stdout.log",
+      "file": "contracts/linux-arm64-gnu/node24/runtime-identity.stdout.log.txt",
+      "bytes": 151,
+      "sha256": "774695916742655f6c68cf09bfe2f5b55d1c7d5c2f8a092935dc5910b64d3d21"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/build-fixture.stderr.log",
+      "file": "contracts/linux-arm64-gnu/rust/build-fixture.stderr.log.txt",
+      "bytes": 214,
+      "sha256": "a6bf3728289dcbb24cbe36ac43a140af702a2faf61874ee305487b6ff152bab9"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/build-fixture.stdout.log",
+      "file": "contracts/linux-arm64-gnu/rust/build-fixture.stdout.log.txt",
+      "bytes": 2892,
+      "sha256": "845e7dde59f21f442d0169751486ed161c6b291eb525b2a2a1f7cc8e0c92cb92"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/build-tests.stderr.log",
+      "file": "contracts/linux-arm64-gnu/rust/build-tests.stderr.log.txt",
+      "bytes": 1245,
+      "sha256": "fdce72a688474120ba960bfea4bc172ed765e53093fa8572e6454128e7615b3d"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/build-tests.stdout.log",
+      "file": "contracts/linux-arm64-gnu/rust/build-tests.stdout.log.txt",
+      "bytes": 36339,
+      "sha256": "248130e25859660bfa995eb4bb6f56c5a4b0f7f2bc7a07993c1401563435bd64"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/contract-list.stderr.log",
+      "file": "contracts/linux-arm64-gnu/rust/contract-list.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/contract-list.stdout.log",
+      "file": "contracts/linux-arm64-gnu/rust/contract-list.stdout.log.txt",
+      "bytes": 37,
+      "sha256": "d79229ee71d6457ab7e5bdf2aee53a3e447c57778e13eaf7be0495ccc8f30757"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/contract.stderr.log",
+      "file": "contracts/linux-arm64-gnu/rust/contract.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/contract.stdout.log",
+      "file": "contracts/linux-arm64-gnu/rust/contract.stdout.log.txt",
+      "bytes": 1478,
+      "sha256": "8038ea1f1b3365a2faaa8ec532951acf50cb3f899d01e163fcbea2079e5c0911"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/core-list.stderr.log",
+      "file": "contracts/linux-arm64-gnu/rust/core-list.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/core-list.stdout.log",
+      "file": "contracts/linux-arm64-gnu/rust/core-list.stdout.log.txt",
+      "bytes": 11489,
+      "sha256": "accf08435a14a5736b66cbd533aa27ecde7b2a464b19ec1050d98cd958c4457b"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/core.stderr.log",
+      "file": "contracts/linux-arm64-gnu/rust/core.stderr.log.txt",
+      "bytes": 74,
+      "sha256": "cd8fb3cae2d27f24490d3ab38191ea4f655d99fb36bd7d525020d471ac4d988b"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/core.stdout.log",
+      "file": "contracts/linux-arm64-gnu/rust/core.stdout.log.txt",
+      "bytes": 12619,
+      "sha256": "44649768cdc371200fa5ee67be7ea2ba524b5a90c00337961d730bfe60c8d067"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/receipt.json",
+      "file": "contracts/linux-arm64-gnu/rust/receipt.json",
+      "bytes": 29659,
+      "sha256": "f785d82c0539018ae5b7bf3810e2e9e3b19932092dc2bb16392e00351038f3f5"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/rust-sysroot.stderr.log",
+      "file": "contracts/linux-arm64-gnu/rust/rust-sysroot.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/rust-sysroot.stdout.log",
+      "file": "contracts/linux-arm64-gnu/rust/rust-sysroot.stdout.log.txt",
+      "bytes": 65,
+      "sha256": "2ab887c59520c71303797caf48731304a5b503e76f48880a03d1e079fc4908d5"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/rust-version.stderr.log",
+      "file": "contracts/linux-arm64-gnu/rust/rust-version.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/rust-version.stdout.log",
+      "file": "contracts/linux-arm64-gnu/rust/rust-version.stdout.log.txt",
+      "bytes": 197,
+      "sha256": "ec378196e9fa222ab807fd49cb9dae156a9bd18069b9440fd4e0a6c57c6971cb"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/teeth-list.stderr.log",
+      "file": "contracts/linux-arm64-gnu/rust/teeth-list.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/teeth-list.stdout.log",
+      "file": "contracts/linux-arm64-gnu/rust/teeth-list.stdout.log.txt",
+      "bytes": 101,
+      "sha256": "86cf010bc30f1e9515631337365906c14061fb4a2c6da6a96a032822338adb96"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/teeth.stderr.log",
+      "file": "contracts/linux-arm64-gnu/rust/teeth.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/rust/teeth.stdout.log",
+      "file": "contracts/linux-arm64-gnu/rust/teeth.stdout.log.txt",
+      "bytes": 1560,
+      "sha256": "bc9628108c6adce5afeb52dde195fc25f7aa0d62099efd01bd6f280e5d5d2cfe"
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "qa/out/contracts/linux-arm64-gnu/verify/receipt.json",
+      "file": "contracts/linux-arm64-gnu/verify/receipt.json",
+      "bytes": 6029,
+      "sha256": "a72c1ac92add6e29d76e16c7f6c70c380b6dcf1d41d4f58ef7d1840ab5cfcc15"
+    },
+    {
+      "artifactId": 15747224619,
+      "archiveEntry": "dist/omni/linux-x64-gnu/proof.json",
+      "file": "build/linux-x64-gnu.json",
+      "bytes": 1145,
+      "sha256": "d52a44762a12ec6748e5e22729ab1ad977a3474a1c7f564f49813cca2bf9f9ac"
+    },
+    {
+      "artifactId": 15747224619,
+      "archiveEntry": "qa/out/k4-ci/diagnostic/receipt.json",
+      "file": "k4/diagnostic/receipt.json",
+      "bytes": 19846,
+      "sha256": "b59b457f9f91a99928b4330fa58ed675f8d7730508a804447d57e848afde190b"
+    },
+    {
+      "artifactId": 15747224619,
+      "archiveEntry": "qa/out/k4-ci/diagnostic/rust.stderr.log",
+      "file": "k4/diagnostic/rust.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15747224619,
+      "archiveEntry": "qa/out/k4-ci/diagnostic/rust.stdout.jsonl",
+      "file": "k4/diagnostic/rust.stdout.jsonl",
+      "bytes": 532,
+      "sha256": "dd72eb8eaa3163f8b069a89578cb5ccf5a7adcc0f6d3037602a5df13fdc998fa"
+    },
+    {
+      "artifactId": 15747224619,
+      "archiveEntry": "qa/out/k4-ci/diagnostic/strace.help.txt",
+      "file": "k4/diagnostic/strace.help.txt",
+      "bytes": 9459,
+      "sha256": "c5724e4ace42e85e70c048563c972a23473aaefc0a49bf30cad630ef0f3841ff"
+    },
+    {
+      "artifactId": 15747224619,
+      "archiveEntry": "qa/out/k4-ci/diagnostic/strace.version.txt",
+      "file": "k4/diagnostic/strace.version.txt",
+      "bytes": 326,
+      "sha256": "9cbcd41c9492f2188db6a3fae935c7211b826b655fed03b41259cfdd22725da4"
+    },
+    {
+      "artifactId": 15747224619,
+      "archiveEntry": "qa/out/k4-ci/node.stderr.log",
+      "file": "k4/node.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15747224619,
+      "archiveEntry": "qa/out/k4-ci/node.stdout.jsonl",
+      "file": "k4/node.stdout.jsonl",
+      "bytes": 294,
+      "sha256": "38534b137830068f85f71a5b66c38c8ff7581a35290d4798791cd2b23171ca00"
+    },
+    {
+      "artifactId": 15747224619,
+      "archiveEntry": "qa/out/k4-ci/receipt.json",
+      "file": "k4/receipt.json",
+      "bytes": 16802,
+      "sha256": "10cc7ed8b29cf37a1b0916a415627d98aa57f454516f2ab226565ca3a7378e04"
+    },
+    {
+      "artifactId": 15747224619,
+      "archiveEntry": "qa/out/k4-ci/rust.stderr.log",
+      "file": "k4/rust.stderr.log.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "artifactId": 15747224619,
+      "archiveEntry": "qa/out/k4-ci/rust.stdout.jsonl",
+      "file": "k4/rust.stdout.jsonl",
+      "bytes": 533,
+      "sha256": "2bdc5b45b796d5a3702f475d039715c742c519beede56895abd2879603a11abb"
+    }
+  ],
+  "jobLogs": [
+    {
+      "jobId": 144409251669,
+      "origin": "GitHub decoded workflow-job log",
+      "file": "release-job.txt",
+      "bytes": 282321,
+      "sha256": "d786e48c46d8e93bfc88a3202f3303ac366e17768fcd92dcdedf0abc22f41dc3"
+    },
+    {
+      "jobId": 144409251282,
+      "origin": "GitHub decoded workflow-job log",
+      "file": "full-qa-job.txt",
+      "bytes": 151590,
+      "sha256": "f77589c41469590abaf2cb9f702e6572c10dfa2873301cf7a3796f1fa12fefe1"
+    }
+  ],
+  "derivedAnalyses": [
+    {
+      "file": "analysis/release-audit.json",
+      "bytes": 20209,
+      "sha256": "992a05098e85fb823b2dee24768f6c51ca190ec091e8c3a30558e1b362e7b0e7"
+    },
+    {
+      "file": "analysis/contract-sdk-audit.json",
+      "bytes": 249325,
+      "sha256": "eaf04407a4bccd84487a4f401d0ac3b9541566f9fda7a455f4ea71121b9e0398"
+    },
+    {
+      "file": "analysis/full-qa-audit.json",
+      "bytes": 207395,
+      "sha256": "f4340c07d33c4bcf01cf1723bea01e36ca1cd8e4dab9e5a60ae33c8154c5fd0e"
+    },
+    {
+      "file": "analysis/trace-comparison.json",
+      "bytes": 35054,
+      "sha256": "238afa723865ac38f2447a901dc021f68033278587fb6db625a56794df0b76fa"
+    }
+  ],
+  "notRetained": [
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "dist/npm/tarballs/hugr-omni-0.1.0.tgz",
+      "bytes": 33942,
+      "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "dist/npm/tarballs/hugr-omni-linux-x64-musl-0.1.0.tgz",
+      "bytes": 2155784,
+      "sha256": "5a4de04c32777dda26c1c2d4a7ddcd23e20d2207716efd2b260049d9bc1a85bc",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "dist/omni/linux-x64-musl/hugr-omni-service",
+      "bytes": 1354016,
+      "sha256": "cf4720ebf67f6ac76572dd8c5fceae82f73be16158524772bf5a9550f26b4fef",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "dist/omni/linux-x64-musl/hugr-omni-supervisor",
+      "bytes": 1063272,
+      "sha256": "a6bc708e427d54760b8370fb5fa80fd28f3acb7a0473d6a1a60725bd3e3857c9",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15749655143,
+      "archiveEntry": "dist/omni/linux-x64-musl/hugr_omni.node",
+      "bytes": 3065472,
+      "sha256": "b1dc856c88c976052778f5874409b52bb660de24950e625f20baa12535f0a420",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "dist/omni/linux-x64-gnu/hugr-omni-service",
+      "bytes": 1354168,
+      "sha256": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "dist/omni/linux-x64-gnu/hugr-omni-supervisor",
+      "bytes": 1063296,
+      "sha256": "5bb0ba1058b6c4d3bb29a1f096628a3eceb0e2312df9d16b2f37b75c540eae00",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "dist/omni/linux-x64-gnu/hugr_omni.node",
+      "bytes": 2299032,
+      "sha256": "6d1d94952aaa281c25cdd64e0059c9ca53d8bcccce623761554f12d8376eae6c",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "target/release/omni-fixture",
+      "bytes": 675776,
+      "sha256": "6b5d6557883015f02b6c47633bd94dac7b57952218d22cc8d72a1b09627a253a",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15749627775,
+      "archiveEntry": "target/release/omni-qa",
+      "bytes": 4271880,
+      "sha256": "d2a202d3c0d1a694a7463ff321f84c244af93b43bff44a5262cc45a253861eab",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "dist/npm/tarballs/hugr-omni-0.1.0.tgz",
+      "bytes": 33942,
+      "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "dist/npm/tarballs/hugr-omni-linux-arm64-musl-0.1.0.tgz",
+      "bytes": 2137083,
+      "sha256": "37597e8fa44a44c6c35e07a264634efa7c3e2eb4fbc94133374f3bf167192bcd",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "dist/omni/linux-arm64-musl/hugr-omni-service",
+      "bytes": 1383520,
+      "sha256": "290cf09ea7226026a2d2bb88578bd523a19b007a07efb8ec65dae265d2e06388",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "dist/omni/linux-arm64-musl/hugr-omni-supervisor",
+      "bytes": 1120672,
+      "sha256": "1d692b4e85a04f0411347ef10407cc9086767819a661f79dbe7b63baabaf1bf2",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15749420237,
+      "archiveEntry": "dist/omni/linux-arm64-musl/hugr_omni.node",
+      "bytes": 3136816,
+      "sha256": "e48cff7ea017dc1a4af77daa812b9fa67749e07df211b9a50a87f36795edc300",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "dist/npm/tarballs/hugr-omni-0.1.0.tgz",
+      "bytes": 33942,
+      "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "dist/npm/tarballs/hugr-omni-linux-arm64-gnu-0.1.0.tgz",
+      "bytes": 1977833,
+      "sha256": "69c94d2a9596b43d390a31279ce66050e9a4c7bc5869d456ce2bc87c2251b614",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "dist/omni/linux-arm64-gnu/hugr-omni-service",
+      "bytes": 1383408,
+      "sha256": "521d1c136c4abdf3ae137b05a308cdd7ae4732aaf79c8b51105df9f829356101",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "dist/omni/linux-arm64-gnu/hugr-omni-supervisor",
+      "bytes": 1120720,
+      "sha256": "11080fb2ead0bffa961d7263cd2dea7e999637aab3bc643aa4b1452370c0f3cd",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15748023532,
+      "archiveEntry": "dist/omni/linux-arm64-gnu/hugr_omni.node",
+      "bytes": 2150080,
+      "sha256": "97d572172111cd6b73bedb6465cb6b1334a20db39d8f6d69437b6f00759b6f3a",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15747224619,
+      "archiveEntry": "dist/omni/linux-x64-gnu/hugr-omni-service",
+      "bytes": 1354168,
+      "sha256": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15747224619,
+      "archiveEntry": "dist/omni/linux-x64-gnu/hugr-omni-supervisor",
+      "bytes": 1063296,
+      "sha256": "5bb0ba1058b6c4d3bb29a1f096628a3eceb0e2312df9d16b2f37b75c540eae00",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15747224619,
+      "archiveEntry": "dist/omni/linux-x64-gnu/hugr_omni.node",
+      "bytes": 2299032,
+      "sha256": "6d1d94952aaa281c25cdd64e0059c9ca53d8bcccce623761554f12d8376eae6c",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    },
+    {
+      "artifactId": 15747224619,
+      "archiveEntry": "qa/out/k4-ci/diagnostic/rust.strace.log.gz",
+      "bytes": 1860304,
+      "sha256": "628048232e5774a8356ee8a6c6e2db9310b4a6852e753f89b55bd62f380461c5",
+      "reason": "Binary, tarball or compressed diagnostic trace remains in the identified Actions archive."
+    }
+  ]
+}

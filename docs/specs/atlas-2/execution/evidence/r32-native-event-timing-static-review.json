@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "kind": "r32-native-event-timing-static-review",
+  "reviewer": "/root/atlas_native_review",
+  "reviewedAtUTC": "2026-12-03T02:49:39.342539+00:00",
+  "sourceBase": "913672cd103d9667a55565236fc87d37ce1f2582",
+  "result": "NO_BLOCKING_STATIC_FINDING_FOR_SCOPED_LINUX_COLLECTION",
+  "runtimeQualification": "NOT_RUN_BY_REVIEWER",
+  "files": [
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "bytes": 16103,
+      "sha256": "98374fc47e0f97898e7cbec1ecac5aebf66afed12033a959c6e4fed0fbe48116"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "bytes": 9435,
+      "sha256": "321cce90ee798a1551af621806b708c2ef27eec60ed51070aadb731adb533540"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/native-event-timing-protocol.json",
+      "bytes": 3447,
+      "sha256": "6a6a8d8d134477f2c8723956f326961e4fa29562dc7d75bf6680fa7ef2b358be"
+    }
+  ],
+  "checks": [
+    "Original v1 targets 100/500/2000 ms, 34 samples per operation per repeat, three repeats, warmups 4/6, one worker and zero retries remain asserted.",
+    "The same 204 native clicks attach the existing R31 Event Timing probe before the actual action; the 102 first-map navigations retain separate timing and collect resource entries only as diagnostics.",
+    "All attempted samples remain in receipts; missing/ambiguous or semantically unbound Event Timing is INCONCLUSIVE and no runtime budget acceptance is granted.",
+    "Existing bitmap bounds and screenshots remain; new instrumentation overhead is explicitly disclosed, so no direct speedup claim against R30 is supported.",
+    "The type-only circular dependency between measurement types and the Event Timing helper does not create an additional runtime import cycle.",
+    "Probe observers and handles are disposed and CDP detaches in finally; disposal failures propagate rather than turning the run green."
+  ],
+  "limitations": [
+    "A qualified synthetic R31 probe does not guarantee a qualified native population. Deferred native rendering, geometry, missing/censored Event Timing, or late delivery may yield INCONCLUSIVE; preserve these cases and do not compute accepted p95 on only successful subsets.",
+    "Resource Timing is a bounded browser buffer snapshot without buffer-full accounting. Use it as diagnostic recorded entries, not a completeness proof for every request or a first-useful-map paint measurement.",
+    "The existing helpers inspect geometry synchronously during dispatch and may add overhead; observed upper bounds are conservative but cannot isolate uninstrumented product latency.",
+    "First useful map still needs its own valid acceptance evidence. No global performance or human acceptance follows from this interaction collection.",
+    "This is static review only. Linux Actions types/collection and source-bound receipts, image usefulness, sample counts and cleanup review remain necessary."
+  ],
+  "reference": "https://www.w3.org/TR/2026/WD-event-timing-20261113/",
+  "referenceUse": "Confirmed entry startTime equals Event.timeStamp, duration rounds to nearest 8ms and threshold minimum is 16ms; ±4ms interval interpretation is consistent with those definitions."
+}

@@ -2,6 +2,7 @@
    heading, inset by the host's 6px before the browser's own 6px padding. */
 .orchestra-dock {
   display: flex;
+  min-inline-size: 0;
   min-block-size: 0;
   flex: 1;
   padding: 6px;

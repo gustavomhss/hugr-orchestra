@@ -1,7 +1,7 @@
 import fs from "fs/promises"
 import path from "path"
 import { describe, expect, test } from "bun:test"
-import { Effect, Layer, Schema } from "effect"
+import { Effect, Layer, Option, Schema } from "effect"
 import { LayerNode } from "@orchestra/core/effect/layer-node"
 import { Location } from "@orchestra/core/location"
 import { LocationMutation } from "@orchestra/core/location-mutation"
@@ -62,6 +62,7 @@ describe("LocationMutation", () => {
         expect(target).toMatchObject({
           canonical: yield* Effect.promise(() => fs.realpath(targetPath)),
           resource: "hello.txt",
+          identity: { type: "File" },
         })
         expect(target.externalDirectory).toBeUndefined()
       }).pipe(provide(directory)),
@@ -78,10 +79,19 @@ describe("LocationMutation", () => {
         expect(target).toMatchObject({
           canonical: path.join(root, "src", "new.txt"),
           resource: "src/new.txt",
+          identity: null,
         })
       }).pipe(provide(directory)),
     ),
   )
+
+  test("verifies identity using birthtime when the filesystem omits the inode", () => {
+    const source = { type: "File" as const, dev: 1, ino: Option.none<number>(), birthtime: Option.some(new Date(1_000)) }
+    expect(LocationMutation.sameIdentity(source, { ...source, birthtime: Option.some(new Date(1_000)) })).toBe(true)
+    expect(LocationMutation.sameIdentity(source, { ...source, birthtime: Option.some(new Date(2_000)) })).toBe(false)
+    const noIdentity = { ...source, birthtime: Option.none<Date>() }
+    expect(LocationMutation.sameIdentity(noIdentity, noIdentity)).toBe(false)
+  })
 
   it.live("rejects a relative lexical escape instead of promoting it to external authority", () =>
     withTmp((directory) =>

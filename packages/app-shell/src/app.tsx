@@ -52,6 +52,7 @@ import DirectoryLayout, { DirectoryDataProvider } from "@/pages/directory-layout
 import NewLayout from "@/pages/layout-new"
 import { ErrorPage } from "./pages/error"
 import { useCheckServerHealth } from "./utils/server-health"
+import { trimTrailingSlashes } from "./utils/path-key"
 import { legacySessionServer, parseServerKey, sessionHref } from "./utils/session-route"
 import { showToast } from "./utils/toast"
 import { errorMessage } from "@/pages/layout/helpers"
@@ -72,7 +73,7 @@ const NewSession = lazy(() => import("@/pages/new-session"))
 const sessionRoutes = [SessionPage, SessionRouteErrorBoundary, TargetSessionRouteContent]
 
 function initialAppRoutes(url: string) {
-  const path = url.split(/[?#]/, 1)[0]!.replace(/\/+$/, "")
+  const path = trimTrailingSlashes(url.split(/[?#]/, 1)[0]!)
   if (path === "") return [NewHome]
   if (path === "/new-session") return [NewSession]
   if (path.startsWith("/orchestra/")) return []

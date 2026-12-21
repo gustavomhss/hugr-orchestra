@@ -13,7 +13,8 @@ import type { Location } from "./location"
 import { Patch } from "./patch"
 import type { Relay } from "./relay"
 import { RelayHookShipper } from "./relay-hook-shipper"
-import { ToolSafety } from "./tool-safety"
+import { ToolSafetyContract } from "./tool-safety-contract"
+import { ToolSafetyInspection } from "./tool-safety-inspection"
 import { ToolSafetyCommands } from "./tool-safety-commands"
 
 // Installed Relay hooks on the tool path (relay-exec-spec H2, port plan §5). ToolSafety.run calls `before` once native
@@ -27,14 +28,14 @@ import { ToolSafetyCommands } from "./tool-safety-commands"
 
 export interface Scope {
   readonly installs: ReadonlyMap<string, RelayHook.Install>
-  readonly call: ToolSafety.Invocation
+  readonly call: ToolSafetyContract.Invocation
   readonly invocation: Omit<HookEvaluate.Invocation, "timing">
   // The native profile, without hooks: a check's sandbox follows it like the tool's own processes do.
-  readonly profile: ToolSafety.Profile | undefined
+  readonly profile: ToolSafetyContract.Profile | undefined
   // A Session event's: the sha256 of the prompt text, or nothing.
   readonly result?: string
   readonly subject?: string
-  readonly messageID?: ToolSafety.SessionEvent["messageID"]
+  readonly messageID?: ToolSafetyContract.SessionEvent["messageID"]
   readonly events?: EventV2.Interface
   readonly db?: Database.Interface["db"]
   readonly location?: Location.Ref
@@ -59,9 +60,9 @@ export interface Hooked {
 /** The `before` hooks of one call; undefined when no install is enabled. */
 export const before = Effect.fn("ToolSafetyHooks.before")(function* (input: {
   readonly installs: ReadonlyArray<RelayHook.Install>
-  readonly call: ToolSafety.Invocation
-  readonly profile: ToolSafety.Profile | undefined
-  readonly resolve: (target: string) => Effect.Effect<string, ToolSafety.Denied>
+  readonly call: ToolSafetyContract.Invocation
+  readonly profile: ToolSafetyContract.Profile | undefined
+  readonly resolve: (target: string) => Effect.Effect<string, ToolSafetyContract.Denied>
   // ToolSafety's construction context: a call's own context may lack the event or Relay service.
   readonly ambient: Context.Context<never>
 }) {
@@ -78,10 +79,10 @@ export const before = Effect.fn("ToolSafetyHooks.before")(function* (input: {
  */
 export const session = Effect.fn("ToolSafetyHooks.session")(function* (input: {
   readonly installs: ReadonlyArray<RelayHook.Install>
-  readonly event: ToolSafety.SessionEvent
-  readonly profile: ToolSafety.Profile | undefined
+  readonly event: ToolSafetyContract.SessionEvent
+  readonly profile: ToolSafetyContract.Profile | undefined
   readonly ambient: Context.Context<never>
-}): Effect.fn.Return<ReadonlyArray<string>, ToolSafety.Denied> {
+}): Effect.fn.Return<ReadonlyArray<string>, ToolSafetyContract.Denied> {
   if (!input.installs.some((install) => install.enabled && !install.unpublished)) return []
   const event = input.event
   // There is no tool call: decisions leave out the empty tool and call ID, and hosts bind the Session instead.
@@ -94,7 +95,7 @@ export const session = Effect.fn("ToolSafetyHooks.session")(function* (input: {
     ...(event.directory ? { directory: event.directory } : {}),
     ...(event.projectID ? { projectID: event.projectID } : {}),
     ...(event.projectDirectory ? { projectDirectory: event.projectDirectory } : {}),
-  } satisfies ToolSafety.Invocation
+  } satisfies ToolSafetyContract.Invocation
   const subject = event.text === undefined ? undefined : createHash("sha256").update(event.text).digest("hex")
   const scope = yield* scoped(input, call, { operation: event.operation, paths: [] }, subject)
   const notes: Array<string> = []
@@ -125,11 +126,11 @@ export const settle = (hooked: Hooked, succeeded: boolean, response?: unknown) =
             if (json === undefined || Buffer.byteLength(json, "utf8") > 16_384) return
             return { json, data: JSON.parse(json) as unknown }
           },
-          catch: () => new ToolSafety.Denied({ reason: "output-inspection-acquisition" }),
+          catch: () => new ToolSafetyContract.Denied({ reason: "output-inspection-acquisition" }),
         }).pipe(
           Effect.flatMap((value) =>
             value
-              ? ToolSafety.inspect(value.data, true).pipe(Effect.andThen(ToolSafety.inspect(value.json)), Effect.as(value.json))
+              ? ToolSafetyInspection.inspect(value.data, true).pipe(Effect.andThen(ToolSafetyInspection.inspect(value.json)), Effect.as(value.json))
               : Effect.succeed(undefined),
           ),
           Effect.orElseSucceed(() => undefined),
@@ -146,17 +147,17 @@ export const settle = (hooked: Hooked, succeeded: boolean, response?: unknown) =
 export const failing = <A, E, R>(
   hooked: Hooked,
   effect: Effect.Effect<A, E, R>,
-): Effect.Effect<A, E | ToolSafety.Denied, R> => {
+): Effect.Effect<A, E | ToolSafetyContract.Denied, R> => {
   if (hooked.notes.length === 0) return effect
   return effect.pipe(
     Effect.catchCause((cause) =>
       Effect.failCause(
         Cause.fromReasons(
-          cause.reasons.flatMap<Cause.Reason<E | ToolSafety.Denied>>((reason) => {
-            if (Cause.isFailReason(reason) && reason.error instanceof ToolSafety.Denied)
+          cause.reasons.flatMap<Cause.Reason<E | ToolSafetyContract.Denied>>((reason) => {
+            if (Cause.isFailReason(reason) && reason.error instanceof ToolSafetyContract.Denied)
               return Cause.fail(noted(reason.error, hooked.notes)).reasons
             if (!Cause.isDieReason(reason)) return [reason]
-            if (reason.defect instanceof ToolSafety.Denied) return Cause.die(noted(reason.defect, hooked.notes)).reasons
+            if (reason.defect instanceof ToolSafetyContract.Denied) return Cause.die(noted(reason.defect, hooked.notes)).reasons
             if (!(reason.defect instanceof Error) || Object.getPrototypeOf(reason.defect) !== Error.prototype)
               return [reason]
             const text = `${reason.defect.message}\n\n${hooked.notes.join("\n")}`
@@ -177,10 +178,10 @@ export const after = <A>(hooked: Hooked, value: A, succeeded: boolean) =>
 const scoped = Effect.fnUntraced(function* (
   input: {
     readonly installs: ReadonlyArray<RelayHook.Install>
-    readonly profile: ToolSafety.Profile | undefined
+    readonly profile: ToolSafetyContract.Profile | undefined
     readonly ambient: Context.Context<never>
   },
-  call: ToolSafety.Invocation,
+  call: ToolSafetyContract.Invocation,
   invocation: Omit<HookEvaluate.Invocation, "timing">,
   subject?: string,
 ) {
@@ -223,8 +224,8 @@ const OPERATIONS = new Map<string, "read" | "edit" | "write" | "command">([
 // The hook view of a call. Paths are project-relative, `/`-separated and canonical through ToolSafety's resolver, never
 // the raw argument. `apply_patch` is `edit` over its update, move and delete paths plus `write` over its added files.
 const invocation = Effect.fnUntraced(function* (
-  call: ToolSafety.Invocation,
-  resolve: (target: string) => Effect.Effect<string, ToolSafety.Denied>,
+  call: ToolSafetyContract.Invocation,
+  resolve: (target: string) => Effect.Effect<string, ToolSafetyContract.Denied>,
 ) {
   const args =
     call.args !== null && typeof call.args === "object" && !Array.isArray(call.args)
@@ -232,7 +233,7 @@ const invocation = Effect.fnUntraced(function* (
       : {}
   const relative = (target: string) =>
     Effect.gen(function* () {
-      if (!call.directory) return yield* new ToolSafety.Denied({ reason: "missing-native-binding" })
+      if (!call.directory) return yield* new ToolSafetyContract.Denied({ reason: "missing-native-binding" })
       const root = yield* resolve(call.projectDirectory ?? call.directory)
       return path.relative(root, yield* resolve(path.resolve(call.directory, target))).replaceAll("\\", "/")
     })
@@ -245,7 +246,7 @@ const invocation = Effect.fnUntraced(function* (
   if (call.tool === "apply_patch") {
     const hunks = yield* Effect.try({
       try: () => Patch.parse(typeof args.patchText === "string" ? args.patchText : ""),
-      catch: () => new ToolSafety.Denied({ reason: "invalid-patch-acquisition" }),
+      catch: () => new ToolSafetyContract.Denied({ reason: "invalid-patch-acquisition" }),
     })
     const edited = yield* Effect.forEach(
       hunks.flatMap((hunk) => {
@@ -279,7 +280,7 @@ const enforce = Effect.fnUntraced(function* (scope: Scope, timing: RelayHook.Tim
   const steps = yield* Effect.try({
     try: () => HookEvaluate.plan([...scope.installs.values()], { ...scope.invocation, timing }),
     // A hook that cannot be evaluated holds the call instead of letting it through.
-    catch: () => new ToolSafety.Denied({ reason: "relay-hook-evaluation-acquisition" }),
+    catch: () => new ToolSafetyContract.Denied({ reason: "relay-hook-evaluation-acquisition" }),
   })
   yield* Effect.forEach(
     Map.groupBy(steps, (step) => step.installID).values(),
@@ -293,7 +294,7 @@ function walk(
   timing: RelayHook.Timing,
   steps: ReadonlyArray<HookEvaluate.Step>,
   notes: Array<string>,
-): Effect.Effect<void, ToolSafety.Denied> {
+): Effect.Effect<void, ToolSafetyContract.Denied> {
   const step = steps[0]
   if (!step) return Effect.void
   return act(scope, timing, step, notes).pipe(
@@ -309,7 +310,7 @@ const act = Effect.fnUntraced(function* (
   timing: RelayHook.Timing,
   step: HookEvaluate.Step,
   notes: Array<string>,
-): Effect.fn.Return<ReadonlyArray<HookEvaluate.Step> | undefined, ToolSafety.Denied> {
+): Effect.fn.Return<ReadonlyArray<HookEvaluate.Step> | undefined, ToolSafetyContract.Denied> {
   const started = yield* Clock.currentTimeMillis
   const hook = scope.installs.get(step.installID)!.snapshot
   const node = hook.nodes.find((item) => item.id === step.nodeID)?.name ?? step.nodeID
@@ -379,8 +380,8 @@ function ask(scope: Scope, timing: RelayHook.Timing, step: HookEvaluate.Step, me
       const started = yield* Clock.currentTimeMillis
       const decide = (outcome: RelayLedger.HookOutcome) => decided(scope, timing, step, outcome, started, "approve")
       const origin = { name: scope.installs.get(step.installID)!.snapshot.name, message: step.message }
-      const hosted = yield* ToolSafety.HostedHooks
-      const host = yield* ToolSafety.NativeHost
+      const hosted = yield* ToolSafetyContract.HostedHooks
+      const host = yield* ToolSafetyContract.NativeHost
       const approve = hosted?.approve ?? host?.ask
       if (!approve) {
         yield* decide("rejected")
@@ -420,8 +421,8 @@ function check(scope: Scope, step: HookEvaluate.Step): Effect.Effect<Pick<Relay.
       params: params(scope),
     })
     .pipe(
-      Effect.provideService(ToolSafety.RuntimeProfile, scope.profile),
-      Effect.provideService(ToolSafety.NativeContext, {
+      Effect.provideService(ToolSafetyContract.RuntimeProfile, scope.profile),
+      Effect.provideService(ToolSafetyContract.NativeContext, {
         directory: scope.call.directory,
         projectID: scope.call.projectID,
       }),
@@ -448,14 +449,14 @@ function resources(scope: Scope) {
 }
 
 function deny(reason: string, detail: string, hook: { readonly name: string; readonly message: string }) {
-  return Effect.fail(new ToolSafety.Denied({ reason, detail, hook }))
+  return Effect.fail(new ToolSafetyContract.Denied({ reason, detail, hook }))
 }
 
 // A refusal that also hands over the notes the call's hooks gave before it.
-function noted(denied: ToolSafety.Denied, notes: ReadonlyArray<string>) {
+function noted(denied: ToolSafetyContract.Denied, notes: ReadonlyArray<string>) {
   if (notes.length === 0) return denied
   const text = notes.join("\n")
-  return new ToolSafety.Denied({
+  return new ToolSafetyContract.Denied({
     reason: denied.reason,
     detail: denied.detail === undefined ? text : `${denied.detail}\n\n${text}`,
     ...(denied.hook ? { hook: denied.hook } : {}),

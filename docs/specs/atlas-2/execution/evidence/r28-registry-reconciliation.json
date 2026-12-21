@@ -1,0 +1,586 @@
+{
+  "schemaVersion": 1,
+  "kind": "new-atlas-r28-registry-reconciliation",
+  "basis": {
+    "commit": "7db20fb07d19509c19d1ca9a2d76ec46085775bd",
+    "tree": "fc2c686fdd2191dea62a32abf78a5b449a9a8ff3",
+    "registryContentCommit": "07561ad06bb18a3d49ddd3ccca6b0097ec032263",
+    "registryContentTree": "93e05f651ef1a62ddde9d29e9aac94ba3379b095",
+    "authority": "Published GitHub commits; the nine existing files are read from a new clean07561 checkout and are unchanged by the sole follow-up addition in7db20. This is not the lost executor workspace."
+  },
+  "scope": {
+    "changedExistingFiles": 9,
+    "addedFiles": 1,
+    "workPackageEntries": 22,
+    "workPackageFiles": 6,
+    "productChanges": false,
+    "contractChanges": false,
+    "historyRewritten": false,
+    "lost47FileDraftRecovered": false,
+    "completeSupportBundlePublished": false,
+    "branchOrPrChangedByThisPreparation": false,
+    "repositoryProductTestsBuildGeneratorsExecutedLocally": false
+  },
+  "currentState": {
+    "campaign": "IN_PROGRESS",
+    "globalAcceptance": "NOT_GRANTED",
+    "performance": "NOT_CERTIFIED",
+    "C05": {
+      "state": "NOT_VERIFIABLE",
+      "factCount": null
+    },
+    "humanFinding": {
+      "recordedParticipants": 0,
+      "requiredParticipants": 5,
+      "tasks": 2,
+      "successRequirementPerTask": "At least4/5 in at most240 seconds without help",
+      "automatedSubstitution": false
+    }
+  },
+  "scopeRule": "R28 results remain bound to their executed source and snapshot. Normal source985 has a complete 306-observation collection and is NOT_CERTIFIED. Capture, integration, frame instrumentation and native-cache diagnostics have separate sources and limits. This documentary view does not grant any work-package criterion, replay historical journeys, or claim a fresh measurement of this containing tree. Reviewed editorial-only changes may retain evidence for the fixed agreed corpus and unchanged runtime under PLAN15/17/19; R28 remains NOT_CERTIFIED because of its recorded budget results, not because documents were published.",
+  "editorialScope": {
+    "contract": "AT2-R1 unchanged",
+    "plan": "../../PLAN.md",
+    "sections": [
+      "15: fixed corpus and environment",
+      "17: editorial changes preserve acceptance",
+      "19: budgets on the agreed set"
+    ],
+    "rule": "Unchanged runtime, a fixed source/snapshot corpus and a reviewed editorial delta may compose evidence in its declared scope. Publishing evidence does not require a new benchmark of each documentary checkout. No fresh measurement of this tree or blanket acceptance is inferred.",
+    "r28Disposition": "Pooled cached-scope receipt p95 494.9 ms meets the declared 500 ms numerical target. Repeat p95 variation and five of102 samples above500 ms are descriptive; the protocol has no zero-exceedance rule. Overall performance remains NOT_CERTIFIED because first-map and selection receipt p95 exceed their budgets. The receipt bound includes automation/assertion/capture overhead; DOM observation includes automation/assertion overhead. Neither isolates product paint, physical presentation or INP.",
+    "supplementalFrameExperiment": "Optional diagnostic evidence, not an additional AT2 acceptance gate."
+  },
+  "checkpoint": "r28-recovery-checkpoint.json",
+  "preservationIndex": "r28-preserved-evidence-index.json",
+  "successfulRunBindings": "r28-recovery-runs.json",
+  "nativeFrameProviderHistory": "r28-recovery-checkpoint.json#/nativeFrameExperiment",
+  "nativeFrameProviderFollowup": "r28-frame-timeout-followup.json",
+  "laterProviderObservation": {
+    "commit": "7db20fb07d19509c19d1ca9a2d76ec46085775bd",
+    "record": "r28-frame-timeout-followup.json",
+    "sha256": "42a9464a6dbcf0773753c38a3626cf30f7e5fe18cbb90eadf84976df4a879946",
+    "gitBlob": "4feea27210f60f65dbadb3260c0d589a37e4a5e5",
+    "observedAt": "2026-12-02T17:44:29Z",
+    "finding": "GitHub documents exhaustion of the job's45-minute limit. Internal cause/phase, executed counts, native cleanup and latency remain unknown; no full-native collection is accepted."
+  },
+  "sourceBindings": [
+    {
+      "role": "normal",
+      "source": "985cbc25c338fe754b4cf0c8fe891b91c5132237",
+      "record": "r28-recovery-checkpoint.json#/normalBenchmark",
+      "limit": "Measured source985/snapshot e8ff and its fixed corpus. Editorial-only composition may retain that scoped result under editorialScope; it is not a fresh measurement of another tree, and integration needs its own scope review.",
+      "snapshot": "e8ff67da4367473cf54a6b74162a0a42ecef20c6",
+      "runId": 46907535052,
+      "sourceTrackedFiles": 17628,
+      "snapshotTrackedFiles": 17629,
+      "qualification": "NOT_CERTIFIED"
+    },
+    {
+      "role": "captureDiagnostic",
+      "source": "35b571e4205c3d1a07c203d43b61467a7cffb0b3",
+      "record": "r28-recovery-checkpoint.json#/captureDiagnostic",
+      "limit": "Separate R27-equivalent product; not normal R28 qualification or pure-paint measurement.",
+      "snapshot": "bfcb5d8ba1b821aec9a9affbfc0c81dcbb027df7",
+      "runId": 46907049039,
+      "sourceTrackedFiles": 17599,
+      "snapshotTrackedFiles": 17600,
+      "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED"
+    },
+    {
+      "role": "isolatedIntegration",
+      "source": "5dc26004211423564f1c95012de39ca209654f6a",
+      "record": "r28-recovery-checkpoint.json#/integration",
+      "limit": "Separate combined source5dc; not promoted to the feature branch or destination.",
+      "trackedFiles": 17691
+    },
+    {
+      "role": "frameInstrumentation",
+      "source": "7464f71618b101fdaba8e0a2653edf2903ccd47f",
+      "record": "r28-recovery-checkpoint.json#/frameInstrumentation",
+      "limit": "Synthetic instrumentation-only qualification on7464 under the stated clock assumption.",
+      "qualification": "INSTRUMENTATION_ONLY"
+    },
+    {
+      "role": "fullNativeFrame",
+      "source": "7464f71618b101fdaba8e0a2653edf2903ccd47f",
+      "record": "r28-recovery-checkpoint.json#/nativeFrameExperiment",
+      "limit": "306 planned only, no accepted full-native count or p95; later provider follow-up is separate from the preserved17:15 observation.",
+      "snapshot": "1efe68b976e6ebcceb2f2a31b6a0ab968d2b400a",
+      "runId": 46920971834,
+      "sourceTrackedFiles": 17696,
+      "snapshotExpectedTrackedFiles": 17697,
+      "qualification": "NOT_CERTIFIED",
+      "laterProviderFollowup": "r28-frame-timeout-followup.json"
+    },
+    {
+      "role": "nativeCacheDiagnostic",
+      "source": "86e71ebfbd55bb7f1b7a5dc9690065cf82124fd1",
+      "record": "r28-recovery-checkpoint.json#/nativeCacheDiagnostic",
+      "limit": "Private-factory actual-payload diagnostic86e; not AtlasHandler counters or a cause of normal985 latency.",
+      "snapshot": "d11d9fda8bb032ad656fc4dadba6ef88b3d251f0",
+      "runId": 46926471479,
+      "sourceTrackedFiles": 17630,
+      "snapshotTrackedFiles": 17631,
+      "qualification": "DIAGNOSTIC_ONLY_NOT_CERTIFIED"
+    },
+    {
+      "role": "nativeCacheCorrectedTypes",
+      "source": "8909c5a8c527c1ccd6f8ae88daee0c0d587b8eea",
+      "snapshot": "3e8fc9b8a020280d574a25791cf63da8f6e790c2",
+      "runId": 46927996446,
+      "result": "SUCCESS",
+      "record": "r28-recovery-checkpoint.json#/nativeCacheDiagnostic/correctedTypes",
+      "runtimeDiagnosticSource": "86e71ebfbd55bb7f1b7a5dc9690065cf82124fd1",
+      "nativeRerun": false,
+      "limit": "One E2E include correction on8909; the native diagnostic remains executed on86e, and its initial TS6307 failure remains historical."
+    }
+  ],
+  "criteriaPreservation": {
+    "status": "OFFLINE_DOCUMENTARY_COMPARISON_PASS",
+    "definitionFieldsCompared": 507,
+    "existingHistoricalSubtreesCompared": 152,
+    "method": "Exact parsed-value equality at unchanged JSON pointers for WP definitions/statuses and every existing historical*/previous* subtree; frozen contracts/BASE/UX protocol and checkpoint files are outside this patch. This comparison is not a product test or acceptance audit.",
+    "frozenFiles": [
+      {
+        "path": "docs/specs/atlas-2/CONTRACTS.md",
+        "bytes": 15497,
+        "sha256": "38135696f5145805cd84021e57b0b4029988cc2cdf707d443a9170555a54409b",
+        "gitBlob": "abebfeacf93d7b2dcf3a740a46156ad7be1b9f2a",
+        "disposition": "UNCHANGED_FROM_PUBLISHED_BASIS"
+      },
+      {
+        "path": "docs/specs/atlas-2/PLAN.md",
+        "bytes": 71304,
+        "sha256": "3ef34d4cbe90b0503321c3b727c681fdbabe6394c990805f7009bb4d417b71c3",
+        "gitBlob": "5470bcd32a74eed90abaa6b30afe78d309c3660e",
+        "disposition": "UNCHANGED_FROM_PUBLISHED_BASIS"
+      },
+      {
+        "path": "docs/specs/atlas-2/REVIEW.md",
+        "bytes": 23900,
+        "sha256": "9e3be3db4af15fb05bcf288b646229fe130c63ae2e9f07004ec86800b4dcd73f",
+        "gitBlob": "9b2f9204ca88c8f135ddabaff6b182a0de2396d8",
+        "disposition": "UNCHANGED_FROM_PUBLISHED_BASIS"
+      },
+      {
+        "path": "docs/specs/atlas-2/acceptance.json",
+        "bytes": 37882,
+        "sha256": "195f0b226c716cddffe5741b8b0dc896851b8466aa8426f2cb138a64ba1d4a49",
+        "gitBlob": "c0a1e5da697f27c592754daa49d5f64cb7f3060c",
+        "disposition": "UNCHANGED_FROM_PUBLISHED_BASIS"
+      },
+      {
+        "path": "docs/specs/atlas-2/README.md",
+        "bytes": 2085,
+        "sha256": "2a856414ff26bf2587e458dd3e7156934448766aa7b4aebe343c840748f8f9cf",
+        "gitBlob": "a8424036d91f45faa8468ea481264420bc69403a",
+        "disposition": "UNCHANGED_FROM_PUBLISHED_BASIS"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/base-status.json",
+        "bytes": 60946,
+        "sha256": "95fcfaeda4bcb3b7ca1e98c0657c26e774aa9be9d08a979fbdb3dec98ace993a",
+        "gitBlob": "9393838032a34aab135d05a24ec96581009bbd6d",
+        "disposition": "UNCHANGED_FROM_PUBLISHED_BASIS"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/UX-FIND.md",
+        "bytes": 22442,
+        "sha256": "f658aff79105ec0f744d206f08ae3f87f8bf431c3821f343f381e526b3aeee84",
+        "gitBlob": "ab531fc552246d18854a9cad8ce605ad83ad0947",
+        "disposition": "UNCHANGED_FROM_PUBLISHED_BASIS"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/UX-FIND.sessions.template.json",
+        "bytes": 20048,
+        "sha256": "7c0354ace54654a95e4a2335be99229143005c7fe18ac4148176852b2dff2dce",
+        "gitBlob": "c412cdfd7e5fb5f8bad686611f316ab3109cfcfe",
+        "disposition": "UNCHANGED_FROM_PUBLISHED_BASIS"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+        "bytes": 10139,
+        "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+        "gitBlob": "edd828074bffae1db760b42215ea70b7a6240681",
+        "disposition": "UNCHANGED_FROM_PUBLISHED_BASIS"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r28-recovery-checkpoint.json",
+        "bytes": 14705,
+        "sha256": "33e96294aac63da6865e6a19a627e54ccde84df0e4f8fcfc2448ea61364c0db3",
+        "gitBlob": "961d79b36e69ebafacf5abf03cf3602a477639c0",
+        "disposition": "UNCHANGED_FROM_PUBLISHED_BASIS"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r28-preserved-evidence-index.json",
+        "bytes": 9758,
+        "sha256": "7726e9f3de26c3c61a243e9820ef002dff254994fd8ff61d485ae54a5553a9d9",
+        "gitBlob": "cae02188abb914b67c73b113c3c19eeb27178cd9",
+        "disposition": "UNCHANGED_FROM_PUBLISHED_BASIS"
+      },
+      {
+        "path": "docs/specs/atlas-2/execution/evidence/r28-recovery-runs.json",
+        "bytes": 8533,
+        "sha256": "b4abefbfb919139b69a764c004e7325d27096d49047a9d5a15af975daf8cb623",
+        "gitBlob": "d089df1ac9500523ec3a1a29f079d17c979c87df",
+        "disposition": "UNCHANGED_FROM_PUBLISHED_BASIS"
+      }
+    ],
+    "workPackages": [
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/change-intent.json",
+        "pointer": "/",
+        "id": "AT2-NAR-CHANGE",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+        "pointer": "/workPackages/0",
+        "id": "AT2-EXP-CATALOG",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+        "pointer": "/workPackages/1",
+        "id": "AT2-EXP-FIND",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/impact.json",
+        "pointer": "/workPackages/0",
+        "id": "AT2-INV-IMPACT",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+        "pointer": "/workPackages/0",
+        "id": "AT2-INV-IMPACT",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+        "pointer": "/workPackages/1",
+        "id": "AT2-INV-ARTIFACT",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+        "pointer": "/workPackages/2",
+        "id": "AT2-ORQ-CONTEXT",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+        "pointer": "/workPackages/3",
+        "id": "AT2-ORQ-PUBLISH",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+        "pointer": "/workPackages/4",
+        "id": "AT2-ORQ-RESUME",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+        "pointer": "/workPackages/0",
+        "id": "AT2-KNOW-LIBRARY",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+        "pointer": "/workPackages/1",
+        "id": "AT2-KNOW-OWNERSHIP",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+        "pointer": "/workPackages/2",
+        "id": "AT2-ORQ-VIEWS",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+        "pointer": "/workPackages/3",
+        "id": "AT2-NAR-SCREEN-VIEW",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+        "pointer": "/workPackages/4",
+        "id": "AT2-NAR-ADVERSARIAL",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+        "pointer": "/workPackages/5",
+        "id": "AT2-INV-ARTIFACT-FINISH",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+        "pointer": "/workPackages/0",
+        "id": "AT2-INV-QUERY",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+        "pointer": "/workPackages/1",
+        "id": "AT2-INV-ARTIFACT",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+        "pointer": "/workPackages/2",
+        "id": "AT2-NAR-FLOW",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+        "pointer": "/workPackages/3",
+        "id": "AT2-NAR-SCREEN",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+        "pointer": "/workPackages/4",
+        "id": "AT2-NAR-PLAN",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+        "pointer": "/workPackages/5",
+        "id": "AT2-NAR-CHANGE",
+        "status": "IN_PROGRESS"
+      },
+      {
+        "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+        "pointer": "/workPackages/6",
+        "id": "AT2-END-MIGRATE",
+        "status": "IN_PROGRESS"
+      }
+    ]
+  },
+  "supersededViews": [
+    {
+      "file": "docs/specs/atlas-2/execution/campaign-status.json",
+      "gitBlob": "151524c32b5aad78a80cebd2d2a70c096facb07b",
+      "bytes": 45858,
+      "sha256": "ba4eb2373ff4206fdb0439a6942a4e605383a70a8cd643b16610dce9446077ec",
+      "immutableFile": "https://github.com/gustavomhss/hugr-orchestra/blob/07561ad06bb18a3d49ddd3ccca6b0097ec032263/docs/specs/atlas-2/execution/campaign-status.json",
+      "jsonPointers": [
+        "/candidateKind",
+        "/completedWork",
+        "/criteriaAudit",
+        "/currentCandidateStatus",
+        "/currentNormalBenchmark",
+        "/currentPublishedCandidate",
+        "/currentQualification",
+        "/currentQualificationState",
+        "/currentSourceTree",
+        "/documentState",
+        "/draftConsolidation",
+        "/evidencePublication",
+        "/integrationPreflight",
+        "/integrationPreflightScope",
+        "/latestDiagnostic",
+        "/productCodeSource",
+        "/remainingWork",
+        "/sourceReuseAudit",
+        "/technicalProfileScope",
+        "/technicalProfileStatus",
+        "/updatedAt"
+      ],
+      "retention": "Original values remain at this immutable file/blob; existing historical/previous subtrees are also retained unchanged in the reconciled file."
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/evidence/continuation-qualification.json",
+      "gitBlob": "bcc16b45ebe7a9331a07f3532b33db00ada84250",
+      "bytes": 118945,
+      "sha256": "04c23db1be3afb9011f889f365517e24fa30821e9ebb86e7dffe9c908bd1b9d8",
+      "immutableFile": "https://github.com/gustavomhss/hugr-orchestra/blob/07561ad06bb18a3d49ddd3ccca6b0097ec032263/docs/specs/atlas-2/execution/evidence/continuation-qualification.json",
+      "jsonPointers": [
+        "/ciPlan",
+        "/ciPlanScope",
+        "/criteriaAudit",
+        "/currentHostedEvidence",
+        "/currentPublishedHead",
+        "/currentPublishedHeadKind",
+        "/draftConsolidation",
+        "/hostedRounds",
+        "/independentReview",
+        "/latestTechnicalCheckpoint",
+        "/pending",
+        "/publishedContinuation",
+        "/recordedAt",
+        "/source",
+        "/status",
+        "/updatedAt"
+      ],
+      "retention": "Original values remain at this immutable file/blob; existing historical/previous subtrees are also retained unchanged in the reconciled file."
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/change-intent.json",
+      "gitBlob": "8e2faae360b7acc6f0d89d36c271aec11128dfcc",
+      "bytes": 52577,
+      "sha256": "595982813af5c1660a99837485c0f2ae71405cf9016faffacb78685986755987",
+      "immutableFile": "https://github.com/gustavomhss/hugr-orchestra/blob/07561ad06bb18a3d49ddd3ccca6b0097ec032263/docs/specs/atlas-2/execution/work-packages/change-intent.json",
+      "jsonPointers": [
+        "/draftConsolidation",
+        "/latestTechnicalCheckpoint",
+        "/technicalAcceptance",
+        "/updatedAt",
+        "/verification"
+      ],
+      "retention": "Original values remain at this immutable file/blob; existing historical/previous subtrees are also retained unchanged in the reconciled file."
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "gitBlob": "aa5ab7b0199297f09b1983076d12d16846680e18",
+      "bytes": 87146,
+      "sha256": "e98541e1b9e31c907b45f210bd5076c60eddab9780ac43e5c2bc257b0ecd56f1",
+      "immutableFile": "https://github.com/gustavomhss/hugr-orchestra/blob/07561ad06bb18a3d49ddd3ccca6b0097ec032263/docs/specs/atlas-2/execution/work-packages/exploration.json",
+      "jsonPointers": [
+        "/draftConsolidation",
+        "/latestTechnicalCheckpoint",
+        "/updatedAt",
+        "/workPackages/0/technicalAcceptance",
+        "/workPackages/0/verification",
+        "/workPackages/1/technicalAcceptance",
+        "/workPackages/1/verification"
+      ],
+      "retention": "Original values remain at this immutable file/blob; existing historical/previous subtrees are also retained unchanged in the reconciled file."
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/impact.json",
+      "gitBlob": "68f0e13c3047ae336ee9bc8da5c30cbe934c49c1",
+      "bytes": 58575,
+      "sha256": "04e04876000a9a41c40b9f746f7a13ebc10234d70543b7cdda3a986f7ac756c1",
+      "immutableFile": "https://github.com/gustavomhss/hugr-orchestra/blob/07561ad06bb18a3d49ddd3ccca6b0097ec032263/docs/specs/atlas-2/execution/work-packages/impact.json",
+      "jsonPointers": [
+        "/draftConsolidation",
+        "/latestTechnicalCheckpoint",
+        "/updatedAt",
+        "/workPackages/0/technicalAcceptance",
+        "/workPackages/0/verification"
+      ],
+      "retention": "Original values remain at this immutable file/blob; existing historical/previous subtrees are also retained unchanged in the reconciled file."
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/integration.json",
+      "gitBlob": "50fb8baf140f4c2bf23a03765548a265ef108f20",
+      "bytes": 315624,
+      "sha256": "bc90aad563a883ad4db02254ff8bbc4ad3c29f7f2307ae4b888ac5e36a5b35f0",
+      "immutableFile": "https://github.com/gustavomhss/hugr-orchestra/blob/07561ad06bb18a3d49ddd3ccca6b0097ec032263/docs/specs/atlas-2/execution/work-packages/integration.json",
+      "jsonPointers": [
+        "/draftConsolidation",
+        "/latestTechnicalCheckpoint",
+        "/updatedAt",
+        "/workPackages/0/technicalAcceptance",
+        "/workPackages/0/validation",
+        "/workPackages/1/technicalAcceptance",
+        "/workPackages/1/validation",
+        "/workPackages/2/technicalAcceptance",
+        "/workPackages/2/validation",
+        "/workPackages/3/technicalAcceptance",
+        "/workPackages/3/validation",
+        "/workPackages/4/technicalAcceptance",
+        "/workPackages/4/validation"
+      ],
+      "retention": "Original values remain at this immutable file/blob; existing historical/previous subtrees are also retained unchanged in the reconciled file."
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "gitBlob": "d49c92aaf4f36537ecd2f0032641d9004ef6a957",
+      "bytes": 207287,
+      "sha256": "05aa50371957c7b34b6e4a57013dab860d8dfc2bf53217487102cc08b81b79cc",
+      "immutableFile": "https://github.com/gustavomhss/hugr-orchestra/blob/07561ad06bb18a3d49ddd3ccca6b0097ec032263/docs/specs/atlas-2/execution/work-packages/knowledge.json",
+      "jsonPointers": [
+        "/draftConsolidation",
+        "/latestTechnicalCheckpoint",
+        "/updatedAt",
+        "/workPackages/0/technicalAcceptance",
+        "/workPackages/1/technicalAcceptance",
+        "/workPackages/2/technicalAcceptance",
+        "/workPackages/3/technicalAcceptance",
+        "/workPackages/4/technicalAcceptance",
+        "/workPackages/5/technicalAcceptance"
+      ],
+      "retention": "Original values remain at this immutable file/blob; existing historical/previous subtrees are also retained unchanged in the reconciled file."
+    },
+    {
+      "file": "docs/specs/atlas-2/execution/work-packages/product.json",
+      "gitBlob": "4b19cc26668798c9bb67d0ea958e1b8905e95779",
+      "bytes": 361279,
+      "sha256": "495512ee64581432b34fdf6a7862500d0b7be05434748490b5e98e726d62148c",
+      "immutableFile": "https://github.com/gustavomhss/hugr-orchestra/blob/07561ad06bb18a3d49ddd3ccca6b0097ec032263/docs/specs/atlas-2/execution/work-packages/product.json",
+      "jsonPointers": [
+        "/draftConsolidation",
+        "/latestTechnicalCheckpoint",
+        "/updatedAt",
+        "/workPackages/0/technicalAcceptance",
+        "/workPackages/0/validation",
+        "/workPackages/1/technicalAcceptance",
+        "/workPackages/1/validation",
+        "/workPackages/2/technicalAcceptance",
+        "/workPackages/2/validation",
+        "/workPackages/3/technicalAcceptance",
+        "/workPackages/3/validation",
+        "/workPackages/4/technicalAcceptance",
+        "/workPackages/4/validation",
+        "/workPackages/5/technicalAcceptance",
+        "/workPackages/5/validation",
+        "/workPackages/6/technicalAcceptance",
+        "/workPackages/6/validation"
+      ],
+      "retention": "Original values remain at this immutable file/blob; existing historical/previous subtrees are also retained unchanged in the reconciled file."
+    }
+  ],
+  "remaining": [
+    {
+      "item": "Normal whole-checkout performance",
+      "status": "COMPLETE_COLLECTION_TARGETS_UNMET_NOT_CERTIFIED",
+      "kind": "qualification",
+      "scope": "Pooled cached-scope receipt p95 494.9 ms meets the declared 500 ms numerical target. Repeat p95 variation and five of102 samples above500 ms are descriptive; the protocol has no zero-exceedance rule. Overall performance remains NOT_CERTIFIED because first-map and selection receipt p95 exceed their budgets. The receipt bound includes automation/assertion/capture overhead; DOM observation includes automation/assertion overhead. Neither isolates product paint, physical presentation or INP."
+    },
+    {
+      "item": "Full native frame experiment follow-up",
+      "status": "JOB_TIMEOUT_NO_ACCEPTED_FULL_NATIVE_RESULT",
+      "kind": "supplemental-diagnostic",
+      "scope": "Supplemental experiment, not an added AT2 acceptance gate.306 was the planned population; accepted observed counts, native cleanup and p95 remain unavailable. Any repeat needs a concrete diagnostic purpose; no repeat is required merely to publish evidence.",
+      "acceptanceGate": false
+    },
+    {
+      "item": "C05 and AT2-UX-FIND five human sessions",
+      "status": "C05_NOT_VERIFIABLE_ZERO_HUMAN_SESSIONS",
+      "kind": "external",
+      "scope": "Real Genesis and legacy sources were located. They do not establish the readable, enumerated, compatible current-project projection and required zero-fact object. The existing UX-FIND kit and fixed tasks remain in force; agents cannot supply human outcomes."
+    },
+    {
+      "item": "Final destination merge",
+      "status": "PENDING_NOT_PERFORMED",
+      "kind": "integration",
+      "scope": "Isolated integration and source-scoped gates do not authorize or establish destination merge/deploy. Destination-base guards remain a landing requirement."
+    },
+    {
+      "item": "Complete support bundle",
+      "status": "PENDING",
+      "kind": "preservation",
+      "scope": "Six exact preserved blobs and published checkpoint/API/log records are available. The lost 47-file draft and complete support bundle are not claimed recovered; this registry candidate is new."
+    }
+  ],
+  "publication": {
+    "state": "REVIEWABLE_DOCUMENTARY_CANDIDATE",
+    "containingCommitRole": "Contains this new record without claiming branch adoption, a PR update, a merge or deployment.",
+    "currentHeadGuards": "COORDINATOR_TO_BIND_APPLICABLE_REMOTE_RESULT",
+    "selfCommitOrTreeAsserted": false
+  },
+  "resumePreservation": {
+    "baseBytes": 87827,
+    "baseSha256": "0953d73d37d9b995b426f8264164f4c425e6dc8fd768e8d12477b9550c8e9ada",
+    "baseGitBlob": "1f6c1e39e5d9e1bd3432b83ce9e543ad3116dab0",
+    "prefixBytes": 3286,
+    "literalSuffixExact": true,
+    "oldOccurrences": 1
+  }
+}

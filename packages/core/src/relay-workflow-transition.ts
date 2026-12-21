@@ -5,6 +5,8 @@ import { renameSync, rmSync, writeFileSync } from "node:fs"
 import { randomUUID } from "node:crypto"
 import { isDeepStrictEqual } from "node:util"
 import { Context, Effect, Option, Schema } from "effect"
+import { Permission } from "@orchestra/schema/permission"
+import type { PermissionV2 } from "./permission"
 import { RelayArm } from "@orchestra/schema/relay-arm"
 import { ArmLoad } from "@orchestra/relay/arm/load"
 import { ArmState } from "@orchestra/relay/arm/state"
@@ -15,9 +17,63 @@ import { RelayWorkflowCurrentStep } from "./relay-workflow-currentstep"
 
 export interface Input extends RelayArm.EvaluateInput {
   readonly binding: RelayArm.WorkflowBinding
-  readonly settlement: RelayArm.WorkflowSettlement
+  readonly settlement: RelayArm.WorkflowCheckpoint["settlement"]
+  readonly approval?: Approval
   // Reacquire live publication, skills, lineage, current revision and approved scope before evaluating.
   readonly revalidate: () => Effect.Effect<void, RelayWorkflowBinding.Held>
+}
+
+// A persisted request ID identifies a replay, never authority for a new disposition.
+class Approval {
+  constructor(
+    readonly token: RelayArm.Token,
+    readonly binding: RelayArm.WorkflowBinding,
+    readonly settlement: RelayArm.WorkflowApproval,
+  ) {}
+}
+
+// Wait outside the run lock. Reacquisition checks the binding, publication and exact cursor before any mutation.
+export const askOwner = Effect.fn("RelayWorkflowTransition.askOwner")(function* (
+  permission: Pick<PermissionV2.Interface, "askExplicit">,
+  token: RelayArm.Token,
+  binding: RelayArm.WorkflowBinding,
+  view: RelayWorkflowCurrentStep.View,
+) {
+  if (view.state !== "active" || !view.human || view.pending)
+    return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_APPROVAL_POSITION_INVALID" })
+  const expected = { position: view.position, attempt: view.attempt, ledgerSeq: view.ledgerSeq }
+  const id = Permission.ID.create()
+  const publication = binding.definition.publication
+  yield* permission.askExplicit({
+    id,
+    sessionID: binding.authoritySessionID,
+    action: "workflow_approval",
+    resources: [JSON.stringify({ workflow: publication.documentID, version: publication.activeVersionID, step: view.wp, task: binding.logicalTaskID })],
+    metadata: {
+      nativeSafety: true,
+      projectID: publication.projectID,
+      documentID: publication.documentID,
+      versionID: publication.activeVersionID,
+      planRevisionID: binding.planRevisionID,
+      executionSessionID: binding.executionSessionID,
+      taskID: binding.logicalTaskID,
+      token,
+      expected,
+      // Never persist expanded parameters, Atlas context or check output in permission events.
+      message: view.human.instructions,
+    },
+  }).pipe(
+    Effect.timeout("15 minutes"),
+    Effect.mapError((error) => new RelayWorkflowBinding.Held({
+      reason: error._tag === "TimeoutError" ? "WORKFLOW_APPROVAL_TIMEOUT" : "WORKFLOW_APPROVAL_REFUSED",
+    })),
+  )
+  return new Approval(token, binding, { permissionRequestID: id, expected })
+})
+
+export function filename(settlement: Input["settlement"]) {
+  const id = "permissionRequestID" in settlement ? settlement.permissionRequestID : settlement.assistantMessageID
+  return `workflow_${RelayWorkflowBinding.digest(Buffer.from(id))}.json`
 }
 
 export interface Boundary {
@@ -47,7 +103,7 @@ export const transition = Effect.fn("RelayWorkflowTransition.transition")(functi
   if (!evaluator) return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_SETTLEMENT_UNBOUND" })
   const arm = yield* ArmState.dir(input.token)
   const store = yield* ArmState.Store
-  const file = `workflow_${RelayWorkflowBinding.digest(Buffer.from(input.settlement.assistantMessageID))}.json`
+  const file = filename(input.settlement)
   const before = Effect.fn("RelayWorkflowTransition.before")(function* () {
     yield* input.revalidate()
     const checkpoint = yield* read(arm, file)
@@ -72,6 +128,14 @@ export const transition = Effect.fn("RelayWorkflowTransition.transition")(functi
       return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_ARM_NOT_ACTIVE" })
     if (!isDeepStrictEqual({ position: view.position, attempt: view.attempt, ledgerSeq: view.ledgerSeq }, input.settlement.expected))
       return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_SETTLEMENT_POSITION_MISMATCH" })
+    if (view.human) {
+      if (!("permissionRequestID" in input.settlement) || !(input.approval instanceof Approval) ||
+        input.approval.token !== input.token || !isDeepStrictEqual(input.approval.binding, input.binding) ||
+        !isDeepStrictEqual(input.approval.settlement, input.settlement))
+        return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_APPROVAL_REQUIRED" })
+    }
+    if (!view.human && "permissionRequestID" in input.settlement)
+      return yield* new RelayWorkflowBinding.Held({ reason: "WORKFLOW_APPROVAL_POSITION_INVALID" })
     const next = { binding: input.binding, settlement: input.settlement, phase: "pending" as const }
     // Fence first. If writing the identity receipt fails, a new assistant still cannot grade this arm.
     yield* write(arm, "workflow_pending.json", next)

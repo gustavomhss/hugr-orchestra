@@ -1,0 +1,39 @@
+{"elapsedMs": 101.949, "step": "prompt", "type": "ready", "pid": 57529, "transport": "os-pty"}
+{"elapsedMs": 756.115, "step": "prompt", "type": "output", "offset": 0, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 756.227, "step": "prompt", "type": "cursor-query", "requestHex": "1b5b366e", "row": 1, "col": 1, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 10769.529, "step": "prompt", "type": "output", "offset": 4, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 10769.608, "step": "prompt", "type": "cursor-query", "requestHex": "1b5b366e", "row": 1, "col": 1, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 11798.384, "step": "prompt", "type": "output", "offset": 8, "hex": "51413e20", "lostBefore": 0}
+{"elapsedMs": 11798.497, "step": "say", "type": "input-request", "id": 1, "cause": "say", "offset": 0, "hex": "57726974652d4f7574707574202827514127202b202834302b3229290d"}
+{"elapsedMs": 11798.759, "step": "say", "type": "output", "offset": 12, "hex": "1b5b3f3168", "lostBefore": 0}
+{"elapsedMs": 11799.159, "step": "say", "type": "ack", "id": 1, "bytes": 29}
+{"elapsedMs": 11872.208, "step": "said", "type": "output", "offset": 17, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 11872.292, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 1, "col": 5, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 12881.093, "step": "said", "type": "output", "offset": 21, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 12881.188, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 1, "col": 5, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 13905.553, "step": "said", "type": "output", "offset": 25, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 13905.621, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 1, "col": 5, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 14928.999, "step": "said", "type": "output", "offset": 29, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 14929.069, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 1, "col": 5, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 15970.124, "step": "said", "type": "output", "offset": 33, "hex": "1b5b306d1b5b33393b34396d20", "lostBefore": 0}
+{"elapsedMs": 15970.831, "step": "said", "type": "output", "offset": 46, "hex": "1b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 15971.075, "step": "said", "type": "output", "offset": 54, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 16048.477, "step": "said", "type": "output", "offset": 58, "hex": "1b5b306d1b5b33393b34396d201b5b306d1b5b39336d4b696e53746f702e496e666f726d6174697053746f703a506f7765727368656c6c303a313a38301b5b306d1b5b33376d291b5b306d1b5b33393b34396d201b5b306d1b5b33376d5b506572667472617053746f701b5b306d1b5b39336d3a506fefbfbd7e6f21efbfbd7e6f21efbfbdefbfbd4523efbfbd1b5b306d1b5b33376d261b5b306d1b5b33366d22432defbfbd247cefbfbd40efbfbd7e6f21efbfbdefbfbdefbfbd27efbfbd1b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 16048.84, "step": "said", "type": "output", "offset": 257, "hex": "1b5b306d", "lostBefore": 0}
+{"elapsedMs": 16078.275, "step": "said", "type": "output", "offset": 261, "hex": "1b5b306d1b5b33393b34396d201b5b306d1b5b39336d4b696e53746f702e496e666f726d6174697053746f703a506f7765727368656c6c303a313a38301b5b306d1b5b33376d291b5b306d1b5b33393b34396d201b5b306d1b5b33376d5b506572667472617053746f701b5b306d1b5b39336d3a506f606eefbfbdefbfbdefbfbd452378efbfbdefbfbd40301b5b306d1b5b33376d7d1b5b306d1b5b39336d6f2149efbfbd6a23efbfbdefbfbd4523efbfbdefbfbd4523efbfbd7e6f213aefbfbdefbfbd275e56efbfbd27efbfbdefbfbd7e6f21efbfbd7e6f21efbfbdefbfbd4523efbfbd1b5b306d1b5b33376d261b5b306d1b5b33366d22432defbfbd247cefbfbd40efbfbd7e6f21efbfbdefbfbdefbfbd27efbfbd1b5b33393b34396d", "lostBefore": 0}
+{"elapsedMs": 16078.643, "step": "said", "type": "output", "offset": 548, "hex": "1b5b306d1b5b39316d5e431b5b306d", "lostBefore": 0}
+{"elapsedMs": 16080.966, "step": "said", "type": "output", "offset": 563, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 16081.025, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 3, "col": 26, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 17104.689, "step": "said", "type": "output", "offset": 567, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 17104.77, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 3, "col": 26, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 18131.615, "step": "said", "type": "output", "offset": 571, "hex": "51413e201b5b3f3168", "lostBefore": 0}
+{"elapsedMs": 18133.267, "step": "said", "type": "output", "offset": 580, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 18133.311, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 3, "col": 30, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 19152.7, "step": "said", "type": "output", "offset": 584, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 19152.761, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 3, "col": 30, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 20177.073, "step": "said", "type": "output", "offset": 588, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 20177.172, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 3, "col": 30, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 21200.94, "step": "said", "type": "output", "offset": 592, "hex": "1b5b366e", "lostBefore": 0}
+{"elapsedMs": 21201.016, "step": "said", "type": "cursor-query", "requestHex": "1b5b366e", "row": 3, "col": 30, "responseHex": null, "partialModel": true, "initialModelCell": [1, 1], "cursorKnown": true, "unknownControls": []}
+{"elapsedMs": 22229.872, "step": "said", "type": "output", "offset": 596, "hex": "1b5b3f316c", "lostBefore": 0}
+{"elapsedMs": 23074.267, "step": "said", "type": "eof"}

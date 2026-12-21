@@ -1,12 +1,12 @@
+import { migrateAtlasHref } from "./v2/navigation-transition"
+import { createAtlasHostState } from "./v2/host-execution-state"
 import { useLocation, useNavigate } from "@solidjs/router"
 import { makeEventListener } from "@solid-primitives/event-listener"
-import { createMemo, createResource, Match, onCleanup, Show, Switch } from "solid-js"
-import { createStore } from "solid-js/store"
-import { Dynamic } from "solid-js/web"
+import { createEffect, createMemo, createResource, lazy, Match, onCleanup, Show, Switch, untrack } from "solid-js"
+import { createStore, unwrap } from "solid-js/store"
 import { useLanguage } from "@/context/language"
-import { useSDK } from "@/context/sdk"
 import { ServerConnection } from "@/context/server"
-import { useServerSDK } from "@/context/server-sdk"
+import { useServerSDK, type ServerSDK } from "@/context/server-sdk"
 import type { ChapterPageProps } from "@/orchestra/chapter-route"
 import { setCrumbTrail } from "@/orchestra/crumbs"
 import { formatServerError, withServerReason } from "@/utils/server-errors"
@@ -14,10 +14,14 @@ import "../kit.css"
 import "../../relay/relay.css"
 import "./atlas.css"
 import { AtlasAPIError, createAtlasAPI } from "./atlas-api"
-import { AtlasContext, type AtlasContextValue } from "./atlas-context"
-import { createAtlasController } from "./atlas-controller"
+import {
+  AtlasContext,
+  type AtlasContextValue,
+  type AtlasGenesisKnowledgeState,
+} from "./atlas-context"
+import { createAtlasController, createAtlasWarm } from "./atlas-controller"
+import { GENESIS_READ_FRESH_MS, readAtlasGenesis, releaseAtlasGenesisRead } from "./genesis-read"
 import { createAtlasModel } from "./atlas-model"
-import { AtlasRail } from "./atlas-rail"
 import { AtlasKeys, AtlasPalette, AtlasShortcuts } from "./atlas-palette"
 import { atlasHref, parseAtlasRoute, withQuery } from "./atlas-route"
 import { Btn } from "./kit/controls"
@@ -25,18 +29,58 @@ import { Icon } from "./kit/chips"
 import { num } from "./kit/format"
 import { createToaster, Toast } from "./kit/toast"
 import { AtlasSheetHost } from "./sheets/host"
-import { AtlasSetup } from "./views/setup"
-import { GenesisKnowledgeOnly } from "./views/genesis-knowledge"
-import { atlasInspector, atlasViews } from "./views"
+import { AtlasReadingLibrary } from "./reading/library"
+import { AtlasNavigation } from "./v2/navigation"
 
-// The Atlas chapter (D7): the sub-navigation rail, the main view chosen by the URL, the fact inspector, the toast.
+// The SDK lifetime changes when a connection's credentials change, even if its key is unchanged.
+const recentProjection = new WeakMap<ServerSDK, ReturnType<typeof createAtlasWarm>>()
+
+const AtlasWorkspace = lazy(() => import("./v2/workspace"))
+const AtlasOperationRecovery = lazy(async () => {
+  const { AtlasOperationRecovery } = await import("./v2/operation-recovery")
+  return { default: AtlasOperationRecovery }
+})
+const AtlasSetupWorkspace = lazy(async () => {
+  const { AtlasSetupWorkspace } = await import("./v2/operations-workspace")
+  return { default: AtlasSetupWorkspace }
+})
+const AtlasMemoryWorkspace = lazy(async () => {
+  const { AtlasMemoryWorkspace } = await import("./v2/memory-workspace")
+  return { default: AtlasMemoryWorkspace }
+})
+
+// The Atlas chapter keeps one workspace, with compatibility links adapted at the URL boundary.
 export default function AtlasPage(props: ChapterPageProps) {
-  const language = useLanguage()
-  const sdk = useSDK()
   const serverSDK = useServerSDK()
+  return (
+    <Show when={serverSDK()} keyed>
+      {(server) => <AtlasProject server={server} directory={props.directory} />}
+    </Show>
+  )
+}
+
+function AtlasProject(props: { server: ServerSDK; directory: string }) {
+  const language = useLanguage()
   const location = useLocation()
   const navigate = useNavigate()
-  const route = createMemo(() => parseAtlasRoute(location.pathname, location.search))
+  const href = () => location.pathname + location.search
+  const requestedRoute = createMemo(() => parseAtlasRoute(location.pathname, location.search))
+  const canonicalHref = createMemo(() => migrateAtlasHref(requestedRoute(), href()))
+  const route = createMemo(() => {
+    const canonical = canonicalHref()
+    if (canonical === href()) return requestedRoute()
+    const url = new URL(canonical, "https://atlas.invalid")
+    return parseAtlasRoute(url.pathname, url.search)
+  })
+  const knowledgeView = createMemo(() =>
+    route().view === "explore" &&
+    (route().query.surface === "knowledge" || (!route().query.surface && route().query.corpus === "genesis")),
+  )
+  const projectionPanel = createMemo(() => !!(route().query.fact || route().query.source || route().query.preparationOpen === "1"))
+  const host = createAtlasHostState()
+  const local = ServerConnection.builtin(props.server.server)
+  const warm = (local ? recentProjection.get(props.server) : undefined) ?? createAtlasWarm()
+  if (local) recentProjection.set(props.server, warm)
   const controller = createAtlasController((error) => {
     if (error instanceof AtlasAPIError)
       return {
@@ -44,43 +88,100 @@ export default function AtlasPage(props: ChapterPageProps) {
         unavailable: error.reason === "unsupported",
       }
     return { message: formatServerError(error, language.t, language.t("error.chain.unknown")) }
-  })
-  const transport = createAtlasAPI(sdk(), serverSDK().orchestra)
-  void controller.select({
-    server: ServerConnection.key(props.server),
-    directory: props.directory,
-    transport,
-  })
-  const genesisRead = { current: undefined as AbortController | undefined }
-  onCleanup(() => genesisRead.current?.abort())
-  const canReadGenesis = () => !!controller.state.snapshot || controller.state.empty
-  const [genesisKnowledge, { refetch: refetchGenesis }] = createResource(canReadGenesis, async () => {
-    genesisRead.current?.abort()
-    const request = new AbortController()
-    genesisRead.current = request
-    try {
-      return await transport.genesisKnowledge(request.signal)
-    } catch (error) {
-      if (request.signal.aborted || (error instanceof AtlasAPIError && error.reason === "unsupported"))
-        return { kind: "not-configured" } as const
-      console.error("Genesis knowledge could not be verified", error)
-      return { kind: "unavailable" } as const
+  }, { warm })
+  const transport = createAtlasAPI(props, props.server.orchestra)
+  const genesisRead = { current: undefined as ReturnType<typeof readAtlasGenesis> | undefined }
+  onCleanup(() => releaseAtlasGenesisRead(genesisRead.current))
+  // Genesis verifies its own corpus. A failed project projection must not prevent that independent read.
+  // A project or SDK lifetime change disposes the previous owner's requests.
+  const genesisRefresh = { checkedAt: Date.now(), expiry: undefined as number | undefined }
+  onCleanup(() => window.clearTimeout(genesisRefresh.expiry))
+  const [genesisKnowledge, { refetch: refetchGenesis }] = createResource<AtlasGenesisKnowledgeState>(async (_, info) => {
+    window.clearTimeout(genesisRefresh.expiry)
+    releaseAtlasGenesisRead(genesisRead.current)
+    const read = readAtlasGenesis(props.server, props.directory, { refresh: !!info.refetching })
+    genesisRead.current = read
+    if (read.value && read.readAt !== undefined) {
+      genesisRefresh.checkedAt = read.readAt
+      genesisRefresh.expiry = window.setTimeout(() => refreshGenesis(), read.readAt + GENESIS_READ_FRESH_MS - Date.now())
+      return read.value
     }
+    try {
+      const value = await read.result
+      if (read.readAt !== undefined) genesisRefresh.checkedAt = read.readAt
+      return value
+    } catch (error) {
+      if (read.abort.signal.aborted) return { kind: "not-configured" } as const
+      if (error instanceof AtlasAPIError && error.reason === "unsupported") {
+        return { kind: "unsupported" } as const
+      }
+      console.error("Genesis knowledge could not be verified", error)
+      return {
+        kind: "unavailable",
+        message: formatServerError(
+          error,
+          language.t,
+          language.t("orchestra.atlas.genesis.knowledge.unavailable"),
+        ),
+      } as const
+    }
+  })
+  const workspaceDemand = createMemo(() => !knowledgeView() || projectionPanel())
+  const projectionDemand = createMemo(() =>
+    workspaceDemand() || (!genesisKnowledge.loading && genesisKnowledge()?.kind === "not-configured"),
+  )
+  const projection = { selected: false, workspaceOpened: false }
+  const selectProjection = () => {
+    if (projection.selected) return
+    projection.selected = true
+    void controller.select({
+      server: ServerConnection.key(props.server.server),
+      directory: props.directory,
+      transport,
+    })
+  }
+  createEffect(() => {
+    if (!projectionDemand()) return
+    untrack(selectProjection)
+    if (!workspaceDemand()) return
+    // This background preload is best-effort; rendering the lazy workspace still exposes its load error.
+    void AtlasWorkspace.preload().catch(() => undefined)
   })
   onCleanup(() => controller.dispose())
   onCleanup(() => setCrumbTrail([]))
   // D6: refetch on window focus, at most once a minute.
   const refreshGenesis = () => {
-    if (canReadGenesis()) void refetchGenesis()
+    void refetchGenesis()
   }
-  const genesisRefresh = { checkedAt: Date.now() }
   makeEventListener(window, "focus", () => {
-    void controller.revalidate()
-    if (Date.now() - genesisRefresh.checkedAt < 60_000) return
+    if (projection.selected && projectionDemand() && !controller.state.loading) void controller.revalidate()
+    if (Date.now() - genesisRefresh.checkedAt < GENESIS_READ_FRESH_MS) return
     genesisRefresh.checkedAt = Date.now()
     refreshGenesis()
   })
-  const model = createMemo(() => (controller.state.snapshot ? createAtlasModel(controller.state.snapshot) : undefined))
+  const model = createMemo(() => {
+    const snapshot = controller.state.snapshot ?? controller.preview()
+    return snapshot ? createAtlasModel(unwrap(snapshot)) : undefined
+  })
+  const visibleModel = createMemo(() => {
+    const current = model()
+    if (!controller.preview()) return current
+    const view = route().view
+    if (view === "overview") return current
+    if (view === "explore" && !route().query.fact && (!route().query.surface || route().query.surface === "map")) return current
+  })
+  const withoutCatalog = createMemo(() => {
+    const current = visibleModel()
+    if (!current) return
+    if (!current.R.catalog || current.R.catalog.manifestId !== current.R.readManifest?.manifestId) return current
+  })
+  const libraryView = () =>
+    knowledgeView() ||
+    (controller.state.empty && route().view === "overview" && !genesisKnowledge.loading && genesisKnowledge()?.kind === "knowledge")
+  // Keep the standalone reading mounted if an optional projection arrives after opening it.
+  const directLibrary = () =>
+    libraryView() &&
+    ((!projection.workspaceOpened && !projectionPanel()) || !visibleModel() || withoutCatalog())
   const toaster = createToaster()
   const [frame, setFrame] = createStore({
     flush: false,
@@ -89,20 +190,60 @@ export default function AtlasPage(props: ChapterPageProps) {
     bannerHidden: readBannerHidden(),
   })
   const elements: { main?: HTMLElement } = {}
-  const go = (href: string, replace?: boolean) => navigate(href, { replace })
+  const positions = new Map<string, number>()
+  const scrolling = { key: undefined as string | undefined, restoring: false, sequence: 0 }
+  const rememberPosition = () => {
+    if (!scrolling.key || scrolling.restoring || !elements.main) return
+    positions.set(scrolling.key, elements.main.scrollTop)
+    if (positions.size > 32) positions.delete(positions.keys().next().value!)
+  }
+  const scrollKey = createMemo(() => {
+    const current = route()
+    const place =
+      current.view === "explore" || current.view === "unit"
+        ? (current.query.scope ?? (current.view === "unit" ? current.param : "."))
+        : current.view === "ownership"
+          ? (current.query.own ?? current.query.scope ?? ".")
+          : current.param
+    return `${current.view}\0${current.query.surface ?? ""}\0${place}`
+  })
+  createEffect(() => {
+    const key = scrollKey()
+    if (key === scrolling.key) return
+    scrolling.key = key
+    scrolling.restoring = true
+    const sequence = ++scrolling.sequence
+    queueMicrotask(() => {
+      if (sequence !== scrolling.sequence) return
+      if (key) elements.main?.scrollTo({ top: positions.get(key) ?? 0, behavior: "instant" })
+      scrolling.restoring = false
+    })
+  })
+  onCleanup(() => scrolling.sequence++)
+  const go = (href: string, replace?: boolean) => {
+    rememberPosition()
+    navigate(migrateAtlasHref(route(), href), { replace })
+  }
+  createEffect(() => {
+    const canonical = canonicalHref()
+    if (canonical === href()) return
+    rememberPosition()
+    navigate(canonical + location.hash, { replace: true })
+  })
   const value: AtlasContextValue = {
     route,
     model,
     controller,
     genesisKnowledge,
     refresh: () => {
+      if (projectionDemand()) void controller.refresh()
       genesisRefresh.checkedAt = Date.now()
       refreshGenesis()
-      void controller.refresh()
     },
     go,
     setQuery: (patch, replace) => go(withQuery(route(), patch), replace),
-    open: (key) => go(route().view === "fact" ? atlasHref("fact", key) : withQuery(route(), { fact: key, why: undefined })),
+    open: (key) =>
+      go(route().view === "fact" ? atlasHref("fact", key) : withQuery(route(), { fact: key, why: undefined })),
     close: () => {
       const key = route().query.fact
       go(withQuery(route(), { fact: undefined, why: undefined }))
@@ -117,31 +258,39 @@ export default function AtlasPage(props: ChapterPageProps) {
     toast: (text, icon) => toaster.show(text, icon),
     crumbs: (items) => setCrumbTrail(items),
     setFlush: (on) => setFrame("flush", on),
-    palette: (prefix) => setFrame("palette", prefix ?? ""),
+    palette: (prefix) => {
+      selectProjection()
+      setFrame("palette", prefix ?? "")
+    },
     shortcuts: () => setFrame("shortcuts", true),
-  }
-  const view = () => atlasViews[route().view]
-  const inspected = () => {
-    const key = route().query.fact
-    const current = model()
-    if (!key || !current || !current.byKey[key] || route().view === "fact" || !atlasInspector) return
-    return { key, model: current }
   }
   // The store banner: a store in git serves only machine-proven facts and refuses writes (mock app.js:60).
   const banner = () => {
     const current = model()
-    return !!current && current.provenance() !== "trusted" && !frame.bannerHidden
+    return !libraryView() && !!current && current.provenance() !== "trusted" && !frame.bannerHidden
   }
 
   return (
     <AtlasContext.Provider value={value}>
-      <div class="atlas-scope wf-scope atlas-workbench" data-component="orchestra-atlas">
-        <AtlasRail />
-        <main ref={(element) => (elements.main = element)} class="atlas-main" classList={{ flush: frame.flush }} tabindex="-1">
+      <div
+        class="atlas-scope wf-scope atlas-workbench atw-frame"
+        data-component="orchestra-atlas"
+        data-atlas-experience="2"
+      >
+        <AtlasNavigation route={route()} model={model()} onNavigate={go} onToolsOpen={selectProjection} />
+        <main
+          ref={(element) => (elements.main = element)}
+          onScroll={rememberPosition}
+          class="atlas-main atw-main"
+          classList={{ flush: frame.flush }}
+          tabindex="-1"
+        >
           <Show when={banner()}>
             <div class="at-banner warm">
               <Icon name="lock" />
-              <span>{language.t("orchestra.atlas.frame.banner.store", { total: num(model()?.facts.length ?? 0) })}</span>
+              <span>
+                {language.t("orchestra.atlas.frame.banner.store", { total: num(model()?.facts.length ?? 0) })}
+              </span>
               <a
                 class="mx-link"
                 href={atlasHref("overview", "", { show: "health" })}
@@ -162,7 +311,7 @@ export default function AtlasPage(props: ChapterPageProps) {
               />
             </div>
           </Show>
-          <Show when={controller.state.error}>
+          <Show when={!libraryView() && controller.state.error}>
             {(error) => (
               <p class="mx-error" role="alert">
                 {error()}
@@ -178,6 +327,18 @@ export default function AtlasPage(props: ChapterPageProps) {
               </div>
             }
           >
+            <Match
+              when={
+                route().query.hostOperation &&
+                route().query.preparationOpen === "1" &&
+                (!model() || !model()?.R.catalog)
+              }
+            >
+              <AtlasOperationRecovery operationId={route().query.hostOperation} host={host} />
+            </Match>
+            <Match when={directLibrary()}>
+              <AtlasReadingLibrary />
+            </Match>
             <Match when={controller.state.unavailable}>
               <div class="at-page narrow">
                 <div class="mx-empty at-held">
@@ -188,37 +349,21 @@ export default function AtlasPage(props: ChapterPageProps) {
                 </div>
               </div>
             </Match>
-            <Match when={
-              controller.state.empty && (route().view === "overview" || route().view === "explore") &&
-              (genesisKnowledge.loading || genesisKnowledge()?.kind === "unavailable" || genesisKnowledge()?.kind === "knowledge")
-            }>
-              <GenesisKnowledgeOnly />
+            <Match when={route().view === "memory" && withoutCatalog()}>
+              {(current) => <AtlasMemoryWorkspace model={current()} route={route()} />}
             </Match>
             <Match when={controller.state.empty}>
-              <div class="at-page narrow">
-                <div class="mx-empty at-held">
-                  <span class="mx-mark">
-                    <Icon name="atlas" />
-                  </span>
-                  <strong>{language.t("orchestra.atlas.frame.empty.title")}</strong>
-                  <p>{language.t("orchestra.atlas.frame.empty.body")}</p>
-                  <AtlasSetup />
-                </div>
-              </div>
+              <AtlasSetupWorkspace />
             </Match>
-            <Match when={model()}>
-              {(current) => (
-                <Show
-                  when={view()}
-                  fallback={
-                    <div class="at-page narrow">
-                      <p class="mx-empty">{language.t("orchestra.atlas.frame.pending")}</p>
-                    </div>
-                  }
-                >
-                  {(component) => <Dynamic component={component()} route={route()} model={current()} />}
-                </Show>
-              )}
+            <Match when={visibleModel()}>
+              {(current) => {
+                projection.workspaceOpened = true
+                return (
+                  <div class="atw-workspace-host">
+                    <AtlasWorkspace route={route()} model={current()} host={host} />
+                  </div>
+                )
+              }}
             </Match>
             <Match when={controller.state.error && !controller.state.loading}>
               <div class="at-page narrow">
@@ -227,19 +372,14 @@ export default function AtlasPage(props: ChapterPageProps) {
             </Match>
           </Switch>
         </main>
-        <Show when={inspected()}>
-          {(entry) => (
-            <aside class="at-inspector" aria-label={language.t("orchestra.atlas.frame.inspector")}>
-              <Dynamic component={atlasInspector} route={route()} model={entry().model} factKey={entry().key} />
-            </aside>
-          )}
-        </Show>
         <Toast toaster={toaster} />
         <AtlasSheetHost />
         <AtlasKeys
           main={() => elements.main}
           blocked={() =>
-            frame.palette !== undefined || frame.shortcuts || !!elements.main?.parentElement?.querySelector("dialog[open]")
+            frame.palette !== undefined ||
+            frame.shortcuts ||
+            !!elements.main?.parentElement?.querySelector("dialog[open]")
           }
         />
         <Show when={frame.palette !== undefined}>
@@ -247,7 +387,8 @@ export default function AtlasPage(props: ChapterPageProps) {
         </Show>
         <Show when={frame.shortcuts}>
           <AtlasShortcuts onClose={() => setFrame("shortcuts", false)} />
-        </Show>      </div>
+        </Show>{" "}
+      </div>
     </AtlasContext.Provider>
   )
 }

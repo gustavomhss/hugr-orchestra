@@ -1,0 +1,629 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-ux-find-session-log-template",
+  "status": "NOT_STARTED",
+  "protocol": "docs/specs/atlas-2/execution/UX-FIND.md",
+  "protocolRevision": "operational-draft-1",
+  "contract": {
+    "revision": "AT2-R1",
+    "commit": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+    "gate": "AT2-UX-FIND",
+    "workPackages": ["AT2-EXP-FIND", "AT2-NAR-SCREEN"]
+  },
+  "baseline": {
+    "repository": "gustavomhss/hugr-orchestra",
+    "source": "docs/specs/atlas-2/execution/base-status.json#findabilityProtocol",
+    "incorporatedAtCommit": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+    "fileSha256": "95fcfaeda4bcb3b7ca1e98c0657c26e774aa9be9d08a979fbdb3dec98ace993a",
+    "protocolStatus": "ACCEPTED_PROTOCOL",
+    "modifiedByThisTemplate": false
+  },
+  "fixedCriteria": {
+    "plannedParticipants": 5,
+    "tasksPerParticipant": 2,
+    "minimumSuccessesPerTask": 4,
+    "denominatorPerTask": 5,
+    "maximumSecondsInclusive": 240,
+    "providedHints": "No file path, object ID, or unit name.",
+    "requires": ["Correct object", "Correct evidence", "At most 240 seconds", "No navigation or solution guidance"],
+    "sampleQualification": "Amostra formativa. Validar o caso sem fato sobre projeção legível; fonte ausente não prova ausência de fato."
+  },
+  "study": {
+    "roundId": null,
+    "protocolApprovedAt": null,
+    "protocolApprovedBy": null,
+    "protocolReviewRef": null,
+    "facilitator": null,
+    "reviewer": null,
+    "collectionStartedAt": null,
+    "collectionEndedAt": null,
+    "recordingPolicy": null
+  },
+  "corpus": {
+    "sourceDiscovery": {
+      "receipt": "evidence/mac-store-source-search.json",
+      "status": "REAL_SOURCES_LOCATED_DIFFERENT_CHANNELS_C05_PENDING",
+      "humanSessionsAdded": 0,
+      "originalObjectsChanged": false
+    },
+    "originalObjects": [
+      {
+        "caseId": "C01",
+        "path": "packages/server/src/handlers/atlas.ts",
+        "purpose": "Atender chamadas Atlas no Location do projeto.",
+        "caseType": "nome técnico",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+      },
+      {
+        "caseId": "C02",
+        "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+        "purpose": "Compor a superfície de leitura e escrita Atlas.",
+        "caseType": "homônimo index.ts 1",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+      },
+      {
+        "caseId": "C03",
+        "path": "modules/atlas/packages/index/src/index.ts",
+        "purpose": "Exportar a superfície pública do índice Atlas.",
+        "caseType": "homônimo index.ts 2",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+      },
+      {
+        "caseId": "C04",
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+        "purpose": "Apresentar os diálogos compartilhados das ações Atlas.",
+        "caseType": "componente compartilhado",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+      },
+      {
+        "caseId": "C05",
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "purpose": "Encaminhar operações Atlas pelo cliente gerado e Location.",
+        "caseType": "candidato ao caso sem fato; confirmar sobre projeção enumerada",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+      },
+      {
+        "caseId": "C06",
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/views/ownership.tsx",
+        "purpose": "Permitir começar pelo documento de ownership.",
+        "caseType": "entrada por tela",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado"
+      }
+    ],
+    "approvalStatus": "C06_TECHNICALLY_APPROVED_PARTICIPANT_BINDING_PENDING",
+    "corpusReview": {
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "decisionRef": null,
+      "approvedObjects": [],
+      "rationale": null
+    },
+    "requiredReviews": [
+      {
+        "id": "C06-default-v2-implementation",
+        "status": "TECHNICALLY_APPROVED_BEFORE_COLLECTION",
+        "caseId": "C06",
+        "finding": "The accepted BASE path views/ownership.tsx remains a legacy screen. The default v2 composition renders AtlasOwnershipDocument from v2/ownership-document.tsx.",
+        "inspection": {
+          "observedOn": "2026-12-01",
+          "headReference": "0e5a82dfaf4359494a3432959be1cf1516ace5da",
+          "sourceKind": "Source inspection consolidated in the C17 commit; not a runtime session.",
+          "paths": [
+            "packages/app-shell/src/orchestra/chapter-route.tsx",
+            "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+            "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx"
+          ]
+        },
+        "proposedReplacement": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+        "replacementApproved": true,
+        "approvedReplacement": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+        "reviewer": "/root",
+        "reviewedAt": null,
+        "decisionRef": "UX-FIND.md#revisão-técnica-anterior-à-coleta-c06-acompanha-a-tela-padrão-v2",
+        "independentReviewer": "/root/atlas_native_finish",
+        "recordedAtUTC": "2026-12-01T05:09:24Z",
+        "timestampMeaning": "UTC time when the explicit coordinator decision was recorded, not a participant session time.",
+        "decisionId": "C06-2026-12-01",
+        "authority": "Campaign coordinator technical review before collection; no additional personal user approval gate.",
+        "rationale": "Default v2 mounts AtlasOwnershipDocument; the legacy ownership view is not the implementation of the displayed default screen."
+      },
+      {
+        "id": "C05-zero-facts",
+        "status": "PARTICIPANT_ENUMERATED_READ_PENDING",
+        "caseId": "C05",
+        "bindingScope": "Actual participant evaluation environment; fields below are not the CI preparation binding",
+        "technicalPreparationRef": "evidence/r32-ux-preparation-summary.json",
+        "finding": "File existence or unavailable knowledge does not prove zero facts.",
+        "manifestId": null,
+        "projectionRef": null,
+        "projectionDigest": null,
+        "readable": null,
+        "enumerated": null,
+        "factCount": null,
+        "coverage": null,
+        "reviewer": null,
+        "reviewedAt": null,
+        "decisionRef": null
+      }
+    ],
+    "executionObjectList": [
+      {
+        "caseId": "C01",
+        "path": "packages/server/src/handlers/atlas.ts",
+        "purpose": "Atender chamadas Atlas no Location do projeto.",
+        "caseType": "nome técnico",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+        "basis": "Accepted BASE corpus; runtime binding pending"
+      },
+      {
+        "caseId": "C02",
+        "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+        "purpose": "Compor a superfície de leitura e escrita Atlas.",
+        "caseType": "homônimo index.ts 1",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+        "basis": "Accepted BASE corpus; runtime binding pending"
+      },
+      {
+        "caseId": "C03",
+        "path": "modules/atlas/packages/index/src/index.ts",
+        "purpose": "Exportar a superfície pública do índice Atlas.",
+        "caseType": "homônimo index.ts 2",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+        "basis": "Accepted BASE corpus; runtime binding pending"
+      },
+      {
+        "caseId": "C04",
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+        "purpose": "Apresentar os diálogos compartilhados das ações Atlas.",
+        "caseType": "componente compartilhado",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+        "basis": "Accepted BASE corpus; runtime binding pending"
+      },
+      {
+        "caseId": "C05",
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "purpose": "Encaminhar operações Atlas pelo cliente gerado e Location.",
+        "caseType": "candidato ao caso sem fato; confirmar sobre projeção enumerada",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+        "basis": "Accepted BASE corpus; runtime binding pending"
+      },
+      {
+        "caseId": "C06",
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+        "purpose": "Permitir começar pelo documento de ownership.",
+        "caseType": "entrada por tela",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+        "basis": "C06-2026-12-01 technical adaptation"
+      }
+    ]
+  },
+  "technicalPreparationEvidence": {
+    "round": "R32",
+    "qualification": "TECHNICAL_PREPARATION_ONLY",
+    "status": "TECHNICAL_T1_T2_PROOF_COLLECTED_STIMULUS_VISUALLY_ACCEPTABLE",
+    "summaryRef": "evidence/r32-ux-preparation-summary.json",
+    "reviewRef": "evidence/r32-native-integrated-evidence-review.json",
+    "canonicalReceiptRef": "evidence/r32-native-integrated-ui-receipt-canonical.json",
+    "archiveRef": "evidence/r32-native-integrated-evidence.tar.xz",
+    "sourceCommit": "705de24d9f89a6c77afaf0287b4ec8a1f8679bdb",
+    "snapshotCommit": "06ab42b5824791fd04182856d4bebf8f7bd1c0d7",
+    "nativeRunId": 47024733630,
+    "integrityChecksPassed": 43,
+    "images": {
+      "count": 8,
+      "width": 1440,
+      "height": 900,
+      "t1": 2,
+      "t2Facilitator": 5,
+      "t2Stimulus": 1
+    },
+    "t1": {
+      "query": "Atlas",
+      "initialScope": ".",
+      "initialStateClean": true,
+      "resultCount": 5908,
+      "pageAdvances": 18,
+      "selectedResultPage": "217–228 de 5908",
+      "purposeDeclaration": "ABSENT_IN_NEW_EMPTY_EVALUATION_STORE",
+      "fallback": "Esta leitura não retornou uma declaração de finalidade para o objeto.",
+      "factsInvented": false,
+      "selectionMethod": "Facilitator oracle; no human discovery or time-to-success claim",
+      "humanPurposeFindability": "NOT_DEMONSTRATED"
+    },
+    "t2": {
+      "sources": 5,
+      "relations": 3,
+      "stimulusStatus": "PASS_FOR_T2_REFERENCE_IMAGE_ONLY",
+      "stimulusRef": "evidence/r32-native-integrated/atlas-t2-stimulus-candidate.png",
+      "stimulusSha256": "5fbe75862cd8e6f6b1f4c026f20375d746496171a9a9d321505501811c24ae26",
+      "facilitatorImagesAreParticipantStimuli": false
+    },
+    "c05": {
+      "qualification": "VERIFIED_ZERO_IN_NEW_EVALUATION_STORE_ONLY",
+      "factCountInNewStore": 0,
+      "historicalFactCount": null,
+      "historicalStoreRecovered": false
+    },
+    "participantEnvironmentBound": false,
+    "humanEvaluationReady": false,
+    "humanSessions": 0,
+    "humanAcceptance": "NOT_GRANTED",
+    "performanceAcceptance": "NOT_GRANTED",
+    "participantBindingPolicy": "evaluationBinding stays empty until the actual accessible participant environment is bound. CI localhost was stopped; do not transplant its manifest or assume equivalence for a later optimized source."
+  },
+  "evaluationBinding": {
+    "candidate": {
+      "commit": null,
+      "tree": null,
+      "bundleVersion": null,
+      "dirtyWorkingTree": null,
+      "workingTreeChanges": [],
+      "sourceReceipt": null
+    },
+    "repository": {
+      "url": null,
+      "projectId": null,
+      "directoryRef": null,
+      "accessContextId": null
+    },
+    "catalog": {
+      "readManifestId": null,
+      "readManifestRef": null,
+      "readManifestSha256": null,
+      "codeRevision": null,
+      "consistency": null,
+      "coverage": null,
+      "nativeCatalogReceipt": null
+    },
+    "knowledge": {
+      "projectionRef": null,
+      "projectionSha256": null,
+      "readManifestId": null,
+      "readable": null,
+      "enumerated": null,
+      "coverage": null
+    },
+    "sourceObservations": [],
+    "purposeDeclarations": [],
+    "knownGaps": [],
+    "screen": {
+      "captureRef": null,
+      "captureSha256": null,
+      "screenLabel": "Documento de ownership do Atlas",
+      "screenMappingRef": null,
+      "mappingOrigin": null,
+      "registryTextDigest": null,
+      "implementationObjectId": null,
+      "implementationSourceRef": null,
+      "approvedBy": null
+    },
+    "environment": {
+      "applicationUrl": null,
+      "initialRoute": null,
+      "operatingSystem": null,
+      "browser": null,
+      "browserVersion": null,
+      "viewport": null,
+      "theme": null,
+      "locale": null,
+      "permissionsRef": null
+    },
+    "preparation": {
+      "completedAt": null,
+      "checkedBy": null,
+      "taskT1Executable": null,
+      "taskT2Executable": null,
+      "checks": [],
+      "evidenceRefs": []
+    }
+  },
+  "tasks": [
+    {
+      "id": "T1",
+      "kind": "purpose",
+      "baselineTask": "Encontrar parte pela finalidade sem caminho/ID/unidade fornecidos.",
+      "participantPrompt": "Encontre a parte que atende às chamadas do Atlas no projeto em uso. Mostre qual implementação você encontrou e a evidência que sustenta sua escolha.",
+      "promptStatus": "PENDING_PRE_SESSION_REVIEW",
+      "moderatorOnly": {
+        "caseId": "C01",
+        "expectedObjectId": null,
+        "expectedSourceRefs": [],
+        "successEvidence": "Correct canonical Atlas handler object and an inspected source supporting its project-scoped role."
+      }
+    },
+    {
+      "id": "T2",
+      "kind": "screen",
+      "baselineTask": "Partir de tela reconhecível até implementação e evidência.",
+      "participantPrompt": "Esta é a tela de ownership do Atlas. Partindo dela, encontre a implementação que monta esse documento e mostre a evidência que liga a tela ao código.",
+      "promptStatus": "PENDING_PRE_SESSION_REVIEW",
+      "moderatorOnly": {
+        "caseId": "C06",
+        "expectedObjectId": null,
+        "expectedSourceRefs": [],
+        "successEvidence": "The implementation of the displayed default v2 document, with the screen-to-code association and source origin kept explicit.",
+        "blockedUntil": "Bind C05, candidate, manifest, stimulus and accessible participant environment for the actual round; R32 technical evidence does not populate evaluationBinding.",
+        "expectedImplementationPath": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx"
+      }
+    }
+  ],
+  "orderProposal": {
+    "status": "PENDING_PRE_SESSION_REVIEW",
+    "slots": [
+      {
+        "slot": "P01",
+        "tasks": ["T1", "T2"]
+      },
+      {
+        "slot": "P02",
+        "tasks": ["T2", "T1"]
+      },
+      {
+        "slot": "P03",
+        "tasks": ["T1", "T2"]
+      },
+      {
+        "slot": "P04",
+        "tasks": ["T2", "T1"]
+      },
+      {
+        "slot": "P05",
+        "tasks": ["T1", "T2"]
+      }
+    ],
+    "note": "Reserved scheduling slots only. These are not participants or completed sessions."
+  },
+  "sessionTemplate": {
+    "templateOnly": true,
+    "sessionId": null,
+    "roundId": null,
+    "participant": {
+      "code": null,
+      "priorFamiliarity": null,
+      "knowsTargetPaths": null,
+      "eligibilityConfirmedBy": null,
+      "evidenceConsent": null
+    },
+    "facilitator": null,
+    "startedAt": null,
+    "endedAt": null,
+    "candidateCommit": null,
+    "catalogManifestId": null,
+    "corpusRevision": null,
+    "environmentRef": null,
+    "order": [],
+    "trials": [
+      {
+        "taskId": "T1",
+        "status": "not_started",
+        "promptRevision": null,
+        "taskOrder": null,
+        "initialStateEvidence": [],
+        "startedAt": null,
+        "endedAt": null,
+        "clock": {
+          "kind": "monotonic",
+          "unit": "milliseconds",
+          "start": null,
+          "end": null
+        },
+        "elapsedSeconds": null,
+        "stopReason": null,
+        "finalResponse": null,
+        "found": {
+          "objectId": null,
+          "path": null,
+          "sourceRefs": [],
+          "manifestId": null,
+          "readState": null
+        },
+        "evidence": [],
+        "interventions": [],
+        "confusions": [],
+        "assistanceRequested": null,
+        "review": {
+          "reviewer": null,
+          "reviewedAt": null,
+          "correctObject": null,
+          "correctEvidence": null,
+          "within240Seconds": null,
+          "unaided": null,
+          "result": null,
+          "reasons": [],
+          "evidenceRefs": []
+        }
+      },
+      {
+        "taskId": "T2",
+        "status": "not_started",
+        "promptRevision": null,
+        "taskOrder": null,
+        "initialStateEvidence": [],
+        "startedAt": null,
+        "endedAt": null,
+        "clock": {
+          "kind": "monotonic",
+          "unit": "milliseconds",
+          "start": null,
+          "end": null
+        },
+        "elapsedSeconds": null,
+        "stopReason": null,
+        "finalResponse": null,
+        "found": {
+          "objectId": null,
+          "path": null,
+          "sourceRefs": [],
+          "manifestId": null,
+          "readState": null
+        },
+        "evidence": [],
+        "interventions": [],
+        "confusions": [],
+        "assistanceRequested": null,
+        "review": {
+          "reviewer": null,
+          "reviewedAt": null,
+          "correctObject": null,
+          "correctEvidence": null,
+          "within240Seconds": null,
+          "unaided": null,
+          "result": null,
+          "reasons": [],
+          "evidenceRefs": []
+        }
+      }
+    ],
+    "postTaskComments": [],
+    "review": {
+      "reviewer": null,
+      "reviewedAt": null,
+      "decision": null,
+      "evidenceRefs": []
+    }
+  },
+  "recordTemplates": {
+    "sourceObservation": {
+      "caseId": null,
+      "objectId": null,
+      "path": null,
+      "manifestId": null,
+      "sourceKind": null,
+      "readAt": null,
+      "workingTreeTextSha256": null,
+      "historicalRevision": null,
+      "evidenceRef": null,
+      "coverage": null
+    },
+    "purposeDeclaration": {
+      "caseId": null,
+      "text": null,
+      "origin": "curated declaration, not a ratified fact",
+      "sourceRef": null,
+      "revision": null,
+      "declaredBy": null,
+      "declaredAt": null,
+      "fallbackShown": null
+    },
+    "evidence": {
+      "id": null,
+      "kind": null,
+      "artifactRef": null,
+      "sha256": null,
+      "atSeconds": null,
+      "objectId": null,
+      "sourceRef": null,
+      "manifestId": null,
+      "sourceKind": null,
+      "observationRevision": null,
+      "note": null
+    },
+    "intervention": {
+      "atSeconds": null,
+      "actor": null,
+      "category": null,
+      "verbatimText": null,
+      "providedNavigationOrSolutionHint": null,
+      "evidenceRef": null
+    },
+    "confusion": {
+      "atSeconds": null,
+      "participantQuote": null,
+      "observedBehavior": null,
+      "productArea": null,
+      "evidenceRef": null
+    },
+    "repeatedAttemptDecision": {
+      "originalSessionId": null,
+      "originalTaskId": null,
+      "reason": null,
+      "reviewer": null,
+      "decidedAt": null,
+      "evidenceRef": null
+    }
+  },
+  "sessions": [],
+  "summary": {
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "eligibleParticipants": null,
+    "taskResults": {
+      "T1": {
+        "reviewedTrials": null,
+        "successes": null,
+        "denominator": 5,
+        "meetsCriterion": null
+      },
+      "T2": {
+        "reviewedTrials": null,
+        "successes": null,
+        "denominator": 5,
+        "meetsCriterion": null
+      }
+    },
+    "result": "NOT_EVALUATED",
+    "humanAcceptance": false,
+    "limitations": [],
+    "evidenceRefs": []
+  },
+  "notes": [
+    "This empty template is not evidence that a person participated.",
+    "Preserve original attempts. Assistance, timeouts, wrong objects and technical interruptions cannot be relabeled as success.",
+    "Approve corpus, task wording, environment and any changes before collecting results. Do not loosen the fixed targets after observation.",
+    "Do not give this file or moderator-only paths to participants.",
+    "Technical preparation and internal review do not add an external gate; the human sample remains exactly the five sessions already specified.",
+    "C06 technical adaptation is explicitly approved by /root with independent review; collection and human acceptance remain unperformed.",
+    "R32 technicalPreparationEvidence is separate from the empty participant evaluationBinding and sessions array.",
+    "C01 has no declared purpose in the R32 new empty store. Preserve the observed fallback and fixed task wording; do not insert descriptions or hints to compensate.",
+    "The accepted T2 reference image is source-bound to 705de24d/06ab42b5; later source, data or environment changes require a fresh binding."
+  ],
+  "recoveryProvenance": {
+    "kind": "recovered-uncommitted-draft",
+    "checkoutHead": "0e5a82dfa",
+    "readAt": "2026-12-01T05:05:21Z",
+    "originalCheckoutModified": false,
+    "files": [
+      {
+        "name": "UX-FIND.md",
+        "sha256": "d432a5ce5778e0fbfccc8e59d08524854106660ba3be15298783a37107449690"
+      },
+      {
+        "name": "UX-FIND.sessions.template.json",
+        "sha256": "6fa75b2cca19e6c08268a3e520fb841c2bd10ed4b9be612ccbf8e518d94eb449"
+      }
+    ]
+  },
+  "operationalScope": {
+    "externalGate": "AT2-UX-FIND",
+    "externalParticipantSessions": 5,
+    "additionalExternalApprovalGate": false,
+    "technicalPreparation": "C06/stimulus binding, C05 enumerated projection and candidate/environment records are preparation of the existing gate, not an added human acceptance requirement.",
+    "frozenCorpusReplaced": false
+  },
+  "reconciliation": {
+    "kind": "restore-newer-recorded-technical-decision",
+    "recoveredDraftCommit": "bb1be13df59258a5c0d3ab73aa5ed70549365eb9",
+    "recoveredDraftReadAtUTC": "2026-12-01T05:05:21Z",
+    "decisionSourceCommit": "9dd153d7a6323db2a3554338b894c97f837df518",
+    "decisionId": "C06-2026-12-01",
+    "decisionRecordedAtUTC": "2026-12-01T05:09:24Z",
+    "sourceInspectionCommit": "0e5a82dfaf4359494a3432959be1cf1516ace5da",
+    "authorizedBy": "/root",
+    "scope": [
+      "C06 technical approval and source inspection binding",
+      "Six-entry executionObjectList with only C06 adapted",
+      "T2 moderator target and pre-collection pending conditions"
+    ],
+    "preserved": [
+      "recoveryProvenance",
+      "operationalScope",
+      "originalObjects",
+      "fixedCriteria",
+      "C05 pending enumerated read",
+      "evaluationBinding",
+      "sessions: []"
+    ],
+    "limit": "Historical technical-review records only; no participant session, human acceptance or final runtime binding is created."
+  }
+}

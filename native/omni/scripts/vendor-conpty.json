@@ -1,0 +1,40 @@
+{
+  "package": "Microsoft.Windows.Console.ConPTY",
+  "version": "1.25.261109001",
+  "packageUri": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.console.conpty/1.25.261109001/microsoft.windows.console.conpty.1.25.261109001.nupkg",
+  "packageSha256": "3d77f535df848e44225c2a8912ac844fecb23f3057732b639f3034b587496f09",
+  "signerSha256": "d33927e4dda9b91def9f8ed282549a49217ed8cacf54577a690963cbc5eff3ed",
+  "license": {
+    "name": "LICENSE-Microsoft-ConPTY.txt",
+    "uri": "https://raw.githubusercontent.com/microsoft/terminal/f88b209f1e57e1d8ca35977260c3cddacccaeb31/LICENSE",
+    "sha256": "5d177f23ecfeb0ea8e050b6a5a16355e1ae9a0b286436ca8f83ed08b3795be6b"
+  },
+  "architectures": {
+    "x64": {
+      "machine": "0x8664",
+      "files": {
+        "conpty.dll": {
+          "entry": "runtimes/win-x64/native/conpty.dll",
+          "sha256": "e971856f89748dc3b458125e9afdd79b5e9574a7c937676116d3cbbd3b71f492"
+        },
+        "OpenConsole.exe": {
+          "entry": "build/native/runtimes/x64/OpenConsole.exe",
+          "sha256": "b17e48b07ef153b420f0a6e178bacd31fb4c3390e21ae746586213fc0719a775"
+        }
+      }
+    },
+    "arm64": {
+      "machine": "0xaa64",
+      "files": {
+        "conpty.dll": {
+          "entry": "runtimes/win-arm64/native/conpty.dll",
+          "sha256": "3608cef830a1c4fbbf3981594ad3f64ebe2df6db98fe43a48a4ca7d2875d8959"
+        },
+        "OpenConsole.exe": {
+          "entry": "build/native/runtimes/arm64/OpenConsole.exe",
+          "sha256": "c04334f450b5731930b63a28ac4da8a058367242dbcf2fb9b323ea25e5a23252"
+        }
+      }
+    }
+  }
+}

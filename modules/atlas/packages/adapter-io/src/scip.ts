@@ -36,6 +36,10 @@ export interface IndexerPlan {
  * `assembleHandler` (wire.ts) each independently decode the SAME 17MB dump 2-3 times for ONE command
  * (measured ~450-500ms per decode on this repo's dump) — 4-6 decodes of one process input.
  *
+ * Keep only a weak reference to each raw index: creation/dereference keeps it alive for the current
+ * JavaScript job, so synchronous composition readers still share one decode. The memo must not retain
+ * the full protobuf graph between native operations. A collected target is a miss and is decoded again.
+ *
  * KEYED ON PATH + mtime + size, NOT path alone. `statSync` runs on EVERY call (one cheap syscall, no read);
  * a changed mtime OR size busts the entry and forces a fresh decode, so a dump mutated mid-process — e.g. a
  * concurrent build racing a long-running command — takes a fresh decode in every case the key can see.
@@ -44,16 +48,11 @@ export interface IndexerPlan {
  *
  * WHAT THE KEY CANNOT SEE, stated rather than left for someone to discover the hard way: (mtime, size) is a
  * PROXY for content, not content itself. A rewrite that lands on the SAME mtime tick AND the same byte length
- * serves the OLD decode. REPRODUCED in cold review by forcing the collision with `utimesSync` plus an
- * equal-length rewrite — not a thought experiment. It is not reachable today, for a reason that is about the
- * CALLERS and not about this key: `composeRuntime` runs exactly once per process (the CLI is one-shot; the
- * MCP server builds its handler at startup), so nothing re-reads a dump it has already decoded. It also does
- * not arise naturally on APFS, whose `mtimeMs` carries sub-millisecond precision. Both of those are
- * circumstances, not guarantees — a coarse-mtime filesystem (some NFS/container layers), or a future
- * watch-and-rebuild-without-restart caller, removes them. Whoever adds a mid-process re-read owns this: hash
- * the bytes, or drop the memo for that path first. This repo has the scar already — task #211, a rev-index
- * cache that returned WRONG subtreeHashes after ~24 builds in one process, always in the false-DRIFTED
- * direction.
+ * can serve the OLD decode while its weak target is live. REPRODUCED in cold review with `utimesSync` plus
+ * an equal-length rewrite. This memo is only a composition optimization, never content authority: native
+ * snapshot reads independently capture current bytes in `surface/read-source.ts` and decode them in
+ * `surface/read-catalog-index.ts`. Keep that path separate; a reader requiring byte identity must not
+ * substitute this stat-keyed memo for fresh reads.
  *
  * A THROW (missing file / non-regular-file / corrupt protobuf) is NEVER cached — only a successful decode is
  * stored, so a transient failure (e.g. a dump mid-write) does not poison a later, valid read at a new stat.
@@ -87,7 +86,7 @@ export interface IndexerPlan {
  */
 const scipRawMemo = new Map<
   string,
-  { readonly mtimeMs: number; readonly size: number; readonly raw: ReturnType<typeof deserializeSCIP> }
+  { readonly mtimeMs: number; readonly size: number; readonly raw: WeakRef<ReturnType<typeof deserializeSCIP>> }
 >()
 
 /** Module-private: `escape/target-escapes.ts` rides the SAME memo through `decodeScipDumps` below, and every
@@ -102,10 +101,11 @@ function decodeScipCached(scipPath: string): ReturnType<typeof deserializeSCIP> 
   }
   const cached = scipRawMemo.get(scipPath)
   if (cached !== undefined && cached.mtimeMs === stat.mtimeMs && cached.size === stat.size) {
-    return cached.raw
+    const raw = cached.raw.deref()
+    if (raw !== undefined) return raw
   }
   const raw = deserializeSCIP(readFileSync(scipPath))
-  scipRawMemo.set(scipPath, { mtimeMs: stat.mtimeMs, size: stat.size, raw })
+  scipRawMemo.set(scipPath, { mtimeMs: stat.mtimeMs, size: stat.size, raw: new WeakRef(raw) })
   return raw
 }
 
@@ -115,7 +115,8 @@ function decodeScipCached(scipPath: string): ReturnType<typeof deserializeSCIP> 
  * [GENESIS-HARDENING A6] `scipPath` names `.atlas/index.scip`; when the sibling `.atlas/index.d/` holds dumps
  * (see `listScipDumps`), every dump is read and merged instead — each document rebased onto the repo by its
  * dump's root and TAGGED with its own indexer, so a per-indexer gate applies per document. Absent `index.d`
- * ⇒ the single-dump read below, byte-identical (no tag: its one indexer is `readScipIndexerName`'s answer).
+ * ⇒ the single-dump read below, with no tag (its one indexer is `readScipIndexerName`'s answer).
+ * Native Windows document separators are projected onto Git's slash paths; the dump bytes stay untouched.
  * THROWS on any unreadable dump or a malformed `roots.json` — the diagnostic reader keeps the reason.
  */
 export function readScip(scipPath: string): ScipOutput {
@@ -126,13 +127,17 @@ export function readScip(scipPath: string): ScipOutput {
 function readSingleScip(scipPath: string): ScipOutput {
   const index = decodeScipCached(scipPath)
   return {
-    documents: index.documents.map((doc) => ({
-      relativePath: doc.relativePath,
-      occurrences: doc.occurrences.map((occ) => ({
-        symbol: occ.symbol,
-        role: (occ.symbolRoles & SymbolRole.Definition) !== 0 ? "definition" : "reference",
-      })),
-    })),
+    documents: index.documents.flatMap((doc) => {
+      const relativePath = nativeDocumentPath(doc.relativePath)
+      if (relativePath === undefined) return []
+      return [{
+        relativePath,
+        occurrences: doc.occurrences.map((occ) => ({
+          symbol: occ.symbol,
+          role: (occ.symbolRoles & SymbolRole.Definition) !== 0 ? ("definition" as const) : ("reference" as const),
+        })),
+      }]
+    }),
   }
 }
 
@@ -256,12 +261,28 @@ export function scipDumpSummary(path: string): { readonly documents: number; rea
   return { documents: index.documents.length, ...(indexer !== "" ? { indexer } : {}) }
 }
 
-/** A document path from a dump, made repo-relative by that dump's root — or `undefined` when the result would
- *  leave the repository (absolute, a drive prefix, a backslash, or climbing above the root with `..`). Such a
- *  document is dropped by every reader rather than mapped onto some other file's identity. */
+/** Rebase a POSIX path without interpreting Windows syntax. The configured roots.json contract uses this
+ *  unchanged; native SCIP document paths pass through rootedScipDocumentPath instead. */
 export function rootedPath(root: string, relativePath: string): string | undefined {
   const rooted = root === "" ? relativePath : posix.join(root, relativePath)
   return leavesRepository(rooted) ? undefined : rooted
+}
+
+/** SCIP TypeScript 0.4.0 writes node:path.relative verbatim. Interpret its separators only on a native
+ *  Windows reader: on POSIX, a backslash can name a different file and must never become an alias. */
+function nativeDocumentPath(path: string): string | undefined {
+  if (process.platform !== "win32") return path
+  if (/^[A-Za-z]:/.test(path) || path.includes("\0")) return undefined
+  const parts = path.split(/[\\/]/)
+  // Validate before rebasing: join(root, path) could hide an absolute/UNC prefix or normalize traversal.
+  if (parts.some((part) => part === "" || part === "." || part === "..")) return undefined
+  return parts.join("/")
+}
+
+/** Project a native document path, then apply the existing repository-root confinement. */
+export function rootedScipDocumentPath(root: string, relativePath: string): string | undefined {
+  const document = nativeDocumentPath(relativePath)
+  return document === undefined ? undefined : rootedPath(root, document)
 }
 
 /** Not a plain repo-relative POSIX path: absolute, Windows-shaped, or above the repository after `..`. */
@@ -323,13 +344,13 @@ function readRoots(rootsPath: string): Readonly<Record<string, string>> {
 
 /** One dump's documents, rebased and tagged with the dump's own indexer. A dump that names none tags its
  *  documents `unknown`, so no gate can fall back to another dump's indexer for them. A document whose path
- *  would leave the repository (`rootedPath`) is dropped. */
+ *  would leave the repository (`rootedScipDocumentPath`) is dropped. */
 function readDump(dump: ScipDump): ScipOutput {
   const index = decodeScipCached(dump.path)
   const indexer = index.metadata?.toolInfo?.name || UNKNOWN_INDEXER
   return {
     documents: index.documents.flatMap((doc) => {
-      const relativePath = rootedPath(dump.root, doc.relativePath)
+      const relativePath = rootedScipDocumentPath(dump.root, doc.relativePath)
       if (relativePath === undefined) return []
       return [
         {

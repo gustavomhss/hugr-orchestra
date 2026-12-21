@@ -139,7 +139,7 @@ export function WorkspacesDialog(props: {
             <div class="mx-dialog-body">
               <Show when={props.error}>
                 {(error) => (
-                  <p class="mx-error" role="alert">
+                  <p class="mx-error" role="alert" dir="auto">
                     {error()}
                   </p>
                 )}
@@ -230,7 +230,7 @@ function WorkspaceFields(props: {
     <>
       <label class="mx-field">
         <span>{language.t("orchestra.workspaces.field.name")}</span>
-        <input name="name" type="text" value={props.name} required />
+        <input name="name" type="text" dir="auto" value={props.name} required />
       </label>
       <label class="mx-field">
         <span>{language.t(props.directoryLabel)}</span>

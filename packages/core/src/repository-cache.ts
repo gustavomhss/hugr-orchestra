@@ -2,11 +2,15 @@
  * Local tracking checkouts for remote Git references, one per remote and
  * branch. Each checkout permanently tracks a single ref: the requested branch
  * when the cache key has one, otherwise the remote default branch. Content
- * follows "newest wins": refresh fetches and hard-resets, so readers may
- * observe the checkout move underneath them.
+ * follows "newest wins". Preserve inconsistent or edited entries when
+ * publishing a fresh checkout at the stable cache path.
  */
+import { randomUUID } from "node:crypto"
+import { lstat } from "node:fs/promises"
 import path from "path"
 import { Context, Effect, Layer, Schema } from "effect"
+import { ChildProcess } from "effect/unstable/process"
+import { AppProcess } from "./process"
 import { FSUtil } from "./fs-util"
 import { Git } from "./git"
 import { Global } from "./global"
@@ -21,6 +25,7 @@ export type Result = {
   readonly remote: string
   readonly localPath: string
   readonly status: "cached" | "cloned" | "refreshed"
+  readonly preservedPath?: string
   readonly head?: string
   readonly branch?: string
 }
@@ -128,123 +133,262 @@ export const validateBranch = Effect.fn("RepositoryCache.validateBranch")(functi
   })
 })
 
-const layer: Layer.Layer<Service, never, FSUtil.Service | Git.Service | EffectFlock.Service | Global.Service> =
-  Layer.effect(
-    Service,
-    Effect.gen(function* () {
-      const fs = yield* FSUtil.Service
-      const git = yield* Git.Service
-      const flock = yield* EffectFlock.Service
-      const global = yield* Global.Service
+const layer = Layer.effect(
+  Service,
+  Effect.gen(function* () {
+    const fs = yield* FSUtil.Service
+    const git = yield* Git.Service
+    const proc = yield* AppProcess.Service
+    const flock = yield* EffectFlock.Service
+    const global = yield* Global.Service
 
-      return Service.of({
-        ensure: Effect.fn("RepositoryCache.ensure")(function* (input) {
-          if (input.branch) yield* validateBranch(input.branch)
+    const reuse = Effect.fnUntraced(function* (input: EnsureInput, localPath: string, target: Repository.Reference) {
+      const existing = yield* git.repo.discover(AbsolutePath.make(localPath))
+      if (!existing) return
+      // Discovery walks upwards. Never update an enclosing or redirected working tree.
+      if (
+        existing.worktree !== (yield* fs.resolve(localPath)) ||
+        path.relative(localPath, existing.gitDirectory) !== ".git" ||
+        existing.gitDirectory !== existing.commonDirectory
+      ) {
+        return yield* new CacheOperationError({
+          operation: "verify cache checkout",
+          path: localPath,
+          message: "Reference Git metadata belongs to another directory",
+        })
+      }
+      const origin = yield* git.remote.get(existing)
+      const parsed = origin ? Repository.parse(origin) : undefined
+      if (!parsed || !Repository.same(parsed, target)) return
+      const branch = input.branch ?? (yield* git.history.defaultRemoteBranch(existing))
+      if (!branch) return
 
-          const repository = input.reference.label
-          const localPath = Repository.cachePath(global.repos, input.reference, input.branch)
-          const cloneTarget = Repository.parse(input.reference.remote) ?? input.reference
+      const repository = input.reference.label
+      if (input.refresh) {
+        yield* git.sync.fetchBranch(existing, { branch }).pipe(
+          Effect.catch((error) =>
+            Effect.gen(function* () {
+              // Keep a valid offline copy available, but never present a known broken cache as usable.
+              if ((yield* trackingState(proc, localPath, branch)) === "replace") {
+                return yield* new CacheOperationError({
+                  operation: "refresh inconsistent reference",
+                  path: localPath,
+                  message: error.message,
+                })
+              }
+              return yield* new FetchFailedError({ repository, message: error.message })
+            }),
+          ),
+        )
+      }
 
-          return yield* flock
-            .withLock(
-              Effect.gen(function* () {
-                yield* cacheOperation(fs.ensureDir(path.dirname(localPath)), "ensure cache directory", localPath)
+      const state = yield* trackingState(proc, localPath, branch)
+      if (state === "replace") return
+      if (state === "behind" && input.refresh) {
+        yield* git.sync
+          .checkoutRemoteBranch(existing, { branch })
+          .pipe(Effect.mapError((error) => new CheckoutFailedError({ repository, branch, message: error.message })))
+      }
+      const head = yield* git.history.head(existing)
+      if (head) return { head, branch }
+    })
 
-                const existing = yield* git.repo.discover(AbsolutePath.make(localPath))
-                const origin = existing ? yield* git.remote.get(existing) : undefined
-                const originReference = origin ? Repository.parse(origin) : undefined
-                // Discovery walks upward, so an enclosing repository with a
-                // matching origin could masquerade as the cache entry; reuse
-                // requires the checkout to live exactly at the cache path.
-                const worktree = existing ? yield* fs.resolve(localPath) : undefined
-                const reuse = Boolean(
-                  existing &&
-                    existing.worktree === worktree &&
-                    originReference &&
-                    Repository.same(originReference, cloneTarget),
-                )
-                if (!reuse && (yield* fs.existsSafe(localPath))) {
-                  yield* cacheOperation(fs.remove(localPath, { recursive: true }), "remove stale cache", localPath)
-                }
+    return Service.of({
+      ensure: Effect.fn("RepositoryCache.ensure")(function* (input) {
+        if (input.branch) yield* validateBranch(input.branch)
 
-                const status = !reuse
-                  ? ("cloned" as const)
-                  : input.refresh
-                    ? ("refreshed" as const)
-                    : ("cached" as const)
+        const repository = input.reference.label
+        const localPath = cachePath(global.repos, input.reference, input.branch)
+        if (!localPath) return yield* new InvalidRepositoryError({ repository, message: "Invalid cache path" })
+        const target = Repository.parse(input.reference.remote) ?? input.reference
 
-                if (status === "cloned") {
-                  yield* git.repo
-                    .clone({
-                      remote: input.reference.remote,
-                      directory: AbsolutePath.make(localPath),
-                      branch: input.branch,
-                    })
-                    .pipe(Effect.mapError((error) => new CloneFailedError({ repository, message: error.message })))
-                }
+        return yield* flock
+          .withLock(
+            Effect.gen(function* () {
+              const prior = yield* inspectEntry(global.repos, localPath)
+              yield* cacheOperation(fs.ensureDir(path.dirname(localPath)), "ensure cache directory", localPath)
+              const base = { repository, host: input.reference.host, remote: input.reference.remote, localPath }
+              const tracking = prior?.git ? yield* reuse(input, localPath, target) : undefined
+              if (tracking)
+                return { ...base, ...tracking, status: input.refresh ? "refreshed" : "cached" } satisfies Result
 
-                if (status === "refreshed") {
-                  if (!existing)
-                    return yield* new FetchFailedError({ repository, message: "Repository is unavailable" })
-                  yield* git.sync
-                    .fetchRemotes(existing)
-                    .pipe(Effect.mapError((error) => new FetchFailedError({ repository, message: error.message })))
-
-                  if (input.branch) {
-                    yield* git.sync
-                      .fetchBranch(existing, { branch: input.branch })
-                      .pipe(Effect.mapError((error) => new FetchFailedError({ repository, message: error.message })))
-                  }
-
-                  // Checking out the tracked ref before resetting keeps the
-                  // checkout self-healing even if it was left on another
-                  // branch.
-                  const branch = input.branch ?? (yield* git.history.defaultRemoteBranch(existing))
-                  if (branch) {
-                    yield* git.sync
-                      .checkoutRemoteBranch(existing, { branch })
-                      .pipe(
-                        Effect.mapError(
-                          (error) => new CheckoutFailedError({ repository, branch, message: error.message }),
-                        ),
-                      )
-                  }
-
-                  const target = branch ?? (yield* git.history.branch(existing))
-                  yield* git.sync
-                    .resetHard(existing, target ? `origin/${target}` : "HEAD")
-                    .pipe(Effect.mapError((error) => new ResetFailedError({ repository, message: error.message })))
-                }
-
-                const checkout = yield* git.repo.discover(AbsolutePath.make(localPath))
-
-                return {
-                  repository,
-                  host: input.reference.host,
+              const stage = yield* cacheOperation(
+                fs.makeTempDirectoryScoped({ directory: path.dirname(localPath), prefix: ".orchestra-stage-" }),
+                "stage checkout",
+                localPath,
+              )
+              const checkout = AbsolutePath.make(path.join(stage, "checkout"))
+              const clone = yield* git.repo
+                .clone({
                   remote: input.reference.remote,
-                  localPath,
-                  status,
-                  head: checkout ? yield* git.history.head(checkout) : undefined,
-                  branch: checkout ? yield* git.history.branch(checkout) : undefined,
-                } satisfies Result
-              }),
-              `repository-cache:${localPath}`,
-            )
-            .pipe(
-              Effect.mapError((error) =>
-                isError(error) ? error : new LockFailedError({ localPath, message: errorMessage(error) }),
-              ),
-            )
-        }),
-      })
-    }),
-  )
+                  directory: checkout,
+                  branch: input.branch,
+                })
+                .pipe(
+                  Effect.mapError((error) =>
+                    prior
+                      ? new CacheOperationError({
+                          operation: "rebuild reference",
+                          path: localPath,
+                          message: error.message,
+                        })
+                      : new CloneFailedError({ repository, message: error.message }),
+                  ),
+                )
+              const cloneUrl = yield* git.remote.get(clone)
+              const cloneReference = cloneUrl ? Repository.parse(cloneUrl) : undefined
+              if (
+                clone.worktree !== (yield* fs.resolve(checkout)) ||
+                !cloneReference ||
+                !Repository.same(cloneReference, target)
+              ) {
+                return yield* new CacheOperationError({
+                  operation: "verify staged checkout",
+                  path: checkout,
+                  message: "Cloned reference has an unexpected worktree or origin",
+                })
+              }
+              const head = yield* git.history.head(clone)
+              const branch = yield* git.history.branch(clone)
+              if (!head || !branch || (input.branch && branch !== input.branch)) {
+                return yield* new CheckoutFailedError({
+                  repository,
+                  branch: input.branch ?? "HEAD",
+                  message: "The cloned reference has no matching branch and revision",
+                })
+              }
+
+              const current = yield* inspectEntry(global.repos, localPath)
+              if (current?.identity !== prior?.identity) {
+                return yield* new CacheOperationError({
+                  operation: "publish checkout",
+                  path: localPath,
+                  message: "Reference cache changed during clone",
+                })
+              }
+              const preservedPath = prior
+                ? path.join(path.dirname(localPath), `.orchestra-preserved-${randomUUID()}`)
+                : undefined
+              yield* publish(fs, checkout, localPath, preservedPath)
+              return { ...base, status: "cloned", head, branch, preservedPath } satisfies Result
+            }).pipe(Effect.scoped),
+            `repository-cache:${localPath}`,
+          )
+          .pipe(
+            Effect.mapError((error) =>
+              isError(error) ? error : new LockFailedError({ localPath, message: errorMessage(error) }),
+            ),
+          )
+      }),
+    })
+  }),
+)
 
 export const node = makeGlobalNode({
   service: Service,
   layer,
-  deps: [EffectFlock.node, FSUtil.node, Git.node, Global.node],
+  deps: [EffectFlock.node, FSUtil.node, Git.node, AppProcess.node, Global.node],
 })
+
+export const configuredPath = Effect.fnUntraced(function* (
+  root: string,
+  reference: Repository.RemoteReference,
+  branch?: string,
+) {
+  const directory = cachePath(root, reference, branch)
+  if (!directory) return
+  const entry = yield* inspectEntry(root, directory)
+  return { directory, existing: entry !== undefined }
+})
+
+function cachePath(root: string, reference: Repository.RemoteReference, branch?: string) {
+  const target = Repository.cachePath(root, reference, branch)
+  const relative = path.relative(root, target)
+  if (!relative || path.isAbsolute(relative) || relative.split(path.sep)[0] === "..") return
+  return target
+}
+
+// Refuse junctions, links and linked worktrees before Git can follow them outside the cache.
+function inspectEntry(root: string, directory: string) {
+  return cacheOperation(
+    Effect.tryPromise(async () => {
+      const stat = (file: string) =>
+        lstat(file, { bigint: true }).catch((error: NodeJS.ErrnoException) => {
+          if (error.code === "ENOENT") return undefined
+          throw error
+        })
+      const parts = path.relative(root, directory).split(path.sep)
+      for (const index of parts.keys()) {
+        const parent = await stat(path.join(root, ...parts.slice(0, index)))
+        if (!parent) return
+        if (!parent.isDirectory()) throw new Error("Expected a real directory in the reference cache")
+      }
+      const entry = await stat(directory)
+      if (!entry) return
+      if (!entry.isDirectory()) throw new Error("Refusing to replace a linked or non-directory reference")
+      const git = await stat(path.join(directory, ".git"))
+      if (git && !git.isDirectory()) throw new Error("Refusing a linked Git directory in the reference cache")
+      if (git) {
+        const index = await stat(path.join(directory, ".git", "index"))
+        if (index && !index.isFile()) throw new Error("Refusing a redirected Git index")
+        if (await stat(path.join(directory, ".git", "index.lock"))) throw new Error("Reference index is locked")
+      }
+      return { identity: `${entry.dev}:${entry.ino}`, git: Boolean(git) }
+    }),
+    "inspect reference cache",
+    directory,
+  )
+}
+
+// Preserve edits (including ignored files), incomplete indexes and unpublished commits.
+// Run with the same checkout settings as clone, including the platform's line-ending policy.
+const trackingState = Effect.fnUntraced(function* (proc: AppProcess.Interface, cwd: string, branch: string) {
+  const status = yield* cacheOperation(
+    proc.run(
+      ChildProcess.make(
+        "git",
+        [
+          "--no-optional-locks",
+          "-c",
+          "core.fsmonitor=false",
+          "status",
+          "--porcelain=v2",
+          "--branch",
+          "--ahead-behind",
+          "--no-renames",
+          "--untracked-files=normal",
+          "--ignored=matching",
+        ],
+        { cwd, stdin: "ignore", extendEnv: true },
+      ),
+      { maxOutputBytes: 8192 },
+    ),
+    "read reference status",
+    cwd,
+  )
+  if (status.exitCode !== 0 || status.stdoutTruncated) return "replace"
+  const lines = status.stdout.toString("utf8").split(/\r?\n/).filter(Boolean)
+  if (lines.some((line) => !line.startsWith("# "))) return "replace"
+  if (!lines.includes(`# branch.head ${branch}`) || !lines.includes(`# branch.upstream origin/${branch}`))
+    return "replace"
+  if (lines.includes("# branch.ab +0 -0")) return "current"
+  return lines.some((line) => /^# branch\.ab \+0 -[1-9]\d*$/.test(line)) ? "behind" : "replace"
+})
+
+// Never put the old checkout in the scoped staging directory. Even if rollback
+// fails, disposing the stage must not remove the user's files.
+function publish(fs: FSUtil.Interface, stage: string, target: string, preserved?: string) {
+  const install = cacheOperation(fs.rename(stage, target), "publish checkout", target)
+  if (!preserved) return install
+  return Effect.uninterruptible(
+    Effect.gen(function* () {
+      yield* cacheOperation(fs.rename(target, preserved), "preserve previous reference", target)
+      yield* install.pipe(
+        Effect.tapError(() => cacheOperation(fs.rename(preserved, target), "restore previous reference", preserved)),
+      )
+    }),
+  )
+}
 
 function errorMessage(error: unknown) {
   return error instanceof globalThis.Error ? error.message : String(error)

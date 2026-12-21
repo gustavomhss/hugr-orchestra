@@ -27,7 +27,7 @@ export function FeedConnections(props: {
   onMount(() => void model.load())
   onCleanup(() => model.dispose())
   return (
-    <section class="inbox-work-source">
+    <section class="inbox-work-source" aria-busy={store.busy}>
       <h3>{language.t("orchestra.inbox.feedsTitle")}</h3>
       <p>{language.t("orchestra.inbox.feedsBody")}</p>
       <Show when={store.failed}>
@@ -48,19 +48,19 @@ export function FeedConnections(props: {
         <span>
           {language.t(store.source === "youtube" ? "orchestra.inbox.feedChannel" : "orchestra.inbox.feedUrl")}
         </span>
-        <input disabled={store.busy} value={store.url} onInput={(event) => model.url(event.currentTarget.value)} />
+        <input dir="ltr" spellcheck={false} autocomplete="off" disabled={store.busy} value={store.url} onInput={(event) => model.url(event.currentTarget.value)} />
       </label>
       <label class="mx-field">
         <span>{language.t("orchestra.inbox.feedName")}</span>
-        <input disabled={store.busy} value={store.name} onInput={(event) => model.name(event.currentTarget.value)} />
+        <input dir="auto" disabled={store.busy} value={store.name} onInput={(event) => model.name(event.currentTarget.value)} />
       </label>
       <button type="button" class="mx-btn" disabled={store.busy || !store.url.trim()} onClick={() => void model.add()}>
         {language.t("orchestra.inbox.feedAdd")}
       </button>
       <For each={store.feeds}>
         {(feed) => (
-          <section class="inbox-work-source">
-            <h4>{feed.name}</h4>
+          <section class="inbox-work-source inbox-feed-card">
+            <h4 dir="auto">{feed.name}</h4>
             <p role="status">{language.t(`orchestra.inbox.feedState.${feed.state}`)}</p>
             <p>{language.t(feed.initialized ? "orchestra.inbox.feedFollowing" : "orchestra.inbox.feedBaseline")}</p>
             <div class="inbox-work-actions">
@@ -73,7 +73,7 @@ export function FeedConnections(props: {
             </div>
             <Show when={feed.retryAt}>
               {(at) => (
-                <p>{language.t("orchestra.inbox.slackRetryAt", { time: new Date(at()).toLocaleTimeString() })}</p>
+                <p role="status">{language.t("orchestra.inbox.slackRetryAt", { time: new Date(at()).toLocaleTimeString(language.intl()) })}</p>
               )}
             </Show>
           </section>

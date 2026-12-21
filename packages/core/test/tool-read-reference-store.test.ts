@@ -28,6 +28,40 @@ const retained = (artifact: ToolOutputStore.RetainedArtifact): ReadReferences.Re
 })
 
 describe("prepared read references", () => {
+  it.effect("commits, expires and isolates retained baseline IDs through the existing lifecycle", () =>
+    withReferences(({ refs }) => Effect.gen(function* () {
+      const current = ReadReferences.invocation(owner)
+      const artifact = yield* inside(current, refs.retain(owner, "baseline bytes"))
+      const id = yield* inside(current, refs.prepare(owner, {
+        kind: "baseline", source, revision, representation: "utf8", requested: { offset: 1 },
+        maximum, artifact, scope: { kind: "file" },
+      }))
+      expect(id).toMatch(/^readbase_[a-f0-9]{32}$/)
+      expect(failure(yield* refs.resolveBaseline(id, owner.sessionID).pipe(Effect.exit)).reason).toBe("unavailable")
+      yield* refs.finish(current, true)
+      expect((yield* refs.resolveBaseline(id, owner.sessionID)).operation.artifact.digest).toBe(artifact.digest)
+      expect(failure(yield* refs.resolve(id, owner.sessionID).pipe(Effect.exit)).reason).toBe("malformed")
+      expect(failure(yield* refs.resolveBaseline(id, "ses_other").pipe(Effect.exit)).reason).toBe("unavailable")
+      yield* adjust(ReadReferences.TTL_MILLIS)
+      expect(failure(yield* refs.resolveBaseline(id, owner.sessionID).pipe(Effect.exit)).reason).toBe("expired")
+    })),
+  )
+
+  it.live("does not activate a comparison baseline when canonical settlement fails", () =>
+    withReferences(({ refs, fs }) => Effect.gen(function* () {
+      const current = ReadReferences.invocation(owner)
+      const artifact = yield* inside(current, refs.retain(owner, "not committed"))
+      const id = yield* inside(current, refs.prepare(owner, {
+        kind: "baseline", source, revision, representation: "utf8", requested: { offset: 1 },
+        maximum, artifact, scope: { kind: "file" },
+      }))
+      yield* refs.finish(current, false)
+      expect(failure(yield* refs.resolveBaseline(id, owner.sessionID).pipe(Effect.exit)).reason).toBe("unavailable")
+      yield* refs.cleanup()
+      expect(yield* fs.exists(artifact.path)).toBe(false)
+    })),
+  )
+
   it.live("activates only after canonical success and freezes the complete operation", () =>
     withReferences(({ refs }) => Effect.gen(function* () {
       const current = ReadReferences.invocation(owner)
@@ -91,6 +125,68 @@ describe("prepared read references", () => {
       expect(wrong.message).toBe(absent.message)
       expect(wrong.message).not.toContain(source.canonical)
       expect(wrong.message).not.toContain(source.resource)
+    })),
+  )
+
+  it.live("waits only for the recipient's pending prompt admission, then discards a failed admission", () =>
+    withReferences(({ refs }) => Effect.gen(function* () {
+      const ref = yield* publish(refs, continuation())
+      const admission = ReadReferences.invocation({ ...owner, callID: "pending-prompt" }, "prompt-admission")
+      const recipient = "ses_pending_recipient"
+      yield* inside(admission, refs.share(ref, owner.sessionID, recipient))
+      const pending = yield* refs.resolve(ref, recipient).pipe(Effect.forkChild({ startImmediately: true }))
+      expect(pending.pollUnsafe()).toBeUndefined()
+      expect(failure(yield* refs.resolve(ref, "ses_unrelated").pipe(Effect.exit)).reason).toBe("unavailable")
+      yield* refs.finish(admission, false)
+      expect(failure(yield* Fiber.await(pending)).reason).toBe("unavailable")
+    })),
+  )
+
+  it.live("publishes reply grants only on canonical success and preserves prior grants on failed retries", () =>
+    withReferences(({ refs }) => Effect.gen(function* () {
+      const ref = yield* publish(refs, continuation())
+      const recipient = "ses_reply_recipient"
+      const failed = ReadReferences.invocation({ sessionID: recipient, callID: "reply" })
+      yield* inside(failed, refs.share(ref, owner.sessionID, recipient))
+      expect(failure(yield* refs.resolve(ref, recipient).pipe(Effect.exit)).reason).toBe("unavailable")
+      yield* refs.finish(failed, false)
+      expect(failure(yield* refs.resolve(ref, recipient).pipe(Effect.exit)).reason).toBe("unavailable")
+      const successful = ReadReferences.invocation({ sessionID: recipient, callID: "reply" })
+      yield* inside(successful, refs.share(ref, owner.sessionID, recipient))
+      yield* refs.finish(successful, true)
+      const retry = ReadReferences.invocation({ sessionID: recipient, callID: "reply" })
+      yield* inside(retry, refs.share(ref, owner.sessionID, recipient))
+      yield* refs.finish(retry, false)
+      expect((yield* refs.resolve(ref, recipient)).operation).toEqual(continuation())
+    })),
+  )
+
+  it.live("validates the original owner of a shared artifact across recipient-owned continuations", () =>
+    withReferences(({ refs }) => Effect.gen(function* () {
+      const current = ReadReferences.invocation(owner)
+      const artifact = yield* inside(current, refs.retain(owner, "shared content"))
+      const ref = yield* inside(current, refs.prepare(owner, retained(artifact)))
+      yield* refs.finish(current, true)
+      const recipient = "ses_recipient"
+      const handoff = ReadReferences.invocation({ ...owner, callID: "handoff" })
+      yield* inside(handoff, refs.share(ref, owner.sessionID, recipient))
+      yield* refs.finish(handoff, true)
+      const replay = ReadReferences.invocation({ sessionID: recipient, callID: "replay" })
+      const owners: string[] = []
+      const validate = (sessionID: string) => Effect.sync(() => { owners.push(sessionID); return true })
+      expect(failure(yield* inside(replay, refs.resolve(ref, recipient)).pipe(Effect.exit)).reason).toBe("unavailable")
+      yield* inside(replay, refs.resolve(ref, recipient, validate))
+      expect(failure(yield* inside(replay, refs.load(artifact)).pipe(Effect.exit)).reason).toBe("unavailable")
+      expect(yield* inside(replay, refs.load(artifact, (sessionID, load) => {
+        expect(sessionID).toBe(owner.sessionID)
+        return load
+      }))).toBe("shared content")
+      const next = yield* inside(replay, refs.prepare(replay, { ...retained(artifact), position: 1 }))
+      yield* refs.finish(replay, true)
+      yield* refs.resolve(next, recipient, validate)
+      expect(owners).toEqual([owner.sessionID, owner.sessionID])
+      expect(failure(yield* refs.resolve(next, recipient, () => Effect.succeed(false)).pipe(Effect.exit)).reason).toBe("unavailable")
+      yield* refs.resolve(ref, owner.sessionID, () => Effect.die("ordinary owner needs no handoff validation"))
     })),
   )
 

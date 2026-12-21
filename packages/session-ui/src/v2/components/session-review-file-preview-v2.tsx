@@ -263,9 +263,9 @@ export function SessionReviewFilePreviewV2(props: SessionReviewFilePreviewV2Prop
             {statusLabel(view().status)}
           </div>
           <FileIcon node={{ path: props.file, type: "file" }} />
-          <span data-slot="session-review-v2-file-name">{getFilename(props.file)}</span>
+          <span data-slot="session-review-v2-file-name" dir="ltr" title={props.file}>{getFilename(props.file)}</span>
           <Show when={props.file.includes("/")}>
-            <span data-slot="session-review-v2-file-path">{getDirectory(props.file)}</span>
+            <span data-slot="session-review-v2-file-path" dir="ltr" title={getDirectory(props.file)}>{getDirectory(props.file)}</span>
           </Show>
         </div>
         <div data-slot="session-review-v2-file-diff">
@@ -281,7 +281,7 @@ export function SessionReviewFilePreviewV2(props: SessionReviewFilePreviewV2Prop
         <Show
           when={diffCanRender() || mediaKind()}
           fallback={
-            <div data-slot="session-review-v2-empty">
+            <div data-slot="session-review-v2-empty" role="status">
               <span class="text-12-regular text-text-weak">{i18n.t("ui.fileMedia.binary.title")}</span>
             </div>
           }

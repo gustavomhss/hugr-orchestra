@@ -1,0 +1,50 @@
+{
+  "id": "linux-x64-gnu",
+  "sourceHead": "30b009cae572990ed495694f2a442b30eadec45e",
+  "execution": "unprivileged Actions user on disposable runner",
+  "runtime": {
+    "os": "linux",
+    "cpu": "x64",
+    "node": "v22.23.5"
+  },
+  "manager": {
+    "initial": "active",
+    "initialLinger": true,
+    "startedForProof": false,
+    "hostOutsideStartedManager": null
+  },
+  "sha256": {
+    "service": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324",
+    "cli": "8520e19eb311b1e7e0a904e6563cea72f5a390ddd0e1415e68ab46089aafd56d"
+  },
+  "phases": [
+    {
+      "name": "daemon",
+      "inventory": "external-observed",
+      "identityMismatchRejected": true,
+      "individualSignal": true,
+      "daemonRestart": true,
+      "independentProcessSurvived": true
+    },
+    {
+      "name": "systemd",
+      "install": true,
+      "repeatInstall": true,
+      "uninstall": true,
+      "privateSocket": true,
+      "independentProcessSurvived": true,
+      "existingDataPreserved": true
+    }
+  ],
+  "docs": {
+    "status": "pass",
+    "receipt": "/home/runner/work/hugr-orchestra/hugr-orchestra/native/omni/dist/npm/proofs/linux-x64-gnu-docs.json",
+    "sha256": "8d1329049d3eca64da2a3dc9617ebca8a80ba5157c416527a20f7a7825a3b4b0",
+    "installedContext": {
+      "cwd": "/home/runner/.omni-service-proof-G3GkyF/consumer $% with space",
+      "executable": "/home/runner/.omni-service-proof-G3GkyF/consumer $% with space/node_modules/hugr-omni/cli/main.cjs"
+    }
+  },
+  "restoredManager": true,
+  "restoredLinger": true
+}

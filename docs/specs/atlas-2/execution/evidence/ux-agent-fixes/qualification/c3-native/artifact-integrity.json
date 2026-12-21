@@ -1,0 +1,812 @@
+{
+  "artifactId": 15907882645,
+  "name": "playwright-ubuntu-24.04-1",
+  "zip": "atlas-usability-notes/agent-findings-fix/qualification/c3-native/c3-native-15907882645.zip",
+  "bytes": 24645119,
+  "sha256": "b198b65e30220ce3da756c4169133593ae51e2806f2727195b2e1c62bf56572f",
+  "githubDigest": "sha256:b198b65e30220ce3da756c4169133593ae51e2806f2727195b2e1c62bf56572f",
+  "digestMatches": true,
+  "fileCount": 160,
+  "files": [
+    {
+      "path": "test-ci-evidence/benchmark-runtime.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "path": "test-ci-evidence/request.json",
+      "bytes": 433,
+      "sha256": "a031ac74421b1690692b5deab2e64559ed6b8818c3d1a386da63fd6b2e640f01"
+    },
+    {
+      "path": "test-ci-evidence/playwright-runtime.json",
+      "bytes": 73708,
+      "sha256": "182bd8812fc8e46dc6ad6149602aa6f6b736b433fd1b5df22a05f14e8b492781"
+    },
+    {
+      "path": "test-ci-evidence/playwright-selection.json",
+      "bytes": 4806,
+      "sha256": "44070af0969daa6412d548e3478009395ea3c8ba44e59f28de617bb4cc3fe56d"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-native-preparation-receipt.json",
+      "bytes": 14716,
+      "sha256": "f12ffec25612327496ba75ab2f47e83c76de11a8e0bd1f7011bc4e1344b722ec"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-native-process-exit.json",
+      "bytes": 782,
+      "sha256": "d389cb71a070683ed56529698af9c106eebee1d5668dc5e17c2dc2d85420986f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-native-receipt.json",
+      "bytes": 30990,
+      "sha256": "d951b245095b9948622e0d1f4115dc36e4cae24f0382e7819948b079bf08ac14"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-native-t2-preparation.json",
+      "bytes": 32417,
+      "sha256": "6a6a3c2d54b503cfc60a38cca8cb61e14b0c020c51c51dd9dc94238d012678ec"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-native.log",
+      "bytes": 8811,
+      "sha256": "7742f7033e49e9147c15e4975c8fc04dbd57b477ec665168cf678db1f654c263"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-section-source-0-chapter-route.tsx.txt",
+      "bytes": 7484,
+      "sha256": "abb6807ffd8717978b00cc2b01b8cb02c645d0629a7c4371aedac79e5446fd55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-section-source-1-atlas.tsx.txt",
+      "bytes": 13347,
+      "sha256": "a7d8568b7c10a61f9480dd18d65c4b4155bd74b2f92db2e178397dda044b7057"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-section-source-2-workspace.tsx.txt",
+      "bytes": 35081,
+      "sha256": "005683c761f8f63e7a750f623057f958d1850f91a9d146bdd9053e4fa7da7008"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-section-source-3-workspace-content.tsx.txt",
+      "bytes": 19831,
+      "sha256": "6237578a8c5196b5a29a6f0b0ff036a556645501d8b9d5b5239559211ae9294c"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-section-source-4-ownership-document.tsx.txt",
+      "bytes": 15534,
+      "sha256": "f10337c0988b527b43971b434ff14e179955e5bd4daef735e93659cb18153d09"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-section-source-5-model.ts.txt",
+      "bytes": 13756,
+      "sha256": "ee5f22632d7cce51d31cb213ddacf8dece752b2161b50b3dac1afd83b35a0243"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t1-c01-purpose-fallback.png",
+      "bytes": 311726,
+      "sha256": "0f95f9a2d80701cfd93c7f2c8082524cca8510ad7ca4d8780d1264895739ca36"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t1-clean-start.png",
+      "bytes": 290106,
+      "sha256": "369e82be861796c297d78f1b60b037e932c63ee5e866163a5545bb6110d69614"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t1-source-c01-atlas.ts.txt",
+      "bytes": 10123,
+      "sha256": "81d0a257cf0fdfcdbfd346f9b3979241d48a3f4d257e2d32a6486339412ad44b"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-native-own.json",
+      "bytes": 7380,
+      "sha256": "e98ea2bb7c6976e98b4b185f44547c4b034ab674122b85cef7f8ef5eb6c2c37b"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-native-snapshot.json",
+      "bytes": 29102533,
+      "sha256": "221fc9a1366242697ec2e43327a37f95cea6f3225d0def57cdd485ac0de07cd2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-ownership-implementation-source.png",
+      "bytes": 378979,
+      "sha256": "631e256b5c417bae87375d01ce279f2886213325d33f82a1d2f430b569ff7dc1"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-ownership-native-relation.png",
+      "bytes": 362102,
+      "sha256": "470b52b7bc6d0533e6afa433cbde6306bffc950381f4f6e8dae64742513d441b"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-ownership-rendered-evaluation.png",
+      "bytes": 307784,
+      "sha256": "5e6952d83925beff56a78ebab41032221d10059119aaeb787e0707f94ce7d1ca"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-ownership-route-source.png",
+      "bytes": 372544,
+      "sha256": "490ef9b7894c1bb235dd2385c280e0fc654a2095398a0edf143dec76294b6bd4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-screen-registration.png",
+      "bytes": 281822,
+      "sha256": "eb21c82176537dc066400d0177ba68af5cf4bb0be24b8b89f5527f0f6381e612"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-section-ownership-binding.png",
+      "bytes": 292215,
+      "sha256": "268c263f7b71bab72a31685f5a6d44ee6e6c29f9c19be59dcfae593676d04bc3"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-section-ownership-chain.png",
+      "bytes": 295805,
+      "sha256": "7a19874be7079c841b3dadc65ddcdc4f808c345fab4b49b6e2fe012c43419493"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-source-0-chapter-route.tsx.txt",
+      "bytes": 7484,
+      "sha256": "abb6807ffd8717978b00cc2b01b8cb02c645d0629a7c4371aedac79e5446fd55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-source-1-atlas.tsx.txt",
+      "bytes": 13347,
+      "sha256": "a7d8568b7c10a61f9480dd18d65c4b4155bd74b2f92db2e178397dda044b7057"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-source-3-workspace-content.tsx.txt",
+      "bytes": 19831,
+      "sha256": "6237578a8c5196b5a29a6f0b0ff036a556645501d8b9d5b5239559211ae9294c"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-source-2-workspace.tsx.txt",
+      "bytes": 35081,
+      "sha256": "005683c761f8f63e7a750f623057f958d1850f91a9d146bdd9053e4fa7da7008"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-source-4-ownership-document.tsx.txt",
+      "bytes": 15534,
+      "sha256": "f10337c0988b527b43971b434ff14e179955e5bd4daef735e93659cb18153d09"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-t2-stimulus-candidate.png",
+      "bytes": 263326,
+      "sha256": "4248cdb913cd08e17533f05a1147c828a4c0746d17cbcf6164476384c2c360b9"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-native-log-d13317481b047bd13595f42dd8061386d0bec400.log",
+      "bytes": 8811,
+      "sha256": "7742f7033e49e9147c15e4975c8fc04dbd57b477ec665168cf678db1f654c263"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-native-process-exit-107c09c34bfc1cf605514b02b7eae85c16cfa42a.json",
+      "bytes": 782,
+      "sha256": "d389cb71a070683ed56529698af9c106eebee1d5668dc5e17c2dc2d85420986f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-native-receipt-1dcdf220beada508b739623ca9c232f2273e2a2f.json",
+      "bytes": 30990,
+      "sha256": "d951b245095b9948622e0d1f4115dc36e4cae24f0382e7819948b079bf08ac14"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-native-t2-preparation-26657e8f01bed4bf61b45859995c260a20724d82.json",
+      "bytes": 32417,
+      "sha256": "6a6a3c2d54b503cfc60a38cca8cb61e14b0c020c51c51dd9dc94238d012678ec"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-section-source-0-chapter-route-tsx-txt-e6ce322ceb9cd868d7b82dca7898e68733515a41.txt",
+      "bytes": 7484,
+      "sha256": "abb6807ffd8717978b00cc2b01b8cb02c645d0629a7c4371aedac79e5446fd55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-section-source-1-atlas-tsx-txt-860efe74d559f6382eb0d0ed2e71bdd7df994031.txt",
+      "bytes": 13347,
+      "sha256": "a7d8568b7c10a61f9480dd18d65c4b4155bd74b2f92db2e178397dda044b7057"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-section-source-2-workspace-tsx-txt-7964a2cb0e1323308552c6cb4a819835e0b2cbbd.txt",
+      "bytes": 35081,
+      "sha256": "005683c761f8f63e7a750f623057f958d1850f91a9d146bdd9053e4fa7da7008"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-section-source-3-workspace-content-tsx-txt-2c478b7f7fe083468fa2e180741b8b54ce1854ae.txt",
+      "bytes": 19831,
+      "sha256": "6237578a8c5196b5a29a6f0b0ff036a556645501d8b9d5b5239559211ae9294c"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-section-source-4-ownership-document-tsx-txt-c15907cbd618e06e6cb18d0bde04949456121dfd.txt",
+      "bytes": 15534,
+      "sha256": "f10337c0988b527b43971b434ff14e179955e5bd4daef735e93659cb18153d09"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-section-source-5-model-ts-txt-034a86413a41c96b6501446fe713507c08e64da0.txt",
+      "bytes": 13756,
+      "sha256": "ee5f22632d7cce51d31cb213ddacf8dece752b2161b50b3dac1afd83b35a0243"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t1-c01-purpose-fallback-png-f37cc145976ed7bc12a8b3097e1104fa1b6779be.png",
+      "bytes": 311726,
+      "sha256": "0f95f9a2d80701cfd93c7f2c8082524cca8510ad7ca4d8780d1264895739ca36"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t1-clean-start-png-9fac0a74a048a182ea491d449594c7d59b2d704c.png",
+      "bytes": 290106,
+      "sha256": "369e82be861796c297d78f1b60b037e932c63ee5e866163a5545bb6110d69614"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t1-source-c01-atlas-ts-txt-138aaed48ed6a3dd77f183f75309a081c1e1b714.txt",
+      "bytes": 10123,
+      "sha256": "81d0a257cf0fdfcdbfd346f9b3979241d48a3f4d257e2d32a6486339412ad44b"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-native-own-0c8fb1b146d8499ef86ad5919727647d50fe82c2.json",
+      "bytes": 7380,
+      "sha256": "e98ea2bb7c6976e98b4b185f44547c4b034ab674122b85cef7f8ef5eb6c2c37b"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-native-snapshot-77008377ebde2a9aa8840dd941507368994bee0b.json",
+      "bytes": 29102533,
+      "sha256": "221fc9a1366242697ec2e43327a37f95cea6f3225d0def57cdd485ac0de07cd2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-ownership-implementation-source-png-d95a4a0ddf9ad39eccc57c9f16832e671892b277.png",
+      "bytes": 378979,
+      "sha256": "631e256b5c417bae87375d01ce279f2886213325d33f82a1d2f430b569ff7dc1"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-ownership-native-relation-png-de3928f111bbe3dceb2aee544f2a01c053d1dadb.png",
+      "bytes": 362102,
+      "sha256": "470b52b7bc6d0533e6afa433cbde6306bffc950381f4f6e8dae64742513d441b"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-ownership-rendered-evaluation-png-12e21b565ab639ed90aa0167f194c51c930fa71e.png",
+      "bytes": 307784,
+      "sha256": "5e6952d83925beff56a78ebab41032221d10059119aaeb787e0707f94ce7d1ca"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-ownership-route-source-png-0c4c642e8009cab642072986e621a1278cf31e73.png",
+      "bytes": 372544,
+      "sha256": "490ef9b7894c1bb235dd2385c280e0fc654a2095398a0edf143dec76294b6bd4"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-screen-registration-png-7ec393a459d6438a53e1c4311b6885c1549b4abc.png",
+      "bytes": 281822,
+      "sha256": "eb21c82176537dc066400d0177ba68af5cf4bb0be24b8b89f5527f0f6381e612"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-section-ownership-binding-png-6d83b0e08469395e45de2f383f20ced73960f517.png",
+      "bytes": 292215,
+      "sha256": "268c263f7b71bab72a31685f5a6d44ee6e6c29f9c19be59dcfae593676d04bc3"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-section-ownership-chain-png-1589befb275e72f60a19a09775a63cf5e61e50be.png",
+      "bytes": 295805,
+      "sha256": "7a19874be7079c841b3dadc65ddcdc4f808c345fab4b49b6e2fe012c43419493"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-source-0-chapter-route-tsx-txt-0fd90214aadcc077ec72e4bf864a2320e08950be.txt",
+      "bytes": 7484,
+      "sha256": "abb6807ffd8717978b00cc2b01b8cb02c645d0629a7c4371aedac79e5446fd55"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-source-1-atlas-tsx-txt-8e62d7cc724c0d546f7184f09bcc213763342ab5.txt",
+      "bytes": 13347,
+      "sha256": "a7d8568b7c10a61f9480dd18d65c4b4155bd74b2f92db2e178397dda044b7057"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-source-2-workspace-tsx-txt-37201b81d554210d16d05d132abb5b9221794da1.txt",
+      "bytes": 35081,
+      "sha256": "005683c761f8f63e7a750f623057f958d1850f91a9d146bdd9053e4fa7da7008"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-source-3-workspace-content-tsx-txt-cf18712a771c756962b8e561cac7c69cbc4fba78.txt",
+      "bytes": 19831,
+      "sha256": "6237578a8c5196b5a29a6f0b0ff036a556645501d8b9d5b5239559211ae9294c"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-source-4-ownership-document-tsx-txt-753a7bdfd50fcb6bfead6f268a1ad85f85b05716.txt",
+      "bytes": 15534,
+      "sha256": "f10337c0988b527b43971b434ff14e179955e5bd4daef735e93659cb18153d09"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/attachments/atlas-t2-stimulus-candidate-png-a65be6d839e9e7ba05cf3ca802f2b76408543020.png",
+      "bytes": 263326,
+      "sha256": "4248cdb913cd08e17533f05a1147c828a4c0746d17cbcf6164476384c2c360b9"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-native-project-switch-journey.json",
+      "bytes": 55309,
+      "sha256": "e1cd7bbc865e8de027b91c31ef66fc0bece2b9392e45257e9e9f315e5026fc0a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-native-project-switch-selected-project-after-late-response.png",
+      "bytes": 351677,
+      "sha256": "2fd5a30b915f4c93578129ea7c6df9d7212a0e5b9418033d02192a7c23073e99"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-native-project-switch-selected-project-before-late-response.png",
+      "bytes": 351677,
+      "sha256": "2fd5a30b915f4c93578129ea7c6df9d7212a0e5b9418033d02192a7c23073e99"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-host-project-a.json",
+      "bytes": 22386,
+      "sha256": "22be437e2b40ec1ae86882cc73324da5c1a775d60edd7f7dd7c3136d7d9d1306"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-host-project-a.log",
+      "bytes": 2463,
+      "sha256": "8041ff88b611429e84a8153b88268bde8c0292ef1199ccd0abaec208f6349ed2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-host-project-b.log",
+      "bytes": 2463,
+      "sha256": "5890983609035d0b2345e443d8dfc1c8e1466ec43e831e266de8a65d2a8a56cb"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-host-project-b.json",
+      "bytes": 21163,
+      "sha256": "99e4025018c3e4a5d5ec22ce5b9376cdb7fcfadc7be57fb488a4872edb0705fd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-lifecycle-project-a.json",
+      "bytes": 137,
+      "sha256": "585036eddbc68b8cee30aad7b0982a2928760c90863f641a84dabf7d7636df71"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-lifecycle-project-b.json",
+      "bytes": 137,
+      "sha256": "1ad0d84676a669f31804796c415a61d821043324d39091bf31f68c75d6dacbeb"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-process-initial-project-a.json",
+      "bytes": 147,
+      "sha256": "b55b529f20cf4c0ff332dec971c18c6c27d0e0c4b0937f714a064fa82a9f4de2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/atlas-ownership-native-process-initial-project-b.json",
+      "bytes": 147,
+      "sha256": "8e3e7a077130770f432d58d1013e2d52e340969a7abfb30ec53b72a4dee87276"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-native-project-switch-journey-2bdf2ba934cb7324035a87143d3ee0d02b5b9c6f.json",
+      "bytes": 55309,
+      "sha256": "e1cd7bbc865e8de027b91c31ef66fc0bece2b9392e45257e9e9f315e5026fc0a"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-native-project-switch-selected-project-after-late-response-png-76be21464e46c99e7066d5e102d0d1085f11ad3a.png",
+      "bytes": 351677,
+      "sha256": "2fd5a30b915f4c93578129ea7c6df9d7212a0e5b9418033d02192a7c23073e99"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-native-project-switch-selected-project-before-late-response-png-0c069cf68685c6a76daedaae220dd3899dcc4e68.png",
+      "bytes": 351677,
+      "sha256": "2fd5a30b915f4c93578129ea7c6df9d7212a0e5b9418033d02192a7c23073e99"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-ownership-native-host-log-project-a-dfca3c531206cb0f05a445e132be83871626c6b0.log",
+      "bytes": 2463,
+      "sha256": "8041ff88b611429e84a8153b88268bde8c0292ef1199ccd0abaec208f6349ed2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-ownership-native-host-log-project-b-1c024892628bc8a3f9f8203c920031f4723b9771.log",
+      "bytes": 2463,
+      "sha256": "5890983609035d0b2345e443d8dfc1c8e1466ec43e831e266de8a65d2a8a56cb"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-ownership-native-host-project-a-af64ab20caddd2733bb6795b7dce06fe3cdfd73a.json",
+      "bytes": 22386,
+      "sha256": "22be437e2b40ec1ae86882cc73324da5c1a775d60edd7f7dd7c3136d7d9d1306"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-ownership-native-lifecycle-project-a-e580a332b56b458426b7927bb00153d5ea827248.json",
+      "bytes": 137,
+      "sha256": "585036eddbc68b8cee30aad7b0982a2928760c90863f641a84dabf7d7636df71"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-ownership-native-host-project-b-67c1c8142efe2ebc25164db68b8cab47067e396d.json",
+      "bytes": 21163,
+      "sha256": "99e4025018c3e4a5d5ec22ce5b9376cdb7fcfadc7be57fb488a4872edb0705fd"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-ownership-native-process-initial-project-a-f99c00dc52aaab70db1f1b2bc4aeb1a2369d9279.json",
+      "bytes": 147,
+      "sha256": "b55b529f20cf4c0ff332dec971c18c6c27d0e0c4b0937f714a064fa82a9f4de2"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-ownership-native-lifecycle-project-b-3c653ff08f663140ccea33bb765907f456147be2.json",
+      "bytes": 137,
+      "sha256": "1ad0d84676a669f31804796c415a61d821043324d39091bf31f68c75d6dacbeb"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-activity-receipt.png",
+      "bytes": 305615,
+      "sha256": "d5735d6221a0ca922701362ad501c2982048699f1d72c2c6096878e293bc0953"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-native-pro-6c714--refusal-production-channel-chromium/attachments/atlas-ownership-native-process-initial-project-b-060572f66b93119914801b2a891325dba6446d0f.json",
+      "bytes": 147,
+      "sha256": "8e3e7a077130770f432d58d1013e2d52e340969a7abfb30ec53b72a4dee87276"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-confirmed-discard-explained.png",
+      "bytes": 377554,
+      "sha256": "7d4e0d7720effed2a48df63d81a2d27096fa80d3182385219c6c13cac4a801a7"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-files-materialized.png",
+      "bytes": 357295,
+      "sha256": "4e7bdb07fedef37bb2319eccfc66ef3d66e066fea1a1c770f862d4057422235f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-historical-recovery.png",
+      "bytes": 376194,
+      "sha256": "67ee6bcfa8fbb38c28450f1e5af627b4000e56c0607f4227daab260112d7a09e"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-restarted-host-historical-recovery.png",
+      "bytes": 376186,
+      "sha256": "3f042086569e0966c1688a609825aa6277e668da10b448f6c7c1689fe8bba205"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-own-native-reviewed-preview.png",
+      "bytes": 351167,
+      "sha256": "493114f67d954c96cb0be865f5c3849e3f3129675b0335ab074b61bf5ecd3b64"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-host-restart.json",
+      "bytes": 16818,
+      "sha256": "d829ba4857a65b8d122cef6c462b135d96599f0491b1bf273517c956e60ceb69"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-host-restart.log",
+      "bytes": 2445,
+      "sha256": "2f3ad0555b83d53d35b4de3230e4bca0a6a1f4d873fbe8d2719074866673b121"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-host.json",
+      "bytes": 30728,
+      "sha256": "3c7c4e6a5894db56df3f05c6c47d5a828ed273ea042546cf133627fb7434ce22"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-host.log",
+      "bytes": 2457,
+      "sha256": "9ab4a32516ea42504ee2c6aeb9ad47d2de730d476ec49926efa9770c2442ccee"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-journey.json",
+      "bytes": 69915,
+      "sha256": "3b3308d5cc5a2e490a1e9ed261e1ea064548d326a4a92b97d9c5ce18e0274534"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-lifecycle.json",
+      "bytes": 200,
+      "sha256": "0280ecf7c0e400d9eb66c0231c36ad46f9a4bdee3f47e92f4caa184aff9c293c"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-process-initial.json",
+      "bytes": 147,
+      "sha256": "adbb1237ba602250ebc65d3e5f94f4aadb1c3a04da87f3d9cd02979318506d74"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/atlas-ownership-native-process-restart.json",
+      "bytes": 147,
+      "sha256": "401f1a9ccd8d5fdcad1a4def5a5843a045683ca483d73dfb7ca8aecd4c9a01c0"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-own-native-activity-receipt-png-5ee6c6617e0e1755a06d725423f482e1367f1280.png",
+      "bytes": 305615,
+      "sha256": "d5735d6221a0ca922701362ad501c2982048699f1d72c2c6096878e293bc0953"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-own-native-confirmed-discard-explained-png-3e455d76fa97e67f9e15331d90b2f06b3de207a2.png",
+      "bytes": 377554,
+      "sha256": "7d4e0d7720effed2a48df63d81a2d27096fa80d3182385219c6c13cac4a801a7"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-own-native-files-materialized-png-651acc10329a6eb90262d8b9e4dc63d02b5a25bf.png",
+      "bytes": 357295,
+      "sha256": "4e7bdb07fedef37bb2319eccfc66ef3d66e066fea1a1c770f862d4057422235f"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-own-native-historical-recovery-png-ea32d94abd2740528c8122095a09c2a1f92d5586.png",
+      "bytes": 376194,
+      "sha256": "67ee6bcfa8fbb38c28450f1e5af627b4000e56c0607f4227daab260112d7a09e"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-own-native-restarted-host-historical-recovery-png-7ab47b96e25071943a43505740d66e41f3f225a1.png",
+      "bytes": 376186,
+      "sha256": "3f042086569e0966c1688a609825aa6277e668da10b448f6c7c1689fe8bba205"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-own-native-reviewed-preview-png-ec66889d52c5110293f6fbecb6bfd04066eaaaef.png",
+      "bytes": 351167,
+      "sha256": "493114f67d954c96cb0be865f5c3849e3f3129675b0335ab074b61bf5ecd3b64"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-ownership-native-host-153a75486332e8bb6c9c404b9366b017cba370bd.json",
+      "bytes": 30728,
+      "sha256": "3c7c4e6a5894db56df3f05c6c47d5a828ed273ea042546cf133627fb7434ce22"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-ownership-native-host-log-327cbe25a5fdc48ea362d16cd749809eee7ea364.log",
+      "bytes": 2457,
+      "sha256": "9ab4a32516ea42504ee2c6aeb9ad47d2de730d476ec49926efa9770c2442ccee"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-ownership-native-host-log-restart-58140dedf7b8dcc646662b08c5246b873b07b665.log",
+      "bytes": 2445,
+      "sha256": "2f3ad0555b83d53d35b4de3230e4bca0a6a1f4d873fbe8d2719074866673b121"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-ownership-native-host-restart-a343ce2a816d25ed09388e91bbf2e3d6d17f873c.json",
+      "bytes": 16818,
+      "sha256": "d829ba4857a65b8d122cef6c462b135d96599f0491b1bf273517c956e60ceb69"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-ownership-native-journey-922961b886c9dbe6310e60f44f9f507b59d5b2b2.json",
+      "bytes": 69915,
+      "sha256": "3b3308d5cc5a2e490a1e9ed261e1ea064548d326a4a92b97d9c5ce18e0274534"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-ownership-native-lifecycle-267bfbdc9de7f1f31a80862df832497bcdd2f59e.json",
+      "bytes": 200,
+      "sha256": "0280ecf7c0e400d9eb66c0231c36ad46f9a4bdee3f47e92f4caa184aff9c293c"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-ownership-native-process-initial-22713f9550f2ec2cac7ba7b11ac94270a6464d04.json",
+      "bytes": 147,
+      "sha256": "adbb1237ba602250ebc65d3e5f94f4aadb1c3a04da87f3d9cd02979318506d74"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-ownership--dbec9-ewriting-production-channel-chromium/attachments/atlas-ownership-native-process-restart-603455c8eadafb6b6e30b6cbb677426076e05cdb.json",
+      "bytes": 147,
+      "sha256": "401f1a9ccd8d5fdcad1a4def5a5843a045683ca483d73dfb7ca8aecd4c9a01c0"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/stability.json",
+      "bytes": 1352,
+      "sha256": "2b0012015ace7329c919e4bfdd75fee6450bcac73b00cc08957e564b301efdab"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/089c63af4d06e10b3f8e58ba39339fc2267cbd02.json",
+      "bytes": 22386,
+      "sha256": "22be437e2b40ec1ae86882cc73324da5c1a775d60edd7f7dd7c3136d7d9d1306"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/259034961e4f86dc753b01c07cd3a3cf62068c89.json",
+      "bytes": 32417,
+      "sha256": "6a6a3c2d54b503cfc60a38cca8cb61e14b0c020c51c51dd9dc94238d012678ec"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/25e802a6c00bfff3fe9e6c67aa8a176a2033921c.json",
+      "bytes": 137,
+      "sha256": "1ad0d84676a669f31804796c415a61d821043324d39091bf31f68c75d6dacbeb"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/26364e331c041580631b3f9077ed372a66e1da01.png",
+      "bytes": 263326,
+      "sha256": "4248cdb913cd08e17533f05a1147c828a4c0746d17cbcf6164476384c2c360b9"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/28819f66675a1d6be2203869ada270b7a3f34d77.json",
+      "bytes": 29102533,
+      "sha256": "221fc9a1366242697ec2e43327a37f95cea6f3225d0def57cdd485ac0de07cd2"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/29f40e1cb429e9b7e3031ed7ee149db4583825e5.txt",
+      "bytes": 13347,
+      "sha256": "a7d8568b7c10a61f9480dd18d65c4b4155bd74b2f92db2e178397dda044b7057"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/2d549e95103a6a5db12e91705c5c125283fc463e.png",
+      "bytes": 292215,
+      "sha256": "268c263f7b71bab72a31685f5a6d44ee6e6c29f9c19be59dcfae593676d04bc3"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/315609f7ad5749ba7c88d2c9df6538f339a4be2a.json",
+      "bytes": 147,
+      "sha256": "8e3e7a077130770f432d58d1013e2d52e340969a7abfb30ec53b72a4dee87276"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/386806055963b607993accf0873aa983e0428c25.json",
+      "bytes": 30728,
+      "sha256": "3c7c4e6a5894db56df3f05c6c47d5a828ed273ea042546cf133627fb7434ce22"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/35c6707ca871830378ec6a5371c9f50770c552b3.json",
+      "bytes": 30990,
+      "sha256": "d951b245095b9948622e0d1f4115dc36e4cae24f0382e7819948b079bf08ac14"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/3a7834255ed3d45292afa38959da37ea84671ed4.json",
+      "bytes": 200,
+      "sha256": "0280ecf7c0e400d9eb66c0231c36ad46f9a4bdee3f47e92f4caa184aff9c293c"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/3bf8a4b8ad7183afa0e130acebb99a4793b39739.log",
+      "bytes": 2457,
+      "sha256": "9ab4a32516ea42504ee2c6aeb9ad47d2de730d476ec49926efa9770c2442ccee"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/4cfa2f5cf26f92043533ac68628113a6a61ddd2e.txt",
+      "bytes": 19831,
+      "sha256": "6237578a8c5196b5a29a6f0b0ff036a556645501d8b9d5b5239559211ae9294c"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/4ee174f79dbdb23f656ba95060df44c19306b0df.png",
+      "bytes": 377554,
+      "sha256": "7d4e0d7720effed2a48df63d81a2d27096fa80d3182385219c6c13cac4a801a7"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/55c4a957545be43c8bedfd59c487b2d1f62b27b2.json",
+      "bytes": 69915,
+      "sha256": "3b3308d5cc5a2e490a1e9ed261e1ea064548d326a4a92b97d9c5ce18e0274534"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/59c780a869c3cac3443abd663a858018c3bd65b5.png",
+      "bytes": 290106,
+      "sha256": "369e82be861796c297d78f1b60b037e932c63ee5e866163a5545bb6110d69614"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/5fb41e577486249b06b9e7f2474688129f272470.json",
+      "bytes": 147,
+      "sha256": "b55b529f20cf4c0ff332dec971c18c6c27d0e0c4b0937f714a064fa82a9f4de2"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/64d7e815674d30b083a6c6efba170cef37dc87c9.png",
+      "bytes": 376194,
+      "sha256": "67ee6bcfa8fbb38c28450f1e5af627b4000e56c0607f4227daab260112d7a09e"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/6c8b9d7cfa0309cfa81f05932e5298ca98848146.json",
+      "bytes": 137,
+      "sha256": "585036eddbc68b8cee30aad7b0982a2928760c90863f641a84dabf7d7636df71"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/6d1b3029ceb3003ce1218faec7ee2634345e08ca.png",
+      "bytes": 311726,
+      "sha256": "0f95f9a2d80701cfd93c7f2c8082524cca8510ad7ca4d8780d1264895739ca36"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/773b1d1a83ae8a53b0ecdac6073c939831c739a6.txt",
+      "bytes": 35081,
+      "sha256": "005683c761f8f63e7a750f623057f958d1850f91a9d146bdd9053e4fa7da7008"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/7cd39fced1c91d65f65ac828cbdc1b2c7c3f1684.png",
+      "bytes": 305615,
+      "sha256": "d5735d6221a0ca922701362ad501c2982048699f1d72c2c6096878e293bc0953"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/7ef5d66b577e3c08af1296cb4283d07a390d8c5e.log",
+      "bytes": 2463,
+      "sha256": "5890983609035d0b2345e443d8dfc1c8e1466ec43e831e266de8a65d2a8a56cb"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/869085c56af0a2bdb0003f3c3a4b20668da46f76.txt",
+      "bytes": 10123,
+      "sha256": "81d0a257cf0fdfcdbfd346f9b3979241d48a3f4d257e2d32a6486339412ad44b"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/86a0557a8125022845ce817f6be83933120b54c6.png",
+      "bytes": 351167,
+      "sha256": "493114f67d954c96cb0be865f5c3849e3f3129675b0335ab074b61bf5ecd3b64"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/8c6ad59af07efa01d21da2cf5bd8da21b7fcfccd.png",
+      "bytes": 357295,
+      "sha256": "4e7bdb07fedef37bb2319eccfc66ef3d66e066fea1a1c770f862d4057422235f"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/909a802a6367fe7ba9ffad7bad8bc8d4fb8d435f.png",
+      "bytes": 372544,
+      "sha256": "490ef9b7894c1bb235dd2385c280e0fc654a2095398a0edf143dec76294b6bd4"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/912cbfcaed41ac0ce9b4c2df2a8c9d809decd00e.log",
+      "bytes": 8811,
+      "sha256": "7742f7033e49e9147c15e4975c8fc04dbd57b477ec665168cf678db1f654c263"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/a2c38092dc8c8c161395ceac0eb8edd7ce9a65b2.json",
+      "bytes": 16818,
+      "sha256": "d829ba4857a65b8d122cef6c462b135d96599f0491b1bf273517c956e60ceb69"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/acfd03c25284dfa92ebb2b136135e070d464ca28.txt",
+      "bytes": 15534,
+      "sha256": "f10337c0988b527b43971b434ff14e179955e5bd4daef735e93659cb18153d09"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/ad44c7bb26fe8092f2ab9136ed4d7a9f61c49b05.png",
+      "bytes": 378979,
+      "sha256": "631e256b5c417bae87375d01ce279f2886213325d33f82a1d2f430b569ff7dc1"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/b25b524de6fb65ee40ad5df43f1c489bec59d24f.json",
+      "bytes": 147,
+      "sha256": "adbb1237ba602250ebc65d3e5f94f4aadb1c3a04da87f3d9cd02979318506d74"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/b4d7e60ef3dfaa5d65eab1c27aa3ebae06dd11a1.json",
+      "bytes": 147,
+      "sha256": "401f1a9ccd8d5fdcad1a4def5a5843a045683ca483d73dfb7ca8aecd4c9a01c0"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/b62d9dee9faff04a88dbcc5dbd4c98e6f3f85cb2.png",
+      "bytes": 362102,
+      "sha256": "470b52b7bc6d0533e6afa433cbde6306bffc950381f4f6e8dae64742513d441b"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/ca5751623a7d6e936ac5ea7ff76c5564e31fb51c.txt",
+      "bytes": 13756,
+      "sha256": "ee5f22632d7cce51d31cb213ddacf8dece752b2161b50b3dac1afd83b35a0243"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/c55226e5014a00c66ca95a3690151eeaa9e3f878.json",
+      "bytes": 21163,
+      "sha256": "99e4025018c3e4a5d5ec22ce5b9376cdb7fcfadc7be57fb488a4872edb0705fd"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/b6dc7928d24ed8668f5e82f7758af5d9552f230e.png",
+      "bytes": 376186,
+      "sha256": "3f042086569e0966c1688a609825aa6277e668da10b448f6c7c1689fe8bba205"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/cb2ffe216bdc50fb27d1bdfbe53a3c45fe0b0249.png",
+      "bytes": 307784,
+      "sha256": "5e6952d83925beff56a78ebab41032221d10059119aaeb787e0707f94ce7d1ca"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/cb5f43a23e62f78e521843083d2683ae7683778f.json",
+      "bytes": 7380,
+      "sha256": "e98ea2bb7c6976e98b4b185f44547c4b034ab674122b85cef7f8ef5eb6c2c37b"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/d645bf0290c3445265ebd5b82f6b7ff092a1f7bd.txt",
+      "bytes": 7484,
+      "sha256": "abb6807ffd8717978b00cc2b01b8cb02c645d0629a7c4371aedac79e5446fd55"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/ddbb25ed31a7224155b7cb388927061eb51307c7.png",
+      "bytes": 295805,
+      "sha256": "7a19874be7079c841b3dadc65ddcdc4f808c345fab4b49b6e2fe012c43419493"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/e1bf8309b6bf830cf477d4c383a44dd3e0cced7a.json",
+      "bytes": 55309,
+      "sha256": "e1cd7bbc865e8de027b91c31ef66fc0bece2b9392e45257e9e9f315e5026fc0a"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/e1c7e542d2575523c35f4ec07ff891afcb00e258.png",
+      "bytes": 281822,
+      "sha256": "eb21c82176537dc066400d0177ba68af5cf4bb0be24b8b89f5527f0f6381e612"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/e230a9d3817e0fdb55d6b4e9b84aaf742064f3d2.json",
+      "bytes": 782,
+      "sha256": "d389cb71a070683ed56529698af9c106eebee1d5668dc5e17c2dc2d85420986f"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/ed8948f1f36df1ebea4d418b5f2aaf7568813dc7.log",
+      "bytes": 2463,
+      "sha256": "8041ff88b611429e84a8153b88268bde8c0292ef1199ccd0abaec208f6349ed2"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/ee97f7dcbfb20bc818b58b2c85eb8d9749a7c93f.png",
+      "bytes": 351677,
+      "sha256": "2fd5a30b915f4c93578129ea7c6df9d7212a0e5b9418033d02192a7c23073e99"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/data/f48a595e2b27465a5137c0b48b6260753366322b.log",
+      "bytes": 2445,
+      "sha256": "2f3ad0555b83d53d35b4de3230e4bca0a6a1f4d873fbe8d2719074866673b121"
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright-report/index.html",
+      "bytes": 619400,
+      "sha256": "8bfa62858c2672f525d0c419ad74b5de04587ed8f34ed25bc3997e9f19ed0d1c"
+    }
+  ]
+}

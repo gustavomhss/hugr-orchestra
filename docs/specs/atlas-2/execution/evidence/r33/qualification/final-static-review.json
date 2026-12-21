@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r33-final-static-integration-review",
+  "result": "NO_CONCRETE_SEMANTIC_DEFECT_FOUND",
+  "integration": "537eadaecf6b72367f8d9ca7639dd04e130aeea7",
+  "base": "1391ebfa7da4ca2955155f164ada6999f3f69228",
+  "scope": "Four integrated files only; diagnostics remain separate and HTTP key memo is not promoted.",
+  "files": [
+    {
+      "path": "modules/atlas/packages/adapter-io/src/surface/read-catalog.ts",
+      "gitBlob": "4aa169f28253217a00ba2ae576e1fabbf7f1ab94",
+      "localSHA256": "a8b7ba5a82af4c9ff1cc93809a63b6c8fe6d406c4a5ee0ac52e303205cf0d945",
+      "finding": "Call-local ancestor memo; no changed identity, coverage, ordering, input reads or returned references."
+    },
+    {
+      "path": "modules/atlas/boundary/src/generated/surface.js",
+      "gitBlob": "62940e1f8e544febdc905a90204d581859c4116e",
+      "localSHA256": "956b37e7dd6ba8e6a14116dfa2d7f843781cdee862bfb482086ea7d434f77987",
+      "finding": "Exact official producer output. Only changed region is 558 to 744 characters at structuralCatalog, implementing the same source memo."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-synthetic.fixture.ts",
+      "gitBlob": "6d5b316aaff236b2b04abb5802796bf54ad53b81",
+      "localSHA256": "fe2d41e53e8c305797130184a2f83c4290b8e75199b216e1e5dec082a410bb3d",
+      "finding": "Only three lines add setSnapshot; synthetic provenance and existing behavior unchanged."
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-snapshot-refresh.spec.ts",
+      "gitBlob": "d8e3acf11ffe9f25b4046301d2d85d4894138272",
+      "localSHA256": "137e1719c5262c7e4e739e0b55515d44726f5ea493cef1495801d42f9925bfce",
+      "finding": "Exact spec already passed under production bundle at run47101732775; actual AtlasPage with synthetic HTTP responses."
+    }
+  ],
+  "memoReview": {
+    "lifetime": "One structuralCatalog invocation; map and arrays do not escape in the returned catalog.",
+    "key": "Exact input path strings; no normalization, dependency hash, basename or repository metadata key.",
+    "purity": "parents(path) is unchanged, depends only on its immutable string input and returns the same ordered ancestry.",
+    "consumers": "All four callers only flatMap or some over the arrays; none mutates or returns a memoized array.",
+    "preserved": [
+      "Git and index captures",
+      "tracked/indexed distinction",
+      "path-kind conflict filter",
+      "file and directory sort order",
+      "node and edge identities/order",
+      "territory assignment",
+      "coverage counts/classification/reasons",
+      "manifest construction"
+    ],
+    "memory": "Temporary additional retention is proportional to the unique paths and their ancestor arrays in one call, without a persistent cache. Exact heap cost and speedup are unmeasured.",
+    "additionalBehavioralTestRequired": false,
+    "rationale": "No new data-dependent branch or output contract appears beyond exact-string memo reuse; output-level existing cases exercise tracked/index overlap, changed Git/index observations, Unicode paths and coverage. A helper-call-count test would mirror the implementation."
+  },
+  "coverageRead": [
+    "modules/atlas/packages/adapter-io/test/surface-read-manifest.test.ts",
+    "modules/atlas/packages/adapter-io/test/surface-read-index.test.ts"
+  ],
+  "producer": {
+    "runId": 47104975630,
+    "snapshot": "5800b09ae69903dc91b68bc5b7e3041a0e62adee",
+    "qualified": true,
+    "verifiedLocalGeneratedFiles": 24,
+    "firstAndSecondGenerationEqual": true,
+    "onlyChangedGeneratedFile": "src/generated/surface.js",
+    "changedDeclarations": [],
+    "cleanupJoined": true,
+    "sourceCatalogHashMatchesLocal": true,
+    "generatedCommonPrefixCharacters": 545791,
+    "generatedCommonSuffixCharacters": 91040,
+    "oldChangedRegionCharacters": 558,
+    "newChangedRegionCharacters": 744
+  },
+  "nativeQuality": {
+    "runId": 47104967982,
+    "snapshot": "94a42fa85f20aa1c52d178ce4e7d41acb573b70e",
+    "testJobId": 144248223248,
+    "conclusion": "success",
+    "cleanup": "success",
+    "catalogGitBlob": "4aa169f28253217a00ba2ae576e1fabbf7f1ab94",
+    "scopeNote": "Pinned comparison confirms the same catalog source plus pre-existing diagnostic/UI changes; no other product source delta."
+  },
+  "typeCoverage": {
+    "runId": 47101742063,
+    "snapshot": "27cd6b69f3be39fe2af47dadf7965dc85b91946b",
+    "parent": "b35f5e544c84d97cd36b494d30b8a769cd823ddf",
+    "snapshotOnlyDifference": ".ci-run.json",
+    "testJobId": 144236983499,
+    "conclusion": "success",
+    "selectedTest": "combined Schema/Core/Client/Server/app/session-ui/ui types in CI",
+    "appPackageScript": "bun run typecheck:e2e && tsgo -b",
+    "e2eScript": "tsgo -p e2e/tsconfig.json",
+    "e2eInclude": "./orchestra/**/*.ts",
+    "e2eFilesCovered": true,
+    "productTypesCovered": true,
+    "newTypeGateRequired": false,
+    "correction": "An earlier review message incorrectly inferred an E2E gap from app tsconfig alone. Following package.json and the successful job log shows the combined gate explicitly ran typecheck:e2e. The separately prepared request is redundant and is not a prerequisite."
+  },
+  "plannedRemainingGate": {
+    "consumer": "Existing generated-consumer reproducibility and installed surface suite on the integrated source. Initial run47107116736 failed at Bun setup (parent report), so no consumer test result is claimed here.",
+    "guards": "Integration guards47107104369 and Atlas detector47107104501 passed according to parent-provided run status.",
+    "newOptionalAB": false,
+    "fullPerformanceAcceptance": "Not established; no performance threshold or UX-human acceptance changed."
+  },
+  "httpDecision": "DO_NOT_PROMOTE: Object.keys(right) benefit was not isolated and retaining roughly 100k potential arrays/map entries did not justify expanding R33.",
+  "localOperations": "Read-only source/API/artifact inspection plus deterministic hash/text comparison and review/request file writing. No local product, tests, builds, typechecks or generators executed."
+}

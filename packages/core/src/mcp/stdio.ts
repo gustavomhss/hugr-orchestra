@@ -78,7 +78,7 @@ export class OmniStdioTransport implements Transport {
   }
 
   async send(message: JSONRPCMessage) {
-    if (!this.child || this.done) throw new Error("Not connected")
+    if (!this.child || this.done || this.closing) throw new Error("Not connected")
     await this.child.write(serializeMessage(message))
   }
 
@@ -113,7 +113,15 @@ export class OmniStdioTransport implements Transport {
         else this.read(chunk.data)
       }
     } catch (error) {
-      this.onerror?.(error instanceof Error ? error : new Error(String(error)))
+      // A fatal output error (including the SDK's buffer limit) ends the connection.
+      // Waiting for a still-running server here would strand its process tree.
+      const closing = this.close()
+      try {
+        this.onerror?.(error instanceof Error ? error : new Error(String(error)))
+      } finally {
+        await closing
+      }
+      return
     }
     this.stderr(this.decoder.decode(), true)
     await child.wait().catch(() => undefined)

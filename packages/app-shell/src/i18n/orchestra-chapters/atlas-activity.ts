@@ -5,9 +5,9 @@ export const ATLAS_ACTIVITY_COPY = {
   "orchestra.atlas.activity.title": "Activity",
   "orchestra.atlas.activity.line": "What agents read from Atlas, what they saved, and when they were held.",
   "orchestra.atlas.activity.show.all": "All",
-  "orchestra.atlas.activity.show.reads": "Reads",
+  "orchestra.atlas.activity.show.reads": "Context reads",
   "orchestra.atlas.activity.show.memory": "Memory",
-  "orchestra.atlas.activity.show.holds": "Holds",
+  "orchestra.atlas.activity.show.holds": "Held agent calls",
   "orchestra.atlas.activity.show.code": "Code",
   "orchestra.atlas.activity.help":
     "From the receipts Orchestra keeps on each tool call: atlasContext for reads and holds, atlasMemory and atlasResume for memory. A held call returns its reason and evidence; the next step is Orchestra's own text. Atlas itself keeps no write log.",
@@ -25,6 +25,20 @@ export const ATLAS_ACTIVITY_COPY = {
   "orchestra.atlas.activity.event.catalog": "{{name}} read the unit catalog",
   "orchestra.atlas.activity.event.briefing": "{{name}} read the briefing for {{unit}}",
   "orchestra.atlas.activity.event.held": "{{name}} was held",
+  "orchestra.atlas.activity.agentActions": "Agent actions",
+  "orchestra.atlas.activity.openOperationHint":
+    "Opens the original request and its recorded result. Execution requires another action in the panel.",
+  "orchestra.atlas.activity.receiptSession": "Session in this receipt",
+  "orchestra.atlas.activity.receiptFiles": "Paths in this receipt",
+  "orchestra.atlas.activity.recordedScope": "Recorded scope",
+  "orchestra.atlas.activity.task": "Task",
+  "orchestra.atlas.activity.recordIdentity": "Record",
+  "orchestra.atlas.activity.recordReferences": "References",
+  "orchestra.atlas.activity.deliveryShipped": "Recorded work",
+  "orchestra.atlas.activity.deliveryDecisions": "Decisions",
+  "orchestra.atlas.activity.deliveryTradeoffs": "Trade-offs",
+  "orchestra.atlas.activity.deliveryRisks": "Risks",
+  "orchestra.atlas.activity.deliveryOpenThreads": "Open items",
 }
 
 export const ATLAS_ACTIVITY_COPY_BR: Record<keyof typeof ATLAS_ACTIVITY_COPY, string> = {
@@ -33,9 +47,9 @@ export const ATLAS_ACTIVITY_COPY_BR: Record<keyof typeof ATLAS_ACTIVITY_COPY, st
   "orchestra.atlas.activity.title": "Atividade",
   "orchestra.atlas.activity.line": "O que os agentes leram do Atlas, o que salvaram e quando foram retidos.",
   "orchestra.atlas.activity.show.all": "Todos",
-  "orchestra.atlas.activity.show.reads": "Leituras",
+  "orchestra.atlas.activity.show.reads": "Leituras de contexto",
   "orchestra.atlas.activity.show.memory": "Memória",
-  "orchestra.atlas.activity.show.holds": "Retenções",
+  "orchestra.atlas.activity.show.holds": "Chamadas retidas",
   "orchestra.atlas.activity.show.code": "Código",
   "orchestra.atlas.activity.help":
     "A partir dos recibos que o Orchestra guarda de cada chamada de ferramenta: atlasContext para leituras e retenções, atlasMemory e atlasResume para memória. Uma chamada retida devolve o motivo e a evidência; o próximo passo é o texto do próprio Orchestra. O próprio Atlas não guarda log de escrita.",
@@ -53,4 +67,18 @@ export const ATLAS_ACTIVITY_COPY_BR: Record<keyof typeof ATLAS_ACTIVITY_COPY, st
   "orchestra.atlas.activity.event.catalog": "{{name}} leu o catálogo de unidades",
   "orchestra.atlas.activity.event.briefing": "{{name}} leu o briefing de {{unit}}",
   "orchestra.atlas.activity.event.held": "{{name}} foi retido",
+  "orchestra.atlas.activity.agentActions": "Ações dos agentes",
+  "orchestra.atlas.activity.openOperationHint":
+    "Abre a solicitação original e o resultado registrado. A execução exige outra ação no painel.",
+  "orchestra.atlas.activity.receiptSession": "Sessão neste comprovante",
+  "orchestra.atlas.activity.receiptFiles": "Caminhos neste comprovante",
+  "orchestra.atlas.activity.recordedScope": "Escopo registrado",
+  "orchestra.atlas.activity.task": "Tarefa",
+  "orchestra.atlas.activity.recordIdentity": "Registro",
+  "orchestra.atlas.activity.recordReferences": "Referências",
+  "orchestra.atlas.activity.deliveryShipped": "Trabalho registrado",
+  "orchestra.atlas.activity.deliveryDecisions": "Decisões",
+  "orchestra.atlas.activity.deliveryTradeoffs": "Trade-offs",
+  "orchestra.atlas.activity.deliveryRisks": "Riscos",
+  "orchestra.atlas.activity.deliveryOpenThreads": "Pendências",
 }

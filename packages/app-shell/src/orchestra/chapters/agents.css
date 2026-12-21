@@ -10,6 +10,7 @@
 }
 .orchestra-agents {
   display: flex;
+  min-inline-size: 0;
   flex: 1;
   min-block-size: 0;
   color: var(--mx-strong);
@@ -40,9 +41,12 @@
   flex-wrap: wrap;
 }
 .agents-heading h1 {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin: 0;
   font: 600 var(--orchestra-font-size-2xl) / 1.3 var(--mx-emphasis);
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 .agents-scope {
   overflow: hidden;
@@ -56,6 +60,9 @@
 }
 .orchestra-agents .mx-btn {
   display: inline-flex;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -72,11 +79,11 @@
 .agents-dialog .mx-btn:not(.primary, :hover) {
   background: transparent;
 }
-.agents-dialog .mx-btn:not(.primary):hover {
+.agents-dialog .mx-btn:not(.primary):hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-surface-hover);
 }
-.orchestra-agents .mx-btn:disabled,
-.agents-dialog .mx-btn:disabled {
+.orchestra-agents .mx-btn:is(:disabled, [aria-disabled="true"]),
+.agents-dialog .mx-btn:is(:disabled, [aria-disabled="true"]) {
   cursor: not-allowed;
 }
 .agents-ic {
@@ -111,6 +118,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 16px 10px;
+  scroll-padding-block: 16px;
   border-inline-end: 1px solid var(--mx-line);
   scrollbar-width: thin;
 }
@@ -140,6 +148,8 @@
   background: transparent;
   color: var(--mx-strong);
   font: var(--orchestra-font-size-sm) var(--mx-sans);
+  caret-color: currentColor;
+  line-height: 1.5;
 }
 .agents-search input::placeholder {
   color: var(--mx-dim);
@@ -155,6 +165,9 @@
   gap: 4px;
 }
 .agents-filters button {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   min-block-size: 30px;
   padding: 5px 8px;
   border: 0;
@@ -164,10 +177,13 @@
   font: 500 var(--orchestra-font-size-xs) var(--mx-sans);
   cursor: pointer;
 }
-.agents-filters button:hover,
+.agents-filters button:hover:where(:not(:disabled, [aria-disabled="true"])),
 .agents-filters button[aria-pressed="true"] {
   background: var(--agent-soft);
   color: var(--mx-strong);
+}
+.agents-filters button:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .agents-filters button:disabled {
   opacity: 0.5;
@@ -192,13 +208,17 @@
   border-radius: var(--orchestra-radius-md);
   color: var(--mx-strong);
   text-decoration: none;
+  box-sizing: border-box;
 }
 .agent-row:hover {
   background: var(--agent-soft);
 }
+.agent-row:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background-image: linear-gradient(var(--orchestra-overlay-pressed), var(--orchestra-overlay-pressed));
+}
 .agent-row[aria-current="page"] {
   border-color: var(--mx-line);
-  background: var(--agent-accent);
+  background-color: var(--agent-accent);
   box-shadow: inset 2px 0 var(--mx-blue);
 }
 [dir="rtl"] .agent-row[aria-current="page"] {
@@ -222,32 +242,40 @@
   display: flex;
   min-inline-size: 0;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 .agent-row-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font: 600 var(--orchestra-font-size-sm) / 1.4 var(--mx-sans);
+  font: 600 var(--orchestra-font-size-sm) / 1.4 var(--mx-emphasis);
+  min-inline-size: 0;
 }
 .agent-row-title bdi {
+  min-inline-size: 0;
   overflow-wrap: anywhere;
 }
 .agent-row-title .agents-ic {
   inline-size: 12px;
   block-size: 12px;
   color: var(--mx-dim);
+  flex: none;
 }
 .agent-role {
+  overflow-wrap: anywhere;
   color: var(--mx-dim);
   font: 500 var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
 }
 .agent-row .agent-role {
   font-size: var(--orchestra-font-size-2xs);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 .agent-row .agent-desc {
   display: -webkit-box;
+  text-align: match-parent;
+  overflow-wrap: anywhere;
   overflow: hidden;
   margin-block-start: 3px;
   color: var(--mx-dim);
@@ -257,9 +285,12 @@
   -webkit-line-clamp: 2;
 }
 .agent-row-state {
+  overflow-wrap: anywhere;
   margin-block-start: 4px;
   color: var(--mx-blue);
   font-size: var(--orchestra-font-size-2xs);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
 }
 .agent-row-state[data-issue] {
   color: var(--mx-bad);
@@ -290,21 +321,26 @@
 }
 .agents-empty :is(h2, h3, p) {
   margin: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   font-size: var(--orchestra-font-size-sm);
   line-height: 1.6;
 }
 .agents-empty :is(h2, h3) {
   color: var(--mx-strong);
   font-weight: 500;
+  font-family: var(--mx-emphasis);
 }
 .agents-draft-error,
 .agents-removed {
   margin: 0;
 }
 .agents-filter-empty {
+  overflow-wrap: anywhere;
   padding-block: 20px;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
+  line-height: 1.6;
 }
 .agents-clear {
   align-self: flex-start;
@@ -314,7 +350,7 @@
 @container agents-shell (width > 840px) {
   .agent-row[data-preview] {
     border-color: var(--mx-line);
-    background: var(--agent-accent);
+    background-color: var(--agent-accent);
     box-shadow: inset 2px 0 var(--mx-blue);
   }
   [dir="rtl"] .agent-row[data-preview] {
@@ -329,6 +365,9 @@ html[data-color-scheme="light"] .orchestra-agents .agents-roster {
 html[data-color-scheme="light"] .orchestra-agents :is(.agents-roster, .agents-detail-pane) {
   mask-image: linear-gradient(to bottom, black calc(100% - 16px), transparent);
 }
+html[data-color-scheme="light"] .orchestra-agents :is(.agents-roster, .agents-detail-pane):has(:focus-visible) {
+  mask-image: none;
+}
 html[data-color-scheme="light"] .orchestra-agents .mx-btn {
   gap: 7px;
   min-block-size: 30px;
@@ -342,7 +381,7 @@ html[data-color-scheme="light"] .orchestra-agents .agents-heading {
 html[data-color-scheme="light"] .orchestra-agents .mx-btn:not(.primary, :hover) {
   background: transparent;
 }
-html[data-color-scheme="light"] .orchestra-agents .mx-btn:not(.primary):hover {
+html[data-color-scheme="light"] .orchestra-agents .mx-btn:not(.primary):hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-surface-hover);
 }
 html[data-color-scheme="light"] .agent-screen .mx-field :is(input, select, textarea) {
@@ -380,7 +419,7 @@ html[data-color-scheme="light"] .agent-screen .mx-field :is(input, select, texta
   .orchestra-agents .mx-btn:not(.primary, :hover) {
     background: transparent;
   }
-  .orchestra-agents .mx-btn:not(.primary):hover {
+  .orchestra-agents .mx-btn:not(.primary):hover:where(:not(:disabled, [aria-disabled="true"])) {
     background: var(--orchestra-surface-hover);
   }
   .agents-roster {
@@ -406,16 +445,20 @@ html[data-color-scheme="light"] .agent-screen .mx-field :is(input, select, texta
     padding-inline: 10px;
   }
   .agents-grid {
-    margin-block-start: 8px;
-    gap: 2px;
+    margin-block-start: 10px;
+    gap: 4px;
   }
   .agent-row {
-    padding: 14px 10px;
+    padding: 10px;
+  }
+  .agent-row-body {
+    gap: 2px;
   }
   .agent-row .agent-role {
     font-size: var(--orchestra-font-size-sm);
   }
   .agent-row .agent-desc {
+    margin-block-start: 2px;
     font-size: var(--orchestra-font-size-md);
     line-height: 1.5;
   }
@@ -425,6 +468,9 @@ html[data-color-scheme="light"] .agent-screen .mx-field :is(input, select, texta
   .agents-roster,
   .agents-detail-pane {
     mask-image: linear-gradient(to bottom, black calc(100% - 16px), transparent);
+  }
+  :is(.agents-roster, .agents-detail-pane):has(:focus-visible) {
+    mask-image: none;
   }
   .agent-screen .agent-back {
     display: inline-flex;
@@ -465,5 +511,53 @@ html[data-color-scheme="light"] .agent-screen .mx-field :is(input, select, texta
   }
   .agents-roster {
     padding-block-start: 0;
+  }
+}
+
+.agents-roster {
+  container: agent-roster / inline-size;
+}
+.agents-range {
+  margin: 0;
+  color: var(--mx-dim);
+  font: var(--orchestra-font-size-xs) / 1.5 var(--mx-sans);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.orchestra-agents .agent-row:focus-visible {
+  outline-offset: -2px;
+}
+.agents-clear {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.agents-pages .mx-btn {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.agents-pages .agents-ic {
+  flex: none;
+}
+@container agent-roster (max-width: 320px) {
+  .agents-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .agents-filters > button {
+    min-block-size: 36px;
+    text-align: center;
+  }
+  .agents-pages .mx-btn {
+    flex: 1 1 110px;
+    min-block-size: 36px;
+    justify-content: center;
+  }
+}
+@container agent-roster (max-width: 220px) {
+  .agents-filters {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

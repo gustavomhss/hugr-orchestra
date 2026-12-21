@@ -1,0 +1,73 @@
+{
+  "id": "linux-arm64-gnu",
+  "identity": {
+    "runtime": "deno",
+    "os": "linux",
+    "cpu": "arm64",
+    "version": "2.9.6",
+    "execPath": "/home/runner/work/_temp/omni-ci-runtimes.Ww2IoK/node_modules/deno/deno"
+  },
+  "runtimeBinary": {
+    "format": "elf",
+    "cpu": "arm64",
+    "static": false,
+    "needed": [
+      "libdl.so.2",
+      "libgcc_s.so.1",
+      "libpthread.so.0",
+      "libm.so.6",
+      "libc.so.6",
+      "ld-linux-aarch64.so.1"
+    ]
+  },
+  "runtimeSha256": "d08d392418df53f4e6e88a08909c0e1bccbf9adcead7232df72b6ad6075ec416",
+  "binaries": {
+    "addon": {
+      "format": "elf",
+      "cpu": "arm64",
+      "static": false,
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "libpthread.so.0",
+        "libdl.so.2"
+      ]
+    },
+    "supervisor": {
+      "format": "elf",
+      "cpu": "arm64",
+      "static": true,
+      "needed": []
+    },
+    "service": {
+      "format": "elf",
+      "cpu": "arm64",
+      "static": true,
+      "needed": []
+    }
+  },
+  "crtImports": {},
+  "mainFiles": {
+    "index.js": "642f82438a6c3e115e7314b02a5924970b9fbaf7e5a27894b7665581d44c836d",
+    "index.d.ts": "f1d2a3738da6ed976d8584716349a59f050877f35f6cc0e094beff1a402ad7cc",
+    "package.json": "c845c2b367fa4ca203b4c2682d79ec56b37a2cbad00104512bd4c5b2c8dbd2de"
+  },
+  "sha256": {
+    "hugr_omni.node": "97d572172111cd6b73bedb6465cb6b1334a20db39d8f6d69437b6f00759b6f3a",
+    "hugr-omni-supervisor": "9dc81a9b9e11e96debae77b9e85578e7a29afe8411dac28b60929ffd1fc733c9",
+    "hugr-omni-service": "521d1c136c4abdf3ae137b05a308cdd7ae4732aaf79c8b51105df9f829356101"
+  },
+  "tarballs": [
+    {
+      "name": "hugr-omni",
+      "sha256": "340373cba6828b569ab1394d83908ab77be2dfb6504c9d59f58a4496a9ba378f"
+    },
+    {
+      "name": "hugr-omni-linux-arm64-gnu",
+      "sha256": "66a0953e7b3eb83a2effca02ce265d84512cb4dfd6a946cd430ff6d8c52ea036"
+    }
+  ],
+  "installSeconds": 0.045680920999999985,
+  "quickstartSeconds": 0.16691449999999997,
+  "quickstart": "true ?? .npmrc\n?? deno.lock\n?? identity.cjs\n?? node_modules/\n?? package.json\n?? quickstart.ts\n?? target/\n\n[ { pid: 9638, parentPid: null, name: \"node\" } ]\n"
+}

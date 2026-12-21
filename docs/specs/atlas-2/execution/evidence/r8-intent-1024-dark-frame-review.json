@@ -1,0 +1,58 @@
+{
+  "trace": "/tmp/atlas-r8-visual/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/trace.zip",
+  "source": "24718661fad07f3f15be6cd1c8239a17e9d16cb7",
+  "runId": 46609108148,
+  "clickCall": "call@2338",
+  "clickStartTime": 245713.668,
+  "expectCall": "call@2340",
+  "expectStartTime": 245798.374,
+  "expectEndTime": 255803.355,
+  "windowEndTime": 255903.355,
+  "totalFrames": 3,
+  "uniqueFrames": [
+    {
+      "path": "/tmp/atlas-r8-intent-1024-dark-review/28ba63e63970751735b4dfe1379a5bb3e6fb602e5f990c3e48cd4d6fb9811603.jpeg",
+      "sha256": "28ba63e63970751735b4dfe1379a5bb3e6fb602e5f990c3e48cd4d6fb9811603",
+      "firstTimestamp": 245772.815,
+      "lastTimestamp": 245772.815,
+      "occurrences": 1,
+      "traceResource": "resources/page@6faccfefcb4eca62418ccb63ca025014-1796114762276.jpeg",
+      "width": 1024,
+      "height": 900,
+      "encodedImagePixels": {
+        "width": 799,
+        "height": 702
+      },
+      "actuallyViewed": true,
+      "historicalAssociationRowsVisible": false,
+      "observation": "The intention heading/declaration and package summary are visible; the Own/memory/session association rows and their labels/icons/IDs are below the visible viewport."
+    },
+    {
+      "path": "/tmp/atlas-r8-intent-1024-dark-review/ed2ff685c1e51ffee45dce784ab10e0f9998c5d2d9d06c3dea9aeeb75efeb5f0.jpeg",
+      "sha256": "ed2ff685c1e51ffee45dce784ab10e0f9998c5d2d9d06c3dea9aeeb75efeb5f0",
+      "firstTimestamp": 245864.188,
+      "lastTimestamp": 255887.244,
+      "occurrences": 2,
+      "traceResource": "resources/page@6faccfefcb4eca62418ccb63ca025014-1796114762368.jpeg",
+      "width": 1024,
+      "height": 900,
+      "encodedImagePixels": {
+        "width": 799,
+        "height": 702
+      },
+      "actuallyViewed": true,
+      "historicalAssociationRowsVisible": false,
+      "observation": "The intention heading/declaration and package summary are visible; the Own/memory/session association rows and their labels/icons/IDs are below the visible viewport."
+    }
+  ],
+  "schemaVersion": 1,
+  "reviewer": "/root/atlas_checkpoint",
+  "reviewedAt": "2026-12-01T09:23:35.047386+00:00",
+  "status": "NO_SUPPLEMENTAL_LABEL_COVERAGE_FOUND",
+  "scope": "Only the requested last package-expansion click through the following Own count assertion end +100 ms; no broader trace search.",
+  "conclusion": "The two unique frames do not close the missing historical-intention label/icon/ID coverage. No product defect or visual acceptance inferred.",
+  "localTestsExecuted": false,
+  "browserInteraction": false,
+  "newCiDispatched": false,
+  "repositoryEdited": false
+}

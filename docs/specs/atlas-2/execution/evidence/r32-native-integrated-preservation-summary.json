@@ -1,0 +1,48 @@
+{
+  "result": "TECHNICAL_T1_T2_PROOF_COLLECTED_STIMULUS_VISUALLY_ACCEPTABLE",
+  "archive": {
+    "path": "/workspace/scratch/e5f14cf0a24f/r32-native-integrated-evidence.tar.xz",
+    "bytes": 3821220,
+    "sha256": "e7c297ef4d12030af2148c9c637d6ad44c2bff69a0acc3dd539466eece0b1ba4",
+    "members": 35,
+    "reproducibility": "PASS",
+    "reopenAndOriginalBytes": "PASS"
+  },
+  "review": {
+    "path": "/workspace/scratch/e5f14cf0a24f/r32-native-integrated-evidence-review.json",
+    "bytes": 35656,
+    "sha256": "745d53d7485bf0571972749e4f4659a2fe2e6ccf75b33ac006d519453b3f4ac3"
+  },
+  "canonicalReceipt": {
+    "path": "/workspace/scratch/e5f14cf0a24f/r32-native-integrated-ui-receipt-canonical.json",
+    "bytes": 28556,
+    "sha256": "e9ee6e80f0e57bcc03fefb30da12b4685057fa55032fe66573c38ba055cb2855"
+  },
+  "stimulus": {
+    "status": "PASS_FOR_T2_REFERENCE_IMAGE_ONLY",
+    "file": "atlas-t2-stimulus-candidate.png",
+    "sha256": "5fbe75862cd8e6f6b1f4c026f20375d746496171a9a9d321505501811c24ae26",
+    "dimensions": [
+      1440,
+      900
+    ],
+    "observed": [
+      "The actual image is a 1440x900 viewport with no oversized off-viewport gray canvas.",
+      "Top project/revision strip, target path, breadcrumb path and profile text are masked; no implementation filename, directory path or revision is visible.",
+      "Ownership and Atlas identity, navigation tabs, Voltar à exploração, Preparar contexto and screen structure remain recognizable and visible.",
+      "Body source/path/declared-owner clues are masked; the image retains honest unknown coverage and absent ownership/policy state."
+    ],
+    "limits": [
+      "Large body masks obscure some document text and part of the lower policy paragraph; they do not cover the visible primary navigation or return controls needed to recognize the screen.",
+      "The viewport naturally ends before all lower content; this is a static reference image, not evidence of every document section.",
+      "Visual acceptance of this image does not bind a participant environment or qualify a human session."
+    ],
+    "candidateAdoption": "READY_FOR_COORDINATOR_REVIEW_AS_T2_REFERENCE_ONLY",
+    "humanRoundReady": false
+  },
+  "integrityChecksCount": 43,
+  "ownDurationMs": 34731.653,
+  "t1PageAdvances": 18,
+  "humanSessions": 0,
+  "humanEvaluationReady": false
+}

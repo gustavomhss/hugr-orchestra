@@ -1,0 +1,580 @@
+{
+  "reviewer": "atlas_review_decisions",
+  "profile": "Clareza de decisão e confiança na evidência",
+  "date": "2026-12-05",
+  "phase": "final-personal-render-review",
+  "renderSourceCommit": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+  "previousStaticCommit": "ca4cc159345fc4b657dbf73ca13ff24485b736ef",
+  "verdict": "favorable-with-explicit-evidence-limits; no-new-blockers-in-reviewed-scope",
+  "globalCiGreen": false,
+  "globalUxValidated": false,
+  "globalCiReportedByRoot": {
+    "passed": 49,
+    "total": 55,
+    "failures": 6,
+    "reportedNature": "focus/scroll; being corrected in source7",
+    "independentlyAggregated": false
+  },
+  "runs": [
+    {
+      "gallery": "ui-flow-round-4",
+      "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+      "run": 47562972043,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47562972043",
+      "snapshot": "88cc86acafed3e88eaf83d4605dde4a15c4f048a",
+      "runtimeFile": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-4/test-ci-evidence/playwright-runtime.json",
+      "runtimeSha256": "0ebbb56f72ddd31ba93f16ea811f5f93bc2b483b2089c69476843612f79c20cd",
+      "galleryFile": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-4-gallery.json",
+      "gallerySha256": "02da0c579c13fc4064e24cc4110d5537b04dfd734cff8360217b577c561fed18",
+      "stats": {
+        "startTime": "2026-12-05T20:03:19.992Z",
+        "duration": 148271.055,
+        "expected": 18,
+        "skipped": 0,
+        "unexpected": 3,
+        "flaky": 0
+      },
+      "countsByFile": {
+        "orchestra/atlas-v2-continuity.spec.ts": {
+          "total": 14,
+          "expected": 14,
+          "unexpected": 0
+        },
+        "orchestra/atlas-v2-first-use.spec.ts": {
+          "total": 2,
+          "expected": 2,
+          "unexpected": 0
+        },
+        "orchestra/atlas-v2-inspector.spec.ts": {
+          "total": 3,
+          "expected": 0,
+          "unexpected": 3
+        },
+        "orchestra/atlas-v2-keyboard-review.spec.ts": {
+          "total": 2,
+          "expected": 2,
+          "unexpected": 0
+        }
+      }
+    },
+    {
+      "gallery": "ui-capture-round-4",
+      "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+      "run": 47562975803,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47562975803",
+      "snapshot": "e67acde9790ab95eb50c99e09fd9c379575e1b37",
+      "runtimeFile": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-capture-round-4/test-ci-evidence/playwright-runtime.json",
+      "runtimeSha256": "a1bd25ad0ea0af1313ba1a2cea920c2da73824f991b44b66ca6babdb46b6c036",
+      "galleryFile": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-capture-round-4-gallery.json",
+      "gallerySha256": "0adabec6818a9f624e1b2756b94eb5d64efcaa8f041b7a93841d93d3827ee6f4",
+      "stats": {
+        "startTime": "2026-12-05T20:03:31.128Z",
+        "duration": 203295.569,
+        "expected": 9,
+        "skipped": 0,
+        "unexpected": 3,
+        "flaky": 0
+      },
+      "countsByFile": {
+        "orchestra/atlas-v2-capture.spec.ts": {
+          "total": 7,
+          "expected": 4,
+          "unexpected": 3
+        },
+        "orchestra/atlas-v2-coherence.spec.ts": {
+          "total": 4,
+          "expected": 4,
+          "unexpected": 0
+        },
+        "orchestra/atlas-v2-english.spec.ts": {
+          "total": 1,
+          "expected": 1,
+          "unexpected": 0
+        }
+      }
+    }
+  ],
+  "verdicts": [
+    {
+      "id": "DEC-01",
+      "severity": "P1",
+      "verdict": "closed-source-and-targeted-runtime; visual-confirmation-partial",
+      "summary": "Consulta histórica e link direto preservam identidade/leitura e apresentam indisponibilidade clara. A retenção de fato e suas quatro dimensões estão visíveis; o botão de localizar do fato e a razão ficam fora do recorte.",
+      "sourceReference": "round-3-source-review.md; reading-location.ts e guardas de query/fact",
+      "evidenceIds": [
+        "PNG-02",
+        "PNG-03",
+        "PNG-06"
+      ],
+      "targetedTests": "histórico de query, fato retido após refresh e link direto: todos passed no runtime ui-flow-round-4",
+      "remainingVisualClaimLimit": "Não afirmar que o controle/razão de localização do fato foi inspecionado visualmente."
+    },
+    {
+      "id": "DEC-02",
+      "severity": "P2",
+      "verdict": "closed-for-header-decision-visual-and-targeted-runtime",
+      "summary": "Sufixos distintos e ação por extenso tornam A/B distinguíveis antes de Continuar em 1440/390. O cenário móvel sem homônimos também é claro. Os painéis abertos preservam o caminho da prévia.",
+      "sourceReference": "round-4-source-review.md; workspace.tsx, host-preparation.tsx e CSS mobile",
+      "evidenceIds": [
+        "PNG-04",
+        "PNG-05",
+        "PNG-07",
+        "PNG-08",
+        "PNG-09"
+      ],
+      "targetedTests": "homônimos 1440/390 e A/B 390: passed no runtime ui-flow-round-4",
+      "remainingVisualClaimLimit": "A ação inferior de substituição e ambos os caminhos completos juntos não estão inteiros nas capturas dos painéis; sua implementação e asserções pertencem à fonte/runtime, não a pixels vistos."
+    },
+    {
+      "id": "DEC-03",
+      "severity": "P2",
+      "verdict": "closed-source-and-visual",
+      "summary": "Rótulo específico da tela Atlas visível em PT/EN, desktop/mobile, com a identidade do objeto em leitura e o alvo do contexto próximos. A ação não promete mais ser o código do objeto.",
+      "sourceReference": "round-4-source-review.md; ownership-document.tsx e atlas-v2.ts i18n",
+      "evidenceIds": [
+        "PNG-10",
+        "PNG-12",
+        "PNG-14",
+        "PNG-15"
+      ],
+      "targetedTests": "English: 1/1 passed; captura PT móvel em teste pai expected. Captura PT desktop nativa em pai unexpected, usada apenas como observação visual."
+    },
+    {
+      "id": "PC-01",
+      "verdict": "closed-source-targeted-runtime-and-visual",
+      "summary": "Comparação preservada de outro manifesto mantém Inspecionar objeto indisponível e apresenta a razão junto ao controle. Cenário explicita manifesto diferente com revisão de código idêntica.",
+      "sourceReference": "round-4-source-review.md; impact-workspace.tsx e reading-location.ts",
+      "evidenceIds": [
+        "PNG-01"
+      ],
+      "targetedTests": "same-code-revision/different-manifest: passed no runtime ui-flow-round-4",
+      "remainingVisualClaimLimit": "A evidência está no run de flow, em detail-framed-for-review; não é uma captura inicial sem rolagem nem prova de comparação Git nativa."
+    }
+  ],
+  "newBlockers": [],
+  "originalPngsInspected": 15,
+  "sha256VerifiedForAll": true,
+  "evidence": [
+    {
+      "name": "atlas-v2-synthetic-continuity-comparison-incompatible-decision-1440-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-continu-05f83-nchanged-production-channel-chromium/atlas-v2-synthetic-continuity-comparison-incompatible-decision-1440-light.png",
+      "sha256": "367d18f14ba25eb01e2425e854e121101d0a44c00f0f8cac233a8c15d4b616d4",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-continu-05f83-nchanged-production-channel-chromium",
+      "test_title": "Atlas blocks a retained comparison from another manifest even when the code revision is unchanged @production-channel",
+      "test_outcome": "expected",
+      "test_id": "bb6b21477a10fe0ac479-ca79472e9040a29de1a2",
+      "gallery": "ui-flow-round-4",
+      "galleryIndex": 0,
+      "run": 47562972043,
+      "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+      "snapshot": "88cc86acafed3e88eaf83d4605dde4a15c4f048a",
+      "galleryStatus": "18 passed / 3 failed; diagnostic sample",
+      "computedSha256": "367d18f14ba25eb01e2425e854e121101d0a44c00f0f8cac233a8c15d4b616d4",
+      "sha256Verified": true,
+      "evidenceId": "PNG-01",
+      "personallyInspectedOriginal": true,
+      "codes": [
+        "PC-01"
+      ],
+      "observed": "O objeto atlas-route.ts, o botão Inspecionar objeto em aparência desabilitada e a razão de incompatibilidade estão enquadrados juntos. A razão explica a exigência da mesma leitura e a continuidade do conteúdo e das fontes originais.",
+      "limit": "Enquadramento dirigido para revisão, sintético, 1440/light. O PNG por si só não comprova disabled nativo nem a guarda do callback; estes foram revisados na fonte e o cenário automatizado passou."
+    },
+    {
+      "name": "atlas-v2-synthetic-continuity-historical-query-location-blocked-1440-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-continu-89e57-ewer-map-production-channel-chromium/atlas-v2-synthetic-continuity-historical-query-location-blocked-1440-light.png",
+      "sha256": "89502a82ea01b82f64e1154cd6c4d8327144243226b5c62dd150458dad9cea47",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-continu-89e57-ewer-map-production-channel-chromium",
+      "test_title": "Atlas keeps historical query objects readable without locating them in a newer map @production-channel",
+      "test_outcome": "expected",
+      "test_id": "bb6b21477a10fe0ac479-032956cc99b10f217b7e",
+      "gallery": "ui-flow-round-4",
+      "galleryIndex": 6,
+      "run": 47562972043,
+      "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+      "snapshot": "88cc86acafed3e88eaf83d4605dde4a15c4f048a",
+      "galleryStatus": "18 passed / 3 failed; diagnostic sample",
+      "computedSha256": "89502a82ea01b82f64e1154cd6c4d8327144243226b5c62dd150458dad9cea47",
+      "sha256Verified": true,
+      "evidenceId": "PNG-02",
+      "personallyInspectedOriginal": true,
+      "codes": [
+        "DEC-01"
+      ],
+      "observed": "Aviso de leitura anterior, Consulta executada, revisão antiga 222… versus cabeçalho atual 444…, cobertura parcial, caminho de atlas.tsx e razão de indisponibilidade legíveis.",
+      "limit": "A captura mostra o primeiro objeto; não qualifica todos os objetos nem todos os estados de rolagem."
+    },
+    {
+      "name": "atlas-v2-synthetic-continuity-historical-fact-location-blocked-1440-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-continu-8cef0--refresh-production-channel-chromium/atlas-v2-synthetic-continuity-historical-fact-location-blocked-1440-light.png",
+      "sha256": "80f9a65ce8876e204af9bb4b4c7ea41490ac0da4b7f335c0115686d740248003",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-continu-8cef0--refresh-production-channel-chromium",
+      "test_title": "Atlas keeps a retained fact and source bound to their old reading after refresh @production-channel",
+      "test_outcome": "expected",
+      "test_id": "bb6b21477a10fe0ac479-d873ec84ec75e5f4fa92",
+      "gallery": "ui-flow-round-4",
+      "galleryIndex": 8,
+      "run": 47562972043,
+      "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+      "snapshot": "88cc86acafed3e88eaf83d4605dde4a15c4f048a",
+      "galleryStatus": "18 passed / 3 failed; diagnostic sample",
+      "computedSha256": "80f9a65ce8876e204af9bb4b4c7ea41490ac0da4b7f335c0115686d740248003",
+      "sha256Verified": true,
+      "evidenceId": "PNG-03",
+      "personallyInspectedOriginal": true,
+      "codes": [
+        "DEC-01"
+      ],
+      "observed": "Fato anterior preservado, fonte atlas-route.ts e as quatro dimensões separadas: autoridade, autoria, atualização e prova. O texto de independência aparece no painel.",
+      "limit": "O botão de localizar e sua razão ficam abaixo do recorte. Não foram vistos pessoalmente neste PNG."
+    },
+    {
+      "name": "atlas-v2-synthetic-continuity-homonymous-header-decision-1440-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-continu-a17a0--at-1440-production-channel-chromium/atlas-v2-synthetic-continuity-homonymous-header-decision-1440-light.png",
+      "sha256": "ff666cd1b1a5be4531e0ea4a89e623e8be63ff6777fd714244cdd61ce9104056",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-continu-a17a0--at-1440-production-channel-chromium",
+      "test_title": "Atlas distinguishes homonymous preview and next-target paths before the decision at 1440 @production-channel",
+      "test_outcome": "expected",
+      "test_id": "bb6b21477a10fe0ac479-3a0fc4f28e553eff4a0c",
+      "gallery": "ui-flow-round-4",
+      "galleryIndex": 10,
+      "run": 47562972043,
+      "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+      "snapshot": "88cc86acafed3e88eaf83d4605dde4a15c4f048a",
+      "galleryStatus": "18 passed / 3 failed; diagnostic sample",
+      "computedSha256": "ff666cd1b1a5be4531e0ea4a89e623e8be63ff6777fd714244cdd61ce9104056",
+      "sha256Verified": true,
+      "evidenceId": "PNG-04",
+      "personallyInspectedOriginal": true,
+      "codes": [
+        "DEC-02"
+      ],
+      "observed": "Antes de Continuar, Próximo alvo v2/index.ts e Continuar prévia de atlas/index.ts são legíveis e distintos em 1440 px.",
+      "limit": "Estado sintético de dois caminhos específicos; não extrapola para todo comprimento possível."
+    },
+    {
+      "name": "atlas-v2-synthetic-continuity-homonymous-preview-target-1440-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-continu-a17a0--at-1440-production-channel-chromium/atlas-v2-synthetic-continuity-homonymous-preview-target-1440-light.png",
+      "sha256": "3fbf91339921782acea378030dfb030449023a7a3b26af1c4e0d6aa4e0a28570",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-continu-a17a0--at-1440-production-channel-chromium",
+      "test_title": "Atlas distinguishes homonymous preview and next-target paths before the decision at 1440 @production-channel",
+      "test_outcome": "expected",
+      "test_id": "bb6b21477a10fe0ac479-3a0fc4f28e553eff4a0c",
+      "gallery": "ui-flow-round-4",
+      "galleryIndex": 11,
+      "run": 47562972043,
+      "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+      "snapshot": "88cc86acafed3e88eaf83d4605dde4a15c4f048a",
+      "galleryStatus": "18 passed / 3 failed; diagnostic sample",
+      "computedSha256": "3fbf91339921782acea378030dfb030449023a7a3b26af1c4e0d6aa4e0a28570",
+      "sha256Verified": true,
+      "evidenceId": "PNG-05",
+      "personallyInspectedOriginal": true,
+      "codes": [
+        "DEC-02"
+      ],
+      "observed": "O cabeçalho preserva os sufixos distintos. O painel aberto identifica a prévia por seu caminho completo e explica que escolher outro alvo não altera o conteúdo preparado.",
+      "limit": "Próximo alvo completo e ação de substituição não aparecem inteiros no viewport; não qualifica visualmente essa decisão inferior."
+    },
+    {
+      "name": "atlas-v2-synthetic-continuity-direct-fact-reading-bound-1440-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-continu-c2bc3--reading-production-channel-chromium/atlas-v2-synthetic-continuity-direct-fact-reading-bound-1440-light.png",
+      "sha256": "6efc42b243ad29d7dc15e33737f616fffbf85f61ec88d39a23c517708224693e",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-continu-c2bc3--reading-production-channel-chromium",
+      "test_title": "Atlas binds a direct fact link before a source round trip can encounter a newer reading @production-channel",
+      "test_outcome": "expected",
+      "test_id": "bb6b21477a10fe0ac479-5551e1a78ba009c91a1b",
+      "gallery": "ui-flow-round-4",
+      "galleryIndex": 12,
+      "run": 47562972043,
+      "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+      "snapshot": "88cc86acafed3e88eaf83d4605dde4a15c4f048a",
+      "galleryStatus": "18 passed / 3 failed; diagnostic sample",
+      "computedSha256": "6efc42b243ad29d7dc15e33737f616fffbf85f61ec88d39a23c517708224693e",
+      "sha256Verified": true,
+      "evidenceId": "PNG-06",
+      "personallyInspectedOriginal": true,
+      "codes": [
+        "DEC-01"
+      ],
+      "observed": "Ao faltar a leitura antiga no link direto, a interface mostra indisponibilidade e mantém a identidade synthetic-fact-route-identity e o manifesto synthetic-ui-manifest-head.",
+      "limit": "Imagem de estado final; a sequência e a vinculação da identidade são sustentadas pelo teste automatizado e revisão estática, não pela imagem isolada."
+    },
+    {
+      "name": "atlas-v2-synthetic-continuity-mobile-preview-a-target-b-decision-390-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-continu-d8c10-decision-production-channel-chromium/atlas-v2-synthetic-continuity-mobile-preview-a-target-b-decision-390-light.png",
+      "sha256": "5f78e5a28a8b882a8979fbd4d610462797ffeee33bbcbf7b68c7559a2b6566ee",
+      "width": 390,
+      "height": 900,
+      "test": "orchestra-atlas-v2-continu-d8c10-decision-production-channel-chromium",
+      "test_title": "Atlas names the existing preview and different next target before a mobile decision @production-channel",
+      "test_outcome": "expected",
+      "test_id": "bb6b21477a10fe0ac479-ba02a9927fd4c5a3b356",
+      "gallery": "ui-flow-round-4",
+      "galleryIndex": 13,
+      "run": 47562972043,
+      "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+      "snapshot": "88cc86acafed3e88eaf83d4605dde4a15c4f048a",
+      "galleryStatus": "18 passed / 3 failed; diagnostic sample",
+      "computedSha256": "5f78e5a28a8b882a8979fbd4d610462797ffeee33bbcbf7b68c7559a2b6566ee",
+      "sha256Verified": true,
+      "evidenceId": "PNG-07",
+      "personallyInspectedOriginal": true,
+      "codes": [
+        "DEC-02"
+      ],
+      "observed": "Em 390 px, Próximo alvo atlas-route.ts e Continuar prévia de atlas aparecem completos antes da decisão, em linhas distintas.",
+      "limit": "Sem extrapolar a outros alvos ou larguras."
+    },
+    {
+      "name": "atlas-v2-synthetic-continuity-homonymous-header-decision-390-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-continu-fbe78-n-at-390-production-channel-chromium/atlas-v2-synthetic-continuity-homonymous-header-decision-390-light.png",
+      "sha256": "dffb7f83fc7337d28ee25105e30a644e6ca5d94c4a43a19d73c6536a0b2d4339",
+      "width": 390,
+      "height": 900,
+      "test": "orchestra-atlas-v2-continu-fbe78-n-at-390-production-channel-chromium",
+      "test_title": "Atlas distinguishes homonymous preview and next-target paths before the decision at 390 @production-channel",
+      "test_outcome": "expected",
+      "test_id": "bb6b21477a10fe0ac479-58a930371434179bd31c",
+      "gallery": "ui-flow-round-4",
+      "galleryIndex": 16,
+      "run": 47562972043,
+      "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+      "snapshot": "88cc86acafed3e88eaf83d4605dde4a15c4f048a",
+      "galleryStatus": "18 passed / 3 failed; diagnostic sample",
+      "computedSha256": "dffb7f83fc7337d28ee25105e30a644e6ca5d94c4a43a19d73c6536a0b2d4339",
+      "sha256Verified": true,
+      "evidenceId": "PNG-08",
+      "personallyInspectedOriginal": true,
+      "codes": [
+        "DEC-02"
+      ],
+      "observed": "Em 390 px, Próximo alvo v2/index.ts e Continuar prévia de atlas/index.ts aparecem sem truncamento, com a ação por extenso.",
+      "limit": "Sem extrapolar a comprimentos maiores que a amostra."
+    },
+    {
+      "name": "atlas-v2-synthetic-continuity-homonymous-preview-target-390-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-flow-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-continu-fbe78-n-at-390-production-channel-chromium/atlas-v2-synthetic-continuity-homonymous-preview-target-390-light.png",
+      "sha256": "a712c17bcfee78ead88acddf864fe7e302b6e18572218cb747b2a572a2dadaf1",
+      "width": 390,
+      "height": 900,
+      "test": "orchestra-atlas-v2-continu-fbe78-n-at-390-production-channel-chromium",
+      "test_title": "Atlas distinguishes homonymous preview and next-target paths before the decision at 390 @production-channel",
+      "test_outcome": "expected",
+      "test_id": "bb6b21477a10fe0ac479-58a930371434179bd31c",
+      "gallery": "ui-flow-round-4",
+      "galleryIndex": 17,
+      "run": 47562972043,
+      "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+      "snapshot": "88cc86acafed3e88eaf83d4605dde4a15c4f048a",
+      "galleryStatus": "18 passed / 3 failed; diagnostic sample",
+      "computedSha256": "a712c17bcfee78ead88acddf864fe7e302b6e18572218cb747b2a572a2dadaf1",
+      "sha256Verified": true,
+      "evidenceId": "PNG-09",
+      "personallyInspectedOriginal": true,
+      "codes": [
+        "DEC-02"
+      ],
+      "observed": "Em 390 px, o cabeçalho continua distinguindo A/B e o painel identifica a prévia pelo caminho completo que quebra linha.",
+      "limit": "O fim do painel, o caminho completo do próximo alvo e o botão de substituir não estão enquadrados."
+    },
+    {
+      "name": "atlas-v2-synthetic-ownership-390-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-capture-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-390-light.png",
+      "sha256": "92188f936a178577ae05e0997e75f62257a04720060f4cae67c31e1d52395c34",
+      "width": 390,
+      "height": 900,
+      "test": "orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium",
+      "test_title": "captures every workspace and critical journeys @production-channel",
+      "test_outcome": "expected",
+      "test_id": "29293f73aac3a65f2e93-61a1a8b28ff57e1740b0",
+      "gallery": "ui-capture-round-4",
+      "galleryIndex": 34,
+      "run": 47562975803,
+      "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+      "snapshot": "e67acde9790ab95eb50c99e09fd9c379575e1b37",
+      "galleryStatus": "9 passed / 3 failed; diagnostic sample",
+      "computedSha256": "92188f936a178577ae05e0997e75f62257a04720060f4cae67c31e1d52395c34",
+      "sha256Verified": true,
+      "evidenceId": "PNG-10",
+      "personallyInspectedOriginal": true,
+      "codes": [
+        "DEC-03"
+      ],
+      "observed": "Em 390 px, Código desta tela do Atlas é legível ao lado de Preparar arquivos locais, com Em leitura: atlas-route.ts e Alvo do contexto: atlas acima.",
+      "limit": "Fixture sintética; inspeção visual de rótulo e identidade, não da execução da ação."
+    },
+    {
+      "name": "atlas-v2-fact-detail-1440-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-capture-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-fact-detail-1440-light.png",
+      "sha256": "041e6ca3168dac38744f4d45bc6f99c88ab07f221510add97226d9ba2dde5540",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium",
+      "test_title": "Atlas 2 captures native corpus exploration, ownership and reading @production-channel",
+      "test_outcome": "unexpected",
+      "test_id": "29293f73aac3a65f2e93-06cc109745782f1ed2d8",
+      "gallery": "ui-capture-round-4",
+      "galleryIndex": 107,
+      "run": 47562975803,
+      "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+      "snapshot": "e67acde9790ab95eb50c99e09fd9c379575e1b37",
+      "galleryStatus": "9 passed / 3 failed; diagnostic sample",
+      "computedSha256": "041e6ca3168dac38744f4d45bc6f99c88ab07f221510add97226d9ba2dde5540",
+      "sha256Verified": true,
+      "evidenceId": "PNG-11",
+      "personallyInspectedOriginal": true,
+      "codes": [
+        "confidence-context"
+      ],
+      "observed": "Fato do corpus de integração tem autoridade Sugestão T2, autoria descritiva, fonte Em dia e Sem prova registrada em campos separados. Explicação de independência é legível.",
+      "limit": "O teste pai falhou depois em uma expectativa de foco. O PNG comprova apenas este estado renderizado e não aprova a jornada nativa inteira."
+    },
+    {
+      "name": "atlas-v2-ownership-document-1440-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-capture-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-ownership-document-1440-light.png",
+      "sha256": "2f76d49cebe6a6b4d20206d8d83513179317bd45464d7dff738ef2cbf1ba94f3",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium",
+      "test_title": "Atlas 2 captures native corpus exploration, ownership and reading @production-channel",
+      "test_outcome": "unexpected",
+      "test_id": "29293f73aac3a65f2e93-06cc109745782f1ed2d8",
+      "gallery": "ui-capture-round-4",
+      "galleryIndex": 109,
+      "run": 47562975803,
+      "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+      "snapshot": "e67acde9790ab95eb50c99e09fd9c379575e1b37",
+      "galleryStatus": "9 passed / 3 failed; diagnostic sample",
+      "computedSha256": "2f76d49cebe6a6b4d20206d8d83513179317bd45464d7dff738ef2cbf1ba94f3",
+      "sha256Verified": true,
+      "evidenceId": "PNG-12",
+      "personallyInspectedOriginal": true,
+      "codes": [
+        "DEC-03"
+      ],
+      "observed": "Em 1440 px/PT, Código desta tela do Atlas é legível e o documento mostra objeto em leitura, alvo, origem do briefing e responsabilidade declarada separados.",
+      "limit": "O teste pai do corpus de integração tem resultado unexpected por foco; aprovação restrita ao rótulo/identidade visíveis."
+    },
+    {
+      "name": "atlas-v2-source-reference-1440-light.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-capture-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium/atlas-v2-source-reference-1440-light.png",
+      "sha256": "f22ec087ec2c856bdc77d6131676588616cec2a7f955c3add061725ce8228aed",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-capture-c0707--reading-production-channel-chromium",
+      "test_title": "Atlas 2 captures native corpus exploration, ownership and reading @production-channel",
+      "test_outcome": "unexpected",
+      "test_id": "29293f73aac3a65f2e93-06cc109745782f1ed2d8",
+      "gallery": "ui-capture-round-4",
+      "galleryIndex": 110,
+      "run": 47562975803,
+      "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+      "snapshot": "e67acde9790ab95eb50c99e09fd9c379575e1b37",
+      "galleryStatus": "9 passed / 3 failed; diagnostic sample",
+      "computedSha256": "f22ec087ec2c856bdc77d6131676588616cec2a7f955c3add061725ce8228aed",
+      "sha256Verified": true,
+      "evidenceId": "PNG-13",
+      "personallyInspectedOriginal": true,
+      "codes": [
+        "confidence-context"
+      ],
+      "observed": "Referência registrada e revisão 98f342f5 aparecem separadas da ação explícita Ler arquivo atual. Voltar para a afirmação mantém a origem do leitor explícita.",
+      "limit": "Teste pai unexpected por foco. O PNG não comprova ida/volta, execução de leitura nem conteúdo do arquivo atual."
+    },
+    {
+      "name": "atlas-v2-synthetic-english-default-ownership-identity-1440-dark.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-capture-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/atlas-v2-synthetic-english-default-ownership-identity-1440-dark.png",
+      "sha256": "0f8392ea3894c6371885e6f4f8c8bd572dada1ef4cb2043d1f202b8897c714fd",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium",
+      "test_title": "Atlas 2 keeps its English default for an unconfigured pt-BR browser @production-channel",
+      "test_outcome": "expected",
+      "test_id": "1bc3bca5abb75eb7573a-d463c8437d97957eb020",
+      "gallery": "ui-capture-round-4",
+      "galleryIndex": 211,
+      "run": 47562975803,
+      "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+      "snapshot": "e67acde9790ab95eb50c99e09fd9c379575e1b37",
+      "galleryStatus": "9 passed / 3 failed; diagnostic sample",
+      "computedSha256": "0f8392ea3894c6371885e6f4f8c8bd572dada1ef4cb2043d1f202b8897c714fd",
+      "sha256Verified": true,
+      "evidenceId": "PNG-14",
+      "personallyInspectedOriginal": true,
+      "codes": [
+        "DEC-03"
+      ],
+      "observed": "Em 1440 px/EN/dark, Code for this Atlas view aparece junto à identidade Reading: atlas-route.ts e Context target: atlas. Responsabilidade declarada e acesso pela política são apresentados separadamente.",
+      "limit": "Fixture sintética; o teste English passou, sem ser evidência de todas as traduções da aplicação."
+    },
+    {
+      "name": "atlas-v2-synthetic-english-default-ownership-preview-1440-dark.png",
+      "path": "/workspace/scratch/79696ea3bf92/atlas-implementation/evidence/ui-capture-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium/atlas-v2-synthetic-english-default-ownership-preview-1440-dark.png",
+      "sha256": "1a2261883c74c6e56ec82dc30f07b8dc4c3375ab8e9db733b466879a1fe881dd",
+      "width": 1440,
+      "height": 900,
+      "test": "orchestra-atlas-v2-english-4ac6c--browser-production-channel-chromium",
+      "test_title": "Atlas 2 keeps its English default for an unconfigured pt-BR browser @production-channel",
+      "test_outcome": "expected",
+      "test_id": "1bc3bca5abb75eb7573a-d463c8437d97957eb020",
+      "gallery": "ui-capture-round-4",
+      "galleryIndex": 212,
+      "run": 47562975803,
+      "source": "5a513fc571517df5f698f7c585bfb85d8ddd620a",
+      "snapshot": "e67acde9790ab95eb50c99e09fd9c379575e1b37",
+      "galleryStatus": "9 passed / 3 failed; diagnostic sample",
+      "computedSha256": "1a2261883c74c6e56ec82dc30f07b8dc4c3375ab8e9db733b466879a1fe881dd",
+      "sha256Verified": true,
+      "evidenceId": "PNG-15",
+      "personallyInspectedOriginal": true,
+      "codes": [
+        "DEC-03",
+        "confidence-context"
+      ],
+      "observed": "O novo rótulo inglês permanece no estado com prévia aberta. A prévia nomeia escopo, destino e ausência de arquivos: 0 files in this preview; a orientação de descarte é explícita.",
+      "limit": "Prévia sintética sem entrega real, operação host ou arquivos gerados comprovados."
+    }
+  ],
+  "reviewViewport": {
+    "file": "atlas-v2-synthetic-continuity-comparison-incompatible-decision-1440-light.png",
+    "actualGallery": "ui-flow-round-4",
+    "actualRun": 47562972043,
+    "framing": "detail-framed-for-review",
+    "parentOutcome": "expected",
+    "manifest": "ui-flow-round-4/packages/app-shell/e2e/test-results/orchestra-atlas-v2-continu-05f83-nchanged-production-channel-chromium/atlas-v2-synthetic-capture-manifest.json",
+    "note": "A consulta à galeria ui-capture-round-4 não encontrou esta imagem; não foi atribuída a um teste sintético 1440 com falha."
+  },
+  "focusOnlyChangeAssessment": {
+    "fullAestheticRecaptureRequired": false,
+    "condition": "Diff must confirm focus/scroll changes only, with no change to visible content, layout, styling or reviewed decision state.",
+    "newHashRuntimeRequired": true,
+    "targetedRecaptureRequiredIf": "Visible focus indicator, viewport framing, reading position or decision visibility changes.",
+    "source7Inspected": false
+  },
+  "outstandingEvidenceForExhaustiveVisualClaims": [
+    "Historical retained fact: locating control plus associated reason in one frame.",
+    "Homonymous replacement: full A/B paths and explicit replacement control together at 1440/390, if claiming that lower decision was visually reviewed."
+  ],
+  "limits": [
+    "No local product, browser, tests or typecheck executed by this reviewer.",
+    "No product/test files edited and no GitHub mutations.",
+    "Original PNGs viewed personally; no image reconstruction, cropping or synthetic render by reviewer.",
+    "Synthetic frontend scenarios are not native indexer, Git, model, verification or host delivery evidence.",
+    "Native-corpus parent test is unexpected; captured state is reviewable but complete journey is not approved.",
+    "No human usability tasks or task timing performed.",
+    "Source7 images/results are not represented by source5 evidence."
+  ],
+  "previousReviewsPreserved": true
+}

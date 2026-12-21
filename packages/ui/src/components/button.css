@@ -7,9 +7,20 @@
   border-radius: var(--radius-md);
   text-decoration: none;
   user-select: none;
-  cursor: default;
+  cursor: pointer;
   outline: none;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   white-space: nowrap;
+
+  > :is(svg, [data-component="icon"]) {
+    flex: none;
+  }
+
+  &:is(:disabled, [data-disabled], [aria-disabled="true"]) {
+    cursor: not-allowed;
+  }
 
   &[data-variant="primary"] {
     background-color: var(--button-primary-base);
@@ -67,7 +78,7 @@
     &[data-selected="true"]:not(:disabled) {
       background-color: var(--surface-base-hover);
     }
-    &[data-active="true"] {
+    &[data-active="true"]:where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
       background-color: var(--surface-base-active);
     }
   }
@@ -91,8 +102,9 @@
     &:focus-visible:active {
       box-shadow: none;
     }
-    &:active:not(:disabled) {
+    &:active:where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
       background-color: var(--button-secondary-base);
+      box-shadow: inset 0 1px 2px var(--border-weak-base);
     }
     &:disabled {
       border-color: var(--border-disabled);
@@ -110,7 +122,8 @@
     height: 24px;
     padding: 0 8px;
     &[data-icon] {
-      padding: 0 12px 0 4px;
+      padding-block: 0;
+      padding-inline: 4px 12px;
     }
 
     font-size: var(--font-size-small);
@@ -128,10 +141,11 @@
 
   &[data-size="normal"] {
     height: 28px;
-    line-height: 28px;
+    line-height: var(--line-height-large);
     padding: 0 6px;
     &[data-icon] {
-      padding: 0 12px 0 4px;
+      padding-block: 0;
+      padding-inline: 4px 12px;
     }
 
     font-size: var(--font-size-small);
@@ -150,7 +164,8 @@
     padding: 6px 12px;
 
     &[data-icon] {
-      padding: 0 12px 0 8px;
+      padding-block: 0;
+      padding-inline: 8px 12px;
     }
 
     gap: 8px;
@@ -166,6 +181,11 @@
 
   &:focus {
     outline: none;
+  }
+
+  &:focus-visible:where(:not(:disabled, [data-disabled], [aria-disabled="true"])) {
+    outline: 2px solid var(--v2-border-border-focus, var(--border-focus));
+    outline-offset: -2px;
   }
 }
 

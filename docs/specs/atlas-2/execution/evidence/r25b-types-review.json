@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "round": "R25.1",
+  "source": "41471ff51bc83dc5fad95c7dbb2a0d2e1b8d2bab",
+  "sourceTree": "516ddb769cf1ff62663f1221b0d22101aa89f7e6",
+  "productCodeSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+  "snapshot": "898fc75265b10757dab4393af4fea0ae18b1f989",
+  "runId": 46804350135,
+  "jobId": 143198474154,
+  "cleanupJobId": 143199324860,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46804350135",
+  "status": "PASS",
+  "passed": 1,
+  "failed": 0,
+  "filteredOut": 2,
+  "scope": "Complete App E2E type program, including the changed inspector spec. The other two wrapper cases were intentionally filtered; their R25 source-bound PASS is retained for unchanged product/program inputs.",
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "bun",
+    "args": [
+      "./test-browser/lean-types.test.ts",
+      "-t",
+      "^app e2e types, including the Lean visual capture spec$"
+    ],
+    "env": {}
+  },
+  "log": {
+    "file": "r25b-types-job.log",
+    "bytes": 68869,
+    "sha256": "4186d91c0025785c65fd85619a169f72d72ce3c90f5fa1c6a3000b9c4ad75942"
+  },
+  "omni": {
+    "verdict": "not applicable",
+    "nonce": "625db1dd7313d9560322c9036f27b858",
+    "spawns": 0,
+    "delegated": 0
+  },
+  "localExecution": false,
+  "performanceQualification": false
+}

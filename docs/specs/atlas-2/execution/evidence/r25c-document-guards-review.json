@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "round": "R25.2 documentary consolidation",
+  "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+  "status": "PASS_STATIC_GUARDS",
+  "command": "bun run script/guards/run.ts --base origin/dev",
+  "rules": 78,
+  "changedPaths": 625,
+  "gates": 0,
+  "warnings": 41,
+  "errors": 0,
+  "log": {
+    "bytes": 7368,
+    "sha256": "baed7da0dcfde721076e9f6a9bb61ca1712fa4cd257422b28aa33d2d40e42522"
+  },
+  "reviewedWarnings": {
+    "newBinaryEvidence": 6,
+    "explanation": "Five lossless gzip original logs/receipts and one complete small original Actions ZIP preserve source-bound evidence. Their inventories and source artifact hashes are recorded. The other35 warnings are inherited from C59; no dependency, timeout, retry or suppression is changed by this docs-only publication."
+  },
+  "localProductOrTestExecution": false,
+  "staticInventoryCutoff": "41 owned documentary changes, before adding this guard-result record and the final independent-document-review record. Automatic source guards verify the published commit."
+}

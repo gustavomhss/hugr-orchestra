@@ -1,5 +1,5 @@
 import { AgentV2 } from "@orchestra/core/agent"
-import { ConfigAgentFile } from "@orchestra/core/config/agent-file"
+import { ConfigAgentFile } from "@orchestra/core/config"
 import { FSUtil } from "@orchestra/core/fs-util"
 import { Location } from "@orchestra/core/location"
 import { ConflictError, InvalidRequestError, UnknownError } from "@orchestra/protocol/errors"

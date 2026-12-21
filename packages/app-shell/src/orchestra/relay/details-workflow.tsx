@@ -9,7 +9,6 @@ import {
   checkCount,
   type Flow,
   type FlowNode,
-  HUMAN,
   listedSteps,
   nodeOf,
   phaseOf,
@@ -70,8 +69,7 @@ export function WorkflowDetails(props: Props) {
     ) : undefined
   const kindLabel = () => {
     if (props.node.type === START) return copy.t("orchestra.workflows.details.startKind")
-    // A human step is no longer offered, but documents made before may still hold one.
-    const key = workflowKey(props.node.type) ?? (props.node.type === HUMAN ? "human" : undefined)
+    const key = workflowKey(props.node.type)
     const label = key ? copy.t(`orchestra.workflows.type.${key}`) : props.node.type
     const phase = phaseOf(props.flow, props.node.id)
     return [label, phase ? copy.t("orchestra.workflows.details.phase", { phase: phase.name }) : undefined]
@@ -192,7 +190,7 @@ function Input(props: Props) {
                 <div class="wf-col-head" style={{ "margin-top": "18px" }}>
                   <h3>{copy.t("orchestra.workflows.details.sent")}</h3>
                 </div>
-                <pre class="mx-log" style={{ margin: "0", "max-height": "260px", overflow: "auto" }}>
+                <pre class="mx-log wf-sent-reader" dir="auto" tabIndex={0} aria-label={copy.t("orchestra.workflows.details.sent")} style={{ margin: "0", "max-height": "260px", overflow: "auto" }}>
                   {sent()}
                 </pre>
               </Show>
@@ -275,7 +273,7 @@ function Output(props: Props) {
                 </span>
               </div>
               <Show when={current().step.status === "escalated"}>
-                <div class="wf-alert warm">
+                <div class="wf-alert warm" role="status">
                   <Ic name="wait" />
                   <span>
                     {copy.t("orchestra.workflows.details.escalated", {
@@ -290,9 +288,9 @@ function Output(props: Props) {
                 </div>
               </Show>
               <Show when={current().step.status === "failed" && current().run.reason}>
-                <div class="wf-alert">
+                <div class="wf-alert" role="alert">
                   <Ic name="warn" />
-                  <span>{current().run.reason}</span>
+                  <span dir="auto">{current().run.reason}</span>
                 </div>
               </Show>
               <Show
@@ -304,7 +302,7 @@ function Output(props: Props) {
                     {(check) => (
                       <div class="wf-check" classList={{ bad: check.verdict === "fail" }}>
                         <div class="wf-check-top">
-                          {check.id}
+                          <bdi dir="ltr">{check.id}</bdi>
                           <span
                             class={`mx-badge ${check.verdict === "pass" ? "good" : check.verdict === "fail" ? "bad" : ""}`}
                           >
@@ -312,7 +310,7 @@ function Output(props: Props) {
                           </span>
                         </div>
                         <Show when={check.output}>
-                          <pre>{check.output}</pre>
+                          <pre dir="auto" tabIndex={0} aria-label={check.id}>{check.output}</pre>
                         </Show>
                       </div>
                     )}

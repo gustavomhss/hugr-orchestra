@@ -1,0 +1,8 @@
+{
+  "id": "C-ENV-01.windows-clean-arm64",
+  "os": ["windows"],
+  "arch": ["arm64"],
+  "steps": [
+    {"run": ["${FIXTURE}", "env"], "options": {"inheritEnv": false, "env": {"OMNI_ONLY": "1"}}, "expect": {"exitCode": 0, "stdout": {"regex": "^\\{\"OMNI_ONLY\":\"1\"(?:,\"PROCESSOR_ARCHITECTURE\":\"ARM64\")?,\"SystemRoot\":\"[^\"\\r\\n]+\"\\}\\n$"}}}
+  ]
+}

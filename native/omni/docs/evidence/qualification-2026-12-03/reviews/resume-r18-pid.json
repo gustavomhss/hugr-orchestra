@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "review_kind": "independent_static_review_of_CI_type_correction",
+  "reviewed_at_utc": "2026-12-03 15:43:44 UTC",
+  "repository": "gustavomhss/hugr-orchestra",
+  "pull_request": 1843,
+  "base_commit": "fccaa83c516526669962e574e12685ad684574e6",
+  "source_path": "native/omni/crates/omni-supervisor/tests/unix_spawn_signals.rs",
+  "source_before_sha256": "3594ffd89a13f0f7b0a8d0fff89df3b26c7266f2a6b04bee36f31826e83ae7da",
+  "source_after_sha256": "17becaa5aac420b42a51619ed629deb55e90b9e2f5fa2a6e8ace1c06123b65bc",
+  "source_after_lines": 174,
+  "source_after_longest_line": 108,
+  "verdict": {
+    "status": "STATIC_REVIEW_PASS_PENDING_ACTIONS",
+    "active_findings": {
+      "P0": 0,
+      "P1": 0
+    },
+    "scope": "Only the checked PID conversion in the new integration test. Production files are byte-identical to the independently reviewed signal snapshot patch.",
+    "compile_result_for_corrected_source": "NOT_RUN",
+    "runtime_result_for_corrected_source": "NOT_RUN",
+    "k4_result_for_corrected_source": "NOT_RUN"
+  },
+  "original_failure": {
+    "run_id": 47140961132,
+    "run_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47140961132",
+    "job_id": 144376014554,
+    "job_name": "Linux release gate and installed SDK (x64 glibc)",
+    "job_conclusion": "failure",
+    "compiler_code": "E0308",
+    "compiler_location": "crates/omni-supervisor/tests/unix_spawn_signals.rs:136:62",
+    "compiler_diagnostic": "expected `u32`, found `i32`",
+    "original_expression": "assert!(list.iter().any(|process| process.pid == held.pid));",
+    "gate": "clippy, exit 101",
+    "prior_steps": "The retained job log shows rustfmt and preceding static checks completed before this compiler error.",
+    "later_release_checks": "Supervisor suites, original K4 and x64 glibc installed SDK were not reached by this failed release job.",
+    "original_log_path": "/workspace/scratch/32fe3b569c87/evidence/r18/release-job.txt",
+    "original_log_sha256": "60b8d5442a224b9c5d7f344fe9b581d6e8f097aac6afed807852551d84958e56",
+    "previous_review_limitation": "The prior cold static review did not catch this signed/unsigned mismatch. It was not a compilation receipt and cannot override the actual CI failure. Its source hash and the E0308 remain historical evidence."
+  },
+  "correction": {
+    "added_before_match": "let root_pid = u32::try_from(held.pid).unwrap();",
+    "replaced_comparison": "assert!(list.iter().any(|process| process.pid == root_pid));",
+    "exact_diff": "+ one checked-conversion binding; replace held.pid with root_pid in the existing root-membership assertion; no other source edit.",
+    "rationale": "Tree.pid is i32 and ProcEntry.pid is u32. The checked conversion returns the same positive PID representation or fails the test for an out-of-range value; it does not wrap a negative value or remove any assertion.",
+    "preserved": [
+      "Processes reply variant",
+      "request and tree identity equality",
+      "live root membership",
+      "failure on incomplete or other replies",
+      "Observe worker creation",
+      "all inherited signal/mask controls",
+      "all test deadlines",
+      "all existing product scenarios and KPI gates"
+    ],
+    "test_only_unwrap": "The integration test already allows clippy::unwrap_used, expect_used and panic; no production unwrap or lint suppression was added."
+  },
+  "type_audit": [
+    {
+      "area": "Signal list and libc results",
+      "types": "selected_signals -> [i32; 5]; SIGUSR1/USR2/CHLD and SIGRTMIN()/SIGRTMAX() are c_int; libc sigismember/sigaction/sigprocmask/set functions return c_int.",
+      "result": "The signal arguments, comparison literals and blocked-count accumulation are compatible i32 values on the Linux targets."
+    },
+    {
+      "area": "Signal dispositions and raw pointers",
+      "types": "action.sa_sigaction and SIG_DFL/SIG_IGN use libc::sighandler_t; action.sa_mask and local mask/blocked values use libc::sigset_t.",
+      "result": "Match patterns and assignments share the disposition type. Null pointers and &raw pointers are inferred/converted to the documented const/mut FFI pointer types."
+    },
+    {
+      "area": "Inherited state closure",
+      "types": "command: &mut std::process::Command; ignored: &[i32] copied to Vec<i32>; realtime: [i32;2]; pre_exec closure -> std::io::Result<()>.",
+      "result": "The owned copied captures meet the hook lifetime/Send/Sync requirement. Error branches and Ok(()) have the same Result type. No allocation was added inside the pre-exec hook."
+    },
+    {
+      "area": "Proc status masks",
+      "types": "proc_mask(pid:u32,name:&str)->u64; read_to_string -> String; strip_prefix -> Option<&str>; u64::from_str_radix -> Result<u64,_>.",
+      "result": "The Child::id u32 inputs match proc_mask; signal bits stay in u64 and contains(mask:u64,signal:i32)->bool uses Linux signals in 1..=64."
+    },
+    {
+      "area": "Role and output helpers",
+      "types": "role::VAR: &str; env::var(...).as_deref(): Result<&str,&VarError>; role::main/say return (); Lines::rest(&self)->Vec<String>.",
+      "result": "The role comparison and formatted String membership checks agree. The helpers are public to the integration crate and imports resolve."
+    },
+    {
+      "area": "Host construction and process IDs",
+      "types": "Host::start_with: impl FnOnce(&mut Command)->Host; Host.sup: std::process::Child; Child::id()->u32; Host::spawn(&Cmd)->Tree; Tree.pid:i32.",
+      "result": "The supervisor /proc inputs already use u32. The observed root's i32 PID is now explicitly converted to u32 before the comparison."
+    },
+    {
+      "area": "Protocol observation",
+      "types": "Host::req()->u64; Tree.id:u64; Msg::Observe{req:u64,id:u64}; Host::recv()->Option<Msg>; Msg::Processes{req:u64,id:u64,list:Vec<ProcEntry>}; ProcEntry.pid:u32.",
+      "result": "The matched identity tuple contains only u64. list.iter() yields &ProcEntry and the repaired equality compares u32 to u32."
+    },
+    {
+      "area": "Exit and cleanup",
+      "types": "Host::exited(id:u64)->omni_proto::Exit; Exit::Code(u32); Tree.stdin:Option<std::io::PipeWriter>; Host::close(self)->ExitStatus.",
+      "result": "Exit::Code(0) infers u32; .stdin.take() requires held's existing mutability; dropping the writer and testing ExitStatus::success preserve EOF and shutdown assertions."
+    },
+    {
+      "area": "Direct std negative control",
+      "types": "Cmd::role(...).std()->Command; Command::spawn()->io::Result<Child>; Child.stdout:Option<ChildStdout>; Lines::new(impl Read+Send+'static)->Lines; wait_child(&mut Child,Duration)->Option<ExitStatus>; T:Duration.",
+      "result": "The stdout extraction, owned Lines reader, bounded wait and status assertion use matching types."
+    },
+    {
+      "area": "Repeated fixed arrays",
+      "types": "signals:[i32;5] and realtime:[i32;2] implement Copy; array IntoIterator yields i32; filter receives &i32.",
+      "result": "Reuse after by-value iteration and the filter pattern are type-compatible; no move of the arrays or closure-captured borrowed slice escapes its lifetime."
+    }
+  ],
+  "definitions": [
+    {
+      "path": "native/omni/crates/omni-proto/src/lib.rs",
+      "sha256": "f0be8586de32c458473168b1b396c5df1a1dde1d6f87235dadc1ecbef742ad07",
+      "items": [
+        "ProcEntry.pid:u32",
+        "Msg::Processes",
+        "Msg::Observe",
+        "Exit::Code(u32)"
+      ]
+    },
+    {
+      "path": "native/omni/crates/omni-supervisor/tests/common/host.rs",
+      "sha256": "0457aa11b1c16fbfbd97636f64c57783b169d5f9dc91e42863b08d097d9933e1",
+      "items": [
+        "Tree.pid:i32",
+        "Tree.id:u64",
+        "Host methods",
+        "Lines",
+        "wait_child",
+        "T"
+      ]
+    },
+    {
+      "path": "native/omni/crates/omni-supervisor/tests/common/cmd.rs",
+      "sha256": "72927c57e5455980c70eaf488862f03148c34f26fae471923d83140416af5a93",
+      "items": [
+        "Cmd::new",
+        "Cmd::role",
+        "Cmd::stdin",
+        "Cmd::std"
+      ]
+    },
+    {
+      "path": "native/omni/crates/omni-supervisor/tests/common/role.rs",
+      "sha256": "7af4928b99e45d65d285790a4ebe91330b484a6ad47233dd6fbf2effbcbb1b68",
+      "items": [
+        "VAR",
+        "main",
+        "say"
+      ]
+    },
+    {
+      "path": "native/omni/crates/omni-supervisor/tests/common/os.rs",
+      "sha256": "ece460afcd58bf04e85118c39fb56e107e9e60520e0d4f513127ff0c8d9cce1b",
+      "items": [
+        "hostile(&mut Command)"
+      ]
+    },
+    {
+      "url": "https://github.com/rust-lang/libc/blob/0.2.189/src/unix/linux_like/mod.rs",
+      "git_blob_sha": "9081f8472aa7e86324318b3d9b186ec7b0adf349",
+      "items": [
+        "SIGRTMIN()->c_int",
+        "SIGRTMAX()->c_int"
+      ],
+      "version_evidence": "native/omni/Cargo.lock pins libc 0.2.189"
+    },
+    {
+      "url": "https://github.com/rust-lang/libc/blob/0.2.189/src/unix/mod.rs",
+      "git_blob_sha": "6c64020d49e85eecebe695d211223b60e0a84bf9",
+      "items": [
+        "sighandler_t",
+        "SIG_DFL",
+        "SIG_IGN",
+        "sigemptyset",
+        "sigaddset",
+        "sigismember",
+        "sigprocmask",
+        "sigaction"
+      ]
+    }
+  ],
+  "unchanged_production": [
+    {
+      "path": "native/omni/crates/omni-supervisor/src/unix/mod.rs",
+      "sha256": "47d55ba38f8263694fba8c4ed5557cbc050b542bc2e598f979c5878d76319316"
+    },
+    {
+      "path": "native/omni/crates/omni-supervisor/src/unix/spawn.rs",
+      "sha256": "a7cd6e60787017dd9144fce6f212d864192e23765cd497372d1f0eaa11d1e0b5"
+    },
+    {
+      "path": "native/omni/crates/omni-supervisor/src/unix/start_child.rs",
+      "sha256": "42200e241c665face9a31a41c5dd22e32f1821b6859b4c50f156945fa550fd85"
+    },
+    {
+      "path": "native/omni/crates/omni-supervisor/src/unix/spawn/signals.rs",
+      "sha256": "aec52662fdd9003ee550a70f1096f1dbeb17eb894201758a9b6aea6ee99e75f7"
+    }
+  ],
+  "validation": {
+    "local_actions": [
+      "read complete test and local helper/protocol definitions",
+      "read exact CI diagnostic and step summary",
+      "read locked libc declarations",
+      "inspect exact diff",
+      "verify source and original log SHA256",
+      "count lines and maximum width",
+      "git diff --check"
+    ],
+    "not_executed": [
+      "local compiler",
+      "local clippy",
+      "local formatter",
+      "local product",
+      "local tests",
+      "workflow dispatch",
+      "push"
+    ],
+    "required_next": "Run the canonical Linux Actions gates for the corrected candidate. Compilation and the new GNU/musl supervisor tests must pass before interpreting a new original K4 result.",
+    "closure": "Five-document qualification closure remains suspended; no r18 PASS is asserted."
+  }
+}

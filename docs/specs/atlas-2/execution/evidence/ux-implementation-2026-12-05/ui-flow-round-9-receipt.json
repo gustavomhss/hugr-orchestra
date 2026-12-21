@@ -1,0 +1,16 @@
+{
+  "label": "ui-flow-round-9",
+  "artifact": 15952630526,
+  "run": 47566193416,
+  "snapshot": "bf02d083aaa3d96c7fd88f8c2a4bce2ee4671667",
+  "source": "fbda53ccbaa9fcb027e3f896c766ff9e426f5b82",
+  "sha256": "712910e5f8437ea162b9c87d2ac63f7f1e55ba2c772a95624a7a832277d9e633",
+  "status": "21 passed / 0 failed",
+  "archive_sha256": "712910e5f8437ea162b9c87d2ac63f7f1e55ba2c772a95624a7a832277d9e633",
+  "archive_bytes": 35710146,
+  "images": 57,
+  "manifests": 20,
+  "summary": [
+    "21 passed (2.6m)"
+  ]
+}

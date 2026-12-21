@@ -66,9 +66,12 @@ pub(super) fn watch(
     event: impl FnOnce(&OwnedHandle) -> Event + Send + 'static,
 ) -> io::Result<()> {
     let inbox = inbox.clone();
-    channel::helper("watch", move || {
-        // SAFETY: a valid process handle owned by this thread.
-        unsafe { WaitForSingleObject(handle.as_raw_handle(), INFINITE) };
-        inbox.event(event(&handle));
-    })
+    channel::helper("watch", move || wait_and_publish(handle, &inbox, event))
+}
+
+/// Performs the same handle wait on an already started watcher.
+pub(super) fn wait_and_publish(handle: OwnedHandle, inbox: &Inbox, event: impl FnOnce(&OwnedHandle) -> Event) {
+    // SAFETY: a valid process handle owned by this thread.
+    unsafe { WaitForSingleObject(handle.as_raw_handle(), INFINITE) };
+    inbox.event(event(&handle));
 }

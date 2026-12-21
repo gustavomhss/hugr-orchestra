@@ -1,0 +1,10 @@
+{
+  "candidate": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+  "event": "pull_request",
+  "observedAt": "2026-12-05T02:50:00Z",
+  "runs": [
+    {"id": 47469467302, "name": "guards", "status": "completed", "conclusion": "success"},
+    {"id": 47469467211, "name": "atlas-guard", "status": "completed", "conclusion": "success"}
+  ],
+  "finalDocumentationHeadMustBeRechecked": true
+}

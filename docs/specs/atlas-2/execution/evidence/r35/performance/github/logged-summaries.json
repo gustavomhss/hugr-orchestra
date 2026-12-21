@@ -1,0 +1,236 @@
+{
+  "schema": "atlas.r35.performance.logged-summaries.v1",
+  "source": "workflow.log.gz",
+  "interpretation": "These are summary markers parsed from job output, not a receipt/bitmap audit.",
+  "benchmarks": [
+    {
+      "timestamp": "2026-12-03T15:14:13.4617085Z",
+      "schemaVersion": 2,
+      "runID": "2026-12-03T15-03-58-490Z-3910",
+      "name": "records Atlas bitmap receipt bounds on the whole indexed checkout @production-channel",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "retry": 0,
+      "repeatEachIndex": 0,
+      "context": {
+        "project": "chromium",
+        "platform": "linux",
+        "protocol": "AT2-PERF-ORCHESTRA-CHECKOUT-v1",
+        "renderer": "production",
+        "nativeTransport": "Server/HttpApi",
+        "corpus": "entire Orchestra checkout"
+      },
+      "metrics": {
+        "summary": {
+          "localSelection": {
+            "planned": 34,
+            "attempted": 34,
+            "observed": 34,
+            "failed": 0,
+            "notAttempted": 0,
+            "budgetP95ms": 100,
+            "usefulBitmapReceiptP95ms": 423,
+            "percentile": "nearest-rank",
+            "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+            "bitmapReview": "PENDING",
+            "qualification": "NOT_CERTIFIED"
+          },
+          "cachedScope": {
+            "planned": 34,
+            "attempted": 34,
+            "observed": 34,
+            "failed": 0,
+            "notAttempted": 0,
+            "budgetP95ms": 500,
+            "usefulBitmapReceiptP95ms": 362.0999999999767,
+            "percentile": "nearest-rank",
+            "numericalEvidence": "UPPER_BOUND_WITHIN_TARGET",
+            "bitmapReview": "PENDING",
+            "qualification": "NOT_CERTIFIED"
+          },
+          "indexedFirstUsefulMap": {
+            "planned": 34,
+            "attempted": 34,
+            "observed": 34,
+            "failed": 0,
+            "notAttempted": 0,
+            "budgetP95ms": 2000,
+            "usefulBitmapReceiptP95ms": 3497.1999999999534,
+            "percentile": "nearest-rank",
+            "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+            "bitmapReview": "PENDING",
+            "qualification": "NOT_CERTIFIED"
+          }
+        },
+        "receiptPath": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-receipt.json",
+        "rawSamples": 102,
+        "bitmapReview": "PENDING",
+        "qualification": "NOT_CERTIFIED"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T15:23:32.1281423Z",
+      "schemaVersion": 2,
+      "runID": "2026-12-03T15-03-58-490Z-3910",
+      "name": "records Atlas bitmap receipt bounds on the whole indexed checkout @production-channel",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "retry": 0,
+      "repeatEachIndex": 1,
+      "context": {
+        "project": "chromium",
+        "platform": "linux",
+        "protocol": "AT2-PERF-ORCHESTRA-CHECKOUT-v1",
+        "renderer": "production",
+        "nativeTransport": "Server/HttpApi",
+        "corpus": "entire Orchestra checkout"
+      },
+      "metrics": {
+        "summary": {
+          "localSelection": {
+            "planned": 34,
+            "attempted": 34,
+            "observed": 34,
+            "failed": 0,
+            "notAttempted": 0,
+            "budgetP95ms": 100,
+            "usefulBitmapReceiptP95ms": 412.89999999990687,
+            "percentile": "nearest-rank",
+            "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+            "bitmapReview": "PENDING",
+            "qualification": "NOT_CERTIFIED"
+          },
+          "cachedScope": {
+            "planned": 34,
+            "attempted": 34,
+            "observed": 34,
+            "failed": 0,
+            "notAttempted": 0,
+            "budgetP95ms": 500,
+            "usefulBitmapReceiptP95ms": 429.4000000001397,
+            "percentile": "nearest-rank",
+            "numericalEvidence": "UPPER_BOUND_WITHIN_TARGET",
+            "bitmapReview": "PENDING",
+            "qualification": "NOT_CERTIFIED"
+          },
+          "indexedFirstUsefulMap": {
+            "planned": 34,
+            "attempted": 34,
+            "observed": 34,
+            "failed": 0,
+            "notAttempted": 0,
+            "budgetP95ms": 2000,
+            "usefulBitmapReceiptP95ms": 3446.4000000001397,
+            "percentile": "nearest-rank",
+            "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+            "bitmapReview": "PENDING",
+            "qualification": "NOT_CERTIFIED"
+          }
+        },
+        "receiptPath": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat1/atlas-performance-receipt.json",
+        "rawSamples": 102,
+        "bitmapReview": "PENDING",
+        "qualification": "NOT_CERTIFIED"
+      }
+    },
+    {
+      "timestamp": "2026-12-03T15:33:07.2618297Z",
+      "schemaVersion": 2,
+      "runID": "2026-12-03T15-03-58-490Z-3910",
+      "name": "records Atlas bitmap receipt bounds on the whole indexed checkout @production-channel",
+      "status": "passed",
+      "expectedStatus": "passed",
+      "retry": 0,
+      "repeatEachIndex": 2,
+      "context": {
+        "project": "chromium",
+        "platform": "linux",
+        "protocol": "AT2-PERF-ORCHESTRA-CHECKOUT-v1",
+        "renderer": "production",
+        "nativeTransport": "Server/HttpApi",
+        "corpus": "entire Orchestra checkout"
+      },
+      "metrics": {
+        "summary": {
+          "localSelection": {
+            "planned": 34,
+            "attempted": 34,
+            "observed": 34,
+            "failed": 0,
+            "notAttempted": 0,
+            "budgetP95ms": 100,
+            "usefulBitmapReceiptP95ms": 433.5999999998603,
+            "percentile": "nearest-rank",
+            "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+            "bitmapReview": "PENDING",
+            "qualification": "NOT_CERTIFIED"
+          },
+          "cachedScope": {
+            "planned": 34,
+            "attempted": 34,
+            "observed": 34,
+            "failed": 0,
+            "notAttempted": 0,
+            "budgetP95ms": 500,
+            "usefulBitmapReceiptP95ms": 385.80000000004657,
+            "percentile": "nearest-rank",
+            "numericalEvidence": "UPPER_BOUND_WITHIN_TARGET",
+            "bitmapReview": "PENDING",
+            "qualification": "NOT_CERTIFIED"
+          },
+          "indexedFirstUsefulMap": {
+            "planned": 34,
+            "attempted": 34,
+            "observed": 34,
+            "failed": 0,
+            "notAttempted": 0,
+            "budgetP95ms": 2000,
+            "usefulBitmapReceiptP95ms": 3443.3000000000466,
+            "percentile": "nearest-rank",
+            "numericalEvidence": "UPPER_BOUND_OVER_TARGET_NOT_CERTIFIED",
+            "bitmapReview": "PENDING",
+            "qualification": "NOT_CERTIFIED"
+          }
+        },
+        "receiptPath": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium-repeat2/atlas-performance-receipt.json",
+        "rawSamples": 102,
+        "bitmapReview": "PENDING",
+        "qualification": "NOT_CERTIFIED"
+      }
+    }
+  ],
+  "partials": [
+    {
+      "timestamp": "2026-12-03T15:14:13.2025826Z",
+      "revision": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+      "repeatEachIndex": 0,
+      "state": "cleanup-pending",
+      "qualification": "NOT_CERTIFIED",
+      "sha256": "180820771098003e8844e73cfb43fab84b2bef75f6513194344b997091823a66",
+      "samples": 102,
+      "observed": 102
+    },
+    {
+      "timestamp": "2026-12-03T15:23:31.8455883Z",
+      "revision": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+      "repeatEachIndex": 1,
+      "state": "cleanup-pending",
+      "qualification": "NOT_CERTIFIED",
+      "sha256": "3ea6bbb9ad10f8e178673d2b501af703e43475b6d6a538ca1bc14f099c041089",
+      "samples": 102,
+      "observed": 102
+    },
+    {
+      "timestamp": "2026-12-03T15:33:06.9678958Z",
+      "revision": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+      "repeatEachIndex": 2,
+      "state": "cleanup-pending",
+      "qualification": "NOT_CERTIFIED",
+      "sha256": "bd3810fc5bf95ff8fa37b15a70701a9313c1a0d1c0e2dc6e4905dc112e1c4670",
+      "samples": 102,
+      "observed": 102
+    }
+  ],
+  "receiptAuditPerformed": false,
+  "artifactDownloaded": false
+}

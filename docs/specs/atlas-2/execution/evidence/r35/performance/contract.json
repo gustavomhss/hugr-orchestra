@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "runId": 47133493251,
+  "executedRevision": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+  "executedTree": "ceeacfceee5b6e6f07c800783613d02407f4cba1",
+  "snapshotParents": [
+    "b96c055f5f416b246773cc05c07f6239d888f9e0"
+  ],
+  "sourceDelta": [
+    {
+      "path": ".ci-run.json",
+      "status": "added",
+      "gitBlob": "0244aaa826addf58860689d37a160e8164205124"
+    }
+  ],
+  "expectedRequest": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "playwright",
+    "args": [
+      "e2e/performance/atlas/atlas-performance.spec.ts"
+    ],
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    },
+    "config": "e2e/performance/playwright.config.ts",
+    "benchmarkRenderer": "current"
+  },
+  "expected": {
+    "repeats": [
+      0,
+      1,
+      2
+    ],
+    "samplesPerOperationPerRepeat": 34,
+    "totalSamples": 306,
+    "totalEventTiming": 204,
+    "operations": {
+      "localSelection": 100,
+      "cachedScope": 500,
+      "indexedFirstUsefulMap": 2000
+    }
+  },
+  "qualification": "PINNED_SOURCE_AND_PROTOCOL_FOR_OFFLINE_REVIEW",
+  "sources": [
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "gitBlob": "e47e081db86873b32e2b1c5178aa5708259391d5",
+      "bytes": 16103,
+      "sha256": "98374fc47e0f97898e7cbec1ecac5aebf66afed12033a959c6e4fed0fbe48116"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "gitBlob": "751c35769018a066eefdd2ea7ef5a67279d9f27f",
+      "bytes": 9435,
+      "sha256": "321cce90ee798a1551af621806b708c2ef27eec60ed51070aadb731adb533540"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-event-timing.ts",
+      "gitBlob": "b41f5d804cf1d1fb41f526f6ae1bc177da5aafdf",
+      "bytes": 11614,
+      "sha256": "b2f7f6de10f8b37f2fdaf574204f3492b33af25c6d16e3a9e85b6094ccb36871"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+      "gitBlob": "b777fa26edda43ab33f11d26fb2f264707aef414",
+      "bytes": 9563,
+      "sha256": "9769688eafa0282b79ad4d2e9f7e3d72d99a6c356c385ad51ebf372dee227371"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "gitBlob": "ec5d1ba0ebfaad94279e33cde6f0942580431c49",
+      "bytes": 23131,
+      "sha256": "d55f2334ed66dcf296a2ead0ee07ad83c8d147937f27e5daf7c8758fbe245361"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/benchmark.ts",
+      "gitBlob": "3da04c55cb3902248c7f0c7ec0c78d2b85cdecfe",
+      "bytes": 4917,
+      "sha256": "85d43c60215a4b66bb38c66ddfbdc79c466704cbf07ce2108779a610ab8ad500"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/playwright.config.ts",
+      "gitBlob": "a31d6b3f3bef3bea9f79198237b363e05b7e0636",
+      "bytes": 1289,
+      "sha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/page-resources.ts",
+      "gitBlob": "31830357d627f98dd967ba5eda2875295c9ac63a",
+      "bytes": 776,
+      "sha256": "e611eef1c9eb6f580920bc6a3e94235d51b13812f4f0176bc8d43e145ed01a41"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "gitBlob": "edd828074bffae1db760b42215ea70b7a6240681",
+      "bytes": 10139,
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/native-event-timing-protocol.json",
+      "gitBlob": "8e2997da389c5058c044709689208451b87c0704",
+      "bytes": 3447,
+      "sha256": "6a6a8d8d134477f2c8723956f326961e4fa29562dc7d75bf6680fa7ef2b358be"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-performance-review.json",
+      "gitBlob": "3a082cfab5d9c64155ba06545b0c1011d1c3197c",
+      "bytes": 15708,
+      "sha256": "a4d3fba998da76b850cbdeb22af2edcdb0814dbfe0162a5c5fee7a95aceb39c3"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r32-performance-receipt-verification.json",
+      "gitBlob": "8afc2a21755db3cbbdc9371d813e71fffd1c4124",
+      "bytes": 33484,
+      "sha256": "134107b1bd797d6fc8ff2a17a7aa1c83f8fd068632e22e795c8c13e44a25f6b6"
+    }
+  ],
+  "githubMetadata": {
+    "schemaVersion": 1,
+    "provenance": "Selected primary GitHub MCP read-only metadata observed by the independent reviewer; no signed URLs retained.",
+    "repository": "gustavomhss/hugr-orchestra",
+    "artifact": {
+      "id": 15744581072,
+      "name": "playwright-ubuntu-24.04-1",
+      "size_in_bytes": 102623017,
+      "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15744581072",
+      "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15744581072/zip",
+      "expired": false,
+      "created_at": "2026-12-03T15:33:12Z",
+      "expires_at": "2026-12-10T15:33:07Z",
+      "updated_at": "2026-12-03T15:33:12Z",
+      "digest": "sha256:794b600c90732162380429cd613ec9a640eeeaf4f9cc2adf1ebf42b96e985d8a",
+      "workflow_run": {
+        "id": 47133493251,
+        "repository_id": 1405035578,
+        "head_repository_id": 1405035578,
+        "head_branch": "ci-run-linux-atlas-r35-performance",
+        "head_sha": "0bcf20c15fb5211da09fd0643662943881ab6c22"
+      }
+    },
+    "run": {
+      "id": 47133493251,
+      "html_url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47133493251",
+      "head_sha": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+      "head_branch": "ci-run-linux-atlas-r35-performance",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-12-03T15:01:18Z",
+      "updated_at": "2026-12-03T15:33:23Z"
+    },
+    "jobs": [
+      {
+        "id": 144349219530,
+        "name": "test (ubuntu-24.04)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 144372319163,
+        "name": "cleanup",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "artifactStatus": "OBSERVED_COMPLETED_SUCCESS_WITH_ORIGINAL_ARCHIVE_AND_EXTRACTION_BOUND",
+  "provenance": "Exact snapshot commit/tree/parent, request bytes, source blobs and baseline comparison read independently through GitHub MCP; see exact-source-provenance.json and source-binding-verification.json.",
+  "nativeHostDelta": "Two native fixture/runtime source files remove the opt-in snapshot profiling branch. It was not enabled by the representative spec. Request, measurement spec/helpers/config and both protocol blobs are identical; do not describe the whole harness as byte-identical."
+}

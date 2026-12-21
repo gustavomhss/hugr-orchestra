@@ -73,7 +73,13 @@ for (const scenario of ["exact128", "concurrent129"] as const) {
           const events = (yield* Effect.forEach([lead, ...lenses], (id) => native(host, id))).flat()
           const code = events.filter((event) => event.name === "code_query" && !event.toolCallID.startsWith("race"))
           expect(code).toHaveLength(scenario === "exact128" ? 126 : 123)
-          expect(code.every((event) => event.state.status === "completed" && event.providerExecuted !== true)).toBe(true)
+          const unexpected = code.filter((event) => event.state.status !== "completed" || event.providerExecuted === true)
+          expect(unexpected.map((event) => ({
+            toolCallID: event.toolCallID,
+            status: event.state.status,
+            providerExecuted: event.providerExecuted === true,
+            reason: event.state.status === "error" ? event.state.error.message.slice(0, 240) : undefined,
+          }))).toEqual([])
           expect(code.every((event) => event.text.includes("sharedValue") && !event.text.includes("ENGAGEMENT-OUTSIDE"))).toBe(true)
           const histories = yield* Effect.forEach(historyCalls, (call) => completed(host, lead!, call.id))
           expect(histories).toHaveLength(2)

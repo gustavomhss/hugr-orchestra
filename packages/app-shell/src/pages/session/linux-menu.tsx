@@ -86,11 +86,11 @@ export function LinuxMenu(props: { controller: ReturnType<typeof createLinuxMenu
             </For>
           </ul>
           <Show when={!menu.store.loading && !menu.store.busy && !menu.store.error && menu.store.apps.length === 0}>
-            <p>{language.t("appDock.linux.empty")}</p>
+            <p role="status">{language.t("appDock.linux.empty")}</p>
           </Show>
         </Show>
         <Show when={menu.store.error}>
-          <p role="alert">{errorText()}</p>
+          <p role="alert" dir="auto">{errorText()}</p>
         </Show>
     </section>
   )

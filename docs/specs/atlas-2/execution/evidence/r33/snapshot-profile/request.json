@@ -1,0 +1,1 @@
+{"request":{"package":"app","directory":"packages/app-shell","packageSelector":"packages/app","runner":"playwright","args":["e2e/orchestra/atlas-snapshot-profile.spec.ts"],"env":{"ORCHESTRA_CHANNEL":"prod"},"config":"e2e/playwright.production.config.ts"},"platform":"linux","arch":"x64","sha":"3c49bfd0ffa27e88153e605279a42db67be55ac1"}

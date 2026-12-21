@@ -1,4 +1,4 @@
-import { For, Show, createSignal, onMount, splitProps, type ComponentProps, type JSX } from "solid-js"
+import { For, Show, createEffect, createSignal, createUniqueId, onMount, splitProps, type ComponentProps, type JSX } from "solid-js"
 import { FileIcon } from "../../components/file-icon"
 import { useI18n } from "../../context/i18n"
 import { useFilteredList } from "../../hooks"
@@ -47,8 +47,8 @@ export function LineCommentV2(props: LineCommentV2Props) {
     >
       <div data-slot="line-comment-v2-shell">
         <div data-slot="line-comment-v2-column">
-          <div data-slot="line-comment-v2-text">{local.comment}</div>
-          <div data-slot="line-comment-v2-meta">{local.selection}</div>
+          <div data-slot="line-comment-v2-text" dir="auto">{local.comment}</div>
+          <div data-slot="line-comment-v2-meta" dir="auto">{local.selection}</div>
         </div>
         <Show when={local.actions}>{(actions) => <div data-slot="line-comment-v2-tools">{actions()}</div>}</Show>
       </div>
@@ -89,6 +89,9 @@ function pathDirectory(path: string) {
 export function LineCommentEditorV2(props: LineCommentEditorV2Props) {
   const i18n = useI18n()
   let textareaRef: HTMLTextAreaElement | undefined
+  let mentionList: HTMLDivElement | undefined
+  const labelId = createUniqueId()
+  const listId = createUniqueId()
   const [mentionOpen, setMentionOpen] = createSignal(false)
 
   const [local, rest] = splitProps(props, [
@@ -134,7 +137,7 @@ export function LineCommentEditorV2(props: LineCommentEditorV2Props) {
   }
 
   function selectMention(item: { path: string } | undefined) {
-    if (!item) return
+    if (!item || !mentionReady()) return
 
     const textarea = textareaRef
     const query = currentMention()
@@ -165,6 +168,25 @@ export function LineCommentEditorV2(props: LineCommentEditorV2Props) {
     onSelect: selectMention,
   })
 
+  const mentionReady = () => mentionOpen() && !mention.grouped.loading && !mention.grouped.error && mention.filter() === currentMention()?.query
+  const mentionVisible = () => mentionReady() && mention.flat().length > 0
+  const activeMentionIndex = () => mention.flat().findIndex((item) => item.path === mention.active())
+  const mentionId = (index: number) => `${listId}-${index}`
+  createEffect(() => {
+    if (!mentionVisible()) return
+    const index = activeMentionIndex()
+    if (index < 0) return
+    queueMicrotask(() => {
+      const list = mentionList
+      const active = list?.querySelector<HTMLElement>(`[data-active]`)
+      if (!list || !active) return
+      const viewport = list.getBoundingClientRect()
+      const row = active.getBoundingClientRect()
+      if (row.top < viewport.top) list.scrollTop += row.top - viewport.top
+      else if (row.bottom > viewport.bottom) list.scrollTop += row.bottom - viewport.bottom
+    })
+  })
+
   const syncMention = () => {
     const item = currentMention()
     if (!item) {
@@ -177,6 +199,7 @@ export function LineCommentEditorV2(props: LineCommentEditorV2Props) {
   }
 
   const selectActiveMention = () => {
+    if (!mentionReady()) return
     const items = mention.flat()
     if (items.length === 0) return
     const active = mention.active()
@@ -206,12 +229,16 @@ export function LineCommentEditorV2(props: LineCommentEditorV2Props) {
     >
       <div data-slot="line-comment-v2-shell">
         <div data-slot="line-comment-v2-field">
-          <div data-slot="line-comment-v2-label">{heading()}</div>
+          <div id={labelId} data-slot="line-comment-v2-label">{heading()}</div>
           <textarea
             ref={(el) => {
               textareaRef = el
             }}
             data-slot="line-comment-v2-textarea"
+            dir="auto"
+            aria-labelledby={labelId}
+            aria-controls={mentionVisible() ? listId : undefined}
+            aria-activedescendant={mentionVisible() && activeMentionIndex() >= 0 ? mentionId(activeMentionIndex()) : undefined}
             rows={local.rows ?? 3}
             placeholder={local.placeholder ?? i18n.t("ui.lineComment.contextPlaceholder")}
             value={local.value}
@@ -233,7 +260,7 @@ export function LineCommentEditorV2(props: LineCommentEditorV2Props) {
                 }
 
                 if (e.key === "Tab") {
-                  if (mention.flat().length === 0) return
+                  if (!mentionVisible()) return
                   e.preventDefault()
                   selectActiveMention()
                   return
@@ -241,7 +268,11 @@ export function LineCommentEditorV2(props: LineCommentEditorV2Props) {
 
                 const nav = e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "Enter"
                 const ctrlNav = e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && (e.key === "n" || e.key === "p")
-                if ((nav || ctrlNav) && mention.flat().length > 0) {
+                if (e.key === "Enter" && !e.shiftKey && mention.grouped.loading) {
+                  e.preventDefault()
+                  return
+                }
+                if ((nav || ctrlNav) && mentionVisible() && !(nav && (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey))) {
                   mention.onKeyDown(e)
                   e.preventDefault()
                   return
@@ -260,16 +291,21 @@ export function LineCommentEditorV2(props: LineCommentEditorV2Props) {
               }
             }}
           />
-          <Show when={mentionOpen() && mention.flat().length > 0}>
-            <div data-slot="line-comment-v2-mention-list">
-              <For each={mention.flat().slice(0, 10)}>
-                {(item) => {
+          <Show when={mentionVisible()}>
+            <div ref={mentionList} id={listId} data-slot="line-comment-v2-mention-list" role="listbox" aria-labelledby={labelId}>
+              <For each={mention.flat()}>
+                {(item, index) => {
                   const directory = item.path.endsWith("/") ? item.path : pathDirectory(item.path)
                   const name = item.path.endsWith("/") ? "" : pathFilename(item.path)
                   return (
                     <button
                       type="button"
                       data-slot="line-comment-v2-mention-item"
+                      id={mentionId(index())}
+                      role="option"
+                      aria-selected={mention.active() === item.path}
+                      tabIndex={-1}
+                      title={item.path}
                       data-active={mention.active() === item.path ? "" : undefined}
                       onMouseDown={(event) => event.preventDefault()}
                       onMouseEnter={() => mention.setActive(item.path)}
@@ -277,9 +313,9 @@ export function LineCommentEditorV2(props: LineCommentEditorV2Props) {
                     >
                       <FileIcon node={{ path: item.path, type: "file" }} class="shrink-0 size-4" />
                       <div data-slot="line-comment-v2-mention-path">
-                        <span data-slot="line-comment-v2-mention-dir">{directory}</span>
+                        <span data-slot="line-comment-v2-mention-dir"><bdi dir="ltr">{directory}</bdi></span>
                         <Show when={name}>
-                          <span data-slot="line-comment-v2-mention-file">{name}</span>
+                          <span data-slot="line-comment-v2-mention-file"><bdi dir="ltr">{name}</bdi></span>
                         </Show>
                       </div>
                     </button>
@@ -290,7 +326,7 @@ export function LineCommentEditorV2(props: LineCommentEditorV2Props) {
           </Show>
         </div>
         <div data-slot="line-comment-v2-footer">
-          <div data-slot="line-comment-v2-footer-meta">{local.selection}</div>
+          <div data-slot="line-comment-v2-footer-meta" dir="auto">{local.selection}</div>
           <div data-slot="line-comment-v2-footer-actions">
             <ButtonV2 type="button" size="normal" variant="neutral" onClick={() => local.onCancel()}>
               {local.cancelLabel ?? i18n.t("ui.lineComment.cancel")}

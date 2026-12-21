@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { testPathsAt } from "../../../script/test-ci-paths.ts"
+import { testPathsAt } from "../src/test-ci-paths.ts"
 
 describe("directory-aware Bun selectors", () => {
   test("named files preserve order across actual, legacy and relative prefixes", () => {

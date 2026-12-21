@@ -1,0 +1,107 @@
+{
+  "source": "0879adac6b0d6b8b4483a8461bb5add5e9e39067",
+  "artifactId": 15831322103,
+  "artifactSha256": "c2e867c059f3c00c0e0263ceb54cdedb3ba3539567ca9c5af97dbcc09a66742c",
+  "inspection": "Original PNGs opened with view_image; no contact sheet or resized derivative was used.",
+  "evidenceKind": "Synthetic production UI and existing isolated native corpus; no owner Desktop or human acceptance claimed.",
+  "files": [
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-memory-1440-light.png",
+      "sha256": "5ce8eb7be67a77cb639cf1f1211df64ff5f5e5130e8617021cc02fa93b84d082",
+      "bytes": 230920,
+      "savedPath": "baseline-screenshots/atlas-v2-synthetic-memory-1440-light.png"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-82a02-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-1440-dark.png",
+      "sha256": "c53977a87f915c6c80e271fb754cfd4549c6c4386dbdaf5bd9c34a76c29d902e",
+      "bytes": 232501,
+      "savedPath": "baseline-screenshots/atlas-v2-synthetic-memory-checkpoint-1440-dark.png"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-20d33-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-1440-light.png",
+      "sha256": "ab58e609b65170b3914a7efa19838a465b1db60947fea2411d5a8af32b6d0a35",
+      "bytes": 283996,
+      "savedPath": "baseline-screenshots/atlas-v2-synthetic-ownership-1440-light.png"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-88473-journeys-production-channel-chromium/atlas-v2-synthetic-ownership-390-dark.png",
+      "sha256": "6d19925764d216c18ce50c2bdc310dec4fe5493e97447682c6569b510112879d",
+      "bytes": 73197,
+      "savedPath": "baseline-screenshots/atlas-v2-synthetic-ownership-390-dark.png"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-activit-8557a--outcome-production-channel-chromium/atlas-v2-synthetic-activity-materialized-state-action-1440-light.png",
+      "sha256": "b2fc4fd2034b98ce2a888af8e066f7e2e2c02c2fef935a957311c5a2b0461184",
+      "bytes": 278892,
+      "savedPath": "baseline-screenshots/atlas-v2-synthetic-activity-materialized-state-action-1440-light.png"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-c4ba9-journeys-production-channel-chromium/atlas-v2-synthetic-context-preview-1024-dark.png",
+      "sha256": "eaef5781a4e494317f4ab7bcc74f09152c260e21763c82b07dda48b71bfc6c97",
+      "bytes": 229971,
+      "savedPath": "baseline-screenshots/atlas-v2-synthetic-context-preview-1024-dark.png"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-genesis-expanded-1440.png",
+      "sha256": "84ff95ce39d37ae8c2cfa19a51316572c58fbd3ad038eb65fa1c9a335dcb74e0",
+      "bytes": 277717,
+      "savedPath": "baseline-screenshots/atlas-v2-genesis-expanded-1440.png"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-genesis-62ccc--project-production-channel-chromium/atlas-v2-genesis-expanded-390.png",
+      "sha256": "b1ba70f2d848054737486f0188c88c995df182e99408f55d71a77570d2b8fac9",
+      "bytes": 67817,
+      "savedPath": "baseline-screenshots/atlas-v2-genesis-expanded-390.png"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-capture-128b1-journeys-production-channel-chromium/atlas-v2-synthetic-memory-checkpoint-origin-390-light.png",
+      "sha256": "02ed724c8f79b37bd5ce44c31bb434c11eec3482043c6b4be973566d06fcb6f1",
+      "bytes": 58525,
+      "savedPath": "baseline-screenshots/atlas-v2-synthetic-memory-checkpoint-origin-390-light.png"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/atlas-v2-synthetic-ownership-files-reviewed-1440-light.png",
+      "sha256": "28926ce08e947931f450eac851b496462c469b06cc48b400210a9ca3db18900f",
+      "bytes": 330242,
+      "savedPath": "baseline-screenshots/atlas-v2-synthetic-ownership-files-reviewed-1440-light.png"
+    },
+    {
+      "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-receipt-619b6-l-intent-production-channel-chromium/atlas-v2-synthetic-operation-lookup-retry-restores-confirmed-receipt-1440-light.png",
+      "sha256": "46432a1a4624b82861ce0a92c627ae05eea65f9fea84a69ecff49864d8864e1d",
+      "bytes": 326087,
+      "savedPath": "baseline-screenshots/atlas-v2-synthetic-operation-lookup-retry-restores-confirmed-receipt-1440-light.png"
+    }
+  ],
+  "findings": [
+    {
+      "id": "VIS-OWN-01",
+      "status": "confirmed",
+      "description": "When the preparation panel is open, Ownership actions consume the header width and compress the full scope path/select into a narrow column despite room below. Use the content container width to move actions below the scope."
+    },
+    {
+      "id": "VIS-MEM-01",
+      "status": "refinement",
+      "description": "Agent selection, tabs and checkpoint reading use similar flat surfaces and a tall stacked label/value flow. Preserve navigation while adding existing kit surface/shadow hierarchy and a responsive aligned reading layout."
+    },
+    {
+      "id": "VIS-PRE-01",
+      "status": "refinement",
+      "description": "Narrow preview panels have crowded stage labels and long target/reference text. Preserve full identity, strengthen wrapping/min-width constraints and use the panel width for stage layout."
+    },
+    {
+      "id": "VIS-ACT-01",
+      "status": "refinement",
+      "description": "Operation outcome, action and receipt identities have weak grouping. Use observed state badges and a bounded identity well while preserving receipt labels and action semantics."
+    },
+    {
+      "id": "VIS-ACT-OLD",
+      "status": "closed_in_baseline",
+      "description": "The previously reported materialized receipt state touching its action was already separated in the 1872 artifact; this patch does not claim to fix that previous bug again."
+    },
+    {
+      "id": "VIS-LIB-01",
+      "status": "not_inspected",
+      "description": "No screenshot of reading/library.tsx was found in this artifact sample; Genesis expanded screenshots show Operation, not the reading Library. No speculative Library edit was made."
+    }
+  ]
+}

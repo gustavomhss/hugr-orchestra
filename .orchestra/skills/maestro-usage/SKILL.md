@@ -9,6 +9,10 @@ Ownership and code paths: `maestro-ownership`. Changing it: `maestro-maintenance
 
 ## A turn
 
+The default native prompt keeps a stable policy prefix. The actual offered tools select the capability catalogs
+and procedures. Workflow, compacted history and text-only recovery determine the remaining instructions. Switching
+capabilities for a turn changes neither the stored baseline nor permissions.
+
 1. The model gets `maestro.txt` (sections: what the owner sees, permissions, what reaches you, tools, team, MCP Dock,
    long sessions, runtime, working with the owner, doing the work, units of work, governed, playbooks, evidence,
    writing, reporting), the System Context blocks (Maestro alone also gets `<board-drift>`), and the history.

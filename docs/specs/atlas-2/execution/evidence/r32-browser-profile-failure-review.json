@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "state": "BLOCKED_BEFORE_PROFILING",
+  "source": "21d883d9e09202ae7f69154dc3a6b1cad43580b0",
+  "snapshot": "d8f82bee9b4daefd840930a427e5344a63b478a8",
+  "run": 47028665980,
+  "typesRun": {
+    "run": 47028669529,
+    "state": "SUCCESS",
+    "appliesTo": "original 16500-byte diagnostic only"
+  },
+  "artifact": {
+    "id": 15682443289,
+    "bytes": 4026868,
+    "sha256": "1d8eee04aca4b245523227ab5a7a02d12f697eff22fabefeacccb1c7b6692c61"
+  },
+  "observed": {
+    "samples": 0,
+    "profiles": 0,
+    "errors": 37,
+    "errorGroups": {
+      "console.error: Failed to load resource: net::ERR_CONNECTION_REFUSED": 36,
+      "console.error: [global-sdk] event stream failed (webview fetch, http://127.0.0.1:4096): ClientError: Transport": 1
+    }
+  },
+  "failures": [
+    "response.body: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-browser-profile.spec.ts:138:33"
+  ],
+  "nativeState": "completed",
+  "nativeCleanup": {
+    "originalStorePreserved": true,
+    "trackedSourcesPreserved": true,
+    "onlyGeneratedIndexRemoved": true
+  },
+  "exit": {
+    "schemaVersion": 1,
+    "kind": "atlas-native-process-exit",
+    "revision": "d8f82bee9b4daefd840930a427e5344a63b478a8",
+    "repeatEachIndex": 0,
+    "at": "2026-12-03T03:46:30.728Z",
+    "elapsedMs": 574511.7884130001,
+    "deadlineMs": 1500000,
+    "deadlineSignal": "SIGKILL",
+    "code": 0,
+    "signal": null,
+    "lastProgressLine": "ATLAS_PERFORMANCE_NATIVE_PROGRESS {\"schemaVersion\":1,\"phase\":\"cleanup-complete\",\"at\":\"2026-12-03T03:46:30.082Z\",\"elapsedMs\":573647.891001,\"rssBytes\":6621167616,\"heapUsedBytes\":323546060,\"availableMemoryBytes\":8197713920,\"state\":\"completed\"}",
+    "stdioCutoff": false,
+    "qualification": "NOT_CERTIFIED",
+    "limitation": "A process exit is not native cleanup or store-preservation evidence; hard worker loss may prevent this record."
+  },
+  "imageReview": {
+    "file": "test-failed-1.png",
+    "sha256": "77ea4a8d0e45fbaccc22b48608ed716971478bf99098fcf7ba4ecdd975601c43",
+    "observer": "AI_VISUAL_REVIEW_NOT_HUMAN",
+    "nativeAtlasReadyVisible": true,
+    "observations": [
+      "Atlas 2 Explorar map visible at source d8f82bee",
+      "Expected atlas scope, central directory and target file cards visible",
+      "Partial-coverage warning retained"
+    ],
+    "qualification": "NO_SELECTION_CPU_OR_PERFORMANCE_VERDICT"
+  },
+  "repair": {
+    "config": "existing e2e/performance/playwright.config.ts",
+    "realRepeats": 3,
+    "selectionProfilesPlanned": 36,
+    "navigationProfilesPlanned": 3,
+    "originalRequestCapture": "exact bounded dedicated CDP helper from atlas-native-finding",
+    "globalConfigChanged": false,
+    "productChanged": false
+  },
+  "limitations": [
+    "Native ready screenshot does not provide first useful frame timing.",
+    "No CPU hotspot attribution is possible from an empty profile set.",
+    "The passed type gate does not validate runtime instrumentation.",
+    "The failed production-config diagnostic remains part of the evidence and is not replaced by a future run."
+  ],
+  "traceEvidence": {
+    "file": "trace-signal-evidence.json",
+    "sha256": "b30609f01449db4452b16db56c277f00a58ec1252fdc727cbef4f5050566e5ef",
+    "counts": {
+      "original_response_body_cache_eviction": 2,
+      "playwright_trace_console_error": 35,
+      "playwright_trace_network_failure": 34
+    }
+  },
+  "interpretation": "Zero collected samples and CPU profiles means blocked instrumentation, not zero latency or absence of a product bottleneck."
+}

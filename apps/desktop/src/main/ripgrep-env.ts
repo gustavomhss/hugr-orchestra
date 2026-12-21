@@ -1,5 +1,5 @@
 import { join } from "node:path"
-import { nativeCliTarget } from "./cli-artifacts"
+import { nativeCliTarget } from "./cli-artifact-integrity"
 
 // A packaged desktop ships rg with its CLI in Resources/cli/ripgrep-<target>/ and never downloads one. Its server is a
 // utilityProcess, which does not resolve Resources itself, so main names that directory in the variable every packaged

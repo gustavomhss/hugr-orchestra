@@ -1,4 +1,4 @@
-import { Show, type JSX } from "solid-js"
+import { createUniqueId, Show, type JSX } from "solid-js"
 
 // One section: the mock places a section's single action above its title.
 export function SettingsSec(props: {
@@ -7,18 +7,19 @@ export function SettingsSec(props: {
   action?: JSX.Element
   children: JSX.Element
 }) {
+  const id = createUniqueId()
   return (
     <>
       <Show when={props.action}>
         <div class="mx-toolbar">{props.action}</div>
       </Show>
-      <div class="settings-sec">
-        <h3>{props.title}</h3>
+      <section class="settings-sec" aria-labelledby={id}>
+        <h3 id={id}>{props.title}</h3>
         <Show when={props.description}>
           <p>{props.description}</p>
         </Show>
         {props.children}
-      </div>
+      </section>
     </>
   )
 }

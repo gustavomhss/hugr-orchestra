@@ -37,7 +37,7 @@
 
   [data-slot="tool-error-card-trigger"]:focus-visible {
     outline: 2px solid var(--v2-border-border-focus);
-    outline-offset: 2px;
+    outline-offset: -2px;
   }
 
   [data-slot="tool-error-card-icon-wrap"] {
@@ -89,7 +89,7 @@
   [data-slot="tool-error-card-title"] {
     display: flex;
     align-items: center;
-    flex-shrink: 0;
+    flex-shrink: 1;
     max-width: 100%;
     height: 20px;
     font-size: 13px;
@@ -98,7 +98,11 @@
     letter-spacing: -0.04px;
     color: var(--tec-title);
     user-select: none;
-  }
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
 
   [data-slot="tool-error-card-sep"] {
     display: flex;
@@ -148,7 +152,7 @@
     letter-spacing: -0.04px;
     color: inherit;
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: 3px;
     user-select: none;
   }
 
@@ -179,22 +183,69 @@
   [data-slot="tool-error-card-content"] {
     box-sizing: border-box;
     min-width: 0;
-  }
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+}
 
   [data-slot="tool-error-card-suffix"] {
-    padding: 0 0 0 24px;
     font-size: 13px;
     font-weight: 440;
-    line-height: 1;
+    line-height: 1.6;
     letter-spacing: -0.04px;
-    color: var(--tec-suffix);
+    color: var(--v2-text-text-muted);
     white-space: pre-wrap;
     word-break: break-word;
-  }
+    padding-inline-start: 24px;
+    overflow-wrap: anywhere;
+}
 }
 
 @keyframes tool-error-card-spin {
   to {
     transform: rotate(360deg);
   }
+}
+
+[data-component="tool-error-card"] {
+  padding-inline-start: 10px;
+  padding-inline-end: 0;
+  border-left: 0;
+  border-inline-start: 2px solid var(--tec-border);
+}
+[data-component="tool-error-card"] [data-slot="tool-error-card-trigger"][aria-expanded]:not([aria-disabled="true"]) { cursor: pointer; }
+[data-component="tool-error-card"] a[data-slot="tool-error-card-subtitle"]:focus-visible {
+  outline: 2px solid var(--v2-border-border-focus);
+  outline-offset: -2px;
+  border-radius: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-component="tool-error-card"] [data-slot="tool-error-card-chevron"] { transition: none; }
+  [data-component="tool-error-card"] [data-slot="tool-error-card-loader"] { animation: none; }
+}
+
+[data-component="tool-error-card"] [data-slot="tool-error-card-trigger"] {
+  text-align: start;
+  align-items: flex-start;
+}
+[data-component="tool-error-card"] [data-slot="tool-error-card-labels"] {
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  overflow: visible;
+}
+[data-component="tool-error-card"] :is([data-slot="tool-error-card-title"], [data-slot="tool-error-card-subtitle"]) {
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+}
+[data-component="tool-error-card"] [data-slot="tool-error-card-suffix"] {
+  padding-block: 8px;
+  padding-inline: 10px;
+  border-radius: var(--orchestra-radius-sm, 6px);
+  background: var(--v2-background-bg-base);
+  border: 1px solid var(--v2-border-border-muted);
+}
+[data-component="tool-error-card"]:dir(rtl):not([data-expanded]) [data-slot="tool-error-card-chevron"] {
+  transform: scaleX(-1);
 }

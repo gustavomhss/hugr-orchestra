@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "targetBranch": "atlas-ux-redesign",
+  "candidateBranch": "atlas-ux-coherence",
+  "baseCommit": "650fe870ac7345cd1ce05c5bf3c6bfc845111510",
+  "sourceCommit": "bc38eb08e4ee419b751c3b2074201c219dacf58b",
+  "sourceTree": "e7a82f1826db4dd3ec4ce5f075e59fbeccf94bc8",
+  "sourceParent": "7e9d314cc0c748ee560d0e9b3d183fedcfef6ea7",
+  "preparedLocalCommit": "91fb72a25377969e1ce6b05b60ca53a68dcc484a",
+  "preparedTreeEqualsPublishedTree": true,
+  "precedingExecution": "journeys-initial.json",
+  "reason": "Two product failures in the first run were corrected: memory search reset on same-agent route changes and chapter-wide suspension during activity receipt refresh. Full selection is repeated, including stages the initial matrix could not finish.",
+  "transport": {
+    "publishedVia": "GitHub connector",
+    "workflow": ".github/workflows/test-ci.yml",
+    "workflowModified": false,
+    "snapshotDelta": [
+      ".ci-run.json"
+    ],
+    "testsOS": "Linux only",
+    "queue": {
+      "decision": "Only two queued records older than 30 minutes at dispatch",
+      "recordIds": [
+        46929274959,
+        46562689300
+      ]
+    }
+  },
+  "gates": [
+    {
+      "name": "journeys",
+      "sourceCommit": "bc38eb08e4ee419b751c3b2074201c219dacf58b",
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "playwright",
+        "args": [
+          "e2e/orchestra/atlas-v2-capture.spec.ts",
+          "e2e/orchestra/atlas-v2-genesis.spec.ts",
+          "e2e/orchestra/atlas-v2-coherence.spec.ts"
+        ],
+        "env": {
+          "ORCHESTRA_CHANNEL": "prod"
+        },
+        "config": "e2e/playwright.production.config.ts"
+      },
+      "requestBlob": "f8504c51186abbc659c7f63dc9c96025d827f913",
+      "snapshotTree": "d8850274a7e4f74013eb6f0fa6b3c3347e9201a9",
+      "snapshotCommit": "3bcd473d6af46e32835ddec7a207295d0b60e502",
+      "snapshotParent": "bc38eb08e4ee419b751c3b2074201c219dacf58b",
+      "ref": "ci-run-linux-atlas-coherence-journeys-3bcd473d",
+      "runId": 47256291799,
+      "status": "DISPATCHED"
+    },
+    {
+      "name": "types",
+      "sourceCommit": "bc38eb08e4ee419b751c3b2074201c219dacf58b",
+      "request": {
+        "package": "app",
+        "packageSelector": "packages/app",
+        "directory": "packages/app-shell",
+        "runner": "bun",
+        "args": [
+          "./test-browser/lean-types.test.ts",
+          "--timeout",
+          "600000",
+          "-t",
+          "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+        ],
+        "env": {}
+      },
+      "requestBlob": "0fd4b79430e23c9629aad4ebca9633ddf02b1320",
+      "snapshotTree": "f32375eb59e28060ebb847fcbe81110f86f3dc9b",
+      "snapshotCommit": "34dd733b91d5d34633e13129219508ed53becdb9",
+      "snapshotParent": "bc38eb08e4ee419b751c3b2074201c219dacf58b",
+      "ref": "ci-run-linux-atlas-coherence-types-34dd733b",
+      "runId": 47256296692,
+      "status": "DISPATCHED"
+    }
+  ],
+  "limits": {
+    "humanAcceptance": "NOT_GRANTED",
+    "visualAcceptance": "NOT_ACCEPTED",
+    "performanceWork": "CLOSED",
+    "performance": "NOT_CERTIFIED",
+    "twoSecondTarget": "PENDING_ACCEPTANCE",
+    "C05": "CLOSED"
+  }
+}

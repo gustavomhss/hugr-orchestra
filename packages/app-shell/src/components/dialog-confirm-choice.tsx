@@ -14,7 +14,7 @@ export function DialogConfirmChoice(props: {
   const dialog = useDialog()
   return (
     <Dialog title={props.title} description={props.description}>
-      <div class="flex justify-end gap-2 px-3 pb-3">
+      <div class="flex flex-wrap justify-end gap-2 px-3 pb-3 [&>button]:min-w-0 [&>button]:max-w-full [&>button]:whitespace-normal [&>button]:min-h-9">
         <Button size="large" variant="secondary" onClick={() => dialog.close()}>
           {props.cancel}
         </Button>

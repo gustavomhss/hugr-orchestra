@@ -16,7 +16,7 @@ export const ACTIVITY_COPY = {
   "orchestra.monitor.moveRefresh": "Refresh files",
   "orchestra.monitor.movePrevious": "Previous page",
   "orchestra.monitor.moveNext": "Next page",
-  "orchestra.monitor.moveFailed": "Could not read file move state. Try again.",
+  "orchestra.monitor.moveFailed": "Could not read the file move ledger. Check the Linux custody service and select Refresh files.",
   "orchestra.monitor.moveUnconfirmed": "The operation was cancelled or could not be confirmed. Refresh the state before retrying.",
   "orchestra.monitor.moveReceipt": "File {{id}} updated. Reclaimed: {{bytes}} bytes.",
   "orchestra.monitor.moveLoading": "Loading files…",
@@ -245,6 +245,8 @@ export const ACTIVITY_COPY = {
   "orchestra.monitor.quarantineUnsupported": "Quarantine reading and emptying require Orchestra Desktop on Windows or Linux.",
   "orchestra.monitor.quarantineSidecarUnavailable": "The owned local server is unavailable for this reading.",
   "orchestra.monitor.quarantineReadFailed": "The quarantine ledger could not be read. Try Refresh.",
+  "orchestra.monitor.quarantineLinuxReadFailed":
+    "Could not read the quarantine ledger. Check the Linux custody service and select Refresh.",
   "orchestra.monitor.quarantineUnread": "Quarantine state has not been read.",
   "orchestra.monitor.quarantineLoading": "Reading quarantine state…",
   "orchestra.monitor.quarantineCount": "Registered entries: {{count}}",
@@ -264,7 +266,8 @@ export const ACTIVITY_COPY = {
   "orchestra.monitor.quarantinePhase.emptying": "Emptying",
   "orchestra.monitor.quarantinePhase.unknown": "Unknown",
   "orchestra.monitor.restoreSource": "Source: owned local Linux server · objects in quarantine custody",
-  "orchestra.monitor.restoreReadFailed": "The Linux custody ledger could not be read. Try Refresh.",
+  "orchestra.monitor.restoreReadFailed":
+    "Could not read the objects available for restore. Check the Linux custody service and select Refresh.",
   "orchestra.monitor.restoreCount": "Custody entries: {{count}}",
   "orchestra.monitor.restoreEmpty": "No objects are currently held in quarantine custody.",
   "orchestra.monitor.restoreObject": "Object",
@@ -306,7 +309,8 @@ export const ACTIVITY_COPY_BR: Record<keyof typeof ACTIVITY_COPY, string> = {
   "orchestra.monitor.moveRefresh": "Atualizar arquivos",
   "orchestra.monitor.movePrevious": "Página anterior",
   "orchestra.monitor.moveNext": "Próxima página",
-  "orchestra.monitor.moveFailed": "Não foi possível ler o estado dos arquivos. Tente novamente.",
+  "orchestra.monitor.moveFailed":
+    "Não foi possível ler o registro de movimentação. Verifique o serviço de custódia do Linux e selecione Atualizar arquivos.",
   "orchestra.monitor.moveUnconfirmed": "A operação foi cancelada ou não pôde ser confirmada. Atualize o estado antes de tentar novamente.",
   "orchestra.monitor.moveReceipt": "Arquivo {{id}} atualizado. Espaço liberado: {{bytes}} bytes.",
   "orchestra.monitor.moveLoading": "Carregando arquivos…",
@@ -547,6 +551,8 @@ export const ACTIVITY_COPY_BR: Record<keyof typeof ACTIVITY_COPY, string> = {
   "orchestra.monitor.quarantineUnsupported": "A leitura e a limpeza da quarentena exigem o Orchestra Desktop no Windows ou Linux.",
   "orchestra.monitor.quarantineSidecarUnavailable": "O servidor local próprio está indisponível para esta leitura.",
   "orchestra.monitor.quarantineReadFailed": "Não foi possível ler o registro da quarentena. Tente Atualizar.",
+  "orchestra.monitor.quarantineLinuxReadFailed":
+    "Não foi possível ler o registro da quarentena. Verifique o serviço de custódia do Linux e selecione Atualizar.",
   "orchestra.monitor.quarantineUnread": "O estado da quarentena ainda não foi lido.",
   "orchestra.monitor.quarantineLoading": "Lendo o estado da quarentena…",
   "orchestra.monitor.quarantineCount": "Entradas registradas: {{count}}",
@@ -566,7 +572,8 @@ export const ACTIVITY_COPY_BR: Record<keyof typeof ACTIVITY_COPY, string> = {
   "orchestra.monitor.quarantinePhase.emptying": "Esvaziando",
   "orchestra.monitor.quarantinePhase.unknown": "Desconhecida",
   "orchestra.monitor.restoreSource": "Fonte: servidor Linux local próprio · objetos sob custódia da quarentena",
-  "orchestra.monitor.restoreReadFailed": "Não foi possível ler o registro de custódia do Linux. Tente Atualizar.",
+  "orchestra.monitor.restoreReadFailed":
+    "Não foi possível ler os objetos disponíveis para restauração. Verifique o serviço de custódia do Linux e selecione Atualizar.",
   "orchestra.monitor.restoreCount": "Itens sob custódia: {{count}}",
   "orchestra.monitor.restoreEmpty": "Nenhum objeto está atualmente sob custódia da quarentena.",
   "orchestra.monitor.restoreObject": "Objeto",

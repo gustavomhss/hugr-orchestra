@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r21-generated-root-review",
+  "observedAt": "2026-12-02T00:51:42.434587+00:00",
+  "source": "07e703e7126dd068eef618360f0d9e2280cf28ee",
+  "snapshot": "229d36a2f6908c884521c9b410fa357dbbd06965",
+  "runId": 46781699368,
+  "status": "PASS_ARTIFACT_IDENTITY_AND_PROVENANCE",
+  "sourcesVerified": 374,
+  "locksVerified": 2,
+  "beforeVerified": 24,
+  "outputsVerified": 24,
+  "zipBytes": 439901,
+  "zipSha256": "0739a149bcbeddb383369dc34ee2a4edbf180de1e59432ea9d7fb971d6d53ba7",
+  "provenanceSha256": "89fc78ef3e24ea07d79a629fbb64b29d757398d434b3c6753499dd8eb54c4505",
+  "changed": [
+    {
+      "path": "modules/atlas/boundary/src/generated/surface.js",
+      "beforeBytes": 635840,
+      "afterBytes": 637182,
+      "beforeSha256": "26909f733a18514e5db14ff14053608e65074b0b3332898ccc4336707998def2",
+      "afterSha256": "d5a345d96a96cc1d2b464abf9b58b5adb44da56dc0e33e07f79e43ad19ecc955"
+    }
+  ],
+  "promoted": true,
+  "localProductExecuted": false,
+  "promotedAt": "2026-12-02T00:52:09.042747+00:00"
+}

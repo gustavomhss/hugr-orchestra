@@ -1,7 +1,7 @@
 import { Catalog } from "@orchestra/core/catalog"
 import { Integration } from "@orchestra/core/integration"
 import { Location } from "@orchestra/core/location"
-import { ProjectCopy } from "@orchestra/core/project/copy"
+import { ProjectCopy } from "@orchestra/core/project-copy"
 import { Git } from "@orchestra/core/git"
 import { SessionRunnerModel } from "@orchestra/core/session/runner"
 import { Slug } from "@orchestra/core/util/slug"

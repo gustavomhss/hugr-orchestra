@@ -1,5 +1,6 @@
 //! Program resolution against the child's final PATH (+ PATHEXT on Windows) (C-SPAWN-01, C-SPAWN-03). W03.
 
+use std::cell::LazyCell;
 use std::ffi::{OsStr, OsString};
 use std::io;
 use std::path::{Path, PathBuf};
@@ -44,7 +45,7 @@ pub(super) fn find(
     os: Os,
     probe: impl Fn(&Path) -> io::Result<Entry>,
 ) -> Result<PathBuf, Error> {
-    let exts = extensions(env, os);
+    let exts = LazyCell::new(|| extensions(env, os));
     let (bases, path) = if path::has_separator(program, os) || path::kind(program, os) == Kind::DriveRelative {
         let base = path::join(cwd, program, os).ok_or_else(|| Error::drive_relative_command(program))?;
         (vec![base], None)
@@ -60,8 +61,19 @@ pub(super) fn find(
         }
         (bases, Some(path))
     };
+    let candidates = bases.iter().flat_map(|base| {
+        let as_written = (os == Os::Unix || path::extension(base.as_os_str()).is_some()).then(|| base.to_path_buf());
+        let exts = &exts;
+        // A successful as-written probe never needs to parse PATHEXT or build a suffixed path.
+        let suffixes = std::iter::once_with(move || exts.iter()).flatten();
+        as_written.into_iter().chain(suffixes.map(move |ext| {
+            let mut name = base.as_os_str().to_os_string();
+            name.push(ext);
+            PathBuf::from(name)
+        }))
+    });
     let mut skipped = None;
-    for candidate in bases.iter().flat_map(|base| candidates(base, &exts, os)) {
+    for candidate in candidates {
         let refusal: fn(&OsStr, &Path) -> Error = match probe(&candidate) {
             Err(err) if matches!(err.kind(), io::ErrorKind::NotFound | io::ErrorKind::NotADirectory) => continue,
             Err(err) if err.kind() == io::ErrorKind::PermissionDenied => Error::access_denied,
@@ -117,20 +129,6 @@ fn extensions(env: &[(OsString, OsString)], os: Os) -> Vec<String> {
     };
     let exts = env::get(env, "PATHEXT", os).map_or_else(Vec::new, |v| parse(&v.to_string_lossy()));
     if exts.is_empty() { parse(DEFAULT_PATHEXT) } else { exts }
-}
-
-/// The files `base` may name: itself (on Windows only if it has an extension), then `base` + each extension.
-fn candidates(base: &Path, exts: &[String], os: Os) -> Vec<PathBuf> {
-    let mut out = Vec::with_capacity(exts.len() + 1);
-    if os == Os::Unix || path::extension(base.as_os_str()).is_some() {
-        out.push(base.to_path_buf());
-    }
-    for ext in exts {
-        let mut name = base.as_os_str().to_os_string();
-        name.push(ext);
-        out.push(PathBuf::from(name));
-    }
-    out
 }
 
 /// Windows starts these without a shell (`.bat`/`.cmd` through `cmd.exe`, C-SPAWN-02); anything else is refused.

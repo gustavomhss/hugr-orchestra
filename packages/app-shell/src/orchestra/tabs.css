@@ -31,6 +31,7 @@
 
   [data-orchestra-tabs] {
     flex: 0 1 auto;
+    min-inline-size: 0;
     inline-size: max-content;
     max-inline-size: calc(100% - 33px);
   }
@@ -119,12 +120,14 @@
   }
 
   [data-orchestra-tabs] [data-titlebar-tab-title]:not([contenteditable="true"]) {
+    min-inline-size: 0;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   [data-orchestra-tabs] [data-slot="project-avatar-slot"],
   [data-orchestra-tabs] [data-titlebar-tab-link] > span:first-child {
+    flex: none;
     inline-size: 20px;
     block-size: 20px;
   }
@@ -168,15 +171,21 @@
   }
 
   [data-orchestra-tabs]
-    [data-titlebar-tab]:is(:hover, [data-active="true"])
+    [data-titlebar-tab]:is(:hover, :focus-within, [data-active="true"])
     [data-slot="tab-close"]
     [data-component="icon-button-v2"] {
     opacity: 0.55;
   }
 
-  [data-orchestra-tabs] [data-slot="tab-close"] [data-component="icon-button-v2"]:is(:hover, :focus-visible) {
+  [data-orchestra-tabs] [data-slot="tab-close"] [data-component="icon-button-v2"]:is(:hover, :focus-visible):where(:not(:disabled, [aria-disabled="true"])) {
     background: var(--orchestra-overlay-pressed);
     opacity: 1;
+  }
+
+  @media (hover: none) {
+    [data-orchestra-tabs] [data-slot="tab-close"] [data-component="icon-button-v2"] {
+      opacity: 0.55;
+    }
   }
 
   #orchestra-session-tabs [data-slot="orchestra-tab-controls"] > [data-component="tooltip"] {
@@ -187,7 +196,7 @@
     inline-size: 28px;
     block-size: 28px;
     border-radius: var(--orchestra-radius-sm);
-    color: var(--orchestra-faint);
+    color: var(--orchestra-muted);
   }
 
   [data-orchestra-tabs] [data-titlebar-tab-link]:focus-visible,
@@ -224,10 +233,19 @@
     app-region: no-drag;
   }
 
-  [data-slot="orchestra-theme-toggle"]:hover,
-  [data-slot="orchestra-caffeinate-toggle"]:hover {
+  [data-slot="orchestra-theme-toggle"]:hover:where(:not(:disabled, [aria-disabled="true"])),
+  [data-slot="orchestra-caffeinate-toggle"]:hover:where(:not(:disabled, [aria-disabled="true"])) {
     background: var(--orchestra-overlay-hover);
     color: var(--orchestra-body);
+  }
+
+  [data-slot="orchestra-theme-toggle"]:active:where(:not(:disabled, [aria-disabled="true"])),
+  [data-slot="orchestra-caffeinate-toggle"]:active:where(:not(:disabled, [aria-disabled="true"])) {
+    background: var(--orchestra-overlay-pressed);
+  }
+  :is([data-slot="orchestra-theme-toggle"], [data-slot="orchestra-caffeinate-toggle"]):is(:disabled, [aria-disabled="true"]) {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   [data-slot="orchestra-theme-toggle"]:focus-visible,

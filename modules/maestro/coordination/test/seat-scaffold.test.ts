@@ -17,8 +17,8 @@ async function fixture() {
   return tmpdir({
     init: async (dir) => {
       const root = path.join(dir, "modules/maestro/coordination")
-      // Seat skill trees live in packages/, beside modules/ in the real layout.
-      await fs.mkdir(path.join(dir, "packages"), { recursive: true })
+      // Seat skill trees share the modules/specialists/<id>/skills convention.
+      await fs.mkdir(path.join(dir, "modules/specialists"), { recursive: true })
       await fs.mkdir(path.join(root, "src/seats/prompt"), { recursive: true })
       await fs.mkdir(path.join(root, "src/seats"), { recursive: true })
       const index = path.join(root, "src/seats/index.ts")
@@ -29,7 +29,7 @@ async function fixture() {
 }
 
 function targets(root: string, id = "sample-seat") {
-  return [path.join(root, `src/seats/${id}.ts`), path.join(root, `src/seats/prompt/${id}.txt`), path.resolve(root, "../../../packages", `${id}-specialist`)]
+  return [path.join(root, `src/seats/${id}.ts`), path.join(root, `src/seats/prompt/${id}.txt`), path.resolve(root, "../../../modules/specialists", id)]
 }
 
 async function absent(root: string, id = "sample-seat") {
@@ -182,7 +182,7 @@ describe("seat scaffold transaction", () => {
     const before = await fs.readFile(tmp.extra.index, "utf8")
     const rename = fs.rename
     const fault = spyOn(fs, "rename").mockImplementation(async (from, to) => {
-      if (String(to).endsWith(`${path.sep}sample-seat-specialist${path.sep}skills`)) {
+      if (String(to).endsWith(`${path.sep}sample-seat${path.sep}skills`)) {
         const replacement = `${tmp.extra.index}.replacement`
         await fs.writeFile(replacement, `${before}// concurrent edit\n`)
         await rename(replacement, tmp.extra.index)

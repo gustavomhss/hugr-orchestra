@@ -3,6 +3,7 @@ import { createMemo, createSignal, For, Show } from "solid-js"
 import { useData } from "../../context"
 import { useI18n } from "@orchestra/ui/context/i18n"
 import { BasicTool } from "../basic-tool"
+import { ReadInspectionCard } from "../read-inspection-card"
 import { Icon } from "@orchestra/ui/icon"
 import { Markdown } from "../markdown"
 import { getFilename } from "@orchestra/core/util/path"
@@ -41,16 +42,21 @@ ToolRegistry.register({
           icon="glasses"
           trigger={{
             title: i18n.t("ui.tool.read"),
-            subtitle: props.input.filePath ? getFilename(props.input.filePath) : "",
+            subtitle: typeof props.input.path === "string" ? getFilename(props.input.path) : typeof props.input.filePath === "string" ? getFilename(props.input.filePath) : typeof props.input.ref === "string" ? props.input.ref : "",
             args,
           }}
-        />
+          allowOpenWhilePending
+          hasContent
+          defer={props.deferContent}
+        >
+          <ReadInspectionCard value={props.metadata.read} status={props.status} output={props.output} />
+        </BasicTool>
         <For each={loaded()}>
           {(filepath) => (
             <div data-component="tool-loaded-file">
               <Icon name="enter" size="small" />
               <span>
-                {i18n.t("ui.tool.loaded")} {relativizeProjectPath(filepath, data.directory)}
+                {i18n.t("ui.tool.loaded")} <bdi dir="ltr" title={filepath}>{relativizeProjectPath(filepath, data.directory)}</bdi>
               </span>
             </div>
           )}
@@ -77,6 +83,7 @@ ToolRegistry.register({
             tabIndex={0}
             role="region"
             aria-label={i18n.t("ui.scrollView.ariaLabel")}
+            dir="ltr"
           >
             <Markdown text={props.output!} />
           </div>
@@ -107,6 +114,7 @@ ToolRegistry.register({
             tabIndex={0}
             role="region"
             aria-label={i18n.t("ui.scrollView.ariaLabel")}
+            dir="ltr"
           >
             <Markdown text={props.output!} />
           </div>
@@ -140,6 +148,7 @@ ToolRegistry.register({
             tabIndex={0}
             role="region"
             aria-label={i18n.t("ui.scrollView.ariaLabel")}
+            dir="ltr"
           >
             <Markdown text={props.output!} />
           </div>
@@ -263,7 +272,7 @@ ToolRegistry.register({
       open()
     }
     const navigateKey = (event: KeyboardEvent) => {
-      if (!clickable() || href()) return
+      if (!clickable() || href() || event.defaultPrevented || event.isComposing || event.repeat) return
       if (event.key !== "Enter" && event.key !== " ") return
       event.preventDefault()
       open()
@@ -272,6 +281,7 @@ ToolRegistry.register({
     const trigger = () => (
       <div
         data-component="task-tool-card"
+        aria-busy={running()}
         style={{
           "--task-agent-color": v2Tone(),
           "--task-agent-legacy-color": tone(),
@@ -298,9 +308,9 @@ ToolRegistry.register({
                   </Show>
                 </span>
               </Show>
-              <span data-component="task-tool-title">{title()}</span>
+              <span data-component="task-tool-title" dir="auto" title={title()}>{title()}</span>
               <Show when={subtitle()}>
-                <span data-slot="basic-tool-tool-subtitle">{subtitle()}</span>
+                <span data-slot="basic-tool-tool-subtitle" dir="auto" title={subtitle()}>{subtitle()}</span>
               </Show>
             </div>
           </div>
@@ -369,7 +379,7 @@ ToolRegistry.register({
           </div>
         )}
       >
-        <div data-component="bash-output" dir="ltr">
+        <div data-component="bash-output" dir="ltr" aria-busy={pending()}>
           <div data-slot="bash-copy">
             <TooltipV2 value={copied() ? i18n.t("ui.message.copied") : i18n.t("ui.message.copy")} placement="top">
               <IconButtonV2

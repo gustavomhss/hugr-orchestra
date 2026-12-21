@@ -1,7 +1,7 @@
 /* The Settings theme picker. Swatch colors come from generated/swatches.css. */
 .orchestra-palettes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(112px, 100%), 1fr));
   gap: 8px;
 }
 
@@ -9,8 +9,9 @@
   display: flex;
   min-inline-size: 0;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
   padding: 5px 5px 7px;
+  box-sizing: border-box;
   border: 1px solid var(--orchestra-border-muted);
   border-radius: var(--orchestra-radius-md);
   background: transparent;
@@ -22,24 +23,29 @@
   cursor: pointer;
 }
 
-.orchestra-palettes [role="radio"]:hover {
+.orchestra-palettes [role="radio"]:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-hover);
   color: var(--orchestra-text);
 }
 
 .orchestra-palettes [role="radio"][aria-checked="true"] {
   border-color: var(--orchestra-accent);
+  background: var(--orchestra-overlay-hover);
   box-shadow: inset 0 0 0 1px var(--orchestra-accent);
   color: var(--orchestra-text);
 }
 
+.orchestra-palettes [role="radio"]:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
+}
 .orchestra-palettes [role="radio"]:focus-visible {
   outline: 2px solid var(--orchestra-accent);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 .orchestra-palettes [data-slot="preview"] {
   display: flex;
+  min-inline-size: 0;
   block-size: 52px;
   overflow: hidden;
   border: 1px solid var(--orchestra-border-muted);
@@ -57,6 +63,7 @@
 .orchestra-palettes [data-slot="glass"] {
   display: flex;
   flex: 1;
+  min-inline-size: 0;
   flex-direction: column;
   justify-content: center;
   gap: 5px;
@@ -64,6 +71,7 @@
   border: 1px solid var(--swatch-border);
   border-radius: var(--orchestra-radius-sm);
   background: var(--swatch-glass);
+  box-shadow: inset 0 0 0 1px var(--swatch-border);
 }
 
 .orchestra-palettes [data-slot="glass"] i {
@@ -88,10 +96,10 @@
 }
 
 .orchestra-palettes [data-slot="name"] {
-  overflow: hidden;
+  min-inline-size: 0;
   padding-inline: 2px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
 }
 
 /* The picker spans its Settings row: title and description above, swatches below. */

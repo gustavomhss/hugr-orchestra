@@ -14,14 +14,16 @@ use crate::io::Pipe;
 /// exec (ADR-0005 R9): a terminal drops what nobody read once its session leader exits (macOS).
 pub(in crate::io) fn read(shared: &Arc<Shared>, slot: usize, source: Pipe, pty: bool) -> Result<(), Error> {
     let shared = Arc::clone(shared);
+    let job = move || pump(&shared, slot, File::from(source), pty);
+    if !pty {
+        return cache::start(job);
+    }
     let (running, started) = mpsc::sync_channel(1);
     cache::start(move || {
         let _ = running.send(());
-        pump(&shared, slot, File::from(source), pty);
+        job();
     })?;
-    if pty {
-        let _ = started.recv();
-    }
+    let _ = started.recv();
     Ok(())
 }
 

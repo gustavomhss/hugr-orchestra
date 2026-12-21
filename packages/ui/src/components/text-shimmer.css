@@ -108,6 +108,7 @@
 
   [data-component="text-shimmer"] [data-slot="text-shimmer-char-shimmer"] {
     animation: none !important;
+    opacity: 0 !important;
     color: inherit;
     -webkit-text-fill-color: currentColor;
     background-image: none;
@@ -115,5 +116,16 @@
 
   [data-component="text-shimmer"] [data-slot="text-shimmer-char-base"] {
     opacity: 1 !important;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-component="text-shimmer"] [data-slot="text-shimmer-char-base"] {
+    opacity: 1 !important;
+    transition: none;
+  }
+  [data-component="text-shimmer"] [data-slot="text-shimmer-char-shimmer"] {
+    opacity: 0 !important;
+    animation: none !important;
   }
 }

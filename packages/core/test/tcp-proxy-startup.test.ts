@@ -13,9 +13,13 @@ const it = testEffect(LayerNode.compile(AppProcess.node))
 const HOLD = 'process.stdin.resume();process.stdin.once("end",()=>process.exit(0));'
 type Child = Parameters<typeof TcpProxyStartup.observe>[0]
 
-const worker = (script: string, boundary: (child: Child) => Child = (child) => child) => Effect.gen(function* () {
+const worker = (
+  script: string,
+  boundary: (child: Child) => Child = (child) => child,
+  ...args: string[]
+) => Effect.gen(function* () {
   const processes = yield* AppProcess.Service
-  const child = yield* processes.spawn(ChildProcess.make("node", ["-e", HOLD + script], {
+  const child = yield* processes.spawn(ChildProcess.make("node", ["-e", HOLD + script, "--", ...args], {
     env: BackendToolkitDiagnostics.environment(process.cwd()), stdin: "pipe", forceKillAfter: "2 seconds",
   }))
   const input = yield* Queue.make<Uint8Array, Cause.Done>()
@@ -53,7 +57,11 @@ const bytes = (stream: Child["stdout"]) => stream.pipe(
 
 // Hold the two refusal observations while the real stderr collector finishes. This tests complete-output
 // publication independently of OS scheduling; production never waits for stderr to enrich a refusal.
-const completedStderr = (script: string, boundary: (stream: Child["stderr"]) => Child["stderr"] = (stream) => stream) =>
+const completedStderr = (
+  script: string,
+  boundary: (stream: Child["stderr"]) => Child["stderr"] = (stream) => stream,
+  ...args: string[]
+) =>
   Effect.gen(function* () {
     const ended = yield* Deferred.make<void>()
     const release = yield* Deferred.make<void>()
@@ -62,7 +70,7 @@ const completedStderr = (script: string, boundary: (stream: Child["stderr"]) => 
       stdout: Stream.concat(child.stdout, Stream.never),
       stderr: boundary(child.stderr).pipe(Stream.ensuring(Deferred.succeed(ended, undefined))),
       exitCode: Deferred.await(release).pipe(Effect.andThen(child.exitCode)),
-    }))
+    }), ...args)
     yield* fixture.child.exitCode
     yield* Deferred.await(ended)
     // The stream finalizer signals before observe's onExit records its terminal state.
@@ -76,7 +84,7 @@ it.live("accepts fragmented READY, drains later bytes, and releases the real chi
   const drained = yield* Deferred.make<void>()
   const received = { bytes: 0 }
   const tail = "ignored-after-ready"
-  const fixture = yield* worker(`process.stdout.write("READY\\n");process.stdin.once("data",()=>process.stdout.write(${JSON.stringify(tail)}));`,
+  const fixture = yield* worker(`process.stdout.write("READY\\n");process.stdin.on("data",chunk=>process.stdout.write(chunk));`,
     (child) => ({
       ...child,
       stdout: bytes(child.stdout).pipe(Stream.mapEffect((chunk) => Effect.gen(function* () {
@@ -87,7 +95,7 @@ it.live("accepts fragmented READY, drains later bytes, and releases the real chi
     }))
   yield* fixture.ready
   expect(yield* fixture.child.isRunning).toBe(true)
-  yield* Queue.offer(fixture.input, Buffer.from("continue"))
+  yield* Queue.offer(fixture.input, Buffer.from(tail))
   yield* Deferred.await(drained)
   yield* fixture.ready
   yield* Queue.end(fixture.input)
@@ -97,12 +105,12 @@ it.live("accepts fragmented READY, drains later bytes, and releases the real chi
 it.live("rejects malformed and overlong READY chunks with the same public refusal", () => Effect.gen(function* () {
   expectSpawn(import.meta.path)
   yield* Effect.forEach(["WRONG\n", "READY\nextra"], (frame) => Effect.scoped(Effect.gen(function* () {
-    const fixture = yield* worker(`process.stdout.write(${JSON.stringify(frame)},()=>process.exit(17));`, (child) => ({
+    const fixture = yield* worker("process.stdout.write(process.argv[1],()=>process.exit(17));", (child) => ({
       ...child,
       // Explicitly control the transport chunk; OS pipe reads may otherwise split an overlong write at READY.
       stdout: Stream.fromEffect(child.stdout.pipe(Stream.runCollect, Effect.map((chunks) => Buffer.concat(Array.from(chunks))))),
       exitCode: Effect.never,
-    }))
+    }), frame)
     const denial = yield* Effect.flip(fixture.ready)
     expect(diagnostic(denial)).toMatchObject({ observedPhase: "invalid-ready", readyPrefixBytes: 0 })
     expect(denial.detail).not.toContain(frame)
@@ -197,7 +205,7 @@ it.live("redacts complete credentials split across chunks, including terminal es
   expectSpawn(import.meta.path)
   yield* Effect.forEach(["ghp_" + "x".repeat(36), "ghp_\x1b[31m" + "x".repeat(36) + "\x1b[0m"], (token) =>
     Effect.scoped(Effect.gen(function* () {
-      const denial = yield* completedStderr(`process.stderr.write(${JSON.stringify(token)},()=>process.exit(17));`, bytes)
+      const denial = yield* completedStderr("process.stderr.write(process.argv[1],()=>process.exit(17));", bytes, token)
       const detail = diagnostic(denial)
       expect(detail.stderr).toMatchObject({ state: "eof", overflow: false, redacted: true })
       expect(detail.stderr.text).toBeUndefined()

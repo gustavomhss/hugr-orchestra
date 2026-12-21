@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r25c-correct-responsive-test-outcome",
+  "recordedAt": "2026-12-02T03:57:58.653768+00:00",
+  "status": "STATIC_ONLY_ACTIONS_PENDING",
+  "sourceParent": "41471ff51bc83dc5fad95c7dbb2a0d2e1b8d2bab",
+  "sourceParentTree": "516ddb769cf1ff62663f1221b0d22101aa89f7e6",
+  "productCodeSourceUnchanged": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+  "previousRun": {
+    "runId": 46804356397,
+    "snapshot": "4163a2626b2edb2e362785cd95094347b145b9b4",
+    "status": "FAILED",
+    "passed": 0,
+    "failed": 1,
+    "retries": 0,
+    "evidence": "r25b-scoped-evidence-index.json",
+    "review": "r25b-ui-terminal-independent-review.json"
+  },
+  "change": {
+    "path": "packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts",
+    "beforeSha256": "6fb5583f26940b4367a41af00909ed46a7ee6974e720d6e9460c4fc8159dbcc1",
+    "afterSha256": "7241426c3dd02480403354a37b54e30a1ba33c4879946ecfac69f514997d1e02",
+    "bytes": 11316,
+    "description": "Replace the unsupported bar-height increase assumption with the actual viewport1024x800 outcome; retain the original capture of visible heading/tabs/actions/close, positive body and correct identity. Remove only its now-unused variable and correct the scenario comment.",
+    "cssBasis": {
+      "file": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.css",
+      "minimumBarHeight": 62,
+      "container1050": "horizontal spacing and target widths",
+      "container800": "wrapping is allowed, not guaranteed by window width alone"
+    },
+    "evidenceLimit": "This tests useful reading after desktop resize, not that the investigation bar changes height."
+  },
+  "preserved": [
+    "Original readyView/card/inspector >=0.5",
+    "Natural fallback data-contained=false",
+    "Finalidade/Fatos reading",
+    "Main/body scroll and sticky growth",
+    "Full close button and heading/tabs/actions bounds below actual bar",
+    "Four requested bitmap captures and close/reselect/manifest checks",
+    "Corpus, product, normal helper/spec/protocol/config, budgets/retries/deadlines"
+  ],
+  "staticReview": "r25c-inspector-resize-adjustment-review.json",
+  "independentReview": "r25c-inspector-resize-independent-review.json",
+  "nextRequests": {
+    "types": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "-t",
+        "^app e2e types, including the Lean visual capture spec$"
+      ],
+      "env": {}
+    },
+    "ui": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-inspector.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "performance": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/performance/atlas/atlas-performance.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/performance/playwright.config.ts",
+      "benchmarkRenderer": "current"
+    }
+  },
+  "reusedProofs": {
+    "productTypes": "r25-types-review.json",
+    "appUnit": "r25-appUnit-review.json",
+    "helper": "r25-ui-terminal-independent-review.json",
+    "native": "r23-native-quality-review.json",
+    "boundary": "r24-boundary-review.json"
+  },
+  "scopeRule": "Only the changed E2E program and focal UI are rerun; unchanged product/native scopes keep their source-bound evidence.",
+  "normalPreconditions": [
+    "Complete E2E type program PASS",
+    "Complete corrected inspector case PASS with four real PNGs and cleanup reviewed"
+  ],
+  "normalPerformanceQualification": "NOT_CERTIFIED",
+  "C05": "NOT_VERIFIABLE",
+  "humanSessionsCompleted": 0,
+  "campaign": "IN_PROGRESS_NOT_GRANTED",
+  "mergeDeploy": false,
+  "localProductTestsTypesBuildGenerator": false
+}

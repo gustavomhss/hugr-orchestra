@@ -13,7 +13,7 @@ A procedure you write once and Maestro follows step by step: what to do, in whic
 
 ### Building
 
-One editor, two views of the same document: List and Canvas. The picture shows the "Launch a feature end to end" template.
+One editor, two views of the same document: List and Canvas. The picture shows the "Launch a feature end to end" template. In List and receipt views, step titles, checks, timing and findings retain distinct reading levels; long technical values wrap without changing the workflow's topology.
 
 | Part | What it holds |
 | --- | --- |
@@ -23,18 +23,20 @@ One editor, two views of the same document: List and Canvas. The picture shows t
 | Step: task | Work |
 | Step: review | An independent look |
 | Step: gate | Checks only |
+| Human approval | Pauses for a one-time decision in Maestro’s chat |
 | Check | A command that must exit 0, or a question for a judge model |
 
 - Changes save as you go, into a draft. Only a published version can run, and a run is bound to the version it started with.
 - "Test now" runs one check for up to 60 seconds and shows up to 32 KiB of output.
-- Stored in the project's `authoring.sqlite3`. Nine templates ship with the app.
+- Stored in the project's `authoring.sqlite3`. Five of the nine [templates](workflows.md#templates) can run. The other four require tools that are still unavailable.
 
 ### Running
 
 - Maestro runs a workflow only when you ask. It finds it by id or name through `maestro_workflows`.
 - The start follows the governed rules: a plan revision, a cold review of that plan, your approval (`approve` or `aprovo`), then one dispatch.
 - One seat works through the whole run in one child session you can open and watch.
-- Limits: linear only (no branches), no steps that wait for a human, the app does not start a run on its own.
+- Steps run in order, without branches. Include at least one work step.
+- At a [human approval step](workflows.md#require-a-human-decision), review the one-time permission request in Maestro’s chat. Approving the plan does not answer this request. A rejection, Stop or a 15-minute timeout leaves the step in place. Ask Maestro to resume the task for a fresh request. The step’s checks still apply.
 
 *Example:* ask Maestro to fix the double charge with the bug-fix workflow. The seat gets the reproduce step and nothing else; repair opens only after a test shows the second charge.
 
@@ -49,12 +51,12 @@ The runtime under workflows. It decides whether a step is done by running checks
 
 ### Settling each turn
 
-A run is bound to a session. Each turn, the runner injects the current step into the prompt and narrows the seat's tools to what the step allows. The seat never sees steps ahead. When the turn ends, Relay runs the step's checks:
+A run is bound to a session. On each agent turn, the runner injects the current step into the prompt and narrows the seat's tools to what the step allows. The seat never sees steps ahead. When the turn ends, Relay runs the step's checks:
 
 | Outcome | Ledger event | What happens |
 | --- | --- | --- |
 | Pass | `advance-reveal`, `sprint-complete` | Next step revealed, or sprint complete |
-| Fail | `gate-fail`, `gate-fail-repeat` (same failure unchanged) | The seat works the same step again with the end of each failing command check's output, at most 4 KiB per check, with run parameter values of 8 or more characters redacted. A failed code review is held for Maestro instead. |
+| Fail | `gate-fail`, `gate-fail-repeat` (same failure unchanged) | The seat works the same step again with the end of each failing command check's output, at most 4 KiB per check, with run parameter values of 8 or more characters redacted. Maestro handles failed code reviews. A failed check on a human step waits for you to request a resume. |
 | Budget spent | escalated | Each gate has a retry budget, 3 by default. The next failure after it is spent parks the run as awaiting a human. A release names who and why (natively `owner: <reason>`) and resumes the same gate. Maestro can release from the chat. |
 
 | Check | Behavior |

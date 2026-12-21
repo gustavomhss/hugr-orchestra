@@ -82,7 +82,8 @@ export function SegmentedControlV2(props: SegmentedControlV2Props) {
       root.querySelectorAll<HTMLButtonElement>(`button[data-slot="segmented-control-v2-item"]`),
     ).filter((b) => !b.disabled)
     const i = buttons.indexOf(from)
-    const next = buttons[i + direction]
+    if (i < 0 || buttons.length < 2) return
+    const next = buttons[(i + direction + buttons.length) % buttons.length]
     next?.focus()
   }
 
@@ -106,6 +107,7 @@ export function SegmentedControlV2(props: SegmentedControlV2Props) {
         {...rest}
         ref={assignRef}
         role="group"
+        aria-disabled={local.disabled || undefined}
         data-component="segmented-control-v2"
         data-slot="segmented-control-v2"
         classList={{
@@ -157,15 +159,15 @@ export function SegmentedControlItemV2(props: SegmentedControlItemV2Props) {
 
   const onKeyDown: JSX.EventHandlerUnion<HTMLButtonElement, KeyboardEvent> = (e) => {
     invokeButtonHandler(local.onKeyDown, e)
-    if (e.defaultPrevented || disabled()) return
+    if (e.defaultPrevented || disabled() || e.isComposing || e.altKey || e.ctrlKey || e.metaKey) return
     const t = e.currentTarget
 
     if (e.key === "ArrowRight") {
       e.preventDefault()
-      ctx.focusNext(t, 1)
+      ctx.focusNext(t, t.matches(":dir(rtl)") ? -1 : 1)
     } else if (e.key === "ArrowLeft") {
       e.preventDefault()
-      ctx.focusNext(t, -1)
+      ctx.focusNext(t, t.matches(":dir(rtl)") ? 1 : -1)
     }
 
     // accessibility stuff
@@ -202,7 +204,7 @@ export function SegmentedControlItemV2(props: SegmentedControlItemV2Props) {
       onClick={onClick}
       onKeyDown={onKeyDown}
     >
-      <span data-slot="segmented-control-v2-item-label">{local.children}</span>
+      <span data-slot="segmented-control-v2-item-label" dir="auto" title={typeof local.children === "string" ? local.children : undefined}>{local.children}</span>
     </button>
   )
 }

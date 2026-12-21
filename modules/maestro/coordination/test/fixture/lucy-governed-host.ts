@@ -56,7 +56,7 @@ export const scripted: {
 export const execution = { resume: (id: SessionSchema.ID) => Effect.suspend(() => child.resume(id)) } as unknown as SessionExecution.Interface
 
 export function reviewSkills() {
-  const root = path.resolve(import.meta.dir, "../../../../../packages/lucy-specialist/skills")
+  const root = path.resolve(import.meta.dir, "../../../../../modules/specialists/lucy/skills")
   const skill = (name: string, file: string) => ({ name, location: AbsolutePath.make(path.join(root, file)), content: "Procedure." })
   return [
     skill("lucy-review", "lucy-review/SKILL.md"),

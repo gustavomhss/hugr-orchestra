@@ -119,6 +119,7 @@
     &.clickable {
       cursor: pointer;
       text-decoration: underline;
+      text-underline-offset: 3px;
       transition: color 0.15s ease;
 
       &:hover {
@@ -222,7 +223,7 @@
     justify-content: center;
     flex-shrink: 0;
     color: var(--v2-text-text-faint);
-    margin-left: auto;
+    margin-inline-start: auto;
     opacity: 0;
     transition:
       opacity 0.15s ease,
@@ -246,7 +247,7 @@
   }
 
   &:hover,
-  &:focus-visible {
+  &:focus-within {
     border-color: var(--border-weak-base, rgba(255, 255, 255, 0.08));
     background: color-mix(in srgb, var(--background-stronger) 88%, transparent);
 
@@ -315,7 +316,7 @@ body[data-new-layout] {
     }
 
     &:hover,
-    &:focus-visible {
+    &:focus-within {
       border-color: transparent;
       background: transparent;
 
@@ -354,5 +355,19 @@ body:not([data-new-layout]) {
     [data-slot="basic-tool-tool-subtitle"] {
       color: var(--text-strong);
     }
+  }
+}
+
+@media (hover: none) {
+  [data-component="task-tool-card"] [data-component="task-tool-action"] {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-component="task-tool-card"],
+  [data-component="task-tool-card"] [data-component="task-tool-action"],
+  [data-component="tool-trigger"] [data-slot="basic-tool-tool-subtitle"].clickable {
+    transition: none;
   }
 }

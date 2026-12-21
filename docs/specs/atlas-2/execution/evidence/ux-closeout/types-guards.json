@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "verificationDate": "2026-12-04",
+  "evidenceBasis": "Previously collected GitHub API metadata, completed job logs, and full-history read-only Git/blob comparisons. No new remote collection, workflow dispatch, GitHub mutation, or local tests were used to assemble this receipt.",
+  "source": {
+    "sha": "e3c461cf1f5ccd40c8b4980f702664f4dec805a0",
+    "tree": "8be199835a70451ec90258b6b8a485b7f0871ef9",
+    "localEquivalentCommitAbbrev": "e727742b",
+    "treeEqualityVerified": true,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/commit/e3c461cf1f5ccd40c8b4980f702664f4dec805a0"
+  },
+  "types": {
+    "runId": 47364935554,
+    "jobId": 145152048939,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47364935554/job/145152048939",
+    "conclusion": "success",
+    "runner": "ubuntu-24.04",
+    "runAttempt": 1,
+    "snapshot": {
+      "sha": "e6c1913f18b5193d659e7849ae41b2258973da45",
+      "parent": "e3c461cf1f5ccd40c8b4980f702664f4dec805a0",
+      "directParentVerified": true,
+      "onlyChangedPath": ".ci-run.json",
+      "checkoutShaVerifiedInLog": true
+    },
+    "request": {
+      "package": "app",
+      "packageSelector": "packages/app",
+      "directory": "packages/app-shell",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts",
+        "--timeout",
+        "600000",
+        "-t",
+        "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$"
+      ],
+      "env": {}
+    },
+    "executed": 1,
+    "passed": 1,
+    "failed": 0,
+    "filtered": 2,
+    "files": 1,
+    "durationSeconds": 146.56,
+    "packages": [
+      "schema",
+      "core",
+      "client",
+      "server",
+      "app-shell",
+      "session-ui",
+      "ui"
+    ],
+    "e2eTypesIncluded": true,
+    "e2eEvidence": [
+      "$ bun run typecheck:e2e && tsgo -b",
+      "$ tsgo -p e2e/tsconfig.json"
+    ],
+    "resultLine": "(pass) combined Schema/Core/Client/Server/app/session-ui/ui types in CI [146260.50ms]",
+    "cleanup": {
+      "jobId": 145154499435,
+      "conclusion": "success"
+    },
+    "omni": {
+      "qualification": "NOT_APPLICABLE",
+      "reason": "Focused run: no declaring test ran; no Omni spawn or delegation. This run proves nothing about Omni."
+    }
+  },
+  "pullRequests": {
+    "1836": {
+      "head": "e3c461cf1f5ccd40c8b4980f702664f4dec805a0",
+      "baseBranch": "dev",
+      "baseSha": "ac4f726cc3e2157615347f20d0c49b3b79126645",
+      "baseAndHeadVerifiedInRunPullRequests": true,
+      "syntheticMergeSha": "c6147022be3429cb4e24863ee21a36215a6d6978",
+      "syntheticMergeVerifiedInLog": true,
+      "guards": {
+        "runId": 47365445701,
+        "jobId": 145153892529,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47365445701/job/145153892529",
+        "conclusion": "success",
+        "baseInLog": "origin/dev",
+        "rules": 78,
+        "changedPaths": 1238,
+        "gates": 0,
+        "errors": 0,
+        "warnings": 184,
+        "warningCategories": {
+          "binary-added": 138,
+          "large-file": 28,
+          "dep-new-added": 2,
+          "test-timeout-raised": 16
+        },
+        "warningReasons": {
+          "binary-added": "All 138 paths are archived evidence under docs/specs/atlas-2/execution/evidence/.",
+          "large-file": "All 28 paths are archived evidence under docs/specs/atlas-2/execution/evidence/; threshold is >1 MB.",
+          "dep-new-added": [
+            {
+              "path": "modules/atlas/boundary/package.json:66",
+              "kind": "devDependencies",
+              "dependency": "typescript",
+              "version": "catalog:"
+            },
+            {
+              "path": "packages/app-shell/package.json:41",
+              "kind": "devDependencies",
+              "dependency": "@orchestra/atlas-boundary",
+              "version": "workspace:*"
+            }
+          ],
+          "test-timeout-raised": "16 timeout locations >=10 seconds in existing campaign qualification specs, including the new native project-switch proof; warnings are not gate findings."
+        },
+        "rulesWeakenedForThisResult": false
+      },
+      "atlasGuard": {
+        "runId": 47365445634,
+        "jobId": 145153892595,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47365445634/job/145153892595",
+        "conclusion": "success",
+        "qualification": "NO_OP",
+        "reason": "No Own-anchored path changed; nothing to guard.",
+        "functionalGuardExecuted": false,
+        "newOwnContractProof": false
+      }
+    },
+    "1872": {
+      "head": "e3c461cf1f5ccd40c8b4980f702664f4dec805a0",
+      "baseBranch": "atlas-ux-redesign",
+      "baseSha": "0a4c8a502257e982f0757c91244a2b05e31146f1",
+      "syntheticMergeSha": "8f2cd163385360fad3e925b4b13a1ba09fa9ef6f",
+      "guards": {
+        "runId": 47364897541,
+        "jobId": 145151910986,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47364897541/job/145151910986",
+        "conclusion": "success",
+        "baseInLog": "origin/atlas-ux-redesign",
+        "rules": 78,
+        "changedPaths": 26,
+        "gates": 0,
+        "errors": 0,
+        "warnings": 1,
+        "warningCategories": {
+          "test-timeout-raised": 1
+        },
+        "warningReason": "Timeout >=10 seconds in the new native project-switch proof.",
+        "warningLocation": "packages/app-shell/e2e/orchestra/atlas-native-project-switch.spec.ts:15",
+        "rulesWeakenedForThisResult": false
+      },
+      "atlasGuard": {
+        "runId": 47364897665,
+        "jobId": 145151912957,
+        "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47364897665/job/145151912957",
+        "conclusion": "success",
+        "qualification": "NO_OP",
+        "reason": "No Own-anchored path changed; nothing to guard.",
+        "functionalGuardExecuted": false,
+        "newOwnContractProof": false
+      }
+    }
+  },
+  "composition": {
+    "fullGitHistoryAvailable": true,
+    "ancestorRelationsPreviouslyVerified": [
+      {
+        "ancestor": "3244dda728aba49cdc33338450d74ed4404ea0ac",
+        "descendant": "0a4c8a502257e982f0757c91244a2b05e31146f1",
+        "isAncestor": true
+      },
+      {
+        "ancestor": "b612c570fe8fd4127f2d81c2f6334eefd5a0313d",
+        "descendant": "0a4c8a502257e982f0757c91244a2b05e31146f1",
+        "isAncestor": true
+      },
+      {
+        "ancestor": "ac4f726cc3e2157615347f20d0c49b3b79126645",
+        "descendant": "0a4c8a502257e982f0757c91244a2b05e31146f1",
+        "isAncestor": true
+      },
+      {
+        "ancestor": "ac4f726cc3e2157615347f20d0c49b3b79126645",
+        "descendantLocalAbbrev": "e727742b",
+        "isAncestor": true
+      },
+      {
+        "ancestor": "b612c570fe8fd4127f2d81c2f6334eefd5a0313d",
+        "descendantLocalAbbrev": "e727742b",
+        "isAncestor": true
+      }
+    ],
+    "localCandidateHasExactFinalSourceTree": true,
+    "integrationConclusion": "R36 and the prior PR1836 head are already included; current dev is an ancestor. The integration pointer can advance without a content merge or conflict-resolution change.",
+    "deltaAgainstDev": {
+      "changedPaths": 1238,
+      "docs": 916,
+      "other": 322,
+      "otherByteIdenticalToR36": 246,
+      "otherChangedAfterR36": 76,
+      "postR36WithinCampaignDelta": {
+        "packages/app-shell": 75,
+        "bun.lock": 1
+      }
+    },
+    "lockfileReason": "The remaining bun.lock difference from R36 is the cross-spawn catalog/override update to 7.1.2 inherited from current dev.",
+    "backendReuse": {
+      "qualifiedR36Source": "3244dda728aba49cdc33338450d74ed4404ea0ac",
+      "reason": "Among the Atlas campaign delta against dev, no additional Atlas backend/native boundary/Schema/Protocol/Core/Server product delta exists after R36. Repeating the complete backend suite solely for the integration pointer change adds no new composition coverage; final UI, combined types, native continuity and base-dev guards cover the changed surface.",
+      "recordedGates": [
+        {
+          "name": "R36 final-server",
+          "runId": 47198388211,
+          "jobId": 144582826928,
+          "recordedConclusion": "success"
+        },
+        {
+          "name": "R36 final-page",
+          "runId": 47198388315,
+          "jobId": 144582827858,
+          "recordedConclusion": "success"
+        },
+        {
+          "name": "R36 final-atlas",
+          "runId": 47198385752,
+          "jobId": 144582817767,
+          "recordedConclusion": "success"
+        }
+      ],
+      "recordPath": "docs/specs/atlas-2/execution/evidence/r36/qualification/candidate-gates.json",
+      "evidenceStatus": "Previously inspected immutable qualification record; these historical runs were not rerun or newly fetched to assemble this receipt."
+    },
+    "historicalFullSuite": {
+      "runId": 46547155474,
+      "conclusion": "failure",
+      "successfulJobs": 91,
+      "failedJobs": 7,
+      "totalJobs": 98,
+      "recordPath": "docs/specs/atlas-2/execution/evidence/qualification.json",
+      "disposition": "Previously documented fixes received scoped requalification. The historical full workflow remains failed; this receipt does not relabel it or claim a new full-suite pass."
+    }
+  },
+  "limits": [
+    "UI, native journeys and final screenshot inspection are tracked separately and are not qualified by this receipt.",
+    "NO_OP Atlas guards are change-detection results, not fresh functional Own-snapshot execution.",
+    "No human acceptance, installed Desktop qualification, dev merge, release or deployment is inferred."
+  ]
+}

@@ -5,6 +5,8 @@
 ![macOS, Windows, Linux](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-informational)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
+Working on the code? Start with the [repository map](docs/architecture/source-paths.md), the [skill catalog](docs/architecture/skills.md), or [build and contribution instructions](CONTRIBUTING.md).
+
 **A team of AI agents for software work, led by one agent you talk to.**
 
 You describe the task to Maestro. Maestro plans it, hands each piece to a specialist agent, checks what comes back and asks you before anything lands. It runs on your machine, in your repository, on your Claude subscription or any of about 30 model providers.
@@ -14,7 +16,7 @@ You describe the task to Maestro. Maestro plans it, hands each piece to a specia
   <img src="docs/images/readme/flow-light.png" alt="You talk to Maestro, which sends questions to the research seat, plans to the product and architecture seat, briefs to the backend seat and cold reviews to the code review seat; the backend seat's pull request and evidence go to the project board and merge queue, which moves cards from Intake through Building, Review, Queued and Bundle to Shipped.">
 </picture>
 
-Early release, builds not code signed yet. [Maturity and limits](docs/guides/limits.md) says what is not built.
+Early release. Desktop macOS 0.3.9 builds are signed and notarized; Windows installers are unsigned. [Maturity and limits](docs/guides/limits.md) says what is not built.
 
 ## Why Orchestra
 
@@ -56,22 +58,22 @@ The [getting started guide](docs/guides/getting-started.md) covers the first fiv
 
 | Part | What it does | Read more |
 | --- | --- | --- |
-| Agents | Maestro plus product and architecture, backend, research and meeting copilot seats | [Agents](docs/guides/agents.md), [Maestro](docs/guides/maestro.md) |
+| Agents | Maestro plus product and architecture, backend, research, code review and meeting copilot seats | [Agents](docs/guides/agents.md), [Maestro](docs/guides/maestro.md) |
 | Workflows and Relay | Procedures you write once; each step opens only after its checks pass, and every outcome is ledgered | [Workflows and Relay](docs/guides/relay.md), [running workflows](docs/guides/workflows.md) |
 | Coordination | Project board, checks and merge queue, Guardrails | [Coordination](docs/guides/coordination.md), [merge queue](docs/guides/merge-queue.md) |
 | Context | Continuity (early summaries, masking, recall) and Lean (shorter tool output) | [Context](docs/guides/context.md) |
 | Tools | Built-in tools, MCP Dock, toolkit, skills, plugins and hooks | [Tools](docs/guides/tools.md), [skills](docs/guides/skills.md), [hooks](docs/guides/hooks.md) |
 | Atlas | Project knowledge versioned in git, and what each task cost | [Atlas](docs/guides/atlas.md) |
 | Omni | Native layer that owns every child process tree | [Omni](docs/guides/omni.md) |
-| Models | About 30 providers, or Claude Code on your subscription | [Models and engines](docs/guides/models.md), [Claude mode](docs/guides/claude-mode.md) |
+| Models | About 30 providers, or Plugin Mode with Claude Code, Gemini and GLM; Gemini/GLM setup covers Linux source/server builds | [Models and engines](docs/guides/models.md), [Claude Code](docs/guides/claude-mode.md), [Gemini](docs/guides/gemini-plugin-mode.md), [GLM](docs/guides/plugin-mode.md) |
 | Architecture and security | Layers, sessions, sandbox, interfaces (desktop, CLI, ACP, HTTP API) and the security model | [Architecture and security](docs/guides/architecture.md), [permissions](docs/guides/permissions.md) |
 
 When something fails: [desktop startup](docs/guides/desktop-startup.md), [app error messages](docs/guides/app-error-messages.md), [config errors](docs/guides/config-errors.md), [MCP and CLI failures](docs/guides/mcp-and-cli-failures.md). Every guide is listed in [`docs/guides`](docs/guides/README.md).
 
 ## Limits today
 
-- Five seats (frontend, code review, security review, documentation, process audit) have a prompt but no skill tree yet.
-- Builds are unsigned: the system asks before the first launch, and unsigned macOS builds do not update in place.
+- Maestro can assign frontend and documentation changes to scoped writers. Security and process audits are read-only. Only the code review seat records governed reviews.
+- Windows installers are unsigned. Desktop macOS 0.3.9 is signed and notarized on both architectures; upgrading from an older unsigned macOS build requires a manual installation of the first signed release.
 - Workflows are linear, and steps that wait for a human cannot run yet.
 
 The full list is in [Maturity and limits](docs/guides/limits.md).
@@ -87,15 +89,15 @@ npm install -g @humanguardrail/cli
 Upgrade the command line with `orchestra upgrade`. The desktop app updates in place on Windows, AppImage and signed macOS builds; elsewhere it links to the new release.
 
 <details>
-<summary>Desktop files and the first launch of an unsigned build</summary>
+<summary>Desktop files, signing and first launch</summary>
 
 | System | File | First launch |
 | --- | --- | --- |
-| macOS | `orchestra-desktop-mac-arm64.dmg` (Apple silicon), `orchestra-desktop-mac-x64.dmg` (Intel) | System Settings › Privacy & Security › Open Anyway. It can take up to a minute while the system checks the app. |
-| Windows | `orchestra-desktop-win-x64.exe` (Intel/AMD), `orchestra-desktop-win-arm64.exe` (Windows on ARM) | More info › Run anyway on the SmartScreen prompt. |
+| macOS | `orchestra-desktop-mac-arm64.dmg` (Apple silicon), `orchestra-desktop-mac-x64.dmg` (Intel) | Desktop 0.3.9 is signed and notarized. Verify the release and its checksum before installation; an unexpected signature or Gatekeeper failure warrants investigation. |
+| Windows | `orchestra-desktop-win-x64.exe` (Intel/AMD), `orchestra-desktop-win-arm64.exe` (Windows on ARM) | The unsigned installer may trigger SmartScreen. Verify the release and its checksum before deciding whether to proceed. |
 | Linux | `orchestra-desktop-linux-x86_64.AppImage`, plus `.deb` (`amd64`) and `.rpm` (`x86_64`) | No signature check. |
 
-Each release attaches `SHA256SUMS`. Unsigned macOS, `.deb` and `.rpm` installs upgrade by installing the new release over the old one.
+Each release attaches `SHA256SUMS`. Older unsigned macOS builds must be upgraded manually to the first signed release. `.deb` and `.rpm` installs upgrade by installing the new release over the old one.
 
 </details>
 

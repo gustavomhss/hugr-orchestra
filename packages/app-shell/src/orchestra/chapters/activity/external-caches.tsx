@@ -98,7 +98,7 @@ export function ActivityExternalCaches(props: { query: string }) {
               fallback={<p role="status">{language.t("orchestra.monitor.externalEmpty")}</p>}
             >
               <Show when={shown().length > 0} fallback={<p role="status">{language.t("orchestra.monitor.filterMiss")}</p>}>
-                <div class="activity-table-scroll">
+                <div class="activity-table-scroll" tabIndex={0} role="region" aria-label={language.t("orchestra.monitor.externalTitle")}>
                   <table class="activity-table">
                     <thead>
                       <tr>
@@ -111,8 +111,8 @@ export function ActivityExternalCaches(props: { query: string }) {
                       <For each={shown()}>
                         {(row) => (
                           <tr>
-                            <td>{row.name}</td>
-                            <td>{row.owner}</td>
+                            <td><bdi title={row.name}>{row.name}</bdi></td>
+                            <td><bdi>{row.owner}</bdi></td>
                             <td>
                               {row.logical
                                 ? language.t("orchestra.monitor.bytes", { count: row.logical.bytes })

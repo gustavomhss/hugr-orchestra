@@ -17,7 +17,9 @@ export function SessionPermissionDock(props: {
   const language = useLanguage()
   const sync = useSync()
 
+  const workflow = () => props.request.permission === "workflow_approval" && props.request.metadata?.nativeSafety === true
   const toolTitle = () => {
+    if (workflow()) return language.t("orchestra.workflows.type.human")
     const key = `settings.permissions.tool.${props.request.permission}.title`
     const value = language.t(key as Parameters<typeof language.t>[0])
     if (value === key) return props.request.permission
@@ -34,14 +36,14 @@ export function SessionPermissionDock(props: {
   // The seat that asked is the owner of the request's session; a subagent's request names the subagent.
   const askedBy = () => agentLabel(sync().data.session.find((item) => item.id === props.request.sessionID)?.agent)
 
-  // A Relay hook's Ask carries the hook's own words, and each one takes a live reply, so it offers no "always".
-  const hookAsk = () => props.request.metadata?.action === "relay_hook"
-  const hookMessage = () => {
+  // Each Relay approval needs a fresh reply, even when other requests may be remembered.
+  const relayAsk = () => workflow() || props.request.metadata?.action === "relay_hook"
+  const relayMessage = () => {
     const message = props.request.metadata?.message
-    return hookAsk() && typeof message === "string" ? message : ""
+    return relayAsk() && typeof message === "string" ? message : ""
   }
 
-  const scope = () => (hookAsk() ? undefined : alwaysScope(props.request.always))
+  const scope = () => (relayAsk() ? undefined : alwaysScope(props.request.always))
 
   return (
     <DockPrompt
@@ -59,7 +61,7 @@ export function SessionPermissionDock(props: {
           <Button variant="ghost" size="normal" data-action="prompt-stop-run" onClick={() => props.onStop()}>
             {language.t("orchestra.chat.stop")}
           </Button>
-          <div data-slot="permission-footer-actions">
+          <div data-slot="permission-footer-actions" aria-busy={props.responding}>
             <Button variant="ghost" size="normal" onClick={() => props.onDecide("reject")} disabled={props.responding}>
               {language.t("ui.permission.deny")}
             </Button>
@@ -89,10 +91,10 @@ export function SessionPermissionDock(props: {
         )}
       </Show>
 
-      <Show when={hookMessage()}>
+      <Show when={relayMessage()}>
         <div data-slot="permission-row">
           <span data-slot="permission-spacer" aria-hidden="true" />
-          <div data-slot="permission-hint">{hookMessage()}</div>
+          <div data-slot="permission-hint" dir="auto">{relayMessage()}</div>
         </div>
       </Show>
 
@@ -112,7 +114,7 @@ export function SessionPermissionDock(props: {
             <div data-slot="permission-patterns">
               <For each={props.request.patterns}>
                 {(pattern) => (
-                  <code class="text-12-regular text-text-base break-all whitespace-pre-wrap">{pattern}</code>
+                  <code dir="ltr" class="text-12-regular text-text-base whitespace-pre-wrap [overflow-wrap:anywhere]">{pattern}</code>
                 )}
               </For>
             </div>

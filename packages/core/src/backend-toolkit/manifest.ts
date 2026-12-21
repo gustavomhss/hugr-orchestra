@@ -1,6 +1,7 @@
 export * as BackendToolkitManifest from "./manifest"
 
 import type { PinnedArtifact } from "../pinned-artifact"
+import type { ToolkitRuntime } from "../toolkit/runtime"
 import type { Floor, TargetId } from "./target"
 import { ENGINES } from "./packs"
 import go from "./runtimes/go"
@@ -41,11 +42,9 @@ export type Runtime = {
   readonly license: string
   readonly upstream: string
   /** Measured host floor per target (F5.4): what the interpreter or toolchain itself needs. */
-  readonly floor?: Readonly<Partial<Record<TargetId, Floor>>>
+  readonly floor?: Readonly<Partial<Record<ToolkitRuntime.TargetId, Floor>>>
   /** Per target: the pinned archive and the install-relative interpreter, e.g. `bin/node` or `python.exe`. */
-  readonly targets: Readonly<
-    Record<TargetId, { readonly artifact: PinnedArtifact.Artifact; readonly executable: string }>
-  >
+  readonly targets: Readonly<Record<TargetId, ToolkitRuntime.Pin> & Partial<Record<"win32-arm64", ToolkitRuntime.Pin>>>
 }
 
 /** An engine that runs on a private runtime; every byte of its own install is pinned. */

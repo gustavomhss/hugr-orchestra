@@ -11,8 +11,8 @@ import { SessionStore } from "./session/store"
 import { Wildcard } from "./util/wildcard"
 import { PermissionSaved } from "./permission/saved"
 
+export { PermissionSaved } from "./permission/saved"
 export { Effect, Rule, Ruleset } from "@orchestra/schema/permission"
-export { PermissionSaved }
 const missingAgentPermissions: Permission.Ruleset = [{ action: "*", resource: "*", effect: "deny" }]
 
 export const ID = Permission.ID

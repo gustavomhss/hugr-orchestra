@@ -202,6 +202,9 @@ export function PromptInputV2(props: PromptInputV2Props) {
           />
           <Show when={!props.controller.value()}>
             <div
+              data-slot="prompt-input-v2-placeholder"
+              dir="auto"
+              style={{ "text-align": "match-parent" }}
               class="pointer-events-none absolute inset-x-0 top-0 px-4 pt-4 text-[13px] font-[440] leading-5 text-v2-text-text-faint"
               classList={{ "font-mono!": state.mode === "shell" }}
             >
@@ -403,14 +406,15 @@ export function PromptInputV2Attachments(props: {
                     path={comment.path}
                     selection={comment.selection}
                     active={comment.key === props.activeCommentID}
-                    onClick={() => props.onCommentClick?.(comment)}
+                    onClick={props.onCommentClick ? () => props.onCommentClick?.(comment) : undefined}
                   />
                 </TooltipV2>
                 <button
                   type="button"
+                  data-slot="prompt-attachment-remove"
                   onClick={() => props.onCommentRemove?.(comment)}
-                  class="absolute -top-1 -end-1 size-4 rounded-full bg-v2-icon-icon-muted outline-solid outline-1 outline-v2-icon-icon-contrast flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                  aria-label={props.removeLabel}
+                  class="absolute -top-1 -end-1 size-4 rounded-full bg-v2-icon-icon-muted outline-solid outline-1 outline-v2-icon-icon-contrast flex items-center justify-center transition-opacity"
+                  aria-label={`${props.removeLabel}: ${comment.path}`}
                 >
                   <IconV2 name="outline-xmark" class="text-v2-icon-icon-contrast" />
                 </button>
@@ -432,7 +436,16 @@ export function PromptInputV2Attachments(props: {
                     <img
                       src={attachment.blob.url}
                       alt={attachment.filename}
-                      class="w-[58px] h-[46px] rounded-[6px] object-cover"
+                      title={attachment.filename}
+                      role={props.onAttachmentClick ? "button" : undefined}
+                      tabIndex={props.onAttachmentClick ? 0 : undefined}
+                      class="w-[58px] h-[46px] rounded-[6px] object-cover focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-v2-border-border-focus"
+                      onKeyDown={(event) => {
+                        if (!props.onAttachmentClick || event.defaultPrevented || event.isComposing) return
+                        if (event.key !== "Enter" && event.key !== " ") return
+                        event.preventDefault()
+                        if (!event.repeat) props.onAttachmentClick(attachment)
+                      }}
                       onClick={() => props.onAttachmentClick?.(attachment)}
                     />
                     <div class="absolute inset-0 rounded-[6px] shadow-[inset_0_0_0_0.5px_var(--v2-border-border-base)] pointer-events-none" />
@@ -440,9 +453,10 @@ export function PromptInputV2Attachments(props: {
                 </TooltipV2>
                 <button
                   type="button"
+                  data-slot="prompt-attachment-remove"
                   onClick={() => props.onAttachmentRemove(attachment)}
-                  class="absolute -top-1 -end-1 size-4 rounded-full bg-v2-icon-icon-muted outline-solid outline-1 outline-v2-icon-icon-contrast flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                  aria-label={props.removeLabel}
+                  class="absolute -top-1 -end-1 size-4 rounded-full bg-v2-icon-icon-muted outline-solid outline-1 outline-v2-icon-icon-contrast flex items-center justify-center transition-opacity"
+                  aria-label={`${props.removeLabel}: ${attachment.filename}`}
                 >
                   <IconV2 name="outline-xmark" class="text-v2-icon-icon-contrast" />
                 </button>

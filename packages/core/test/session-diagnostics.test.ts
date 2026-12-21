@@ -78,6 +78,19 @@ const call = (includeChildren = true) => ({ sessionID: root, ...toolIdentity,
   call: { type: "tool-call" as const, id: "diagnostics-call", name: SessionDiagnosticsTool.name, input: { includeChildren } } })
 
 describe("native session diagnostics", () => {
+  it.effect("reconciles mixed attribution coverage per turn without exposing extra fields", () => Effect.gen(function* () {
+    yield* setup
+    const detail = { component: "messages" as const, input: 14, output: 7, cacheRead: 3, cacheWrite: 1 }
+    yield* assistant(1)
+    yield* assistant(2, { attribution: [detail] })
+    yield* assistant(3, { attribution: [{ ...detail, input: 15 }] })
+    yield* assistant(4, { attribution: [detail], usageKnown: false })
+    const summary = yield* SessionDiagnostics.collect({ sessionID: root, scope })
+    expect(summary?.accounting.attribution).toEqual([
+      detail, { component: "unattributed", input: 28, output: 14, cacheRead: 6, cacheWrite: 2 },
+    ])
+  }))
+
   it.effect("separates known, unknown and estimated accounting and never returns transcript content", () => Effect.gen(function* () {
     yield* setup
     yield* assistant(1)

@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "kind": "r31-native-attempt2-evidence-review",
+  "result": "BLOCKED_OR_PARTIAL",
+  "evidenceIntegrity": "PASS",
+  "sourceCommit": "5469a22126d9cdfae01660fb3ccda928e141fd57",
+  "snapshot": "2969f26f95dc0438e6050d0547dafc1cc589e04a",
+  "runs": {
+    "native": {
+      "id": 47011553078,
+      "conclusion": "failure",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47011553078",
+      "mainJobId": 143930427228
+    },
+    "types": {
+      "id": 47011559139,
+      "snapshot": "25b8122cd3fffe510b508c4ff3e7e4baa6387263",
+      "conclusion": "success",
+      "pass": 1,
+      "fail": 0,
+      "filteredOut": 2,
+      "mainJobId": 143930447458
+    }
+  },
+  "sourceBinding": {
+    "uiCompareVerified": true,
+    "aheadBy": 1,
+    "behindBy": 0,
+    "onlyChangedPath": ".ci-run.json",
+    "requestGitBlob": "b0e90c3f74c434de19fe0aef89e32d838b3c76f2"
+  },
+  "artifact": {
+    "id": 15675789539,
+    "bytes": 17289742,
+    "sha256": "7354f222980d9b724c051b00d3a0c5681063dee41551bcd7488d5de71af54694",
+    "memberCount": 49,
+    "crc": "PASS",
+    "localPath": "/workspace/scratch/e5f14cf0a24f/atlas-r31-native-attempt2.zip"
+  },
+  "runtime": {
+    "stats": {
+      "startTime": "2026-12-03T01:28:15.353Z",
+      "duration": 674031.952,
+      "expected": 0,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "workers": 1,
+    "repeatEach": 1,
+    "retries": 0,
+    "bundle": "production"
+  },
+  "receipt": {
+    "canonicalLocalPath": "/workspace/scratch/e5f14cf0a24f/r31-native-attempt2-ui-receipt-canonical.json",
+    "bytes": 17356,
+    "sha256": "5f87e697ad1d013463a41355f782370b6d3db4133d9a2fb066155d2384cbedbd",
+    "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-native-fin-2f09f-paration-production-channel-chromium/atlas-native-t2-preparation.json",
+    "state": "blocked-or-partial",
+    "errors": [
+      "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts:226:14\n    at /home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts:224:5"
+    ],
+    "logReceipt": {
+      "localPath": "/workspace/scratch/e5f14cf0a24f/r31-native-attempt2-ui-receipt.json",
+      "bytes": 14022,
+      "sha256": "c42641732660f592440afd6f9c5b0f1e49233eb7923f95ef929e095177847c4c",
+      "source": "Exact compact stdout marker; formatting differs from canonical pretty ZIP receipt",
+      "semanticEquality": true
+    }
+  },
+  "achieved": {
+    "newEvaluationProjectionPublished": true,
+    "snapshotBoundToNativeUI": true,
+    "sixCorpusObjectsEnumerated": true,
+    "c05Qualification": "VERIFIED_ZERO_IN_NEW_EVALUATION_STORE_ONLY",
+    "corpus": [
+      {
+        "caseId": "C01",
+        "path": "packages/server/src/handlers/atlas.ts",
+        "purpose": "Atender chamadas Atlas no Location do projeto.",
+        "caseType": "nome técnico",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+        "basis": "Accepted BASE corpus; runtime binding pending",
+        "objectId": "packages/server/src/handlers/atlas.ts",
+        "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+        "manifestId": "3a3efaf989bf4cac2a8bc0ba821a16e96ece0f61e5ad050da95498bce5b35ee9",
+        "sourceSha256": "81d0a257cf0fdfcdbfd346f9b3979241d48a3f4d257e2d32a6486339412ad44b",
+        "factCount": 0
+      },
+      {
+        "caseId": "C02",
+        "path": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+        "purpose": "Compor a superfície de leitura e escrita Atlas.",
+        "caseType": "homônimo index.ts 1",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+        "basis": "Accepted BASE corpus; runtime binding pending",
+        "objectId": "modules/atlas/packages/adapter-io/src/surface/index.ts",
+        "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+        "manifestId": "3a3efaf989bf4cac2a8bc0ba821a16e96ece0f61e5ad050da95498bce5b35ee9",
+        "sourceSha256": "d0cf23e7447db11ab693a39f37bc421ab629c0a6529b3aaa01edf5494a358047",
+        "factCount": 0
+      },
+      {
+        "caseId": "C03",
+        "path": "modules/atlas/packages/index/src/index.ts",
+        "purpose": "Exportar a superfície pública do índice Atlas.",
+        "caseType": "homônimo index.ts 2",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+        "basis": "Accepted BASE corpus; runtime binding pending",
+        "objectId": "modules/atlas/packages/index/src/index.ts",
+        "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+        "manifestId": "3a3efaf989bf4cac2a8bc0ba821a16e96ece0f61e5ad050da95498bce5b35ee9",
+        "sourceSha256": "86fcd852463d5d3d009d4c3219056609e6c337ac943083c29d9a4d30ac6eae03",
+        "factCount": 0
+      },
+      {
+        "caseId": "C04",
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+        "purpose": "Apresentar os diálogos compartilhados das ações Atlas.",
+        "caseType": "componente compartilhado",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+        "basis": "Accepted BASE corpus; runtime binding pending",
+        "objectId": "packages/app-shell/src/orchestra/chapters/atlas/kit/dialog.tsx",
+        "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+        "manifestId": "3a3efaf989bf4cac2a8bc0ba821a16e96ece0f61e5ad050da95498bce5b35ee9",
+        "sourceSha256": "1127a643bed9ff128a424a0b71a916bda9b035fc5758bc1d3458b54bc7957932",
+        "factCount": 0
+      },
+      {
+        "caseId": "C05",
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "purpose": "Encaminhar operações Atlas pelo cliente gerado e Location.",
+        "caseType": "candidato ao caso sem fato; confirmar sobre projeção enumerada",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+        "basis": "Accepted BASE corpus; runtime binding pending",
+        "objectId": "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+        "manifestId": "3a3efaf989bf4cac2a8bc0ba821a16e96ece0f61e5ad050da95498bce5b35ee9",
+        "sourceSha256": "9421341f8a0f8e7dae22a2b96b3f6710e3aebab3c0acef5f820556264ff6b934",
+        "factCount": 0
+      },
+      {
+        "caseId": "C06",
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+        "purpose": "Permitir começar pelo documento de ownership.",
+        "caseType": "entrada por tela",
+        "origin": "arquivo real do checkout; finalidade curada para protocolo, não fato ratificado",
+        "basis": "C06-2026-12-01 technical adaptation",
+        "objectId": "packages/app-shell/src/orchestra/chapters/atlas/v2/ownership-document.tsx",
+        "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+        "manifestId": "3a3efaf989bf4cac2a8bc0ba821a16e96ece0f61e5ad050da95498bce5b35ee9",
+        "sourceSha256": "45ec863e0ce3ba8e7f00a12403aba9a508c98dd8985088c2c4b56fba57594c85",
+        "factCount": 0
+      }
+    ],
+    "originalStoreAndSourcesPreservedAccordingToReceipts": true,
+    "nativeProcessExitedNormally": true,
+    "ownResponseRecoveredFromTrace": true
+  },
+  "incomplete": {
+    "plannedRawSourceCaptures": 5,
+    "actualRawSourceCaptures": 1,
+    "plannedFacilitatorCapturesCompleted": 0,
+    "traversedImplementationRelations": 0,
+    "ownershipToExploreTransitionExecuted": false,
+    "maskedStimulusCreated": false,
+    "humanEvaluationReady": false,
+    "humanSessions": 0,
+    "humanAcceptance": "NOT_GRANTED"
+  },
+  "failureDiagnosis": {
+    "classification": "Native Ownership HTTP response arrived after the 30-second harness deadline",
+    "request": "http://127.0.0.1:39833/api/atlas/own?location%5Bdirectory%5D=%2Fhome%2Frunner%2Fwork%2Fhugr-orchestra%2Fhugr-orchestra&scope=packages%2Fapp-shell%2Fsrc%2Forchestra%2Fchapters%2Fatlas",
+    "method": "GET",
+    "requestStartedDateTime": "2026-12-03T01:38:34.517Z",
+    "requestTraceMonotonicTimeMs": 620168.903,
+    "status": 200,
+    "responseTotalMs": 50402.381,
+    "responseWaitMs": 50401.189,
+    "responseReceiveMs": 1.192,
+    "waitForResponseTimeoutMs": 30000,
+    "waitCall": {
+      "id": "call@39",
+      "startTime": 620003.032,
+      "endTime": 650010.396,
+      "error": "Timeout 30000ms exceeded while waiting for event \"response\""
+    },
+    "click": {
+      "id": "call@42",
+      "startTime": 620003.787,
+      "endTime": 620174.21,
+      "completedWithoutError": true
+    },
+    "ownBody": {
+      "bytes": 7322,
+      "sha256": "0708eb60aa32f445639b30c979ae1c6f783573a20bf625b3ee8a59651301db16",
+      "traceResource": "resources/73aba0b4717c43d522f079f4adb1297c0ef9eb02.json",
+      "state": "ok",
+      "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+      "readRefusal": null,
+      "tool": "own_atlas"
+    },
+    "interpretation": "The correct request was emitted and returned HTTP 200 after about 50.4 seconds. This explains the test timeout, but does not establish why the native read was slow or qualify performance. A larger collection timeout would not demonstrate a performance fix."
+  },
+  "visualReviewByAssistant": {
+    "image": "images/ownership-after-failure.png",
+    "sha256": "06dbbc70540c963b5e35cf88d6ebe1a023ee1bf647b2ee2a751835e806a49985",
+    "bytes": 294998,
+    "finding": "The automatic failure screenshot shows the real Ownership view after its response rendered: Atlas scope, current document lead, own_atlas source, zero governing facts and no declared owner/policy. Paths and revision are visible.",
+    "purpose": "Post-failure diagnostic only; neither a blinded stimulus nor evidence of the frame at the 30-second timeout."
+  },
+  "binding": {
+    "origin": "http://127.0.0.1:39833",
+    "directory": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+    "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+    "manifestId": "3a3efaf989bf4cac2a8bc0ba821a16e96ece0f61e5ad050da95498bce5b35ee9",
+    "scopeA": "packages/app-shell/src/orchestra/chapters/atlas",
+    "scopeAChild": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+    "scopeB": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+    "scopeBChild": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+    "selections": [
+      "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+      "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+    ],
+    "catalogObjects": 23208,
+    "catalogEdges": 84559,
+    "indexedDocuments": 10676
+  },
+  "knowledgeProjection": {
+    "path": ".atlas/projection.json",
+    "state": "available",
+    "digest": "13ecfdff2a90da2e9b11febf5b9a0bcf1c8d5b5e6344f464aa84d8fce87b0d78",
+    "bytes": 123,
+    "generation": 1,
+    "sourceRevision": "2969f26f95dc0438e6050d0547dafc1cc589e04a"
+  },
+  "rawProjection": {
+    "bytes": 123,
+    "sha256": "ec91fbce71f9c253c1e9d551fb6af354d4c4b02eecccc871225234e3015c2388",
+    "domainDigest": "13ecfdff2a90da2e9b11febf5b9a0bcf1c8d5b5e6344f464aa84d8fce87b0d78",
+    "domainDigestBinding": "Equality was asserted by the executed spec and is consistent across native preparation, completion and browser snapshot; raw SHA-256 verified offline."
+  },
+  "cleanup": {
+    "native": {
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyGeneratedIndexRemoved": true
+    },
+    "newStore": {
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyNewProjectionRemoved": true
+    },
+    "processExit": {
+      "code": 0,
+      "signal": null,
+      "stdioCutoff": false
+    }
+  },
+  "coverage": {
+    "classification": "partial",
+    "universe": {
+      "scope": ".",
+      "revisions": [
+        "2969f26f95dc0438e6050d0547dafc1cc589e04a"
+      ],
+      "granularity": "file",
+      "relations": [
+        "contains",
+        "depends-on"
+      ],
+      "enumerated": true,
+      "accessContextId": "project:6d2de99a197af9c167f4291bc31321b4dd341c0c:local-project-read"
+    },
+    "extraction": {
+      "trackedFiles": 17671,
+      "indexedFiles": 10676,
+      "unindexedFiles": 9904,
+      "unsupportedFiles": null,
+      "failedArtifacts": 0,
+      "unresolvedReferences": 9068,
+      "dynamicReferences": 0,
+      "unmappedReferences": 0,
+      "sourceRevisionKnown": false
+    },
+    "traversal": {
+      "direction": "none",
+      "maxDepth": null,
+      "reached": 23208,
+      "completed": true,
+      "reason": null
+    },
+    "presentation": {
+      "returned": 23208,
+      "aggregated": 0,
+      "omitted": 0,
+      "paginated": false
+    },
+    "reasons": [
+      "code-index-source-revision-unavailable",
+      "tracked-files-without-index-coverage",
+      "unresolved-dependency-edges"
+    ]
+  },
+  "consistency": {
+    "state": "mixed",
+    "sources": [
+      "code",
+      "index",
+      "knowledge",
+      "ownership",
+      "memory",
+      "policy"
+    ],
+    "limitations": [
+      "independent-domain-reads-not-a-single-revision-proof",
+      "code-index-source-revision-unavailable",
+      "own-snapshot-missing",
+      "missing:.atlas/policy.json",
+      "missing:.atlas/staging.json",
+      "missing:OWN-SNAPSHOT.json",
+      "missing:TERRITORY-CATALOG.json"
+    ]
+  },
+  "preservation": {
+    "strategy": "Selected byte-exact receipts, HTTP bodies, one raw source, failure PNG, original trace records, metadata and failure history.",
+    "traceZipSha256": "8855eec3b3939b6124a83694ca356db7b7183101ad74fd9f477bdb2aee103619",
+    "traceZipBytes": 4326761,
+    "traceMembers": 60,
+    "fullTraceZipIncluded": false,
+    "replayReady": false,
+    "omitted": "Duplicate report/attachment assets, HTML/JS viewer and captured application resources, video and duplicate trace ZIP. The selected trace records and Own body preserve the diagnosed request without a full replay bundle."
+  },
+  "limitations": [
+    "This failed attempt does not supersede the earlier green T2 or certify the new full native preparation.",
+    "C05 zero applies only to the newly published, enumerated empty evaluation projection; historical C05 remains null and history was not recovered.",
+    "Store/source preservation is bound receipt evidence; no independent post-cleanup filesystem tree is in the artifact.",
+    "Native index coverage is partial and sourceRevision is unknown; manifest consistency remains mixed.",
+    "The Own HTTP duration is one diagnostic observation, not p95, product budget qualification, or a causal performance comparison.",
+    "No masked stimulus, human acceptance, participant environment, or performance certification was obtained."
+  ],
+  "performanceQualification": "NOT_CERTIFIED",
+  "budgetVerdict": "NOT_EVALUATED",
+  "reviewMethod": "Offline Python integrity and trace inspection plus assistant visual inspection; no product execution or tests."
+}

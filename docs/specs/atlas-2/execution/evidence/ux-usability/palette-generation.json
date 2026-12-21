@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+  "snapshot": "10a6bfd6b007705ac7971e8035088e82679ff5ec",
+  "payloadSource": "10a6bfd6b007705ac7971e8035088e82679ff5ec",
+  "parent": "e3b0050a2fa32ab67408840557eb6129f59c5253",
+  "tree": "1019a03945b32500f267759175b10dbc6653dfdb",
+  "runId": 47445915688,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47445915688",
+  "jobId": 145435204773,
+  "runConclusion": "success",
+  "collectorTestsPassed": 1,
+  "collectorTestsFailed": 0,
+  "collectorExpectCalls": 1,
+  "scope": "Generation collector only; independent 16-test palette qualification is recorded separately.",
+  "localInputHashesMatchPayload": true,
+  "inputs": {
+    "workspace.css": "cf2b1ef165836529476df294308400760018785b391aed146349a8417b55ab87",
+    "host-preparation.css": "9efeeb418684558eac192f74e41e1d2653c29d8970c4aeb120ae3d2c7ffb9933",
+    "knowledge-memory.css": "189d2faf284858ab7db256dc4fd96e41589c501028dfc1cbbd74fc5f82ea1bd2",
+    "knowledge-operations.css": "3541e3a83b2ad4c2c656dd568d6dfed184ce408fc454721c7bd8b40b79dd78ba"
+  },
+  "sourceBaseBlobsVerifiedAgainstOriginalFiles": true,
+  "originalBase": "96fe21904e381a4b5a15b5bd792ffb08dd0d02ae",
+  "fileCount": 7,
+  "changedFileCount": 0,
+  "files": [
+    {
+      "file": "packages/app-shell/src/orchestra/palette/generated/first-paint.css",
+      "bytes": 4410,
+      "sha256": "28ff180262deeb9fa5f17e0899b57c77402f9a0f6615659e6ed087860bf8558d",
+      "gitBlobSha": "3bd6236d718f42d198acdaa44933e2408868aa2c",
+      "sourceBaseBytes": 4410,
+      "sourceBaseSha256": "28ff180262deeb9fa5f17e0899b57c77402f9a0f6615659e6ed087860bf8558d",
+      "sourceBaseGitBlobSha": "3bd6236d718f42d198acdaa44933e2408868aa2c",
+      "changed": false
+    },
+    {
+      "file": "packages/app-shell/src/orchestra/palette/generated/palette-amoled.css",
+      "bytes": 193122,
+      "sha256": "402489a6a551148a4c45114f06542ea604c2052a4c2d642a99af6c8ce87cbc3b",
+      "gitBlobSha": "4c9ba8067bc697b6fc7764ce4e1ffcaefd7a3582",
+      "sourceBaseBytes": 193122,
+      "sourceBaseSha256": "402489a6a551148a4c45114f06542ea604c2052a4c2d642a99af6c8ce87cbc3b",
+      "sourceBaseGitBlobSha": "4c9ba8067bc697b6fc7764ce4e1ffcaefd7a3582",
+      "changed": false
+    },
+    {
+      "file": "packages/app-shell/src/orchestra/palette/generated/palette-github.css",
+      "bytes": 194907,
+      "sha256": "522aee7545689a5e73f8499002090eba5cbadc0d882e2021f6db52e5e19aef93",
+      "gitBlobSha": "62cce4d5b5b798bed65580d4d368847c4c0258c0",
+      "sourceBaseBytes": 194907,
+      "sourceBaseSha256": "522aee7545689a5e73f8499002090eba5cbadc0d882e2021f6db52e5e19aef93",
+      "sourceBaseGitBlobSha": "62cce4d5b5b798bed65580d4d368847c4c0258c0",
+      "changed": false
+    },
+    {
+      "file": "packages/app-shell/src/orchestra/palette/generated/palette-graphite.css",
+      "bytes": 195794,
+      "sha256": "cc7d3734fa22e133d0ca48a465b274912be03667216d861ab27d9a2500ee88f7",
+      "gitBlobSha": "d88a34c3c6f333ad2b413a2607377873a456d4d7",
+      "sourceBaseBytes": 195794,
+      "sourceBaseSha256": "cc7d3734fa22e133d0ca48a465b274912be03667216d861ab27d9a2500ee88f7",
+      "sourceBaseGitBlobSha": "d88a34c3c6f333ad2b413a2607377873a456d4d7",
+      "changed": false
+    },
+    {
+      "file": "packages/app-shell/src/orchestra/palette/generated/palette-gruvbox.css",
+      "bytes": 194595,
+      "sha256": "7a1744516cf554ee72375288e3d0b8f84470c44a50985ff54f150544ad0a19f4",
+      "gitBlobSha": "98268b5433f7ce9579cd041e43848c1eb7215086",
+      "sourceBaseBytes": 194595,
+      "sourceBaseSha256": "7a1744516cf554ee72375288e3d0b8f84470c44a50985ff54f150544ad0a19f4",
+      "sourceBaseGitBlobSha": "98268b5433f7ce9579cd041e43848c1eb7215086",
+      "changed": false
+    },
+    {
+      "file": "packages/app-shell/src/orchestra/palette/generated/palette-nord.css",
+      "bytes": 190461,
+      "sha256": "234c864a07ab78136303a87ccc08e9ef9a0499a2a03b0130aaf31197bd9825f1",
+      "gitBlobSha": "3ed54bc4219def867b1f4f3501e635fa2a1b2f55",
+      "sourceBaseBytes": 190461,
+      "sourceBaseSha256": "234c864a07ab78136303a87ccc08e9ef9a0499a2a03b0130aaf31197bd9825f1",
+      "sourceBaseGitBlobSha": "3ed54bc4219def867b1f4f3501e635fa2a1b2f55",
+      "changed": false
+    },
+    {
+      "file": "packages/app-shell/src/orchestra/palette/generated/swatches.css",
+      "bytes": 2492,
+      "sha256": "7a8a41aeb57c782a8f600b04a949e7910bf274ce26ad41f42cefd5ac4d53bc18",
+      "gitBlobSha": "fc1ea96cdc9e428aef8f45af44df4a8fbaa81a6b",
+      "sourceBaseBytes": 2492,
+      "sourceBaseSha256": "7a8a41aeb57c782a8f600b04a949e7910bf274ce26ad41f42cefd5ac4d53bc18",
+      "sourceBaseGitBlobSha": "fc1ea96cdc9e428aef8f45af44df4a8fbaa81a6b",
+      "changed": false
+    }
+  ],
+  "logSha256": "bffa91cb1f0c167da125368c0a377f098d1701ec0052419400531b853c74e16b",
+  "compressedPayloadSha256": "5352547baadf757eae5c443400ad0ec9a3a976cf156ea1bd238ce20936f450bd",
+  "payloadSha256": "f56905eb11dc641f6764d8da6280e74190a452f33dd346a3db91859169f2b59d",
+  "processing": "Decoded base64/gzip/JSON as data, copied exact UTF-8 output bytes. No local generator/product execution or remote writes."
+}

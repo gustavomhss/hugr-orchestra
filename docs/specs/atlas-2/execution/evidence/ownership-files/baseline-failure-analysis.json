@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "sha": "07c3e4c4f06cd15d6a76b149dc2fa9eeb0fa2158",
+    "tree": "e3305c2b34950df10cb1e9f8db4a9d6a64b4d0e9",
+    "parent": "740bcf88449c46bbc2eabfc8697460000afa8c43",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/commit/07c3e4c4f06cd15d6a76b149dc2fa9eeb0fa2158",
+    "productChanges": false,
+    "testSpecsAdded": 1
+  },
+  "snapshot": {
+    "sha": "619e27a89fbc19f0475b1a50498f4beee4a2fd62",
+    "tree": "c8a865bade491973745e3b51cbe9846a266a6a1d",
+    "parent": "07c3e4c4f06cd15d6a76b149dc2fa9eeb0fa2158",
+    "branch": "ci-run-linux-atlas-own-baseline-619e27a8",
+    "requestBlob": "96a46283ff9e5cbe06170e03285a63017702e033",
+    "onlyAddedPath": ".ci-run.json"
+  },
+  "runId": 47270831713,
+  "outcome": {
+    "result": "failed",
+    "admitted": false,
+    "executed": 3,
+    "skipped": 0,
+    "flaky": 0,
+    "retried": 0,
+    "attempts": 3,
+    "unapproved": [],
+    "passed": 0,
+    "failed": 3
+  },
+  "artifact": {
+    "artifactId": 15811462704,
+    "name": "playwright-ubuntu-24.04-1",
+    "runId": 47270831713,
+    "headSha": "619e27a89fbc19f0475b1a50498f4beee4a2fd62",
+    "archiveFile": "atlas-own-baseline-47270831713.zip",
+    "archiveBytes": 17763819,
+    "sha256": "c4cf60a95995679668029274805aa3c1f5a40536990795e71cc9659ffed717d5",
+    "githubDigest": "sha256:c4cf60a95995679668029274805aa3c1f5a40536990795e71cc9659ffed717d5",
+    "sizeMatched": true,
+    "digestMatched": true,
+    "zipEntries": 57,
+    "createdAt": "2026-12-04T05:05:53Z",
+    "expiresAt": "2026-12-11T05:05:52Z",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/artifacts/15811462704",
+    "downloadRequestsMadeByThisAgent": 1,
+    "transferMetadataApplied": true
+  },
+  "traceCorroboration": [
+    {
+      "case": {
+        "id": "4014e33b4550ce9bd40d-12ff47440f601f4cb020",
+        "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+        "title": "Atlas 2 keeps blocked Ownership recovery explicit without a current catalog or a new write @production-channel",
+        "group": "ownership-write",
+        "expectedStatus": "passed",
+        "outcome": "unexpected",
+        "attempts": 1,
+        "actualStatuses": [
+          "failed"
+        ]
+      },
+      "trace": {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-6faaa-ew-write-production-channel-chromium/trace.zip",
+        "bytes": 1536966,
+        "sha256": "bc2002778f4e11af702bd121e1905c75a41732799bfe5b0f6e786201ad2b86b0",
+        "source": "workflow-artifact member",
+        "entries": 50
+      },
+      "primaryTestFailure": {
+        "stream": "test.trace",
+        "callId": "expect@98",
+        "before": {
+          "type": "before",
+          "callId": "expect@98",
+          "stepId": "expect@98",
+          "startTime": 127525.263,
+          "class": "Test",
+          "method": "expect",
+          "title": "Expect \"toHaveText\"",
+          "params": {
+            "expected": "Este recibo registra uma operação bloqueada. Ele não confirma nenhuma alteração."
+          },
+          "stack": [
+            {
+              "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+              "line": 193,
+              "column": 40
+            }
+          ]
+        },
+        "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  locator('[data-atlas-v2=\"operation-recovery\"]').locator('[data-atlas-v2=\"host-preparation\"]').locator('.ath-receipt[data-state=\"blocked\"]').locator('p')\nExpected: \"Este recibo registra uma operação bloqueada. Ele não confirma nenhuma alteração.\"\nReceived: \"O recibo confirma a materialização local. A publicação em Git permanece uma etapa separada.\"\nTimeout:  10000ms\n\nCall log:\n  - Expect \"toHaveText\" with timeout 10000ms\n  - waiting for locator('[data-atlas-v2=\"operation-recovery\"]').locator('[data-atlas-v2=\"host-preparation\"]').locator('.ath-receipt[data-state=\"blocked\"]').locator('p')\n    14 × locator resolved to <p>O recibo confirma a materialização local. A publi…</p>\n       - unexpected value \"O recibo confirma a materialização local. A publicação em Git permanece uma etapa separada.\"\n"
+      },
+      "browserCorroboration": {
+        "stream": "0-trace.trace",
+        "callId": "call@140",
+        "before": {
+          "type": "before",
+          "callId": "call@140",
+          "startTime": 127526.59,
+          "title": "Expect \"toHaveText\"",
+          "class": "Frame",
+          "method": "expect",
+          "params": {
+            "selector": "[data-atlas-v2=\"operation-recovery\"] >> [data-atlas-v2=\"host-preparation\"] >> .ath-receipt[data-state=\"blocked\"] >> p",
+            "expression": "to.have.text",
+            "expectedText": [
+              {
+                "string": "Este recibo registra uma operação bloqueada. Ele não confirma nenhuma alteração.",
+                "normalizeWhiteSpace": true
+              }
+            ],
+            "expectedValue": {
+              "value": {
+                "v": "undefined"
+              },
+              "handles": []
+            },
+            "isNot": false,
+            "timeout": 10000
+          },
+          "stepId": "expect@98",
+          "pageId": "page@8b3c3eec270de9b20644b8f660bedebd",
+          "beforeSnapshot": "before@call@140"
+        },
+        "after": {
+          "type": "after",
+          "callId": "call@140",
+          "endTime": 137540.549,
+          "error": {
+            "name": "Expect",
+            "message": "Expect failed"
+          },
+          "result": {
+            "matches": false,
+            "log": [
+              "  - Expect \"toHaveText\" with timeout 10000ms",
+              "  - waiting for locator('[data-atlas-v2=\"operation-recovery\"]').locator('[data-atlas-v2=\"host-preparation\"]').locator('.ath-receipt[data-state=\"blocked\"]').locator('p')",
+              "    14 × locator resolved to <p>O recibo confirma a materialização local. A publi…</p>",
+              "       - unexpected value \"O recibo confirma a materialização local. A publicação em Git permanece uma etapa separada.\""
+            ],
+            "received": {
+              "s": "O recibo confirma a materialização local. A publicação em Git permanece uma etapa separada."
+            },
+            "timedOut": true
+          },
+          "afterSnapshot": "after@call@140"
+        },
+        "interpretation": "Expected and received text are recorded in the browser assertion result."
+      },
+      "receiptResponseFixturesObserved": [
+        {
+          "operationId": "synthetic-own-blocked",
+          "preparedDigest": "synthetic-own-blocked-preview",
+          "kind": "ownership",
+          "state": "blocked",
+          "sessionId": null,
+          "messageId": null,
+          "paths": [],
+          "started": false,
+          "reason": null
+        }
+      ],
+      "recordedDOMLabels": [
+        {
+          "snapshot": "after@call@58",
+          "labels": [
+            "Pronto para revisão",
+            "Contexto a entregar"
+          ]
+        }
+      ],
+      "diagnosticScreenshots": [
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-6faaa-ew-write-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+          "bytes": 270848,
+          "sha256": "7da6702dd04d7936446318130056f2db7d8c32dfd6bacdcd57d49d9d30783cc6",
+          "source": "workflow-artifact member",
+          "kind": "harness-incomplete"
+        }
+      ],
+      "secondaryCleanupErrors": []
+    },
+    {
+      "case": {
+        "id": "4014e33b4550ce9bd40d-c0dd404cef0d9efef3c9",
+        "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+        "title": "Atlas 2 reopens an uncertain Ownership receipt from Activity and reconciles the same local operation @production-channel",
+        "group": "ownership-write",
+        "expectedStatus": "passed",
+        "outcome": "unexpected",
+        "attempts": 1,
+        "actualStatuses": [
+          "failed"
+        ]
+      },
+      "trace": {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-90d6b-peration-production-channel-chromium/trace.zip",
+        "bytes": 1984396,
+        "sha256": "da6192b29757a1bda438d20bdb1d0d185ec03e46029d952f58f0b6c57429529f",
+        "source": "workflow-artifact member",
+        "entries": 55
+      },
+      "primaryTestFailure": {
+        "stream": "test.trace",
+        "callId": "expect@108",
+        "before": {
+          "type": "before",
+          "callId": "expect@108",
+          "stepId": "expect@108",
+          "startTime": 113556.119,
+          "class": "Test",
+          "method": "expect",
+          "title": "Expect \"toHaveText\"",
+          "params": {
+            "expected": "Não foi possível confirmar o resultado. Reconcilie esta mesma operação antes de iniciar outra."
+          },
+          "stack": [
+            {
+              "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+              "line": 128,
+              "column": 40
+            }
+          ]
+        },
+        "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"host-preparation\"]').locator('.ath-receipt[data-state=\"unknown\"]').locator('p')\nExpected: \"Não foi possível confirmar o resultado. Reconcilie esta mesma operação antes de iniciar outra.\"\nReceived: \"O recibo confirma a materialização local. A publicação em Git permanece uma etapa separada.\"\nTimeout:  10000ms\n\nCall log:\n  - Expect \"toHaveText\" with timeout 10000ms\n  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"host-preparation\"]').locator('.ath-receipt[data-state=\"unknown\"]').locator('p')\n    14 × locator resolved to <p>O recibo confirma a materialização local. A publi…</p>\n       - unexpected value \"O recibo confirma a materialização local. A publicação em Git permanece uma etapa separada.\"\n"
+      },
+      "browserCorroboration": {
+        "stream": "0-trace.trace",
+        "callId": "call@152",
+        "before": {
+          "type": "before",
+          "callId": "call@152",
+          "startTime": 113557.134,
+          "title": "Expect \"toHaveText\"",
+          "class": "Frame",
+          "method": "expect",
+          "params": {
+            "selector": ".atw-workspace[data-atlas-experience=\"2\"] >> [data-atlas-v2=\"host-preparation\"] >> .ath-receipt[data-state=\"unknown\"] >> p",
+            "expression": "to.have.text",
+            "expectedText": [
+              {
+                "string": "Não foi possível confirmar o resultado. Reconcilie esta mesma operação antes de iniciar outra.",
+                "normalizeWhiteSpace": true
+              }
+            ],
+            "expectedValue": {
+              "value": {
+                "v": "undefined"
+              },
+              "handles": []
+            },
+            "isNot": false,
+            "timeout": 10000
+          },
+          "stepId": "expect@108",
+          "pageId": "page@da92c662fdaad05da78a2ff2249846bf",
+          "beforeSnapshot": "before@call@152"
+        },
+        "after": {
+          "type": "after",
+          "callId": "call@152",
+          "endTime": 123561.579,
+          "error": {
+            "name": "Expect",
+            "message": "Expect failed"
+          },
+          "result": {
+            "matches": false,
+            "log": [
+              "  - Expect \"toHaveText\" with timeout 10000ms",
+              "  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"host-preparation\"]').locator('.ath-receipt[data-state=\"unknown\"]').locator('p')",
+              "    14 × locator resolved to <p>O recibo confirma a materialização local. A publi…</p>",
+              "       - unexpected value \"O recibo confirma a materialização local. A publicação em Git permanece uma etapa separada.\""
+            ],
+            "received": {
+              "s": "O recibo confirma a materialização local. A publicação em Git permanece uma etapa separada."
+            },
+            "timedOut": true
+          },
+          "afterSnapshot": "after@call@152"
+        },
+        "interpretation": "Expected and received text are recorded in the browser assertion result."
+      },
+      "receiptResponseFixturesObserved": [
+        {
+          "operationId": "synthetic-own-unknown",
+          "preparedDigest": "synthetic-own-unknown-preview",
+          "kind": "ownership",
+          "state": "unknown",
+          "sessionId": null,
+          "messageId": null,
+          "paths": [],
+          "started": false,
+          "reason": null
+        }
+      ],
+      "recordedDOMLabels": [
+        {
+          "snapshot": "after@call@58",
+          "labels": [
+            "Preparação da publicação de ownership"
+          ]
+        },
+        {
+          "snapshot": "after@call@140",
+          "labels": [
+            "Preparação de contexto",
+            "Pronto para revisão",
+            "Contexto a entregar"
+          ]
+        }
+      ],
+      "diagnosticScreenshots": [
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-90d6b-peration-production-channel-chromium/atlas-v2-synthetic-incomplete.png",
+          "bytes": 333567,
+          "sha256": "cecbedd1d4baab84f5c207dd01937a4f9d56b1c8b38f2d0e7d2bec8e4a117b2a",
+          "source": "workflow-artifact member",
+          "kind": "harness-incomplete"
+        }
+      ],
+      "secondaryCleanupErrors": []
+    },
+    {
+      "case": {
+        "id": "4014e33b4550ce9bd40d-8db7aeb516f2e8ca0870",
+        "file": "orchestra/atlas-v2-ownership-write.spec.ts",
+        "title": "Atlas 2 reviews local Ownership files and retains the materialized receipt without claiming publication @production-channel",
+        "group": "ownership-write",
+        "expectedStatus": "passed",
+        "outcome": "unexpected",
+        "attempts": 1,
+        "actualStatuses": [
+          "timedOut"
+        ]
+      },
+      "trace": {
+        "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/trace.zip",
+        "bytes": 2264451,
+        "sha256": "d567f3422158002e784cd721c62163a0c45bc0b0450b960bf7a280e909b4449c",
+        "source": "workflow-artifact member",
+        "entries": 48
+      },
+      "primaryTestFailure": {
+        "stream": "test.trace",
+        "callId": "pw:api@104",
+        "before": {
+          "type": "before",
+          "callId": "pw:api@104",
+          "stepId": "pw:api@104",
+          "startTime": 48253.955,
+          "class": "Test",
+          "method": "pw:api",
+          "title": "Click locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"ownership-document\"]').getByRole('button', { name: 'Preparar arquivos locais', exact: true })",
+          "params": {
+            "selector": ".atw-workspace[data-atlas-experience=\"2\"] >> [data-atlas-v2=\"ownership-document\"] >> internal:role=button[name=\"Preparar arquivos locais\"s]",
+            "strict": "true",
+            "timeout": "0"
+          },
+          "stack": [
+            {
+              "file": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/orchestra/atlas-v2-ownership-write.spec.ts",
+              "line": 30,
+              "column": 91
+            }
+          ]
+        },
+        "message": "Error: locator.click: Test timeout of 60000ms exceeded.\nCall log:\n  - waiting for locator('.atw-workspace[data-atlas-experience=\"2\"]').locator('[data-atlas-v2=\"ownership-document\"]').getByRole('button', { name: 'Preparar arquivos locais', exact: true })\n"
+      },
+      "browserCorroboration": {
+        "stream": "0-trace.trace",
+        "callId": "call@144",
+        "before": {
+          "type": "before",
+          "callId": "call@144",
+          "startTime": 48254.185,
+          "class": "Frame",
+          "method": "click",
+          "params": {
+            "selector": ".atw-workspace[data-atlas-experience=\"2\"] >> [data-atlas-v2=\"ownership-document\"] >> internal:role=button[name=\"Preparar arquivos locais\"s]",
+            "strict": true,
+            "timeout": 0
+          },
+          "stepId": "pw:api@104",
+          "pageId": "page@856b3f972c72ebe91efb89c6cf737a9d",
+          "beforeSnapshot": "before@call@144"
+        },
+        "after": null,
+        "interpretation": "No browser after event was recorded before the test timeout closed the page."
+      },
+      "receiptResponseFixturesObserved": [],
+      "recordedDOMLabels": [
+        {
+          "snapshot": "after@call@58",
+          "labels": [
+            "Preparar publicação"
+          ]
+        }
+      ],
+      "diagnosticScreenshots": [
+        {
+          "path": "packages/app-shell/e2e/test-results/orchestra-atlas-v2-ownersh-955a9-lication-production-channel-chromium/test-failed-1.png",
+          "bytes": 283461,
+          "sha256": "f9b123a94fa5e4ab09bff5b4807ad32e13b8b8bc4c9a635e69213f8d56f60a89",
+          "source": "workflow-artifact member",
+          "kind": "playwright-failure"
+        }
+      ],
+      "secondaryCleanupErrors": [
+        {
+          "callId": "pw:api@117",
+          "message": "Error: page.close: Target page, context or browser has been closed"
+        }
+      ]
+    }
+  ],
+  "interpretationLimits": [
+    "The first case timed out waiting for the renamed local-files entry action. It did not reach preparation, file review, writing, receipt reopening or stage assertions.",
+    "The other two cases stopped at the receipt paragraph. Their traces record the false materialization confirmation for unknown and blocked receipt fixtures with reason=null; subsequent title, stage and reconciliation assertions were not executed.",
+    "The two receipt paragraphs are not asserted to be visible in the diagnostic PNG framing. Text proof comes from recorded assertions and traces; visual inspection is reported separately.",
+    "All three synthetic manifests are INCOMPLETE, with zero declared captures and zero prepare/execute requests. Zero recorded geometry violations is not a geometry qualification.",
+    "Three diagnostic originals exist: two harness incomplete PNGs and one Playwright failure screenshot for the timeout. Report and attachment copies are not counted again.",
+    "The first trace records a secondary page.close error after the primary test timeout; it is not a separate product regression or an extra failed case.",
+    "These are declared synthetic API states and browser assertions. No native file write, Git publication, agent delivery, archived replay, live Atlas read, installed Desktop use or human acceptance is inferred."
+  ]
+}

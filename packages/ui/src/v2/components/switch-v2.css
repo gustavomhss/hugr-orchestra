@@ -3,7 +3,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  cursor: default;
+  min-inline-size: 0;
+  cursor: pointer;
 
   [data-slot="switch-input"] {
     position: absolute;
@@ -63,18 +64,22 @@
   [data-slot="switch-label"] {
     display: inline-flex;
     align-items: center;
-    height: 16px;
+    min-height: 16px;
+    min-width: 0;
+    overflow-wrap: anywhere;
     user-select: none;
-    color: var(--v2-text-text-faint);
+    color: var(--v2-text-text-muted);
     font-size: 11px;
     font-style: normal;
     font-weight: 440;
-    line-height: 16px;
+    line-height: 1.45;
     letter-spacing: 0.05px;
     font-variation-settings: "slnt" 0;
   }
 
   [data-slot="switch-error"] {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     color: var(--v2-state-fg-danger);
     font-size: 12px;
     font-weight: var(--font-weight-regular);
@@ -101,6 +106,12 @@
   &:not([data-readonly]) [data-slot="switch-input"]:focus-visible ~ [data-slot="switch-control"] {
     outline: 2px solid var(--v2-border-border-focus);
     outline-offset: 1px;
+  }
+
+  &:active:not([data-disabled], [data-readonly], [data-checked]) [data-slot="switch-control"] {
+    background:
+      linear-gradient(0deg, var(--v2-overlay-simple-overlay-pressed), var(--v2-overlay-simple-overlay-pressed)),
+      var(--v2-background-bg-layer-04);
   }
 
   &[data-checked] [data-slot="switch-control"] {
@@ -135,6 +146,12 @@
       linear-gradient(180deg, var(--v2-alpha-light-0) 0%, var(--v2-alpha-light-10) 100%), var(--v2-background-bg-accent);
   }
 
+  &[data-checked]:active:not([data-disabled], [data-readonly]) [data-slot="switch-control"] {
+    background:
+      linear-gradient(0deg, var(--v2-overlay-simple-overlay-contrast-pressed), var(--v2-overlay-simple-overlay-contrast-pressed)),
+      var(--v2-background-bg-accent);
+  }
+
   &[data-checked]:hover:not([data-disabled], [data-readonly]) [data-slot="switch-thumb"] {
     transform: translateX(7px);
   }
@@ -143,20 +160,27 @@
     transform: translateX(-7px);
   }
 
-  &[data-disabled] {
+  &:is([data-disabled], [aria-disabled="true"]) {
     cursor: not-allowed;
   }
 
-  &[data-disabled] [data-slot="switch-control"] {
+  &:is([data-disabled], [aria-disabled="true"]) [data-slot="switch-control"] {
     opacity: 0.5;
   }
 
   &[data-invalid] [data-slot="switch-control"] {
-    border-color: var(--v2-state-border-danger);
+    box-shadow: inset 0 0 0 1px var(--v2-state-border-danger);
   }
 
   &[data-readonly] {
     cursor: default;
     pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="switch-control"],
+    [data-slot="switch-thumb"] {
+      transition: none;
+    }
   }
 }

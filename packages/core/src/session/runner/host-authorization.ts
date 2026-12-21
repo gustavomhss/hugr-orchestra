@@ -22,6 +22,7 @@ type Dependencies = {
   readonly store: SessionStore.Interface
   readonly sessionID: SessionSchema.ID
   readonly agentID: AgentV2.ID
+  readonly toolkit?: AgentV2.Info["toolkit"]
   readonly mutations: LocationMutation.Interface
   readonly permissions: PermissionV2.Interface
   readonly tools: ToolRegistry.Interface
@@ -97,7 +98,7 @@ export const createHostedAuthorization = (deps: Dependencies): ExecutionHost.Tur
         projectID: deps.location.project.id,
         projectDirectory: Project.isRoot(deps.location.project.directory) ? deps.location.directory : deps.location.project.directory,
       },
-      hostedCall(call, deps.location.directory, deps.scope, deps.fs),
+      hostedCall(call, deps.location.directory, deps.scope, deps.fs, deps.toolkit),
     ).pipe(
       Effect.provideService(ToolSafety.HostedHooks, hooks),
       Effect.provideService(Relay.Service, deps.relay),

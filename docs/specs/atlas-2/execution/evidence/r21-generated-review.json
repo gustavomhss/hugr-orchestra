@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r21-generated-artifact-review",
+  "status": "PASS_PRODUCER_ARTIFACT_READY_FOR_PROMOTION",
+  "observedAt": "2026-12-02T00:52:27.657193+00:00",
+  "source": "07e703e7126dd068eef618360f0d9e2280cf28ee",
+  "sourceTree": "efd6bc844bd46e34037a05b9e897d6036907d410",
+  "sourceParents": [
+    "ace4a20179d7fc0142ecd71318e28548eb83c4af",
+    "03b2c8e3ee52d21ba9867ed759a3928492c494c7"
+  ],
+  "snapshot": "229d36a2f6908c884521c9b410fa357dbbd06965",
+  "snapshotTree": "325362133c7830d8368ba742411423efea99d498",
+  "snapshotParents": [
+    "07e703e7126dd068eef618360f0d9e2280cf28ee"
+  ],
+  "snapshotDelta": [
+    "A\t.ci-run.json"
+  ],
+  "request": {
+    "package": "core",
+    "directory": "packages/core",
+    "packageSelector": "packages/core",
+    "runner": "bun",
+    "args": [
+      "./test/atlas-generated-artifact.test.ts",
+      "--timeout",
+      "900000"
+    ],
+    "env": {}
+  },
+  "run": {
+    "id": 46781699368,
+    "attempt": 1,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46781699368",
+    "status": "completed",
+    "conclusion": "success",
+    "headBranch": "ci-run-linux-atlasr21gen-mx5enllm",
+    "testJob": 143121261892,
+    "cleanupJob": 143122405678
+  },
+  "artifact": {
+    "id": 15555559545,
+    "name": "atlas-generated-46781699368-1-229d36a2f6908c884521c9b410fa357dbbd06965",
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15555559545",
+    "expiresAt": "2026-12-09T00:48:37Z",
+    "archive": {
+      "path": "/workspace/scratch/2d1e0de37a31/atlas-r21-generated.zip",
+      "bytes": 439901,
+      "sha256": "0739a149bcbeddb383369dc34ee2a4edbf180de1e59432ea9d7fb971d6d53ba7"
+    },
+    "extractDirectory": "/workspace/scratch/2d1e0de37a31/atlas-r21-generated",
+    "safeUniqueRegularPathExtraction": true,
+    "extractedFileCount": 25,
+    "generatedFileCount": 24,
+    "generatedTotalBytes": 1412390,
+    "provenance": {
+      "path": "/workspace/scratch/2d1e0de37a31/atlas-r21-generated/provenance.json",
+      "bytes": 91850,
+      "sha256": "89fc78ef3e24ea07d79a629fbb64b29d757398d434b3c6753499dd8eb54c4505"
+    },
+    "files": [
+      {
+        "path": "src/generated/boundary.d.ts",
+        "bytes": 4454,
+        "sha256": "01441722ea7a0dcbb90f5f404f8566d8abb933597d20330bcbe7d98a85691db7"
+      },
+      {
+        "path": "src/generated/boundary.js",
+        "bytes": 32016,
+        "sha256": "434f6ed8c9270e7aaa28ccd0dc1a52211c07d6aa90b994474747f6c779166892"
+      },
+      {
+        "path": "src/generated/context.d.ts",
+        "bytes": 2463,
+        "sha256": "c3e29df2f450d9765a8226d6bb07d04c4ff9ce2a8a340b99d00ceaae6f342033"
+      },
+      {
+        "path": "src/generated/context.js",
+        "bytes": 22375,
+        "sha256": "ae10c22a9e6f840bba24a6f20913018f17c5ee7ec305a50780eb6f3785caf730"
+      },
+      {
+        "path": "src/generated/genesis-knowledge.d.ts",
+        "bytes": 993,
+        "sha256": "7c8b2ece16f29294dc2721cb3ba69aa8ac0375406a08a8b80d1bec75a0af4b12"
+      },
+      {
+        "path": "src/generated/genesis-knowledge.js",
+        "bytes": 15818,
+        "sha256": "bcc59e2a2d0b5e9ce00728f80fda64c71d64c4cdfc71d0530aa4062867f58585"
+      },
+      {
+        "path": "src/generated/materialize.d.ts",
+        "bytes": 14665,
+        "sha256": "83805bf94ef9a3d51f2a70f2ba1934f0266edc0c43ec2718a1f830e61353dca0"
+      },
+      {
+        "path": "src/generated/materialize.js",
+        "bytes": 22099,
+        "sha256": "c6fd7805709908c6ff16cd783e8ae49795c2f4f40d4f5e3e1b89a9230fc2f941"
+      },
+      {
+        "path": "src/generated/mine.d.ts",
+        "bytes": 968,
+        "sha256": "cba581e8fdac262c36211b6bd8b89abc4bd2c1e6a51fc1a9fe11c950957976c0"
+      },
+      {
+        "path": "src/generated/mine.js",
+        "bytes": 389134,
+        "sha256": "af462f6cb1663ec6a4b9590ae36aad62312284a0fe05e33e4464e0328d963b5e"
+      },
+      {
+        "path": "src/generated/native-header.d.ts",
+        "bytes": 9534,
+        "sha256": "398c4a17cd5bc8a321f774b766e5ec0582b86d97e1966f886741f662fe4e30e7"
+      },
+      {
+        "path": "src/generated/native-header.js",
+        "bytes": 60807,
+        "sha256": "269755032fc969fbbce56f2fab50807d871b754bbbd18293f967276fdd3c2806"
+      },
+      {
+        "path": "src/generated/native-memory.d.ts",
+        "bytes": 24219,
+        "sha256": "895011c762657de54e5fed178bc25cd6ca222476691b02d7acb5bbcd35981579"
+      },
+      {
+        "path": "src/generated/native-memory.js",
+        "bytes": 58545,
+        "sha256": "eaf610cd800ca7099f4e3317f5721235817670b1cef3c39df5b6ba7c87f47a0b"
+      },
+      {
+        "path": "src/generated/record-log.d.ts",
+        "bytes": 7449,
+        "sha256": "7574d436eccbac6541bf1a54faef865588730eb9a863d41fd8454ff22391cd30"
+      },
+      {
+        "path": "src/generated/record-log.js",
+        "bytes": 37144,
+        "sha256": "1bd6b4263a0a93b53536c616690baba1d158a976591277807316dbf5550c3996"
+      },
+      {
+        "path": "src/generated/record.d.ts",
+        "bytes": 10023,
+        "sha256": "2a821156647f4d2c16ab0ac8ab631d6ea0ead4dae9f5041fed907346eeabdeae"
+      },
+      {
+        "path": "src/generated/record.js",
+        "bytes": 8443,
+        "sha256": "2e49147b9d0a590416d17981db8fc31b925ec3b753c68f2d8fb0acc250c5945b"
+      },
+      {
+        "path": "src/generated/surface-host.d.ts",
+        "bytes": 13625,
+        "sha256": "558e26ed93b2a0df10c3a4c64c983cc219ec9efec777837c22fa48968bc0e9cd"
+      },
+      {
+        "path": "src/generated/surface-impact.d.ts",
+        "bytes": 8126,
+        "sha256": "de4d7fd1081c30ba860f8c8cba1eeb296981bc92661c035f942a2e0345b2e3c5"
+      },
+      {
+        "path": "src/generated/surface-read.d.ts",
+        "bytes": 7440,
+        "sha256": "d8d4cec25f5e96f6efadb2f7550c0742c58958818f91b969215e3b1ce9a4f9bd"
+      },
+      {
+        "path": "src/generated/surface-workspace.d.ts",
+        "bytes": 22420,
+        "sha256": "55b7e9b3047ace6433737644588d16b5a6c93e4d717ff5eb6d60f25e09b00ba9"
+      },
+      {
+        "path": "src/generated/surface.d.ts",
+        "bytes": 2448,
+        "sha256": "c013303cb6fe9a3eee9c29d6f2c740a078fb63ec8fecfbf14a31392ccbab6ff5"
+      },
+      {
+        "path": "src/generated/surface.js",
+        "bytes": 637182,
+        "sha256": "d5a345d96a96cc1d2b464abf9b58b5adb44da56dc0e33e07f79e43ad19ecc955"
+      }
+    ]
+  },
+  "checks": {
+    "sourceTreeAndSnapshotBindings": true,
+    "sourceHasExpectedTwoParents": true,
+    "snapshotDirectChildAndRequestOnly": true,
+    "runCompletedSuccess": true,
+    "runSnapshotAndTreeMatch": true,
+    "testAndCleanupJobsSuccess": true,
+    "artifactRunBinding": true,
+    "zipDigestAndSize": true,
+    "provenanceQualifiedAndCleanupJoined": true,
+    "provenanceRunSnapshotAttempt": true,
+    "requestEqualsSnapshot": true,
+    "closedProducerRequest": true,
+    "all374SourcesMatchImmutableSource": true,
+    "bothLocksMatchImmutableSource": true,
+    "all24BeforeMatchCommittedGenerated": true,
+    "generatorScriptIdentity": true,
+    "sourceListingMatchesImmutableTree": true,
+    "firstEqualsSecondEqualsArtifactFiles": true,
+    "all24ExtractedHashesMatch": true,
+    "exactUniqueCompleteInventory": true,
+    "generatedDiffIdentityRecomputed": true,
+    "allSevenCommandsCompletedZeroExitNoTruncation": true,
+    "officialGenerationStages": true,
+    "budgetsUnchangedAndSatisfied": true,
+    "nominalTestPass": true,
+    "installedModuleMatchesExpected": true,
+    "installedIdentityFieldsPresent": true,
+    "installedRetryDoesNotRescan": true,
+    "installedNegativeControlPreserved": true,
+    "omniPositiveControl": true
+  },
+  "failures": [],
+  "evidence": {
+    "fullJobLog": {
+      "path": "/workspace/scratch/2d1e0de37a31/r21-generated-job.log",
+      "bytes": 71884,
+      "sha256": "a9c9ec838a1fa5c803635cc2a7e2a7548fdd8c6211a1e1fd48a5b0e94c94463f"
+    },
+    "fullCleanupLog": {
+      "path": "/workspace/scratch/2d1e0de37a31/r21-generated-cleanup-job.log",
+      "bytes": 2300,
+      "sha256": "3c188a6dca8d220cbe8d362157f27baf1baabd433ef5d9fa3fe085640208c3cc"
+    },
+    "sourceBindings": {
+      "path": "/workspace/scratch/2d1e0de37a31/r21-generated-source-bindings.json",
+      "bytes": 756,
+      "sha256": "8e3bf3b53e9cbac14f8b5d80e8c2d7aa5070bc6bbd8e9eacd5f4ad40e48c144a"
+    },
+    "independentExpectedInputs": {
+      "path": "/workspace/scratch/2d1e0de37a31/r21-generated-expected-inputs.json",
+      "bytes": 97981,
+      "sha256": "e62cd990019c6cf3d3ff9ce8d09c038c71b07975a15e145ca04f3e2aefade698"
+    },
+    "runAPI": {
+      "path": "/workspace/scratch/2d1e0de37a31/r21-generated-run-final.json",
+      "bytes": 14106,
+      "sha256": "c6b0945ca8bef138e8d484c7c7e9f584cad947a85037c739f2751a1ed0cd23e8"
+    },
+    "jobsAPI": {
+      "path": "/workspace/scratch/2d1e0de37a31/r21-generated-jobs-final.json",
+      "bytes": 5165,
+      "sha256": "a3165ad3f81c6b76eac212031094081862f6a050871ebb478a5857ad29f6e40f"
+    },
+    "artifactsAPI": {
+      "path": "/workspace/scratch/2d1e0de37a31/r21-generated-artifacts.json",
+      "bytes": 855,
+      "sha256": "1f3656b6a6b7ab799c052c77c99aaba812c4d0164df45eba42e42f04a2ded844"
+    }
+  },
+  "inputCounts": {
+    "sources": 374,
+    "locks": 2,
+    "beforeGenerated": 24
+  },
+  "producerControls": [
+    {
+      "path": "packages/core/test/atlas-generated-artifact.test.ts",
+      "blob": "584b93445bfb702c863d06df972d85898cad44f3",
+      "bytes": 17053,
+      "sha256": "a57a1450b0748595de2e3b6cf1c56a3597161b5bc7559125f68119b708f3f500"
+    },
+    {
+      "path": "packages/core/test/fixture/atlas-generated-request.ts",
+      "blob": "72eba778df7fe2da9262f13e7428022333783dba",
+      "bytes": 823,
+      "sha256": "95f94d1fba16480612460e5742bc24e9f2bb7c5109375efe60cead7d658e44e0"
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "blob": "34f571b51869b039d0504605960549032bc84877",
+      "bytes": 21115,
+      "sha256": "30b4208140665d714aa65944a3d66c46106979d29296d4aa486c269617d01d5d"
+    }
+  ],
+  "generatorSHA256": "916cdaf9b35d5b6b35d50a662f41400aa35621f5f147f763dc848e5e61a2f5a8",
+  "generatedDelta": {
+    "changed": [
+      {
+        "path": "src/generated/surface.js",
+        "before": {
+          "path": "src/generated/surface.js",
+          "sha256": "26909f733a18514e5db14ff14053608e65074b0b3332898ccc4336707998def2",
+          "bytes": 635840
+        },
+        "after": {
+          "path": "src/generated/surface.js",
+          "sha256": "d5a345d96a96cc1d2b464abf9b58b5adb44da56dc0e33e07f79e43ad19ecc955",
+          "bytes": 637182
+        }
+      }
+    ],
+    "unchangedCount": 23,
+    "unchangedPaths": [
+      "src/generated/boundary.d.ts",
+      "src/generated/boundary.js",
+      "src/generated/context.d.ts",
+      "src/generated/context.js",
+      "src/generated/genesis-knowledge.d.ts",
+      "src/generated/genesis-knowledge.js",
+      "src/generated/materialize.d.ts",
+      "src/generated/materialize.js",
+      "src/generated/mine.d.ts",
+      "src/generated/mine.js",
+      "src/generated/native-header.d.ts",
+      "src/generated/native-header.js",
+      "src/generated/native-memory.d.ts",
+      "src/generated/native-memory.js",
+      "src/generated/record-log.d.ts",
+      "src/generated/record-log.js",
+      "src/generated/record.d.ts",
+      "src/generated/record.js",
+      "src/generated/surface-host.d.ts",
+      "src/generated/surface-impact.d.ts",
+      "src/generated/surface-read.d.ts",
+      "src/generated/surface-workspace.d.ts",
+      "src/generated/surface.d.ts"
+    ],
+    "identity": "b2820d7d6cd78c5672ed0e59ef412e51402bdfeab01ee4bfaf9069336e32acc3",
+    "interpretation": "Only surface.js changes, by 1342 bytes. All declaration files and the other generated entries remain byte-identical; before may differ from first for this deliberate adapter source change."
+  },
+  "execution": {
+    "qualified": true,
+    "stage": "qualified",
+    "cleanupJoined": true,
+    "elapsedMsBeforeQualification": 76519.126396,
+    "runtimes": {
+      "bunRuntime": "1.3.14",
+      "bunNodeCompatibility": "24.3.0",
+      "bunCLI": "1.3.14",
+      "nodeCLI": "v24.22.3"
+    },
+    "platform": "linux",
+    "arch": "x64",
+    "testBudgetMs": 900000,
+    "commands": [
+      {
+        "stage": "snapshot",
+        "program": "git",
+        "args": [
+          "rev-parse",
+          "HEAD"
+        ],
+        "cwd": ".",
+        "budgetMs": 15000,
+        "started": "2026-12-02T00:47:20.870Z",
+        "exitCode": 0,
+        "status": "completed",
+        "finished": "2026-12-02T00:47:20.886Z",
+        "stdoutTruncated": false,
+        "stderrTruncated": false,
+        "outputTruncated": false,
+        "stdoutBytes": 41,
+        "stderrBytes": 0,
+        "stdoutSHA256": "1aabc538153c7e7902fcdb6e671af7701cd9180779aab6869a82dd8b54f083e7",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "bun-runtime",
+        "program": "/home/runner/.bun/bin/bun",
+        "args": [
+          "--version"
+        ],
+        "cwd": ".",
+        "budgetMs": 15000,
+        "started": "2026-12-02T00:47:20.886Z",
+        "exitCode": 0,
+        "status": "completed",
+        "finished": "2026-12-02T00:47:20.892Z",
+        "stdoutTruncated": false,
+        "stderrTruncated": false,
+        "outputTruncated": false,
+        "stdoutBytes": 7,
+        "stderrBytes": 0,
+        "stdoutSHA256": "56b0485099b6c5427d3b68c042fd05b632d5e52e924c5064473389812227164c",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "node-runtime",
+        "program": "node",
+        "args": [
+          "--version"
+        ],
+        "cwd": ".",
+        "budgetMs": 15000,
+        "started": "2026-12-02T00:47:20.892Z",
+        "exitCode": 0,
+        "status": "completed",
+        "finished": "2026-12-02T00:47:20.898Z",
+        "stdoutTruncated": false,
+        "stderrTruncated": false,
+        "outputTruncated": false,
+        "stdoutBytes": 9,
+        "stderrBytes": 0,
+        "stdoutSHA256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "source-manifest",
+        "program": "git",
+        "args": [
+          "ls-files",
+          "-z",
+          "--",
+          "modules/atlas/packages"
+        ],
+        "cwd": ".",
+        "budgetMs": 15000,
+        "started": "2026-12-02T00:47:20.898Z",
+        "exitCode": 0,
+        "status": "completed",
+        "finished": "2026-12-02T00:47:20.909Z",
+        "stdoutTruncated": false,
+        "stderrTruncated": false,
+        "outputTruncated": false,
+        "stdoutBytes": 60144,
+        "stderrBytes": 0,
+        "stdoutSHA256": "26b495ce46d500c77b27944b961556af080023e2947276757678d16b364613c5",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "stage": "generate-first",
+        "program": "/home/runner/.bun/bin/bun",
+        "args": [
+          "run",
+          "generate"
+        ],
+        "cwd": "modules/atlas/boundary",
+        "budgetMs": 240000,
+        "started": "2026-12-02T00:47:20.917Z",
+        "exitCode": 0,
+        "status": "completed",
+        "finished": "2026-12-02T00:47:46.982Z",
+        "stdoutTruncated": false,
+        "stderrTruncated": false,
+        "outputTruncated": false,
+        "stdoutBytes": 0,
+        "stderrBytes": 22,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "0279c8a6959392e6cbdc8daf40011385f56fd4a7cbe09b5af76072e401a2b44f"
+      },
+      {
+        "stage": "generate-second",
+        "program": "/home/runner/.bun/bin/bun",
+        "args": [
+          "run",
+          "generate"
+        ],
+        "cwd": "modules/atlas/boundary",
+        "budgetMs": 240000,
+        "started": "2026-12-02T00:47:46.990Z",
+        "exitCode": 0,
+        "status": "completed",
+        "finished": "2026-12-02T00:48:12.209Z",
+        "stdoutTruncated": false,
+        "stderrTruncated": false,
+        "outputTruncated": false,
+        "stdoutBytes": 0,
+        "stderrBytes": 22,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "0279c8a6959392e6cbdc8daf40011385f56fd4a7cbe09b5af76072e401a2b44f"
+      },
+      {
+        "stage": "check-generated",
+        "program": "/home/runner/.bun/bin/bun",
+        "args": [
+          "run",
+          "check:generated"
+        ],
+        "cwd": "modules/atlas/boundary",
+        "budgetMs": 240000,
+        "started": "2026-12-02T00:48:12.212Z",
+        "exitCode": 0,
+        "status": "completed",
+        "finished": "2026-12-02T00:48:37.310Z",
+        "stdoutTruncated": false,
+        "stderrTruncated": false,
+        "outputTruncated": false,
+        "stdoutBytes": 0,
+        "stderrBytes": 30,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "8040b8b602fe9bb0035e66ee567e05648e496a8edfd36495e4d79c65e84892fb"
+      }
+    ],
+    "nominalPassLine": "(pass) official Atlas producer and installed Memory qualify one generated artifact [76521.12ms]",
+    "pass": 1,
+    "fail": 0,
+    "assertions": 68,
+    "selectedTests": 1,
+    "selectedFiles": 1,
+    "omniSpawns": 7,
+    "delegatedSpawns": 0
+  },
+  "installed": {
+    "module": "modules/atlas/boundary/src/generated/native-memory.js",
+    "decisionId": "0d54672515ff424a18a8b47380b2a96a41515cee72b968dbfc5d13a3494bd1f9",
+    "ref": {
+      "contentHash": "1d42e21eb7651cfd8579588aa3bc80d04d2d8c85abc1ea7d1f4d55d92fa04173",
+      "eventId": "f0f2f2d11ada1b2043b7021c88aedc45fed359f5433b35c212971f71a4d9533f"
+    },
+    "receiptSHA256": "8b94a3bde3c71e1bd9ea98e7c1f477a9c04fccdb55f5b2602d88728abafd527b",
+    "scansBeforeRetry": 2,
+    "scansAfterRetry": 2,
+    "refusal": "scanner-blocked"
+  },
+  "installedInterpretation": "The exact executed wrapper resolves the generated native-memory module by realpath, proposes/decides/reconciles a real scoped fixture, checks durable retry identity and unchanged scan counts, then requires the scanner-blocked negative control. The outer nominal test PASS proves these assertions completed. The fixture payload itself is removed by owned cleanup and is not an additional artifact.",
+  "finalRechecks": "The immutable wrapper re-hashes all source inputs, both locks and generated bytes after building/copying, then joins the scoped cleanup before setting qualified=true. Those final comparisons are executed assertions; the provenance stores the original matching vectors rather than separate final duplicates.",
+  "independentReview": {
+    "reviewer": "/root/atlas_genesis_route/genesis_contract",
+    "status": "PASS_RECEIPT_AND_EXECUTED_FLOW_NO_PROMOTION_BLOCKER",
+    "scope": "Qualified/stage/cleanupJoined, run identity, seven completed commands, exact three 24-file vectors, installed nominal assertions and full log. Parent agent independently verified immutable source/locks/before/ZIP/extracted hashes.",
+    "cleanupCaveat": "The external workflow cleanup uses deletion with || true, so its successful log does not independently prove remote branch absence. cleanupJoined is the application-owned fixture/child scope and is verified by the executed wrapper."
+  },
+  "promotionDisposition": {
+    "ready": true,
+    "performedByThisAgent": false,
+    "sourceDirectory": "/workspace/scratch/2d1e0de37a31/atlas-r21-generated/src/generated",
+    "destinationAfterRootPromotion": "modules/atlas/boundary/src/generated",
+    "requiredProcedure": "Copy all 24 files byte-for-byte only while producer inputs and locks remain identical; publish a source containing those bytes and record its delta. Qualify that source with the existing boundary build/read-manifest request and applicable types/consumer/performance gates."
+  },
+  "limits": [
+    "This qualifies deterministic production and the installed Memory smoke on the recorded Linux source/snapshot.",
+    "It does not substitute for the independent native cache tests, final committed-generated freshness gate, App types/UI or performance measurement.",
+    "No performance improvement, OOM cause, C05 satisfaction, human acceptance or global Atlas PASS is inferred.",
+    "No repository file was changed, no product/test/typecheck/generation executed locally and no new run dispatched by this review."
+  ],
+  "repositoryEdited": false,
+  "artifactCopiedToRepository": false,
+  "localProductExecuted": false,
+  "localTestsExecuted": false,
+  "localTypecheckExecuted": false,
+  "localGenerationExecuted": false,
+  "ciDispatched": false
+}

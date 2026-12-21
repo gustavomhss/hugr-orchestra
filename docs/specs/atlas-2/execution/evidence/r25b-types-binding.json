@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "round": "R25.1",
+  "lane": "types",
+  "source": "41471ff51bc83dc5fad95c7dbb2a0d2e1b8d2bab",
+  "sourceTree": "516ddb769cf1ff62663f1221b0d22101aa89f7e6",
+  "snapshot": "898fc75265b10757dab4393af4fea0ae18b1f989",
+  "snapshotTree": "c019ca388d0107504b9eda2ebb2b4d3dfc458d95",
+  "snapshotParents": [
+    "41471ff51bc83dc5fad95c7dbb2a0d2e1b8d2bab"
+  ],
+  "snapshotFiles": [
+    {
+      "sha": "fd9590f6e073d98500d6cca982fe7613a4377ecc",
+      "filename": ".ci-run.json",
+      "status": "added",
+      "additions": 12,
+      "deletions": 0,
+      "changes": 12,
+      "blob_url": "https://github.com/gustavomhss/hugr-orchestra/blob/898fc75265b10757dab4393af4fea0ae18b1f989/.ci-run.json",
+      "raw_url": "https://github.com/gustavomhss/hugr-orchestra/raw/898fc75265b10757dab4393af4fea0ae18b1f989/.ci-run.json",
+      "contents_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contents/.ci-run.json?ref=898fc75265b10757dab4393af4fea0ae18b1f989",
+      "patch": "@@ -0,0 +1,12 @@\n+{\n+  \"package\": \"app\",\n+  \"directory\": \"packages/app-shell\",\n+  \"packageSelector\": \"packages/app\",\n+  \"runner\": \"bun\",\n+  \"args\": [\n+    \"./test-browser/lean-types.test.ts\",\n+    \"-t\",\n+    \"^app e2e types, including the Lean visual capture spec$\"\n+  ],\n+  \"env\": {}\n+}\n\\ No newline at end of file"
+    }
+  ],
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "bun",
+    "args": [
+      "./test-browser/lean-types.test.ts",
+      "-t",
+      "^app e2e types, including the Lean visual capture spec$"
+    ],
+    "env": {}
+  },
+  "run": {
+    "id": 46804350135,
+    "name": "test-ci",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46804350135",
+    "headSha": "898fc75265b10757dab4393af4fea0ae18b1f989",
+    "headBranch": "ci-run-linux-atlasr25btypes-mx5kw745",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "attempt": 1,
+    "createdAt": "2026-12-02T03:40:55Z",
+    "updatedAt": "2026-12-02T03:41:06Z"
+  },
+  "status": "PASS_SOURCE_BOUND"
+}

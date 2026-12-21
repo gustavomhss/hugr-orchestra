@@ -252,8 +252,8 @@ posix("a toolchain that cannot be fetched blocks the engine with runtime-<cause>
   Effect.gen(function* () {
     const f = yield* fixture
     const scoped = within(f.root, f.manifest([f.sqlx]), f.runtimes(["rust"]))
-    expect(yield* BackendToolkit.prepare("$BACKEND_TOOLKIT_BIN/sqlx migrate run").pipe(scoped)).toEqual({
-      env: { BACKEND_TOOLKIT_BIN: path.join(f.root, "bin") },
+    expect(yield* BackendToolkit.prepare("$BACKEND_TOOLKIT_BIN/sqlx migrate run", { PATH: "caller-path" }).pipe(scoped)).toEqual({
+      env: { BACKEND_TOOLKIT_BIN: path.join(f.root, "bin"), PATH: `${path.join(f.root, "bin")}${path.delimiter}caller-path` },
       blocked: "toolkit-not-ready:failed:sqlx:runtime-download:404",
     })
     expect(f.hits).toEqual({ "/missing/toolchain.tar.gz": 1 })

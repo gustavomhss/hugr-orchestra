@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "atlas-usage-20261205-r1",
+  "productSource": "016c813d989599aed0c8b3788b795072be6db878",
+  "participantCount": 5,
+  "taskIds": ["T1", "T2"],
+  "taskLimitMs": 240000,
+  "successThresholdPerTask": 4,
+  "participantMethod": "fresh-independent-agent-contexts",
+  "interaction": "live-production-ui-and-native-http-in-linux-actions",
+  "transport": "authenticated-github-contents-command-observation",
+  "timing": "CI wall clock including transport and agent deliberation; no retrospective subtraction",
+  "firstAttemptImmutable": true,
+  "knowledgeStore": "NEW_EMPTY_EVALUATION_STORE",
+  "historicalStoreRecovered": false,
+  "ownerVisualAcceptance": "OWNER-VISUAL-ACCEPTANCE-2026-12-05.md",
+  "state": "PREPARATION_ONLY"
+}

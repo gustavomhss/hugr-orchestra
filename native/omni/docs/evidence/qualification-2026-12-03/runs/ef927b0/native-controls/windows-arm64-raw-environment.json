@@ -1,0 +1,37 @@
+{
+  "schema": "hugr-omni-win32-arm64-raw-environment-v1",
+  "qualifying": false,
+  "productionSource": "ef927b0d4455219a1495f7df6720a9c0c1f4ea5f",
+  "productionOmniTree": "c9280e7fb68ca3a364f8f52dcbb95497ec79df4f",
+  "controlSource": "f604719a55e2d7b6eafedda586a29b33e28def25",
+  "repository": "gustavomhss/hugr-orchestra",
+  "run": "47224414629",
+  "attempt": "1",
+  "job": "arm64-raw-environment-control",
+  "imageOs": "win11-vs2026-arm64",
+  "imageVersion": "20261123.225.2",
+  "windowsVersion": "10.0.26200.0",
+  "toolchain": "14.52.37025",
+  "windowsSdk": "10.0.26100.0",
+  "childInvocations": 1,
+  "createProcessFlags": [
+    "CREATE_UNICODE_ENVIRONMENT"
+  ],
+  "sourceSha256": "5f920ea842d8171a3ad2b7d7a8ab591ae7db53fe94c2dc0c181906be9ba583a8",
+  "scriptSha256": "3cb80ca77bd844ba8cb5b4be60621535eae33d4eaeacead5269ef15638b2bd92",
+  "launcherSha256": "2606e018edac9bc24b5613fc7095fafaee19e68732815f3fbd4adf60cf43cd93",
+  "rawChildSha256": "d96609e3fd4f6537d57ad4479105f92f806299b9fdc8a8e1fcec7677907a4b37",
+  "imports": [
+    "KERNEL32.dll"
+  ],
+  "observation": {
+    "inputEntries": 2,
+    "outputEntries": 3,
+    "omniOnly": true,
+    "systemRootMatch": true,
+    "processorArchitecture": "ARM64",
+    "otherEntries": 0,
+    "parentNativeArm64": true,
+    "childNativeArm64": true
+  }
+}

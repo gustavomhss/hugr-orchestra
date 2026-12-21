@@ -1,0 +1,12 @@
+ok      H1: terminating a Worker that loaded the library (with a live tree) neither crashes the host nor leaves its tree
+ok      H1: terminating a Worker that loaded the library (with nothing running) neither crashes the host nor leaves its tree
+ok      N1: terminating a Worker with a pending run stops only its resistant tree before the main host exits
+ok      H4: configure() paths win, a loaded addon cannot change, and configure() after spawn() is INVALID_ARGUMENT
+ok      H4: an explicit addon that is missing fails loudly; nothing falls back to this checkout's build
+ok      H4: a variable set through process.env at run time reaches the child; inheritEnv: false still starts clean
+ok      H4: process.env in this process, overridden and removed by env
+ok      H8: one PATH reaches the child, however env spells it (Windows compares names ignoring case)
+ok      configure() is refused here too: this process has already spawned
+ok      H7: with backpressure, a consumer that blocks the event loop for 200 ms gets all 64 MiB, byte-exact, no gap
+ok      H7: without backpressure, whatever a consumer that falls behind loses is reported as lostBefore
+hardening: 11 passed, 0 failed (11 tests on linux/ts-node)

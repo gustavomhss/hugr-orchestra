@@ -1,0 +1,247 @@
+{
+  "schema": "atlas-r34-navigation-diagnostic-independent-static-review-v1",
+  "decision": "NO_STATIC_BLOCKER_FOR_ISOLATED_LINUX_DIAGNOSTIC",
+  "scope": "Independent static review only; no local product, test, build, typecheck or generator execution; no candidate edit or GitHub mutation.",
+  "sourceBase": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+  "atlasQualifiedBase": "537eadaecf6b72367f8d9ca7639dd04e130aeea7",
+  "sourceBindings": [
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+      "ref": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+      "gitBlob": "b777fa26edda43ab33f11d26fb2f264707aef414",
+      "bytes": 9563,
+      "sha256": "9769688eafa0282b79ad4d2e9f7e3d72d99a6c356c385ad51ebf372dee227371",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1dd9750e2698020ba2c7b4c49f14a02303f8d4a0/packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "ref": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+      "gitBlob": "ec5d1ba0ebfaad94279e33cde6f0942580431c49",
+      "bytes": 23131,
+      "sha256": "d55f2334ed66dcf296a2ead0ee07ad83c8d147937f27e5daf7c8758fbe245361",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1dd9750e2698020ba2c7b4c49f14a02303f8d4a0/packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "ref": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+      "gitBlob": "751c35769018a066eefdd2ea7ef5a67279d9f27f",
+      "bytes": 9435,
+      "sha256": "321cce90ee798a1551af621806b708c2ef27eec60ed51070aadb731adb533540",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1dd9750e2698020ba2c7b4c49f14a02303f8d4a0/packages/app-shell/e2e/performance/atlas/atlas-measurement.ts"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/playwright.config.ts",
+      "ref": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+      "gitBlob": "a31d6b3f3bef3bea9f79198237b363e05b7e0636",
+      "bytes": 1289,
+      "sha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1dd9750e2698020ba2c7b4c49f14a02303f8d4a0/packages/app-shell/e2e/performance/playwright.config.ts"
+    },
+    {
+      "path": "packages/app-shell/playwright.config.ts",
+      "ref": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+      "gitBlob": "588ed489cca8ec4d55f97d27c8b24dd5bb0b56bd",
+      "bytes": 1911,
+      "sha256": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1dd9750e2698020ba2c7b4c49f14a02303f8d4a0/packages/app-shell/playwright.config.ts"
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts",
+      "ref": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+      "gitBlob": "79af5f493056de7e2e484a02d4907ffedaed0be8",
+      "bytes": 37984,
+      "sha256": "355692f225e2e209fde95446b0d1b0ca1e5d53794524430d88947a967ca546c6",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1dd9750e2698020ba2c7b4c49f14a02303f8d4a0/packages/app-shell/e2e/orchestra/atlas-native-finding.spec.ts"
+    },
+    {
+      "path": "script/test-ci-request.ts",
+      "ref": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+      "gitBlob": "a963eb8de2b4dd70f4b18e77147ab337040b7227",
+      "bytes": 17084,
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1dd9750e2698020ba2c7b4c49f14a02303f8d4a0/script/test-ci-request.ts"
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "ref": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+      "gitBlob": "40f4c467cdb84713b855f4241200bb250f7578ea",
+      "bytes": 21608,
+      "sha256": "66f788cb6ff31e9f0833e2c287f6b159990e076142a18605f6a48e0e52a54c73",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1dd9750e2698020ba2c7b4c49f14a02303f8d4a0/.github/workflows/test-ci.yml"
+    },
+    {
+      "path": "packages/app-shell/e2e/tsconfig.json",
+      "ref": "1dd9750e2698020ba2c7b4c49f14a02303f8d4a0",
+      "gitBlob": "31eaea953e8db026783a6e7908460b6cde42eb2a",
+      "bytes": 3060,
+      "sha256": "272fa537ce965f012e89baa32cb7d64885b845ce74f13994c91f80e8efd1e509",
+      "url": "https://github.com/gustavomhss/hugr-orchestra/blob/1dd9750e2698020ba2c7b4c49f14a02303f8d4a0/packages/app-shell/e2e/tsconfig.json"
+    }
+  ],
+  "instructionsRead": [
+    "AGENTS.md",
+    "packages/app-shell/AGENTS.md",
+    "packages/app-shell/e2e/AGENTS.md",
+    "packages/app-shell/e2e/performance/AGENTS.md"
+  ],
+  "officialGuidesRead": [
+    "https://playwright.dev/docs/best-practices",
+    "https://playwright.dev/docs/actionability",
+    "https://playwright.dev/docs/test-assertions",
+    "https://playwright.dev/docs/locators",
+    "https://playwright.dev/docs/network",
+    "https://playwright.dev/docs/browser-contexts"
+  ],
+  "checks": [
+    {
+      "id": "FINAL_BYTES",
+      "lines": [
+        1,
+        413
+      ],
+      "evidence": "Candidate size/hash match author/root final bytes. Candidate unmodified by this reviewer.",
+      "result": "PASS"
+    },
+    {
+      "id": "OFFICIAL_SELECTION",
+      "lines": [
+        20,
+        43
+      ],
+      "evidence": "Asserts Linux/CI/production/current renderer/source/workers/retries and effective selection repeatEach3. Current test-ci-request.ts160-167 generates workers1,retries0,repeat-each3. One diagnostic navigation per repeat; no qualified population claim.",
+      "result": "PASS"
+    },
+    {
+      "id": "NO_CONFIG_OR_PRODUCT_MUTATION",
+      "evidence": "Request names only the new spec and unchanged performance config. Manifest promotes only spec and .ci-run.json.",
+      "result": "PASS"
+    },
+    {
+      "id": "OUTSIDE_CHECKOUT_STAGING",
+      "lines": [
+        44,
+        60
+      ],
+      "evidence": "OS tmpdir mkdtemp; realpath-relative boundary rejects inside/equal checkout. Own profile/trace/snapshot/script/map payloads staged outside.",
+      "result": "PASS"
+    },
+    {
+      "id": "CORPUS_PRESERVATION",
+      "lines": [
+        234,
+        256
+      ],
+      "evidence": "Original browser body bound to directory, source SHA, manifest and native counts. Test-results/report catalog paths rejected. Full body and exact JSON catalog/node/edge hashes retained; arrays/fields never sorted/normalized. Cross-repeat equality remains a post-run check.",
+      "result": "PASS"
+    },
+    {
+      "id": "OUTPUT_PUBLICATION_ORDER",
+      "lines": [
+        307,
+        326
+      ],
+      "evidence": "Observer/CDP/context/native close attempts precede own gzip publication. No own raw js/map/trace copied into checkout. Encoded/decoded byte lengths and hashes preserved; copies verified; staging removal attempted and existence recorded. Existing helper PNG/native JSON/log unchanged.",
+      "result": "PASS"
+    },
+    {
+      "id": "ORIGINAL_GET_OBSERVER",
+      "lines": [
+        336,
+        408
+      ],
+      "evidence": "Entire observer function text matches current native-finding. Dedicated CDP buffers; exactly one completed GET, exact URL/status, no redirect/disk cache/service worker; Network.getResponseBody retains original response. No replay or interception.",
+      "result": "PASS"
+    },
+    {
+      "id": "EVENT_ORDER_AND_READINESS",
+      "lines": [
+        152,
+        223
+      ],
+      "evidence": "Listeners/observer enabled before navigation; waitForResponse registered before page.goto. Profiler/trace start before navigation. Actual scopeAChild, manifest, map, viewport/fonts and null selection checked through unchanged helpers. No sleep/frame-count readiness.",
+      "result": "PASS"
+    },
+    {
+      "id": "TRACE_AND_CPU_CAPTURE",
+      "lines": [
+        101,
+        135,
+        186,
+        220
+      ],
+      "evidence": "ReturnAsStream trace; completion listener before Tracing.end;30s failure bound; IO.close in finally. Partial trace retained with completeness/dataLoss flags. CPU nodes/samples/timeDeltas retained without clamping.",
+      "result": "PASS"
+    },
+    {
+      "id": "FAILURE_PRESERVATION_AND_CLEANUP",
+      "lines": [
+        205,
+        220,
+        291,
+        333
+      ],
+      "evidence": "Original response body preservation attempted in finally if readiness fails after headers. Observer/CDP/context/native cleanup independently attempted; failures aggregate and fail. Export/removal recorded; receipt collected vs blocked-or-partial explicit.",
+      "result": "PASS"
+    },
+    {
+      "id": "SOURCE_IDENTITY",
+      "lines": [
+        261,
+        289
+      ],
+      "evidence": "Script metadata and getScriptSource text bound to scriptId/url/CDP hash. Maps only when advertised, inline or same-origin GET after timing; external maps not fetched. Status/unavailability and encoding/decoded hashes retained.",
+      "result": "PASS"
+    },
+    {
+      "id": "LIMITS_AND_BUDGETS",
+      "lines": [
+        80,
+        100
+      ],
+      "evidence": "100/500/2000 targets unchanged; diagnostic-only, no p95/INP/physical-paint/human/global acceptance claim. Warm native backend/index and instrumentation overhead explicit.",
+      "result": "PASS"
+    },
+    {
+      "id": "SOURCE_BINDINGS",
+      "evidence": "Nine GitHub source/config/helper blob hashes recomputed. Shared source-manifest entries match ref/blob/bytes/SHA256. Readable/publish/manifest requests semantically equal.",
+      "result": "PASS"
+    }
+  ],
+  "nonBlockingLimitations": [
+    "Static design only: final Linux types/run remain required. No runtime or performance verdict is implied.",
+    "Cross-repeat exact corpus equality must be established from original manifest/index/catalog data after capture; gzip extension alone is not retrospective corpus proof.",
+    "getScriptSource retains the executed source string as returned by CDP, encoded UTF-8, rather than original compressed HTTP bytes. Source maps are best effort, with status/gaps recorded.",
+    "Instrumentation changes workload; sampled counts and complete trace events can localize cost, not establish qualified unprofiled elapsed time or speedup.",
+    "Asset/snapshot request overlap supports a backend scheduling hypothesis; browser trace alone cannot prove Bun event-loop blocking without synchronized server evidence.",
+    "Ordinary failure paths attempt cleanup. Hard worker/process loss can preempt finalization; lifecycle receipts and Actions cleanup still require post-run verification."
+  ],
+  "postRunChecks": [
+    "Exactly three selected/passed tests with repeat0/1/2,retries0, no skips/flaky; source/runtime/selection bindings equal actual CI snapshot.",
+    "All native receipts completed; exit0/no signal/no deadline; original store/tracked bytes preserved; generated index removed.",
+    "Verify every gzip encoded and decoded length/hash, trace streamComplete true/dataLoss false and raw CPU cardinalities; retain negative deltas.",
+    "One completed original uncached/unredirected snapshot GET per repeat; body/header/directory/manifest/source binding; exact unnormalized cross-repeat corpus/index/catalog comparison.",
+    "All exports present; stagingRemoved true; rawCodeFilesPublished0; source/map gaps explicit.",
+    "Review three useful bitmap PNGs and analyze loading/CPU/trace using their own clocks; no p95 or instrumentation overhead subtraction."
+  ],
+  "reviewedCandidate": {
+    "path": "/workspace/scratch/1d6e890bded1/r34-ui-diagnostic/packages/app-shell/e2e/performance/atlas/atlas-navigation-profile.spec.ts",
+    "bytes": 25574,
+    "sha256": "6d0a4302ed9cf208e786b685b31fbeae8eb7716b6e20ea490919f5911d5bc31d",
+    "gitBlob": "713986c317c729c243557f7a68f38133dfc5bb16"
+  },
+  "observerFunctionSha256": "a88e68a9acdcb3f755d9334ab696174354efb3d3f9e47393dcedbba6e3683aa7",
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "playwright",
+    "args": [
+      "e2e/performance/atlas/atlas-navigation-profile.spec.ts"
+    ],
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    },
+    "config": "e2e/performance/playwright.config.ts",
+    "benchmarkRenderer": "current"
+  }
+}

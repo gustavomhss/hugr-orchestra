@@ -4,6 +4,19 @@ Maestro is the agent you talk to. It understands what you want, sends the work t
 Projects board current, checks what comes back and tells you where things stand. It does not write the plan or do the
 research itself: those go to the planning and research teammates.
 
+## What Maestro receives on a turn
+
+The built-in native Maestro always carries the owner’s authority, permission boundaries, independent review,
+five work criteria and evidence rules. The session supplies project context. The team directory follows availability
+of `task`. The product guide index and skill list follow `skill`. The runner selects procedures for the tools actually
+offered after permission, scope and workflow filters. Active workflow instructions and continuity guidance follow
+the state of the turn. Final and recovery turns retain their text-only constraints.
+
+A fresh text-only turn can therefore omit catalogs without deleting them from the session. A later request with
+tools gets the relevant catalogs back. Older baselines without source boundaries retain the full context until
+replacement. Existing updates stay in history. Tool authorization is checked at execution. A custom system prompt
+or a hosted engine keeps its own delivery path.
+
 ## Your team
 
 Each teammate has a role. You can rename any of them with the setting `agent.<id>.name`; Maestro's name is fixed.
@@ -14,9 +27,13 @@ Each teammate has a role. You can rename any of them with the setting `agent.<id
 | `archie`    | Product, architecture, specs, plans and briefs                         |
 | `jimmy`     | Discovery and research, at the depth Maestro asks for                  |
 | `lucy`      | Cold review of finished work before it ships; records governed reviews |
+| `patty`     | Implements scoped interface changes                                    |
+| `rosie`     | Updates documentation for established behavior                         |
+| `billy`     | Checks security controls against project evidence, read-only           |
+| `frankie`   | Checks process records and decisions, read-only                        |
 | `live`      | Live meeting copilot you talk to directly                              |
 
-The other seats (frontend, security, docs, process audit) are not available yet.
+Ask Maestro for a separate assessment when you want a security or process check. Only `lucy` records governed reviews.
 
 Maestro reads its team from a list Orchestra builds on every turn: each teammate's id, the name you gave it, the work
 that goes to it and the parts of the project it owns. A new teammate, a rename or an area change reaches Maestro on its
@@ -46,7 +63,8 @@ Orchestra holds Maestro to the team when it sends work out, in Claude mode too:
   card first when there is none. A card that shipped or was cut takes no new work.
 - An agent outside the teammates that can change files gets an explicit list of the files or folders it may change, or
   none for read-only work. It cannot write anywhere else.
-- Files in a teammate's areas cannot be handed to anyone else: Maestro is told to send that teammate.
+- Files in a teammate's areas can only go to that teammate. When Maestro resumes a writing specialist, Orchestra
+  checks the new paths against current team ownership. Omitting the paths makes the resumed task read-only.
 
 Orchestra also keeps Maestro conducting rather than doing the work itself, in Claude mode too:
 
@@ -76,6 +94,28 @@ These are historical records. The workspace does not establish that an old appro
 Outside a conversation, Maestro opens a conversation directory. Opening a workspace sends no instruction to a model.
 
 See [Maestro governance](maestro-governance.md) for keyboard navigation and how to read the recorded evidence.
+
+## Before you approve a plan
+
+Ask Maestro to have Archie draft a Task or a Relay work package. Give it the accepted outcomes, the boundaries,
+what must stay true and the evidence you would accept. One straightforward change usually needs one Task; use a
+work package when one checkpoint's named output is needed by another, or when you need a separate stop and review.
+The proposal does not start work.
+
+- **Try a change before adopting it.** Ask “If the vendor's schema slips, which checkpoints and acceptance
+  criteria move?” For a proposed Relay workflow, Archie can follow the inputs from each declared producer
+  without asking you to reconstruct the graph. Compare the results in the scenario picker. A named path explains
+  one reported impact; work outside the projection is not proved independent.
+- **Inspect a real choice.** If all listed options are blocked, the shortest set of rules that explains the impasse
+  may not be the full set of changes that reopens any particular option. Inspect each option's full blockers and
+  unresolved evidence, including options with longer change lists. A missing observation does not violate a rule.
+- **Check against your accepted spec.** Keep that list separate from the proposal. Look for missing IDs, altered
+  statements, and checks that would also pass on broken code. A matching digest describes the exact proposal
+  bytes, not their correctness. Open **Raw result** for the original report.
+
+These views report supplied declarations. They do not read every dependency in a live project, certify a check
+ran, approve a waiver, or publish a Relay workflow. Maestro owns the next adoption and execution step through
+the existing controls.
 
 ## The board
 

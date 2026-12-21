@@ -32,7 +32,14 @@ reconcile its existing TechLead origin before a second identity is selected.
 - The scope, exclusions, source references and finite tasks are documented for all six candidates.
 - Omni has a standalone service guide, a source-based SDK guide, and an explanation of its Orchestra integration.
 - The Linux Omni service has an installed-consumer/systemd proof with [retained receipts](../../../native/omni/docs/evidence/service-2026-12-02/README.md).
-- Automatic Linux Bash sessions passed the mechanism proof, 14 installed scenarios including an unmodified public agent, and native regression gates; [exact receipts](../../../native/omni/docs/evidence/session-2026-12-02/README.md) qualify new supported work sessions, not every process on the machine.
+- The 14 installed Linux Bash session scenarios, including an unmodified public agent, passed at historical source `1a0139b2e87d38dec9f808deb6aa1ea4f3f38510`; [exact receipts](../../../native/omni/docs/evidence/session-2026-12-02/README.md) also preserve the separate mechanism proof and qualify new supported work sessions. The current SDK/release lane does not rerun those scenarios.
+- **Omni integration is blocked by the final-head K4.** [r23 / 47202778615](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47202778615) failed Rust PID at
+  492.515 µs against 467.452 µs. Merge and mirror verification remain pending.
+- **Omni r22 Linux qualification passed** at `eaef44988c90092278da85c0a33ea86c9eb4946c` in [run 47162167799](https://github.com/gustavomhss/hugr-orchestra/actions/runs/47162167799).
+  Source contracts and installed SDK cover four Linux variants. Full QA and original K4 cover x64 glibc.
+  The [qualification report](../../../native/omni/docs/evidence/qualification-2026-12-03/README.md) retains
+  the original r19 PASS, r20 Rust PID K4 FAIL and r21 rustfmt FAIL with K4 NOT_RUN. [PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843)
+  tracks final-head checks, canonical integration and mirror verification.
 - Each plan distinguishes inspected implementation from a newly installed and tested standalone artifact.
 - Follow-on waves have a recorded boundary; they are not dependencies of Omni's release candidate.
 
@@ -44,7 +51,7 @@ No registry upload, release tag, new public repository or direct mirror mutation
 
 | Candidate | Finite tasks | Current state | Candidate completion |
 | --- | --- | --- | --- |
-| Omni | OMN-01 through OMN-07; bounded SERVICE and SESSION deliveries | Linux observer, Node K9, session mechanism and all 14 installed session scenarios proved; full SDK/release qualification remains partial | Identified main/native tarballs, matching source/version, applicable platform evidence and a reproducible external install |
+| Omni | OMN-01 through OMN-07; bounded SERVICE, SESSION and QUALIFY deliveries | r22 Linux PASS at `eaef4498`; final integration tracked in #1843; full eight-target release partial | Identified main/native tarballs, matching source/version, applicable platform evidence and a reproducible external install |
 | Relay | REL-01 through REL-08 | REL-01 source scope recorded; new qualification `NOT_RUN` | Identified wheel and shell bundle with separate integrity/acceptance semantics and external Linux receipts |
 | Arsenal | ARS-01 through ARS-07 | Extraction and qualification `NOT_RUN` | Exactly the selected SDK/MCP operations installed outside Orchestra, with one shared implementation |
 | Continuity | CON-01 through CON-05 | `NOT_STARTED`; qualification `NOT_RUN` | One external host and recoverable archive/recall behavior with preserved Orchestra adapter behavior |
@@ -112,6 +119,10 @@ contribution, with [upstream attribution](../../../NOTICE) and file-level proven
 this release sequence. No CookieJar implementation was established in the inspected tree, so it has no
 implementation task here.
 
-The active work is the SERVICE implementation plus the Linux artifact proofs under OMN-03/OMN-04. Publication
-still requires the remaining release metadata and platform evidence in OMN-01/OMN-02/OMN-05/OMN-06. Preparing or
-merging this implementation does not execute OMN-07.
+The active candidate remains Omni. The bounded QUALIFY work supplies Linux source-contract and workload
+evidence under OMN-02 through OMN-06. r22 product receipts belong to `eaef4498`; the documentation/evidence head
+requires its own applicable Linux checks. Canonical integration and exact mirror comparison are recorded in
+[PR #1843](https://github.com/gustavomhss/hugr-orchestra/pull/1843).
+
+Publication still requires the remaining release metadata and platform evidence. Preparing or merging this
+work does not execute OMN-07, close the full eight-target candidate or start Relay.

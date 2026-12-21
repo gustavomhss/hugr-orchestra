@@ -58,4 +58,6 @@ export interface Interface {
 export class Service extends Context.Service<Service, Interface>()("@orchestra/v2/SessionRunner") {}
 
 export { ExecutionHost } from "./execution-host"
+export { HostedDelivery } from "./hosted-delivery"
+export { HostedToolSettlement } from "./hosted-tool-settlement"
 export { SessionRunnerModel } from "./model"

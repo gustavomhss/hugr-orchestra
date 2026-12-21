@@ -18,6 +18,39 @@ const fixture = Effect.gen(function* () {
 })
 
 describe("ReadToolFileSystem acquisition", () => {
+  it.effect("binds the acquired descriptor to the approved identity before reading bytes", () =>
+    Effect.gen(function* () {
+      const { fs, files, directory } = yield* fixture
+      const approved = path.join(directory, "approved.txt")
+      const other = path.join(directory, "other.txt")
+      yield* files.writeFileString(approved, "approved fixture")
+      yield* files.writeFileString(other, "different fixture")
+      const canonical = yield* files.realPath(approved)
+      const scope = { resource: "approved.txt", identity: yield* files.stat(canonical) }
+
+      const stable = yield* ReadToolFileSystem.read(fs, canonical, scope.resource, {}, undefined, undefined, undefined, scope)
+      expect(stable.content).toBe("approved fixture")
+
+      let reads = 0
+      const mismatched = FSUtil.Service.of({
+        ...fs,
+        open: (_file, options) => fs.open(other, options).pipe(Effect.map((opened) => {
+          const readAlloc = opened.readAlloc.bind(opened)
+          return Object.assign(opened, {
+            readAlloc: (size: Parameters<typeof opened.readAlloc>[0]) => Effect.sync(() => { reads++ }).pipe(
+              Effect.andThen(readAlloc(size)),
+            ),
+          })
+        })),
+      })
+      const refused = yield* ReadToolFileSystem.read(mismatched, canonical, scope.resource, {}, undefined, undefined, undefined, scope)
+        .pipe(Effect.flip)
+      expect(refused).toBeInstanceOf(ReadEvidence.RevisionError)
+      expect(refused).toMatchObject({ reason: "source", resource: scope.resource })
+      expect(reads).toBe(0)
+    }),
+  )
+
   it.effect("checks the expected acquisition before offset, binary and encoding errors", () =>
     Effect.gen(function* () {
       const { fs, files, directory } = yield* fixture
@@ -188,14 +221,14 @@ describe("ReadToolFileSystem acquisition", () => {
     }),
   )
 
-  it.effect("binds directory pages to the complete sorted visible listing and quotes newline names", () =>
+  it.effect("binds sorted directory pages and preserves special names", () =>
     Effect.gen(function* () {
       const { fs, files, directory } = yield* fixture
       const canonical = yield* files.realPath(directory)
       yield* fs.ensureDir(path.join(directory, "folder"))
       // Win32 cannot create paths containing a newline. Exercise quoting directly on every platform.
       const newlineName = "a\nname.txt"
-      const selectedName = process.platform === "win32" ? "a name.txt" : newlineName
+      const selectedName = process.platform === "win32" ? "a 🌕 name.txt" : newlineName
       for (const name of [selectedName, "b.txt", "c.txt"])
         yield* files.writeFileString(path.join(directory, name), name)
       const full = yield* ReadToolFileSystem.list(fs, directory)
@@ -217,6 +250,8 @@ describe("ReadToolFileSystem acquisition", () => {
         units: [{ start: 0, end: rendered.length, sourceStart: 1, sourceEnd: 2, atomic: true }],
         more: true,
       })
+      if (process.platform !== "win32") expect(JSON.parse(acquisition!.content)).toBe(newlineName)
+      expect(acquisition!.content.split("\n")).toHaveLength(1)
       expect(ReadToolFileSystem.observation(selected)?.digest).toBeUndefined()
       expect(acquisition?.revision).toEqual(ReadToolFileSystem.observation(full)?.acquisition?.revision)
       yield* files.writeFileString(path.join(directory, "new.txt"), "new")

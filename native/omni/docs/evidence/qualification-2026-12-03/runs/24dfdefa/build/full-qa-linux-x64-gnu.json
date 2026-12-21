@@ -1,0 +1,47 @@
+{
+  "id": "linux-x64-gnu",
+  "source": {
+    "headSHA": "24dfdefa91f34fe6889528223e737f17adfad9c0",
+    "treeHash": "b2ed61c09f983c48d38048d18b717e1a39363ed4",
+    "omniTreeHash": "177d4ebf4295717c2c002594fd5794c76cb62e77"
+  },
+  "host": {
+    "os": "linux",
+    "cpu": "x64"
+  },
+  "binaries": {
+    "addon": {
+      "format": "elf",
+      "cpu": "x64",
+      "static": false,
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2",
+        "libpthread.so.0",
+        "libdl.so.2"
+      ]
+    },
+    "supervisor": {
+      "format": "elf",
+      "cpu": "x64",
+      "static": true,
+      "needed": []
+    },
+    "service": {
+      "format": "elf",
+      "cpu": "x64",
+      "static": true,
+      "needed": []
+    }
+  },
+  "checks": {
+    "glibcFloor": "GLIBC_2.17"
+  },
+  "sha256": {
+    "hugr_omni.node": "a601bb832d6403840b7daabc3ae6a3753b105f705f772677d06cd486a036eaa1",
+    "hugr-omni-supervisor": "abfb9fb6e1d33a0d011e89f4089174446de2a9c4bea7705e7b3cbd5bb1c372eb",
+    "hugr-omni-service": "455838faa813c025c71eb0692bc7e0554b3b610c97aab9c920a28a3632b49324"
+  },
+  "deno": "required clean-install proof"
+}

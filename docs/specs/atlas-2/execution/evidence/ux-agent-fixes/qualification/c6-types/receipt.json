@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "lane": "c6-types",
+  "source": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+  "sourceTree": "5becbddbed0fcb0fc1527e2fbf898f375cd2e4f6",
+  "snapshot": "0ec33d8cfacbc30bb1d81a093c381fc9cb74f53a",
+  "tree": "7b2ad75ecbdefd19c308f9fdb92e48875802a6fd",
+  "sourceComparison": {
+    "base": "168e818b7be9ce0ecef67f03d2bfde4b3f498956",
+    "totalCommits": 1,
+    "changedPaths": [
+      ".ci-run.json"
+    ],
+    "productDelta": false
+  },
+  "request": {
+    "file": "request-source.json",
+    "gitBlob": "2ce415c42a0e3fae4b37bb23018d97f166598327",
+    "bytes": 247,
+    "noLineFeed": true,
+    "matchesRequestedSource": true,
+    "sha256": "dc41ee366db6eeca7abad51cf1ea5fc11a22ced0774cbe89d5d7af9368ef0a0c"
+  },
+  "run": {
+    "id": 47469488689,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47469488689",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "event": "push"
+  },
+  "checkout": {
+    "fromLog": "0ec33d8cfacbc30bb1d81a093c381fc9cb74f53a",
+    "matchesSnapshot": true
+  },
+  "result": {
+    "pass": 1,
+    "fail": 0,
+    "expectCalls": null,
+    "expectCallsReported": false,
+    "tests": 1,
+    "files": 1,
+    "bunDuration": "96.68s",
+    "filteredOut": 2,
+    "caseDurationMs": 96457.15,
+    "selectedCase": "combined Schema/Core/Client/Server/app/session-ui/ui types in CI",
+    "packageOrder": [
+      "schema",
+      "core",
+      "client",
+      "server",
+      "app-shell",
+      "session-ui",
+      "ui"
+    ],
+    "packageCount": 7,
+    "appE2ETypesIncluded": true,
+    "appCommandFromLog": "bun run typecheck:e2e && tsgo -b",
+    "appE2ECommandFromLog": "tsgo -p e2e/tsconfig.json"
+  },
+  "selection": {
+    "timeoutMs": 600000,
+    "testNameFilter": "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$",
+    "filteredCases": [
+      "actual app and every Lean browser test file typecheck in one program",
+      "app e2e types, including the Lean visual capture spec"
+    ],
+    "dedicatedE2ECaseFilteredButAppScriptIncludesE2E": true
+  },
+  "selectedGateSource": {
+    "file": "selected-gate-source.ts",
+    "gitBlob": "8354c9b5b68528042ba7b69a4759113d2907567f",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/blob/0ec33d8cfacbc30bb1d81a093c381fc9cb74f53a/packages/app-shell/test-browser/lean-types.test.ts"
+  },
+  "stability": {
+    "testProcessStarts": 1,
+    "failRecords": 0,
+    "skipRecords": 0,
+    "runAttempt": 1,
+    "testRetryEvidence": false
+  },
+  "installation": {
+    "command": "bun install --frozen-lockfile --ignore-scripts",
+    "observedResult": "Checked 1530 installs across 1699 packages (no changes) [4.19s]",
+    "lockfileMutationClaimed": false
+  },
+  "omni": {
+    "mode": "declared",
+    "binariesStep": "success",
+    "nonceStep": "success",
+    "positiveControlLines": [
+      "omni positive control [fc0cf26c4754a7318b802658b51d4713]: not applicable (focused: no declaring test ran); this run made no omni spawn and delegated none, so it proved nothing about omni."
+    ],
+    "verdict": "not applicable",
+    "reason": "focused: no declaring test ran",
+    "spawnAttested": false
+  },
+  "jobs": [
+    {
+      "id": 145514338431,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-05T02:46:27Z",
+      "completedAt": "2026-12-05T02:49:17Z",
+      "steps": {
+        "success": 16,
+        "skipped": 15
+      },
+      "stepDetails": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-05T02:46:27Z",
+          "completed_at": "2026-12-05T02:46:30Z"
+        },
+        {
+          "name": "Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-05T02:46:30Z",
+          "completed_at": "2026-12-05T02:46:43Z"
+        },
+        {
+          "name": "Assert Linux ARM64",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 3,
+          "started_at": "2026-12-05T02:46:43Z",
+          "completed_at": "2026-12-05T02:46:43Z"
+        },
+        {
+          "name": "Assert macOS arm64",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-05T02:46:43Z",
+          "completed_at": "2026-12-05T02:46:43Z"
+        },
+        {
+          "name": "Setup request validator Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-05T02:46:43Z",
+          "completed_at": "2026-12-05T02:46:47Z"
+        },
+        {
+          "name": "Read request",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-05T02:46:47Z",
+          "completed_at": "2026-12-05T02:46:48Z"
+        },
+        {
+          "name": "Setup Java for the ORT evaluator fixture",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-05T02:46:48Z",
+          "completed_at": "2026-12-05T02:46:48Z"
+        },
+        {
+          "name": "Fetch source history for Script fixtures",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-05T02:46:48Z",
+          "completed_at": "2026-12-05T02:46:48Z"
+        },
+        {
+          "name": "Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-05T02:46:48Z",
+          "completed_at": "2026-12-05T02:47:10Z"
+        },
+        {
+          "name": "Setup Go for the Lean native CLI proof",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-05T02:47:10Z",
+          "completed_at": "2026-12-05T02:47:10Z"
+        },
+        {
+          "name": "ripgrep",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-05T02:47:10Z",
+          "completed_at": "2026-12-05T02:47:10Z"
+        },
+        {
+          "name": "Setup Playwright Node",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 12,
+          "started_at": "2026-12-05T02:47:10Z",
+          "completed_at": "2026-12-05T02:47:10Z"
+        },
+        {
+          "name": "Install Chromium",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13,
+          "started_at": "2026-12-05T02:47:10Z",
+          "completed_at": "2026-12-05T02:47:10Z"
+        },
+        {
+          "name": "Linux sandbox dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-05T02:47:10Z",
+          "completed_at": "2026-12-05T02:47:37Z"
+        },
+        {
+          "name": "Setup Python",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15,
+          "started_at": "2026-12-05T02:47:37Z",
+          "completed_at": "2026-12-05T02:47:37Z"
+        },
+        {
+          "name": "Install Python test dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16,
+          "started_at": "2026-12-05T02:47:37Z",
+          "completed_at": "2026-12-05T02:47:37Z"
+        },
+        {
+          "name": "Configure git identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-05T02:47:37Z",
+          "completed_at": "2026-12-05T02:47:37Z"
+        },
+        {
+          "name": "Export requested environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-05T02:47:37Z",
+          "completed_at": "2026-12-05T02:47:37Z"
+        },
+        {
+          "name": "omni binaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-05T02:47:37Z",
+          "completed_at": "2026-12-05T02:47:38Z"
+        },
+        {
+          "name": "Rust toolchain (rust-toolchain.toml)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 20,
+          "started_at": "2026-12-05T02:47:38Z",
+          "completed_at": "2026-12-05T02:47:38Z"
+        },
+        {
+          "name": "Omni control nonce",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-05T02:47:38Z",
+          "completed_at": "2026-12-05T02:47:38Z"
+        },
+        {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-05T02:47:38Z",
+          "completed_at": "2026-12-05T02:49:15Z"
+        },
+        {
+          "name": "Upload Client generation qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 23,
+          "started_at": "2026-12-05T02:49:15Z",
+          "completed_at": "2026-12-05T02:49:15Z"
+        },
+        {
+          "name": "Upload Atlas boundary qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 24,
+          "started_at": "2026-12-05T02:49:15Z",
+          "completed_at": "2026-12-05T02:49:15Z"
+        },
+        {
+          "name": "Upload configuration schema qualification evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 25,
+          "started_at": "2026-12-05T02:49:15Z",
+          "completed_at": "2026-12-05T02:49:15Z"
+        },
+        {
+          "name": "Upload Lean dashboard previews (extension)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 26,
+          "started_at": "2026-12-05T02:49:15Z",
+          "completed_at": "2026-12-05T02:49:15Z"
+        },
+        {
+          "name": "Upload Playwright evidence",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 27,
+          "started_at": "2026-12-05T02:49:15Z",
+          "completed_at": "2026-12-05T02:49:15Z"
+        },
+        {
+          "name": "Post Setup Bun",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 52,
+          "started_at": "2026-12-05T02:49:15Z",
+          "completed_at": "2026-12-05T02:49:15Z"
+        },
+        {
+          "name": "Post Setup request validator Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 53,
+          "started_at": "2026-12-05T02:49:15Z",
+          "completed_at": "2026-12-05T02:49:15Z"
+        },
+        {
+          "name": "Post Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 54,
+          "started_at": "2026-12-05T02:49:15Z",
+          "completed_at": "2026-12-05T02:49:15Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 55,
+          "started_at": "2026-12-05T02:49:15Z",
+          "completed_at": "2026-12-05T02:49:15Z"
+        }
+      ]
+    },
+    {
+      "id": 145515221196,
+      "name": "cleanup",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-05T02:49:19Z",
+      "completedAt": "2026-12-05T02:49:22Z",
+      "steps": {
+        "success": 3
+      },
+      "stepDetails": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-05T02:49:20Z",
+          "completed_at": "2026-12-05T02:49:20Z"
+        },
+        {
+          "name": "Delete the snapshot branch",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-05T02:49:20Z",
+          "completed_at": "2026-12-05T02:49:21Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-05T02:49:21Z",
+          "completed_at": "2026-12-05T02:49:21Z"
+        }
+      ]
+    }
+  ],
+  "artifactCount": 0,
+  "logIntegrity": [
+    {
+      "job": 145514338431,
+      "file": "job-145514338431.log",
+      "bytes": 67202,
+      "sha256": "fe9779d4985a80e89f2796edbdbe5fbdac929a58db7377649457f8e1457b70ae",
+      "decodedUtf8Exact": true
+    },
+    {
+      "job": 145515221196,
+      "file": "job-145515221196.log",
+      "bytes": 2300,
+      "sha256": "8da463edf35bb00263133c8a971bc6d22f4f7115b224a03dd33617675155805f",
+      "decodedUtf8Exact": true
+    }
+  ],
+  "readOnlyMonitoring": true,
+  "localProductExecution": false
+}

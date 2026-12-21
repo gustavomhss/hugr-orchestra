@@ -31,17 +31,17 @@ export function TrailView(props: { trail: Trail; branch: string | null }) {
     <Switch>
       <Match when={narrow(props.trail, "signed_out")}>
         {(trail) => (
-          <div class="board-trail-note">
+          <div class="board-trail-note" role="status">
             <strong>{t("orchestra.board.trail.signedOut")}</strong>
-            <p>{trail().message}</p>
+            <p dir="auto">{trail().message}</p>
           </div>
         )}
       </Match>
       <Match when={narrow(props.trail, "error")}>
         {(trail) => (
-          <div class="board-trail-note">
+          <div class="board-trail-note" role="alert">
             <strong>{t("orchestra.board.trail.error")}</strong>
-            <p>{trail().message}</p>
+            <p dir="auto">{trail().message}</p>
           </div>
         )}
       </Match>
@@ -51,7 +51,7 @@ export function TrailView(props: { trail: Trail; branch: string | null }) {
             {(branch) => (
               <>
                 <p>{t("orchestra.proof.pr.none")}</p>
-                <code class="board-mono board-issue-branch">{branch()}</code>
+                <code class="board-mono board-issue-branch" dir="ltr">{branch()}</code>
               </>
             )}
           </Show>
@@ -61,7 +61,7 @@ export function TrailView(props: { trail: Trail; branch: string | null }) {
         {(trail) => (
           <div class="board-trail">
             <div class="board-trail-head">
-              <span class="board-mono board-strong">#{trail().pr.number}</span>
+              <bdi class="board-mono board-strong" dir="ltr">#{trail().pr.number}</bdi>
               <span class="board-chip">
                 {trail().pr.merged
                   ? t("orchestra.board.pr.merged")
@@ -69,11 +69,11 @@ export function TrailView(props: { trail: Trail; branch: string | null }) {
                     ? t("orchestra.board.pr.closed")
                     : t("orchestra.board.pr.open")}
               </span>
-              <span class="board-trail-title">{trail().pr.title}</span>
+              <span class="board-trail-title" dir="auto">{trail().pr.title}</span>
             </div>
             <div class="board-trail-facts">
               <span>
-                {t("orchestra.board.trail.branch")} <span class="board-mono">{trail().branch}</span>
+                {t("orchestra.board.trail.branch")} <bdi class="board-mono" dir="ltr" title={trail().branch}>{trail().branch}</bdi>
               </span>
               <Ticks trail={trail()} />
               <Show when={trail().pr.reviewDecision}>
@@ -82,7 +82,7 @@ export function TrailView(props: { trail: Trail; branch: string | null }) {
               <Show when={trail().pr.mergeCommit}>
                 {(hash) => (
                   <span>
-                    {t("orchestra.board.trail.merge")} <span class="board-mono">{hash().slice(0, 7)}</span>
+                    {t("orchestra.board.trail.merge")} <bdi class="board-mono" dir="ltr" title={hash()}>{hash().slice(0, 7)}</bdi>
                   </span>
                 )}
               </Show>
@@ -92,8 +92,8 @@ export function TrailView(props: { trail: Trail; branch: string | null }) {
                 <For each={trail().commits}>
                   {(commit) => (
                     <li>
-                      <span class="board-mono">{commit.hash.slice(0, 7)}</span>
-                      <span class="board-commit-message">{commit.message}</span>
+                      <bdi class="board-mono" dir="ltr" title={commit.hash}>{commit.hash.slice(0, 7)}</bdi>
+                      <span class="board-commit-message" dir="auto" title={commit.message}>{commit.message}</span>
                       <Seat seat={commit.seat} />
                     </li>
                   )}

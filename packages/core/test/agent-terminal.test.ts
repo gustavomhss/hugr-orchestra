@@ -129,7 +129,7 @@ describe("AgentTerminal.run", () => {
     Effect.gen(function* () {
       const pty = yield* Pty.Service
       const result = yield* run("read -r name", { timeout: 300 })
-      expect(result).toEqual({ timedOut: true, output: "" })
+      expect(result).toEqual({ timedOut: true, output: "", truncated: false })
       expect((yield* pty.list()).filter((info) => info.title.startsWith("agent: read"))).toEqual([])
     }),
   )
@@ -140,7 +140,7 @@ describe("AgentTerminal.run", () => {
         timeout: 2_000,
         maxChars: 100,
       })
-      expect(result).toMatchObject({ timedOut: true })
+      expect(result).toMatchObject({ timedOut: true, truncated: true })
       expect(result.output).toContain("characters omitted from the middle of the output]")
       expect(result.output.trimEnd().endsWith("tail-mark")).toBe(true)
     }),

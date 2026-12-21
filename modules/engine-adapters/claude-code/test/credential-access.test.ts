@@ -222,6 +222,7 @@ test("package sources and scripts contain no declared credential access construc
   // Positive controls: the scan reaches Claude mode's spawn seam and a broad slice of the repository.
   expect(scanned).toContain("modules/engine-adapters/claude-code/src/sdk.ts")
   expect(scanned).toContain("apps/desktop/src/main/index.ts")
+  expect(scanned).toContain("apps/desktop/src/main/desktop-main.ts")
   expect(scanned).toContain("modules/capability-assets/src/catalog.ts")
   expect(scanned).toContain("modules/relay/src/arm/evaluate.ts")
   expect(scanned).toContain("modules/maestro/arsenal/src/registry.ts")
@@ -231,7 +232,12 @@ test("package sources and scripts contain no declared credential access construc
   const found = (await Promise.all(scanned.map(async (file) => hits(file, await Bun.file(path.join(ROOT, file)).text())))).flat()
   if (found.length) throw new Error(["Credential access constructs or raw non-JS indicators found:", ...found].join("\n"))
   // Real-source teeth in both SDK and Desktop: no source-directory or test-fixture exemptions.
-  for (const file of ["modules/engine-adapters/claude-code/src/sdk.ts", "apps/desktop/src/main/index.ts", "modules/capability-assets/src/catalog.ts"]) {
+  for (const file of [
+    "modules/engine-adapters/claude-code/src/sdk.ts",
+    "apps/desktop/src/main/index.ts",
+    "apps/desktop/src/main/desktop-main.ts",
+    "modules/capability-assets/src/catalog.ts",
+  ]) {
     const text = await Bun.file(path.join(ROOT, file)).text()
     expect(hits(file, `${text}\n// readFileSync(".credentials.json")`)).toEqual([])
     expect(hits(file, `${text}\nreadFileSync(".credentials.json")`)).toHaveLength(1)

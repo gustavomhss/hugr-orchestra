@@ -1,0 +1,499 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r24-incremental-source-reuse-audit",
+  "reviewer": "/root/atlas_genesis_route/genesis_contract",
+  "observedAt": "2026-12-02T02:23:47.855390+00:00",
+  "status": "PASS_INCREMENTAL_TECHNICAL_COMPOSITION_WITH_OPEN_RESIDUES",
+  "source": {
+    "commit": "21dbef930d32b47d55321a6aa214c7702801953d",
+    "tree": "656fc80c860b9cae4d92875688885c2327ef6a60",
+    "parent": "4ec611bc265ddf7318682a467f450a4eef7c05c7"
+  },
+  "campaignAcceptance": "NOT_GRANTED",
+  "baseline": {
+    "path": "/workspace/scratch/2d1e0de37a31/atlas-r22-source-reuse-audit.json",
+    "bytes": 45024,
+    "sha256": "7b7ba8a6e9132a323f229042108d162dec19985e316b6db75c2fa1ba876b9681"
+  },
+  "method": "Incremental source identity and receipt composition over the reviewed R22 audit; no repeated macro matrix or new execution. Preserve each historical gate on its own executed source or an explicitly identical scope.",
+  "identityProof": {
+    "path": "/workspace/scratch/2d1e0de37a31/r24-source-scope-proof.json",
+    "bytes": 16774,
+    "sha256": "a41690721400badc790c4a5f871f04e84798a05e248da42e4596e555a84d0f64"
+  },
+  "sourceScopeSummary": {
+    "nativeR23ToR24Exact": true,
+    "nativePackagesTree": "6df2c6e3e9c86bae910df29ebf7387d7a9185be6",
+    "consumerScopesExactR22R24": 18,
+    "publicDeclarationsExactR22R24": 14,
+    "promotedProducerOutputsExact": 24,
+    "nonDocumentChangesR23R24": [
+      "modules/atlas/boundary/src/generated/surface.js"
+    ],
+    "nonDocumentChangesR22R24": [
+      "modules/atlas/boundary/src/generated/surface.js",
+      "modules/atlas/packages/adapter-io/src/open-questions-source.ts",
+      "modules/atlas/packages/adapter-io/src/surface/read-source.ts",
+      "modules/atlas/packages/adapter-io/src/surface/review.ts",
+      "modules/atlas/packages/adapter-io/test/open-questions-source.test.ts"
+    ]
+  },
+  "frozenContract": {
+    "revision": "AT2-R1",
+    "source": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+    "files": 5,
+    "allExact": true,
+    "verifiedAt": "21dbef930d32b47d55321a6aa214c7702801953d"
+  },
+  "acceptedBase": {
+    "source": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f",
+    "files": 2,
+    "allExact": true,
+    "verifiedAt": "21dbef930d32b47d55321a6aa214c7702801953d"
+  },
+  "evidenceRegistry": {
+    "baseline-r22": {
+      "path": "docs/specs/atlas-2/execution/evidence/r22-source-reuse-audit.json",
+      "readFromSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "gitBlob": "b48476482136cdf3f8161f99ce11799a48e2df5a",
+      "bytes": 45024,
+      "sha256": "7b7ba8a6e9132a323f229042108d162dec19985e316b6db75c2fa1ba876b9681",
+      "targetSource": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+      "scope": "Prior incremental 7-residue/7-gate/12-journey audit; inherited definitions and limits, no fresh macro-audit."
+    },
+    "native-r23": {
+      "path": "docs/specs/atlas-2/execution/evidence/r23-native-quality-root-review.json",
+      "readFromSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "gitBlob": "acc3bd4185b22e20bd3de572f64f1b4d330765f7",
+      "bytes": 1523,
+      "sha256": "80027eb0cf33f4deb1a0373631230aa3262d63c2c80b3d3d1f152a3c32b8af1a",
+      "executedSource": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+      "snapshot": "b503fc118b107697e5f391986fac1782d8cdb1ee",
+      "runId": 46787827795,
+      "status": "PASS_REUSED_BY_EXACT_NATIVE_TREE",
+      "passed": 4594,
+      "skipped": 17,
+      "todo": 3,
+      "failed": 0,
+      "typecheck": "PASS",
+      "guardsPassed": 13,
+      "scope": "Aggregate unfiltered native suite includes the added real ranking/read-again regression. Dot reporter does not print individual case verdicts."
+    },
+    "producer-r23": {
+      "path": "docs/specs/atlas-2/execution/evidence/r23-generated-root-review.json",
+      "readFromSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "gitBlob": "8896eb90a9e96f8975eec24dbcf4b7c335b9b41b",
+      "bytes": 1397,
+      "sha256": "0cf2e1bc184851161ca3a8c08f21b73fd610b954ab7e3d34017d0637291bd5f7",
+      "executedSource": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+      "snapshot": "e295dd2d9cbf9b37c058d54c1b8fbe7dd3aa6192",
+      "runId": 46787838274,
+      "status": "PASS_24_OUTPUTS_PROMOTED_VERBATIM",
+      "scope": "374 sources, 2 locks, before and deterministic 24 outputs verified in producer reviews; installed Memory nominal and retry/refusal, not benchmark."
+    },
+    "boundary-r24": {
+      "path": "/workspace/scratch/2d1e0de37a31/atlas-r24-boundary-review.json",
+      "bytes": 14612,
+      "sha256": "2422633baf60c6a151992a35d17a55c6ef2d4895e0d41fa2139e08869cd9cd0b",
+      "independentReview": {
+        "path": "/workspace/scratch/2d1e0de37a31/r24-boundary-independent-review.json",
+        "bytes": 4053,
+        "sha256": "108a229d77e70a6f4df9d3efb95eb42f8dd6f10def9c50206c113ea37481db17"
+      },
+      "executedSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "snapshot": "dafe0209d646be431c500281fe510c55208647d7",
+      "runId": 46789404634,
+      "status": "PASS",
+      "passed": 6,
+      "failed": 0,
+      "assertions": 203,
+      "scope": "Real 24-output build/rejection gate and five bundled read contract cases on promoted bytes."
+    },
+    "types-r22": {
+      "path": "docs/specs/atlas-2/execution/evidence/r22-types-review.json",
+      "readFromSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "gitBlob": "4706ba16cd1c3da7e5c901c270de98b3f5d22d2b",
+      "bytes": 6001,
+      "sha256": "f44956c0c1c9e101e3008c184989661ec5e0faea64a667b0e85a36e37cdeeec4",
+      "executedSource": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+      "runId": 46783378877,
+      "status": "PASS_RETAINED_EXACT_CONSUMER_AND_DECLARATION_INPUTS",
+      "scope": "Three complete consumer/App/combined/E2E wrappers; 18 consumer/config/runtime scopes and 14 declarations exact. R23 native types have a separate executed gate."
+    },
+    "helper-r22": {
+      "path": "docs/specs/atlas-2/execution/evidence/r22-measurement-review.json",
+      "readFromSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "gitBlob": "c72c867d2106fd3dc1acdbb859d525f1f8de5fb0",
+      "bytes": 16583,
+      "sha256": "048987c47bd31ab32ad9c3c4535b117adfaf597f249199cda1ef70f7fb62b00a",
+      "executedSource": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+      "runId": 46783388474,
+      "status": "PASS_RETAINED_EXACT_SYNTHETIC_HELPER_INPUTS",
+      "scope": "One synthetic production-browser case, two CDP PNG observations, manifest/clocks/trusted click. No native benchmark or p95."
+    },
+    "genesis-r20-via-r22": {
+      "path": "docs/specs/atlas-2/execution/evidence/r20-ui-review.json",
+      "readFromSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "gitBlob": "1c3ffd551eaebad0abe8b19ecf9ed3e07c28a305",
+      "bytes": 22053,
+      "sha256": "5c71db01a94f1f15ede7e136ff112a693e01850aafac1583bbe591ae254dfe69",
+      "executedSource": "ace4a20179d7fc0142ecd71318e28548eb83c4af",
+      "runId": 46776179043,
+      "status": "RETAINED_FOCUSED_RUNTIME_VISUAL_SCOPE",
+      "scope": "R22 audit proves R20 Atlas UI/fixtures unchanged; entire app-shell is additionally exact R22 to R24. Two Genesis cases and 1440/390 review, not a fresh general UI/a11y/human campaign."
+    },
+    "guards-r24": {
+      "path": "docs/specs/atlas-2/execution/evidence/r24-integrated-guards-review.json",
+      "readFromSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "gitBlob": "debc33b760212c108610dcfde144af04a3f48ac5",
+      "bytes": 625,
+      "sha256": "7b3886e71ec4a525615bc5c379a5902fb1e7a7f40c092dae50463999d81712c4",
+      "status": "PASS_STATIC_GUARDS",
+      "scope": "78 rules, 506 changed paths, zero gate findings/errors, 19 warnings retained; no product tests implied."
+    },
+    "performance-r22-history": {
+      "path": "docs/specs/atlas-2/execution/evidence/r22-performance-review.json",
+      "readFromSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "gitBlob": "7d5b1292a965384fce5f9dba87fa3342386ae614",
+      "bytes": 33053,
+      "sha256": "d492970524ab392020758dbae35c3a1b94ca4c67f9aa751afd887365a6e9bcd7",
+      "executedSource": "3c831c77f1c52e7d12a291abb4804c78a9a6e444",
+      "status": "INCOMPLETE_NOT_CERTIFIED",
+      "scope": "Terminal prior normal failure with one attempted/zero observed samples. No causal attribution or p95 transfer."
+    },
+    "performance-r24-pending": {
+      "recordAtAudit": "/workspace/scratch/2d1e0de37a31/atlas-r24-performance-review.json",
+      "statusAtAudit": "IN_PROGRESS",
+      "qualification": "NOT_CERTIFIED",
+      "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+      "snapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
+      "runId": 46793990336,
+      "scope": "Current normal protocol still needs terminal receipts and independent review; a running record is not PASS.",
+      "recordAtAuditKind": "SCRATCH_IN_PROGRESS_CHECKPOINT",
+      "terminalPublicationTarget": "docs/specs/atlas-2/execution/evidence/r24-performance-review.json",
+      "terminalPublicationTargetNote": "Named by the coordinator for the later terminal review; not read as a terminal result in this audit."
+    }
+  },
+  "residues": [
+    {
+      "id": "RES-01",
+      "name": "Tipos e integração do candidato",
+      "status": "CLOSED_TECHNICAL_R24_BY_SCOPED_COMPOSITION",
+      "evidence": [
+        "native-r23",
+        "producer-r23",
+        "boundary-r24",
+        "types-r22"
+      ],
+      "decision": "Current native delta passed at R23, its packages tree is exact in R24, all 24 promoted outputs match the producer, and current bundle gate passed. Consumer type inputs and public declarations remain exact R22.",
+      "remaining": "Technical source/binding qualification only; no runtime performance or campaign acceptance.",
+      "priorDisposition": "CLOSED_TECHNICAL_R22",
+      "priorDefinition": "baseline-r22#/residues/0"
+    },
+    {
+      "id": "RES-02",
+      "name": "Jornadas de navegador e aceite visual",
+      "status": "RETAINED_TECHNICAL_ACCEPTANCE_BY_SCOPED_COMPOSITION",
+      "evidence": [
+        "baseline-r22",
+        "genesis-r20-via-r22",
+        "helper-r22",
+        "native-r23",
+        "boundary-r24"
+      ],
+      "decision": "Retain previously reviewed browser/visual scope; entire app-shell, fixture, helper and consumer trees are unchanged from R22. Changed native/runtime read paths receive their own native and bundled gates.",
+      "remaining": "No fresh full R24 browser matrix or complete native-browser journey is claimed.",
+      "priorDisposition": "RETAINED_TECHNICAL_ACCEPTANCE_BY_SCOPED_COMPOSITION",
+      "priorDefinition": "baseline-r22#/residues/1"
+    },
+    {
+      "id": "RES-03",
+      "name": "Migração e caminho legado",
+      "status": "RETAINED_REPRESENTATIVE_MIGRATION_ACCEPTANCE_BY_COMPOSITION",
+      "evidence": [
+        "baseline-r22",
+        "genesis-r20-via-r22",
+        "native-r23",
+        "producer-r23",
+        "boundary-r24"
+      ],
+      "decision": "R23 changes read scheduling and a private cache discriminator; public canonical IDs, declarations and persisted formats remain unchanged. Prior representative legacy migration/Genesis route evidence retains its executed sources.",
+      "remaining": "Not a new all-stores migration, legacy-renderer run or live Mac carrier qualification.",
+      "priorDisposition": "RETAINED_REPRESENTATIVE_MIGRATION_ACCEPTANCE_BY_COMPOSITION",
+      "priorDefinition": "baseline-r22#/residues/2"
+    },
+    {
+      "id": "RES-04",
+      "name": "Acessibilidade e comportamento compartilhado",
+      "status": "RETAINED_TECHNICAL_ACCEPTANCE_IN_REVIEWED_SCOPE",
+      "evidence": [
+        "baseline-r22",
+        "genesis-r20-via-r22",
+        "types-r22"
+      ],
+      "decision": "Retain accepted focused keyboard/focus/Escape/names/contrast/reduced-motion/layout observations because App UI and CSS are exact.",
+      "remaining": "No fresh general accessibility audit or human findability acceptance is inferred.",
+      "priorDisposition": "RETAINED_TECHNICAL_ACCEPTANCE_IN_REVIEWED_SCOPE",
+      "priorDefinition": "baseline-r22#/residues/3"
+    },
+    {
+      "id": "RES-05",
+      "name": "Desempenho contratado",
+      "status": "PENDING_NORMAL_R24_BENCHMARK_NOT_CERTIFIED",
+      "evidence": [
+        "performance-r22-history",
+        "performance-r24-pending",
+        "helper-r22"
+      ],
+      "decision": "R22 failure remains terminal and historical. R24 normal run is in progress at this audit; fixed sampling, budgets and method are unchanged.",
+      "remaining": "Need three complete repeats and 306 planned samples under the existing protocol, actual bitmap review, identities, source/store preservation and cleanup; no current p95 is certified.",
+      "priorDisposition": "PENDING_NORMAL_BENCHMARK",
+      "priorDefinition": "baseline-r22#/residues/4"
+    },
+    {
+      "id": "RES-06",
+      "name": "Recibos e vínculo de aceite",
+      "status": "CURRENT_INCREMENTAL_AUDIT_RECORDED_PUBLICATION_CONSOLIDATION_PENDING",
+      "evidence": [
+        "baseline-r22",
+        "native-r23",
+        "producer-r23",
+        "boundary-r24",
+        "types-r22",
+        "helper-r22"
+      ],
+      "decision": "This supplement records current source-bound composition. Reviewed seven R22 checkpoint drafts preserve history and criteria, but need current R23/R24 links and parent publication.",
+      "remaining": "Published R24 continuation-qualification still points to R12/915147ec; consolidate continuation/WPs/campaign/RESUME/evidence/PR without rewriting historical proof or frozen criteria. No campaign acceptance is granted.",
+      "priorDisposition": "PENDING_CURRENT_RECEIPT_CONSOLIDATION",
+      "priorDefinition": "baseline-r22#/residues/5"
+    },
+    {
+      "id": "RES-07",
+      "name": "Integração final",
+      "status": "INTEGRATED_CANDIDATE_HAS_EXECUTED_GATES_DESTINATION_MERGE_PENDING",
+      "evidence": [
+        "baseline-r22",
+        "guards-r24",
+        "native-r23",
+        "boundary-r24",
+        "types-r22",
+        "performance-r24-pending"
+      ],
+      "decision": "The identified dev commit remains an ancestor of R24, which descends through R21 integration and R22/R23. Current native/bundle/static gates compose with unchanged consumer qualifications.",
+      "remaining": "Current normal performance and actual destination/PR-chain reconciliation remain pending. A candidate-source merge commit is not a recorded merge into dev; no deploy is claimed.",
+      "priorDisposition": "INTEGRATED_CANDIDATE_HAS_EXECUTED_GATES_MERGE_PENDING",
+      "priorDefinition": "baseline-r22#/residues/6"
+    }
+  ],
+  "gateSemantics": {
+    "baseline": "baseline-r22#/gateMapping",
+    "count": 7,
+    "criteriaAndOriginalLimitsUnchanged": true,
+    "newGlobalPass": false,
+    "humanGate": "AT2-UX-FIND remains external 0/5, with no extra approval gate"
+  },
+  "journeyMapping": [
+    {
+      "number": 1,
+      "journey": "Encontrar uma unidade e aprofundar",
+      "status": "RETAINED_BY_SOURCE_SCOPED_COMPOSITION_R24",
+      "baseline": "baseline-r22#/journeyMapping/0",
+      "priorLimitUnchanged": "Catalogue read identity and cache semantics receive current native/bundled coverage; helper verifies map/selection binding. No new whole native-browser journey claimed.",
+      "incrementalEvidence": [
+        "native-r23",
+        "boundary-r24",
+        "helper-r22"
+      ],
+      "freshCompleteR24BrowserJourney": false
+    },
+    {
+      "number": 2,
+      "journey": "Entender ownership",
+      "status": "RETAINED_BY_SOURCE_SCOPED_COMPOSITION_R24",
+      "baseline": "baseline-r22#/journeyMapping/1",
+      "priorLimitUnchanged": "Own byte invalidation is covered by the bundled read gate; declared ownership, authority, materialization and execution remain distinct.",
+      "incrementalEvidence": [
+        "boundary-r24"
+      ],
+      "freshCompleteR24BrowserJourney": false
+    },
+    {
+      "number": 3,
+      "journey": "Investigar impacto de um objeto",
+      "status": "RETAINED_BY_SOURCE_SCOPED_COMPOSITION_R24",
+      "baseline": "baseline-r22#/journeyMapping/2",
+      "priorLimitUnchanged": "Retain original four-layer impact witnesses and reviewed UI scope; current read identities are covered. No new historical host delivery is manufactured.",
+      "incrementalEvidence": [
+        "native-r23",
+        "boundary-r24"
+      ],
+      "freshCompleteR24BrowserJourney": false
+    },
+    {
+      "number": 4,
+      "journey": "Comparar uma mudança",
+      "status": "RETAINED_BY_SOURCE_SCOPED_COMPOSITION_R24",
+      "baseline": "baseline-r22#/journeyMapping/3",
+      "priorLimitUnchanged": "Comparison remains in-session with JSON export. Persistent comparison save/reopen is not claimed.",
+      "incrementalEvidence": [
+        "native-r23",
+        "types-r22"
+      ],
+      "freshCompleteR24BrowserJourney": false
+    },
+    {
+      "number": 5,
+      "journey": "Consultar uma regra",
+      "status": "RETAINED_BY_SOURCE_SCOPED_COMPOSITION_R24",
+      "baseline": "baseline-r22#/journeyMapping/4",
+      "priorLimitUnchanged": "Retain native facts/authority and query projection/HTTP composition. No uncontrolled live-model plan generation is claimed.",
+      "incrementalEvidence": [
+        "native-r23",
+        "boundary-r24"
+      ],
+      "freshCompleteR24BrowserJourney": false
+    },
+    {
+      "number": 6,
+      "journey": "Verificar uma afirmação",
+      "status": "RETAINED_BY_SOURCE_SCOPED_COMPOSITION_R24",
+      "baseline": "baseline-r22#/journeyMapping/5",
+      "priorLimitUnchanged": "Five new read-cache cases and two strengthened verify cases are included in the complete native pass; verify uses documents from the current capture. Unsupported roots remain explicit refusals.",
+      "incrementalEvidence": [
+        "native-r23",
+        "boundary-r24"
+      ],
+      "freshCompleteR24BrowserJourney": false
+    },
+    {
+      "number": 7,
+      "journey": "Revisar e ratificar",
+      "status": "RETAINED_BY_SOURCE_SCOPED_COMPOSITION_R24",
+      "baseline": "baseline-r22#/journeyMapping/6",
+      "priorLimitUnchanged": "Original native decision/admission rules remain source-bound. Reading a Genesis original approval does not grant new ratification authority.",
+      "incrementalEvidence": [
+        "native-r23",
+        "producer-r23"
+      ],
+      "freshCompleteR24BrowserJourney": false,
+      "delta": "R23 adds real dependency rank 3/0, equivalent interview and later index removal rank 0/0 with stable IDs; native aggregate PASS includes that case. Avoiding graph construction on an empty facts set is static control-flow evidence, not a timed observation."
+    },
+    {
+      "number": 8,
+      "journey": "Partir de uma tela",
+      "status": "RETAINED_BY_SOURCE_SCOPED_COMPOSITION_R24",
+      "baseline": "baseline-r22#/journeyMapping/7",
+      "priorLimitUnchanged": "Atlas screen consumer and readFileContent tail remain unchanged. Human findability stays external; C05 preparation is not inferred from technical UI review.",
+      "incrementalEvidence": [
+        "types-r22",
+        "genesis-r20-via-r22"
+      ],
+      "freshCompleteR24BrowserJourney": false
+    },
+    {
+      "number": 9,
+      "journey": "Seguir um fluxo",
+      "status": "RETAINED_BY_SOURCE_SCOPED_COMPOSITION_R24",
+      "baseline": "baseline-r22#/journeyMapping/8",
+      "priorLimitUnchanged": "Retain saved flow reference/envelope/recorded-execution checks. Explanatory animation is not observed execution.",
+      "incrementalEvidence": [
+        "native-r23"
+      ],
+      "freshCompleteR24BrowserJourney": false
+    },
+    {
+      "number": 10,
+      "journey": "Comparar código e proposta",
+      "status": "RETAINED_BY_SOURCE_SCOPED_COMPOSITION_R24",
+      "baseline": "baseline-r22#/journeyMapping/9",
+      "priorLimitUnchanged": "Retain proposal persistence and accepted mapping proof. This does not assert persistent revision-comparison save/reopen.",
+      "incrementalEvidence": [
+        "native-r23",
+        "types-r22"
+      ],
+      "freshCompleteR24BrowserJourney": false
+    },
+    {
+      "number": 11,
+      "journey": "Entregar e retomar contexto",
+      "status": "RETAINED_BY_SOURCE_SCOPED_COMPOSITION_R24",
+      "baseline": "baseline-r22#/journeyMapping/10",
+      "priorLimitUnchanged": "Retain real Own producer/SQLite admission and Memory composition with controlled historical lookup limits. Installed Memory nominal producer smoke is additional source-bound coverage, not a monolithic live browser run.",
+      "incrementalEvidence": [
+        "producer-r23",
+        "boundary-r24"
+      ],
+      "freshCompleteR24BrowserJourney": false
+    },
+    {
+      "number": 12,
+      "journey": "Retomar investigação salva",
+      "status": "RETAINED_BY_SOURCE_SCOPED_COMPOSITION_R24",
+      "baseline": "baseline-r22#/journeyMapping/11",
+      "priorLimitUnchanged": "Retain immutable saved-object/revision/access/source checks and linked reexecution semantics; no new mutable history semantics introduced.",
+      "incrementalEvidence": [
+        "native-r23",
+        "boundary-r24"
+      ],
+      "freshCompleteR24BrowserJourney": false
+    }
+  ],
+  "humanAndC05": {
+    "C05": "NOT_VERIFIABLE",
+    "lastReviewedPreparation": "R22 repeat 0; project projection missing and not enumerated, factCount null",
+    "genesisSubstitutionAllowed": false,
+    "recordedParticipants": 0,
+    "plannedParticipants": 5,
+    "tasksPerParticipant": 2,
+    "minimumSuccessesPerTask": 4,
+    "maximumSecondsInclusive": 240,
+    "automationSubstitution": false,
+    "C06": "ALREADY_APPROVED_NOT_REOPENED",
+    "additionalExternalApprovalGate": false
+  },
+  "historicalPerformance": {
+    "baseline": "baseline-r22#/historicalPerformance",
+    "R8": "HISTORICAL_DECLARED_PAINT_PROFILE_ONLY",
+    "currentWholeCheckoutP95Certified": false,
+    "priorFailuresReclassified": false
+  },
+  "integration": {
+    "identifiedDev": "03b2c8e3ee52d21ba9867ed759a3928492c494c7",
+    "ancestorVerified": true,
+    "destinationMergeRecorded": false,
+    "deployRecorded": false
+  },
+  "documentation": {
+    "publishedContinuationCurrentHead": "915147eca83465d7168913b249b9e9298235fc9b",
+    "publishedContinuationStatus": "R12_DECLARED_PROFILE_RETAINED_E2E_TYPES_PASS_WHOLE_INCOMPLETE_CLEANUP_ARCHIVE_INSPECTED_R13_PREPARED",
+    "draftReview": {
+      "path": "/workspace/scratch/2d1e0de37a31/r23-document-drafts-independent-review.json",
+      "bytes": 24455,
+      "sha256": "8c9df4119d814ae4e1937396b807668ea075cfb34901fd2d32f5f8b47405d8ae"
+    },
+    "currentConsolidationPending": true
+  },
+  "pendingBenchmark": {
+    "observedAtAudit": "2026-12-02T02:23:47.855390+00:00",
+    "source": "21dbef930d32b47d55321a6aa214c7702801953d",
+    "snapshot": "e48e713dc14d37a2117e22294d578e6f0358db68",
+    "runId": 46793990336,
+    "statusAtAudit": "IN_PROGRESS",
+    "qualification": "NOT_CERTIFIED",
+    "terminalReviewMustBeAppended": true,
+    "protocolChanged": false,
+    "budgetsChanged": false
+  },
+  "limits": [
+    "No fresh complete R24 browser journeys or general accessibility audit.",
+    "No native performance/p95 inferred from native correctness, bundle build, types, synthetic helper or historical R8.",
+    "No changed runtime path is qualified solely by old tree equality: R23 native and R24 bundled gates cover the explicit delta.",
+    "No local product/test/typecheck, new CI dispatch, repo edit, publication, merge or deployment.",
+    "No broad retest added; remaining work follows existing benchmark, external evaluation, consolidation and integration requirements."
+  ],
+  "errors": [],
+  "localProductOrTestsExecuted": false,
+  "repositoryEdited": false,
+  "runsDispatched": false,
+  "broadRetestAdded": false
+}

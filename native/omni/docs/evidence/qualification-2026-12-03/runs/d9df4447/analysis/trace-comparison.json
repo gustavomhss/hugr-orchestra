@@ -1,0 +1,1593 @@
+{
+  "schema": "hugr-omni-k4-trace-comparison-v2",
+  "qualifying": false,
+  "method": "Reassemble per-TID unfinished/resumed syscalls; classify the dedicated K4 measurement thread via std fixture clone parents; identify Spawned by its unchanged 41-byte frame. Count 230 fixtures per arm. Compare the final 200 fixtures after 30 warmups.",
+  "runs": [
+    {
+      "round": "r19",
+      "gzipSha256": "38d9144dd4ed3bb2bc4f7b7ac86000f4f8b9eda67004f2f59a3796933cc333e4",
+      "rawSha256": "2a902df1ac50fa910d1540829748fd21c27d49d9e76cd10d28479f70237004d5",
+      "qaPid": 25164,
+      "measurementThread": 25171,
+      "supervisorPid": 25177,
+      "eventCount": 144361,
+      "unfinishedNotResumed": 0,
+      "families": {
+        "omni": 230,
+        "std": 230
+      },
+      "fixtureSignalActions": {
+        "omni": {
+          "12": 230
+        },
+        "std": {
+          "6": 230
+        }
+      },
+      "fixtureEnvironmentCounts": {
+        "omni": {
+          "133": 230
+        },
+        "std": {
+          "133": 230
+        }
+      },
+      "supervisorCalls": {
+        "rt_sigprocmask": 466,
+        "rt_sigaction": 72,
+        "setpgid": 1,
+        "dup2": 3,
+        "execve": 1,
+        "mmap": 1363,
+        "poll": 1143,
+        "mprotect": 1,
+        "munmap": 1357,
+        "pidfd_open": 2,
+        "pipe2": 231,
+        "getpid": 2,
+        "pidfd_send_signal": 1,
+        "close": 1848,
+        "sendmsg": 919,
+        "recvmsg": 340,
+        "clone": 230,
+        "read": 2990,
+        "write": 230,
+        "waitid": 230,
+        "getdents64": 2300,
+        "getsid": 88510,
+        "kill": 231,
+        "wait4": 230,
+        "exit_group": 1
+      },
+      "supervisorMapSizes": {
+        "368": 1,
+        "16048": 1,
+        "4096": 1101,
+        "69632": 1,
+        "8192": 258,
+        "16384": 1
+      },
+      "supervisorSyscallTimes": {
+        "rt_sigprocmask": {
+          "count": 466,
+          "medianUs": 4.0,
+          "sumUs": 3634.0
+        },
+        "rt_sigaction": {
+          "count": 72,
+          "medianUs": 3.0,
+          "sumUs": 263.0
+        },
+        "setpgid": {
+          "count": 1,
+          "medianUs": 4.0,
+          "sumUs": 4.0
+        },
+        "dup2": {
+          "count": 3,
+          "medianUs": 6.0,
+          "sumUs": 25.0
+        },
+        "execve": {
+          "count": 1,
+          "medianUs": 119.0,
+          "sumUs": 119.0
+        },
+        "mmap": {
+          "count": 1363,
+          "medianUs": 6.0,
+          "sumUs": 14174.0
+        },
+        "poll": {
+          "count": 1143,
+          "medianUs": 7.0,
+          "sumUs": 217910.0
+        },
+        "mprotect": {
+          "count": 1,
+          "medianUs": 8.0,
+          "sumUs": 8.0
+        },
+        "munmap": {
+          "count": 1357,
+          "medianUs": 6.0,
+          "sumUs": 11515.0
+        },
+        "pidfd_open": {
+          "count": 2,
+          "medianUs": 5.0,
+          "sumUs": 10.0
+        },
+        "pipe2": {
+          "count": 231,
+          "medianUs": 7.0,
+          "sumUs": 3273.0
+        },
+        "getpid": {
+          "count": 2,
+          "medianUs": 3.0,
+          "sumUs": 6.0
+        },
+        "pidfd_send_signal": {
+          "count": 1,
+          "medianUs": 4.0,
+          "sumUs": 4.0
+        },
+        "close": {
+          "count": 1848,
+          "medianUs": 5.0,
+          "sumUs": 12032.0
+        },
+        "sendmsg": {
+          "count": 919,
+          "medianUs": 8.0,
+          "sumUs": 9547.0
+        },
+        "recvmsg": {
+          "count": 340,
+          "medianUs": 12.0,
+          "sumUs": 4772.0
+        },
+        "clone": {
+          "count": 230,
+          "medianUs": 432.0,
+          "sumUs": 119149.0
+        },
+        "read": {
+          "count": 2990,
+          "medianUs": 4.0,
+          "sumUs": 16780.0
+        },
+        "write": {
+          "count": 230,
+          "medianUs": 10.0,
+          "sumUs": 2759.0
+        },
+        "waitid": {
+          "count": 230,
+          "medianUs": 5.0,
+          "sumUs": 1637.0
+        },
+        "getdents64": {
+          "count": 2300,
+          "medianUs": 26.0,
+          "sumUs": 59730.0
+        },
+        "getsid": {
+          "count": 88510,
+          "medianUs": 4.0,
+          "sumUs": 432618.0
+        },
+        "kill": {
+          "count": 231,
+          "medianUs": 4.0,
+          "sumUs": 1051.0
+        },
+        "wait4": {
+          "count": 230,
+          "medianUs": 16.0,
+          "sumUs": 3754.0
+        }
+      },
+      "hostAllThreadsCalls": {
+        "execve": 1,
+        "mmap": 287,
+        "openat": 246,
+        "close": 2089,
+        "read": 484,
+        "pread64": 2,
+        "mprotect": 78,
+        "munmap": 250,
+        "poll": 1,
+        "rt_sigaction": 6,
+        "gettid": 14,
+        "rt_sigprocmask": 508,
+        "clone3": 244,
+        "prctl": 11,
+        "epoll_wait": 1683,
+        "futex": 2846,
+        "write": 237,
+        "statx": 465,
+        "getpid": 3913,
+        "socketpair": 1,
+        "pidfd_open": 1,
+        "pidfd_send_signal": 1,
+        "wait4": 231,
+        "recvmsg": 1603,
+        "pipe2": 920,
+        "sendmsg": 690,
+        "exit": 6,
+        "exit_group": 1
+      },
+      "hostAllThreadsMapSizes": {
+        "8192": 4,
+        "38836": 1,
+        "185256": 1,
+        "147456": 1,
+        "16384": 1,
+        "950296": 1,
+        "520192": 1,
+        "360448": 1,
+        "2174352": 1,
+        "1609728": 1,
+        "323584": 1,
+        "24576": 1,
+        "52624": 1,
+        "16048": 14,
+        "2101248": 11,
+        "134217728": 8,
+        "67108864": 5,
+        "36864": 231,
+        "266240": 2
+      },
+      "measurementThreadCalls": {
+        "rt_sigprocmask": 478,
+        "mmap": 240,
+        "munmap": 233,
+        "mprotect": 40,
+        "gettid": 1,
+        "statx": 465,
+        "openat": 238,
+        "read": 13,
+        "close": 1618,
+        "clone3": 238,
+        "futex": 1392,
+        "getpid": 3453,
+        "socketpair": 1,
+        "pidfd_open": 1,
+        "pidfd_send_signal": 1,
+        "pipe2": 920,
+        "sendmsg": 690,
+        "wait4": 230,
+        "write": 227,
+        "exit": 1
+      },
+      "measurementThreadMapSizes": {
+        "134217728": 1,
+        "16048": 1,
+        "2101248": 5,
+        "36864": 231,
+        "266240": 2
+      },
+      "hostThreadCount": 13,
+      "hostThreadRoles": [
+        {
+          "pid": 25164,
+          "parent": null,
+          "calls": {
+            "execve": 1,
+            "mmap": 23,
+            "openat": 5,
+            "close": 8,
+            "read": 7,
+            "pread64": 2,
+            "mprotect": 12,
+            "munmap": 2,
+            "poll": 1,
+            "rt_sigaction": 6,
+            "gettid": 1,
+            "rt_sigprocmask": 13,
+            "clone3": 6,
+            "write": 5,
+            "futex": 8,
+            "exit_group": 1
+          },
+          "maps": {
+            "8192": 4,
+            "38836": 1,
+            "185256": 1,
+            "147456": 1,
+            "16384": 1,
+            "950296": 1,
+            "520192": 1,
+            "360448": 1,
+            "2174352": 1,
+            "1609728": 1,
+            "323584": 1,
+            "24576": 1,
+            "52624": 1,
+            "16048": 1,
+            "2101248": 6
+          }
+        },
+        {
+          "pid": 25166,
+          "parent": 25164,
+          "calls": {
+            "rt_sigprocmask": 2,
+            "prctl": 1,
+            "mmap": 2,
+            "munmap": 3,
+            "mprotect": 2,
+            "gettid": 1,
+            "epoll_wait": 2,
+            "futex": 1,
+            "exit": 1
+          },
+          "maps": {
+            "134217728": 1,
+            "16048": 1
+          }
+        },
+        {
+          "pid": 25167,
+          "parent": 25164,
+          "calls": {
+            "rt_sigprocmask": 2,
+            "prctl": 1,
+            "mmap": 2,
+            "munmap": 3,
+            "mprotect": 2,
+            "gettid": 1,
+            "futex": 7,
+            "exit": 1
+          },
+          "maps": {
+            "134217728": 1,
+            "16048": 1
+          }
+        },
+        {
+          "pid": 25168,
+          "parent": 25164,
+          "calls": {
+            "rt_sigprocmask": 2,
+            "prctl": 1,
+            "mmap": 2,
+            "munmap": 3,
+            "mprotect": 2,
+            "gettid": 1,
+            "futex": 2,
+            "exit": 1
+          },
+          "maps": {
+            "134217728": 1,
+            "16048": 1
+          }
+        },
+        {
+          "pid": 25169,
+          "parent": 25164,
+          "calls": {
+            "rt_sigprocmask": 2,
+            "prctl": 1,
+            "mmap": 2,
+            "mprotect": 2,
+            "gettid": 1,
+            "futex": 3,
+            "munmap": 1,
+            "exit": 1
+          },
+          "maps": {
+            "67108864": 1,
+            "16048": 1
+          }
+        },
+        {
+          "pid": 25170,
+          "parent": 25164,
+          "calls": {
+            "rt_sigprocmask": 2,
+            "mmap": 2,
+            "munmap": 2,
+            "mprotect": 2,
+            "gettid": 1,
+            "read": 1,
+            "exit": 1
+          },
+          "maps": {
+            "134217728": 1,
+            "16048": 1
+          }
+        },
+        {
+          "pid": 25171,
+          "parent": 25164,
+          "calls": {
+            "rt_sigprocmask": 478,
+            "mmap": 240,
+            "munmap": 233,
+            "mprotect": 40,
+            "gettid": 1,
+            "statx": 465,
+            "openat": 238,
+            "read": 13,
+            "close": 1618,
+            "clone3": 238,
+            "futex": 1392,
+            "getpid": 3453,
+            "socketpair": 1,
+            "pidfd_open": 1,
+            "pidfd_send_signal": 1,
+            "pipe2": 920,
+            "sendmsg": 690,
+            "wait4": 230,
+            "write": 227,
+            "exit": 1
+          },
+          "maps": {
+            "134217728": 1,
+            "16048": 1,
+            "2101248": 5,
+            "36864": 231,
+            "266240": 2
+          }
+        },
+        {
+          "pid": 25172,
+          "parent": 25171,
+          "calls": {
+            "rt_sigprocmask": 1,
+            "prctl": 1,
+            "mmap": 2,
+            "munmap": 1,
+            "mprotect": 2,
+            "gettid": 1,
+            "futex": 251,
+            "epoll_wait": 219,
+            "recvmsg": 217
+          },
+          "maps": {
+            "134217728": 1,
+            "16048": 1
+          }
+        },
+        {
+          "pid": 25173,
+          "parent": 25171,
+          "calls": {
+            "rt_sigprocmask": 1,
+            "prctl": 1,
+            "openat": 1,
+            "read": 1,
+            "close": 1,
+            "mmap": 2,
+            "munmap": 1,
+            "mprotect": 2,
+            "gettid": 1,
+            "futex": 528,
+            "epoll_wait": 1030,
+            "recvmsg": 992,
+            "write": 1
+          },
+          "maps": {
+            "134217728": 1,
+            "16048": 1
+          }
+        },
+        {
+          "pid": 25174,
+          "parent": 25171,
+          "calls": {
+            "rt_sigprocmask": 1,
+            "prctl": 1,
+            "openat": 1,
+            "read": 1,
+            "close": 1,
+            "mmap": 2,
+            "munmap": 1,
+            "mprotect": 2,
+            "gettid": 1,
+            "futex": 191,
+            "write": 2,
+            "epoll_wait": 432,
+            "recvmsg": 394
+          },
+          "maps": {
+            "134217728": 1,
+            "16048": 1
+          }
+        },
+        {
+          "pid": 25175,
+          "parent": 25171,
+          "calls": {
+            "rt_sigprocmask": 1,
+            "prctl": 1,
+            "mmap": 2,
+            "mprotect": 2,
+            "gettid": 1,
+            "futex": 3,
+            "write": 2
+          },
+          "maps": {
+            "67108864": 1,
+            "16048": 1
+          }
+        },
+        {
+          "pid": 25176,
+          "parent": 25171,
+          "calls": {
+            "rt_sigprocmask": 1,
+            "prctl": 1,
+            "openat": 1,
+            "read": 1,
+            "close": 1,
+            "mmap": 2,
+            "mprotect": 2,
+            "gettid": 1,
+            "wait4": 1
+          },
+          "maps": {
+            "67108864": 1,
+            "16048": 1
+          }
+        },
+        {
+          "pid": 25179,
+          "parent": 25171,
+          "calls": {
+            "rt_sigprocmask": 1,
+            "prctl": 1,
+            "mmap": 2,
+            "mprotect": 3,
+            "gettid": 1,
+            "read": 230,
+            "close": 230,
+            "getpid": 230,
+            "futex": 230
+          },
+          "maps": {
+            "67108864": 1,
+            "16048": 1
+          }
+        },
+        {
+          "pid": 25180,
+          "parent": 25171,
+          "calls": {
+            "rt_sigprocmask": 1,
+            "prctl": 1,
+            "mmap": 2,
+            "mprotect": 3,
+            "gettid": 1,
+            "read": 230,
+            "close": 230,
+            "getpid": 230,
+            "futex": 230
+          },
+          "maps": {
+            "67108864": 1,
+            "16048": 1
+          }
+        }
+      ],
+      "postWarmupSupervisorMmapBeforeClone": {
+        "7": 6,
+        "6": 1,
+        "5": 102,
+        "4": 91
+      },
+      "postWarmupSupervisorMunmapBeforeClone": {
+        "1": 108,
+        "0": 92
+      },
+      "postWarmupSupervisorMmapAfterCloneBeforeSpawned": {
+        "0": 200
+      },
+      "postWarmupSupervisorMunmapAfterCloneBeforeSpawned": {
+        "6": 7,
+        "5": 8,
+        "4": 185
+      },
+      "postWarmupDiagnosticMediansUs": {
+        "recvToClone": 247.002,
+        "cloneReturnToSpawned": 197.482
+      },
+      "sampleSupervisorWindow": [
+        {
+          "pid": 25177,
+          "call": "read",
+          "us": 3.0
+        },
+        {
+          "pid": 25177,
+          "call": "close",
+          "us": 4.0
+        },
+        {
+          "pid": 25177,
+          "call": "munmap",
+          "us": 6.0
+        },
+        {
+          "pid": 25177,
+          "call": "kill",
+          "us": 4.0
+        },
+        {
+          "pid": 25177,
+          "call": "wait4",
+          "us": 19.0
+        },
+        {
+          "pid": 25177,
+          "call": "sendmsg",
+          "us": 6.0,
+          "returnedBytes": 21
+        },
+        {
+          "pid": 25177,
+          "call": "poll",
+          "us": 9.0
+        },
+        {
+          "pid": 25177,
+          "call": "recvmsg",
+          "us": 10.0,
+          "returnedBytes": 7502
+        },
+        {
+          "pid": 25177,
+          "call": "mmap",
+          "us": 6.0,
+          "bytes": 8192
+        },
+        {
+          "pid": 25177,
+          "call": "mmap",
+          "us": 6.0,
+          "bytes": 4096
+        },
+        {
+          "pid": 25177,
+          "call": "mmap",
+          "us": 5.0,
+          "bytes": 4096
+        },
+        {
+          "pid": 25177,
+          "call": "mmap",
+          "us": 9.0,
+          "bytes": 8192
+        },
+        {
+          "pid": 25177,
+          "call": "mmap",
+          "us": 4.0,
+          "bytes": 4096
+        },
+        {
+          "pid": 25177,
+          "call": "mmap",
+          "us": 4.0,
+          "bytes": 4096
+        },
+        {
+          "pid": 25177,
+          "call": "munmap",
+          "us": 6.0
+        },
+        {
+          "pid": 25177,
+          "call": "mmap",
+          "us": 4.0,
+          "bytes": 4096
+        },
+        {
+          "pid": 25177,
+          "call": "rt_sigprocmask",
+          "us": 4.0
+        },
+        {
+          "pid": 25177,
+          "call": "pipe2",
+          "us": 6.0
+        },
+        {
+          "pid": 25177,
+          "call": "clone",
+          "us": 432.0
+        },
+        {
+          "pid": 25177,
+          "call": "close",
+          "us": 5.0
+        },
+        {
+          "pid": 25177,
+          "call": "read",
+          "us": 3.0
+        },
+        {
+          "pid": 25177,
+          "call": "close",
+          "us": 6.0
+        },
+        {
+          "pid": 25177,
+          "call": "rt_sigprocmask",
+          "us": 5.0
+        },
+        {
+          "pid": 25177,
+          "call": "munmap",
+          "us": 7.0
+        },
+        {
+          "pid": 25177,
+          "call": "munmap",
+          "us": 6.0
+        },
+        {
+          "pid": 25177,
+          "call": "munmap",
+          "us": 6.0
+        },
+        {
+          "pid": 25177,
+          "call": "munmap",
+          "us": 5.0
+        },
+        {
+          "pid": 25177,
+          "call": "munmap",
+          "us": 5.0
+        },
+        {
+          "pid": 25177,
+          "call": "munmap",
+          "us": 5.0
+        },
+        {
+          "pid": 25177,
+          "call": "close",
+          "us": 3.0
+        },
+        {
+          "pid": 25177,
+          "call": "close",
+          "us": 6.0
+        },
+        {
+          "pid": 25177,
+          "call": "sendmsg",
+          "us": 16.0,
+          "returnedBytes": 41
+        },
+        {
+          "pid": 25177,
+          "call": "poll",
+          "us": 1494.0
+        },
+        {
+          "pid": 25177,
+          "call": "write",
+          "us": 11.0
+        },
+        {
+          "pid": 25177,
+          "call": "poll",
+          "us": 5.0
+        },
+        {
+          "pid": 25177,
+          "call": "read",
+          "us": 4.0
+        },
+        {
+          "pid": 25177,
+          "call": "read",
+          "us": 3.0
+        },
+        {
+          "pid": 25177,
+          "call": "waitid",
+          "us": 5.0
+        }
+      ],
+      "limitations": "ptrace changes durations; no diagnostic duration qualifies K4; syscall count/time alone does not identify a userspace allocation callsite; no environment values retained"
+    },
+    {
+      "round": "r20",
+      "gzipSha256": "628048232e5774a8356ee8a6c6e2db9310b4a6852e753f89b55bd62f380461c5",
+      "rawSha256": "de6ffacab56b0be5bc89c0b26a45b90e41e3a7d5b3999af0785f2ba197dbeebd",
+      "qaPid": 22760,
+      "measurementThread": 22768,
+      "supervisorPid": 22774,
+      "eventCount": 131793,
+      "unfinishedNotResumed": 0,
+      "families": {
+        "omni": 230,
+        "std": 230
+      },
+      "fixtureSignalActions": {
+        "omni": {
+          "12": 230
+        },
+        "std": {
+          "6": 230
+        }
+      },
+      "fixtureEnvironmentCounts": {
+        "omni": {
+          "134": 230
+        },
+        "std": {
+          "134": 230
+        }
+      },
+      "supervisorCalls": {
+        "rt_sigprocmask": 466,
+        "rt_sigaction": 72,
+        "setpgid": 1,
+        "dup2": 3,
+        "execve": 1,
+        "mmap": 1358,
+        "poll": 923,
+        "mprotect": 1,
+        "munmap": 1352,
+        "pidfd_open": 2,
+        "pipe2": 231,
+        "getpid": 2,
+        "pidfd_send_signal": 1,
+        "close": 1848,
+        "sendmsg": 919,
+        "recvmsg": 230,
+        "clone": 230,
+        "read": 2990,
+        "write": 230,
+        "waitid": 230,
+        "getdents64": 1840,
+        "getsid": 77574,
+        "wait4": 230,
+        "kill": 54,
+        "exit_group": 1
+      },
+      "supervisorMapSizes": {
+        "368": 1,
+        "12288": 1,
+        "4096": 1099,
+        "69632": 1,
+        "8192": 255,
+        "16384": 1
+      },
+      "supervisorSyscallTimes": {
+        "rt_sigprocmask": {
+          "count": 466,
+          "medianUs": 25.0,
+          "sumUs": 12028.0
+        },
+        "rt_sigaction": {
+          "count": 72,
+          "medianUs": 24.0,
+          "sumUs": 1872.0
+        },
+        "setpgid": {
+          "count": 1,
+          "medianUs": 25.0,
+          "sumUs": 25.0
+        },
+        "dup2": {
+          "count": 3,
+          "medianUs": 25.0,
+          "sumUs": 96.0
+        },
+        "execve": {
+          "count": 1,
+          "medianUs": 233.0,
+          "sumUs": 233.0
+        },
+        "mmap": {
+          "count": 1358,
+          "medianUs": 27.0,
+          "sumUs": 36555.0
+        },
+        "poll": {
+          "count": 923,
+          "medianUs": 28.0,
+          "sumUs": 638609.0
+        },
+        "mprotect": {
+          "count": 1,
+          "medianUs": 26.0,
+          "sumUs": 26.0
+        },
+        "munmap": {
+          "count": 1352,
+          "medianUs": 37.0,
+          "sumUs": 51392.0
+        },
+        "pidfd_open": {
+          "count": 2,
+          "medianUs": 31.0,
+          "sumUs": 62.0
+        },
+        "pipe2": {
+          "count": 231,
+          "medianUs": 27.0,
+          "sumUs": 6151.0
+        },
+        "getpid": {
+          "count": 2,
+          "medianUs": 24.5,
+          "sumUs": 49.0
+        },
+        "pidfd_send_signal": {
+          "count": 1,
+          "medianUs": 26.0,
+          "sumUs": 26.0
+        },
+        "close": {
+          "count": 1848,
+          "medianUs": 25.0,
+          "sumUs": 48687.0
+        },
+        "sendmsg": {
+          "count": 919,
+          "medianUs": 37.0,
+          "sumUs": 38031.0
+        },
+        "recvmsg": {
+          "count": 230,
+          "medianUs": 37.0,
+          "sumUs": 8815.0
+        },
+        "clone": {
+          "count": 230,
+          "medianUs": 1205.0,
+          "sumUs": 288520.0
+        },
+        "read": {
+          "count": 2990,
+          "medianUs": 23.0,
+          "sumUs": 70148.0
+        },
+        "write": {
+          "count": 230,
+          "medianUs": 25.0,
+          "sumUs": 6276.0
+        },
+        "waitid": {
+          "count": 230,
+          "medianUs": 22.5,
+          "sumUs": 5009.0
+        },
+        "getdents64": {
+          "count": 1840,
+          "medianUs": 60.0,
+          "sumUs": 114228.0
+        },
+        "getsid": {
+          "count": 77574,
+          "medianUs": 22.0,
+          "sumUs": 1767393.0
+        },
+        "wait4": {
+          "count": 230,
+          "medianUs": 44.0,
+          "sumUs": 10192.0
+        },
+        "kill": {
+          "count": 54,
+          "medianUs": 23.0,
+          "sumUs": 1219.0
+        }
+      },
+      "hostAllThreadsCalls": {
+        "execve": 1,
+        "mmap": 285,
+        "openat": 243,
+        "close": 2086,
+        "read": 481,
+        "pread64": 2,
+        "mprotect": 61,
+        "munmap": 247,
+        "poll": 1,
+        "rt_sigaction": 6,
+        "gettid": 14,
+        "rt_sigprocmask": 508,
+        "clone3": 244,
+        "prctl": 11,
+        "epoll_wait": 1483,
+        "futex": 2827,
+        "write": 237,
+        "exit": 6,
+        "statx": 465,
+        "getpid": 3913,
+        "socketpair": 1,
+        "pidfd_open": 1,
+        "pidfd_send_signal": 1,
+        "wait4": 231,
+        "recvmsg": 1198,
+        "pipe2": 920,
+        "sendmsg": 690,
+        "exit_group": 1
+      },
+      "hostAllThreadsMapSizes": {
+        "8192": 4,
+        "38396": 1,
+        "185256": 1,
+        "147456": 1,
+        "16384": 1,
+        "950296": 1,
+        "520192": 1,
+        "360448": 1,
+        "2174352": 1,
+        "1609728": 1,
+        "323584": 1,
+        "24576": 1,
+        "52624": 1,
+        "12288": 14,
+        "2101248": 10,
+        "134217728": 7,
+        "67108864": 5,
+        "36864": 231,
+        "266240": 2
+      },
+      "measurementThreadCalls": {
+        "rt_sigprocmask": 478,
+        "mmap": 239,
+        "munmap": 233,
+        "mprotect": 26,
+        "gettid": 1,
+        "statx": 465,
+        "openat": 237,
+        "read": 12,
+        "close": 1617,
+        "clone3": 238,
+        "futex": 1391,
+        "getpid": 3453,
+        "socketpair": 1,
+        "pidfd_open": 1,
+        "pidfd_send_signal": 1,
+        "pipe2": 920,
+        "sendmsg": 690,
+        "write": 225,
+        "wait4": 230,
+        "exit": 1
+      },
+      "measurementThreadMapSizes": {
+        "134217728": 1,
+        "12288": 1,
+        "2101248": 4,
+        "36864": 231,
+        "266240": 2
+      },
+      "hostThreadCount": 13,
+      "hostThreadRoles": [
+        {
+          "pid": 22760,
+          "parent": null,
+          "calls": {
+            "execve": 1,
+            "mmap": 23,
+            "openat": 5,
+            "close": 8,
+            "read": 7,
+            "pread64": 2,
+            "mprotect": 12,
+            "munmap": 2,
+            "poll": 1,
+            "rt_sigaction": 6,
+            "gettid": 1,
+            "rt_sigprocmask": 13,
+            "clone3": 6,
+            "write": 5,
+            "futex": 8,
+            "exit_group": 1
+          },
+          "maps": {
+            "8192": 4,
+            "38396": 1,
+            "185256": 1,
+            "147456": 1,
+            "16384": 1,
+            "950296": 1,
+            "520192": 1,
+            "360448": 1,
+            "2174352": 1,
+            "1609728": 1,
+            "323584": 1,
+            "24576": 1,
+            "52624": 1,
+            "12288": 1,
+            "2101248": 6
+          }
+        },
+        {
+          "pid": 22763,
+          "parent": 22760,
+          "calls": {
+            "rt_sigprocmask": 2,
+            "prctl": 1,
+            "mmap": 2,
+            "munmap": 3,
+            "mprotect": 2,
+            "gettid": 1,
+            "epoll_wait": 2,
+            "futex": 1,
+            "exit": 1
+          },
+          "maps": {
+            "134217728": 1,
+            "12288": 1
+          }
+        },
+        {
+          "pid": 22764,
+          "parent": 22760,
+          "calls": {
+            "rt_sigprocmask": 2,
+            "prctl": 1,
+            "mmap": 2,
+            "munmap": 2,
+            "mprotect": 2,
+            "gettid": 1,
+            "futex": 2,
+            "exit": 1
+          },
+          "maps": {
+            "134217728": 1,
+            "12288": 1
+          }
+        },
+        {
+          "pid": 22765,
+          "parent": 22760,
+          "calls": {
+            "rt_sigprocmask": 2,
+            "prctl": 1,
+            "mmap": 2,
+            "mprotect": 2,
+            "gettid": 1,
+            "futex": 2,
+            "munmap": 1,
+            "exit": 1
+          },
+          "maps": {
+            "67108864": 1,
+            "12288": 1
+          }
+        },
+        {
+          "pid": 22766,
+          "parent": 22760,
+          "calls": {
+            "rt_sigprocmask": 2,
+            "prctl": 1,
+            "mmap": 2,
+            "munmap": 2,
+            "mprotect": 2,
+            "gettid": 1,
+            "futex": 7,
+            "exit": 1
+          },
+          "maps": {
+            "134217728": 1,
+            "12288": 1
+          }
+        },
+        {
+          "pid": 22767,
+          "parent": 22760,
+          "calls": {
+            "rt_sigprocmask": 2,
+            "mmap": 2,
+            "mprotect": 2,
+            "gettid": 1,
+            "read": 1,
+            "munmap": 1,
+            "exit": 1
+          },
+          "maps": {
+            "67108864": 1,
+            "12288": 1
+          }
+        },
+        {
+          "pid": 22768,
+          "parent": 22760,
+          "calls": {
+            "rt_sigprocmask": 478,
+            "mmap": 239,
+            "munmap": 233,
+            "mprotect": 26,
+            "gettid": 1,
+            "statx": 465,
+            "openat": 237,
+            "read": 12,
+            "close": 1617,
+            "clone3": 238,
+            "futex": 1391,
+            "getpid": 3453,
+            "socketpair": 1,
+            "pidfd_open": 1,
+            "pidfd_send_signal": 1,
+            "pipe2": 920,
+            "sendmsg": 690,
+            "write": 225,
+            "wait4": 230,
+            "exit": 1
+          },
+          "maps": {
+            "134217728": 1,
+            "12288": 1,
+            "2101248": 4,
+            "36864": 231,
+            "266240": 2
+          }
+        },
+        {
+          "pid": 22769,
+          "parent": 22768,
+          "calls": {
+            "rt_sigprocmask": 1,
+            "prctl": 1,
+            "gettid": 1,
+            "mmap": 1,
+            "mprotect": 1,
+            "futex": 4
+          },
+          "maps": {
+            "12288": 1
+          }
+        },
+        {
+          "pid": 22770,
+          "parent": 22768,
+          "calls": {
+            "rt_sigprocmask": 1,
+            "prctl": 1,
+            "mmap": 2,
+            "mprotect": 2,
+            "gettid": 1,
+            "epoll_wait": 24,
+            "recvmsg": 20,
+            "futex": 85,
+            "write": 1
+          },
+          "maps": {
+            "67108864": 1,
+            "12288": 1
+          }
+        },
+        {
+          "pid": 22771,
+          "parent": 22768,
+          "calls": {
+            "rt_sigprocmask": 1,
+            "prctl": 1,
+            "mmap": 2,
+            "munmap": 1,
+            "mprotect": 2,
+            "gettid": 1,
+            "futex": 394,
+            "epoll_wait": 460,
+            "recvmsg": 392,
+            "write": 1
+          },
+          "maps": {
+            "134217728": 1,
+            "12288": 1
+          }
+        },
+        {
+          "pid": 22772,
+          "parent": 22768,
+          "calls": {
+            "rt_sigprocmask": 1,
+            "prctl": 1,
+            "openat": 1,
+            "read": 1,
+            "close": 1,
+            "mmap": 2,
+            "mprotect": 2,
+            "gettid": 1,
+            "futex": 472,
+            "write": 5,
+            "epoll_wait": 997,
+            "recvmsg": 786
+          },
+          "maps": {
+            "67108864": 1,
+            "12288": 1
+          }
+        },
+        {
+          "pid": 22773,
+          "parent": 22768,
+          "calls": {
+            "rt_sigprocmask": 1,
+            "prctl": 1,
+            "mmap": 2,
+            "munmap": 1,
+            "mprotect": 2,
+            "gettid": 1,
+            "futex": 1,
+            "wait4": 1
+          },
+          "maps": {
+            "134217728": 1,
+            "12288": 1
+          }
+        },
+        {
+          "pid": 22776,
+          "parent": 22768,
+          "calls": {
+            "rt_sigprocmask": 1,
+            "prctl": 1,
+            "mmap": 2,
+            "mprotect": 2,
+            "gettid": 1,
+            "read": 230,
+            "close": 230,
+            "getpid": 230,
+            "futex": 230
+          },
+          "maps": {
+            "67108864": 1,
+            "12288": 1
+          }
+        },
+        {
+          "pid": 22777,
+          "parent": 22768,
+          "calls": {
+            "rt_sigprocmask": 1,
+            "prctl": 1,
+            "mmap": 2,
+            "munmap": 1,
+            "mprotect": 2,
+            "gettid": 1,
+            "read": 230,
+            "close": 230,
+            "getpid": 230,
+            "futex": 230
+          },
+          "maps": {
+            "134217728": 1,
+            "12288": 1
+          }
+        }
+      ],
+      "postWarmupSupervisorMmapBeforeClone": {
+        "7": 5,
+        "6": 4,
+        "5": 101,
+        "4": 90
+      },
+      "postWarmupSupervisorMunmapBeforeClone": {
+        "1": 109,
+        "0": 91
+      },
+      "postWarmupSupervisorMmapAfterCloneBeforeSpawned": {
+        "0": 200
+      },
+      "postWarmupSupervisorMunmapAfterCloneBeforeSpawned": {
+        "6": 4,
+        "5": 12,
+        "4": 184
+      },
+      "postWarmupDiagnosticMediansUs": {
+        "recvToClone": 598.55,
+        "cloneReturnToSpawned": 1068.3825
+      },
+      "sampleSupervisorWindow": [
+        {
+          "pid": 22774,
+          "call": "read",
+          "us": 23.0
+        },
+        {
+          "pid": 22774,
+          "call": "read",
+          "us": 22.0
+        },
+        {
+          "pid": 22774,
+          "call": "read",
+          "us": 35.0
+        },
+        {
+          "pid": 22774,
+          "call": "read",
+          "us": 22.0
+        },
+        {
+          "pid": 22774,
+          "call": "close",
+          "us": 25.0
+        },
+        {
+          "pid": 22774,
+          "call": "getsid",
+          "us": 22.0
+        },
+        {
+          "pid": 22774,
+          "call": "munmap",
+          "us": 35.0
+        },
+        {
+          "pid": 22774,
+          "call": "wait4",
+          "us": 45.0
+        },
+        {
+          "pid": 22774,
+          "call": "recvmsg",
+          "us": 39.0,
+          "returnedBytes": 7572
+        },
+        {
+          "pid": 22774,
+          "call": "mmap",
+          "us": 34.0,
+          "bytes": 8192
+        },
+        {
+          "pid": 22774,
+          "call": "mmap",
+          "us": 27.0,
+          "bytes": 4096
+        },
+        {
+          "pid": 22774,
+          "call": "mmap",
+          "us": 28.0,
+          "bytes": 4096
+        },
+        {
+          "pid": 22774,
+          "call": "mmap",
+          "us": 26.0,
+          "bytes": 4096
+        },
+        {
+          "pid": 22774,
+          "call": "mmap",
+          "us": 27.0,
+          "bytes": 4096
+        },
+        {
+          "pid": 22774,
+          "call": "munmap",
+          "us": 37.0
+        },
+        {
+          "pid": 22774,
+          "call": "mmap",
+          "us": 41.0,
+          "bytes": 4096
+        },
+        {
+          "pid": 22774,
+          "call": "rt_sigprocmask",
+          "us": 23.0
+        },
+        {
+          "pid": 22774,
+          "call": "pipe2",
+          "us": 28.0
+        },
+        {
+          "pid": 22774,
+          "call": "clone",
+          "us": 1168.0
+        },
+        {
+          "pid": 22774,
+          "call": "close",
+          "us": 29.0
+        },
+        {
+          "pid": 22774,
+          "call": "read",
+          "us": 29.0
+        },
+        {
+          "pid": 22774,
+          "call": "close",
+          "us": 28.0
+        },
+        {
+          "pid": 22774,
+          "call": "rt_sigprocmask",
+          "us": 36.0
+        },
+        {
+          "pid": 22774,
+          "call": "munmap",
+          "us": 63.0
+        },
+        {
+          "pid": 22774,
+          "call": "munmap",
+          "us": 37.0
+        },
+        {
+          "pid": 22774,
+          "call": "munmap",
+          "us": 27.0
+        },
+        {
+          "pid": 22774,
+          "call": "munmap",
+          "us": 32.0
+        },
+        {
+          "pid": 22774,
+          "call": "munmap",
+          "us": 39.0
+        },
+        {
+          "pid": 22774,
+          "call": "close",
+          "us": 24.0
+        },
+        {
+          "pid": 22774,
+          "call": "close",
+          "us": 14.0
+        },
+        {
+          "pid": 22774,
+          "call": "sendmsg",
+          "us": 27.0,
+          "returnedBytes": 21
+        },
+        {
+          "pid": 22774,
+          "call": "sendmsg",
+          "us": 26.0,
+          "returnedBytes": 22
+        },
+        {
+          "pid": 22774,
+          "call": "sendmsg",
+          "us": 35.0,
+          "returnedBytes": 41
+        },
+        {
+          "pid": 22774,
+          "call": "poll",
+          "us": 3654.0
+        },
+        {
+          "pid": 22774,
+          "call": "write",
+          "us": 24.0
+        },
+        {
+          "pid": 22774,
+          "call": "poll",
+          "us": 27.0
+        },
+        {
+          "pid": 22774,
+          "call": "read",
+          "us": 23.0
+        },
+        {
+          "pid": 22774,
+          "call": "read",
+          "us": 22.0
+        }
+      ],
+      "limitations": "ptrace changes durations; no diagnostic duration qualifies K4; syscall count/time alone does not identify a userspace allocation callsite; no environment values retained"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { controlLedger } from "../../../nix/scripts/control-ledger.ts"
+import { controlLedger } from "../src/control-ledger.ts"
 
 test("control ledger preserves real LF and CRLF payloads", async () => {
   const source = await Bun.file(new URL("../../../nix/scripts/probe-distribution.ts", import.meta.url)).text()

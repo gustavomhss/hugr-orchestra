@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "repository": "gustavomhss/hugr-orchestra",
+  "source": {
+    "sha": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+    "tree": "cc3cebaa6dac8cd52d16700472bf04952056176c",
+    "parent": "07c3e4c4f06cd15d6a76b149dc2fa9eeb0fa2158",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/commit/96897fbaadc441c4e0a5cace681de00bd9d48677",
+    "productChanges": true,
+    "newSpecsUnchangedFromBaseline": true
+  },
+  "baselineSource": {
+    "sha": "07c3e4c4f06cd15d6a76b149dc2fa9eeb0fa2158",
+    "tree": "e3305c2b34950df10cb1e9f8db4a9d6a64b4d0e9",
+    "parent": "740bcf88449c46bbc2eabfc8697460000afa8c43",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/commit/07c3e4c4f06cd15d6a76b149dc2fa9eeb0fa2158",
+    "productChanges": false,
+    "testSpecsAdded": 1
+  },
+  "base": "740bcf88449c46bbc2eabfc8697460000afa8c43",
+  "publicationRule": "The final evidence commit must have source B as parent and change documentation/evidence only. Functional qualification belongs to B; final guards and an expected-head fast-forward are reconciled separately on the publication commit.",
+  "baseline": {
+    "runId": 47270831713,
+    "result": "failed",
+    "admitted": false,
+    "executed": 3,
+    "skipped": 0,
+    "flaky": 0,
+    "retried": 0,
+    "attempts": 3,
+    "unapproved": [],
+    "passed": 0,
+    "failed": 3,
+    "receipt": "baseline.json",
+    "diagnosticAnalysis": "baseline-failure-analysis.json"
+  },
+  "journeys": {
+    "runId": 47271369573,
+    "result": "clean",
+    "admitted": true,
+    "executed": 25,
+    "skipped": 0,
+    "flaky": 0,
+    "retried": 0,
+    "attempts": 25,
+    "unapproved": [],
+    "passed": 25,
+    "failed": 0,
+    "caseGroups": {
+      "native-corpus": 1,
+      "matrix": 6,
+      "coherence": 4,
+      "fact-relations": 2,
+      "genesis": 4,
+      "memory-flow": 2,
+      "ownership-flow": 1,
+      "ownership-write": 3,
+      "recovery-flow": 2
+    },
+    "receipt": "journeys.json"
+  },
+  "types": {
+    "runId": 47271376581,
+    "results": {
+      "selection": [
+        "test-browser/lean-types.test.ts"
+      ],
+      "namePattern": "^combined Schema/Core/Client/Server/app/session-ui/ui types in CI$",
+      "testName": "combined Schema/Core/Client/Server/app/session-ui/ui types in CI",
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "filtered": 2,
+      "files": 1,
+      "testDurationMs": 98037.13,
+      "suiteDurationMs": 98250,
+      "passTimestamp": "2026-12-04T05:10:01.5881282Z",
+      "packages": [
+        "schema",
+        "core",
+        "client",
+        "server",
+        "app-shell",
+        "session-ui",
+        "ui"
+      ],
+      "packageTypechecks": 7,
+      "appE2ETypecheckIncluded": true,
+      "appE2EObservedCommand": "tsgo -p e2e/tsconfig.json",
+      "appE2EObservedTimestamp": "2026-12-04T05:09:59.5312760Z"
+    },
+    "receipt": "types.json"
+  },
+  "nativeBackend": {
+    "runId": 47271381542,
+    "results": {
+      "selection": [
+        "test/atlas-host-publication.test.ts"
+      ],
+      "testName": "native ownership publication writes its reviewed preview and reopens one historical receipt without replaying the effect",
+      "executed": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "filtered": 0,
+      "files": 1,
+      "expectCalls": 30,
+      "testDurationMs": 459.31,
+      "suiteDurationMs": 697,
+      "passTimestamp": "2026-12-04T05:07:32.7806374Z"
+    },
+    "omni": {
+      "scope": "declared",
+      "nonceEmissions": 1,
+      "envNonces": 1,
+      "nonceBoundVerdicts": 1,
+      "totalVerdicts": 1,
+      "envMatchesEmission": true,
+      "verdict": "pass (declared: 1 test(s) in test/atlas-host-publication.test.ts); 9 omni spawn(s), 0 delegated.",
+      "nonceRedacted": true,
+      "status": "pass",
+      "declaredTests": 1,
+      "spawns": 9,
+      "delegations": 0,
+      "verdictTimestamp": "2026-12-04T05:07:32.7809742Z",
+      "notApplicableAccepted": false
+    },
+    "receipt": "native-backend.json"
+  },
+  "sourceGuards": {
+    "runId": 47271079590,
+    "runNumber": 3020,
+    "runAttempt": 1,
+    "event": "pull_request",
+    "headSha": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+    "jobId": 144833551899,
+    "jobName": "guards",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47271079590",
+    "operatingSystem": "Ubuntu 26.04.1 LTS",
+    "runnerImage": "ubuntu-26.04",
+    "runnerImageVersion": "20261129.15.1",
+    "base": "origin/atlas-ux-redesign",
+    "counts": {
+      "rules": 78,
+      "changedPaths": 9,
+      "gate": 0,
+      "warn": 0,
+      "errors": 0
+    },
+    "summaryTimestamp": "2026-12-04T05:04:30.2365486Z",
+    "summary": "guards: 78 rules, 9 changed paths, 0 gate and 0 warn findings, 0 errors.",
+    "logSidecar": {
+      "path": "atlas-own-b-guards-144833551899.log",
+      "bytes": 166377,
+      "sha256": "6715dc1822a1bca6959225efbabf259c9867c6522fae3a9c5075f3ac45ba0e93",
+      "zipMember": false,
+      "ansiRemoved": true
+    }
+  },
+  "sourceOwnGuard": {
+    "runId": 47271079660,
+    "runNumber": 2876,
+    "runAttempt": 1,
+    "event": "pull_request",
+    "headSha": "96897fbaadc441c4e0a5cace681de00bd9d48677",
+    "jobId": 144833551788,
+    "jobName": "atlas own-snapshot guard",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47271079660",
+    "operatingSystem": "Ubuntu 26.04.1 LTS",
+    "runnerImage": "ubuntu-26.04",
+    "runnerImageVersion": "20261129.15.1",
+    "noOp": true,
+    "summaryTimestamp": "2026-12-04T05:04:27.1532245Z",
+    "summary": "No Own-anchored path changed; nothing to guard.",
+    "buildSnapshotContract": "skipped",
+    "runSnapshotGuard": "skipped",
+    "nativeOwnProof": false,
+    "logSidecar": {
+      "path": "atlas-own-b-own-144833551788.log",
+      "bytes": 165450,
+      "sha256": "937a3609f941f6cf13c299a25231ee61989ba842267e6cf6638f8adea95cc8f8",
+      "zipMember": false,
+      "ansiRemoved": true
+    }
+  },
+  "captures": {
+    "declaredCount": 313,
+    "allHashesMatch": true,
+    "groups": {
+      "matrix": 279,
+      "coherence": 4,
+      "fact-relations": 2,
+      "memory-flow": 3,
+      "ownership-write": 5,
+      "ownership-flow": 2,
+      "recovery-flow": 2,
+      "native-corpus": 14,
+      "genesis": 2
+    },
+    "inventory": "capture-inventory.json",
+    "syntheticLayoutCollection": {
+      "WORKSPACE_LAYOUT_RECORDED": 296,
+      "NOT_COLLECTED": 1
+    },
+    "visualReceipt": "visual-review.json",
+    "visuallyInspectedCorrected": 6,
+    "visuallyInspectedBaselineDiagnostics": 2,
+    "preservedOriginalPngs": 8
+  },
+  "staticReview": {
+    "newSpecGitBlob": "0bb9fd62c04a279ae9ce616499474cc599e98b66",
+    "newSpecIdenticalAcrossAAndB": true,
+    "productChangesSinceB": false,
+    "documentationClarification": "Activity list entry with catalog and direct operation recovery without catalog are separate proofs.",
+    "emptyReasonString": "Covered by the same fallback expression in static review; runtime scenarios use null.",
+    "noNewMaterialBlockerFound": true
+  },
+  "evidenceClasses": {
+    "syntheticFixture": {
+      "cases": 24,
+      "newCases": 3,
+      "allPrepareRequests": 12,
+      "allExecuteRequests": 3,
+      "newOwnPrepareRequests": 1,
+      "newOwnExecuteRequests": 2,
+      "newOwnDestination": "worktree",
+      "allExecuteStart": false,
+      "blockedPrepareRequests": 0,
+      "blockedExecuteRequests": 0,
+      "limit": "Declared API outputs and browser assertions. No native file bytes written by this lane; the historical session case and new Ownership effects are fixtures."
+    },
+    "isolatedNativeCorpus": {
+      "cases": 1,
+      "sourceFiles": 11,
+      "captures": 14,
+      "productionStore": false,
+      "ownReadManifest": null,
+      "publicationVerification": "not-performed",
+      "agentDeliveryProven": false
+    },
+    "isolatedNativeBackend": {
+      "cases": 1,
+      "realFileBytesCompared": true,
+      "laterEditPreserved": true,
+      "sessionServicesForbidden": true,
+      "gitHeadChanged": false,
+      "liveData": false,
+      "uiIntegration": false,
+      "limit": "Actual native producer and filesystem effects in temporary checkout/data directories over synthetic input; no installed Desktop, Git publication or agent delivery."
+    },
+    "archivedCorpus": {
+      "newReplay": false
+    },
+    "liveAtlas": {
+      "newRead": false,
+      "githubMetadataIsAtlasData": false,
+      "browserReceipt": "browser-access.json"
+    },
+    "humanUse": {
+      "sessions": 0,
+      "target": 5,
+      "acceptance": "NOT_GRANTED"
+    }
+  },
+  "limits": {
+    "visual": "NOT_ACCEPTED",
+    "C05": "CLOSED",
+    "performance": "CLOSED / NOT_CERTIFIED",
+    "twoSecondTarget": "PENDING_ACCEPTANCE",
+    "installedDesktopChanged": false,
+    "localTestsOrBuilds": false,
+    "devMergeReleaseDeploy": false,
+    "omniProof": "9 actual spawns only in the native Core test; no delegation. UI no positive verdict, types N/A."
+  }
+}

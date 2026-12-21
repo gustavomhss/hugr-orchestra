@@ -1,0 +1,174 @@
+{
+  "schema": "atlas.r35.performance.execution-review.v1",
+  "state": "WORKFLOW_SUCCESS_RECEIPT_AUDIT_PENDING",
+  "source": "b96c055f5f416b246773cc05c07f6239d888f9e0",
+  "snapshot": "0bcf20c15fb5211da09fd0643662943881ab6c22",
+  "run": {
+    "id": 47133493251,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47133493251",
+    "status": "completed",
+    "conclusion": "success",
+    "startedAt": "2026-12-03T15:01:18Z",
+    "updatedAt": "2026-12-03T15:33:23Z",
+    "attempt": 1
+  },
+  "jobs": [
+    {
+      "id": 144349219530,
+      "name": "test (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-03T15:01:21Z",
+      "completedAt": "2026-12-03T15:33:17Z"
+    },
+    {
+      "id": 144372319163,
+      "name": "cleanup",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-03T15:33:19Z",
+      "completedAt": "2026-12-03T15:33:22Z"
+    }
+  ],
+  "testLog": {
+    "job": 144349219530,
+    "file": "workflow.log.gz",
+    "reportedResult": "3 passed (29.1m)"
+  },
+  "cleanupLog": {
+    "job": 144372319163,
+    "file": "cleanuplog.gz"
+  },
+  "artifact": {
+    "id": 15744581072,
+    "node_id": "MDg6QXJ0aWZhY3QxNTc0NDU4MTA3Mg==",
+    "name": "playwright-ubuntu-24.04-1",
+    "size_in_bytes": 102623017,
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15744581072",
+    "archive_download_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/actions/artifacts/15744581072/zip",
+    "expired": false,
+    "digest": "sha256:794b600c90732162380429cd613ec9a640eeeaf4f9cc2adf1ebf42b96e985d8a",
+    "created_at": "2026-12-03T15:33:12Z",
+    "updated_at": "2026-12-03T15:33:12Z",
+    "expires_at": "2026-12-10T15:33:07Z",
+    "workflow_run": {
+      "id": 47133493251,
+      "repository_id": 1405035578,
+      "head_repository_id": 1405035578,
+      "head_branch": "ci-run-linux-atlas-r35-performance",
+      "head_sha": "0bcf20c15fb5211da09fd0643662943881ab6c22"
+    }
+  },
+  "artifactDownloadedByThisTask": false,
+  "artifactDigestVerifiedLocallyByThisTask": false,
+  "qualification": "NOT_CERTIFIED",
+  "receiptAudit": {
+    "state": "PENDING_ROOT_ARTIFACT_REVIEW",
+    "observationsVerified": null,
+    "bitmapsReviewed": null
+  },
+  "executionLimits": [
+    "No local product/test/build/typecheck execution.",
+    "No GitHub writes or additional CI.",
+    "Log summaries are preserved separately from later receipt and bitmap qualification."
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2102,
+      "sha256": "f993433c184c2bd79250cc70e63cef0ef86bf19058534098a3998aa02120410b",
+      "restoredBytes": 2102,
+      "restoredSha256": "f993433c184c2bd79250cc70e63cef0ef86bf19058534098a3998aa02120410b",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "artifactmetadata.json",
+      "bytes": 946,
+      "sha256": "0319042ff229316f7c6db7eeef7edd977e888f90854ea91cfc2343080c6170de",
+      "restoredBytes": 946,
+      "restoredSha256": "0319042ff229316f7c6db7eeef7edd977e888f90854ea91cfc2343080c6170de",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "cleanuplog.gz",
+      "bytes": 927,
+      "sha256": "c4e73342e18e387faaf330f8b40f656b8af59df1ca6b4e2ab1f40e58d33ecaac",
+      "restoredBytes": 2303,
+      "restoredSha256": "d9572c36ee5153f0485d5b9ac438e1396b41ecb643059d5b72bda1fd41772c5f",
+      "encoding": "gzip(utf-8)"
+    },
+    {
+      "path": "jobs.initial.json",
+      "bytes": 5086,
+      "sha256": "42a58a895ee99ac06879d8545357b94132319e3210169b5ab8d24b0a3077e0f5",
+      "restoredBytes": 5086,
+      "restoredSha256": "42a58a895ee99ac06879d8545357b94132319e3210169b5ab8d24b0a3077e0f5",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "jobs.json",
+      "bytes": 11305,
+      "sha256": "a64e110a8473ecc8e0e7cf5e829b370442fe226b999e00416730f1a8c5672c81",
+      "restoredBytes": 11305,
+      "restoredSha256": "a64e110a8473ecc8e0e7cf5e829b370442fe226b999e00416730f1a8c5672c81",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "logged-summaries.json",
+      "bytes": 8613,
+      "sha256": "f73c88e42215b657a1e24a60cd8c093359d8f4a754275cf93f1c6037448831c9",
+      "restoredBytes": 8613,
+      "restoredSha256": "f73c88e42215b657a1e24a60cd8c093359d8f4a754275cf93f1c6037448831c9",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "request.json",
+      "bytes": 277,
+      "sha256": "50da888e6ab18105d97815153bd883cf1a18ac4e5cd01c9531fa8dfd95bbaa1f",
+      "restoredBytes": 277,
+      "restoredSha256": "50da888e6ab18105d97815153bd883cf1a18ac4e5cd01c9531fa8dfd95bbaa1f",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "run.initial.json",
+      "bytes": 14183,
+      "sha256": "4cad0e23530163a0ee70200a38a3a49878b7d31bb9170cd0bb005352f615455a",
+      "restoredBytes": 14183,
+      "restoredSha256": "4cad0e23530163a0ee70200a38a3a49878b7d31bb9170cd0bb005352f615455a",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "run.json",
+      "bytes": 14186,
+      "sha256": "f0af52df0d68b2525d0da8ce7baf110ae7de3df71511a07748b4352b5cc660de",
+      "restoredBytes": 14186,
+      "restoredSha256": "f0af52df0d68b2525d0da8ce7baf110ae7de3df71511a07748b4352b5cc660de",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "snapshot-commit.json",
+      "bytes": 1365,
+      "sha256": "5f0374d5ba000f7f79e84d8d995c818799e5b8dc1ed079948db7d93c906ff44b",
+      "restoredBytes": 1365,
+      "restoredSha256": "5f0374d5ba000f7f79e84d8d995c818799e5b8dc1ed079948db7d93c906ff44b",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "source-bindings.json",
+      "bytes": 2025,
+      "sha256": "f920734392703ec2540bde9ffc99cbaa6450e57bc6bf5051bc9e2d5d44ab1785",
+      "restoredBytes": 2025,
+      "restoredSha256": "f920734392703ec2540bde9ffc99cbaa6450e57bc6bf5051bc9e2d5d44ab1785",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "workflow.log.gz",
+      "bytes": 36625,
+      "sha256": "770b65e78750c783654d60fbe26b6b527afd867cc24321ba99ab66c77623dcca",
+      "restoredBytes": 324643,
+      "restoredSha256": "183bbc859d645673b65e15a48acf0b759d6ae9efcad5d291bdec31ae7f229625",
+      "encoding": "gzip(utf-8)"
+    }
+  ],
+  "requestBlobVerified": "0244aaa826addf58860689d37a160e8164205124"
+}

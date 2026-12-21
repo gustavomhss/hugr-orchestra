@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+  "snapshot": "1da6ea38816df4978e119c12c02989fe7bf2f228",
+  "runId": 46808206719,
+  "qualification": "FINAL_BLOCKED_PREPARATION_ENOBUFS_NOT_CERTIFIED",
+  "artifactId": 15570273674,
+  "artifactFiles": 39,
+  "archivePreservation": "Complete original artifact ZIP, unchanged bytes, with the per-file SHA256 inventory. No PNG or sample exists in this execution.",
+  "files": [
+    {
+      "path": "r25c-performance-root-review.json",
+      "bytes": 8021,
+      "sha256": "7af9355b700489cfe30b3561e5b24fda3548a7515d4ed8e8f63f491b80af5dbf"
+    },
+    {
+      "path": "r25c-performance-terminal-independent-review.json",
+      "bytes": 33360,
+      "sha256": "ec747a5cbabd76befcd7b7b438cb92044113588db8424b7ea9a4ec85f29bec47"
+    },
+    {
+      "path": "r25c-performance-api-terminal.json",
+      "bytes": 1497,
+      "sha256": "bc0bed0f6c3b5120f14cc1c323fe5801f364e9f6e4e1ebd43d90836f166ba80a"
+    },
+    {
+      "path": "r25c-performance-artifact-inventory.json",
+      "bytes": 9309,
+      "sha256": "9fbcbba1b492908974e963ab447aa1bbff6d0b54c1a49a5cb4845723304328ee"
+    },
+    {
+      "path": "r25c-tracked-listing-size-analysis.json",
+      "bytes": 1598,
+      "sha256": "d9b6ca0bc688bbe57820368a63fc350bd10436502c6bda676369871aa826fa92"
+    },
+    {
+      "path": "r25c-performance-artifacts.zip",
+      "bytes": 826183,
+      "sha256": "d5f830b68b41278c5e58b7c0e78715f1c9ed5628213ce24986056f62a3d0d312"
+    },
+    {
+      "path": "r25c-performance-job.log.gz",
+      "bytes": 27002,
+      "sha256": "a8450c1b954408326e99c0baa48907cc52e55826392b25c0ef0e636c04d407ac",
+      "originalBytes": 116057,
+      "originalSha256": "61c54c5c74e214612b29aa629b4f4f35b87d38e023a882c6a5ff815ef11ca47e",
+      "encoding": "gzip-lossless"
+    }
+  ],
+  "normal": {
+    "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+    "snapshot": "1da6ea38816df4978e119c12c02989fe7bf2f228",
+    "snapshotTree": "2c76bdd64597de159517727b713534fcb6596ad0",
+    "runId": 46808206719,
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46808206719",
+    "status": "FINAL_BLOCKED_PREPARATION_ENOBUFS",
+    "qualification": "NOT_CERTIFIED",
+    "runConclusion": "failure",
+    "plannedSamples": 306,
+    "attemptedSamples": 0,
+    "observedSamples": 0,
+    "failedSamples": 0,
+    "notAttemptedSamples": 306,
+    "completedSampleRepeats": 0,
+    "formalSummary": {
+      "passed": 0,
+      "failed": 1,
+      "didNotRun": 2,
+      "flaky": 0,
+      "retries": 0
+    },
+    "p95": null,
+    "terminalReviewCompleted": true,
+    "recordState": "TERMINAL_REVIEWED",
+    "workflowCleanup": "success",
+    "nativeCleanup": {
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyGeneratedIndexRemoved": true
+    },
+    "limit": "The native snapshot completed, but git ls-files -z exceeded the preparatory pipe capture capacity before READY. No Atlas page, browser-clock sample or measurement bitmap was collected. The standalone native receipt proves cleanup; the final benchmark receipt only embeds receiptPath because setup rejected. No performance target or human acceptance is certified."
+  }
+}

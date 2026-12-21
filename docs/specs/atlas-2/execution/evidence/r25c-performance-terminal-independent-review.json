@@ -1,0 +1,811 @@
+{
+  "schemaVersion": 1,
+  "kind": "R25.2 normal benchmark terminal independent review",
+  "reviewer": "/root/atlas_genesis_route",
+  "recordedAtUtc": "2026-12-02T04:42:00.066730+00:00",
+  "reviewStatus": "TERMINAL_REVIEW_COMPLETE_FAILURE_PRESERVED",
+  "status": "FINAL_INCOMPLETE",
+  "qualification": "NOT_CERTIFIED",
+  "binding": {
+    "source": "c59cb563c05ee71973576d755157bf38edf0e771",
+    "sourceTree": "6d00ea4e2f1c7de4ad62f19e223797c106800453",
+    "productCodeSource": "b84ca98c57d067a46a89848dec4fe7c3953a6091",
+    "snapshot": "1da6ea38816df4978e119c12c02989fe7bf2f228",
+    "snapshotTree": "2c76bdd64597de159517727b713534fcb6596ad0",
+    "directParentVerified": true,
+    "onlySnapshotDelta": [
+      ".ci-run.json"
+    ],
+    "runId": 46808206719,
+    "jobId": 143211472526,
+    "cleanupJobId": 143216704887,
+    "runConclusion": "failure",
+    "cleanupConclusion": "success",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46808206719",
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/performance/atlas/atlas-performance.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/performance/playwright.config.ts",
+      "benchmarkRenderer": "current"
+    },
+    "requestBlob": "4e06f114323fc5bdbe5a181a8a6c75f3a3d74c46",
+    "requestArtifactMatches": true,
+    "protocolSha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+    "protocolChanged": false,
+    "benchmarkRuntime": {
+      "RESEARCH_BENCH_RENDERER": "current",
+      "RESEARCH_BENCH_REVISION": "1da6ea38816df4978e119c12c02989fe7bf2f228"
+    },
+    "bundle": "production"
+  },
+  "formalSummary": {
+    "passed": 0,
+    "failed": 1,
+    "didNotRun": 2,
+    "flaky": 0,
+    "retries": 0
+  },
+  "runner": {
+    "workers": 1,
+    "repeatEach": 3,
+    "maxFailures": 1,
+    "testDurationMs": 565990,
+    "runtimeDurationMs": 609882.7799999999,
+    "stats": {
+      "startTime": "2026-12-02T04:15:19.604Z",
+      "duration": 609882.7799999999,
+      "expected": 0,
+      "skipped": 2,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "workerProjectRepeatEachInRawReceipt": 1,
+    "repeatBasis": "The selection/runtime project contains three repeats and three nominal cases. The worker-local raw value1 is preserved; it does not replace the recorded runner selection. Repeats1/2 have no results because the runner stopped after the first failure."
+  },
+  "samples": {
+    "plannedAllRepeats": 306,
+    "attempted": 0,
+    "observed": 0,
+    "failedMeasuredSamples": 0,
+    "notAttemptedAllRepeats": 306,
+    "completedSampleRepeats": 0,
+    "attemptedPreparationRepeatIndices": [
+      0
+    ],
+    "perAttemptedRepeatRawSummary": {
+      "localSelection": {
+        "planned": 34,
+        "attempted": 0,
+        "observed": 0,
+        "failed": 0,
+        "notAttempted": 34,
+        "budgetP95ms": 100,
+        "usefulBitmapReceiptP95ms": null,
+        "percentile": "nearest-rank",
+        "numericalEvidence": "INCOMPLETE",
+        "bitmapReview": "PENDING",
+        "qualification": "NOT_CERTIFIED"
+      },
+      "cachedScope": {
+        "planned": 34,
+        "attempted": 0,
+        "observed": 0,
+        "failed": 0,
+        "notAttempted": 34,
+        "budgetP95ms": 500,
+        "usefulBitmapReceiptP95ms": null,
+        "percentile": "nearest-rank",
+        "numericalEvidence": "INCOMPLETE",
+        "bitmapReview": "PENDING",
+        "qualification": "NOT_CERTIFIED"
+      },
+      "indexedFirstUsefulMap": {
+        "planned": 34,
+        "attempted": 0,
+        "observed": 0,
+        "failed": 0,
+        "notAttempted": 34,
+        "budgetP95ms": 2000,
+        "usefulBitmapReceiptP95ms": null,
+        "percentile": "nearest-rank",
+        "numericalEvidence": "INCOMPLETE",
+        "bitmapReview": "PENDING",
+        "qualification": "NOT_CERTIFIED"
+      }
+    },
+    "derivation": "The attempted repeat has102 planned/unattempted samples; the two unexecuted repeats account for another204 under the unchanged3x34x3 protocol. A failed setup is not a failed timing observation."
+  },
+  "failure": {
+    "stage": "Native preparation corpus audit, after initial HTTP snapshot completion and before READY handshake",
+    "classification": "PRE_MEASUREMENT_HARNESS_GIT_OUTPUT_BUFFER_LIMIT",
+    "observedError": "Error: spawnSync git ENOBUFS (stdout or stderr buffer reached maxBuffer size limit)\n    at spawnSync (node:child_process:256:35)\n    at execFileSync (node:child_process:264:54)\n    at git (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts:461:10)\n    at serveAtlas (/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts:320:28)\n    at processTicksAndRejections (native:7:39)",
+    "sourceCall": {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "countCallLine": 320,
+      "gitHelperLine": 461,
+      "command": [
+        "git",
+        "ls-files",
+        "-z"
+      ],
+      "capture": "execFileSync with stdout/stderr pipes and no explicit maxBuffer option"
+    },
+    "parentError": "AggregateError: Native benchmark setup failed",
+    "exactBufferSizeOrRawFailedStdoutAttached": false,
+    "sizeCorroboration": {
+      "sourcePaths": 17540,
+      "sourceNameBytesWithNul": 1048659,
+      "snapshotAdds": ".ci-run.json plus NUL =13 bytes",
+      "snapshotExpectedNameBytes": 1048672,
+      "bytesAbove1MiB": 96,
+      "method": "Read only immutable Git tree names with NUL delimiters; the sole snapshot addition is .ci-run.json. This is source-size analysis, not product/test execution or a full equivalence claim for future unmerged index stages.",
+      "limit": "Immutable-tree reconstruction supports the captured maxBuffer error; it is not a dump of the failed process stdout and does not prove equivalence for hypothetical unmerged index stages."
+    },
+    "notConflatedWith": [
+      "Browser inspector assertion",
+      "Snapshot warm-request latency",
+      "Measured paint/bitmap budget",
+      "OOM or hard deadline termination"
+    ]
+  },
+  "nativePreparation": {
+    "state": "blocked",
+    "indexing": {
+      "state": "ok",
+      "ran": true,
+      "tool": "scip-typescript",
+      "exitCode": 0,
+      "documents": 8738,
+      "message": null
+    },
+    "indexArtifact": {
+      "path": ".atlas/index.scip",
+      "sha256": "d8419d6a9a3b13e76092df57e25c578aaf41c3a8628c24fdb167baf2872a5200",
+      "bytes": 424218011
+    },
+    "constructedReady": {
+      "origin": "http://127.0.0.1:37705",
+      "directory": "/home/runner/work/hugr-orchestra/hugr-orchestra",
+      "projectId": "6d2de99a197af9c167f4291bc31321b4dd341c0c",
+      "manifestId": "f217f4b0a8d8128cdc006356ea723f5a669a249f3849dec1522b46cab3768e9e",
+      "scopeA": "packages/app-shell/src/orchestra/chapters/atlas",
+      "scopeAChild": "packages/app-shell/src/orchestra/chapters/atlas/kit",
+      "scopeB": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+      "scopeBChild": "packages/app-shell/src/orchestra/chapters/atlas/v2/activity-history.tsx",
+      "selections": [
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-api.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/atlas-context.ts"
+      ],
+      "catalogObjects": 21097,
+      "catalogEdges": 69614,
+      "indexedDocuments": 8738
+    },
+    "readyHandshakeEmitted": false,
+    "manifestId": "f217f4b0a8d8128cdc006356ea723f5a669a249f3849dec1522b46cab3768e9e",
+    "readManifestConsistency": {
+      "state": "mixed",
+      "sources": [
+        "code",
+        "index",
+        "knowledge",
+        "ownership",
+        "memory",
+        "policy"
+      ],
+      "limitations": [
+        "independent-domain-reads-not-a-single-revision-proof",
+        "code-index-source-revision-unavailable",
+        "own-snapshot-missing",
+        "missing:.atlas/policy.json",
+        "missing:.atlas/projection.json",
+        "missing:.atlas/staging.json",
+        "missing:OWN-SNAPSHOT.json",
+        "missing:TERRITORY-CATALOG.json"
+      ]
+    },
+    "coverage": {
+      "classification": "partial",
+      "universe": {
+        "scope": ".",
+        "revisions": [
+          "1da6ea38816df4978e119c12c02989fe7bf2f228"
+        ],
+        "granularity": "file",
+        "relations": [
+          "contains",
+          "depends-on"
+        ],
+        "enumerated": true,
+        "accessContextId": "project:6d2de99a197af9c167f4291bc31321b4dd341c0c:local-project-read"
+      },
+      "extraction": {
+        "trackedFiles": 17541,
+        "indexedFiles": 8738,
+        "unindexedFiles": 9782,
+        "unsupportedFiles": null,
+        "failedArtifacts": 0,
+        "unresolvedReferences": 8019,
+        "dynamicReferences": 0,
+        "unmappedReferences": 0,
+        "sourceRevisionKnown": false
+      },
+      "traversal": {
+        "direction": "none",
+        "maxDepth": null,
+        "reached": 21097,
+        "completed": true,
+        "reason": null
+      },
+      "presentation": {
+        "returned": 21097,
+        "aggregated": 0,
+        "omitted": 0,
+        "paginated": false
+      },
+      "reasons": [
+        "code-index-source-revision-unavailable",
+        "tracked-files-without-index-coverage",
+        "unresolved-dependency-edges"
+      ]
+    },
+    "indexedCatalogFiles": 8738,
+    "catalogReportedTrackedFiles": 17541,
+    "independentTrackedFileCountAuditCompleted": false,
+    "runtimeReportedByBunProcess": {
+      "bun": "1.3.14",
+      "node": "24.3.0",
+      "platform": "linux",
+      "architecture": "x64"
+    },
+    "runtimeInterpretation": "The node24.3.0 field is process.versions.node reported by Bun1.3.14; it is not a new observation of the SCIP subprocess Node executable. Managed Node22.23.2 and heap75% are the preserved source policy/historical R18 witness, with source records below. This run directly records the SCIP tool result/exit and phase envelope, not its command-line/version diagnostic receipt.",
+    "httpRequestsFieldPresentInNativeReceipt": false,
+    "limit": "The initial HTTP snapshot completed with a native catalog. Corpus/findability audit and the final stdout READY protocol did not complete; the presence of a constructed ready object cannot promote preparation to ready."
+  },
+  "receiptDifferences": {
+    "partialNative": {
+      "receiptPath": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-receipt.json",
+      "ready": null,
+      "cleanup": "NOT_CONFIRMED"
+    },
+    "finalPerformanceNative": {
+      "receiptPath": "/home/runner/work/hugr-orchestra/hugr-orchestra/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-receipt.json"
+    },
+    "standaloneNativeState": "blocked",
+    "standaloneCleanup": {
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyGeneratedIndexRemoved": true
+    },
+    "resolution": [
+      "Spec101 assigns native only after await startAtlasNative resolves; setup rejection leaves that handle undefined.",
+      "Fixture180-186 catches setup failure and runs its internal close. It reads/attaches standalone native evidence at169-170, then asserts exit0 at171.",
+      "Exit1 makes that assertion throw and creates the aggregate setup error. This is not evidence that native filesystem cleanup failed.",
+      "Spec261 cannot call native?.close without the handle. Its final native field therefore falls back to receiptPath only; the partial ready:null/cleanup:NOT_CONFIRMED is a conservative stub.",
+      "The standalone final receipt and cleanup-complete progress provide positive cleanup evidence for attempted repeat0. Original embedded/standalone bytes are preserved unchanged."
+    ]
+  },
+  "cleanup": {
+    "qualifiedRepeatIndices": [
+      0
+    ],
+    "nativeFlags": {
+      "originalStorePreserved": true,
+      "trackedSourcesPreserved": true,
+      "onlyGeneratedIndexRemoved": true
+    },
+    "originalStoreHashesMatchedToSnapshot": [
+      {
+        "path": ".atlas/members/orch/memory/logbook.jsonl",
+        "sha256": "dba1dbc2dbd3232efed9e217b3f6e42d4718a08702778429aecc5de638a0364f",
+        "matchesSnapshotBlob": true
+      },
+      {
+        "path": ".atlas/project/board.jsonl",
+        "sha256": "419ad67ce04d007da30d4e52b09b8ad3a8eeffce8027a337127ed0dbd0547525",
+        "matchesSnapshotBlob": true
+      },
+      {
+        "path": ".atlas/project/orientation.jsonl",
+        "sha256": "342608b17792d34508639a92f4b9b886bd56bc209f921d20d50cff51d5d9648d",
+        "matchesSnapshotBlob": true
+      }
+    ],
+    "originalTrackedDiffSha256": "5a6fda931e368e9391920d0036ad47a362ab7d0181b51d237e9f8e97383b1e94",
+    "trackedSourcesBasis": "Runtime asserts the final git diff --binary HEAD equals its captured original diff; this is not an additional per-file audit of every source by this reviewer.",
+    "nativeExit": {
+      "schemaVersion": 1,
+      "kind": "atlas-native-process-exit",
+      "revision": "1da6ea38816df4978e119c12c02989fe7bf2f228",
+      "repeatEachIndex": 0,
+      "at": "2026-12-02T04:25:28.190Z",
+      "elapsedMs": 565284.842845,
+      "deadlineMs": 1500000,
+      "deadlineSignal": "SIGKILL",
+      "code": 1,
+      "signal": null,
+      "lastProgressLine": "ATLAS_PERFORMANCE_NATIVE_PROGRESS {\"schemaVersion\":1,\"phase\":\"cleanup-complete\",\"at\":\"2026-12-02T04:25:26.871Z\",\"elapsedMs\":563753.089938,\"rssBytes\":14573559808,\"heapUsedBytes\":8034649501,\"availableMemoryBytes\":1162362880,\"state\":\"blocked\"}",
+      "stdioCutoff": false,
+      "qualification": "NOT_CERTIFIED",
+      "limitation": "A process exit is not native cleanup or store-preservation evidence; hard worker loss may prevent this record."
+    },
+    "workflowCleanup": "success",
+    "limit": "Native source/store assertions, child-process exit and workflow snapshot-branch cleanup are distinct observations. No cleanup execution is claimed for unexecuted repeats1/2."
+  },
+  "timeline": {
+    "basis": "Native progress phase timestamps/elapsedMs; not browser sample clocks",
+    "phaseObservations": [
+      {
+        "line": 1,
+        "schemaVersion": 1,
+        "phase": "preparation-start",
+        "at": "2026-12-02T04:16:03.119Z",
+        "elapsedMs": 0.23615200000000414,
+        "rssBytes": 115830784,
+        "heapUsedBytes": 1747680,
+        "availableMemoryBytes": 14873481216
+      },
+      {
+        "line": 2,
+        "schemaVersion": 1,
+        "phase": "preparation-complete",
+        "at": "2026-12-02T04:16:17.982Z",
+        "elapsedMs": 14863.787320000001,
+        "rssBytes": 1441734656,
+        "heapUsedBytes": 925003891,
+        "availableMemoryBytes": 13822124032
+      },
+      {
+        "line": 3,
+        "schemaVersion": 1,
+        "phase": "indexing-start",
+        "at": "2026-12-02T04:16:17.982Z",
+        "elapsedMs": 14863.987494,
+        "rssBytes": 1441734656,
+        "heapUsedBytes": 925003891,
+        "availableMemoryBytes": 13822124032,
+        "tool": "scip-typescript",
+        "version": "0.4.0"
+      },
+      {
+        "line": 4,
+        "schemaVersion": 1,
+        "phase": "index-package-resolution-start",
+        "at": "2026-12-02T04:16:32.915Z",
+        "elapsedMs": 29796.680168,
+        "rssBytes": 626700288,
+        "heapUsedBytes": 178258225,
+        "availableMemoryBytes": 14007046144
+      },
+      {
+        "line": 5,
+        "schemaVersion": 1,
+        "phase": "index-package-resolution-complete",
+        "at": "2026-12-02T04:16:34.396Z",
+        "elapsedMs": 31277.30419,
+        "rssBytes": 559386624,
+        "heapUsedBytes": 294385462,
+        "availableMemoryBytes": 14127595520,
+        "operationElapsedMs": 1480.7074079999984,
+        "outcome": "success",
+        "resolved": true
+      },
+      {
+        "line": 6,
+        "schemaVersion": 1,
+        "phase": "index-process-start",
+        "at": "2026-12-02T04:16:34.396Z",
+        "elapsedMs": 31277.610743,
+        "rssBytes": 559517696,
+        "heapUsedBytes": 294385462,
+        "availableMemoryBytes": 14127595520
+      },
+      {
+        "line": 7,
+        "schemaVersion": 1,
+        "phase": "index-process-complete",
+        "at": "2026-12-02T04:23:59.129Z",
+        "elapsedMs": 476010.20159,
+        "rssBytes": 524623872,
+        "heapUsedBytes": 295277337,
+        "availableMemoryBytes": 14515040256,
+        "operationElapsedMs": 444732.495519,
+        "outcome": "success",
+        "exitCode": 0,
+        "stdoutBytes": 1392,
+        "stderrBytes": 1972,
+        "stdoutTruncated": false,
+        "stderrTruncated": false
+      },
+      {
+        "line": 8,
+        "schemaVersion": 1,
+        "phase": "indexing-complete",
+        "at": "2026-12-02T04:24:37.240Z",
+        "elapsedMs": 514122.044504,
+        "rssBytes": 7116288000,
+        "heapUsedBytes": 3132642653,
+        "availableMemoryBytes": 8180056064,
+        "state": "ok",
+        "exitCode": 0,
+        "documents": 8738
+      },
+      {
+        "line": 9,
+        "schemaVersion": 1,
+        "phase": "store-audit-start",
+        "at": "2026-12-02T04:24:37.250Z",
+        "elapsedMs": 514131.458774,
+        "rssBytes": 7117729792,
+        "heapUsedBytes": 3132642653,
+        "availableMemoryBytes": 8179757056
+      },
+      {
+        "line": 10,
+        "schemaVersion": 1,
+        "phase": "store-audit-complete",
+        "at": "2026-12-02T04:24:38.094Z",
+        "elapsedMs": 514975.13319799997,
+        "rssBytes": 7538479104,
+        "heapUsedBytes": 3132642653,
+        "availableMemoryBytes": 7831629824
+      },
+      {
+        "line": 11,
+        "schemaVersion": 1,
+        "phase": "http-start",
+        "at": "2026-12-02T04:24:38.094Z",
+        "elapsedMs": 514975.240659,
+        "rssBytes": 7538479104,
+        "heapUsedBytes": 3132642653,
+        "availableMemoryBytes": 7831629824
+      },
+      {
+        "line": 12,
+        "schemaVersion": 1,
+        "phase": "http-ready",
+        "at": "2026-12-02T04:24:38.509Z",
+        "elapsedMs": 515390.224309,
+        "rssBytes": 7631126528,
+        "heapUsedBytes": 3715179241,
+        "availableMemoryBytes": 7743959040
+      },
+      {
+        "line": 13,
+        "schemaVersion": 1,
+        "phase": "snapshot-start",
+        "at": "2026-12-02T04:24:38.509Z",
+        "elapsedMs": 515390.434151,
+        "rssBytes": 7630839808,
+        "heapUsedBytes": 3715179241,
+        "availableMemoryBytes": 7743959040
+      },
+      {
+        "line": 31,
+        "schemaVersion": 1,
+        "phase": "snapshot-complete",
+        "at": "2026-12-02T04:25:26.020Z",
+        "elapsedMs": 562901.843361,
+        "rssBytes": 14571003904,
+        "heapUsedBytes": 8005472785,
+        "availableMemoryBytes": 1165643776,
+        "manifestId": "f217f4b0a8d8128cdc006356ea723f5a669a249f3849dec1522b46cab3768e9e"
+      },
+      {
+        "line": 32,
+        "schemaVersion": 1,
+        "phase": "corpus-audit-start",
+        "at": "2026-12-02T04:25:26.023Z",
+        "elapsedMs": 562904.819125,
+        "rssBytes": 14569742336,
+        "heapUsedBytes": 8005472785,
+        "availableMemoryBytes": 1165643776
+      },
+      {
+        "line": 33,
+        "schemaVersion": 1,
+        "phase": "blocked",
+        "at": "2026-12-02T04:25:26.060Z",
+        "elapsedMs": 562941.301478,
+        "rssBytes": 14573150208,
+        "heapUsedBytes": 8005472785,
+        "availableMemoryBytes": 1160224768
+      },
+      {
+        "line": 34,
+        "schemaVersion": 1,
+        "phase": "cleanup-start",
+        "at": "2026-12-02T04:25:26.060Z",
+        "elapsedMs": 562941.3878489999,
+        "rssBytes": 14573281280,
+        "heapUsedBytes": 8005472785,
+        "availableMemoryBytes": 1160224768
+      },
+      {
+        "line": 35,
+        "schemaVersion": 1,
+        "phase": "cleanup-complete",
+        "at": "2026-12-02T04:25:26.871Z",
+        "elapsedMs": 563753.089938,
+        "rssBytes": 14573559808,
+        "heapUsedBytes": 8034649501,
+        "availableMemoryBytes": 1162362880,
+        "state": "blocked"
+      }
+    ],
+    "snapshotPreparationEnvelopeMs": 47511.409209999954,
+    "snapshotEnvelopeLimit": "Includes fetch, status check with eagerly-read cloned response text, response.json, schema decode and assertions. It is not isolated server latency or a warm UI sample.",
+    "corpusAuditUntilBlockedMs": 36.48235299997032,
+    "indexSubprocessEnvelopeMs": 444732.495519
+  },
+  "cpuMemory": {
+    "cpuModel": "AMD EPYC 7763 64-Core Processor",
+    "logicalCPUs": 4,
+    "memoryBytes": 16760320000,
+    "maxObservedPhaseRssBytes": 14573559808,
+    "maxObservedPhaseRssAt": "cleanup-complete",
+    "minObservedPhaseAvailableMemoryBytes": 1160224768,
+    "continuousCpuUtilizationOrCpuProfileAvailable": false,
+    "interpretation": "RSS is Bun-process sampling at phase boundaries, not a measured peak or the SCIP child peak. Available-memory values are host observations. No OOM cause is established; explicit maxBuffer failure, exit1/signalnull, stdioCutofffalse and elapsed time below deadline are the recorded termination evidence."
+  },
+  "traceAndMeasurement": {
+    "traceZip": {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/trace.zip",
+      "bytes": 46342,
+      "sha256": "9394270862e67221884e9c0d0b8804ea6c23adffdb7931b4a2dde719b04133a4"
+    },
+    "testTraceSha256": "f94cfb3ba8696f4cf00ca69e2d053dfd6ab65f302982d947c8ed52b2a10af151",
+    "entries": [
+      "resources/src@d631a6b20eb7b1fd4a3ffc93d0329a9fbc622b1f.txt",
+      "resources/src@1c5bb9e4e430fdce895476722f5d350e51ba9ccc.txt",
+      "resources/src@ad2800278081de0d7fabffe29c894508f78eea34.txt",
+      "resources/b489e5ec528fbec01858fdb8d970d2baa68395f1",
+      "resources/6ecd672332f5ff886d1f91f6061c1d2f4920290f",
+      "resources/6f53d6eceeeb857da8aba98e5ba9aac9f225e2b2",
+      "resources/e8bd90ed888e58fc0c57ce85e35d82929ca00b2e",
+      "resources/b74171374c1b3b80cd2886a9e2acfed9589df589",
+      "resources/ec61363cc456c360ffcc68d4c678f49bbf2eb27c",
+      "test.trace"
+    ],
+    "eventTypeCounts": {
+      "context-options": 1,
+      "before": 26,
+      "after": 26,
+      "stdout": 21,
+      "error": 1
+    },
+    "browserApiCalls": [
+      "Launch browser"
+    ],
+    "browserLaunched": true,
+    "atlasPageOrNavigationObserved": false,
+    "browserNetworkTraceEntries": 0,
+    "frameSnapshots": 0,
+    "measurementBitmapFiles": 0,
+    "sampleBeforeInputAfterClocks": 0,
+    "collectorRequests": [],
+    "sourceAttachmentsMatchC59": [
+      {
+        "entry": "resources/src@d631a6b20eb7b1fd4a3ffc93d0329a9fbc622b1f.txt",
+        "path": "packages/app-shell/e2e/performance/benchmark.ts",
+        "sha256": "85d43c60215a4b66bb38c66ddfbdc79c466704cbf07ce2108779a610ab8ad500"
+      },
+      {
+        "entry": "resources/src@1c5bb9e4e430fdce895476722f5d350e51ba9ccc.txt",
+        "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+        "sha256": "7a5393cde6e2a144a48d44be8a7079958a07cf4196b2455dd9cebd5005514066"
+      },
+      {
+        "entry": "resources/src@ad2800278081de0d7fabffe29c894508f78eea34.txt",
+        "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+        "sha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a"
+      }
+    ],
+    "protocolAttachmentMatchesC59": true,
+    "rawReceiptAttachmentsMatchStandalone": true,
+    "limit": "Only the test-runner trace and attachments exist. No current map/selection bitmap, click/input clock or useful-bitmap receipt can be reviewed. Native preparation clocks are not measurement samples."
+  },
+  "findabilityAndAcceptance": {
+    "currentFindabilityCorpusObservationEmitted": false,
+    "currentFactCount": null,
+    "knowledgeProjectionStateInCapturedManifest": "missing",
+    "C05": "NOT_VERIFIABLE_RETAINED_FROM_PRIOR_EVIDENCE",
+    "humanSessionsCompleted": 0,
+    "humanSessionsRequired": 5,
+    "campaignAcceptance": "NOT_GRANTED",
+    "limit": "Failure precedes the findability audit and facts assignment. No new C05 observation or zero-fact case is manufactured. Prior scoped native/UI/type evidence stays separate from this incomplete normal run."
+  },
+  "integrity": {
+    "artifactId": 15570273674,
+    "outerZip": {
+      "path": "/workspace/scratch/2d1e0de37a31/atlas-r25c-performance.zip",
+      "bytes": 826183,
+      "sha256": "d5f830b68b41278c5e58b7c0e78715f1c9ed5628213ce24986056f62a3d0d312"
+    },
+    "apiDigestMatched": true,
+    "inventoryEntries": 39,
+    "allExtractedSizesAndHashesMatch": true,
+    "allOuterArchiveBytesMatchExtractedFiles": true,
+    "jobLogApiCodeUnits": 111995,
+    "jobLogEndsWithNewline": true,
+    "jobLogApiMetadataMatches": true
+  },
+  "fileEvidence": [
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-api-terminal.json",
+      "bytes": 1497,
+      "sha256": "bc0bed0f6c3b5120f14cc1c323fe5801f364e9f6e4e1ebd43d90836f166ba80a"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-binding.json",
+      "bytes": 2285,
+      "sha256": "2c71f65abcde7d71a9775d88fb62417df2d2432c5450b9d274474b9e8e5065de"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-artifact-inventory.json",
+      "bytes": 9309,
+      "sha256": "9fbcbba1b492908974e963ab447aa1bbff6d0b54c1a49a5cb4845723304328ee"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-job.log",
+      "bytes": 116057,
+      "sha256": "61c54c5c74e214612b29aa629b4f4f35b87d38e023a882c6a5ff815ef11ca47e"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-tracked-listing-size-analysis.json",
+      "bytes": 1598,
+      "sha256": "d9b6ca0bc688bbe57820368a63fc350bd10436502c6bda676369871aa826fa92"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/atlas-r25c-performance.zip",
+      "bytes": 826183,
+      "sha256": "d5f830b68b41278c5e58b7c0e78715f1c9ed5628213ce24986056f62a3d0d312"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native.log",
+      "bytes": 141784,
+      "sha256": "9f69dc4afd4f9695d28174eb4b04329ed80bfa6abb5fb7541347461fab5c76c6"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-receipt.json",
+      "bytes": 9304,
+      "sha256": "1c0c8b350f16e18d559614097bc4a9abdf3dd12c8bee8e8cc998125cfe107813"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-native-process-exit.json",
+      "bytes": 777,
+      "sha256": "813215753e7ecea1ad249b6182940acf22cdd8f3f0af6e8d06a6e88deeb1a10e"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-partial-receipt.json",
+      "bytes": 1922,
+      "sha256": "aa26466e66d6ae098db1d4e88041c984b63526568dfb54b47dad66176375b815"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/atlas-performance-receipt.json",
+      "bytes": 3148,
+      "sha256": "b3efd035db88942cfc24148910dcf7a855bf157d5bf1873d152502a488348901"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-artifacts/packages/app-shell/e2e/test-results/performance/atlas-atlas-performance-re-be7d3-checkout-production-channel-chromium/trace.zip",
+      "bytes": 46342,
+      "sha256": "9394270862e67221884e9c0d0b8804ea6c23adffdb7931b4a2dde719b04133a4"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-artifacts/test-ci-evidence/playwright-runtime.json",
+      "bytes": 35258,
+      "sha256": "bce5feb709aed7e89df70a61d94af17e3393d2ee2b05fb0cb44c8169bee4d079"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-artifacts/test-ci-evidence/playwright-selection.json",
+      "bytes": 4249,
+      "sha256": "df061e969fd035b0a84eb6a8e2efd27f3cafb95a0d3bef2379af98a7f1e1ac43"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-artifacts/test-ci-evidence/request.json",
+      "bytes": 370,
+      "sha256": "5eeffa1b66e10b64075e5d433d5e94321d5ca5c0fb6d1bf41088f5219c7c52c3"
+    },
+    {
+      "path": "/workspace/scratch/2d1e0de37a31/r25c-performance-artifacts/test-ci-evidence/benchmark-runtime.json",
+      "bytes": 106,
+      "sha256": "e384cbe26d44b067aaed896b31db264913ae3c89a28c134fc0a6e22c7025f680"
+    }
+  ],
+  "sourceEvidence": [
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.runtime.ts",
+      "readFromSource": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "blob": "3f9b3c2355cf131a65ae82d5c2ebdc34b34a2e24",
+      "bytes": 21996,
+      "sha256": "2094d8c5da6264fdd8707354023f82ce6c147e312ef80b161363ab9d34158e64"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-native.fixture.ts",
+      "readFromSource": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "blob": "0d7d748ee91869e78c049af5c0a995df7ed9a67b",
+      "bytes": 9263,
+      "sha256": "7a5393cde6e2a144a48d44be8a7079958a07cf4196b2455dd9cebd5005514066"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "readFromSource": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "blob": "9b1a9e29e4d9fee3eb016775959b12d1da48914a",
+      "bytes": 13895,
+      "sha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "readFromSource": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "blob": "175e8550d6865920db558b1bf40beeae37c73092",
+      "bytes": 8902,
+      "sha256": "7f33647987c76e57ab0a80a68069b9db3eb04f5c76a1d93020a8c44908634115"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/playwright.config.ts",
+      "readFromSource": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "blob": "a31d6b3f3bef3bea9f79198237b363e05b7e0636",
+      "bytes": 1289,
+      "sha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22"
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/benchmark.ts",
+      "readFromSource": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "blob": "3da04c55cb3902248c7f0c7ec0c78d2b85cdecfe",
+      "bytes": 4917,
+      "sha256": "85d43c60215a4b66bb38c66ddfbdc79c466704cbf07ce2108779a610ab8ad500"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "readFromSource": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "blob": "edd828074bffae1db760b42215ea70b7a6240681",
+      "bytes": 10139,
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa"
+    },
+    {
+      "path": "packages/core/src/atlas.ts",
+      "readFromSource": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "blob": "ce5cc4ac7fc82d09d3bf0d275d4947bce52665c2",
+      "bytes": 19480,
+      "sha256": "2dc1f5d5d39917abed65f2f904c7d78fe4c675fdcbd82f8328aaf6b9d985572f"
+    },
+    {
+      "path": "packages/core/src/backend-toolkit/runtimes/node.ts",
+      "readFromSource": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "blob": "23817c461874f9fe103c46e48cd143fdb1a1a8d9",
+      "bytes": 2466,
+      "sha256": "8c461b59200597711ebec02c490dc96e5b279b41540f1042a5105fbd6750517b"
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/r18-independent-review.json",
+      "readFromSource": "c59cb563c05ee71973576d755157bf38edf0e771",
+      "blob": "6f5bab1b91b6b4c81eae5d5274566f2d59c978a3",
+      "bytes": 3453,
+      "sha256": "8531ba96ff2b7824980449a5d17c97c301fa232b0c649b223db4c769226a4146"
+    }
+  ],
+  "peerStaticReview": {
+    "reviewer": "/root/atlas_genesis_route/genesis_contract",
+    "conclusion": "Independently confirmed runtime320/461, missing READY handshake, setup assignment semantics and standalone cleanup distinction; no edits/tests/CI."
+  },
+  "limits": [
+    "The terminal run remains FAILURE/FINAL_INCOMPLETE with zero timing observations; all performance targets are NOT_CERTIFIED.",
+    "R25.2 focal UI PASS and types PASS are separate executed gates; this failure neither overwrites them nor expands their corpus scope.",
+    "The direct cause is a pre-measurement harness output-buffer error. Correcting transport cannot by itself certify future performance or remove the measured costs from earlier rounds.",
+    "No local product/test/typecheck/build, new CI, retries, mutation of repo/drafts/protocol or publication occurred in this review."
+  ],
+  "actions": {
+    "repoEdited": false,
+    "draftsEdited": false,
+    "localProductTestsTypecheckBuild": false,
+    "CIDispatched": false,
+    "published": false
+  }
+}

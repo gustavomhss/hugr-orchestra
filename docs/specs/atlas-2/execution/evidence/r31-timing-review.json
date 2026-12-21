@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "kind": "r31-four-action-event-timing-evidence-review",
+  "reviewMethod": "Offline artifact integrity, JSON consistency and assistant visual inspection; no local product/test execution, rerun or push.",
+  "verdict": {
+    "evidenceIntegrity": "PASS",
+    "fourSyntheticActionInstrumentation": "PASS",
+    "performanceQualification": "NOT_CERTIFIED",
+    "budgetVerdict": "NOT_EVALUATED",
+    "humanAcceptance": null,
+    "blockersObserved": []
+  },
+  "repository": "gustavomhss/hugr-orchestra",
+  "sourceCommit": "034690d8113eeed7cbd07761dce888d9e0b74b75",
+  "runs": {
+    "ui": {
+      "id": 47008819675,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47008819675",
+      "snapshot": "5086226cfcfff25b7d56007ea4ab73faf62ad720",
+      "conclusion": "success",
+      "mainJob": {
+        "id": 143921027264,
+        "conclusion": "success"
+      },
+      "cleanupJob": {
+        "id": 143922288424,
+        "conclusion": "success"
+      },
+      "stats": {
+        "startTime": "2026-12-03T01:08:47.266Z",
+        "duration": 38834.615000000005,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "workers": 1,
+      "repeatEach": 1,
+      "configuredRetries": 0,
+      "actualRetry": 0,
+      "runtimeErrors": [],
+      "selectionDiscoveryStats": {
+        "startTime": "2026-12-03T01:08:45.865Z",
+        "duration": 726.159,
+        "expected": 0,
+        "skipped": 1,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "selectionNote": "Discovery reports the sole selected test as skipped during --list; runtime executed it with zero skips.",
+      "logLocalPath": "/workspace/scratch/e5f14cf0a24f/r31-timing-ui.log"
+    },
+    "types": {
+      "id": 47008849962,
+      "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/47008849962",
+      "snapshot": "e4d149fbe96cb72fee264bea971e2fc85d4c5074",
+      "conclusion": "success",
+      "mainJob": {
+        "id": 143921134668,
+        "conclusion": "success"
+      },
+      "cleanupJob": {
+        "id": 143921972851,
+        "conclusion": "success"
+      },
+      "stats": {
+        "pass": 1,
+        "filteredOut": 2,
+        "fail": 0
+      },
+      "scope": "Focused app E2E type wrapper; not Omni qualification.",
+      "logLocalPath": "/workspace/scratch/e5f14cf0a24f/r31-timing-types.log"
+    }
+  },
+  "sourceBinding": {
+    "method": "Previously retrieved GitHub compare source...snapshot for both runs",
+    "aheadBy": 1,
+    "behindBy": 0,
+    "onlyChangedPath": ".ci-run.json",
+    "uiRequestGitBlob": "b6295192c17fdfffe5e5989c766a134efb5ad17c",
+    "typesRequestGitBlob": "3e6a4ff8d513c9bfc202d21d0ca630e811205f60"
+  },
+  "artifact": {
+    "id": 15672843786,
+    "localPath": "/workspace/scratch/e5f14cf0a24f/atlas-r31-timing.zip",
+    "bytes": 3719082,
+    "sha256": "e1b74a14a8e3eb36639b06d1be99a1a7d98746514a6da4f659c6962823ecb503",
+    "members": 18,
+    "zipCrc": "PASS",
+    "pngMembers": 12,
+    "uniquePngBytes": 4,
+    "identicalCopiesPerPng": 3,
+    "tracesPresent": false
+  },
+  "receipt": {
+    "localPath": "/workspace/scratch/e5f14cf0a24f/r31-timing-receipt.json",
+    "bytes": 31530,
+    "sha256": "4dd7d8341ddfc197673b03a8b70d8d00a69856179adc23e6fc2723c3c041e0c9",
+    "originalContainer": "test-ci-evidence/playwright-runtime.json",
+    "originalJsonPath": "$.suites[0].specs[0].tests[0].results[0].attachments[4].body",
+    "encoding": "base64",
+    "exactBytesVerified": true,
+    "standaloneReceiptInZip": false,
+    "completed": true,
+    "actionsCompleted": true,
+    "qualification": "FOUR_SYNTHETIC_ACTION_BINDINGS_OBSERVED",
+    "cleanup": {
+      "complete": true,
+      "probesCreated": 4,
+      "fixtureCreated": true,
+      "records": [
+        {
+          "resource": "probe:select-route",
+          "status": "complete"
+        },
+        {
+          "resource": "probe:select-component",
+          "status": "complete"
+        },
+        {
+          "resource": "probe:enter-scope",
+          "status": "complete"
+        },
+        {
+          "resource": "probe:return-scope",
+          "status": "complete"
+        },
+        {
+          "resource": "page",
+          "status": "complete"
+        },
+        {
+          "resource": "fixture",
+          "status": "complete"
+        }
+      ]
+    },
+    "failures": [],
+    "pageErrors": [],
+    "unexpected": []
+  },
+  "request": {
+    "request": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-event-timing.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "platform": "linux",
+    "arch": "x64",
+    "sha": "5086226cfcfff25b7d56007ea4ab73faf62ad720"
+  },
+  "provenance": {
+    "kind": "synthetic-ui-fixture",
+    "productionStore": false,
+    "nativeEvidence": false,
+    "eventScaffold": "Persistent loopback HTTP SSE; synthetic server.connected and protocol heartbeats only.",
+    "declaration": "No native indexer, Git comparison, verification, host delivery or model inference created these responses.",
+    "snapshotDigest": "5f019405db7ab8099670ecf3a84d6584312f889d1c1173eaf45cfbebc439d743"
+  },
+  "timeOrigin": 1796260163231.9,
+  "samples": [
+    {
+      "action": "select-route",
+      "state": "EVENT_AND_SYNCHRONOUS_SEMANTICS_BOUND",
+      "expected": {
+        "manifestId": "synthetic-ui-manifest-head",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts"
+      },
+      "durationMs": 88,
+      "roundingIntervalMs": {
+        "lower": 84,
+        "upper": 92
+      },
+      "event": {
+        "startTime": 1089.8000000000466,
+        "duration": 88,
+        "processingStart": 1091.8000000000466,
+        "processingEnd": 1109.8000000000466,
+        "interactionId": 9250,
+        "targetMatches": true,
+        "targetUnavailable": false,
+        "capturedTargetDisconnected": false
+      },
+      "captured": {
+        "timeStamp": 1089.8000000000466,
+        "isTrusted": true,
+        "actionContainsTarget": true
+      },
+      "dispatchObservedAt": 1109.7000000000698,
+      "beforeReady": false,
+      "dispatchReady": true,
+      "finalReady": true,
+      "clicks": 1,
+      "invalidated": false,
+      "issues": [],
+      "screenshot": {
+        "canonicalOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-event-timi-5d93c-t-clocks-production-channel-chromium/select-route.png",
+        "localPath": "/workspace/scratch/e5f14cf0a24f/r31-timing-images/select-route.png",
+        "bytes": 310614,
+        "sha256": "47ca0c6ff66dd4a0d7595496242568659fdca6fff7dc547ae223824d88db74b6",
+        "identicalCopies": [
+          {
+            "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-event-timi-5d93c-t-clocks-production-channel-chromium/attachments/select-route-png-7f78f51791dbce69f7209fe5e7748437c9af67d0.png",
+            "bytes": 310614,
+            "sha256": "47ca0c6ff66dd4a0d7595496242568659fdca6fff7dc547ae223824d88db74b6"
+          },
+          {
+            "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-event-timi-5d93c-t-clocks-production-channel-chromium/select-route.png",
+            "bytes": 310614,
+            "sha256": "47ca0c6ff66dd4a0d7595496242568659fdca6fff7dc547ae223824d88db74b6"
+          },
+          {
+            "originalPath": "packages/app-shell/e2e/playwright-report/data/26f9956ee2b14ae05514efb0ad0176717a97d16a.png",
+            "bytes": 310614,
+            "sha256": "47ca0c6ff66dd4a0d7595496242568659fdca6fff7dc547ae223824d88db74b6"
+          }
+        ],
+        "visualReviewByAssistant": "Atlas scope map is visible; atlas-route.ts card selected; inspector heading and full path identify atlas-route.ts."
+      }
+    },
+    {
+      "action": "select-component",
+      "state": "EVENT_AND_SYNCHRONOUS_SEMANTICS_BOUND",
+      "expected": {
+        "manifestId": "synthetic-ui-manifest-head",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+        "selection": "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx"
+      },
+      "durationMs": 72,
+      "roundingIntervalMs": {
+        "lower": 68,
+        "upper": 76
+      },
+      "event": {
+        "startTime": 1556.1000000000931,
+        "duration": 72,
+        "processingStart": 1557.3000000000466,
+        "processingEnd": 1566.3000000000466,
+        "interactionId": 9257,
+        "targetMatches": true,
+        "targetUnavailable": false,
+        "capturedTargetDisconnected": false
+      },
+      "captured": {
+        "timeStamp": 1556.1000000000931,
+        "isTrusted": true,
+        "actionContainsTarget": true
+      },
+      "dispatchObservedAt": 1566.3000000000466,
+      "beforeReady": false,
+      "dispatchReady": true,
+      "finalReady": true,
+      "clicks": 1,
+      "invalidated": false,
+      "issues": [],
+      "screenshot": {
+        "canonicalOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-event-timi-5d93c-t-clocks-production-channel-chromium/select-component.png",
+        "localPath": "/workspace/scratch/e5f14cf0a24f/r31-timing-images/select-component.png",
+        "bytes": 311207,
+        "sha256": "b07293defdb891b08da44a5c72e4fa1622c9946ae78ef8d3aa53961ccd80478b",
+        "identicalCopies": [
+          {
+            "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-event-timi-5d93c-t-clocks-production-channel-chromium/attachments/select-component-png-5dc27d15ff0c26426eb49fc2e20eba489ece7a8f.png",
+            "bytes": 311207,
+            "sha256": "b07293defdb891b08da44a5c72e4fa1622c9946ae78ef8d3aa53961ccd80478b"
+          },
+          {
+            "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-event-timi-5d93c-t-clocks-production-channel-chromium/select-component.png",
+            "bytes": 311207,
+            "sha256": "b07293defdb891b08da44a5c72e4fa1622c9946ae78ef8d3aa53961ccd80478b"
+          },
+          {
+            "originalPath": "packages/app-shell/e2e/playwright-report/data/60768267f225da359aaffadfc9a427055042e122.png",
+            "bytes": 311207,
+            "sha256": "b07293defdb891b08da44a5c72e4fa1622c9946ae78ef8d3aa53961ccd80478b"
+          }
+        ],
+        "visualReviewByAssistant": "Atlas scope map is visible; atlas.tsx card selected and scrolled into view; inspector heading and full path identify atlas.tsx."
+      }
+    },
+    {
+      "action": "enter-scope",
+      "state": "EVENT_AND_SYNCHRONOUS_SEMANTICS_BOUND",
+      "expected": {
+        "manifestId": "synthetic-ui-manifest-head",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas/v2",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+        "selection": null
+      },
+      "durationMs": 96,
+      "roundingIntervalMs": {
+        "lower": 92,
+        "upper": 100
+      },
+      "event": {
+        "startTime": 2024.4000000000233,
+        "duration": 96,
+        "processingStart": 2025.8000000000466,
+        "processingEnd": 2040.1000000000931,
+        "interactionId": 9264,
+        "targetMatches": false,
+        "targetUnavailable": true,
+        "capturedTargetDisconnected": true
+      },
+      "captured": {
+        "timeStamp": 2024.4000000000233,
+        "isTrusted": true,
+        "actionContainsTarget": true
+      },
+      "dispatchObservedAt": 2040.1000000000931,
+      "beforeReady": false,
+      "dispatchReady": true,
+      "finalReady": true,
+      "clicks": 1,
+      "invalidated": false,
+      "issues": [],
+      "screenshot": {
+        "canonicalOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-event-timi-5d93c-t-clocks-production-channel-chromium/enter-scope.png",
+        "localPath": "/workspace/scratch/e5f14cf0a24f/r31-timing-images/enter-scope.png",
+        "bytes": 280546,
+        "sha256": "0c170de94a5f7a8303d75924fe31cea9b5e7787876917e25eaae062c130cec87",
+        "identicalCopies": [
+          {
+            "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-event-timi-5d93c-t-clocks-production-channel-chromium/attachments/enter-scope-png-084d6133c92c5eca61fb83d998fb965cfe69e5ea.png",
+            "bytes": 280546,
+            "sha256": "0c170de94a5f7a8303d75924fe31cea9b5e7787876917e25eaae062c130cec87"
+          },
+          {
+            "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-event-timi-5d93c-t-clocks-production-channel-chromium/enter-scope.png",
+            "bytes": 280546,
+            "sha256": "0c170de94a5f7a8303d75924fe31cea9b5e7787876917e25eaae062c130cec87"
+          },
+          {
+            "originalPath": "packages/app-shell/e2e/playwright-report/data/aea5822f237ed88096453b45cd99c73a77cbe3da.png",
+            "bytes": 280546,
+            "sha256": "0c170de94a5f7a8303d75924fe31cea9b5e7787876917e25eaae062c130cec87"
+          }
+        ],
+        "visualReviewByAssistant": "v2 breadcrumb/title and useful map with explorer.tsx, impact-workspace.tsx, query-workspace.tsx and workspace.tsx visible; no selection inspector."
+      }
+    },
+    {
+      "action": "return-scope",
+      "state": "EVENT_AND_SYNCHRONOUS_SEMANTICS_BOUND",
+      "expected": {
+        "manifestId": "synthetic-ui-manifest-head",
+        "scope": "packages/app-shell/src/orchestra/chapters/atlas",
+        "card": "packages/app-shell/src/orchestra/chapters/atlas/atlas-route.ts",
+        "selection": null
+      },
+      "durationMs": 104,
+      "roundingIntervalMs": {
+        "lower": 100,
+        "upper": 108
+      },
+      "event": {
+        "startTime": 2420.8000000000466,
+        "duration": 104,
+        "processingStart": 2422.4000000000233,
+        "processingEnd": 2435.3000000000466,
+        "interactionId": 9271,
+        "targetMatches": false,
+        "targetUnavailable": true,
+        "capturedTargetDisconnected": true
+      },
+      "captured": {
+        "timeStamp": 2420.8000000000466,
+        "isTrusted": true,
+        "actionContainsTarget": true
+      },
+      "dispatchObservedAt": 2435.20000000007,
+      "beforeReady": false,
+      "dispatchReady": true,
+      "finalReady": true,
+      "clicks": 1,
+      "invalidated": false,
+      "issues": [],
+      "screenshot": {
+        "canonicalOriginalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-event-timi-5d93c-t-clocks-production-channel-chromium/return-scope.png",
+        "localPath": "/workspace/scratch/e5f14cf0a24f/r31-timing-images/return-scope.png",
+        "bytes": 282936,
+        "sha256": "83d330cf5531fa1fcfd53fe8d4ac8ab77a4d8c60b7731f0d68955ef5a5da7afc",
+        "identicalCopies": [
+          {
+            "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-event-timi-5d93c-t-clocks-production-channel-chromium/attachments/return-scope-png-c8080172b8dda494a1cd9b02508271ccc39e7aca.png",
+            "bytes": 282936,
+            "sha256": "83d330cf5531fa1fcfd53fe8d4ac8ab77a4d8c60b7731f0d68955ef5a5da7afc"
+          },
+          {
+            "originalPath": "packages/app-shell/e2e/test-results/orchestra-atlas-event-timi-5d93c-t-clocks-production-channel-chromium/return-scope.png",
+            "bytes": 282936,
+            "sha256": "83d330cf5531fa1fcfd53fe8d4ac8ab77a4d8c60b7731f0d68955ef5a5da7afc"
+          },
+          {
+            "originalPath": "packages/app-shell/e2e/playwright-report/data/b3d9d254dabad8fcffcc1b58e3af50535b012195.png",
+            "bytes": 282936,
+            "sha256": "83d330cf5531fa1fcfd53fe8d4ac8ab77a4d8c60b7731f0d68955ef5a5da7afc"
+          }
+        ],
+        "visualReviewByAssistant": "Atlas breadcrumb/title and useful map with v2, atlas-route.ts and atlas.tsx visible; no selection inspector."
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic data and four actions do not represent native repository performance.",
+    "Event Timing observes the next render update, not physical presentation or asynchronous completion.",
+    "Missing entries are inconclusive, never zero-duration samples; the observer threshold is 16 ms.",
+    "Durations are rounded to 8 ms; intervals retain the 4 ms rounding margin.",
+    "DOM, CSS and geometry inspection during dispatch adds instrumentation cost; this is not an uninstrumented latency claim.",
+    "First-map navigation and the frozen v1 performance protocol are unchanged and not qualified here.",
+    "Four individual observations are not a p95 sample set and are not compared against R30 clocks or product targets.",
+    "Scope-navigation PerformanceEventTiming.target is unavailable after DOM disconnection; each binding also has exact trusted-click timestamp, captured action containment and synchronous semantic evidence.",
+    "Screenshots confirm post-action content only; they do not establish physical presentation time or human acceptance.",
+    "Cleanup covers four probes, the page and synthetic fixture. This run is not C05 or native-store preservation evidence.",
+    "No trace archive was supplied."
+  ]
+}

@@ -52,7 +52,7 @@ export function AnimatedCountLabel(props: { count: number; plural: UiI18nPluralK
       <AnimatedNumber value={props.count} />
       <span data-slot="tool-count-label-word">
         <span data-slot="tool-count-label-stem">{stem()}</span>
-        <span data-slot="tool-count-label-suffix" data-active={showTail() ? "true" : "false"}>
+        <span data-slot="tool-count-label-suffix" data-active={showTail() ? "true" : "false"} aria-hidden={!showTail()}>
           <span data-slot="tool-count-label-suffix-inner">{tail()}</span>
         </span>
       </span>

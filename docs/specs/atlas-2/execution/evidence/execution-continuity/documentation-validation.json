@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "method": "Static local documentation and evidence validation; no application execution",
+  "allNewRelativeMarkdownLinksResolve": true,
+  "jsonFilesParsedBeforeThisReceipt": 48,
+  "preExistingMissingLinkOccurrences": [
+    {
+      "document": "docs/specs/atlas-2/execution/CURRENT.md",
+      "target": "evidence/r36/performance/",
+      "state": "OUTSIDE_SPARSE_CHECKOUT",
+      "preExistingAtB4": true,
+      "changedByIncrement": false,
+      "existsInSourceGitTree": true,
+      "sourceGitObjectType": "tree"
+    },
+    {
+      "document": "docs/specs/atlas-2/execution/CURRENT.md",
+      "target": "evidence/r36/",
+      "state": "OUTSIDE_SPARSE_CHECKOUT",
+      "preExistingAtB4": true,
+      "changedByIncrement": false,
+      "existsInSourceGitTree": true,
+      "sourceGitObjectType": "tree"
+    },
+    {
+      "document": "docs/specs/atlas-2/execution/CURRENT.md",
+      "target": "evidence/r36/performance/",
+      "state": "OUTSIDE_SPARSE_CHECKOUT",
+      "preExistingAtB4": true,
+      "changedByIncrement": false,
+      "existsInSourceGitTree": true,
+      "sourceGitObjectType": "tree"
+    },
+    {
+      "document": "docs/specs/atlas-2/execution/CURRENT.md",
+      "target": "evidence/continuation-qualification.json",
+      "state": "OUTSIDE_SPARSE_CHECKOUT",
+      "preExistingAtB4": true,
+      "changedByIncrement": false,
+      "existsInSourceGitTree": true,
+      "sourceGitObjectType": "blob"
+    },
+    {
+      "document": "docs/specs/atlas-2/execution/CURRENT.md",
+      "target": "evidence/r22-source-reuse-audit.json",
+      "state": "OUTSIDE_SPARSE_CHECKOUT",
+      "preExistingAtB4": true,
+      "changedByIncrement": false,
+      "existsInSourceGitTree": true,
+      "sourceGitObjectType": "blob"
+    }
+  ],
+  "preExistingMissingUniqueTargets": 4,
+  "historicalScope": "Five existing reference occurrences point to four source-tree targets outside the sparse checkout. They were checked through Git objects, not rewritten, and are not new qualification. Performance and C05 remain closed.",
+  "gitDiffWhitespace": "PASS",
+  "sourceTreeResolution": {
+    "docs/specs/atlas-2/execution/evidence/r36/performance": "tree",
+    "docs/specs/atlas-2/execution/evidence/r36": "tree",
+    "docs/specs/atlas-2/execution/evidence/continuation-qualification.json": "blob",
+    "docs/specs/atlas-2/execution/evidence/r22-source-reuse-audit.json": "blob"
+  },
+  "allReferencedRelativeTargetsResolveInCheckoutOrSourceGitTree": true,
+  "initialLocalOnlyCheck": "Reported missing local files; source-tree reconciliation distinguishes sparse exclusions from broken links."
+}

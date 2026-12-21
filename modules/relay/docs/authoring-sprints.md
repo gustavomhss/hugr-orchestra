@@ -212,7 +212,8 @@ python3 bin/relay-spec.py lint runs/wp-execute.sprint.json --json
 ```
 
 Compiler preserves enabled macro/sub-state order, protocol text, and descriptions. It maps
-`checklist` to `gate` and `human_approval` to unsupported runtime kind `human`. Controls come from
+`checklist` to `gate` and `human_approval` to `human`. Standalone ARM rejects `human`. Native Maestro
+workflows require an explicit owner reply (SPEC §7). Controls come from
 `criteria_map.per_criterion`, otherwise `criteria_map.default`, plus `criteria_map.per_sub` additions.
 Unmapped criteria are reported and compile to no control; no passing placeholder is invented.
 `--qualify-ids` qualifies WP IDs, not checklist IDs. Duplicate WP IDs fail compilation; inspect lint

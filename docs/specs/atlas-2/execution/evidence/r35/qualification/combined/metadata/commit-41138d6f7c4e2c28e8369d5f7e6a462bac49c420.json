@@ -1,0 +1,40 @@
+{
+  "commit": {
+    "sha": "41138d6f7c4e2c28e8369d5f7e6a462bac49c420",
+    "message": "test(atlas): qualify combined-page first-map candidate on Linux",
+    "url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/commits/41138d6f7c4e2c28e8369d5f7e6a462bac49c420",
+    "html_url": "https://github.com/gustavomhss/hugr-orchestra/commit/41138d6f7c4e2c28e8369d5f7e6a462bac49c420",
+    "diff": "@@ -0,0 +1 @@\n+{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"runner\":\"playwright\",\"args\":[\"e2e/orchestra/atlas-snapshot-refresh.spec.ts\"],\"env\":{\"ORCHESTRA_CHANNEL\":\"prod\"},\"config\":\"e2e/playwright.production.config.ts\"}\n\\ No newline at end of file",
+    "files": [
+      {
+        "filename": ".ci-run.json",
+        "patch": "@@ -0,0 +1 @@\n+{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"runner\":\"playwright\",\"args\":[\"e2e/orchestra/atlas-snapshot-refresh.spec.ts\"],\"env\":{\"ORCHESTRA_CHANNEL\":\"prod\"},\"config\":\"e2e/playwright.production.config.ts\"}\n\\ No newline at end of file"
+      }
+    ],
+    "repository_full_name": "gustavomhss/hugr-orchestra",
+    "comments": null,
+    "author": {
+      "login": "gustavomhss",
+      "name": null,
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "id": 228147811
+    },
+    "committer": {
+      "login": "gustavomhss",
+      "name": null,
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/228147811?v=4",
+      "id": 228147811
+    },
+    "created_at": "2026-12-03T14:55:43Z",
+    "git_author_email": null,
+    "display_url": "https://github.com/gustavomhss/hugr-orchestra/commit/41138d6f7c4e2c28e8369d5f7e6a462bac49c420",
+    "display_title": "test(atlas): qualify combined-page first-map candidate on Linux"
+  },
+  "url": "https://github.com/gustavomhss/hugr-orchestra/commit/41138d6f7c4e2c28e8369d5f7e6a462bac49c420",
+  "title": "test(atlas): qualify combined-page first-map candidate on Linux",
+  "diff": "@@ -0,0 +1 @@\n+{\"package\":\"app\",\"directory\":\"packages/app-shell\",\"runner\":\"playwright\",\"args\":[\"e2e/orchestra/atlas-snapshot-refresh.spec.ts\"],\"env\":{\"ORCHESTRA_CHANNEL\":\"prod\"},\"config\":\"e2e/playwright.production.config.ts\"}\n\\ No newline at end of file",
+  "display_url": "https://github.com/gustavomhss/hugr-orchestra/commit/41138d6f7c4e2c28e8369d5f7e6a462bac49c420",
+  "display_title": "test(atlas): qualify combined-page first-map candidate on Linux"
+}

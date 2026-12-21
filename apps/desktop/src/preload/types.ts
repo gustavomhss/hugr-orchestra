@@ -10,10 +10,12 @@ import type {
   LiveSource,
 } from "@orchestra/app/live"
 import type { DesktopMenuAction } from "@orchestra/app/desktop-menu"
+import type { JanitorAPI } from "@orchestra/app/janitor"
 import type { WslServersPlatform } from "@orchestra/app/wsl/types"
 import type { UpdaterState } from "@orchestra/app/updater"
 import type { DesktopNativeBundle } from "@orchestra/app/i18n/desktop-native"
 import type { NativeTitlebarFrame } from "@orchestra/app/native-titlebar"
+import type { DeepLinkDelivery } from "@orchestra/app/deep-link-admission"
 import type { ResponseDownloadAPI } from "./response-download"
 import type { ActivityStop } from "@orchestra/schema/activity-stop"
 import type { ActivityStopQuery } from "@orchestra/schema/activity-stop-query"
@@ -66,13 +68,7 @@ export type FatalRendererError = {
   os?: string
 }
 
-export type JanitorAPI = {
-  getReport: () => Promise<{ report: string; source: string | null } | null>
-  publish: (report: string, notify?: boolean, source?: string | null) => Promise<boolean>
-  snooze: (minutes: number, source?: string | null) => Promise<boolean>
-  dismiss: (source?: string | null) => Promise<boolean>
-  onReport: (cb: (event: { report: string; notify: boolean; source: string | null }) => void) => () => void
-}
+export type { JanitorAPI } from "@orchestra/app/janitor"
 
 export type AppDockEvent =
   | { type: "shortcut"; payload: { identity: { tabID: string; generation: number }; command: "address" | "new-tab" | "close-tab" } }
@@ -199,7 +195,8 @@ export type ElectronAPI = import("@orchestra/app/app-dock-linux").AppDockLinuxAP
   awaitInitialization: () => Promise<ServerReadyData>
   wslServers: WslServersAPI
   updater: UpdaterAPI
-  consumeInitialDeepLinks: () => Promise<string[]>
+  consumeInitialDeepLinks: () => Promise<DeepLinkDelivery | undefined>
+  acknowledgeDeepLinks: (id: string) => Promise<boolean>
   getDefaultServerUrl: () => Promise<string | null>
   setDefaultServerUrl: (url: string | null) => Promise<void>
   isFirstLaunchOnboardingPending: () => Promise<boolean>
@@ -225,7 +222,7 @@ export type ElectronAPI = import("@orchestra/app/app-dock-linux").AppDockLinuxAP
   getWindowID: () => Promise<string>
   onBeforeUnload: (handler: () => Promise<void>) => () => void
   onMenuCommand: (cb: (id: string) => void) => () => void
-  onDeepLink: (cb: (urls: string[]) => void) => () => void
+  onDeepLink: (cb: (delivery: DeepLinkDelivery) => void) => () => void
 
   openDirectoryPicker: (opts?: {
     multiple?: boolean

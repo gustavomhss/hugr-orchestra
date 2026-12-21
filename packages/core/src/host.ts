@@ -11,6 +11,7 @@ import { locationServices, type LocationError } from "./location-services"
 import { ScheduledTask } from "./scheduled-task"
 import { SessionV2 } from "./session"
 import { SessionExecution } from "./session/execution"
+import { ExecutionHost } from "./session/runner"
 
 /** Global services every composition root provides to a contribution's reference overrides. */
 export type ReferenceServices =
@@ -44,6 +45,9 @@ export function merge(contributions: ReadonlyArray<Contribution>) {
   const duplicate = repeated(contributions.map((item) => item.id))
   if (duplicate) throw new Error(`Host contribution id is not unique: ${duplicate}`)
   const replacements = contributions.flatMap((item) => item.replacements ?? [])
+  // Unlike intentionally ordered policy refinements, an execution registry must have exactly one owner.
+  if (replacements.filter(([source]) => source.name === ExecutionHost.node.name).length > 1)
+    throw new Error(`Host contribution execution registry has multiple owners: ${ExecutionHost.node.name}`)
   const nodes = contributions.flatMap((item) => item.nodes ?? [])
   const locationNodes = contributions.flatMap((item) => item.locationNodes ?? [])
   const claimed = [...replacements.map(([source]) => source), ...nodes].find((node) => reserved.some((owned) => owned.name === node.name))

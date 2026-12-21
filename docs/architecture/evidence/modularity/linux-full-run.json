@@ -1,0 +1,514 @@
+{
+  "runId": 47723152136,
+  "driverSha": "a91661e90281c35132b0bb8d59cd51e5c12be0bd",
+  "productSha": "f7c70ab38a3bc58545d45e7e7fe65e9d35f59618",
+  "productTree": "7a532b1c35446547138a0f969aeac5edce3182b8",
+  "fullLinuxPlan": true,
+  "conclusion": "failure",
+  "counts": {
+    "success": 50,
+    "failure": 4
+  },
+  "jobs": [
+    {
+      "id": 146315226720,
+      "name": "plan",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:33:13Z",
+      "completedAt": "2026-12-07T00:33:44Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315227002,
+      "name": "omni test binaries (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:33:13Z",
+      "completedAt": "2026-12-07T00:33:27Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315227029,
+      "name": "atlas scope",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:33:14Z",
+      "completedAt": "2026-12-07T00:33:45Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419118,
+      "name": "e2e (linux 2/11)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:33:46Z",
+      "completedAt": "2026-12-07T00:38:25Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419157,
+      "name": "e2e (linux 3/11)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:33:46Z",
+      "completedAt": "2026-12-07T00:41:01Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419159,
+      "name": "e2e (linux 5/11)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:38:27Z",
+      "completedAt": "2026-12-07T00:43:44Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419161,
+      "name": "e2e (linux 6/11)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:39:07Z",
+      "completedAt": "2026-12-07T00:45:18Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419180,
+      "name": "e2e (linux 10/11)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:47:07Z",
+      "completedAt": "2026-12-07T00:52:50Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419198,
+      "name": "e2e (linux 4/11)",
+      "status": "completed",
+      "conclusion": "failure",
+      "startedAt": "2026-12-07T00:33:46Z",
+      "completedAt": "2026-12-07T00:47:37Z",
+      "failedSteps": [
+        "Run app e2e tests",
+        "Record stability and reuse origin",
+        "Retain stability receipt"
+      ]
+    },
+    {
+      "id": 146315419216,
+      "name": "e2e (linux 7/11)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:41:03Z",
+      "completedAt": "2026-12-07T00:47:04Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419244,
+      "name": "e2e (linux 9/11)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:45:20Z",
+      "completedAt": "2026-12-07T00:50:07Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419246,
+      "name": "e2e (linux 1/11)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:33:47Z",
+      "completedAt": "2026-12-07T00:39:05Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419272,
+      "name": "e2e (linux 8/11)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:43:45Z",
+      "completedAt": "2026-12-07T00:50:38Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419376,
+      "name": "e2e (linux 11/11)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:47:39Z",
+      "completedAt": "2026-12-07T00:53:29Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419821,
+      "name": "unit (linux core 1/17)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:33:47Z",
+      "completedAt": "2026-12-07T00:39:26Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419844,
+      "name": "unit (linux core 14/17)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:37:01Z",
+      "completedAt": "2026-12-07T00:40:02Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419865,
+      "name": "unit (linux core 2/17)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:33:46Z",
+      "completedAt": "2026-12-07T00:35:26Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419871,
+      "name": "unit (linux core 3/17)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:33:46Z",
+      "completedAt": "2026-12-07T00:36:49Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419886,
+      "name": "unit (linux core 8/17)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:33:46Z",
+      "completedAt": "2026-12-07T00:36:04Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419889,
+      "name": "unit (linux core 5/17)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:33:46Z",
+      "completedAt": "2026-12-07T00:36:31Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419892,
+      "name": "unit (linux core 10/17)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:36:06Z",
+      "completedAt": "2026-12-07T00:39:41Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419893,
+      "name": "unit (linux app unit)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:39:28Z",
+      "completedAt": "2026-12-07T00:41:33Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419896,
+      "name": "unit (linux core 17/17)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:39:06Z",
+      "completedAt": "2026-12-07T00:42:26Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419898,
+      "name": "unit (linux core 11/17)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:36:32Z",
+      "completedAt": "2026-12-07T00:40:11Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419911,
+      "name": "unit (linux core 9/17)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:35:28Z",
+      "completedAt": "2026-12-07T00:38:47Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419924,
+      "name": "unit (linux core 4/17)",
+      "status": "completed",
+      "conclusion": "failure",
+      "startedAt": "2026-12-07T00:33:46Z",
+      "completedAt": "2026-12-07T00:36:51Z",
+      "failedSteps": [
+        "Run unit tests"
+      ]
+    },
+    {
+      "id": 146315419946,
+      "name": "unit (linux core 7/17)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:33:46Z",
+      "completedAt": "2026-12-07T00:37:14Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419951,
+      "name": "unit (linux core 12/17)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:36:51Z",
+      "completedAt": "2026-12-07T00:39:04Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419961,
+      "name": "unit (linux core 13/17)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:36:52Z",
+      "completedAt": "2026-12-07T00:39:30Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419973,
+      "name": "unit (linux core 6/17)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:33:46Z",
+      "completedAt": "2026-12-07T00:36:59Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419976,
+      "name": "unit (linux core 15/17)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:37:16Z",
+      "completedAt": "2026-12-07T00:39:54Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315419988,
+      "name": "unit (linux core 16/17)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:38:49Z",
+      "completedAt": "2026-12-07T00:42:51Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315421411,
+      "name": "unit (linux app browser 1/3)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:39:32Z",
+      "completedAt": "2026-12-07T00:44:35Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315421466,
+      "name": "unit (linux app browser 2/3)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:39:43Z",
+      "completedAt": "2026-12-07T00:44:04Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315421533,
+      "name": "unit (linux atlas boundary)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:40:13Z",
+      "completedAt": "2026-12-07T00:43:49Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315421539,
+      "name": "unit (linux app browser 3/3)",
+      "status": "completed",
+      "conclusion": "failure",
+      "startedAt": "2026-12-07T00:39:56Z",
+      "completedAt": "2026-12-07T00:43:58Z",
+      "failedSteps": [
+        "Run unit tests"
+      ]
+    },
+    {
+      "id": 146315421557,
+      "name": "unit (linux cli, server, clients)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:40:04Z",
+      "completedAt": "2026-12-07T00:48:29Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315421560,
+      "name": "unit (linux desktop Bun 3/3)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:43:25Z",
+      "completedAt": "2026-12-07T00:48:22Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315421572,
+      "name": "unit (linux desktop Bun 2/3)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:42:54Z",
+      "completedAt": "2026-12-07T00:49:07Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315421583,
+      "name": "unit (linux desktop Bun 1/3)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:42:28Z",
+      "completedAt": "2026-12-07T00:45:33Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315421586,
+      "name": "unit (linux relay)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:41:34Z",
+      "completedAt": "2026-12-07T00:43:23Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315422027,
+      "name": "unit (linux desktop Node)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:43:51Z",
+      "completedAt": "2026-12-07T00:46:05Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315423166,
+      "name": "unit (linux maestro 3/6)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:44:36Z",
+      "completedAt": "2026-12-07T00:48:29Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315423180,
+      "name": "unit (linux maestro 1/6)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:43:59Z",
+      "completedAt": "2026-12-07T00:48:27Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315423182,
+      "name": "unit (linux maestro 5/6)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:46:07Z",
+      "completedAt": "2026-12-07T00:50:04Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315423194,
+      "name": "unit (linux maestro 4/6)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:45:36Z",
+      "completedAt": "2026-12-07T00:50:46Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315423212,
+      "name": "unit (linux maestro 2/6)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:44:06Z",
+      "completedAt": "2026-12-07T00:49:06Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315423253,
+      "name": "unit (linux gates, relay)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:48:31Z",
+      "completedAt": "2026-12-07T00:53:04Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315423256,
+      "name": "unit (linux other packages)",
+      "status": "completed",
+      "conclusion": "failure",
+      "startedAt": "2026-12-07T00:48:29Z",
+      "completedAt": "2026-12-07T00:52:44Z",
+      "failedSteps": [
+        "Run unit tests"
+      ]
+    },
+    {
+      "id": 146315423299,
+      "name": "unit (linux maestro 6/6)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:48:24Z",
+      "completedAt": "2026-12-07T00:53:51Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315423371,
+      "name": "unit (linux httpapi 1/2)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:48:30Z",
+      "completedAt": "2026-12-07T00:52:43Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315424011,
+      "name": "unit (linux httpapi 2/2)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:49:09Z",
+      "completedAt": "2026-12-07T00:53:13Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315424596,
+      "name": "unit (linux sandbox proofs)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:49:09Z",
+      "completedAt": "2026-12-07T00:56:13Z",
+      "failedSteps": []
+    },
+    {
+      "id": 146315426718,
+      "name": "atlas",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-07T00:33:47Z",
+      "completedAt": "2026-12-07T00:41:56Z",
+      "failedSteps": []
+    }
+  ],
+  "notes": [
+    "The original full run is red; subsequent partial recovery will not relabel it.",
+    "Unit and E2E commands/deadlines retain canonical test.yml behavior; Linux only; cold=false; execution/reuse distinguished in lane receipts."
+  ]
+}

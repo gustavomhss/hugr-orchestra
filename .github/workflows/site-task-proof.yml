@@ -1,0 +1,84 @@
+name: Site native task proof
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute_native_attempt:
+        description: Run native recovery 15 once with bounded quick PR review
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-native-task-proof
+  cancel-in-progress: false
+
+jobs:
+  proof:
+    if: github.event_name == 'workflow_dispatch' && inputs.execute_native_attempt && github.run_attempt == '1' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    env:
+      # Qualified in run 49574435582. This must remain the exact checkout, independent of dev drift.
+      PROOF_TASK_ID: hugr-site-debit-15
+      PROOF_CAPTURE_SHA: cff1491e7cc9c6aedb383e140c730a323e16af9b
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      ORCHESTRA_EXPERIMENTAL_OMNI_SPAWNER: "1"
+      ORCHESTRA_DISABLE_RIPGREP_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: cff1491e7cc9c6aedb383e140c730a323e16af9b
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify immutable capture checkout
+        run: test "$(git rev-parse HEAD)" = "$PROOF_CAPTURE_SHA"
+      - name: Qualify frozen rollback checks before credential access
+        run: python script/site-debit-fixture.py
+      - name: Prepare the Linux native sandbox
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap socat
+          command -v bwrap
+          command -v socat
+      - name: Check dedicated repository credential presence
+        id: key
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          mkdir -p site-task-evidence
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          present = bool(os.environ.get('OPENROUTER_API_KEY'))
+          Path('site-task-evidence/credential-preflight.json').write_text(json.dumps({'present': present, 'providerCalls': 0}) + '\n')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as stream:
+              stream.write('present=' + str(present).lower() + '\n')
+          print('Repository credential present' if present else 'Blocked: repository credential unavailable; no provider call made')
+          if not present:
+              raise SystemExit(1)
+          PY
+      - uses: ./.github/actions/setup-bun
+        if: steps.key.outputs.present == 'true' && inputs.execute_native_attempt
+      - uses: ./.github/actions/ripgrep
+        if: steps.key.outputs.present == 'true' && inputs.execute_native_attempt
+      - uses: ./.github/actions/omni-binaries
+        if: steps.key.outputs.present == 'true' && inputs.execute_native_attempt
+      - name: Run one finite native task and retain its actual outcome
+        if: steps.key.outputs.present == 'true' && inputs.execute_native_attempt
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PROOF_EXECUTION_AUTHORIZED: "true"
+        run: python script/site-task-proof-15.py
+      - name: Retain evidence including blockers and failed attempts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: site-native-task-proof-${{ github.run_id }}
+          path: site-task-evidence/
+          if-no-files-found: error
+          retention-days: 30
+

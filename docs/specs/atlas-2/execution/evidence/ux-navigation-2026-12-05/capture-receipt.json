@@ -1,0 +1,17 @@
+{
+  "run": 47545637532,
+  "job": 145753513937,
+  "source": "4f7a4c07d5d1f70f40fd925efd6bda706ee41b29",
+  "snapshot": "9e029670213ad4af46ab5c0e8e86b1d0c30c256d",
+  "artifact": 15944015280,
+  "bytes": 201589324,
+  "sha256": "7f601f7e9c86760c3e3c8daae94a8adf61c2435a0d9a4b99e41ccd241ffd2cd7",
+  "zipVerified": true,
+  "result": {
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0
+  },
+  "extracted": 1168
+}

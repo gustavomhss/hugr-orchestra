@@ -1,6 +1,6 @@
 # The agents
 
-Agents are called seats. Each seat has a role, a prompt, a tool set and its own skill tree. The main conversation is with Maestro, the coordinator; it dispatches specialists. The meeting copilot has its own direct entry point. Read this to know which seat does what and how each one is held to its evidence.
+Agents are called seats. Each seat has a role, a prompt and a tool set; some also have packaged skill trees. Staffed seats can take work according to their role, while unstaffed seat definitions are not dispatchable. The main conversation is with Maestro, the coordinator; it dispatches specialists. The meeting copilot has its own direct entry point. Read this to know which seat does what and how each one is held to its evidence.
 
 | Role | What it does | State |
 | --- | --- | --- |
@@ -10,15 +10,26 @@ Agents are called seats. Each seat has a role, a prompt, a tool set and its own 
 | Research (`jimmy`) | Read-only discovery across the code and the web; writes research documents | Built |
 | Meeting copilot (`live`) | Listens to a live meeting on macOS, answers in an overlay, talks to Maestro, writes up decisions | Built; not dispatchable |
 | Code review (`lucy`) | Cold review of finished work; governed mode uses it to approve plans | Built |
-| Frontend, security review, documentation, process audit | A prompt and a tool profile each | Not built: Maestro cannot send them work |
+| Frontend (`patty`) | Implements interface changes within assigned paths and reports observed behavior | Built |
+| Documentation (`rosie`) | Updates documentation against the supplied behavior and cites its sources | Built |
+| Security review (`billy`) | Compares documented safeguards with project evidence | Read-only, advisory |
+| Process audit (`frankie`) | Traces a decision to its revision, approvals and results | Read-only, advisory |
 
 How the code review seat (`lucy`) reviews, and how to read its card: [Code review](review.md).
 
 The app and other sessions address each agent by a stable ID. Display labels do not change that identity. The Agents screen ([guide](agent-screen.md)) shows the current role and capabilities and edits supported project defaults, including instructions, model and picture. Orchestra manages native seats' access mode, lifecycle and role permissions; their packaged skill trees are read-only.
 
-Each seat works by a method written in its prompt and in a skill tree it loads on demand. Most of the method is guidance the model follows. A smaller set of rules is **enforced by the host**, so it holds even when a model ignores its prompt. Each seat below lists both.
+Each staffed seat works by a method written in its prompt and, where declared, in packaged skills it loads on demand. Most of the method is guidance the model follows. A smaller set of rules is **enforced by the host**, so it holds even when a model ignores its prompt. Each seat below lists both.
 
 The running example: customers are sometimes charged twice when they double-click "Pay".
+
+## Assigning a focused change or assessment
+
+For the payment example, give the frontend seat the button and its test file. Ask for the behavior while a payment is pending and after a failure. Give the documentation seat only the guide that explains retries. Maestro needs a board card for each new writing assignment. Orchestra confines writes to the supplied paths. Omitting the paths makes a delegated writer read-only.
+
+The security reviewer can compare the stated safeguard with the code and tests. The process auditor can check whether the approval and test report refer to the same revision. Include the relevant project files in the brief. Both seats can read and search but cannot edit, run commands or record an approval. Missing evidence should be reported as a gap.
+
+Each of these four seats returns a summary and a work card for a foreground task. Its reported checks and changes are worker claims. Verification and acceptance are separate decisions.
 
 ## Maestro: the lead
 
@@ -124,3 +135,11 @@ replace an existing definition silently. A removed agent can be restored from it
 **Create agent** and confirming **Restore**; restoration preserves its saved settings. Permission choices marked
 **overridden** have a later matching rule. Selecting a new action writes that override last, while untouched rules
 retain their order.
+
+## How a seat finds instructions
+
+During a native turn, a seat can ask the runtime for more detail by calling `discover_tools` with the path `/instructions` when that path is listed. The next prompt expands the current seat's guidance. Opening it keeps the current tool selection and grants no new access. Like any other tool call it uses the session's budget.
+
+Maestro keeps the owner rules, delegation boundaries and evidence requirements in view. It can look up the guide index, skill descriptions and detailed planning procedures as needed. An execution seat can recover its full skill descriptions while working. The backend retains its result contract, with the full example available on request and after shell verification. A quick review uses the host's entry card first and restores the complete review example for the finish stage.
+
+A new input or seat clears the selection. A custom prompt stays intact. A hosted engine, a Relay step or a turn with no room for another lookup keeps its normal instruction path. No editing of project instructions or saved context is required.

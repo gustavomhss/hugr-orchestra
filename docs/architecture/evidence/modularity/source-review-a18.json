@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "kind": "independent-source-review",
+  "reviewer": "/root/frangonildo_github",
+  "repository": "gustavomhss/hugr-orchestra",
+  "reviewedAtUTC": "2026-12-07T14:53:38.461905+00:00",
+  "freeze": {
+    "commit": "a48c76de59baac9c854e93c29c4c875378be3bd6",
+    "tree": "1162ec545a91205327176b00d71b269a6e5bbe0b",
+    "parent": "d7faf0c8f69a13691c105ff01006896fee21e588",
+    "contractPath": "docs/architecture/modularity-contracts.md",
+    "contractBlob": "a1a06286e537b920035b011f40140d9d267ed052"
+  },
+  "method": {
+    "originals": "Independently fetched through GitHub MCP at the frozen commit; UTF-8 contents recomputed to the returned Git blob SHA.",
+    "candidate": "Read local author mirrors as bytes; expected edits and source comparisons computed independently, without invoking author code or project code.",
+    "scope": "Static source review of the enumerated mirror write-set. Publication must preserve these candidate blob identities and exclude support files."
+  },
+  "verdict": "approved-source-only",
+  "blockingFindings": [],
+  "execution": {
+    "projectCodeExecuted": false,
+    "testsRun": false,
+    "buildsRun": false,
+    "typechecksRun": false,
+    "repositoryGatesRun": false,
+    "runtimePassClaimed": false
+  },
+  "publication": {
+    "performedByReviewer": false,
+    "candidateCommitReviewed": null,
+    "requiredReadback": "Match all published candidate blobs to this receipt before treating source approval as commit-bound."
+  },
+  "slice": "A18",
+  "files": [
+    {
+      "path": "packages/client/test/actions-transfer-download.test.ts",
+      "original": {
+        "gitBlob": "cfca559d4571517dd1e9b69c5525066b20524958",
+        "sha256": "2fecd7a2948355e41da7e595c45aa5b126a9dd36746f3a5d295de8f40650d46f",
+        "bytes": 7626,
+        "physicalLines": 204,
+        "nonblankLines": 199,
+        "finalLFCount": 1
+      },
+      "candidate": {
+        "gitBlob": "2bacc7c21344a4eaf4360dc9e341d80db251c301",
+        "sha256": "d8fb7799010657584563d168e3496d37ce04e0170b26e1a8f6ad4dcc8644e6ed",
+        "bytes": 7627,
+        "physicalLines": 204,
+        "nonblankLines": 199,
+        "finalLFCount": 1
+      },
+      "literalReplacements": [
+        {
+          "from": "../../schema/src/actions",
+          "to": "@orchestra/schema/actions",
+          "occurrences": 1
+        }
+      ],
+      "exactExpectedTransformation": true,
+      "exactReversalIncludingEOF": true
+    },
+    {
+      "path": "packages/client/test/actions-transfer-fixture.ts",
+      "original": {
+        "gitBlob": "7bf081a0eadaeebd3b530c65d8517a76fe84813b",
+        "sha256": "00a9a25324f43572a460eac3861da99f8dc9710172650731d42c450510d182fa",
+        "bytes": 3477,
+        "physicalLines": 115,
+        "nonblankLines": 109,
+        "finalLFCount": 1
+      },
+      "candidate": {
+        "gitBlob": "a054c5864843a8c864eb78d6c6380b2cfaee2559",
+        "sha256": "9cb9a87efb2c967d1abeb761366c95aa3bb226fc9b46e30273f93962cef960c1",
+        "bytes": 3478,
+        "physicalLines": 115,
+        "nonblankLines": 109,
+        "finalLFCount": 1
+      },
+      "literalReplacements": [
+        {
+          "from": "../../schema/src/actions",
+          "to": "@orchestra/schema/actions",
+          "occurrences": 1
+        }
+      ],
+      "exactExpectedTransformation": true,
+      "exactReversalIncludingEOF": true
+    },
+    {
+      "path": "packages/client/test/actions-transfer-upload.test.ts",
+      "original": {
+        "gitBlob": "fe34b39f37c35431fe1413d97f500f43e9ea95eb",
+        "sha256": "f82b762d048be58061dc234df830f88e292d738903ebb8a3457f191f5e8a2958",
+        "bytes": 10518,
+        "physicalLines": 272,
+        "nonblankLines": 265,
+        "finalLFCount": 1
+      },
+      "candidate": {
+        "gitBlob": "9e27bbe5b279be6dad3a010924b3c8bac8bb9c87",
+        "sha256": "cca87ba6fd56f0f38a1ce62e8e664764bad873852489f6550016df685381bee7",
+        "bytes": 10519,
+        "physicalLines": 272,
+        "nonblankLines": 265,
+        "finalLFCount": 1
+      },
+      "literalReplacements": [
+        {
+          "from": "../../schema/src/actions",
+          "to": "@orchestra/schema/actions",
+          "occurrences": 1
+        }
+      ],
+      "exactExpectedTransformation": true,
+      "exactReversalIncludingEOF": true
+    },
+    {
+      "path": "packages/server/test/actions-http-fixture.ts",
+      "original": {
+        "gitBlob": "b2a29915d14cbc9246d9f41210874171ab6f4a85",
+        "sha256": "c49bf2dbaab2e1cf49ab38546ce0184828e8965a8b01d25a0e8993d47417c8d8",
+        "bytes": 10536,
+        "physicalLines": 255,
+        "nonblankLines": 251,
+        "finalLFCount": 1
+      },
+      "candidate": {
+        "gitBlob": "73546cc757591279f9d573cee6d11eaa93235a6d",
+        "sha256": "67e210c6e817f1d807612e4a3abeace0ad9ef88279641aa6ce4e52f95cabc1cb",
+        "bytes": 10521,
+        "physicalLines": 255,
+        "nonblankLines": 251,
+        "finalLFCount": 1
+      },
+      "literalReplacements": [
+        {
+          "from": "../../client/src/generated/index",
+          "to": "@orchestra/client",
+          "occurrences": 1
+        }
+      ],
+      "exactExpectedTransformation": true,
+      "exactReversalIncludingEOF": true
+    },
+    {
+      "path": "packages/app-shell/test-browser/lean-tool-preservation.test.ts",
+      "original": {
+        "gitBlob": "7648cc48cd56a8f7e518baa340bcea229b5096e8",
+        "sha256": "390012822b7bc3f85b08540b119e43f8475861109d3a7cb77437adf58f5165d1",
+        "bytes": 6028,
+        "physicalLines": 95,
+        "nonblankLines": 90,
+        "finalLFCount": 1
+      },
+      "candidate": {
+        "gitBlob": "11d3a552bab784393033bb0d922717030d2711cd",
+        "sha256": "efef3fd8c32319528a87e3654f44e3a7b33ea9f1715b3e0db578af1923e3ac48",
+        "bytes": 6000,
+        "physicalLines": 95,
+        "nonblankLines": 90,
+        "finalLFCount": 1
+      },
+      "literalReplacements": [
+        {
+          "from": "../../session-ui/src/components/message-part",
+          "to": "@orchestra/session-ui/message-part",
+          "occurrences": 2
+        },
+        {
+          "from": "../../session-ui/src/context/data",
+          "to": "@orchestra/session-ui/context",
+          "occurrences": 2
+        }
+      ],
+      "exactExpectedTransformation": true,
+      "exactReversalIncludingEOF": true
+    },
+    {
+      "path": "packages/app-shell/test-browser/prompt-attachments.test.ts",
+      "original": {
+        "gitBlob": "83588e610dce9a44749dc951dccf0abbd13fdaaa",
+        "sha256": "e9d05da418616386c95168a281ca4bb91cb6a5c1c89329a8caacc657159273a1",
+        "bytes": 3372,
+        "physicalLines": 87,
+        "nonblankLines": 80,
+        "finalLFCount": 1
+      },
+      "candidate": {
+        "gitBlob": "303763d62d031c1a8681fb05dc7842236f97bf15",
+        "sha256": "4cf8fd9349bd783c45385245def1d7ca37f68bc0e1bc6872daf30e8bd4a25518",
+        "bytes": 3362,
+        "physicalLines": 87,
+        "nonblankLines": 80,
+        "finalLFCount": 1
+      },
+      "literalReplacements": [
+        {
+          "from": "../../session-ui/src/v2/components/prompt-input/types",
+          "to": "@orchestra/session-ui/v2/prompt-input/types",
+          "occurrences": 1
+        }
+      ],
+      "exactExpectedTransformation": true,
+      "exactReversalIncludingEOF": true
+    },
+    {
+      "path": "script/boundary-ledger.json",
+      "original": {
+        "gitBlob": "21037427564dd1912f1e378eecb253e58ef59c51",
+        "sha256": "b5ea3d68291bd4b94aafa0a68a8cea6a61385adfe216ea9c3e3a75fdd64c23fd",
+        "bytes": 16287,
+        "physicalLines": 412,
+        "nonblankLines": 412,
+        "finalLFCount": 1
+      },
+      "candidate": {
+        "gitBlob": "016021dd2ff10a2dd2cb90c47aa8df6f7d8210df",
+        "sha256": "a9857944bf7bb003c9f57df693714571bfb6cb510248a8dbe8880375a9f1dddd",
+        "bytes": 14567,
+        "physicalLines": 370,
+        "nonblankLines": 370,
+        "finalLFCount": 1
+      },
+      "onlyDeclaredRowsRemoved": true,
+      "retainedRowsAndOrderEqual": true,
+      "unchangedSerialization": true,
+      "removedEntries": [
+        {
+          "rule": "R5",
+          "file": "packages/app-shell/test-browser/lean-tool-preservation.test.ts",
+          "specifier": "../../session-ui/src/components/message-part",
+          "reason": "D8: relative import across a package root; retargets are deferred"
+        },
+        {
+          "rule": "R5",
+          "file": "packages/app-shell/test-browser/lean-tool-preservation.test.ts",
+          "specifier": "../../session-ui/src/context/data",
+          "reason": "D8: relative import across a package root; retargets are deferred"
+        },
+        {
+          "rule": "R5",
+          "file": "packages/app-shell/test-browser/prompt-attachments.test.ts",
+          "specifier": "../../session-ui/src/v2/components/prompt-input/types",
+          "reason": "D8: relative import across a package root; retargets are deferred"
+        },
+        {
+          "rule": "R5",
+          "file": "packages/client/test/actions-transfer-download.test.ts",
+          "specifier": "../../schema/src/actions",
+          "reason": "D8: relative import across a package root; retargets are deferred"
+        },
+        {
+          "rule": "R5",
+          "file": "packages/client/test/actions-transfer-fixture.ts",
+          "specifier": "../../schema/src/actions",
+          "reason": "D8: relative import across a package root; retargets are deferred"
+        },
+        {
+          "rule": "R5",
+          "file": "packages/client/test/actions-transfer-upload.test.ts",
+          "specifier": "../../schema/src/actions",
+          "reason": "D8: relative import across a package root; retargets are deferred"
+        },
+        {
+          "rule": "R5",
+          "file": "packages/server/test/actions-http-fixture.ts",
+          "specifier": "../../client/src/generated/index",
+          "reason": "D8: relative import across a package root; retargets are deferred"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "productPaths": 7,
+    "consumerFiles": 6,
+    "literalReplacements": 9,
+    "ledgerEntriesBefore": 68,
+    "ledgerEntriesAfter": 61,
+    "ledgerRowsRemoved": 7,
+    "expectedRuleCountsAfter": {
+      "R5": 53,
+      "R7": 8
+    }
+  },
+  "identityReview": [
+    {
+      "contract": "Schema /actions",
+      "sourcePath": "packages/schema/package.json",
+      "sourceBlob": "d33f9ca6cebf6ebc635cdbcd1995f55c02fba73d",
+      "finding": "Existing direct export maps to the same actions.ts; Client already declares Schema. No manifest or implementation change."
+    },
+    {
+      "contract": "Server Orchestra binding",
+      "sourcePath": "packages/client/src/index.ts",
+      "sourceBlob": "b411540241e98e995b9a43cf9dbdf82f31d0ee62",
+      "finding": "Existing root reexports the same generated Orchestra binding. Additional root modules declare functions/classes without acquiring runtime resources at module load; no claim of identical evaluation graph."
+    },
+    {
+      "contract": "SessionUI message-part",
+      "sourcePath": "packages/session-ui/package.json",
+      "sourceBlob": "09d7903f387d6f1e01b8136d4daaf1b7b5ddaa69",
+      "finding": "Existing /message-part and /v2/prompt-input/types resolve directly to their original files; App already declares SessionUI."
+    },
+    {
+      "contract": "SessionUI DataProvider and ToolPartSlot",
+      "sourcePath": "packages/session-ui/src/components/message-part/part-maps.tsx",
+      "sourceBlob": "7c6c4e96cb91e2bb0e55a3210eec0f9f551f8248",
+      "finding": "Earlier awaited message-part import already reaches ../../context and its tool-part-slot export. Retargeted DataProvider reuses that same barrel; paired typeof/solidDom specifiers and awaited order are preserved."
+    },
+    {
+      "contract": "Solid DOM path identity",
+      "sourcePath": "packages/app-shell/test-browser/solid-dom.ts",
+      "sourceBlob": "37797c440693d9f2660679962714108e2eb18397",
+      "finding": "Unchanged resolver suffixes physical module paths and rewrites imports/reexports consistently; no new resolver or module instance is authored."
+    }
+  ],
+  "preservation": {
+    "testBodiesFixturesAssertionsTimeoutsAndOrder": "Exact reverse substitutions recover all six original byte sequences including EOF.",
+    "excludedImports": "Private attachments and Core assembly imports remain unchanged.",
+    "policyManifestsGeneratedCode": "No candidate file outside the seven approved paths; no package, manifest, lockfile, public export, checker or policy edit in this mirror."
+  },
+  "remainingCIRequirements": {
+    "runtime": "Existing two Client transfer test files; five frozen direct Server fixture consumers; existing Lean-preservation and prompt-attachments App browser tests.",
+    "typechecks": [
+      "packages/client",
+      "packages/server",
+      "packages/app-shell"
+    ],
+    "clientTypecheckLimit": "Canonical Client tsconfig includes src only; changed Client test files are not claimed typechecked by this command.",
+    "readerInventory": "The existing five direct Server references were independently read; global literal operational closure is to be observed in the initial CI inventory gate before dispatching the selected runtime suites.",
+    "boundary": "Expected 61 debts, zero new and zero stale; not executed or claimed passing in this review."
+  }
+}

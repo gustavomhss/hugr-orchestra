@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "verdict": "APPROVED_FOR_CI_ONLY",
+  "reviewer": "atlas_independent_review",
+  "reviewedAtUTC": "2026-12-06T22:54:40.470025+00:00",
+  "scope": "Independent review of attempt07 failure and the one-file sidebar navigation correction. Directed reads of the immediate setup/index and subsequent existing selectors found no additional required change.",
+  "sourceBeforeCorrection": "53bc48f3a338506e602d6e256852feb98a788b44",
+  "priorReview": {
+    "path": "docs/specs/atlas-2/execution/evidence/delivery-candidate/review-renderer-identity-fix.json",
+    "bytes": 8204,
+    "sha256": "74e0f920d0823c025c2b84f41b239454d9b75a5e623ebfe8e6c97a1d815959e7"
+  },
+  "observedAttempt07": {
+    "runId": 47711617835,
+    "jobId": 146278383398,
+    "source": "53bc48f3a338506e602d6e256852feb98a788b44",
+    "tree": "7aef981268be6720c6954333bafc6f65cf9e3332",
+    "conclusion": "failure",
+    "rendererURL": "oc://renderer/index.html?splash",
+    "backendHealthChecked": true,
+    "authenticatedBinding": true,
+    "failure": "The initial page.waitForResponse for /api/atlas/snapshot timed out after 30000 ms in parallel with the Atlas click. No completed Atlas click or selected Atlas route was recorded.",
+    "observedRequests": 0,
+    "recordedActions": 0,
+    "observationLimit": "The old actions array primarily recorded accepted HTTP responses. Empty actions/requests do not by themselves prove a transport fault or a completed UI click.",
+    "originalImages": {
+      "1-opened-real-project.png": "The splash still covers the app; the preceding project-title attribute assertion was not visual readiness.",
+      "1-failure-original-state.png": "Home remains selected, Extensions is collapsed and no Atlas entry is visible."
+    },
+    "normalClose": {
+      "status": "passed",
+      "action": "window.close via production preload API",
+      "mainExit": {
+        "code": 0,
+        "signal": null
+      },
+      "backendHashes": [
+        {
+          "pid": 4448,
+          "ppid": 4447,
+          "startTicks": "73049",
+          "state": "S",
+          "executable": "/home/runner/work/_temp/atlas-delivery-profile/config/ai.hugr.orchestra.beta/cli/1.18.27-linux-x64-baseline-0cf56fa5e7f75c472a82b261c7a755e5ca053a5c9d857266e36423d459b0d980/orchestra-linux-x64-baseline",
+          "observedState": "S",
+          "terminated": false,
+          "sha256": "0cf56fa5e7f75c472a82b261c7a755e5ca053a5c9d857266e36423d459b0d980"
+        }
+      ],
+      "meaning": "Generation-one normal close and observed process termination passed during failure cleanup. The full setup-and-reopen contract did not run."
+    },
+    "originalEvidence": [
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-07/extracted/_temp/atlas-delivery-evidence/journey.json",
+        "bytes": 6627,
+        "sha256": "f43ff212da8190b0f1cbac1cfe78bf4df10025c6375d88f1011fb9d16af951df"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-07/extracted/_temp/atlas-delivery-evidence/1-runtime-binding.json",
+        "bytes": 1045,
+        "sha256": "9e8118d9ad871116f642581291128e1dd56795471899bbaa932f221f54daa424"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-07/extracted/_temp/atlas-delivery-evidence/1-renderer-selection-end.json",
+        "bytes": 496,
+        "sha256": "ef6ed8904bf7a14bd0ec189a07ead7bcd4e810b576abdb0da5f12dcd249dd297"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-07/extracted/_temp/atlas-delivery-evidence/1-opened-real-project.png",
+        "bytes": 185218,
+        "sha256": "865072b45db51e3346c234d13d8594b33339b77958e4b29d87094f9f46db0704"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-07/extracted/_temp/atlas-delivery-evidence/1-failure-original-state.png",
+        "bytes": 381358,
+        "sha256": "1b2355ba24d95e840861f89ce403482fae615f4205646f70cc00eb0a70588cfe"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-07/extracted/_temp/atlas-delivery-evidence/launch-1-termination.json",
+        "bytes": 5675,
+        "sha256": "3abe2a4a53017aded4a402c1949728883c19cee273d3c1e4466ad5faa49a7369"
+      },
+      {
+        "path": "/workspace/scratch/64f3ba21c234/atlas-delivery-evidence/attempt-07/job-146278383398.original.log",
+        "bytes": 490550,
+        "sha256": "ef9307e3cae05502c77dfbf4842120fa17cd0f89e05318ad6b4e57812d517c56"
+      }
+    ]
+  },
+  "diagnosis": {
+    "assessment": "The instrument omitted opening the collapsed Extensions group that contains Atlas. This source-supported navigation gap matches the original final screenshot. The earlier response timeout is not evidence that Atlas issued a request that Playwright could not observe.",
+    "navigationSource": [
+      "compact-navigation.ts createAdvancedNavigation defaults open to false in the fresh profile.",
+      "navigation.ts includes Atlas in advancedNavigation; sidebar.ts renders that group under hidden={!advancedOpen()} and exposes the real Extensions button with aria-expanded.",
+      "Sidebar preloading only imports the chapter chunk; Atlas route activation invokes the chapter controller."
+    ],
+    "transportAndLifecycle": [
+      "Desktop platform.fetch calls the renderer fetch. server-sdk.ts passes scopedFetch to Orchestra.make; the generated client executes fetch for GET /api/atlas/snapshot.",
+      "Generated appendQuery serializes nested location.directory as location[directory], matching the unchanged response predicate.",
+      "Atlas controller.select always calls refresh, including when a warm reading is painted. The focus throttle does not suppress this initial selected-owner read."
+    ],
+    "limits": "No change to transport, cache, backend observation or response acceptance is justified by attempt07. The next CI must retain the real post-click response and complete the setup assertions."
+  },
+  "validatedDelta": [
+    "The existing exact project-title assertion now precedes waiting for .comet-splash count zero, preventing an absent pre-mount splash from being mistaken for completed startup. No click, DOM mutation or forced animation dismissal is used.",
+    "The original project screenshot is captured only after that natural splash wait. The existing configured assertion timeout remains 30000 ms; no timeout setting is raised.",
+    "The real Extensions button is required visible with a valid aria-expanded state; it is clicked only if closed. Expanded state and the Atlas button inside orchestra-advanced-navigation are then asserted.",
+    "The same snapshot response predicate is armed immediately before the real Atlas click. The click must complete and the Atlas button must have aria-current=page.",
+    "Progressive navigation observations distinguish splash completion, expansion, visible destination, waiter registration, completed click and route selection even on a later failure. They do not contain credentials.",
+    "The file suffix starting at the original empty-snapshot decode is byte-for-byte unchanged, including every setup/install/index, native data, map/list, fact/source, focus and reopen assertion.",
+    "No route injection, storage injection, direct setup call, network replacement, cache manipulation, forced click or product change is introduced."
+  ],
+  "directedNextStepReview": {
+    "verdict": "NO_ADDITIONAL_SELECTOR_BLOCKER_FOUND",
+    "checks": [
+      "The empty Atlas state mounts AtlasSetupWorkspace with data-atlas-v2=setup-workspace and the English Set up Atlas button.",
+      "Production setup sequences POST install, conditional POST index and refresh; the unchanged waiters match those endpoints and location query.",
+      "Workspace manifest binding, code-map destination, navigation toggle, canvas readiness and inspector selectors exist in the inspected source.",
+      "Enter scope, Close object details, Facts and candidates and source-reader selectors/labels match the production source. Current-file reading serves raw bytes through the existing API.",
+      "Genesis reading would require an explicitly configured ORCHESTRA_ATLAS_GENESIS_CONFIG; the isolated launcher does not supply it."
+    ],
+    "limit": "Static source correspondence only; these journey steps have not passed in CI."
+  },
+  "reviewedFiles": [
+    {
+      "path": "apps/desktop/test/atlas-delivery/journey.ts",
+      "bytes": 21205,
+      "sha256": "64054bed2036e7cb38b398144924cbc058ef2c67dcf16447143af829b1b6e7a8"
+    }
+  ],
+  "sourceReferences": [
+    "apps/desktop/src/renderer/boot.tsx",
+    "apps/desktop/src/renderer/splash/comet-splash.tsx",
+    "apps/desktop/src/renderer/index.tsx",
+    "packages/app-shell/src/orchestra/compact-navigation.ts",
+    "packages/app-shell/src/orchestra/navigation.ts",
+    "packages/app-shell/src/orchestra/sidebar.tsx",
+    "packages/app-shell/src/context/server-sdk.tsx",
+    "packages/client/src/generated/client.ts",
+    "packages/client/src/generated/atlas.ts",
+    "packages/app-shell/src/orchestra/chapters/atlas/atlas.tsx",
+    "packages/app-shell/src/orchestra/chapters/atlas/atlas-controller.ts",
+    "packages/app-shell/src/orchestra/chapters/atlas/v2/operations-workspace.tsx"
+  ],
+  "blockers": [],
+  "execution": {
+    "localTypecheck": false,
+    "localTests": false,
+    "localBuild": false,
+    "localApp": false,
+    "workflowDispatch": false
+  },
+  "qualification": "Approved for the next authorized CI attempt only. Attempt07, original captures and previous reviews remain preserved. A real packaged renderer, healthy authenticated backend and generation-one normal close are observed. Setup, index, knowledge interaction and persistent reopen are still unqualified; no Mac Intel or official release result is claimed."
+}

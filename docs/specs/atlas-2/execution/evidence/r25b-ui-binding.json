@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "round": "R25.1",
+  "lane": "ui",
+  "source": "41471ff51bc83dc5fad95c7dbb2a0d2e1b8d2bab",
+  "sourceTree": "516ddb769cf1ff62663f1221b0d22101aa89f7e6",
+  "snapshot": "4163a2626b2edb2e362785cd95094347b145b9b4",
+  "snapshotTree": "ab2fa00fa364e9a100f252589899f841b6704d9f",
+  "snapshotParents": [
+    "41471ff51bc83dc5fad95c7dbb2a0d2e1b8d2bab"
+  ],
+  "snapshotFiles": [
+    {
+      "sha": "6644e63905d21aa2ca9a8da0ba81bfba680516d9",
+      "filename": ".ci-run.json",
+      "status": "added",
+      "additions": 13,
+      "deletions": 0,
+      "changes": 13,
+      "blob_url": "https://github.com/gustavomhss/hugr-orchestra/blob/4163a2626b2edb2e362785cd95094347b145b9b4/.ci-run.json",
+      "raw_url": "https://github.com/gustavomhss/hugr-orchestra/raw/4163a2626b2edb2e362785cd95094347b145b9b4/.ci-run.json",
+      "contents_url": "https://api.github.com/repos/gustavomhss/hugr-orchestra/contents/.ci-run.json?ref=4163a2626b2edb2e362785cd95094347b145b9b4",
+      "patch": "@@ -0,0 +1,13 @@\n+{\n+  \"package\": \"app\",\n+  \"directory\": \"packages/app-shell\",\n+  \"packageSelector\": \"packages/app\",\n+  \"runner\": \"playwright\",\n+  \"args\": [\n+    \"e2e/orchestra/atlas-v2-inspector.spec.ts\"\n+  ],\n+  \"env\": {\n+    \"ORCHESTRA_CHANNEL\": \"prod\"\n+  },\n+  \"config\": \"e2e/playwright.production.config.ts\"\n+}\n\\ No newline at end of file"
+    }
+  ],
+  "request": {
+    "package": "app",
+    "directory": "packages/app-shell",
+    "packageSelector": "packages/app",
+    "runner": "playwright",
+    "args": [
+      "e2e/orchestra/atlas-v2-inspector.spec.ts"
+    ],
+    "env": {
+      "ORCHESTRA_CHANNEL": "prod"
+    },
+    "config": "e2e/playwright.production.config.ts"
+  },
+  "run": {
+    "id": 46804356397,
+    "name": "test-ci",
+    "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46804356397",
+    "headSha": "4163a2626b2edb2e362785cd95094347b145b9b4",
+    "headBranch": "ci-run-linux-atlasr25bui-mx5kwa5x",
+    "event": "push",
+    "status": "in_progress",
+    "conclusion": null,
+    "attempt": 1,
+    "createdAt": "2026-12-02T03:40:59Z",
+    "updatedAt": "2026-12-02T03:41:22Z"
+  },
+  "status": "PASS_SOURCE_BOUND"
+}

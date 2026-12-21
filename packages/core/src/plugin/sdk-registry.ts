@@ -86,7 +86,7 @@ export async function open() {
   }
 }
 
-// Arborist 9's private cache is an LRU, not the Map claimed by pacote's types.
+// Arborist 10's private cache is an LRU, not the Map claimed by pacote's types.
 // Keep its implementation and require the frozen SPI we actually consume.
 function isPackumentCache(value: unknown): value is new () => {
   has(key: string): boolean

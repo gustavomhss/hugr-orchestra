@@ -7,10 +7,10 @@
 
 import { spawn as cpSpawn } from "node:child_process";
 import { createRequire } from "node:module";
-import { join } from "node:path";
+import { TerminalStream } from "./terminal-stream.mjs";
 
 const windows = process.platform === "win32";
-const omni = createRequire(import.meta.url)(join(process.env.HUGR_QA_ROOT, "bindings/node/index.js"));
+const omni = createRequire(import.meta.url)("../../bindings/node/index.js");
 
 /** `spec`: { program, args, cwd?, env, timeoutMs?, graceMs, input?, cancelAfterMs?, stdinPipe?, maxOutputBytes? } */
 export async function run(arm, spec, ctx) {
@@ -46,7 +46,7 @@ export function spawnPty(spec, ctx) {
     throw e;
   }
   ctx.root(child.pid, from);
-  return new OmniProc(child);
+  return new OmniProc(child, true);
 }
 
 /** omni `run()` in a terminal (the soak). */
@@ -197,13 +197,16 @@ class Proc {
 class OmniProc extends Proc {
   #items;
   #pending;
-  constructor(child) {
+  #terminal;
+  constructor(child, pty = false) {
     super();
     this.child = child;
     this.pid = child.pid;
-    this.#items = child.output[Symbol.asyncIterator]();
+    if (pty) this.#terminal = new TerminalStream(child, (text) => this.seen.push(text));
+    else this.#items = child.output[Symbol.asyncIterator]();
   }
   async more(until) {
+    if (this.#terminal) return this.#terminal.more(until);
     this.#pending ??= this.#items.next(); // a timed-out read stays pending for the next call: no chunk is lost
     const limit = timeout(Math.max(until - Date.now(), 0));
     try {
@@ -216,13 +219,27 @@ class OmniProc extends Proc {
       limit.clear();
     }
   }
-  write = (data) => this.child.write(data);
+  write = (data) => this.#terminal ? this.#terminal.write(data) : this.child.write(data);
+  trackNodePrompt() { this.#terminal.trackNodePrompt(); }
+  promptCheckpoint() { return this.#terminal.promptCheckpoint(); }
+  async expectPrompt(needle, after, withinMs) {
+    if (after === undefined) return this.expect(needle, withinMs);
+    const until = Date.now() + withinMs;
+    try {
+      while (!this.#terminal.nodePrompt(after)) {
+        if (!await this.more(until)) throw new Error("output ended");
+      }
+    } catch (error) {
+      throw new Error(`${error.message} waiting for the rendered Node prompt; last output ${JSON.stringify(this.seen.tail())}`);
+    }
+  }
   async stop(graceMs) {
     const t0 = performance.now();
     await this.child.stop({ graceMs });
     return performance.now() - t0;
   }
   async wait(withinMs) {
+    if (this.#terminal) return (await this.#terminal.wait(Date.now() + withinMs)).exitCode;
     const limit = timeout(withinMs);
     try {
       return (await Promise.race([this.child.wait(), limit.promise])).exitCode;

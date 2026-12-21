@@ -1,0 +1,72 @@
+{
+  "kind": "historical-r35-selection-intervals",
+  "protocol": "AT2-PERF-ORCHESTRA-CHECKOUT-v1",
+  "originalZipSha256": "794b600c90732162380429cd613ec9a640eeeaf4f9cc2adf1ebf42b96e985d8a",
+  "receiptSha256s": [
+    "09d611b4d51f0f845a89effac16468b531002945e6678e58ac4743b205d8977e",
+    "8ea128c0ef1709556c7f04573f3e7ae78caf1332ab8dd4a7ce9bace5d19fdfd6",
+    "fca6bc30924c77109e5fc633f020b26c2e59312d7c21c5505572b13ea0c868a7"
+  ],
+  "selectionTargetMs": 100,
+  "sampleCount": 102,
+  "percentile": "nearest rank; compute intervals per row before sorting",
+  "intervals": {
+    "queue": {
+      "n": 102,
+      "minMs": 1.4,
+      "p50Ms": 1.6,
+      "p95Ms": 1.8,
+      "maxMs": 2.2
+    },
+    "dispatch": {
+      "n": 102,
+      "minMs": 12.7,
+      "p50Ms": 13.7,
+      "p95Ms": 14.6,
+      "maxMs": 16.1
+    },
+    "dispatchEndToDomObservation": {
+      "n": 102,
+      "minMs": 155.5,
+      "p50Ms": 168.2,
+      "p95Ms": 180.0,
+      "maxMs": 248.9
+    },
+    "domObservationToBitmapReceipt": {
+      "n": 102,
+      "minMs": 159.9,
+      "p50Ms": 222.7,
+      "p95Ms": 237.2,
+      "maxMs": 241.2
+    },
+    "domObservation": {
+      "n": 102,
+      "minMs": 171.7,
+      "p50Ms": 183.9,
+      "p95Ms": 194.9,
+      "maxMs": 264.3
+    },
+    "bitmapReceipt": {
+      "n": 102,
+      "minMs": 341.2,
+      "p50Ms": 404.5,
+      "p95Ms": 428.6,
+      "maxMs": 434.4
+    },
+    "eventTimingLower": {
+      "n": 102,
+      "minMs": 76,
+      "p50Ms": 84,
+      "p95Ms": 92,
+      "maxMs": 108
+    },
+    "eventTimingUpper": {
+      "n": 102,
+      "minMs": 84,
+      "p50Ms": 92,
+      "p95Ms": 100,
+      "maxMs": 116
+    }
+  },
+  "domToBitmapIntervalsAboveTarget": 102
+}

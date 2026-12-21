@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r5-hosted-scope-qualification",
+  "name": "server-workspace",
+  "status": "PASS",
+  "source": "b06d7e8f1193fe64ad3770396bb225ecc4e39c24",
+  "sourceTree": "3cb76b6a496dc0786ebdac6b5c58b7dda9767976",
+  "snapshot": "5f49e61348fbecb698c46811be6065d3692401c9",
+  "snapshotTree": "90b242421a0ebfe01ee65c3a0a357b40befde2b7",
+  "runId": 46602721511,
+  "url": "https://github.com/gustavomhss/hugr-orchestra/actions/runs/46602721511",
+  "jobId": 142487727200,
+  "request": {
+    "package": "server",
+    "directory": "packages/server",
+    "packageSelector": "packages/server",
+    "runner": "bun",
+    "env": {},
+    "args": [
+      "./test/atlas-workspace-httpapi.test.ts",
+      "--timeout",
+      "120000"
+    ]
+  },
+  "linuxOnly": true,
+  "testsPassed": 11,
+  "testsFailed": 0,
+  "testFiles": 1,
+  "assertions": null,
+  "actualPassLines": [
+    "2026-12-01T07:59:22.4084202Z (pass) Atlas workspace HTTP 1: v2.atlas.workspaceImpact [715.29ms]",
+    "2026-12-01T07:59:22.6623425Z (pass) Atlas workspace HTTP 2: v2.atlas.workspacePrepare [253.98ms]",
+    "2026-12-01T07:59:22.9336508Z (pass) Atlas workspace HTTP 3: v2.atlas.workspaceExecute [271.40ms]",
+    "2026-12-01T07:59:23.1883133Z (pass) Atlas workspace HTTP 4: v2.atlas.workspaceActivity [254.66ms]",
+    "2026-12-01T07:59:23.4780458Z (pass) Atlas workspace HTTP 5: v2.atlas.workspaceOperation [289.72ms]",
+    "2026-12-01T07:59:23.7812175Z (pass) Atlas workspace HTTP 6: v2.atlas.workspaceQuery [303.11ms]",
+    "2026-12-01T07:59:24.0770720Z (pass) Atlas workspace HTTP 7: v2.atlas.workspaceQueryPlan [295.89ms]",
+    "2026-12-01T07:59:24.3352064Z (pass) Atlas workspace HTTP 8: v2.atlas.workspaceList [258.11ms]",
+    "2026-12-01T07:59:24.6032542Z (pass) Atlas workspace HTTP 9: v2.atlas.workspaceRead [267.95ms]",
+    "2026-12-01T07:59:24.9152254Z (pass) Atlas workspace HTTP 10: v2.atlas.workspaceSave [311.99ms]",
+    "2026-12-01T07:59:25.2366082Z (pass) Atlas workspace HTTP 11: v2.atlas.workspaceLabel [321.34ms]"
+  ],
+  "positiveControlLines": [
+    "2026-12-01T07:59:25.2369772Z omni positive control [b9092c054d91a8968b27f45a016af7e8]: pass (focused: no declaring test ran); 132 omni spawn(s), 0 delegated."
+  ],
+  "scope": "Real HTTP workspace scenarios. Impact case validates host-derived construction and empty-revision refusal; not a positive delivered-history HTTP scenario.",
+  "log": {
+    "path": "r5-server-workspace.log",
+    "sha256": "b5d44a42952ee6e6b5fc68264fc53c9132e00313afc3a575c1afc70eef4f6c4f",
+    "bytes": 88100
+  },
+  "noLocalTests": true
+}

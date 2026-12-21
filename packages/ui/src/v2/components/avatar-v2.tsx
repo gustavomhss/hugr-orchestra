@@ -1,16 +1,7 @@
 import { type ComponentProps, splitProps, Show } from "solid-js"
 import "./avatar-v2.css"
+import { avatarInitial, createAvatarSource } from "../../components/avatar-source"
 
-const segmenter =
-  typeof Intl !== "undefined" && "Segmenter" in Intl
-    ? new Intl.Segmenter(undefined, { granularity: "grapheme" })
-    : undefined
-
-function first(value: string) {
-  if (!value) return ""
-  if (!segmenter) return Array.from(value)[0] ?? ""
-  return segmenter.segment(value)[Symbol.iterator]().next().value?.segment ?? Array.from(value)[0] ?? ""
-}
 
 export interface AvatarProps extends ComponentProps<"div"> {
   fallback: string
@@ -33,26 +24,26 @@ export function Avatar(props: AvatarProps) {
     "classList",
     "style",
   ])
-  const src = split.src // did this so i can zero it out to test fallback
+  const image = createAvatarSource(() => split.src)
   return (
     <div
       {...rest}
       data-component="avatar-v2"
       data-size={split.size || "large"}
       data-kind={split.kind || "user"}
-      data-has-image={src ? "" : undefined}
+      data-has-image={image.src() ? "" : undefined}
       classList={{
         ...split.classList,
         [split.class ?? ""]: !!split.class,
       }}
       style={{
         ...(typeof split.style === "object" ? split.style : {}),
-        ...(!src && split.background ? { "--avatar-bg": split.background } : {}),
-        ...(!src && split.foreground ? { "--avatar-fg": split.foreground } : {}),
+        ...(!image.src() && split.background ? { "--avatar-bg": split.background } : {}),
+        ...(!image.src() && split.foreground ? { "--avatar-fg": split.foreground } : {}),
       }}
     >
-      <Show when={src} fallback={first(split.fallback)}>
-        {(src) => <img src={src()} draggable={false} data-slot="avatar-image" />}
+      <Show when={image.src()} keyed fallback={avatarInitial(split.fallback)}>
+        {(src) => <img src={src} alt="" draggable={false} data-slot="avatar-image" onError={() => image.fail(src)} />}
       </Show>
     </div>
   )

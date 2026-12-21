@@ -167,6 +167,9 @@ for (const scenario of cases) {
         await page.keyboard.press("Shift+Tab")
         await expect(last).toBeFocused()
         await expect(last).toBeInViewport({ ratio: 1 })
+        await expect(sidebar.locator(".orchestra-navigation")).toHaveCSS("mask-image", "none")
+        await expect(last).toHaveCSS("outline-width", "2px")
+        await page.screenshot({ path: test.info().outputPath("compact-last-focus.png"), animations: "disabled" })
       },
     )
   }

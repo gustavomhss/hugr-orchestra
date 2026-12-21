@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r23-generated-root-review",
+  "recordedAt": "2026-12-02T01:36:26.150058+00:00",
+  "status": "PASS",
+  "source": "4ec611bc265ddf7318682a467f450a4eef7c05c7",
+  "snapshot": "e295dd2d9cbf9b37c058d54c1b8fbe7dd3aa6192",
+  "runId": 46787838274,
+  "artifactId": 15560268560,
+  "artifactZipSha256": "1621a210e15358f27168ffa6f9d1cac1a4dead7bb95e4d5467b52535321fe62d",
+  "provenanceSha256": "9c6de12e3d1692ab0bf4380aa95a3614a4361122ea757ac536dfbb209ebee0fe",
+  "sourcesVerified": 374,
+  "locksVerified": 2,
+  "beforeVerified": 24,
+  "extractedOutputsVerified": 24,
+  "zipPathsAndSymlinksChecked": true,
+  "deterministicOutputsEqual": true,
+  "allSevenCommandsCompleteWithoutTruncation": true,
+  "installedRetryScans": [
+    2,
+    2
+  ],
+  "expectedRefusal": "scanner-blocked",
+  "cleanupJoined": true,
+  "outputsCopiedToWorktree": 24,
+  "changed": [
+    {
+      "path": "modules/atlas/boundary/src/generated/surface.js",
+      "beforeBytes": 637182,
+      "afterBytes": 637260,
+      "beforeSha256": "d5a345d96a96cc1d2b464abf9b58b5adb44da56dc0e33e07f79e43ad19ecc955",
+      "afterSha256": "964ab2cd1b65545c8b9174a1e689ddd8e601584725af559d0b87cbd9738c7d17"
+    }
+  ],
+  "publicDeclarationsChanged": false,
+  "localGeneratorOrTestsExecuted": false,
+  "qualificationLimit": "Generated provenance and installed Memory control; normal performance remains unqualified."
+}

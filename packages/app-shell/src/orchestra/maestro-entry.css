@@ -15,6 +15,7 @@
 }
 .maestro-entry-heading {
   flex: none;
+  min-inline-size: 0;
 }
 .maestro-entry-title {
   flex: 1;
@@ -27,7 +28,9 @@
 }
 .maestro-entry-heading-actions {
   display: flex;
-  flex: none;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
@@ -56,9 +59,11 @@
   margin-block-end: 14px;
 }
 .maestro-entry-intro h2 {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   margin: 0;
   color: var(--mx-strong);
-  font: 600 var(--orchestra-font-size-xl) / 1.5 var(--mx-emphasis);
+  font: 600 var(--orchestra-font-size-xl) / 1.4 var(--mx-emphasis);
   letter-spacing: -0.015em;
 }
 .maestro-entry-search {
@@ -66,7 +71,8 @@
   flex: 1;
   align-items: center;
   gap: 10px;
-  min-inline-size: 180px;
+  min-inline-size: min(180px, 100%);
+  max-inline-size: 100%;
   margin: 0;
   color: var(--mx-dim);
 }
@@ -80,6 +86,7 @@
   background: transparent;
   color: var(--mx-strong);
   font: inherit;
+  caret-color: currentColor;
 }
 .maestro-entry-search input::placeholder {
   color: var(--mx-dim);
@@ -90,7 +97,11 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+  scroll-padding-block: 4px 16px;
   mask-image: linear-gradient(to bottom, black calc(100% - 16px), transparent);
+}
+.maestro-entry-conversations:has(:focus-visible) {
+  mask-image: none;
 }
 .maestro-entry-conversations ul {
   margin: 0;
@@ -108,7 +119,7 @@
   inline-size: 100%;
   min-inline-size: 0;
   min-block-size: 72px;
-  padding: 14px 0;
+  padding: 14px 6px;
   border: 0;
   border-radius: var(--orchestra-radius-sm);
   background: transparent;
@@ -116,13 +127,13 @@
   text-align: start;
   cursor: pointer;
 }
-.maestro-conversation:hover {
+.maestro-conversation:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--orchestra-overlay-hover);
 }
 .maestro-conversation [data-component="icon"] {
   color: inherit;
 }
-.maestro-conversation:hover > [data-component="icon"] {
+.maestro-conversation:is(:hover, :focus-visible):where(:not(:disabled, [aria-disabled="true"])) > [data-component="icon"] {
   color: var(--mx-blue);
 }
 .maestro-conversation-mark {
@@ -133,6 +144,8 @@
   border: 1px solid var(--mx-line);
   border-radius: var(--orchestra-radius-md);
   background: var(--mx-soft);
+  color: var(--mx-dim);
+  box-shadow: inset 0 0 0 1px var(--mx-soft);
 }
 .maestro-conversation-content {
   display: flex;
@@ -157,8 +170,10 @@
   white-space: nowrap;
 }
 .maestro-conversation time {
+  font-variant-numeric: tabular-nums;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-xs);
+  line-height: 1.5;
   white-space: nowrap;
 }
 .maestro-entry-footer,
@@ -171,9 +186,16 @@
 .maestro-entry-footer {
   flex: none;
   flex-wrap: wrap;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   justify-content: space-between;
   color: var(--mx-dim);
   font-size: var(--orchestra-font-size-sm);
+  line-height: 1.5;
+}
+.maestro-entry-footer > span {
+  min-inline-size: 0;
+  flex-wrap: wrap;
 }
 .maestro-entry-footer .mx-link {
   min-block-size: 30px;
@@ -191,6 +213,9 @@
 .maestro-entry-search:focus-within {
   outline: 2px solid var(--mx-blue);
   outline-offset: 2px;
+}
+.maestro-conversation:active:where(:not(:disabled, [aria-disabled="true"])) {
+  background: var(--orchestra-overlay-pressed);
 }
 .maestro-conversation:focus-visible {
   outline-offset: -2px;
@@ -252,5 +277,41 @@
   .maestro-conversation {
     min-block-size: 64px;
     padding-block: 10px;
+  }
+}
+
+.maestro-entry-search > [data-component="icon"],
+.maestro-entry-footer [data-component="icon"] {
+  flex: none;
+}
+.maestro-entry-clear,
+.maestro-entry-heading-actions > .mx-btn {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.maestro-conversation time {
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@container maestro-entry (max-width: 400px) {
+  .maestro-entry-heading-actions {
+    inline-size: 100%;
+  }
+  .maestro-entry-heading-actions > .mx-btn,
+  .maestro-entry-clear {
+    flex: 1 1 120px;
+    min-block-size: 36px;
+    justify-content: center;
+    text-align: center;
+  }
+  .maestro-entry-workspace {
+    padding: 14px;
+  }
+  .maestro-entry-footer .mx-link {
+    inline-size: 100%;
+    min-block-size: 36px;
+    justify-content: space-between;
   }
 }

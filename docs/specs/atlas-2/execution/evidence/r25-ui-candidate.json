@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "kind": "atlas-r25-ui-candidate",
+  "recordedAt": "2026-12-02T03:19:38.332549+00:00",
+  "status": "STATIC_REVIEW_COMPLETE_ACTIONS_PENDING",
+  "sourceBinding": {
+    "parent": "d1b686ed2ab24633b2165310212c0c8fdbc3f2c0",
+    "parentTree": "533f649cc50b64db8c9e2ced382ffa3c21964a18",
+    "resolution": "The containing publication commit is the R25 product source. Exact source SHA, direct-child snapshot and sole .ci-run.json delta are recorded in each subsequent Actions binding.",
+    "files": [
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+        "bytes": 51134,
+        "sha256": "e3aedb6e893d86a7e77a276b769ae7649166d5b9f8ae1a526074a46b933d5739",
+        "beforeSha256": "eb3136f808cba4481b9ec2ad9b6a3a4385b6eeed022c56ace321df4d9b958909"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+        "bytes": 18646,
+        "sha256": "5fe04cccd8d25b8281773cd1299c1a0b8f98b41605ddf193f1f08a8b54bfe877",
+        "beforeSha256": "0d7ecf7a3f94f101ee877275f56a42349d971ea2c89a298dfbaa1c989898768b"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+        "bytes": 6490,
+        "sha256": "062e003ff15a02042d2704e7577b93dda98a5434de6f5b63ffbf18b30b19ef5e",
+        "beforeSha256": "fdec66e3937f3a1a6b950be90d5b6a8d95c3cccdac57ff444d9678c34b159408"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx",
+        "bytes": 27816,
+        "sha256": "4f4aad54b7921b6d2e41fbaba08dd027d3cfb8f9e56eb9d3ee3fa7c8797dc550",
+        "beforeSha256": "d119703be2cf574ed1ce2d8d6c9ccb83ef29674532dbe19f275a2a7f87fdeb12"
+      },
+      {
+        "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+        "bytes": 25833,
+        "sha256": "5a2a0f33662095119433d2534e991ee85bd14e16ad389be47c2c7b25e5bd4de0",
+        "beforeSha256": "1d50ef4f6d78f53188b90f2982318c6c8721df11d927216b1af2160c83fac9ef"
+      },
+      {
+        "path": "packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts",
+        "bytes": 11247,
+        "sha256": "908afbf398db98347cce403b22955e007e090bfea205ca7b0bf3d430334b16a0",
+        "beforeSha256": null
+      }
+    ]
+  },
+  "reason": {
+    "previousSource": "21dbef930d32b47d55321a6aa214c7702801953d",
+    "previousNormalRun": 46793990336,
+    "previousNormalReview": "r24-performance-review.json",
+    "observed": 68,
+    "planned": 306,
+    "failure": "First selection warmup: inspector viewport ratio 0.3390847146511078 below existing 0.5 requirement. Correct selected object; no measured selection samples.",
+    "qualification": "FINAL_INCOMPLETE_NOT_CERTIFIED"
+  },
+  "changes": [
+    {
+      "kind": "inspector-reading",
+      "paths": [
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/atlas-v2.css",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration-map.ts",
+        "packages/app-shell/src/orchestra/chapters/atlas/v2/explorer.tsx"
+      ],
+      "description": "Desktop fallback inspector uses available scroll-viewport height and sticky inset below the responsive investigation bar. Existing rAF measurement coalesces outer scroll and bar resize; body keeps internal scrolling. Contained layout and mobile static layout retained."
+    },
+    {
+      "kind": "local-relation-accumulation",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/exploration.ts",
+      "description": "Append native links to a per-call builder without repeatedly copying the prior group; public readonly links, source/order/identity/dedup/collapsed/omitted and absent-versus-empty semantics remain."
+    },
+    {
+      "kind": "scope-memo",
+      "path": "packages/app-shell/src/orchestra/chapters/atlas/v2/workspace.tsx",
+      "description": "Spatial projection depends on the primitive scope and current model. Unrelated selection/context updates do not recompute the same spatial model; new scope or model still invalidates."
+    },
+    {
+      "kind": "focal-regression",
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-inspector.spec.ts",
+      "description": "Unmodified native atlas-ui-source-tree fixture, real production UI, original readyView inspector assertion, bounded controls, outer/internal scroll, responsive bar resize, close/reselect, four viewport PNGs and cleanup receipt.",
+      "preconditionLimit": "Natural desktop fallback for this exact smaller profile has not yet been observed. The spec must establish it in Actions and fails if absent; no CSS/data-contained override is used.",
+      "effectiveDriver": {
+        "workers": 1,
+        "repeatEach": 1,
+        "retries": 0
+      },
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "staticReviews": {
+    "root": "PASS_SCOPED_REVIEW",
+    "inspectorIndependent": "r25-inspector-regression-independent-review.json",
+    "consumerIndependent": "r25-consumer-minimal-independent-review.json",
+    "implementationReceipts": [
+      "r25-inspector-implementation-review.json",
+      "r25-consumer-minimal-change-receipt.json"
+    ]
+  },
+  "retainedControls": [
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-performance.spec.ts",
+      "sha256": "088e0a5026d29e92af9647610862314812327aadba59780c3d98d8a4bb3efd3a",
+      "byteIdenticalToR24": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/atlas/atlas-measurement.ts",
+      "sha256": "7f33647987c76e57ab0a80a68069b9db3eb04f5c76a1d93020a8c44908634115",
+      "byteIdenticalToR24": true
+    },
+    {
+      "path": "docs/specs/atlas-2/execution/evidence/performance-protocol.json",
+      "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+      "byteIdenticalToR24": true
+    },
+    {
+      "path": "packages/app-shell/e2e/performance/playwright.config.ts",
+      "sha256": "0957e949ca707a14200f4e83510a3459ad879e0be1ef4be5b012550e38111e22",
+      "byteIdenticalToR24": true
+    },
+    {
+      "path": "packages/app-shell/e2e/playwright.production.config.ts",
+      "sha256": "3e56c9dff35df9188bfeabe79d5a1093f64ae5c582f0132d2f3486a8ea84a7d1",
+      "byteIdenticalToR24": true
+    },
+    {
+      "path": "packages/app-shell/playwright.config.ts",
+      "sha256": "75653cee9b72d1694707064bb21e8579ee60bd0e1ce7c550e9564f7c007cab43",
+      "byteIdenticalToR24": true
+    },
+    {
+      "path": "packages/app-shell/e2e/orchestra/atlas-v2-corpus.fixture.ts",
+      "sha256": "6e1f9e32f5602f91b53bb2a976040b5a2c10e7c18e77dfd4a0c9ebd8efbd0f4d",
+      "byteIdenticalToR24": true
+    },
+    {
+      "path": "script/test-ci-request.ts",
+      "sha256": "fff11425861079b489d3304fce7e1629e689bfe3997ad3eca83ded7b4946d95a",
+      "byteIdenticalToR24": true
+    },
+    {
+      "path": ".github/workflows/test-ci.yml",
+      "sha256": "30b4208140665d714aa65944a3d66c46106979d29296d4aa486c269617d01d5d",
+      "byteIdenticalToR24": true
+    },
+    {
+      "path": "bun.lock",
+      "sha256": "d84b0d68df0cf38e233a3eb909141c6621bccece0480b6c29480b3973e0210e3",
+      "byteIdenticalToR24": true
+    }
+  ],
+  "unchangedNativeScopes": [
+    {
+      "path": "modules/atlas",
+      "r24Tree": "f4fdd3d4e8f9b9342ed7a0351f707501708313c2",
+      "parentTree": "f4fdd3d4e8f9b9342ed7a0351f707501708313c2",
+      "workingDiff": []
+    },
+    {
+      "path": "packages/core",
+      "r24Tree": "ab0c5b146b205d517208d12733f97fdd1209429f",
+      "parentTree": "ab0c5b146b205d517208d12733f97fdd1209429f",
+      "workingDiff": []
+    },
+    {
+      "path": "packages/schema",
+      "r24Tree": "02e98f47f6a002adf64260e6b7dc42a2211e6bfa",
+      "parentTree": "02e98f47f6a002adf64260e6b7dc42a2211e6bfa",
+      "workingDiff": []
+    },
+    {
+      "path": "packages/client",
+      "r24Tree": "c8b810abea6fc283c26c6815691da1292faa2578",
+      "parentTree": "c8b810abea6fc283c26c6815691da1292faa2578",
+      "workingDiff": []
+    },
+    {
+      "path": "packages/server",
+      "r24Tree": "6b9f95181ced87d0bd4c562d45705f077a8fd0e0",
+      "parentTree": "6b9f95181ced87d0bd4c562d45705f077a8fd0e0",
+      "workingDiff": []
+    }
+  ],
+  "reusedNativeEvidence": {
+    "r23Native": {
+      "status": "PASS",
+      "passed": 4594,
+      "failed": 0,
+      "skipped": 17,
+      "todo": 3,
+      "runId": 46787827795,
+      "review": "r23-native-quality-review.json"
+    },
+    "r23Producer": {
+      "status": "PASS",
+      "runId": 46787838274,
+      "outputs": 24,
+      "review": "r23-generated-root-review.json"
+    },
+    "r24Boundary": {
+      "status": "PASS",
+      "passed": 6,
+      "failed": 0,
+      "assertions": 203,
+      "runId": 46789404634,
+      "review": "r24-boundary-review.json"
+    },
+    "limit": "Native/core/schema/client/server and generated tree retained exactly from R24; this is scoped reuse, not a new execution."
+  },
+  "nextRequests": {
+    "types": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./test-browser/lean-types.test.ts"
+      ],
+      "env": {}
+    },
+    "appUnit": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "bun",
+      "args": [
+        "./src/orchestra/chapters/atlas/v2/exploration.test.ts",
+        "./src/orchestra/chapters/atlas/v2/model.test.ts"
+      ],
+      "env": {}
+    },
+    "ui": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/orchestra/atlas-v2-inspector.spec.ts",
+        "e2e/orchestra/atlas-measurement.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/playwright.production.config.ts"
+    },
+    "performance": {
+      "package": "app",
+      "directory": "packages/app-shell",
+      "packageSelector": "packages/app",
+      "runner": "playwright",
+      "args": [
+        "e2e/performance/atlas/atlas-performance.spec.ts"
+      ],
+      "env": {
+        "ORCHESTRA_CHANNEL": "prod"
+      },
+      "config": "e2e/performance/playwright.config.ts",
+      "benchmarkRenderer": "current"
+    }
+  },
+  "normalBenchmarkPreconditions": [
+    "R25 full three-program types PASS",
+    "R25 existing exploration/model unit files PASS",
+    "R25 focused inspector and unchanged measurement UI PASS with captured images reviewed"
+  ],
+  "normalProtocol": {
+    "sha256": "cd0bac6167f5dcb33456c040c56a0f99e93b8878c8900092d584013fee0903aa",
+    "repeats": 3,
+    "samplesPerOperationPerRepeat": 34,
+    "operations": 3,
+    "plannedObservations": 306,
+    "workers": 1,
+    "retries": 0,
+    "unchanged": true
+  },
+  "limits": [
+    "No runtime pass, latency improvement or budget certification is asserted at preparation.",
+    "R24 first-map and scope partial bitmap upper bounds remain 6873.2ms and 741.3ms; they are not reclassified.",
+    "The 35 R24 snapshot HTTP durations were 2460–3220ms, without internal phase attribution. Consumer changes alone do not demonstrate the 2000ms target.",
+    "No local product/test/typecheck/build/generator executed.",
+    "C05 remains NOT_VERIFIABLE, human sessions 0/5, global campaign IN_PROGRESS/NOT_GRANTED; no merge/deploy."
+  ],
+  "contract": "5feb6851cada9e1a763cb6cb4c71c99bd8339391",
+  "acceptedBase": "63a39556ca5d54dc5a0f881853eb26b4d54dbc9f"
+}
