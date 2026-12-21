@@ -27,7 +27,7 @@ const files = [
   "modules/atlas/packages/index/src/index.ts",
   `${ATLAS_CORPUS_SCOPE}/kit/dialog.tsx`,
   ATLAS_CORPUS_ANCHOR,
-  `${ATLAS_CORPUS_SCOPE}/views/ownership.tsx`,
+  `${ATLAS_CORPUS_SCOPE}/v2/ownership-document.tsx`,
   `${ATLAS_CORPUS_SCOPE}/atlas-api.ts`,
   `${ATLAS_CORPUS_SCOPE}/atlas-controller.ts`,
   `${ATLAS_CORPUS_SCOPE}/atlas-context.ts`,
